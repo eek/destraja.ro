@@ -32,6 +32,16 @@ export const CHANGELOG: ChangeDay[] = [
     items: [
       {
         kind: 'nou',
+        title: 'Conectează-ți AI-ul: legile în vigoare, nu doar proiectele',
+        text: 'Asistentul AI pe care îl folosești deja, Claude, ChatGPT sau altul, poate căuta acum prin destrajă.ro și în legile în vigoare, nu doar în proiectele din Parlament. Îl întrebi ce spune Codul muncii despre contractul pe perioadă determinată, ce a schimbat o ordonanță de urgență sau ce proiecte modifică o lege, iar el găsește actul după citare („Legea 95/2006”, „codul fiscal”), citește articolul din forma de azi și îți dă legătura la sursă. Sunt circa 258.000 de acte din Monitorul Oficial, cu textele și formele consolidate de pe Portalul Legislativ. Asistentul primește și ce nu știm sigur: forma consolidată e informativă, textul oficial e cel din Monitorul Oficial, iar o modificare sau o abrogare confirmată dintr-o singură sursă ajunge la el marcată „neconfirmat”. Dosarul unui proiect spune acum și ce legi în vigoare modifică. Pagina „Conectează-ți AI-ul” are adresa de copiat și pașii pentru Claude, ChatGPT, Claude Code, Cursor, VS Code și alții. E gratuit și fără cont.',
+        link: { href: '/mcp', label: 'Conectează-ți AI-ul' },
+        shot: {
+          id: '2026-11-25-conecteaza-ai',
+          alt: 'Pagina „Conectează-ți AI-ul la legislația României”: adresa destraja.ro/api/mcp cu butonul de copiere, „Gratuit, fără cont și fără cheie”, și alături trei întrebări de exemplu, despre Codul muncii, proiectele care îl schimbă și ce a schimbat OUG 44/2026.',
+        },
+      },
+      {
+        kind: 'nou',
         title: 'Toate proiectele semnate de un parlamentar',
         text: 'Pe pagina fiecărui deputat și senator apare acum lista tuturor proiectelor pe care le-a semnat ca inițiator, nu doar a celor analizate de noi: cele înregistrate la Cameră în 2026, cele din anii trecuți încă în dezbatere și cele semnate în mandatul de dinainte, dacă era parlamentar și atunci. Fiecare rând are numărul, titlul, stadiul și data lui; riscul apare doar la proiectele analizate, celelalte sunt marcate „fără analiză”. Lista e pe ani și se poate filtra după analiză și după stadiu: în dezbatere, adoptate, respinse sau oprite. Cifrele din capul paginii rămân cele de până acum și numără doar proiectele analizate din 2026.',
         link: { href: '/parlamentari', label: 'Parlamentarii' },

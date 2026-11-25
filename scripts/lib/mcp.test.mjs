@@ -510,16 +510,6 @@ test('antetul MCP-Protocol-Version nesuportat → 400; HTTP: GET 405, OPTIONS 20
   assert.equal(limited.headers.get('retry-after'), '60');
 });
 
-test('tools/list: patru unelte, toate doar citire', async () => {
-  const r = await post(makeEnv(), { jsonrpc: '2.0', id: 1, method: 'tools/list' }, V);
-  assert.deepEqual(r.body.result.tools.map((t) => t.name), ['search_bills', 'list_bills', 'get_bill', 'get_submission_context']);
-  for (const t of r.body.result.tools) {
-    assert.equal(t.annotations.readOnlyHint, true);
-    assert.equal(t.annotations.destructiveHint, false);
-    assert.equal(t.inputSchema.additionalProperties, false);
-  }
-});
-
 test('argumentele sunt verificate după schema publicată: -32602 cu valorile permise', async () => {
   const env = makeEnv();
   const cases = [
@@ -733,4 +723,305 @@ test('datele care nu se pot citi dau o eroare de unealtă, nu „niciun rezultat
   } finally {
     _resetCache();
   }
+});
+
+// ─── Actele (worker/mcp-acts.ts), pe serverul actelor pornit pe datele lui de test ─────────────────────────────────
+
+const { unitId } = await import('../../worker/mcp-acts.ts');
+const { buildFixture } = await import('../../acte-server/tools/build-fixture.mjs');
+const { createActeServer } = await import('../../acte-server/lib/server.mjs');
+const fsm = await import('node:fs');
+const osm = await import('node:os');
+const pathm = await import('node:path');
+
+const actsTmp = fsm.mkdtempSync(pathm.join(osm.tmpdir(), 'mcp-acte-'));
+/** Un server al actelor pe 127.0.0.1, cu generația de test (confidence: false = generație fără încredere pe relații). */
+async function actsServer({ confidence = true, contested = null } = {}) {
+  const dir = pathm.join(actsTmp, `fx-${confidence}-${contested ? 'c' : 'n'}`);
+  const fx = buildFixture({ outDir: dir, generation: 1, confidence });
+  const rel = pathm.join(dir, 'rel');
+  fsm.mkdirSync(rel, { recursive: true });
+  fsm.writeFileSync(pathm.join(rel, 'manifest.json'), JSON.stringify({ id: 'test', launched: false }));
+  if (contested) fsm.writeFileSync(pathm.join(rel, 'contested.json'), JSON.stringify(contested));
+  const s = createActeServer({ dataDir: fx.dataDir, releaseDir: rel, pollMs: 1e6, ratePerMin: 1e6, log: () => {} });
+  await new Promise((r) => s.server.listen(0, '127.0.0.1', r));
+  return { s, origin: `http://127.0.0.1:${s.server.address().port}` };
+}
+const servers = [];
+test.after(() => {
+  for (const x of servers) x.s.server.close();
+  fsm.rmSync(actsTmp, { recursive: true, force: true });
+});
+
+/** fetch-urile spre acte.destraja.ro merg la serverul local; hook poate răspunde în locul lui (căderi, server vechi). */
+function stubActs(origin, hook = null) {
+  const seen = [];
+  globalThis.fetch = async (url, init) => {
+    const u = new URL(String(url));
+    if (u.host === 'acte.destraja.ro') {
+      seen.push(u.pathname + u.search);
+      const r = hook ? await hook(u) : null;
+      return r ?? realFetch(`${origin}${u.pathname}${u.search}`, { headers: init?.headers });
+    }
+    if (u.host === 'cauta.destraja.ro') return Response.json({ results: [{ slug: 'plx-110-2026', match: { text: 'Chiriile tinerilor.', where: 'Forma inițiatorului' } }] });
+    return realFetch(url, init);
+  };
+  return seen;
+}
+
+const main = await actsServer();
+servers.push(main);
+
+test('unitId: articolele scrise ca oamenii devin id-urile contractului', () => {
+  assert.equal(unitId('art. 5^1'), 'art-5^1');
+  assert.equal(unitId('Art. 5¹'), 'art-5^1');
+  assert.equal(unitId('articolul 12 alin. (2) lit. b)'), 'art-12/alin-2/lit-b');
+  assert.equal(unitId('art. 12, alin. (2)'), 'art-12/alin-2');
+  assert.equal(unitId('art-12/alin-2'), 'art-12/alin-2');
+  assert.equal(unitId('Articolul unic'), 'art-unic');
+  assert.equal(unitId('anexa nr. 1'), 'anexa-1');
+  assert.equal(unitId('Anexa'), 'anexa');
+  assert.equal(unitId('art. 270 pct. 3'), 'art-270/pct-3');
+  assert.equal(unitId('preambulul'), 'preambul');
+  assert.equal(unitId('art5'), 'art-5');
+  assert.equal(unitId('ce zice legea'), null);
+});
+
+test('tools/list: căutarea comună, patru unelte pentru acte și patru pentru proiecte, toate doar citire, descrieri în engleză', async () => {
+  const r = await post(makeEnv(), { jsonrpc: '2.0', id: 1, method: 'tools/list' }, V);
+  assert.deepEqual(
+    r.body.result.tools.map((t) => t.name),
+    ['search', 'search_acts', 'get_act', 'get_act_text', 'get_act_relations', 'search_bills', 'list_bills', 'get_bill', 'get_submission_context'],
+  );
+  for (const t of r.body.result.tools) {
+    assert.equal(t.annotations.readOnlyHint, true);
+    assert.equal(t.annotations.destructiveHint, false);
+    assert.equal(t.inputSchema.additionalProperties, false);
+    assert.ok(t.description.length < 700, `${t.name}: descrierea e scurtă`);
+    assert.doesNotMatch(t.description, /[ăîșț]\w+ (și|pentru|după) /, `${t.name}: în engleză (exemplele pot fi în română)`);
+  }
+});
+
+test('search_acts: citarea întâi, apoi titlul; status doar confirmat; un indiciu când nu găsește', async () => {
+  const seen = stubActs(main.origin);
+  try {
+    const r = data(await call(makeEnv(), 'search_acts', { query: 'OUG 109/2024' }));
+    assert.equal(r.results[0].act_id, 'oug-109-2024');
+    assert.equal(r.results[0].match, 'citation');
+    assert.match(r.results[0].published_in, /Monitorul Oficial, Partea I, nr\. 921/);
+    assert.ok(r.notice.includes('Textul oficial e cel publicat în Monitorul Oficial'));
+    assert.equal(data(await call(makeEnv(), 'search_acts', { query: 'codul fiscal' })).results[0].act_id, 'cod-fiscal-2015');
+    const rep = data(await call(makeEnv(), 'search_acts', { query: 'Legea 1/2011' }));
+    assert.equal(rep.results[0].status, 'abrogat');
+    assert.equal(rep.results[0].status_confirmed, true);
+    const none = data(await call(makeEnv(), 'search_acts', { query: 'zzzz qqqq' }));
+    assert.equal(none.results.length, 0);
+    assert.match(none.hint, /titluri și citări/);
+    data(await call(makeEnv(), 'search_acts', { query: 'sănătate', kind: 'lege', year_from: 2000, limit: 3 }));
+    assert.match(seen.at(-1), /tip=lege/);
+    assert.match(seen.at(-1), /de_la=2000/);
+    assert.equal((await call(makeEnv(), 'search_acts', { query: 'x', kind: 'regulament' })).body.error.code, -32602);
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('get_act: starea, modificările confirmate, versiunile, relațiile cu încrederea lor; cel mult 3 cereri', async () => {
+  const seen = stubActs(main.origin);
+  try {
+    const r = data(await call(makeEnv(), 'get_act', { id: 'lege-95-2006' }));
+    assert.equal(seen.length, 3);
+    assert.equal(r.act.act_id, 'lege-95-2006');
+    assert.equal(r.act.status.value, 'necunoscut');
+    assert.equal(r.act.status.confirmed, false);
+    assert.match(r.act.status.note, /nu afirmă nici că actul e în vigoare/);
+    assert.ok(r.changes.confirmed_changes >= 1);
+    assert.ok(r.changes.unconfirmed_relations >= 1);
+    assert.ok(r.versions.total >= 1 && r.versions.newest[0].version.startsWith('form-'));
+    assert.ok(r.recent_confirmed_changes_to_this_act.every((x) => x.confidence === 'confirmed' && x.by?.act_id));
+    // Ținta ambiguă rămâne text, fără act_id; cele neconfirmate spun asta.
+    const amb = r.changes_made_by_this_act.find((x) => x.target_ambiguous);
+    assert.ok(amb, 'relația cu ținta ambiguă');
+    assert.equal(amb.target, null);
+    assert.equal(amb.target_linked, false);
+    assert.ok(amb.target_text);
+    assert.equal(amb.confidence, 'neconfirmat');
+    assert.match(amb.note, /^Neconfirmat: .* listează o legătură de tip/);
+    for (const x of r.changes_made_by_this_act) assert.ok(Array.isArray(x.sources));
+    assert.equal(r.links.acte, 'https://acte.destraja.ro/lege-95-2006');
+    assert.match(r.links.portal, /legislatie\.just\.ro\/Public\/DetaliiDocument\/71139/);
+    assert.ok(r.notice.includes('Textul oficial e cel publicat în Monitorul Oficial'));
+    const repealed = data(await call(makeEnv(), 'get_act', { id: 'lege-1-2011' }));
+    assert.equal(repealed.act.status.value, 'abrogat');
+    assert.equal(repealed.act.status.confirmed, true);
+    assert.equal(repealed.act.status.by.act_id, 'lege-198-2023');
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('get_act: după citare, alias, adresă sau act_id greșit; mai multe potriviri sau niciuna = eroare de unealtă', async () => {
+  stubActs(main.origin);
+  try {
+    for (const id of ['Legea 95/2006', 'legea nr. 95 din 2006', 'https://acte.destraja.ro/lege-95-2006/modificari', 'https://legislatie.just.ro/Public/DetaliiDocument/84137', 'legea-95-2006'])
+      assert.equal(data(await call(makeEnv(), 'get_act', { id })).act.act_id, 'lege-95-2006', id);
+    assert.equal(data(await call(makeEnv(), 'get_act', { id: 'codul-fiscal' })).act.act_id, 'cod-fiscal-2015');
+    assert.match(toolError(await call(makeEnv(), 'get_act', { id: 'Legea 9999/1901' })), /Nu găsesc/);
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('get_act: fără încrederea pe relații (fail-closed) nicio stare, niciun contor, totul neconfirmat; actul contestat spune asta', async () => {
+  const bare = await actsServer({ confidence: false });
+  servers.push(bare);
+  stubActs(bare.origin);
+  try {
+    const r = data(await call(makeEnv(), 'get_act', { id: 'lege-1-2011' }));
+    assert.equal(r.act.status.value, 'necunoscut');
+    assert.equal(r.changes.confirmed_changes, null);
+    assert.equal(r.recent_confirmed_changes_to_this_act.length, 0);
+    const rel = data(await call(makeEnv(), 'get_act_relations', { id: 'lege-95-2006' }));
+    assert.ok(rel.items.length && rel.items.every((x) => x.confidence === 'neconfirmat' && x.note));
+  } finally {
+    restoreFetch();
+  }
+  const flagged = await actsServer({ contested: { relations: [], acts: ['lege-1-2011'] } });
+  servers.push(flagged);
+  stubActs(flagged.origin);
+  try {
+    const r = data(await call(makeEnv(), 'get_act', { id: 'lege-1-2011' }));
+    assert.equal(r.act.status.value, 'necunoscut');
+    assert.match(r.act.reader_report, /Un cititor a semnalat o problemă/);
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('get_act_text: forma, avertismentele, un articol scris ca de om, cuprinsul și paginile fără suprapuneri', async () => {
+  const seen = stubActs(main.origin);
+  try {
+    const p1 = data(await call(makeEnv(), 'get_act_text', { id: 'lege-95-2006', max_chars: 3000 }));
+    assert.equal(p1.version.kind, 'published');
+    assert.match(p1.version.label, /Forma publicată în Monitorul Oficial nr\. 372/);
+    assert.ok(p1.warnings.some((w) => /publicat inițial/.test(w)));
+    assert.ok(p1.units.length && p1.next_cursor);
+    const p2 = data(await call(makeEnv(), 'get_act_text', { id: 'lege-95-2006', max_chars: 3000, cursor: p1.next_cursor }));
+    assert.equal(p2.units[0].id, p1.next_cursor);
+    assert.ok(!p2.units.some((u) => p1.units.some((x) => x.id === u.id)));
+    const one = data(await call(makeEnv(), 'get_act_text', { id: 'Legea 95/2006', unit: 'Art. 1, art. 99999' }));
+    assert.deepEqual(one.units.map((u) => u.id), ['art-1']);
+    assert.deepEqual(one.missing, ['art-99999']);
+    assert.ok(one.missing_hint);
+    assert.ok(seen.some((x) => x.includes('unitati=art-1%2Cart-99999')));
+    const toc = data(await call(makeEnv(), 'get_act_text', { id: 'cod-fiscal-2015', toc: true }));
+    assert.ok(toc.toc.some((x) => x.id === 'art-1') && toc.units === undefined);
+    assert.match(toolError(await call(makeEnv(), 'get_act_text', { id: 'lege-95-2006', unit: 'ce scrie acolo' })), /Nu înțeleg unitatea/);
+    assert.equal((await call(makeEnv(), 'get_act_text', { id: 'lege-95-2006', version: 'ieri' })).body.error.code, -32602);
+    assert.match(toolError(await call(makeEnv(), 'get_act_text', { id: 'lege-95-2006', version: '1990-01-01' })), /Nu avem o formă consolidată/);
+    assert.match(toolError(await call(makeEnv(), 'get_act_text', { id: 'lege-95-2006', cursor: 'art-0' })), /nu există/);
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('get_act_text: serverul de dinainte de /text dă tot articolele cerute; fără articol, o eroare clară', async () => {
+  const oldServer = (u) => (u.pathname.endsWith('/text') ? Response.json({ error: { code: 'not_found', message: 'Nu există această adresă în API.' } }, { status: 404 }) : null);
+  stubActs(main.origin, oldServer);
+  try {
+    const r = data(await call(makeEnv(), 'get_act_text', { id: 'lege-95-2006', unit: 'art. 1' }));
+    assert.deepEqual(r.units.map((u) => u.id), ['art-1']);
+    assert.match(toolError(await call(makeEnv(), 'get_act_text', { id: 'lege-95-2006' })), /cere articole anume/);
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('get_act_relations: filtrul de încredere, efectul și paginile', async () => {
+  stubActs(main.origin);
+  try {
+    const c = data(await call(makeEnv(), 'get_act_relations', { id: 'lege-95-2006', confidence: 'confirmed', limit: 2 }));
+    assert.ok(c.items.every((x) => x.confidence === 'confirmed'));
+    const u = data(await call(makeEnv(), 'get_act_relations', { id: 'lege-95-2006', confidence: 'unconfirmed', limit: 2 }));
+    assert.ok(u.items.every((x) => x.confidence === 'neconfirmat'));
+    const p1 = data(await call(makeEnv(), 'get_act_relations', { id: 'lege-95-2006', limit: 2 }));
+    const p2 = data(await call(makeEnv(), 'get_act_relations', { id: 'lege-95-2006', limit: 2, cursor: p1.next_cursor }));
+    assert.ok(p2.items.length);
+    assert.equal((await call(makeEnv(), 'get_act_relations', { id: 'lege-95-2006', since: 'ieri' })).body.error.code, -32602);
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('serverul actelor căzut, lent sau ocupat: o eroare de unealtă care spune asta, nu „nu există”', async () => {
+  const cases = [
+    [() => Promise.reject(new TypeError('fetch failed')), /nu răspunde acum; nu înseamnă că actul nu există/],
+    [() => Promise.reject(new DOMException('timeout', 'TimeoutError')), /nu răspunde acum/],
+    [() => new Response('<html>502</html>', { status: 502 }), /nu răspunde acum/],
+    [() => Response.json({ error: { code: 'unavailable', message: 'x' } }, { status: 503 }), /nu răspunde acum/],
+    [() => Response.json({ error: { code: 'rate_limited', message: 'x' } }, { status: 429 }), /prea multe cereri/],
+  ];
+  for (const [fn, re] of cases) {
+    stubActs(main.origin, fn);
+    try {
+      assert.match(toolError(await call(makeEnv(), 'get_act', { id: 'lege-95-2006' })), re);
+      assert.match(toolError(await call(makeEnv(), 'search_acts', { query: 'Legea 95/2006' })), re);
+    } finally {
+      restoreFetch();
+    }
+  }
+});
+
+test('search: actele și proiectele într-o singură unealtă; o parte căzută nu o strică pe cealaltă', async () => {
+  stubActs(main.origin);
+  try {
+    const r = data(await call(makeEnv(), 'search', { query: 'Legea 95/2006 sănătate', limit: 3 }));
+    assert.ok(r.acts.results.length >= 1);
+    assert.ok(Array.isArray(r.bills.results));
+    assert.ok(r.acts.notice && r.bills.note);
+  } finally {
+    restoreFetch();
+  }
+  stubActs(main.origin, () => Promise.reject(new TypeError('down')));
+  try {
+    const r = data(await call(makeEnv(), 'search', { query: 'chirii pentru tineri' }));
+    assert.match(r.acts.error, /nu răspunde/);
+    assert.equal(r.bills.results[0].id, 'PL-x 110/2026');
+  } finally {
+    restoreFetch();
+  }
+});
+
+test('get_bill: actele modificate (amends_acts) trec din dosar, cu id-ul pentru get_act_text', async () => {
+  const files = new Map(FILES);
+  const d = { ...files.get('/date/proiecte/b563-2026.json'), amends_acts: [{ reference: 'Legea nr. 95/2006', id: 'portal:71139', portal_id: 71139, units: ['art-1'], acte_url: 'https://acte.destraja.ro/p/71139', portal_url: 'https://legislatie.just.ro/Public/DetaliiDocument/71139' }], amends_acts_form: 'forma inițiatorului' };
+  files.set('/date/proiecte/b563-2026.json', d);
+  const r = data(await call(makeEnv({ files }), 'get_bill', { id: 'B563/2026' }));
+  assert.equal(r.amends_acts[0].id, 'portal:71139');
+  assert.ok(r.amends_acts_note);
+  // Id-ul din amends_acts merge direct în get_act_text.
+  stubActs(main.origin);
+  try {
+    const t = data(await call(makeEnv(), 'get_act_text', { id: r.amends_acts[0].id, unit: r.amends_acts[0].units[0] }));
+    assert.equal(t.act.act_id, 'lege-95-2006');
+    assert.deepEqual(t.units.map((u) => u.id), ['art-1']);
+  } finally {
+    restoreFetch();
+  }
+  assert.equal(data(await call(makeEnv(), 'get_bill', { id: 'B604/2026' })).amends_acts, undefined);
+});
+
+test('date reale: dosarul unui proiect cu baseline are actele modificate, cu id portal: și articolele', async (t) => {
+  const fs2 = await import('node:fs');
+  const slug = fs2.readdirSync('data/baseline').find((f) => /^b\d+-\d{4}\.json$/.test(f) && JSON.parse(fs2.readFileSync(`data/baseline/${f}`, 'utf8')).acts?.some((a) => a.status === 'found'))?.replace(/\.json$/, '');
+  if (!slug) return t.skip('fără baseline');
+  const d = await getBillDossier(slug);
+  if (!d) return t.skip(`${slug} nu e în datele deschise`);
+  assert.ok(d.amends_acts?.length, slug);
+  for (const a of d.amends_acts) {
+    assert.match(a.id, /^portal:\d+$/);
+    assert.equal(a.acte_url, `https://acte.destraja.ro/p/${a.portal_id}`);
+    assert.ok(a.units.every((u) => /^art-[0-9a-z^]+$/.test(u)));
+  }
+  assert.ok(d.amends_acts_form);
 });

@@ -71,6 +71,7 @@
 //   --skip-news   fără căutarea în presă
 //   --skip-positions  fără căutarea pozițiilor organizațiilor
 //   --skip-mps    fără datele de contact ale parlamentarilor
+//   --skip-pairwise  fără a doua părere (comparația pe perechi), chiar dacă există .cache/pairwise-on
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -90,6 +91,8 @@ const ANUNT_FILE = path.join(ROOT, '.cache', 'digest-anunt');
 const AGENDA_VM = path.join(ROOT, '.cache', 'agenda-vm');
 // Pornește pasul paginilor de acte (acte-server/tools/release.mjs); conține opțiunile lui, de exemplu „--reports”.
 const ACTE_RELEASE = path.join(ROOT, '.cache', 'acte-release');
+// A doua părere (scripts/straja-pairwise.mjs) rulează doar cât există .cache/pairwise-on; fără fișier pasul lipsește.
+const PAIRWISE_ON = path.join(ROOT, '.cache', 'pairwise-on');
 // Setul de date despre Monitorul Oficial (indexul Portalului Legislativ), citit de scripts/straja-mo.mjs.
 const MO_SAMPLES = path.join(process.env.MO_DIR || path.join(process.env.HOME ?? '', 'work', 'monitorul-oficial'), 'samples');
 // Jobul de la 10 minute care verifică rapoartele cititorilor (scripts/straja-reports-job.mjs); așteptăm să termine.
@@ -594,6 +597,17 @@ async function main() {
     if (balanceQueue.length) {
       const balance = await step('Ce e bine și ce strică', 'node', ['scripts/straja-balance.mjs', '--force', '--max=30', '--limita=1800', ...balanceQueue], { timeoutMs: 3_600_000 });
       if (!balance.ok) fail('„ce e bine și ce strică” a eșuat');
+    }
+
+    if (fs.existsSync(PAIRWISE_ON) && !args.has('--skip-pairwise')) {
+      // A doua părere: proiectele noi și cele reanalizate, fiecare față de cele 12 repere (24 de cereri la d3-ultra, prin
+      // System One). Dacă serviciul nu răspunde, pasul iese liniștit cu pozițiile de ieri, deci nu oprește nimic.
+      const pairwise = await step('A doua părere', 'node', ['scripts/straja-pairwise.mjs', '--max=40'], { timeoutMs: 1_200_000 });
+      const placed = pairwise.tail.match(/✅ pairwise: (\{.*\})/);
+      if (placed) {
+        const r = JSON.parse(placed[1]);
+        log(`A doua părere: ${r.placed ?? 0} plasate, ${r.left ?? 0} rămase${r.down ? ', serviciul n-a răspuns' : ''}`);
+      } else if (!pairwise.ok) log('A doua părere: pasul n-a mers; rămân pozițiile de ieri');
     }
 
     if (!args.has('--skip-news')) {

@@ -41,6 +41,8 @@ import BillAmendments from '@/components/camera/BillAmendments';
 import { getMpPageSlugs } from '@/lib/mp-pages';
 import BillBalance from '@/components/bills/BillBalance';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
+import SecondOpinion from '@/components/bills/SecondOpinion';
+import { getPairwise } from '@/lib/pairwise';
 import ReportIssue from '@/components/bills/ReportIssue';
 import RiskInfo from '@/components/bills/RiskInfo';
 import BillAvize from '@/components/bills/BillAvize';
@@ -117,6 +119,7 @@ export default async function CameraBillPage({ params }: PageProps) {
   const c = analysis?.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă; legăturile amendamentelor cu schimbările, deloc.
   const fresh = staleness(slug);
+  const pairwise = c ? getPairwise(slug, c.riskLevel) : null;
   const builtOn = todayISO();
   // Ce s-a întâmplat de la analiză încoace (pașii din fișă, forma nouă comparată, anunțurile din presă); la proiectele încă
   // neanalizate, în ultimele 30 de zile.
@@ -322,6 +325,7 @@ export default async function CameraBillPage({ params }: PageProps) {
 
         {c && analysis && (
           <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
+            {pairwise && <SecondOpinion view={pairwise} level={c.riskLevel} />}
             <ScoreHistory analysis={analysis} versions={versions} />
             {isStale(fresh.analysis) && <StaleNote text="Legea modificată sau textul proiectului s-a schimbat de la această analiză; se actualizează." />}
             <ReportIssue billId={bill.numar} target="consensus" />

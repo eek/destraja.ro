@@ -36,6 +36,9 @@ test('positions: procentul celor de dedesubt, fără proiectul însuși, și rep
   assert.equal(data.bills.y.pct, 100);
   assert.equal(data.bills.z.pct, 0);
   assert.equal(data.bills.x.pct, 50);
+  assert.equal(data.bills.x.lo, 50, 'nimeni între -0,1 și 0');
+  assert.equal(data.bills.x.hi, 50, 'proiectul nu se numără pe el însuși la capătul de sus');
+  assert.equal(data.bills.y.hi, 100);
   assert.equal(data.bills.x.below, 'r1');
   assert.equal(data.bills.x.above, 'r2');
   assert.equal(data.bills.y.above, null);
@@ -79,4 +82,14 @@ test('place: 24 de cereri pentru 12 repere, ambele ordini, θ din media lor', as
   assert.equal(seen.length, 24);
   assert.equal(r.n, 24);
   assert.ok(Math.abs(r.theta) < 0.5);
+});
+
+test('levelBands: percentilele 5 și 95 ale fiecărei culori, doar cu cel puțin 20 de proiecte', async () => {
+  const { levelBands } = await import('./pairwise.mjs');
+  const bills = {};
+  for (let i = 0; i < 100; i++) bills[`g${i}`] = { pct: i };
+  for (let i = 0; i < 5; i++) bills[`r${i}`] = { pct: 90 + i };
+  const data = levelBands({ bills }, (s) => (s.startsWith('g') ? 'green' : 'red'));
+  assert.deepEqual(data.bands.green, [5, 94]);
+  assert.equal(data.bands.red, undefined);
 });

@@ -14,7 +14,7 @@
 // Ultima linie, pentru rezumatul rulării zilnice: „✅ pairwise: {…}”.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, MODEL, analysis, card, client, place, positions, EndpointDown } from './lib/pairwise.mjs';
+import { ROOT, MODEL, analysis, card, client, place, positions, levelBands, EndpointDown } from './lib/pairwise.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 
 const DATA = path.join(ROOT, 'data', 'pairwise.json');
@@ -24,7 +24,7 @@ const has = (k) => process.argv.includes(`--${k}`);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const save = (data) => {
   data.updatedAt = new Date().toISOString();
-  writeFileAtomic(DATA, JSON.stringify(positions(data), null, 1) + '\n');
+  writeFileAtomic(DATA, JSON.stringify(levelBands(positions(data), (slug) => analysis(slug)?.consensus?.riskLevel ?? null), null, 1) + '\n');
 };
 
 if (arg('import')) {

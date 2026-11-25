@@ -147,18 +147,21 @@ export function positions(data) {
     while (lo < hi) { const m = (lo + hi) >> 1; if (all[m] < t) lo = m + 1; else hi = m; }
     return lo;
   };
-  const share = (t, self) => {
-    const lower = below(t);
+  // Procentul celorlalte proiecte (fără cel de față) cu θ sub t, egalitățile pe jumătate. Proiectul însuși e numărat
+  // de below() doar când t > θ lui (capătul de sus al intervalului) și e scos de acolo.
+  const others = Math.max(1, all.length - 1);
+  const share = (t, theta) => {
+    const lower = below(t) - (theta < t ? 1 : 0);
     let equal = 0;
-    for (let i = lower; i < all.length && all[i] === t; i++) equal++;
-    const others = all.length - (self ? 1 : 0);
-    return others > 0 ? Math.round((100 * (lower + Math.max(0, equal - (self ? 1 : 0)) / 2)) / others) : 0;
+    for (let i = below(t); i < all.length && all[i] === t; i++) equal++;
+    if (t === theta) equal--;
+    return Math.round((100 * (lower + Math.max(0, equal) / 2)) / others);
   };
   const anchors = [...data.anchors].sort((x, y) => x.theta - y.theta);
   for (const [slug, b] of Object.entries(data.bills)) {
-    b.pct = share(b.theta, true);
-    b.lo = share(b.theta - b.se, false);
-    b.hi = share(b.theta + b.se, false);
+    b.pct = share(b.theta, b.theta);
+    b.lo = share(b.theta - b.se, b.theta);
+    b.hi = share(b.theta + b.se, b.theta);
     const others = anchors.filter((a) => a.slug !== slug);
     b.below = others.filter((a) => a.theta <= b.theta).at(-1)?.slug ?? null;
     b.above = others.find((a) => a.theta > b.theta)?.slug ?? null;
@@ -166,6 +169,26 @@ export function positions(data) {
     b.se = r3(b.se);
   }
   for (const a of data.anchors) a.pct = data.bills[a.slug]?.pct ?? null;
+  return data;
+}
+
+/**
+ * Unde stau de obicei proiectele cu aceeași culoare: între percentila 5 și 95 a procentelor lor (data.bands). Pagina
+ * spune că cele două metode se contrazic când tot intervalul unui proiect iese din banda culorii lui (src/lib/pairwise.ts).
+ * @param {(slug: string) => string | null} levelOf nivelul publicat al proiectului (red / yellow / green)
+ */
+export function levelBands(data, levelOf, q = 0.05) {
+  const by = {};
+  for (const [slug, b] of Object.entries(data.bills)) {
+    const l = levelOf(slug);
+    if (l) (by[l] ??= []).push(b.pct);
+  }
+  data.bands = Object.fromEntries(
+    Object.entries(by).filter(([, v]) => v.length >= 20).map(([l, v]) => {
+      v.sort((x, y) => x - y);
+      return [l, [v[Math.floor(v.length * q)], v[Math.ceil(v.length * (1 - q)) - 1]]];
+    }),
+  );
   return data;
 }
 

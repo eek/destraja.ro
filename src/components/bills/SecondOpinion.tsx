@@ -58,10 +58,12 @@ export default function SecondOpinion({ view: v, level }: { view: PairwiseView; 
         </span>
         .
       </p>
-      <Strip v={v} />
-      <div className="mt-1 flex justify-between text-[11px] text-muted">
-        <span>mai puțin riscant</span>
-        <span>mai riscant</span>
+      <div className="max-w-xl">
+        <Strip v={v} />
+        <div className="mt-1 flex justify-between text-[11px] text-muted">
+          <span>mai puțin riscant</span>
+          <span>mai riscant</span>
+        </div>
       </div>
       <p className="mt-3 text-sm leading-6 text-body">
         {v.isAnchor ? (
@@ -80,18 +82,14 @@ export default function SecondOpinion({ view: v, level }: { view: PairwiseView; 
           </>
         ) : null}
       </p>
-      {v.disagreement && (
+      {v.disagreement && v.band && (
         <p className="mt-3 flex items-start gap-2 rounded-xl bg-brand-soft px-3 py-2.5 text-sm leading-6 text-ink">
           <Info className="mt-1 h-4 w-4 shrink-0" aria-hidden />
           <span>
-            Aici cele două metode nu se potrivesc: cele trei modele îl văd ca {RISK[level].label.toLowerCase()}, iar comparația îl pune{' '}
-            {v.disagreement === 'higher'
-              ? `printre cele mai riscante ${level === 'green' ? '25' : '10'}%`
-              : level === 'red'
-                ? 'în jumătatea mai puțin riscantă'
-                : 'printre cele mai puțin riscante 10%'}
-            . Scorul de
-            deasupra rămâne cel de referință; merită citite constatările modelelor, mai jos.
+            Aici cele două metode nu se potrivesc. Cele trei modele îl văd ca {RISK[level].label.toLowerCase()}, iar comparația îl pune{' '}
+            {v.disagreement === 'higher' ? 'mai sus' : 'mai jos'} decât aproape toate proiectele cu același nivel, care stau de obicei între{' '}
+            <span className="tabular-nums">{v.band[0]}</span> și <span className="tabular-nums">{v.band[1]}%</span>. Scorul de deasupra rămâne cel de
+            referință; merită citite constatările modelelor.
           </span>
         </p>
       )}

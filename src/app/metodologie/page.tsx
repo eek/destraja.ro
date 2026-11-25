@@ -414,8 +414,9 @@ export default async function MethodPage() {
               cu 12 proiecte de referință și întrebăm, de fiecare dată, care dintre cele două e mai riscant așa cum e scris.
             </p>
             <p className="mt-4 max-w-[60ch] text-[15px] leading-7 text-muted">
-              Nu schimbă scorul, culoarea sau ordinea proiectelor. Când cele două metode se contrazic puternic, pagina proiectului o spune, ca să știi că
-              merită citite constatările modelelor.
+              Nu schimbă scorul, culoarea sau ordinea proiectelor. Cele două metode se potrivesc în mare, dar nu la fiecare proiect. Când tot intervalul
+              comparației iese din zona în care stau 90% dintre proiectele cu aceeași culoare, pagina proiectului o spune, ca să știi că merită citite
+              constatările modelelor.
             </p>
           </div>
           <dl className="divide-y divide-line border-y border-line text-[15px] leading-7 lg:mt-3">

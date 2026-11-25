@@ -11,6 +11,8 @@ type Raw = {
   updatedAt: string;
   anchors: { slug: string; id: string; title: string; theta: number; pct: number | null }[];
   bills: Record<string, { theta: number; se: number; pct: number; lo: number; hi: number; below: string | null; above: string | null; anchor?: boolean }>;
+  /** unde stau 90% dintre proiectele fiecărei culori (percentilele 5 și 95 ale procentelor lor) */
+  bands?: Partial<Record<RiskLevel, [number, number]>>;
 };
 
 /** Modelul comparațiilor; același ca în scripts/lib/pairwise.mjs. */
@@ -31,6 +33,8 @@ export type PairwiseView = {
   isAnchor: boolean;
   /** când cele două metode se contrazic puternic; altfel null */
   disagreement: 'higher' | 'lower' | null;
+  /** unde stau de obicei proiectele cu aceeași culoare, pentru nota de dezacord */
+  band: [number, number] | null;
 };
 
 let cache: Raw | null | undefined;
@@ -52,15 +56,13 @@ export function billHref(slug: string): string | null {
 }
 
 /**
- * Când spunem că metodele se contrazic: comparația pune proiectul, chiar și la capătul prudent al intervalului ei, într-o
- * zonă pe care scorul principal n-o atinge. Risc moderat sau redus, dar printre cele mai riscante 10% (redus: 25%);
- * risc ridicat, dar în jumătatea mai puțin riscantă; risc moderat, dar printre cele mai puțin riscante 10%.
+ * Când spunem că metodele se contrazic: tot intervalul comparației (o eroare standard în jurul poziției) iese din banda în
+ * care stau 90% dintre proiectele cu aceeași culoare. Pe 25 noiembrie 2026: 12 proiecte din 1.032, la toate trei culorile.
  */
-export function disagreement(level: RiskLevel, b: { lo: number; hi: number }): PairwiseView['disagreement'] {
-  if (level === 'yellow' && b.lo >= 90) return 'higher';
-  if (level === 'green' && b.lo >= 75) return 'higher';
-  if (level === 'red' && b.hi < 50) return 'lower';
-  if (level === 'yellow' && b.hi <= 10) return 'lower';
+export function disagreement(b: { lo: number; hi: number }, band: [number, number] | null | undefined): PairwiseView['disagreement'] {
+  if (!band) return null;
+  if (b.lo > band[1]) return 'higher';
+  if (b.hi < band[0]) return 'lower';
   return null;
 }
 
@@ -81,7 +83,8 @@ export function getPairwise(slug: string, level: RiskLevel): PairwiseView | null
     above: anchor(b.above),
     ticks: data.anchors.map((a) => a.pct).filter((p): p is number => p != null),
     isAnchor: Boolean(b.anchor),
-    disagreement: disagreement(level, b),
+    disagreement: disagreement(b, data.bands?.[level]),
+    band: data.bands?.[level] ?? null,
   };
 }
 

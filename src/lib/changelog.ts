@@ -180,6 +180,13 @@ export const CHANGELOG: ChangeDay[] = [
       },
       {
         kind: 'nou',
+        title: 'A doua părere, lângă scorul celor trei modele',
+        text: 'Pe pagina fiecărui proiect analizat, sub ce spun Gemini, Claude și ChatGPT, apare acum o a doua părere: unde se așază proiectul printre toate cele analizate. Un model deschis, d3-ultra, l-a pus față în față cu 12 proiecte de referință, fiecare pereche în ambele ordini, fără să vadă scorurile. Pagina spune rezultatul într-o propoziție („mai riscant decât 82% dintre cele analizate”), îl arată pe o bandă, cu marja de eroare, și numește cele două proiecte de referință între care se așază. Nu schimbă scorul și nici culoarea; când cele două metode se contrazic puternic, pagina o spune, ca să știi că merită citite constatările. Proiectele noi primesc locul lor în fiecare dimineață.',
+        link: { href: '/metodologie#comparatii', label: 'Cum funcționează comparația' },
+        shot: { id: '2026-11-25-a-doua-parere', alt: 'Caseta „A doua părere: comparat cu alte proiecte” de pe pagina unui proiect: procentul proiectelor analizate față de care e mai riscant, banda cu poziția și marja de eroare și cele două proiecte de referință vecine.' },
+      },
+      {
+        kind: 'nou',
         title: 'Toate proiectele semnate de un parlamentar',
         text: 'Pe pagina fiecărui deputat și senator apare acum lista tuturor proiectelor pe care le-a semnat ca inițiator, nu doar a celor analizate de noi: cele înregistrate la Cameră în 2026, cele din anii trecuți încă în dezbatere și cele semnate în mandatul de dinainte, dacă era parlamentar și atunci. Fiecare rând are numărul, titlul, stadiul și data lui; riscul apare doar la proiectele analizate, celelalte sunt marcate „fără analiză”. Lista e pe ani și se poate filtra după analiză și după stadiu: în dezbatere, adoptate, respinse sau oprite. Cifrele din capul paginii rămân cele de până acum și numără doar proiectele analizate din 2026.',
         link: { href: '/parlamentari', label: 'Parlamentarii' },

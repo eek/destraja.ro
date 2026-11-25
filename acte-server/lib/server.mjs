@@ -10,7 +10,7 @@ import crypto from 'node:crypto';
 import { promisify } from 'node:util';
 import { Generation } from './data.mjs';
 import * as R from './render.mjs';
-import { search, actJson, relationsJson, ApiError } from './api.mjs';
+import { search, actJson, relationsJson, textJson, ApiError } from './api.mjs';
 import { isIsoDate } from './format.mjs';
 
 const gzip = promisify(zlib.gzip);
@@ -275,6 +275,11 @@ export function createActeServer(opts) {
         if (!r) throw new ApiError(404, 'not_found', 'Actul nu există.');
         return jsonR(200, relationsJson(g, r.act, qp), cors);
       }
+      if ((m = /^\/api\/acte\/([a-z0-9-]{1,120})\/text$/.exec(p))) {
+        const r = g.resolve(m[1]);
+        if (!r) throw new ApiError(404, 'not_found', 'Actul nu există.');
+        return jsonR(200, textJson(g, r.act, qp), cors);
+      }
       if (p === '/api/evenimente') throw new ApiError(404, 'not_found', 'Evenimentele actelor vin în etapa 2.');
       throw new ApiError(404, 'not_found', 'Nu există această adresă în API.');
     } catch (e) {
@@ -535,7 +540,7 @@ export function loadRelease(dir) {
 }
 
 function cacheKey(url) {
-  const allowed = ['q', 'toate', 'pagina', 'la', 'unitati', 'dir', 'efect', 'din', 'cursor', 'limit', 'tip', 'de_la', 'pana_la'];
+  const allowed = ['q', 'toate', 'pagina', 'la', 'unitati', 'dir', 'efect', 'din', 'cursor', 'limit', 'tip', 'de_la', 'pana_la', 'forma', 'max', 'cuprins', 'incredere'];
   const parts = [];
   for (const k of allowed) {
     const v = url.searchParams.get(k);

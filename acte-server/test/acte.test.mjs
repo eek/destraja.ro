@@ -18,7 +18,7 @@ import { parseCitation, ftsQuery } from '../lib/cite.mjs';
 import { html, richText, jsonForScript } from '../lib/html.mjs';
 import { Generation } from '../lib/data.mjs';
 import * as R from '../lib/render.mjs';
-import { search, actJson, relationsJson } from '../lib/api.mjs';
+import { search, actJson, relationsJson, textJson, ApiError } from '../lib/api.mjs';
 import { createActeServer } from '../lib/server.mjs';
 import { buildFixture } from '../tools/build-fixture.mjs';
 import { transformShell } from '../tools/template.mjs';
@@ -190,6 +190,88 @@ test('API: căutare, act, unități, relații', () => {
   assert.ok(!r2.items.some((x) => r1.items.some((y) => y.relation_id === x.relation_id)), 'paginile nu se suprapun');
 });
 
+test('API pentru MCP: textul pe bucăți, cuprinsul, unitățile și formele', () => {
+  const a = g.bySlug('lege-95-2006');
+  const p1 = textJson(g, a, { max: '3000' });
+  assert.equal(p1.available, true);
+  assert.equal(p1.form.kind, 'published', 'fără formă consolidată cu text: forma publicată');
+  assert.match(p1.label, /Forma publicată în Monitorul Oficial nr\. 372 din 28 aprilie 2006/);
+  assert.ok(p1.units.length >= 1 && p1.next_unit);
+  assert.ok(p1.units.every((u) => typeof u.text === 'string' && u.label && Array.isArray(u.path)));
+  const p2 = textJson(g, a, { max: '3000', de_la: p1.next_unit });
+  assert.equal(p2.units[0].id, p1.next_unit);
+  assert.ok(!p2.units.some((u) => p1.units.some((x) => x.id === u.id)), 'paginile nu se suprapun');
+  assert.equal(p2.position, p1.units.length + 1);
+  let pages = 0;
+  for (let cur = textJson(g, a, { max: '30000' }); cur.next_unit && pages < 200; cur = textJson(g, a, { max: '30000', de_la: cur.next_unit })) pages++;
+  assert.ok(pages > 10 && pages < 200, `pagini: ${pages}`);
+  const toc = textJson(g, a, { cuprins: '1' });
+  assert.ok(toc.toc.some((x) => x.heading) && toc.toc.some((x) => x.id === 'art-1'));
+  assert.equal(toc.units, undefined);
+  assert.equal(toc.total_units, toc.toc.filter((x) => x.id).length);
+  const one = textJson(g, a, { unitati: 'art-1,art-1/alin-9,art-99999' });
+  assert.deepEqual(one.units.map((u) => u.id), ['art-1']);
+  assert.deepEqual(one.missing, ['art-1/alin-9', 'art-99999']);
+  assert.throws(() => textJson(g, a, { de_la: 'art-99999' }), (e) => e instanceof ApiError && e.status === 400);
+  assert.throws(() => textJson(g, a, { forma: '2001-01-01' }), (e) => e instanceof ApiError && e.status === 404);
+  assert.throws(() => textJson(g, a, { forma: 'altceva' }), (e) => e instanceof ApiError && e.status === 400);
+  assert.equal(textJson(g, { ...a, text_policy: 'link_only' }, {}).available, false);
+  const huge = textJson(g, g.bySlug('cod-fiscal-2015'), { max: '1000' });
+  assert.ok(huge.units.length === 1 || huge.units.reduce((n, u) => n + u.text.length, 0) <= 1000 + 10);
+  const j = actJson(g, a);
+  assert.equal(j.versions_total, j.versions.length);
+  assert.ok(j.versions.every((v) => 'form_id' in v && 'valid_from' in v && typeof v.has_text === 'boolean'));
+  assert.deepEqual(j.texts.map((t) => t.era), [0]);
+});
+
+test('API pentru MCP: forma consolidată implicită, modificările de după ea și formele cerute', () => {
+  const dir = path.join(tmp, 'fx-forms');
+  const fx2 = buildFixture({
+    outDir: dir,
+    generation: 1,
+    mutate: (ctx) => {
+      const pub = ctx.textRows.find((t) => t.act_id === 71139);
+      const vs = ctx.verRows.filter((v) => v.act_id === 71139).sort((x, y) => (x.valid_from < y.valid_from ? -1 : 1));
+      Object.assign(vs[0], { doc: pub.doc, chars: pub.chars, valid_from: '2010-01-01' });
+    },
+  });
+  const g2 = new Generation(fx2.genDir, path.join(fx2.dataDir, 'blobs')).open();
+  try {
+    const a = g2.bySlug('lege-95-2006');
+    const cur = textJson(g2, a, { max: '2000' }, '2026-11-25');
+    assert.equal(cur.form.kind, 'consolidated');
+    assert.equal(cur.form.valid_from, '2010-01-01');
+    assert.match(cur.label, /Formă consolidată informativă a Portalului Legislativ, aplicabilă de la 1 ianuarie 2010/);
+    assert.ok(Array.isArray(cur.changes_after_form));
+    for (const c of cur.changes_after_form) assert.ok(c.published_on > '2010-01-01');
+    assert.equal(textJson(g2, a, { forma: 'publicata' }, '2026-11-25').form.kind, 'published');
+    assert.equal(textJson(g2, a, { forma: '2015-06-01' }, '2026-11-25').form.valid_from, '2010-01-01');
+    assert.equal(textJson(g2, a, {}, '2009-01-01').form.kind, 'published', 'înainte de prima formă: textul publicat');
+    assert.equal(textJson(g2, a, {}, '2009-01-01').newer_form.valid_from, '2010-01-01');
+    const v = g2.versions(a.id).find((x) => x.doc);
+    assert.equal(textJson(g2, a, { forma: `v${v.form_id}` }).form.form_id, v.form_id);
+  } finally {
+    g2.close();
+  }
+});
+
+test('API pentru MCP: relațiile filtrate după încredere, pe pagini', () => {
+  const a = g.bySlug('lege-95-2006');
+  for (const incredere of ['confirmat', 'neconfirmat']) {
+    const r1 = relationsJson(g, a, { incredere, limit: '2' });
+    assert.equal(r1.confidence_filter, incredere);
+    assert.ok(r1.items.every((x) => x.confirmed === (incredere === 'confirmat')), incredere);
+    if (r1.next_cursor) {
+      const r2 = relationsJson(g, a, { incredere, limit: '2', cursor: r1.next_cursor });
+      assert.ok(r2.items.every((x) => x.confirmed === (incredere === 'confirmat')));
+      assert.ok(!r2.items.some((x) => r1.items.some((y) => y.relation_id === x.relation_id)));
+    }
+  }
+  const all = relationsJson(g, a, { limit: '100' }).items.length;
+  const split = relationsJson(g, a, { limit: '100', incredere: 'confirmat' }).items.length + relationsJson(g, a, { limit: '100', incredere: 'neconfirmat' }).items.length;
+  assert.equal(split, all);
+});
+
 // ---- HTTP
 
 function get(port, p, headers = {}) {
@@ -234,6 +316,12 @@ test('HTTP: rute, 301, 404, ETag/304, gzip, cache, limită pe IP', async () => {
     const api = JSON.parse((await get(port, '/api/acte/lege-95-2006')).body);
     assert.equal(api.generation, 1);
     assert.equal((await get(port, '/api/acte/nu-exista-1')).status, 404);
+    const tx = JSON.parse((await get(port, '/api/acte/lege-95-2006/text?max=2000')).body);
+    assert.ok(tx.units.length && tx.next_unit);
+    const tx2 = JSON.parse((await get(port, `/api/acte/lege-95-2006/text?max=2000&de_la=${tx.next_unit}`)).body);
+    assert.equal(tx2.units[0].id, tx.next_unit, 'de_la intră în cheia cache-ului');
+    assert.equal((await get(port, '/api/acte/codul-fiscal/text?cuprins=1')).status, 200);
+    assert.equal((await get(port, '/api/acte/lege-95-2006/text?de_la=art-0')).status, 400);
     assert.equal((await get(port, '/api/cauta?q=')).status, 400);
     assert.match((await get(port, '/robots.txt')).body.toString(), /Sitemap: https:\/\/acte.destraja.ro\/sitemap.xml/);
     assert.match((await get(port, '/sitemap-1.xml')).body.toString(), /<loc>https:\/\/acte.destraja.ro\/lege-95-2006<\/loc>/);

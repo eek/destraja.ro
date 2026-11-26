@@ -1,7 +1,11 @@
 {
   "slug": "plx-557-2026",
   "billId": "PL-x 557/2026",
-  "updatedAt": "2026-10-29T13:06:52.140Z",
+  "updatedAt": "2026-11-26T18:19:33.230Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Statul plătește sigur 90% pentru asistenții persoanelor cu handicap, iar salariul lor scapă de impozit",
-      "summaryTlDr": "Este o lege bine intenționată. Primăriile ar ști câți bani primesc pentru asistenții personali, iar asistenții ar avea un salariu net puțin mai mare. Problemele țin de execuție: legea nu spune de unde vin banii, păstrează o dată deja trecută și are un articol despre clădiri fără criterii, așa că riscă să cadă la CCR sau să rămână pe hârtie.",
+      "plainTitle": "Statul plătește sigur 90% pentru asistenții personali, iar salariul lor scapă de impozit",
+      "summaryTlDr": "Proiect util și favorabil persoanelor cu handicap: plafonul de „cel mult 90%” devine o obligație fermă a statului, iar salariile asistenților personali sunt scutite de impozit pe venit. Riscul principal e că vine fără calculul costului și fără sursă de finanțare, ceea ce îl poate bloca la Curtea Constituțională sau la buget.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/50/7/se639.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.7,
       "riskLevel": "green",
       "plainTitle": "Statul plătește fix 90% pentru asistenții persoanelor cu handicap, iar salariul lor nu mai e impozitat",
-      "summaryTlDr": "Lege socială benefică: transformă plafonul „cel mult 90%” într-o garanție fixă pentru primării și mărește salariul net al asistenților personali. Defectele țin de redactare și finanțare: o dată deja trecută la art.51 alin.(12), un cost bugetar fără sursă indicată și un Art.IV vag despre locuințele protejate.",
+      "summaryTlDr": "Proiect social bine intenționat, care reduce o ambiguitate reală: „cel mult 90%” devine „90%”. Are însă un cost bugetar necuantificat, o scutire fiscală redactată neglijent și un articol despre transferul de imobile prea vag ca să poată fi aplicat.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 4,
+        "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,70 +47,90 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
-      "summary": "Textul adoptat de Senat e identic ca fond cu forma inițiatorului: proiectul a trecut tacit, prin depășirea termenului. Rămân cota fixă de 90% de la stat și scutirea de impozit a asistenților personali, dar și cei 10% lăsați primăriilor și data deja trecută de 1 ianuarie 2026.",
+      "headline": "Senatul a adoptat tacit forma inițiatorului; textul e același, cu două greșeli de tipar corectate",
+      "summary": "Senatul nu a votat proiectul: s-a considerat adoptat în forma inițiatorului, după art. 75 alin. (2) din Constituție. Textul e același, s-au corectat doar două greșeli de tipar, deci riscurile și beneficiile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Statul acoperă doar 90%; restul de 10% rămâne pe bugetele primăriilor",
+            "text": "Costul suplimentar al celor 90% obligatorii nu e estimat nicăieri în dosar",
             "major": true,
             "article": "art. I pct. 1-2"
           },
           {
-            "text": "Ministerul stabilește necesarul, deci banii pot rămâne sub costul real",
+            "text": "Câștigul primăriilor depinde de standardele de cost, pe care proiectul nu le modifică",
             "major": true,
-            "article": "art. I pct. 2 (art. 51 alin. (10) și (12))"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "Scutirea de impozit scade veniturile primăriilor, care primesc majoritatea impozitului pe salarii",
+            "text": "Scutirea pomenește doar „salarii”; neclar dacă acoperă și veniturile asimilate (art. 76)",
             "major": true,
             "article": "art. II"
           },
           {
-            "text": "CAS și CASS rămân datorate, așa că sporul net e de câteva procente",
+            "text": "Neclar dacă scutirea se aplică și asistenților personali profesioniști",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Transferul imobilelor nu precizează domeniul, actul, criteriile sau ce se întâmplă la nefolosire",
+            "major": true,
+            "article": "art. IV alin. (1)"
+          },
+          {
+            "text": "Nu există program sau alocare la MDLPA pentru reabilitarea imobilelor, doar surse posibile",
+            "major": true,
+            "article": "art. IV alin. (2)"
+          },
+          {
+            "text": "Scutirea privește doar impozitul de 10%, nu și CAS sau CASS",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Data de 1 ianuarie 2026, deja trecută, e neclară: retroactivă sau fără efect",
+            "text": "Noul pct. 2 ia numărul fostei scutiri IT abrogate, contrar tehnicii legislative",
             "major": false,
-            "article": "art. I pct. 2 (art. 51 alin. (12))"
+            "article": "art. II"
           },
           {
-            "text": "Intră în vigoare la 30 de zile, deși Codul fiscal cere 6 luni",
+            "text": "Codul fiscal modificat în 30 de zile, deși cere minimum 6 luni",
             "major": false,
             "article": "art. III"
           },
           {
-            "text": "Renovarea imobilelor transferate rămâne pe primării, fără sumă alocată",
-            "major": false,
-            "article": "art. IV alin. (2)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Cota statului devine fixă, 90%, în loc de „cel mult 90%”",
-            "major": true,
-            "article": "art. I pct. 1-2"
-          },
-          {
-            "text": "Asistenții personali nu mai plătesc impozit pe venit pe salariu",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "La asistenții personali, suma se calculează după beneficiarii comunicați de primării",
-            "major": false,
-            "article": "art. I pct. 1 (art. 40 alin. (1))"
-          },
-          {
-            "text": "Guvernul transferă la cerere imobile pentru locuințe protejate ale adulților cu handicap",
+            "text": "Expunerea de motive spune „dare în administrare”, textul spune „transfer”",
             "major": false,
             "article": "art. IV alin. (1)"
           },
           {
-            "text": "Normele de aplicare a Legii 448/2006 trebuie actualizate în 60 de zile",
+            "text": "La art. 51 rămâne denumirea veche a ministerului, diferită de cea din art. V",
+            "major": false,
+            "article": "art. I pct. 2"
+          }
+        ],
+        "good": [
+          {
+            "text": "Statul trebuie să acopere 90% din salariile asistenților personali, nu „cel mult 90%”",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Tot 90% obligatoriu pentru măsurile de protecție și sumele de la art. 47",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Salariul de asistent personal al persoanei cu handicap devine scutit de impozit pe venit",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Primăriile pot cere Guvernului imobile pentru locuințe protejate, cu termen de 180 de zile",
+            "major": true,
+            "article": "art. IV alin. (1)"
+          },
+          {
+            "text": "Guvernul trebuie să actualizeze normele metodologice în 60 de zile",
             "major": false,
             "article": "art. V"
           }
@@ -110,13 +138,19 @@
         "partial": false
       },
       "diff": {
-        "added": 10,
-        "removed": 13,
-        "same": 0.29
+        "added": 5,
+        "removed": 5,
+        "same": 0.72
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:00:24.664Z"
+      "schema": 4,
+      "basis": {
+        "a": "4f117900267f6e79",
+        "b": "73c8eb27859cba60",
+        "findings": "2b6d3a6b18de74ee",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:19:33.230Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-1-2026",
   "billId": "PL-x 1/2026",
-  "updatedAt": "2026-10-29T13:35:40.073Z",
+  "updatedAt": "2026-11-26T18:23:23.539Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/00/1/pl797.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "Încă un an cu școala de magistrați de 2 ani și cu promovările pe loc blocate",
-      "summaryTlDr": "E o lege tehnică, cerută chiar de CSM, care mai amână cu un an trei termene din legile justiției din 2022. Nu atinge direct cetățenii sau firmele. Problemele sunt de tehnică legislativă: a doua prelungire anuală făcută prin OUG în ultimul moment, un plafon permanent de 20% pus într-un act numit „măsuri temporare” și o dată incompletă la Art. III.",
+      "plainTitle": "Încă un an cu formare de 2 ani la INM și fără promovări pe loc pentru magistrați",
+      "summaryTlDr": "Lege tehnică, cerută de CSM, care prelungește cu un an trei regimuri tranzitorii din legile justiției, ca să nu se adâncească lipsa de judecători și procurori. Nu e periculoasă, dar este a doua amânare consecutivă prin OUG, iar formarea de 3 ani prevăzută din 2022 riscă să rămână doar pe hârtie.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl001_cd001_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Viitorii judecători și procurori admiși în 2026 se pregătesc tot 2 ani, iar două reforme din 2022 se amână cu încă un an",
-      "summaryTlDr": "Este o lege tehnică de prorogare, fără costuri sau obligații pentru cetățeni ori firme, care ține pe linia de plutire un sistem judiciar cu mii de posturi vacante. Problema ține de metodă: este a doua ordonanță de urgență consecutivă emisă la final de decembrie pentru aceeași „urgență”, iar plafonul de 20% pentru promovarea pe loc nu are, în forma din OUG, niciun termen final.",
+      "plainTitle": "Încă un an cu formare de 2 ani la INM, iar promovarea pe loc a magistraților rămâne suspendată până la finalul lui 2026",
+      "summaryTlDr": "Lege tehnică de aprobare a unei ordonanțe deja în vigoare. Ea prelungește cu un an trei măsuri tranzitorii din legile justiției, iar în spatele lor stă un deficit de personal documentat cu cifre. Problema reală e alta: amânarea anuală, prin ordonanță de urgență, a unor reguli din lege, plus un plafon permanent de 20% pentru promovarea pe loc, introdus tot pe această cale.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,65 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a aprobat OUG 93/2025 fără modificări; problemele din forma inițiatorului rămân",
-      "summary": "Camera Deputaților a aprobat ordonanța exact cum a venit de la Guvern; s-au schimbat doar formulele de adoptare. Rămân amânarea formării de 3 ani la INM, plafonul de 20% fără termen la promovarea pe loc și vechimea ca auditor la concursuri până în 2027.",
+      "headline": "Camera a aprobat ordonanța fără modificări; s-au schimbat doar formula de adoptare și semnătura",
+      "summary": "Camera Deputaților a aprobat ordonanța exact cum a propus-o Guvernul; diferă doar formula de adoptare și semnătura. Rămân formarea de 2 ani la INM, limita de 20% la promovarea pe loc și calculul perioadei de la INM la vechime până la 1.01.2027.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Formarea de 3 ani la INM se amână din nou, fără calendar de tranziție",
+            "text": "Formarea la INM scurtată din nou la 2 ani; cea de 3 ani, neaplicată",
             "major": true,
-            "article": "art. I"
+            "article": "art. I din OUG 93/2025"
           },
           {
-            "text": "Promovarea pe loc suspendată până la 31.12.2026, apoi plafon de 20% fără termen final",
+            "text": "Limită permanentă de 20% la promovarea pe loc, fără cifre care s-o justifice",
             "major": true,
-            "article": "art. II pct. 1 (art. 284 alin. 5 din Legea 303/2022)"
+            "article": "art. II pct. 1 din OUG 93/2025 (art. 284 alin. 5 din Legea 303/2022)"
           },
           {
-            "text": "Perioada de auditor contează în vechime, inclusiv la DNA/DIICOT, până la 1.01.2027",
-            "major": true,
-            "article": "art. II pct. 2 și art. III"
-          },
-          {
-            "text": "Nu se precizează la ce dată se calculează posturile vacante pentru plafonul de 20%",
+            "text": "Amânări anuale prin ordonanță; termenele expiră la 31.12.2026 și 1.01.2027",
             "major": false,
-            "article": "art. II pct. 1 (art. 284 alin. 5 din Legea 303/2022)"
-          },
-          {
-            "text": "Data pentru procurori apare incompletă în text: „la data de anuarie 2027”",
-            "major": false,
-            "article": "art. III (art. 168 alin. 2 din Legea 304/2022)"
-          },
-          {
-            "text": "Fișa Camerei promite ajustarea personalului, dar textul nu modifică schemele de personal",
-            "major": false,
-            "article": null
+            "article": "art. II și art. III din OUG 93/2025"
           }
         ],
         "good": [
           {
-            "text": "Stagii de practică minime garantate: 3 luni în anul I, 6 în anul II",
-            "major": false,
-            "article": "art. I"
+            "text": "Promovarea pe loc suspendată, ca magistrații să ocupe efectiv posturile goale",
+            "major": true,
+            "article": "art. II pct. 1 din OUG 93/2025 (art. 284 alin. 5 din Legea 303/2022)"
           },
           {
-            "text": "Repartizarea auditorilor după media a trei note, cu departajare după criterii obiective",
+            "text": "Mai mulți magistrați pot candida la tribunale, DNA și DIICOT până în 2027",
+            "major": true,
+            "article": "art. II pct. 2 și art. III din OUG 93/2025"
+          },
+          {
+            "text": "Criterii de departajare stabilite expres la ierarhizarea auditorilor",
             "major": false,
-            "article": "art. I alin. (1)-(5)"
+            "article": "art. I din OUG 93/2025"
+          },
+          {
+            "text": "Stagii de practică minime: 3 luni în anul I, 6 luni în anul II",
+            "major": false,
+            "article": "art. I din OUG 93/2025"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 4,
-        "removed": 2,
-        "same": 0
+        "added": 3,
+        "removed": 1,
+        "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:29:32.594Z"
+      "schema": 4,
+      "basis": {
+        "a": "bce04d1e24f37bfe",
+        "b": "097ece2e07764e19",
+        "findings": "3830925c1fc0157e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:23:23.539Z"
     }
   ]
 }

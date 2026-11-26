@@ -1,22 +1,28 @@
 {
   "slug": "plx-435-2026",
   "billId": "PL-x 435/2026",
-  "updatedAt": "2026-10-29T12:39:02.510Z",
+  "updatedAt": "2026-11-26T18:15:34.675Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L244FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
-      "riskLevel": "yellow",
-      "plainTitle": "Fără vape și IQOS în localuri, birouri, transport public și locuri de joacă",
-      "summaryTlDr": "Este o lege utilă de sănătate publică și merge în direcția politicii UE: vape-urile și tutunul încălzit intră sub aceeași interdicție ca țigara clasică, în aceleași spații închise. Problema e redactarea. Textul inițiatorului e agramat și citează greșit legea (340 în loc de 349), iar comisia trebuie să le corecteze.",
+      "riskScore": 3.5,
+      "riskLevel": "green",
+      "plainTitle": "Fără vape și tutun încălzit în localuri, birouri și transportul public",
+      "summaryTlDr": "Proiectul extinde interdicția de fumat la țigări electronice și tutun încălzit, iar măsura e în linie cu politica UE de sănătate publică. Problema e redactarea: textul trimite la o lege greșită (340 în loc de 349/2002) și interzice «a țigaretelor electronice» fără verb. Trebuie reparat la comisii, nu respins.",
       "scores": {
-        "agy": 5,
+        "agy": null,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,31 +31,55 @@
       "source": "cdep.ro",
       "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Vape-ul și tutunul încălzit, interzise în localuri, birouri și transport public",
-      "summaryTlDr": "Este o măsură legitimă de sănătate publică, aliniată la recomandarea UE din 2024: vape-ul și tutunul încălzit ajung sub aceeași interdicție ca fumatul, în aceleași locuri. Problema e redactarea: textul interzice literal «fumatul ... a flacoanelor de reumplere» și trebuie reformulat în comisii înainte de vot.",
+      "plainTitle": "Interzicerea țigărilor electronice și a tutunului încălzit în spațiile închise, ca la țigara clasică",
+      "summaryTlDr": "Este o măsură de sănătate publică legitimă și conformă cu tendința europeană. Textul are însă o redactare agramată care poate crea dificultăți la aplicarea amenzilor, așa că merită corectat în comisii.",
       "scores": {
         "agy": 4,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "la_fel",
-      "headline": "Senatul a corectat doar numărul legii; textul interdicției pentru vape rămâne neschimbat și agramat",
-      "summary": "Inițial, proiectul trimitea greșit la Legea nr. 340/2002; acum trimite corect la Legea nr. 349/2002. Regulile nu s-au schimbat: aceeași interdicție în spațiile închise, același text agramat și același gol pentru produsele fără nicotină.",
+      "direction": "mai_putin_riscant",
+      "headline": "Proiectul trimite acum la legea corectă a tutunului, nr. 349/2002, nu la un alt act",
+      "summary": "Senatul a corectat numărul legii modificate. Inițial proiectul trimitea la Legea nr. 340/2002, un alt act, iar acum trimite la legea tutunului, nr. 349/2002. Textul interdicției a rămas același, cu aceleași greșeli de redactare.",
       "changes": [
         {
-          "title": "Numărul legii modificate a fost corectat",
-          "text": "Art. unic: inițial proiectul modifica „Legea nr. 340/2002”, o trimitere greșită. Acum trimite corect la Legea nr. 349/2002, legea anti-fumat. Conținutul interdicției e identic.",
+          "title": "Proiectul modifică acum legea corectă a tutunului",
+          "text": "Inițial, titlul și articolul unic trimiteau la Legea nr. 340/2002, un alt act. Acum trimit la Legea nr. 349/2002, legea tutunului, deci noile interdicții ajung în legea potrivită.",
           "effect": "mai_bine",
+          "major": true,
+          "article": "art. unic",
+          "before": "Articol unic – Legea nr. 340/2002 pentru prevenirea și combaterea efectelor consumului produselor din tutun, publicată în Monitorul Oficial al României, Partea 1, nr. 435 din 21 iunie 2002",
+          "after": "Articol unic.- Articolul 3 din Legea nr.349/2002 pentru prevenirea și combaterea efectelor consumului produselor din tutun, publicată în Monitorul Oficial al României, Partea I, nr.435 din 21 iunie 2002",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Modificarea se limitează explicit la articolul 3",
+          "text": "Articolul unic spune acum că se modifică doar art. 3 din lege, fără „și se completează”. Conținutul celor două puncte a rămas același.",
+          "effect": "neutru",
           "major": false,
           "article": "art. unic",
-          "before": "Legea nr. 340/2002 pentru prevenirea și combaterea efectelor consumului produselor din tutun",
-          "after": "Articolul 3 din Legea nr.349/2002 pentru prevenirea și combaterea efectelor consumului produselor din tutun",
+          "before": "se modifică și se completează, după cum urmează:",
+          "after": "se modifică după cum urmează:",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Formula de adoptare trece la Senat",
+          "text": "Inițial textul era formulat ca lege adoptată de Parlament. Acum e un proiect adoptat de Senat pe 27 mai 2026, cu trimitere doar la art. 76 alin. (2) din Constituție.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "Această lege a fost adoptată de Parlamentul României cu respectarea prevederilor art:. 75 și ale art. 76 alin. (2) din Constituția României, republicată.",
+          "after": "Acest proiect de lege a fost adoptat de Senat în ședința din 27 mai 2026, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -57,58 +87,59 @@
       "remaining": {
         "problems": [
           {
-            "text": "Text agramat: lipsește «utilizarea», deci nu e clar ce anume se interzice",
+            "text": "Lipsește cuvântul „utilizarea”, deci obiectul interdicției pentru dispozitive e neclar",
             "major": true,
             "article": "art. unic pct. 1 (art. 3 alin. (1))"
           },
           {
-            "text": "Flacoanele de reumplere nu se inhalează; o lectură forțată ar viza vânzarea lichidelor",
+            "text": "Abrogarea alin. (1²) ar putea lăsa fără interdicție spații care nu sunt închise",
+            "major": true,
+            "article": "art. unic pct. 2"
+          },
+          {
+            "text": "Neclar dacă articolul cu amenzi acoperă noile produse, nu doar fumatul",
             "major": true,
             "article": "art. unic pct. 1 (art. 3 alin. (1))"
           },
           {
-            "text": "Țigaretele electronice fără nicotină pot scăpa de interdicție; agentul nu le deosebește pe loc",
-            "major": true,
-            "article": "art. unic pct. 1 (art. 3 alin. (1))"
-          },
-          {
-            "text": "Termenii pentru tutun încălzit nu corespund definițiilor din Legea nr. 201/2016",
+            "text": "Flacoanele de reumplere sunt interzise, deși nu se fumează și nu se inhalează",
             "major": false,
             "article": "art. unic pct. 1 (art. 3 alin. (1))"
-          },
-          {
-            "text": "Abrogarea alin. (1²) nu e explicată; nu se arată că nu dispare o interdicție",
-            "major": false,
-            "article": "art. unic pct. 2 (art. 3 alin. (1²))"
           }
         ],
         "good": [
           {
-            "text": "Interdicția din spațiile închise se extinde la țigarete electronice și tutun încălzit",
+            "text": "Interdicția din spațiile publice închise se extinde la e-țigări și tutun încălzit",
             "major": true,
             "article": "art. unic pct. 1 (art. 3 alin. (1))"
           },
           {
-            "text": "Aceleași spații ca la fumat, fără spații noi; excepția pentru detenție rămâne",
-            "major": false,
-            "article": "art. unic pct. 1 (art. 3 alin. (1))"
+            "text": "Proiectul trimite acum la legea corectă a tutunului, nr. 349/2002",
+            "major": true,
+            "article": "art. unic"
           },
           {
-            "text": "Trimitere corectă la Legea nr. 349/2002, legea anti-fumat",
+            "text": "O singură regulă pentru fumat și dispozitive, în aceleași spații",
             "major": false,
-            "article": "art. unic"
+            "article": "art. unic pct. 1-2"
           }
         ],
         "partial": false
       },
       "diff": {
         "added": 7,
-        "removed": 7,
-        "same": 0.13
+        "removed": 6,
+        "same": 0.3
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:39:02.510Z"
+      "schema": 4,
+      "basis": {
+        "a": "44e1a08f5cc935b7",
+        "b": "6437710f188fdb6c",
+        "findings": "99ae37eac5c11afc",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:15:34.675Z"
     }
   ]
 }

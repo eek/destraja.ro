@@ -1,7 +1,7 @@
 {
   "slug": "plx-445-2026",
   "billId": "PL-x 445/2026",
-  "updatedAt": "2026-11-24T10:07:39.658Z",
+  "updatedAt": "2026-11-26T19:12:14.403Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,34 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L265FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Limită de 5 km/h pentru bărci pe canalele și lacurile locuite din Deltă",
-      "summaryTlDr": "Măsura protejează utilul malurile, pontoanele și liniștea locuitorilor, iar sancțiunea e moderată, fără confiscarea bărcii. Problema reală e alta: textul nu spune exact unde începe și unde se termină zona de 5 km/h și nu scutește bărcile de salvare și control.",
+      "plainTitle": "Bărcile merg cu cel mult 5 km/h pe canalele din Delta Dunării, în dreptul caselor și pensiunilor",
+      "summaryTlDr": "Măsura e utilă și blândă: protejează malurile și pontoanele, nu confiscă barca pentru viteză și lasă liberă navigația pe brațele Dunării. Are însă trei goluri: zona cu limită nu e delimitată și nu e semnalizată, interdicția valurilor promisă în expunere lipsește, iar bărcile de urgență nu sunt exceptate.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 3,
         "codex": 3
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/40/5/se492.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Limită de 5 km/h pentru bărci în satele din Deltă și lângă pontoane",
-      "summaryTlDr": "Este o măsură de mediu rezonabilă, cu amenzi moderate și fără confiscarea bărcii. Problema e redactarea: „zona” de 5 km/h nu are limite clare, iar interdicția valurilor promisă în expunerea de motive nu apare în text.",
+      "plainTitle": "Limită de 5 km/h pentru bărci în satele și la debarcaderele din Delta Dunării",
+      "summaryTlDr": "Lege mică și în esență utilă: introduce o limită de viteză pentru ambarcațiuni în zonele locuite din Deltă și, ca bonus, scutește această abatere de confiscarea bărcii. Problema reală este redactarea stângace a faptei, care poate genera contestații, nu un abuz ascuns.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
         "codex": 3
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -65,15 +65,15 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Limita de 5 km/h ajunge lângă punctele de acostare, iar fapta sancționată e formulată vag",
-      "summary": "Acum limita de 5 km/h se aplică în intravilan și lângă punctele de acostare, cu amendă de 250–1.000 lei. Intravilanul e mai clar decât „zonele mărginite de construcții”, dar zona de acostare nu are margini, iar textul poate sancționa orice abatere de navigație.",
+      "headline": "Fapta amendată e formulată neclar, iar limita de 5 km/h se extinde lângă punctele de acostare",
+      "summary": "Acum amenda e fixată (250–700 lei pentru persoane, 500–1.000 lei pentru firme). Însă textul nu mai spune limpede că se amendează depășirea vitezei, iar limita de 5 km/h se aplică și lângă punctele de acostare, fără o rază precizată.",
       "changes": [
         {
-          "title": "Fapta sancționată, formulată mai vag decât inițial",
-          "text": "La art. 12 pct. 6¹, inițial se sancționa direct viteza peste 5 km/h. Acum „nerespectarea regulilor de navigație” poate fi citită ca orice abatere de navigație în acele zone.",
+          "title": "Nu mai e clar ce faptă se amendează",
+          "text": "Art. 12 pct. 6¹: inițial se amenda clar viteza peste 5 km/h. Acum „nerespectarea regulilor de navigație și circulație” poate fi citită ca orice încălcare a regulilor în aceste zone.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 12 pct. 6¹",
+          "article": "art. I pct. 1 (art. 12 pct. 6¹)",
           "before": "cu o viteza mai mare de 5 km/h",
           "after": "Nerespectarea regulilor de navigație și circulație cu o limită maximă de viteză de 5 km/h",
           "beforeAbsent": false,
@@ -81,45 +81,45 @@
         },
         {
           "title": "Limita de 5 km/h și lângă punctele de acostare",
-          "text": "Acum limita se aplică și în zona punctelor de acostare/staționare, inclusiv pentru pontoane-dormitor, dar legea nu spune câți metri are zona și nici cum se marchează pe apă.",
+          "text": "Art. 12 pct. 6¹: inițial limita era doar pe canale și lacuri interioare. Acum e pe tot teritoriul rezervației (fără brațele Dunării), inclusiv lângă acostări și pontoane-dormitor, fără rază stabilită.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 12 pct. 6¹",
-          "before": null,
+          "article": "art. I pct. 1 (art. 12 pct. 6¹)",
+          "before": "Circulația ambarcațiunilor pe canalele și lacurile interioare din perimetrul Rezervației Biosferei „Delta Dunării”",
           "after": "în zona punctelor permise pentru acostarea/staționarea navelor și ambarcațiunilor și în zona punctelor permise pentru acostarea/staționarea pontoanelor-dormitor",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "În localități contează intravilanul, nu casele de pe mal",
-          "text": "Inițial limita viza zonele „mărginite de construcții”, fără să spună dacă ajunge o casă sau ce mal. Acum se aplică în intravilan, noțiune clară, și nu mai e limitată la canale și lacuri interioare.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 12 pct. 6¹",
-          "before": "pe canalele și lacurile interioare din perimetrul Rezervației Biosferei „Delta Dunării”, cu excepția brațelor Dunării, în zonele mărginite de construcții cu destinație de locuință, pensiuni sau unități hoteliere",
-          "after": "pe territoriul Rezervației Biosferei «Delta Dunării», cu excepția brațelor Dunării, în zonele intravilane ale localităților",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Amendă stabilită explicit pentru depășirea vitezei",
-          "text": "Noul art. 13² fixează amenda: 250–700 lei pentru persoane fizice și 500–1.000 lei pentru firme. Inițial se aplica amenda generală din art. 13 alin. (1), nemodificată de proiect.",
-          "effect": "neutru",
+          "title": "Amendă stabilită: 250–700 lei, firme 500–1.000 lei",
+          "text": "Nou art. 13²: fapta are acum o amendă proprie, de 250–700 lei pentru persoane fizice și de 500–1.000 lei pentru persoane juridice. Inițial textul nu fixa o amendă anume pentru ea.",
+          "effect": "mai_bine",
           "major": true,
-          "article": "art. 13²",
+          "article": "art. I pct. 3 (art. 13²)",
           "before": null,
-          "after": "Art.13².- Contravențiile prevăzute la art.12 pct.6¹ se sancționează cu amendă de la 250 lei la 700 lei pentru persoane fizice și de la 500 lei la 1.000 lei pentru persoane juridice.",
+          "after": "Contravențiile prevăzute la art.12 pct.6¹ se sancționează cu amendă de la 250 lei la 700 lei pentru persoane fizice și de la 500 lei la 1.000 lei pentru persoane juridice.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Guvernul, numit explicit responsabil de actualizarea regulilor",
-          "text": "La art. II, inițial regulile din HG 538/2015 „se actualizează”, fără să se spună de cine. Acum Guvernul trebuie să le modifice, în același termen de 30 de zile.",
+          "title": "Zona cu limită: intravilanul, nu clădirile de pe mal",
+          "text": "Art. 12 pct. 6¹: în loc de zone „mărginite” de case, pensiuni sau hoteluri, limita se leagă de intravilanul localităților, o zonă delimitată oficial. O pensiune izolată nu mai creează singură o zonă cu limită.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. I pct. 1 (art. 12 pct. 6¹)",
+          "before": "în zonele mărginite de construcții cu destinație de locuință, pensiuni sau unități hoteliere",
+          "after": "în zonele intravilane ale localităților",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Guvernul, obligat să actualizeze regulile în 30 de zile",
+          "text": "Art. II: inițial regulile din HG 538/2015 „se actualizează”, fără să se spună cine o face. Acum Guvernul este cel care trebuie să le modifice în 30 de zile.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II",
           "before": "se actualizează în conformitate cu prevederile prevăzute de prezenta lege",
-          "after": "Guvernul modifică în mod corespunzător Regulile privind accesul și circulația navelor și ambarcațiunilor",
+          "after": "Guvernul modifică în mod corespunzător Regulile privind accesul și circulația navelor și ambarcațiunilor pe canalele și lacurile interioare",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -127,44 +127,64 @@
       "remaining": {
         "problems": [
           {
-            "text": "Formularea poate sancționa orice abatere de navigație, nu doar depășirea vitezei",
+            "text": "Nu e clar dacă se amendează doar viteza sau orice încălcare a regulilor",
             "major": true,
             "article": "art. 12 pct. 6¹"
           },
           {
-            "text": "Întinderea «zonei» punctelor de acostare nu e definită și nici marcată pe apă",
+            "text": "Zona punctelor de acostare și a pontoanelor-dormitor nu are rază sau delimitare",
             "major": true,
             "article": "art. 12 pct. 6¹"
           },
           {
-            "text": "Nicio excepție pentru ISU, Poliția de Frontieră, ARBDD sau transport medical urgent",
+            "text": "Suprapunere cu pct. 6: aceeași faptă poate primi confiscare sau nu",
+            "major": true,
+            "article": "art. 12 pct. 6 și 6¹, art. 13"
+          },
+          {
+            "text": "Ambarcațiunile de salvare, ISU, poliție sau transport sanitar nu sunt exceptate",
             "major": true,
             "article": "art. 12 pct. 6¹"
           },
           {
-            "text": "Interdicția valurilor distructive, anunțată în expunerea de motive, lipsește din text",
-            "major": true,
-            "article": null
+            "text": "Locul excepției „cu excepția brațelor Dunării” în frază e neclar",
+            "major": false,
+            "article": "art. 12 pct. 6¹"
+          },
+          {
+            "text": "Nu se cere semnalizarea cu indicatoare a zonelor cu limită",
+            "major": false,
+            "article": "art. 12 pct. 6¹"
+          },
+          {
+            "text": "Nu se spune cine măsoară viteza și cu ce aparate",
+            "major": false,
+            "article": "art. 12 pct. 6¹"
           }
         ],
         "good": [
           {
-            "text": "Ambarcațiunea nu se confiscă pentru depășirea vitezei, spre deosebire de celelalte contravenții",
+            "text": "Barca nu se confiscă pentru depășirea vitezei, deci sancțiunea rămâne proporțională",
             "major": true,
             "article": "art. 13 alin. (2)"
           },
           {
-            "text": "Amendă de 250–700 lei, 500–1.000 lei pentru firme; 125 lei plătită în 15 zile",
+            "text": "Amendă explicită și moderată, separată pentru persoane fizice și juridice",
             "major": true,
             "article": "art. 13²"
           },
           {
-            "text": "În localități, limita se aplică în intravilan, o noțiune juridică clar delimitată",
+            "text": "Brațele Dunării sunt exceptate, deci navigația comercială nu e atinsă",
             "major": true,
             "article": "art. 12 pct. 6¹"
           },
           {
-            "text": "Guvernul trebuie să actualizeze regulile din HG 538/2015 în 30 de zile",
+            "text": "Limita se leagă de intravilan, o zonă delimitată oficial",
+            "major": true,
+            "article": "art. 12 pct. 6¹"
+          },
+          {
+            "text": "Guvernul are termen de 30 de zile să actualizeze regulile din HG 538/2015",
             "major": false,
             "article": "art. II"
           }
@@ -172,40 +192,46 @@
         "partial": false
       },
       "diff": {
-        "added": 13,
-        "removed": 6,
-        "same": 0
+        "added": 14,
+        "removed": 7,
+        "same": 0.13
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:10:43.925Z"
+      "schema": 4,
+      "basis": {
+        "a": "1c3588cb7490e441",
+        "b": "b140bc25c7b3c08f",
+        "findings": "bb844b0dd31b6da6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:11:21.355Z"
     },
     {
       "from": "senat",
       "to": "camera",
-      "direction": "la_fel",
-      "headline": "Limita de 5 km/h nu mai e scrisă în lege, ci trimite la regulile Guvernului; amenzile rămân aceleași",
-      "summary": "Acum legea nu mai fixează ea limita de 5 km/h și zonele. Trimite la regulile de navigație aprobate de Guvern (HG 538/2015). Amenzile și scutirea de confiscare a bărcii au rămas la fel ca în forma adoptată de Senat.",
+      "direction": "mai_putin_riscant",
+      "headline": "Contravenția de viteză din deltă trimite acum clar la zonele de 5 km/h stabilite de Guvern",
+      "summary": "Acum fapta sancționată e definită prin trimitere la zonele cu viteză maximă de 5 km/h din regulile de circulație ale Guvernului, iar excepția pentru brațele Dunării e pusă clar la final. Amenzile și scutirea bărcii de confiscare rămân la fel.",
       "changes": [
         {
-          "title": "Limita de viteză o stabilesc regulile Guvernului",
-          "text": "Art. I pct. 1: inițial legea fixa direct limita de 5 km/h. Acum sancționează încălcarea regulilor din zonele de 5 km/h stabilite prin reglementările în vigoare, pe care Guvernul le poate modifica.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. I pct. 1",
+          "title": "Fapta de viteză trimite la zonele stabilite de Guvern",
+          "text": "Art. 12 pct. 6¹ nu mai scrie limita direct în lege. Acum sancționează încălcarea regulilor din zonele de 5 km/h stabilite prin reglementările privind circulația pe canale și lacuri.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. I pct. 1 (art. 12 pct. 6¹)",
           "before": "Nerespectarea regulilor de navigație și circulație cu o limită maximă de viteză de 5 km/h pe territoriul Rezervației Biosferei «Delta Dunării», cu excepția brațelor Dunării",
           "after": "nerespectarea regulilor de navigație și circulație stabilite pentru zonele în care viteza maximă admisă este de 5 km/h, conform reglementărilor în vigoare privind accesul și circulația navelor și ambarcațiunilor pe canalele și lacurile interioare",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Zonele de acostare sunt cele din regulament",
-          "text": "Art. I pct. 1: inițial era vorba de o „zonă” nedefinită în jurul punctelor de acostare. Acum sunt vizate zonele de 5 km/h stabilite prin regulament, deci se știe mai clar unde se aplică limita.",
+          "title": "Excepția pentru brațele Dunării, clară pentru toate zonele",
+          "text": "Excepția brațelor Dunării e mutată la finalul art. 12 pct. 6¹. Se aplică astfel limpede tuturor zonelor: intravilan, puncte de acostare și pontoane-dormitor.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. I pct. 1",
-          "before": "în zona punctelor permise pentru acostarea/staționarea navelor și ambarcațiunilor și în zona punctelor permise pentru acostarea/staționarea pontoanelor-dormitor",
-          "after": "sau în zonele punctelor permise pentru acostarea/staționarea navelor și ambarcațiunilor ori în zonele punctelor permise pentru acostarea/staționarea pontoanelor-dormitor",
+          "article": "art. I pct. 1 (art. 12 pct. 6¹)",
+          "before": "pe territoriul Rezervației Biosferei «Delta Dunării», cu excepția brațelor Dunării, în zonele intravilane ale localităților",
+          "after": "din perimetrul Rezervației Biosferei «Delta Dunării», cu excepția brațelor Dunării;",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -213,49 +239,39 @@
       "remaining": {
         "problems": [
           {
-            "text": "Limita de 5 km/h nu e în lege; Guvernul poate schimba regulile prin HG",
+            "text": "Suprapunere cu pct. 6: fapta poate fi încadrată acolo, cu confiscarea bărcii",
             "major": true,
-            "article": "art. I pct. 1"
+            "article": "art. 12 pct. 6¹ și art. 13 alin. (2)"
           },
           {
-            "text": "Fapta se suprapune cu pct. 6, unde se confiscă barca; prioritatea nu e precizată",
+            "text": "Limita de viteză și întinderea zonelor depind de HG 538/2015, nu de lege",
             "major": true,
-            "article": "art. I pct. 1"
+            "article": "art. 12 pct. 6¹"
           },
           {
-            "text": "Formularea poate sancționa orice abatere de navigație din zonă, nu doar viteza",
+            "text": "Minimul amenzii pentru persoane juridice e 500 lei, față de 320 la pct. 6",
             "major": true,
-            "article": "art. I pct. 1"
-          },
-          {
-            "text": "Minimul amenzii pentru firme urcă de la 320 la 500 lei, fără justificare",
-            "major": true,
-            "article": "art. I pct. 2"
-          },
-          {
-            "text": "Interdicția valurilor distructive din expunerea de motive lipsește din text",
-            "major": false,
-            "article": null
+            "article": "art. 13 alin. (1) lit. j)"
           }
         ],
         "good": [
           {
-            "text": "Pentru depășirea vitezei barca nu se mai confiscă",
+            "text": "Barca nu mai poate fi confiscată pentru încălcările din zonele de 5 km/h",
             "major": true,
-            "article": "art. I pct. 3"
+            "article": "art. 13 alin. (2)"
           },
           {
-            "text": "Amendă moderată: 250–700 lei, 125 lei dacă se plătește în 15 zile",
+            "text": "Amenda pentru persoane fizice rămâne 250–700 lei, ca la pct. 6",
             "major": true,
-            "article": "art. I pct. 2"
+            "article": "art. 13 alin. (1) lit. j)"
           },
           {
-            "text": "Brațele Dunării sunt exceptate de la limita de 5 km/h",
-            "major": true,
-            "article": "art. I pct. 1"
+            "text": "Excepția brațelor Dunării se aplică clar tuturor zonelor vizate",
+            "major": false,
+            "article": "art. 12 pct. 6¹"
           },
           {
-            "text": "Guvernul trebuie să actualizeze HG 538/2015 în 30 de zile",
+            "text": "Guvernul trebuie să corecteze HG 538/2015 în 30 de zile",
             "major": false,
             "article": "art. II"
           }
@@ -269,7 +285,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-24T10:07:39.658Z"
+      "basis": {
+        "a": "b140bc25c7b3c08f",
+        "b": "1b7e654af0eb48eb",
+        "findings": "b6512c685d2b7add",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:12:14.403Z"
     }
   ]
 }

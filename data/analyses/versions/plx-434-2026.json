@@ -1,37 +1,45 @@
 {
   "slug": "plx-434-2026",
   "billId": "PL-x 434/2026",
-  "updatedAt": "2026-10-29T12:38:13.925Z",
+  "updatedAt": "2026-11-26T19:09:59.287Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L249FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Lecții de înot plătite de stat pentru preșcolari și elevii din clasele mici",
-      "summaryTlDr": "Scopul e clar util: copiii să învețe să înoate. Riscul pentru cetățeni e mic. Textul e însă redactat în grabă: promite gratuitate și, în același alineat, permite o cofinanțare, lasă coordonarea pe mâna operatorilor de bazine și nu spune cine alege județele-pilot.",
+      "plainTitle": "Lecții de înot gratuite pentru copiii din grădinițe și primele clase",
+      "summaryTlDr": "Ideea e utilă și practic lipsită de riscuri: lecții de înot plătite din bani publici, cu instructori calificați, salvamari și aviz medical. Textul e însă scris în grabă. Promite gratuitate, dar permite imediat o „cofinanțare” de până la 50% fără să spună cine o plătește, lasă pilotul fără criterii și trimite rezultatele copiilor la cluburi fără un acord separat al părinților. Comisiile trebuie să-l corecteze.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/30/4/se477.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.5,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Cursuri gratuite și opționale de înot pentru preșcolari și elevi, din anul școlar 2027-2028",
-      "summaryTlDr": "O inițiativă benefică pentru siguranța și sănătatea copiilor, restructurată pragmatic de Senat într-un program-pilot pe 3 ani, fără obligații sau poveri fiscale pentru cetățeni. Textul conține însă câteva desincronizări de termene și omisiuni procedurale ușor de corectat la Camera Deputaților.",
+      "plainTitle": "Lecții de înot gratuite pentru copii prin școli, testate întâi în minimum 5 județe",
+      "summaryTlDr": "Este o lege utilă și cu risc redus: oferă înot gratuit și opțional pentru prevenirea înecului, fără sancțiuni, taxe sau obligații pentru cetățeni. Problemele țin de redactare: calendarul nu se leagă, finanțarea depinde de „resursele disponibile”, iar rezultatele copiilor pot fi transmise unor cluburi sportive fără garanții clare privind datele personale.",
       "scores": {
-        "agy": 2,
-        "claude": null,
+        "agy": 3,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,12 +47,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Dispare cofinanțarea de până la 50% pe copil, iar programul se extinde până la clasa a VIII-a",
-      "summary": "Acum participarea e opțională și gratuită, fără cofinanțare, și se extinde, cu condiții, până la clasa a VIII-a și la elevii cu dizabilități sau CES. Dispare însă minimul garantat de 600 lei/copil/an, iar rezultatele copiilor pot ajunge tot la cluburi.",
+      "headline": "Dispare cofinanțarea de până la 50%; programul cuprinde mai multe clase și copiii cu dizabilități",
+      "summary": "Participarea rămâne gratuită, fără cofinanțarea de până la 50% permisă inițial, și se extinde la toată școala primară, gimnaziu și copiii cu dizabilități. În schimb, suma minimă de 600 lei/copil dispare: o fixează anual Guvernul, în funcție de buget, iar participarea durează cel mult 24 de luni.",
       "changes": [
         {
-          "title": "Dispare cofinanțarea de până la 50% per copil",
-          "text": "Inițial, art. 9 alin. (2) permitea o cofinanțare de până la 50% pentru elevii de clasele a V-a–a VI-a, putând cădea pe părinți. Acum participarea e doar «opțională și gratuită».",
+          "title": "Dispare posibilitatea unei cofinanțări de până la 50%",
+          "text": "Art. 9: s-a scos fraza care permitea o cofinanțare de până la 50% din suma per copil, fără să spună cine plătește. Participarea e acum „opțională și gratuită”.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 9 alin. (3)",
@@ -54,19 +62,8 @@
           "afterAbsent": false
         },
         {
-          "title": "Program extins de la pregătitoare la clasa a VIII-a",
-          "text": "Inițial: pregătitoare–a II-a și, doar în situații justificate, a V-a–a VI-a. Acum: tot primarul, pentru cei care nu știu să înoate, și tot gimnaziul, pentru cei care n-au participat.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 2 alin. (1)",
-          "before": "c) elevi din clasele a V-a-a VI-a, în situațiile justificate de condițiile locale de implementare.",
-          "after": "c) elevi înscriși în învățământul gimnazial (de la clasa a V-a până la clasa a VIII-a inclusiv), care nu au beneficiat de program;",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Nu mai e garantat un minim de 600 lei/copil",
-          "text": "Inițial, legea garanta minimum 600 lei/copil/an. Acum minimul îl fixează anual Guvernul, «în funcție de resursele bugetare disponibile»: mai puțină presiune pe buget, dar nicio sumă garantată.",
+          "title": "Minimul de 600 lei/copil, înlocuit de decizia Guvernului",
+          "text": "Art. 9: dispare minimul obligatoriu de 600 lei/copil/an, care nu avea finanțare în dosar. Acum Guvernul fixează anual standardul, după resursele bugetare, deci suma nu mai e garantată.",
           "effect": "neutru",
           "major": true,
           "article": "art. 9 alin. (4)",
@@ -76,8 +73,19 @@
           "afterAbsent": false
         },
         {
-          "title": "Elevii cu dizabilități sau CES, incluși pe toată școala",
-          "text": "Acum, elevii cu dizabilități sau cerințe educaționale speciale cu recomandare pentru înot intră în program și pot continua pe tot parcursul școlar, fără limita de 24 de luni.",
+          "title": "Programul se extinde la clasele III–IV și V–VIII",
+          "text": "Art. 2: intră elevii din primar (pregătitoare–a IV-a) care nu știu să înoate și cei din gimnaziu (V–VIII) care n-au beneficiat. Inițial: doar pregătitoare–II și, excepțional, V–VI.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 2 alin. (1)",
+          "before": "c) elevi din clasele a V-a-a VI-a, în situațiile justificate de condițiile locale de implementare.",
+          "after": "c) elevi înscriși în învățământul gimnazial (de la clasa a V-a până la clasa a VIII-a inclusiv), care nu au beneficiat de program;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Copiii cu dizabilități pot participa tot parcursul școlar",
+          "text": "Art. 2 alin. (1) lit. d) și alin. (4): elevii cu dizabilități sau CES care au recomandare pentru înot sunt incluși pe tot parcursul școlar și pot continua și după limita generală.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 2 alin. (1) lit. d), alin. (4)",
@@ -88,8 +96,8 @@
         },
         {
           "title": "Participarea se oprește după cel mult 24 de luni",
-          "text": "Acum un copil iese din program când dobândește competențele de bază de înot sau după cel mult 24 de luni; inițial nu exista o asemenea limită.",
-          "effect": "neutru",
+          "text": "Art. 2 alin. (3): copilul iese din program când dobândește competențele de bază, dar cel târziu după 24 de luni. Inițial nu exista o asemenea limită.",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. 2 alin. (3)",
           "before": null,
@@ -98,12 +106,12 @@
           "afterAbsent": false
         },
         {
-          "title": "Sursele de bani nu mai sunt împărțite pe grupe",
-          "text": "Inițial, clasele a V-a–a VI-a se finanțau doar din bani locali, fonduri și sponsorizări. Acum bugetul de stat, prin minister, apare ca sursă pentru tot Programul; autoritățile locale pot plăti transportul.",
-          "effect": "mai_bine",
+          "title": "Banii de la stat vin prin Ministerul Educației",
+          "text": "Art. 9 alin. (1)-(2): banii de la stat vin prin bugetul Ministerului Educației, nu din sume defalcate pe grupe. Primăriile pot plăti transportul și accesul la bazine.",
+          "effect": "neutru",
           "major": true,
-          "article": "art. 9 alin. (1)–(2)",
-          "before": "b) pentru grupurile țintă de la art. 2 alin (1) lit. c) din bugetele autorităților administrației publice locale, fonduri nerambursabile, sponsorizări și alte surse legal constituite.",
+          "article": "art. 9 alin. (1)-(2)",
+          "before": "a) pentru grupurile țintă de la art. 2 alin (1) lit. a) și b) din sume defalcate cu destinație specială din unele venituri ale bugetului de stat, cuprinse distinct în anexa la legea bugetului de stat;",
           "after": "a) sume alocate anual de la bugetul de stat, prin bugetul Ministerului Educației și Cercetării;",
           "beforeAbsent": false,
           "afterAbsent": false
@@ -112,79 +120,79 @@
       "remaining": {
         "problems": [
           {
-            "text": "Rezultatele copiilor pot fi trimise cluburilor sportive fără acord separat al părinților",
+            "text": "Rezultatele copiilor pot fi transmise cluburilor, fără reguli privind datele și acordul părinților",
             "major": true,
             "article": "art. 4 alin. (1)"
           },
           {
-            "text": "Suma minimă per copil nu e fixată prin lege, depinde anual de buget",
+            "text": "Suma minimă per copil depinde de resursele bugetare; gratuitatea poate rămâne declarativă",
             "major": true,
             "article": "art. 9 alin. (4)"
           },
           {
-            "text": "Nu există criterii pentru alegerea celor cel puțin 5 județe-pilot",
+            "text": "Avizul medical obligatoriu nu e acoperit explicit din banii programului",
+            "major": true,
+            "article": "art. 8 alin. (2)"
+          },
+          {
+            "text": "Pilot în minimum 5 județe, fără criterii de alegere și fără termen de extindere",
             "major": true,
             "article": "art. 5 alin. (2)"
           },
           {
-            "text": "Pilotul de 3 ani curge de la adoptare, deși legea se aplică din 2027",
+            "text": "Participarea se oprește după 24 de luni, chiar dacă copilul n-a învățat să înoate",
+            "major": true,
+            "article": "art. 2 alin. (3)"
+          },
+          {
+            "text": "Pilotul de 3 ani curge de la adoptare, nu de la intrarea în vigoare",
             "major": false,
             "article": "art. 5 alin. (2)"
           },
           {
-            "text": "Lipsește o evaluare a pilotului înainte de extinderea la nivel național",
-            "major": false,
-            "article": "art. 5"
-          },
-          {
-            "text": "Normele de aplicare pot apărea abia după începerea anului școlar 2027/2028",
+            "text": "Normele de aplicare pot apărea după începerea anului școlar 2027/2028",
             "major": false,
             "article": "art. 11"
-          },
-          {
-            "text": "Coordonarea locală revine operatorilor bazinelor, nu școlilor sau autorităților publice",
-            "major": false,
-            "article": "art. 10 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Participarea e opțională, gratuită și cere acordul scris al părinților",
+            "text": "Participarea este opțională și gratuită, fără vreo cofinanțare",
             "major": true,
-            "article": "art. 2 alin. (2), art. 9 alin. (3)"
+            "article": "art. 9 alin. (3)"
           },
           {
-            "text": "Pot participa preșcolarii de 5 ani și elevii din primar și gimnaziu",
-            "major": true,
-            "article": "art. 2 alin. (1)"
-          },
-          {
-            "text": "Elevii cu dizabilități sau CES pot participa pe tot parcursul școlar",
+            "text": "Copiii cu dizabilități sau CES pot participa pe tot parcursul școlar",
             "major": true,
             "article": "art. 2 alin. (1) lit. d), alin. (4)"
           },
           {
-            "text": "Bugetul de stat finanțează Programul, prin Ministerul Educației și Cercetării",
+            "text": "Programul cuprinde preșcolari de la 5 ani, elevii din primar și din gimnaziu",
             "major": true,
-            "article": "art. 9 alin. (1) lit. a)"
+            "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Autoritățile locale pot plăti transportul și accesul copiilor la bazine",
+            "text": "Participarea cere acordul scris al părinților sau reprezentanților legali",
+            "major": true,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Finanțare de la bugetul de stat, iar primăriile pot acoperi transportul",
+            "major": true,
+            "article": "art. 9 alin. (1)-(2)"
+          },
+          {
+            "text": "Instructori calificați și personal de salvare obligatoriu la fiecare activitate",
+            "major": true,
+            "article": "art. 7"
+          },
+          {
+            "text": "Activitățile au loc doar în bazine autorizate, cu norme de siguranță și igienă",
             "major": false,
-            "article": "art. 9 alin. (2)"
+            "article": "art. 6 alin. (1)"
           },
           {
-            "text": "Doar bazine autorizate, instructori calificați și personal de salvare la fiecare activitate",
-            "major": false,
-            "article": "art. 6 alin. (1), art. 7"
-          },
-          {
-            "text": "Aviz medical obligatoriu și număr de copii per instructor stabilit pe vârstă",
-            "major": false,
-            "article": "art. 8"
-          },
-          {
-            "text": "Activitățile nu afectează curriculumul școlar obligatoriu",
+            "text": "Programul nu afectează curriculumul școlar obligatoriu",
             "major": false,
             "article": "art. 4 alin. (2)"
           }
@@ -192,13 +200,19 @@
         "partial": false
       },
       "diff": {
-        "added": 30,
-        "removed": 27,
-        "same": 0.27
+        "added": 23,
+        "removed": 19,
+        "same": 0.45
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:38:13.925Z"
+      "schema": 4,
+      "basis": {
+        "a": "7c40fb84eb3f7a4e",
+        "b": "ad52a0ca23f73a41",
+        "findings": "807ee0426cc6cef8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:09:59.287Z"
     }
   ]
 }

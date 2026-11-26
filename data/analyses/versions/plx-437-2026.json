@@ -1,7 +1,7 @@
 {
   "slug": "plx-437-2026",
   "billId": "PL-x 437/2026",
-  "updatedAt": "2026-11-10T20:58:19.812Z",
+  "updatedAt": "2026-11-26T19:08:16.223Z",
   "plan": [
     "initiator",
     "senat"
@@ -12,30 +12,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L221FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
-      "riskLevel": "yellow",
-      "plainTitle": "Permisul străin suspendat se dă înapoi înainte de plecare doar cu amenda plătită",
-      "summaryTlDr": "Este o modificare tehnică, mică și în general rezonabilă: restituirea anticipată a permisului străin suspendat se condiționează de plata amenzii. Riscul nu vine din abuz, ci din formularea neclară și din raza foarte mică, care nu acoperă problema descrisă în expunerea de motive.",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Amenzile șoferilor străini: aceeași regulă reformulată, plus un cont de plată",
+      "summaryTlDr": "Lege aproape goală. Art. I spune cu alte cuvinte ce prevede deja art. 113 alin. (1^1), iar art. II cere doar comunicarea unui cont de plată. Nu face rău, dar nici nu rezolvă recuperarea amenzilor de la străini, cum promite expunerea de motive.",
       "scores": {
-        "agy": 5,
-        "claude": 3,
-        "codex": 6
-      }
+        "agy": null,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/30/7/se472.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
-      "riskLevel": "yellow",
-      "plainTitle": "Permisul străin suspendat se dă înapoi mai devreme doar dacă amenda e plătită",
-      "summaryTlDr": "Este o modificare mică și în mare rezonabilă. O facilitate care există deja pentru șoferii cu permis străin, restituirea anticipată a permisului suspendat, devine condiționată de plata amenzii. Problema e redactarea: nu spune ce amendă, ce dovadă se acceptă și cum se plătește în cele până la 90 de zile până apare „contul unic”.",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Șoferii străini cu permisul suspendat: reformulare a regulii de restituire plus un cont unic pentru amenzi",
+      "summaryTlDr": "Proiectul e benign și aproape cosmetic. Nu creează mecanismul de recuperare a amenzilor de la străini pe care îl promite expunerea de motive. Reformulează o regulă care există deja și cere ministerului să comunice un cont de plată.",
       "scores": {
-        "agy": 5,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 4,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -43,67 +47,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului; s-au corectat doar antetul și o greșeală",
-      "summary": "Senatul a adoptat tacit proiectul în forma inițiatorului. S-au schimbat doar antetul și o greșeală de scriere („constatată”). Riscurile rămân aceleași, mai ales că nu e clar ce amendă trebuie plătită ca să-ți primești înapoi permisul.",
+      "headline": "Senatul a adoptat tacit forma inițială; s-a corectat doar o greșeală de scriere",
+      "summary": "Forma adoptată de Senat are același conținut ca forma inițiatorului: s-a corectat doar „constată” în „constatată”, iar Senatul a adoptat proiectul tacit. Rămân problemele: nu e clar ce amendă trebuie plătită și nu se spune cui se comunică contul unic.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu se precizează ce amendă trebuie plătită: cea din procesul-verbal sau toate restanțele",
+            "text": "Nu mai e clar ce amendă trebuie plătită pentru restituirea permisului",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Neclar dacă plata a jumătate din minim în 15 zile contează ca achitare",
-            "major": true,
+            "text": "„Înscris” lasă neclar dacă o confirmare electronică de plată e suficientă",
+            "major": false,
             "article": "art. I"
           },
           {
-            "text": "Nu e reglementată suspendarea fără amendă, când dovada plății nu poate exista",
-            "major": true,
-            "article": "art. I"
-          },
-          {
-            "text": "Permis străin la art. I, „cetățeni străini” la art. II: criterii nepotrivite",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Plata se cere înainte de comunicarea contului unic pentru nerezidenți",
-            "major": true,
-            "article": "art. I"
-          },
-          {
-            "text": "Comunicarea contului unic nu are destinatar, formă de publicare sau sancțiune",
+            "text": "Nu spune cui și în ce formă comunică ministerul contul unic",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Ministerul e numit cu denumirea veche, „Ministerul Finanțelor Publice”",
+            "text": "Nicio consecință dacă ministerul nu comunică contul în 90 de zile",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Nu acoperă străinii sancționați cu avertisment și amenzile fără suspendare, inclusiv de la camere",
+            "text": "Denumire depășită: „Ministerul Finanțelor Publice” în loc de Ministerul Finanțelor",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Termenul curge de la „modificările propuse”, formulare improprie pentru o lege",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Contul vizează „cetățeni străini”, dar permise străine au și românii",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Nu atinge cauzele reale: procese-verbale netransmise, titlu electronic, executare transfrontalieră",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără dezbatere de fond",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Restituirea anticipată a permisului străin cere dovada plății amenzii",
+            "text": "Păstrează restituirea anticipată a permisului străin înainte de plecarea din țară",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Rămâne posibilă restituirea permisului cu o zi lucrătoare înainte de plecare",
-            "major": true,
-            "article": "art. I"
-          },
-          {
-            "text": "Străinii vor avea un cont unic de încasare pentru plata amenzilor",
+            "text": "Un cont unic pentru amenzile străinilor ar putea ușura plata",
             "major": false,
             "article": "art. II"
+          },
+          {
+            "text": "Corectată greșeala de scriere: acum „constatată fapta”",
+            "major": false,
+            "article": "art. I"
           }
         ],
         "partial": false
@@ -115,7 +124,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-10T20:58:19.812Z"
+      "basis": {
+        "a": "f761d6f84d8a845c",
+        "b": "197af44cb7980721",
+        "findings": "b93f77b00cb17b91",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:08:16.223Z"
     }
   ]
 }

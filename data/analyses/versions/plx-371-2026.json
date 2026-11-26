@@ -1,112 +1,171 @@
 {
   "slug": "plx-371-2026",
   "billId": "PL-x 371/2026",
-  "updatedAt": "2026-10-29T12:27:15.195Z",
+  "updatedAt": "2026-11-26T20:01:55.149Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L213FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Telefoane la liceu: interdicția devine mai greu de votat, iar telefoanele luate de la elevi trebuie păstrate după reguli clare",
-      "summaryTlDr": "Jumătate utilă, jumătate frână. Regulile pentru telefoanele luate de la elevi sunt binevenite: proces-verbal, păstrare sigură și restituire la termen. În schimb, cvorumul de 75% și majoritatea de 2/3 le fac liceelor mai greu să interzică telefoanele, deși inițiatorii spun că nu asta urmăresc.",
+      "plainTitle": "Interdicția telefoanelor devine mai greu de votat în licee, iar telefoanele luate de la elevi primesc reguli clare",
+      "summaryTlDr": "Regulile despre cum se iau, se păstrează și se returnează telefoanele elevilor sunt utile și lipseau. Însă, prezentat ca o garanție, proiectul ridică pragul pentru interzicerea telefoanelor în licee la un cvorum de 75% și 2/3 din voturi și nu spune ce se întâmplă cu interdicțiile deja votate.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/70/1/se402.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Telefoanele la liceu: interdicție mai greu de votat, reguli clare pentru telefoanele strânse",
-      "summaryTlDr": "Proiectul are o parte utilă și una care frânează. Regulile minime pentru preluarea și păstrarea telefoanelor protejează bunurile elevilor. Cvorumul de 75% și majoritatea de 2/3 fac însă mai greu de adoptat interdicția în licee, deși inițiatorii spun că nu vor să o slăbească.",
+      "plainTitle": "Reguli clare pentru telefoanele luate de la elevi și vot mai greu pentru interzicerea lor în licee",
+      "summaryTlDr": "Este o lege procedurală, în mare parte utilă: obligă școlile să spună clar cine ia telefonul, unde îl ține și când îl dă înapoi. Ridică însă pragul pentru interzicerea telefoanelor în licee și nu are nicio regulă de tranziție pentru interdicțiile deja adoptate.",
       "scores": {
-        "agy": 3,
-        "claude": 4,
+        "agy": 2,
+        "claude": 3,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului: cvorum 75% și 2/3 pentru interzicerea telefoanelor în licee",
-      "summary": "Senatul a adoptat textul inițiatorului fără schimbări de fond. Rămân aceleași reguli de vot pentru interzicerea telefoanelor în licee și aceleași proceduri obligatorii de preluare și păstrare. Diferențele sunt doar de redactare, în titlu și în formula de adoptare.",
-      "changes": [],
+      "direction": "mai_putin_riscant",
+      "headline": "Școlile trebuie să prevadă păstrarea sigură, restituirea și pierderile telefoanelor luate de la elevi",
+      "summary": "Senatul a adăugat reguli obligatorii pentru păstrarea telefoanelor luate de la elevi, termenele de restituire și pierderi sau deteriorări. Legea intră în vigoare la 30 de zile. Pragurile de vot pentru interdicția din licee au rămas neschimbate.",
+      "changes": [
+        {
+          "title": "Reguli pentru telefoane pierdute, deteriorate și pentru sesizări",
+          "text": "Regulamentul intern trebuie să cuprindă și cum se gestionează pierderea, deteriorarea sau accesul neautorizat la dispozitive pe durata preluării și cum se soluționează sesizările (art. 106 alin. 7¹ lit. e).",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. I pct. 2 (art. 106 alin. 7¹ lit. e)",
+          "before": null,
+          "after": "e) măsurile și procedura de gestionare a incidentelor privind pierderea, deteriorarea, accesul neautorizat ori alte situații intervenite pe durata preluării, precum și modul de soluționare a sesizărilor.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Telefoanele preluate trebuie păstrate sigur, cu acces controlat",
+          "text": "Școlile trebuie să stabilească unde și cum sunt păstrate dispozitivele preluate, cine are acces la ele și cine răspunde de ele (art. 106 alin. 7¹ lit. c).",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. I pct. 2 (art. 106 alin. 7¹ lit. c)",
+          "before": null,
+          "after": "c) condițiile de păstrare, depozitare și securizare a dispozitivelor pe durata preluării, inclusiv spațiul destinat depozitării, regulile de acces și persoanele responsabile;",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Termene clare de restituire, inclusiv către părinți",
+          "text": "Regulamentul trebuie să fixeze procedura și termenele de restituire către elev sau părinte, inclusiv la absență, transfer, activități extracurriculare sau urgențe (art. 106 alin. 7¹ lit. d).",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. I pct. 2 (art. 106 alin. 7¹ lit. d)",
+          "before": null,
+          "after": "d) procedura și termenele de predare ori restituire a dispozitivelor către elev și, după caz, către părinte sau reprezentantul legal, inclusiv pentru situațiile excepționale, cum ar fi absență, transfer, activități extracurriculare sau urgențe;",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Legea intră în vigoare la 30 de zile",
+          "text": "Noul art. II stabilește intrarea în vigoare la 30 de zile de la publicare, ceea ce lasă școlilor timp să-și revizuiască regulamentul intern.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II",
+          "before": null,
+          "after": "Art.II.- Prezenta lege intră în vigoare în termen de 30 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
       "remaining": {
         "problems": [
           {
-            "text": "Interdicția în licee cere cvorum de 75% și 2/3; câțiva absenți o pot bloca",
+            "text": "Cvorum de 75% și majoritate de 2/3 pot bloca interdicția telefoanelor în licee",
             "major": true,
-            "article": "art. 106 alin. (5)"
+            "article": "art. I pct. 1 (art. 106 alin. 5)"
           },
           {
-            "text": "Pragul calificat se cere doar la adoptare; ridicarea interdicției rămâne în condiții obișnuite",
-            "major": true,
-            "article": "art. 106 alin. (5)"
-          },
-          {
-            "text": "Practic toate școlile trebuie să-și completeze regulamentul, fără finanțare pentru depozitare",
-            "major": true,
-            "article": "art. 106 alin. (7¹)"
-          },
-          {
-            "text": "Nicio procedură-cadru a ministerului; fiecare școală își scrie singură regulile",
+            "text": "Pragul calificat se cere doar la adoptare, nu și la ridicarea interdicției",
             "major": false,
-            "article": "art. 106 alin. (7¹)"
+            "article": "art. I pct. 1 (art. 106 alin. 5)"
           },
           {
-            "text": "Doar 30 de zile până la intrarea în vigoare, fără dispoziții tranzitorii",
+            "text": "Majoritatea de 2/3 nu e justificată în expunerea de motive",
             "major": false,
-            "article": "art. II"
+            "article": "art. I pct. 1 (art. 106 alin. 5)"
+          },
+          {
+            "text": "Toate școlile, inclusiv grădinițe și școli primare, trebuie să-și revizuiască regulamentul",
+            "major": false,
+            "article": "art. I pct. 2 (art. 106 alin. 7¹)"
           }
         ],
         "good": [
           {
-            "text": "Proceduri scrise obligatorii de preluare: cine, când, unde, cu etichetare sau sigilare",
+            "text": "Preluarea telefoanelor doar de persoane autorizate, cu etichetare sau sigilare",
             "major": true,
-            "article": "art. 106 alin. (7¹) lit. a)"
+            "article": "art. I pct. 2 (art. 106 alin. 7¹ lit. a)"
           },
           {
-            "text": "Depozitare securizată, cu spațiu dedicat, reguli de acces și persoane responsabile",
+            "text": "Proceduri pentru pierdere, deteriorare, acces neautorizat și soluționarea sesizărilor",
             "major": true,
-            "article": "art. 106 alin. (7¹) lit. c)"
+            "article": "art. I pct. 2 (art. 106 alin. 7¹ lit. e)"
           },
           {
-            "text": "Procedură pentru pierdere, deteriorare, acces neautorizat și soluționarea sesizărilor",
-            "major": true,
-            "article": "art. 106 alin. (7¹) lit. e)"
-          },
-          {
-            "text": "Registru de predare-primire și confirmarea predării către elev",
+            "text": "Registru obligatoriu de predare-primire pentru dispozitivele preluate",
             "major": false,
-            "article": "art. 106 alin. (7¹) lit. b)"
+            "article": "art. I pct. 2 (art. 106 alin. 7¹ lit. b)"
+          },
+          {
+            "text": "Păstrare securizată, cu reguli de acces și persoane responsabile",
+            "major": false,
+            "article": "art. I pct. 2 (art. 106 alin. 7¹ lit. c)"
           },
           {
             "text": "Termene de restituire, inclusiv către părinți și în situații excepționale",
             "major": false,
-            "article": "art. 106 alin. (7¹) lit. d)"
+            "article": "art. I pct. 2 (art. 106 alin. 7¹ lit. d)"
+          },
+          {
+            "text": "Intrarea în vigoare la 30 de zile lasă școlilor timp de adaptare",
+            "major": false,
+            "article": "art. II"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 11,
-        "removed": 6,
-        "same": 0.21
+        "added": 10,
+        "removed": 4,
+        "same": 0.41
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:21:15.920Z"
+      "schema": 4,
+      "basis": {
+        "a": "30eefce564be4db5",
+        "b": "ab55d17a502f1991",
+        "findings": "7b157fcca5cf7c1d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:01:55.149Z"
     }
   ]
 }

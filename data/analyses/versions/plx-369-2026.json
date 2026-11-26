@@ -1,7 +1,7 @@
 {
   "slug": "plx-369-2026",
   "billId": "PL-x 369/2026",
-  "updatedAt": "2026-11-11T13:38:40.576Z",
+  "updatedAt": "2026-11-26T16:55:55.117Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L223FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.7,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Apicultorii primesc 12 euro pe an pentru fiecare familie de albine, în 2026–2028",
-      "summaryTlDr": "Este o măsură utilă și cu cost modest pentru un sector cu probleme reale, dar textul e scris în grabă. Plafonul nu ajunge pentru toate familiile de albine înregistrate, nu spune dacă e anual și trimite la un regulament UE expirat. Banii depind de aprobarea Comisiei Europene, care nu e garantată pentru o plată fixă pe stup.",
+      "plainTitle": "12 euro pe familie de albine pentru apicultori, în fiecare an din 2026–2028",
+      "summaryTlDr": "Este un sprijin util și fără capcane pentru cetățeni, dar textul e scris în grabă: nu spune dacă plafonul de 93,5 milioane lei e pe an sau pe trei ani și nici ce se întâmplă când banii nu ajung. În plus, trimite la un regulament UE expirat, iar banii depind în întregime de aprobarea Comisiei Europene.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/60/9/se405.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
-      "riskLevel": "yellow",
-      "plainTitle": "12 euro pe an pentru fiecare familie de albine, timp de 3 ani",
-      "summaryTlDr": "Este o lege de sprijin cu scop legitim și fără capcane pentru cetățeni, dar este scrisă neglijent. Plafonul bugetar e ambiguu, trimiterile la dreptul UE sunt depășite, iar clauza de cumul nelimitat poate bloca autorizarea de către Comisia Europeană.",
+      "riskScore": 3.5,
+      "riskLevel": "green",
+      "plainTitle": "Statul dă apicultorilor circa 61 de lei pe an pentru fiecare familie de albine, în 2026-2028",
+      "summaryTlDr": "Este o schemă de sprijin utilă și benignă pentru un sector în dificultate, fără taxe, sancțiuni sau monopoluri. Problemele țin de redactare: nu se știe dacă plafonul de 93,5 milioane lei este anual, ce se întâmplă când banii nu ajung, iar trimiterile la legislația UE sunt expirate.",
       "scores": {
-        "agy": 3,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": null,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl369_cd369_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "15 euro pe an pentru fiecare familie de albine, timp de 3 ani",
-      "summaryTlDr": "Ajutor util pentru apicultori, fără capcane pentru restul cetățenilor: 15 euro pe an pentru fiecare familie de albine, timp de 3 ani. Textul e însă scris neglijent: trimite la acte UE depășite, nu spune ce se întâmplă dacă plafonul nu ajunge, iar plata depinde de o notificare la Bruxelles pentru care Guvernul nu are niciun termen.",
+      "plainTitle": "15 euro pe an pentru fiecare familie de albine, timp de 3 ani (2026-2028)",
+      "summaryTlDr": "Este o lege de sprijin real și util pentru apicultori, fără sancțiuni sau poveri noi. Redactarea are însă trimiteri la acte UE depășite, o regulă de redistribuire inechitabilă și o condiție de „producție autohtonă” care pot întârzia sau bloca autorizarea de la Bruxelles.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 3,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,12 +65,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Schema pentru apicultori rămâne aceeași; Senatul a corectat doar trimiteri, plafonul rămâne neclar",
-      "summary": "Senatul a făcut doar corecturi: Orientările UE invocate sunt acum pentru 2026-2028, iar regula de cumul trimite corect la art. 1. Ajutorul de 12 euro pe familie de albine, plafonul neclar și excluderea noilor apicultori rămân la fel.",
+      "headline": "Senatul a lăsat schema pentru apicultori neschimbată în fond: aceleași 12 euro pe familie și același plafon",
+      "summary": "Senatul a făcut doar corecturi: a aliniat perioada Orientărilor UE la 2026-2028 și a reparat trimiterea la art. 1. Rămân aceleași probleme: plafon insuficient pentru toate familiile, data-limită 31.12.2025 și plata condiționată de Comisia Europeană.",
       "changes": [
         {
-          "title": "Perioada Orientărilor UE corectată la 2026-2028",
-          "text": "Art. 2 trimitea inițial la Orientările UE pentru perioada 2026-2029; acum scrie 2026-2028, ca durata schemei. Nici această perioadă nu corespunde Orientărilor UE în vigoare.",
+          "title": "Perioada Orientărilor UE citate devine 2026-2028",
+          "text": "La art. 2, trimiterea la Orientările UE privind ajutoarele de stat în agricultură indică acum perioada 2026-2028, ca durata schemei, în loc de 2026-2029. Condiția autorizării Comisiei rămâne.",
           "effect": "neutru",
           "major": false,
           "article": "art. 2",
@@ -74,8 +80,8 @@
           "afterAbsent": false
         },
         {
-          "title": "Regula de cumul trimite la articolul corect",
-          "text": "Art. 11 trimitea inițial la «art. I», o greșeală de numerotare; acum trimite la art. 1. Cumulul cu alte forme de sprijin rămâne permis fără nicio limită.",
+          "title": "Trimiterea la articolul despre ajutor, corectată",
+          "text": "La art. 11, regula care permite cumulul cu alte sprijine pentru apicultură trimitea la un „art. I” inexistent; acum trimite corect la art. 1, care instituie schema.",
           "effect": "neutru",
           "major": false,
           "article": "art. 11",
@@ -88,101 +94,81 @@
       "remaining": {
         "problems": [
           {
-            "text": "Plafonul acoperă circa 1,53 mil. familii de albine, din cele 2,38 mil. declarate",
+            "text": "Plafonul ajunge pentru circa 1,53 milioane din 2,38 milioane de familii înregistrate",
             "major": true,
             "article": "art. 8"
           },
           {
-            "text": "Neclar dacă plafonul de 93,5 mil. lei e anual sau pe trei ani",
+            "text": "Nicio regulă de reducere proporțională când cererile depășesc plafonul",
             "major": true,
             "article": "art. 8"
           },
           {
-            "text": "Nicio regulă de împărțire a banilor dacă cererile depășesc plafonul",
+            "text": "Nu se spune dacă plafonul e anual sau pentru toți cei trei ani",
             "major": true,
             "article": "art. 8"
           },
           {
-            "text": "Doar familiile de albine înscrise la 31.12.2025 contează; noii apicultori sunt excluși trei ani",
+            "text": "Doar familiile înscrise la 31.12.2025 primesc ajutor; cine începe după 2025 e exclus",
             "major": true,
             "article": "art. 5 lit. b)"
           },
           {
-            "text": "Neclar dacă plata se calculează pe familiile din 2025 sau pe cele actuale",
+            "text": "Neclar dacă se plătesc familiile din 2025 sau cele de la data cererii",
             "major": true,
-            "article": "art. 5"
+            "article": "art. 5 lit. b), c)"
           },
           {
-            "text": "Persoanele fizice fără atestat de producător sunt excluse, inclusiv mulți apicultori mici",
+            "text": "Plata așteaptă autorizarea Comisiei, fără termen de notificare; ani de ajutor se pot pierde",
             "major": true,
-            "article": "art. 4 lit. c)"
+            "article": "art. 2, art. 13"
           },
           {
-            "text": "«Persoanele juridice» apar ca beneficiari fără nicio condiție sau precizare",
-            "major": true,
-            "article": "art. 4 lit. c)"
-          },
-          {
-            "text": "Cumul nelimitat cu alte ajutoare, deși regulile UE interzic dubla finanțare",
-            "major": true,
-            "article": "art. 11"
-          },
-          {
-            "text": "Formularea plafonului poate fi citită și ca limită pentru fiecare beneficiar",
-            "major": false,
-            "article": "art. 8"
-          },
-          {
-            "text": "Definiția întreprinderii trimite la Regulamentul UE 702/2014, înlocuit de Regulamentul 2022/2472",
-            "major": false,
-            "article": "art. 4 lit. d)"
-          },
-          {
-            "text": "Orientările UE «2026-2028» invocate nu corespund celor în vigoare (2022/C 485/01)",
-            "major": false,
-            "article": "art. 2"
-          },
-          {
-            "text": "Schema se modifică după decizia Comisiei Europene, fără o nouă lege",
-            "major": false,
-            "article": "art. 13"
-          }
-        ],
-        "good": [
-          {
-            "text": "Ajutor de 12 euro pe familie de albine, o dată pe an, trei ani",
-            "major": true,
-            "article": "art. 8"
-          },
-          {
-            "text": "Ajutorul nu poate fi poprit, chiar dacă apicultorul e executat silit",
+            "text": "Interdicția de poprire e absolută, inclusiv pentru stat și pensii de întreținere",
             "major": true,
             "article": "art. 6"
           },
           {
-            "text": "Pot primi ajutorul și PFA-urile, întreprinderile individuale și familiale, societățile agricole",
+            "text": "Costurile acoperite nu sunt definite; plata fixă pe familie poate fi greu autorizată",
+            "major": false,
+            "article": "art. 2, art. 8"
+          }
+        ],
+        "good": [
+          {
+            "text": "12 euro pe familie de albine, plătiți o dată pe an, trei ani",
+            "major": true,
+            "article": "art. 7, art. 8"
+          },
+          {
+            "text": "Pot beneficia persoane fizice cu atestat, PFA, întreprinderi individuale, familiale și societăți agricole",
             "major": true,
             "article": "art. 4 lit. c)"
           },
           {
-            "text": "Cursul de schimb e fixat: 5,09 lei pentru un euro",
+            "text": "Ajutorul nu poate fi poprit, deci ajunge efectiv la apicultori",
+            "major": true,
+            "article": "art. 6"
+          },
+          {
+            "text": "Poate fi cumulat cu alte forme de sprijin pentru apicultură",
+            "major": true,
+            "article": "art. 11"
+          },
+          {
+            "text": "Curs fix de 5,09 lei/euro: suma pe familie e cunoscută dinainte",
             "major": false,
             "article": "art. 9"
           },
           {
-            "text": "Ajutorul se acordă doar după autorizarea Comisiei Europene",
-            "major": false,
-            "article": "art. 2"
-          },
-          {
-            "text": "Cererea se depune la centrele județene ale APIA",
-            "major": false,
-            "article": "art. 12"
-          },
-          {
-            "text": "Guvernul trebuie să adopte normele de aplicare în 30 de zile",
+            "text": "Normele de aplicare trebuie adoptate în 30 de zile",
             "major": false,
             "article": "art. 14"
+          },
+          {
+            "text": "Cererile se depun la centrele județene APIA",
+            "major": false,
+            "article": "art. 12"
           }
         ],
         "partial": false
@@ -194,40 +180,46 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:37:15.339Z"
+      "basis": {
+        "a": "d822c2b783cc742b",
+        "b": "523d40902ea0bb2a",
+        "findings": "b48efd272e9640ab",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:54:22.808Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Ajutorul pentru apicultori crește de la 12 la 15 euro pe familie de albine, cu plafon de 170 mil. lei pe an",
-      "summary": "Acum apicultorii primesc 15 euro pe familie de albine în loc de 12, plafonul devine 170 mil. lei pe an, iar cooperativele și grupurile de producători pot cere ajutorul. Banii rămași se împart egal pe apicultor, nu pe familie, iar lipsa de bani tot nu e reglementată.",
+      "headline": "Ajutorul pentru apicultori crește la 15 euro pe familia de albine, cu plafon de 170 mil. lei pe an",
+      "summary": "Acum apicultorii primesc 15 euro pe familia de albine în loc de 12, plafonul urcă la 170 mil. lei pe an, iar ajutorul îl pot cere și cooperativele și grupurile de producători. Tot nu se spune cum se reduc plățile dacă banii nu ajung.",
       "changes": [
         {
-          "title": "Ajutor mai mare: 15 euro pe familie de albine",
-          "text": "Art. 8 ridică ajutorul de la 12 la 15 euro pentru fiecare familie de albine, plătit în lei, o dată pe an.",
+          "title": "Ajutor mai mare: 15 euro pe familia de albine",
+          "text": "Art. 8 alin. (1): ajutorul urcă de la 12 la 15 euro pentru fiecare familie de albine, adică un sfert mai mult pentru fiecare apicultor.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 8 alin. (1)",
-          "before": "Art.8.- Valoarea ajutorului de stat care se acordă beneficiarilor este contravaloarea în lei a 12 euro/familie, fără ca această sumă să depășească 93.501,94 mii lei.",
-          "after": "Art. 8. - (1) Valoarea ajutorului de stat care se acordă beneficiarilor este contravaloarea în lei a 15 euro/familie.",
+          "before": "Valoarea ajutorului de stat care se acordă beneficiarilor este contravaloarea în lei a 12 euro/familie",
+          "after": "(1) Valoarea ajutorului de stat care se acordă beneficiarilor este contravaloarea în lei a 15 euro/familie.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Plafon de 170 mil. lei, clar pe an",
-          "text": "Inițial plafonul era 93,5 mil. lei, fără să spună dacă e anual. Acum e 170 mil. lei pe an, dar tot nu ajunge pentru cele circa 2,38 mil. familii din expunere.",
+          "title": "Plafonul urcă la 170 milioane de lei pe an",
+          "text": "Art. 8 alin. (3): inițial suma totală era limitată la 93,5 mil. lei, fără să se spună dacă pe an; acum plafonul e 170 mil. lei anual. Tot nu se spune cum se reduc plățile dacă cererile îl depășesc.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 8 alin. (3)",
-          "before": "Art.8.- Valoarea ajutorului de stat care se acordă beneficiarilor este contravaloarea în lei a 12 euro/familie, fără ca această sumă să depășească 93.501,94 mii lei.",
+          "before": "fără ca această sumă să depășească 93.501,94 mii lei",
           "after": "(3) Plafonul maxim al ajutorului de stat este de 170.000 mii lei anual.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
           "title": "Cooperativele și grupurile de producători pot primi ajutorul",
-          "text": "Art. 4 lit. c) adaugă printre beneficiari cooperativele agricole și grupurile și organizațiile de producători recunoscute.",
+          "text": "Art. 4 lit. c): lista beneficiarilor include acum și cooperativele agricole și grupurile sau organizațiile de producători recunoscute.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 4 lit. c)",
@@ -237,9 +229,9 @@
           "afterAbsent": false
         },
         {
-          "title": "Banii rămași se împart egal pe apicultor",
-          "text": "Prevedere nouă: suma nefolosită se împarte egal între beneficiari, nu pe familie de albine, deci cine are 5 familii primește aceeași completare ca cine are 2.000.",
-          "effect": "neutru",
+          "title": "Banii rămași se împart egal între beneficiari",
+          "text": "Art. 8 alin. (2), nou: bani în plus din suma neutilizată, dar împărțiți egal pe beneficiar, nu pe familie de albine, deci cel cu 5 stupi ia cât cel cu 1.000; momentul calculului e neclar.",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. 8 alin. (2)",
           "before": null,
@@ -248,13 +240,13 @@
           "afterAbsent": false
         },
         {
-          "title": "Cursul euro: cel de la acordarea banilor",
-          "text": "Art. 9 nu mai fixează cursul de 5,09 lei/euro din 17 februarie 2026. Se folosește cursul BNR de la data acordării sprijinului, deci suma în lei se știe abia atunci.",
+          "title": "Cursul euro se ia la data plății",
+          "text": "Art. 9: inițial cursul era fixat la 5,09 lei/euro (17 februarie 2026); acum se folosește cursul BNR de la data acordării, deci suma în lei urmează cursul zilei.",
           "effect": "neutru",
-          "major": true,
+          "major": false,
           "article": "art. 9",
-          "before": "Art.9.- Cursul de schimb valutar euro/lei pentru calcularea valorii totale maxime/cuantumului este cel comunicat de Banca Națională a României la data de 17 februarie 2026, respectiv de 5,09 lei/euro.",
-          "after": "Art. 9. - Cursul de schimb valutar euro/lei pentru calcularea valorii totale maxime/cuantumului este cel comunicat de Banca Națională a României, la data acordării sprijinului.",
+          "before": "Cursul de schimb valutar euro/lei pentru calcularea valorii totale maxime/cuantumului este cel comunicat de Banca Națională a României la data de 17 februarie 2026, respectiv de 5,09 lei/euro.",
+          "after": "Cursul de schimb valutar euro/lei pentru calcularea valorii totale maxime/cuantumului este cel comunicat de Banca Națională a României, la data acordării sprijinului.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -262,76 +254,81 @@
       "remaining": {
         "problems": [
           {
-            "text": "Plafonul de 170 mil. lei nu ajunge pentru toate cele 2,38 mil. familii",
+            "text": "Nicio regulă de reducere dacă cererile depășesc plafonul de 170 mil. lei",
             "major": true,
             "article": "art. 8"
           },
           {
-            "text": "Legea nu spune cine primește mai puțin dacă banii nu ajung",
-            "major": true,
-            "article": "art. 8"
-          },
-          {
-            "text": "Banii rămași se împart pe apicultor, nu pe familie de albine",
+            "text": "Restul bugetului se împarte egal pe beneficiar, nu pe familie de albine",
             "major": true,
             "article": "art. 8 alin. (2)"
           },
           {
-            "text": "Cine începe apicultura în 2026–2028 nu primește nimic",
+            "text": "Doar familiile înscrise la 31.12.2025; noii apicultori sunt excluși toți trei anii",
             "major": true,
             "article": "art. 5 lit. b)"
           },
           {
-            "text": "Cumulul cu alte ajutoare nu are limită, deși regulile UE o cer",
+            "text": "Neclar dacă se plătesc familiile din 2025 sau cele de la cerere",
             "major": true,
-            "article": "art. 11"
+            "article": "art. 5"
           },
           {
-            "text": "Suma nefolosită nu poate fi cunoscută chiar la data depunerii cererilor",
-            "major": false,
-            "article": "art. 8 alin. (2)"
-          },
-          {
-            "text": "Neclar ce familii se plătesc: cele din 2025 sau cele de la cerere",
-            "major": false,
-            "article": "art. 5 lit. b), c)"
-          },
-          {
-            "text": "Trimite la Orientări UE 2026–2028 inexistente și la un regulament înlocuit",
-            "major": false,
-            "article": "art. 2, art. 4 lit. d)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Ajutor de 15 euro pentru fiecare familie de albine, o dată pe an",
+            "text": "Ministerul nu are termen de notificare; întârzierile pot pierde ani de plată",
             "major": true,
-            "article": "art. 8 alin. (1)"
+            "article": "art. 3 și art. 13"
           },
           {
-            "text": "Plafonul este stabilit clar pe an, la 170 mil. lei",
+            "text": "Condiția „producția autohtonă” nu e definită și poate încălca piața unică",
             "major": true,
-            "article": "art. 8 alin. (3)"
+            "article": "art. 7"
           },
           {
-            "text": "Pot primi și cooperativele agricole și grupurile de producători",
-            "major": true,
-            "article": "art. 4 lit. c)"
-          },
-          {
-            "text": "Banii primiți nu pot fi popriți în executări silite",
+            "text": "Scutirea de poprire nu exceptează pensiile de întreținere sau datoriile către stat",
             "major": true,
             "article": "art. 6"
           },
           {
-            "text": "Schema se aplică doar după autorizarea Comisiei Europene",
+            "text": "Trimitere la Orientări UE pentru 2026-2028, care nu există",
             "major": false,
-            "article": "art. 3"
+            "article": "art. 2"
+          }
+        ],
+        "good": [
+          {
+            "text": "15 euro pe familia de albine, o dată pe an, timp de trei ani",
+            "major": true,
+            "article": "art. 7 și art. 8"
+          },
+          {
+            "text": "Plafon anual explicit de 170 mil. lei",
+            "major": true,
+            "article": "art. 8 alin. (3)"
+          },
+          {
+            "text": "Pot primi ajutorul PFA, cooperative, grupuri de producători și firme",
+            "major": true,
+            "article": "art. 4 lit. c)"
+          },
+          {
+            "text": "Ajutorul nu poate fi poprit de creditori în executare silită",
+            "major": true,
+            "article": "art. 6"
+          },
+          {
+            "text": "Ajutorul se poate cumula cu alte forme de sprijin pentru apicultură",
+            "major": true,
+            "article": "art. 11"
           },
           {
             "text": "Normele de aplicare trebuie adoptate în 30 de zile",
             "major": false,
             "article": "art. 14"
+          },
+          {
+            "text": "Definițiile trimit la Legea apiculturii nr. 383/2013",
+            "major": false,
+            "article": "art. 4"
           }
         ],
         "partial": false
@@ -343,7 +340,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:38:40.576Z"
+      "basis": {
+        "a": "523d40902ea0bb2a",
+        "b": "a10c81509cafa852",
+        "findings": "34e7f631d4312299",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:55:55.117Z"
     }
   ]
 }

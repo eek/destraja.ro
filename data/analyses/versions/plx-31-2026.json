@@ -1,37 +1,45 @@
 {
   "slug": "plx-31-2026",
   "billId": "PL-x 31/2026",
-  "updatedAt": "2026-10-29T12:25:44.368Z",
+  "updatedAt": "2026-11-26T15:27:27.480Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L584FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.5,
       "riskLevel": "yellow",
-      "plainTitle": "Reforma banilor pentru serviciile sociale se amână până în 2027, iar persoanele fizice nu pot fi furnizori",
-      "summaryTlDr": "Ordonanța e în mare parte necesară, pentru că evită un gol de finanțare în 2026 pentru peste 130.000 de beneficiari ai serviciilor sociale. Problemele sunt două: amână cu un an reforma care ar fi finanțat egal furnizorii publici și privați, iar textul se contrazice, admițând PFA-urile ca furnizori deși alineatul următor exclude toate persoanele fizice.",
+      "plainTitle": "Noua finanțare a serviciilor sociale amânată la 2027 și o limită la găzduirea vârstnicilor",
+      "summaryTlDr": "Legea aprobă fără modificări o ordonanță în vigoare din 9 decembrie 2025. Amânarea mecanismului „banii urmează beneficiarul” ține serviciile sociale pe linia de plutire ca în 2025. Limita de un singur vârstnic găzduit de o persoană fizică, sancționată cu nulitate absolută, este însă scrisă prea larg și nu are plasă de siguranță pentru vârstnicul al cărui contract cade.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/30/1/se15.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Reforma finanțării serviciilor sociale se amână cu un an, iar cine îngrijește vârstnici primește reguli noi",
-      "summaryTlDr": "În mare parte e o amânare bugetară inofensivă: în 2026 serviciile sociale sunt finanțate exact ca până acum. Problema reală e definiția furnizorilor. Ea se contrazice și lasă neacoperit tocmai riscul invocat de Guvern, „căminele” informale pentru vârstnici.",
+      "plainTitle": "Serviciile sociale: finanțarea pe beneficiar amânată la 2027, limită la găzduirea vârstnicilor de către persoane fizice",
+      "summaryTlDr": "În mare parte e o lege de amânare, necesară ca serviciile sociale să aibă bani în 2026. Aduce însă și o regulă nouă scrisă prea larg: un om poate găzdui sau întreține prin contract un singur vârstnic din afara familiei, altfel contractul e nul absolut, chiar dacă asta îl lasă pe vârstnic fără casă.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,90 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări de fond; problemele cu PFA-urile și finanțarea rămân",
-      "summary": "Senatul a aprobat ordonanța exact cum a trimis-o Guvernul. Acum se schimbă doar formula de adoptare, la care s-au adăugat data și Monitorul Oficial al ordonanței. Rămân neclar statutul PFA-urilor, finanțarea de doar 10% în 2027 și pilotarea fără termen.",
+      "headline": "Senatul a aprobat ordonanța neschimbată; diferă doar antetul și formula de adoptare",
+      "summary": "Forma adoptată de Senat aprobă aceeași ordonanță, fără modificări de fond. Diferă doar antetul, formula de adoptare și data publicării ordonanței în Monitorul Oficial, deci riscurile și părțile bune rămân cele din forma inițiatorului.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu e clar dacă PFA-urile pot fi furnizori; riscă pedeapsă penală fără licență",
+            "text": "Contractele cu vârstnici peste limită sunt nule absolut, fără perioadă de tranziție",
             "major": true,
-            "article": "art. I pct. 1-2"
+            "article": "art. III pct. 4 din OUG 70/2025"
           },
           {
-            "text": "Finanțare de doar 10% în 2027 pentru pachetul minim și persoanele fără adăpost",
+            "text": "Neclar dacă o chirie obișnuită cu un pensionar intră sub limită",
             "major": true,
-            "article": "art. I pct. 3, art. II pct. 1"
+            "article": "art. III pct. 4 din OUG 70/2025"
           },
           {
-            "text": "Nicio limită la câți vârstnici poate găzdui o persoană prin contract",
+            "text": "Nu precizează că e nul doar contractul care depășește limita",
             "major": true,
-            "article": "art. I pct. 2"
+            "article": "art. III pct. 4 din OUG 70/2025"
           },
           {
-            "text": "Mecanismul „resursa financiară urmează beneficiarul” e amânat la 1 ianuarie 2027",
-            "major": false,
-            "article": "art. I pct. 3, art. II pct. 1"
+            "text": "Serviciul social nu e obligat să-i ofere vârstnicului o alternativă",
+            "major": true,
+            "article": "art. III pct. 4 din OUG 70/2025"
           },
           {
-            "text": "Ordinul pentru pilotarea din 2026 nu are termen, criterii sau rezultate publice",
-            "major": false,
-            "article": "art. II pct. 2"
+            "text": "Finanțarea care urmează beneficiarul, amânată pentru 2027; furnizorii mai așteaptă un an",
+            "major": true,
+            "article": "art. I pct. 3 și art. II pct. 1–2 din OUG 70/2025"
           },
           {
-            "text": "Controlul îngrijitorilor informali se face doar prin trimitere la art. 35 din Legea 17/2000",
+            "text": "Statul acoperă doar 10% din standardul de cost în 2027, 80% abia în 2031",
+            "major": true,
+            "article": "art. II pct. 1 din OUG 70/2025"
+          },
+          {
+            "text": "Pentru 2031 nu se mai organizează selecție de subvenții prin Legea 34/1998",
+            "major": true,
+            "article": "art. II pct. 3–5 din OUG 70/2025"
+          },
+          {
+            "text": "Cele 100 de posturi noi la ANPIS și agențiile teritoriale, amânate pentru 2027",
             "major": false,
-            "article": "art. I pct. 2"
+            "article": "art. II pct. 3–5 din OUG 70/2025"
           }
         ],
         "good": [
           {
-            "text": "Îngrijitorii informali și cei cu contracte de întreținere nu sunt considerați furnizori",
+            "text": "Subvențiile pentru asociații, fundații și culte continuă până la 31 decembrie 2030",
             "major": true,
-            "article": "art. I pct. 2"
+            "article": "art. II pct. 3–5 din OUG 70/2025"
           },
           {
-            "text": "Mecanismul se testează întâi prin pilotare în 2026, înainte de aplicarea generală",
+            "text": "Finanțarea prin sume defalcate din TVA rămâne până pornește noul mecanism",
+            "major": true,
+            "article": "art. I pct. 3 și art. II pct. 1–2 din OUG 70/2025"
+          },
+          {
+            "text": "Familia și rudele până la gradul IV sunt exceptate de la limită",
+            "major": true,
+            "article": "art. III pct. 4 din OUG 70/2025"
+          },
+          {
+            "text": "Mecanismul se pilotează în 2026 în UAT-uri alese prin ordin",
             "major": false,
-            "article": "art. II pct. 2"
+            "article": "art. II pct. 1–2 din OUG 70/2025"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:25:23.354Z"
+      "schema": 4,
+      "basis": {
+        "a": "970fad70030054e6",
+        "b": "05577917da299029",
+        "findings": "c2a61a4277094f7f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:27:27.480Z"
     }
   ]
 }

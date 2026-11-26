@@ -1,37 +1,45 @@
 {
   "slug": "plx-32-2026",
   "billId": "PL-x 32/2026",
-  "updatedAt": "2026-10-29T12:25:52.632Z",
+  "updatedAt": "2026-11-26T15:28:05.656Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L585FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Platformele de cripto vor raporta la ANAF tranzacțiile clienților (DAC8)",
-      "summaryTlDr": "Este o transpunere obligatorie și în mare parte tehnică a Directivei DAC8. Nu introduce taxe noi, dar ANAF va vedea tranzacțiile cu criptoactive ale românilor și le va transmite altor state. Riscul real ține de redactare: unele texte sunt copiate din directivă, cu termene expirate și formulări adresate „statelor membre”.",
+      "plainTitle": "Platformele crypto îi vor raporta la ANAF pe clienți și tranzacțiile lor (DAC8)",
+      "summaryTlDr": "Miezul e o transpunere obligatorie și tehnică a DAC8: platformele crypto îi spun ANAF cine ești și cât ai cumpărat, vândut sau transferat. Problemele reale sunt adaosurile naționale. ANAF poate cere blocarea unui site în 24 de ore fără judecător, amenzile se cumulează fără plafonul din OG 2/2001, iar anexa copiază în lege comentariile OCDE, sancționate apoi cu amenzi mari.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 5
-      }
+        "agy": null,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/30/2/se16.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Platformele de criptomonede vor raporta la ANAF tranzacțiile clienților (DAC8)",
-      "summaryTlDr": "Este o transpunere tehnică și obligatorie a Directivei DAC8. Nu introduce taxe noi, ci obligă furnizorii de criptoactive să trimită date la ANAF, iar ANAF le schimbă cu alte state. Riscurile reale țin de confidențialitatea datelor și de costurile de conformare ale platformelor. Nu am găsit capcane ascunse în textul analizat.",
+      "plainTitle": "Platformele crypto vor raporta la ANAF tranzacțiile clienților (DAC8)",
+      "summaryTlDr": "Transpunere necesară și în mare parte fidelă a Directivei DAC8 și a standardului OCDE CARF, deci utilă contra evaziunii. Textul aduce însă două probleme serioase: blocarea administrativă a site-urilor în 24 de ore, fără garanții procedurale explicite, și amenzi rigide de până la 150.000 lei, care depășesc plafoanele generale. Redactarea are trimiteri greșite și conține mult comentariu OCDE copiat ca normă.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 5
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,54 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; diferențele țin doar de redactarea legii de aprobare",
-      "summary": "Senatul a aprobat OUG 71/2025 exact cum a propus inițiatorul. Acum legea de aprobare menționează și data ordonanței și Monitorul Oficial în care a apărut. Regulile despre schimbul de date fiscale cu alte state rămân aceleași.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; regulile pentru criptoactive rămân aceleași",
+      "summary": "Senatul a aprobat ordonanța exact cum a venit de la Guvern. S-au schimbat doar formula de adoptare și trimiterea la Monitorul Oficial. Raportarea criptoactivelor, blocarea site-urilor în 24 de ore și amenzile mari rămân la fel.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Mai multe date despre dividendele cetățenilor ajung automat la alte state UE",
+            "text": "Blocarea site-urilor în 24 de ore, fără decizie motivată, notificare sau cale de atac",
             "major": true,
-            "article": "art. 291 alin. (1) lit. g)"
+            "article": "art. 291^6 alin. (19)–(21)"
           },
           {
-            "text": "Raportarea criptoactivelor poate include adresele de portofel, deci mai puțină confidențialitate",
+            "text": "Furnizorii de internet sunt amendați dacă nu blochează accesul în termen",
+            "major": true,
+            "article": "art. 336 alin. (1) lit. gg)"
+          },
+          {
+            "text": "Întârzierea, raportarea greșită și neraportarea primesc aceeași amendă de 50.000–150.000 lei",
+            "major": true,
+            "article": "art. 336 alin. (1) lit. kk) și alin. (2) lit. u)"
+          },
+          {
+            "text": "Amenzile pot depăși plafoanele din OG 2/2001 și se cumulează fără limită",
+            "major": true,
+            "article": "art. 339 alin. (3)–(4)"
+          },
+          {
+            "text": "Amenda fixă apasă greu pe operatorii mici, dar e mică pentru exchange-urile mari",
+            "major": true,
+            "article": "art. 336 alin. (2) lit. u)–v)"
+          },
+          {
+            "text": "Clientul fără declarație de rezidență pierde accesul la schimburi după 60 de zile",
+            "major": true,
+            "article": "art. 291^6 alin. (6)"
+          },
+          {
+            "text": "Trimiteri circulare și greșite între alineatele despre revocare și numărul de identificare",
             "major": false,
-            "article": "art. 286 lit. dd)"
+            "article": "art. 291^6 alin. (11), (17), (22) și anexa 6"
           }
         ],
         "good": [
           {
-            "text": "Intermediarii cu secret profesional își notifică doar propriul client, conform hotărârii CJUE",
+            "text": "Transpune DAC8: ANAF primește anual datele despre tranzacțiile cu criptoactive",
             "major": true,
-            "article": "art. 286 lit. ee)"
+            "article": "art. 291^6 alin. (3) și anexa 6"
           },
           {
-            "text": "Deciziile fiscale anticipate despre domiciliul fiscal al persoanelor fizice intră în schimbul de date",
-            "major": true,
-            "article": "art. 286 lit. n) pct. 4"
-          },
-          {
-            "text": "Dividendele scutite de impozit pe profit (art. 24 Cod fiscal) rămân în afara schimbului",
-            "major": true,
-            "article": "art. 291 alin. (1) lit. g)"
-          },
-          {
-            "text": "Aceleași termene de raportare a criptoactivelor și pentru statele din afara UE (CARF)",
+            "text": "Termene clare: prima raportare la 15 martie 2027, documentarea clienților până în 2027",
             "major": false,
-            "article": "art. 71 alin. (4)"
+            "article": "art. 291^6 alin. (3) și anexa 6 secț. III"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:25:52.632Z"
+      "schema": 4,
+      "basis": {
+        "a": "828fcceb96108f66",
+        "b": "e304731f4dbf0009",
+        "findings": "7f78bdc040219b28",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:28:05.656Z"
     }
   ]
 }

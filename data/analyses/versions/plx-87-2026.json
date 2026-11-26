@@ -1,22 +1,28 @@
 {
   "slug": "plx-87-2026",
   "billId": "PL-x 87/2026",
-  "updatedAt": "2026-10-29T14:01:11.771Z",
+  "updatedAt": "2026-11-26T15:30:42.203Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L545FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Reclamele online la jocuri de noroc, interzise între 6 dimineața și miezul nopții",
-      "summaryTlDr": "Scopul este legitim, iar două măsuri sunt rezonabile: fără jocuri de noroc în conținutul pentru copii și fără vedete în reclame. Interdicția «06–24» e însă formulată atât de larg încât e aproape totală, neclară și greu de aplicat online. Lipsesc definițiile, destinatarul obligației și notificarea TRIS.",
+      "plainTitle": "Reclamele online la jocuri de noroc, interzise ziua și fără vedete",
+      "summaryTlDr": "Scopul e legitim, dar unealta e greșită. Proiectul aplică internetului o interdicție pe ore, deși acolo conținutul nu dispare la ora 6, și interzice reclamele cu „persoane cu notorietate online” fără să le definească. Nu spune cine răspunde, nu stabilește sancțiunea și nu are notificare TRIS, așa că riscă să rămână pe hârtie sau să fie aplicat arbitrar.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Reclamele online la jocuri de noroc, permise doar între miezul nopții și ora 6, fără vedete și fără copii ca țintă",
-      "summaryTlDr": "Scopul este legitim, dar textul e slab redactat. Interdicția de „orice tip de conținut” între 06.00 și 24.00 e atât de largă încât, citită literal, ar prinde și site-urile operatorilor licențiați sau rezumatele meciurilor. În același timp, nu spune cine răspunde și nu adaugă o sancțiune proprie. Protecție reală pentru copii aduc doar alin. (1³) și (1⁴); fereastra orară are puțin sens pe internet, unde o postare rămâne vizibilă oricând.",
+      "plainTitle": "Reclamele la jocuri de noroc pe internet: permise doar între miezul nopții și ora 6, fără vedete și influenceri",
+      "summaryTlDr": "Scopul, protejarea copiilor de reclamele la pariuri, este legitim și susținut de jurisprudența UE. Textul este însă redactat vag: nu spune cine răspunde, ce înseamnă «notorietate online» și nu prevede nicio sancțiune. Din aceste motive riscă să rămână greu de aplicat sau să fie contestat.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 5,
-        "codex": 6
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,62 +47,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat proiectul fără schimbări de fond: interdicția online 06.00–24.00 rămâne",
-      "summary": "Senatul a păstrat neschimbate toate cele patru reguli noi pentru publicitatea online la jocurile de noroc; a corectat doar titlul și trimiterile la ordonanță și la regulamentul UE. Problemele semnalate inițial, ca interdicția 06.00–24.00 formulată foarte larg, rămân.",
+      "headline": "Senatul a păstrat neschimbate interdicțiile privind reclama online la jocurile de noroc",
+      "summary": "Senatul a adoptat textul inițiatorului fără schimbări de fond. S-au corectat doar titlul, formula de introducere a alineatelor, numele complet al Regulamentului UE și formula de adoptare. Interdicțiile și neclaritățile au rămas aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Interdicția prinde orice conținut care „promovează”: știri sportive, streameri, chiar site-ul operatorului licențiat",
+            "text": "Nu e clar dacă interdicția orară privește publicarea sau fiecare afișare a conținutului",
             "major": true,
-            "article": "art. I, alin. (1¹)"
+            "article": "art. I, art. 1² alin. (1¹)"
           },
           {
-            "text": "Termenii „promovează”, „difuzare” și „mediul online” nu sunt definiți în lege",
+            "text": "Interdicția orară poate prinde și conținut editorial, recenzii sau postări neplătite",
             "major": true,
-            "article": "art. I, alin. (1¹)"
+            "article": "art. I, art. 1² alin. (1¹)"
           },
           {
-            "text": "Restricția acoperă 18 ore din 24, practic o interdicție aproape totală",
+            "text": "Neclar dacă paginile de internet proprii ale organizatorilor intră sub restricția orară",
             "major": true,
-            "article": "art. I, alin. (1¹)"
+            "article": "art. I, art. 1² alin. (1¹)"
           },
           {
-            "text": "Online nu există moment al difuzării: neclar ce se întâmplă cu postările nocturne",
+            "text": "„Alte persoane” cu notorietate online, fără prag obiectiv: decide autoritatea după apreciere",
             "major": true,
-            "article": "art. I, alin. (1¹)"
+            "article": "art. I, art. 1² alin. (1⁴)"
           },
           {
-            "text": "Nu e clar regimul conținutului deja publicat sau publicat din străinătate",
+            "text": "Nu se spune cine e obligat să respecte noile interdicții",
             "major": true,
-            "article": "art. I, alin. (1¹)"
+            "article": "art. I"
           },
           {
-            "text": "Reclamele doar text, notificările push și mesajele promoționale pot scăpa interdicției",
+            "text": "Nicio contravenție nouă; incert dacă sancțiunile existente din OUG 77/2009 se aplică",
             "major": true,
-            "article": "art. I, alin. (1¹)"
+            "article": "art. I"
           },
           {
-            "text": "Interdicția vedetelor nu are prag de notorietate: intră orice creator cu public",
-            "major": true,
-            "article": "art. I, alin. (1⁴)"
-          },
-          {
-            "text": "Trimiterea la DSA e declarativă și poate crea confuzie de competențe ONJN–ANCOM",
+            "text": "Reclamele doar text, articolele sponsorizate și linkurile de afiliere nu sunt cuprinse literal",
             "major": false,
-            "article": "art. I, alin. (1²)"
+            "article": "art. I, art. 1² alin. (1¹)"
+          },
+          {
+            "text": "Aceleași vedete pot apărea în continuare în reclame TV sau pe panouri",
+            "major": false,
+            "article": "art. I, art. 1² alin. (1⁴)"
+          },
+          {
+            "text": "Trimiterea la DSA e declarativă: DSA obligă platformele, nu pe cei care fac reclamă",
+            "major": false,
+            "article": "art. I, art. 1² alin. (1²)"
           }
         ],
         "good": [
           {
-            "text": "Interzicerea vedetelor în reclamele online urmează precedente din Spania și Regatul Unit",
+            "text": "Promovarea online a jocurilor de noroc e interzisă între orele 06.00 și 24.00",
             "major": true,
-            "article": "art. I, alin. (1⁴)"
+            "article": "art. I, art. 1² alin. (1¹)"
           },
           {
-            "text": "Interzice jocurile de noroc în materialele online pentru minori și incitarea minorilor",
+            "text": "Jocurile de noroc nu pot apărea în materiale online adresate minorilor",
             "major": true,
-            "article": "art. I, alin. (1³)"
+            "article": "art. I, art. 1² alin. (1³)"
+          },
+          {
+            "text": "Interzise reclamele online la jocuri de noroc cu vedete sau persoane notorii online",
+            "major": true,
+            "article": "art. I, art. 1² alin. (1⁴)"
           },
           {
             "text": "Guvernul trebuie să actualizeze normele metodologice în 180 de zile",
@@ -105,13 +123,19 @@
         "partial": false
       },
       "diff": {
-        "added": 4,
-        "removed": 7,
+        "added": 6,
+        "removed": 8,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:58:48.093Z"
+      "schema": 4,
+      "basis": {
+        "a": "e7a3bd16a3f05e7e",
+        "b": "b0725c162d71aa2b",
+        "findings": "1aeb2cdce7388012",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:30:42.203Z"
     }
   ]
 }

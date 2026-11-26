@@ -1,37 +1,45 @@
 {
   "slug": "plx-65-2026",
   "billId": "PL-x 65/2026",
-  "updatedAt": "2026-10-29T12:30:47.353Z",
+  "updatedAt": "2026-11-26T15:31:19.605Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L644FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Centralele pe cărbune primesc un nou calendar de închidere, negociat cu Bruxelles-ul",
-      "summaryTlDr": "Este o ajustare în mare parte tehnică, negociată cu Comisia Europeană. Evită penalități PNRR și păstrează termoficarea la Craiova și Râmnicu Vâlcea. Capcana e alta: Guvernul își rezervă dreptul să mute prin simplă HG termenele pentru centralele pe gaz și pentru ecologizarea minelor, fără plafon și fără condiția acordului Comisiei.",
+      "plainTitle": "Închiderea a 710 MW pe cărbune, amânată până în august 2026",
+      "summaryTlDr": "Legea aprobă o ordonanță care a amânat cu opt luni închiderea a 710 MW pe cărbune, cu acordul Comisiei Europene, pentru motive de siguranță energetică ce pot fi susținute. Riscul real e juridic: o bună parte din ordonanță a fost deja abrogată în martie 2026, iar ce a rămas îi permite Guvernului să schimbe prin hotărâre termene stabilite prin lege.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/60/5/se58.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Închiderea centralelor pe cărbune, reprogramată după renegocierea PNRR cu Comisia Europeană",
-      "summaryTlDr": "Ordonanța este în principal tehnică și are justificare: pune în lege calendarul de închidere a centralelor pe cărbune renegociat cu Comisia Europeană și ține în funcțiune grupuri necesare iarna și pentru termoficare. Problemele reale sunt două: Guvernul primește un cec în alb ca să mute termene prin simplă hotărâre, iar sancțiunea este redactată defectuos.",
+      "plainTitle": "Închiderea centralelor pe cărbune se amână parțial: 1.045 MW la final de 2025, 710 MW până în august 2026",
+      "summaryTlDr": "Este o ordonanță de urgență în mare parte tehnică și justificată, care pune în lege calendarul de închidere renegociat cu Comisia Europeană și evită penalități PNRR. Are însă trei probleme: Guvernul își dă singur dreptul să mute prin hotărâre termene stabilite prin lege, un acord ministerial fără niciun criteriu și o contravenție redactată incoerent. În plus, Parlamentul aprobă un text pe care OUG nr. 20/2026 l-a schimbat deja în mare parte.",
       "scores": {
-        "agy": 3,
+        "agy": 6,
         "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,50 +47,67 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat OUG 88/2025 fără modificări de fond; a corectat doar numărul greșit (80 în 88)",
-      "summary": "Acum, ca și inițial, legea aprobă ordonanța fără modificări, deci regulile de retragere a capacităților energetice rămân aceleași. Senatul a corectat doar numărul greșit al ordonanței (80 în loc de 88) și a adăugat data publicării în Monitorul Oficial.",
-      "changes": [],
+      "headline": "Doar o corectură: articolul unic numește acum corect OUG 88/2025, nu OUG 80/2025",
+      "summary": "Fondul proiectului nu s-a schimbat. Inițial, articolul unic trimitea greșit la OUG nr. 80/2025, iar acum numește corect OUG nr. 88/2025 și publicarea ei în Monitorul Oficial. Problemele ordonanței aprobate rămân aceleași, de exemplu termenele centralelor pe gaz, care pot fi mutate prin hotărâre de Guvern.",
+      "changes": [
+        {
+          "title": "Corectat numărul ordonanței aprobate: 88/2025, nu 80/2025",
+          "text": "Inițial, articolul unic aproba din eroare OUG nr. 80/2025. Acum aprobă OUG nr. 88 din 23 decembrie 2025 și trimite la Monitorul Oficial nr. 1200. Conținutul aprobat e același.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. unic",
+          "before": "Articol unic. – Se aprobă Ordonanța de urgență a Guvernului nr. 80/2025 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr. 108/2022",
+          "after": "Articol unic.- Se aprobă Ordonanța de urgență a Guvernului nr.88 din 23 decembrie 2025 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.108/2022",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
       "remaining": {
         "problems": [
           {
-            "text": "Acordul Ministerului Energiei nu are criterii sau termen; ministerul e acționar la CE Oltenia",
+            "text": "Guvernul poate muta prin hotărâre termenele centralelor pe gaz, fără condiții în text",
             "major": true,
-            "article": "art. 4 alin. (1¹)"
+            "article": "OUG 88/2025, art. I pct. 6 (art. 4 alin. 9^1)"
           },
           {
-            "text": "Interdicția de a crește din nou puterea din licență vizează doar etapa 2025",
+            "text": "Închiderea putea fi bifată reducând puterea din licență, grupurile rămânând în funcțiune",
             "major": true,
-            "article": "art. 1 alin. (4)"
+            "article": "OUG 88/2025, art. I pct. 1 și 4 (art. 1 alin. 3, art. 4 alin. 1^1)"
           },
           {
-            "text": "Reducerea puterii din licență contează ca închidere; grupul poate funcționa în continuare",
+            "text": "ANRE poate reduce din oficiu puterea din licență, fără criterii",
             "major": true,
-            "article": "art. 1 alin. (3), art. 4 alin. (1¹)"
+            "article": "OUG 88/2025, art. I pct. 1 (art. 1 alin. 3-4)"
           },
           {
-            "text": "HG poate muta termenele noilor centrale și închiderii minelor, fără limită sau acord UE",
+            "text": "Amenda vizează operatorul pentru licența modificată de ANRE; rescrisă de OUG 20/2026",
+            "major": true,
+            "article": "OUG 88/2025, art. I pct. 9 (art. 20 alin. 2)"
+          },
+          {
+            "text": "Ținta de închidere pentru 2025 scade la 1.045 MW; 710 MW amânați la 31.08.2026",
             "major": false,
-            "article": "art. 4 alin. (9¹), art. 6 alin. (1¹)"
+            "article": "OUG 88/2025, art. I pct. 2-3 (art. 3 alin. 3, art. 4 alin. 1)"
           },
           {
-            "text": "Neclar dacă hotărârea de Guvern poate trece de termenul final 31.12.2032",
+            "text": "Acordul prealabil al ministerului, fără criterii sau termen; abrogat ulterior de OUG 20/2026",
             "major": false,
-            "article": "art. 3 alin. (1)"
+            "article": "OUG 88/2025, art. I pct. 4 (art. 4 alin. 1^1)"
           }
         ],
         "good": [
           {
-            "text": "Ținta totală de 4.920 MW rămâne; calendarul e decalat, nu abandonat",
-            "major": true,
-            "article": "art. 3 alin. (3), art. 4 alin. (1)"
+            "text": "Totalul de 4.920 MW de închis și termenul final 2030 rămân neschimbate",
+            "major": false,
+            "article": "OUG 88/2025, art. I pct. 2-3 (art. 3 alin. 3, art. 4 alin. 1)"
           },
           {
-            "text": "Pentru etapa 2025, ANRE nu poate majora ulterior puterea din licență",
-            "major": true,
-            "article": "art. 1 alin. (4)"
+            "text": "ANRE nu poate majora limita de putere din licență",
+            "major": false,
+            "article": "OUG 88/2025, art. I pct. 1 (art. 1 alin. 4)"
           },
           {
-            "text": "Articolul unic numește corect OUG 88/2025 și publicarea în Monitorul Oficial",
+            "text": "Articolul unic numește acum corect OUG 88/2025 și publicarea în Monitorul Oficial",
             "major": false,
             "article": "art. unic"
           }
@@ -90,13 +115,19 @@
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:30:47.353Z"
+      "schema": 4,
+      "basis": {
+        "a": "c2392ac7fd6e07c7",
+        "b": "751c50101db30fd9",
+        "findings": "cb93502e1402ffb2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:31:19.605Z"
     }
   ]
 }

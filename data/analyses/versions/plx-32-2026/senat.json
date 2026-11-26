@@ -2,14 +2,41 @@
   "billId": "PL-x 32/2026",
   "slug": "plx-32-2026",
   "version": "senat",
-  "updatedAt": "2026-10-29T05:43:15.803Z",
+  "updatedAt": "2026-11-24T15:16:04.161Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "senat",
+    "billChars": 708,
+    "ordinanceChars": 248692,
+    "memoChars": 45699,
+    "memoSupplied": 45699,
+    "marker": "SF-0D4F366B"
+  },
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/plx-32-2026.json",
+    "form": "senat",
+    "textHash": "0d4f366b3605f6bc",
+    "fetchedAt": "2026-11-19T10:42:45.955Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 15,
+    "articlesShown": 15,
+    "articleCap": 2830,
+    "articlesCut": 9,
+    "chars": 39828,
+    "truncated": false,
+    "included": true,
+    "key": "f90328fbb9b241d7"
+  },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 5,
     "riskLevel": "yellow",
-    "plainTitle": "Platformele de criptomonede vor raporta la ANAF tranzacțiile clienților (DAC8)",
-    "summaryTlDr": "Este o transpunere tehnică și obligatorie a Directivei DAC8. Nu introduce taxe noi, ci obligă furnizorii de criptoactive să trimită date la ANAF, iar ANAF le schimbă cu alte state. Riscurile reale țin de confidențialitatea datelor și de costurile de conformare ale platformelor. Nu am găsit capcane ascunse în textul analizat.",
-    "initiatorClaim": "Guvernul spune că transpune la termen Directiva (UE) 2023/2226 (DAC8) și standardele OCDE (CARF și Standardul Comun de Raportare revizuit). Scopurile declarate sunt evitarea infringementului și a penalităților UE, combaterea evaziunii din tranzacțiile cu criptoactive și susținerea aderării la OCDE.",
-    "realityCheck": "Legea aprobă fără modificări OUG 71/2025, aflată deja în vigoare din decembrie 2025. Mecanic, OUG extinde schimbul automat de informații fiscale în mai multe direcții. Furnizorii de servicii de criptoactive raportează la ANAF datele utilizatorilor și ale tranzacțiilor (art. 291⁶ și anexa nr. 6). Dividendele plătite în afara conturilor de custodie intră în categoriile schimbate cu statele UE (art. 291 alin. 1 lit. g). Deciziile fiscale anticipate privind rezidența persoanelor fizice intră și ele în schimbul automat. Nu se creează impozite noi, dar veniturile din cripto devin vizibile pentru fisc. Potrivit DAC8, utilizatorii vor trebui să le declare platformelor rezidența fiscală și codul de identificare fiscală.",
+    "plainTitle": "Platformele crypto vor raporta la ANAF tranzacțiile clienților (DAC8)",
+    "summaryTlDr": "Transpunere necesară și în mare parte fidelă a Directivei DAC8 și a standardului OCDE CARF, deci utilă contra evaziunii. Textul aduce însă două probleme serioase: blocarea administrativă a site-urilor în 24 de ore, fără garanții procedurale explicite, și amenzi rigide de până la 150.000 lei, care depășesc plafoanele generale. Redactarea are trimiteri greșite și conține mult comentariu OCDE copiat ca normă.",
+    "initiatorClaim": "Guvernul spune că transpune la termen DAC8 (Directiva 2023/2226), ca să evite infringementul și penalitățile UE și să respecte angajamentele de aderare la OCDE. Scopul declarat este ca ANAF să vadă veniturile din criptoactive și să le poată schimba cu celelalte state.",
+    "realityCheck": "Furnizorii și operatorii de criptoactive devin raportori fiscali, la fel ca băncile: aplică diligență fiscală, obțin declarații de rezidență, raportează anual până la 15 martie datele clienților și sumele agregate și păstrează evidențele 5–10 ani. Utilizatorul care nu dă datele este blocat de la schimburi după 60 de zile și două atenționări (art. 291^6 alin. 6). Operatorul neînregistrat poate fi blocat de furnizorii de internet în 24 de ore, la simpla solicitare a ANAF (alin. 19–20). Amenzile ajung la 150.000 lei și derogă expres de la plafonul general și de la regula dublului maximului din OG 2/2001 (art. 339 alin. 3–4).",
     "affectedGroups": [
       "Contabili & Fiscalitate",
       "IT & AI",
@@ -17,86 +44,96 @@
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
-      "articleRef": "Articol nou (Art. II) în legea de aprobare",
-      "proposalContent": "Art. II – În 30 de zile de la intrarea în vigoare a prezentei legi, ANAF publică pe site un ghid pentru utilizatorii de criptoactive: ce date raportează furnizorii potrivit art. 291⁶ și anexei nr. 6, scopurile utilizării, durata păstrării și cum se corectează datele eronate. Anual, ANAF publică statistici agregate privind raportările primite.",
-      "argumentation": "Raportarea DAC8 e obligatorie, dar utilizatorii de criptoactive nu știu ce date ajung la ANAF și cum le pot corecta. Un ghid public întărește previzibilitatea (art. 1 alin. 5 Constituție), transparența față de persoanele vizate (GDPR) și conformarea voluntară, fără costuri pentru furnizori și fără a modifica obligațiile din directivă.",
-      "otherComments": "Termenul pentru amendamente (18.02.2026) a expirat; ideea poate fi preluată de un deputat dacă procedura o mai permite sau într-o inițiativă ulterioară. Tehnic: în extras, art. 291 alin. (1) conține „normeleri” (probabil „normelor”), iar alin. (2) păstrează termenul deja trecut „înainte de 1 ianuarie 2024” – de verificat la redactarea finală."
+      "articleRef": "Art. I pct. 14 – art. 291^6 alin. (19)-(21) CPF",
+      "proposalContent": "Alin. (19) se completează: blocarea se dispune prin decizie motivată a A.N.A.F., comunicată operatorului, după un termen de 15 zile pentru conformare, și poate fi atacată în contencios administrativ. Se corectează trimiterile: alin. (11) și (22) lit. d) vor viza revocarea din alin. (18).",
+      "argumentation": "Blocarea unui site fără act motivat și fără cale de atac expresă afectează libertatea economică și accesul la informație (art. 45, 31, 53 Constituție), iar art. 115 alin. (6) limitează OUG în acest domeniu. DAC8 cere măsuri proporționale. Trimiterile actuale (alin. 11, 17, 18, 22) sunt circulare și afectează previzibilitatea legii.",
+      "otherComments": "Propunem gradarea amenzii de la art. 336 alin. (2) lit. u) pentru întârzieri de câteva zile, distinct de neraportare; corectarea trimiterii din anexa 6 sec. II B pct. 2 (alin. 10, nu 14); eliminarea formulărilor de comentariu OCDE („ar trebui”, exemple) din textul normativ al anexei 6."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "status": "ok",
-      "durationMs": 54355,
-      "riskScore": 4,
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 128759,
+      "sourceEndMarker": "SF-0D4F366B",
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Raportarea obligatorie către ANAF a tranzacțiilor cu criptomonede și schimbul internațional de date fiscale (DAC8)",
-      "verdictShort": "Legea transpune obligatoriu Directiva europeană DAC8 și standardele OCDE privind raportarea tranzacțiilor cu criptoactive către Fisc, fiind un pas firesc de aliniere europeană. Totuși, adoptarea ei pe ultima sută de metri prin OUG a lăsat operatorii fără timp de adaptare tehnică și fără norme secundare clare de la ANAF.",
-      "initiatorClaim": "Guvernul susține că actul normativ este urgent pentru a transpune Directiva (UE) 2023/2226 (DAC8) și standardele OCDE (CARF/SCR), evitând astfel sancțiuni de infringement de peste 1,6 milioane euro și combatând evaziunea fiscală din zona criptoactivelor.",
-      "realityCheck": "În realitate, deși Directiva DAC8 a fost adoptată în octombrie 2023, Guvernul a așteptat până pe 5 decembrie 2025 pentru a o transpune prin OUG, obligând furnizorii de criptoactive să colecteze date din 1 ianuarie 2026 fără ca infrastructura IT și formularele ANAF să fie gata. În plus, textul extinde schimbul automat de informații și asupra dividendelor plătite în afara conturilor de custodie, deciziilor privind rezidența fiscală și adreselor de blockchain.",
+      "plainTitle": "Raportarea tranzacțiilor crypto la ANAF, amenzi neplafonate și blocarea site-urilor în 24 de ore",
+      "verdictShort": "Transpunere obligatorie a directivei europene DAC8 și a standardelor OCDE privind criptoactivele, necesară pentru evitarea infringementului, dar adoptată prin OUG pe ultima sută de metri cu excese de forță administrativă. Legea introduce amenzi cumulative fără plafon maxim, blocarea platformelor crypto în 24 de ore fără ordin judecătoresc și contradicții privind intrarea în vigoare a sancțiunilor.",
+      "initiatorClaim": "Guvernul motivează OUG nr. 71/2025 prin obligația de a transpune Directiva (UE) 2023/2226 (DAC8) până la 31 decembrie 2025 și standardele OCDE (CARF/SCR), pentru a preveni evaziunea fiscală în zona criptoactivelor și a evita sancțiunile de infringement ale Comisiei Europene.",
+      "realityCheck": "Pe lângă instituirea schimbului automat de informații privind tranzacțiile crypto (din 2026) și deciziile fiscale transfrontaliere de peste 1,5 milioane EUR ale persoanelor fizice, ordonanța extinde sever puterile sancționatorii ale ANAF. Fără a schimba doar regimul crypto, textul elimină plafonul legal al cumulului de amenzi din OG 2/2001 și pentru bănci/platforme (art. 339 alin. 4), permite blocarea site-urilor și aplicațiilor operatorilor crypto de către furnizorii de internet în 24 de ore la simpla cerere a ANAF (fără instanță) și impune un termen de înregistrare de 30 de zile înainte ca ANAF să emită procedurile secundare (60 de zile).",
       "affectedGroups": [
         "Contabili & Fiscalitate",
         "IT & AI",
-        "IMM & Antreprenori"
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. I pct. 4 (art. 286 lit. bb-ee Cod procedură fiscală) introduce în sfera raportării fiscale adresele de registru distribuit (blockchain, conform Regulamentului MiCA), dividendele vărsate prin alte conturi decât cele de custodie și noțiunea de «client» în raport cu intermediarii ținuți de secretul profesional.",
-        "Art. I pct. 3 (art. 286 lit. n pct. 4) extinde schimbul automat de decizii fiscale transfrontaliere anticipate pentru a include informația dacă o persoană fizică are sau nu domiciliul fiscal în statul membru emitent.",
-        "Art. I pct. 5 (art. 291 alin. 2) conține un anacronism legislativ din copierea mecanică a directivei: ordonanța adoptată în decembrie 2025 impune ANAF să informeze Comisia Europeană «înainte de 1 ianuarie 2024»."
+        "Blocarea site-urilor și aplicațiilor fără ordin judecătoresc (art. 291^6 alin. 19-21): ANAF poate cere furnizorilor de internet să oprească în 24 de ore accesul la platformele operatorilor crypto neînregistrați sau cu înregistrarea revocată (extinzând mecanismul existent pentru platforme DAC7), fără control judiciar prealabil și fără garanții pentru fondurile utilizatorilor români.",
+        "Amenzi până la 150.000 lei și eliminarea plafonului la cumulul de contravenții (art. 336 alin. 2 lit. u și art. 339 alin. 3-4): prin derogare expresă de la art. 8 alin. (2) și art. 10 alin. (2) teza I din OG 2/2001, amenzile nu mai sunt plafonate la dublul maximului contravenției celei mai grave, regulă extinsă și asupra contravențiilor deja existente pentru instituții financiare și operatori de platforme (lit. ț, ț^1, ii).",
+        "Contradicție de aplicare în timp între Art. V și Art. VI: Art. V prevede că noile sancțiuni și derogări (art. I pct. 26-32) intră în vigoare la 30 de zile de la publicarea OUG (9 ianuarie 2026), dar Art. VI dispune că pct. 32 se aplică faptelor săvârșite și constatate după intrarea în vigoare a OUG (10 decembrie 2025), creând un conflict de neretroactivitate pe o fereastră de 30 de zile.",
+        "Capcană de conformare între Art. IV și Art. II: operatorii crypto vizați trebuie să se înregistreze în 30 de zile de la intrarea în vigoare a OUG (Art. IV), sub riscul amenzilor de 20.000-100.000 lei și al blocării site-ului, deși ANAF are 60 de zile pentru emiterea ordinelor de aplicare (Art. II), iar art. 291^6 alin. (10) le acordă termen până la sfârșitul perioadei de raportare.",
+        "Efecte pozitive și tehnice conforme UE: protejează secretul profesional al avocaților în raportările DAC6 (art. 291^4 alin. 8 lit. a, conform CJUE C-694/20), introduce Serviciul de Identificare gratuit pentru reducerea birocrației platformelor (Anexa 5) și evită dubla raportare între Anexa 1 (SCR) și Anexa 6 (crypto)."
       ],
-      "blindSpotsCaught": "Guvernul invocă «situația extraordinară» a iminenței infringementului la 31 decembrie 2025, deși a avut la dispoziție peste 2 ani (din 17 octombrie 2023) pentru a trece legea prin Parlament. Mai mult, chiar în preambulul OUG se recunoaște că ANAF abia urmează să își modernizeze infrastructura IT și să elaboreze formularele de colectare, transferând presiunea conformării pe operatorii privați.",
-      "constitutionalityNote": "Sub aspectul art. 115 alin. (4) din Constituție, urgența a fost creată artificial prin pasivitatea Guvernului timp de doi ani, deși jurisprudența CCR (Decizia nr. 60/2020) tolerează OUG-urile pentru evitarea infringementului iminent. Totuși, instituirea unor obligații fiscale complexe cu doar 21 de zile înainte de aplicare și cu termene retroactive (art. 291 alin. 2) afectează previzibilitatea legii (art. 1 alin. 5 din Constituție).",
-      "euLawNote": "Proiectul transpune fidel Directiva (UE) 2023/2226 (DAC8) și se corelează cu Regulamentul (UE) 2023/1114 (MiCA) și standardele OCDE (CARF și SCR revizuit). Fiind o transpunere directă a unui act obligatoriu al UE în materie de cooperare fiscală, nu necesită notificare separată TRIS (Directiva 2015/1535) și nu încalcă Directiva 2018/958.",
+      "blindSpotsCaught": "În Art. 305 lit. d) s-a introdus obligația ANAF de a păstra datele fiscale primite „pentru o perioadă care nu depășește perioada necesară, dar în niciun caz mai puțin de cinci ani”, fără a stabili o limită maximă expresă (spre deosebire de operatorii privați, plafonați la 5-10 ani în art. 291^6 alin. 7). De asemenea, Expunerea de motive are secțiunile 3 (impact socioeconomic și drepturi fundamentale) și 4 (impact bugetar, deși preambulul invocă modernizarea IT a ANAF) aproape complet goale, iar prin Art. 299 alin. (2^3) datele fiscale primite din alte state UE pot fi refolosite fără acordul statului sursă pentru aplicarea sancțiunilor internaționale (art. 215 TFUE).",
+      "constitutionalityNote": "Deși recursul la OUG pentru evitarea infringementului a fost admis de CCR (Decizia nr. 60/2020), Guvernul a avut peste doi ani de la adoptarea DAC8 (octombrie 2023) și a legiferat în ultimul moment. Pe fond, există riscuri reale privind: 1) art. 1 alin. (5) și art. 15 alin. (2) (calitatea legii și neretroactivitatea legii contravenționale) din cauza conflictului Art. V vs. Art. VI și a lipsei unui plafon maxim al amenzilor cumulate (art. 339 alin. 4); 2) art. 21, 31, 45 și 53 (accesul la justiție, libertatea economică și proporționalitatea) prin blocarea administrativă a site-urilor în 24h fără instanță (art. 291^6 alin. 19-20); 3) art. 26 (viața privată) prin absența unui termen maxim de stocare a datelor la ANAF (art. 305 lit. d).",
+      "euLawNote": "Proiectul transpune corect în liniile sale esențiale Directiva (UE) 2023/2226 (DAC8), corelează definițiile cu Regulamentul MiCA (UE) 2023/1114 și aliniază art. 291^4 la hotărârea CJUE C-694/20 (Orde van Vlaamse Balies) privind privilegiul avocatului. Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) nu este încălcată. În schimb, deși transpunerea strictă a directivelor UE este exceptată de la notificarea TRIS (Directiva (UE) 2015/1535), măsurile naționale autonome care vizează furnizorii de servicii digitale — precum blocarea în 24h a site-urilor/aplicațiilor prin ISP fără ordin judiciar și termenul național scurtat de 30 de zile din Art. IV — pot intra în tensiune cu garanțiile de proporționalitate ale pieței unice, ale Regulamentului (UE) 2022/2065 (DSA, art. 9) și ale principiului limitării stocării din GDPR (art. 5 alin. 1 lit. e).",
       "senatForm": {
-        "articleRef": "Art. unic (completare OUG nr. 71/2025)",
-        "proposalContent": "După art. I din OUG nr. 71/2025 se introduce o normă tranzitorie prin care sancțiunile pentru raportarea incompletă sau cu întârziere a tranzacțiilor cu criptoactive aferente anului 2026 nu se aplică dacă ANAF nu publică ordinul cu formatul tehnic de raportare și nu pune la dispoziție mediul de testare IT cu cel puțin 6 luni înainte de termenul de raportare.",
-        "argumentation": "OUG nr. 71/2025 a fost adoptată pe 5 decembrie 2025, cu doar 3 săptămâni înainte de 1 ianuarie 2026, deși Directiva DAC8 exista din octombrie 2023. Furnizorii de servicii cripto sunt obligați să colecteze date complexe fără ca ANAF să fi emis la timp formularele și specificațiile IT, fiind injust să suporte amenzi pentru întârzierile autorității fiscale.",
-        "otherComments": "Se impune și corectarea erorii materiale de la Art. I pct. 5 din OUG (art. 291 alin. 2 Cod procedură fiscală), care instituie în decembrie 2025 o obligație cu termen «Înainte de 1 ianuarie 2024», preluată mecanic din textul directivei, încălcând principiul neretroactivității și exigențele de tehnică legislativă din Legea nr. 24/2000."
-      }
+        "articleRef": "Art. I pct. 14 (art. 291^6 alin. 19-20)",
+        "proposalContent": "La art. 291^6 alin. (19)-(20), oprirea accesului la site-ul sau aplicația operatorului de criptoactive să se dispună doar prin decizie motivată a ANAF, încuviințată de instanță și comunicată operatorului, cu garanții pentru retragerea fondurilor utilizatorilor de bună-credință.",
+        "argumentation": "Blocarea unei platforme în 24 de ore printr-o simplă solicitare a ANAF, fără control judecătoresc și fără cale clară de contestare, afectează art. 21, 31, 45 și 53 din Constituție și poate bloca accesul utilizatorilor români la propriile active. DAC8 impune măsuri proporționale, nu blocare administrativă fără garanții procesuale.",
+        "otherComments": "Recomandăm și: 1) corelarea Art. VI cu Art. V pentru a elimina retroactivitatea pe 30 de zile a art. 339 alin. (3)-(4); 2) introducerea unui plafon maxim la cumulul amenzilor (art. 339 alin. 4) și a unei limite maxime de stocare a datelor (art. 305 lit. d); 3) alinierea termenului din Art. IV (30 zile) la ordinele ANAF din Art. II (60 zile)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "status": "ok",
-      "durationMs": 200378,
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Platformele de criptomonede vor raporta la ANAF tranzacțiile clienților (DAC8)",
-      "verdictShort": "Este o transpunere tehnică și obligatorie a Directivei DAC8. Nu introduce taxe noi, ci obligă furnizorii de criptoactive să trimită date la ANAF, iar ANAF le schimbă cu alte state. Riscurile reale țin de confidențialitatea datelor și de costurile de conformare ale platformelor. Nu am găsit capcane ascunse în textul analizat.",
-      "initiatorClaim": "Guvernul spune că transpune la termen Directiva (UE) 2023/2226 (DAC8) și standardele OCDE (CARF și Standardul Comun de Raportare revizuit). Scopurile declarate sunt evitarea infringementului și a penalităților UE, combaterea evaziunii din tranzacțiile cu criptoactive și susținerea aderării la OCDE.",
-      "realityCheck": "Legea aprobă fără modificări OUG 71/2025, aflată deja în vigoare din decembrie 2025. Mecanic, OUG extinde schimbul automat de informații fiscale în mai multe direcții. Furnizorii de servicii de criptoactive raportează la ANAF datele utilizatorilor și ale tranzacțiilor (art. 291⁶ și anexa nr. 6). Dividendele plătite în afara conturilor de custodie intră în categoriile schimbate cu statele UE (art. 291 alin. 1 lit. g). Deciziile fiscale anticipate privind rezidența persoanelor fizice intră și ele în schimbul automat. Nu se creează impozite noi, dar veniturile din cripto devin vizibile pentru fisc. Potrivit DAC8, utilizatorii vor trebui să le declare platformelor rezidența fiscală și codul de identificare fiscală.",
+      "durationMs": 65715,
+      "sourceEndMarker": "SF-0D4F366B",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Platformele crypto vor raporta la ANAF tranzacțiile clienților (DAC8)",
+      "verdictShort": "Transpunere necesară și în mare parte fidelă a Directivei DAC8 și a standardului OCDE CARF, deci utilă contra evaziunii. Textul aduce însă două probleme serioase: blocarea administrativă a site-urilor în 24 de ore, fără garanții procedurale explicite, și amenzi rigide de până la 150.000 lei, care depășesc plafoanele generale. Redactarea are trimiteri greșite și conține mult comentariu OCDE copiat ca normă.",
+      "initiatorClaim": "Guvernul spune că transpune la termen DAC8 (Directiva 2023/2226), ca să evite infringementul și penalitățile UE și să respecte angajamentele de aderare la OCDE. Scopul declarat este ca ANAF să vadă veniturile din criptoactive și să le poată schimba cu celelalte state.",
+      "realityCheck": "Furnizorii și operatorii de criptoactive devin raportori fiscali, la fel ca băncile: aplică diligență fiscală, obțin declarații de rezidență, raportează anual până la 15 martie datele clienților și sumele agregate și păstrează evidențele 5–10 ani. Utilizatorul care nu dă datele este blocat de la schimburi după 60 de zile și două atenționări (art. 291^6 alin. 6). Operatorul neînregistrat poate fi blocat de furnizorii de internet în 24 de ore, la simpla solicitare a ANAF (alin. 19–20). Amenzile ajung la 150.000 lei și derogă expres de la plafonul general și de la regula dublului maximului din OG 2/2001 (art. 339 alin. 3–4).",
       "affectedGroups": [
-        "Contabili & Fiscalitate",
         "IT & AI",
+        "Contabili & Fiscalitate",
         "IMM & Antreprenori",
-        "Justiție & Drepturi Civile"
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. I pct. 5 (art. 291 alin. 1 lit. g): dividendele plătite în alte conturi decât cele de custodie intră în schimbul automat cu statele UE. Fac excepție dividendele scutite de impozit pe profit potrivit art. 24 din Legea nr. 227/2015 (Codul fiscal).",
-        "Art. I pct. 3 (art. 286 lit. n pct. 4): deciziile fiscale anticipate care stabilesc dacă o persoană fizică are domiciliul fiscal în statul emitent intră în schimbul de informații. În practică, măsura vizează persoanele cu averi mari care cer astfel de decizii.",
-        "Art. I pct. 1 (art. 71 alin. 4): termenele de raportare pentru criptoactive (art. 291⁶) se aplică și schimbului cu state din afara UE, în cadrul OCDE (CARF), dacă instrumentul internațional nu prevede alte termene.",
-        "Art. I pct. 4 (art. 286 lit. dd–ee) introduce două definiții noi. Prima este «adresa registrului distribuit», cu trimitere la Regulamentul MiCA (UE) 2023/1114. A doua este «client», pentru intermediarii (de regulă avocați) care invocă secretul profesional la raportarea mecanismelor transfrontaliere (art. 291⁴).",
-        "Legea de aprobare nu adaugă și nu schimbă nimic: Articolul unic aprobă OUG 71/2025 în forma publicată în M. Of. nr. 1146 din 10.12.2025. Senatul a adoptat-o pe 2 februarie 2026."
+        "Art. 291^6 alin. (19)–(21): ANAF poate cere furnizorilor de comunicații electronice să oprească accesul la site-ul sau aplicația unui operator neînregistrat sau revocat. Termenul de executare este de 24 de ore, iar textul nu prevede o decizie motivată, o comunicare către operator sau o cale de atac specifică. Furnizorii care nu execută sunt sancționați (art. 336 alin. 1 lit. gg).",
+        "Art. 336 alin. (1) lit. kk) și alin. (2) lit. u): raportarea întârziată, cea incorectă și neraportarea se sancționează la fel, cu 50.000–150.000 lei. Nu există gradare pentru întârzieri minore. Art. 339 alin. (3)–(4) derogă de la art. 8 alin. (2) și art. 10 alin. (2) din OG 2/2001, deci amenzile pot depăși plafoanele generale și se pot cumula fără limita dublului maximului.",
+        "Art. 291^6 alin. (6): furnizorul este obligat să blocheze tranzacțiile de schimb ale clientului care nu furnizează datele de diligență fiscală după două atenționări și cel puțin 60 de zile. Măsura este preluată din DAC8 și are efect direct asupra utilizatorilor obișnuiți.",
+        "Art. 291^6 are trimiteri circulare și greșite. Alin. (11) și alin. (22) lit. d) vorbesc de revocarea făcută „conform alin. (17)”, alin. (17) trimite la revocarea „conform alin. (18)”, iar revocarea este reglementată efectiv în alin. (18). Anexa 6 sec. II B pct. 2 trimite la „alin. (14)” pentru numărul individual de identificare, care este alocat de fapt în alin. (10).",
+        "Art. IV impune operatorilor înregistrarea în 30 de zile de la intrarea în vigoare. Sancțiunile (art. I pct. 26–32) intră în vigoare după 30 de zile (art. V), iar ordinele ANAF de aplicare au termen de 60 de zile (art. II–III). Rezultă o perioadă în care obligațiile și amenzile se aplică înainte ca formularele și procedurile să existe."
       ],
-      "blindSpotsCaught": "1) Definiția «client» de la lit. ee) nu e întâmplătoare. Ea corectează efectul hotărârii CJUE C-694/20 (Orde van Vlaamse Balies, 2022), care a invalidat obligația avocaților de a-i notifica pe ceilalți intermediari. Acum avocatul își notifică doar clientul, ceea ce protejează secretul profesional. 2) Excepția de la art. 291 alin. (1) lit. g) pentru dividendele scutite potrivit art. 24 din Codul fiscal pare o precizare națională, fără corespondent evident în definiția din DAC8. Merită verificată pentru riscul unei transpuneri restrictive. 3) Anexa nr. 6, cu procedurile de diligență pentru cripto, și regimul sancțiunilor nu apar în extrasul analizat. Proporționalitatea amenzilor nu poate fi deci evaluată aici. DAC8 cere ca platforma să împiedice tranzacțiile de schimb ale utilizatorului care nu furnizează datele după două somații. Merită verificat cum a preluat OUG această regulă.",
-      "constitutionalityNote": "OUG invocă art. 115 alin. (4) și jurisprudența CCR (deciziile 15/2000, 802/2009, 1599/2010 și 60/2020). Această jurisprudență acceptă transpunerea prin OUG când infringementul este iminent. Termenul DAC8 era 31.12.2025, iar OUG a fost adoptată pe 5.12.2025, deci justificarea urgenței este solidă. Art. 115 alin. (6) interzice ordonanțele care afectează drepturile fundamentale. Transmiterea către ANAF a datelor utilizatorilor de criptoactive atinge viața privată (art. 26). Totuși, este o obligație impusă de dreptul UE (art. 148 alin. 2 și 4), are scop fiscal legitim și seamănă cu raportările bancare deja existente în Cod (CRS/DAC2). De aceea, riscul de neconstituționalitate e redus. Previzibilitatea (art. 1 alin. 5) este afectată doar minor. Trimiterile la definiții din anexe sunt greoaie, dar standard în acest domeniu. Problemele vizibile sunt mici: un termen deja trecut în art. 291 alin. (2) și o greșeală de redactare la alin. (1). Nu apar sarcini fiscale noi, deci art. 56 și art. 139 nu sunt atinse.",
-      "euLawNote": "Este transpunerea obligatorie a DAC8 (Directiva (UE) 2023/2226), armonizată la nivelul UE. Nu creează bariere naționale pe piața unică. Platformele autorizate MiCA raportează în statul membru de origine. DAC8 cere și operatorilor din afara UE care deservesc clienți din UE să se înregistreze într-un stat membru, ceea ce egalizează concurența. Directiva 2018/958 nu se aplică, pentru că nu se reglementează accesul la o profesie sau exercitarea ei. Nici notificarea TRIS (Directiva 2015/1535) nu pare necesară. Art. 7 exceptează măsurile prin care statele se conformează unor acte UE obligatorii. În plus, obligațiile de raportare fiscală nu sunt reguli tehnice privind serviciile societății informaționale. Pe date, transpunerea trebuie să respecte GDPR și Carta (art. 7-8), invocată de CJUE în C-694/20. OUG pare să preia corecția privind secretul profesional (lit. ee). Excepția națională de la art. 291 alin. (1) lit. g) merită verificată față de textul directivei.",
+      "blindSpotsCaught": "Anexa 6 preia aproape integral comentariile OCDE la CARF: exemple, formulări de tip „ar trebui”, trimiteri la „schema XML” și la regulile „fiecărei jurisdicții”. Normele devin astfel greu de distins de explicații, ceea ce afectează previzibilitatea, mai ales că abaterile de la anexă sunt contravenții de până la 150.000 lei (lit. ll). Momentul „utilizatorului preexistent” este ambiguu: definiția din sec. IV D pct. 4 indică 31.12.2025, iar sec. III A pct. 1 vorbește de utilizatori „preexistenți la 1 ianuarie 2027”. Art. 336 lit. t^5) introduce o contravenție pentru art. 62^1, articol pe care proiectul nu îl definește și nici nu îl modifică. În plus, OG 1/2026 a modificat deja trimiterile din art. 286, 301 și 305 (extinzându-le la art. 291^7), așa că legea de aprobare trebuie corelată cu forma actuală a Codului.",
+      "constitutionalityNote": "Folosirea OUG pentru transpunere sub amenințarea iminentă a infringementului este acceptată de jurisprudența CCR (deciziile 1599/2010 și 60/2020), deci urgența este justificată. Problema reală este art. 115 alin. (6): o OUG nu poate afecta drepturi fundamentale. Blocarea accesului la un site sau la o aplicație fără act motivat și fără control judecătoresc expres atinge libertatea economică (art. 45) și accesul la informație (art. 31) și ridică întrebări de proporționalitate (art. 53). Garanțiile procedurale ar trebui scrise explicit în lege, conform art. 21 și art. 52. Trimiterile încrucișate eronate din art. 291^6 și amestecul de normă cu comentariu din anexa 6 slăbesc claritatea și previzibilitatea cerute de art. 1 alin. (5). Lipsa gradării sancțiunilor poate fi contestată pe proporționalitate, deși nu atinge în sine pragul de neconstituționalitate.",
+      "euLawNote": "Textul transpune DAC8 și realiniază SCR/CRS la standardul OCDE 2023. Excepția avocatului de la notificarea altor intermediari (art. 291^4 alin. 8) corespunde hotărârii CJUE C-694/20. Directiva 2018/958 nu se aplică, pentru că proiectul nu reglementează accesul la o profesie. Pentru TRIS (2015/1535), măsurile care transpun un act UE obligatoriu sunt exceptate de la notificare (art. 7). Blocarea prin furnizorii de internet merge însă dincolo de litera DAC8, care cere măsuri „efective, proporționale și disuasive” și împiedicarea activității doar „în ultimă instanță”, coordonat la nivelul UE. Prin urmare, procedura națională trebuie să fie proporțională și compatibilă cu Carta drepturilor fundamentale (art. 16, 47) și cu DSA. Pe GDPR, art. 308 menține restrângerea drepturilor persoanelor vizate (art. 23 GDPR), ceea ce este permis, dar trebuie interpretat strict.",
       "senatForm": {
-        "articleRef": "Articol nou (Art. II) în legea de aprobare",
-        "proposalContent": "Art. II – În 30 de zile de la intrarea în vigoare a prezentei legi, ANAF publică pe site un ghid pentru utilizatorii de criptoactive: ce date raportează furnizorii potrivit art. 291⁶ și anexei nr. 6, scopurile utilizării, durata păstrării și cum se corectează datele eronate. Anual, ANAF publică statistici agregate privind raportările primite.",
-        "argumentation": "Raportarea DAC8 e obligatorie, dar utilizatorii de criptoactive nu știu ce date ajung la ANAF și cum le pot corecta. Un ghid public întărește previzibilitatea (art. 1 alin. 5 Constituție), transparența față de persoanele vizate (GDPR) și conformarea voluntară, fără costuri pentru furnizori și fără a modifica obligațiile din directivă.",
-        "otherComments": "Termenul pentru amendamente (18.02.2026) a expirat; ideea poate fi preluată de un deputat dacă procedura o mai permite sau într-o inițiativă ulterioară. Tehnic: în extras, art. 291 alin. (1) conține „normeleri” (probabil „normelor”), iar alin. (2) păstrează termenul deja trecut „înainte de 1 ianuarie 2024” – de verificat la redactarea finală."
-      }
+        "articleRef": "Art. I pct. 14 – art. 291^6 alin. (19)-(21) CPF",
+        "proposalContent": "Alin. (19) se completează: blocarea se dispune prin decizie motivată a A.N.A.F., comunicată operatorului, după un termen de 15 zile pentru conformare, și poate fi atacată în contencios administrativ. Se corectează trimiterile: alin. (11) și (22) lit. d) vor viza revocarea din alin. (18).",
+        "argumentation": "Blocarea unui site fără act motivat și fără cale de atac expresă afectează libertatea economică și accesul la informație (art. 45, 31, 53 Constituție), iar art. 115 alin. (6) limitează OUG în acest domeniu. DAC8 cere măsuri proporționale. Trimiterile actuale (alin. 11, 17, 18, 22) sunt circulare și afectează previzibilitatea legii.",
+        "otherComments": "Propunem gradarea amenzii de la art. 336 alin. (2) lit. u) pentru întârzieri de câteva zile, distinct de neraportare; corectarea trimiterii din anexa 6 sec. II B pct. 2 (alin. 10, nu 14); eliminarea formulărilor de comentariu OCDE („ar trebui”, exemple) din textul normativ al anexei 6."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "status": "ok",
-      "durationMs": 157797,
-      "riskScore": 5,
+      "durationMs": 154227,
+      "sourceEndMarker": "SF-0D4F366B",
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Raportarea tranzacțiilor cripto la ANAF, cu amenzi mari pentru furnizori",
-      "verdictShort": "Raportarea fiscală este utilă și urmărește aplicarea DAC8. Riscul moderat provine din cumularea amenzilor fără plafonul general și din măsurile de blocare a platformelor, care cer garanții clare de proporționalitate.",
-      "initiatorClaim": "Guvernul urmărește combaterea evaziunii fiscale prin raportarea criptoactivelor și extinderea schimbului internațional de informații. Invocă obligațiile europene, angajamentele OCDE și evitarea sancțiunilor pentru netranspunere.",
-      "realityCheck": "Articolul unic aprobă integral OUG nr. 71/2025, astfel că evaluarea trebuie să includă și dispozițiile absente din extrasul trunchiat. Reglementarea introduce obligații de raportare și verificare fiscală, fără să instituie prin acestea un nou impozit pe câștigurile cripto. Costurile informatice și administrative pot apăsa relativ mai mult asupra furnizorilor mici; veniturile bugetare suplimentare nu sunt cuantificate în materialul furnizat.",
+      "plainTitle": "Raportări cripto la ANAF, blocarea platformelor și amenzi cumulate",
+      "verdictShort": "Raportarea fiscală a criptoactivelor are un scop legitim și util. Riscurile principale sunt blocarea administrativă a platformelor și eliminarea plafonului general pentru cumulul anumitor amenzi, care justifică amendarea proiectului înainte de aprobare.",
+      "initiatorClaim": "Guvernul urmărește transpunerea DAC8 și aplicarea standardelor OCDE pentru identificarea veniturilor din criptoactive, combaterea evaziunii și îmbunătățirea schimbului internațional de informații fiscale. Invocă termenul european de transpunere și angajamentele pentru aderarea la OCDE.",
+      "realityCheck": "Forma Senatului aprobă OUG fără modificări: obligațiile instituite deja prin ordonanță sunt menținute, nu apar pentru prima dată prin legea de aprobare; consolidarea furnizată confirmă acest lucru, deși etichetează contradictoriu unele articole drept inexistente. Reglementarea impune colectarea și raportarea datelor, permite blocarea accesului la operatorii neconformi și înăsprește regimul contravențional, fără să introducă un impozit nou asupra criptoactivelor. Referirile din expunere la dubla impunere nu echivalează cu instituirea, prin aceste articole, a unei proceduri noi de eliminare a acesteia.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "IT & AI",
@@ -104,19 +141,72 @@
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Art. I pct. 29, 31 și 32: întârzierile, raportările incorecte și neraportarea pot atrage amenzi de 50.000–150.000 lei. Art. 339 alin. (4) înlătură plafonul general al cumulului pentru aceste abateri, ceea ce creează un risc de disproporționalitate. [Text oficial](https://www.senat.ro/legis/PDF/2025/25L585OG.PDF).",
-        "Art. I pct. 14, noul art. 291⁶ alin. (19)–(21): accesul la platformele operatorilor vizați poate fi oprit în 24 de ore pentru neînregistrare; este prevăzută și restabilirea accesului după înregistrare. Blocarea nu privește automat toate platformele cripto. [OUG nr. 71/2025](https://legislatie.just.ro/Public/FormaPrintabila/00000G36REYLXLJ7WXY280YGGK1E7KQ5).",
-        "Există garanții: art. 291⁶ alin. (6) condiționează restricționarea schimburilor utilizatorului de două atenționări și minimum 60 de zile; art. 308 alin. (3) impune informarea persoanei înaintea raportării datelor. [Text oficial](https://www.senat.ro/legis/PDF/2025/25L585OG.PDF)."
+        "Art. I pct. 14, art. 291⁶ alin. (17)-(21): ANAF poate solicita blocarea site-ului sau aplicației unui operator neînregistrat ori cu înregistrarea revocată, iar furnizorii de comunicații trebuie să execute în 24 de ore. Textul nu cere autorizare judiciară prealabilă și nu detaliază delimitarea tehnică, reevaluarea periodică sau prevenirea blocării unor resurse comune. Contenciosul administrativ general rămâne disponibil; lipsa unei proceduri speciale nu înseamnă absența oricărei căi de atac.",
+        "Art. I pct. 29-32: raportarea tardivă, incorectă, incompletă, neraportarea și încălcarea procedurilor pot atrage amenzi de 50.000-150.000 lei. Art. 339 alin. (4) elimină, pentru contravențiile enumerate, plafonul general al cumulului la dublul maximului amenzii celei mai grave. Limitele fiecărei amenzi și regulile generale de individualizare rămân aplicabile; textul nu stabilește automat câte o amendă pentru fiecare tranzacție.",
+        "Derogările art. 339 privesc și anumite contravenții ale instituțiilor financiare existente, nu exclusiv sectorul cripto. Ele sunt deja prezente în consolidarea furnizată, fiind introduse prin OUG; aprobarea simplă le menține. Acesta este un efect important aflat spre finalul ordonanței.",
+        "Anexa nr. 6 secțiunea II subsecțiunea D: furnizorii raportează către ANAF până la 15 martie pentru anul precedent, prima raportare vizând 2026. Termenul de nouă luni din art. 291⁶ alin. (5) privește schimbul dintre autorități, nu termenul acordat furnizorului. Colectarea datelor, verificarea rezidenței, evaluarea activelor și adaptarea sistemelor IT generează costuri reale, necuantificate în expunere.",
+        "Anexa nr. 6 secțiunea IV subsecțiunea C pct. 3: pragul de 50.000 USD privește categoria distinctă a plăților cu amănuntul. Nu este o scutire generală de raportare pentru tranzacțiile mai mici: acestea pot intra în celelalte categorii de schimburi sau transferuri.",
+        "Art. 291⁶ alin. (6) interzice efectuarea tranzacțiilor de schimb dacă utilizatorul nu furnizează informațiile cerute, după două atenționări și minimum 60 de zile de la solicitarea inițială. Nu dispune confiscarea activelor și nu trebuie prezentat drept o interdicție generală de retragere a acestora.",
+        "Art. 291⁶ alin. (2) indică transmiterea către toate celelalte state membre, fără delimitarea explicită a destinatarilor relevanți prin rezidența fiscală. Această formulare necesită verificare și corelare cu DAC8, pentru a evita o distribuire excesivă a datelor personale.",
+        "Art. 291⁶ alin. (7) impune furnizorilor păstrarea evidențelor între cinci și zece ani. Art. 305 lit. d) stabilește pentru autoritate minimum cinci ani și limita necesității, fără un maxim numeric. GDPR, secretul profesional și garanțiile de securitate din articolele nemodificate continuă să se aplice; nu există un drept general al ANAF de a păstra orice date nelimitat.",
+        "Art. II-IV: înregistrarea tranzitorie este cerută în 30 de zile, în timp ce unele proceduri ANAF pot fi emise în 60 de zile. Trebuie clarificate aplicarea la operatorii existenți și disponibilitatea mecanismului de înregistrare. Aprobarea ordonanței nu repornește aceste termene.",
+        "Art. V amână cu 30 de zile intrarea în vigoare a dispozițiilor contravenționale, inclusiv derogările de la plafonarea amenzilor. Art. VI trebuie corelat explicit cu acest moment, pentru a exclude aplicarea regimului mai sever unor fapte anterioare intrării sale în vigoare, chiar dacă sunt constatate ulterior.",
+        "Anexa nr. 6 secțiunea I subsecțiunea G permite evitarea raportării repetitive prin notificare, dar precizările de la I.5 lit. f) adaugă o excepție aparent contradictorie pentru anumite legături cu România. În secțiunea II, explicația B.1 pct. 2 pare să extindă și scutirea privind NIF față de condițiile restrictive din B pct. 4. Aceste necorelări pot produce raportări duble sau omisiuni și trebuie confruntate cu originalul oficial.",
+        "Art. 291¹ alin. (6) privește valoarea tranzacțiilor de peste 1,5 milioane euro, nu un prag general al averii persoanei. Deciziile privind rezidența fiscală intră distinct în schimbul de informații, fără acel prag. Totodată, raportarea unui transfer cripto nu dovedește singură existența unui venit impozabil."
       ],
-      "blindSpotsCaught": "Termenul de 1 ianuarie 2024, reluat la art. 291 alin. (2), nu dovedește singur retroactivitate: poate reprezenta păstrarea unei obligații istorice. În schimb, prezentarea infringementului și a sancțiunilor ca efecte automate este juridic excesivă: sesizarea Curții presupune etape procedurale, iar sancțiunile sunt stabilite jurisdicțional. [Art. 258 TFUE](https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:12016E258), [art. 260 TFUE](https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:12016E260).",
-      "constitutionalityNote": "Nu rezultă o neconstituționalitate evidentă a raportării fiscale. Art. 1 alin. (5) cere însă obligații și sancțiuni previzibile, iar cumulul amenzilor și blocarea accesului trebuie examinate prin proporționalitate și acces efectiv la justiție. Art. 23 alin. (12) privește legalitatea pedepsei; nu transformă automat aceste contravenții în infracțiuni. Pentru art. 115 alin. (4), apropierea termenului european susține urgența, dar nu înlocuiește demonstrarea situației extraordinare și a imposibilității amânării; aceasta este exigența desprinsă din [Decizia CCR nr. 60/2020, par. 59–60](https://legislatie.just.ro/Public/DetaliiDocument/225466).",
-      "euLawNote": "DAC8 justifică raportarea, dar art. 25a din Directiva 2011/16/UE, astfel modificat, cere sancțiuni efective, proporționale și disuasive, fără să impună cumul nelimitat. [DAC8](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L2226). Directiva 2018/958 privește restricțiile asupra profesiilor reglementate; raportarea fiscală analizată nu declanșează, prin ea însăși, acest test special. [Art. 2](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32018L0958). TRIS nu devine obligatoriu doar fiindcă sunt implicate servicii digitale: art. 7 alin. (1) lit. a) din Directiva 2015/1535 exceptează măsurile care execută acte obligatorii ale UE. Eventualele cerințe tehnice naționale suplimentare trebuie analizate distinct, fără a presupune existența unei încălcări. [Directiva TRIS](https://eur-lex.europa.eu/legal-content/eng/TXT/?uri=CELEX:32015L1535). Nu este identificat un monopol legal; costurile fixe de conformare pot însă dezavantaja operatorii mici.",
+      "blindSpotsCaught": "Aprobarea fără amendamente trebuie deosebită de rescrierea Codului: nu rezultă automat că sunt înlăturate intervențiile ulterioare ale OG nr. 1/2026 privind art. 291⁷. Capcana materială din final este derogarea de la plafonul cumulului amenzilor, inclusiv pentru unele raportări financiare tradiționale. Abrogarea din anexa nr. 5 privește un punct al procedurii de identificare, nu eliminarea generală a raportării platformelor; mecanismul alternativ este Serviciul de Identificare. Erorile evidente de OCR nu sunt tratate, singure, drept vicii ale actului oficial.",
+      "constitutionalityNote": "Art. 1 alin. (5) impune corelarea termenelor, trimiterilor și excepțiilor, mai ales când încălcarea lor atrage sancțiuni. Blocarea platformelor trebuie examinată prin art. 21, 26, 45, 52 și, după caz, art. 53: scopul fiscal este legitim, dar întinderea măsurii, necesitatea și controlul efectiv trebuie să fie previzibile. Lipsa autorizării judiciare prealabile nu dovedește singură neconstituționalitatea, însă executarea în 24 de ore amplifică importanța garanțiilor. Cumulul amenzilor necesită o analiză de proporționalitate și respectarea art. 15 alin. (2); art. 23 alin. (12) nu transformă automat orice contravenție într-o pedeapsă penală. Pentru OUG trebuie verificate distinct art. 115 alin. (4) și (6): apropierea termenului european nu demonstrează singură situația extraordinară, iar eventualele afectări ale drepturilor nu sunt vindecate automat prin aprobarea parlamentară. Datele furnizate nu permit constatarea categorică a neconstituționalității întregului act.",
+      "euLawNote": "DAC8 justifică extinderea raportării și cere măsuri efective, proporționale și disuasive; invocarea sa nu justifică automat orice cuantum, cumul sau modalitate națională de blocare. Trebuie verificată conformitatea destinatarilor schimbului de date cu directiva și respectarea GDPR, inclusiv minimizarea, durata păstrării și garanțiile transferurilor către state terțe. Directiva 2018/958 privește accesul la profesii reglementate și exercitarea lor: simpla instituire a raportării fiscale pentru furnizori cripto nu dovedește aplicabilitatea sa. Nici TRIS 2015/1535 nu se aplică automat deoarece sunt implicate platforme digitale; trebuie analizate regulile specifice serviciilor, regimul serviciilor financiare și excepția pentru executarea obligațiilor UE, separat pentru opțiunile naționale suplimentare. Nu rezultă un monopol sau o taxă nouă de acces, însă costurile fixe și sancțiunile pot afecta mai puternic operatorii mici. Verificarea online nu a fost disponibilă; nu afirm existența sau absența unei notificări TRIS.",
       "senatForm": {
-        "articleRef": "Art. unic: OUG nr. 71/2025, art. I pct. 32",
-        "proposalContent": "La art. I pct. 32, art. 339 alin. (4) va avea următorul cuprins: «(4) Pentru contravențiile prevăzute la art. 336 alin. (1) lit. ț), ț¹) și ii), amenzile se cumulează fără plafonul prevăzut la art. 10 alin. (2) prima teză din Ordonanța Guvernului nr. 2/2001.»",
-        "argumentation": "Se restabilește plafonul general al cumulului amenzilor pentru abaterile privind raportarea criptoactivelor. DAC8 cere sancțiuni efective, proporționale și disuasive, fără să impună cumul nelimitat. Măsura reduce riscul unei poveri excesive pentru operatorii mici, păstrând obligațiile de raportare.",
-        "otherComments": "Propunere pentru Comisia pentru buget, finanțe și bănci a Camerei Deputaților, preluabilă de un deputat. Evaluarea privește forma Senatului și ordonanța integrală verificată oficial; extrasul furnizat este trunchiat. Termenul indicat pentru amendamente, 18.02.2026, este depășit."
-      }
+        "articleRef": "Art. I pct. 14: art. 291⁶ alin. (19)",
+        "proposalContent": "(19) În cazurile de la alin. (17), ANAF solicită furnizorilor blocarea numai în baza unei hotărâri a instanței de contencios administrativ, după notificarea operatorului și 30 de zile pentru conformare. Instanța verifică proporționalitatea, identifică resursele vizate și limitează măsura la 30 de zile, cu prelungire motivată.",
+        "argumentation": "Blocarea afectează activitatea operatorului și accesul clienților. Controlul judiciar anterior, notificarea și limitarea duratei permit verificarea necesității măsurii și reduc riscul blocării excesive. Propunerea întărește garanțiile art. 21, 45 și 52 din Constituție, păstrând instrumentul de conformare fiscală.",
+        "otherComments": "Se păstrează obligațiile de executare și restabilire a accesului în 24 de ore din alin. (20)-(21). Separat, se recomandă plafonarea cumulului amenzilor și corelarea art. IV-VI. Trimiterile și pasajele deteriorate din extras trebuie confruntate cu Monitorul Oficial înaintea depunerii amendamentelor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-11-19T12:36:18.235Z",
+      "method": "whole-text-v1",
+      "textChars": 249400,
+      "form": "senat",
+      "agyModel": "gemini-4-hydrogen-high",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "corrections": 0,
+      "replacedAt": "2026-11-24T15:16:04.161Z",
+      "reasons": [
+        "model"
+      ]
+    },
+    {
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-10-29T05:43:15.803Z",
+      "method": "first-14k",
+      "textChars": null,
+      "form": "senat",
+      "agyModel": "gemini-4-argon-high",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 5
+      },
+      "corrections": 0,
+      "replacedAt": "2026-11-19T12:36:18.235Z",
+      "reasons": [
+        "metoda",
+        "model"
+      ],
+      "backfilled": true
+    }
+  ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-414-2026",
   "billId": "PL-x 414/2026",
-  "updatedAt": "2026-10-29T12:35:40.295Z",
+  "updatedAt": "2026-11-26T12:16:04.141Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L233FG.PDF",
       "source": "senat.ro",
-      "riskScore": 7.3,
+      "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "ONG-urile ar trebui să publice numele tuturor donatorilor, fără niciun prag",
-      "summaryTlDr": "Transparența banilor publici primiți de ONG-uri e un scop legitim. Textul însă cere publicarea online a numelui fiecărui donator și membru cotizant, indiferent de sumă, fără prag, fără termene și fără sancțiune. Așa cum e scris, intră disproporționat în viața privată și în libertatea de asociere și e vulnerabil la CCR și în fața dreptului UE.",
+      "plainTitle": "Toți donatorii ONG-urilor, cu numele pe site-ul Ministerului Finanțelor",
+      "summaryTlDr": "Expunerea de motive vorbește despre banii publici și europeni. Textul legii obligă însă orice asociație să publice numele fiecărui om care i-a dat bani, fără prag și fără excepții. Transparența banilor publici e legitimă, dar deconspirarea tuturor donatorilor e disproporționată, adesea imposibil de aplicat și contrară jurisprudenței CJUE.",
       "scores": {
-        "agy": 8,
+        "agy": null,
         "claude": 7,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/10/4/se447.pdf",
       "source": "cdep.ro",
-      "riskScore": 8.3,
+      "riskScore": 8,
       "riskLevel": "red",
-      "plainTitle": "ONG-urile, obligate să-și publice anual finanțatorii, sub amenințarea desființării automate",
-      "summaryTlDr": "Transparența banilor ONG-urilor e un scop legitim, iar textul tratează la fel sursele românești și pe cele străine. Legea e însă vagă, publică pe site-ul ANAF numele donatorilor fără limită de timp și pedepsește o declarație nedepusă cu suspendarea și apoi dizolvarea automată a organizației, fără judecător. Sancțiunea este disproporționată.",
+      "plainTitle": "ONG-urile care nu-și declară anual finanțatorii sunt suspendate, iar după un an se desființează automat",
+      "summaryTlDr": "Transparența finanțării ONG-urilor este un scop legitim, dar mijloacele sunt disproporționate. Proiectul publică pe site-ul ANAF numele donatorilor persoane fizice și desființează automat, fără judecător, orice asociație care întârzie o declarație.",
       "scores": {
         "agy": 9,
         "claude": 7,
-        "codex": 9
-      }
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,50 +47,50 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Senatul a adăugat suspendarea și dizolvarea automată a ONG-urilor care nu-și declară finanțatorii",
-      "summary": "Acum, o asociație sau fundație care nu depune declarația de venituri e suspendată de drept și dizolvată după un an, fără instanță. Donatorii persoane fizice cu sume de până la 5.000 lei nu mai sunt identificați, dar ceilalți apar în continuare cu numele, acum pe site-ul ANAF.",
+      "headline": "Asociațiile care nu declară finanțatorii riscă suspendarea și dizolvarea de drept",
+      "summary": "Acum, asociațiile și fundațiile care nu depun declarația anuală a finanțărilor sunt suspendate automat și, după un an, dizolvate de drept. În schimb, donatorii persoane fizice se declară doar peste 5.000 de lei, iar declarația merge la ANAF.",
       "changes": [
         {
-          "title": "ONG-urile pot fi suspendate și dizolvate fără instanță",
-          "text": "Inițial nu exista nicio sancțiune. Acum, art. 48² alin. (3): fără declarație, activitatea se suspendă de drept, iar după un an organizația e dizolvată de drept, fără somație sau instanță.",
+          "title": "Suspendare și dizolvare automată pentru cine nu declară",
+          "text": "Art. 48² alin. (3) e nou: dacă asociația nu depune declarația, activitatea e suspendată de drept până la conformare, cel mult un an, apoi entitatea e dizolvată de drept.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 48² alin. (3)",
           "before": null,
-          "after": "Nerespectarea obligației prevăzute la alin.(1) atrage suspendarea de drept a activității persoanei juridice până la momentul conformării, dar nu mai mult de un an, după care aceasta este dizolvată de drept.",
+          "after": "(3) Nerespectarea obligației prevăzute la alin.(1) atrage suspendarea de drept a activității persoanei juridice până la momentul conformării, dar nu mai mult de un an, după care aceasta este dizolvată de drept.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Micii donatori persoane fizice nu mai sunt identificați",
-          "text": "Art. 48² alin. (1): inițial orice persoană fizică era identificată; acum doar pentru sume de peste 5.000 lei. Nu e clar dacă pragul e pe donație sau anual, iar persoanele juridice rămân fără prag.",
+          "title": "Donatorii persoane fizice se declară doar peste 5.000 lei",
+          "text": "Art. 48² alin. (1): identitatea persoanelor fizice se cere doar pentru sume peste 5.000 de lei, nu la orice cotizație. Nu e clar dacă pragul e pe donație sau pe an; firmele se declară de la primul leu.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 48² alin. (1)",
-          "before": "cu precizarea tuturor elementelor de identificare ale persoanelor fizice și juridice",
-          "after": "cu precizarea tuturor elementelor de identificare ale persoanelor fizice - pentru sume mai mari de 5.000 de lei, și juridice",
+          "before": "cu precizarea tuturor elementelor de identificare ale persoanelor fizice și juridice.",
+          "after": "cu precizarea tuturor elementelor de identificare ale persoanelor fizice - pentru sume mai mari de 5.000 de lei, și juridice.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Declarație anuală pentru veniturile din anul anterior",
-          "text": "Art. 48² alin. (1): lista fără perioadă devine o declarație anuală pentru veniturile din anul anterior. Lipsind o normă tranzitorie, prima declarație ar cuprinde donații dinainte de lege.",
+          "title": "Declarație anuală, pentru veniturile din anul anterior",
+          "text": "Art. 48² alin. (1): în loc de o listă a tuturor veniturilor, fără perioadă precizată, se depune anual o declarație pentru veniturile din anul anterior.",
           "effect": "neutru",
           "major": false,
           "article": "art. 48² alin. (1)",
-          "before": "au obligația să întocmească o listă care să evidențieze toate veniturile și sursele de finanțare ale acestora, indiferent de proveniența lor",
-          "after": "au obligația să depună anual, o declarație cu privire la toate veniturile și sursele de finanțare ale acestora din anul anterior, indiferent de proveniența lor",
+          "before": "au obligația să întocmească o listă care să evidențieze toate veniturile și sursele de finanțare ale acestora",
+          "after": "au obligația să depună anual, o declarație cu privire la toate veniturile și sursele de finanțare ale acestora din anul anterior",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
           "title": "Declarația merge la ANAF, nu la Ministerul Finanțelor",
-          "text": "Art. 48² alin. (2): declarația se depune la structurile teritoriale ANAF și se publică pe site-ul ANAF, nu pe al Ministerului Finanțelor Publice. Numele persoanelor fizice se publică în continuare.",
+          "text": "Art. 48² alin. (2): declarația se depune la structurile teritoriale ANAF și se publică pe site-ul ANAF, în loc de Ministerul Finanțelor Publice. Numele donatorilor se publică în continuare.",
           "effect": "neutru",
           "major": false,
           "article": "art. 48² alin. (2)",
-          "before": "Lista se depune la Ministerul Finanțelor Publice odată cu situațiile financiare anuale și se publică într-o secțiune specială pe pagina de internet a Ministerului Finanțelor Publice.",
-          "after": "Declarația se depune la structurile territoriale ale Agenției Naționale de Administrare Fiscală odată cu situațiile financiare anuale și se publică într-o secțiune specială pe pagina de internet a Agenției Naționale de Administrare Fiscală.",
+          "before": "(2) Lista se depune la Ministerul Finanțelor Publice odată cu situațiile financiare anuale și se publică într-o secțiune specială pe pagina de internet a Ministerului Finanțelor Publice.",
+          "after": "(2) Declarația se depune la structurile territoriale ale Agenției Naționale de Administrare Fiscală odată cu situațiile financiare anuale și se publică într-o secțiune specială pe pagina de internet a Agenției Naționale de Administrare Fiscală.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -90,84 +98,74 @@
       "remaining": {
         "problems": [
           {
-            "text": "Suspendare și dizolvare de drept fără somație, amendă sau hotărâre judecătorească",
+            "text": "Suspendare și dizolvare de drept, fără să se spună cine constată și cum",
             "major": true,
             "article": "art. 48² alin. (3)"
           },
           {
-            "text": "Numele donatorilor se publică pe site-ul ANAF fără limită de timp",
+            "text": "Sancțiune maximă pentru o simplă omisiune, ocolind dizolvarea prin instanță",
+            "major": true,
+            "article": "art. 48² alin. (3)"
+          },
+          {
+            "text": "Nu e reglementat ce se întâmplă cu contractele, angajații și granturile în curs",
+            "major": true,
+            "article": "art. 48² alin. (3)"
+          },
+          {
+            "text": "Numele donatorilor se publică pe internet și pot dezvălui religia, opiniile sau sănătatea",
             "major": true,
             "article": "art. 48² alin. (2)"
           },
           {
-            "text": "Apariția pe listă poate dezvălui sănătatea, credința sau orientarea donatorilor",
+            "text": "Datele de identificare ale donatorilor ajung la ANAF fără reguli de acces sau păstrare",
             "major": true,
+            "article": "art. 48² alin. (1)"
+          },
+          {
+            "text": "Declarația vizează anul anterior: se pot publica donatori care contau pe confidențialitate",
+            "major": true,
+            "article": "art. 48² alin. (1)"
+          },
+          {
+            "text": "Prag ambiguu de 5.000 lei: nu e clar dacă e pe donație sau anual",
+            "major": true,
+            "article": "art. 48² alin. (1)"
+          },
+          {
+            "text": "„Protejarea datelor, cu excepția numelui” se contrazice: numele e dată personală",
+            "major": false,
             "article": "art. 48² alin. (2)"
           },
           {
-            "text": "Persoanele juridice finanțatoare se identifică la orice sumă, fără prag",
-            "major": true,
-            "article": "art. 48² alin. (1)"
-          },
-          {
-            "text": "„Toate veniturile” poate cuprinde cotizații, dobânzi și clienții activității economice",
-            "major": true,
-            "article": "art. 48² alin. (1)"
-          },
-          {
-            "text": "„Elementele de identificare” nedefinite: ONG-urile ar putea colecta CNP-uri, contrar minimizării GDPR",
-            "major": true,
-            "article": "art. 48² alin. (1)"
-          },
-          {
-            "text": "Fără normă tranzitorie: prima declarație vizează donații făcute înainte de lege",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Neclar ce devin angajații, contractele, proiectele UE și serviciile sociale la suspendare",
-            "major": true,
-            "article": "art. 48² alin. (3)"
-          },
-          {
-            "text": "Nu se precizează cine constată suspendarea activității",
-            "major": false,
-            "article": "art. 48² alin. (3)"
-          },
-          {
-            "text": "Neclar dacă pragul de 5.000 lei e pe donație sau anual; ocolire prin fracționare",
+            "text": "Firmele donatoare se declară de la primul leu, fără niciun prag",
             "major": false,
             "article": "art. 48² alin. (1)"
           },
           {
-            "text": "Lipsesc formatul declarației, termenul de publicare și normele de aplicare",
-            "major": false,
-            "article": "art. 48²"
-          },
-          {
-            "text": "Obligație împovărătoare pentru ONG-urile mici, fără personal",
+            "text": "„Indiferent de proveniență” cuprinde și cotizațiile membrilor",
             "major": false,
             "article": "art. 48² alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Persoanele fizice cu sume de până la 5.000 lei nu mai sunt identificate",
+            "text": "Donatorii persoane fizice sub 5.000 de lei nu mai trebuie identificați",
             "major": true,
             "article": "art. 48² alin. (1)"
           },
           {
-            "text": "Perioada e clară: declarație anuală pentru veniturile din anul anterior",
+            "text": "Suspendarea încetează la conformare, deci asociația își poate relua activitatea",
+            "major": false,
+            "article": "art. 48² alin. (3)"
+          },
+          {
+            "text": "Declarație anuală, depusă odată cu situațiile financiare, pentru o perioadă clară",
             "major": false,
             "article": "art. 48² alin. (1)"
           },
           {
-            "text": "Se știe unde se depune: la ANAF, odată cu situațiile financiare",
-            "major": false,
-            "article": "art. 48² alin. (2)"
-          },
-          {
-            "text": "În afară de nume, datele personale ale donatorilor nu se publică",
+            "text": "Publicul poate vedea finanțările mari și pe cele venite de la firme",
             "major": false,
             "article": "art. 48² alin. (2)"
           }
@@ -177,11 +175,17 @@
       "diff": {
         "added": 7,
         "removed": 5,
-        "same": 0
+        "same": 0.22
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:33:50.896Z"
+      "schema": 4,
+      "basis": {
+        "a": "d86f1c3d86b4354b",
+        "b": "5588bf2bc5fe78ba",
+        "findings": "fd5f3457b697296c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:16:04.141Z"
     }
   ]
 }

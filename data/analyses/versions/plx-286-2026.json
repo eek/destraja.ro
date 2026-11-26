@@ -1,37 +1,45 @@
 {
   "slug": "plx-286-2026",
   "billId": "PL-x 286/2026",
-  "updatedAt": "2026-10-29T12:57:22.445Z",
+  "updatedAt": "2026-11-26T12:19:00.692Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L126FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
-      "riskLevel": "yellow",
-      "plainTitle": "Ordonanța de austeritate pentru primării: mai puține posturi, taxe locale strânse mai dur, descentralizare mai rapidă",
-      "summaryTlDr": "O ordonanță-omnibus de austeritate pentru administrația locală, adoptată în regim de urgență. Unele simplificări sunt utile, dar textul amestecă tăieri de posturi, colectare forțată și reguli de patrimoniu, iar fragmentele vizibile au formulări defectuoase. Riscul vine din numărul mare de măsuri cu efect direct asupra angajaților și contribuabililor, trecute fără dezbatere, nu dintr-o capcană anume.",
+      "riskScore": 8.5,
+      "riskLevel": "red",
+      "plainTitle": "Austeritate în administrație și încasare dură a taxelor locale: permis suspendat pentru amenzi, popriri pe ajutoare, liste de datornici",
+      "summaryTlDr": "O ordonanță-ghiveci care pune lângă simplificări utile (transferuri de bunuri mai ușoare, cabinete politice mai mici) pârghii de încasare disproporționate. Printre ele: permis luat fără plafon pentru amenzi neplătite, popriri pe indemnizația pentru handicap grav și pe venitul minim, cumpărări anulate pentru datorii ale cumpărătorului. Ordonanța e deja în vigoare, iar Camera decide acum dacă o face definitivă în forma aceasta.",
       "scores": {
-        "agy": 6,
-        "claude": 6,
-        "codex": 4
-      }
+        "agy": null,
+        "claude": 8,
+        "codex": 9
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/80/6/se306.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Primăriile strâng cureaua: mai puține posturi, colectare mai dură, descentralizare pe repede-înainte",
-      "summaryTlDr": "Ordonanță-omnibus de austeritate pentru primării, trecută tacit de Senat. Partea vizibilă e în mare tehnică: descentralizarea se simplifică, dar costurile trebuie în continuare identificate. Redactarea e neglijentă, iar măsurile care îi ating direct pe oameni (posturi, salarii, condiționarea unor operațiuni de plata datoriilor) apar doar în preambul și nu pot fi verificate în extras.",
+      "riskScore": 8.3,
+      "riskLevel": "red",
+      "plainTitle": "Ordonanța „trenuleț” a austerității locale: posturi tăiate cu 30%, permis suspendat pentru amenzi neplătite, popriri pe ajutoarele sociale",
+      "summaryTlDr": "Unele măsuri sunt utile: debirocratizarea transferurilor de bunuri, închirierea fără licitație între instituții, plata a jumătate din amendă și finanțarea consorțiilor. Altele sunt grave: un set de mijloace coercitive de colectare (poprirea indemnizației persoanelor cu handicap grav și a VMI, suspendarea dreptului de a conduce după o grilă automată, nulitatea vânzărilor pentru cumpărătorii cu datorii, publicarea domiciliului debitorilor) adoptate prin OUG, unde atingerea drepturilor fundamentale este interzisă.",
       "scores": {
-        "agy": 6,
-        "claude": 5,
-        "codex": 7
-      }
+        "agy": 8,
+        "claude": 8,
+        "codex": 9
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit, fără nicio modificare: OUG 7/2026 se aprobă ca în forma inițiatorului",
-      "summary": "Senatul nu a votat, așa că proiectul s-a considerat adoptat tacit, în forma inițiatorului. Ordonanța se aprobă fără modificări. S-au adăugat doar data ordonanței și Monitorul Oficial în care a fost publicată, deci riscurile rămân aceleași.",
+      "headline": "Senatul a adoptat tacit ordonanța, fără nicio modificare a textului",
+      "summary": "Senatul nu a schimbat nimic de fond: ordonanța a fost adoptată tacit, în forma inițială. Rămân poprirea indemnizației de handicap grav și a venitului minim pentru taxe locale, pierderea permisului pentru amenzi neplătite și nulitatea vânzărilor pentru datorii locale ale cumpărătorului.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nicio obligație expresă de menținere a posturilor preluate, deși Expunerea o promite",
+            "text": "Indemnizația de handicap grav poprită pentru taxe locale, reținută chiar de primăria plătitoare",
             "major": true,
-            "article": "art. I pct. 5 (art. 79¹ Cod adm.)"
+            "article": "art. XII (art. 43^1 din Legea nr. 448/2006)"
           },
           {
-            "text": "După 31 decembrie a anului următor, posturile preluate intră brusc în plafon",
+            "text": "Venitul minim de incluziune poate fi poprit pentru impozite și taxe locale",
             "major": true,
-            "article": "art. I pct. 5 (art. 79¹ Cod adm.)"
+            "article": "art. XIII (art. 80^1 din Legea nr. 196/2016)"
           },
           {
-            "text": "Asociațiile și fundațiile de utilitate publică intră în definiție, cu efect neexplicat",
+            "text": "Pierderea automată a dreptului de a conduce pentru amenzi neplătite, fără plafon",
             "major": true,
-            "article": "art. I pct. 1 (art. 5 lit. aa) Cod adm.)"
+            "article": "art. XVII"
           },
           {
-            "text": "Senatul nu a votat; adoptat tacit, iar dezbaterea reală rămâne doar la Cameră",
-            "major": false,
-            "article": null
+            "text": "Nu e clar dacă plângerea contravențională suspendă pierderea dreptului de a conduce",
+            "major": true,
+            "article": "art. XVII"
           },
           {
-            "text": "Descentralizarea se face fără strategii, analize de impact și faze-pilot",
-            "major": false,
-            "article": "art. I pct. 4 (art. 78 alin. (1) Cod adm.)"
+            "text": "Cumpărătorul cu datorii locale nu poate cumpăra casă, teren sau mașină: contract nul",
+            "major": true,
+            "article": "art. VI pct. 4–5 (art. 159 alin. 5^2 și 6 C.proc.fisc.)"
           },
           {
-            "text": "Se abrogă art. 77 alin. (5)–(6), fără a se vedea ce prevedeau",
-            "major": false,
-            "article": "art. I pct. 3 (art. 77 Cod adm.)"
+            "text": "Reducerea suspendării permisului cere plata tuturor amenzilor la bugetul local",
+            "major": true,
+            "article": "art. VIII pct. 2 (art. 104 alin. 1 lit. c din OUG nr. 195/2002)"
           },
           {
-            "text": "Art. 79¹ are un singur alineat, numerotat inutil cu (1)",
+            "text": "Organul fiscal local, fără competențe rutiere, stabilește perioada fără drept de conducere",
             "major": false,
-            "article": "art. I pct. 5 (art. 79¹ Cod adm.)"
+            "article": "art. XVII"
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără amendamente la nicio prevedere",
+            "major": false,
+            "article": "articol unic"
           }
         ],
         "good": [
           {
-            "text": "Rămâne obligația de a calcula costurile integrale și sursele de finanțare",
+            "text": "Pierderea dreptului de a conduce se aplică doar amenzilor date după intrarea în vigoare",
             "major": true,
-            "article": "art. I pct. 4 (art. 78 alin. (1) lit. a) Cod adm.)"
+            "article": "art. XLIV"
           },
           {
-            "text": "Posturile preluate prin descentralizare nu intră temporar în plafonul de personal",
-            "major": true,
-            "article": "art. I pct. 5 (art. 79¹ Cod adm.)"
-          },
-          {
-            "text": "Transferul de competențe se face prin lege, cu structurile asociative ale autorităților locale",
+            "text": "Măsura privind permisul se aplică abia după 6 luni",
             "major": false,
-            "article": "art. I pct. 2 (art. 77 Cod adm.)"
+            "article": "art. LX lit. b"
+          },
+          {
+            "text": "La poprirea indemnizațiilor rămân limitele din art. 729 alin. (1)–(6) C.proc.civ.",
+            "major": false,
+            "article": "art. XII–XIII"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:57:08.734Z"
+      "schema": 4,
+      "basis": {
+        "a": "11651cdb54388d0d",
+        "b": "3a4ff0f7c48644c1",
+        "findings": "d83e6d8e0fa824cd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:19:00.692Z"
     }
   ]
 }

@@ -1,22 +1,28 @@
 {
   "slug": "plx-88-2026",
   "billId": "PL-x 88/2026",
-  "updatedAt": "2026-10-29T12:33:07.711Z",
+  "updatedAt": "2026-11-26T18:34:56.248Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L546FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.7,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Jocuri de noroc, pariuri și loto doar de la 21 de ani, nu de la 18",
-      "summaryTlDr": "Scopul e legitim, iar pragul de vârstă e formulat clar, dar textul e redactat în grabă: blochează și accesul angajaților de 18–20 de ani în săli, nu lasă timp de adaptare și nu atinge publicitatea pe care chiar expunerea de motive o invocă. Defectele se pot corecta prin amendamente; măsura în sine nu e o capcană.",
+      "plainTitle": "Jocurile de noroc, interzise sub 21 de ani (acum limita e 18)",
+      "summaryTlDr": "Scopul e legitim și are sprijin în Constituție: protecția tinerilor față de dependență. Textul are însă doar două rânduri și două capcane. Interzice «accesul oricărei persoane» sub 21 de ani în săli și cazinouri, deci și al angajaților de 18–20 de ani, și intră în vigoare fără niciun termen de adaptare.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Pariuri, cazinou și Loto doar de la 21 de ani, nu de la 18",
-      "summaryTlDr": "Este o măsură de sănătate publică legitimă și ușor de aplicat, cu temei constituțional solid (art. 49). Problemele țin de redactare: interdicția de acces îi lovește, la propriu, și pe angajații de 18–20 de ani, iar lipsa unei perioade de tranziție lasă nereglementate conturile online existente.",
+      "plainTitle": "Jocuri de noroc doar de la 21 de ani, nu de la 18",
+      "summaryTlDr": "Este o măsură de protecție a tinerilor, simplă și legitimă, cu precedente în alte state europene. Problemele țin de redactare, nu de fond: nu există perioadă de tranziție, nu e clar ce se întâmplă cu angajații de 18-20 de ani din săli, iar pragul se aplică, probabil, și biletelor de loto.",
       "scores": {
         "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,60 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițial: 21 de ani minim pentru orice joc de noroc, inclusiv Loto",
-      "summary": "Senatul a adoptat textul inițiatorului fără nicio schimbare de fond. Vârsta minimă de 21 de ani pentru orice joc de noroc și interdicția de acces în săli au rămas identice. Diferențele sunt doar de redactare: trimiterea la OUG și formula de adoptare.",
+      "headline": "Senatul a păstrat textul inițial: jocurile de noroc doar de la 21 de ani",
+      "summary": "Senatul a adoptat proiectul fără schimbări de fond: ca inițial, jocurile de noroc și intrarea în săli devin permise doar de la 21 de ani. Diferențele sunt doar de redactare, iar problemele rămân: angajații tineri, conturile online, lipsa unei perioade de tranziție.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Pragul de 21 de ani se aplică tuturor jocurilor, inclusiv Loto, lozuri și pariuri",
+            "text": "Pragul de 21 de ani e același pentru toate jocurile, indiferent de risc",
             "major": true,
             "article": "art. 7 alin. (1)"
           },
           {
-            "text": "Interdicția de acces în săli nu exceptează angajații de 18–20 de ani",
+            "text": "Angajații de 18–20 de ani pot fi excluși din propriul loc de muncă",
             "major": true,
             "article": "art. 7 alin. (3)"
           },
           {
-            "text": "Neclar ce se întâmplă cu conturile și soldurile jucătorilor de 18–20 de ani",
+            "text": "Nicio regulă pentru conturile online, soldurile și bonusurile celor de 18–20 de ani",
             "major": true,
-            "article": null
+            "article": "art. unic"
           },
           {
-            "text": "Vânzătorii Loto și agențiile trebuie să verifice actele și clienților de 18–20 de ani",
+            "text": "Probabil și la ghișeele de loterie trebuie verificată vârsta de 21 de ani",
             "major": true,
             "article": "art. 7 alin. (1)"
           },
           {
-            "text": "Nicio perioadă de tranziție: intră în vigoare la 3 zile de la publicare",
+            "text": "Fără perioadă de tranziție: intră în vigoare la 3 zile de la publicare",
             "major": false,
-            "article": "articol unic"
-          },
-          {
-            "text": "Motivarea invocă marketingul spre tineri, dar legea nu schimbă regulile de publicitate",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Motivarea nu explică de ce pragul ales e 21 de ani, nu 25",
-            "major": false,
-            "article": null
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Ridică vârsta minimă pentru jocuri de noroc la 21 de ani, pentru protecția tinerilor",
+            "text": "Vârsta minimă mai mare poate feri tinerii de dependența de jocuri de noroc",
             "major": true,
             "article": "art. 7 alin. (1)"
-          },
-          {
-            "text": "Nu creează sancțiuni sau taxe noi; se aplică regimul contravențional existent",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Operatorii verifică deja vârsta prin CNP și act, deci costul suplimentar e mic",
-            "major": false,
-            "article": null
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 5,
+        "added": 6,
         "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:33:07.711Z"
+      "schema": 4,
+      "basis": {
+        "a": "ca25548fbdb1d7d3",
+        "b": "0f172f2d52a8846b",
+        "findings": "e636a84176c32583",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:34:56.248Z"
     }
   ]
 }

@@ -1,7 +1,12 @@
 {
   "slug": "plx-35-2026",
   "billId": "PL-x 35/2026",
-  "updatedAt": "2026-10-29T13:54:49.833Z",
+  "updatedAt": "2026-11-26T16:03:39.625Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,43 +15,49 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Proiectele UE 2014-2020 neterminate pot fi salvate în loc de reziliate, iar cardurile pentru tichete sociale merg mai departe",
-      "summaryTlDr": "Lege tehnică și în mare parte utilă: ajută la salvarea banilor europeni pentru proiecte începute în 2014-2020 și prelungește folosirea cardurilor pentru tichetele sociale. Problema reală e una: autoritatea de management alege fără criterii scrise ce proiecte salvează și pe care le reziliază, cu restituirea banilor.",
+      "plainTitle": "Proiectele UE 2014-2020 neterminate pot scăpa de reziliere, iar tichetele sociale pe 2025 se dau până la 31 martie 2026",
+      "summaryTlDr": "Ordonanță tehnică, în mare utilă. Dă o portiță ca proiectele cu bani europeni rămase în urmă să nu fie reziliate cu restituirea banilor și lasă tichetele sociale pe 2025 să ajungă la oameni până la 31 martie 2026. Punctul slab: autoritatea de management alege fără criterii scrise ce proiect salvează și ce proiect reziliază.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/30/5/se19.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Proiectele europene 2014-2020 neterminate pot fi salvate, iar tichetele sociale se prelungesc",
-      "summaryTlDr": "Lege tehnică și în mare parte utilă. Proiectele europene neterminate la 31 decembrie 2025 pot fi salvate în loc să fie reziliate, iar tichetele sociale pentru persoanele vulnerabile continuă. Problema reală: autoritatea de management alege singură, fără criterii scrise, ce proiect e salvat și ce beneficiar returnează banii.",
+      "plainTitle": "Proiectele europene 2014-2020 rămase neterminate pot fi salvate, iar tichetele sociale din 2025 se pot da până la 31 martie 2026",
+      "summaryTlDr": "Lege tehnică și în mare utilă. Aprobă fără modificări o ordonanță care evită pierderea unor bani europeni și permite distribuirea tichetelor sociale pentru 2025 până la 31 martie 2026. Punctul slab e libertatea largă a autorităților de management de a alege ce proiect întârziat salvează și ce proiect reziliază cu restituirea banilor, fără criterii proprii scrise în lege.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl035_plx_35_2cd6stema.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "O nouă șansă pentru proiectele UE 2014-2020 rămase neterminate, plus o derogare bugetară pentru apărare",
-      "summaryTlDr": "Ordonanța e în mare parte utilă. Proiectele UE neterminate la 31 decembrie 2025 pot fi trecute la categoria nefuncționale, în loc să li se rezilieze automat contractul cu returnarea banilor. Problema e în legea de aprobare: Art. II, fără legătură cu fondurile UE, lasă Ministerul Finanțelor să mute credite de apărare între ministere, cu raportare doar internă.",
+      "plainTitle": "Ultimele reguli pentru închiderea fondurilor UE 2014-2020, tichetele sociale prelungite până în martie 2026 și, adăugată la final, o derogare care permite mutarea banilor pentru armament",
+      "summaryTlDr": "Ordonanța aprobată este tehnică și în mare parte utilă: salvează proiecte europene neterminate și prelungește distribuirea tichetelor sociale. Problema reală este Art. II din legea de aprobare, fără legătură cu ordonanța. Acesta a fost adăugat doar la Camera decizională și lasă Ministerul Finanțelor să mute credite de angajament pentru achiziții de apărare fără un vot bugetar al Parlamentului.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,79 +65,105 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; regulile pentru proiectele 2014-2020 neterminate rămân",
-      "summary": "Senatul a aprobat ordonanța fără modificări, deci prevederile sunt aceleași ca inițial. Proiectele 2014-2020 neterminate la 31.12.2025 pot fi salvate prin reîncadrare sau reziliate, după cum decide autoritatea de management, fără criterii în lege.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; regulile pentru proiectele 2014-2020 rămân aceleași",
+      "summary": "Senatul a aprobat ordonanța de urgență fără amendamente. Rămân la fel salvarea unor proiecte nefinalizate, lăsată la decizia autorității de management, și rezilierea cu restituirea banilor pentru celelalte.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Reîncadrarea proiectelor neterminate ca nefuncționale e la discreția autorității, fără niciun criteriu",
+            "text": "Salvarea proiectelor nefinalizate depinde de decizia autorității de management, fără criterii clare",
             "major": true,
             "article": "art. I pct. 4 (art. 17 alin. (3^1) din OUG 36/2023)"
           },
           {
-            "text": "Aceeași întârziere poate aduce altor beneficiari rezilierea contractului și restituirea banilor",
+            "text": "Proiectele nesalvate: contract reziliat și banii primiți restituiți, inclusiv de primării",
             "major": true,
             "article": "art. I pct. 5 (art. 17 alin. (4) din OUG 36/2023)"
           },
           {
-            "text": "Listele de proiecte pot fi reaprobate după încadrarea beneficiarilor, fără publicare obligatorie",
+            "text": "Text ambiguu: nu e clar căror proiecte nefinalizate li se aplică rezilierea",
+            "major": true,
+            "article": "art. I pct. 5 (art. 17 alin. (4) din OUG 36/2023)"
+          },
+          {
+            "text": "Abrogă o excludere de la declararea ca nefuncțional; efectul exact nu reiese din text",
+            "major": true,
+            "article": "art. I pct. 3 (art. 16 alin. (1) lit. c) din OUG 36/2023)"
+          },
+          {
+            "text": "Fără termen de decizie și fără publicarea listei proiectelor salvate și respinse",
+            "major": false,
+            "article": "art. I pct. 4 (art. 17 alin. (3^1) din OUG 36/2023)"
+          },
+          {
+            "text": "Listele aprobate pot fi reaprobate „dacă e necesar”, condiție vagă",
             "major": false,
             "article": "art. I pct. 8 (art. 46 din OUG 36/2023)"
           }
         ],
         "good": [
           {
-            "text": "Proiectele neterminate la 31.12.2025 pot evita rezilierea, cu modificarea contractului de finanțare",
+            "text": "Proiectele nefinalizate pot fi salvate de la reziliere prin reîncadrare ca nefuncționale",
             "major": true,
             "article": "art. I pct. 4 (art. 17 alin. (3^1) din OUG 36/2023)"
           },
           {
-            "text": "Regula pentru nereguli se extinde la șase programe naționale, nu doar la cele regionale",
+            "text": "Neregulile constatate în etapa I rămân valabile și în etapa a II-a",
             "major": true,
-            "article": "art. I pct. 1-2 (art. 10^1 alin. (2)-(3) din OUG 36/2023)"
+            "article": "art. I pct. 1-2 (art. 10^1 din OUG 36/2023)"
           },
           {
-            "text": "Neregulile din etapa a II-a se tratează unitar și se corectează în etapa I",
+            "text": "Regula se extinde la programele naționale 2021-2027, inclusiv Sănătate și Transport",
+            "major": true,
+            "article": "art. I pct. 1-2 (art. 10^1 din OUG 36/2023)"
+          },
+          {
+            "text": "Autoritățile programelor 2021-2027 semnalează înapoi problemele care privesc etapa I",
             "major": false,
-            "article": "art. I pct. 1-2 (art. 10^1 alin. (2)-(3) din OUG 36/2023)"
+            "article": "art. I pct. 1-2 (art. 10^1 din OUG 36/2023)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:51:37.156Z"
+      "schema": 4,
+      "basis": {
+        "a": "2c345ac13aea9ff3",
+        "b": "e132aa1f146e999f",
+        "findings": "193bd86a6fc592a1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:02:14.013Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Camera a adăugat un articol care lasă Finanțele să mute fonduri pentru achizițiile de apărare",
-      "summary": "Ordonanța e aprobată la fel ca la Senat, dar Camera a adăugat o regulă separată: în 2026, Ministerul Finanțelor poate muta credite între instituții și titluri pentru achiziții de apărare. Totalul nu crește, dar mutările nu mai trec prin Parlament, iar textul nu cere publicarea lor.",
+      "headline": "Camera adaugă: Finanțele pot muta în 2026 credite între instituții pentru contracte de apărare",
+      "summary": "Acum, legea nu doar aprobă ordonanța: Ministerul Finanțelor poate muta în 2026 credite de angajament între instituții pentru contracte de apărare și ordine publică, la cererea lor. Modificările se comunică doar ministerului, în 10 zile, fără raport către Parlament.",
       "changes": [
         {
-          "title": "Finanțele pot muta credite pentru achizițiile de apărare",
-          "text": "Art. II alin. (1), nou: în 2026, Finanțele pot muta credite de angajament între instituții și titluri, pentru achiziții de apărare și securitate, fără alt vot al Parlamentului, dar în limita totalului.",
+          "title": "Finanțele pot muta credite pentru contracte de apărare",
+          "text": "Nou, art. II alin. (1): în 2026, Ministerul Finanțelor poate muta credite de angajament între ordonatorii principali, la cererea lor, pentru contracte de apărare, ordine publică și siguranță națională.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. II alin. (1)",
+          "article": "art. II alin. (1) din legea de aprobare",
           "before": null,
           "after": "redistribuiri de credite de angajament între ordonatorii principali de credite, la solicitarea acestora, între titlurile de cheltuieli din care se finanțează contractele de achiziții publice de produse din domeniile apărării și securității",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Instituțiile își modifică anexele bugetare și anunță Finanțele",
-          "text": "Art. II alin. (2), nou: instituțiile introduc singure mutările în anexele la bugete și le comunică Ministerului Finanțelor în 10 zile. Textul nu cere publicarea lor.",
-          "effect": "neutru",
+          "title": "Instituțiile își modifică bugetele, anunță ministerul în 10 zile",
+          "text": "Art. II alin. (2): ordonatorii principali își trec singuri modificările în anexele la buget și le comunică doar Ministerului Finanțelor, în 10 zile. Textul nu cere informarea Parlamentului.",
+          "effect": "mai_rau",
           "major": false,
-          "article": "art. II alin. (2)",
+          "article": "art. II alin. (2) din legea de aprobare",
           "before": null,
           "after": "Se autorizează ordonatorii principali de credite să introducă modificările determinate de aplicarea prevederilor prezentului articol în anexele la bugetele acestora și să le comunice Ministerului Finanțelor în termen de 10 zile de la efectuarea acestora.",
           "beforeAbsent": true,
@@ -136,78 +173,69 @@
       "remaining": {
         "problems": [
           {
-            "text": "Autoritatea poate reîncadra proiectele ca nefuncționale fără criterii, termen sau cale de contestare",
+            "text": "Reîncadrarea ca nefuncțional e la discreția autorității, fără criterii în lege",
             "major": true,
-            "article": "art. 17 alin. (3^1) OUG 36/2023"
+            "article": "art. 17 alin. (3^1) din OUG 36/2023"
           },
           {
-            "text": "Proiectele nereîncadrate pierd contractul și returnează banii, deși întârzierea e aceeași",
+            "text": "Proiectele nereîncadrate se reziliază, iar beneficiarii, inclusiv primării, restituie banii",
             "major": true,
-            "article": "art. 17 alin. (4) OUG 36/2023"
+            "article": "art. 17 alin. (4) din OUG 36/2023"
           },
           {
-            "text": "Beneficiarii pot primi corecții financiare pe cheltuieli din etapa I, vechi de ani",
+            "text": "Finanțele mută credite pentru apărare între instituții, fără raport către Parlament",
             "major": true,
-            "article": "art. 10^1 alin. (2)-(3) OUG 36/2023"
+            "article": "art. II din legea de aprobare"
           },
           {
-            "text": "Listele de proiecte se pot schimba după ce beneficiarii au fost deja încadrați",
-            "major": true,
-            "article": "art. 46 alin. (2) OUG 36/2023"
-          },
-          {
-            "text": "Finanțele mută credite pentru achiziții de apărare fără alt vot al Parlamentului",
-            "major": true,
-            "article": "art. II alin. (1)"
-          },
-          {
-            "text": "Beneficiarii au avut doar 19 zile între publicare și termenul de 31.12.2025",
+            "text": "Nicio obligație de termen sau de publicare a proiectelor salvate și respinse",
             "major": false,
-            "article": "art. 17 alin. (3^1)-(4) OUG 36/2023"
+            "article": "art. 17 alin. (3^1) din OUG 36/2023"
           },
           {
-            "text": "Textul nu cere publicarea listelor de proiecte modificate de comitetele de monitorizare",
+            "text": "Excepția de la reziliere e formulată circular, trimițând la aceeași categorie de proiecte",
             "major": false,
-            "article": "art. 46 alin. (2) OUG 36/2023"
+            "article": "art. 17 alin. (4) din OUG 36/2023"
           },
           {
-            "text": "Mutările de credite se raportează doar Finanțelor, nu Parlamentului sau publicului",
+            "text": "Listele de proiecte pot fi reaprobate după termen, fără criterii publice",
             "major": false,
-            "article": "art. II alin. (2)"
+            "article": "art. 46 alin. (2) din OUG 36/2023"
           }
         ],
         "good": [
           {
-            "text": "Proiectele neterminate pot evita rezilierea prin reîncadrare ca nefuncționale",
+            "text": "Proiectele neterminate pot fi reîncadrate ca nefuncționale, evitând restituirea banilor",
             "major": true,
-            "article": "art. 17 alin. (3^1) OUG 36/2023"
+            "article": "art. 17 alin. (3^1) din OUG 36/2023"
           },
           {
-            "text": "Neregulile din etapa a II-a se tratează unitar, după OUG 66/2011, în șase programe",
-            "major": false,
-            "article": "art. 10^1 alin. (2)-(3) OUG 36/2023"
+            "text": "Tichetele sociale pentru beneficiarii din 2025 se pot distribui până la 31.03.2026",
+            "major": true,
+            "article": "art. XXVI alin. (1^5) din OUG 156/2024"
           },
           {
-            "text": "Comitetele de monitorizare pot corecta listele de proiecte anexate raportului final",
+            "text": "Neregulile din etapa I rămân valabile în etapa a II-a, și în programele 2021-2027",
             "major": false,
-            "article": "art. 46 alin. (2) OUG 36/2023"
-          },
-          {
-            "text": "Mutările de credite pentru apărare rămân în totalul aprobat din bugetul de stat",
-            "major": false,
-            "article": "art. II alin. (1)"
+            "article": "art. 10^1 din OUG 36/2023"
           }
         ],
         "partial": false
       },
       "diff": {
         "added": 6,
-        "removed": 3,
+        "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:53:34.215Z"
+      "schema": 4,
+      "basis": {
+        "a": "e132aa1f146e999f",
+        "b": "8ff81f6bea2a29d7",
+        "findings": "c1dbd3abc0ad8164",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:03:39.625Z"
     }
   ]
 }

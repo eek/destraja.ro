@@ -1,37 +1,45 @@
 {
   "slug": "plx-611-2026",
   "billId": "PL-x 611/2026",
-  "updatedAt": "2026-10-29T13:21:05.862Z",
+  "updatedAt": "2026-11-26T16:00:44.196Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L567FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 4.5,
       "riskLevel": "yellow",
-      "plainTitle": "Salariile restante pot fi plătite din Fondul de garantare înainte de deschiderea insolvenței",
-      "summaryTlDr": "Este o plasă de siguranță utilă: salariații pot primi banii din Fondul de garantare înainte ca instanța să deschidă insolvența, iar accesul are filtre serioase împotriva abuzurilor. Textul are însă trimiteri greșite între articole, iar expunerea de motive descrie o lege pentru CFR Marfă care nu se regăsește în articole.",
+      "plainTitle": "Fondul de garantare plătește salariile restante și înainte de insolvență, când firma își pierde licența",
+      "summaryTlDr": "Ideea e bună pentru salariații unei firme blocate fără licență (proiectul e gândit pentru CFR Marfă). Textul însă a fost scris pe legea de dinaintea OUG 44/2026: ar șterge din greșeală o regulă anti-dublă plată, ar scoate din art. 2 creanțele prevăzute de lege și îi lasă pe dinafară pe salariații firmelor mici.",
       "scores": {
-        "agy": 7,
-        "claude": 3,
+        "agy": null,
+        "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/10/1/se706.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Salariile restante, plătite din Fondul de garantare și când firma își pierde licența sau intră în concordat",
-      "summaryTlDr": "Proiectul e util salariaților și compatibil cu dreptul UE, dar e croit vizibil pe cazul CFR Marfă. Noul mecanism funcționează practic doar la angajatorii mari care își pierd licența, iar textul are trimiteri greșite și un blocaj procedural. Trebuie reparat în comisie, nu respins.",
+      "plainTitle": "Salarii restante plătite din fondul de garantare și înainte de insolvență, pentru firmele care și-au pierdut licența",
+      "summaryTlDr": "Pentru salariații unei firme care și-a pierdut licența și nu mai are bani, e o plasă de siguranță utilă. Dar textul e scris pentru CFR Marfă și a rămas în urma OUG nr. 44/2026. Votat cum a venit de la Senat, ar șterge o regulă împotriva dublei plăți și are trimiteri greșite chiar în condițiile de acces.",
       "scores": {
         "agy": 6,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,129 +47,115 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; diferențele vizibile sunt doar de redactare",
-      "summary": "Senatul a păstrat textul inițiatorului. Diferențele vizibile sunt doar de redactare: spații, diacritice și Codul muncii citat ca Legea nr. 53/2003. Problemele de fond au rămas, inclusiv trimiterea greșită la art. 19 alin. (4) și condiția licenței pierdute.",
+      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond, doar corecturi de redactare",
+      "summary": "Senatul n-a schimbat nimic de fond: salariații pot primi bani din Fondul de garantare înainte de insolvență, în aceleași cinci condiții. S-au corectat doar greșeli de scriere. Rămân problemele: textul e scris pe legea dinaintea OUG 44/2026 și are trimiteri greșite.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Plata înainte de insolvență acoperă doar angajatorii care și-au pierdut licența sau autorizația",
+            "text": "Rescrierea art. 15 alin. (4) șterge regula care scade lunile plătite în concordat",
             "major": true,
-            "article": "art. 2 alin. (2) lit. a)-b)"
+            "article": "art. I pct. 8 (art. 15 alin. (4))"
           },
           {
-            "text": "Condiția concedierii colective exclude salariații firmelor cu cel mult 20 de angajați",
+            "text": "Art. 2 alin. (1) scoate creanțele din acte normative cu putere de lege",
             "major": true,
-            "article": "art. 2 alin. (2) lit. d)"
+            "article": "art. I pct. 1 (art. 2 alin. (1))"
           },
           {
-            "text": "Angajatorul necooperant poate bloca la nesfârșit cererea salariaților, fără nicio sancțiune",
+            "text": "Trimitere greșită la art. 19 alin. (4): neclar termenul cererii și salariul de calcul",
             "major": true,
-            "article": "art. 19 alin. (6)-(7)"
+            "article": "art. I pct. 1 și 7 (art. 2 alin. (2) lit. e), art. 14 alin. (2))"
           },
           {
-            "text": "Trimitere greșită la art. 19 alin. (4) în loc de alin. (3)",
+            "text": "Condiția concedierii colective exclude salariații firmelor mici, cu cel mult 20 de angajați",
             "major": true,
-            "article": "art. 2 alin. (2) lit. e), art. 14 alin. (2)"
+            "article": "art. I pct. 1 (art. 2 alin. (2) lit. d))"
           },
           {
-            "text": "Compensațiile din orice lege specială sunt acoperite, dar plafoanele rămân neschimbate",
-            "major": true,
-            "article": "art. 13 alin. (1) lit. c), art. 14 alin. (1)"
-          },
-          {
-            "text": "Neclar dacă excepțiile de plafon se aplică și plăților dinaintea insolvenței",
-            "major": true,
-            "article": "art. 14 alin. (1¹)-(1²)"
-          },
-          {
-            "text": "Plafonul de 12 salarii la concordat depinde de o hotărâre discreționară a Guvernului",
-            "major": true,
-            "article": "art. 14 alin. (1²)"
-          },
-          {
-            "text": "Greșeli de redactare: «accesoriiile», «effective», «territoriale»",
+            "text": "Plafonul de 12 salarii și compensațiile din legi sunt în vigoare prin OUG 44/2026",
             "major": false,
-            "article": "art. 16-22"
+            "article": "art. I pct. 3, 5 și 7"
+          },
+          {
+            "text": "Cererea de concordat acceptată la art. 2 lit. e) lipsește la restituire și documente",
+            "major": false,
+            "article": "art. I pct. 10–12 (art. 17 alin. (2) lit. a), art. 18 alin. (1), art. 19 alin. ("
           }
         ],
         "good": [
           {
-            "text": "Salariații pot fi plătiți din Fond înainte de deschiderea insolvenței",
+            "text": "Fondul plătește salariile înainte de insolvență, în cinci condiții, inclusiv licența retrasă",
             "major": true,
-            "article": "art. 2 alin. (2)"
+            "article": "art. I pct. 1 (art. 2 alin. (2))"
           },
           {
-            "text": "Salariații și organizațiile care îi reprezintă pot cere ei înșiși plata",
+            "text": "Salariații nu restituie sumele primite cu bună-credință, doar la fraudă sau dublă plată",
             "major": true,
-            "article": "art. 19 alin. (3)"
+            "article": "art. I pct. 10 (art. 17 alin. (4))"
           },
           {
-            "text": "Fondul acoperă și plățile compensatorii prevăzute de legi speciale",
+            "text": "Cererea o pot depune și salariații sau sindicatele; agenția verifică din oficiu actele",
             "major": true,
-            "article": "art. 13 alin. (1) lit. c)"
+            "article": "art. I pct. 12 (art. 19 alin. (3), (6))"
           },
           {
-            "text": "Salariații nu restituie sumele primite cu bună-credință",
-            "major": true,
-            "article": "art. 17 alin. (4)"
-          },
-          {
-            "text": "Agențiile virează direct la buget impozitul și contribuțiile salariaților",
-            "major": true,
-            "article": "art. 13 alin. (2)"
-          },
-          {
-            "text": "Angajatorul restituie banii Fondului, cu dobândă, dacă insolvența nu se deschide",
-            "major": true,
-            "article": "art. 17 alin. (2), (5)"
-          },
-          {
-            "text": "Fondul preia drepturile salariaților și își înscrie creanța în insolvență",
-            "major": true,
-            "article": "art. 16 alin. (2)-(3)"
-          },
-          {
-            "text": "Noua regulă se aplică și dacă cererea de insolvență era deja pe rol",
+            "text": "Se aplică și cererilor de insolvență deja înregistrate și nesoluționate",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Agenția verifică din oficiu la instanță, autoritate și ITM o parte din acte",
-            "major": false,
-            "article": "art. 19 alin. (6)"
+            "text": "Angajatorul restituie banii în 6 luni dacă dispar condițiile plății anticipate",
+            "major": true,
+            "article": "art. I pct. 10 (art. 17 alin. (2))"
           },
           {
-            "text": "Respingerea se motivează, iar dispoziția poate fi contestată în contencios administrativ",
-            "major": false,
-            "article": "art. 21 alin. (3)-(4)"
+            "text": "Fondul preia drepturile salariaților și se înscrie în procedura de insolvență cu rangul lor",
+            "major": true,
+            "article": "art. I pct. 9 (art. 16 alin. (2), (3))"
           },
           {
-            "text": "Verificarea condițiilor nu echivalează cu declararea insolvenței firmei",
-            "major": false,
-            "article": "art. 2 alin. (3)"
+            "text": "Salariatul păstrează dreptul la diferența neacoperită de fond",
+            "major": true,
+            "article": "art. I pct. 9 (art. 16 alin. (4))"
           },
           {
-            "text": "Instanța și autoritatea emitentă trebuie să anunțe agenția despre schimbări",
+            "text": "Verificarea condițiilor nu echivalează cu constatarea insolvenței",
             "major": false,
-            "article": "art. 18"
+            "article": "art. I pct. 1 (art. 2 alin. (3))"
           },
           {
-            "text": "Guvernul are 45 de zile să actualizeze normele și formularele",
+            "text": "Cererea se soluționează în 30 de zile, iar dispoziția se poate contesta în instanță",
             "major": false,
-            "article": "art. II"
+            "article": "art. I pct. 12 și 13 (art. 19 alin. (7), art. 21 alin. (4))"
+          },
+          {
+            "text": "Documente certificate de expert și declarație pe propria răspundere limitează abuzurile",
+            "major": false,
+            "article": "art. I pct. 12 (art. 19 alin. (5) lit. f), g))"
+          },
+          {
+            "text": "Agenția virează direct impozitul și contribuțiile salariaților plătiți din fond",
+            "major": false,
+            "article": "art. I pct. 6 (art. 13 alin. (2))"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 41,
-        "removed": 36,
-        "same": 0.51
+        "added": 11,
+        "removed": 8,
+        "same": 0.89
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:20:09.123Z"
+      "schema": 4,
+      "basis": {
+        "a": "c03ca4819a46683e",
+        "b": "b29ce5276ded112f",
+        "findings": "510bfae4041a08df",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:00:44.196Z"
     }
   ]
 }

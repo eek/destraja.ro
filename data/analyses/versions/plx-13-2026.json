@@ -1,37 +1,45 @@
 {
   "slug": "plx-13-2026",
   "billId": "PL-x 13/2026",
-  "updatedAt": "2026-10-29T12:25:44.362Z",
+  "updatedAt": "2026-11-26T18:25:41.934Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L577FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Grupa specială nu se mai pierde pentru o zi de instructaj",
-      "summaryTlDr": "Corectură utilă și favorabilă salariaților: o singură zi de instructaj sau de curs nu mai anulează o lună întreagă de grupă specială. Formularea nouă e însă vagă și nu spune cum se numără stagiul, așa că disputa riscă să se mute de la lege la casele de pensii.",
+      "plainTitle": "Grupa specială de muncă: o zi de instructaj nu mai anulează toată luna",
+      "summaryTlDr": "Proiectul corectează o regulă rigidă: azi, o singură zi de instructaj sau de curs anulează o lună întreagă de grupă specială, deși contribuția de 8% a fost plătită pentru celelalte zile. Formularea nouă e însă vagă și nu spune cum se numără lunile incomplete, așa că efectul real rămâne la mâna CNPP și a normelor de aplicare.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/10/3/se786.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Grupa specială de muncă nu se mai pierde pentru o singură zi de instructaj",
-      "summaryTlDr": "Corectură utilă, în spiritul contributivității: un angajat din grupa specială nu mai pierde o lună întreagă de stagiu pentru o zi de instructaj sau de mentenanță. Formularea nouă e însă vagă („acte normative specifice domeniului”) și nu spune explicit că stagiul se numără proporțional, așa că efectul real va depinde de normele și de practica caselor de pensii.",
+      "plainTitle": "Grupa specială de muncă nu se mai pierde din cauza unei singure zile de instructaj sau de program redus",
+      "summaryTlDr": "Este o corecție favorabilă salariaților, cu efect real asupra vârstei de pensionare. Formularea nouă rămâne însă vagă: scoate cuvântul «toată», dar nu spune cum se socotește o lună lucrată doar parțial în condiții speciale.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,83 +47,68 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Senatul a extins relaxarea și la munca în grupa I de dinainte de 1 aprilie 2001",
-      "summary": "Inițial se schimba doar regula pentru stagiul în condiții speciale de acum. Senatul a adăugat aceeași relaxare și pentru anii lucrați în grupa I înainte de 2001, deci beneficiază mai mulți oameni. Textul nou păstrează însă „în fiecare lună” și poate fi aplicat diferit.",
+      "headline": "Senatul relaxează și asimilarea perioadelor lucrate în grupa I înainte de aprilie 2001",
+      "summary": "Regula pentru munca în condiții speciale a rămas cu aceleași cuvinte. Senatul a adăugat o modificare favorabilă: perioadele lucrate în grupa I înainte de 1 aprilie 2001 se asimilează mai ușor. Pot fi recunoscute mai multe luni, dar costul nu e estimat.",
       "changes": [
         {
-          "title": "Contează și munca în grupa I dinainte de 2001",
-          "text": "Senatul a adăugat la art. 133 alin. (4) aceeași relaxare pentru perioadele lucrate în grupa I înainte de 1 aprilie 2001, la locurile de la art. 28 alin. (1) lit. d) și f)-j).",
+          "title": "Perioadele din grupa I dinainte de 2001, recunoscute mai ușor",
+          "text": "Art. 133 alin. (4), adăugat de Senat: perioadele dinainte de 1 aprilie 2001 lucrate în grupa I se asimilează mai ușor stagiului în condiții speciale. Costul pentru buget nu e estimat.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 133 alin. (4)",
           "before": null,
-          "after": "perioada anterioară datei de 1 aprilie 2001, în care salariații au desfășurat activități, pe durata programului normal de lucru în fiecare lună, dintre cele prevăzute la art.28 alin.(1) lit.d) și f) - j) în locurile de muncă încadrate conform legislației anterioare în grupa I de muncă",
+          "after": "Este asimilată stagiului de cotizare în condiții speciale de muncă perioada anterioară datei de 1 aprilie 2001, în care salariații au desfășurat activități, pe durata programului normal de lucru în fiecare lună, dintre cele prevăzute la art.28 alin.(1) lit.d) și f) - j)",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Pentru munca veche rămâne formula „în fiecare lună”",
-          "text": "La art. 133 alin. (4) textul păstrează „în fiecare lună”, spre deosebire de noul art. 55 alin. (3). Casele de pensii pot aplica diferit regula pentru perioadele de dinainte de 2001.",
-          "effect": "mai_rau",
+          "title": "Legea nu mai modifică doar articolul 55",
+          "text": "Titlul și articolul unic vizează acum Legea nr. 360/2023 în ansamblu, pentru că proiectul schimbă și art. 133, nu doar art. 55 alin. (3).",
+          "effect": "neutru",
           "major": false,
-          "article": "art. 133 alin. (4)",
-          "before": null,
-          "after": "pe durata programului normal de lucru în fiecare lună",
-          "beforeAbsent": true,
+          "article": "Articol unic",
+          "before": "pentru modificarea art. 55, alin. (3) din Legea nr. 360/2023 privind sistemul public de pensii",
+          "after": "pentru modificarea Legii nr.360/2023 privind sistemul public de pensii",
+          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Nu se spune clar dacă stagiul special se numără proporțional, pe zile sau ore",
+            "text": "Nu e clar cum se numără o lună lucrată parțial în condiții speciale",
             "major": true,
             "article": "art. 55 alin. (3)"
           },
           {
-            "text": "Nicio regulă pentru lunile lucrate din 1 septembrie 2024 până la intrarea în vigoare",
+            "text": "Trimiterea la acte normative specifice domeniului e neclară; multe domenii nu au",
             "major": true,
-            "article": null
-          },
-          {
-            "text": "Nu se spune ce se întâmplă cu pensiile deja stabilite",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Criteriul trimite la acte specifice care lipsesc pentru multe locuri de muncă",
-            "major": false,
             "article": "art. 55 alin. (3)"
           },
           {
-            "text": "Art. 133 păstrează „în fiecare lună”, nealiniat cu noul art. 55",
-            "major": false,
+            "text": "Programul redus decis de angajator, ca la CFR Marfă, poate rămâne neacoperit",
+            "major": true,
+            "article": "art. 55 alin. (3)"
+          },
+          {
+            "text": "Și la perioadele dinainte de 2001, lunile incomplete rămân neclare",
+            "major": true,
             "article": "art. 133 alin. (4)"
           },
           {
-            "text": "Lipsește termenul pentru modificarea normelor din HG 181/2024, care repetă vechea regulă",
-            "major": false,
+            "text": "Nicio estimare a costului pentru bugetul asigurărilor sociale de stat",
+            "major": true,
             "article": null
-          },
-          {
-            "text": "Costul pentru bugetul de pensii nu e estimat; lipsește fișa financiară",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Extinderea la perioadele dinainte de 2001 nu e motivată în expunerea de motive",
-            "major": false,
-            "article": "art. 133 alin. (4)"
           }
         ],
         "good": [
           {
-            "text": "O zi lucrată în condiții normale nu mai anulează toată luna",
+            "text": "Nu se mai cere ca toată luna să fie lucrată în condiții speciale",
             "major": true,
             "article": "art. 55 alin. (3)"
           },
           {
-            "text": "Relaxarea se aplică și perioadelor în grupa I dinainte de 1 aprilie 2001",
+            "text": "Perioadele lucrate în grupa I înainte de aprilie 2001 se asimilează mai ușor",
             "major": true,
             "article": "art. 133 alin. (4)"
           }
@@ -123,13 +116,19 @@
         "partial": false
       },
       "diff": {
-        "added": 7,
-        "removed": 5,
+        "added": 9,
+        "removed": 6,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:23:38.170Z"
+      "schema": 4,
+      "basis": {
+        "a": "1d87f5f12aa7a669",
+        "b": "e11a9ca228b958ad",
+        "findings": "1580ce3df26e575f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:25:41.934Z"
     }
   ]
 }

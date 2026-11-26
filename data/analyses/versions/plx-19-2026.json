@@ -1,22 +1,28 @@
 {
   "slug": "plx-19-2026",
   "billId": "PL-x 19/2026",
-  "updatedAt": "2026-10-29T12:25:44.365Z",
+  "updatedAt": "2026-11-26T18:28:04.821Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L516FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Magazinele primesc mai mult timp să repare sau să înlocuiască produsele defecte",
-      "summaryTlDr": "Un singur cuvânt schimbat, „calendaristice” devine „lucrătoare”, prelungește cu circa 40% termenul maxim în care vânzătorul trebuie să repare sau să înlocuiască un produs neconform. Nu este o capcană și nu încalcă dreptul UE, dar reduce o protecție pe care consumatorii o folosesc des, deși expunerea de motive o prezintă ca pe o îmbunătățire.",
+      "plainTitle": "Reparația sau înlocuirea unui produs defect poate dura 15 zile lucrătoare, nu 15 zile calendaristice",
+      "summaryTlDr": "Modificare tehnică, de un singur cuvânt, care nu ascunde alte prevederi și se încadrează în marja lăsată de directiva UE. Are totuși un cost real pentru consumator: așteptarea maximă crește de la două la trei săptămâni și ajunge la aproape patru în preajma sărbătorilor. Prezentarea ei ca „mai bună protecție a consumatorilor” e inexactă.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
+        "agy": null,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -26,12 +32,14 @@
       "riskScore": 3.3,
       "riskLevel": "green",
       "plainTitle": "Reparația în garanție: 15 zile lucrătoare în loc de 15 zile calendaristice",
-      "summaryTlDr": "Modificarea este tehnică, legală și are efect modest, dar slăbește puțin protecția consumatorului: termenul maxim pentru reparație sau înlocuire crește de la 15 la circa 21 de zile calendaristice. Expunerea de motive o prezintă greșit drept o măsură pentru consumatori, deși ea îi avantajează pe vânzători.",
+      "summaryTlDr": "Este o modificare tehnică și punctuală, fără capcane ascunse. Totuși, contrar expunerii de motive, nu protejează mai bine consumatorul: îi dă vânzătorului aproximativ o săptămână în plus pentru reparație sau înlocuire.",
       "scores": {
         "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,50 +47,45 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului: 15 zile lucrătoare pentru reparare sau înlocuire",
-      "summary": "Senatul a adoptat aceeași prevedere ca inițiatorul: termenul maxim de reparare sau înlocuire devine 15 zile lucrătoare în loc de 15 calendaristice. S-au corectat doar titlul și trimiterea la Legea 205/2023, fără efect pentru cetățeni sau firme.",
+      "headline": "Senatul a păstrat textul: reparația bunurilor neconforme, în maximum 15 zile lucrătoare",
+      "summary": "Senatul nu a schimbat fondul: termenul maxim de reparare sau înlocuire a unui bun neconform devine tot 15 zile lucrătoare în loc de 15 calendaristice. S-au corectat doar titlul, trimiterea la legea de aprobare și formula finală.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Termenul maxim crește de la 15 la circa 21 de zile calendaristice",
+            "text": "Reparația poate dura circa 21 de zile; banii înapoi se cer mai târziu",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "În preajma sărbătorilor de iarnă, consumatorul poate aștepta până la circa 28 de zile",
+            "text": "De sărbători, așteptarea consumatorului poate ajunge la aproape o lună",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Prelungirea se aplică și înlocuirii, deși argumentele privesc mai ales reparația",
+            "text": "Expunerea de motive promite protecție mai bună, dar efectul o reduce",
             "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "„Zile lucrătoare” nedefinit: neclar dacă sâmbăta se numără, posibile dispute cu ANPC",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Argumentul imposibilității obiective e parțial acoperit deja de Codul civil, art. 2553",
-            "major": false,
-            "article": "art. unic"
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "15 zile rămân plafon; termenul se stabilește de comun acord, în scris",
+            "text": "Reparația sau înlocuirea rămâne gratuită și fără inconveniente semnificative",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Service-urile mici dependente de piese importate riscă mai rar amenzi ANPC",
+            "text": "Termenul concret se stabilește în scris, de comun acord cu consumatorul",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Nu creează taxe, licențe, monopoluri, birocrație nouă și nu are impact bugetar",
+            "text": "Garanția se prelungește în continuare cu timpul cât bunul nu funcționează",
+            "major": false,
+            "article": "art. 12 alin. (6) din OUG 140/2021"
+          },
+          {
+            "text": "Comercianții câștigă predictibilitate: weekendurile și sărbătorile nu mai consumă termenul",
             "major": false,
             "article": "art. unic"
           }
@@ -90,13 +93,19 @@
         "partial": false
       },
       "diff": {
-        "added": 3,
-        "removed": 3,
+        "added": 4,
+        "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:24:34.384Z"
+      "schema": 4,
+      "basis": {
+        "a": "03f5d4f7a2bf8793",
+        "b": "94398a3b3aa9825d",
+        "findings": "33a7a63da9ca018b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:28:04.821Z"
     }
   ]
 }

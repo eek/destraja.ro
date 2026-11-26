@@ -1,0 +1,67 @@
+{
+  "slug": "plx-325-2025",
+  "billId": "Pl-x 325/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:46:12.885Z",
+  "inputHash": "b10ab824722f",
+  "riskScore": 5,
+  "input": {
+    "textChars": 1430,
+    "memoChars": 3065,
+    "baseline": {
+      "file": "data/baseline/plx-325-2025.json",
+      "key": "c2abbd1a334b63c7",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O clarificare utilă între „țărănesc” și „tradițional”, compromisă de o scutire prea largă de la controlul practicilor înșelătoare.",
+  "good": [
+    {
+      "text": "Separarea termenului „țărănesc” de „tradițional” poate preveni cereri de atestare și sancțiuni bazate exclusiv pe confundarea celor două denumiri, fără să acorde produselor vreo certificare.",
+      "article": "art. unic, lit. b¹), teza a doua",
+      "quote": "Termenul de produs „țărănesc” nu se asimilează termenului de produs „tradițional”.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Acum se verifică și impresia generală, chiar dacă datele sunt corecte. Proiectul scutește folosirea lui „țărănesc” în nume, etichete și reclame dacă ingredientele sunt corecte, putând proteja mesaje false despre origine sau fabricație.",
+      "article": "art. unic, lit. b¹), prima teză",
+      "quote": "nu constituie practică comercială înșelătoare utilizarea în denumirea comercială, etichetarea și promovarea produselor alimentare a termenului de „țărănesc”, corelat cu menționarea corectă și completă a ingredientelor.",
+      "lawQuote": "chiar dacă informațiile sunt, în fapt, corecte în raport cu unul sau mai multe dintre următoarele elemente:",
+      "weight": 3
+    },
+    {
+      "text": "Scutirea poate avantaja comercial produse care doar sugerează o origine rurală ori o fabricație artizanală față de cele care au efectiv aceste caracteristici. Avantajul este disponibil și producătorilor industriali.",
+      "article": "art. unic, lit. b¹), prima teză",
+      "quote": "utilizarea în denumirea comercială, etichetarea și promovarea produselor alimentare a termenului de „țărănesc”, corelat cu menționarea corectă și completă a ingredientelor.",
+      "weight": 2
+    },
+    {
+      "text": "Excepția este introdusă într-o listă de elemente asupra cărora consumatorul poate fi înșelat. Rupe construcția frazei și face neclar raportul cu regula introductivă; o asemenea regulă trebuie redactată separat.",
+      "article": "art. unic, introducerea lit. b¹) în art. 6 alin. (1)",
+      "quote": "după litera b), se introduce o nouă literă, lit. b¹), cu următorul cuprins:",
+      "lawQuote": "în raport cu unul sau mai multe dintre următoarele elemente:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Eliminați scutirea din prima teză și păstrați într-un alineat separat clarificarea că „țărănesc” nu echivalează cu atestarea ca produs tradițional, precizând că prezentarea concretă rămâne supusă regulilor împotriva înșelării consumatorilor.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

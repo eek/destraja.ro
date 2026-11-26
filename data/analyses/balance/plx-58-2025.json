@@ -1,107 +1,132 @@
 {
   "slug": "plx-58-2025",
   "billId": "PL-x 58/2025",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-09T09:36:03.930Z",
-  "inputHash": "0d029b68afe9",
-  "riskScore": 2.7,
-  "summary": "O lege tehnică necesară pentru aplicarea regulamentului european privind combustibilii ecologici în aviație, dar cu câteva vulnerabilități punctuale legate de termene și sancțiuni administrative.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:42:36.247Z",
+  "inputHash": "5de140462dfe",
+  "riskScore": 4,
+  "input": {
+    "textChars": 26727,
+    "memoChars": 35177,
+    "baseline": "no-acts"
+  },
+  "summary": "Un cadru util pentru aviație mai curată, cu probleme importante concentrate în sancțiuni și în regulile necesare aplicării lor.",
   "good": [
     {
-      "text": "Împarte clar responsabilitățile între Autoritatea Aeronautică Civilă Română (pentru companii aeriene și aeroporturi) și Ministerul Energiei (pentru furnizorii de combustibil).",
-      "article": "art. 2 alin. (1)",
-      "quote": "Autoritatea Aeronautică Civilă Română ca autoritate competentă responsabilă cu asigurarea aplicării prevederilor art. 5 - 8 din Regulament care stabilesc obligații pentru operatorii de aeronave aflați în responsabilitatea României",
+      "text": "Instituie controale și sancțiuni pentru respectarea cotelor de combustibil durabil și a obligațiilor de alimentare, făcând posibilă aplicarea concretă a regulilor de mediu.",
+      "article": "art. 8 alin. (5), art. 9 alin. (2), art. 10 și art. 11 alin. (1)",
+      "quote": "Ministerul Energiei verifică respectarea de către furnizorii de combustibil de aviație aflați în responsabilitatea României",
       "weight": 3
     },
     {
-      "text": "Obligă aeroporturile să remedieze fără întârzieri nejustificate și în cel mult 3 ani lipsa accesului companiilor aeriene la combustibili ecologici de aviație (SAF).",
-      "article": "art. 6 alin. (1)",
-      "quote": "solicită acestuia să identifice și să ia măsurile necesare pentru a remedia lipsa accesului adecvat al operatorilor de aeronave la combustibili de aviație care conțin cotele minime de SAF",
-      "weight": 3
-    },
-    {
-      "text": "Calculează amenzile ca dublul diferenței de preț înmulțit cu cantitatea neconformă, astfel încât încălcarea cotelor de combustibil ecologic să nu fie profitabilă.",
-      "article": "art. 11 alin. (1)",
-      "quote": "contravenția prevăzută la art. 10 lit. a) se sancționează cu amendă al cărei cuantum este egal cu dublul rezultatului obținut prin înmulțirea prețului mediu anual al combustibilului de aviație pe tonă",
-      "weight": 3
-    },
-    {
-      "text": "Permite derogări de la regulile de alimentare doar excepțional, pe rute scurte, și obligă AACR să raporteze motivat Comisiei Europene atât cererile aprobate, cât și cele respinse.",
-      "article": "art. 5 alin. (1) și (2)",
-      "quote": "Autoritatea Aeronautică Civilă Română notifică Comisiei Europene lista derogărilor autorizate și respinse, furnizând justificările deciziilor sale și evaluările pe care se bazează acestea.",
+      "text": "Obligă AACR să intervină când avioanele nu au acces adecvat la combustibil durabil, cerând aeroporturilor măsuri de remediere și sancționând neîndeplinirea lor.",
+      "article": "art. 6, art. 10 lit. b) și art. 11 alin. (2)",
+      "quote": "solicită acestuia să identifice și să ia măsurile necesare pentru a remedia lipsa accesului adecvat",
       "weight": 2
     },
     {
-      "text": "Permite verificarea rapoartelor de către organismele deja acreditate pe schema de emisii EU ETS, evitând crearea unei noi bariere birocratice și publicând lista verificatorilor online.",
-      "article": "art. 8 alin. (3) și (4)",
-      "quote": "Lista organismelor de verificare acreditate de organismul național de acreditare pentru evaluarea rapoartelor operatorilor de aeronave prevăzute la art. 8 din Regulament și care întocmesc rapoartele de verificare se publică pe pagina de internet a acestuia.",
+      "text": "Raportările standardizate, verificatorii acreditați, lista publică a acestora și auditarea datelor ajută la depistarea informațiilor false și la urmărirea progresului infrastructurii.",
+      "article": "art. 7, art. 8 alin. (1)-(4) și art. 9",
+      "quote": "raportul de verificare corespunzător elaborat de un verificator conform prevederilor art. 8 alin. (3) din Regulament.",
       "weight": 2
     },
     {
-      "text": "Apără companiile aeriene de amenzi dacă nu pot alimenta din cauze imprevizibile externe sau dacă nu pot raporta la timp din cauză că furnizorii de combustibil nu le-au dat datele.",
-      "article": "art. 10 lit. a) și f)",
-      "quote": "cu excepția informațiilor a căror raportare nu poate fi realizată din cauza indisponibilității informațiilor din partea furnizorilor de combustibil de aviație;",
+      "text": "Împarte responsabilitățile între AACR și Ministerul Energiei, identifică autoritățile de control și impune notificări și schimburi de informații, reducând confuzia privind aplicarea regulilor.",
+      "article": "art. 1-4, art. 13 alin. (1) și art. 14",
+      "quote": "Ministerul Energiei ca autoritate competentă responsabilă cu asigurarea aplicării prevederilor art. 4 și 10 din Regulament",
       "weight": 2
     },
     {
-      "text": "Obligă Ministerul Energiei și Autoritatea Vamală să calculeze amenzile folosind prețuri medii europene din surse obiective și verificabile, prevenind stabilirea arbitrară a sancțiunilor.",
+      "text": "Pentru calcularea amenzilor furnizorilor, cere prețuri provenite din surse verificabile și obiective; raportul european este una dintre sursele admise, nu singura.",
       "article": "art. 13 alin. (3)",
-      "quote": "rezultate din surse verificabile și obiective, inclusiv din cel mai recent raport tehnic disponibil publicat de Agenție, menționat la art. 13 din Regulament.",
+      "quote": "rezultate din surse verificabile și obiective, inclusiv din cel mai recent raport tehnic disponibil publicat de Agenție",
       "weight": 2
     },
     {
-      "text": "Obligă Agenția Națională pentru Protecția Mediului să furnizeze direct către AACR datele existente privind emisiile din aviație, evitând cererea acelorași date de două ori de la companii.",
-      "article": "art. 3 alin. (3)",
-      "quote": "Agenția Națională pentru Protecția Mediului furnizează, la cererea Autorității Aeronautice Civile Române, date și informații relevante în legătură cu operatorii de aeronave care desfășoară o activitate de aviație",
-      "weight": 1
+      "text": "Derogările de la obligația de alimentare sunt temporare, motivate și comunicate Comisiei împreună cu respingerile; oferă flexibilitate fără să instituie scutiri de la cotele de combustibil durabil.",
+      "article": "art. 5",
+      "quote": "pe baza unei justificări detaliate și adecvate a operatorului de aeronave, o derogare temporară",
+      "weight": 2
     },
     {
-      "text": "Stabilește raportarea periodică a sumelor alocate de la buget pentru cercetarea și producția de combustibili ecologici în paralel cu valoarea amenzilor încasate.",
-      "article": "art. 15 alin. (1) și (2)",
-      "quote": "asigură finanțarea, din bugetele proprii, a proiectelor de cercetare și inovare în domeniul SAF și, respectiv, a politicilor de sprijin a producției de SAF",
-      "weight": 1
+      "text": "Exclude sancționarea nealimentării provocate de împrejurări excepționale inevitabile și a raportării imposibile din lipsa informațiilor furnizorilor, protejând operatorii în situații neimputabile.",
+      "article": "art. 10 lit. a) și f)",
+      "quote": "cu excepția informațiilor a căror raportare nu poate fi realizată din cauza indisponibilității informațiilor din partea furnizorilor de combustibil de aviație",
+      "weight": 2
+    },
+    {
+      "text": "Prevede finanțarea cercetării și producției de combustibil durabil în limitele bugetelor aprobate și cere transmiterea cheltuielilor și amenzilor pentru raportul public periodic.",
+      "article": "art. 15",
+      "quote": "în limita sumelor alocate cu această destinație prin legile anuale ale bugetului de stat.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite AACR să suspende discreționar dreptul de zbor pe aeroporturile românești pentru întârzierea unui raport cu peste 30 de zile, fără criterii clare și cu risc de blocaje pentru pasageri.",
-      "article": "art. 11 alin. (4)",
-      "quote": "Autoritatea Aeronautică Civilă Română poate aplica și sancțiunea contravențională complementară constâno in suspendarea dreptului de operare pe aeroporturile din România până la raportarea informațiilor corespunzătoare.",
+      "text": "Raportarea întârziată poate atrage suspendarea operării până la raportare, fără somație ori criterii speciale, iar furnizorii riscă minimum 50.000 lei chiar la întârzieri scurte, cu risc de disproporție.",
+      "article": "art. 11 alin. (2) și (4)",
+      "quote": "suspendarea dreptului de operare pe aeroporturile din România până la raportarea informațiilor corespunzătoare.",
+      "weight": 3
+    },
+    {
+      "text": "Formula pentru lipsa combustibilului durabil și informații false poate produce amenzi negative dacă prețurile sunt scăzute în ordinea enumerării, când combustibilul durabil este mai scump, favorizând contestațiile.",
+      "article": "art. 11 alin. (1) lit. b) și d), în comparație cu lit. c)",
+      "quote": "diferenței dintre prețul mediu anual al combustibilului de aviație convențional și cel al SAF pe tonă",
+      "weight": 3
+    },
+    {
+      "text": "Tranșele pentru raportarea întârziată se suprapun: cinci zile intră literal la toate primele trei praguri, ceea ce poate conduce la amenzi diferite pentru aceeași întârziere.",
+      "article": "art. 11 alin. (3) lit. a)-c)",
+      "quote": "de la 7.000 lei la 10.000 lei pentru depășirea cu până la 15 zile lucrătoare a termenului de raportare",
       "weight": 2
     },
     {
-      "text": "Obligă firmele de handling să transmită datele „la termenele solicitate” de AACR, fără a garanta în lege un termen minim rezonabil de conformare.",
-      "article": "art. 3 alin. (6)",
-      "quote": "Furnizorii de servicii de handling al combustibilului au obligația să transmită Autorității Aeronautice Civile Române datele și informațiile menționate la alin. (5), la termenele solicitate.",
+      "text": "Amenzile devin aplicabile după 30 de zile, dar metodologiile au termen de 90 de zile; pentru decizia AACR lipsesc garanțiile naționale explicite privind sursele obiective de preț, creând risc de calcul neuniform.",
+      "article": "art. 13 alin. (2)-(4) și art. 16",
+      "quote": "se aprobă prin decizie a directorului general al Autorității Aeronautice Civile Române, emisă în termen de 90 de zile",
       "weight": 2
     },
     {
-      "text": "Trimite la acte naționale de transpunere a art. 31a din Directiva 2018/2001 pentru auditarea datelor, deși expunerea de motive recunoaște că articolul nu era încă transpus în legea română.",
+      "text": "Leagă auditarea și de norme de transpunere recunoscute ca neadoptate la inițiere, fără reguli tranzitorii, creând incertitudine asupra procedurii naționale aplicabile furnizorilor.",
       "article": "art. 9 alin. (1)",
       "quote": "și cu actele normative de transpunere a art. 31a din Directiva (UE) 2018/2001, cu modificările și completările ulterioare.",
       "weight": 2
     },
     {
-      "text": "Lasă stabilirea metodologiei de amendare a companiilor aeriene prin decizie a directorului AACR, fără a impune în lege surse de preț obiective și verificabile, ca la alin. (3).",
-      "article": "art. 13 alin. (2)",
-      "quote": "Metodologia pentru stabilirea cuantumului amenzii pentru săvârșirea contravenției prevăzută la art. 10 lit. a) se aprobă prin decizie a directorului general al Autorității Aeronautice Civile Române",
+      "text": "Nu prevede sancțiuni proprii pentru refuzul datelor de handling sau lipsa rapoartelor aeroporturilor privind proiectele de infrastructură, ceea ce poate slăbi controlul îndeplinirii acestor obligații.",
+      "article": "art. 3 alin. (6), art. 7 și art. 10-12",
+      "quote": "Furnizorii de servicii de handling al combustibilului au obligația să transmită Autorității Aeronautice Civile Române datele și informațiile",
+      "weight": 2
+    },
+    {
+      "text": "Regula amenzii pentru repetarea neraportării nu fixează o perioadă de referință și nu distinge explicit o faptă nouă de continuarea întârzierii deja amendate, ceea ce poate genera aplicări neunitare.",
+      "article": "art. 12",
+      "quote": "după aplicarea sancțiunii pentru prima dată, a faptei prevăzute la art. 10 lit. g).",
+      "weight": 1
+    },
+    {
+      "text": "Exclude reguli generale ale contravențiilor inclusiv pentru amenzile de raportare, fără justificare distinctă, extinzând derogarea și dincolo de sancțiunile calculate după formulă.",
+      "article": "art. 13 alin. (5)",
+      "quote": "cu excepția prevederilor art. 28 alin. (1) și art. 29.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Introducerea unui termen minim de răspuns la art. 3 alin. (6), reglementarea unor criterii stricte pentru suspendarea operării la art. 11 alin. (4), corelarea art. 9 alin. (1) cu actele UE direct aplicabile și impunerea unor surse obiective de preț la art. 13 alin. (2).",
+    "text": "Rescrieți art. 11 cu formule neechivoce, tranșe distincte și sancțiuni de raportare proporționale; rămân riscurile privind metodologiile, auditarea, repetarea faptei și obligațiile fără sancțiuni.",
     "removes": [
       0,
       1,
-      2,
-      3
+      2
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1
+    "levelAfter": "yellow",
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 16,
+    "verified": 16,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

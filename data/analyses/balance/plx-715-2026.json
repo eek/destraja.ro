@@ -1,114 +1,112 @@
 {
   "slug": "plx-715-2026",
   "billId": "Pl-x 715/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:14:17.058Z",
-  "inputHash": "87e5c705aa1e",
-  "riskScore": 4,
-  "summary": "Un scop social bun, dar formulat atât de larg încât reducerea de TVA poate ajunge și la investitori, nu doar la cei care își cumpără prima casă.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:22:52.877Z",
+  "inputHash": "e1d3dbc1bc91",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 1426,
+    "memoChars": 16859,
+    "baseline": {
+      "file": "data/baseline/plx-715-2026.json",
+      "key": "02048ec2d1e12642",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O reducere fiscală utilă pentru cumpărători, dar insuficient țintită social, cu pierderi bugetare necuantificate și complicații legislative evitabile.",
   "good": [
     {
-      "text": "Scade TVA la locuințele noi de la 21% la 9%. La o casă de 500.000 lei fără TVA, cumpărătorul plătește cu 60.000 lei mai puțin.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
+      "text": "Reduce TVA de la 21% la 9% pentru livrările eligibile; dacă prețul fără TVA rămâne neschimbat, cumpărătorul economisește până la 90.000 lei pentru o locuință.",
+      "article": "art. I, art. 291 alin. (2¹) propus",
       "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe",
+      "lawQuote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
       "weight": 3
     },
     {
-      "text": "Plafoanele de preț (750.000 lei, cu tot cu terenul) și de suprafață (120 mp utili) sunt clare și ușor de verificat din actele notariale. Locuințele de lux rămân în afara facilității.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": "a căror valoare, inclusiv a terenului pe care sunt construite, nu depășește suma de 750.000 lei, exclusiv taxa pe valoarea adăugată",
+      "text": "Limitează facilitatea la persoane fizice și impune cumulativ maximum 120 mp utili și 750.000 lei fără TVA, cu terenul inclus; exclude astfel locuințele care depășesc aceste plafoane.",
+      "article": "art. I, art. 291 alin. (2¹) propus",
+      "quote": "o suprafață utilă de maximum 120 mp, exclusiv anexele gospodărești, și a căror valoare, inclusiv a terenului pe care sunt construite, nu depășește suma de 750.000 lei",
       "weight": 2
     },
     {
-      "text": "Facilitatea se aplică și cuplurilor sau familiilor care cumpără împreună, nu doar celor care cumpără singuri.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": "achiziționate de persoane fizice în mod individual sau în comun cu altă persoană fizică/alte persoane fizice",
+      "text": "Permite expres cumpărarea în comun, astfel încât cuplurile și alte persoane care cumpără împreună pot beneficia de reducere fără obligația unui cumpărător unic.",
+      "article": "art. I, art. 291 alin. (2¹) propus",
+      "quote": "achiziționate de persoane fizice în mod individual sau în comun cu altă persoană fizică/alte persoane fizice.",
       "weight": 2
     },
     {
-      "text": "Regimul este permanent, fără dată de expirare și fără condiția unui antecontract semnat până la o dată trecută. Cumpărătorii și constructorii pot face planuri pe termen lung.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea intră în vigoare abia la 6 luni după publicare. Vânzătorii, notarii și administrația fiscală au timp să se pregătească.",
-      "article": "art. III",
+      "text": "Instituie o facilitate fără termen de expirare și acordă șase luni pentru pregătirea aplicării; cumpărătorii, firmele și administrația își pot planifica tranzacțiile și adaptările.",
+      "article": "art. I și art. III",
       "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării sale în Monitorul Oficial al României, Partea I.",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Nu există nicio limită de achiziții pe persoană. Același om poate cumpăra oricâte apartamente sub plafon cu TVA 9%, așa că banii publici pot sprijini speculația.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": "achiziționate de persoane fizice în mod individual sau în comun cu altă persoană fizică/alte persoane fizice",
+      "text": "«Prima livrare» privește locuința, nu prima achiziție a cumpărătorului. Sunt permise achiziții repetate pentru investiții; lipsesc condiția locuirii proprii și verificările notariale anunțate.",
+      "article": "art. I, art. 291 alin. (2¹) propus",
+      "quote": "pentru prima livrare de locuințe care au o suprafață utilă de maximum 120 mp",
       "weight": 3
     },
     {
-      "text": "„Prima livrare” înseamnă prima vânzare a clădirii noi, nu prima casă a cumpărătorului. Textul nu cere dovada că cumpărătorul nu mai are o locuință, deși asta e promisiunea din expunere.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe care au o suprafață utilă de maximum 120 mp",
+      "text": "Reduce încasările cu 12% din baza impozabilă a tranzacțiilor eligibile, până la 90.000 lei fiecare, fără o estimare bugetară numerică; recuperarea prin tranzacții suplimentare nu este demonstrată.",
+      "article": "art. I, art. 291 alin. (2¹) propus",
+      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe",
+      "lawQuote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
       "weight": 3
     },
     {
-      "text": "Textul nu cere ca locuința să fie folosită de cumpărător. Poate fi cumpărată ieftin doar ca să fie închiriată sau revândută, contrar scopului declarat.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": null,
+      "text": "Nu precizează sensul «primei livrări», regula de calcul al suprafeței utile sau condiția expresă de locuibilitate la livrare; încadrarea fiscală a imobilelor nefinalizate poate genera dispute.",
+      "article": "art. I, art. 291 alin. (2¹) propus",
+      "quote": "prima livrare de locuințe care au o suprafață utilă de maximum 120 mp, exclusiv anexele gospodărești",
       "weight": 2
     },
     {
-      "text": "Statul pierde 12 puncte procentuale de TVA la fiecare locuință eligibilă. Textul nu prevede nicio sursă de compensare și nicio țintire care să limiteze costul.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": null,
+      "text": "Cere renumerotarea întregului Cod fiscal pentru un singur alineat nou. Nu invalidează automat trimiterile existente, dar poate produce erori de corelare și costuri de adaptare disproporționate.",
+      "article": "art. II",
+      "quote": "precum și cu completările aduse prin prezenta lege, va fi republicată, dându-se textelor o nouă numerotare.",
       "weight": 2
     },
     {
-      "text": "Dreptul UE permite TVA redus la locuințe doar ca parte a unei politici sociale. Fără condiții legate de nevoia cumpărătorului, cota de 9% riscă să fie contestată.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": null,
+      "text": "Lasă livrarea clădirilor pentru cămine de bătrâni, case de copii și centre pentru minori cu handicap la 11%, peste cei 9% acordați locuințelor private eligibile, inclusiv celor cumpărate pentru investiții.",
+      "article": "art. I, în raport cu art. 291 alin. (2) lit. l) în vigoare",
+      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe",
+      "lawQuote": "livrarea de clădiri, inclusiv a terenului pe care sunt construite, destinate a fi utilizate drept case de copii și centre de recuperare și reabilitare pentru minori cu handicap;",
       "weight": 2
     },
     {
-      "text": "Plafonul de 750.000 lei e totul sau nimic: dacă îl depășești cu un leu, plătești 21% pe tot prețul. Asta împinge prețurile spre prag și creează dispute despre ce intră în preț.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
+      "text": "Depășirea oricăruia dintre plafoane atrage TVA de 21% asupra întregului preț. Depășirea cu un leu a limitei de 750.000 lei poate majora prețul final cu circa 90.000 lei.",
+      "article": "art. I, art. 291 alin. (2¹) propus",
       "quote": "nu depășește suma de 750.000 lei, exclusiv taxa pe valoarea adăugată",
+      "lawQuote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
       "weight": 2
     },
     {
-      "text": "Regimul tranzitoriu de 9% a expirat la 31 iulie 2026, iar noua cotă vine abia la 6 luni după publicare. Între timp, cumpărătorii pot amâna achizițiile, iar textul nu reglementează această perioadă.",
-      "article": "art. III",
-      "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării sale în Monitorul Oficial al României, Partea I.",
-      "weight": 1
-    },
-    {
-      "text": "Alineatul nou nu definește „locuință”, „suprafață utilă” sau „anexe gospodărești” și nu cere ca locuința să fie locuibilă la vânzare. Asta lasă loc de interpretări.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": "pentru prima livrare de locuințe care au o suprafață utilă de maximum 120 mp, exclusiv anexele gospodărești",
-      "weight": 1
-    },
-    {
-      "text": "Plafonul de 750.000 lei e fix, fără actualizare cu inflația. În timp, tot mai puține locuințe vor intra sub el, fără o nouă modificare a legii.",
-      "article": "art. I (art. 291 alin. (2¹) Cod fiscal)",
-      "quote": null,
+      "text": "Adaugă o a doua cotă redusă, de 9%, alături de 11%, ceea ce impune adaptarea facturării, evidențelor și declarațiilor fiscale și mărește posibilitatea aplicării unei cote greșite.",
+      "article": "art. I, art. 291 alin. (2¹) propus",
+      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe",
+      "lawQuote": "Cota redusă de 11% se aplică asupra bazei de impozitare pentru următoarele prestări de servicii și/sau livrări de bunuri:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Adăugați la alin. (2¹) condițiile ca locuința să fie folosită de cumpărător, ca facilitatea să poată fi folosită o singură dată pe persoană (verificat prin declarație notarială și registrul notarilor) și ca locuința să fie locuibilă la vânzare.",
+    "text": "Rescrieți art. I pentru o singură achiziție destinată locuirii proprii, cu registru și verificări notariale prevăzute legal, criterii clare și locuibilitate la livrare, și eliminați renumerotarea din art. II; rămân costul bugetar necuantificat, diferența față de clădirile sociale și efectele plafoanelor.",
     "removes": [
       0,
-      1,
       2,
-      4,
-      7
+      3
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 3
+    "scoreAfter": 4
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

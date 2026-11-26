@@ -1,75 +1,144 @@
 {
   "slug": "plx-100-2025",
   "billId": "PL-x 100/2025",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-09T09:35:35.828Z",
-  "inputHash": "d56ed43687d4",
-  "riskScore": 5.3,
-  "summary": "O lege necesară care repară impozitarea abuzivă a firmelor cu activități mixte și a comercianților de lemne, dar care are erori de redactare în formula bazei de calcul și riscuri de aplicare în cursul anului.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:42:51.242Z",
+  "inputHash": "1901dfa68566",
+  "riskScore": 5.7,
+  "input": {
+    "textChars": 4993,
+    "memoChars": 18875,
+    "baseline": {
+      "file": "data/baseline/plx-100-2025.json",
+      "key": "b3fed06b7a3a3a96",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul corectează util baza ICAS și sprijină stocarea energiei, dar păstrează mai multe probleme importante ale impozitului, nu o singură prevedere nocivă.",
   "good": [
     {
-      "text": "Restrânge impozitul de 0,5% (ICAS) doar la veniturile din codurile CAEN de petrol și gaze, protejând firmele cu activități mixte de taxarea altor venituri.",
-      "article": "art. unic pct. 5",
+      "text": "În locul veniturilor totale ale firmei, baza ICAS de 0,5% cuprinde doar veniturile din activitățile enumerate; firmele cu activități mixte pot plăti mai puțin, în funcție și de deducerile eligibile.",
+      "article": "art. unic pct. 5 — art. 46² alin. (2), indicatorul VT",
       "quote": "VT - venituri totale din livrări/prestări de servicii corespunzătoare codurilor CAEN prevăzute la alin.(1²), determinate cumulat de la începutul anului fiscal/anului fiscal modificat până la sfârșitul trimestrului/anului de calcul, după caz.",
       "weight": 3
     },
     {
-      "text": "Aprobă ordonanța care scoate lemnele de foc, peleții, cărbunele, lubrifianții și antigelul din sfera impozitului destinat sectorului de petrol și gaze.",
-      "article": "art. unic",
-      "quote": "Se aprobă Ordonanța Guvernului nr.3 din 31 ianuarie 2025 pentru modificarea și completarea art.46² din Legea nr.227/2015 privind Codul fiscal, adoptată în temeiul art.1 pct.I.1 din Legea nr.332/2024",
-      "weight": 3
-    },
-    {
-      "text": "Include bateriile de stocare în definiția kiturilor de panouri fotovoltaice care beneficiază de cotă redusă de TVA, încurajând stocarea energiei verzi.",
-      "article": "art. unic pct. 9",
+      "text": "Bateriile de stocare intră expres în kitul fotovoltaic pentru cota redusă de TVA; cumpărătorii kiturilor pot plăti mai puțin, iar stocarea energiei este încurajată.",
+      "article": "art. unic pct. 9 — art. 291 alin. (3⁶) pct. 2 lit. a)",
       "quote": "a) kit panouri fotovoltaice - panou fotovoltaic, invertor, modul comandă, optimizatoare, sisteme de fixare, cablaj și conectică, tablou electric, disjunctoare, cutie contor, contor electric, bateriile de stocare;",
       "weight": 2
     },
     {
-      "text": "Permite scăderea investițiilor în active noi, a amortizării și a accizelor din baza de calcul a impozitului suplimentar din sectorul petrol și gaze.",
-      "article": "art. unic pct. 5",
-      "quote": "I - valoarea imobilizărilor în curs de execuție ocazionate de achiziția/productția de active, înregistrate în evidența contabilă începând cu data de 1 ianuarie 2025, respectiv începând cu prima zi a anului fiscal modificat",
+      "text": "Menține obligația de plată pentru operatorii străini fără sediu permanent care desfășoară operațiunile vizate în România; reduce avantajul neimpozitării față de firmele locale și susține încasările bugetare.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 2, art. 46² alin. (1¹)",
+      "quote": null,
+      "lawQuote": "care nu au înregistrat un sediu permanent în România, datorează impozit specific pe cifra de afaceri, calculat potrivit alin. (2).",
+      "weight": 2
+    },
+    {
+      "text": "Formula exclude accizele contabilizate și în cheltuieli, subvențiile, despăgubirile și veniturile financiare enumerate; evită includerea lor în baza impozitului pe activitatea comercială.",
+      "article": "art. unic pct. 5 — art. 46² alin. (2), indicatorii VT și Va",
+      "quote": "Va - venituri reprezentând accizele incluse în VT, care au fost reflectate concomitent în conturile de cheltuieli;",
+      "weight": 2
+    },
+    {
+      "text": "Investițiile și amortizarea eligibile din 2025, legate de activitățile enumerate, reduc baza ICAS; interdicția de a deduce același activ și ca investiție, și prin amortizare protejează bugetul.",
+      "article": "art. unic pct. 5 — art. 46² alin. (2), indicatorii I și A",
+      "quote": "Nu se cuprinde în acest indicator amortizarea contabilă a activelor incluse în valoarea indicatorului I.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează lista activităților taxate în lege și regulile trimestriale de intrare și ieșire din sistem, inclusiv pentru firmele noi; contribuabilii își pot anticipa obligațiile.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 2, art. 46² alin. (1²), (1⁴) și",
+      "quote": null,
+      "lawQuote": "datorează impozit specific pe cifra de afaceri începând cu trimestrul în care se desfășoară activitățile respective.",
+      "weight": 2
+    },
+    {
+      "text": "Menține scutirea pentru unii vânzători de combustibili solizi, lubrifianți și alte produse enumerate, cu altă activitate principală și fără alte activități petroliere vizate; aceștia evită ICAS.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 2, art. 46² alin. (1³)",
+      "quote": null,
+      "lawQuote": "și a căror activitate principală desfășurată corespunde altor coduri CAEN decât celor prevăzute la alin. (1^2) nu datorează impozit specific pe cifra de afaceri începând cu trimestrul în care obțin aceste venituri.",
+      "weight": 2
+    },
+    {
+      "text": "Firmele stabilite în UE pot continua să declare și să plătească direct impozitul, fără reprezentant obligatoriu; evită costurile impunerii unui intermediar.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 4, art. 46² alin. (13)",
+      "quote": null,
+      "lawQuote": "Persoanele juridice străine prevăzute la alin. (1^1), stabilite în Uniunea Europeană, își pot îndeplini direct obligațiile fiscale privind impozitul specific pe cifra de afaceri",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Conține o eroare de redactare în lista veniturilor excluse din impozit: cuvântul „necorporale;” apare izolat, lăsând punctul (iv) neterminat și baza fiscală neclară.",
-      "article": "art. unic pct. 5",
-      "quote": "(iii) veniturile aferente costurilor serviciilor în curs de execuție;\n\nnecorporale;\n\n(iv) veniturile din producția de imobilizări corporale și\n\n(v) veniturile din subvenții;",
+      "text": "Menține garanția de 1 milion EUR, bancară sau în numerar, cerută în 15 zile numai nerezidenților fără sediu permanent, inclusiv din UE; lipsa proporționalității poate exclude firmele mici și restrânge comerțul.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 5, art. 46² alin. (16)-(18)",
+      "quote": null,
+      "lawQuote": "Cuantumul garanției este de 1 milion euro, echivalent în lei, stabilit la cursul comunicat de Banca Națională a României la data constituirii garanției.",
       "weight": 3
     },
     {
-      "text": "Modifică în cursul anului formula de calcul a impozitului aplicată cumulat de la începutul anului fiscal, afectând predictibilitatea fiscală pentru firme.",
-      "article": "art. unic pct. 5",
-      "quote": "ICAS - impozit specific pe cifra de afaceri, determinat cumulat de la începutul anului fiscal/anului fiscal modificat până la sfârșitul trimestrului/anului de calcul;",
+      "text": "Menține excluderea generală a ICAS datorat de nerezidenți din convențiile fiscale; pot apărea dublă impunere și conflicte cu tratatele care acoperă acest impozit, pe care legea internă nu le poate înlătura.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 4, art. 46² alin. (12)",
+      "quote": null,
+      "lawQuote": "Impozitul specific pe cifra de afaceri datorat de persoane nerezidente din tranzacțiile prevăzute la alin. (1) și (1^1) nu intră în sfera de aplicare a convențiilor de evitare a dublei impuneri încheiate de România cu alt stat.",
+      "weight": 3
+    },
+    {
+      "text": "Pentru nerezidenții fără sediu permanent, orice scoatere a bunurilor este definită ca livrare; folosirea valorilor vamale poate permite taxarea unor transferuri fără vânzare, în lipsa delimitării lor clare.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 2, art. 46² alin. (1¹)",
+      "quote": null,
+      "lawQuote": "În sensul prezentului alineat, livrarea de pe teritoriul României înseamnă orice operațiune care presupune scoaterea bunurilor de pe teritoriul României.",
+      "weight": 3
+    },
+    {
+      "text": "Menține impozitul suplimentar pe venituri fără prag minim sau condiție de profit: firmele mici ori cu pierderi pot datora ICAS, iar costul poate ajunge în prețurile combustibililor.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 1; art. unic pct. 5 — art. 46² ",
+      "quote": "ICAS = 0,5% x(VT - Va - I - A),",
+      "lawQuote": "datorează suplimentar impozitului pe profit un impozit specific pe cifra de afaceri calculat potrivit alin. (2).",
       "weight": 2
     },
     {
-      "text": "Impune impozitul pe cifra de afaceri și firmelor străine fără sediu permanent în România, ocolind convențiile de evitare a dublei impuneri și riscând litigii.",
-      "article": "art. unic pct. 8",
-      "quote": "5. La articolul 46², după alineatul (13) se introduc nouă noi alineate, alin.(14)-(22), cu următorul cuprins:",
+      "text": "Scutirea păstrată poate taxa comercianții specializați în lemne sau peleți și scuti firme mixte care vând și carburanți sub aceleași coduri: depinde de activitatea principală, fără condiția vânzării exclusive a produselor enumerate.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 2, art. 46² alin. (1³)",
+      "quote": null,
+      "lawQuote": "și a căror activitate principală desfășurată corespunde altor coduri CAEN decât celor prevăzute la alin. (1^2) nu datorează impozit specific pe cifra de afaceri",
       "weight": 2
     },
     {
-      "text": "Introduce cota redusă de TVA doar pentru bateriile vândute în kit fotovoltaic, nu și separat, printr-un amendament adăugat unei ordonanțe cu alt obiect.",
-      "article": "art. unic pct. 1 și pct. 9",
-      "quote": "6. La articolul 291, alineatul (3⁶) punctul 2, litera a) se modifică și va avea următorul cuprins:",
+      "text": "Pentru firmele din afara UE, reprezentantul rămâne obligatoriu; cerința de persoană juridică română și răspunderea solidară pot scumpi reprezentarea și îngreuna accesul pe piață.",
+      "article": "art. unic — aprobarea OG nr. 3/2025, art. I pct. 4-5, art. 46² alin. (13)-(15)",
+      "quote": null,
+      "lawQuote": "Reprezentantul trebuie să fie persoană juridică română cu domiciliul fiscal în România și răspunde în solidar cu persoana juridică străină pentru declararea și plata impozitului specific pe cifra de afaceri potrivit prezentului articol.",
+      "weight": 2
+    },
+    {
+      "text": "Noua formulă folosește veniturile cumulate de la începutul anului, fără să reglementeze trecerea de la formula veche pentru trimestrele deja declarate; pot apărea dispute privind recalcularea și restituirea sumelor.",
+      "article": "art. unic pct. 5 — art. 46² alin. (2)",
+      "quote": "determinate cumulat de la începutul anului fiscal/anului fiscal modificat până la sfârșitul trimestrului/anului de calcul, după caz.",
+      "weight": 2
+    },
+    {
+      "text": "Restrângerea bazei ICAS și includerea bateriilor la TVA redusă nu au un impact bugetar cuantificat; nu se poate aprecia pierderea de venituri și necesarul de compensare.",
+      "article": "art. unic pct. 5 și 9",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Cuvântul „necorporale” apare separat înaintea pct. (iv), care se oprește la „și”; devine neclar dacă veniturile din producția de active necorporale sunt excluse, ceea ce poate genera interpretări fiscale diferite.",
+      "article": "art. unic pct. 5 — art. 46² alin. (2), indicatorul VT, pct. (iii)-(iv)",
+      "quote": "necorporale;\n\n(iv) veniturile din producția de imobilizări corporale și",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Corectarea erorii materiale de redactare de la pct. 5 (alin. 2 pct. iv) și asigurarea că noua formulă cumulată nu dezavantajează retroactiv contribuabilii pentru trimestrele deja încheiate.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 2
-  },
+  "fix": null,
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 10,
+    "lawVerified": 10
   }
 }

@@ -1,116 +1,113 @@
 {
   "slug": "plx-741-2026",
   "billId": "Pl-x 741/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:34:16.863Z",
-  "inputHash": "7da1235f6f64",
-  "riskScore": 4.7,
-  "summary": "Scop bun pentru lichiditatea fermierilor, dar mecanismul fiscal, informatic, sancționator și de tranziție este lăsat neterminat sau neclar.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:33:18.572Z",
+  "inputHash": "0d977f74717d",
+  "riskScore": 5,
+  "input": {
+    "textChars": 5893,
+    "memoChars": 13136,
+    "baseline": {
+      "file": "data/baseline/plx-741-2026.json",
+      "key": "47f8efcfd2a06626",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă utilă pentru lichidatea fermierilor, dar cu mai multe lacune de aplicare, eligibilitate și calcul care trebuie corectate înainte de intrarea în vigoare.",
   "good": [
     {
-      "text": "Aplicarea directă a accizei reduse la cumpărare scutește fermierii de plata în avans și așteptarea rambursării, sprijinind lichiditatea fermelor mici și mijlocii.",
-      "article": "art. I pct. 1, alin. (8)",
-      "quote": "Pentru motorina destinată utilizării în agricultură se aplică un nivel redus al accizei reprezentând conversia din euro în lei a ratei minime de impozitare de 21 euro/1.000 litri",
-      "weight": 3
-    },
-    {
-      "text": "Crearea unui Registru electronic național permite verificarea plafoanelor în timp real și elimină birocrația depunerii periodice a cererilor de rambursare.",
-      "article": "art. I pct. 2, alin. (8³) și (8⁴)",
-      "quote": "APIA administrează Registrul electronic național de gestionare a facilității fiscale pentru motorina utilizată în agricultură, denumit în continuare Registrul electronic, care asigură evidența cantităților anuale eligibile",
-      "weight": 3
-    },
-    {
-      "text": "Calcularea plafonului pe baza datelor deja deținute de APIA și a unei formule fixe din lege reduce interpretările diferite și cererile repetitive de acte.",
-      "article": "art. I pct. 2, alin. (8²)",
-      "quote": "Cantitatea anuală eligibilă de motorină pentru fiecare beneficiar se determină anual de către APIA exclusiv potrivit formulei de calcul și normelor maxime de consum prevăzute în anexa nr. 1¹",
-      "weight": 2
-    },
-    {
-      "text": "Marcarea și colorarea fiscală a motorinei agricole asigură trasabilitatea și ajută la prevenirea folosirii ilegale a combustibilului subvenționat în alte scopuri.",
-      "article": "art. I pct. 2, alin. (8⁷)",
-      "quote": "Motorina pentru care se aplică nivelul redus al accizei potrivit prezentului articol este supusă marcării și colorării fiscale, în condițiile stabilite prin normele metodologice",
-      "weight": 2
-    },
-    {
-      "text": "Fermierii primesc drept de acces permanent în Registrul electronic pentru a-și verifica oricând cantitatea alocată, consumul realizat și soldul rămas.",
-      "article": "art. I pct. 2, alin. (8⁸)",
-      "quote": "Beneficiarii au dreptul de acces permanent la informațiile privind cantitatea anuală eligibilă, cantitatea utilizată și soldul disponibil înscrise în Registrul electronic.",
-      "weight": 1
-    }
-  ],
-  "bad": [
-    {
-      "text": "Regularizarea fiscală a accizei pentru furnizori și schimbul de date APIA-ANAF-AVR sunt lăsate integral în grija Guvernului, fără reguli primare clare în Codul fiscal.",
-      "article": "art. I pct. 2, alin. (8⁵) și (8⁶)",
-      "quote": "Procedura tehnică privind evidențierea distinctă în documentele fiscale a operațiunilor pentru care se aplică nivelul redus al accizei și modalitatea de regularizare a obligațiilor fiscale ale operatorilor economici aferente se stabilesc prin normele metodologice.",
-      "weight": 3
-    },
-    {
-      "text": "Lipsesc dispozițiile tranzitorii și abrogarea expresă a rambursării, nefiind clar ce se întâmplă cu cererile de ajutor pentru motorina folosită înainte de 1 ianuarie.",
-      "article": "art. I pct. 1 și art. III",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Impune marcarea și colorarea motorinei agricole fără sancțiuni legale pentru deturnarea ei și fără a evalua costurile de adaptare ale distribuitorilor.",
-      "article": "art. I pct. 2, alin. (8⁷)",
-      "quote": "Motorina pentru care se aplică nivelul redus al accizei potrivit prezentului articol este supusă marcării și colorării fiscale, în condițiile stabilite prin normele metodologice, în vederea asigurării trasabilității și prevenirii utilizării nelegale.",
-      "weight": 3
-    },
-    {
-      "text": "Termenul de 90 de zile pentru norme este nerealist pentru un sistem IT național, iar intrarea în vigoare la 1 ianuarie poate încălca regula de 6 luni din Codul fiscal.",
-      "article": "art. II și art. III",
-      "quote": "În termen de 90 de zile de la data publicării prezentei legi, Guvernul adoptă normele metodologice prevăzute de prezenta lege.",
-      "weight": 3
-    },
-    {
-      "text": "Nu definește «operatorii economici autorizați» și nu prevede soluții dacă Registrul electronic se blochează, apar erori de sold sau nu există stații autorizate în zonă.",
-      "article": "art. I pct. 2, alin. (8⁴)",
+      "text": "Aplicarea reducerii direct la livrare îi ajută pe fermieri să cumpere combustibil fără să avanseze diferența de acciză și să aștepte rambursarea.",
+      "article": "art. I pct. 2, art. 342 alin. (8⁴)–(8⁵)",
       "quote": "Operatorii economici autorizați livrează motorină cu aplicarea facilității fiscale numai după verificarea în Registrul electronic a cantității disponibile pentru beneficiar.",
+      "weight": 3
+    },
+    {
+      "text": "Acciza redusă, deja permisă astăzi prin hotărâre a Guvernului, devine obligatorie și este fixată în lege la 21 euro/1.000 litri, ceea ce crește previzibilitatea sprijinului.",
+      "article": "art. I pct. 1, art. 342 alin. (8)",
+      "quote": "se aplică un nivel redus al accizei reprezentând conversia din euro în lei a ratei minime de impozitare de 21 euro/1.000 litri",
+      "lawQuote": "Nivelul și condițiile privind aplicarea accizei reduse se stabilesc prin hotărâre a Guvernului, la propunerea Ministerului Agriculturii și Dezvoltării Rurale.",
+      "weight": 3
+    },
+    {
+      "text": "Verificarea soldului înaintea livrării, scăderea automată a cantității și marcarea motorinei ajută la prevenirea depășirii plafonului și la depistarea folosirii nelegale.",
+      "article": "art. I pct. 2, art. 342 alin. (8³)–(8⁴) și (8⁶)–(8⁷)",
+      "quote": "La efectuarea livrării, operatorul economic transmite în Registrul electronic datele aferente tranzacției, iar cantitatea livrată se deduce automat din soldul disponibil al beneficiarului.",
       "weight": 2
     },
     {
-      "text": "Limitarea sprijinului la «fermierii activi» înscriși la APIA poate exclude organizațiile de irigații sau crescători mici care primesc în prezent ajutorul de stat.",
-      "article": "art. I pct. 2, alin. (8¹)",
-      "quote": "Beneficiază de facilitatea fiscală prevăzută la alin. (8) fermierii activi, astfel cum sunt definiți de legislația privind gestionarea intervențiilor finanțate din Fondul european de garantare agricolă și de la bugetul de stat",
-      "weight": 2
-    },
-    {
-      "text": "Formula nu precizează unitatea volumului de apă la irigații: introducerea valorii în metri cubi în loc de mii de metri cubi ar umfla cota de motorină de 1.000 de ori.",
-      "article": "anexa nr. 1¹, pct. I și pct. II lit. C",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Formula zootehnică calculează în UVM, dar tabelul măsoară albinele în familii și nu stabilește coeficienții de conversie în UVM pentru celelalte specii de animale.",
-      "article": "anexa nr. 1¹, pct. I și pct. II lit. B",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Normele de consum pot fi schimbate «numai prin lege», ceea ce blochează adaptarea rapidă la tehnologii noi, culturi noi sau condiții meteo extreme.",
-      "article": "anexa nr. 1¹, dispoziție finală",
+      "text": "Formula și normele de consum stabilite prin lege oferă criterii comune pentru calcularea plafoanelor și împiedică modificarea lor numai prin decizia Guvernului.",
+      "article": "art. I pct. 2, art. 342 alin. (8²); anexa, secțiunile I–II și dispoziția finală",
       "quote": "Actualizarea normelor de consum prevăzute în prezenta anexă se poate realiza numai prin lege.",
       "weight": 2
     },
     {
-      "text": "Conversia accizei la «rata de schimb mediu anual» pentru bugetul de stat creează incertitudine dacă legea bugetului întârzie după 1 ianuarie.",
-      "article": "art. I pct. 1, alin. (8)",
-      "quote": "calculată la rata de schimb mediu anual utilizat la fundamentarea bugetului de stat, către beneficiarii eligibili, în limita cantităților anuale eligibile",
+      "text": "Fermierii pot consulta permanent plafonul și soldul din registru, ceea ce îi ajută să își planifice achizițiile și să observe înregistrările greșite.",
+      "article": "art. I pct. 2, art. 342 alin. (8⁸)",
+      "quote": "Beneficiarii au dreptul de acces permanent la informațiile privind cantitatea anuală eligibilă, cantitatea utilizată și soldul disponibil înscrise în Registrul electronic.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Intrarea în vigoare poate preceda termenul de 90 de zile pentru norme, iar lipsa tranziției și a unei soluții pentru căderea registrului poate întrerupe sprijinul, deoarece livrările reduse depind de verificarea electronică.",
+      "article": "art. II–III; art. I pct. 2, art. 342 alin. (8³)–(8⁴)",
+      "quote": "În termen de 90 de zile de la data publicării prezentei legi, Guvernul adoptă normele metodologice prevăzute de prezenta lege.",
+      "weight": 3
+    },
+    {
+      "text": "Legea nu precizează cine autorizează furnizorii, cine suportă diferența de acciză și când o recuperează, lăsând normelor reguli esențiale care pot bloca livrările sau transfera costuri către furnizori.",
+      "article": "art. I pct. 2, art. 342 alin. (8⁴)–(8⁶)",
+      "quote": "modalitatea de regularizare a obligațiilor fiscale ale operatorilor economici aferente se stabilesc prin normele metodologice.",
+      "weight": 3
+    },
+    {
+      "text": "Față de regula actuală pentru motorina agricolă, cu condiții stabilite prin HG, proiectul rezervă accesul fermierilor activi APIA și poate exclude entități de irigații fără acest statut, deși anexa include irigațiile.",
+      "article": "art. I pct. 1–2, art. 342 alin. (8)–(8¹); anexa, secțiunea II.C",
+      "quote": "Beneficiază de facilitatea fiscală prevăzută la alin. (8) fermierii activi, astfel cum sunt definiți de legislația privind gestionarea intervențiilor finanțate din Fondul european de garantare agricolă și de la bugetul de stat",
+      "lawQuote": "Pentru motorina destinată utilizării în agricultură se poate aplica un nivel redus de accize. Nivelul și condițiile privind aplicarea accizei reduse se stabilesc prin hotărâre a Guvernului, la propunerea Ministerului Agriculturii și Dezvoltării Rurale.",
+      "weight": 3
+    },
+    {
+      "text": "Formula cere UVM pentru animale, deși albinele au norma pe familie, iar la irigații nu precizează unitatea volumului, ceea ce poate exclude apicultori din calcul sau umfla plafonul de apă de 1.000 de ori.",
+      "article": "anexa, secțiunea I și secțiunile II.B–C",
+      "quote": "- V_k = volumul de apă pompat pentru irigații;\n\n- N_k = norma de consum aferentă activității de îmbunătățiri funciare.",
+      "weight": 3
+    },
+    {
+      "text": "Reducerea devine obligatorie fără plafon bugetar global, iar scăderea imediată a încasărilor poate coincide cu rambursările vechi și costurile registrului, fără reguli pentru finanțarea acestui necesar de numerar.",
+      "article": "art. I pct. 1–2, art. 342 alin. (8) și (8³); art. III",
+      "quote": "către beneficiarii eligibili, în limita cantităților anuale eligibile determinate potrivit prezentului articol.",
+      "lawQuote": "Pentru motorina destinată utilizării în agricultură se poate aplica un nivel redus de accize.",
       "weight": 2
     },
     {
-      "text": "Nu fixează un termen până la care APIA calculează cota anuală, astfel că fermierii riscă să nu aibă sold disponibil la începutul lucrărilor de primăvară.",
-      "article": "art. I pct. 2, alin. (8²)",
-      "quote": "Cantitatea anuală eligibilă de motorină pentru fiecare beneficiar se determină anual de către APIA exclusiv potrivit formulei de calcul și normelor maxime de consum",
+      "text": "Registrul urmărește cumpărăturile, dar proiectul nu stabilește verificarea consumului agricol efectiv și recuperarea reducerii pentru utilizări neeligibile, astfel că respectarea plafonului nu garantează folosirea legală.",
+      "article": "art. I pct. 2, art. 342 alin. (8²)–(8⁷)",
+      "quote": "care asigură evidența cantităților anuale eligibile, a cantităților achiziționate cu aplicarea facilității fiscale și a soldului disponibil pentru fiecare beneficiar.",
+      "weight": 2
+    },
+    {
+      "text": "Plafonul anual folosește apa pompată, necunoscută înaintea sezonului, fără să stabilească anul de referință sau regulile de recalculare pentru schimbarea activității, ceea ce poate lăsa fermierii cu un sprijin insuficient.",
+      "article": "art. I pct. 2, art. 342 alin. (8²) și (8⁶); anexa, secțiunea I",
+      "quote": "Cantitatea anuală eligibilă de motorină pentru fiecare beneficiar se determină anual de către APIA exclusiv potrivit formulei de calcul și normelor maxime de consum prevăzute în anexa nr. 1¹",
+      "weight": 2
+    },
+    {
+      "text": "Cursul de conversie nu are anul de referință precizat, formula conține comenzi LaTeX brute, iar numerotările «(86)» și «(87)» diferă de cele anunțate, creând neclarități de calcul și de trimitere.",
+      "article": "art. I pct. 1–2, art. 342 alin. (8), (8⁶)–(8⁷); anexa, secțiunea I",
+      "quote": "calculată la rata de schimb mediu anual utilizat la fundamentarea bugetului de stat",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
     "checked": 13,
-    "verified": 13
+    "verified": 13,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

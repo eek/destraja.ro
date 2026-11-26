@@ -1,89 +1,115 @@
 {
   "slug": "plx-382-2025",
   "billId": "PL-x 382/2025",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-11T11:12:28.602Z",
-  "inputHash": "f2300a54d294",
-  "riskScore": 5.3,
-  "summary": "O ordonanță utilă pentru dotarea Gărzii de Mediu și deblocarea REGES-ONLINE, dar care permite filmarea în spații private pe criterii vagi și omite Comisariatul Deltei Dunării.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:51:06.417Z",
+  "inputHash": "28a612cccaff",
+  "riskScore": 5,
+  "input": {
+    "textChars": 11496,
+    "memoChars": 18901,
+    "baseline": {
+      "file": "data/baseline/plx-382-2025.json",
+      "key": "41a065d64e7ee84b",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Aprobă fără amendamente o ordonanță cu măsuri utile, dar cu limite și garanții insuficiente pentru filmarea spațiilor private.",
   "good": [
     {
-      "text": "Permite Gărzii de Mediu să folosească drept probe filmările realizate în control cu noile camere și drone din PNRR, ajutând la dovedirea și sancționarea poluării.",
-      "article": "Art. I pct. 2 (art. 2^1 alin. (1))",
+      "text": "Înregistrarea controalelor și folosirea înregistrărilor ca probe pot documenta încălcările legislației de mediu și pot ajuta la verificarea conduitei inspectorilor.",
+      "article": "art. I pct. 2, art. 2¹ alin. (1)",
       "quote": "pot fi înregistrate și fixate cu mijloacele foto-audio-video din dotare, fără consimțământul persoanelor vizate. Înregistrările foto-audio-video constituie mijloace de probă.",
       "weight": 3
     },
     {
-      "text": "Prelungește până la 31 decembrie 2025 termenul de trecere de la REVISAL la REGES-ONLINE, evitând blocarea raportării contractelor de muncă pentru majoritatea angajatorilor.",
-      "article": "Art. IV",
-      "quote": "Termenele prevăzute la art. 11 alin. (1) și (2) și art. 15 din Hotărarea Guvernului nr. 295/2025 privind Registrul general de evidență a salariaților - REGES-ONLINE",
+      "text": "Limitează păstrarea înregistrărilor la șase luni și cere distrugerea ireversibilă, exceptând probele din proceduri judiciare. GDPR impune ștergerea mai devreme dacă păstrarea nu mai este necesară.",
+      "article": "art. I pct. 2, art. 2¹ alin. (2), (4) și (5)",
+      "quote": "La împlinirea acestui termen imaginile și/sau înregistrările se distrug, prin proceduri ireversibile.",
       "weight": 3
     },
     {
-      "text": "Limitează păstrarea filmărilor la 6 luni dacă nu sunt probe în instanță și impune distrugerea lor ireversibilă, prevenind stocarea abuzivă pe termen nelimitat.",
-      "article": "Art. I pct. 2 (art. 2^1 alin. (2))",
-      "quote": "La împlinirea acestui termen imaginile și/sau înregistrările se distrug, prin proceduri ireversibile.",
+      "text": "Interzice folosirea datelor în alte scopuri, exceptând cazurile prevăzute expres de lege și însoțite de garanții. Menține aplicarea GDPR, inclusiv drepturile persoanelor filmate.",
+      "article": "art. I pct. 2, art. 2¹ alin. (3)–(5)",
+      "quote": "Se interzice prelucrarea datelor cu caracter personal conținute de imaginile fotografice ori înregistrările audio și/sau video în alte scopuri decât cele în care au fost colectate",
+      "weight": 3
+    },
+    {
+      "text": "Prelungirea termenelor REGES-ONLINE până la 31 decembrie 2025 a oferit angajatorilor timp suplimentar pentru migrare, reducând riscul blocajelor în evidența contractelor de muncă.",
+      "article": "art. IV",
+      "quote": "Termenele prevăzute la art. 11 alin. (1) și (2) și art. 15",
       "weight": 2
     },
     {
-      "text": "Interzice folosirea datelor personale din filmări în alte scopuri decât controlul de mediu și obligă instituția să respecte regulile europene de protecție a datelor (GDPR).",
-      "article": "Art. I pct. 2 (art. 2^1 alin. (3)-(5))",
-      "quote": "Se interzice prelucrarea datelor cu caracter personal conținute de imaginile fotografice ori înregistrările audio și/sau video în alte scopuri decât cele în care au fost colectate",
+      "text": "Menținerea eliminării plafonului fix de 748 de posturi permite adaptarea personalului Gărzii de Mediu la nevoile de control, în limitele finanțării aprobate.",
+      "article": "art. unic; art. I pct. 3 din ordonanța aprobată",
+      "quote": null,
       "weight": 2
+    },
+    {
+      "text": "Termenul de 30 de zile pentru modificarea hotărârii de organizare obligă Guvernul să adapteze regulile de funcționare la ordonanță, favorizând coerența cadrului legal.",
+      "article": "art. II",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei ordonanțe de urgență",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Permite filmarea fără acord în spații private pe baza unor formule vagi („posibil impact” sau „suspiciuni”), fără criterii clare și fără a exclude explicit domiciliul cetățenilor.",
-      "article": "Art. I pct. 2 (art. 2^1 alin. (1))",
-      "quote": "precum și în spații private unde se desfășoară activități cu posibil impact asupra mediului și/sau în cazul în care există suspiciuni privind săvârșirea unor acte și fapte care pot conduce la deteriorarea mediului",
+      "text": "Filmarea controalelor în spații private are criterii largi, fără un prag clar al suspiciunii sau delimitări pentru domiciliu. Protecția constituțională a domiciliului rămâne aplicabilă; nu se autorizează intrarea forțată.",
+      "article": "art. I pct. 2, art. 2¹ alin. (1)",
+      "quote": "în spații private unde se desfășoară activități cu posibil impact asupra mediului și/sau în cazul în care există suspiciuni privind săvârșirea unor acte și fapte care pot conduce la deteriorarea mediului",
       "weight": 3
     },
     {
-      "text": "Lasă regulile de filmare, stocare și acces într-un ordin de ministru, fără a garanta în lege informarea persoanei, interdicția opririi selective a camerei și accesul la probe.",
-      "article": "Art. III",
-      "quote": "precum și stocarea și accesarea acestora, se stabilește prin ordin al conducătorului autorității publice centrale pentru protecția mediului, în termen de 45 de zile de la data intrării în vigoare",
+      "text": "Filmarea poate începe înaintea ordinului procedural, iar legea nu detaliază informarea, accesul, integritatea probelor și obținerea copiilor pentru apărare. GDPR și garanțiile procesuale continuă să se aplice.",
+      "article": "art. I pct. 2, art. 2¹ alin. (1)–(5); art. III",
+      "quote": "precum și stocarea și accesarea acestora, se stabilește prin ordin al conducătorului autorității publice centrale pentru protecția mediului, în termen de 45 de zile de la data intrării în vigoare a prezentei ordonanțe de urgență.",
       "weight": 3
     },
     {
-      "text": "Enumeră în subordinea Gărzii de Mediu doar 42 de comisariate, omițând Comisariatul Rezervației Biosferei „Delta Dunării”, în contradicție cu expunerea de motive și cu Jalonul 56 din PNRR.",
-      "article": "Art. I pct. 1 (art. 2 alin. (1))",
-      "quote": "Garda Națională de Mediu funcționează la nivel central prin Comisariatul General, instituție publică cu personalitate juridică și are în subordine 41 de comisariate județene și Comisariatul Municipiului București",
+      "text": "Introducerea filmării prin ordonanță de urgență prezintă un risc de neconstituționalitate dacă afectează negativ viața privată, potrivit art. 115 alin. (6). Aprobarea parlamentară nu ar înlătura automat acest viciu.",
+      "article": "art. unic; art. I pct. 2 din ordonanța aprobată",
+      "quote": "În temeiul art. 115 alin. (4) din Constituția României, republicată,",
+      "weight": 3
+    },
+    {
+      "text": "Aprobarea menține eliminarea comisariatului Delta Dunării fără să înscrie în lege transferul personalului și atribuțiilor către un compartiment specializat, cu risc pentru continuitatea și specializarea controalelor.",
+      "article": "art. unic; art. I pct. 1 și art. II din ordonanța aprobată",
+      "quote": "și are în subordine 41 de comisariate județene și Comisariatul Municipiului București, structuri teritoriale fără personalitate juridică.",
+      "lawQuote": "și are în subordine 41 de comisariate județene și Comisariatul Municipiului București, structuri teritoriale fără personalitate juridică.",
       "weight": 2
     },
     {
-      "text": "Nu interzice folosirea camerelor până la emiterea ordinului de ministru în 45 de zile, lăsând o perioadă în care comisarii pot filma fără o procedură clară și uniformă.",
-      "article": "Art. III",
-      "quote": "Procedura privind înregistrarea și fixarea cu mijloace foto-audio-video din dotare a activităților specifice prevăzută la art. 2' alin. (1) din Ordonanța de urgență a Guvernului nr. 17/2005",
-      "weight": 2
-    },
-    {
-      "text": "Amendează o Hotărâre de Guvern din domeniul muncii printr-o ordonanță de urgență dedicată Gărzii de Mediu, încălcând regulile de tehnică legislativă privind ierarhia și obiectul unic.",
-      "article": "Art. IV",
-      "quote": "este necesară prelungirea perioadei de completare și transmitere în REGES - ONLINE a elementelor contractelor individuale de muncă",
-      "weight": 1
-    },
-    {
-      "text": "Abrogă articolul 4 din OUG nr. 17/2005 fără nicio explicație în preambul sau în expunerea de motive, lipsind Parlamentul și cetățenii de transparență asupra măsurii.",
-      "article": "Art. I pct. 3",
+      "text": "Menține eliminarea plafonului de 748 de posturi fără un prag nou în lege, cu risc de creștere a cheltuielilor prin hotărâri de Guvern. Abrogarea nu legalizează retroactiv eventualele depășiri anterioare.",
+      "article": "art. unic; art. I pct. 3 din ordonanța aprobată",
       "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Eliminarea plafonului nu este corelată cu articolul rămas despre suplimentarea celor 806 posturi cu încă 183, finanțate pentru 2005. Referința istorică poate crea confuzie asupra regulilor privind personalul.",
+      "article": "art. I pct. 3, în raport cu art. 2 alin. (2) din OUG nr. 17/2005",
+      "quote": null,
+      "lawQuote": "Garda Naționala de Mediu se reorganizeaza prin suplimentarea numarului de 806 posturi existente cu un numar de 183 de posturi finantate de la bugetul de stat aprobat pentru anul 2005.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Definirea strictă a spațiilor private filmate (cu excluderea domiciliului), introducerea garanțiilor procedurale și de acces la probe direct în lege și reincluderea Comisariatului Deltei Dunării.",
+    "text": "Rescrieți art. I pct. 2 și art. III, direct prin lege și pentru viitor, cu limite pentru filmarea spațiilor private și domiciliului și garanții de informare, acces, copii pentru apărare și integritate a probelor.",
     "removes": [
       0,
       1,
-      2,
-      3
+      2
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
+    "levelAfter": "yellow",
+    "scoreAfter": 3
   },
   "quotes": {
     "checked": 9,
-    "verified": 9
+    "verified": 9,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

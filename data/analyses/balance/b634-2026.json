@@ -1,86 +1,107 @@
 {
   "slug": "b634-2026",
   "billId": "B634/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:36:21.082Z",
-  "inputHash": "ea200a8013d1",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:05:17.978Z",
+  "inputHash": "7d8230dfe494",
   "riskScore": 5.3,
-  "summary": "Un scop util pentru micii fermieri, dar legea e redactată greșit din temelii: încalcă proprietatea privată și cere acte desființate.",
+  "input": {
+    "textChars": 2108,
+    "memoChars": 19473,
+    "baseline": {
+      "file": "data/baseline/b634-2026.json",
+      "key": "515b754276bed020",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O deschidere utilă pentru vânzarea directă, afectată de reguli neclare despre ocuparea spațiilor, beneficiari și dovada eligibilității; problemele se concentrează în două alineate.",
   "good": [
     {
-      "text": "Păstrează explicit obligația de declarare fiscală și nu scoate vânzarea din controlul sanitar-veterinar sau al Protecției Consumatorilor, evitând scutiri ascunse.",
-      "article": "art. 13¹ alin. (4)",
-      "quote": "nu exonerează microproducătorul agricol de obligațiile de declarare fiscală prevăzute de legislația în vigoare și nu constituie excepție față de controlul sanitar-veterinar sau al Autorității pentru Protecția Consumatorilor",
-      "weight": 2
+      "text": "Permite vânzarea directă a producției proprii în locuri suplimentare, facilitând accesul producătorilor la cumpărători; rezervarea existentă de minimum 40% din spațiile piețelor rămâne în vigoare.",
+      "article": "art. unic — art. 13¹ alin. (1)",
+      "quote": "pot comercializa produsele agricole și alimentare provenite din propria producție în orice loc, inclusiv în parcări publice sau private deschise spre accesul public",
+      "lawQuote": "Procentul de alocare a spațiilor de vânzare prevăzute la alin. (1) este de minimum 40% din totalul spațiilor de comercializare existente;",
+      "weight": 3
     },
     {
-      "text": "Cere respectarea regulilor de igienă alimentară, sănătate, protecția consumatorilor și ordine publică, protejând cumpărătorii la vânzarea în afara piețelor.",
-      "article": "art. 13¹ alin. (3)",
+      "text": "Extinderea locurilor de vânzare păstrează obligațiile sanitare, protecția consumatorilor și controalele aplicabile. Aceste garanții continuă să se aplice și vânzărilor din parcări.",
+      "article": "art. unic — art. 13¹ alin. (3)–(4)",
       "quote": "Dreptul prevăzut la alin. (1) se exercită cu respectarea normelor sanitare, de igienă alimentară, de protecție a consumatorilor și a reglementărilor privind ordinea publică.",
+      "lawQuote": "Spațiile de vânzare distincte prevăzute la alin. (1) trebuie să respecte cerințele legislației sanitare veterinare și pentru siguranța alimentelor.",
+      "weight": 3
+    },
+    {
+      "text": "Protejează producătorii eligibili împotriva interdicțiilor locale generale privind vânzarea în parcări, păstrând posibilitatea organizării activității și protejării circulației.",
+      "article": "art. unic — art. 13¹ alin. (3)",
+      "quote": "Autoritățile publice locale pot adopta măsuri rezonabile de organizare și protecție a siguranței traficului rutier și pietonal, fără a interzice în mod general vânzarea în parcări",
       "weight": 2
     },
     {
-      "text": "Limitează acest drept de vânzare strict la produsele din propria producție, urmărind să ajute direct fermierii și nu intermediarii care revând marfă.",
-      "article": "art. 13¹ alin. (1)",
-      "quote": "pot comercializa produsele agricole și alimentare provenite din propria producție în orice loc",
-      "weight": 1
+      "text": "Precizează că noua posibilitate de vânzare nu scutește producătorii de declararea fiscală, reducând riscul invocării facilității pentru evitarea obligațiilor existente.",
+      "article": "art. unic — art. 13¹ alin. (4)",
+      "quote": "nu exonerează microproducătorul agricol de obligațiile de declarare fiscală prevăzute de legislația în vigoare",
+      "weight": 2
     },
     {
-      "text": "Stabilește clar calculul anual în lei al pragului în euro, la cursul BNR din ultima zi lucrătoare a anului anterior, evitând confuzii legate de cursul valutar.",
-      "article": "art. 13¹ alin. (2)",
+      "text": "Stabilește un curs BNR și o dată de referință comune pentru calcularea plafonului în lei, evitând folosirea unor cursuri diferite în același an.",
+      "article": "art. unic — art. 13¹ alin. (2)",
       "quote": "pragul exprimat în euro se actualizează anual în lei la cursul de referință al Băncii Naționale a României comunicat pentru ultima zi lucrătoare a anului precedent.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Permite vânzarea în parcări private deschise publicului, cum ar fi ale magazinelor, fără acordul proprietarului și fără despăgubiri, încălcând dreptul de proprietate.",
-      "article": "art. 13¹ alin. (1)",
-      "quote": "pot comercializa produsele agricole și alimentare provenite din propria producție în orice loc, inclusiv în parcări publice sau private deschise spre accesul public",
+      "text": "Vânzarea „în orice loc” nu este condiționată expres de acordul proprietarului sau de aprobarea ocupării domeniului public; poate genera ocupări contestate, fără să instituie explicit o folosință forțată ori gratuită.",
+      "article": "art. unic — art. 13¹ alin. (1)",
+      "quote": "în orice loc, inclusiv în parcări publice sau private deschise spre accesul public",
       "weight": 3
     },
     {
-      "text": "Cere un act desființat încă din 2014 («certificatul de producător») și omite atestatul și carnetul de comercializare, făcând legea greu de aplicat și produsul greu de verificat.",
-      "article": "art. 13¹ alin. (1)",
+      "text": "Cere un „certificat de producător”, deși legea folosește atestatul și carnetul de comercializare; necorelarea poate bloca accesul la facilitate sau genera interpretări diferite despre documentele necesare.",
+      "article": "art. unic — art. 13¹ alin. (1)",
       "quote": "pe baza certificatul de producător valabil eliberat conform legislației în vigoare.",
+      "lawQuote": "producătorilor agricoli persoane fizice deținători ai unui atestat de producător și ai unui carnet de comercializare",
       "weight": 3
     },
     {
-      "text": "Raportează pragul la cifra de afaceri din ultimul exercițiu financiar, noțiune pe care persoanele fizice cu atestat nu o au, și nu spune cum se verifică pe loc sau ce fac cei nou-înființați.",
-      "article": "art. 13¹ alin. (1)",
+      "text": "Nu definește „microproducătorii agricoli” și nu precizează formele juridice eligibile, deși legea distinge persoanele fizice de PFA și întreprinderi; accesul la facilitate poate fi interpretat diferit.",
+      "article": "art. unic — art. 13¹ alin. (1)",
       "quote": "Microproducătorii agricoli care au o cifră de afaceri anuală realizată în ultimul exercițiu financiar, până la echivalentul a 100.000 euro",
+      "lawQuote": "În cazul producătorilor agricoli persoane fizice autorizate/întreprinderi individuale/întreprinderi familiale constituite în conformitate cu prevederile Ordonanței de urgență a Guvernului nr. 44/2008,",
       "weight": 3
     },
     {
-      "text": "Interzice primăriilor să oprească general vânzarea în parcări și le lasă doar «măsuri rezonabile» nedefinite, afectând gestionarea domeniului public și siguranța traficului.",
-      "article": "art. 13¹ alin. (3)",
-      "quote": "Autoritățile publice locale pot adopta măsuri rezonabile de organizare și protecție a siguranței traficului rutier și pietonal, fără a interzice în mod general vânzarea în parcări",
+      "text": "Plafonul depinde de cifra de afaceri dintr-un exercițiu financiar, fără reguli pentru gospodăriile fără asemenea evidențe, debutanți, veniturile incluse și dovada încadrării; verificarea poate deveni neuniformă.",
+      "article": "art. unic — art. 13¹ alin. (1)–(2)",
+      "quote": "o cifră de afaceri anuală realizată în ultimul exercițiu financiar, până la echivalentul a 100.000 euro",
       "weight": 2
     },
     {
-      "text": "Folosește noțiunea de «microproducător agricol» fără să o definească în lege, lăsând neclar dacă beneficiază doar persoanele fizice, PFA-urile și întreprinderile familiale ori și firmele.",
-      "article": "art. 13¹ alin. (1)",
-      "quote": "Microproducătorii agricoli care au o cifră de afaceri anuală realizată",
+      "text": "Nu delimitează interdicția generală de restricțiile justificate pentru anumite parcări și nu definește limitele măsurilor „rezonabile”; pot apărea conflicte privind siguranța circulației și păstrarea locurilor de parcare.",
+      "article": "art. unic — art. 13¹ alin. (3)",
+      "quote": "fără a interzice în mod general vânzarea în parcări persoanelor care îndeplinesc condițiile prezentului articol.",
       "weight": 2
-    },
-    {
-      "text": "Pragul de 100.000 euro pe an depășește cu mult agricultura de subzistență și lasă ferme comerciale mari să vândă gratuit în parcări, în concurență inegală cu piețele și magazinele.",
-      "article": "art. 13¹ alin. (1)",
-      "quote": "până la echivalentul a 100.000 euro, pot comercializa produsele agricole și alimentare provenite din propria producție în orice loc",
-      "weight": 2
-    },
-    {
-      "text": "Permite vânzarea de produse alimentare în orice loc, fără condiții minime de păstrare, și adaugă formula vagă «atunci când acesta este aplicabil» pentru controalele sanitare și ANPC.",
-      "article": "art. 13¹ alin. (1) și (4)",
-      "quote": "nu constituie excepție față de controlul sanitar-veterinar sau al Autorității pentru Protecția Consumatorilor atunci când acesta este aplicabil.",
-      "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Rescrieți art. 13¹ alin. (1) pentru a defini beneficiarii, documentele, dovada plafonului și regulile de ocupare cu acordul proprietarului sau administratorului, iar alin. (3) pentru a permite explicit restricții locale necesare, motivate și proporționale.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

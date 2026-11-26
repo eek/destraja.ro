@@ -1,90 +1,91 @@
 {
   "slug": "b606-2026",
   "billId": "B606/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:31:31.158Z",
-  "inputHash": "50760db9c993",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:57:52.904Z",
+  "inputHash": "344ef443b0a2",
   "riskScore": 4.3,
-  "summary": "Un scop necesar și corect, dar stricat de redactare neclară, conflict cu alte articole din Codul fiscal și aplicare retroactivă.",
+  "input": {
+    "textChars": 2286,
+    "memoChars": 6020,
+    "baseline": {
+      "file": "data/baseline/b606-2026.json",
+      "key": "069a9ec3077bdd21",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O reducere utilă a diferențelor de impozitare, afectată de reguli de calcul neclare și de aplicarea asupra câștigurilor anterioare intrării în vigoare.",
   "good": [
     {
-      "text": "Scade impozitul de la 16% la 3% sau 6% pentru investițiile prin brokeri din UE/SEE, eliminând discriminarea și riscul sancțiunilor europene.",
-      "article": "Art. I – art. 96² alin. (2)",
-      "quote": "Câștigul din transferul titlurilor' de valoare și din operațiuni cu instrumente financiare derivate, realizat de o persoană fizică prin intermediarul prevăzut la alin. (1), se impozitează în cotele prevăzute la art. 97 alin.(8¹).",
+      "text": "Extinde cotele de 3% și 6% la câștigurile prin intermediari UE/SEE fără sediu permanent în România, în locul cotei anuale de 16%, reducând diferența de cote față de intermediarii locali.",
+      "article": "art. I – art. 96² alin. (1)-(2)",
+      "quote": "se impozitează în cotele prevăzute la art. 97 alin.(8¹).",
+      "lawQuote": "rezidenți fiscali români sau nerezidenți care au în România un sediu permanent ce are calitatea de intermediar",
       "weight": 3
     },
     {
-      "text": "Nu obligă brokerii străini fără sediu în România să rețină impozit la sursă, lăsând declararea la investitor și evitând blocaje practice.",
-      "article": "Art. I – art. 96² alin. (1)",
-      "quote": "Intermediarul stabilit într-un alt stat membru al Uniunii Europene sau într-un stat din Spațiul Economic European, care nu are sediu permanent în România, nu are obligația calculării și reținerii la sursă a impozitului pe venit",
+      "text": "Permite recuperarea impozitului plătit în plus după recalculare, atât la cererea contribuabilului, cât și din oficiu, prin procedura fiscală generală.",
+      "article": "art. II alin. (2)",
+      "quote": "Diferența se restituie potrivit Legii nr. 207/2015 privind Codul de procedură fiscală, cu modificările și completările ulterioare, la cererea persoanei fizice sau din oficiu.",
       "weight": 2
     },
     {
-      "text": "Obligă Guvernul să actualizeze normele de aplicare în 60 de zile, oferind un termen clar pentru stabilirea detaliilor tehnice.",
-      "article": "Art. III",
-      "quote": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Guvernul actualizează normele metodologice de aplicare a Legii nr. 227/2015 privind Codul fiscal",
+      "text": "Obligă Guvernul să actualizeze normele de aplicare în 60 de zile, stabilind un termen concret pentru adaptarea administrării noului regim.",
+      "article": "art. III",
+      "quote": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Guvernul actualizează normele metodologice de aplicare",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Amestecă reguli incompatibile: cere calculul anual, dar aplică cotele pe durată (3% și 6%) fără să spună cum se compensează ori împart pierderile.",
-      "article": "Art. I – art. 96² alin. (2)-(3)",
+      "text": "Combină cotele de 3% și 6% cu calculul anual, fără corelarea expresă a cotei de 16% și a regulilor privind pierderile. Rămân neclare baza impozabilă și repartizarea câștigurilor și pierderilor între cote.",
+      "article": "art. I – art. 96² alin. (2)-(3)",
       "quote": "Impozitul se calculează, se declară și se plătește de persoana fizică, în condițiile art. 96, și este impozit final.",
       "weight": 3
     },
     {
-      "text": "Nu modifică art. 123 alin. (1²), care păstrează cota de 16% pentru câștigul net anual, lăsând două cote opuse în Codul fiscal pentru același venit.",
-      "article": "Art. I",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Aplică legea retroactiv pe tot anul 2026, deși va intra în vigoare ulterior, încălcând previzibilitatea fiscală și putând dezavantaja pe cei cu pierderi.",
-      "article": "Art. II alin. (1)",
+      "text": "Schimbă regulile pentru câștiguri deja realizate, cu risc de retroactivitate fiscală, mai ales dacă intră în vigoare după 2026 sau recalcularea mărește impozitul; nu asigură un calendar fiscal previzibil.",
+      "article": "art. II alin. (1)",
       "quote": "Dispozițiile art. I se aplică și pentru câștigurile realizate din transferul titlurilor de valoare și din operațiuni cu instrumente financiare derivate, realizate între 1 ianuarie 2026 și data intrării în vigoare a prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Acoperă doar brokerii din UE/SEE, dar omite administratorii de fonduri (SAI și AFIA) incluși pentru rezidenți, păstrând o parte din discriminare.",
-      "article": "Art. I – art. 96² alin. (1)",
-      "quote": "Intermediarul stabilit într-un alt stat membru al Uniunii Europene sau într-un stat din Spațiul Economic European, care nu are sediu permanent în România, nu are obligația calculării și reținerii la sursă",
+      "text": "Nu include expres administratorii de investiții și societățile autoadministrate din UE/SEE, deși regimul local îi enumeră. Cei care nu sunt și intermediari pot rămâne în afara cotelor reduse.",
+      "article": "art. I – art. 96² alin. (1)-(2)",
+      "quote": "Intermediarul stabilit într-un alt stat membru al Uniunii Europene sau într-un stat din Spațiul Economic European, care nu are sediu permanent în România",
+      "lawQuote": "societățile de administrare a investițiilor, societățile de investiții autoadministrate, administratorii de fonduri de investiții alternative, rezidenți fiscali români sau nerezidenți",
       "weight": 2
     },
     {
-      "text": "Nu include nicio estimare a pierderii de bani la buget din scăderea taxelor și restituiri, bazându-se doar pe speranța că vor veni mai mulți investitori.",
-      "article": "Art. I și Art. II",
-      "quote": null,
+      "text": "Impactul reducerii cotelor și al restituirilor nu este cuantificat, iar veniturile suplimentare promise nu sunt demonstrate; costul pentru buget rămâne neevaluat.",
+      "article": "art. I și art. II alin. (2)",
+      "quote": "Diferența se restituie potrivit Legii nr. 207/2015 privind Codul de procedură fiscală",
       "weight": 2
     },
     {
-      "text": "Promite restituirea diferenței din oficiu pentru 2026, dar impozitul se plătește abia în 2027, iar fiscul nu are datele necesare de la brokerii străini.",
-      "article": "Art. II alin. (2)",
-      "quote": "Diferența se restituie potrivit Legii nr. 207/2015 privind Codul de procedură fiscală, cu modificările și completările ulterioare, la cererea persoanei fizice sau din oficiu.",
-      "weight": 1
-    },
-    {
-      "text": "Încadrează greșit proiectul ca lege organică (art. 76 alin. 1) în loc de lege ordinară (art. 76 alin. 2), creând un viciu de procedură parlamentară.",
-      "article": "Formula de atestare",
+      "text": "Formula de adoptare invocă majoritatea pentru legi organice, deși această completare fiscală ține de legea ordinară; trimiterea trebuie corectată la art. 76 alin. (2) din Constituție.",
+      "article": "formula finală de adoptare",
       "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Clarificarea în Art. I a regulii pierderilor și corelarea cu art. 123, plus eliminarea aplicării retroactive din Art. II.",
+    "text": "Rescrieți art. 96² pentru a include categoriile de operatori enumerate la art. 96¹ și a stabili explicit baza, compensarea și reportarea pierderilor, repartizarea între cote și declararea, cu modificările corelative necesare, iar art. II pentru aplicare prospectivă cu respectarea previzibilității fiscale; rămân impactul bugetar necuantificat și formula de adoptare greșită.",
     "removes": [
       0,
       1,
-      2,
-      5
+      2
     ],
-    "levelAfter": "green",
+    "levelAfter": "yellow",
     "scoreAfter": 2
   },
   "quotes": {
     "checked": 8,
-    "verified": 8
+    "verified": 8,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

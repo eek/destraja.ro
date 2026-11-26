@@ -1,72 +1,60 @@
 {
   "slug": "b591-2026",
   "billId": "B591/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:29:04.211Z",
-  "inputHash": "a0cf6b295863",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:53:34.662Z",
+  "inputHash": "6c3f2622304c",
   "riskScore": 4.3,
-  "summary": "Un scop echitabil pentru polițiștii locali, dar impus fără bani, fără termen de aplicare și fără corelare cu regulile în vigoare.",
+  "input": {
+    "textChars": 746,
+    "memoChars": 8571,
+    "baseline": {
+      "file": "data/baseline/b591-2026.json",
+      "key": "885d3a8ac5369f01",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un drept de hrană uniformizat pentru personalul poliției locale, dar cu finanțarea și trecerea la plata obligatorie insuficient pregătite.",
   "good": [
     {
-      "text": "Asigură un tratament egal pentru toți polițiștii locali din țară, eliminând situația în care unii primesc norma de hrană și alții nu, în funcție de localitate.",
-      "article": "Articol unic",
-      "quote": "Autoritățile administrației publice locale acordă norma de hrană personalului poliției locale",
-      "weight": 2
-    },
-    {
-      "text": "Oferă previzibilitate veniturilor polițiștilor locali folosind cadrul deja existent al OG nr. 26/1994, fără a inventa reguli noi de calcul.",
-      "article": "Articol unic",
-      "quote": "acordă norma de hrană personalului poliției locale conform prevederilor Ordonanței Guvernului nr. 26/1994",
-      "weight": 1
+      "text": "Norma de hrană, astăzi facultativă, devine obligatorie pentru aceeași categorie de personal. Acordarea nu mai depinde de opțiunea consiliului local, reducând diferențele dintre localități.",
+      "article": "art. unic – art. 35^1 alin. (1)",
+      "quote": "Autoritățile administrației publice locale acordă norma de hrană personalului poliției locale conform prevederilor Ordonanței Guvernului nr. 26/1994",
+      "lawQuote": "Autoritățile administrației publice locale pot acorda în limita bugetului aprobat, prin hotărâre a consiliului local, norma de hrană personalului poliției locale",
+      "weight": 3
     }
   ],
   "bad": [
     {
-      "text": "Obligă primăriile la o cheltuială permanentă fără să estimeze costul total și fără să indice de unde vin banii, încălcând regula constituțională privind finanțarea.",
-      "article": "Articol unic",
-      "quote": "Autoritățile administrației publice locale acordă norma de hrană personalului poliției locale conform prevederilor Ordonanței Guvernului nr. 26/1994",
-      "weight": 3
-    },
-    {
-      "text": "Elimină limita bugetului aprobat și votul consiliului local, lăsând primăriile fără marjă de decizie și punând în pericol finanțarea altor servicii locale.",
-      "article": "Articol unic",
+      "text": "Plata devine obligatorie fără estimarea impactului bugetar net sau măsuri de acoperire a diferențelor. Dispare condiția specială a bugetului aprobat, ceea ce poate pune presiune pe finanțarea altor servicii locale.",
+      "article": "art. unic – art. 35^1 alin. (1)",
       "quote": "Autoritățile administrației publice locale acordă norma de hrană personalului poliției locale",
+      "lawQuote": "pot acorda în limita bugetului aprobat, prin hotărâre a consiliului local, norma de hrană personalului poliției locale",
       "weight": 3
     },
     {
-      "text": "Nu stabilește o dată ulterioară de aplicare, cum ar fi începutul anului bugetar următor, obligând primăriile la plăți neprevăzute în bugetele deja aprobate.",
-      "article": "Articol unic",
+      "text": "Fără amânare sau reguli tranzitorii, obligația începe la trei zile de la publicarea legii, posibil în cursul anului bugetar. Primăriile nu primesc timp de pregătire pentru ajustarea bugetelor și organizarea plății.",
+      "article": "art. unic – lipsa dispozițiilor tranzitorii și a unui termen ulterior de intrare",
       "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Nu modifică și restul regulilor de aplicare (alin. 2 și HG nr. 171/2015), care încă cer hotărâre de consiliu local și încadrare în plafon, generând blocaje și procese.",
-      "article": "Articol unic",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Acordă obligatoriu norma de hrană întregului personal al poliției locale, inclusiv angajaților de birou, deși legea este motivată prin munca grea și riscurile din teren.",
-      "article": "Articol unic",
-      "quote": "acordă norma de hrană personalului poliției locale conform prevederilor Ordonanței Guvernului nr. 26/1994",
       "weight": 2
     }
   ],
   "fix": {
-    "text": "Adăugarea fișei financiare cu sursă de finanțare dedicată, aplicarea de la începutul anului bugetar următor și corelarea expresă cu alin. (2) și HG nr. 171/2015.",
+    "text": "Păstrați dreptul obligatoriu, dar calculați impactul net, precizați finanțarea și amânați aplicarea până la începutul unui an bugetar, cu timp pentru pregătire; rămâne o cheltuială recurentă, însă planificată și acoperită.",
     "removes": [
       0,
-      1,
-      2,
-      3
+      1
     ],
     "levelAfter": "green",
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 5,
-    "verified": 5
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

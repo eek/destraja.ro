@@ -1,83 +1,107 @@
 {
   "slug": "b635-2026",
   "billId": "B635/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:36:18.677Z",
-  "inputHash": "cf7718fd6479",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:06:19.389Z",
+  "inputHash": "80293fa5ae6f",
   "riskScore": 4.3,
-  "summary": "Un scop bun pentru tinerii care muncesc, dar scris mult prea vag și incomplet pentru a funcționa fără abuzuri și blocaje.",
+  "input": {
+    "textChars": 1382,
+    "memoChars": 3903,
+    "baseline": {
+      "file": "data/baseline/b635-2026.json",
+      "key": "27e5eb338168eb39",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O facilitate utilă pentru elevii și studenții care lucrează, dar cu reguli de aplicare insuficient de clare și cu efecte neacoperite asupra pensiilor și bugetelor publice.",
   "good": [
     {
-      "text": "Scutește de impozitul pe venit salariile elevilor și studenților sub 26 de ani, lăsând mai mulți bani în mână tinerilor care lucrează legal.",
-      "article": "art. unic pct. 1",
+      "text": "Scutește veniturile eligibile de impozit, CAS și, prin trimiterile existente în Codul fiscal, CASS; la același salariu brut, elevii și studenții păstrează mai mulți bani.",
+      "article": "art. unic pct. 1–2; corelat cu art. 157 alin. (2) Cod fiscal",
       "quote": "veniturile din salarii și asimilate salariilor realizate de către elevi sau studenți, cu vârsta până la 26 de ani",
+      "lawQuote": "Următoarele venituri nu sunt impozabile, în înțelesul impozitului pe venit:",
       "weight": 3
     },
     {
-      "text": "Scutește aceleași venituri și de contribuția la pensii (CAS), reducând mult povara taxelor pe munca tinerilor și încurajând angajarea cu forme legale.",
-      "article": "art. unic pct. 2",
-      "quote": "La articolul 142 după litera aa¹) se introduce litera ab) cu următorul cuprins:",
-      "weight": 3
+      "text": "Excluderea veniturilor eligibile din art. 142 atrage și scutirea de contribuția asiguratorie pentru muncă, prin trimiterea existentă în Codul fiscal, reducând costul angajatorului.",
+      "article": "art. unic pct. 2; corelat cu art. 220^4 alin. (2) Cod fiscal",
+      "quote": "veniturile din salarii și asimilate salariilor realizate de către elevi sau studenți",
+      "lawQuote": "Nu se cuprind în baza lunară de calcul al contribuțiilor de asigurări sociale următoarele:",
+      "weight": 2
     },
     {
-      "text": "Limitează facilitatea la 3 luni pe an și la un plafon lunar de 3.900 lei, evitând o scutire nelimitată care ar lovi greu bugetul de stat.",
-      "article": "art. unic pct. 1 și 2",
+      "text": "Limitează facilitatea la trei luni pe an și la 3.900 lei lunar, restrângând avantajul fiscal și pierderea de venituri publice față de o scutire fără limite.",
+      "article": "art. unic pct. 1–2",
       "quote": "în decursul a trei luni/an în limita plafonului lunar de cel mult 3900 lei.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Nu spune ce an se numără, dacă cele 3 luni sunt consecutive, cine le alege sau cum se verifică la mai mulți angajatori, lăsând reguli esențiale unui ordin de ministru.",
-      "article": "art. unic pct. 1 și 2",
-      "quote": "în decursul a trei luni/an în limita plafonului lunar de cel mult 3900 lei. Procedura de aplicare se stabilește prin ordin al ministrului finanțelor.",
+      "text": "Nu stabilește anul de referință, alegerea și continuitatea lunilor ori cumulul între angajatori; fără reguli comune de evidență, facilitatea poate fi aplicată repetat, iar ordinul poate ajunge să decidă limitele scutirii.",
+      "article": "art. unic pct. 1–2",
+      "quote": "aflați într-o formă de școlarizare în decursul a trei luni/an în limita plafonului lunar de cel mult 3900 lei.",
       "weight": 3
     },
     {
-      "text": "Plafonul de 3.900 lei nu spune dacă e brut sau net ori dacă depășirea anulează toată scutirea; fiind fix și sub salariul minim brut, poate exclude munca cu normă întreagă.",
-      "article": "art. unic pct. 1 și 2",
+      "text": "Nu precizează expres dacă plafonul privește venitul brut și dacă depășirea lui taxează numai diferența sau întregul venit; interpretările diferite pot schimba substanțial salariul net.",
+      "article": "art. unic pct. 1–2",
       "quote": "în limita plafonului lunar de cel mult 3900 lei.",
       "weight": 3
     },
     {
-      "text": "Include venituri asimilate salariilor și orice formă de școlarizare, fără școală acreditată, cursuri la zi sau claritate pentru vârsta de 26 de ani, deschizând portițe de abuz.",
-      "article": "art. unic pct. 1 și 2",
-      "quote": "veniturile din salarii și asimilate salariilor realizate de către elevi sau studenți, cu vârsta până la 26 de ani, aflați într-o formă de școlarizare",
-      "weight": 2
-    },
-    {
-      "text": "Scutirea de CAS nu prevede ca statul să acopere contribuția, așa că tinerii riscă să nu adune stagiu și puncte de pensie pentru lunile lucrate cu facilitate.",
+      "text": "Excluderea de la CAS poate reduce punctajul pentru pensie și stagiul contributiv aferent lunilor scutite; proiectul nu prevede contribuții compensatorii sau o protecție echivalentă.",
       "article": "art. unic pct. 2",
-      "quote": "La articolul 142 după litera aa¹) se introduce litera ab) cu următorul cuprins:",
+      "quote": "veniturile din salarii și asimilate salariilor realizate de către elevi sau studenți",
+      "lawQuote": "Nu se cuprind în baza lunară de calcul al contribuțiilor de asigurări sociale următoarele:",
+      "weight": 3
+    },
+    {
+      "text": "Reduce încasările din impozit și contribuții fără să cuantifice pierderea ori compensarea ei; limitele individuale nu demonstrează că efectul asupra bugetelor publice este mic.",
+      "article": "art. unic pct. 1–2",
+      "quote": "în decursul a trei luni/an în limita plafonului lunar de cel mult 3900 lei.",
       "weight": 2
     },
     {
-      "text": "Nu are calcul de impact bugetar, sursă de finanțare și nici dată de intrare în vigoare corelată cu Codul fiscal și cu emiterea ordinului de aplicare.",
-      "article": "art. unic",
-      "quote": null,
+      "text": "Includerea veniturilor asimilate salariilor și lipsa regulilor pentru prime pot încuraja concentrarea remunerațiilor în cele trei luni scutite, pentru reducerea artificială a taxelor.",
+      "article": "art. unic pct. 1–2",
+      "quote": "veniturile din salarii și asimilate salariilor realizate de către elevi sau studenți",
       "weight": 2
     },
     {
-      "text": "Modifică doar impozitul și pensia (art. 142), fără să clarifice efectul în lanț asupra contribuției la sănătate (CASS) și contribuției angajatorului (CAM).",
-      "article": "art. unic pct. 1 și 2",
-      "quote": null,
+      "text": "Plafonul de 3.900 lei nu este indexat și nu urmărește salariul minim; sprijinul își pierde valoarea în timp, iar distanța față de remunerația minimă poate crește.",
+      "article": "art. unic pct. 1–2",
+      "quote": "în limita plafonului lunar de cel mult 3900 lei.",
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește data aplicării, termenul ordinului sau tratamentul primului an; lipsa corelării cu art. 4 din Codul fiscal poate produce incertitudine la calcularea și declararea salariilor.",
+      "article": "art. unic pct. 1–2",
+      "quote": "Procedura de aplicare se stabilește prin ordin al ministrului finanțelor.",
       "weight": 2
     }
   ],
   "fix": {
-    "text": "Reformulate punctele 1 și 2 ca să stabilească direct în lege plafonul brut corelat cu salariul minim, regula celor 3 luni, impozitarea doar a diferenței și condiția studiilor acreditate.",
+    "text": "Rescrieți cele două completări cu luni precis definite, plafon brut cumulat și indexat, scutire numai în limita plafonului, evidență între angajatori, reguli împotriva mutării artificiale a remunerațiilor, protecție pentru pensie și calendar de aplicare, rămânând de evaluat și justificat costul bugetar.",
     "removes": [
       0,
       1,
-      2
+      2,
+      4,
+      5,
+      6
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2.2
+    "levelAfter": "yellow",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

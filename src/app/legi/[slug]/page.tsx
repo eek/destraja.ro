@@ -30,6 +30,7 @@ import { Container, PartyTag, RiskChip, panel } from '@/components/ui';
 import RiskInfo from '@/components/bills/RiskInfo';
 import { Flags } from '@/components/bills/Flags';
 import CiteBill from '@/components/bills/CiteBill';
+import FollowLine from '@/components/alerts/FollowLine';
 import DocumentText from '@/components/bills/DocumentText';
 import { citation } from '@/lib/export';
 import BillAvize from '@/components/bills/BillAvize';
@@ -361,6 +362,8 @@ export default async function BillDetailPage({ params }: PageProps) {
             </div>
           </section>
         )}
+
+        <FollowLine billId={bill.id} className="mt-10" />
 
         <RelatedActs acts={related} className="mt-14" />
 

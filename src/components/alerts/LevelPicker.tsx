@@ -41,3 +41,34 @@ export default function LevelPicker({ value, onChange, legend }: { value: AlertL
     </fieldset>
   );
 }
+
+/**
+ * Aceleași trei niveluri, compact: un control segmentat (butoane radio), cu descrierea nivelului ales dedesubt. Punctele de
+ * risc apar de la 400px; sub atât, etichetele singure încap pe un rând.
+ */
+export function LevelSegments({ value, onChange }: { value: AlertLevel; onChange: (level: AlertLevel) => void }) {
+  const name = useId();
+  const chosen = ALERT_LEVELS.find((l) => l.value === value)!;
+  return (
+    <fieldset>
+      <legend className="sr-only">Ce proiecte vrei să primești?</legend>
+      <div className="flex rounded-lg bg-sunken p-1">
+        {ALERT_LEVELS.map((l) => (
+          <label
+            key={l.value}
+            className="flex min-h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-1.5 text-[12.5px] font-semibold text-muted transition-colors hover:text-ink has-[:checked]:bg-surface has-[:checked]:text-ink has-[:checked]:shadow-[0_1px_2px_rgb(0_0_0/0.08)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-focus"
+          >
+            <input type="radio" name={name} value={l.value} checked={value === l.value} onChange={() => onChange(l.value)} className="sr-only" />
+            <span className="hidden items-center gap-0.5 min-[400px]:inline-flex" aria-hidden>
+              {l.risks.map((r) => (
+                <RiskDot key={r} level={r} className="h-1.5 w-1.5" />
+              ))}
+            </span>
+            {l.short}
+          </label>
+        ))}
+      </div>
+      <p className="mt-1.5 hidden text-[13px] leading-5 text-muted sm:block">{chosen.text}</p>
+    </fieldset>
+  );
+}

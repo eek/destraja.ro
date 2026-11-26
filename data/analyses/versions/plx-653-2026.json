@@ -1,22 +1,28 @@
 {
   "slug": "plx-653-2026",
   "billId": "PL-x 653/2026",
-  "updatedAt": "2026-10-29T13:26:15.346Z",
+  "updatedAt": "2026-11-26T15:23:38.122Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L408FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Votul la alegerile locale cu viză de flotant: un an de reședință, nu 6 luni",
-      "summaryTlDr": "Modificarea e mică și are un scop legitim, dar îi lovește mai ales pe cei care se mută cinstit: studenți, chiriași, angajați relocați. Cine face reședințe fictive le poate face pur și simplu mai devreme. Problema principală e previzibilitatea: nu există perioadă de tranziție și nici o regulă pentru prelungirea vizei de flotant. Nu e o încălcare constituțională gravă.",
+      "plainTitle": "Votul la alegerile locale după adresa de reședință: un an de locuit acolo în loc de 6 luni",
+      "summaryTlDr": "Textul e scurt și clar, dar dublează fără nicio cifră perioada după care poți vota primarul localității în care locuiești. Studenții, cei mutați pentru muncă și chiriașii care stau acolo de 6-12 luni ar urma să voteze doar în localitatea din buletin, peste pragul de 6 luni recomandat de Comisia de la Veneția.",
       "scores": {
-        "agy": 6,
-        "claude": 4,
-        "codex": 6
-      }
+        "agy": null,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Ca să votezi la locale acolo unde stai cu viză de reședință, vei avea nevoie de un an vechime, nu de 6 luni",
-      "summaryTlDr": "Scopul e legitim, combaterea „turismului electoral”, dar instrumentul e slab. Proiectul dublează vechimea cerută doar celor cu viză de reședință, în timp ce schimbarea domiciliului din buletin rămâne fără nicio vechime. Depășește pragul de 6 luni recomandat de Comisia de la Veneția și are o scăpare de redactare pentru cazul de exact un an.",
+      "plainTitle": "Ca să votezi la alegerile locale unde stai cu viză de flotant, îți trebuie un an de reședință, nu șase luni",
+      "summaryTlDr": "Este o modificare scurtă și clară, care dublează vechimea de reședință cerută pentru votul local la adresa de reședință. Scopul declarat e legitim, dar măsura depășește pragul de 6 luni recomandat de Comisia de la Veneția și nu e susținută de date. Nu are nici dispoziție tranzitorie pentru alegerile parțiale.",
       "scores": {
         "agy": 6,
         "claude": 4,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,60 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat textul fără schimbări de fond: votul la locale cere un an de reședință",
-      "summary": "Senatul a adoptat textul inițiatorului neschimbat, doar reformulat: pentru a vota la locale unde locuiești cu viză de flotant trebuie să ai reședința de peste un an, nu 6 luni ca acum; altfel votezi doar la domiciliu.",
+      "headline": "Senatul a păstrat textul inițial: votul cu adresa de reședință cere reședință de peste un an",
+      "summary": "Senatul a adoptat proiectul fără schimbări de fond. A comasat doar cele două puncte într-un singur articol. Rămâne regula: votezi cu adresa de reședință doar dacă o ai de peste un an, altfel votezi numai la domiciliu.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Reședința necesară pentru vot la locale crește de la 6 luni la un an",
+            "text": "Votul cu adresa de reședință cere un an de reședință, nu șase luni",
             "major": true,
-            "article": "art. 18 alin. (1)"
+            "article": "art. unic (art. 18 alin. (1))"
           },
           {
-            "text": "Sub un an de reședință votezi doar la domiciliu, mergând fizic acolo",
+            "text": "Cine are reședința de sub un an poate vota doar la domiciliu",
             "major": true,
-            "article": "art. 18 alin. (4¹)"
+            "article": "art. unic (art. 18 alin. (4¹))"
           },
           {
-            "text": "Românii cu domiciliul în străinătate nu pot vota la locale în primul an",
-            "major": true,
-            "article": "art. 18 alin. (4¹)"
-          },
-          {
-            "text": "Fără normă tranzitorie, la parțiale cei cu 6 luni pierd votul local",
+            "text": "Fără dispoziție tranzitorie: alegătorii cu 6–12 luni de reședință pierd brusc posibilitatea",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Reședința stabilită exact cu un an înainte nu e acoperită de text",
+            "text": "Nu spune cum se calculează anul, nici dacă viza reînnoită se cumulează",
             "major": false,
-            "article": "art. 18 alin. (1) și (4¹)"
-          },
-          {
-            "text": "Nu e clar dacă durata reședinței se adună peste prelungirile vizei de flotant",
-            "major": false,
-            "article": "art. 18 alin. (1)"
+            "article": "art. unic (art. 18 alin. (1))"
           }
         ],
         "good": [
           {
-            "text": "Cererea la primar se poate face până cu 45 de zile înaintea scrutinului",
-            "major": false,
-            "article": "art. 18 alin. (1)"
+            "text": "Dreptul de vot nu se pierde, rămâne votul la domiciliu",
+            "major": true,
+            "article": "art. unic (art. 18 alin. (4¹))"
           },
           {
-            "text": "Nu introduce sancțiuni, costuri sau mecanisme noi de verificare",
+            "text": "Termenul de 45 de zile pentru cererea la primar rămâne neschimbat",
             "major": false,
-            "article": "art. unic"
+            "article": "art. unic (art. 18 alin. (1))"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
-        "removed": 7,
+        "added": 4,
+        "removed": 9,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:25:37.812Z"
+      "schema": 4,
+      "basis": {
+        "a": "701d68350d50ed09",
+        "b": "be219069635bf3fb",
+        "findings": "54de174e13ce8886",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:23:38.122Z"
     }
   ]
 }

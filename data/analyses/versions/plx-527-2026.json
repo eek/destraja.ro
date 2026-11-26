@@ -1,7 +1,7 @@
 {
   "slug": "plx-527-2026",
   "billId": "PL-x 527/2026",
-  "updatedAt": "2026-11-19T09:26:14.085Z",
+  "updatedAt": "2026-11-26T14:52:13.632Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L454FG.PDF",
       "source": "senat.ro",
-      "riskScore": 7.7,
+      "riskScore": 7.5,
       "riskLevel": "red",
-      "plainTitle": "Lege-omnibus: plafon la adaosul la carburanți, export de motorină doar cu aprobare, taxă de 60% pe țițeiul onshore, plus fonduri pentru ROMATSA și gaze Neptun Deep",
-      "summaryTlDr": "Câteva măsuri tehnice utile, cum ar fi scutirea TVA cu certificat obținut ulterior sau plata a 60% din decontările la energie, sunt amestecate cu un regim de criză care poate deveni permanent prin hotărâre de Guvern. Acest regim aduce control de preț, autorizare discreționară a exporturilor, inclusiv a livrărilor intra-UE, amenzi raportate la cifra de afaceri și o contribuție pe venituri brute care lovește practic un singur producător onshore.",
+      "plainTitle": "Criza carburanților prin lege: plafon la adaos, aviz pentru export, taxă pe petrol și un pachet de alte măsuri bugetare",
+      "summaryTlDr": "Proiectul transformă criza carburanților într-un regim permanent, pe care Guvernul îl poate reporni prin hotărâre. Regimul aduce plafon la adaos, aviz ministerial pentru export și o contribuție de 60% din veniturile din țiței peste 70 USD/baril, cu amenzi calculate din toată cifra de afaceri. Printre ele stau și măsuri utile (TVA pentru NATO, ROMATSA, insolvență preventivă), dar și o portiță pentru tranzacții ale statului fără plafon și fără control parlamentar, totul adoptat și promulgat în opt zile.",
       "scores": {
-        "agy": 8,
-        "claude": 8,
-        "codex": 7
-      }
+        "agy": null,
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/20/7/se527.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 5.5,
       "riskLevel": "yellow",
-      "plainTitle": "Pachet fiscal mixt: scutiri TVA mai flexibile, iertarea impozitului pe unele moșteniri, reguli noi de compensare pentru firmele în concordat și bani de la Exim pentru companiile de stat poprite",
-      "summaryTlDr": "Lege în mare parte tehnică și parțial favorabilă contribuabililor, dar trecută în viteză, cu o trimitere greșită în norma tranzitorie și cu o modificare la art. 166 CPF care permite fiscului să compenseze datorii a căror executare a fost suspendată de instanță. Nu este o capcană majoră, dar are fisuri reale de claritate și de protecție juridică.",
+      "plainTitle": "Pachet fiscal: firme în concordat, restituiri ANAF compensate, salvarea ROMATSA, taxa pe km pentru camioane",
+      "summaryTlDr": "Lege-pachet trecută prin Senat în două zile: partea fiscală e în mare tehnică și utilă, dar firmele în litigiu cu ANAF își văd restituirile compensate în loc de plătite, iar cele în concordat preventiv pierd eșalonarea. Plasa de siguranță de miliarde pentru ROMATSA și alte companii publice vine fără nicio cifră în fișa financiară.",
       "scores": {
-        "agy": 6,
+        "agy": null,
         "claude": 5,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd527_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Omnibus fiscal: ANAF și firmele în restructurare, scutire pentru moșteniri întârziate, bani de urgență pentru ROMATSA",
-      "summaryTlDr": "Pachetul e în mare parte tehnic și are reparații utile: scutirea de TVA pentru ambasade devine mai puțin formalistă, iar datoriile fiscale restructurate nu mai apar ca restante. În schimb, strânge lichiditatea firmelor aflate în concordat sau cu executarea suspendată și aplică regulile noi și procedurilor deja aprobate. Mecanismul de finanțare prin Eximbank e justificat de criza ROMATSA, dar condițiile lui nu se văd în textul disponibil.",
+      "plainTitle": "Lege „omnibus” de vară: TVA pentru armată și diplomați, concordat preventiv, bani pentru ROMATSA blocați de Micula, taxa de drum pe km pentru camioane",
+      "summaryTlDr": "Este un pachet eterogen, adoptat în câteva zile. Conține multe corecturi tehnice utile, dar și câteva prevederi care cântăresc. ANAF poate compensa sume cu datorii a căror executare a fost suspendată de instanță. Regulile noi se aplică și concordatelor aflate deja în derulare. Statul primește un mecanism de finanțare fără dobândă a companiilor de stat, cu limite stabilite prin HG. Nimic nu e scandalos, dar nici complet inofensiv.",
       "scores": {
         "agy": 6,
         "claude": 5,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,56 +65,67 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Senatul a scos plafonarea adaosului la carburanți, criza declarată prin HG și acordul pentru export",
-      "summary": "Acum lipsește tot capitolul despre criza carburanților: plafonul de adaos, acordul pentru export, amenzile din cifra de afaceri, dar și reducerea accizei la motorină. Au apărut scutirea de impozit pe moșteniri și TollRo pentru camioane.",
+      "headline": "Senatul a scos plafonarea adaosului la carburanți, avizul pentru export și amenzile pe cifra de afaceri",
+      "summary": "Senatul a scos tot capitolul despre criza carburanților: plafonul adaosului, avizul pentru export, amenzile pe cifra de afaceri, dar și reducerea accizei la motorină. Au apărut scutirea de impozit pe unele moșteniri și reguli mai stricte pentru firmele în restructurare.",
       "changes": [
         {
-          "title": "Dispare plafonarea adaosului și criza prelungibilă prin HG",
-          "text": "Inițial, Guvernul putea declara prin HG crize prelungibile nelimitat, cu plafon de adaos și amenzi de 1-2% din cifra de afaceri. Acum fostele art. V, VI și XXI au fost scoase.",
+          "title": "Dispar plafonul adaosului și amenzile pe cifra de afaceri",
+          "text": "Scos capitolul despre criza carburanților (art. V–XXIV): nu mai există criză prelungită prin HG, plafon al adaosului, limita de o scumpire pe zi și amenzi de 1–2% din cifra de afaceri totală.",
           "effect": "mai_bine",
           "major": true,
-          "article": "fostele art. V, VI, XXI",
-          "before": "Guvernul poate declara situația de criză pe piața țițeiului și/sau a produselor petroliere, prin hotărâre, la propunerea comună a Ministerului Finanțelor și a Ministerului Energiei, pentru o perioadă de cel mult 3 luni",
+          "article": "art. V, VI, XXI (inițial)",
+          "before": "Contravenția prevăzută la alin. (1) se sancționează cu amendă cuprinsă între 1% și 2% din cifra de afaceri anuală realizată în anul anterior sancționării",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Exportul de motorină nu mai cere acordul ministerelor",
-          "text": "Inițial, contractele de export și de livrare intracomunitară cereau aviz fără criterii și fără termen, sub sancțiunea amenzii din cifra de afaceri și a confiscării. Acum fostele art. VII și XXII au fost scoase.",
+          "title": "Exportul de motorină și țiței nu mai cere aviz",
+          "text": "Scoase art. VII și XXII: exportul și livrările în UE de motorină și țiței nu mai cer acordul ministerelor, care nu avea criterii sau termen; fără el, amenda era de 0,5–1% din cifra de afaceri.",
           "effect": "mai_bine",
           "major": true,
-          "article": "fostele art. VII, XXII",
+          "article": "art. VII și XXII (inițial)",
           "before": "încheierea și/sau executarea contractelor de export și/sau de livrare intracomunitară de motorină și țiței se pot realiza de către operatorii economici exclusiv cu acordul prealabil scris",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Fără impozit pe moșteniri într-o fereastră scurtă",
-          "text": "Nou, art. III: nu se plătește impozit pe succesiune dacă termenul de 2 ani se împlinește între 14 iulie și 30 septembrie 2026 și succesiunea s-a finalizat până la 30 septembrie 2026.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. III",
-          "before": null,
-          "after": "nu se datorează impozit pentru succesiunile dezbătute și finalizate până la data de 30 septembrie 2026 inclusiv, pentru care termenul de doi ani de la data decesului autorului succesiunii se împlinește în perioada 14 iulie - 30 septembrie 2026.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Dispare reducerea accizei la motorină pe timp de criză",
-          "text": "Inițial, acciza la motorină putea scădea cu 5-25% când cresc cotațiile și prețul la pompă. Odată cu ea a fost scoasă și contribuția pe veniturile excepționale ale producătorilor de țiței.",
+          "title": "Nu mai e prevăzută reducerea accizei la motorină",
+          "text": "Scos mecanismul din art. VIII–XI și anexă: acciza la motorină nu mai scade cu 5–25% când cresc cotațiile și prețul la pompă. Dispare și contribuția pe veniturile excepționale din țiței (art. XII–XVII).",
           "effect": "mai_rau",
           "major": true,
-          "article": "fostele art. VIII-XVII și anexa nr. 1",
+          "article": "art. VIII–XVII (inițial)",
           "before": "se instituie un mecanism temporar de diminuare a nivelului accizei aplicabil motorinei standard comercializate pe piața internă",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Taxa TollRo pentru camioane de la 31 august 2026",
-          "text": "Nou, art. IX modifică Legea 226/2023: de la 31 august 2026 se aplică TollRo vehiculelor de marfă de peste 3,5 tone, iar vehiculele mixte sunt asimilate celor de marfă.",
+          "title": "Scutire de impozit pentru unele moșteniri dezbătute în 2026",
+          "text": "Nou art. III: nu se plătește impozit pe moștenire dacă termenul de doi ani de la deces expiră între 14 iulie și 30 septembrie 2026, iar succesiunea e finalizată până la 30 septembrie 2026.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. III",
+          "before": null,
+          "after": "nu se datorează impozit pentru succesiunile dezbătute și finalizate până la data de 30 septembrie 2026 inclusiv, pentru care termenul de doi ani de la data decesului autorului succesiunii se împlinește în perioada 14 iulie - 30 septembrie 2026",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Mai multe datorii nu pot intra în restructurare",
+          "text": "Nou art. V: nici obligațiile de care depinde înlesnirea din OG 6/2019 nu pot fi restructurate, inclusiv la firmele aflate deja în procedură; la art. 194 și 209⁴ lista crește cu lit. s), p) și q).",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. V și art. IV pct. 9, 12",
+          "before": null,
+          "after": "precum și obligațiile bugetare exigibile la data comunicării deciziei de menținere a valabilității înlesnirii, prevăzute la art. 14 alin. (2), nu pot face obiectul acordului de restructurare confirmat sau planului de restructurare omologat",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Taxa TollRo pentru camioane pornește la 31 august 2026",
+          "text": "Nou art. IX: Legea 226/2023 fixează 31 august 2026 ca dată de start pentru tarifarea electronică STRR și pentru TollRo, care se aplică vehiculelor de marfă și mixte peste 3,5 tone.",
           "effect": "neutru",
           "major": true,
           "article": "art. IX",
@@ -116,95 +133,94 @@
           "after": "Începând cu data de 31 august 2026 se introduce TollRo care se aplică pe domeniul SETRE România, pentru toate vehiculele înmatriculate care sunt folosite pe acesta, concepute și construite pentru transportul de marfă cu masă totală maximă autorizată (MTMA) mai mare de 3,5 tone",
           "beforeAbsent": true,
           "afterAbsent": false
-        },
-        {
-          "title": "Furnizorii de energie nu mai primesc avans de 60%",
-          "text": "Inițial, avansul la cererile de decontare a compensațiilor la energie și gaze urca la 60%, iar furnizorii puteau cere diferența. Acum aceste prevederi, fostele art. XXXI-XXXIV, au fost scoase.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "fostele art. XXXI-XXXIV",
-          "before": "a) 60% din valoarea solicitată prin cererea de decontare, depusă conform prevederilor alin. (5)",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Trimiterea greșită la art. III (impozit moșteniri) face norma tranzitorie inaplicabilă",
+            "text": "Datorii suspendate de instanță, chiar nedefinitive, se compensează din rambursări, fără tranziție",
             "major": true,
-            "article": "art. VI alin. (1)"
+            "article": "art. IV pct. 4 (art. 166)"
           },
           {
-            "text": "Rambursările pot fi compensate cu datorii contestate a căror executare e suspendată",
-            "major": true,
-            "article": "art. IV pct. 4"
-          },
-          {
-            "text": "Firmele aflate în concordat preventiv sau restructurare nu mai pot obține eșalonare",
+            "text": "Firmele în concordat sau restructurare nu mai primesc eșalonare la ANAF",
             "major": true,
             "article": "art. IV pct. 7 și 10"
           },
           {
-            "text": "Excluderea de la eșalonare se aplică și cererilor depuse anterior, încă nesoluționate",
+            "text": "Intrarea în concordat sau restructurare duce la pierderea eșalonării existente",
+            "major": true,
+            "article": "art. IV pct. 8 și 11"
+          },
+          {
+            "text": "Regula se aplică și cererilor de eșalonare depuse și nesoluționate",
             "major": true,
             "article": "art. VI alin. (2)"
           },
           {
-            "text": "Fereastră îngustă pentru scutire, fără restituirea impozitului deja încasat de notari",
+            "text": "Datoriile care țin în viață eșalonarea sau înlesnirea nu pot fi restructurate",
             "major": true,
-            "article": "art. III"
+            "article": "art. IV pct. 9 și 12, art. V"
           },
           {
-            "text": "Obligațiile din înlesnirile OG 6/2019 nu pot intra în restructurare, nici în proceduri începute",
+            "text": "Finanțări Exim fără dobândă și fără garanții obligatorii, aprobate doar prin HG",
             "major": true,
-            "article": "art. V"
+            "article": "art. VII pct. 3"
           },
           {
-            "text": "Termenul de 31 august 2026 pentru TollRo poate fi depășit la adoptare",
+            "text": "Soldul negativ de TVA vechi nu se reportează; trebuie cerut prin decont corectat",
+            "major": false,
+            "article": "art. IV pct. 6 (art. 167 alin. (13))"
+          },
+          {
+            "text": "Abrogă un articol din OUG 17/2026 fără să spună ce conține",
+            "major": false,
+            "article": "art. X"
+          },
+          {
+            "text": "Data fixă 31 august 2026 pentru TollRo poate trece până la intrarea în vigoare",
             "major": false,
             "article": "art. IX"
-          },
-          {
-            "text": "Greșeli de redactare: „1¹)” în loc de „l¹)”, „competenț”",
-            "major": false,
-            "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Scutire de impozit pe moștenire pentru succesiunile finalizate până la 30 septembrie 2026",
+            "text": "Fără impozit pe unele moșteniri finalizate până la 30 septembrie 2026",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Scutirea de TVA se aplică retroactiv dacă certificatul de scutire e obținut ulterior",
+            "text": "Ratele viitoare din acordul de restructurare nu mai apar ca restanțe",
             "major": true,
+            "article": "art. IV pct. 1 și 2"
+          },
+          {
+            "text": "Creanțele reduse prin plan se anulează la închidere, dacă planul e respectat",
+            "major": true,
+            "article": "art. IV pct. 13 și 14"
+          },
+          {
+            "text": "Ordinea de stingere și compensarea TVA în restructurare sunt reglementate expres",
+            "major": false,
+            "article": "art. IV pct. 3 și 5"
+          },
+          {
+            "text": "Scutirea de TVA se aplică retroactiv dacă certificatul de scutire vine ulterior",
+            "major": false,
             "article": "art. II"
           },
           {
-            "text": "Creanțele reduse prin restructurare se anulează la închidere, dacă planul e respectat",
-            "major": true,
-            "article": "art. IV pct. 13"
-          },
-          {
-            "text": "TVA de rambursat după confirmarea acordului se compensează doar cu datorii din afara planului",
+            "text": "Finanțarea Exim e plafonată la suma blocată, fără majorări salariale",
             "major": false,
-            "article": "art. IV pct. 5"
+            "article": "art. VII pct. 3"
           },
           {
-            "text": "Finanțare temporară fără dobândă pentru companiile publice blocate de litigii internaționale",
-            "major": false,
-            "article": "art. VII"
-          },
-          {
-            "text": "Certificatul ROMATSA nu poate fi retras ca simplă autorizație de funcționare",
+            "text": "Continuitatea traficului aerian: certificat ROMATSA protejat, sume reținute acoperite de la buget",
             "major": false,
             "article": "art. VIII"
           },
           {
-            "text": "COSR și ANS pot finanța apărarea sportivilor în litigii internaționale",
+            "text": "Sprijin pentru apărarea sportivilor români în litigii sportive internaționale",
             "major": false,
             "article": "art. XI"
           }
@@ -218,23 +234,40 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-19T09:25:38.412Z"
+      "basis": {
+        "a": "2c998788145bca4f",
+        "b": "2d52c5d1fe544c34",
+        "findings": "516fea0374485dc5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:49:48.530Z"
     },
     {
       "from": "senat",
       "to": "camera",
-      "direction": "la_fel",
-      "headline": "Trimitere corectată: noile reguli fiscale pentru firmele în restructurare vizează și pe cele deja în procedură",
-      "summary": "Singura schimbare de fond: inițial, norma tranzitorie trimitea greșit la impozitul pe moștenire; acum trimite la regulile ANAF pentru firmele în restructurare. Acestea se aplică clar și firmelor deja în procedură, cu părțile bune și cele rele. Restul sunt corecturi de formă.",
+      "direction": "mai_riscant",
+      "headline": "Firmele deja în concordat intră explicit sub noile reguli ANAF, inclusiv pierderea eșalonării",
+      "summary": "Camera a corectat o trimitere greșită: schimbările din Codul de procedură fiscală se aplică explicit și firmelor aflate deja în concordat sau restructurare, care pot pierde eșalonarea, dar primesc și regulile favorabile. Restul diferențelor sunt de formă.",
       "changes": [
         {
-          "title": "Regulile pentru restructurare vizează clar firmele deja în procedură",
-          "text": "Art. VI alin. (1) trimitea inițial la art. III (moștenire). Acum trimite la art. IV, deci regulile ANAF pentru prevenirea insolvenței se aplică și firmelor aflate deja în procedură.",
-          "effect": "neutru",
+          "title": "Firmele deja în concordat pot pierde eșalonarea la ANAF",
+          "text": "Art. VI alin. (1) trimitea greșit la art. III (impozitul pe moștenire); acum trimite la art. IV, deci restricțiile privind eșalonarea și acordul de restructurare se aplică și procedurilor în curs.",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. VI alin. (1)",
-          "before": "Art.VI.- (1) Prevederile art.III se aplică și debitorilor care, la data intrării în vigoare a prezentei legi, se află în procedurile de prevenire a insolvenței prevăzute de Legea nr.85/2014",
-          "after": "Art. VI. – (1) Prevederile art. IV se aplică și debitorilor care, la data intrării în vigoare a prezentei legi, se află în procedurile de prevenire a insolvenței prevăzute de Legea nr. 85/2014",
+          "before": "Art.VI.- (1) Prevederile art.III se aplică și debitorilor care, la data intrării în vigoare a prezentei legi, se află în procedurile de prevenire a insolvenței",
+          "after": "Art. VI. – (1) Prevederile art. IV se aplică și debitorilor care, la data intrării în vigoare a prezentei legi, se află în procedurile de prevenire a insolvenței",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Procedurile în curs primesc și regulile favorabile",
+          "text": "Prin aceeași corectură, firmele deja în procedură beneficiază și de ratele viitoare nerestante și de anularea creanțelor reduse la închidere, dacă respectă acordul sau planul (art. IV pct. 1, 13).",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. VI alin. (1)",
+          "before": "Prevederile art.III se aplică și debitorilor care",
+          "after": "Prevederile art. IV se aplică și debitorilor care",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -242,66 +275,81 @@
       "remaining": {
         "problems": [
           {
-            "text": "Datoriile cu executare suspendată de instanță pot fi compensate cu rambursările de TVA",
+            "text": "Datoriile cu executare suspendată în instanță se compensează cu rambursări TVA, fără tranziție",
             "major": true,
             "article": "art. IV pct. 4"
           },
           {
-            "text": "Firmele aflate în prevenirea insolvenței nu pot primi eșalonare la plată de la ANAF",
+            "text": "Firmele în concordat sau restructurare nu pot obține eșalonare la ANAF, nici simplificată",
             "major": true,
-            "article": "art. IV pct. 7, 10"
+            "article": "art. IV pct. 7 și 10"
           },
           {
-            "text": "Intrarea în prevenirea insolvenței duce la pierderea eșalonării existente",
+            "text": "Intrarea în concordat sau restructurare duce la pierderea eșalonării existente",
             "major": true,
-            "article": "art. IV pct. 8, 11"
+            "article": "art. IV pct. 8 și 11"
           },
           {
-            "text": "Excluderea de la eșalonare se aplică și cererilor depuse anterior și nesoluționate",
+            "text": "Fiscul devine privilegiat: obligațiile curente care țin eșalonarea nu intră în acord",
             "major": true,
-            "article": "art. VI alin. (2)"
+            "article": "art. IV pct. 9 și 12, art. V"
           },
           {
-            "text": "TVA de recuperat dinaintea planului nu se reportează, ci se compensează cu ratele",
+            "text": "Restricțiile se aplică și procedurilor în curs și cererilor de eșalonare nesoluționate",
+            "major": true,
+            "article": "art. V alin. (2), art. VI"
+          },
+          {
+            "text": "Soldul negativ de TVA anterior confirmării nu se reportează, ci acoperă datoriile din plan",
             "major": true,
             "article": "art. IV pct. 6"
           },
           {
-            "text": "Datoriile de care depinde eșalonarea nu pot intra în acordul de restructurare",
+            "text": "Furnizorul fără certificat de scutire la inspecție colectează TVA până la regularizare",
             "major": true,
-            "article": "art. IV pct. 9, 12; art. V"
+            "article": "art. II"
           },
           {
-            "text": "Scutirea de impozit pe moștenire acoperă o fereastră foarte îngustă",
+            "text": "Fereastra scutirii la moștenire s-a închis; restituirea pentru cine a plătit nu e reglementată",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Nu există restituire pentru impozitul pe moștenire deja plătit după 14 iulie",
-            "major": true,
-            "article": "art. III"
+            "text": "Finanțări Exim din bani publici, fără dobândă și fără garanții obligatorii",
+            "major": false,
+            "article": "art. VII pct. 3"
           }
         ],
         "good": [
           {
-            "text": "Ratele viitoare din acord sau plan nu mai sunt considerate restanțe",
+            "text": "Ratele viitoare din acordul sau planul de restructurare nu mai sunt restanțe",
             "major": true,
             "article": "art. IV pct. 1"
           },
           {
-            "text": "Sumele reduse prin plan nu se cer în procedură și se anulează la închidere",
+            "text": "Creanțele reduse prin acord se anulează la închidere, dacă planul e respectat",
             "major": true,
-            "article": "art. IV pct. 2, 13, 14"
+            "article": "art. IV pct. 13 și 14"
           },
           {
-            "text": "Fără impozit pe moștenire pentru unele succesiuni finalizate până la 30 septembrie 2026",
+            "text": "Scutirea TVA pentru diplomați și forțe NATO merge și cu certificat obținut ulterior",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Fără impozit pe moștenire dacă termenul de 2 ani expiră 14 iulie–30 septembrie 2026",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Norma tranzitorie trimite acum corect la regulile din Codul de procedură fiscală",
+            "text": "Ordinea de stingere și compensarea TVA pentru firmele în procedură sunt clare",
             "major": false,
-            "article": "art. VI alin. (1)"
+            "article": "art. IV pct. 3 și 5"
+          },
+          {
+            "text": "Întreprinderile publice blocate de litigii internaționale primesc lichiditate temporară, cu rambursare reglementată",
+            "major": false,
+            "article": "art. VII, art. VIII pct. 2"
           }
         ],
         "partial": false
@@ -313,7 +361,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-19T09:26:14.085Z"
+      "basis": {
+        "a": "2d52c5d1fe544c34",
+        "b": "752572bceb4672cb",
+        "findings": "f4416b0af58ce369",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:52:13.632Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-119-2026",
   "billId": "PL-x 119/2026",
-  "updatedAt": "2026-10-29T12:40:35.730Z",
+  "updatedAt": "2026-11-26T14:16:56.328Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L569FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.5,
       "riskLevel": "yellow",
-      "plainTitle": "Microfirme: plafonul de 250.000 € rămâne până în 2028, iar la part-time contribuțiile devin proporționale",
-      "summaryTlDr": "Măsurile sunt favorabile firmelor și salariaților part-time, dar sunt scrise neglijent. Plafonul de 250.000 € e ridicat doar în regulile de ieșire, nu și în condiția de eligibilitate, iar abrogarea CAS-ului minim la part-time se aplică întregii economii, nu doar studenților și pensionarilor. Pierderea de venituri bugetare nu e cuantificată, deși România e în procedura de deficit excesiv.",
+      "plainTitle": "Firme micro: plafon de 250.000 € până în 2028, part-time cu studenți și pensionari, fără CAS minim",
+      "summaryTlDr": "Proiectul aduce relaxare fiscală pentru firmele micro, dar e scris în grabă. Amânarea plafonului riscă să expire înainte să se aplice, iar textul adaugă o interdicție nouă de revenire la regimul micro. Rămân neclare și „minim 4 ore” și soarta firmelor noi fără angajat, iar costul pentru buget și pentru pensiile salariaților part-time nu e calculat nicăieri.",
       "scores": {
-        "agy": 3,
-        "claude": 5,
+        "agy": null,
+        "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/10/9/se104.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Microfirmele păstrează pragul de 250.000 € până în 2028, pot avea ca unic angajat un student sau pensionar part-time, iar contribuția minimă la part-time dispare pentru toți",
-      "summaryTlDr": "Microfirmele primesc o relaxare fiscală reală. Proiectul conține însă o măsură mult mai largă decât spune expunerea: abrogă contribuția minimă pentru toate contractele part-time din economie, fără estimare de cost, fără intrare în vigoare și fără regim tranzitoriu pentru un 2026 aproape încheiat.",
+      "plainTitle": "Plafonul pentru microîntreprinderi crește temporar la 250.000 euro, iar pensionarii și studenții pot ține locul unui salariat cu normă întreagă",
+      "summaryTlDr": "Proiectul relaxează condițiile pentru microîntreprinderi și ridică plafonul până în 2028. În același timp, desființează fără nicio estimare contribuția minimă la pensie pentru toate contractele de muncă și conține goluri de redactare. Promisiunea centrală, extinderea de la 30 la 90 de zile, nu se regăsește în articole.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
+        "agy": 6,
+        "claude": 6,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,69 +47,110 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul l-a adoptat tacit, fără nicio modificare de fond față de forma inițiatorului",
-      "summary": "Proiectul se consideră adoptat de Senat în forma inițială, prin depășirea termenului constituțional. Textul e același, deci rămân aceleași probleme, mai ales scăderea contribuțiilor la toate contractele part-time din economie.",
+      "headline": "Senatul a adoptat tacit forma inițiatorului; textul a rămas același, fără schimbări de fond",
+      "summary": "Senatul nu a schimbat nimic de fond: proiectul s-a considerat adoptat tacit, în forma inițiatorului. Diferențele țin doar de redactare și de scanare, deci riscurile rămân aceleași: plafon micro de 250.000 euro, angajați part-time de 4 ore și CAS minim abrogat.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Contribuțiile sociale scad la toate contractele part-time din economie, pensii mai mici",
+            "text": "Firma nou-înființată care nu angajează în 90 de zile nu mai are regulă clară",
             "major": true,
-            "article": "art. I pct. 6 și 8 (art. 146 alin. 5⁶-5⁹ și 8¹)"
+            "article": "art. 48 alin. (3)"
           },
           {
-            "text": "Plafonul de ieșire (250.000 €) nu e corelat cu cel de intrare",
+            "text": "Risc de angajări de fațadă, doar pentru păstrarea cotei de 1%",
             "major": true,
-            "article": "art. I pct. 4-5 (art. 52 alin. 1 și 5¹)"
+            "article": "art. 51 alin. (4) lit. a¹)"
           },
           {
-            "text": "Nu spune dacă «minim 4 ore» înseamnă pe zi sau pe săptămână",
+            "text": "Exclude studenții la distanță și pensionarii din alte sisteme sau state",
             "major": true,
-            "article": "art. I pct. 3 (art. 51 alin. 4 lit. a¹)"
+            "article": "art. 51 alin. (4) lit. a¹)"
           },
           {
-            "text": "Exclude pensionarii anticipați, de invaliditate și din sistemele speciale",
+            "text": "Interdicția de a reveni la micro: neclar dacă e pentru un an sau definitivă",
             "major": true,
-            "article": "art. I pct. 3 (art. 51 alin. 4 lit. a¹)"
+            "article": "art. 52 alin. (1)"
           },
           {
-            "text": "Exclude studenții înscriși la universități din alte state UE",
+            "text": "Plafonul firmelor legate se calculează vag, fără trimiterea la art. 54 alin. (1)",
             "major": true,
-            "article": "art. I pct. 3 (art. 51 alin. 4 lit. a¹)"
+            "article": "art. 52 alin. (5¹)"
           },
           {
-            "text": "Forma «seral» nu mai corespunde realității, iar învățământul la distanță lipsește",
+            "text": "Nicio regulă tranzitorie pentru firmele trecute deja la impozit pe profit anul acesta",
+            "major": true,
+            "article": "art. 52"
+          },
+          {
+            "text": "CAS minim abrogat pentru toate contractele part-time, nu doar studenți și pensionari",
+            "major": true,
+            "article": "art. 146 alin. (5⁶)-(5⁹)"
+          },
+          {
+            "text": "Salariații part-time strâng contribuții mai mici, deci stagiu și pensie mai mici",
+            "major": true,
+            "article": "art. 146 alin. (5⁶)-(5⁹)"
+          },
+          {
+            "text": "Dispare regula anti-evaziune; contractele fictive de 2 ore devin mai tentante",
+            "major": true,
+            "article": "art. 146 alin. (5⁶)-(5⁹)"
+          },
+          {
+            "text": "Firmele existente rămân la 30 de zile pentru angajare; extinderea anunțată lipsește",
             "major": false,
-            "article": "art. I pct. 3 (art. 51 alin. 4 lit. a¹)"
+            "article": "art. 48 alin. (3)"
           },
           {
-            "text": "Cele 90 de zile privesc doar firmele noi, nu și cele care pierd salariatul",
+            "text": "Nu se precizează dacă cele 4 ore sunt pe zi sau pe săptămână",
             "major": false,
-            "article": "art. I pct. 2 (art. 48 alin. 3)"
+            "article": "art. 51 alin. (4) lit. a¹)"
+          },
+          {
+            "text": "Veniturile suplimentare la buget, afirmate în expunerea de motive, nu au nicio cifră",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Un student sau pensionar angajat part-time poate îndeplini condiția de salariat",
+            "text": "Plafonul pentru microîntreprinderi urcă la 250.000 euro până la sfârșitul lui 2027",
             "major": true,
-            "article": "art. I pct. 3 (art. 51 alin. 4 lit. a¹)"
+            "article": "art. 52 alin. (1)"
           },
           {
-            "text": "Firmele noi au 90 de zile, nu 30, să angajeze primul salariat",
+            "text": "Firmele pot păstra regimul micro angajând part-time un student sau un pensionar",
+            "major": true,
+            "article": "art. 51 alin. (4) lit. a¹)"
+          },
+          {
+            "text": "Angajatorii plătesc contribuții proporționale cu norma, deci costuri mai mici la part-time",
+            "major": true,
+            "article": "art. 146 alin. (8¹)"
+          },
+          {
+            "text": "Firmele nou-înființate păstrează 90 de zile pentru angajarea primului salariat",
             "major": false,
-            "article": "art. I pct. 2 (art. 48 alin. 3)"
+            "article": "art. 48 alin. (3)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 9,
-        "removed": 11,
-        "same": 0.55
+        "added": 6,
+        "removed": 7,
+        "same": 0.78
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:37:27.077Z"
+      "schema": 4,
+      "basis": {
+        "a": "00d38d21d4ab7683",
+        "b": "0dffee1ecad547e3",
+        "findings": "a8dd12935cba3cab",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:16:56.328Z"
     }
   ]
 }

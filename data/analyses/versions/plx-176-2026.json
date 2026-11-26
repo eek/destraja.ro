@@ -1,37 +1,45 @@
 {
   "slug": "plx-176-2026",
   "billId": "PL-x 176/2026",
-  "updatedAt": "2026-10-29T12:45:23.654Z",
+  "updatedAt": "2026-11-26T14:20:58.506Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L542FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Toate taxele bucureștenilor intră la Primăria Generală, iar CGMB le împarte sectoarelor",
-      "summaryTlDr": "Legea nu crește nicio taxă pentru bucureșteni. Mută circa 9 miliarde lei din bugetele sectoarelor în bugetul Capitalei și lasă CGMB să decidă împărțirea. Ideea are legitimitate democratică, dar textul nu prevede o tranziție, un termen de virare sau o soluție de rezervă dacă CGMB se blochează.",
+      "plainTitle": "Taxele locale ale bucureștenilor merg la Primăria Capitalei, care le împarte apoi sectoarelor",
+      "summaryTlDr": "Reforma are un scop legitim și sprijinul unui referendum, dar e scrisă în grabă. Dă Consiliului General un cec în alb asupra banilor sectoarelor, fără minim, fără termen și fără perioadă de tranziție, și urcă la 100% cota legală a Bucureștiului din impozitul pe venit fără niciun calcul de impact. Riscul nu e pentru buzunarul contribuabilului, ci pentru continuitatea serviciilor din sectoare și pentru bugetul de stat.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 4
-      }
+        "agy": null,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/70/6/se189.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Taxele locale ale bucureștenilor merg la Primăria Generală, care împarte apoi banii sectoarelor",
-      "summaryTlDr": "Reforma are legitimitate democratică reală, prin referendumul din 2024, și nu introduce nicio taxă nouă pentru bucureșteni. Problemele țin de execuție: textul mută toți banii la bugetul municipiului, dar lasă neclar cine controlează și execută creanțele, în ce termen se virează banii și de la ce dată se aplică.",
+      "plainTitle": "Taxele locale din București merg la Primăria Generală, care decide cât primește fiecare sector",
+      "summaryTlDr": "Reforma are o țintă legitimă și sprijinul referendumului, dar textul dă CGMB un cec în alb: banii pentru sectoare nu au formulă, termen sau soluție de rezervă, iar legea nu are dispoziții tranzitorii. Taxele nu cresc. Riscul real e un blocaj bugetar sau o împărțire arbitrară a banilor.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 5,
-        "codex": 4
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,99 +47,120 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul l-a adoptat tacit, în forma inițiatorului: nicio schimbare de fond",
-      "summary": "Senatul nu a votat proiectul, ci l-a adoptat tacit în forma inițiatorului. Diferențele sunt doar de redactare (ghilimele, spații, m², o greșeală de tipar corectată), deci riscurile și beneficiile au rămas aceleași.",
+      "headline": "Senatul l-a adoptat tacit în forma inițiatorului: aceleași reguli pentru banii Bucureștiului",
+      "summary": "Senatul a adoptat proiectul tacit, în forma inițială. S-au schimbat doar detalii de redactare, ca diacritice, numerotarea și o greșeală de tipar. Riscurile rămân aceleași: taxele locale merg la bugetul municipiului, iar sectoarele primesc o parte după criterii stabilite de CGMB.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Statul cedează Bucureștiului 100% din impozitul pe venit, fără compensare prevăzută",
+            "text": "CGMB dă sectoarelor doar „în parte” banii, fără cotă minimă garantată",
             "major": true,
-            "article": "art. V (Legea 273/2006, art. 32 alin. 3)"
+            "article": "art. V pct. 2 (art. 32³ din Legea 273/2006)"
           },
           {
-            "text": "Banii sectoarelor depind de hotărâri CGMB, după criterii vagi, fără ponderi",
+            "text": "Criteriile de repartizare sunt doar exemple; CGMB poate adăuga „alte criterii”",
             "major": true,
-            "article": "art. V (Legea 273/2006, art. 32 alin. 4 și art. 32³)"
+            "article": "art. V pct. 2 (art. 32³ lit. g) din Legea 273/2006)"
           },
           {
-            "text": "Neclar cine stabilește, controlează și execută silit taxele; contestațiile se complică",
+            "text": "Fără termen, frecvență a plăților sau soluție dacă CGMB nu adoptă hotărârea",
             "major": true,
-            "article": "art. I pct. 10 (art. 490 alin. 2 Cod fiscal)"
+            "article": "art. V pct. 2 (art. 32³ din Legea 273/2006)"
           },
           {
-            "text": "Excepții circulare la amenzile firmelor și taxele de timbru: neclar ce rămâne statului",
+            "text": "Sectoarele pierd toate veniturile proprii din taxe locale și depind de CGMB",
             "major": true,
-            "article": "art. III (OG 2/2001, art. 8 alin. 3) și art. IV (OUG 80/2013, art. 40 alin. 1¹)"
+            "article": "art. I (Codul fiscal, art. 455-494)"
           },
           {
-            "text": "Sectoarele virează banii fără termen, procedură sau sancțiune pentru întârziere",
-            "major": false,
-            "article": "art. I pct. 10 (art. 490 alin. 2 Cod fiscal)"
+            "text": "100% din impozitul pe venit, fără bugetul destinatar și fără excepția pensiilor",
+            "major": true,
+            "article": "art. V pct. 1 (art. 32 alin. (3) din Legea 273/2006)"
           },
           {
-            "text": "Sectoarele colectează pentru municipiu fără să li se acopere costul colectării",
-            "major": false,
-            "article": "art. I pct. 10 (art. 490 alin. 2 Cod fiscal)"
+            "text": "Dispare cota de 7% pentru echilibrare; costul pentru bugetul de stat nu e estimat",
+            "major": true,
+            "article": "art. V pct. 1 (art. 32 alin. (3) din Legea 273/2006)"
           },
           {
-            "text": "Lipsesc prevederi tranzitorii pentru bugetele, debitele și litigiile în curs",
-            "major": false,
+            "text": "Nu spune cum se raportează la cotele fixate anual prin legile bugetare",
+            "major": true,
+            "article": "art. V pct. 1 (art. 32 alin. (3) din Legea 273/2006)"
+          },
+          {
+            "text": "Fără dispoziții tranzitorii: poate intra în vigoare la mijlocul anului bugetar",
+            "major": true,
             "article": null
           },
           {
-            "text": "Adoptat tacit de Senat, fără vot și fără nicio corectură",
-            "major": false,
+            "text": "Neclar ce devin restanțele și împrumuturile sectoarelor garantate cu venituri proprii",
+            "major": true,
             "article": null
+          },
+          {
+            "text": "Taxa de reabilitare termică nu mai numește consiliile locale ale sectoarelor",
+            "major": false,
+            "article": "art. I pct. 8 (art. 486 alin. (6) Cod fiscal)"
+          },
+          {
+            "text": "Sectoarele virează integral, dar fără termen și fără cine plătește colectarea",
+            "major": false,
+            "article": "art. I pct. 10 (art. 490 alin. (2) Cod fiscal)"
+          },
+          {
+            "text": "Consultarea sectoarelor promisă în expunerea de motive lipsește din lege",
+            "major": false,
+            "article": "art. V pct. 2 (art. 32³ din Legea 273/2006)"
+          },
+          {
+            "text": "Art. 32³ are doar alineatul (1); redactare incompletă",
+            "major": false,
+            "article": "art. V pct. 2 (art. 32³ din Legea 273/2006)"
           }
         ],
         "good": [
           {
-            "text": "Nivelul impozitelor și taxelor locale nu crește; nicio taxă nouă pentru contribuabili",
+            "text": "Contribuabilii plătesc aceleași sume; se schimbă doar bugetul care primește banii",
             "major": true,
-            "article": "art. I (art. 455, 463, 468, 477, 478, 480, 488 Cod fiscal)"
+            "article": "art. I (Codul fiscal)"
           },
           {
-            "text": "Taxe unice în tot Bucureștiul pentru HoReCa, reclamă și autorizații sanitare",
-            "major": true,
-            "article": "art. I pct. 4, 5, 8 (art. 475, 477, 486 Cod fiscal)"
+            "text": "Sectoarele păstrează colectarea taxelor, cu obligația de a le vira integral",
+            "major": false,
+            "article": "art. I pct. 10 (art. 490 alin. (2) Cod fiscal)"
           },
           {
-            "text": "Transpune rezultatul referendumului local din 24 noiembrie 2024",
+            "text": "Pune în aplicare rezultatul referendumului local din 24 noiembrie 2024",
             "major": false,
             "article": null
           },
           {
-            "text": "Criteriile de repartizare includ populația, suprafața și gradul de colectare",
+            "text": "Legea dă criterii orientative: populație, suprafață, investiții, grad de colectare",
             "major": false,
-            "article": "art. V (Legea 273/2006, art. 32³)"
+            "article": "art. V pct. 2 (art. 32³ din Legea 273/2006)"
           },
           {
-            "text": "Municipiul primește lunar impozitul pe venit, până pe 8 ale lunii",
-            "major": false,
-            "article": "art. V (Legea 273/2006, art. 32 alin. 3)"
-          },
-          {
-            "text": "Guvernul are 30 de zile să actualizeze normele de aplicare",
+            "text": "Guvernul trebuie să actualizeze normele Codului fiscal în 30 de zile",
             "major": false,
             "article": "art. II"
-          },
-          {
-            "text": "Impozitul pe vehiculele grele rămâne destinat exclusiv drumurilor",
-            "major": false,
-            "article": "art. I pct. 11 (art. 494 alin. 5 Cod fiscal)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 59,
-        "removed": 39,
-        "same": 0.37
+        "added": 21,
+        "removed": 12,
+        "same": 0.81
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:44:14.353Z"
+      "schema": 4,
+      "basis": {
+        "a": "a12fe8b5eca7062b",
+        "b": "7fcdf030114bea41",
+        "findings": "cd4309ce42c0f276",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:20:58.506Z"
     }
   ]
 }

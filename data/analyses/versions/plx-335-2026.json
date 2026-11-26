@@ -1,7 +1,7 @@
 {
   "slug": "plx-335-2026",
   "billId": "PL-x 335/2026",
-  "updatedAt": "2026-11-11T13:33:06.304Z",
+  "updatedAt": "2026-11-26T14:39:30.973Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/30/5/pl335.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Deblocarea angajărilor de profesori și asistenți universitari, plus un corp de profesori români trimiși în străinătate",
-      "summaryTlDr": "Este o lege în mare parte tehnică și utilă, care scoate concursurile didactice de sub înghețarea angajărilor din pachetul fiscal din 2025. Are însă câteva puncte slabe: amână finanțarea școlilor particulare nou acreditate, lasă multe detalii pe seama unor ordine ministeriale și conține o eroare de număr în articolul unic.",
+      "plainTitle": "Profesorii pot fi angajați în ciuda înghețării posturilor, iar statul își face un corp de profesori pentru străinătate",
+      "summaryTlDr": "Pachetul e în mare tehnic și util. Scoate concursurile pentru profesori și asistenți universitari din înghețarea angajărilor din 2026 și dă temei legal trimiterii de profesori în străinătate. Rămân două zone slabe: școlile particulare noi fără taxe pot sta luni întregi fără finanțare, iar statutul profesorilor CRES e lăsat pe seama unor ordine și a unei trimiteri la o lege scrisă pentru instituțiile UE.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl335_plx_335_26_stema.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Concursurile pentru profesori se reiau, iar România poate trimite profesori la comunitățile românești din străinătate",
-      "summaryTlDr": "Partea principală e utilă: reia concursurile pentru zeci de mii de posturi didactice blocate de Legea 141/2025. Riscul moderat vine din amendamentele Camerei, care lasă universităților mână largă pe solduri și angajări fără selecție în proiecte și fac opționale standardele naționale la recunoașterea conducătorilor de doctorat din străinătate.",
+      "plainTitle": "Deblocarea angajărilor în școli și universități, plus un corp de profesori trimiși în străinătate și mai multă libertate la bani pentru universități",
+      "summaryTlDr": "Miezul legii e util și urgent: scoate concursurile pentru profesori și asistenți universitari de sub înghețarea angajărilor din 2026. Parlamentul a adăugat însă, fără legătură cu urgența, prevederi care permit plata simultană din două surse pentru aceeași oră de lucru, iar în forma Camerei și derogări foarte largi de la legea salarizării și de la disciplina bugetară.",
       "scores": {
-        "agy": 5,
+        "agy": 7,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.senat.ro/legis/PDF/2026/26L328FS.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.5,
       "riskLevel": "yellow",
-      "plainTitle": "Deblocarea angajărilor de profesori, plus derogări pentru universități și un corp de profesori români trimiși în străinătate",
-      "summaryTlDr": "Nucleul legii e util și chiar urgent: deblochează concursurile pentru zecile de mii de posturi de profesori care se eliberează la 31 august 2026 și pentru posturile de asistent universitar. Forma aprobată aduce însă și derogări care slăbesc controlul: angajări în proiecte fără selecție, solduri universitare mutate inclusiv spre „Alte cheltuieli” și standarde naționale opționale pentru conducătorii de doctorat cu titlu străin.",
+      "plainTitle": "Angajări deblocate în școli și universități, dar și cercetare plătită în orele de curs",
+      "summaryTlDr": "Partea utilă este scoaterea concursurilor didactice de sub înghețul angajărilor din 2026. Pe lângă ea, forma Senatului adaugă la Legea învățământului superior prevederi care lasă universitățile să plătească din contracte de cercetare ore deja plătite prin normă și care slăbesc controlul asupra conducătorilor de doctorat. Legea nu e periculoasă pentru cetățeanul obișnuit, dar are riscuri reale pentru banii publici și pentru calitatea doctoratelor.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": null,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     }
   ],
   "changes": [
@@ -59,72 +65,72 @@
       "from": "initiator",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Universitățile pot angaja în proiecte fără selecție și plăti cercetarea făcută în orele de predare",
-      "summary": "Camera a adăugat reguli noi pentru universități: angajări în proiecte fără selecție, cercetare plătită în orele de predare, solduri cheltuite pe destinații alese de consiliu, standarde opționale la doctorat. Școlile pot angaja și personal auxiliar și administrativ.",
+      "headline": "Universitarii pot fi plătiți din două surse pentru aceeași oră de lucru, fără să fie dublă salarizare",
+      "summary": "Camera Deputaților a adăugat reguli noi pentru universități: aceeași oră poate fi plătită și ca predare, și ca cercetare, soldurile pot merge la orice destinație aleasă de consiliu, iar angajările în proiecte ocolesc legea salarizării. Școlile pot angaja și personal auxiliar în 2026.",
       "changes": [
         {
-          "title": "Cercetarea plătită separat în aceleași ore cu predarea",
-          "text": "Noul art. 212¹ din Legea 199/2023 permite ca predarea și cercetarea plătită din contracte să se facă în același interval de timp și declară că plata nu e dublă salarizare.",
+          "title": "Aceeași oră, plătită și ca predare, și ca cercetare",
+          "text": "Noul art. 212¹ din Legea 199/2023 permite predarea și cercetarea în același interval de timp, plătite separat din contract, și spune că asta nu este dublă salarizare.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 212¹ din Legea 199/2023",
+          "article": "art. 212¹ alin. (3)-(4) din Legea 199/2023",
           "before": null,
           "after": "Activitățile didactice și activitățile de cercetare desfășurate în cadrul contractelor de cercetare pot fi realizate concomitent, inclusiv în același interval de timp",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Angajări în proiecte fără selecție, la decizia rectorului",
-          "text": "Art. 202 alin. (6) din Legea 199/2023: angajarea pe perioadă determinată în proiecte de cercetare se face fără formalități sau selecție; pentru propriul personal decide rectorul. Textul nu cere publicarea.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 202 alin. (6) din Legea 199/2023",
-          "before": null,
-          "after": "angajarea pentru participarea la proiecte de cercetare în domeniul educației și formării profesionale sau în proiecte naționale/europene/internaționale se poate face pe perioadă determinată, fără parcurgerea altor formalități prealabile și/sau procese de selecție",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Universitățile pot muta soldurile spre destinații alese de consiliu",
-          "text": "Art. 11 alin. (4) din Legea 199/2023 derogă de la Legea finanțelor publice: soldurile și sumele reportate pot merge și spre „alte destinații” stabilite de consiliul de administrație, fără limite.",
+          "title": "Universitățile pot muta soldurile la orice destinație aleasă intern",
+          "text": "Universitățile de stat pot redistribui soldurile finanțării de bază, prin derogare de la Legea 500/2002, inclusiv pentru „alte destinații” stabilite de consiliul de administrație, fără nicio limită.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 11 alin. (4) din Legea 199/2023",
           "before": null,
-          "after": "precum și alte cheltuieli de natura investițiilor sau pentru alte destinații stabilite de către consiliul de administrației al instituției de învățământ superior",
+          "after": "sau pentru alte destinații stabilite de către consiliul de administrației al instituției de învățământ superior",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Școlile de stat pot angaja auxiliari și administrativi",
-          "text": "Art. III (art. XXII alin. (1¹) din Legea 141/2025): blocajul nu mai oprește concursurile pentru personal didactic auxiliar și administrativ din școli. Posturile de lector, conferențiar și profesor rămân blocate.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. III (art. XXII alin. (1¹) din Legea 141/2025)",
-          "before": null,
-          "after": "Prevederile alin. (1) nu se aplică pentru ocuparea prin concurs sau examen a posturilor didactice de predare, a posturilor pentru personal didactic auxiliar și personal administrativ din învățământul preuniversitar de stat",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Standarde naționale opționale pentru conducătorii de doctorat străini",
-          "text": "Art. 69 alin. (8) lit. d) din Legea 199/2023: IOSUD recunoaște conducătorii de doctorat din străinătate după metodologii proprii, în care standardele minimale naționale doar „pot fi” prevăzute.",
+          "title": "Angajări în proiecte, scoase de sub legea salarizării",
+          "text": "Angajarea în proiecte de cercetare se face prin derogare de la întreaga lege a salarizării (Legea 153/2017), pe perioadă determinată și fără procese de selecție pentru echipa proiectului.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 69 alin. (8) lit. d) din Legea 199/2023",
+          "article": "art. 202 alin. (6) din Legea 199/2023",
           "before": null,
-          "after": "în baza metodologiilor proprii în care pot fi prevăzute și standardele minimale naționale aferente",
+          "after": "Prin derogare de la prevederile Legii nr. 153/2017 privind salarizarea personalului plătit din fonduri publice, cu modificările și completările ulterioare, angajarea pentru participarea la proiecte de cercetare",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Finanțare de la stat pentru școlile universităților",
-          "text": "Art. 139 alin. (4) din Legea 198/2023: școlile înființate în cadrul universităților de stat primesc bani de la bugetul de stat, prin Ministerul Educației, pe cost standard per elev. Este o cheltuială nouă.",
+          "title": "Școlile pot angaja și personal auxiliar și administrativ",
+          "text": "Excepția de la înghețarea angajărilor din 2026 include acum și personalul didactic auxiliar și administrativ din școlile de stat, dar fără plafonul cheltuielilor de personal din buget.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. XXII alin. (1¹) din Legea 141/2025",
+          "before": null,
+          "after": "a posturilor pentru personal didactic auxiliar și personal administrativ din învățământul preuniversitar de stat",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Școlile din universitățile de stat, finanțate pe cost standard",
+          "text": "Școlile înființate în cadrul universităților de stat primesc finanțare de la bugetul de stat, prin Ministerul Educației, pe baza costului standard per elev, prin contractul complementar.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 139 alin. (4) din Legea 198/2023",
           "before": null,
-          "after": "Finanțarea se asigură prin transferuri de la bugetul de stat, prin bugetul Ministerului Educației și Cercetării, pe baza costului standard per antepreșcolar/preșcolar/elev",
+          "after": "beneficiază de finanțarea pentru cheltuielile prevăzute la alin. (2). Finanțarea se asigură prin transferuri de la bugetul de stat, prin bugetul Ministerului Educației și Cercetării, pe baza costului standard per antepreșcolar/preșcolar/elev",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Conducătorii de doctorat din străinătate, recunoscuți după reguli proprii",
+          "text": "IOSUD recunoaște conducătorii de doctorat din străinătate după metodologii proprii, cu standarde naționale opționale; limita de doctoranzi per conducător e amânată la anul universitar 2030-2031.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. 69 alin. (8) lit. d) din Legea 199/2023",
+          "before": null,
+          "after": "în baza metodologiilor proprii în care pot fi prevăzute și standardele minimale naționale aferente",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -132,81 +138,81 @@
       "remaining": {
         "problems": [
           {
-            "text": "Cercetarea poate fi plătită separat pentru aceleași ore în care se predă",
+            "text": "Aceeași oră poate fi plătită din două surse, fără a fi dublă salarizare",
             "major": true,
-            "article": "art. 212¹ din Legea 199/2023"
+            "article": "art. 212¹ alin. (3)-(4) din Legea 199/2023"
           },
           {
-            "text": "Angajări în proiecte fără selecție, prin decizia rectorului, fără publicare prevăzută",
+            "text": "Universitățile pot folosi soldurile pentru orice destinație aleasă de consiliul de administrație",
+            "major": true,
+            "article": "art. 11 alin. (4) din Legea 199/2023"
+          },
+          {
+            "text": "Angajări în proiecte prin derogare de la toată legea salarizării, fără selecție",
             "major": true,
             "article": "art. 202 alin. (6) din Legea 199/2023"
           },
           {
-            "text": "Soldurile universităților pot merge spre orice destinație aleasă de consiliul de administrație",
+            "text": "Excepția de la înghețarea angajărilor nu are plafonul cheltuielilor de personal din buget",
             "major": true,
-            "article": "art. 11 alin. (4) din Legea 199/2023"
+            "article": "art. XXII alin. (1¹) din Legea 141/2025"
           },
           {
-            "text": "Standardele minimale naționale sunt opționale la recunoașterea conducătorilor de doctorat străini",
+            "text": "Posturile de lector din universități rămân blocate de înghețarea angajărilor din 2026",
             "major": true,
+            "article": "art. XXII alin. (1¹) din Legea 141/2025"
+          },
+          {
+            "text": "Școlile private acreditate primesc costul standard abia din anul financiar următor",
+            "major": true,
+            "article": "art. 138 alin. (10) din Legea 198/2023"
+          },
+          {
+            "text": "Școala finanțată ca autorizată poate rămâne fără bani până la 1 ianuarie după acreditare",
+            "major": true,
+            "article": "art. 138 alin. (10) din Legea 198/2023"
+          },
+          {
+            "text": "CRES numit consultativ, deși trimite profesori; procedura de concurs lăsată unui ordin",
+            "major": false,
+            "article": "art. IV din OUG 28/2026"
+          },
+          {
+            "text": "CRES: definiția vorbește doar de limba română, deși predă și alte discipline",
+            "major": false,
+            "article": "art. IV din OUG 28/2026"
+          },
+          {
+            "text": "Conducătorii de doctorat străini, recunoscuți fără standarde naționale obligatorii",
+            "major": false,
             "article": "art. 69 alin. (8) lit. d) din Legea 199/2023"
           },
           {
-            "text": "Finanțarea de bază întârzie pentru școlile particulare și confesionale acreditate în cursul anului",
-            "major": true,
-            "article": "art. I pct. 2 (art. 138 alin. (10) din Legea 198/2023)"
-          },
-          {
-            "text": "Posturile de lector, conferențiar și profesor universitar rămân blocate la concurs extern",
-            "major": true,
-            "article": "art. III (art. XXII alin. (1¹) din Legea 141/2025)"
-          },
-          {
-            "text": "Limita de doctoranzi per conducător amânată până în 2030-2031; decide senatul",
+            "text": "Limita de doctoranzi per conducător, amânată până în anul universitar 2030-2031",
             "major": false,
             "article": "art. 260 alin. (18) din Legea 199/2023"
-          },
-          {
-            "text": "Formulare vagă: nu spune când instructorii se angajează prin examen, nu prin concurs",
-            "major": false,
-            "article": "art. I pct. 3 și 4 (art. 206 din Legea 198/2023)"
-          },
-          {
-            "text": "Clasa bilingvă ia cel puțin 3 ore din opționalele decise de școală",
-            "major": false,
-            "article": "art. I pct. 1 (art. 92 alin. (4) din Legea 198/2023)"
-          },
-          {
-            "text": "Greșeală de redactare: „consiliul de administrației”",
-            "major": false,
-            "article": "art. 11 alin. (4) din Legea 199/2023"
           }
         ],
         "good": [
           {
-            "text": "Concursurile din școli, inclusiv auxiliari și administrativi, și pentru asistenți universitari sunt deblocate",
+            "text": "Concursuri pentru profesori, personal auxiliar, asistenți și promovări universitare, permise în 2026",
             "major": true,
-            "article": "art. III (art. XXII alin. (1¹) din Legea 141/2025)"
+            "article": "art. XXII alin. (1¹) din Legea 141/2025"
           },
           {
-            "text": "Școlile din cadrul universităților de stat primesc finanțare de la stat pe cost standard",
+            "text": "Școlile din universitățile de stat primesc finanțare pe cost standard per elev",
             "major": true,
             "article": "art. 139 alin. (4) din Legea 198/2023"
           },
           {
-            "text": "Banii rămași pentru burse și cămine pot fi folosiți în anii următori pentru studenți",
+            "text": "Banii de burse neridicați pot fi folosiți în anii următori pentru burse",
             "major": true,
             "article": "art. 11 alin. (4) din Legea 199/2023"
           },
           {
-            "text": "Instructorii ofițeri pot avea vechime și ca subofițer, maistru militar sau agent",
+            "text": "Membrii CRES sunt selectați prin concurs",
             "major": false,
-            "article": "art. I pct. 3 și 4 (art. 206 din Legea 198/2023)"
-          },
-          {
-            "text": "Studenții civili școlarizați pentru apărare și ordine publică primesc drepturile prin instituția militară",
-            "major": false,
-            "article": "art. 122 alin. (2) din Legea 199/2023"
+            "article": "art. IV din OUG 28/2026"
           }
         ],
         "partial": false
@@ -218,29 +224,35 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:31:37.700Z"
+      "basis": {
+        "a": "3daffa24583e5f02",
+        "b": "f2b9734191aff525",
+        "findings": "63d3599fb67f820b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:38:03.918Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Universitățile nu mai pot muta soldurile spre orice destinație aleasă de consiliul de administrație",
-      "summary": "Acum, universitățile de stat pot folosi banii rămași doar pentru o listă fixă de destinații, nu pentru orice decide consiliul de administrație, iar angajările fără concurs în proiecte derogă doar de la un articol din legea salarizării. Ambele reduc libertatea de a ocoli regulile.",
+      "headline": "Universitățile nu mai pot cheltui soldurile pe orice decide consiliul, doar pe o listă fixă",
+      "summary": "Inițial, soldurile universităților puteau merge oriunde decidea consiliul, iar angajarea în proiecte ocolea toată legea salarizării. Acum există o listă fixă de destinații și o derogare de la un singur articol. Plata cercetării în aceeași oră cu norma didactică rămâne.",
       "changes": [
         {
-          "title": "Banii rămași ai universităților: listă închisă de destinații",
-          "text": "Art. 11 alin. (4) din Legea 199/2023: soldurile nu mai pot merge la orice destinație aleasă de consiliul de administrație, ci doar la investiții, active financiare, credite de investiții și „Alte cheltuieli”.",
+          "title": "Soldurile universităților, doar pentru o listă fixă de cheltuieli",
+          "text": "Art. 11 alin. (4) din Legea 199/2023: soldurile nu mai pot merge la orice destinație aleasă de consiliul de administrație, ci doar la investiții, active financiare, rambursări de credite și „Alte cheltuieli”.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 11 alin. (4) din Legea 199/2023",
-          "before": "precum și alte cheltuieli de natura investițiilor sau pentru alte destinații stabilite de către consiliul de administrației al instituției de învățământ superior.",
-          "after": "a altor cheltuieli de natura investițiilor, a activelor financiare, a rambursării împrumuturilor/creditelor contractate pentru investiții și a cheltuielilor încadrate la titlul „Alte cheltuieli”.",
+          "before": "pentru obiective de investiții în continuare, precum și alte cheltuieli de natura investițiilor sau pentru alte destinații stabilite de către consiliul de administrației al instituției de învățământ superior",
+          "after": "a altor cheltuieli de natura investițiilor, a activelor financiare, a rambursării împrumuturilor/creditelor contractate pentru investiții și a cheltuielilor încadrate la titlul „Alte cheltuieli”",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Derogarea de la legea salarizării, limitată la un articol",
-          "text": "Art. 202 alin. (6) din Legea 199/2023: angajările în proiecte nu mai derogă de la toată legea salarizării 153/2017, ci doar de la art. 16 alin. (10⁶); restul regulilor de salarizare se aplică.",
+          "title": "Proiectele nu mai ocolesc toată legea salarizării",
+          "text": "Art. 202 alin. (6) din Legea 199/2023: angajarea în proiecte nu mai derogă de la toată legea salarizării 153/2017, ci doar de la art. 16 alin. (10⁶).",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 202 alin. (6) din Legea 199/2023",
@@ -253,69 +265,79 @@
       "remaining": {
         "problems": [
           {
-            "text": "Angajări în proiecte fără concurs, prin decizia rectorului, fără obligație de publicare",
+            "text": "Aceeași oră poate fi plătită și din normă, și din contractul de cercetare",
             "major": true,
-            "article": "art. 202 alin. (6) din Legea 199/2023"
+            "article": "art. 212¹ alin. (2)-(3) din Legea 199/2023"
           },
           {
-            "text": "Conducători de doctorat din străinătate recunoscuți fără standarde naționale obligatorii",
+            "text": "Legea declară singură că plata cumulată nu constituie dublă salarizare",
+            "major": true,
+            "article": "art. 212¹ alin. (4) din Legea 199/2023"
+          },
+          {
+            "text": "Conducători de doctorat din străinătate recunoscuți de fiecare universitate, standardele naționale opționale",
             "major": true,
             "article": "art. 69 alin. (8) lit. d) din Legea 199/2023"
           },
           {
-            "text": "Soldurile pot merge și la titlul „Alte cheltuieli”, destinație largă, greu de urmărit",
+            "text": "Angajare în proiecte pe decizia rectorului, fără concurs sau alt proces de selecție",
             "major": true,
-            "article": "art. 11 alin. (4) din Legea 199/2023"
+            "article": "art. 202 alin. (6) din Legea 199/2023"
           },
           {
-            "text": "Cercetarea plătită separat poate fi făcută în aceleași ore cu norma didactică",
-            "major": true,
-            "article": "art. 212¹ din Legea 199/2023"
-          },
-          {
-            "text": "Evidența și plata cercetării se stabilesc doar prin regulamentele interne ale universităților",
+            "text": "Planificarea și evidența orelor de cercetare rămân la regulamentele interne ale universităților",
             "major": false,
             "article": "art. 212¹ alin. (5) din Legea 199/2023"
           },
           {
-            "text": "Până în 2030-2031, fiecare senat universitar decide câți doctoranzi are un conducător",
+            "text": "Limita de doctoranzi per conducător amânată până în 2030-2031; senatul decide până atunci",
             "major": false,
             "article": "art. 260 alin. (18) din Legea 199/2023"
+          },
+          {
+            "text": "Soldurile pot fi mutate și la titlul general „Alte cheltuieli”",
+            "major": false,
+            "article": "art. 11 alin. (4) din Legea 199/2023"
+          },
+          {
+            "text": "Exceptarea de la blocarea angajărilor nu cere încadrarea în cheltuielile de personal",
+            "major": false,
+            "article": "art. III (art. XXII alin. (1¹) din Legea 141/2025)"
           }
         ],
         "good": [
           {
-            "text": "Școlile din subordinea universităților de stat primesc finanțare pe cost standard per elev",
+            "text": "Concursurile pentru profesori, auxiliari, administrativi și asistenți universitari scapă de blocarea angajărilor",
             "major": true,
-            "article": "art. 139 alin. (4) din Legea 198/2023"
+            "article": "art. III (art. XXII alin. (1¹) din Legea 141/2025)"
           },
           {
-            "text": "Destinațiile soldurilor universităților sunt enumerate în lege, nu lăsate consiliului de administrație",
-            "major": true,
-            "article": "art. 11 alin. (4) din Legea 199/2023"
-          },
-          {
-            "text": "Banii neridicați pentru burse și cămine rămân pentru studenți în anii următori",
+            "text": "Soldurile universităților pot fi redistribuite doar pentru o listă închisă de destinații",
             "major": true,
             "article": "art. 11 alin. (4) din Legea 199/2023"
           },
           {
-            "text": "Derogarea de la legea salarizării privește doar art. 16 alin. (10⁶)",
+            "text": "Derogarea de la legea salarizării se limitează la art. 16 alin. (10⁶)",
             "major": true,
             "article": "art. 202 alin. (6) din Legea 199/2023"
           },
           {
-            "text": "Posturile didactice și auxiliare din școli pot fi ocupate prin concurs sau examen",
+            "text": "Școlile din universitățile de stat primesc finanțare de la buget pe cost standard",
             "major": true,
-            "article": "art. III din OUG 28/2026 (art. XXII alin. (1¹))"
+            "article": "art. I pct. 2¹ (art. 139 alin. (4))"
           },
           {
-            "text": "Salariul din proiecte se plătește în limita fondurilor, după regulile finanțatorului",
+            "text": "Sumele neridicate pentru burse și cămine pot fi folosite ulterior pentru burse și cămine",
+            "major": true,
+            "article": "art. 11 alin. (4) din Legea 199/2023"
+          },
+          {
+            "text": "Salariul din proiecte se plătește doar în limita fondurilor și regulilor finanțatorului",
             "major": false,
             "article": "art. 202 alin. (6) din Legea 199/2023"
           },
           {
-            "text": "Studenții școlarizați pentru apărare și ordine publică primesc evidență și drepturi militare",
+            "text": "Studenții civili școlarizați pentru apărare și ordine publică primesc statut și drepturi militare",
             "major": false,
             "article": "art. 122 alin. (2) din Legea 199/2023"
           }
@@ -329,7 +351,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:33:06.304Z"
+      "basis": {
+        "a": "f2b9734191aff525",
+        "b": "7fcfa52ae73fe4a6",
+        "findings": "a1805b23685adbc0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:39:30.973Z"
     }
   ]
 }

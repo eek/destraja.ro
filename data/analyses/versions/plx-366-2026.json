@@ -1,37 +1,45 @@
 {
   "slug": "plx-366-2026",
   "billId": "PL-x 366/2026",
-  "updatedAt": "2026-10-29T12:27:15.189Z",
+  "updatedAt": "2026-11-26T14:33:59.251Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L217FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.7,
+      "riskScore": 5.5,
       "riskLevel": "yellow",
-      "plainTitle": "Acciză mai mică la motorină, taxă pe petrolul extras în România și o singură scumpire pe zi la pompă",
-      "summaryTlDr": "Pachetul de criză are o intenție rezonabilă: ieftinește motorina prin acciză și recuperează o parte din câștigul celor care extrag țiței ieftin în România. Problemele sunt de execuție. Taxa pentru producătorii integrați se aplică pe vânzări, cu salturi bruște între trepte și o bază de calcul neclară, iar nimic din text nu garantează că cei 30 de bani ajung la pompă.",
+      "plainTitle": "Acciză mai mică la motorină, taxă de criză pentru petroliști și scumpiri la pompă doar o dată pe zi",
+      "summaryTlDr": "Ajutorul la pompă e real, dar mic, și e finanțat parțial de o taxă de solidaritate prost croită. Cine vinde țițeiul brut dă 60% din câștigul peste 70 $, iar grupul integrat dă un procent din venituri, cu salturi bruște între trepte. Regula «o scumpire pe zi» aduce amenzi de minimum 100.000 lei, aceleași pentru o benzinărie de sat și pentru un lanț național.",
       "scores": {
-        "agy": 6,
+        "agy": null,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/60/6/se400.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Motorina are acciza mai mică cu 30 de bani pe litru, petroliștii plătesc o taxă pe câștigurile din criză, iar la pompă se poate scumpi o singură dată pe zi",
-      "summaryTlDr": "Reducerea accizei ajută puțin la pompă, iar taxa pe câștigurile neașteptate are o logică solidă. Textul e însă scris în grabă: nu spune ce cotație Brent se folosește, grila de cote are goluri și salturi, iar țițeiul din Marea Neagră e scutit fără explicație. Nu e o capcană pentru cetățeni, dar e vulnerabil juridic și nu garantează că reducerea ajunge la pompă.",
+      "plainTitle": "Motorina cu 30 de bani mai ieftină la accize, taxă pe câștigurile din țițeiul românesc și scumpiri la pompă doar o dată pe zi",
+      "summaryTlDr": "Reducerea accizei e o măsură utilă și clară, dar contribuția de solidaritate e prost calibrată: lovește cifra de afaceri, nu profitul excepțional, și are salturi bruște între praguri. Amenzile de minimum 100.000 lei pentru o a doua scumpire într-o zi sunt aceleași pentru marile lanțuri și pentru benzinăriile mici.",
       "scores": {
         "agy": 6,
-        "claude": 4,
+        "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,89 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări: acciza și contribuția de solidaritate rămân la fel",
-      "summary": "Față de forma inițiatorului, Senatul a schimbat doar formula legii de aprobare: a adăugat data ordonanței și publicarea ei în Monitorul Oficial. Ordonanța e aprobată fără modificări, deci acciza mai mică la motorină și contribuția de solidaritate rămân la fel.",
+      "headline": "Senatul a aprobat ordonanța fără nicio modificare de fond",
+      "summary": "Senatul a aprobat OUG 24/2026 exact cum a venit de la Guvern. S-au adăugat doar data ordonanței, trimiterea la Monitorul Oficial nr. 272 și corecturi de redactare. Reducerea accizei la motorină și contribuția de solidaritate rămân neschimbate, cu aceleași probleme.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Contribuția integraților se calculează pe venituri, nu pe profitul excepțional",
-            "major": true,
-            "article": "art. 2 alin. (4) lit. b), alin. (5) și art. 3"
-          },
-          {
-            "text": "Cota se aplică întregii baze, cu salturi bruște la fiecare prag Brent",
+            "text": "Cotele contribuției se aplică în trepte pe toată baza, cu salturi bruște",
             "major": true,
             "article": "art. 2 alin. (5)-(6)"
           },
           {
-            "text": "Raportul R rămâne fixat pe 2025, chiar dacă mixul de țiței se schimbă",
+            "text": "Producătorul integrat plătește mult mai puțin decât cel care vinde țițeiul ca atare",
             "major": true,
-            "article": "art. 3"
+            "article": "art. 2 alin. (4) și art. 3"
           },
           {
-            "text": "Țițeiul extras din marea teritorială e exceptat, fără justificare în preambul",
+            "text": "Ponderea țițeiului românesc e fixată pe datele din 2025, nu pe prelucrarea reală",
             "major": true,
-            "article": "art. 2 alin. (8)"
+            "article": "art. 3 alin. (1)"
           },
           {
-            "text": "Legea nu obligă transferul reducerii accizei în prețul de la pompă",
+            "text": "Legea nu precizează sursa cotației Brent și cursul valutar folosit",
+            "major": true,
+            "article": "art. 2 alin. (2) și (7)"
+          },
+          {
+            "text": "Nimic nu obligă comercianții să transfere reducerea accizei în prețul la pompă",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Reducerea accizei vizează doar motorina, benzina nu e inclusă",
+            "text": "Benzina și motorina premium nu beneficiază de reducerea accizei",
             "major": true,
             "article": "art. 1"
-          },
-          {
-            "text": "Contribuția se cumulează cu impozitul de 0,5% din OG 6/2013",
-            "major": true,
-            "article": "art. 2 alin. (4) lit. b)"
-          },
-          {
-            "text": "Reducerea nu are dată fixă de expirare, depinde de durata crizei",
-            "major": false,
-            "article": "art. 1"
-          },
-          {
-            "text": "Trimitere la „prezentul capitol”, deși textul nu are capitole",
-            "major": false,
-            "article": "art. 2 alin. (8)"
           }
         ],
         "good": [
           {
-            "text": "Acciza la motorină scade cu 0,30 lei/l, circa 0,36 lei/l cu TVA",
+            "text": "Acciza la motorina standard scade cu 0,30 lei/litru pe durata crizei",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Țițeiul onshore plătește 60% doar din câștigul peste 70 USD/baril",
+            "text": "Contribuție de solidaritate pe veniturile din țiței când Brent depășește 70 USD/baril",
             "major": true,
-            "article": "art. 2 alin. (4) lit. a)"
-          },
-          {
-            "text": "Contribuția se datorează doar în lunile cu Brent mediu peste 70 USD",
-            "major": true,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "În prima și ultima lună se plătește proporțional cu zilele",
-            "major": false,
-            "article": "art. 2 alin. (3)"
+            "article": "art. 2"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:21:13.535Z"
+      "schema": 4,
+      "basis": {
+        "a": "3019381a595c1043",
+        "b": "fe97aed7627bbc08",
+        "findings": "0e02f63c0a1086f3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:33:59.251Z"
     }
   ]
 }

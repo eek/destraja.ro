@@ -2,116 +2,148 @@
   "billId": "PL-x 64/2026",
   "slug": "plx-64-2026",
   "version": "initiator",
-  "updatedAt": "2026-10-29T11:14:21.510Z",
+  "updatedAt": "2026-11-26T14:10:32.729Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "initiator",
+    "billChars": 400,
+    "ordinanceChars": 7990,
+    "memoChars": 25717,
+    "memoSupplied": 25717,
+    "marker": "SF-1D41B4A9"
+  },
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-64-2026/initiator.json",
+    "form": "initiator",
+    "textHash": "1d41b4a9d7683ac2",
+    "fetchedAt": "2026-11-26T14:06:38.862Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 2,
+    "articlesShown": 2,
+    "articleCap": 8000,
+    "articlesCut": 2,
+    "chars": 19650,
+    "truncated": false,
+    "included": true,
+    "key": "06b7baee943407ad"
+  },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.5,
     "riskLevel": "yellow",
-    "plainTitle": "Fibra optică de pe liniile de înaltă tensiune, dată direct filialei Transelectrica",
-    "summaryTlDr": "Scopul e legitim: fibra din rețeaua de transport trebuie protejată și pusă în valoare. Textul legalizează însă fără licitație un aranjament vechi de 20 de ani, cu o redevență fixată prin lege și cu trimiteri neclare. Nu lovește direct cetățenii, dar lasă loc pierderii de bani publici și închide concurența.",
-    "initiatorClaim": "Guvernul spune că trebuie clarificat urgent regimul juridic al fibrei optice din conductorii de protecție OPGW ai liniilor de 220 și 400 kV (circa 5.800 km). Invocă protecția acestei infrastructuri critice față de riscurile cibernetice și termenul jalonului PNRR din Componenta 16, subinvestiția 5c.",
-    "realityCheck": "Ordonanța definește fibra optică și capacitatea ei disponibilă și dă prioritate dispecerizării sistemului energetic. Transelectrica poate exploata fibra printr-o concesiune de la Ministerul Economiei sau, prin derogare de la Codul administrativ, prin filiale, cu subconcesiune atribuită direct. Practic se legalizează modelul Teletrans folosit din 2004, deși fibra nu apărea distinct nici în contractul de concesiune, nici în contabilitate. Redevența e fixată prin lege la 0,4% din veniturile brute, cu minimum 50.000 lei/an, fără să se spună ale cui venituri. Toți clienții terți, inclusiv cei cu contracte în curs, trebuie autorizați după legea 5G.",
+    "plainTitle": "Fibra optică din liniile de înaltă tensiune: Transelectrica o poate da filialei fără licitație",
+    "summaryTlDr": "Rezolvă un gol real: fibra din liniile Transelectrica nu avea regim juridic. Soluția aleasă are însă probleme: atribuire directă către filială, o redevență fixată fără evaluare și o definiție care, citită literal, cuprinde orice cablu optic din țară. Riscul e moderat, pentru că nu îi lovește pe cetățeni, ci concurența și veniturile statului.",
+    "initiatorClaim": "Guvernul spune că trebuie clarificat urgent regimul juridic al fibrei optice din conductorul de protecție (OPGW) al liniilor de 220/400 kV, circa 5.000–5.800 km. Scopul declarat este protejarea comunicațiilor ca infrastructură critică și respectarea jalonului PNRR C16: Centrul de date al Transelectrica trebuie să funcționeze până la 31 martie 2026.",
+    "realityCheck": "OUG 80/2025 e în vigoare din 19 decembrie 2025, iar proiectul doar o aprobă, fără modificări. Ministerul Economiei concesionează fibra către Transelectrica, care o poate subconcesiona direct, fără licitație, filialelor sale. În fapt, e vorba de Teletrans, care vinde capacitate unor clienți terți din 2004. Clienții din afara sistemului de apărare au nevoie de autorizare pe Legea 163/2021. Redevența (0,4% din veniturile brute din transport de date, minimum 50.000 lei/an) e fixată direct în OUG, fără evaluare, deși expunerea recunoaște că fibra nu are valoare determinabilă și nu e înregistrată ca bun distinct.",
     "affectedGroups": [
       "IT & AI",
       "IMM & Antreprenori",
       "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. I pct. 3 – art. 36 alin. (2²) L. 123/2012",
-      "proposalContent": "Se elimină sintagma „sau, prin derogare de la art. 315 alin. (1) și (3)..., prin filialele sale, în baza unui contract de subconcesiune atribuit direct”. Alternativ: subconcesiunea către filiale se aprobă de concedent, pe durată limitată, la o redevență stabilită prin raport de evaluare, iar contractul se publică integral.",
-      "argumentation": "Atribuirea directă scoate din orice competiție o rețea publică de circa 5.800 km de fibră, iar OUG nu fixează durata, prețul sau controlul subconcesiunii. Controlul de securitate rămâne asigurat prin alin. (2³). Fără o redevență evaluată, cota de 0,4% poate fi calculată doar pe suma plătită în interiorul grupului Transelectrica–Teletrans.",
-      "otherComments": "Art. II alin. (1) trimite la definiția de la pct. 99¹, care cuprinde orice rețea de cabluri optice, nu doar cea din RET; trebuie legată de rețeaua electrică de transport. Alin. (2³) cere clienților autorizare după Legea 163/2021, care autorizează producători de tehnologie, nu clienți; e nevoie de procedură clară și termen de tranziție pentru contractele în curs."
+      "articleRef": "Art. I pct. 2 OUG 80/2025 (art. 3 pct. 99¹)",
+      "proposalContent": "„99¹. Rețeaua de fibră optică reprezintă ansamblul fibrelor optice integrate în conductoarele de protecție compozite (OPGW) și în celelalte elemente ale rețelei electrice de transport definite la pct. 102, aflate în proprietatea publică a statului, prin care se realizează transmisii de date.”",
+      "argumentation": "Textul definește rețeaua de fibră optică drept orice ansamblu de cabluri optice, fără legătură cu rețeaua electrică de transport. Art. II alin. (1) face ministerul autoritate contractantă pentru concesionarea rețelei „definite la pct. 99¹”, adică, literal, a oricărei rețele de fibră. Restrângerea la fibra din RET asigură claritatea cerută de art. 1 alin. (5) din Constituție.",
+      "otherComments": "Comisia ar trebui să verifice și art. II alin. (2): redevența de 0,4%, minim 50.000 lei/an, e fixată fără evaluare, iar baza e neclară când exploatează filiala. Atribuirea directă către filiale (art. 36 alin. 2²) cere aviz al Consiliului Concurenței; autorizarea clienților pe Legea 163/2021 cere o procedură clară și un termen de tranziție."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "status": "ok",
-      "durationMs": 78887,
+      "status": "skipped",
+      "error": "încă nerulat (COUNCIL_MODELS)"
+    },
+    "claude": {
+      "model": "claude",
+      "durationMs": 233863,
+      "sourceEndMarker": "SF-1D41B4A9",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Concesionarea fibrei optice de pe liniile de înaltă tensiune ale Transelectrica și filtrul CSAT pentru clienți",
-      "verdictShort": "Ordonanța rezolvă o problemă reală de patrimoniu pentru deblocarea unui jalon PNRR (concesionarea celor 5.800 km de fibră optică din cablurile de gardă ale Transelectrica), dar introduce o eroare de tehnică legislativă: obligă toți clienții terți care cumpără fluxuri de date să dețină autorizație pe Legea 5G (Legea 163/2021), deși acea lege autorizează doar producătorii de echipamente, nu clienții de telecomunicații.",
-      "initiatorClaim": "Guvernul urmărește clarificarea regimului juridic al fibrei optice (OPGW) integrate în liniile electrice de înaltă tensiune ale Transelectrica, încasarea unei redevențe la bugetul de stat, securizarea cibernetică a rețelei și îndeplinirea jalonului PNRR aferent Subinvestiției 5c din Componenta 16 (RePowerEU).",
-      "realityCheck": "Actul normativ legalizează retroactiv și pentru viitor exploatarea comercială a fibrei optice prin atribuirea directă a unui contract de subconcesiune către filiala Teletrans SA, contra unei redevențe modice (0,4% din veniturile brute, minim 50.000 lei/an pentru 5.800 km de rețea națională). Însă, prin art. 36 alin. (2^3), condiționează vânzarea de fluxuri de date și colocarea către orice terț (inclusiv companii private sau instituții civile ale statului) de autorizarea acestora conform Legii nr. 163/2021 (Legea 5G), creând un blocaj juridic întrucât Legea 163/2021 prevede o procedură de autorizare CSAT doar pentru producătorii de hardware/software, nu și pentru clienții beneficiari de servicii de date.",
+      "plainTitle": "Fibra optică din liniile de înaltă tensiune: Transelectrica o poate da filialei fără licitație",
+      "verdictShort": "Rezolvă un gol real: fibra din liniile Transelectrica nu avea regim juridic. Soluția aleasă are însă probleme: atribuire directă către filială, o redevență fixată fără evaluare și o definiție care, citită literal, cuprinde orice cablu optic din țară. Riscul e moderat, pentru că nu îi lovește pe cetățeni, ci concurența și veniturile statului.",
+      "initiatorClaim": "Guvernul spune că trebuie clarificat urgent regimul juridic al fibrei optice din conductorul de protecție (OPGW) al liniilor de 220/400 kV, circa 5.000–5.800 km. Scopul declarat este protejarea comunicațiilor ca infrastructură critică și respectarea jalonului PNRR C16: Centrul de date al Transelectrica trebuie să funcționeze până la 31 martie 2026.",
+      "realityCheck": "OUG 80/2025 e în vigoare din 19 decembrie 2025, iar proiectul doar o aprobă, fără modificări. Ministerul Economiei concesionează fibra către Transelectrica, care o poate subconcesiona direct, fără licitație, filialelor sale. În fapt, e vorba de Teletrans, care vinde capacitate unor clienți terți din 2004. Clienții din afara sistemului de apărare au nevoie de autorizare pe Legea 163/2021. Redevența (0,4% din veniturile brute din transport de date, minimum 50.000 lei/an) e fixată direct în OUG, fără evaluare, deși expunerea recunoaște că fibra nu are valoare determinabilă și nu e înregistrată ca bun distinct.",
       "affectedGroups": [
         "IT & AI",
         "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Trimitere greșită la Legea 5G (Art. I pct. 3 - art. 36 alin. 2^3): Condiționează exploatarea capacității de fibră optică către terții din afara sistemului național de apărare de autorizarea lor conform Legii nr. 163/2021. Conform Expunerii de Motive, măsura vizează toți clienții cu care Teletrans SA încheie contracte de fluxuri de date și colocare, însă Legea 163/2021 reglementează exclusiv autorizarea producătorilor de echipamente și software IT&C, nu a clienților de servicii de comunicații sau a instituțiilor publice civile.",
-        "Subconcesionare directă la o redevență simbolică (Art. I pct. 3 - art. 36 alin. 2^2 și Art. II alin. 2): Permite subconcesionarea directă, prin derogare de la Codul administrativ, către filiala Teletrans SA, iar redevența datorată statului este fixată la doar 0,4% din veniturile brute din transportul de date, dar nu mai puțin de 50.000 lei/an (aprox. 10.000 EUR/an pentru o rețea magistrală națională de 5.800 km), fără o analiză de piață care să excludă ajutorul de stat.",
-        "Definiție excesiv de largă în legea energiei (Art. I pct. 2 - art. 3 pct. 99^1): Definește «rețeaua de fibră optică» în Legea nr. 123/2012 generic drept «ansamblul de cabluri optice, prin care se realizează transmisii de date», fără a o circumscrie tehnic la conductorul de protecție compozit (OPGW) aferent rețelei electrice de transport."
+        "Art. I pct. 2 (art. 3 pct. 99¹): „rețeaua de fibră optică” e definită ca „ansamblul de cabluri optice prin care se realizează transmisii de date”, fără nicio legătură cu rețeaua electrică de transport. Art. II alin. (1) face Ministerul Economiei autoritate contractantă pentru concesionarea rețelei „definite la art. 3 pct. 99¹”. Citit literal, asta înseamnă orice rețea de fibră din țară.",
+        "Art. I pct. 3 (art. 36 alin. 2²): prin derogare de la art. 315¹ alin. (1) și (3) din Codul administrativ, Transelectrica poate exploata capacitatea liberă prin filiale, cu subconcesiune atribuită direct. Astfel, exploatarea comercială a rețelei naționale de fibră de pe liniile de înaltă tensiune poate fi dată fără nicio competiție. Rețeaua are peste 150 de noduri și legături cu Ungaria, Bulgaria și Serbia, iar Teletrans concurează pe piață cu operatori privați.",
+        "Art. II alin. (2): redevența anuală e de 0,4% din veniturile brute din transport de date, dar minimum 50.000 lei/an. La nivelul minim, asta înseamnă circa 10 lei pe kilometru de rețea pe an. Suma e stabilită prin OUG, nu prin studiu de oportunitate și evaluare. Textul nu spune ale cui venituri formează baza de calcul când exploatarea o face filiala, deși redevența o plătește Transelectrica.",
+        "Art. 36 alin. (2³): toți terții din afara sistemului național de apărare au nevoie de autorizare pe Legea 163/2021, iar expunerea precizează că asta îi vizează și pe clienții existenți ai Teletrans. Legea 163/2021 e construită pe autorizarea producătorilor de tehnologii și echipamente (decizie a prim-ministrului, cu aviz CSAT), nu a clienților care cumpără capacitate. OUG nu prevede nici procedură, nici termen de tranziție.",
+        "Secțiunea 4 (impactul financiar) e goală. Secțiunea 3.4.2 spune că proiectul „nu se referă” la concurență și ajutor de stat, deși exact asta face: atribuie direct un drept comercial și fixează prețul folosirii unui bun public. La avize, rubricile CSAT, CES, Consiliul Concurenței și Curtea de Conturi nu sunt completate."
       ],
-      "blindSpotsCaught": "Pe lângă confuzia dintre «producătorii de echipamente 5G» și «clienții de servicii de date» pe Legea nr. 163/2021, preambulul ordonanței invocă utilizarea fibrei optice «în principal de către autorități ale administrației publice centrale», dar textul normativ de la art. 36 alin. (2^3) exceptează de la autorizarea CSAT doar «sistemul național de apărare al țării», lăsând ministerele și agențiile civile în categoria terților blocați de condiția inaplicabilă din Legea 163/2021.",
-      "constitutionalityNote": "Prevederile art. 36 alin. (2^3) ridică probleme de claritate și previzibilitate a legii potrivit art. 1 alin. (5) din Constituție, întrucât impun unor subiecte de drept (clienți terți de comunicații electronice) obligația de a obține o autorizație administrativă în temeiul unei legi (Legea nr. 163/2021) care nu conține norme procedurale pentru autorizarea beneficiarilor de servicii, ci doar a producătorilor de tehnologii. De asemenea, trimiterea derogatorie din textul publicat vizează art. 315 alin. (1) și (3) din Codul administrativ, deși în OUG nr. 57/2019 interdicția generală de subconcesionare se află la art. 305 alin. (1) și (3), iar art. 315 are doar două alineate.",
-      "euLawNote": "Atribuirea directă a subconcesiunii către filiala comercială Teletrans SA (care concurează pe piața liberă de comunicații electronice pentru servicii de linii închiriate, acces internet și colocare) și stabilirea prin lege a unei redevențe de 0,4% din veniturile brute (minim 50.000 lei/an) fără aplicarea testului operatorului privat în economia de piață (MEOP) pot constitui ajutor de stat incompatibil conform art. 107 alin. (1) TFUE. Totodată, restricționarea accesului clienților terți la capacitatea disponibilă prin bariere netransparente contravine principiilor de acces deschis și nediscriminatoriu la infrastructura fizică din Directiva (UE) 2018/1972 (Codul european al comunicațiilor electronice) și Regulamentul (UE) 2024/1309 (Gigabit Infrastructure Act).",
+      "blindSpotsCaught": "Expunerea de motive recunoaște trei lucruri: fibra e înglobată în OPGW, OPGW face parte din liniile electrice deja concesionate Transelectrica prin contractul nr. 1/2004, iar fibra nu are număr de inventar sau valoare proprie în domeniul public. OUG o concesionează totuși ca bun separat, așa că același cablu ajunge sub două contracte de concesiune. Secțiunea 5.1 susține că nu e nevoie de niciun act de aplicare, deși trebuie actualizat inventarul domeniului public și încheiat noul contract. Preambulul invocă „implementarea măsurilor stabilite de către organele de control”, deci OUG pare să pună pe bază legală, după 20 de ani, modelul Teletrans. Atenție: textul extras al ordonanței se oprește în art. II alin. (2), la „venit la bugetul”. Destinația redevenței și eventualele articole următoare nu au putut fi citite.",
+      "constitutionalityNote": "Art. 1 alin. (5): previzibilitatea e slăbită de trei elemente: definiția de la art. 3 pct. 99¹, baza neclară a redevenței și trimiterea la Legea 163/2021, care autorizează producători, nu clienți. Art. 115 alin. (4): jalonul PNRR din 31 martie 2026 poate justifica urgența pentru nevoile proprii ale Transelectrica. Justifică mai greu regimul comercial al fibrei libere, exploatată din 2004 și semnalată anterior de organele de control. CCR cere o situație extraordinară, nu una cunoscută de ani de zile. Art. 136 alin. (4) trimite la legea organică pentru concesionarea bunurilor publice, iar OUG derogă de la Codul administrativ. De aceea, legea de aprobare trebuie votată cu majoritatea de la art. 76 alin. (1) (art. 115 alin. 5). Atribuirea directă trebuie cântărită și față de art. 135 alin. (2) lit. a) (libera concurență). De verificat dacă s-a cerut avizul CES; CCR a sancționat lipsa lui în alte cazuri.",
+      "euLawNote": "Directiva 2018/958 nu se aplică, pentru că nu e vizată nicio profesie reglementată. Nici TRIS (2015/1535) nu cere notificare: textul nu conține reglementări tehnice pentru produse sau reguli pentru servicii ale societății informaționale, iar comunicațiile electronice reglementate la nivel UE sunt excluse din regulile pe servicii. Riscurile pe dreptul UE sunt altele. O redevență fixată fără evaluare de piață pentru un bun public cu valoare comercială poate constitui avantaj în sensul art. 107 TFUE. Concesiunea de bunuri iese din Directiva 2014/23, dar atribuirea directă a unui drept de exploatare cu interes transfrontalier trebuie să respecte principiile TFUE de transparență și egalitate de tratament. Autorizarea clienților pe Legea 163/2021 e o condiție în plus față de autorizația generală din Codul european al comunicațiilor electronice (Directiva 2018/1972). Securitatea națională o poate justifica (art. 4 alin. 2 TUE), dar condiția trebuie să fie proporțională și nediscriminatorie, inclusiv față de operatorii străini.",
       "senatForm": {
-        "articleRef": "Art. I pct. 3 (art. 36 alin. 2^3 Legea 123/2012)",
-        "proposalContent": "La art. 36, alin. (2^3) se modifică și va avea următorul cuprins: „(2^3) Exploatarea capacității disponibile de transport pe rețeaua de fibră optică și serviciile de colocare se realizează utilizând exclusiv tehnologii, echipamente și programe software ale căror producători sunt autorizați potrivit Legii nr. 163/2021, cu excepția sistemului național de apărare.”",
-        "argumentation": "Legea nr. 163/2021 reglementează autorizarea CSAT a producătorilor de echipamente și software 5G/IT&C, nu a clienților care achiziționează fluxuri de date sau a instituțiilor publice civile. Condiționarea tuturor terților clienți ai Teletrans SA de o autorizare pe care Legea 163/2021 nu o prevede pentru simpli beneficiari creează un blocaj juridic și comercial.",
-        "otherComments": "Se recomandă și restrângerea definiției de la art. 3 pct. 99^1 strict la fibra optică integrată în rețeaua electrică, precum și fundamentarea redevenței de 0,4% (minim 50.000 lei/an pentru 5.800 km de rețea) printr-un test al operatorului privat în economia de piață, pentru a evita riscul de ajutor de stat incompatibil (art. 107 TFUE) în favoarea Teletrans SA."
-      }
-    },
-    "claude": {
-      "model": "claude",
-      "status": "ok",
-      "durationMs": 158258,
-      "riskScore": 5,
-      "riskLevel": "yellow",
-      "plainTitle": "Fibra optică de pe liniile de înaltă tensiune, dată direct filialei Transelectrica",
-      "verdictShort": "Scopul e legitim: fibra din rețeaua de transport trebuie protejată și pusă în valoare. Textul legalizează însă fără licitație un aranjament vechi de 20 de ani, cu o redevență fixată prin lege și cu trimiteri neclare. Nu lovește direct cetățenii, dar lasă loc pierderii de bani publici și închide concurența.",
-      "initiatorClaim": "Guvernul spune că trebuie clarificat urgent regimul juridic al fibrei optice din conductorii de protecție OPGW ai liniilor de 220 și 400 kV (circa 5.800 km). Invocă protecția acestei infrastructuri critice față de riscurile cibernetice și termenul jalonului PNRR din Componenta 16, subinvestiția 5c.",
-      "realityCheck": "Ordonanța definește fibra optică și capacitatea ei disponibilă și dă prioritate dispecerizării sistemului energetic. Transelectrica poate exploata fibra printr-o concesiune de la Ministerul Economiei sau, prin derogare de la Codul administrativ, prin filiale, cu subconcesiune atribuită direct. Practic se legalizează modelul Teletrans folosit din 2004, deși fibra nu apărea distinct nici în contractul de concesiune, nici în contabilitate. Redevența e fixată prin lege la 0,4% din veniturile brute, cu minimum 50.000 lei/an, fără să se spună ale cui venituri. Toți clienții terți, inclusiv cei cu contracte în curs, trebuie autorizați după legea 5G.",
-      "affectedGroups": [
-        "IMM & Antreprenori",
-        "IT & AI"
-      ],
-      "keyFindings": [
-        "Art. I pct. 3 (art. 36 alin. 2² din Legea 123/2012): Transelectrica poate exploata fibra prin filiale, în baza unei subconcesiuni atribuite direct, prin derogare de la art. 315 alin. (1) și (3) din Codul administrativ. OUG nu prevede procedură competitivă, durată sau criterii de preț pentru această subconcesiune.",
-        "Art. II alin. (2): redevența nu rezultă dintr-o evaluare de piață, ci e fixată direct prin OUG: 0,4% din veniturile brute din transport de date, cu minimum 50.000 lei/an. Textul spune că se încasează de la operatorul de transport și de sistem. Dacă exploatarea comercială se face prin filială, baza de calcul poate ajunge să fie doar suma plătită în interiorul grupului, nu încasările reale de la clienți.",
-        "Art. I pct. 3 (art. 36 alin. 2³): orice client terț din afara sistemului național de apărare trebuie autorizat potrivit Legii 163/2021. Acea lege prevede autorizarea producătorilor de tehnologie, nu a cumpărătorilor de capacitate. Procedura aplicabilă clienților e deci neclară și nu există un termen de tranziție pentru clienții actuali ai Teletrans.",
-        "Art. I pct. 2 și Art. II alin. (1): definiția de la pct. 99¹ („ansamblul de cabluri optice prin care se realizează transmisii de date”) e generică și nu e legată de rețeaua electrică de transport. Ministerul devine autoritate contractantă pentru concesionarea „rețelei” astfel definite, în timp ce art. 36 alin. (2²) concesionează doar „capacitatea disponibilă”. Obiectul concesiunii e incoerent.",
-        "Art. 36 alin. (2¹) e o prevedere utilă: prioritatea fibrei pentru conducerea în timp real a rețelei și pentru siguranța Sistemului Energetic Național devine regulă explicită de lege."
-      ],
-      "blindSpotsCaught": "Preambulul invocă „măsurile stabilite de către organele de control”, iar Expunerea de motive recunoaște că fibra nu figura distinct în contractul de concesiune nr. 1/2004 și nici ca mijloc fix. Adevăratul motiv al urgenței pare deci regularizarea, după 20 de ani, a exploatării comerciale prin Teletrans. Situația exista însă din 2004, ceea ce slăbește caracterul „extraordinar” cerut de art. 115 alin. (4). Nicio prevedere nu clarifică regimul veniturilor încasate până acum fără temei de concesiune.",
-      "constitutionalityNote": "Art. 115 alin. (4): motivarea urgenței e detaliată, iar securitatea infrastructurii critice și riscul pierderii fondurilor PNRR sunt argumente acceptate de regulă de CCR. Totuși, o situație care durează din 2004 greu poate fi numită extraordinară. Art. 1 alin. (5): previzibilitatea suferă din trei motive: definiția generică de la pct. 99¹, obiectul neunitar al concesiunii și baza ambiguă a redevenței. Mai mult, alin. (2³) trimite la o procedură din Legea 163/2021 care nu se potrivește clienților. Art. 136 alin. (3)–(4): rețeaua de transport e proprietate publică a statului, iar concesionarea ei se face „în condițiile legii organice”. Pentru că OUG derogă de la regimul concesiunii din Codul administrativ, legea de aprobare ar trebui adoptată cu majoritatea prevăzută la art. 76 alin. (1). Nu sunt prevăzute sancțiuni, deci art. 23 alin. (12) nu e relevant.",
-      "euLawNote": "Directiva 2018/958 nu se aplică, pentru că nu e reglementată nicio profesie. Nici notificarea TRIS (Directiva 2015/1535) nu e necesară: regulile din domeniul comunicațiilor electronice sunt excluse din regimul serviciilor societății informaționale, iar OUG nu impune reglementări tehnice pentru produse. Atribuirea directă a subconcesiunii către filială se poate apăra doar prin excepțiile pentru întreprinderi afiliate sau pentru atribuirea internă (art. 13 și 17 din Directiva 2014/23/UE). Aceste excepții sunt discutabile, pentru că Teletrans are mulți clienți terți. Dacă acordul e doar un drept de exploatare a unui bun public, el iese din directivă, dar rămân aplicabile principiile transparenței și egalității de tratament din TFUE. O redevență fixată sub valoarea de piață poate ridica și probleme de ajutor de stat (art. 107 TFUE). Autorizarea suplimentară cerută clienților trebuie să fie proporțională față de regimul de autorizare generală din Codul european al comunicațiilor electronice (Directiva 2018/1972) și se poate justifica doar prin securitatea națională (art. 4 alin. 2 TUE).",
-      "senatForm": {
-        "articleRef": "Art. I pct. 3 – art. 36 alin. (2²) L. 123/2012",
-        "proposalContent": "Se elimină sintagma „sau, prin derogare de la art. 315 alin. (1) și (3)..., prin filialele sale, în baza unui contract de subconcesiune atribuit direct”. Alternativ: subconcesiunea către filiale se aprobă de concedent, pe durată limitată, la o redevență stabilită prin raport de evaluare, iar contractul se publică integral.",
-        "argumentation": "Atribuirea directă scoate din orice competiție o rețea publică de circa 5.800 km de fibră, iar OUG nu fixează durata, prețul sau controlul subconcesiunii. Controlul de securitate rămâne asigurat prin alin. (2³). Fără o redevență evaluată, cota de 0,4% poate fi calculată doar pe suma plătită în interiorul grupului Transelectrica–Teletrans.",
-        "otherComments": "Art. II alin. (1) trimite la definiția de la pct. 99¹, care cuprinde orice rețea de cabluri optice, nu doar cea din RET; trebuie legată de rețeaua electrică de transport. Alin. (2³) cere clienților autorizare după Legea 163/2021, care autorizează producători de tehnologie, nu clienți; e nevoie de procedură clară și termen de tranziție pentru contractele în curs."
-      }
+        "articleRef": "Art. I pct. 2 OUG 80/2025 (art. 3 pct. 99¹)",
+        "proposalContent": "„99¹. Rețeaua de fibră optică reprezintă ansamblul fibrelor optice integrate în conductoarele de protecție compozite (OPGW) și în celelalte elemente ale rețelei electrice de transport definite la pct. 102, aflate în proprietatea publică a statului, prin care se realizează transmisii de date.”",
+        "argumentation": "Textul definește rețeaua de fibră optică drept orice ansamblu de cabluri optice, fără legătură cu rețeaua electrică de transport. Art. II alin. (1) face ministerul autoritate contractantă pentru concesionarea rețelei „definite la pct. 99¹”, adică, literal, a oricărei rețele de fibră. Restrângerea la fibra din RET asigură claritatea cerută de art. 1 alin. (5) din Constituție.",
+        "otherComments": "Comisia ar trebui să verifice și art. II alin. (2): redevența de 0,4%, minim 50.000 lei/an, e fixată fără evaluare, iar baza e neclară când exploatează filiala. Atribuirea directă către filiale (art. 36 alin. 2²) cere aviz al Consiliului Concurenței; autorizarea clienților pe Legea 163/2021 cere o procedură clară și un termen de tranziție."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "status": "ok",
-      "durationMs": 129830,
-      "riskScore": 5,
+      "durationMs": 90748,
+      "sourceEndMarker": "SF-1D41B4A9",
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Fibra optică a rețelei electrice: exploatare prin filiale și acces condiționat",
-      "verdictShort": "Proiectul are un scop tehnic util, dar condiționarea accesului terților printr-o autorizare concepută pentru producători de tehnologie poate bloca nejustificat clienți și operatori. Subconcesionarea directă către filiale necesită garanții privind concurența și protejarea patrimoniului public.",
-      "initiatorClaim": "Inițiatorii urmăresc clarificarea exploatării fibrei optice integrate în liniile electrice, protejarea comunicațiilor critice și realizarea unei investiții din PNRR, Componenta 16 – REPowerEU. Ei invocă securitatea națională, valorificarea infrastructurii existente și remedierea unor probleme constatate de organele de control.",
-      "realityCheck": "Legea aprobă OUG care permite operatorului de transport și sistem să exploateze capacitatea disponibilă de fibră optică direct sau prin filiale, acestea putând primi subconcesiunea prin atribuire directă. Textul condiționează exploatarea către terții din afara sistemului național de apărare de autorizarea potrivit Legii nr. 163/2021, fără să explice adaptarea acestei proceduri la clienții serviciilor. Redevența reprezintă venit bugetar, iar prioritatea expresă stabilită în articole privește funcționarea sistemului electric; utilizarea predominantă de către administrația centrală rămâne o justificare din preambul.",
+      "plainTitle": "Fibra optică a Transelectrica: exploatare prin filiale și acces condiționat",
+      "verdictShort": "Valorificarea fibrei optice disponibile este utilă, dar textul combină atribuirea directă către filiale cu o autorizare formulată prea larg pentru clienți. Riscul principal este restrângerea neclară a accesului comercial, fără o fundamentare suficientă a efectelor concurențiale.",
+      "initiatorClaim": "Inițiatorii urmăresc securizarea comunicațiilor, clarificarea exploatării fibrei optice integrate în liniile electrice și realizarea investiției PNRR privind rețeaua de comunicații și centrul de date. Invocă protejarea Sistemului Electroenergetic Național și termenul de operaționalizare de 31 martie 2026.",
+      "realityCheck": "Ordonanța permite exploatarea capacității disponibile prin concesiune și, pentru filiale, prin subconcesiune atribuită direct, condiționând accesul terților din afara sistemului național de apărare de autorizarea potrivit Legii nr. 163/2021. Aceste reguli sunt deja în vigoare prin OUG nr. 80/2025, potrivit consolidării furnizate; articolul unic al proiectului le aprobă fără modificări. Redevența este datorată de operator, fără introducerea unei taxe directe pentru cetățeni, însă condiția de autorizare poate limita accesul clienților comerciali.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "IT & AI",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. I pct. 3, noul art. 36 alin. (2¹), acordă prioritate comunicațiilor necesare funcționării și controlului rețelei electrice. Protejarea serviciului energetic este o garanție utilă, dar lipsesc criteriile pentru stabilirea și actualizarea capacității disponibile, inclusiv rezervele necesare sistemului.",
-        "Noul art. 36 alin. (2²) permite subconcesionarea directă către filialele operatorului, prin derogare de la Codul administrativ. Art. II stabilește o redevență anuală de 0,4% din veniturile brute relevante, minimum 50.000 lei; extrasul nu prezintă o evaluare economică din care să rezulte dacă aceasta reflectă valoarea exploatării.",
-        "Noul art. 36 alin. (2³) condiționează exploatarea către terții din afara sistemului național de apărare de autorizarea potrivit Legii nr. 163/2021. Legea invocată privește autorizarea producătorilor de tehnologii, echipamente și programe software, ceea ce face problematică aplicarea ei nediferențiată clienților unei rețele."
+        "Articolul unic aprobă OUG nr. 80/2025 fără amendamente. Comparația temporală este esențială: înaintea ordonanței nu existau completările analizate; în forma consolidată furnizată, art. 3 și art. 36 le conțin deja din 19 decembrie 2025. Aprobarea parlamentară nu le introduce pentru prima dată.",
+        "Art. I pct. 3, noul art. 36 alin. (2¹), protejează explicit utilizarea prioritară a fibrei pentru funcționarea sistemului electroenergetic. Alin. (2²) impune exploatarea fără afectarea transportului energiei electrice. Acestea sunt garanții utile, chiar dacă nu detaliază calcularea și rezervarea capacității disponibile.",
+        "Art. 36 alin. (2²) permite subconcesionarea directă către filialele operatorului, derogând expres de la art. 315¹ alin. (1) și (3) din Codul administrativ. Beneficiarul economic anticipat în expunerea de motive este Teletrans, dar norma permite folosirea filialelor în general; nu instituie un monopol asupra întregii piețe de telecomunicații.",
+        "Art. 36 alin. (2³) cere autorizarea terților beneficiari potrivit Legii nr. 163/2021, deși mecanismul acesteia privește autorizarea producătorilor de tehnologii, echipamente și programe software relevante. Clientul unui serviciu de transport de date nu este automat un asemenea producător. Trimiterea riscă să creeze o condiție dificil de îndeplinit pentru clienții obișnuiți; autorizarea ANCOM descrisă în expunere este un mecanism diferit.",
+        "Art. II alin. (2) fixează redevența la 0,4% din veniturile brute relevante, minimum 50.000 lei anual. La exploatarea prin filială trebuie clarificat ale cui venituri intră în calcul și cum sunt tratate fluxurile dintre societăți; altfel, baza redevenței poate deveni litigioasă. Lipsa unei evaluări economice nu dovedește singură subevaluarea sau existența unui ajutor de stat.",
+        "Expunerea declară lipsa relevanței pentru concurență, mediul de afaceri și impactul financiar, deși norma reglementează atribuirea directă, accesul comercial și o redevență bugetară. Aceste afirmații nu înlocuiesc evaluarea avantajului economic, a costurilor autorizării și a efectului asupra clienților existenți.",
+        "Textul furnizat nu cuprinde un termen de conformare pentru clienții existenți sau reguli de adaptare a contractelor. Nu rezultă nici validarea retroactivă a contractelor istorice descrise în expunere. Finalul art. II alin. (2) este întrerupt la «bugetul»; aceasta este o limită a extrasului, nu o eroare legislativă demonstrată."
       ],
-      "blindSpotsCaught": "Art. II desemnează autoritatea contractantă și stabilește redevența pentru concesionarea rețelei de fibră optică, în timp ce noul art. 36 alin. (2²) privește capacitatea disponibilă: obiectul concesiunii trebuie delimitat unitar. Extrasul nu conține reguli tranzitorii pentru contractele existente, deși expunerea de motive urmărește autorizarea inclusiv a clienților actuali. Trimiterile și numerotarea alineatelor trebuie confruntate cu documentul oficial, deoarece OCR-ul este deteriorat.",
-      "constitutionalityNote": "Principalul risc privește art. 1 alin. (5): destinatarii autorizării, procedura aplicabilă și efectele asupra contractelor existente trebuie să fie previzibile. Art. 23 alin. (12) nu este direct incident, deoarece textul furnizat nu instituie pedepse. Restricțiile economice și avantajul acordat filialelor trebuie justificate în raport cu art. 45 și art. 135 alin. (2) lit. a), ținând seama de obiectivul legitim al securității. Concesionarea bunurilor publice este permisă de art. 136 alin. (4), dar presupune identificarea bunurilor și respectarea condițiilor legale. Pentru art. 115 alin. (4), invocarea generală a geopoliticii și a PNRR trebuie susținută prin împrejurări concrete care explică imposibilitatea amânării; extrasul nu permite constatarea certă a neconstituționalității.",
-      "euLawNote": "Directiva (UE) 2018/958 privește proporționalitatea reglementării profesiilor și nu devine aplicabilă automat unei concesiuni de infrastructură sau autorizării unor operatori economici. Proporționalitatea restricțiilor rămâne relevantă potrivit normelor pieței interne și cadrului comunicațiilor electronice, inclusiv Directivei (UE) 2018/1972. Atribuirea către filiale trebuie analizată potrivit regimului efectiv al contractului; caracterul intragrup nu dovedește singur îndeplinirea unei excepții de la concurență. O redevență sub nivelul pieței poate ridica probleme de ajutor de stat, dar procentul prevăzut nu demonstrează singur existența acestuia. Pentru TRIS, Directiva (UE) 2015/1535 cere identificarea unei reglementări tehnice notificabile și examinarea excluderii de la art. 1 alin. (3) pentru materiile acoperite de legislația UE privind telecomunicațiile; simpla utilizare a fibrei optice nu declanșează notificarea. Nu sunt instituite taxe sau obligații administrative generale pentru cetățeni ori IMM-uri; sarcina potențială se concentrează asupra terților cărora li se cere autorizarea, cu posibile costuri indirecte pentru clienți.",
+      "blindSpotsCaught": "Derogarea pentru subconcesionarea directă și autorizarea clienților produc efectele juridice decisive, dincolo de obiectivul declarat al digitalizării. Excepția pentru sistemul național de apărare privește autorizarea din alin. (2³), nu înlătură toate obligațiile de securitate. Expunerea evocă utilizarea predominant instituțională și contractele existente, dar nu instituie prin ea însăși priorități comerciale, perioade tranzitorii sau regularizări retroactive.",
+      "constitutionalityNote": "Vulnerabilitatea principală privește art. 1 alin. (5) din Constituție: destinatarii autorizării și baza redevenței în exploatarea prin filiale trebuie să fie previzibile. Art. 23 alin. (12) nu constituie un reper direct aici, deoarece proiectul nu instituie pedepse. Restricțiile comerciale trebuie justificate în raport cu libertatea economică și protecția concurenței, potrivit art. 45 și art. 135; securitatea națională poate justifica diferențieri proporționale, nu orice barieră. Concesionarea este compatibilă în principiu cu art. 136 alin. (4) și nu transferă proprietatea publică. Pentru art. 115 alin. (4), termenul PNRR și riscurile concrete pot susține urgența, dar problemele istorice și invocările geopolitice generale nu demonstrează singure imposibilitatea amânării. Aprobarea parlamentară nu acoperă automat eventualele vicii constituționale originare ale ordonanței.",
+      "euLawNote": "Directiva (UE) 2018/958 privește testarea proporționalității reglementării profesiilor; nu devine aplicabilă automat unei concesiuni de infrastructură sau autorizării clienților telecom. Restricțiile rămân însă supuse cerințelor relevante ale pieței interne și cadrului comunicațiilor electronice, inclusiv Directivei (UE) 2018/1972. Pentru TRIS, Directiva (UE) 2015/1535 nu impune notificarea oricărei norme despre fibră optică: trebuie stabilit dacă există o reglementare tehnică notificabilă ori o regulă specifică serviciilor societății informaționale, ținând seama de excluderile privind telecomunicațiile; textul nu reglementează distinct AI. Atribuirea directă necesită calificarea juridică a operațiunii înainte de aplicarea regulilor europene privind concesiunile; simpla deținere a filialei nu demonstrează îndeplinirea unei excepții de tip in-house. Redevența și accesul privilegiat justifică verificarea unui posibil avantaj selectiv potrivit art. 107 TFUE, fără a permite constatarea automată a unui ajutor de stat ilegal.",
       "senatForm": {
         "articleRef": "Art. I pct. 3 – art. 36 alin. (2³)",
-        "proposalContent": "„(2³) Furnizarea serviciilor de comunicații și transmisii de date prin capacitatea disponibilă se realizează potrivit legislației comunicațiilor electronice. Legea nr. 163/2021 se aplică exclusiv persoanelor, tehnologiilor, echipamentelor și programelor software care intră în domeniul său de aplicare.”",
-        "argumentation": "Legea nr. 163/2021 reglementează autorizarea producătorilor de tehnologii, echipamente și programe software. Aplicarea nediferențiată acestei proceduri clienților rețelei creează incertitudine și poate restrânge nejustificat accesul. Securitatea infrastructurii trebuie asigurată prin obligații clare și proporționale.",
-        "otherComments": "Analiză pe extrasul furnizat, cu erori OCR; verificarea online nu a fost disponibilă. Termenul indicat, 26.02.2026, este depășit; trebuie verificate forma de la Senat și posibilitatea preluării propunerii de către un deputat în procedura actuală."
-      }
+        "proposalContent": "(2³) Autorizarea prevăzută de Legea nr. 163/2021 se solicită numai persoanelor și pentru activitățile care intră în domeniul său de aplicare. Simpla calitate de beneficiar al serviciilor de comunicații nu atrage obligația autorizării. Obligațiile legale de securitate se aplică tuturor utilizatorilor rețelei.",
+        "argumentation": "Textul confundă beneficiarii serviciilor de comunicații cu producătorii supuși autorizării potrivit Legii nr. 163/2021. Clarificarea elimină o barieră imprevizibilă pentru clienți și IMM-uri, păstrând cerințele legale de securitate și protejând libertatea economică.",
+        "otherComments": "Solicit comisiilor raportoare evaluarea atribuirii directe, clarificarea bazei redevenței și a situației contractelor existente. Analiza se bazează pe extrasele furnizate; verificarea online nu a fost disponibilă. Finalul art. II alin. (2) trebuie confruntat cu Monitorul Oficial."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-10-29T11:14:21.510Z",
+      "method": "first-14k",
+      "textChars": null,
+      "form": "initiator",
+      "agyModel": "gemini-4-argon-high",
+      "scores": {
+        "agy": 5,
+        "claude": 5,
+        "codex": 5
+      },
+      "corrections": 0,
+      "replacedAt": "2026-11-26T14:10:32.729Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

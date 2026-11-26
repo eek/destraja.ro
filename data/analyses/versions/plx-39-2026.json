@@ -1,22 +1,28 @@
 {
   "slug": "plx-39-2026",
   "billId": "PL-x 39/2026",
-  "updatedAt": "2026-10-29T12:27:04.854Z",
+  "updatedAt": "2026-11-26T14:10:04.306Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L613FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Impozit pe mașină după norma de poluare și taxe locale pe 2026 votate contra cronometru",
-      "summaryTlDr": "O reparație de urgență prezentată drept „corelări tehnice”, care face mai mult: fixează impozitul auto după cilindree și norma Euro, trimite taxele locale neindexate direct la plafonul maxim și sancționează bugetele locale prin sistarea transferurilor. Termenul de 13 zile a făcut transparența decizională practic imposibilă, iar aprobarea contează acum mai ales pentru ce rămâne permanent în Codul fiscal.",
+      "plainTitle": "Taxele locale pe 2026: termen de urgență pentru primării și impozit auto după norma de poluare",
+      "summaryTlDr": "O ordonanță de avarie, aplicată deja de aproape un an, care a salvat calendarul taxelor locale pe 2026. A urcat însă din oficiu taxele la nivelul maxim în primăriile care n-au indexat și a amenințat bugetele locale cu tăierea banilor. Legea de aprobare trebuie măcar să corecteze numărul greșit al ordonanței și să clarifice regulile de după 2026.",
       "scores": {
-        "agy": 7,
-        "claude": 5,
+        "agy": null,
+        "claude": 4,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Taxele locale pe 2026 votate în grabă și impozitul auto legat de norma de poluare",
-      "summaryTlDr": "Este o ordonanță „de pompieri” care a salvat calendarul taxelor locale pe 2026 după întârzierea Legii 239/2025 la CCR. Urgența a trecut, dar în Codul fiscal rămân reguli scrise doar pentru 2025–2026, nivelul maxim aplicat automat contribuabililor acolo unde consiliul nu a indexat și sancțiuni bugetale care lovesc primăriile pentru o întârziere de comunicare.",
+      "plainTitle": "Taxele locale pe 2026: termen-limită 31 decembrie, impozit auto după norma Euro și nivel maxim automat dacă primăria n-a indexat",
+      "summaryTlDr": "Este o ordonanță de avarie, în mare parte deja consumată, care a salvat calendarul taxelor locale pe 2026. Ea strecoară însă două mecanisme dure: trecerea automată la nivelurile maxime dacă primăria n-a indexat în 2025 și tăierea banilor de la buget pentru o simplă întârziere de comunicare.",
       "scores": {
-        "agy": 7,
+        "agy": 6,
         "claude": 5,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,103 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără schimbări: impozitul auto mai mare și taxele maxime rămân",
-      "summary": "Senatul a aprobat ordonanța fără modificări de fond. A corectat doar numărul greșit al ordonanței (28 în loc de 78) și a adăugat datele publicării. Rămân impozitul auto mai mare, reducerea opțională pentru hibride și nivelurile maxime ale taxelor locale.",
-      "changes": [],
+      "headline": "Senatul a corectat doar numărul ordonanței aprobate; măsurile pe taxe locale rămân neschimbate",
+      "summary": "Senatul a aprobat ordonanța fără schimbări de fond. A corectat numărul ei (78, nu 28) și a adăugat unde a fost publicată. Taxele fixe aduse la plafon fără votul consiliului și oprirea banilor pentru primării rămân în lege.",
+      "changes": [
+        {
+          "title": "Numărul ordonanței aprobate a fost corectat",
+          "text": "Inițial, articolul unic aproba din greșeală OUG nr. 28/2025. Acum numește corect OUG nr. 78 din 17 decembrie 2025, cea din titlu. Conținutul ordonanței nu se schimbă.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "articol unic",
+          "before": "Articol unic. – Se aprobă Ordonanța de urgență a Guvernului nr. 28 /2025 pentru modificarea Legii nr. 239/2025",
+          "after": "Articol unic.- Se aprobă Ordonanța de urgență a Guvernului nr.78 din 17 decembrie 2025 pentru modificarea Legii nr.239/2025",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Se precizează unde a fost publicată ordonanța",
+          "text": "Acum articolul unic arată Monitorul Oficial nr. 1172 din 17 decembrie 2025, unde a apărut ordonanța. Este o precizare de tehnică legislativă.",
+          "effect": "neutru",
+          "major": false,
+          "article": "articol unic",
+          "before": null,
+          "after": "publicată în Monitorul Oficial al României, Partea I, nr.1172 din 17 decembrie 2025.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
       "remaining": {
         "problems": [
           {
-            "text": "Impozit regresiv: peste dublu la mașini mici, aproape neschimbat la cele mari",
+            "text": "Taxele fixe sar la nivelul maxim indexat, fără votul consiliului local",
             "major": true,
-            "article": "art. I pct. 2 (art. 470 alin. 2 C. fiscal)"
+            "article": "art. 491 alin. (1) Cod fiscal"
           },
           {
-            "text": "Poluarea contează puțin: între cea mai poluantă coloană și hibride, doar ~14–18%",
+            "text": "Comunicarea întârziată a hotărârii oprește banii serviciilor locale, nu pe vinovat",
             "major": true,
-            "article": "art. I pct. 2 (art. 470 alin. 2 C. fiscal)"
+            "article": "art. 489^2 alin. (2)–(4) Cod fiscal"
           },
           {
-            "text": "Reducerea pentru hibride nu mai e garantată: cel mult 30%, la decizia consiliului",
+            "text": "Scutirea la impozitul pe teren se pierde un an pentru o întârziere",
             "major": true,
-            "article": "art. I pct. 3 (art. 470 alin. 3 C. fiscal)"
+            "article": "art. 464 alin. (3) Cod fiscal"
           },
           {
-            "text": "Scutirile la impozitul pe teren se pierd dacă plata pe anul trecut a întârziat",
+            "text": "Scutirile locale limitate la 2 ani și 5% din venituri, plafon formulat ambiguu",
             "major": true,
-            "article": "art. I pct. 1 (art. 464 alin. 3 C. fiscal)"
+            "article": "art. 489^1 Cod fiscal"
           },
           {
-            "text": "Dacă consiliul nu a indexat taxele în 2025, se aplică automat nivelurile maxime",
+            "text": "Impozitul auto diferă puțin după poluare; hibridele primesc reducere doar dacă vrea consiliul",
             "major": true,
-            "article": "art. I pct. 5 (art. 491 alin. 1 C. fiscal)"
+            "article": "art. 470 alin. (2)–(3) Cod fiscal"
           },
           {
-            "text": "Text ambiguu: nu e clar dacă nivelurile maxime le aplică consiliul sau primăria",
+            "text": "O virgulă din text lasă neclar cine decide aplicarea nivelurilor maxime",
             "major": false,
-            "article": "art. I pct. 5 (art. 491 alin. 1 C. fiscal)"
+            "article": "art. 491 alin. (1) Cod fiscal"
           }
         ],
         "good": [
           {
-            "text": "Impozitul auto ține cont și de norma de poluare, pe cinci categorii",
+            "text": "Salariile, drepturile persoanelor cu handicap grav și protecția socială nu se sistează",
             "major": true,
-            "article": "art. I pct. 2 (art. 470 alin. 2 C. fiscal)"
+            "article": "art. 489^2 Cod fiscal"
           },
           {
-            "text": "Legea de aprobare citează acum corect ordonanța nr. 78/2025 și publicarea ei",
+            "text": "Vehiculele mai poluante plătesc impozit mai mare decât cele cu norme noi",
+            "major": true,
+            "article": "art. 470 alin. (2) Cod fiscal"
+          },
+          {
+            "text": "Scutirile locale se acordă pe analize cost-beneficiu, cu evaluare în 2027",
             "major": false,
-            "article": "art. unic"
+            "article": "art. 489^1 Cod fiscal"
+          },
+          {
+            "text": "Legea de aprobare numește acum corect ordonanța aprobată, nr. 78/2025",
+            "major": false,
+            "article": "articol unic"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:27:03.423Z"
+      "schema": 4,
+      "basis": {
+        "a": "93f3d494469fd3db",
+        "b": "3f1c75189d606765",
+        "findings": "0e548d826bc96a6d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:10:04.306Z"
     }
   ]
 }

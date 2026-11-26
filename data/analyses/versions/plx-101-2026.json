@@ -1,22 +1,28 @@
 {
   "slug": "plx-101-2026",
   "billId": "PL-x 101/2026",
-  "updatedAt": "2026-10-29T12:33:45.837Z",
+  "updatedAt": "2026-11-26T14:12:10.421Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L643FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
+      "riskScore": 5.5,
       "riskLevel": "yellow",
-      "plainTitle": "Bani mai puțini pentru Anghel Saligny: județele și orașele mari plătesc 20% din partea statului",
-      "summaryTlDr": "Scopul, ținerea deficitului în frâu, e legitim. Metoda e problematică: OUG schimbă unilateral contracte de finanțare deja semnate cu primăriile și consiliile județene. Cine se conformează plătește definitiv 20%, iar cine ratează termenul și finanțează singur poate cere banii înapoi din 2028, o asimetrie greu de apărat.",
+      "plainTitle": "Mai puțini bani pentru Anghel Saligny și șantierele CNI: județele și marile orașe plătesc 20%, lucrările încetinesc",
+      "summaryTlDr": "Ordonanță de austeritate cu o justificare bugetară reală. Totuși, mută definitiv pe bugetele locale o parte din costurile promise de stat și taie finanțarea pe un an întreg pentru o întârziere de 30 de zile. Celelalte șantiere CNI încetinesc, dar stadioanele sunt scutite, iar art. VIII modifică un articol din Legea 10/1995 care a fost între timp abrogat.",
       "scores": {
-        "agy": 6,
+        "agy": null,
         "claude": 5,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Anghel Saligny pe bani mai puțini: plăți prioritizate, iar orașele mari și județele plătesc 20% din partea statului",
-      "summaryTlDr": "E o măsură de austeritate bugetară cu o logică legitimă. Problema e că mută definitiv pe bugetele locale 20% din cota statului și pedepsește cu pierderea finanțării pe tot anul 2026 ratarea unui termen de 30 de zile. Criteriile după care se plătește nu sunt în lege: le stabilește ulterior o hotărâre de Guvern.",
+      "plainTitle": "Statul taie din banii pentru Anghel Saligny și CNI: județele și marile orașe plătesc 20%, iar unele șantiere încetinesc sau trec la primării",
+      "summaryTlDr": "Este o ordonanță de austeritate legitimă ca scop, dar mută costuri pe bugetele locale prin OUG, cu decăderi din drepturi după termene scurte și cu sistări de lucrări fără reguli de compensare pentru constructori. Mai are o problemă de tehnică legislativă: art. VIII modifică un articol din Legea 10/1995 care, potrivit formei consolidate, a fost între timp abrogat.",
       "scores": {
         "agy": 6,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,54 +47,60 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; cofinanțarea de 20% și sancțiunile rămân",
-      "summary": "Față de forma inițiatorului s-au schimbat doar formulări tehnice, iar Senatul aprobă ordonanța fără modificări. Rămân trei lucruri: marile UAT-uri plătesc 20% din bani, pierd finanțarea pe 2026 dacă depășesc termenul, iar cine cofinanțează are prioritate la plată.",
+      "headline": "Senatul aprobă ordonanța fără modificări; cofinanțarea obligatorie de 20% rămâne",
+      "summary": "Senatul a aprobat ordonanța exact în forma Guvernului; s-au schimbat doar formula de adoptare și datele de publicare. Problemele de fond rămân: județele și orașele mari plătesc definitiv 20%, iar un termen ratat taie transferurile pe 2026.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Județele, reședințele de județ și sectoarele plătesc definitiv 20% din contribuția statului",
+            "text": "Județe, reședințe de județ și sectoare plătesc definitiv 20% din banii datorați de stat",
             "major": true,
-            "article": "art. II alin. (1) și (9)"
+            "article": "art. II alin. (1), (8), (9) OUG 87/2025"
           },
           {
-            "text": "Pierd toate transferurile pe 2026 dacă nu trimit documentele în 30 de zile",
+            "text": "Pierderea transferurilor pe tot 2026 dacă actele nu ajung în 30 de zile",
             "major": true,
-            "article": "art. II alin. (3)"
+            "article": "art. II alin. (3) OUG 87/2025"
           },
           {
-            "text": "Cei decăzuți pot recupera banii din 2028, cei conformi pierd definitiv 20%",
+            "text": "Banii puși din surse proprii se recuperează abia din 2028, fără garanție",
             "major": true,
-            "article": "art. II alin. (5)"
+            "article": "art. II alin. (5) OUG 87/2025"
           },
           {
-            "text": "Prioritatea la plată se cumpără cu cofinanțare de 20%, avantajând UAT-urile bogate",
+            "text": "Cine plătește 20% trece în față; UAT-urile fără bani rămân la coadă",
             "major": true,
-            "article": "art. II alin. (7) și (10)"
+            "article": "art. II alin. (7), (10) OUG 87/2025"
           },
           {
-            "text": "Ordinea plăților Anghel Saligny e lăsată unei hotărâri de Guvern, pe criterii vagi",
-            "major": true,
-            "article": "art. I"
+            "text": "Cereri de transfer suspendate în ianuarie–februarie 2026; constructorii riscă plăți întârziate",
+            "major": false,
+            "article": "art. II alin. (11) OUG 87/2025"
           }
         ],
         "good": [
           {
-            "text": "UAT-urile încadrate la art. VIII alin. (3) din OUG 52/2025 sunt scutite de cofinanțare",
-            "major": true,
-            "article": "art. II alin. (1)"
+            "text": "Cei care cofinanțează primesc sume rezervate și plăți în ordinea depunerii",
+            "major": false,
+            "article": "art. II alin. (7), (10) OUG 87/2025"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:33:35.503Z"
+      "schema": 4,
+      "basis": {
+        "a": "fbf5a6389a32c73f",
+        "b": "99bfba1a68ec3cf8",
+        "findings": "719aea7a017a35b1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:12:10.421Z"
     }
   ]
 }

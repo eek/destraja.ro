@@ -1,37 +1,45 @@
 {
   "slug": "plx-381-2026",
   "billId": "PL-x 381/2026",
-  "updatedAt": "2026-10-29T12:30:04.658Z",
+  "updatedAt": "2026-11-26T18:11:55.223Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L158FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Consiliile locale și județene își aprobă singure stemele, fără hotărâre de Guvern",
-      "summaryTlDr": "Este o lege utilă de descentralizare. Stema unei comune, a unui oraș sau a unui județ ar fi aprobată de consiliul local sau județean, nu de Guvern, cu un aviz doar consultativ al heraldiștilor Academiei Române. Problemele sunt tehnice și se pot repara: amenda din art. 8 nu spune clar ce anume se sancționează, iar «abilitarea» graficienilor heraldiști nu are criterii stabilite în lege.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Stemele județelor, orașelor și comunelor le aprobă consiliile locale, nu Guvernul",
+      "summaryTlDr": "Miezul proiectului e o descentralizare utilă: stema nu mai trece prin comisia de la prefectură și prin hotărâre de Guvern, ci o aprobă consiliul, cu avizul consultativ al specialiștilor Academiei. Capcana e la art. 8: amendă de 1.000–2.000 lei pentru oricine reproduce o stemă neaprobată sau o folosește „în alte situații” decât cele din lege, o formulă vagă care poate prinde ziare, istorici, asociații sau meșteri locali.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
+        "agy": null,
+        "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/80/1/se408.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
-      "riskLevel": "yellow",
-      "plainTitle": "Consiliile locale și județene își aprobă singure stemele, fără hotărâre de Guvern",
-      "summaryTlDr": "Lege de simplificare utilă și, în esență, benignă. Scoate Guvernul și comisiile prefecturilor dintr-un circuit care, potrivit inițiatorilor, a lăsat peste jumătate din localități fără stemă aprobată. Are însă scăpări de redactare care se pot repara și o amendă formulată atât de larg încât poate prinde orice folosire a stemei pe care legea nu o enumeră.",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Stemele orașelor și comunelor vor fi aprobate de consiliile locale, nu de Guvern",
+      "summaryTlDr": "Este o lege de descentralizare utilă și în mare parte tehnică: scoate Guvernul și comisiile de la prefecturi din procedura de aprobare a stemelor locale. Riscurile reale sunt mici și țin de redactare: o contravenție formulată vag, o dublă adoptare neclară și lipsa unui registru național al stemelor.",
       "scores": {
-        "agy": 5,
+        "agy": 4,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,104 +47,105 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițială; textul de fond nu s-a schimbat",
-      "summary": "Proiectul a fost considerat adoptat de Senat în forma inițială, prin depășirea termenului. Diferențele sunt doar de redactare, deci riscurile rămân, mai ales amenda vagă de 1.000–2.000 lei din art. 8.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițială, fără nicio schimbare de fond",
+      "summary": "Forma adoptată de Senat, prin depășirea termenului, are același conținut ca forma inițiatorului. Diferă doar antetul, formula finală și câteva greșeli de scriere. Rămân aprobarea stemelor de către consilii, avizul tacit al Comisiei și amenda vagă de 1.000–2.000 lei.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Amendă de 1.000–2.000 lei pentru folosirea stemei «în alte situații» decât cele prevăzute",
+            "text": "Amendă 1.000–2.000 lei pentru folosirea stemelor „în alte situații” decât cele prevăzute",
             "major": true,
             "article": "art. 8 alin. (1)"
           },
           {
-            "text": "Legea nu spune cine are voie să folosească stema; presa sau cluburile riscă amenda",
+            "text": "Nu spune cine poate folosi stemele; nicio excepție pentru presă, cercetare sau artă",
             "major": true,
             "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Amenda se aplică imediat, fără perioadă de grație pentru stemele neaprobate oficial",
-            "major": true,
-            "article": "art. 8 alin. (1)"
-          },
-          {
-            "text": "Graficienii sunt abilitați fără criterii, procedură sau contestare, de aceeași comisie care avizează",
+            "text": "Primăriile pot contracta doar graficieni abilitați de Comisie, fără criterii sau contestație",
             "major": true,
             "article": "art. 2 alin. (2)–(3)"
           },
           {
-            "text": "Nu e clar dacă «reproducerea și folosirea» trebuie să existe ambele pentru amendă",
-            "major": false,
-            "article": "art. 8 alin. (1)"
-          },
-          {
-            "text": "Tăcerea biroului zonal 65 de zile înseamnă aviz fără obiecții; verificarea poate fi ocolită",
+            "text": "Tăcerea biroului zonal 65 de zile valorează lipsă de obiecțiuni, fără resurse prevăzute",
             "major": false,
             "article": "art. 4 alin. (5)"
           },
           {
-            "text": "Nu există registru național în care să se verifice unicitatea stemelor",
+            "text": "Termene suprapuse de 60 și 65 de zile pentru aviz, neclare",
             "major": false,
-            "article": "art. 4 alin. (2)"
+            "article": "art. 4 alin. (3)–(4)"
           },
           {
-            "text": "Macheta originală trebuie făcută obligatoriu manual",
+            "text": "Două hotărâri de consiliu, înainte și după aviz, cu raport neclar între ele",
+            "major": false,
+            "article": "art. 3 alin. (3), art. 5"
+          },
+          {
+            "text": "Avizul Comisiei e doar consultativ; verificarea de specialitate poate rămâne formală",
+            "major": false,
+            "article": "art. 12"
+          },
+          {
+            "text": "Macheta originală a stemei trebuie realizată obligatoriu manual",
             "major": false,
             "article": "art. 2 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Consiliile locale și județene aprobă singure stemele, fără hotărâre de Guvern",
-            "major": true,
+            "text": "Consiliile județene și locale aprobă stema prin hotărâre, fără hotărâre de Guvern",
+            "major": false,
             "article": "art. 12"
           },
           {
-            "text": "Proiectele de stemă trec prin consultare publică, conform Legii 52/2003",
+            "text": "Proiectele de stemă trec prin consultare publică, după legea transparenței decizionale",
             "major": false,
             "article": "art. 3 alin. (2)"
           },
           {
-            "text": "Termene fixe pentru aviz: 60 de zile, respectiv 65 pentru transmitere",
-            "major": false,
-            "article": "art. 4 alin. (3)–(4)"
-          },
-          {
-            "text": "Biroul zonal trebuie să indice neconcordanțele și să facă propuneri concrete",
+            "text": "Avizul vine în cel mult 60 de zile, cu neconcordanțe și propuneri concrete",
             "major": false,
             "article": "art. 4 alin. (3)"
           },
           {
-            "text": "Stemele aprobate deja rămân valabile, fără reaprobare",
+            "text": "Lista graficienilor heraldiști abilitați e publicată pe site-ul Comisiei Naționale",
+            "major": false,
+            "article": "art. 2 alin. (3)"
+          },
+          {
+            "text": "Nu creează infracțiuni noi; trimite doar la răspunderea prevăzută de alte legi",
+            "major": false,
+            "article": "art. 7 alin. (2)"
+          },
+          {
+            "text": "Stemele aprobate înainte de lege rămân valabile în continuare",
             "major": false,
             "article": "art. 9"
           },
           {
-            "text": "Dispar comisiile județene de la prefecturi și HG 25/2003; procedură mai simplă",
-            "major": false,
-            "article": "art. 10 alin. (2)"
-          },
-          {
-            "text": "Proiectele aflate deja în lucru au reguli de tranziție și termene clare",
+            "text": "Reguli tranzitorii pentru proiectele de stemă aflate deja în lucru",
             "major": false,
             "article": "art. 10"
-          },
-          {
-            "text": "Lista graficienilor abilitați e publică pe site-ul Comisiei Naționale",
-            "major": false,
-            "article": "art. 2 alin. (3)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 24,
-        "removed": 25,
-        "same": 0.7
+        "added": 4,
+        "removed": 7,
+        "same": 0.95
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:25:14.438Z"
+      "schema": 4,
+      "basis": {
+        "a": "08ef8a9a12c6b9ff",
+        "b": "d34b70698381f709",
+        "findings": "d10f285c26e2fbaa",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:11:55.223Z"
     }
   ]
 }

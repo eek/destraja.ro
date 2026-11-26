@@ -1,7 +1,7 @@
 {
   "slug": "plx-350-2026",
   "billId": "Pl-x 350/2026",
-  "updatedAt": "2026-11-16T08:11:46.867Z",
+  "updatedAt": "2026-11-26T18:09:54.132Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/50/0/pl384.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Protecție penală pentru cei care găsesc și raportează breșe de securitate, plus un comitet de consultare pentru DNSC",
-      "summaryTlDr": "Lege în esență pozitivă: îi scoate de sub amenințarea dosarului penal pe cercetătorii de securitate care raportează responsabil vulnerabilități. Protecția este însă îngustă, cu condiții foarte restrictive, iar comitetul de consultare are reguli netransparente.",
+      "plainTitle": "Cine găsește și raportează breșe informatice la DNSC nu mai răspunde penal, în condiții stricte",
+      "summaryTlDr": "O protecție penală binevenită pentru hackerii etici, dar mai îngustă decât pare. Acoperă practic doar sondări neinvazive, raportate la DNSC în 48 de ore, după care cercetătorul nu poate vorbi public despre breșă, niciodată, fără acordul DNSC. Comitetul nou nu costă nimic, dar aduce autoritățile de securitate în fluxul raportărilor fără reguli publice.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl350_cd350_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Cine găsește și raportează breșe informatice nu mai riscă dosar penal, în anumite condiții",
-      "summaryTlDr": "Lege utilă și binevenită: oferă cercetătorilor de securitate un „port sigur” penal clar, aliniat practicii europene, fără taxe sau obligații noi. Problemele țin de redactare: protecția depinde de condiții dintr-o ordonanță, nu acoperă art. 365 și poate fi pierdută oricând dacă vulnerabilitatea e publicată fără acordul DNSC.",
+      "plainTitle": "Hackerii etici care raportează vulnerabilități la DNSC nu mai răspund penal, dacă respectă reguli stricte",
+      "summaryTlDr": "Este o lege utilă, de tip „safe harbour”, care scoate de sub incidența penală cercetarea de securitate făcută cu bună-credință și raportată la DNSC. Protecția este însă îngustă și depinde de condiții vagi sau excesive, iar una dintre ele îl poate face pe cercetător infractor retroactiv, pentru o divulgare făcută ulterior.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -44,34 +48,45 @@
       "from": "initiator",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Scutirea penală pentru cercetătorii în securitate cibernetică acoperă acum mai puține fapte",
-      "summary": "Inițial, cercetătorii care raportau vulnerabilități erau scutiți de răspundere pentru toate infracțiunile de la art. 360-365 C.pen. Acum scutirea acoperă doar accesul ilegal, interceptarea și transferul de date, nu și scripturile de test (art. 365).",
+      "headline": "Scutirea penală pentru cine raportează vulnerabilități nu mai acoperă uneltele de testare și alte fapte",
+      "summary": "Inițial, cine cerceta și raporta vulnerabilități la DNSC putea fi scutit pentru toate faptele de la art. 360–365 Cod penal. Acum scutirea acoperă doar unele forme de acces, interceptarea și transferul de date. Deținerea de unelte și accesul pentru a obține date nu mai sunt scutite.",
       "changes": [
         {
-          "title": "Scripturile de test nu mai sunt protejate penal",
-          "text": "Art. 365¹ C.pen. nu mai include art. 365 și art. 360 alin. (2). Cine creează, deține sau transmite un instrument de test poate fi cercetat penal, chiar dacă respectă condițiile.",
+          "title": "Deținerea uneltelor de testare nu mai e scutită",
+          "text": "Inițial scutirea acoperea și art. 365 Cod penal (operațiuni cu instrumente, inclusiv deținerea), una dintre puținele fapte acoperite efectiv. Acum nu; rămâne doar cerința de scop din art. 365.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. II (art. 365¹ C.pen.)",
           "before": "Art. 365¹ Faptele prevăzute în art. 360 – 365 nu constituie infracțiune atunci când sunt săvârșite de o persoană fizică sau juridică",
-          "after": "Art. 365¹. – Faptele prevăzute la art. 360 alin. (1) și (3), art. 361 și art. 364 nu constituie infracțiune atunci când sunt săvârșite de o persoană fizică sau juridică",
+          "after": "Faptele prevăzute la art. 360 alin. (1) și (3), art. 361 și art. 364 nu constituie infracțiune atunci când sunt săvârșite de o persoană fizică sau juridică",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Alterarea datelor și perturbarea sistemelor ies din scutire",
-          "text": "Art. 362 și art. 363 nu mai sunt acoperite. Efectul practic e mic, pentru că oricum condițiile din OUG interziceau modificarea datelor și întreruperea serviciilor.",
-          "effect": "neutru",
+          "title": "Accesul pentru a obține date nu mai e scutit",
+          "text": "Din art. 360 Cod penal rămân scutite doar alin. (1) și (3). Accesul în scopul obținerii de date, de la alin. (2), nu mai e acoperit de scutire.",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. II (art. 365¹ C.pen.)",
-          "before": "Art. 365¹ Faptele prevăzute în art. 360 – 365 nu constituie infracțiune",
-          "after": "Art. 365¹. – Faptele prevăzute la art. 360 alin. (1) și (3), art. 361 și art. 364 nu constituie infracțiune",
+          "before": "Faptele prevăzute în art. 360 – 365 nu constituie infracțiune",
+          "after": "Faptele prevăzute la art. 360 alin. (1) și (3)",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Comitetul DNSC este doar consultativ, fără personalitate juridică",
-          "text": "Art. I (art. 36 alin. (1¹) OUG 155/2024) precizează natura comitetului. Compunerea, statutul și lipsa termenelor rămân neschimbate.",
+          "title": "Alterarea și blocarea sistemelor au ieșit din scutire",
+          "text": "Art. 362 (alterarea datelor) și art. 363 (perturbarea sistemelor) nu mai sunt scutite. Contează puțin în practică: condițiile din OUG interziceau deja ștergerea datelor și orice întrerupere.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II (art. 365¹ C.pen.)",
+          "before": "Faptele prevăzute în art. 360 – 365",
+          "after": "art. 360 alin. (1) și (3), art. 361 și art. 364 nu constituie infracțiune",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Comitetul cu care se consultă DNSC e doar consultativ",
+          "text": "Comitetul de autorități cu care se consultă DNSC e numit acum expres consultativ și fără personalitate juridică. Componența rămâne aceeași: art. 11, 12 și 14–17 din Legea nr. 58/2023.",
           "effect": "neutru",
           "major": false,
           "article": "art. I (art. 36 alin. (1¹) OUG 155/2024)",
@@ -84,76 +99,66 @@
       "remaining": {
         "problems": [
           {
-            "text": "Crearea sau deținerea scripturilor de test (art. 365) rămâne infracțiune",
+            "text": "Publicarea fără acordul DNSC, oricând, poate transforma accesul inițial în infracțiune",
             "major": true,
-            "article": "art. II (art. 365¹ C.pen.)"
+            "article": "art. 365¹ C.pen. și art. 36 alin. (5) lit. g) OUG 155/2024"
           },
           {
-            "text": "Transferul de date e scutit, dar accesul pentru obținerea datelor nu",
+            "text": "Raportarea la DNSC după 48 de ore de la identificare anulează scutirea",
             "major": true,
-            "article": "art. II (art. 365¹ C.pen.)"
+            "article": "art. 36 alin. (5) lit. g) OUG 155/2024"
           },
           {
-            "text": "Condițiile scutirii sunt doar în OUG, prin trimitere, nu în Codul penal",
+            "text": "Scutirea pentru accesul prin încălcarea măsurilor de securitate e aproape fără obiect",
             "major": true,
-            "article": "art. II (art. 365¹ C.pen.)"
+            "article": "art. 365¹ C.pen. (art. 360 alin. (3))"
           },
           {
-            "text": "Modificarea OUG schimbă indirect ce e infracțiune, fără modificarea Codului penal",
+            "text": "Transferul de date scutit se împacă greu cu interdicția de a copia fișiere",
             "major": true,
-            "article": "art. II (art. 365¹ C.pen.)"
+            "article": "art. 365¹ C.pen. (art. 364)"
           },
           {
-            "text": "Interdicția de publicare fără acordul DNSC nu are limită de timp",
+            "text": "Cerința „cu respectarea prevederilor legale” e circulară pentru o cauză de nepedepsire",
             "major": true,
-            "article": "art. II (art. 36 alin. (5)-(6) OUG)"
+            "article": "art. 36 alin. (5) lit. a) OUG 155/2024"
           },
           {
-            "text": "Nu se reglementează ce fac autoritățile cu vulnerabilitățile primite",
+            "text": "Cine testează fără să găsească nimic sau raportează doar producătorului rămâne neacoperit",
             "major": true,
-            "article": "art. I (art. 36 alin. (1¹) OUG)"
+            "article": "art. 365¹ C.pen."
           },
           {
-            "text": "Raportarea în cel mult 48 de ore poate descuraja cercetătorii",
+            "text": "Deținerea uneltelor și accesul pentru a obține date nu mai sunt scutite",
+            "major": true,
+            "article": "art. 365¹ C.pen."
+          },
+          {
+            "text": "Anonimatul raportării face greu de dovedit momentul ei într-un dosar penal",
             "major": false,
-            "article": "art. II (art. 36 alin. (5)-(6) OUG)"
-          },
-          {
-            "text": "Statutul comitetului e făcut de DNSC, fără termen și fără publicare",
-            "major": false,
-            "article": "art. I (art. 36 alin. (1¹) OUG)"
-          },
-          {
-            "text": "Nu există termene de consultare a comitetului",
-            "major": false,
-            "article": "art. I (art. 36 alin. (1¹) OUG)"
+            "article": "art. 36 alin. (2) lit. b) OUG 155/2024"
           }
         ],
         "good": [
           {
-            "text": "Apare un port sigur penal pentru cercetarea și raportarea de bună-credință",
+            "text": "Cercetarea vulnerabilităților raportate la DNSC primește explicit scutire penală",
             "major": true,
             "article": "art. II (art. 365¹ C.pen.)"
           },
           {
-            "text": "Accesul ilegal, interceptarea și transferul de date sunt scutite, dacă se respectă condițiile",
+            "text": "Scutirea acoperă și persoanele juridice, nu doar persoanele fizice",
             "major": true,
             "article": "art. II (art. 365¹ C.pen.)"
           },
           {
-            "text": "Scutirea se aplică atât persoanelor fizice, cât și firmelor",
-            "major": true,
-            "article": "art. II (art. 365¹ C.pen.)"
-          },
-          {
-            "text": "Condițiile interzic copierea și modificarea datelor sau spargerea parolelor",
+            "text": "Excluderea alterării și perturbării e coerentă cu condițiile din OUG",
             "major": false,
-            "article": "art. II (art. 36 alin. (5)-(6) OUG)"
+            "article": "art. II (art. 365¹ C.pen.)"
           },
           {
-            "text": "Natura comitetului este clară: consultativ, fără personalitate juridică",
+            "text": "Comitetul de pe lângă DNSC e clar consultativ, fără personalitate juridică",
             "major": false,
-            "article": "art. I (art. 36 alin. (1¹) OUG)"
+            "article": "art. I (art. 36 alin. (1¹) OUG 155/2024)"
           }
         ],
         "partial": false
@@ -165,7 +170,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-16T08:11:46.867Z"
+      "basis": {
+        "a": "a841c93ea7d1f4c5",
+        "b": "0ddd5fd417789e7b",
+        "findings": "99a12b91b6fdaf5e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:09:54.132Z"
     }
   ]
 }

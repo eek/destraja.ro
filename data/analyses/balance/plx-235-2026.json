@@ -1,167 +1,123 @@
 {
   "slug": "plx-235-2026",
   "billId": "Pl-x 235/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:11:20.957Z",
-  "inputHash": "1502b1163c9f",
-  "riskScore": 5.7,
-  "summary": "O lege cu intenție declarată bună, slăbită de reguli neclare despre răspundere și de o prevedere care le ia angajaților plata orelor suplimentare în criză.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:43:54.698Z",
+  "inputHash": "957c69b4a8b0",
+  "riskScore": 6,
+  "input": {
+    "textChars": 3662,
+    "memoChars": 4871,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege cu protecții utile pentru personal, dar cu probleme importante în mai multe prevederi centrale: răspunderea, compensarea muncii, sprijinul juridic și stabilitatea în funcție.",
   "good": [
     {
-      "text": "Angajații chemați în anchete sau procese pentru ce au făcut în serviciu primesc ajutor juridic de la instituție, inclusiv personalul contractual, deci pot decide fără teamă excesivă.",
+      "text": "Obligă angajatorul să ofere sprijin juridic personalului cercetat pentru fapte de serviciu, reducând povara apărării individuale.",
       "article": "art. 4 alin. (1)",
-      "quote": "instituția angajatoare asigură sprijin juridic instituțional, în condițiile legii",
+      "quote": "instituția angajatoare asigură sprijin juridic instituțional, în condițiile legii.",
       "weight": 2
     },
     {
-      "text": "Mutarea, suspendarea sau concedierea pe funcții critice, din motive care nu țin de angajat, trebuie făcute pe criterii obiective și motivate, ceea ce limitează schimbările politice arbitrare.",
+      "text": "Cere criterii obiective și motivate pentru schimbarea, suspendarea sau încetarea raporturilor de serviciu din motive neimputabile angajatului, oferind o protecție împotriva măsurilor arbitrare.",
       "article": "art. 5 alin. (1)",
-      "quote": "modificarea, suspendarea sau încetarea raporturilor de serviciu din motive neimputabile angajatului se realizează pe baza unor criterii obiective și motivate",
+      "quote": "modificarea, suspendarea sau încetarea raporturilor de serviciu din motive neimputabile angajatului se realizează pe baza unor criterii obiective și motivate.",
       "weight": 2
     },
     {
-      "text": "Cine încalcă vădit legea sau acționează cu rea-credință rămâne răspunzător personal, deci protecția nu acoperă abuzurile grosolane.",
-      "article": "art. 3 alin. (2)",
-      "quote": "cu excepția situațiilor în care se constată încălcarea vădită a legii sau existența relei-credințe",
+      "text": "Recunoaște că deciziile luate în exercitarea atribuțiilor și cu respectarea procedurilor sunt ale instituției, ceea ce susține asumarea instituțională a activității personalului.",
+      "article": "art. 3 alin. (1)",
+      "quote": "în exercitarea atribuțiilor de serviciu și cu respectarea procedurilor legale, constituie decizii instituționale.",
       "weight": 2
     },
     {
-      "text": "Cine a lucrat în interes personal sau cu rea-credință nu primește ajutor juridic pe banii instituției.",
+      "text": "Exclude sprijinul juridic pentru fapte în care se constată interes personal sau rea-credință, limitând folosirea resurselor instituției pentru asemenea conduite.",
       "article": "art. 4 alin. (2)",
-      "quote": "Sprijinul juridic nu se acordă în situațiile în care se constată existența interesului personal sau a relei-credințe",
+      "quote": "Sprijinul juridic nu se acordă în situațiile în care se constată existența interesului personal sau a relei-credințe.",
       "weight": 2
     },
     {
-      "text": "Legea se aplică doar anumitor instituții și doar celor care au în fișa postului atribuții de decizie sau control, nu oricui.",
-      "article": "art. 2",
-      "quote": "Legea se aplică exclusiv personalului care, potrivit fișei postului, exercită atribuții",
-      "weight": 1
-    },
-    {
-      "text": "Munca suplimentară și reorganizarea programului se pot impune doar într-o criză sanitară declarată oficial, nu oricând.",
-      "article": "art. 6 alin. (1)",
-      "quote": "În situații de criză sanitară declarate potrivit legii, personalul poate fi implicat în activități suplimentare",
-      "weight": 1
-    },
-    {
-      "text": "Rapoartele despre aplicarea legii nu pot include date personale ale angajaților.",
-      "article": "art. 8 alin. (2)",
-      "quote": "Ministerul Sănătății poate elabora informări privind aplicarea legii, fără publicarea de date cu caracter personal",
-      "weight": 1
-    },
-    {
-      "text": "Menționează accesul la mutări interne, detașări și cursuri, dar doar în condițiile legilor existente, deci efectul practic e mic.",
+      "text": "Oferă personalului acces la mobilitate internă, detașări și formare profesională, care pot sprijini dezvoltarea profesională și distribuirea competențelor între instituții.",
       "article": "art. 7",
-      "quote": "beneficiază de acces la mobilitate internă, detașări și programe de formare profesională",
+      "quote": "beneficiază de acces la mobilitate internă, detașări și programe de formare profesională, în condițiile legii",
+      "weight": 2
+    },
+    {
+      "text": "Prevede acordarea de timp liber corespunzător drept formă de compensare a activităților din criza sanitară, recunoscând necesitatea recuperării muncii suplimentare.",
+      "article": "art. 6 alin. (2)",
+      "quote": "Compensarea activităților desfășurate în condițiile alin. (1) se realizează exclusiv prin acordarea de timp liber corespunzător",
+      "weight": 2
+    },
+    {
+      "text": "Impune monitorizarea aplicării și un termen de 60 de zile pentru emiterea actelor necesare, creând obligații administrative concrete pentru punerea legii în practică.",
+      "article": "art. 8 alin. (1) și art. 10",
+      "quote": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Ministerul Sănătății va emite actele administrative necesare pentru aplicarea acesteia.",
+      "weight": 1
+    },
+    {
+      "text": "Interzice publicarea datelor personale în informările ministerului despre aplicarea legii, protejând viața privată a persoanelor vizate.",
+      "article": "art. 8 alin. (2)",
+      "quote": "Ministerul Sănătății poate elabora informări privind aplicarea legii, fără publicarea de date cu caracter personal.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "În criză, orele suplimentare se compensează doar cu timp liber, fără bani. Codul muncii cere plata cu spor dacă timpul liber nu se dă în 60 de zile. Legea îi dezavantajează pe angajați.",
+      "text": "Atribuie instituției răspunderea fără să precizeze formele vizate sau pragul încălcării „vădite”; poate limita răspunderea pentru neglijență și recuperarea prejudiciilor de la vinovați, fără a institui explicit imunitate penală.",
+      "article": "art. 3 alin. (2)",
+      "quote": "Răspunderea pentru deciziile instituționale aparține instituției publice, în condițiile legii, cu excepția situațiilor în care se constată încălcarea vădită a legii sau existența relei-credințe.",
+      "weight": 3
+    },
+    {
+      "text": "Exclude plata suplimentară pentru activitățile din criză, fără termen pentru compensare sau soluție când aceasta este imposibilă; simpla reorganizare a programului nu garantează recuperarea orelor lucrate.",
       "article": "art. 6 alin. (2)",
-      "quote": "se realizează exclusiv prin acordarea de timp liber corespunzător sau prin reorganizarea programului de lucru, fără acordarea de drepturi salariale suplimentare",
+      "quote": "exclusiv prin acordarea de timp liber corespunzător sau prin reorganizarea programului de lucru, fără acordarea de drepturi salariale suplimentare.",
       "weight": 3
     },
     {
-      "text": "Angajatul răspunde personal doar la încălcare „vădită” sau rea-credință. Neglijența, chiar gravă, nu e pomenită, iar paguba ar putea fi plătită de instituție din bani publici.",
-      "article": "art. 3 alin. (2)",
-      "quote": "Răspunderea pentru deciziile instituționale aparține instituției publice, în condițiile legii",
+      "text": "Nu delimitează ce pot stabili regulamentele interne despre modificarea, suspendarea ori încetarea raporturilor de serviciu; acestea pot ajunge să reglementeze elemente ale statutului funcționarilor rezervate legii organice.",
+      "article": "art. 5 alin. (1)-(2)",
+      "quote": "Criteriile și procedura se stabilesc prin regulamente interne ale instituțiilor, cu respectarea legislației în vigoare.",
       "weight": 3
     },
     {
-      "text": "Nu spune dacă e vorba de răspundere civilă, disciplinară sau penală și nici cum se împacă cu legea contenciosului, care permite chemarea în judecată personală a funcționarului.",
-      "article": "art. 3 alin. (2)",
-      "quote": null,
+      "text": "Nu precizează forma sprijinului juridic, cine constată excluderile ori recuperarea costurilor și nu prevede garanții de independență când angajatorul oferă sprijin angajatului pe care îl cercetează disciplinar.",
+      "article": "art. 4 alin. (1)-(2)",
+      "quote": "este supus unor proceduri administrative, disciplinare sau judiciare pentru fapte săvârșite în exercitarea atribuțiilor de serviciu, instituția angajatoare asigură sprijin juridic instituțional",
       "weight": 2
     },
     {
-      "text": "Instituția care declanșează și judecă procedura disciplinară trebuie să-l și apere pe angajat în aceeași procedură, deci ar fi acuzator și apărător în același timp.",
-      "article": "art. 4 alin. (1)",
-      "quote": "este supus unor proceduri administrative, disciplinare sau judiciare pentru fapte săvârșite în exercitarea atribuțiilor de serviciu",
+      "text": "Nu definește funcțiile cu „atribuții critice”, iar stabilitatea privește numai „raporturile de serviciu”; rămâne neclar cine beneficiază și dacă protecția cuprinde personalul cu contract de muncă.",
+      "article": "art. 2 și art. 5",
+      "quote": "Pentru funcțiile care implică atribuții critice în domeniul sănătății publice, modificarea, suspendarea sau încetarea raporturilor de serviciu",
       "weight": 2
     },
     {
-      "text": "Nu spune cine stabilește reaua-credință, în ce moment și dacă banii cheltuiți pe apărare se recuperează dacă angajatul e condamnat definitiv.",
-      "article": "art. 4 alin. (2)",
-      "quote": "nu se acordă în situațiile în care se constată existența interesului personal sau a relei-credințe",
-      "weight": 2
-    },
-    {
-      "text": "Susține că nu costă nimic, deși apărarea juridică și despăgubirile mutate pe instituție costă bani publici. Lipsește o estimare și o sursă de finanțare.",
-      "article": "art. 9",
+      "text": "Declară impact bugetar nul, deși sprijinul juridic, formarea și răspunderea instituției pot implica cheltuieli; nu stabilește cum sunt acoperite acestea dacă resursele existente nu ajung.",
+      "article": "art. 9, în legătură cu art. 3 alin. (2), art. 4 și art. 7",
       "quote": "Aplicarea prezentei legi nu generează impact asupra bugetului general consolidat.",
       "weight": 2
     },
     {
-      "text": "Regulile pentru mutări și concedieri sunt lăsate fiecărei instituții, prin regulament intern, deși statutul funcționarilor publici trebuie stabilit prin lege. Rezultă reguli diferite de la o instituție la alta.",
-      "article": "art. 5 alin. (2)",
-      "quote": "Criteriile și procedura se stabilesc prin regulamente interne ale instituțiilor, cu respectarea legislației în vigoare.",
-      "weight": 2
-    },
-    {
-      "text": "Permite muncă suplimentară și schimbarea programului în criză fără să amintească limitele de ore de lucru și de odihnă.",
-      "article": "art. 6 alin. (1)",
-      "quote": "personalul poate fi implicat în activități suplimentare sau în reorganizarea programului de lucru",
-      "weight": 2
-    },
-    {
-      "text": "Regula e circulară: o decizie e „instituțională” doar dacă respectă procedurile. Fie nu protejează pe nimeni în plus, fie poate fi citită larg, ca scut.",
-      "article": "art. 3 alin. (1)",
-      "quote": "în exercitarea atribuțiilor de serviciu și cu respectarea procedurilor legale, constituie decizii instituționale",
-      "weight": 2
-    },
-    {
-      "text": "Nu definește ce înseamnă „atribuții critice”, deci nu e clar cine beneficiază de protecția la mutare sau concediere.",
-      "article": "art. 5 alin. (1)",
-      "quote": "Pentru funcțiile care implică atribuții critice în domeniul sănătății publice",
-      "weight": 1
-    },
-    {
-      "text": "Cuvântul „analiză” e foarte larg și poate include aproape orice angajat de birou, extinzând mult protecția.",
-      "article": "art. 2 alin. (2)",
-      "quote": "exercită atribuții de reglementare, control, avizare, analiză, coordonare sau decizie",
-      "weight": 1
-    },
-    {
-      "text": "Dublează parțial protecția juridică deja prevăzută pentru funcționari în Codul administrativ (art. 427) și nu spune cum se combină cele două.",
-      "article": "art. 4",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Instituțiile se monitorizează singure, iar ministerul „poate”, nu „trebuie”, să facă rapoarte. Nu există control extern și nici raportare publică obligatorie.",
+      "text": "Monitorizarea nu are criterii, termene sau rapoarte publice obligatorii; ministerul poate să nu informeze publicul, îngreunând verificarea aplicării protecțiilor și a efectelor lor.",
       "article": "art. 8",
-      "quote": "Instituțiile prevăzute la art. 2 monitorizează aplicarea prezentei legi.",
-      "weight": 1
+      "quote": "Ministerul Sănătății poate elabora informări privind aplicarea legii, fără publicarea de date cu caracter personal.",
+      "weight": 2
     },
     {
-      "text": "Creează un regim de răspundere mai blând doar pentru personalul din sănătate, față de alți funcționari cu atribuții similare, fără o justificare clară.",
-      "article": "art. 3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Cere ministerului acte de aplicare fără să spună care, deși regulile pentru mutări și concedieri sunt lăsate regulamentelor interne.",
-      "article": "art. 10",
-      "quote": "Ministerul Sănătății va emite actele administrative necesare pentru aplicarea acesteia",
+      "text": "Nu precizează ce trebuie reglementat prin actele ministerului și cum se corelează acestea cu regulamentele instituțiilor, lăsând neclar cine stabilește detaliile aplicării.",
+      "article": "art. 10 și art. 5 alin. (2)",
+      "quote": "Ministerul Sănătății va emite actele administrative necesare pentru aplicarea acesteia.",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Eliminarea din art. 6 alin. (2) a compensării „exclusiv” prin timp liber, cu trimitere la Codul muncii, și rescrierea art. 3: răspundere personală și pentru neglijență gravă, precizarea tipului de răspundere și corelarea cu Legea 554/2004.",
-    "removes": [
-      0,
-      1,
-      2,
-      8
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 4
-  },
+  "fix": null,
   "quotes": {
-    "checked": 20,
-    "verified": 20
+    "checked": 16,
+    "verified": 16,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

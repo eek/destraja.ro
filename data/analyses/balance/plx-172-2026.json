@@ -1,111 +1,101 @@
 {
   "slug": "plx-172-2026",
   "billId": "PL-x 172/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:02:32.131Z",
-  "inputHash": "6cb4cfd6f6a6",
-  "riskScore": 4.3,
-  "summary": "O lege tehnică utilă pentru a nu pierde fonduri europene, dar care reduce controlul banilor PNRR pe baza unor reguli interne nepublicate și clasifică greșit ghidul solicitantului.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:23:32.590Z",
+  "inputHash": "d3f457217511",
+  "riskScore": 4,
+  "input": {
+    "textChars": 10502,
+    "memoChars": 23502,
+    "baseline": {
+      "file": "data/baseline/plx-172-2026.json",
+      "key": "7fb267cdaeeff120",
+      "articlesShown": 5,
+      "truncated": false
+    }
+  },
+  "summary": "O lege care aprobă simplificări deja aplicabile, utile pentru accesarea fondurilor, dar cu riscuri importante pentru contestarea ghidurilor și verificarea banilor publici.",
   "good": [
     {
-      "text": "Proiectele autorităților locale nu se pierd doar pentru că bugetul pe 2026 întârzie. Contractarea poate fi suspendată până când pot prezenta dovezile cerute.",
-      "article": "art. I pct. 2 din OUG 3/2026 (art. 11 alin. (20¹) OUG 23/2023)",
-      "quote": "Până la data intrării în vigoare a legii bugetului de stat pe anul 2026, autoritatea de management poate suspenda procesul de contractare, din proprie inițiativă sau la cererea solicitantului",
+      "text": "Permite coordonatorilor verificări prin eșantion și după risc, ceea ce poate grăbi plățile și concentra resursele asupra problemelor; verificarea prin eșantion exista deja la MIPE.",
+      "article": "OUG aprobată, art. II pct. 2 și 3",
+      "quote": "coordonatorii de reforme și/sau investiții pot realiza verificări aferente cererilor de transfer transmise de beneficiari pe baza unei analize de risc",
+      "lawQuote": "Structura de specialitate din cadrul MIPE efectuează verificarea, prin eșantion, a cheltuielilor efectuate atât de beneficiarii publici, cât și de beneficiarii privați",
       "weight": 3
     },
     {
-      "text": "Achizițiile din PNRR se verifică prin sondaj, nu toate, ca plățile să nu mai stea blocate aproximativ 60 de zile. Contează pentru că termenul PNRR expiră la 31 august 2026.",
-      "article": "art. II pct. 2 din OUG 3/2026 (art. 6 alin. (1) lit. z) OUG 124/2021)",
-      "quote": "realizează verificări ex post, prin eșantion, pe baza metodologiei prevăzute la art. 5 alin. (3) lit. nn) și pe baza listelor de verificare prevăzute la art. 5 alin. (8¹)",
+      "text": "Oferă posibilitatea unei pauze pentru proiectele blocate de întârzierea bugetului, reducând riscul respingerii finanțării pentru documente imposibil de obținut la timp; pauza are o dată-limită.",
+      "article": "OUG aprobată, art. I pct. 2 — art. 11 alin. (20¹)",
+      "quote": "pentru o perioadă care nu poate depăși 30 de zile de la data intrării în vigoare a legii bugetului de stat pe anul 2026.",
+      "lawQuote": "Perioadele cumulate de suspendare nu pot depăși 45 de zile calendaristice.",
       "weight": 2
     },
     {
-      "text": "Rămâne obligatorie strângerea datelor despre cine deține real firmele beneficiare și încărcarea tuturor documentelor de achiziție în sistemul informatic al PNRR.",
-      "article": "art. II pct. 2 din OUG 3/2026 (art. 6 alin. (1) lit. z) OUG 124/2021)",
-      "quote": "se asigură de colectarea datelor privind beneficiarul real, conform prevederilor art. 22 alin. (2) lit. d) din Regulamentul (UE) 2021/241",
+      "text": "Impune o metodologie comună pentru selectarea achizițiilor verificate și avizul MIPE pentru instrucțiunile privind riscul cererilor de transfer, limitând abordările contradictorii între ministere.",
+      "article": "OUG aprobată, art. II pct. 1–3",
+      "quote": "prin eșantion, pe baza metodologiei prevăzute la art. 5 alin. (3) lit. nn) și pe baza listelor de verificare",
       "weight": 2
     },
     {
-      "text": "Neregulile găsite la beneficiarii privați trebuie consemnate, deci verificarea prin sondaj nu rămâne fără urmări.",
-      "article": "art. II pct. 2 din OUG 3/2026 (art. 6 alin. (1) lit. cc) OUG 124/2021)",
-      "quote": "menționând neregulile constatate, ca urmare a verificărilor pe bază de eșantion, în conformitate cu ordinul ministrului investițiilor și proiectelor europene",
-      "weight": 1
+      "text": "Păstrează obligația colectării datelor despre persoanele care controlează beneficiarii și a documentelor tuturor achizițiilor; operațiunile neselectate rămân documentate și disponibile pentru control.",
+      "article": "OUG aprobată, art. II pct. 2 — art. 6 alin. (1) lit. z)",
+      "quote": "precum și de existența/încărcarea tuturor documentelor aferente procedurilor de achiziție publică",
+      "lawQuote": "asigură arhivarea corespunzătoare, inclusiv în format electronic, a tuturor datelor/documentelor aferente procesului de implementare",
+      "weight": 2
     },
     {
-      "text": "Regulile fiecărui coordonator pentru analiza de risc trebuie avizate de coordonatorul național, deci există un control superior.",
-      "article": "art. II pct. 3 din OUG 3/2026 (art. 30 alin. (3¹) OUG 124/2021)",
-      "quote": "pe baza unei analize de risc ce va face obiectul unei instrucțiuni emisă de către aceștia și avizată de coordonatorul național",
-      "weight": 1
-    },
-    {
-      "text": "Suspendarea contractării este temporară. Se termină la cel mult 30 de zile după intrarea în vigoare a bugetului pe 2026.",
-      "article": "art. I pct. 2 din OUG 3/2026 (art. 11 alin. (20¹) OUG 23/2023)",
-      "quote": "pentru o perioadă care nu poate depăși 30 de zile de la data intrării în vigoare a legii bugetului de stat pe anul 2026",
-      "weight": 1
-    },
-    {
-      "text": "Se lămurește că ghidul solicitantului este un act administrativ, deci poate fi atacat în instanță. Publicarea lui pe site devine obligatorie.",
-      "article": "art. I pct. 1 din OUG 3/2026 (art. 2 alin. (3) lit. g) OUG 23/2023)",
-      "quote": "emis de autoritatea de management, care stabilește condițiile acordării sprijinului financiar în cadrul unui apel de proiecte și care se publică pe pagina de internet a autorității de management",
-      "weight": 1
+      "text": "Simplificarea păstrează controlul financiar preventiv asupra tuturor operațiunilor și verificările MIPE prin eșantion; verificarea după risc nu înseamnă eliminarea celorlalte controale.",
+      "article": "OUG aprobată, art. II pct. 3 — art. 30 alin. (3¹), în raport cu alin. (2) și (4)",
+      "quote": null,
+      "lawQuote": "Controlul financiar preventiv al fondurilor europene derulate în cadrul Mecanismului de redresare și reziliență se exercită asupra tuturor operațiunilor",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Achizițiile din PNRR nu mai sunt verificate toate, ci prin sondaj și după fapt. Nu există un minim obligatoriu verificat, așa că neregulile pot scăpa, iar corecțiile UE se plătesc din bugetul național.",
-      "article": "art. II pct. 2 din OUG 3/2026 (art. 6 alin. (1) lit. z) și cc) OUG 124/2021)",
-      "quote": "verifică ex post, prin eșantion, pe baza metodologiei prevăzute la art. 5 alin. (3) lit. nn), respectarea prevederilor procedurii de atribuire a contractelor",
+      "text": "Califică drept individual un ghid care stabilește reguli comune solicitanților; aceasta poate scurta termenele de contestare și limita efectele anulării pentru ceilalți solicitanți.",
+      "article": "OUG aprobată, art. I pct. 1 — art. 2 alin. (3) lit. g)",
+      "quote": "Ghidul solicitantului – act administrativ cu caracter individual care asigură respectarea obligației prevăzute",
+      "lawQuote": "invitație publică adresată de către autoritatea de management/organismul intermediar, după caz, categoriilor de solicitanți eligibili stabiliți prin Ghidul solicitantului",
       "weight": 3
     },
     {
-      "text": "Criteriile de alegere a dosarelor verificate se stabilesc prin instrucțiuni interne, nepublicate. Beneficiarii nu știu după ce reguli sunt verificați, iar alegerea poate fi arbitrară.",
-      "article": "art. II pct. 1 și 3 din OUG 3/2026 (art. 5 alin. (3) lit. nn) și art. 30 alin. (",
-      "quote": "elaborarea instrucțiunii cuprinzând metodologia de eșantionare a procedurilor de achiziții publice și a celor efectuate de beneficiarii privați",
+      "text": "Lasă selecția controalelor unor instrucțiuni, fără praguri minime, criterii legale de risc sau reguli de extindere la descoperirea neregulilor; controalele prea restrânse pot rata fraude și genera recuperări de fonduri.",
+      "article": "OUG aprobată, art. II pct. 1–3 — art. 5 alin. (3) lit. nn), art. 6 alin. (1) lit",
+      "quote": "pe baza unei analize de risc ce va face obiectul unei instrucțiuni emisă de către aceștia și avizată de coordonatorul național",
       "weight": 3
     },
     {
-      "text": "Ghidul stabilește reguli pentru toți solicitanții unui apel, dar e numit act „individual”. Asta poate scurta termenul de atac în instanță și limita efectele unei anulări.",
-      "article": "art. I pct. 1 din OUG 3/2026 (art. 2 alin. (3) lit. g) OUG 23/2023)",
-      "quote": "Ghidul solicitantului – act administrativ cu caracter individual care asigură respectarea obligației prevăzute la art. 73 alin. (3) din Regulamentul (UE) 2021/1.060",
-      "weight": 2
-    },
-    {
-      "text": "Fiecare coordonator poate verifica cererile de plată doar pe baza propriei analize de risc. Legea nu spune când e obligatorie verificarea completă, deci regulile pot diferi între ministere.",
-      "article": "art. II pct. 3 din OUG 3/2026 (art. 30 alin. (3¹) OUG 124/2021)",
-      "quote": "coordonatorii de reforme și/sau investiții pot realiza verificări aferente cererilor de transfer transmise de beneficiari pe baza unei analize de risc",
-      "weight": 2
-    },
-    {
-      "text": "Autoritatea poate suspenda contractarea „din proprie inițiativă” sau poate refuza o cerere fără criterii scrise. Unii solicitanți pot fi favorizați față de alții.",
-      "article": "art. I pct. 2 din OUG 3/2026 (art. 11 alin. (20¹) OUG 23/2023)",
+      "text": "Față de suspendarea la cerere, permite și suspendarea din oficiu, fără a cere expres un blocaj legat de buget; pot fi întârziate inclusiv proiecte private pregătite pentru semnare.",
+      "article": "OUG aprobată, art. I pct. 2 — art. 11 alin. (20¹)",
       "quote": "autoritatea de management poate suspenda procesul de contractare, din proprie inițiativă sau la cererea solicitantului, liderului de parteneriat sau partenerilor",
+      "lawQuote": "În cazuri excepționale și pentru motive independente de solicitant, liderul de parteneriat și parteneri, după caz, la solicitarea acestora, procesul de contractare poate fi suspendat",
       "weight": 2
     },
     {
-      "text": "Cât durează suspendarea depinde de data incertă la care se adoptă bugetul pe 2026. Solicitanții nu pot ști dinainte cât vor aștepta.",
-      "article": "art. I pct. 2 din OUG 3/2026 (art. 11 alin. (20¹) OUG 23/2023)",
-      "quote": "Până la data intrării în vigoare a legii bugetului de stat pe anul 2026",
-      "weight": 1
-    },
-    {
-      "text": "Ghidul, care fixează condițiile de finanțare, se publică doar pe site-ul autorității, nu în Monitorul Oficial. Versiunile și datele modificărilor sunt mai greu de dovedit.",
-      "article": "art. I pct. 1 din OUG 3/2026 (art. 2 alin. (3) lit. g) OUG 23/2023)",
-      "quote": "care se publică pe pagina de internet a autorității de management",
-      "weight": 1
+      "text": "Nu precizează dacă suspendarea specială permite depășirea plafonului existent de 45 de zile; interpretările diferite pot schimba termenul acordat solicitanților și pot conduce la respingerea finanțării.",
+      "article": "OUG aprobată, art. I pct. 2 — raportul dintre art. 11 alin. (20¹) și alin. (20)",
+      "quote": "pentru o perioadă care nu poate depăși 30 de zile de la data intrării în vigoare a legii bugetului de stat pe anul 2026.",
+      "lawQuote": "Perioadele cumulate de suspendare nu pot depăși 45 de zile calendaristice.",
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Metodologia de eșantionare și analizele de risc să fie publicate, cu un procent minim de verificare. Ghidul să nu mai fie calificat drept act individual.",
+    "text": "Înlocuiți calificarea generală a ghidului drept act individual cu un regim corespunzător regulilor sale generale și introduceți garanții minime pentru selecția și extinderea controalelor; ar rămâne riscurile suspendării discreționare și neclaritatea plafonului acesteia.",
     "removes": [
-      1,
-      2
+      0,
+      1
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 3
+    "scoreAfter": 2.5
   },
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 7,
+    "lawVerified": 7
   }
 }

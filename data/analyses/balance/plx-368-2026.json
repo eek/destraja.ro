@@ -1,113 +1,129 @@
 {
   "slug": "plx-368-2026",
   "billId": "PL-x 368/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-11T11:08:12.721Z",
-  "inputHash": "b9090b012263",
-  "riskScore": 3.3,
-  "summary": "O inițiativă utilă și necesară pentru monitorizarea endometriozei, dar care conține erori de tehnică legislativă, termene necorelate și neclarități privind arhitectura de pseudonimizare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:33:59.099Z",
+  "inputHash": "3901effa9356",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 7015,
+    "memoChars": 21513,
+    "baseline": "no-acts"
+  },
+  "summary": "Un registru cu utilitate publică și garanții concrete de confidențialitate, dar cu mai multe lacune distincte privind extinderea, protecția datelor și punerea în funcțiune.",
   "good": [
     {
-      "text": "Înființează Registrul Național de Endometrioză pentru a urmări evoluția bolii și a fundamenta politicile de sănătate și decontările pe date reale, nu pe estimări.",
-      "article": "art. 1 alin. (1) și art. 3",
-      "quote": "Se înființează Registrul Național de Endometrioză, denumit în continuare RNE, ca sistem informațional și informatic de interes național, destinat colectării, stocării, prelucrării și analizei integrate a datelor medicale pseudonimizate",
+      "text": "Creează o evidență națională alimentată obligatoriu de furnizorii publici și privați, cu date despre diagnostic, tratament și evoluție, care poate fundamenta mai bine politicile de sănătate și finanțarea.",
+      "article": "art. 1 alin. (1), art. 3, art. 5 alin. (1) și art. 7 alin. (1)",
+      "quote": "Obligația de raportare a datelor în RNE revine furnizorilor de servicii medicale autorizați, publici sau privați, care desfășoară activități de diagnostic, tratament sau monitorizare a endometriozei.",
       "weight": 3
     },
     {
-      "text": "Protejează intimitatea pacientelor interzicând expres colectarea numelui, CNP-ului, adresei exacte sau a datelor de contact în registru.",
-      "article": "art. 7 alin. (2)",
+      "text": "Interzice identificatorii direcți, limitează categoriile de date și cere pseudonimizarea, protecția datelor din proiectare și anonimizarea rapoartelor publice, reducând expunerea informațiilor medicale.",
+      "article": "art. 7 și art. 10",
       "quote": "Nu se colectează date de identificare directă, precum nume, prenume, cod numeric personal, adresă exactă sau date de contact.",
       "weight": 3
     },
     {
-      "text": "Obligația administrativă de raportare revine spitalelor și clinicilor, protejând medicii de sancțiuni individuale directe pentru procedurile birocratice.",
-      "article": "art. 5 alin. (1) și (3)",
-      "quote": "Medicii au rol profesional de furnizare a datelor medicale necesare raportării, fără a dobândi calitatea de subiect sancționabil distinct.",
-      "weight": 2
+      "text": "Interzice folosirea datelor în afara scopurilor medicale, statistice și de sănătate publică; Ministerul, INSP și CNAS primesc numai date agregate și anonimizate, limitând folosirea administrativă a fișelor individuale.",
+      "article": "art. 8 alin. (2) și art. 9",
+      "quote": "Scopul prelucrării este exclusiv medical, statistic și de sănătate publică, fiind interzisă utilizarea datelor în alte scopuri.",
+      "weight": 3
     },
     {
-      "text": "Impune raportarea exclusiv electronică și conectarea cu Dosarul Electronic de Sănătate și platforma CNAS, evitând raportările paralele pe hârtie.",
-      "article": "art. 1 alin. (3) și art. 6 alin. (1)",
+      "text": "Cere conectarea registrului la sistemele naționale de sănătate și folosirea standardelor europene, pentru urmărirea evoluției bolii între furnizori și continuitatea îngrijirii.",
+      "article": "art. 1 alin. (3), art. 4 lit. d), art. 8 alin. (1) și art. 13 alin. (2)",
       "quote": "RNE face parte din infrastructura națională de e-Sănătate și se dezvoltă asigurând interoperabilitatea tehnică și semantică cu Platforma Informatică din Asigurările de Sănătate și cu Dosarul Electronic de Sănătate",
       "weight": 2
     },
     {
-      "text": "Interzice expres folosirea datelor din registru în alte scopuri decât cele medicale, statistice și de sănătate publică, prevenind exploatarea lor comercială.",
-      "article": "art. 9 alin. (2)",
-      "quote": "Scopul prelucrării este exclusiv medical, statistic și de sănătate publică, fiind interzisă utilizarea datelor în alte scopuri.",
+      "text": "Recunoaște accesul pacientului la propriile date prin Dosarul Electronic de Sănătate și menține aplicabile drepturile prevăzute de legislația protecției datelor.",
+      "article": "art. 8 alin. (3) și art. 11",
+      "quote": "Pacientul are dreptul de acces la propriile date prin Dosarul Electronic de Sănătate, în condițiile legii.",
       "weight": 2
     },
     {
-      "text": "Prioritizează finanțarea dezvoltării registrului din fonduri europene nerambursabile (PNRR și Programul Sănătate), protejând bugetul național.",
-      "article": "art. 12 alin. (1)",
-      "quote": "Dezvoltarea și implementarea RNE se finanțează cu prioritate din fonduri externe nerambursabile, inclusiv prin PNRR și Programul Sănătate.",
+      "text": "Pune obligația de raportare în sarcina furnizorului și exclude sancționarea distinctă a medicului numai pentru rolul său în raportare, limitând presiunea juridică individuală.",
+      "article": "art. 5",
+      "quote": "Medicii au rol profesional de furnizare a datelor medicale necesare raportării, fără a dobândi calitatea de subiect sancționabil distinct.",
       "weight": 2
     },
     {
-      "text": "Stabilește că baza de date și aplicația informatică sunt proprietate publică a statului, evitând blocarea sistemului la firme private de software.",
-      "article": "art. 14",
+      "text": "Standardizează raportarea electronică, cere transmiterea datelor în cel mult 30 de zile și permite încărcarea etapizată a cazurilor vechi, pentru informații comparabile și actualizate.",
+      "article": "art. 4 lit. c) și art. 6",
+      "quote": "Termenul de raportare este de maximum 30 de zile calendaristice de la stabilirea diagnosticului sau de la actualizarea relevantă a datelor medicale.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează baza de date și aplicația în proprietatea publică a statului și atribuie administrarea unei instituții existente, cu un responsabil public identificabil.",
+      "article": "art. 1 alin. (2) și art. 14",
       "quote": "Baza de date și aplicația informatică aferentă RNE constituie proprietate publică a statului român.",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite ministrului sănătății să înființeze prin ordin registre pentru orice alte boli și să stabilească datele colectate, ocolind Parlamentul.",
-      "article": "art. 2 alin. (1) și (3)",
+      "text": "Permite crearea altor registre prin ordin, pe criterii vagi, fără limite suficient de clare pentru noile prelucrări medicale. Obligația legală de raportare privește însă numai endometrioza, lăsând extinderea neclară.",
+      "article": "art. 2 și art. 5 alin. (1)",
       "quote": "Prin ordin al ministrului sănătății, la propunerea fundamentată a INSP, pot fi înființate registre naționale similare pentru alte afecțiuni cu prevalență ridicată sau impact semnificativ asupra sănătății publice.",
       "weight": 3
     },
     {
-      "text": "Obligă clinicile să raporteze cazurile în 30 de zile de la intrarea în vigoare a legii, deși aplicația informatică va fi gata abia peste cel puțin un an.",
-      "article": "art. 6 alin. (2), art. 13 alin. (1) și art. 17",
+      "text": "Permite accesul furnizorilor la fișele individuale fără să ceară expres verificarea relației de îngrijire, delimitarea accesului pe roluri și înregistrarea consultărilor, lăsând insuficient prevenit accesul abuziv.",
+      "article": "art. 8 alin. (1) și art. 10",
+      "quote": "Accesul la datele individuale pseudonimizate este permis exclusiv furnizorilor de servicii medicale, în scopul continuității actului medical.",
+      "weight": 3
+    },
+    {
+      "text": "Nu precizează corelarea codurilor între furnizori, custodia informațiilor suplimentare de identificare sau durata păstrării datelor. Interzicerea CNP-ului nu rezolvă aceste riscuri pentru confidențialitate.",
+      "article": "art. 4 lit. d), art. 7, art. 8 alin. (3) și art. 10",
+      "quote": "cod tehnic generat automat, care permite corelarea datelor medicale fără identificarea directă a pacientului.",
+      "weight": 3
+    },
+    {
+      "text": "Raportarea poate deveni obligatorie înainte să existe aplicația; termenul normelor nu are un început precizat și privește doar elaborarea, astfel că aprobarea lor și lansarea registrului pot fi amânate.",
+      "article": "art. 5–6, art. 13 alin. (1) și art. 16–17",
       "quote": "RNE se operaționalizează în termen de 12 luni de la intrarea în vigoare a normelor metodologice.",
       "weight": 3
     },
     {
-      "text": "Permite furnizorilor medicali și pacientei accesul la dosarul individual fără a explica cum se face legătura fără CNP și fără a limita medicii la propriii pacienți.",
-      "article": "art. 7 alin. (2) și art. 8 alin. (1) și (3)",
-      "quote": "Accesul la datele individuale pseudonimizate este permis exclusiv furnizorilor de servicii medicale, în scopul continuității actului medical.",
-      "weight": 2
-    },
-    {
-      "text": "Desemnează INSP ca administrator și operator al bazei de date, dar îi permite acces doar la date anonimizate, o contradicție tehnică și juridică.",
-      "article": "art. 1 alin. (2) și art. 8 alin. (2)",
+      "text": "Nu clarifică modul în care INSP își îndeplinește obligațiile de operator și administrator având acces doar la date anonimizate, inclusiv pentru corectarea fișelor, incidente și cererile pacientelor.",
+      "article": "art. 1 alin. (2), art. 8 alin. (2) și art. 11",
       "quote": "Ministerul Sănătății, INSP și Casa Națională de Asigurări de Sănătate au acces doar la date aggregate și anonimizate, necesare pentru elaborarea analizelor și rapoartelor de sănătate publică.",
       "weight": 2
     },
     {
-      "text": "Condiționează vag drepturile pacientelor asupra datelor personale de „integritatea datelor statistice”, formulare ce poate bloca ștergerea sau opoziția.",
+      "text": "Condiționează drepturile pacientelor de păstrarea integrității datelor statistice, fără să delimiteze restricția; formularea poate susține refuzuri excesive ale cererilor de corectare sau ale altor drepturi.",
       "article": "art. 11",
       "quote": "Pacienții beneficiază de drepturile prevăzute de legislația privind protecția datelor cu caracter personal, fără a afecta integritatea datelor statistice.",
       "weight": 2
     },
     {
-      "text": "Cere elaborarea normelor în 30 de zile, fără a preciza actul de aprobare (ordin sau hotărâre de Guvern), termenul de adoptare și de când curg cele 30 de zile.",
-      "article": "art. 16",
-      "quote": "Ministerul Sănătății elaborază normele metodologice în termen de 30 de zile.",
-      "weight": 1
+      "text": "Include PNRR între surse, deși programul se încheie în 2026, iar lansarea poate fi ulterioară. Lipsesc costurile estimate și finanțarea certă a dezvoltării; funcționarea are ca sursă bugetul ministerului.",
+      "article": "art. 12 și art. 13 alin. (1)",
+      "quote": "Dezvoltarea și implementarea RNE se finanțează cu prioritate din fonduri externe nerambursabile, inclusiv prin PNRR și Programul Sănătate.",
+      "weight": 2
     },
     {
-      "text": "Impune raportarea la orice „actualizare relevantă” fără a o defini și invocă răspunderea administrativă fără a stabili ce fapte sunt contravenții și ce amenzi se aplică.",
-      "article": "art. 6 alin. (2) și art. 15",
-      "quote": "Termenul de raportare este de maximum 30 de zile calendaristice de la stabilirea diagnosticului sau de la actualizarea relevantă a datelor medicale.",
-      "weight": 1
+      "text": "Raportarea electronică obligatorie, inclusiv a cazurilor vechi, impune costuri de personal și adaptare tuturor furnizorilor, inclusiv cabinetelor mici; legea nu prevede sprijin tehnic sau compensarea acestei activități.",
+      "article": "art. 5 și art. 6",
+      "quote": "Pentru cazurile existente anterior intrării în vigoare a prezentei legi, raportarea se realizează etapizat, conform normelor metodologice.",
+      "weight": 2
+    },
+    {
+      "text": "Nu identifică sancțiunile și autoritățile aplicabile neraportării; trimiterea generală la legislația existentă nu creează contravenții și lasă neclar mecanismul concret de aplicare a obligației.",
+      "article": "art. 15",
+      "quote": "Nerespectarea obligațiilor prevăzute de prezenta lege atrage răspunderea disciplinară, contractuală, administrativă sau civilă, după caz, în condițiile legislației în vigoare.",
+      "weight": 2
     }
   ],
-  "fix": {
-    "text": "Eliminarea art. 2 privind înființarea altor registre prin ordin, corelarea termenului de raportare cu operaționalizarea aplicației și clarificarea mecanismului de pseudonimizare și acces la date.",
-    "removes": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 1.2
-  },
+  "fix": null,
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 17,
+    "verified": 17,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

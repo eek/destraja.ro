@@ -1,174 +1,135 @@
 {
   "slug": "plx-369-2026",
   "billId": "PL-x 369/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:31:40.646Z",
-  "inputHash": "eddf0f833859",
-  "riskScore": 4,
-  "summary": "Un ajutor util și bine încadrat bugetar pentru apicultori, stricat de reguli neclare și nedrepte privind împărțirea banilor și data de referință, plus trimiteri juridice greșite.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:36:15.423Z",
+  "inputHash": "b9a54b8089ee",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 7169,
+    "memoChars": 6600,
+    "baseline": "no-acts"
+  },
+  "summary": "O schemă de sprijin cu beneficii reale, dar cu probleme de buget, echitate și aplicare care cer corectarea mai multor prevederi, nu eliminarea uneia singure.",
   "good": [
     {
-      "text": "Dă bani direct tuturor apicultorilor înregistrați, 15 euro pe familie de albine, nu doar celor circa 5.000 care accesează azi programele existente.",
-      "article": "art. 8 alin. (1)",
+      "text": "Ajutorul poate fi aplicat numai după autorizarea Comisiei Europene, iar ministerul trebuie să notifice schema; se reduce riscul acordării premature a unor subvenții nelegale.",
+      "article": "art. 3 și art. 13 alin. (1)",
+      "quote": "după autorizarea de către Comisia Europeană a ajutorului de stat.",
+      "weight": 3
+    },
+    {
+      "text": "Sprijinul anual de 15 euro pentru fiecare familie de albine oferă apicultorilor bani pentru cheltuielile stupinei, inclusiv pentru hrana necesară în perioadele dificile.",
+      "article": "art. 7 și art. 8 alin. (1)",
       "quote": "Valoarea ajutorului de stat care se acordă beneficiarilor este contravaloarea în lei a 15 euro/familie.",
       "weight": 3
     },
     {
-      "text": "Ajutorul se plătește doar după aprobarea Comisiei Europene, deci banii nu vor trebui returnați ca ajutor ilegal.",
-      "article": "art. 3, art. 13 alin. (1)",
-      "quote": "Schema se aplică pe întreg territoriul României, după autorizarea de către Comisia Europeană a ajutorului de stat.",
+      "text": "Înregistrarea stupinelor, deținerea familiilor la depunerea cererii și excluderea beneficiarilor în lichidare sau faliment oferă filtre pentru verificarea solicitărilor și protejarea banilor publici.",
+      "article": "art. 5 lit. b)–d)",
+      "quote": "să dețină familii de albine în exploatații apicole/stupine înregistrate/autorizate la direcția sanitar-veterinară și pentru siguranța alimentelor județeană",
       "weight": 2
     },
     {
-      "text": "Cheltuiala are un plafon anual clar și o durată limitată la trei ani, deci costul pentru buget e previzibil și limitat.",
-      "article": "art. 8 alin. (3), art. 1, art. 7",
-      "quote": "Plafonul maxim al ajutorului de stat este de 170.000 mii lei anual.",
-      "weight": 2
-    },
-    {
-      "text": "Pot primi ajutorul și apicultorii mici, persoane fizice cu atestat de producător, nu doar firmele.",
-      "article": "art. 4 lit. c)",
+      "text": "Schema acceptă persoane fizice cu atestat, forme independente, cooperative și alte persoane juridice, fără un număr minim de familii; sprijinul este accesibil și exploatațiilor mici.",
+      "article": "art. 4 lit. c) și art. 8 alin. (1)",
       "quote": "persoane fizice care dețin atestat de producător emis în baza Legii nr. 145/2014",
       "weight": 2
     },
     {
-      "text": "Plata se face doar pentru stupi din registrele oficiale, cu stupine autorizate sanitar-veterinar. Asta reduce frauda și încurajează înregistrarea.",
-      "article": "art. 5 lit. b) și c)",
-      "quote": "în exploatații apicole/stupine înregistrate/autorizate sanitar-veterinar de către Autoritatea Națională Sanitară Veterinară și pentru Siguranța Alimentelor",
+      "text": "Durata limitată și plafonul anual delimitează angajamentul bugetar, iar folosirea cursului BNR oferă o regulă obiectivă pentru transformarea ajutorului în lei.",
+      "article": "art. 1, art. 8 alin. (3) și art. 9",
+      "quote": "Plafonul maxim al ajutorului de stat este de 170.000 mii lei anual.",
       "weight": 2
     },
     {
-      "text": "Banii nu pot fi popriți de creditori, deci ajung efectiv la apicultor pentru stupină.",
+      "text": "Protejarea ajutorului împotriva popririi permite apicultorilor executați silit să păstreze bani pentru continuarea activității.",
       "article": "art. 6",
       "quote": "Sumele acordate cu titlu de ajutor de stat în condițiile prezentei legi nu sunt supuse executării silite prin poprire",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Firmele în lichidare sau faliment și persoanele declarate în faliment nu primesc bani, ca banii publici să nu se piardă.",
-      "article": "art. 5 lit. d)",
-      "quote": "să nu fi fost emisă o decizie definitivă a instanțelor judecătorești de constatare a falimentului",
-      "weight": 1
-    },
-    {
-      "text": "Sursa banilor e precizată clar: bugetul de stat, prin Ministerul Agriculturii.",
-      "article": "art. 10",
-      "quote": "Fondurile necesare Schemei instituită prin prezenta lege se asigură de la bugetul de stat, prin bugetul Ministerului Agriculturii și Dezvoltării Rurale.",
-      "weight": 1
-    },
-    {
-      "text": "Guvernul are doar 30 de zile să adopte normele de aplicare, ca plata să nu întârzie.",
-      "article": "art. 14",
-      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi",
+      "text": "Cererile se depun la centrele teritoriale APIA, iar normele trebuie adoptate în 30 de zile și publicate; sunt stabilite un punct local de acces și obligația publicității regulilor.",
+      "article": "art. 12 și art. 14",
+      "quote": "Cererea de plată pentru accesarea schemei de ajutor de stat se depune la sediul centrelor județene/Municipiului București ale Agenției de Plăți și Intervenție în Agricultură.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "La circa 2,38 mil. familii, 15 euro/familie costă ~178 mil. lei, peste plafonul de 170 mil. Legea nu spune cine primește mai puțin dacă banii nu ajung.",
-      "article": "art. 8 alin. (1) și (3)",
-      "quote": "Plafonul maxim al ajutorului de stat este de 170.000 mii lei anual.",
+      "text": "Legea promite 15 euro pe familie fără reducere dacă bugetul este depășit. Pentru cele 2.379.037 de familii din expunere, la 5 lei/euro ar trebui circa 178,43 milioane lei, peste plafonul de 170 milioane.",
+      "article": "art. 8 alin. (1) și (3) și art. 9",
+      "quote": "Valoarea ajutorului de stat care se acordă beneficiarilor este contravaloarea în lei a 15 euro/familie.",
       "weight": 3
     },
     {
-      "text": "Dacă după primele plăți rămân bani, aceștia se împart egal pe apicultor, nu pe stup. Cine are 5 stupi primește cât cel cu 2.000, deci banii pe stup ies inegal.",
-      "article": "art. 8 alin. (2)",
-      "quote": "suma rămasă neutilizată se împarte în mod egal tuturor beneficiarilor care au primit minimum de 15 euro/familie",
-      "weight": 2
-    },
-    {
-      "text": "Pentru toți cei trei ani primesc bani doar cei cu stupi înregistrați la 31.12.2025. Cine începe apicultura în 2026–2028 e exclus, deși legea vrea mai multe albine.",
-      "article": "art. 5 lit. b)",
-      "quote": "să dețină la data de 31 decembrie 2025 familii de albine înscrise în baza națională de date apicolă",
-      "weight": 3
-    },
-    {
-      "text": "Nu e clar pentru câte familii se plătește: cele din 2025 sau cele deținute la cerere. Asta permite interpretări diferite de la un județ la altul.",
-      "article": "art. 5 lit. b) și c), art. 8 alin. (1)",
-      "quote": "să dețină familii de albine în exploatații apicole/stupine înregistrate/autorizate la direcția sanitar-veterinară și pentru siguranța alimentelor județeană",
-      "weight": 2
-    },
-    {
-      "text": "Legea s-ar modifica automat prin decizia Comisiei Europene, fără vot în Parlament. O lege poate fi schimbată doar printr-o altă lege.",
+      "text": "Schema trebuie modificată dacă decizia Comisiei diferă, dar legea nu spune cine o modifică și prin ce act; condițiile ajutorului riscă să fie schimbate fără o procedură legislativă clară.",
       "article": "art. 13 alin. (2)",
-      "quote": "În situația în care decizia Comisiei Europene de acordare a ajutorului de stat conține prevederi noi sau diferite față de Schema notificată, prevederile Schemei se completează și/sau se modifică în mod corespunzător.",
+      "quote": "prevederile Schemei se completează și/sau se modifică în mod corespunzător.",
+      "weight": 3
+    },
+    {
+      "text": "Schema poate costa 510 milioane lei, fără o fundamentare financiară a acoperirii. Bugetul de stat este indicat ca sursă, dar disponibilitatea banilor nu rezultă; există un risc raportat la art. 138 alin. (5).",
+      "article": "art. 1, art. 8 alin. (3) și art. 10",
+      "quote": "Fondurile necesare Schemei instituită prin prezenta lege se asigură de la bugetul de stat, prin bugetul Ministerului Agriculturii și Dezvoltării Rurale.",
+      "weight": 3
+    },
+    {
+      "text": "Surplusul se împarte egal pe beneficiar: 5 și 1.000 de familii aduc același bonus. Sprijinul pe familie devine inegal, fără justificarea acestei diferențe, iar momentul calculării surplusului este neclar.",
+      "article": "art. 8 alin. (2)",
+      "quote": "suma rămasă neutilizată se împarte în mod egal tuturor beneficiarilor care au primit minimum de 15 euro/familie.",
       "weight": 2
     },
     {
-      "text": "Legea trimite la niște orientări UE „pentru 2026–2028” care nu există sub acest titlu. Cele aplicabile sunt cele din 2022, în vigoare din 2023.",
-      "article": "art. 2",
-      "quote": "Orientările Uniunii Europene privind ajutoarele de stat în sectoarele agricol și forestier și în zonele rurale pentru perioada 2026 – 2028",
+      "text": "Data fixă de 31 decembrie 2025 exclude noii apicultori pentru întreaga schemă. Pentru cei eligibili, nu se precizează dacă plata anuală privește efectivul istoric sau cel deținut la cerere.",
+      "article": "art. 5 lit. b) și c), art. 7 și art. 8 alin. (1)",
+      "quote": "să dețină la data de 31 decembrie 2025 familii de albine înscrise în baza națională de date apicolă",
       "weight": 2
     },
     {
-      "text": "Ajutorul e o sumă fixă pe stup, nelegată de vreo cheltuială (hrana invocată în motivare nu apare în text). Comisia UE ar putea refuza un astfel de ajutor.",
-      "article": "art. 7, art. 8 alin. (1)",
-      "quote": "Ajutorul de stat instituit prin prezenta Schemă se acordă pe o perioadă de 3 ani, pentru producția autohtonă și o singură dată pe an.",
+      "text": "Legea nu stabilește proceduri de control, prevenirea plăților pentru aceleași familii sau recuperarea sumelor necuvenite și nu condiționează folosirea banilor de hrană ori protecția albinelor.",
+      "article": "art. 5, art. 7–8 și art. 12–14",
+      "quote": "Guvernul, la propunerea Ministerului Agriculturii și Dezvoltării Rurale, adoptă, prin hotărâre, normele metodologice de aplicare a prevederilor prezentei legi",
       "weight": 2
     },
     {
-      "text": "Permite cumularea fără limită cu orice alt sprijin. Regulile UE limitează cumulul, deci apare riscul de dublă finanțare și de recuperare a banilor.",
-      "article": "art. 11",
+      "text": "Ajutorul nu este raportat la costuri sau pierderi eligibile și poate fi cumulat cu alte subvenții fără limite explicite; apare riscul dublei finanțări sau al depășirii sprijinului permis de regulile UE.",
+      "article": "art. 8 alin. (1)–(2) și art. 11",
       "quote": "Ajutorul de stat prevăzut la art. 1 poate fi cumulat cu alte forme de sprijin acordate activității în apicultură.",
       "weight": 2
     },
     {
-      "text": "Definiția întreprinderii trimite la Regulamentul UE 702/2014, care nu se mai aplică. A fost înlocuit de Regulamentul (UE) 2022/2472.",
-      "article": "art. 4 lit. d)",
-      "quote": "Regulamentul (UE) nr. 702/2014 al Comisiei din 25 iunie 2014 de declarare a anumitor categorii de ajutoare",
-      "weight": 1
+      "text": "Art. 2 indică orientări UE printr-o perioadă greșită, iar art. 4 folosește Regulamentul 702/2014, înlocuit în cadrul general de Regulamentul 2022/2472; trimiterile trebuie actualizate.",
+      "article": "art. 2 și art. 4 lit. d)",
+      "quote": "Orientările Uniunii Europene privind ajutoarele de stat în sectoarele agricol și forestier și în zonele rurale pentru perioada 2026 – 2028.",
+      "weight": 2
     },
     {
-      "text": "Schema începe în 2026, dar plata cere încă Senatul, norme și aprobarea UE. Tranșa pe 2026 e greu de plătit, iar legea nu spune ce se întâmplă cu ea.",
-      "article": "art. 1, art. 3",
-      "quote": "o schemă de ajutor de stat cu caracter temporar pentru susținerea apicultorilor pentru perioada cuprinsă între anii 2026 - 2028",
-      "weight": 1
+      "text": "Condiția privind producția autohtonă nu este definită; poate genera respingeri arbitrare și, dacă este aplicată ca preferință de origine, restricții incompatibile cu piața unică.",
+      "article": "art. 7",
+      "quote": "Ajutorul de stat instituit prin prezenta Schemă se acordă pe o perioadă de 3 ani, pentru producția autohtonă și o singură dată pe an.",
+      "weight": 2
     },
     {
-      "text": "Cursul euro se ia la data plății, deci nici apicultorul, nici bugetul nu știu dinainte suma exactă în lei.",
-      "article": "art. 9",
-      "quote": "Cursul de schimb valutar euro/lei pentru calcularea valorii totale maxime/cuantumului este cel comunicat de Banca Națională a României, la data acordării sprijinului.",
-      "weight": 1
+      "text": "Interdicția popririi protejează integral ajutorul, indiferent de natura datoriei și de folosirea banilor; poate împiedica recuperarea creanțelor legitime fără o justificare proporțională.",
+      "article": "art. 6",
+      "quote": "nu sunt supuse executării silite prin poprire în cazul în care împotriva beneficiarilor acestora a fost pornită procedura de executare silită.",
+      "weight": 2
     },
     {
-      "text": "Restul de bani se calculează „la data depunerii cererilor”, când nu se știe încă cât se va plăti. Momentul nu poate fi aplicat practic.",
-      "article": "art. 8 alin. (2)",
-      "quote": "alocat pentru prezenta Schemă rămâne o sumă nealocată la data depunerii cererilor",
-      "weight": 1
-    },
-    {
-      "text": "Nu sunt excluse firmele în dificultate sau cele obligate să returneze ajutoare ilegale anterioare, cum cer de regulă normele UE.",
-      "article": "art. 5 lit. d)",
-      "quote": "să nu se afle în lichidare sau faliment la data accesării ajutorului de stat, conform evidențelor Oficiului Național al Registrului Comerțului",
-      "weight": 1
-    },
-    {
-      "text": "Cererea se depune doar la sediul APIA, fără variantă online. Asta îi împovărează pe apicultorii din zone îndepărtate.",
-      "article": "art. 12",
-      "quote": "Cererea de plată pentru accesarea schemei de ajutor de stat se depune la sediul centrelor județene/Municipiului București ale Agenției de Plăți și Intervenție în Agricultură.",
-      "weight": 1
-    },
-    {
-      "text": "Termenele, controalele, sancțiunile și recuperarea banilor plătiți greșit nu apar în lege și sunt lăsate integral pe seama Guvernului.",
-      "article": "art. 14",
-      "quote": "Guvernul, la propunerea Ministerului Agriculturii și Dezvoltării Rurale, adoptă, prin hotărâre, normele metodologice de aplicare a prevederilor prezentei legi",
-      "weight": 1
+      "text": "Schema este limitată la 2026–2028, dar începe după autorizarea UE; nu explică efectul unei autorizări întârziate asupra celor trei plăți anuale și nu fixează termenele cererilor sau plăților.",
+      "article": "art. 1, art. 3, art. 7 și art. 12–14",
+      "quote": "Prezenta lege instituie o schemă de ajutor de stat cu caracter temporar pentru susținerea apicultorilor pentru perioada cuprinsă între anii 2026 - 2028",
+      "weight": 2
     }
   ],
-  "fix": {
-    "text": "Art. 8 ar trebui să prevadă reducerea proporțională a sumei pe familie când banii nu ajung și împărțirea surplusului pe familie, nu pe apicultor. Art. 5 lit. b) ar trebui să ia ca referință efectivul înregistrat în anul cererii.",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      11
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 24,
-    "verified": 24
+    "checked": 18,
+    "verified": 18,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

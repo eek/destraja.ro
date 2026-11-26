@@ -1,110 +1,123 @@
 {
   "slug": "plx-376-2026",
   "billId": "PL-x 376/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-18T11:02:55.107Z",
-  "inputHash": "2ecc374aa518",
-  "riskScore": 6,
-  "summary": "Un scop declarat de protejare a companiilor strategice compromis în toate articolele prin interdicții prea extinse, neclarități constituționale, riscuri de despăgubiri și restricții permanente incompatibile cu piața și dreptul UE.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:41:05.664Z",
+  "inputHash": "23c31e4a220f",
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 4892,
+    "memoChars": 16630,
+    "baseline": {
+      "file": "data/baseline/plx-376-2026.json",
+      "key": "79915c05e8b70851",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O protecție temporară cu beneficii reale, dar cu probleme în mai multe articole și cu restricții permanente asupra finanțării.",
   "good": [
     {
-      "text": "Protejează tranzacțiile deja finalizate și obligațiile postprivatizare, evitând anularea retroactivă a transferurilor de proprietate.",
-      "article": "art. 2 alin. (2)",
-      "quote": "Dispozițiile alin. (1) nu se aplică operațiunilor postprivatizare și operațiunilor specifice privatizării, în cazul în care transferul dreptului de proprietate asupra participațiilor deținute de stat s-a realizat.",
-      "weight": 2
-    },
-    {
-      "text": "Exceptează firmele cu pierderi 5 ani consecutiv, în insolvență sau participațiile sub 5 milioane lei, evitând blocarea în buget a activelor neviabile.",
-      "article": "art. 1 alin. (2)",
-      "quote": "nu se aplică pentru acțiunile deținute de stat la companiile, societățile și instituțiile de credit care înregistrează pierderi pe o perioadă de 5 ani consecutiv sau pentru care a fost deschisă, prin hotărâre judecătorească definitivă, procedura de insolvență",
-      "weight": 2
-    },
-    {
-      "text": "Permite companiilor de stat să atragă bani prin majorări de capital și obligațiuni convertibile, respectând dreptul de preferință și regulile de ajutor de stat.",
-      "article": "art. 3 alin. (2)",
-      "quote": "Dispozițiile art. 1 și 2 nu împiedică majorarea capitalului social prin emisiunea de acțiuni noi și nici emisiunea de obligațiuni convertibile în acțiuni, realizate în condițiile legii",
-      "weight": 2
-    },
-    {
-      "text": "Limitează interdicția de vânzare la un termen fix, 31 decembrie 2027, evitând blocarea pe termen nedefinit a participațiilor statului.",
+      "text": "Interdicția păstrează temporar participațiile statului și împiedică vânzările grăbite ale celor protejate. Data finală, 31 decembrie 2027, limitează durata blocajului.",
       "article": "art. 1 alin. (1)",
-      "quote": "Se interzice, până la data de 31 decembrie 2027, înstrăinarea acțiunilor deținute de stat la companiile și societățile naționale",
-      "weight": 1
+      "quote": "Se interzice, până la data de 31 decembrie 2027, înstrăinarea acțiunilor deținute de stat",
+      "weight": 3
     },
     {
-      "text": "Rezervă cel puțin 50% din noile emisiuni pentru micii investitori, dacă există cerere, facilitând participarea cetățenilor la finanțarea firmelor de stat.",
-      "article": "art. 4 (art. 46² alin. (2) lit. a))",
+      "text": "Companiile pot atrage bani prin capital nou și obligațiuni convertibile. Noul articol cere păstrarea controlului statului și respectarea dreptului de preferință și a regulilor privind ajutorul de stat.",
+      "article": "art. 3 alin. (2); art. 4, noul art. 46² alin. (1)",
+      "quote": "nu au ca obiect înstrăinarea acțiunilor ori părților sociale deținute de stat și nu conduc la pierderea controlului de către stat.",
+      "weight": 3
+    },
+    {
+      "text": "Transferurile deja realizate sunt protejate de suspendare, iar operațiunile ulterioare privatizării pot continua. Sunt astfel respectate proprietatea dobândită și stabilitatea tranzacțiilor încheiate.",
+      "article": "art. 2 alin. (2)",
+      "quote": "nu se aplică operațiunilor postprivatizare și operațiunilor specifice privatizării, în cazul în care transferul dreptului de proprietate asupra participațiilor deținute de stat s-a realizat.",
+      "weight": 2
+    },
+    {
+      "text": "Excepțiile pentru pierderi persistente, insolvență sau pachete mici permit ieșirea statului din participații împovărătoare ori cu valoare redusă, fără a aștepta sfârșitul interdicției.",
+      "article": "art. 1 alin. (2)",
+      "quote": "care înregistrează pierderi pe o perioadă de 5 ani consecutiv sau pentru care a fost deschisă, prin hotărâre judecătorească definitivă, procedura de insolvență",
+      "weight": 2
+    },
+    {
+      "text": "Vânzările exceptate sunt orientate către piețe autorizate, cu reguli de tranzacționare și transparență. Actele de înstrăinare care încalcă aceste condiții sunt declarate nule.",
+      "article": "art. 3 alin. (2) și (3)",
+      "quote": "pot fi înstrăinate pe piețe reglementate sau sisteme alternative de tranzacționare autorizate conform legii.",
+      "weight": 2
+    },
+    {
+      "text": "Rezervarea a cel puțin 50% din ofertă pentru investitorii neprofesioniști, dacă există cerere suficientă, le facilitează accesul la capitalul companiilor și poate lărgi participarea publicului.",
+      "article": "art. 4, noul art. 46² alin. (2) lit. a)",
       "quote": "cel puțin 50% din numărul total de acțiuni sau părți sociale oferite spre subscriere se alocă investitorilor de retail;",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Interzice vânzarea oricăror acțiuni ale statului, indiferent de domeniu sau procent, depășind scopul declarat al protejării companiilor strategice.",
-      "article": "art. 1 alin. (1)",
+      "text": "Art. 46¹ păstrează limita de doi reprezentanți; noul articol introduce cote permanente de 50% și 30% sub moratoriu. Cerința de 90% active legate de România poate scumpi finanțarea și încălca libera circulație a capitalurilor.",
+      "article": "art. 4, noul art. 46² alin. (2)",
+      "quote": "au investit minimum 90% din valoarea activelor în instrumente financiare, proiecte sau active situate pe territoriul României ori emise de entități românești.",
+      "lawQuote": "Numărul reprezentanților statului sau ai unității administrativ-teritoriale în adunarea generală a acționarilor la întreprinderile publice este de maximum două persoane.",
+      "weight": 3
+    },
+    {
+      "text": "Interdicția acoperă și participații fără rol strategic, inclusiv minoritare, dacă nu sunt exceptate. Poate bloca vânzări avantajoase și venituri bugetare, fără evaluarea necesității blocajului pentru fiecare companie.",
+      "article": "art. 1 alin. (1) și (2)",
       "quote": "precum și la orice altă societate la care statul are calitatea de acționar, indiferent de cota de capital social deținută.",
       "weight": 3
     },
     {
-      "text": "Suspendă operațiunile de vânzare deja începute, fără a prelua excepțiile art. 1 alin. (2), expunând statul la procese, arbitraje și despăgubiri din bani publici.",
-      "article": "art. 2 alin. (1)",
-      "quote": "Se suspendă, până la data de 31 decembrie 2027, orice operațiuni privind înstrăinarea acțiunilor deținute de stat la companiile și societățile naționale, precum și la alte societăți la care statul are calitatea de acționar, aflate în curs de realizare.",
+      "text": "Operațiunile în curs, inclusiv contractele semnate fără transfer, se suspendă fără reguli tranzitorii și fără preluarea expresă a excepțiilor. Pot apărea litigii și despăgubiri chiar pentru vânzări altfel permise.",
+      "article": "art. 2 alin. (1) și (2), raportat la art. 1 alin. (2)",
+      "quote": "orice operațiuni privind înstrăinarea acțiunilor deținute de stat la companiile și societățile naționale, precum și la alte societăți la care statul are calitatea de acționar, aflate în curs de realizare.",
       "weight": 3
     },
     {
-      "text": "Obligă vânzarea excepțiilor doar pe bursă sau sisteme alternative, sub sancțiunea nulității absolute, blocând în practică firmele nelistate sau în insolvență.",
-      "article": "art. 3 alin. (2) și (3)",
-      "quote": "la alte societăți la care statul are calitatea de acționar pot fi înstrăinate pe piețe reglementate sau sisteme alternative de tranzacționare autorizate conform legii.",
-      "weight": 3
-    },
-    {
-      "text": "Cere ca cel puțin 30% din alocări să meargă la fonduri cu 90% din active în România, discriminând investitorii europeni și încălcând libera circulație a capitalului.",
-      "article": "art. 4 (art. 46² alin. (2) lit. b))",
-      "quote": "se alocă fondurilor de investiții sau altor vehicule de investiții reglementate care, la data operațiunii, au investit minimum 90% din valoarea activelor în instrumente financiare, proiecte sau active situate pe territoriul României ori emise de entități românești.",
-      "weight": 3
-    },
-    {
-      "text": "Suspendă «în mod corespunzător» două legi ale privatizării fără să arate exact ce articole se opresc, creând haos juridic și lipsă de previzibilitate.",
-      "article": "art. 3 alin. (1)",
-      "quote": "În aplicarea dispozițiilor prevăzute la art. 1 și 2, se suspendă, în mod corespunzător, dispozițiile Ordonanței de urgență a Guvernului nr. 88/1997 privind privatizarea societăților comerciale",
-      "weight": 3
-    },
-    {
-      "text": "Introduce reguli permanente într-o lege temporară, interzice pierderea controlului statului și aplică mecanisme bursiere inaplicabile la SRL-uri («părți sociale»).",
-      "article": "art. 4 (art. 46² alin. (1))",
-      "quote": "sunt permise dacă aceste operațiuni nu au ca obiect înstrăinarea acțiunilor ori părților sociale deținute de stat și nu conduc la pierderea controlului de către stat.",
-      "weight": 2
-    },
-    {
-      "text": "Nu stabilește cum se calculează pragul de 5 milioane lei (valoare nominală, contabilă sau de piață) și nici dacă pierderile pe 5 ani sunt individuale sau consolidate.",
+      "text": "Excepțiile pot permite vânzarea și a participațiilor strategice. Metoda evaluării pragului de 5 milioane lei, tipul pierderilor și cei cinci ani de referință nu sunt precizate, permițând aplicări diferite ale interdicției.",
       "article": "art. 1 alin. (2)",
-      "quote": "precum și pentru acțiunile a căror valoare totală, la data de 31 decembrie a anului fiscal precedent, nu depășește 5 milioane lei pentru fiecare companie, societate sau instituție de credit în parte.",
+      "quote": "acțiunile a căror valoare totală, la data de 31 decembrie a anului fiscal precedent, nu depășește 5 milioane lei pentru fiecare companie, societate sau instituție de credit în parte.",
       "weight": 2
     },
     {
-      "text": "Prevede expres nulitatea absolută doar pentru încălcarea art. 3 alin. (2), nu și pentru vânzările interzise de art. 1 sau 2, lăsând sancțiunea neclară.",
-      "article": "art. 3 alin. (3)",
+      "text": "Pentru vânzările exceptate este prevăzută doar calea piețelor autorizate. La societățile nelistate, admiterea la tranzacționare poate adăuga costuri și întârzieri sau poate face vânzarea impracticabilă.",
+      "article": "art. 3 alin. (2)",
+      "quote": "pot fi înstrăinate pe piețe reglementate sau sisteme alternative de tranzacționare autorizate conform legii.",
+      "weight": 2
+    },
+    {
+      "text": "Art. 3 permite finanțarea fără condiția expresă a păstrării controlului, iar art. 46² o impune. Raportul dintre reguli și verificarea controlului la conversia ulterioară a obligațiunilor nu sunt clarificate.",
+      "article": "art. 3 alin. (2); art. 4, noul art. 46² alin. (1)",
+      "quote": "Dispozițiile art. 1 și 2 nu împiedică majorarea capitalului social prin emisiunea de acțiuni noi și nici emisiunea de obligațiuni convertibile în acțiuni",
+      "weight": 2
+    },
+    {
+      "text": "Cotele nu explică verificarea cererii suficiente și a pragului de 90%, redistribuirea ofertelor nesubscrise sau aplicarea la obligațiuni convertibile. Corelarea cu dreptul de preferință rămâne neclară, favorizând dispute.",
+      "article": "art. 4, noul art. 46² alin. (1) și (2)",
+      "quote": "structura alocării acțiunilor sau părților sociale către investitori respectă, în măsura în care există cerere suficientă, următoarele condiții minime:",
+      "weight": 2
+    },
+    {
+      "text": "Suspendarea legilor privatizării nu identifică dispozițiile oprite. Nulitatea expresă privește doar încălcarea art. 3 alin. (2), fără a clarifica sancționarea directă a interdicțiilor din art. 1 și 2.",
+      "article": "art. 3 alin. (1) și (3)",
       "quote": "Orice act juridic de înstrăinare încheiat cu încălcarea dispozițiilor alin. (2) este lovit de nulitate absolută.",
       "weight": 2
     },
     {
-      "text": "Art. 3 alin. (2) permite majorări de capital fără limita controlului, în timp ce art. 4 o interzice pentru întreprinderile publice, creând reguli contradictorii.",
-      "article": "art. 3 alin. (2) și art. 4",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Omite menționarea expresă a instituțiilor de credit, spre deosebire de art. 1 alin. (1) și art. 3 alin. (2), creând neclaritate privind operațiunile bancare în curs.",
-      "article": "art. 2 alin. (1)",
-      "quote": null,
-      "weight": 1
+      "text": "Interdicția privește acțiunile, fără a include părțile sociale sau a delimita deținerile indirecte și locale. Art. 2 nu enumeră expres băncile, deși art. 1 le include; protecția are astfel un contur insuficient de precis.",
+      "article": "art. 1 alin. (1); art. 2 alin. (1); art. 4, noul art. 46² alin. (1)",
+      "quote": "la companiile și societățile naționale, la instituții de credit, precum și la orice altă societate la care statul are calitatea de acționar",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 15,
+    "verified": 15,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

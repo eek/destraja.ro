@@ -2,14 +2,41 @@
   "billId": "PL-x 122/2026",
   "slug": "plx-122-2026",
   "version": "senat",
-  "updatedAt": "2026-10-30T09:51:38.759Z",
+  "updatedAt": "2026-11-26T16:13:45.117Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "senat",
+    "billChars": 5281,
+    "ordinanceChars": 0,
+    "memoChars": 9930,
+    "memoSupplied": 9930,
+    "marker": "SF-E76DE1B0"
+  },
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-122-2026/senat.json",
+    "form": "senat",
+    "textHash": "e76de1b0f62cf979",
+    "fetchedAt": "2026-11-26T16:10:27.768Z",
+    "acts": 0,
+    "actsFound": 0,
+    "actsRepealed": 0,
+    "articlesFound": 0,
+    "articlesShown": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 0,
+    "truncated": false,
+    "included": false,
+    "reason": "proiectul nu modifică un act numit în text"
+  },
   "consensus": {
-    "riskScore": 4.7,
+    "riskScore": 4.5,
     "riskLevel": "yellow",
-    "plainTitle": "Gospodăriile de la țară pot primi turiști contra cost, cu un certificat de la primărie și o platformă online națională",
-    "summaryTlDr": "Ideea este utilă și simplifică accesul gospodăriilor mici la turismul rural, dar execuția are goluri. Banii vizitatorilor trec printr-un singur operator privat, cu comision nelimitat. Lista activităților permise stă pe un site, nu într-un act normativ. Normele de venit le fixează Ministerul Agriculturii, nu Fiscul.",
-    "initiatorClaim": "Inițiatorii spun că gospodăriile obișnuite sunt excluse din turism de regulile făcute pentru pensiuni și ferme clasificate. Ei propun un cadru simplificat: certificat de la primărie, platformă națională de rezervări și impozitare pe normă de venit.",
-    "realityCheck": "Legea creează un registru local digital și un certificat emis de primărie. Mai creează o platformă MADR administrată de un operator privat ales prin licitație, care încasează plățile, reține un comision fixat doar prin caietul de sarcini și apoi virează banii gospodarului. Textul nu reglementează cazarea și nici siguranța vizitatorilor, răspunderea pentru accidente sau igiena alimentelor, deși Expunerea de motive invocă gastronomia. Nu spune nici dacă gospodarul poate lucra și în afara platformei. Impozitarea pe normă de venit este simplă, dar poate depăși venitul real al celor care primesc vizitatori ocazional, deși platforma cunoaște exact încasările.",
+    "plainTitle": "Turiști în gospodăria de la țară: certificat de la primărie și o platformă națională de rezervări",
+    "summaryTlDr": "Ideea e bună, dar textul e subțire. Gospodarii primesc un certificat și o platformă, însă comisionul îl fixează un operator privat, lista activităților o afișează un site, iar normele de impozitare le stabilește ministerul agriculturii. Legea tace despre igienă, siguranța vizitatorilor, autorizare și contribuții sociale, așa că „simplificarea” promisă rămâne mai mult declarativă.",
+    "initiatorClaim": "Inițiatorii spun că gospodăriile obișnuite de la sat sunt excluse din turism din cauza regulilor făcute pentru pensiuni și ferme agroturistice. Ei propun un cadru simplificat: certificat de la primărie, platformă națională de rezervări și impozitare favorabilă pe normă de venit.",
+    "realityCheck": "Legea creează la primărie un registru digital și un certificat de producător de activități rurale. Ministerul agriculturii face o platformă națională, iar un operator privat ales prin licitație o administrează: încasează banii vizitatorilor, își adaugă comisionul din caietul de sarcini și apoi virează restul gospodarului. Veniturile se impozitează pe normă de venit stabilită prin ordin al ministrului agriculturii. Legea nu derogă însă de la regulile despre autorizarea ca PFA, igiena alimentară, siguranța vizitatorilor sau CAS/CASS, deci gospodarul rămâne expus tuturor acestor obligații fără să știe din lege.",
     "affectedGroups": [
       "Agricultură & Mediu",
       "IMM & Antreprenori",
@@ -17,23 +44,28 @@
       "IT & AI"
     ],
     "senatForm": {
-      "articleRef": "Art.5 lit.f) – încasarea plăților",
-      "proposalContent": "f) facultativ, la opțiunea beneficiarului, încasarea de la vizitatori a contravalorii serviciilor printr-un prestator de servicii de plată autorizat conform Legii nr.209/2019, cu comision de intermediere plafonat prin hotărârea de la art.9 și virarea sumelor în maximum 7 zile lucrătoare; beneficiarul poate încasa și direct.",
-      "argumentation": "Textul actual permite unui singur operator privat să încaseze toți banii vizitatorilor, cu comision stabilit doar prin caietul de sarcini, fără plafon și fără termen de virare. Încasarea în numele terților este serviciu de plată (PSD2) și cere autorizare. Caracterul opțional previne un monopol de facto și respectă art.45 din Constituție.",
-      "otherComments": "Legea fiind promulgată (Lege 139/2026), propunerea poate intra într-o lege de modificare sau în normele de la art.9. Se mai recomandă: lista activităților (art.3 alin.2) aprobată prin HG, nu doar afișată pe platformă; avizul MF pentru normele de venit (art.6 alin.2); reguli privind siguranța vizitatorilor și igiena alimentelor."
+      "articleRef": "Art. 5 lit. f) – încasări și comision operator",
+      "proposalContent": "Lit. f): încasarea de la vizitatori, într-un cont distinct, a prețului stabilit de beneficiar și virarea lui integrală către acesta în cel mult 10 zile lucrătoare de la prestare; comisionul operatorului, de cel mult 10% din preț, se afișează separat vizitatorului. Rezervarea prin platformă e opțională: beneficiarul poate încasa și direct.",
+      "argumentation": "Art.5 f) face ca banii fiecărei gospodării să treacă printr-un singur operator privat, cu un comision fixat doar în caietul de sarcini, fără plafon și fără termen de plată. Un cont distinct și un termen protejează gospodarii dacă operatorul întârzie sau intră în insolvență. Impozitul pe normă nu depinde de încasări, deci vânzarea directă nu scade încasările bugetului.",
+      "otherComments": "Textul a devenit Legea 139/2026, deci propunerea se poate prelua într-o lege de modificare. Tot acolo: lista activităților (art.3 alin.2) aprobată prin HG, nu doar afișată pe platformă; normele de venit (art.6 alin.2) cu avizul MF și criterii în lege; termen și motive de refuz pentru certificat (art.2); „uzual și permanent” (alin.2) exclude obiceiurile sezoniere."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "status": "ok",
-      "durationMs": 68088,
-      "riskScore": 5,
+      "status": "skipped",
+      "error": "încă nerulat (COUNCIL_MODELS)"
+    },
+    "claude": {
+      "model": "claude",
+      "durationMs": 197346,
+      "sourceEndMarker": "SF-E76DE1B0",
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Programul „Viața la țară”: agroturism simplificat pentru gospodării, dar cu operator privat comisionar pe platforma statului și capcana normei de venit",
-      "verdictShort": "Deși intenția de a permite țăranilor să prezinte activități rurale fără birocrația unei pensiuni este pozitivă, legea ascunde două capcane majore: o platformă dezvoltată din bani publici dată spre exploatare cu comision unui singur operator privat și o impozitare la normă de venit care obligă gospodăria să plătească impozit anual fix chiar dacă nu are niciun turist.",
-      "initiatorClaim": "Inițiatorii susțin că vor să elimine barierele birocratice pentru ca gospodăriile țărănești obișnuite să poată primi legal vizitatori pentru prezentarea tradițiilor, meșteșugurilor și vieții rurale, beneficiind de promovare online și de o fiscalitate simplificată.",
-      "realityCheck": "În realitate, art. 4 și art. 5 stabilesc că Ministerul Agriculturii dezvoltă platforma informatică pe bani publici, dar o predă unui operator privat unic care încasează banii de la turiști și percepe un comision de intermediere pe fiecare rezervare. În plus, art. 6 impune taxarea la „normă de venit”, ceea ce înseamnă că o gospodărie înscrisă în program datorează anual impozit pe suma fixă stabilită de minister chiar dacă în anul respectiv a avut zero vizitatori.",
+      "plainTitle": "Turiști în gospodăria de la țară: certificat de la primărie și o platformă națională de rezervări",
+      "verdictShort": "Ideea e bună, dar textul e subțire. Gospodarii primesc un certificat și o platformă, însă comisionul îl fixează un operator privat, lista activităților o afișează un site, iar normele de impozitare le stabilește ministerul agriculturii. Legea tace despre igienă, siguranța vizitatorilor, autorizare și contribuții sociale, așa că „simplificarea” promisă rămâne mai mult declarativă.",
+      "initiatorClaim": "Inițiatorii spun că gospodăriile obișnuite de la sat sunt excluse din turism din cauza regulilor făcute pentru pensiuni și ferme agroturistice. Ei propun un cadru simplificat: certificat de la primărie, platformă națională de rezervări și impozitare favorabilă pe normă de venit.",
+      "realityCheck": "Legea creează la primărie un registru digital și un certificat de producător de activități rurale. Ministerul agriculturii face o platformă națională, iar un operator privat ales prin licitație o administrează: încasează banii vizitatorilor, își adaugă comisionul din caietul de sarcini și apoi virează restul gospodarului. Veniturile se impozitează pe normă de venit stabilită prin ordin al ministrului agriculturii. Legea nu derogă însă de la regulile despre autorizarea ca PFA, igiena alimentară, siguranța vizitatorilor sau CAS/CASS, deci gospodarul rămâne expus tuturor acestor obligații fără să știe din lege.",
       "affectedGroups": [
         "Agricultură & Mediu",
         "IMM & Antreprenori",
@@ -41,91 +73,85 @@
         "IT & AI"
       ],
       "keyFindings": [
-        "Rent-seeking pe infrastructură publică (Art. 4 alin. 1-2 și Art. 5 lit. f): MADR dezvoltă din bugetul de stat platforma națională „Viața la țară”, dar externalizează administrarea către un singur operator privat care încasează plățile de la vizitatori și își oprește un „comision de intermediere” din banii cuveniți țăranilor.",
-        "Capcana fiscală a normei de venit (Art. 6 alin. 1-2): Încadrarea automată la normă de venit (fără plafon neimpozabil sau opțiune pentru sistem real la venituri ocazionale) obligă persoana fizică înscrisă în Registru să achite anual impozitul aferent normei fixe stabilite de MADR, indiferent dacă a avut sau nu clienți.",
-        "Neconcordanță între Expunerea de motive și textul legii (Art. 3 alin. 1): Deși Expunerea de motive promite valorificarea gastronomiei locale și consumul de produse ecologice în gospodărie, art. 3 limitează activitățile eligibile doar la „prezentarea” de activități agricole, artizanale, obiceiuri și ecosisteme, fără a reglementa servirea mesei (care rămâne supusă regulilor ANSVSA pentru Punctele Gastronomice Locale).",
-        "Delegare legislativă neclară și sarcini digitale fără finanțare pentru primării (Art. 2 alin. 3 și Art. 3 alin. 2): Toate primăriile rurale sunt obligate să constituie registre digitale interoperabile cu viitoarea platformă, iar lista detaliată a activităților eligibile este lăsată direct „pe Platformă”, fără indicarea actului normativ prin care se aprobă."
+        "Art. 4 alin. (2) și art. 5 lit. f): un singur operator privat, ales prin licitație, încasează banii tuturor vizitatorilor și își adaugă un comision fixat doar prin caietul de sarcini. Legea nu plafonează comisionul, nu dă un termen de virare către gospodar, nu cere cont separat și nu limitează durata contractului.",
+        "Art. 6 alin. (2): prin derogare de la art. 69 alin. (2) din Codul fiscal, normele de venit și coeficienții de corecție se stabilesc prin ordin al ministrului agriculturii, fără criterii, plafoane sau aviz al Ministerului Finanțelor. ANAF doar le primește, până la 30 noiembrie (alin. 3).",
+        "Art. 3 alin. (2): lista detaliată a activităților eligibile, de care depind participarea și regimul fiscal, „este prezentată pe Platformă”. Asta înseamnă un site administrat de un operator privat, nu un act normativ publicat în Monitorul Oficial.",
+        "Art. 2: certificatul de la primărie nu are termen de eliberare, motive de refuz, cale de contestare, durată de valabilitate sau regulă de retragere. Nici „gospodăria rurală/țărănească”, nici „activitatea rurală” nu sunt definite. Cerința ca activitățile să fie desfășurate „în mod uzual și permanent” (alin. 2) se bate cap în cap cu obiceiurile tradiționale de la art. 3 lit. b), care sunt prin natura lor sezoniere.",
+        "Legea nu spune dacă certificatul ține loc de autorizarea ca PFA/II (OUG 44/2008). Nu derogă nici de la igiena alimentară (pentru degustări), nici de la regulile de siguranță și asigurare a vizitatorilor, nici de la contribuțiile sociale: pentru activități independente, CASS are în regimul general o bază minimă de calcul, care poate face participarea nerentabilă pentru o gospodărie cu vizitatori ocazionali.",
+        "Art. 5 lit. g): operatorul privat transmite ANAF date despre veniturile persoanelor fizice și „situații financiare” autorităților locale. Legea nu precizează ce date se transmit, cine răspunde de ele, cât timp se păstrează și cine are acces la ele.",
+        "Art. 4 alin. (1), art. 7 și art. 8: platforma, cursurile gratuite, programele de finanțare și campaniile de promovare costă bani publici, dar legea nu indică sursa de finanțare. Registrul digital și certificatele sunt sarcini noi pentru primării, fără resurse alocate.",
+        "Partea bună: nu există sancțiuni, taxe noi sau obligații pentru cine nu participă. Participarea e voluntară, iar impozitarea pe normă poate fi simplă și ieftină pentru gospodăriile mici, dacă normele sunt stabilite rezonabil."
       ],
-      "blindSpotsCaught": "Art. 5 lit. f) prevede că operatorul privat al platformei încasează contravaloarea serviciilor de la vizitatori și o virează ulterior persoanei fizice. Conform Directivei (UE) 2015/2366 (PSD2) și Legii nr. 209/2019, colectarea de fonduri de la plătitori și transferul lor către beneficiari de către un intermediar constituie un serviciu de plată reglementat, care nu poate fi prestat de un simplu operator IT fără autorizație BNR sau fără integrarea unui procesator licențiat cu conturi segregabile.",
-      "constitutionalityNote": "Ridică probleme de previzibilitate (art. 1 alin. 5 și art. 139 alin. 1 din Constituție) prin art. 3 alin. (2), care prevede că lista detaliată a activităților eligibile (ce atrag un regim fiscal derogatoriu conform art. 6) este pur și simplu „prezentată pe Platforma națională”, fără a fi stabilită prin lege sau măcar prin hotărâre a Guvernului. De asemenea, art. 6 alin. (2) derogă de la Codul fiscal fără respectarea regulilor de tehnică legislativă și fără corelare cu statutul persoanei fizice neînregistrate la ONRC.",
-      "euLawNote": "Sub incidența Directivei (UE) 2015/1535 (procedura TRIS) și a Directivei 2006/123/CE privind serviciile, crearea unui canal digital exclusiv operat de un concesionar privat care condiționează accesul la regimul simplificat și la programul național ridică probleme de proporționalitate. Totodată, intermedierea plăților la art. 5 lit. f) intră sub incidența Directivei (UE) 2015/2366 (PSD2) și a Regulamentului (UE) 2019/1150 (P2B).",
+      "blindSpotsCaught": "Art. 5 lit. f) ascunde trei probleme juridice. (1) Dacă operatorul e plătit din comisioanele vizitatorilor și își asumă riscul de exploatare, contractul e o concesiune de servicii (Legea 100/2016, Directiva 2014/23/UE), nu o „licitație publică” obișnuită. (2) Încasarea banilor în numele gospodarilor și virarea lor ulterioară e un serviciu de plată (Directiva 2015/2366): operatorul are nevoie de licență, de un procesator autorizat sau de încadrarea strictă în excepția agentului comercial. (3) Ca platformă prin care persoane fizice vând servicii, operatorul intră sub obligațiile de raportare DAC7 (Directiva 2021/514), pe care legea nu le corelează cu raportarea către ANAF de la lit. g). În plus, derogarea fiscală e plasată în afara Codului fiscal, iar legea nu spune din ce an se aplică normele.",
+      "constitutionalityNote": "Art. 1 alin. (5), claritate și previzibilitate: termeni nedefiniți, o listă de activități care trăiește pe un site și un certificat fără procedură, termen sau cale de contestare. Art. 56 și art. 139 alin. (1): impozitele se stabilesc prin lege. CCR a acceptat ca normele de venit să fie fixate prin acte administrative în limitele legii, dar aici legea mută competența la un minister sectorial fără niciun criteriu, ceea ce slăbește previzibilitatea sarcinii fiscale. Art. 138 alin. (5) și art. 111 alin. (1): legea introduce cheltuieli noi (platformă, cursuri, programe de finanțare) fără sursă de finanțare. Lipsa sursei și a informării Guvernului este un motiv clasic de neconstituționalitate în jurisprudența CCR. Art. 120 și art. 9 din Carta europeană a autonomiei locale: primăriile primesc sarcini noi fără resurse. Textul a devenit deja Legea 139/2026, deci controlul a priori nu mai e posibil. Rămân excepția de neconstituționalitate și corectarea prin lege de modificare sau prin normele metodologice de la art. 9.",
+      "euLawNote": "Directiva 2018/958 nu se aplică, fiindcă legea nu reglementează o profesie și certificatul nu cere calificări. Contează în schimb Directiva serviciilor 2006/123/CE (OUG 49/2009): dacă certificatul devine condiție pentru a presta, e o schemă de autorizare și trebuie să aibă criterii clare, termen de răspuns și aprobare tacită, iar legea nu le are. TRIS 2015/1535: o platformă de stat operată prin contract nu impune reguli altor servicii ale societății informaționale, așa că notificarea nu pare necesară. Ar deveni necesară dacă normele ar face platforma canal obligatoriu sau ar impune cerințe altor platforme de rezervări. Alte repere relevante: concesiunile (Directiva 2014/23/UE), serviciile de plată (Directiva 2015/2366), DAC7 (Directiva 2021/514), GDPR art. 6 alin. (3) pentru transferurile de date către ANAF și primării, și regula de minimis (Reg. 2023/2831) pentru programele de finanțare acordate gospodăriilor, care sunt întreprinderi în sensul dreptului concurenței.",
       "senatForm": {
-        "articleRef": "Art. 4 alin. (2), Art. 5 lit. f) și Art. 6",
-        "proposalContent": "La art. 4 alin. (2) și art. 5 lit. f), se elimină comisionul de intermediere încasat de operatorul privat de la gospodării, plățile procesându-se direct către beneficiari. La art. 6 alin. (1), impozitarea la normă de venit se aplică doar după depășirea unui plafon anual neimpozabil de 10.000 lei încasați efectiv, sub care nu se datorează impozit.",
-        "argumentation": "Platforma este dezvoltată din bani publici de MADR (art. 4 alin. 1), deci este nejustificat ca un operator privat monopolist să perceapă comision din încasările țăranilor. Totodată, impozitarea direct la normă de venit (art. 6) obligă gospodăria la plata unui impozit anual fix chiar dacă nu a avut niciun vizitator tot anul, transformând sprijinul într-o capcană fiscală.",
-        "otherComments": "Art. 3 alin. (2) lasă stabilirea listei detaliate de activități eligibile direct pe site, fără act normativ, contrar art. 1 alin. (5) din Constituție. De asemenea, încasarea și virarea banilor de către un operator privat (art. 5 lit. f) constituie serviciu de plată reglementat de Legea nr. 209/2019 (Directiva PSD2), necesitând procesator autorizat de BNR."
-      }
-    },
-    "claude": {
-      "model": "claude",
-      "status": "ok",
-      "durationMs": 55545,
-      "riskScore": 4,
-      "riskLevel": "yellow",
-      "plainTitle": "Gospodăriile de la țară pot primi turiști contra cost, cu un certificat de la primărie și o platformă online națională",
-      "verdictShort": "Ideea este utilă și simplifică accesul gospodăriilor mici la turismul rural, dar execuția are goluri. Banii vizitatorilor trec printr-un singur operator privat, cu comision nelimitat. Lista activităților permise stă pe un site, nu într-un act normativ. Normele de venit le fixează Ministerul Agriculturii, nu Fiscul.",
-      "initiatorClaim": "Inițiatorii spun că gospodăriile obișnuite sunt excluse din turism de regulile făcute pentru pensiuni și ferme clasificate. Ei propun un cadru simplificat: certificat de la primărie, platformă națională de rezervări și impozitare pe normă de venit.",
-      "realityCheck": "Legea creează un registru local digital și un certificat emis de primărie. Mai creează o platformă MADR administrată de un operator privat ales prin licitație, care încasează plățile, reține un comision fixat doar prin caietul de sarcini și apoi virează banii gospodarului. Textul nu reglementează cazarea și nici siguranța vizitatorilor, răspunderea pentru accidente sau igiena alimentelor, deși Expunerea de motive invocă gastronomia. Nu spune nici dacă gospodarul poate lucra și în afara platformei. Impozitarea pe normă de venit este simplă, dar poate depăși venitul real al celor care primesc vizitatori ocazional, deși platforma cunoaște exact încasările.",
-      "affectedGroups": [
-        "Agricultură & Mediu",
-        "IMM & Antreprenori",
-        "Contabili & Fiscalitate",
-        "IT & AI",
-        "Proprietari & Imobiliare"
-      ],
-      "keyFindings": [
-        "Art.3 alin.(2): lista detaliată a activităților eligibile este doar „prezentată pe Platformă”. Nicio normă nu stabilește cine o aprobă și cum se modifică. Conținutul obligației ajunge să depindă de un site administrat de un operator privat.",
-        "Art.4 alin.(2) și art.5 lit.f): un singur operator privat încasează contravaloarea serviciilor și adaugă un comision stabilit „conform caietului de sarcini”. Lipsesc plafonul comisionului, termenul de virare a banilor și garanțiile pentru fondurile clienților.",
-        "Art.6 alin.(2): prin derogare de la art.69 alin.(2) din Codul fiscal, normele de venit se stabilesc prin ordin al ministrului agriculturii, nu de structurile fiscale. Textul nu prevede avizul Ministerului Finanțelor și nu tratează contribuțiile CASS/CAS.",
-        "Art.2: textul nu spune cine verifică sau poate refuza certificatul, ce valabilitate are și când poate fi retras. Formula „în mod uzual și permanent” rămâne nedefinită.",
-        "Art.7: statul promite cursuri gratuite și programe de finanțare, iar art.4 prevede dezvoltarea platformei de către MADR. Textul legii nu identifică nicio sursă de finanțare."
-      ],
-      "blindSpotsCaught": "Operatorul încasează bani în numele gospodarilor și îi virează ulterior (art.5 lit.f). Aceasta seamănă cu un serviciu de plată (remitere de bani) în sensul Legii nr.209/2019 / PSD2, care cere autorizare BNR sau un prestator autorizat. Legea nu spune nimic despre asta. Platforma ar fi și piață online în sensul Regulamentului (UE) 2022/2065 (DSA), cu obligații de trasabilitate a comercianților. Transmiterea datelor către ANAF și autoritățile locale (art.5 lit.g) nu are temei detaliat de prelucrare conform GDPR. Legea fiind deja promulgată (Lege 139/2026), corecțiile mai pot veni doar prin normele metodologice (art.9) sau printr-o lege de modificare.",
-      "constitutionalityNote": "Nu apar vicii majore de neconstituționalitate. Există însă riscuri de previzibilitate (art.1 alin.5): lista activităților eligibile nu are forță normativă (art.3 alin.2), iar criteriile certificatului sunt neclare. La art.6 alin.(2), stabilirea elementelor de calcul ale impozitului prin ordin al unui minister nefiscal se poate apăra prin delegarea din Codul fiscal, dar e discutabilă față de art.139 alin.(1), care cere ca impozitele să fie stabilite prin lege. Art.7 și art.4 generează cheltuieli fără sursă de finanțare indicată în lege (art.138 alin.5). Comisionul nelimitat al unui operator unic poate afecta libertatea economică și concurența loială (art.45, art.135 alin.2 lit.a).",
-      "euLawNote": "Directiva 2018/958 are relevanță redusă: certificatul nu este o calificare profesională reglementată. Mai relevantă este Directiva 2006/123 (servicii): certificatul este o schemă de autorizare și trebuie să rămână nediscriminatoriu, proporțional și cu criterii clare. TRIS (2015/1535): platforma este un instrument al statului, deci probabil nu e regulă tehnică notificabilă. Notificarea ar deveni necesară dacă normele ar obliga gospodarii să vândă exclusiv prin ea, excluzând alte platforme. Operatorul trebuie să respecte DSA și PSD2. Atribuirea și plata operatorului trebuie să respecte achizițiile publice și regulile privind ajutorul de stat.",
-      "senatForm": {
-        "articleRef": "Art.5 lit.f) – încasarea plăților",
-        "proposalContent": "f) facultativ, la opțiunea beneficiarului, încasarea de la vizitatori a contravalorii serviciilor printr-un prestator de servicii de plată autorizat conform Legii nr.209/2019, cu comision de intermediere plafonat prin hotărârea de la art.9 și virarea sumelor în maximum 7 zile lucrătoare; beneficiarul poate încasa și direct.",
-        "argumentation": "Textul actual permite unui singur operator privat să încaseze toți banii vizitatorilor, cu comision stabilit doar prin caietul de sarcini, fără plafon și fără termen de virare. Încasarea în numele terților este serviciu de plată (PSD2) și cere autorizare. Caracterul opțional previne un monopol de facto și respectă art.45 din Constituție.",
-        "otherComments": "Legea fiind promulgată (Lege 139/2026), propunerea poate intra într-o lege de modificare sau în normele de la art.9. Se mai recomandă: lista activităților (art.3 alin.2) aprobată prin HG, nu doar afișată pe platformă; avizul MF pentru normele de venit (art.6 alin.2); reguli privind siguranța vizitatorilor și igiena alimentelor."
-      }
+        "articleRef": "Art. 5 lit. f) – încasări și comision operator",
+        "proposalContent": "Lit. f): încasarea de la vizitatori, într-un cont distinct, a prețului stabilit de beneficiar și virarea lui integrală către acesta în cel mult 10 zile lucrătoare de la prestare; comisionul operatorului, de cel mult 10% din preț, se afișează separat vizitatorului. Rezervarea prin platformă e opțională: beneficiarul poate încasa și direct.",
+        "argumentation": "Art.5 f) face ca banii fiecărei gospodării să treacă printr-un singur operator privat, cu un comision fixat doar în caietul de sarcini, fără plafon și fără termen de plată. Un cont distinct și un termen protejează gospodarii dacă operatorul întârzie sau intră în insolvență. Impozitul pe normă nu depinde de încasări, deci vânzarea directă nu scade încasările bugetului.",
+        "otherComments": "Textul a devenit Legea 139/2026, deci propunerea se poate prelua într-o lege de modificare. Tot acolo: lista activităților (art.3 alin.2) aprobată prin HG, nu doar afișată pe platformă; normele de venit (art.6 alin.2) cu avizul MF și criterii în lege; termen și motive de refuz pentru certificat (art.2); „uzual și permanent” (alin.2) exclude obiceiurile sezoniere."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "status": "ok",
-      "durationMs": 108195,
+      "durationMs": 104119,
+      "sourceEndMarker": "SF-E76DE1B0",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Vizite plătite în gospodării, printr-o platformă națională",
-      "verdictShort": "Programul poate ajuta gospodăriile să câștige din prezentarea tradițiilor, dar lasă insuficient reglementate comisionul intermediarului, eligibilitatea și fiscalitatea. Riscul este moderat: textul nu introduce sancțiuni sau interdicții generale, însă creează costuri și incertitudini evitabile.",
-      "initiatorClaim": "Inițiatorii urmăresc să permită gospodăriilor rurale să primească vizitatori prin proceduri simple, să obțină venituri suplimentare și să păstreze tradițiile. Promit promovare națională, rezervări online și un regim fiscal simplificat.",
-      "realityCheck": "Textul instituie înregistrarea la primărie, un certificat, registre digitale și o platformă dezvoltată de MADR, administrată de un operator privat selectat prin licitație. Platforma intermediază rezervări și încasări cu comision, iar veniturile sunt încadrate ca activități independente impozitate pe norme de venit, fără ca legea să garanteze un impozit redus sau să elimine expres celelalte obligații aplicabile. Nu rezultă explicit că toate tranzacțiile trebuie realizate prin platformă, dar nici nu sunt clarificate plățile directe, protecția sumelor încasate și raportul certificatului cu autorizările existente.",
+      "plainTitle": "Vizite plătite în gospodării rurale, printr-o platformă națională",
+      "verdictShort": "Programul poate ajuta gospodăriile să câștige din prezentarea tradițiilor, dar lasă insuficient precizate condițiile de participare, protecția încasărilor și costurile administrării. Riscul principal este dependența participanților de intermediarul platformei, combinată cu un regim fiscal care nu garantează avantaje gospodăriilor cu venituri mici.",
+      "initiatorClaim": "Inițiatorii urmăresc să deschidă turismul rural gospodăriilor obișnuite, prin formalități simple, promovare comună și impozitare simplificată. Ei anticipează venituri suplimentare și conservarea tradițiilor.",
+      "realityCheck": "Textul instituie înregistrarea la primărie, un certificat, registre digitale și o platformă administrată obligatoriu de un operator privat selectat prin licitație. Platforma permite rezervări și plăți, adaugă vizitatorului un comision și transmite informații financiare autorităților, iar veniturile gospodăriilor sunt încadrate la activități independente impozitate pe norme de venit. Legea nu acordă expres scutiri fiscale sau derogări de la autorizările sectoriale și nu garantează finanțări individuale, deși expunerea de motive promite eliminarea barierelor administrative.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "IT & AI",
         "Contabili & Fiscalitate",
-        "Proprietari & Imobiliare",
         "Agricultură & Mediu"
       ],
       "keyFindings": [
-        "Art. 2 introduce o procedură suplimentară pentru participarea la program, dar nu definește gospodăria rurală, titularul eligibil, documentele justificative, termenul de eliberare sau motivele de refuz ale certificatului. Nu instituie expres o taxă de înregistrare.",
-        "Art. 3 alin. (2) trimite lista detaliată a activităților la platformă, fără să precizeze cine o aprobă și prin ce act. Dacă lista stabilește efectiv eligibilitatea, publicarea pe un site nu poate înlocui temeiul normativ și procedura legală de adoptare.",
-        "Art. 4 alin. (2) concentrează administrarea platformei la un operator privat desemnat prin licitație. Aceasta nu dovedește un monopol asupra întregului agroturism, dar creează o poziție privilegiată în infrastructura programului; lipsesc garanții legale privind continuitatea serviciului și transferul datelor la schimbarea operatorului.",
-        "Art. 5 lit. f) prevede un comision de intermediere stabilit conform caietului de sarcini, fără plafon legal sau regulă expresă de afișare distinctă înaintea rezervării. Comisionul este un cost comercial, nu o taxă fiscală; termenul virării către gospodărie și regulile pentru anulări și rambursări rămân neprecizate.",
-        "Art. 6 nu introduce o scutire fiscală. Derogarea privește expres art. 69 alin. (2) din Codul fiscal; celelalte condiții, limite și obligații fiscale nu sunt înlăturate automat. Normele de venit pot fi dezavantajoase pentru gospodăriile cu puține vizite, în funcție de cuantum și de regulile generale aplicabile.",
-        "Art. 5 lit. g) prevede monitorizarea veniturilor pentru ANAF și transmiterea situațiilor financiare către autoritățile locale, fără să delimiteze datele, scopul concret al fiecărui transfer, destinatarii și durata păstrării. Aceste elemente trebuie corelate cu legislația fiscală și protecția datelor.",
-        "Art. 2, 4 și 7 generează cheltuieli pentru registre, platformă, administrare și instruire gratuită. Textul furnizat nu identifică sursa finanțării și nici distribuirea costurilor între bugetul central și bugetele locale; existența documentelor financiare în dosarul legislativ trebuie verificată separat.",
-        "Art. 9 acordă 90 de zile pentru norme, fără o dată distinctă de operaționalizare a programului. Lipsesc reguli tranzitorii pentru certificare, lansarea platformei și primul an fiscal, inclusiv situația în care termenul anual de stabilire a normelor de venit nu mai poate fi respectat."
+        "Art. 2: participarea presupune declarație și certificat, dar lipsesc definiția gospodăriei eligibile, criteriile specifice pentru emitere sau refuz și termenul special de soluționare. Dreptul administrativ general rămâne aplicabil; certificatul nu înlocuiește expres alte autorizații.",
+        "Art. 3 alin. (2): lista detaliată a activităților apare pe platformă, fără precizarea autorității care o aprobă și a actului juridic utilizat. Dacă lista decide eligibilitatea, modificarea unei pagini web nu poate substitui reglementarea accesibilă și previzibilă.",
+        "Art. 4 alin. (2) și art. 5 lit. f): un operator privat administrează platforma, iar comisionul este configurat prin caietul de sarcini. Lipsesc limite legale specifice ale comisionului, termenele de virare și regulile pentru rambursări sau încetarea contractului operatorului. Licitația asigură competiție pentru contract, dar nu garantează singură condiții echilibrate pentru gospodării.",
+        "Textul nu impune expres tuturor prestatorilor rurali să folosească platforma și nu interzice vânzarea directă. Prin urmare, nu rezultă un monopol legal asupra întregului agroturism; concentrarea intermedierii privește platforma programului.",
+        "Art. 6 alin. (2): derogarea vizează numai art. 69 alin. (2) din Codul fiscal și atribuie MADR stabilirea normelor și coeficienților. Nu rezultă o derogare generală de la celelalte obligații fiscale; impozitarea pe norme poate dezavantaja activitățile cu încasări mici, iar declarația anuală unică promisă în motivare nu este reglementată distinct aici.",
+        "Art. 5 lit. g): monitorizarea veniturilor pentru ANAF și transmiterea situațiilor financiare către autoritățile locale necesită delimitarea datelor, scopurilor, destinatarilor și responsabilităților. Nu rezultă că veniturile trebuie publicate pentru publicul larg.",
+        "Art. 4 și art. 7 generează cheltuieli pentru platformă, administrare, instruire și finanțare, iar art. 2 impune sarcini digitale primăriilor. Textul nu precizează sursele și dimensiunea finanțării; comisionul suportat de vizitatori nu dovedește acoperirea acestor costuri.",
+        "Art. 9 prevede numai adoptarea normelor metodologice în 90 de zile de la publicare. Nu stabilește o intrare în vigoare amânată până la apariția normelor, un calendar complet de operaționalizare sau dispoziții tranzitorii; textul nu conține sancțiuni, abrogări ori alte derogări exprese în afara celei fiscale."
       ],
-      "blindSpotsCaught": "Certificatul de la primărie atestă participarea la program, dar textul nu îl transformă expres într-o autorizație care înlocuiește înregistrarea economică sau avizele sectoriale. Promisiunile despre gastronomie, produse ecologice ori primirea turiștilor nu creează derogări de la regulile alimentare, turistice și de mediu. De asemenea, stadiul indicat, Lege 139/2026, înseamnă că o intervenție actuală trebuie raportată la legea promulgată, nu la termenul de amendamente din martie. Verificarea externă nu a fost disponibilă; evaluarea privește exclusiv textul și metadatele furnizate.",
-      "constitutionalityNote": "Art. 1 alin. (5) este reperul principal: eligibilitatea, efectele certificatului, autoritatea care stabilește activitățile și circuitul încasărilor necesită reguli previzibile. Art. 23 alin. (12) nu este incident direct, deoarece textul nu instituie pedepse. Delegarea către MADR a stabilirii normelor de venit nu este automat neconstituțională, dar trebuie analizată prin art. 56 și art. 139, în raport cu limitele și criteriile păstrate în legislația fiscală. Cheltuielile impun verificarea respectării art. 138 alin. (5), iar eventualele implicații bugetare atrag verificarea solicitării informării Guvernului potrivit art. 111 alin. (1). Absența sursei de finanțare din fragmentul furnizat nu dovedește singură un viciu al întregii proceduri. Concurența și libertatea economică, protejate de art. 135 și art. 45, justifică reguli clare pentru acces și intermediere.",
-      "euLawNote": "Directiva (UE) 2018/958 privește restricțiile asupra profesiilor reglementate, în contextul calificărilor profesionale; certificatul descris nu presupune o calificare, astfel că directiva nu este automat aplicabilă. Pentru concurență sunt relevante transparența selecției operatorului, accesul nediscriminatoriu și proporționalitatea eventualelor exclusivități; calificarea contractului drept achiziție sau concesiune depinde de remunerare și de transferul riscului de operare. În privința Directivei (UE) 2015/1535, simpla creare a unei platforme nu demonstrează obligația notificării TRIS: trebuie stabilit dacă dispozițiile constituie reguli privind accesul la sau exercitarea serviciilor societății informaționale, vizate specific, și dacă sunt incidente excepții. Textul nu reglementează AI. Prelucrarea și transmiterea datelor trebuie să respecte Regulamentul (UE) 2016/679, iar încasarea și virarea banilor trebuie organizate conform regimului serviciilor de plată; atribuirea contractului nu conferă, singură, autorizarea necesară unui prestator de plăți.",
+      "blindSpotsCaught": "Certificatul de la primărie atestă o situație administrativă, fără să creeze expres o excepție de la regulile aplicabile alimentației, cazării sau altor activități autorizate. Lista online nu trebuie transformată într-un instrument prin care operatorul privat decide cine poate participa. Procedural, dacă stadiul indicat, «Lege 139/2026», este confirmat, dosarul legislativ încheiat nu mai poate primi amendamente; propunerea ar necesita o inițiativă de modificare a legii.",
+      "constitutionalityNote": "Art. 1 alin. (5) din Constituție este relevant pentru criteriile de acces, statutul listei online și delimitarea atribuțiilor ministerului și operatorului. Normele metodologice pot detalia proceduri, dar nu pot crea independent condiții esențiale de eligibilitate sau obligații fără suport legal. Delegarea stabilirii normelor fiscale nu este automat neconstituțională; trebuie examinată împreună cu garanțiile rămase în Codul fiscal, prin raportare la art. 56 și art. 139. Cheltuielile prevăzute justifică verificarea documentației bugetare și a respectării art. 111 alin. (1) și art. 138 alin. (5); lipsa documentelor din materialul furnizat nu dovedește singură încălcarea Constituției. Art. 23 alin. (12), privind legalitatea pedepselor, nu are incidență directă deoarece textul nu instituie pedepse. Evaluarea privește forma Senatului furnizată; verificarea online a stadiului și a versiunilor actuale ale normelor externe nu a fost disponibilă.",
+      "euLawNote": "Directiva (UE) 2018/958 privește testarea proporționalității restricțiilor privind profesiile reglementate, nu orice restricție economică. Certificatul descris nu condiționează accesul de calificări profesionale, astfel că aplicabilitatea directivei nu rezultă din text. Pentru Directiva (UE) 2015/1535, rezervarea și intermedierea online justifică examinarea existenței unor norme privind serviciile societății informaționale: simpla creare a unei platforme publice nu demonstrează automat obligația notificării TRIS, iar materialul furnizat nu permite constatarea unei notificări omise. Trebuie verificate și proporționalitatea formalităților în raport cu Directiva 2006/123/CE, regulile achizițiilor sau concesiunilor după structura contractului, protecția consumatorilor și GDPR. Încasarea și virarea banilor necesită o soluție conformă cadrului serviciilor de plată; desemnarea operatorului prin licitație nu îi conferă, prin ea însăși, autorizare financiară. Nu este demonstrată o încălcare a dreptului concurenței doar prin existența unui singur administrator al platformei.",
       "senatForm": {
-        "articleRef": "Art. 5 lit. e)-g)",
-        "proposalContent": "e) rezervarea și plata online, fără a exclude contractarea și plata directă către gospodării; f) procesarea plăților prin prestatori autorizați și afișarea distinctă a comisionului înaintea rezervării; g) transmiterea către ANAF și autoritățile locale numai a datelor necesare atribuțiilor lor legale, cu respectarea legislației privind protecția datelor.",
-        "argumentation": "Textul clarifică libertatea gospodăriilor de a încasa direct, transparența costului intermedierii și folosirea prestatorilor autorizați pentru plăți. Limitarea raportării la datele necesare atribuțiilor legale reduce colectarea excesivă și riscul unor practici administrative neunitare.",
-        "otherComments": "Stadiul indicat, Lege 139/2026, presupune folosirea unei inițiative de modificare a legii, nu a unui amendament la dosarul închis. Un cetățean poate transmite propunerea comisiei, iar un parlamentar o poate susține legislativ. Numerotarea și redactarea trebuie confruntate cu forma promulgată, care nu a putut fi verificată extern."
-      }
+        "articleRef": "Art. 5 lit. f)",
+        "proposalContent": "f) încasarea plăților prin prestatori de servicii de plată autorizați potrivit legii și virarea sumelor către participanți în maximum 5 zile lucrătoare de la încasare. Comisionul, criteriu de atribuire a contractului, se afișează înaintea rezervării. Participanții pot presta și încasa servicii prin alte canale, fără comision către operator;",
+        "argumentation": "Încasarea centralizată creează dependență de intermediar. Transparența comisionului, evaluarea sa la atribuirea contractului, termenul de virare și libertatea folosirii altor canale protejează gospodăriile și vizitatorii. Utilizarea prestatorilor autorizați clarifică mecanismul de plată.",
+        "otherComments": "Propunerea privește forma Senatului. Dacă stadiul «Lege 139/2026» este confirmat, amendamentul nu mai poate fi introdus în dosarul încheiat; textul poate fundamenta o inițiativă de modificare, după confruntarea cu forma publicată în Monitorul Oficial."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-10-30T09:51:38.759Z",
+      "method": "first-14k",
+      "textChars": null,
+      "form": "senat",
+      "agyModel": "gemini-4-argon-high",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 5
+      },
+      "corrections": 0,
+      "replacedAt": "2026-11-26T16:13:45.117Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

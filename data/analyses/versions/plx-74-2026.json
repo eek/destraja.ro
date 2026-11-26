@@ -1,7 +1,7 @@
 {
   "slug": "plx-74-2026",
   "billId": "Pl-x 74/2026",
-  "updatedAt": "2026-11-09T08:31:15.363Z",
+  "updatedAt": "2026-11-26T16:05:23.435Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/70/4/pl68.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.5,
       "riskLevel": "yellow",
-      "plainTitle": "Institutul Revoluției din 1989 devine Agenție cu șef numit de Parlament",
-      "summaryTlDr": "Intenția e rezonabilă: o instituție mai suplă, axată pe arhive și educație. Textul e însă scris neglijent: numește greșit instituția pe care o reorganizează, se contrazice la buget și lasă șeful unei instituții de memorie revocabil pentru „afectarea reputației”. Nu atinge direct cetățenii sau firmele; riscul ține de calitatea legii și de politizare.",
+      "plainTitle": "Institutul Revoluției din 1989 devine agenție sub controlul Parlamentului",
+      "summaryTlDr": "Reorganizarea are un scop declarat rezonabil: mai puțini bani pe administrație, mai multă cercetare și educație. Textul are însă termene care se contrazic și o dată de pornire fixă, probabil depășită, așa că Institutul s-ar putea desființa înainte să existe conducerea, regulamentul și evaluarea personalului Agenției. Impactul asupra cetățenilor e mic, dar riscul pentru angajați și pentru independența cercetării e real.",
       "scores": {
-        "agy": 5,
+        "agy": null,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl074_cd074_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Institutul Revoluției devine agenție condusă de un președinte numit și revocat de Parlament",
-      "summaryTlDr": "Reorganizarea nu costă nimic direct cetățenii sau firmele, dar textul e scris neglijent: greșește chiar numele instituției pe care o reorganizează. În plus, dă Parlamentului pârghii politice largi asupra unei instituții care ar trebui să facă cercetare istorică independentă.",
+      "plainTitle": "Institutul Revoluției devine «Agenția pentru Memoria Revoluției», condusă și controlată de Parlament",
+      "summaryTlDr": "Proiectul nu afectează direct cetățenii sau firmele. Construcția instituțională însă e contradictorie: agenția e declarată «autonomă», dar Parlamentul îi numește și îi revocă șeful, îi aprobă ROF-ul și organigrama, iar banii vin prin Guvern. Personalul ar fi supus unei evaluări cu criterii nescrise în lege, iar termenele se bat cap în cap.",
       "scores": {
         "agy": 5,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -44,102 +48,77 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Adoptat tacit de Cameră fără schimbări de fond: rămân finanțarea incoerentă și revocarea vagă",
-      "summary": "Camera Deputaților a adoptat proiectul tacit, în forma inițiatorului. S-au schimbat doar punctuația, aranjarea și ortografia. Rămân problemele: finanțare prin SGG, dar cu ordonator principal propriu, și revocarea președintelui pentru „afectarea reputației”.",
+      "headline": "Adoptat tacit de Cameră în forma inițiatorului; textul legii a rămas neschimbat",
+      "summary": "Camera nu a votat textul: proiectul a fost adoptat tacit, în forma inițiatorului. Diferențele sunt doar de redactare, deci riscurile rămân: Institutul poate dispărea înainte ca Agenția să aibă conducere, iar angajații pot fi concediați după evaluare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Finanțată prin bugetul SGG, dar cu ordonator principal de credite propriu",
+            "text": "Angajații Institutului pot fi concediați după o evaluare cu criterii stabilite doar prin ROF",
             "major": true,
-            "article": "art. 5, art. 7 alin. (4), art. 16 alin. (1)"
+            "article": "art. 25 alin. (1)–(3)"
           },
           {
-            "text": "Președintele poate fi revocat pentru „afectarea reputației”, criteriu vag, fără procedură",
+            "text": "Pornire legată de bugetul pe 2026, poate trecut: Institutul dispare înainte de numirea conducerii",
             "major": true,
-            "article": "art. 7 alin. (6) lit. d)"
+            "article": "art. 27 alin. (1), art. 24 alin. (2)"
           },
           {
-            "text": "Institutul reorganizat e numit greșit față de Legea nr. 556/2004",
+            "text": "Continuitatea personalității juridice contrazice desființarea de drept a Institutului",
             "major": true,
-            "article": "art. 1 alin. (1), art. 3 pct. 3 și 7, art. 6 alin. (2)"
+            "article": "art. 1 alin. (2), art. 24 alin. (2)"
           },
           {
-            "text": "Angajații Institutului pot rămâne nepreluați după o evaluare cu criterii fixate prin ROF",
+            "text": "Președintele e ordonator principal, dar banii vin prin SGG: răspunderea pentru cheltuieli e neclară",
             "major": true,
-            "article": "art. 25 alin. (1)-(3)"
+            "article": "art. 7 alin. (4), art. 15, art. 16"
           },
           {
-            "text": "Comisia comună de control nu există; numirea președintelui poate rămâne blocată",
-            "major": false,
-            "article": "art. 3 pct. 5, art. 7, art. 10, art. 14"
+            "text": "Legea prevede doar personal contractual, dar vorbește și de funcționari publici",
+            "major": true,
+            "article": "art. 9 alin. (1), art. 3 pct. 11, art. 25 alin. (3)"
           },
           {
-            "text": "Planul anual al Agenției urmează „direcțiile stabilite de Parlament”",
-            "major": false,
-            "article": "art. 3 pct. 13"
-          },
-          {
-            "text": "Președintele poate fi membru de partid; interzise doar funcțiile de conducere",
-            "major": false,
-            "article": "art. 7 alin. (3) lit. a)"
-          },
-          {
-            "text": "Consiliul Științific doar avizează; nu are rol în numirea sau revocarea președintelui",
-            "major": false,
-            "article": "art. 19, art. 22"
-          },
-          {
-            "text": "Legea nu fixează un plafon de posturi; numărul îl stabilește ROF-ul",
-            "major": false,
-            "article": "art. 10"
-          },
-          {
-            "text": "Orice reorganizare internă cere hotărâre a Parlamentului pentru ROF și organigramă",
-            "major": false,
-            "article": "art. 11 alin. (2), art. 12 alin. (4)"
-          },
-          {
-            "text": "Termen contradictoriu pentru ROF: de la numirea președintelui ori de la intrarea în vigoare",
+            "text": "Termene incompatibile pentru ROF; niciun termen pentru numirea președintelui",
             "major": false,
             "article": "art. 11 alin. (1), art. 26 alin. (1), art. 29 alin. (1)"
           },
           {
-            "text": "Agenția pornește la intrarea în vigoare a bugetului pe 2026, dată deja trecută",
+            "text": "Patrimoniul se transferă în 45 de zile, posibil către o Agenție fără conducere",
             "major": false,
-            "article": "art. 27 alin. (1)"
+            "article": "art. 25 alin. (4)"
           },
           {
-            "text": "Coordonatorul tranzitoriu e desemnat diferit în două articole",
+            "text": "Doi coordonatori tranzitorii, numiți de surse parlamentare diferite, pentru aceeași perioadă",
             "major": false,
             "article": "art. 14 alin. (5), art. 27 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Personalul preluat își păstrează drepturile salariale și vechimea în muncă",
+            "text": "Contractele, concesiunile și închirierile Institutului continuă cu Agenția în aceleași condiții",
+            "major": true,
+            "article": "art. 1 alin. (3), art. 6 alin. (4)"
+          },
+          {
+            "text": "Angajații preluați își păstrează drepturile salariale și vechimea în muncă",
             "major": true,
             "article": "art. 25 alin. (2)"
           },
           {
-            "text": "Agenția preia toate drepturile și obligațiile Institutului, cu continuitatea personalității juridice",
+            "text": "Angajare prin concurs sau examen, după competență, integritate și experiență",
             "major": false,
-            "article": "art. 1 alin. (2)-(3)"
+            "article": "art. 9 alin. (2)"
           },
           {
-            "text": "Consiliu Științific cu membri de la Academie, universități și organizații de revoluționari",
+            "text": "Președintele: fără condamnări pentru corupție, fără funcții de partid, revocabil pentru abateri",
             "major": false,
-            "article": "art. 20 alin. (2)"
+            "article": "art. 7 alin. (2), (3), (6)"
           },
           {
-            "text": "Raport anual public până la 31 martie și situații financiare publicate",
+            "text": "Raport anual public, situații financiare pe site și control al Curții de Conturi",
             "major": false,
-            "article": "art. 7 alin. (7), art. 18 alin. (2)"
-          },
-          {
-            "text": "Execuția bugetară e controlată de Curtea de Conturi",
-            "major": false,
-            "article": "art. 16 alin. (3)"
+            "article": "art. 7 alin. (7), art. 16 alin. (3), art. 18 alin. (2)"
           },
           {
             "text": "Donațiile și sponsorizările nu pot afecta independența științifică a Agenției",
@@ -147,36 +126,32 @@
             "article": "art. 17 alin. (3)"
           },
           {
-            "text": "Acces public la Arhiva Revoluției, în condițiile legii",
+            "text": "Acces public la arhiva Revoluției, cu protecția datelor personale și informațiilor clasificate",
             "major": false,
-            "article": "art. 13 lit. c)"
+            "article": "art. 13 lit. c), art. 25 alin. (5)"
           },
           {
-            "text": "Instituțiile publice trebuie să dea Agenției copii ale arhivelor relevante",
+            "text": "Consiliu Științific neplătit, din Academie, universități și organizații de revoluționari",
             "major": false,
-            "article": "art. 30 alin. (4)"
-          },
-          {
-            "text": "Mandat de 4 ani, reînnoibil o singură dată",
-            "major": false,
-            "article": "art. 7 alin. (1)"
-          },
-          {
-            "text": "Personal de specialitate angajat prin concurs, pe criterii de competență",
-            "major": false,
-            "article": "art. 9 alin. (2)"
+            "article": "art. 20"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 21,
-        "removed": 12,
-        "same": 0.89
+        "added": 5,
+        "removed": 3,
+        "same": 0.97
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T14:00:50.405Z"
+      "schema": 4,
+      "basis": {
+        "a": "b0c3e6e9ab3980af",
+        "b": "b71ef9ea4faa6bb9",
+        "findings": "8e6ba4e0ecb80353",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:05:23.435Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "slug": "plx-432-2026",
   "billId": "PL-x 432/2026",
-  "updatedAt": "2026-11-11T13:45:19.496Z",
+  "updatedAt": "2026-11-26T16:05:45.482Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L224FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 4.5,
       "riskLevel": "yellow",
-      "plainTitle": "Subvenție pentru fermele de porci, după criza pestei porcine din 2025–2026",
-      "summaryTlDr": "Ajutorul are un scop legitim și un buget modest (140,9 mil. lei). Textul pare însă copiat dintr-o schemă mai veche: trimite la bugetul pe 2024, cere plăți „în fiecare an” până în 2030 pentru o perioadă deja încheiată și dă banii după capacitatea fermei, nu după pierderi, ceea ce poate bloca sau întârzia aprobarea Comisiei Europene.",
+      "plainTitle": "Bani de la stat pentru crescătorii de porci loviți de pesta porcină africană",
+      "summaryTlDr": "Ajutorul răspunde unei crize reale, dar textul e construit pe un model vechi. Plătește după numărul de locuri din adăposturi, nu după pierderea reală, și lasă neclar dacă banii vin o dată sau în fiecare an până în 2030. Finanțarea e legată de bugetul pe 2024, iar gospodăriile invocate în expunere nu primesc nimic.",
       "scores": {
-        "agy": 5,
+        "agy": null,
         "claude": 4,
-        "codex": 6
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/30/2/se475.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.7,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Bani de la stat pentru fermierii de porci loviți de pesta porcină (100 euro/UVM, maximum 250.000 euro per fermă)",
-      "summaryTlDr": "Scopul este legitim și util pentru un sector afectat real, însă textul are defecte tehnice serioase. Finanțarea trimite la bugetul pe 2024, lipsește o clauză care să condiționeze plata de aprobarea Comisiei Europene, iar ajutorul se plătește pe capacitate, nu pe pierderi dovedite. Toate acestea expun chiar beneficiarii la recuperarea banilor.",
+      "plainTitle": "Bani de la stat pentru fermele de porci lovite de pesta porcină (martie 2025 – februarie 2026)",
+      "summaryTlDr": "Un ajutor util și așteptat pentru crescătorii de porci, dar scris în grabă. Trimite la bugetul pe 2024, invocă un temei european nepotrivit și împarte banii după locurile din hale, nu după pagubele reale. Riscul nu e un abuz, ci ca plata să întârzie sau să meargă la fel la fermele neatinse de pestă ca la cele lovite.",
       "scores": {
-        "agy": 6,
-        "claude": 5,
+        "agy": null,
+        "claude": 4,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl432_cam_buna.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Statul decontează fermelor de porci costurile de biosecuritate contra pestei porcine (2023–2026)",
-      "summaryTlDr": "Fermele de porci primesc un sprijin util, dar legea adoptată nu mai e proiectul depus. Ea decontează biosecuritatea pe 2023–2026 în loc să compenseze pierderile, nu dă nimic gospodăriilor invocate în motivare și ia cei 304 milioane de lei doar din bugetul pe 2026, care se încheie înainte ca Bruxelles-ul să aprobe schema.",
+      "plainTitle": "Bani de la stat pentru fermele de porci: decontarea cheltuielilor cu biosecuritatea împotriva pestei porcine (2023–2026)",
+      "summaryTlDr": "Este o schemă de sprijin utilă pentru un sector lovit de pesta porcină, dar textul adoptat promite o altă perioadă și alt obiect decât titlul oficial. Are și o clauză de cumul nelimitat și o clauză care modifică automat legea după decizia Comisiei, ambele riscând blocarea la Bruxelles sau restituiri ulterioare.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,72 +65,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a lăsat fondul neschimbat; finanțarea rămâne legată de bugetul pe 2024, an închis",
-      "summary": "Senatul a făcut doar corecturi de redactare: diacritice, trimiteri, aranjarea formularelor. Fondul e neschimbat: banii vin tot din bugetul pe 2024, ajutorul se dă pe locuri de cazare, nu pe pagube, iar gospodăriile neautorizate rămân excluse.",
+      "headline": "Senatul a păstrat proiectul neschimbat: doar corecturi de formă, problemele de bani rămân",
+      "summary": "Senatul a lăsat proiectul aproape cuvânt cu cuvânt; s-au corectat doar greșeli de scriere și formularul de cerere. Rămân problemele: banii vin din bugetul pe 2024, deja închis, termenele «în fiecare an» sunt neclare, iar ajutorul se dă pe locuri de cazare, nu pe pierderi.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Banii sunt prevăzuți din bugetul MADR pe 2024, an bugetar deja închis",
+            "text": "Banii vin din bugetul MADR pe 2024, un an deja închis",
             "major": true,
             "article": "art. 4 alin. (6)"
           },
           {
-            "text": "Ajutorul se calculează pe locuri de cazare, nu pe pierderile dovedite",
+            "text": "Ajutor pe locuri de cazare, nu pe pierderi: fermele neatinse primesc la fel",
             "major": true,
-            "article": "art. 4 alin. (3) și (5)"
+            "article": "art. 4 alin. (3)"
           },
           {
-            "text": "Se aplică în toată țara, fără condiția de focar sau restricții la fermă",
+            "text": "Cereri «în fiecare an» pentru o perioadă trecută: plata unică sau anuală?",
             "major": true,
-            "article": "art. 1 alin. (6)"
+            "article": "art. 6 alin. (1)–(2)"
           },
           {
-            "text": "Gospodăriile fără exploatație autorizată sanitar-veterinar nu pot primi ajutorul",
+            "text": "Gospodăriile cu exploatații doar înregistrate, neautorizate, nu pot cere ajutorul",
             "major": true,
-            "article": "art. 3; art. 4 alin. (1) lit. a)"
+            "article": "art. 3, art. 4 alin. (1)"
           },
           {
-            "text": "Cumulul cu orice alte scheme de la buget e permis, fără limită",
-            "major": true,
-            "article": "art. 1 alin. (4)"
-          },
-          {
-            "text": "Nu e clar dacă ajutorul se plătește o dată sau în fiecare an",
-            "major": true,
-            "article": "art. 6; art. 1 alin. (2)"
-          },
-          {
-            "text": "Termenul fix de plată, 30 august, nu ține cont de decizia Comisiei Europene",
+            "text": "Schema durează până în 2030 sau până la o «interdicție de export» nedefinită",
             "major": false,
-            "article": "art. 6 alin. (2)"
+            "article": "art. 1 alin. (2)"
           },
           {
-            "text": "Formularul cere mișcarea efectivelor până la 1 decembrie 2026, nu 1 februarie 2026",
+            "text": "Activitatea pe 11 luni se dovedește cu mișcarea efectivelor dintr-o singură lună",
+            "major": false,
+            "article": "art. 5 alin. (1) lit. c)"
+          },
+          {
+            "text": "Plata depinde de decizia Comisiei Europene, care poate întârzia termenele",
+            "major": false,
+            "article": "art. 13 alin. (1)"
+          },
+          {
+            "text": "Formularul cere mișcarea efectivelor până la 1 decembrie 2026, nu 1 februarie",
             "major": false,
             "article": "anexa nr. 1"
           },
           {
-            "text": "Data verificării falimentului diferă: 1 februarie 2025 în lege, 1 martie 2025 în cerere",
+            "text": "Data verificării falimentului diferă: 1 februarie 2025 în lege, 1 martie în formular",
             "major": false,
             "article": "art. 4 alin. (1) lit. d)"
           },
           {
-            "text": "Greșeli de redactare noi: „territoriul”, „fi pot fi”",
+            "text": "Greșeli de redactare rămase: «fi pot fi», «territoriul», «accesorilor»",
             "major": false,
-            "article": "art. 1 alin. (6); art. 5 alin. (3)"
+            "article": "art. 1 alin. (6), art. 5 alin. (3), art. 12 alin. (8)"
           }
         ],
         "good": [
           {
-            "text": "Sumele primite nu pot fi poprite în executare silită",
+            "text": "Cuantum clar: 100 euro/UVM la curs fix de 5,0770 lei/euro",
             "major": true,
-            "article": "art. 1 alin. (8)"
+            "article": "art. 4 alin. (5) și (7)"
           },
           {
-            "text": "Plata devine obligatorie abia după decizia Comisiei Europene",
+            "text": "Buget total plafonat; dacă nu ajunge, toți primesc proporțional mai puțin",
             "major": true,
-            "article": "art. 13 alin. (1)"
+            "article": "art. 4 alin. (6), art. 7 alin. (3)"
           },
           {
             "text": "Plafon de 250.000 euro pe întreprindere",
@@ -132,29 +138,44 @@
             "article": "art. 4 alin. (4)"
           },
           {
-            "text": "Crescătorii care și-au schimbat activitatea după 1 martie 2025 rămân eligibili",
+            "text": "Banii primiți nu pot fi popriți în executarea silită a fermierului",
+            "major": true,
+            "article": "art. 1 alin. (8)"
+          },
+          {
+            "text": "Rămân eligibili și cei care și-au schimbat activitatea după 1 martie 2025",
             "major": true,
             "article": "art. 4 alin. (2)"
           },
           {
-            "text": "Dacă banii nu ajung, sumele se reduc proporțional pentru toți",
-            "major": false,
-            "article": "art. 7 alin. (3)"
+            "text": "Ajutorul luat fără drept se recuperează cu dobânzi și penalități",
+            "major": true,
+            "article": "art. 12 alin. (1)"
           },
           {
-            "text": "Cererile se pot trimite și prin fax, poștă sau e-mail",
+            "text": "Cine a cerut DR-06 nu mai redepune actele; APIA preia datele",
+            "major": false,
+            "article": "art. 5 alin. (2)"
+          },
+          {
+            "text": "Cererea se poate trimite și prin poștă, fax sau e-mail",
             "major": false,
             "article": "art. 5 alin. (3)"
           },
           {
-            "text": "Beneficiarii DR-06 nu redepun documentele deja depuse la APIA",
+            "text": "O singură cerere pentru toate exploatațiile, chiar din județe diferite",
             "major": false,
-            "article": "art. 5 alin. (2)"
+            "article": "art. 5 alin. (4)"
           },
           {
             "text": "Beneficiarii de peste 10.000 euro sunt publicați pe site-ul APIA",
             "major": false,
             "article": "art. 10 alin. (3)"
+          },
+          {
+            "text": "Contestație la APIA în 30 de zile, înainte de instanță",
+            "major": false,
+            "article": "art. 12 alin. (4)"
           }
         ],
         "partial": true
@@ -166,29 +187,35 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:42:54.040Z"
+      "basis": {
+        "a": "268f1c69ac91fe33",
+        "b": "9667fee28e12a4da",
+        "findings": "fccaa3a104ef69b6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:02:43.801Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Ajutorul pentru crescătorii de porci acoperă acum costuri dovedite de biosecuritate, nu locuri de cazare",
-      "summary": "Ajutorul nu mai e dat după locurile din fermă, ci pentru costuri de biosecuritate dovedite cu acte, din 2023–2026. Banii vin din bugetul pe 2026 (60 mil. euro) și se plătesc doar după aprobarea Comisiei Europene, dar suma pe cap de animal nu mai e în lege.",
+      "headline": "Ajutorul plătește acum costuri de biosecuritate dovedite, din bugetul pe 2026, nu locuri de cazare",
+      "summary": "Inițial, schema dădea o sumă fixă pe loc de cazare pentru pierderi din 2025–2026, cu bani din bugetul pe 2024, deja încheiat. Acum compensează costuri de biosecuritate dovedite cu acte (2023–2026), are 60 mil. euro pe 2026, dar suma maximă pe animal o stabilește ministerul prin ordin.",
       "changes": [
         {
-          "title": "Ajutor pentru costuri de biosecuritate, nu pe capacitate",
-          "text": "Art. 4: ajutorul nu mai compensează pierderi după locurile de cazare (UVM), ci costuri dovedite cu dezinfectanți, echipamente și sterilizarea furajelor, făcute între 31 august 2023 și 31 august 2026.",
-          "effect": "mai_bine",
+          "title": "Se plătesc costuri de biosecuritate, nu pierderi din pestă",
+          "text": "Art. 1 alin. (1): inițial se compensau pierderile din 1.03.2025–1.02.2026 cauzate de pestă și restricții; acum, costurile cu biosecuritatea din 31.08.2023–31.08.2026. Pierderile din restricții nu mai sunt acoperite.",
+          "effect": "neutru",
           "major": true,
-          "article": "art. 4 alin. (2)",
-          "before": "(3) Ajutorul de stat prevăzut la art.1 alin.(1) se acordă beneficiarilor, crescători de suine, pentru capacitatea de producție în condiții minime de bunăstare, deținută de beneficiar în perioada 1 martie 2025 - 1 februarie 2026, echivalent UVM",
-          "after": "pentru costurile implementării măsurilor de biosecuritate pentru prevenirea și controlul pestei porcine africane, respectiv costurile cu dezinfectanții, echipamentele de protecție, sterilizarea furajului, sterilizarea materialelor higroscopice",
+          "article": "art. 1 alin. (1)",
+          "before": "în vederea compensării parțiale a pierderilor aferente perioadei 1 martie 2025 - 1 februarie 2026, generate de evoluția și extinderea pestei porcine africane, precum și de restricțiile impuse în acest context",
+          "after": "în vederea compensării costurilor măsurilor de biosecuritate aplicate în contextul evoluției pestei porcine africane aferente perioadei 31 august 2023 – 31 august 2026",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Banii vin din bugetul pe 2026, nu 2024",
-          "text": "Art. 4 alin. (7): suma totală crește de la 140,9 la 304,6 mil. lei (60 mil. euro) și vine din bugetul MADR pe 2026, nu dintr-un an bugetar deja încheiat.",
+          "title": "Bani din bugetul pe 2026, nu din 2024 încheiat",
+          "text": "Art. 4 alin. (7): schema are 304.620 mii lei (60 mil. euro) din bugetul MADR pe 2026. Inițial avea 140.886,75 mii lei din bugetul pe 2024, an încheiat, deci fără o sursă reală de bani.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 4 alin. (7)",
@@ -198,30 +225,30 @@
           "afterAbsent": false
         },
         {
-          "title": "Plata doar după aprobarea Comisiei Europene",
-          "text": "Art. 1 alin. (5): schema se aplică abia după autorizarea UE; dispare plata obligatorie până la 30 august (art. 6), deci scade riscul ca fermierii să returneze banii cu dobândă.",
+          "title": "Ajutor pe costuri dovedite, nu pe locuri de cazare",
+          "text": "Art. 4 alin. (2), (4), (5): se dau până la 100% din costurile justificate cu acte, pe porcii livrați și efectivul mediu de scroafe. Inițial, sumă fixă pe locurile autorizate, oricât de afectată era ferma.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 1 alin. (5); art. 6",
-          "before": "(2) Plata ajutorului de stat se efectuează până la data de 30 august a fiecărui an.",
-          "after": "(5) Schema se aplică pe întreg territoriul României, după autorizarea de către Comisia Europeană a ajutorului de stat.",
+          "article": "art. 4 alin. (2), (4), (5)",
+          "before": "se acordă beneficiarilor, crescători de suine, pentru capacitatea de producție în condiții minime de bunăstare, deținută de beneficiar în perioada 1 martie 2025 - 1 februarie 2026",
+          "after": "(5) Cuantumul ajutorului de stat este de până la 100% din costurile eligibile, în limita valorii maxime prevăzute la alin. (2) și se acordă pe cap de animal pentru porc gras și/sau, animale de reproducție, respectiv scroafe și scrofițe.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Suma pe animal nu mai apare în lege",
-          "text": "Inițial legea fixa 100 euro/UVM. Acum plafonul pe cap de animal îl calculează ICEADR și îl stabilesc normele (art. 4 alin. (2), (5)), deci fermierul nu știe din lege cât primește.",
+          "title": "Suma maximă pe animal o fixează ministerul prin ordin",
+          "text": "Art. 4 alin. (2) și art. 14: plafonul pe cap de animal îl calculează ICEADR și intră în normele aprobate prin ordin de ministru. Inițial legea fixa 100 euro/UVM, adică ~30 euro pe loc de porc gras.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 4 alin. (2), (5)",
+          "article": "art. 4 alin. (2)",
           "before": "(5) Cuantumul ajutorului este de 100 euro/UVM, echivalent în lei, ratele de conversie fiind de 0,3 UVM pentru porc gras, 0,5 UVM pentru animale de reproducție, respectiv scroafe și scrofițe",
           "after": "Valoarea maximă a costurilor care se stabilește pe cap de animal pentru porc gras și/sau, animale de reproducție respectiv, scroafe și scofițe, se calculează de către Institutul de Cercetare pentru Economia Agriculturii și Dezvoltare Rurală",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Plafonul pe firmă urcă la 3 milioane euro",
-          "text": "Art. 4 alin. (6): o întreprindere poate primi până la 3 mil. euro, nu 250.000 euro. Fermele mari pot primi mai mult; la buget fix, asta poate micșora sumele celorlalți.",
+          "title": "Plafonul pe întreprindere crește de 12 ori",
+          "text": "Art. 4 alin. (6): o întreprindere poate primi acum până la 3.000 mii euro, față de 250.000 euro inițial. Fermele mari pot lua o parte mult mai mare din cei 60 mil. euro.",
           "effect": "neutru",
           "major": true,
           "article": "art. 4 alin. (6)",
@@ -231,13 +258,13 @@
           "afterAbsent": false
         },
         {
-          "title": "Alte acte cerute: facturi, extrase SNIIA, acte contabile",
-          "text": "Art. 5: în locul documentului DSVSA despre capacitate, fermierii depun acte contabile pentru biosecuritate, e-facturi pentru porcii livrați și extrase SNIIA; nu se mai preiau datele din DR-06.",
+          "title": "Dispar valabilitatea până în 2030 și termenele anuale",
+          "text": "Art. 1 alin. (2) și art. 6: nu mai sunt cereri și plăți „în fiecare an” până în 2030; termenul de depunere și data plății le stabilesc normele metodologice, nu legea.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 5 alin. (1)",
-          "before": "d) copia documentului emis de direcția județeană sanitar-veterinară și pentru siguranța alimentelor care atestă capacitatea de producție în condiții minime de bunăstare, aferentă unei/unui serii/ciclu de producție",
-          "after": "b) copii ale documentelor contabile înregistrate în perioada 31 august 2023 – 31 august 2026, care dovedesc achiziția de materii și materiale necesare aplicării măsurilor de biosecuritate",
+          "article": "art. 6",
+          "before": "Art.6.- (1) Perioada de depunere a cererilor de solicitare a ajutorului de stat și a documentelor justificative prevăzute la art.5 alin.(1) este până la data de 30 iunie a fiecărui an.",
+          "after": "Art. 6. - (1) Termenul de depunere a cererilor de solicitare a ajutorului de stat și a documentelor justificative, precum și data până la care se efectuează plata ajutorului de stat se stabilesc prin normele metodologice.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -245,79 +272,89 @@
       "remaining": {
         "problems": [
           {
-            "text": "Ajutorul se cumulează cu orice altă schemă de stat, fără limită pentru aceleași costuri",
+            "text": "Cumul cu orice altă schemă de stat, fără plafon pe aceleași costuri",
             "major": true,
             "article": "art. 1 alin. (3)"
           },
           {
-            "text": "Suma maximă pe cap de animal nu e în lege, ci în norme",
-            "major": true,
-            "article": "art. 4 alin. (2), (5)"
-          },
-          {
-            "text": "Bani doar din bugetul pe 2026; plata înainte de sfârșitul anului e improbabilă",
-            "major": true,
-            "article": "art. 4 alin. (7), (9)"
-          },
-          {
-            "text": "Gospodăriile fără PFA, firmă sau cooperativă nu pot primi ajutorul",
-            "major": true,
-            "article": "art. 2 lit. b); art. 4 alin. (1)"
-          },
-          {
-            "text": "Decizia Comisiei poate schimba schema fără o nouă lege votată",
-            "major": false,
-            "article": "art. 13 alin. (2)"
-          },
-          {
-            "text": "Termenul de depunere și data plății sunt lăsate pe seama normelor",
-            "major": false,
-            "article": "art. 6 alin. (1)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Ajutorul acoperă costuri reale de biosecuritate, dovedite cu acte contabile",
+            "text": "Suma maximă pe animal nu e în lege, ci în normele ministerului",
             "major": true,
             "article": "art. 4 alin. (2)"
           },
           {
-            "text": "Plata se face doar după autorizarea Comisiei Europene",
+            "text": "Schema se modifică automat după decizia Comisiei, fără lege nouă",
             "major": true,
-            "article": "art. 1 alin. (5); art. 13 alin. (1)"
+            "article": "art. 13 alin. (2)"
           },
           {
-            "text": "Buget de 60 mil. euro din anul în curs, nu dintr-un an încheiat",
+            "text": "Plafonul de 3 mil. euro pe firmă permite concentrarea banilor la ferme mari",
+            "major": true,
+            "article": "art. 4 alin. (6)"
+          },
+          {
+            "text": "Termenul cererilor și data plății nu sunt în lege, ci în norme",
+            "major": false,
+            "article": "art. 6 alin. (1)"
+          },
+          {
+            "text": "Formularul cere depunere doar la sediu; art. 5 permite și județul fermei mari",
+            "major": false,
+            "article": "art. 5 alin. (3), anexa nr. 1"
+          },
+          {
+            "text": "Titlul oficial și fișa Camerei descriu încă pierderi 2025–2026 și valabilitate 2030",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Finanțare reală din bugetul pe 2026, 60 mil. euro",
             "major": true,
             "article": "art. 4 alin. (7)"
           },
           {
-            "text": "Sumele primite nu pot fi poprite în executări silite",
+            "text": "Ajutorul acoperă costuri dovedite cu acte, pe porci livrați și scroafe reale",
+            "major": true,
+            "article": "art. 4 alin. (2), (4)"
+          },
+          {
+            "text": "Banii primiți nu pot fi popriți în executare silită",
             "major": true,
             "article": "art. 1 alin. (7)"
           },
           {
-            "text": "Schema se bazează pe regulile UE pentru prevenirea bolilor animalelor",
+            "text": "Fără termene „în fiecare an” și fără valabilitate neclară până în 2030",
             "major": false,
-            "article": "art. 1 alin. (2)"
+            "article": "art. 1, art. 6"
           },
           {
-            "text": "Dacă banii nu ajung, reducerea e proporțională pentru toți",
+            "text": "Reducere proporțională egală pentru toți dacă banii nu ajung",
             "major": false,
             "article": "art. 4 alin. (9)"
           },
           {
-            "text": "Normele de aplicare trebuie emise în 45 de zile",
+            "text": "Se aplică și se plătește doar după autorizarea Comisiei Europene",
             "major": false,
-            "article": "art. 14"
+            "article": "art. 1 alin. (5), art. 13 alin. (1)"
           },
           {
-            "text": "Beneficiarii peste 10.000 euro sunt publicați pe site-ul APIA",
+            "text": "Lichidarea sau falimentul se verifică la data cererii, nu la o dată trecută",
+            "major": false,
+            "article": "art. 4 alin. (1) lit. d)"
+          },
+          {
+            "text": "Se pot deconta și costurile proprietarului animalelor, cu acordul acestuia",
+            "major": false,
+            "article": "art. 4 alin. (3)"
+          },
+          {
+            "text": "Beneficiarii de peste 10.000 euro sunt publicați pe site-ul APIA",
             "major": false,
             "article": "art. 10 alin. (3)"
           },
           {
-            "text": "Cererea se poate trimite prin e-mail, cu semnătură olografă sau electronică",
+            "text": "Cererea poate fi semnată și electronic",
             "major": false,
             "article": "art. 5 alin. (2)"
           }
@@ -331,7 +368,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:45:19.496Z"
+      "basis": {
+        "a": "9667fee28e12a4da",
+        "b": "284b748f57c6af28",
+        "findings": "04428c6e69605173",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:05:45.482Z"
     }
   ]
 }

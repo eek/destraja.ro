@@ -1,22 +1,28 @@
 {
   "slug": "plx-120-2026",
   "billId": "PL-x 120/2026",
-  "updatedAt": "2026-10-29T12:40:35.731Z",
+  "updatedAt": "2026-11-26T16:09:12.295Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L570FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Revin fermele de blană: se anulează interdicția din 2027 pentru nurci și șinșile",
-      "summaryTlDr": "Textul e clar și constituțional, dar anulează complet o politică deja adoptată, fără date verificabile și fără nicio măsură de biosecuritate în loc. Proiectul e încă la comisii, iar interdicția intră în vigoare peste două luni, așa că produce chiar imprevizibilitatea pe care inițiatorii spun că vor s-o elimine.",
+      "plainTitle": "Se anulează interdicția fermelor de nurci și șinșile care ar fi intrat în vigoare în 2027",
+      "summaryTlDr": "Textul e scurt, clar și constituțional: Parlamentul poate reveni asupra propriei interdicții. Problemele sunt în altă parte: interdicția dispare fără nicio regulă sanitară sau de bunăstare în locul ei, argumentele nu sunt susținute cu date, iar calendarul poate face ca abrogarea să vină după ce fermele și-au lichidat deja efectivele.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 4
-      }
+        "agy": null,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Fermele de blană de nurcă și șinșilă nu mai sunt interzise din 2027",
-      "summaryTlDr": "Este o lege de un singur articol, clară juridic, care anulează interdicția fermelor de nurcă și șinșilă înainte ca aceasta să se aplice. Nu are capcane ascunse, dar inversează o politică publică adoptată anterior, a trecut tacit prin Senat și se sprijină doar pe afirmații neverificate din Expunerea de motive.",
+      "plainTitle": "Se anulează interdicția fermelor de nurcă și șinșilă care urma să intre în vigoare la 1 ianuarie 2027",
+      "summaryTlDr": "Juridic, textul e simplu și clar: șterge o singură frază din lege. Problema e de fond și de calendar: inversează o decizie de politică publică luată acum doi ani, fără studiu de impact, și riscă să fie votat după ce interdicția a intrat deja în vigoare.",
       "scores": {
         "agy": 5,
-        "claude": 4,
-        "codex": 5
-      }
+        "claude": 5,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,62 +47,57 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit textul neschimbat: interdicția fermelor de nurci și șinșile tot se abrogă",
-      "summary": "Textul a rămas identic: articolul unic abrogă în continuare interdicția din 2027 privind șinșilele și nurcile, fără condiții sau tranziție. Senatul l-a adoptat tacit, fără dezbatere, iar Camera Deputaților decide final.",
+      "headline": "Senatul a adoptat tacit textul inițiatorului, neschimbat: interdicția pentru nurci și șinșile dispare",
+      "summary": "Textul a rămas identic: Senatul l-a adoptat tacit, fără dezbatere și vot, în forma inițiatorului. Proiectul abrogă tot interdicția creșterii în scop comercial a nurcilor și șinșilelor de la 1 ianuarie 2027. Decizia rămâne la Camera Deputaților.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Abrogă interdicția din 2027 pentru creșterea și uciderea comercială a șinșilelor și nurcilor",
+            "text": "Elimină interdicția din 2027 fără amânare, condiții sau standarde sporite de bunăstare",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Nicio condiție nouă pentru ferme: fără plafon, biosecuritate sau prevenirea evadărilor",
+            "text": "Fără dispoziții tranzitorii dacă legea intră în vigoare după 1 ianuarie 2027",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Nu are normă tranzitorie dacă legea intră în vigoare după 1 ianuarie 2027",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Adoptat tacit de Senat, fără dezbatere și fără vot",
+            "text": "Adoptat tacit de Senat, fără dezbatere și vot în plen",
             "major": false,
             "article": null
           },
           {
-            "text": "Motivarea nu are date verificabile: ferme, efective, locuri de muncă sau studiu de impact",
+            "text": "Expunerea de motive fără fișă de impact și fără surse pentru cifre",
             "major": false,
             "article": null
           },
           {
-            "text": "Certificarea Welfur, schemă a industriei, e prezentată drept recunoaștere europeană",
+            "text": "Expunerea citează selectiv statele UE; omite interdicțiile din alte state membre",
             "major": false,
             "article": null
           },
           {
-            "text": "Suspendările temporare din pandemie sunt numite «reevaluări științifice»",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Omite statele europene care au interzis activitatea: Austria, Belgia, Olanda, Cehia, Slovacia, Croația",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Ignoră riscul nurcilor evadate pentru nurca europeană din Deltă și focarele SARS-CoV-2",
+            "text": "Welfur, program al industriei blănurilor, invocat ca garanție de bunăstare",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Fermele de șinșile și nurci pot funcționa în continuare după 1 ianuarie 2027",
+            "text": "Fermele de nurci și șinșile pot funcționa și după 1 ianuarie 2027",
             "major": true,
             "article": "art. unic"
+          },
+          {
+            "text": "Text scurt și clar: abrogă un singur alineat, fără alte modificări",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Sacrificarea rămâne supusă legislației specifice: Regulamentul 1099/2009 și normele ANSVSA",
+            "major": false,
+            "article": "art. 22 alin. (1) din Legea nr. 205/2004"
           }
         ],
         "partial": false
@@ -102,11 +105,17 @@
       "diff": {
         "added": 3,
         "removed": 3,
-        "same": 0
+        "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:38:01.720Z"
+      "schema": 4,
+      "basis": {
+        "a": "c4b5c7ffe3229807",
+        "b": "69b8d0dc9f3e27ee",
+        "findings": "a7638ac256835390",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:09:12.295Z"
     }
   ]
 }

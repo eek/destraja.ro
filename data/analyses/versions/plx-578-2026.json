@@ -1,37 +1,45 @@
 {
   "slug": "plx-578-2026",
   "billId": "PL-x 578/2026",
-  "updatedAt": "2026-10-29T13:13:55.150Z",
+  "updatedAt": "2026-11-26T19:18:01.619Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L355FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Cluburile sportive ale ministerelor și universităților, sub același plafon de plăți ca cele ale primăriilor",
-      "summaryTlDr": "Lege tehnică și, în fond, rezonabilă: aceleași limite pentru banii publici plătiți de toate cluburile sportive ale statului, nu doar de cele ale primăriilor. Are greșeli de redactare și nu prevede nicio perioadă de tranziție, dar nu ascunde taxe, monopoluri sau sancțiuni.",
+      "plainTitle": "Limita pentru plata sportivilor din bani publici se extinde la cluburile ministerelor și universităților",
+      "summaryTlDr": "Măsura e de disciplină bugetară și în esență benignă: aceeași limită pentru plata sportivilor din bani publici ar urma să se aplice și cluburilor ministerelor (de exemplu CSA Steaua, CS Dinamo) și cluburilor universitare de stat. Textul are însă scăpări de redactare: nu spune de la ce dată se aplică limita acestor cluburi și greșește numele Legii nr. 69/2000.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/70/8/se662.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Același plafon de plată din bani publici și pentru cluburile sportive ale ministerelor și universităților",
-      "summaryTlDr": "Lege tehnică și, în esență, pozitivă. Închide o portiță prin care cluburile sportive de stat ale ministerelor și universităților puteau plăti din bani publici peste plafonul impus deja cluburilor primăriilor și consiliilor județene. Problemele sunt de redactare: o enumerare ambiguă și lipsa unui termen de tranziție pentru contractele în curs.",
+      "plainTitle": "Același plafon de plată din bani publici pentru sportivii cluburilor ministerelor și universităților",
+      "summaryTlDr": "Este o lege scurtă și în esență benignă. Extinde plafonul deja aplicat cluburilor sportive ale primăriilor și județelor (două indemnizații brute de președinte de consiliu județean) și la cluburile departamentale și universitare. Riscul real ține de redactare: nu spune clar de la ce dată se aplică plafonul noilor categorii de cluburi.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,69 +47,65 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Nicio schimbare de fond: plafonul tot se extinde la cluburile ministerelor și universităților",
-      "summary": "Senatul a păstrat fondul: limitele din art. XXVIII alin. (2)-(3) se extind la cluburile sportive ale ministerelor și universităților de stat. S-a corectat doar denumirea Legii 69/2000; rămân ambiguitatea lui „respectiv” și lipsa regulilor tranzitorii.",
+      "headline": "Senatul a păstrat plafonul pentru cluburile centrale și universitare; doar trimiterea la lege, corectată",
+      "summary": "Regula a rămas aceeași: plafonul de două indemnizații de președinte de consiliu județean pentru onorariile din bani publici se extinde la cluburile departamentale și universitare. S-a corectat doar denumirea Legii 69/2000, iar neclaritățile de inițial rămân.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "„Respectiv” poate face enumerarea limitativă, contrazicând „toate”; nu e clar cine intră",
-            "major": true,
-            "article": "art. unic, art. XXVIII alin. (4)"
-          },
-          {
-            "text": "Nicio dispoziție tranzitorie pentru contractele în derulare, în plin ciclu olimpic LA 2028",
+            "text": "Nu e clar dacă plafonul atinge contractele noilor cluburi semnate din 2023",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Lipsește „în mod corespunzător”; regulile pentru cluburi locale pot necesita adaptări",
-            "major": false,
-            "article": "art. unic, art. XXVIII alin. (4)"
+            "text": "„Toate” contrazice „respectiv”: neclar dacă intră cluburile școlare sau alte structuri",
+            "major": true,
+            "article": "art. unic"
           },
           {
-            "text": "Expunerea de motive nu dă cifre: cluburi, contracte vizate și economia bugetară",
+            "text": "Plafonul atinge doar onorariile din contracte, nu sportivii angajați ai cluburilor",
             "major": false,
-            "article": null
+            "article": "art. unic"
           },
           {
-            "text": "Bara din „cluburile/structurile” e improprie unui text normativ",
+            "text": "Obligațiile de transparență din alin. (1) rămân doar pentru autoritățile locale",
             "major": false,
-            "article": "art. unic, art. XXVIII alin. (4)"
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Limitele din alin. (2)-(3) se extind la cluburile ministerelor și universităților de stat",
+            "text": "Plafonul pentru onorarii din bani publici se extinde la cluburi departamentale și universitare",
             "major": true,
-            "article": "art. unic, art. XXVIII alin. (4)"
-          },
-          {
-            "text": "Măsura limitează cheltuieli publice; impact bugetar neutru sau ușor pozitiv",
-            "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Fără taxe, raportări sau sancțiuni noi pentru cetățeni și IMM-uri; cluburile private neatinse",
-            "major": false,
-            "article": null
+            "text": "Plata peste plafon rămâne posibilă din donații și sponsorizări",
+            "major": true,
+            "article": "art. unic"
           },
           {
-            "text": "Trimiterea la Legea educației fizice și sportului nr. 69/2000 este acum corectă",
+            "text": "Trimitere corectă la Legea educației fizice și sportului nr. 69/2000",
             "major": false,
-            "article": "art. unic, art. XXVIII alin. (4)"
+            "article": "art. unic"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
-        "removed": 5,
+        "added": 4,
+        "removed": 6,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:08:36.394Z"
+      "schema": 4,
+      "basis": {
+        "a": "dbaf98c719dae99c",
+        "b": "0f39673d9090db34",
+        "findings": "94154d499165d7d3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:18:01.619Z"
     }
   ]
 }

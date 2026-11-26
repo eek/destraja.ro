@@ -1,7 +1,7 @@
 {
   "slug": "plx-520-2026",
   "billId": "Pl-x 520/2026",
-  "updatedAt": "2026-11-16T08:23:40.266Z",
+  "updatedAt": "2026-11-26T19:17:11.679Z",
   "plan": [
     "initiator",
     "camera",
@@ -15,28 +15,32 @@
       "source": "cdep.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Parlamentul aprobă împrumutul UE de 16,68 miliarde euro pentru apărare și drumuri militare (SAFE)",
-      "summaryTlDr": "Este o lege tehnică de aprobare a unui împrumut avantajos, cu text-tip UE: are trei articole, nu creează taxe sau sancțiuni pentru cetățeni și nu dă monopoluri. Riscul real ține de transparență: jaloanele, tranșele și amendamentele ulterioare rămân în mâna Guvernului, iar datoria se întinde pe 45 de ani.",
+      "plainTitle": "Parlamentul aprobă împrumutul european SAFE de 16,68 mld. euro pentru apărare și drumuri",
+      "summaryTlDr": "Este o lege tehnică de aprobare a unui împrumut ieftin pe 45 de ani: textul e clar și arată exact din ce linie de buget se plătesc dobânzile și costurile. Punctul slab este art. 3, care lasă Guvernul să modifice acordul prin HG fără să revină în Parlament. La fel de slab e faptul că jaloanele de care depind banii nu trec deloc prin Parlament.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl520_cd520_26_(2).pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "România se împrumută 16,68 mld. euro de la UE pentru armată și drumuri strategice",
-      "summaryTlDr": "Este o lege tehnică de aprobare a unui împrumut UE pentru apărare și nu creează taxe, obligații sau sancțiuni pentru cetățeni. Miza financiară e uriașă (16,68 mld. EUR datorie nouă), dar riscul juridic e mic. Punctul slab e art. 3: Guvernul poate modifica acordul prin HG, iar singura limită este să nu crească obligațiile financiare.",
+      "plainTitle": "Parlamentul aprobă împrumutul european SAFE de 16,68 miliarde de euro pentru apărare și drumuri",
+      "summaryTlDr": "Este o lege tehnică de ratificare a unui împrumut UE mult mai ieftin decât finanțarea de pe piață, fără obligații noi pentru cetățeni sau firme. Riscul real stă în Art. 3: Guvernul poate modifica ulterior acordul prin hotărâre, fără să informeze Parlamentul, iar datoria de 16,68 mld. EUR se plătește 45 de ani din buget.",
       "scores": {
         "agy": 3,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -45,13 +49,15 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Parlamentul aprobă împrumutul UE de 16,68 miliarde euro pentru apărare și drumuri strategice (SAFE)",
-      "summaryTlDr": "Este o lege tehnică de aprobare a unui împrumut UE standardizat, avantajos ca dobândă și scadență (45 de ani, 10 ani grație), fără obligații directe pentru cetățeni sau firme. Riscul real stă în controlul parlamentar slab: Art. 3 permite modificarea acordului prin hotărâre de Guvern, iar legea nu prevede nicio raportare către Parlament.",
+      "plainTitle": "Aprobarea împrumutului UE de 16,68 mld. euro pentru apărare (SAFE)",
+      "summaryTlDr": "Lege tehnică și, în esență, benefică: aprobă un împrumut UE mult mai ieftin decât piața, pe 45 de ani, pentru apărare și drumuri strategice. Punctele slabe sunt art. 3, care lasă Guvernul să modifice acordul prin HG fără să informeze Parlamentul, și tăcerea legii despre felul în care se cheltuie cele 16,68 mld. euro.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     }
   ],
   "changes": [
@@ -59,96 +65,38 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Camera a adoptat împrumutul SAFE de 16,68 mld. euro în forma inițiatorului",
-      "summary": "Camera a păstrat neschimbate suma, costurile și puterile Guvernului. S-au modificat doar formula de adoptare, antetul și o greșeală de scriere, așa că riscurile pentru cetățeni și firme rămân aceleași ca inițial.",
+      "headline": "Camera a adoptat textul fără schimbări de fond; s-a corectat doar o greșeală de scriere",
+      "summary": "Camera Deputaților a votat textul inițiatorului neschimbat: s-au modificat doar formula de adoptare, ghilimelele și o greșeală de scriere la art. 2. Riscurile rămân aceleași, mai ales dreptul Guvernului de a modifica acordul prin hotărâre.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Datorie publică nouă de 16,68 mld. euro, plătită din bugetul de stat",
+            "text": "Guvernul poate modifica acordul prin hotărâre, fără aprobarea sau informarea Parlamentului",
             "major": true,
-            "article": "art. 1"
+            "article": "art. 3"
           },
           {
-            "text": "Dobânda și celelalte costuri nu sunt fixate, deci costul total pentru buget e necunoscut",
+            "text": "Costurile de finanțare și regie sunt variabile, stabilite de UE; totalul nu e cunoscut",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Guvernul poate aproba prin HG amendamente la acord, fără să informeze Parlamentul",
-            "major": true,
-            "article": "art. 3"
-          },
-          {
-            "text": "Amendamentele cu obligații nefinanciare (jaloane, termene, condiții) nu sunt excluse expres",
-            "major": true,
-            "article": "art. 3"
-          },
-          {
-            "text": "Parlamentul aprobă doar suma totală; împărțirea banilor se face prin HG",
+            "text": "Datorie de 16,68 mld. euro pe 45 de ani; condițiile sunt doar în acord",
             "major": true,
             "article": "art. 1"
-          }
-        ],
-        "good": [
-          {
-            "text": "Costurile urmează costul de finanțare al UE, probabil sub dobânda pieței",
-            "major": true,
-            "article": "art. 2"
           },
           {
-            "text": "Amendamentele aprobate prin HG nu pot majora obligațiile financiare ale României",
-            "major": true,
-            "article": "art. 3"
-          },
-          {
-            "text": "Sursa de plată a dobânzilor și costurilor e precizată clar în buget",
+            "text": "Criteriul „nu majorează obligațiile financiare” e vag; modificările permise nu sunt enumerate",
             "major": false,
-            "article": "art. 2"
-          }
-        ],
-        "partial": false
-      },
-      "diff": {
-        "added": 4,
-        "removed": 4,
-        "same": 0.56
-      },
-      "model": "claude",
-      "schema": 4,
-      "updatedAt": "2026-11-16T08:23:23.267Z"
-    },
-    {
-      "from": "camera",
-      "to": "senat",
-      "direction": "la_fel",
-      "headline": "Senatul a adoptat același text ca și Camera: doar redactare, împrumutul SAFE rămâne neschimbat",
-      "summary": "Față de forma adoptată de cameră, cea adoptată de senat schimbă doar redactarea: „între” devine „dintre”, plus antetul, data adoptării și semnătura. Suma împrumutului, plata costurilor și puterile Guvernului rămân aceleași.",
-      "changes": [],
-      "remaining": {
-        "problems": [
-          {
-            "text": "Datorie publică nouă de 16,68 mld. euro, plătită din bugetul de stat",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Dobânda și costurile urmează costul de finanțare al UE, nu sunt fixate",
-            "major": true,
-            "article": "art. 2"
-          },
-          {
-            "text": "Guvernul modifică acordul prin HG, fără Parlament; jaloanele și condiționalitățile nu sunt excluse",
-            "major": true,
             "article": "art. 3"
           },
           {
-            "text": "Parlamentul aprobă doar suma totală, nu destinația cheltuielilor",
+            "text": "Repartizarea pe instituții și jaloanele tranșelor nu trec prin Parlament",
             "major": false,
-            "article": "art. 1"
+            "article": null
           },
           {
-            "text": "Nicio obligație de raportare către Parlament privind trageri, fonduri sau amendamente",
+            "text": "Inițiativă parlamentară pentru un acord guvernamental ocolește avizarea obișnuită",
             "major": false,
             "article": null
           }
@@ -160,12 +108,101 @@
             "article": "art. 3"
           },
           {
-            "text": "Finanțare pe termen lung, probabil mai ieftină decât împrumutul României pe piață",
-            "major": true,
+            "text": "Sursa plăților e clară: cap. 55.01, titlurile «Dobânzi» și «Bunuri și servicii»",
+            "major": false,
             "article": "art. 2"
           },
           {
-            "text": "Sursa bugetară pentru dobânzi și alte costuri este indicată explicit",
+            "text": "Suma totală a împrumutului este stabilită explicit în lege",
+            "major": false,
+            "article": "art. 1"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0.56
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "1ba09272b6a81149",
+        "b": "ebae49dea1e06049",
+        "findings": "9037f49ad65462e8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:16:31.633Z"
+    },
+    {
+      "from": "camera",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat textul Camerei: Guvernul poate în continuare modifica acordul SAFE prin HG",
+      "summary": "Senatul a adoptat același text ca deputații. Diferă doar antetul, data, semnătura și o formulare („dintre”). Riscurile rămân: dobânda și costurile UE nu sunt fixate, iar Guvernul poate modifica acordul prin hotărâre, fără Parlament.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Guvernul poate modifica acordul prin hotărâre, fără vot în Parlament",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Amendamentele pot aduce obligații nefinanciare sau condiții noi de tragere",
+            "major": true,
+            "article": "art. 3 alin. (1)"
+          },
+          {
+            "text": "Dobânda nu e fixată în lege, urmează costul de finanțare al UE",
+            "major": true,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Costurile de lichiditate și regie sunt variabile, stabilite după metodologia Comisiei",
+            "major": true,
+            "article": "art. 2 alin. (3)"
+          },
+          {
+            "text": "Legea nu spune pe ce se cheltuie banii; îi tratează ca finanțare a deficitului",
+            "major": true,
+            "article": "art. 2 alin. (1)"
+          },
+          {
+            "text": "Datorie de 16,68 mld. euro plătită integral din bugetul de stat",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Nu se precizează cine verifică dacă un amendament crește obligațiile financiare",
+            "major": false,
+            "article": "art. 3 alin. (1)"
+          },
+          {
+            "text": "Nu există obligația de a informa Parlamentul despre amendamente",
+            "major": false,
+            "article": "art. 3 alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Amendamentele aprobate prin HG nu pot majora obligațiile financiare față de UE",
+            "major": true,
+            "article": "art. 3 alin. (1)"
+          },
+          {
+            "text": "Valoarea împrumutului e scrisă explicit în lege",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Costurile sunt încadrate clar în bugetul Finanțelor, pe capitole și titluri",
+            "major": false,
+            "article": "art. 2 alin. (2)-(3)"
+          },
+          {
+            "text": "Toate categoriile de costuri sunt enumerate, cu trimitere la Decizia 2024/1974",
             "major": false,
             "article": "art. 2"
           }
@@ -179,7 +216,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-16T08:23:40.266Z"
+      "basis": {
+        "a": "ebae49dea1e06049",
+        "b": "15ad86b2e5bcc518",
+        "findings": "8efa2cec9ebcae5f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:17:11.679Z"
     }
   ]
 }

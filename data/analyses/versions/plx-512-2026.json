@@ -1,7 +1,7 @@
 {
   "slug": "plx-512-2026",
   "billId": "PL-x 512/2026",
-  "updatedAt": "2026-11-16T08:18:32.511Z",
+  "updatedAt": "2026-11-26T19:16:52.881Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L358FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Scutece pentru adulți compensate 80% de Casa de Sănătate, pe rețetă de la specialist",
-      "summaryTlDr": "Este o lege socială benignă și utilă: nu creează taxe, sancțiuni sau monopoluri. Problemele sunt de tehnică legislativă și de finanțare. Textul este atât de scurt încât dreptul riscă să rămână pe hârtie până la norme de aplicare pe care legea nici măcar nu le cere explicit.",
+      "plainTitle": "Scutece pentru adulți compensate 80% de Casa de Sănătate",
+      "summaryTlDr": "Măsura e utilă și umană pentru vârstnicii și bolnavii cu incontinență, dar e scrisă într-un singur rând: nu spune cine stabilește prețul de referință, ce cantitate se decontează, din ce bani și de când. Riscul nu apasă pe cetățeni. Pericolul e ca dreptul să rămână pe hârtie sau să fie restrâns prin normele CNAS.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
+        "agy": null,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/10/2/se572.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "Scutece pentru adulți compensate 80% pentru pacienții asigurați",
-      "summaryTlDr": "Este o lege socială utilă și fără capcane comerciale, susținută de aproape toate partidele. Textul are însă un singur articol, foarte vag: nu spune cine stabilește prețul de referință, câte scutece se dau, din ce bani și de când, așa că dreptul riscă să rămână doar pe hârtie până intervine Contractul-cadru.",
+      "plainTitle": "Scutece pentru adulți compensate 80% de Casa de Sănătate",
+      "summaryTlDr": "Măsură socială utilă și fără capcane pentru cetățeni: asigurații primesc dreptul la scutece pentru adulți compensate 80%, pe rețeta medicului specialist. Slăbiciunea e textul de o singură frază, care nu spune cine fixează prețul de referință, câte scutece se dau, din ce bani și de când, așa că dreptul depinde aproape în întregime de normele CNAS.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl512_cd512_26_(2).pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Scutece pentru adulți compensate 80% de CNAS, cu rețetă de la medicul specialist",
-      "summaryTlDr": "Este o măsură socială utilă, susținută de aproape toate partidele, dar redactată într-o singură frază: nu spune cine stabilește prețul de referință, ce cantități se acordă și din ce bani se plătesc. Riscul nu e pentru cetățeni. Riscul e ca dreptul să rămână pe hârtie până apar normele sau ca legea să fie contestată la CCR pentru lipsa sursei de finanțare.",
+      "plainTitle": "Scutece pentru adulți compensate 80% de CNAS, cu rețetă de la specialist",
+      "summaryTlDr": "Este o lege socială utilă și ușor de înțeles, dar e scrisă ca o declarație de principiu. Nu spune cine fixează prețul de referință, ce cantități se acordă, de când se aplică și din ce bani se plătește, așa că dreptul există pe hârtie până când CNAS și Ministerul Sănătății îl pun în aplicare.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,62 +65,62 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat neschimbat dreptul la scutece pentru adulți compensate 80%; s-a modificat doar forma",
-      "summary": "Textul de fond este identic: asigurații primesc scutece pentru adulți compensate 80%, pe rețeta medicului specialist. S-au schimbat doar formula de adoptare și structura articolului. Problemele inițiale rămân: preț nedefinit, lipsa banilor și a regulilor de aplicare.",
+      "headline": "Senatul a păstrat textul inițial: scutece pentru adulți compensate 80% din prețul de referință",
+      "summary": "Senatul n-a schimbat fondul: același drept la scutece pentru adulți, compensate 80% din prețul de referință, pe rețeta medicului specialist. Diferențele sunt doar de redactare; rămân prețul de referință nedefinit, lipsa unui termen de aplicare și lipsa medicului de familie.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "„Prețul de referință” nu este definit și nu are un mecanism de stabilire",
+            "text": "Prețul de referință pentru scutece nu e definit și nici cine îl stabilește",
             "major": true,
-            "article": "art. 2²"
+            "article": "art. unic (art. 2²)"
           },
           {
-            "text": "Doar medicul specialist prescrie; vârstnicii imobilizați au greu acces, medicul de familie exclus",
+            "text": "Peste 20%, pacientul plătește diferența până la prețul produsului ales",
             "major": true,
-            "article": "art. 2²"
+            "article": "art. unic (art. 2²)"
           },
           {
-            "text": "Cheltuială nouă și permanentă din FNUASS, fără sursă de finanțare",
+            "text": "Doar medicul specialist poate prescrie; medicul de familie nu apare în text",
             "major": true,
-            "article": "art. 2²"
+            "article": "art. unic (art. 2²)"
           },
           {
-            "text": "Risc de neconstituționalitate față de art. 138 alin. (5) din Constituție",
+            "text": "Doar scutece: absorbantele pentru incontinență ușoară și protecțiile de pat pot rămâne pe dinafară",
             "major": true,
-            "article": "art. 2²"
+            "article": "art. unic (art. 2²)"
           },
           {
-            "text": "Coplata de 20% este uniformă, fără scutiri pentru pensionari săraci sau handicap grav",
+            "text": "Fără limită de cantitate și fără criterii de eligibilitate medicală",
             "major": true,
-            "article": "art. 2²"
+            "article": "art. unic (art. 2²)"
           },
           {
-            "text": "Lipsesc cantitățile, perioada și procedura de eliberare; nu există termen pentru norme",
+            "text": "Fără termen de aplicare; decontarea așteaptă lista de produse, prețul și procedura",
             "major": false,
-            "article": "art. 2²"
+            "article": "art. unic"
           },
           {
-            "text": "Nu există o intrare în vigoare amânată pentru corelarea cu bugetul",
+            "text": "Nicio trimitere la Contractul-cadru, deși expunerea de motive o menționează",
             "major": false,
-            "article": "art. 2²"
+            "article": "art. unic"
+          },
+          {
+            "text": "Procentul de 80% e fixat în lege; orice ajustare cere o lege nouă",
+            "major": false,
+            "article": "art. unic (art. 2²)"
           }
         ],
         "good": [
           {
-            "text": "Asigurații primesc un drept nou: scutece pentru adulți compensate 80%",
+            "text": "Drept nou: scutece pentru adulți compensate 80% pentru asigurații CNAS",
             "major": true,
-            "article": "art. 2²"
+            "article": "art. unic (art. 2²)"
           },
           {
-            "text": "Dreptul se aplică atât afecțiunilor temporare, cât și celor permanente",
+            "text": "Se aplică indiferent dacă afecțiunea e temporară sau permanentă",
             "major": true,
-            "article": "art. 2²"
-          },
-          {
-            "text": "Dreptul este introdus direct în Legea drepturilor pacientului, ca articol distinct",
-            "major": false,
-            "article": "art. 2²"
+            "article": "art. unic (art. 2²)"
           }
         ],
         "partial": false
@@ -126,18 +132,24 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-16T08:18:13.597Z"
+      "basis": {
+        "a": "ce00527ec8f9665f",
+        "b": "1c92bcb3859e4b90",
+        "findings": "33aae9775fc3cc3a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:16:04.581Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Compensarea de 80% la scutecele pentru adulți rămâne neschimbată; acum doar reformulări de text",
-      "summary": "Forma adoptată de Cameră păstrează dreptul la scutece pentru adulți compensate 80%, pe prescripția medicului specialist. S-a schimbat doar formularea: „sistemul de asigurări sociale de sănătate” în loc de CNAS și „un preț de referință” în loc de „prețul de referință”.",
+      "headline": "Camera a păstrat compensarea de 80% la scutecele pentru adulți; s-au schimbat doar formulări",
+      "summary": "Camera a reformulat articolul fără să schimbe fondul: asigurații primesc tot scutece compensate 80%, pe rețeta medicului specialist. „Prețul de referință” a devenit „un preț de referință”, dar tot nu se spune cine îl stabilește.",
       "changes": [
         {
-          "title": "Beneficiarii: asigurații din sistemul de asigurări sociale",
-          "text": "La art. 2², trimiterea la „sistemul Casei Naționale de Asigurări de Sănătate” devine „sistemul de asigurări sociale de sănătate”. Cercul beneficiarilor rămâne practic același.",
+          "title": "Aceiași beneficiari, numiți altfel în lege",
+          "text": "La art. 2², „sistemul Casei Naționale de Asigurări de Sănătate” devine „sistemul de asigurări sociale de sănătate”, iar „dreptul să beneficieze de” devine „dreptul la”. Beneficiarii rămân aceiași.",
           "effect": "neutru",
           "major": false,
           "article": "art. 2²",
@@ -148,7 +160,7 @@
         },
         {
           "title": "„Prețul de referință” devine „un preț de referință”",
-          "text": "La art. 2², articolul hotărât dispare. Formularea nedefinită face și mai puțin clar la ce preț se raportează compensarea de 80%, care rămâne neschimbată.",
+          "text": "La art. 2², compensarea de 80% se calculează acum din „un preț de referință”, nu din „prețul de referință”. Tot nu se spune cine îl stabilește sau cum se calculează.",
           "effect": "neutru",
           "major": false,
           "article": "art. 2²",
@@ -161,49 +173,49 @@
       "remaining": {
         "problems": [
           {
-            "text": "„Preț de referință” nedefinit, fără autoritatea și actul care îl stabilesc",
+            "text": "Prețul de referință nu e definit și nicio autoritate nu e desemnată să-l stabilească",
             "major": true,
             "article": "art. 2²"
           },
           {
-            "text": "Cheltuială permanentă din FNUASS fără estimare de cost și sursă de finanțare",
+            "text": "Pacientul plătește 20% și orice diferență peste prețul de referință",
             "major": true,
             "article": "art. 2²"
           },
           {
-            "text": "Prescriere doar de medicul specialist; medicul de familie nu e menționat",
+            "text": "Lipsesc normele de aplicare și un termen; dreptul poate rămâne doar pe hârtie",
             "major": true,
             "article": "art. 2²"
           },
           {
-            "text": "Coplata de 20% e uniformă, fără scutiri pentru pensionari săraci sau handicap grav",
+            "text": "Lipsesc plafonul de cantitate, periodicitatea rețetei și criteriile de eligibilitate",
             "major": true,
             "article": "art. 2²"
           },
           {
-            "text": "Doar „scutece pentru adulți”: exclude alte absorbante și copiii cu dizabilități",
+            "text": "Fără fișă financiară și sursă de finanțare pentru o cheltuială nouă din FNUASS",
             "major": true,
             "article": "art. 2²"
           },
           {
-            "text": "Lipsesc cantitățile, perioada și procedura de eliberare a scutecelor",
+            "text": "Doar medicul specialist prescrie; medicul de familie lipsește, greu pentru imobilizați",
             "major": false,
             "article": "art. 2²"
           },
           {
-            "text": "Fără termen de aplicare și fără delegare expresă pentru norme; risc de literă moartă",
+            "text": "Nu se spune de unde se eliberează: farmacii sau furnizori contractați cu CNAS",
             "major": false,
             "article": "art. 2²"
           }
         ],
         "good": [
           {
-            "text": "Drept nou la scutece pentru adulți compensate în proporție de 80%",
+            "text": "Drept nou: scutece pentru adulți compensate 80% pentru pacienții asigurați",
             "major": true,
             "article": "art. 2²"
           },
           {
-            "text": "Se aplică indiferent dacă afecțiunea este temporară sau permanentă",
+            "text": "Se aplică indiferent dacă afecțiunea e temporară sau permanentă",
             "major": true,
             "article": "art. 2²"
           }
@@ -217,7 +229,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-16T08:18:32.511Z"
+      "basis": {
+        "a": "1c92bcb3859e4b90",
+        "b": "2cd59acb9b36a604",
+        "findings": "bc859d18daf60296",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:16:52.881Z"
     }
   ]
 }

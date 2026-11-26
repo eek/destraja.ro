@@ -1,37 +1,45 @@
 {
   "slug": "plx-7-2026",
   "billId": "PL-x 7/2026",
-  "updatedAt": "2026-10-29T12:25:44.354Z",
+  "updatedAt": "2026-11-26T13:32:19.122Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L550FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.7,
+      "riskScore": 5.5,
       "riskLevel": "yellow",
-      "plainTitle": "Guvernul poate numi un supraveghetor în firmele lovite de sancțiunile altor țări",
-      "summaryTlDr": "Scopul e legitim: să țină în funcțiune operatori importanți, mai ales din energie, afectați indirect de sancțiuni pe care România nu e obligată să le aplice. Prețul e o putere largă și vagă dată Guvernului. Acesta poate impune, chiar fără acordul firmei, un supraveghetor plătit de ea, fără termen-limită și pentru sancțiunile oricărui stat, nu doar ale aliaților.",
+      "plainTitle": "Statul poate pune un supraveghetor la firmele lovite de sancțiunile altor țări",
+      "summaryTlDr": "Scopul e legitim: să țină în funcțiune firme importante, de exemplu din energie, lovite de sancțiuni americane sau ale altor state. Guvernul primește însă o putere mare, cu criterii vagi și fără limită de timp, iar costul supraveghetorului cade pe firmă. Merită aprobată doar cu termene, plafon și formulări clare.",
       "scores": {
-        "agy": 6,
+        "agy": null,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/00/7/se774.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Guvernul poate numi un supraveghetor la firmele lovite indirect de sancțiunile altor state, nu ale UE",
-      "summaryTlDr": "Scopul e legitim: să țină în funcțiune firme-cheie din energie, cu locurile lor de muncă, lovite indirect de sancțiuni străine pe care România nu e obligată să le aplice. Instrumentul e însă prea larg și vag. Prin hotărâre de Guvern se poate impune din oficiu un supraveghetor cu acces total și drept de aviz pe tranzacții, plătit de firmă și fără termen-limită. Merită aprobat doar cu modificări.",
+      "plainTitle": "Guvernul poate pune un „supraveghetor” în firme lovite de sancțiunile altor state, chiar fără acordul lor",
+      "summaryTlDr": "Scopul e legitim: firme importante, de exemplu din energie, pot rămâne în funcțiune în ciuda sancțiunilor americane sau ale altor state. Mecanismul este însă un control statal intruziv, care poate fi impus din oficiu, fără termen maxim, pe criterii vagi și fără o cale de atac reglementată expres.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
+        "agy": 6,
+        "claude": 6,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,84 +47,98 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări de fond; s-a corectat doar numărul ei",
-      "summary": "Senatul a aprobat ordonanța fără modificări de fond. A corectat doar numărul ei (66, nu 68). Riscurile rămân: firmele pot fi puse sub supraveghere fără acord, o plătesc din banii lor, iar regulile pentru avizarea tranzacțiilor sunt neclare.",
-      "changes": [],
+      "headline": "Senatul corectează numărul ordonanței aprobate (66/2025, nu 68/2025); conținutul rămâne același",
+      "summary": "Acum legea trimite corect la Ordonanța de urgență nr. 66/2025 (inițial scria greșit nr. 68/2025) și precizează data publicării. Regulile despre supravegherea firmelor afectate de sancțiuni rămân neschimbate, cu aceleași probleme.",
+      "changes": [
+        {
+          "title": "Corectat numărul ordonanței aprobate: 66, nu 68",
+          "text": "Articolul unic aproba inițial, din greșeală, OUG nr. 68/2025; acum aprobă OUG nr. 66/2025, cea din titlu. Este corectarea unei erori de trimitere, fără schimbări de fond.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. unic",
+          "before": "Se aprobă Ordonanța de urgență a Guvernului nr. 68/2025",
+          "after": "Se aprobă Ordonanța de urgență a Guvernului nr.66 din 2 decembrie 2025",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Adăugată data și locul publicării ordonanței",
+          "text": "Articolul unic precizează acum că ordonanța a fost publicată în Monitorul Oficial nr. 1126 din 5 decembrie 2025. Este o precizare de identificare, fără efect asupra drepturilor sau obligațiilor.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. unic",
+          "before": null,
+          "after": "publicată în Monitorul Oficial al României, Partea I, nr.1126 din 5 decembrie 2025.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
       "remaining": {
         "problems": [
           {
-            "text": "Supravegherea poate fi impusă din oficiu, fără acordul firmei și fără ascultarea ei",
+            "text": "Supravegherea firmei poate fi impusă din oficiu, fără acordul ei",
             "major": true,
-            "article": "art. 8⁵ alin. (1)"
+            "article": "art. 8⁵ alin. (1), (3)"
           },
           {
-            "text": "Se aplică sancțiunile oricăror alte state, fără limitare la UE sau NATO",
+            "text": "Criterii vagi de declanșare, fără praguri cifrice pentru „impact semnificativ”",
             "major": true,
-            "article": "art. 8⁵ alin. (1)–(2)"
+            "article": "art. 8⁵ alin. (2)"
           },
           {
-            "text": "Lista străină de persoane interzise devine obligatorie prin hotărâre de guvern, nu prin lege",
+            "text": "Fără durată maximă; revocarea depinde de aprecierea Guvernului",
+            "major": true,
+            "article": "art. 8⁵ alin. (5)"
+          },
+          {
+            "text": "Încălcarea regimului duce la revocare doar dacă impactul a dispărut",
+            "major": true,
+            "article": "art. 8⁵ alin. (5) lit. c)"
+          },
+          {
+            "text": "Liste de sancțiuni străine devin obligatorii prin HG, fără criterii în lege",
             "major": true,
             "article": "art. 8⁵ alin. (1) lit. e)"
           },
           {
-            "text": "Criteriile de impact economic semnificativ nu au praguri măsurabile",
-            "major": true,
-            "article": "art. 8⁵ alin. (1)–(2)"
-          },
-          {
-            "text": "Poate viza orice persoană juridică, inclusiv un SRL",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Firma plătește supraveghetorul cu minimum 10.000 lei brut; perioada și nivelul sunt neclare",
-            "major": true,
-            "article": "art. 8⁶ alin. (1) lit. d)"
-          },
-          {
-            "text": "Lipsesc condițiile de calificare, incompatibilitățile și răspunderea supraveghetorului",
-            "major": true,
-            "article": "art. 8⁶"
-          },
-          {
-            "text": "Nu e clar dacă se avizează toate tranzacțiile sau doar plățile externe",
-            "major": true,
-            "article": "art. 8⁶ alin. (2) lit. a), alin. (3) lit. d)"
-          },
-          {
-            "text": "Nu se spune dacă avizul e obligatoriu, termenul lui și efectul refuzului",
+            "text": "Fără termen pentru admiterea cererii; Guvernul doar „poate” adopta hotărârea",
             "major": false,
-            "article": "art. 8⁶ alin. (2)–(3)"
-          },
-          {
-            "text": "Firma are doar 24 de ore să răspundă la constatări",
-            "major": false,
-            "article": "art. 8⁶ alin. (2) lit. c), alin. (3) lit. e)"
+            "article": "art. 8⁵ alin. (4)–(5)"
           }
         ],
         "good": [
           {
-            "text": "Supravegherea se instituie doar prin hotărâre de guvern, cu avizul CSAT",
+            "text": "Trimite corect la ordonanța nr. 66/2025, cu data publicării în Monitorul Oficial",
             "major": false,
-            "article": "art. 8⁵ alin. (1)"
+            "article": "art. unic"
           },
           {
-            "text": "Când firma cere supravegherea, i se cere acordul expres",
+            "text": "Acordul expres al firmei e cerut când ea solicită supravegherea",
             "major": false,
-            "article": "art. 8⁵ alin. (3) lit. b)"
+            "article": "art. 8⁵ alin. (3)"
+          },
+          {
+            "text": "Ministerul are termen de 30 de zile lucrătoare pentru respingerea cererii",
+            "major": false,
+            "article": "art. 8⁵ alin. (4)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:21:43.114Z"
+      "schema": 4,
+      "basis": {
+        "a": "41d66c488ffbce6a",
+        "b": "5a4c96c7637f035a",
+        "findings": "13a5fd497fcac24a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:32:19.122Z"
     }
   ]
 }

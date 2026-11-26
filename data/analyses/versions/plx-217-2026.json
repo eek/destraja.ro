@@ -1,7 +1,11 @@
 {
   "slug": "plx-217-2026",
   "billId": "PL-x 217/2026",
-  "updatedAt": "2026-10-29T12:51:38.967Z",
+  "updatedAt": "2026-11-26T13:28:02.151Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +14,15 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Plângerile pentru mirosuri urâte trec la autoritățile de mediu",
-      "summaryTlDr": "Lege tehnică și în general utilă: trimite plângerile de miros la instituțiile care chiar pot obliga un poluator să se conformeze sau îi pot reexamina autorizația. Lipsurile sunt de execuție: nu spune care instituție anume se ocupă, în cât timp răspunde și după ce procedură.",
+      "plainTitle": "Plângerile pentru mirosuri urâte trec de la Sănătate la Mediu",
+      "summaryTlDr": "Mutarea are logică: plângerile pentru mirosuri ajung la instituțiile care dau autorizațiile și le pot revizui. Textul însă nu spune care structură răspunde și în cât timp, iar noul alin. (3) e circular, așa că oamenii riscă să fie plimbați în continuare de la o instituție la alta.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 6.3,
       "riskLevel": "yellow",
-      "plainTitle": "Plângerile pentru mirosuri trec la Mediu, dar mirosul contează doar peste praguri",
-      "summaryTlDr": "Legea clarifică cine se ocupă de plângerile pentru miros: autoritatea de mediu. Forma Senatului face însă opusul a ce promite expunerea. Mirosul contează juridic doar peste „valori-limită” pe care legea nu le definește, iar autorizația poluatorului poate fi reexaminată „doar dacă” sunt îndeplinite condiții stricte. Câștigă claritatea instituțională, dar vecinii unei surse de miros primesc mai puțină protecție efectivă.",
+      "plainTitle": "Plângerile pentru mirosuri trec de la DSP la Mediu, dar mirosul contează doar dacă depășește limite măsurate",
+      "summaryTlDr": "Mutarea plângerilor la autoritățile de mediu este rezonabilă. Forma Senatului îngustează însă definiția mirosului deranjant și condiționează revizuirea autorizațiilor de praguri greu de atins, așa că legea poate ajunge să protejeze mai mult poluatorul decât vecinii lui.",
       "scores": {
         "agy": 7,
-        "claude": 6,
-        "codex": 6
-      }
+        "claude": 5,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,61 +47,61 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Mirosul contează legal doar peste valori-limită, iar autorizațiile operatorilor se revizuiesc mult mai greu",
-      "summary": "Acum, mirosul contează doar dacă depășește valori-limită pe care legea nu cere să fie stabilite, iar sănătatea și calitatea vieții ies din definiție. Autorizațiile se revizuiesc doar în condiții stricte: mai riscant pentru vecinii surselor de miros, mai sigur pentru firme.",
+      "headline": "Plângerile de miros contează doar peste valori-limită măsurate; sănătatea a ieșit din definiție",
+      "summary": "Inițial, disconfortul olfactiv includea efectele asupra sănătății și calității vieții și conta și percepția oamenilor. Acum există doar peste valori-limită măsurate, iar legătura cu sănătatea trebuie să fie directă, deci plângerile pot fi respinse mai ușor.",
       "changes": [
         {
-          "title": "Mirosul contează doar peste valori-limită",
-          "text": "La art. 2 pct. 23¹, disconfortul olfactiv există acum doar când se depășesc valori-limită. Inițial conta și percepția subiectivă; legea nu obligă însă nicio autoritate să stabilească aceste limite.",
+          "title": "Mirosul contează doar peste valori-limită măsurate",
+          "text": "Art. 2 pct. 23¹: inițial conta și mirosul perceput subiectiv; acum disconfortul există doar dacă e măsurat standardizat și depășește niveluri sau valori-limită, pe care standardele de măsurare nu le fixează.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 2 pct. 23¹",
-          "before": "care se percepe subiectiv pe diferite scale de mirosuri sau se cuantifică obiectiv conform standardelor naționale, europene și internaționale în vigoare.",
-          "after": "atunci când sunt depășite nivelurile sau valorile-limită stabilite conform standardelor naționale, europene și internaționale în vigoare.",
+          "before": "care se percepe subiectiv pe diferite scale de mirosuri sau se cuantifică obiectiv conform standardelor naționale, europene și internaționale în vigoare",
+          "after": "determinat și evaluat prin metode de măsurare standardizate, atunci când sunt depășite nivelurile sau valorile-limită stabilite conform standardelor naționale, europene și internaționale în vigoare",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Autorizațiile operatorilor se revizuiesc mult mai greu",
-          "text": "Inițial, legătura cu sănătatea ducea la notificare pentru reexaminarea autorizațiilor. Acum, art. 64⁶ alin. (4) o face doar posibilă și numai la depășirea limitelor sau cu expertiză științifică.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 64⁶ alin. (3)–(4)",
-          "before": "autoritatea publică centrală pentru sănătate notifică autoritatea publică centrală pentru protecția mediului, responsabilă cu emiterea actelor de reglementare în domeniul protecției mediului, pentru reexaminarea și actualizarea respectivelor acte.",
-          "after": "Stabilirea legăturii de cauzalitate se face exclusiv pe baza studiilor, evaluărilor și dovezilor științifice măsurabile. Reexaminarea sau actualizarea actelor de reglementare poate fi dispusă doar dacă:",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Sănătatea și calitatea vieții ies din definiția mirosului",
-          "text": "La art. 2 pct. 23¹ dispar efectele asupra sănătății fizice și mentale, calității vieții și impactul social-economic, deși expunerea de motive le promite. Rămâne doar prezența în aer a substanțelor cu miros.",
+          "title": "Sănătatea și calitatea vieții, scoase din definiție",
+          "text": "Art. 2 pct. 23¹: definiția nu mai pomenește impactul asupra sănătății fizice și mentale, calității vieții sau impactul social și economic, deși expunerea de motive le promite.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 2 pct. 23¹",
           "before": "efectul generat de o activitate care poate avea impact asupra stării de sănătate a populației (fizice și mentale), asupra mediului, calității vieții, impactului social și economic",
-          "after": "efectul generat de prezența în aer a unor substanțe cu miros, determinat și evaluat prin metode de măsurare standardizate",
+          "after": "efectul generat de prezența în aer a unor substanțe cu miros",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Trebuie dovedită legătură directă cu operatorul investigat",
-          "text": "La art. 64⁶ alin. (3), cauzalitatea trebuie să fie „directă” și cu „operatorul investigat”, greu de dovedit pentru greață, dureri de cap sau insomnie.",
+          "title": "Legătura cu sănătatea trebuie să fie directă",
+          "text": "Art. 64⁶ alin. (3)-(4): legătura cu sănătatea trebuie să fie „directă”, cu mirosul generat de operatorul investigat, și se stabilește exclusiv prin dovezi științifice măsurabile; greu de dovedit la expuneri cronice.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 64⁶ alin. (3)",
-          "before": "existența unei legături de cauzalitate între discomfortul olfactiv și starea de sănătate a populației",
-          "after": "existența unei legături de cauzalitate directă între disconfortul olfactiv generat de operatorul investigat și starea de sănătate a populației",
+          "article": "art. 64⁶ alin. (3), (4)",
+          "before": "(3) În situația în care investigațiile relevă existența unei legături de cauzalitate între discomfortul olfactiv și starea de sănătate a populației",
+          "after": "(3) În situația în care investigațiile relevă existența unei legături de cauzalitate directă între disconfortul olfactiv generat de operatorul investigat și starea de sănătate a populației",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Măsurile pentru miros nu înlocuiesc protecția lucrătorilor",
-          "text": "Noile alin. (5)–(6) ale art. 64⁶ precizează că obligațiile de securitate în muncă rămân și că autoritatea de mediu poate cere sprijinul instituțiilor de profil.",
+          "title": "Autorizațiile, revizuite doar la depășiri sau expertiză",
+          "text": "Art. 64⁶ alin. (4): inițial sănătatea cerea reexaminarea actelor de reglementare; acum autorizația poate fi revizuită doar dacă sunt depășite limitele ei sau dacă o expertiză confirmă cauzalitatea.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 64⁶ alin. (4)",
+          "before": "autoritatea publică centrală pentru sănătate notifică autoritatea publică centrală pentru protecția mediului, responsabilă cu emiterea actelor de reglementare în domeniul protecției mediului, pentru reexaminarea și actualizarea respectivelor acte",
+          "after": "Reexaminarea sau actualizarea actelor de reglementare poate fi dispusă doar dacă:",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Protecția lucrătorilor expuși la miros rămâne separată",
+          "text": "Art. 64⁶ alin. (5)-(6): se precizează că măsurile pentru populație nu înlocuiesc obligațiile de securitate și sănătate în muncă; mediul poate cere sprijinul instituțiilor de profil.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 64⁶ alin. (5)–(6)",
+          "article": "art. 64⁶ alin. (5), (6)",
           "before": null,
-          "after": "măsurile dispuse pentru protecția populației și a mediului nu substituie obligațiile privind evaluarea riscurilor profesionale și supravegherea sănătății lucrătorilor",
+          "after": "(5) În cazul în care sursa disconfortului olfactiv este asociată unei unități sau activități cu lucrători potențial expuși, măsurile dispuse pentru protecția populației și a mediului nu substituie obligațiile privind evaluarea riscurilor profesionale",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -101,83 +109,84 @@
       "remaining": {
         "problems": [
           {
-            "text": "Mirosul contează doar peste valori-limită pe care nimeni nu e obligat să le adopte",
+            "text": "Miros recunoscut doar peste valori-limită pe care standardele de măsurare nu le fixează",
             "major": true,
             "article": "art. 2 pct. 23¹"
           },
           {
-            "text": "Definiția ignoră sănătatea, calitatea vieții și percepția locuitorilor",
+            "text": "Definiția nu mai cuprinde sănătatea și calitatea vieții, contrar expunerii de motive",
             "major": true,
             "article": "art. 2 pct. 23¹"
           },
           {
-            "text": "Revizuirea autorizației e doar posibilă, chiar cu legătură cauzală dovedită",
+            "text": "Cauzalitate directă cu operatorul investigat, greu de dovedit la expuneri cronice",
+            "major": true,
+            "article": "art. 64⁶ alin. (3)"
+          },
+          {
+            "text": "Autorizațiile se revizuiesc doar la depășiri de limite sau expertiză științifică",
             "major": true,
             "article": "art. 64⁶ alin. (4)"
           },
           {
-            "text": "Legătura cauzală trebuie să fie directă, cu operatorul investigat, greu de dovedit",
-            "major": true,
+            "text": "Nu e clar dacă ancheta revine agențiilor de mediu sau Gărzii de Mediu",
+            "major": false,
+            "article": "art. 64⁶ alin. (1)"
+          },
+          {
+            "text": "Niciun termen propriu pentru soluționarea plângerilor; rămân cele 30 de zile generale",
+            "major": false,
+            "article": "art. 64⁶ alin. (1)"
+          },
+          {
+            "text": "Sănătatea notifică autoritatea centrală, nu pe cea care emite autorizația",
+            "major": false,
             "article": "art. 64⁶ alin. (3)"
           },
           {
-            "text": "Evaluarea impactului asupra sănătății rămâne opțională, la cererea autorității de mediu",
-            "major": true,
+            "text": "Evaluarea efectelor asupra sănătății rămâne facultativă, la cererea autorității de mediu",
+            "major": false,
             "article": "art. 64⁶ alin. (2)"
-          },
-          {
-            "text": "Nu spune cine investighează plângerea: agenția de mediu sau Garda de Mediu",
-            "major": false,
-            "article": "art. 64⁶ alin. (1)"
-          },
-          {
-            "text": "Nu definește soluționarea, nu dă termen și nu obligă la informarea petentului",
-            "major": false,
-            "article": "art. 64⁶ alin. (1)"
-          },
-          {
-            "text": "Nu prevede sancțiuni noi pentru operatorii care produc mirosuri",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Expunerea de motive promite o definiție mai largă decât textul adoptat",
-            "major": false,
-            "article": null
           }
         ],
         "good": [
           {
-            "text": "Autoritatea de mediu trebuie să investigheze și să soluționeze plângerile de miros",
+            "text": "Autoritatea de mediu e obligată să investigheze și să soluționeze plângerile de miros",
             "major": true,
             "article": "art. 64⁶ alin. (1)"
           },
           {
-            "text": "Mirosul se măsoară cu metode standardizate, previzibil pentru operatori",
+            "text": "Obligațiile de protecție a lucrătorilor expuși nu sunt înlocuite de măsurile pentru populație",
             "major": false,
-            "article": "art. 2 pct. 23¹"
+            "article": "art. 64⁶ alin. (5)"
           },
           {
-            "text": "Sănătatea publică anunță autoritatea de mediu când mirosul afectează sănătatea",
+            "text": "Mediul poate cere evaluări de la sănătatea publică și securitatea muncii",
             "major": false,
-            "article": "art. 64⁶ alin. (3)"
+            "article": "art. 64⁶ alin. (2), (6)"
           },
           {
-            "text": "Protecția lucrătorilor expuși rămâne separată și poate implica instituțiile de securitate în muncă",
+            "text": "Operatorii știu clar în ce condiții li se pot revizui autorizațiile",
             "major": false,
-            "article": "art. 64⁶ alin. (5)–(6)"
+            "article": "art. 64⁶ alin. (4)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 14,
+        "added": 16,
         "removed": 11,
-        "same": 0.07
+        "same": 0.06
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:51:38.967Z"
+      "schema": 4,
+      "basis": {
+        "a": "7f3ce926c26210ec",
+        "b": "f3893f9ed6459e62",
+        "findings": "042c867cbce72fcb",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:28:02.151Z"
     }
   ]
 }

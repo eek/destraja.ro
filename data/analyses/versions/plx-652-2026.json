@@ -1,22 +1,28 @@
 {
   "slug": "plx-652-2026",
   "billId": "PL-x 652/2026",
-  "updatedAt": "2026-10-29T13:26:15.339Z",
+  "updatedAt": "2026-11-26T17:45:53.593Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L378FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.7,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Un singur portal și ghișeu pentru românii din diaspora care vor să se întoarcă acasă",
-      "summaryTlDr": "Ideea e utilă și inofensivă pentru cetățeni: un portal gratuit și ghișee de consiliere pentru cei care vor să revină, fără nicio obligație pentru ei sau pentru firme. Textul e însă scris în grabă. Sancțiunea trimite la un articol greșit, cei deja întorși ies din definiția de beneficiar, iar legea nu spune cum ajung banii la prefecturi, consulate și primării.",
+      "plainTitle": "Un ghișeu unic, online și la consulate, pentru românii care vor să se întoarcă acasă",
+      "summaryTlDr": "Idee utilă și gratuită pentru diaspora, fără taxe sau sarcini noi pentru cetățeni ori firme. Textul e însă scris în grabă: amenda pentru șefii de instituții trimite la un articol inexistent, iar costurile cad pe ADR, deși munca o fac DRP, prefecturile și consulatele. Riscul pentru oameni e mic, dar multe trebuie reparate ca legea să funcționeze.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Înființarea Ghișeului Unic pentru Diaspora (diaspora.gov.ro) și a unor birouri în prefecturi pentru românii care revin în țară",
-      "summaryTlDr": "Deși ideea unui portal unic de consiliere pentru repatriere este utilă și nu impune obligații cetățenilor sau firmelor, legea adoptată tacit de Senat este redactată neglijent: conține trimiteri la articole inexistente, creează posturi obligatorii în toate prefecturile și aruncă toate costurile în bugetul ADR.",
+      "plainTitle": "Un portal și ghișee unice pentru românii din diaspora care vor să se întoarcă acasă",
+      "summaryTlDr": "Ideea e utilă și nu pune poveri pe cetățeni sau firme: serviciile sunt gratuite, iar obligațiile cad doar pe ministere. Textul e însă scris în grabă: amenda trimite la un articol care nu există, banii nu sunt asigurați, iar protecția datelor lipsește.",
       "scores": {
-        "agy": 4,
-        "claude": null,
+        "agy": 5,
+        "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,12 +47,23 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Adoptat tacit de Senat: doar termen de 180 de zile pentru metodologie și intrare în vigoare la 30 de zile",
-      "summary": "Senatul a adoptat tacit proiectul. Față de textul inițial apar doar un termen de 180 de zile pentru metodologie, cu o trimitere greșită, și intrarea în vigoare la 30 de zile. Problemele mari rămân: amenda inaplicabilă și finanțarea neclară.",
+      "headline": "Legea intră în vigoare la 30 de zile; pentru cetățeni nu se schimbă nimic",
+      "summary": "Acum legea intră în vigoare la 30 de zile și cere o metodologie în 180 de zile după hotărârea Guvernului; drepturile și amenzile rămân aceleași. Senatul a adoptat-o tacit, în forma inițială, deci cele două articole pot lipsi doar din copia formei inițiatorului.",
       "changes": [
         {
-          "title": "Termen de 180 de zile pentru regulile de funcționare",
-          "text": "Apare art. 13: ADR și DRP aprobă prin ordin comun metodologia GUD, cu standarde de calitate, în 180 de zile. Termenul curge însă de la un „art.13 alin.(1)” care nu există.",
+          "title": "Legea intră în vigoare după 30 de zile",
+          "text": "Art. 14 fixează intrarea în vigoare la 30 de zile de la publicare. Inițial textul nu avea dată, deci se aplica regula de 3 zile. Amenzile pot veni totuși înaintea platformei.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 14",
+          "before": null,
+          "after": "Prezenta lege intră în vigoare Ia 30 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Metodologie GUD în 180 de zile după HG",
+          "text": "Art. 13 cere ADR și DRP să aprobe prin ordin comun metodologia, cu standarde de calitate și indicatori de performanță. Trimite însă greșit la „art.13 alin.(1)”, în loc de art. 12.",
           "effect": "neutru",
           "major": false,
           "article": "art. 13",
@@ -52,92 +71,96 @@
           "after": "În termen de 180 de zile de la data intrării în vigoare a hotărârii prevăzute la art.13 alin.(1), Autoritatea pentru Digitalizarea României și Departamentul pentru Românii de Pretutindeni aprobă, prin ordin comun al conducătorilor săi, metodologia de funcționare a GUD",
           "beforeAbsent": true,
           "afterAbsent": false
-        },
-        {
-          "title": "Legea intră în vigoare la 30 de zile",
-          "text": "Apare art. 14: legea se aplică la 30 de zile de la publicarea în Monitorul Oficial. Autoritățile au astfel timp să se pregătească.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 14",
-          "before": null,
-          "after": "Prezenta lege intră în vigoare Ia 30 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
-          "beforeAbsent": true,
-          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Amenda trimite la un art. 7 alin. (1) inexistent; riscă să fie inaplicabilă",
+            "text": "Amenda trimite greșit la art. 7 alin. (1), care nu există; ușor de anulat",
             "major": true,
             "article": "art. 10 alin. (1)"
           },
           {
-            "text": "Personalul DRP poate amenda miniștri și pe șeful ANAF, inversând ierarhia",
+            "text": "Amenzi personale de până la 50.000 lei, date de DRP șefilor de ministere",
             "major": true,
-            "article": "art. 10 alin. (2)"
+            "article": "art. 10"
           },
           {
-            "text": "Amenda îl lovește pe conducător, deși răspunde altă persoană desemnată",
+            "text": "Obligația și amenda apar înaintea platformei, care așteaptă HG în 90 de zile",
             "major": true,
-            "article": "art. 10 alin. (1)"
+            "article": "art. 14"
           },
           {
-            "text": "Cine s-a întors și are domiciliul în România nu mai e beneficiar",
-            "major": true,
-            "article": "art. 2 alin. (1) lit. a)"
-          },
-          {
-            "text": "Toate costurile cad pe ADR, deși DRP, prefecturile, consulatele și primăriile fac munca",
+            "text": "Toate costurile la ADR, deși DRP administrează platforma; contrazice expunerea de motive",
             "major": true,
             "article": "art. 11"
           },
           {
-            "text": "Minimum 3 posturi în fiecare prefectură, cel puțin 126, fără sursă clară de bani",
+            "text": "Minimum 126 de posturi la prefecturi și puncte la primării, fără finanțare calculată",
             "major": true,
-            "article": "art. 3 alin. (5)"
+            "article": "art. 3 alin. (5), art. 5 alin. (3)"
           },
           {
-            "text": "Termenul pentru metodologie trimite la un art. 13 alin. (1) inexistent",
+            "text": "Termenul de 60 de zile nu spune cine soluționează și n-are sancțiune",
+            "major": true,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Niciun termen pentru prima înregistrare și pentru actualizarea informațiilor",
+            "major": false,
+            "article": "art. 6"
+          },
+          {
+            "text": "Ajutorul la dosare e dat de persoanele din ministere, nu de serviciul de consiliere",
+            "major": false,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Trimitere circulară la art. 13 alin. (1); corect ar fi art. 12",
             "major": false,
             "article": "art. 13"
           },
           {
-            "text": "Consulatele oferă puncte de contact doar în limita resurselor disponibile",
+            "text": "Punctele din consulate există doar „în limita resurselor disponibile”",
             "major": false,
             "article": "art. 5 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Serviciile GUD sunt gratuite pentru beneficiari",
+            "text": "Serviciile ghișeului sunt gratuite pentru beneficiari",
             "major": true,
             "article": "art. 1 alin. (6)"
           },
           {
-            "text": "Cereri și documente pot fi trimise de la distanță prin diaspora.gov.ro",
+            "text": "Un singur punct de acces, online și la consulate sau prefecturi",
+            "major": true,
+            "article": "art. 3 alin. (5)"
+          },
+          {
+            "text": "Cereri și documente se pot trimite de la distanță, prin diaspora.gov.ro",
             "major": true,
             "article": "art. 3 alin. (3)"
           },
           {
-            "text": "Ajutor la întocmirea și trimiterea actelor; cererea se soluționează în 60 de zile",
+            "text": "Ajutor la redactarea și trimiterea dosarelor pentru muncă, școală și diplome",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Autoritățile centrale trebuie să publice și să țină la zi informațiile despre servicii",
-            "major": true,
-            "article": "art. 6"
-          },
-          {
-            "text": "Pentru fiecare serviciu se publică pașii, actele, termenele și condițiile de eligibilitate",
+            "text": "Informații obligatorii: pași, documente, termene, condiții și date de contact",
             "major": false,
             "article": "art. 7"
           },
           {
-            "text": "Informații despre pensii, transferul lor și evitarea dublei impuneri",
+            "text": "Informații despre pensii și evitarea dublei impuneri",
             "major": false,
-            "article": "art. 8 alin. (1) lit. h)-i)"
+            "article": "art. 3 alin. (4), art. 8"
+          },
+          {
+            "text": "DRP este clar desemnat responsabil pentru platformă și coordonare",
+            "major": false,
+            "article": "art. 4"
           },
           {
             "text": "Serviciu central de consiliere care urmărește cazurile complexe",
@@ -145,41 +168,37 @@
             "article": "art. 5 alin. (1)"
           },
           {
-            "text": "Puncte fizice de contact la consulate, prefecturi și primării",
+            "text": "Intrare în vigoare la 30 de zile după publicare",
             "major": false,
-            "article": "art. 3 alin. (5)"
+            "article": "art. 14"
+          },
+          {
+            "text": "Metodologie cu standarde de calitate și indicatori de performanță",
+            "major": false,
+            "article": "art. 13"
           },
           {
             "text": "Servicii și în alte limbi de circulație internațională, după caz",
             "major": false,
             "article": "art. 8 alin. (2)"
-          },
-          {
-            "text": "Arhitectura platformei, cu securitate cibernetică și protecția datelor, aprobată în 90 de zile",
-            "major": false,
-            "article": "art. 12"
-          },
-          {
-            "text": "Metodologia trebuie să conțină standarde de calitate și indicatori de performanță",
-            "major": false,
-            "article": "art. 13"
-          },
-          {
-            "text": "DRP poate face studii despre eficiența și costurile serviciilor",
-            "major": false,
-            "article": "art. 9"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 20,
-        "removed": 15,
-        "same": 0.74
+        "added": 10,
+        "removed": 6,
+        "same": 0.88
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:26:15.339Z"
+      "schema": 4,
+      "basis": {
+        "a": "488fa5be60ce332f",
+        "b": "fa602207b80e7c9f",
+        "findings": "2f1794e0c5b3c858",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:45:53.593Z"
     }
   ]
 }

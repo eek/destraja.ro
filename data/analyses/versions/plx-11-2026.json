@@ -1,37 +1,45 @@
 {
   "slug": "plx-11-2026",
   "billId": "PL-x 11/2026",
-  "updatedAt": "2026-10-29T12:25:44.360Z",
+  "updatedAt": "2026-11-26T17:49:58.802Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L478FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Retrocedări deblocate când terenul e în comuna vecină",
-      "summaryTlDr": "Lege utilă și de bun-simț: deblochează retrocedări rămase în aer de peste două decenii, doar pentru că vechiul teren a ajuns, după reorganizarea teritorială din 1968, pe raza comunei vecine. Mecanismul depinde însă de bunăvoința comisiei vecine, nu are termen și nici arbitru, iar Art. II trimite la o hotărâre de guvern abrogată.",
+      "plainTitle": "Terenul de restituit a ajuns în comuna vecină: cele două comisii pot încheia un acord",
+      "summaryTlDr": "Lege utilă, cu miză mică. Ar debloca restituiri după Legea 18/1991 care stau de decenii pentru că terenul se află azi pe teritoriul comunei vecine. Redactarea are însă goluri: nu cere verificarea că terenul e liber, nu dă un termen comisiei vecine și trimite la o hotărâre de Guvern înlocuită din 2005.",
       "scores": {
-        "agy": 5,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/10/1/se779.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Dosarele de pământ blocate pentru că terenul a ajuns pe teritoriul comunei vecine pot fi finalizate",
-      "summaryTlDr": "Lege tehnică și utilă, care poate debloca dosare de fond funciar rămase nerezolvate de 35 de ani din cauza reorganizării administrative din 1968. Textul e însă formulat lax: finalizarea e doar o posibilitate, nu are termen și nu precizează cine validează protocolul. În plus, Art. II trimite la o hotărâre de Guvern abrogată.",
+      "plainTitle": "Retrocedarea poate fi finalizată și când terenul a ajuns în comuna vecină",
+      "summaryTlDr": "Este o lege mică și utilă. Deblochează dosare de fond funciar vechi de peste 30 de ani, în care cererea a fost aprobată de o comună, dar terenul se află azi pe raza alteia. Riscul e redus. Problemele sunt de redactare: lipsesc termenele, criteriile de refuz și comisia județeană competentă, iar Art. II trimite la o hotărâre de Guvern abrogată.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
+        "agy": 6,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat textul inițiatorului fără nicio modificare de fond",
-      "summary": "Senatul a păstrat neschimbat textul inițiatorului. Diferențele sunt doar de redactare și de formula de adoptare. Rămân aceleași probleme: restituirea pe terenul din altă comună depinde de acordul ambelor comisii, fără termen, iar art. II trimite la o hotărâre de guvern abrogată.",
+      "headline": "Senatul a păstrat regulile inițiatorului; s-au schimbat doar formule tehnice",
+      "summary": "Senatul a adoptat textul inițiatorului fără schimbări de fond. Restituirea pe vechiul amplasament din altă localitate, prin protocol între comisii, rămâne facultativă și fără termen. Diferă doar titlul, formula de adoptare și trimiterea la Monitorul Oficial.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Finalizarea depinde de acordul ambelor comisii locale, fără termen, criterii sau motivarea refuzului",
+            "text": "Interdicția transferurilor între localități dispare, dar e reglementat doar vechiul amplasament",
             "major": true,
-            "article": "art. 38 alin. (2)"
+            "article": "art. I (art. 38 alin. (2))"
           },
           {
-            "text": "Dispare interdicția expresă a transferului de terenuri între unități administrativ-teritoriale",
+            "text": "Comisia vecină nu e obligată: fără termen, motivare sau contestare a refuzului",
             "major": true,
-            "article": "art. 38"
+            "article": "art. I (art. 38 alin. (2))"
           },
           {
-            "text": "Comisia vecină nu e obligată să rezerve parcela; rămâne riscul de dublă atribuire",
+            "text": "Protocolul nu verifică dacă terenul e liber, nevalidat altora sau public",
             "major": true,
-            "article": "art. 38 alin. (2)"
+            "article": "art. I (art. 38 alin. (2))"
           },
           {
-            "text": "Neclar dacă intră cererile aprobate doar local sau numai cele validate de județ",
-            "major": true,
-            "article": "art. 38 alin. (2)"
-          },
-          {
-            "text": "Nu reiese dacă comisia județeană verifică protocolul sau doar ia act de el",
+            "text": "Nu se spune ce comisie județeană primește protocolul când județele diferă",
             "major": false,
-            "article": "art. 38 alin. (3)"
+            "article": "art. I (art. 38 alin. (3))"
           },
           {
-            "text": "Nu se știe ce comisie județeană e competentă când UAT-urile sunt în județe diferite",
+            "text": "Neclar dacă comisia județeană doar primește protocolul sau trebuie să-l valideze",
             "major": false,
-            "article": "art. 38 alin. (3)"
+            "article": "art. I (art. 38 alin. (3))"
           },
           {
-            "text": "Trimitere greșită la HG nr. 1.172/2001, abrogată prin HG nr. 890/2005",
+            "text": "Nu se spune cine măsoară, pune în posesie și înscrie în cartea funciară",
             "major": false,
-            "article": "art. II"
+            "article": "art. I (art. 38 alin. (2))"
           },
           {
-            "text": "Termenul de 60 de zile pentru Guvern nu are nicio sancțiune",
+            "text": "Trimitere la HG nr. 1.172/2001, abrogată și înlocuită de HG nr. 890/2005",
             "major": false,
             "article": "art. II"
+          },
+          {
+            "text": "Alin. (1) doar repetă regula vechilor amplasamente, fără efect nou",
+            "major": false,
+            "article": "art. I (art. 38 alin. (1))"
           }
         ],
         "good": [
           {
-            "text": "Oferă o cale de a finaliza restituirea când terenul e în altă UAT",
+            "text": "Restituirea pe vechiul amplasament din altă localitate devine posibilă prin protocol",
             "major": true,
-            "article": "art. 38 alin. (2)"
+            "article": "art. I (art. 38 alin. (2))"
           },
           {
-            "text": "Păstrează regula reconstituirii proprietății pe vechile amplasamente",
+            "text": "Protocolul trebuie aprobat de ambele comisii locale și trimis comisiei județene",
             "major": false,
-            "article": "art. 38 alin. (1)"
+            "article": "art. I (art. 38 alin. (3))"
+          },
+          {
+            "text": "Guvernul trebuie să adapteze regulamentul comisiilor în 60 de zile",
+            "major": false,
+            "article": "art. II"
           }
         ],
         "partial": false
       },
       "diff": {
         "added": 5,
-        "removed": 5,
-        "same": 0.17
+        "removed": 4,
+        "same": 0.38
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:22:48.050Z"
+      "schema": 4,
+      "basis": {
+        "a": "d4ac0bee40a6ed43",
+        "b": "301a2d97676cc06f",
+        "findings": "632a7d02be8a30bb",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:49:58.802Z"
     }
   ]
 }

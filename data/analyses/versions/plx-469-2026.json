@@ -1,37 +1,45 @@
 {
   "slug": "plx-469-2026",
   "billId": "PL-x 469/2026",
-  "updatedAt": "2026-10-29T12:46:53.891Z",
+  "updatedAt": "2026-11-26T20:04:51.594Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L296FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "Parcurile de energie verde pe teren agricol: regula temporară se prelungește",
-      "summaryTlDr": "Lege tehnică și în general utilă. Mută doar data de expirare a unui regim care există deja din 2022 pentru proiectele de energie regenerabilă pe teren agricol din extravilan. Problemele reale sunt de calendar, pentru că regimul expiră pe 31 decembrie 2026, și de dată, pentru că nu e limpede dacă termenul nou e 2028 sau 2030. Fondul legii nu ridică probleme.",
+      "plainTitle": "Parcurile solare și eoliene pe teren agricol din extravilan, permise și după 2026",
+      "summaryTlDr": "Proiectul prelungește un regim care există deja, cu aceleași limite (clasele III–V, maximum 50 ha pe obiectiv), și nu aduce costuri noi. Problema reală e calendarul: cu cinci săptămâni înainte de expirare, proiectul e încă la comisiile Camerei decizionale. Nici expunerea de motive nu spune câte hectare agricole au fost scoase din circuit din 2022 încoace.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/60/9/se518.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Parcuri de energie verde pe teren agricol: încă doi ani, până la finalul lui 2028",
-      "summaryTlDr": "Lege tehnică și utilă. Mută cu doi ani termenul până la care se pot amplasa proiecte de energie regenerabilă pe anumite terenuri agricole din extravilan și nu schimbă nimic altceva. Riscul real ține de calendar: dacă legea nu e promulgată și publicată până la 31 decembrie 2026, regimul expiră și apare un gol legal pe care o lege adoptată ulterior nu îl mai poate acoperi curat.",
+      "plainTitle": "Parcurile solare și eoliene pe teren agricol din extravilan, permise încă doi ani (până la finalul lui 2028)",
+      "summaryTlDr": "Proiectul are un singur articol și schimbă o singură dată: prelungește cu doi ani un regim temporar care permite construirea de capacități regenerabile pe terenuri agricole de calitate inferioară. Este un text tehnic și previzibil. Riscul real este de calendar: proiectul e încă la comisii, iar regimul actual expiră la 31 decembrie 2026.",
       "scores": {
         "agy": 2,
-        "claude": 2,
+        "claude": 3,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,12 +47,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Regimul temporar pentru scoaterea terenurilor din circuitul agricol: până în 2028, nu 2030",
-      "summary": "Inițial, regimul din art. II al Legii nr. 254/2022 se prelungea până la 31 decembrie 2030; acum, doar până la 31 decembrie 2028. Pierderea de teren agricol poate înceta mai devreme, dar firmele au doi ani mai puțin, iar data nu mai urmează motivarea legată de 2030.",
+      "headline": "Senatul a scurtat prelungirea regimului temporar din Legea 254/2022: până în 2028, nu în 2030",
+      "summary": "Inițial, regimul temporar din Legea nr. 254/2022 era prelungit până la 31 decembrie 2030. Acum e prelungit doar până la 31 decembrie 2028. Regulile rămân aceleași și doar durata e mai scurtă, dar data de 2028 nu e explicată nicăieri în dosar.",
       "changes": [
         {
-          "title": "Prelungirea regimului scade de la 2030 la 2028",
-          "text": "Articolul unic prelungește regimul din art. II al Legii nr. 254/2022 doar până la 31 decembrie 2028, față de 31 decembrie 2030 inițial. Expunerea de motive argumentează însă pentru 2030.",
+          "title": "Prelungirea scurtată: până în 2028, nu în 2030",
+          "text": "Art. unic prelungește regimul temporar din art. II al Legii nr. 254/2022 doar până la 31 decembrie 2028, nu până în 2030. Regulile nu se schimbă. Reevaluarea vine mai devreme, dar 2028 nu e fundamentat.",
           "effect": "neutru",
           "major": false,
           "article": "art. unic",
@@ -52,49 +60,55 @@
           "after": "sintagma „31 decembrie 2026” se înlocuiește cu sintagma „31 decembrie 2028”.",
           "beforeAbsent": false,
           "afterAbsent": false
+        },
+        {
+          "title": "Senatul a adoptat proiectul pe 8 iunie 2026",
+          "text": "Textul consemnează că Senatul a adoptat proiectul pe 8 iunie 2026. Votul decisiv rămâne la Camera Deputaților, unde proiectul este încă la comisii.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": null,
+          "after": "Acest proiect de lege a fost adoptat de Senat în ședința din 8 iunie 2026, cu respectarea prevederilor articolului 76 alineatul (1) din Constituția României, republicată.",
+          "beforeAbsent": true,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Data votată, 2028, nu se potrivește cu motivarea, care cere 2030",
+            "text": "Data de 2028 nu e explicată; expunerea de motive pledează pentru 2030",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Risc ca legea să intre în vigoare după 31 decembrie 2026, când regimul expiră",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Nicio normă tranzitorie pentru cererile în lucru la expirarea termenului",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Teren agricol continuă să iasă din producție până în 2028",
+            "text": "Dacă legea nu intră în vigoare până la 31.12.2026, regimul temporar expiră",
             "major": false,
             "article": "art. unic"
+          },
+          {
+            "text": "Proiectul stă la comisiile Camerei, deși termenul de amendamente a expirat în iunie",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Lipsesc datele de impact: hectare scoase din circuit, efect asupra arendei și prețurilor",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Nu creează obligații, taxe sau sancțiuni noi pentru cetățeni ori firme",
+            "text": "Modificare punctuală: doar termenul, fără taxe, sancțiuni sau obligații noi",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Fără cost bugetar direct",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Modificare punctuală: se schimbă doar data, condițiile de fond rămân aceleași",
+            "text": "Condițiile de fond ale Legii nr. 254/2022 rămân neschimbate",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Prelungire limitată la doi ani, ceea ce limitează terenul scos din agricultură",
+            "text": "Regimul temporar va fi reevaluat mai devreme, în 2028",
             "major": false,
             "article": "art. unic"
           }
@@ -102,13 +116,19 @@
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 5,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:42:22.784Z"
+      "schema": 4,
+      "basis": {
+        "a": "cdfa2e0e3004f589",
+        "b": "3e7e589420faa4bb",
+        "findings": "0d2667a96c418681",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:04:51.594Z"
     }
   ]
 }

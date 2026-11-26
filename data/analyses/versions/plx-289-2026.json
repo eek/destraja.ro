@@ -1,37 +1,45 @@
 {
   "slug": "plx-289-2026",
   "billId": "PL-x 289/2026",
-  "updatedAt": "2026-10-29T12:58:00.920Z",
+  "updatedAt": "2026-11-26T20:11:05.253Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L138FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "Transferuri instant în euro și verificarea numelui destinatarului, după regulile UE",
-      "summaryTlDr": "Ordonanță tehnică și utilă, care recuperează o întârziere față de UE la plățile instant în euro. Riscul pentru cetățeni și firme e mic. Problemele sunt de redactare, nu de fond.",
+      "plainTitle": "Plăți instant în euro: BNR primește atribuții, iar fintech-urile primesc acces la sistemele de plăți",
+      "summaryTlDr": "Lege tehnică și utilă. Aprobă fără modificări o ordonanță în vigoare din martie 2026, care pune în aplicare regulile UE pentru plățile instant în euro și deschide sistemele de plăți către instituțiile nebancare. Punctul slab este derogarea pentru băncile fără lichiditate în euro: e formulată confuz și clienții nu au de unde afla de ea.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/80/9/se310.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Transferuri instant în euro: BNR primește puterile de control cerute de UE",
-      "summaryTlDr": "Lege tehnică și utilă. Pune în aplicare regulile UE pentru plățile instant în euro și le deschide fintech-urilor accesul la sistemele de plăți și la conturi la BNR. Problemele țin de redactare și de transparența deciziilor BNR, nu de fond.",
+      "plainTitle": "Plăți instant în euro: Parlamentul confirmă regulile aplicate deja din martie",
+      "summaryTlDr": "Este o lege tehnică de aplicare a unui regulament UE direct obligatoriu și nu ascunde taxe, monopoluri sau sancțiuni noi pentru cetățeni. Problemele reale sunt două: o formulare ambiguă la derogarea pentru conturile în lei și amenzi foarte mici pentru bănci în Legea nr. 231/2015, pe care proiectul nu le atinge.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -40,49 +48,64 @@
       "to": "senat",
       "direction": "la_fel",
       "headline": "Senatul a aprobat ordonanța fără modificări; s-au completat doar numărul și datele publicării",
-      "summary": "Ordonanța e aprobată la fel ca inițial, fără modificări. Acum legea arată doar numărul ordonanței (5/2026), data ei și Monitorul Oficial în care a apărut. Regulile pentru plăți instant, bănci și fintech rămân aceleași.",
+      "summary": "Senatul a aprobat ordonanța așa cum a venit de la Guvern. S-au completat doar numărul ordonanței, data ei și Monitorul Oficial în care a fost publicată, deci regulile pentru bănci, instituții de plată și clienții lor rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Scutirea de la transferuri instant în euro se poate prelungi anual fără limită",
+            "text": "Scutirea BNR de plăți instant în euro: fără termen, listă publică sau informarea clienților",
             "major": true,
-            "article": "art. I pct. 4 (art. 4¹ din Legea 231/2015)"
+            "article": "art. I pct. 4 (art. 4¹–4² din Legea 231/2015)"
           },
           {
-            "text": "Mentenanța „scurtă și previzibilă” nu are durată maximă sau termen minim de anunț",
+            "text": "Formula „plafon de minim 25000 de euro per operațiune” e ambiguă",
             "major": true,
-            "article": "art. I pct. 5 (art. 7 alin. (5) din Legea 231/2015)"
-          },
-          {
-            "text": "BNR decide discreționar conturile de protecție a fondurilor, fără termen, motivare sau criterii publice",
-            "major": true,
-            "article": "art. II (art. 38 alin. (3)-(4) din Legea 209/2019) și art. III"
-          },
-          {
-            "text": "Sintagma „plafon de minim 25000 de euro per operațiune” e neclară",
-            "major": false,
             "article": "art. I pct. 4 (art. 4¹ alin. (3) din Legea 231/2015)"
+          },
+          {
+            "text": "Amenda de 10.000–100.000 lei pentru bănci rămâne mică; proiectul nu o modifică",
+            "major": true,
+            "article": "art. 7 alin. (1) lit. b) din Legea 231/2015"
+          },
+          {
+            "text": "Administratorul sistemului alege între decizia autorității și autoevaluare, fără criterii",
+            "major": false,
+            "article": "art. V pct. 1–2 (art. 404¹–404² din OUG 99/2006)"
+          },
+          {
+            "text": "Conturile de protecție la BNR depind de decizia BNR, nu sunt un drept",
+            "major": false,
+            "article": "art. II–III (art. 38 din Legea 209/2019, art. 34 din Legea 210/2019)"
           }
         ],
         "good": [
           {
-            "text": "BNR supraveghează verificarea zilnică a clienților pe listele de sancțiuni, nu la fiecare transfer",
+            "text": "Instituțiile de plată și de monedă electronică intră direct în sistemele de plăți BNR",
             "major": true,
-            "article": "art. I pct. 1 (art. 3 alin. (1¹) din Legea 231/2015)"
+            "article": "art. IV (art. 2 alin. (1) pct. 2 și 6 din Legea 253/2004)"
           },
           {
-            "text": "Instituțiile de plată și monedă electronică accesează direct sistemele de plăți, fără bancă",
+            "text": "Decontarea lor rămâne definitivă chiar dacă un participant intră în insolvență",
             "major": true,
-            "article": "art. IV (art. 2 alin. (1) pct. 2 din Legea 253/2004)"
+            "article": "art. IV (art. 2 alin. (1) pct. 2 și 6 din Legea 253/2004)"
           },
           {
-            "text": "Fintech-urile pot păstra banii clienților la BNR, dacă BNR deschide astfel de conturi",
+            "text": "Acces nediscriminatoriu: cine oferă acces unui PSP îl oferă și altora, cu refuz motivat",
             "major": true,
-            "article": "art. II (art. 38 alin. (3)-(4) din Legea 209/2019) și art. III"
+            "article": "art. V pct. 1–2 (art. 404¹–404² din OUG 99/2006)"
           },
           {
-            "text": "Clienții trebuie anunțați înainte de mentenanța care oprește plățile instant",
+            "text": "Fondurile clienților instituțiilor de plată pot fi ținute în conturi separate la BNR",
+            "major": true,
+            "article": "art. II–III (art. 38 din Legea 209/2019, art. 34 din Legea 210/2019)"
+          },
+          {
+            "text": "Solicitanții dovedesc protecția fondurilor clienților, guvernanță TIC (DORA) și plan de lichidare",
+            "major": false,
+            "article": "art. V pct. 1–2 (art. 404¹–404² din OUG 99/2006)"
+          },
+          {
+            "text": "Fără amendă la mentenanță planificată doar dacă e scurtă, previzibilă și anunțată clienților",
             "major": false,
             "article": "art. I pct. 5 (art. 7 alin. (5) din Legea 231/2015)"
           }
@@ -90,13 +113,19 @@
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:58:00.920Z"
+      "schema": 4,
+      "basis": {
+        "a": "cb40777c84d0adad",
+        "b": "b37d41a5cf60db8e",
+        "findings": "8bd85e8bbd016366",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:11:05.253Z"
     }
   ]
 }

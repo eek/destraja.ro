@@ -1,7 +1,11 @@
 {
   "slug": "plx-606-2026",
   "billId": "PL-x 606/2026",
-  "updatedAt": "2026-10-29T13:17:49.332Z",
+  "updatedAt": "2026-11-26T20:09:49.107Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +14,15 @@
       "source": "senat.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Noaptea Muzeelor intră în lege: în fiecare an, în al treilea weekend din mai",
-      "summaryTlDr": "Lege benignă: pune în lege Noaptea Muzeelor, care se ține oricum din 2005. Participarea e voluntară și nu există sancțiuni. Problemele sunt de redactare: data e formulată ambiguu și fără excepții, iar o asociație privată anume primește un rol prin lege.",
+      "plainTitle": "Noaptea Muzeelor, fixată prin lege în al treilea weekend din mai",
+      "summaryTlDr": "Proiectul e benign: trece în lege un program cultural care funcționează deja de 20 de ani, fără să oblige vreun muzeu să participe. Problemele sunt mici și țin de redactare (data, durata gratuității, rolul unui ONG), nu de fond.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Noaptea Muzeelor intră în lege: în fiecare an, în al treilea weekend din mai",
-      "summaryTlDr": "Lege benignă și în mare parte simbolică. Pune în lege un eveniment care există deja din 2005, fără obligații pentru cetățeni sau firme. Are mici neclarități (care este „al treilea weekend”, cine plătește campania) și nu aduce bani noi pentru muzee.",
+      "plainTitle": "„Noaptea Muzeelor” devine eveniment anual prevăzut în lege, în al treilea weekend din mai",
+      "summaryTlDr": "Lege benignă, în mare parte declarativă: consfințește un eveniment care există deja din 2005. Problemele țin de redactare: data nu e definită precis, iar o asociație privată (RNMR) primește o obligație legală.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,89 +47,95 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Proiectul a trecut de Senat în forma inițială, fără nicio modificare de fond",
-      "summary": "Textul noului articol despre „Noaptea Muzeelor” a rămas identic. S-au schimbat doar antetul și formula de adoptare, iar proiectul se consideră adoptat de Senat în forma inițială. Riscurile și avantajele rămân aceleași.",
+      "headline": "Text neschimbat: Senatul a adoptat tacit forma inițiatorului, fără modificări de fond",
+      "summary": "Senatul nu a votat proiectul: s-a considerat adoptat tacit, în forma inițiatorului. Diferențele sunt doar de redactare (antet, formula de adoptare, o literă în titlul legii), deci drepturile și obligațiile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Legea dă un rol anume unei asociații private, Rețeaua Națională a Muzeelor",
+            "text": "Obligație legală impusă RNMR, o asociație privată, nu autoritate publică",
             "major": true,
             "article": "art. 24¹ alin. (4)"
           },
           {
-            "text": "Nu se spune din ce bani se face campania națională",
+            "text": "Campania anuală a Ministerului Culturii are un cost recurent neestimat",
             "major": true,
             "article": "art. 24¹ alin. (4)"
           },
           {
-            "text": "Sprijinul financiar exclude muzeele care aplică doar tarif redus",
-            "major": true,
-            "article": "art. 24¹ alin. (5)"
-          },
-          {
-            "text": "Data e ambiguă în anii în care 1 mai cade duminică",
+            "text": "Data e ambiguă în anii în care 1 mai cade duminică (ex. 2033)",
             "major": false,
             "article": "art. 24¹ alin. (1)"
           },
           {
-            "text": "Data fixă nu poate urma ediția europeană dacă aceasta se mută",
+            "text": "Legea nu spune cine organizează programul",
             "major": false,
             "article": "art. 24¹ alin. (1)"
           },
           {
-            "text": "Legea nu spune la cine se înscriu muzeele în program",
+            "text": "Nu există procedură de înscriere și nu se spune la cine",
             "major": false,
             "article": "art. 24¹ alin. (2)"
           },
           {
-            "text": "„Tarif special redus” nu e definit, deci reducerea poate fi oricât de mică",
+            "text": "„Tariful special redus” nu e definit, reducerea poate fi oricât de mică",
             "major": false,
             "article": "art. 24¹ alin. (3)"
           },
           {
-            "text": "Neclar dacă gratuitatea ține o noapte sau tot weekendul",
+            "text": "Nu e clar dacă programul ține o seară sau tot weekendul",
             "major": false,
             "article": "art. 24¹ alin. (3)"
+          },
+          {
+            "text": "Sprijinul financiar e declarativ: fără sursă de bani, procedură sau criterii",
+            "major": false,
+            "article": "art. 24¹ alin. (5)"
           }
         ],
         "good": [
           {
-            "text": "Muzeele participante oferă publicului intrare gratuită sau la tarif redus",
-            "major": true,
-            "article": "art. 24¹ alin. (3)"
-          },
-          {
-            "text": "Participarea muzeelor e voluntară și nu există sancțiuni",
+            "text": "Participarea e voluntară, inclusiv pentru muzeele private; impact neglijabil asupra concurenței",
             "major": true,
             "article": "art. 24¹ alin. (2)"
           },
           {
-            "text": "„Noaptea Muzeelor” devine program anual recunoscut prin lege",
+            "text": "Publicul primește acces gratuit sau tarif redus la muzeele participante",
+            "major": true,
+            "article": "art. 24¹ alin. (3)"
+          },
+          {
+            "text": "„Noaptea Muzeelor” devine program anual, cu dată fixată prin lege",
             "major": false,
             "article": "art. 24¹ alin. (1)"
           },
           {
-            "text": "Ministerul Culturii trebuie să promoveze anual programul la nivel național",
+            "text": "Campanie națională anuală de informare și promovare a programului",
             "major": false,
             "article": "art. 24¹ alin. (4)"
           },
           {
-            "text": "Muzeele cu acces gratuit pot primi sprijin financiar și logistic",
+            "text": "Intrarea în vigoare la 30 de zile lasă timp de pregătire",
             "major": false,
-            "article": "art. 24¹ alin. (5)"
+            "article": "art. II"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 5,
-        "removed": 7,
-        "same": 0.38
+        "added": 4,
+        "removed": 5,
+        "same": 0.6
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:13:14.459Z"
+      "schema": 4,
+      "basis": {
+        "a": "47201fc0ad958ab6",
+        "b": "11c0b32be3e0e98b",
+        "findings": "c0ecb151e0085171",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:09:49.107Z"
     }
   ]
 }

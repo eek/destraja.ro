@@ -1,22 +1,28 @@
 {
   "slug": "plx-621-2026",
   "billId": "PL-x 621/2026",
-  "updatedAt": "2026-10-29T13:24:25.364Z",
+  "updatedAt": "2026-11-26T20:13:44.734Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L368FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "O medalie de stat, numită după Ilie Ilașcu, pentru cei care apără românii din afara granițelor",
-      "summaryTlDr": "Lege simbolică și practic inofensivă: nu impune taxe, obligații sau sancțiuni nimănui. Problemele sunt de tehnică legislativă. Textul nu conține procedura de nominalizare și nici acordarea către străini și persoane juridice, pe care le promite expunerea de motive, iar aproape totul este lăsat pe seama unei hotărâri de Guvern.",
+      "plainTitle": "O medalie de stat „Ilie Ilașcu” pentru cei care apără românii din afara granițelor",
+      "summaryTlDr": "Lege simbolică, fără taxe, sancțiuni sau obligații pentru cetățeni ori firme, cu costuri minime. Problemele sunt de redactare. Art. 5 lasă Guvernului să fixeze prin hotărâre criterii și cazuri de retragere pe care legea și Legea 29/2000 le reglementează deja. Expunerea de motive promite o procedură de nominalizare care nu apare în text.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "O medalie de stat pentru cei care apără românii din afara granițelor",
-      "summaryTlDr": "Este o lege simbolică, fără costuri reale și fără obligații pentru cetățeni sau firme: creează o medalie civilă pentru apărarea identității românești peste hotare. Problemele sunt doar de redactare: un criteriu foarte vag și prea multe lucruri lăsate la decizia Guvernului.",
+      "plainTitle": "O nouă medalie de stat pentru cei care apără românii din afara granițelor",
+      "summaryTlDr": "Este o lege simbolică și benignă. Nu impune obligații, taxe sau sancțiuni nimănui. Are câteva scăpări de tehnică legislativă: unele lucruri sunt delegate prea larg Guvernului, iar expunerea de motive promite elemente care lipsesc din text.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,12 +47,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Senatul a adăugat un criteriu vag de acordare: „promovarea unității naționale”, fără legătură cu diaspora",
-      "summary": "Senatul a adăugat „promovarea unității naționale” ca motiv separat de acordare a medaliei, fără legătură cu diaspora. Aproape oricine poate fi încadrat aici, deci acordarea devine mai arbitrară. Restul legii e neschimbat, iar medalia nu aduce bani și nu impune obligații.",
+      "headline": "Senatul adaugă „promovarea unității naționale” ca motiv vag pentru acordarea Medaliei „Ilie Ilașcu”",
+      "summary": "Acum medalia se poate da și pentru „promovarea unității naționale”, un criteriu foarte larg, fără legătură clară cu românii din afara granițelor. Asta lasă mai multă libertate în alegerea celor premiați și poate face medalia folosită politic. Restul schimbărilor sunt precizări.",
       "changes": [
         {
-          "title": "Medalia se poate da și pentru „unitate națională”",
-          "text": "Art. 2 primește lit. e), „promovarea unității naționale”. E un criteriu de sine stătător, fără legătură cu diaspora sau cu comunitățile istorice, în care aproape oricine poate fi încadrat.",
+          "title": "Medalia se poate da pentru „unitatea națională”, criteriu vag",
+          "text": "Art. 2 primește o literă nouă, e): medalia se poate acorda pentru „promovarea unității naționale”. Criteriul e larg, nelegat de comunitățile din afara granițelor, și lasă loc de interpretări politice.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 2 lit. e)",
@@ -54,24 +62,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Scopul medaliei include acum unitatea națională",
-          "text": "La art. 1 alin. (1), printre contribuțiile recunoscute apare acum și promovarea unității naționale, alături de limbă, cultură și tradiții. Scopul declarat al medaliei devine mai larg.",
+          "title": "Scopul medaliei include acum și unitatea națională",
+          "text": "Art. 1 adaugă „promovarea unității naționale” printre meritele recunoscute, iar alin. (2) vorbește acum de lupta pentru „identitate și unitate națională”. Scopul e aliniat cu noul criteriu din art. 2.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 1 alin. (1)",
-          "before": "la promovarea limbii, culturii și tradițiilor românești",
-          "after": "la promovarea unității naționale, a limbii, culturii și tradițiilor românești",
+          "article": "art. 1",
+          "before": "la apărarea identității românești în afara granițelor României, la promovarea limbii, culturii și tradițiilor românești",
+          "after": "la apărarea identității românești în afara granițelor României, la promovarea unității naționale, a limbii, culturii și tradițiilor românești",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Medalia onorează și lupta pentru unitate națională",
-          "text": "Art. 1 alin. (2) amintește acum lupta lui Ilie Ilașcu pentru „identitate și unitate națională”, nu doar pentru identitate națională. Precizarea e simbolică și nu are efect practic.",
+          "title": "Trimiterea la legea decorațiilor e precizată complet",
+          "text": "Art. 3 menționează acum că Legea nr. 29/2000 e „republicată, cu modificările și completările ulterioare”, ca la art. 6. E o corectură de tehnică legislativă, fără efect direct asupra cetățenilor.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 1 alin. (2)",
-          "before": "în memoria luptei pentru identitate națională, libertate și demnitate a lui Ilie Ilașcu",
-          "after": "în memoria luptei pentru identitate și unitate națională, libertate și demnitate a lui Ilie Ilașcu",
+          "article": "art. 3",
+          "before": "în conformitate cu prevederile art. 4 din Legea nr. 29/2000 privind sistemul național de decorații al României.",
+          "after": "în conformitate cu prevederile art. 4 din Legea nr. 29/2000 privind sistemul național de decorații al României, republicată, cu modificările și completările ulterioare.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -79,68 +87,79 @@
       "remaining": {
         "problems": [
           {
-            "text": "Lit. e) „promovarea unității naționale” e atât de vag încât încape aproape oricine",
-            "major": true,
-            "article": "art. 2 lit. e)"
-          },
-          {
-            "text": "HG poate dubla sau adăuga criterii și reguli de retragere față de lege",
+            "text": "Guvernul stabilește prin hotărâre criterii și retrageri, putând adăuga la lege",
             "major": true,
             "article": "art. 5"
           },
           {
-            "text": "Expunerea de motive descrie altă lege: art. 7, nominalizări, străini, persoane juridice",
+            "text": "Criteriul „promovarea unității naționale” e vag și poate fi folosit politic",
+            "major": true,
+            "article": "art. 2 lit. e)"
+          },
+          {
+            "text": "Nu e clar dacă străinii și persoanele juridice pot primi medalia",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Art. 1 și art. 2 lit. d) descriu diferit curajul civic premiat",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Expunerea de motive nu corespunde textului: art. 7, nominalizări, străini",
             "major": false,
             "article": null
           },
           {
-            "text": "Nu se stabilesc clase, plafon de acordări sau locul în ierarhia decorațiilor",
+            "text": "Lipsesc locul în ierarhia decorațiilor, clasele și numărul maxim de conferiri",
             "major": false,
-            "article": null
-          },
-          {
-            "text": "Lit. d) recunoaște curajul civic doar legat de identitatea sau comunitățile românești",
-            "major": false,
-            "article": "art. 2 lit. d)"
+            "article": "art. 6"
           }
         ],
         "good": [
           {
-            "text": "Medalia se conferă prin decret prezidențial, conform Legii 29/2000",
+            "text": "Criterii detaliate de acordare, legate de românii din afara granițelor",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Conferire prin decret prezidențial, conform legii decorațiilor",
             "major": false,
             "article": "art. 3"
           },
           {
-            "text": "Este decorație civilă, fără caracter militar",
+            "text": "Decorație civilă, fără caracter militar, purtată la ceremonii oficiale",
             "major": false,
             "article": "art. 4"
           },
           {
-            "text": "Legea se completează cu Legea 29/2000 privind sistemul național de decorații",
+            "text": "Termen clar de 90 de zile pentru regulamentul Guvernului",
+            "major": false,
+            "article": "art. 5"
+          },
+          {
+            "text": "Legea nr. 29/2000 completează ce nu reglementează această lege",
             "major": false,
             "article": "art. 6"
-          },
-          {
-            "text": "Fără beneficii materiale și fără impact bugetar semnificativ",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Criteriile de la lit. a)–d) sunt detaliate și legate de comunitățile românești",
-            "major": false,
-            "article": "art. 2"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 11,
-        "removed": 9,
-        "same": 0.21
+        "added": 8,
+        "removed": 6,
+        "same": 0.47
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:23:53.672Z"
+      "schema": 4,
+      "basis": {
+        "a": "7a50c0c5dd42ebef",
+        "b": "ab471f8354070d6d",
+        "findings": "4b7d44de867f1d7e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:13:44.734Z"
     }
   ]
 }

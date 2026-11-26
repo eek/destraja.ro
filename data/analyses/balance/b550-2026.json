@@ -1,61 +1,59 @@
 {
   "slug": "b550-2026",
   "billId": "B550/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:32:27.669Z",
-  "inputHash": "29ff1a4f410a",
-  "riskScore": 1.2,
-  "summary": "O lege pur simbolică și inofensivă, fără efecte juridice reale; are doar riscuri mărunte, legate de cheltuieli nelimitate și de faptul că nu aduce nimic nou.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:41:47.812Z",
+  "inputHash": "0361bad91dad",
+  "riskScore": 1,
+  "input": {
+    "textChars": 1786,
+    "memoChars": 9838,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege simbolică, cu beneficii educaționale posibile și riscuri mici privind cheltuielile facultative și claritatea redactării.",
   "good": [
     {
-      "text": "Nimeni nu e obligat la nimic: instituțiile, firmele și ONG-urile pot organiza evenimente doar dacă vor, deci nu apar sarcini sau birocrație noi.",
-      "article": "art. 2",
-      "quote": "pot organiza sau sprijini manifestări științifice, tehnice, educaționale și de informare publică dedicate Zilei naționale a auditorului energetic",
+      "text": "Organizarea și sprijinirea evenimentelor sunt facultative: autoritățile, universitățile, firmele și ONG-urile nu sunt obligate să organizeze manifestări sau să aloce bani.",
+      "article": "art. 2 și art. 3",
+      "quote": "organizațiile profesionale, organizațiile patronale, operatorii economici și organizațiile neguvernamentale pot organiza sau sprijini manifestări",
       "weight": 2
     },
     {
-      "text": "Nu se cer bani noi de la bugetul de stat. Eventualele cheltuieli se plătesc din bugetele existente ale celor care organizează.",
-      "article": "art. 3",
-      "quote": "Cheltuielile generate de aplicarea prezentei legi se suportă din bugetele proprii ale autorităților, instituțiilor sau entităților prevăzute la art. 2",
-      "weight": 2
-    },
-    {
-      "text": "Spune clar cui îi e dedicată ziua, prin trimitere la profesiile atestate deja prin lege. Asta evită dispute despre cine e „auditor energetic”.",
-      "article": "art. 1 alin. (2)",
-      "quote": "atestați în condițiile Legii nr. 372/2005 privind performanța energetică a clădirilor, republicată, cu modificările și completările ulterioare",
-      "weight": 1
-    },
-    {
-      "text": "Oferă un prilej anual de informare a publicului despre economisirea energiei, prin evenimente educaționale. Efectul real depinde de cine alege să le organizeze.",
-      "article": "art. 1 alin. (2) și art. 2",
-      "quote": "în scopul recunoașterii contribuției acestora la îmbunătățirea eficienței energetice, reducerea consumului de energie și a emisiilor de gaze cu efect de seră",
+      "text": "Creează un reper anual pentru manifestări educaționale și informarea publicului despre eficiența energetică. Acestea pot ajuta la economisirea energiei, dar beneficiul depinde de organizarea și conținutul lor.",
+      "article": "art. 1 și art. 2",
+      "quote": "pot organiza sau sprijini manifestări științifice, tehnice, educaționale și de informare publică dedicate Zilei naționale a auditorului energetic.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Instituțiile publice pot cheltui bani din bugetul propriu pentru evenimente, fără limită sau criterii. Deci nu e chiar „fără impact bugetar”, doar fără bani noi.",
-      "article": "art. 3",
-      "quote": "Cheltuielile generate de aplicarea prezentei legi se suportă din bugetele proprii ale autorităților, instituțiilor sau entităților prevăzute la art. 2",
+      "text": "Evenimentele pot consuma bani publici dacă autoritățile aleg să le susțină. Proiectul nu stabilește criterii speciale pentru acordarea sprijinului; regulile generale de cheltuire rămân aplicabile.",
+      "article": "art. 2 și art. 3",
+      "quote": "Cheltuielile generate de aplicarea prezentei legi se suportă din bugetele proprii ale autorităților, instituțiilor sau entităților prevăzute la art. 2.",
       "weight": 1
     },
     {
-      "text": "Legea nu schimbă nimic concret: evenimentele erau oricum permise. Contribuie la înmulțirea legilor fără efect juridic.",
-      "article": "art. 1 alin. (1)",
-      "quote": "Se instituie ziua de 5 martie ca „Ziua națională a auditorului energetic”",
-      "weight": 1
-    },
-    {
-      "text": "Numele zilei vorbește doar de „auditor”, dar textul include și managerii energetici. Diferența dintre nume și conținut e o mică neclaritate.",
-      "article": "art. 1 alin. (2)",
+      "text": "Formula „managerilor energetici și de localități” lasă neclară delimitarea categoriilor. Denumirea zilei omite managerii incluși între beneficiari, iar reglementarea cheltuielilor private este redundantă.",
+      "article": "art. 1 alin. (1)–(2) și art. 3",
       "quote": "precum și auditorilor energetici, managerilor energetici și de localități autorizați în condițiile Legii nr. 121/2014 privind eficiența energetică",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Clarificați în art. 1 categoriile și denumirea zilei, iar în art. 3 precizați finanțarea publică în limita bugetelor aprobate și criteriile transparente de sprijin, eliminând regula pentru cheltuielile private; rămâne doar posibilitatea unor cheltuieli publice facultative.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

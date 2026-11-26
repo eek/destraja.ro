@@ -1,177 +1,136 @@
 {
   "slug": "b524-2026",
   "billId": "B524/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:39:05.196Z",
-  "inputHash": "094bfd35976a",
-  "riskScore": 2.2,
-  "summary": "O lege bună de protecție a consumatorului, cu câteva lacune de acoperire, dar fără o prevedere care să strice tot.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:49:01.376Z",
+  "inputHash": "46ce2784e983",
+  "riskScore": 3,
+  "input": {
+    "textChars": 7826,
+    "memoChars": 28903,
+    "baseline": {
+      "file": "data/baseline/b524-2026.json",
+      "key": "b2f6ac9af465e03d",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect în principal favorabil consumatorilor, cu protecții concrete și mai multe neclarități corectabile, fără o prevedere care să îl compromită în întregime.",
   "good": [
     {
-      "text": "Dacă banca nu poate dovedi că a verificat identitatea, victima furtului de identitate nu poate fi obligată să plătească, iar raportările la birourile de credit se corectează în 5 zile lucrătoare.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (7))",
-      "quote": "creditorul nu poate opune contractul de credit persoanei ale cărei date de identitate au fost utilizate la încheierea acestuia fără acordul său",
+      "text": "Dacă lipsește dovada verificării și datele au fost folosite fără acord, contractul nu poate fi impus victimei; raportările de risc trebuie rectificate în cinci zile lucrătoare. Apărarea lipsei consimțământului rămâne disponibilă.",
+      "article": "Art. I pct. 2, art. 30¹ alin. (7)",
+      "quote": "În lipsa dovezii prevăzute la alin. (6), creditorul nu poate opune contractul de credit persoanei ale cărei date de identitate au fost utilizate la încheierea acestuia fără acordul său",
       "weight": 3
     },
     {
-      "text": "La creditele luate online sau la telefon, creditorul trebuie să verifice actul de identitate al românilor în registrul oficial al populației, ca să prindă buletinele false sau expirate.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (1)-(2))",
-      "quote": "cuprinde confruntarea datelor din actul de identitate prezentat cu datele furnizate din Registrul național de evidență a persoanelor",
+      "text": "Cesiunea trebuia deja notificată în zece zile; acum se cere confirmarea primirii și se interzic recuperarea, penalitățile și comisioanele până la comunicare. Consumatorul poate afla cui și cât datorează înaintea recuperării.",
+      "article": "Art. I pct. 4–5, art. 71 alin. (3) și (3¹)",
+      "quote": "cesionarul nu poate iniția activități de recuperare a creanței față de consumator, iar pentru sumele cesionate nu curg dobânzi penalizatoare și nu pot fi percepute comisioane.",
+      "lawQuote": "Cesiunea se notifică de către cedent consumatorului, în termen de 10 zile calendaristice de la transferul dreptului de proprietate asupra creanțelor către noul creditor, prin scrisoare recomandată.",
       "weight": 3
     },
     {
-      "text": "Firma care cumpără datoria nu poate cere bani, nu poate calcula penalități și nu poate lua comisioane până nu îl anunță pe om, dovedit, că datoria a fost vândută.",
-      "article": "art. I pct. 5 (art. 71 alin. (3¹))",
-      "quote": "cesionarul nu poate iniția activități de recuperare a creanței față de consumator, iar pentru sumele cesionate nu curg dobânzi penalizatoare și nu pot fi percepute comisioane",
-      "weight": 3
-    },
-    {
-      "text": "La finalul creditului, omul primește automat și gratuit, în cel mult 5 zile lucrătoare, situația finală, fără să o ceară și fără să plătească pentru ea.",
-      "article": "art. I pct. 3 (art. 44 alin. (4))",
-      "quote": "se comunică fără întârziere nejustificată și, în orice caz, în termen de cel mult cinci zile lucrătoare de la data încetării raporturilor contractuale",
-      "weight": 3
-    },
-    {
-      "text": "Situația finală trebuie să arate detaliat cât s-a plătit pe capital, dobânzi, comisioane și penalități, soldul și ce s-a raportat la birourile de credit, deci poate fi verificată.",
-      "article": "art. I pct. 3 (art. 44 alin. (3))",
-      "quote": "valoarea totală a sumelor achitate de consumator, defalcată pe principal, dobândă, comisioane și, după caz, dobânzi penalizatoare",
+      "text": "La creditele la distanță se verifică identitatea, iar pentru români se confruntă datele cu RNEP, exceptând identificarea electronică de nivel ridicat. Creditorul suportă exclusiv costul verificării.",
+      "article": "Art. I pct. 2, art. 30¹ alin. (1)–(3) și (5)",
+      "quote": "verificarea prevăzută la alin. (1) cuprinde confruntarea datelor din actul de identitate prezentat cu datele furnizate din Registrul național de evidență a persoanelor",
       "weight": 2
     },
     {
-      "text": "Notificările băncii trebuie trimise cu dovadă de primire, ca la creditele ipotecare, deci omul nu mai poate fi considerat anunțat fără să fi primit efectiv nimic.",
-      "article": "art. I pct. 3 (art. 44 alin. (1))",
-      "quote": "fie prin scrisoare recomandată cu confirmare de primire, fie prin orice alt mijloc care asigură confirmarea primirii",
+      "text": "Situația finală detaliază creditul, plățile, costurile, soldul și raportările de risc. Comunicarea în cinci zile lucrătoare, din oficiu și gratuit, dezvoltă obligația existentă de eliberare a documentului de închidere.",
+      "article": "Art. I pct. 3, art. 44 alin. (3)–(4)",
+      "quote": "Comunicarea notificării nu poate fi condiționată de formularea unei cereri de către consumator și nu poate fi supusă plății vreunui comision, tarif sau alt cost.",
       "weight": 2
     },
     {
-      "text": "Notificarea făcută greșit pur și simplu nu are efect față de consumator; formula e mai clară decât actuala „nulă de drept” și reduce disputele în instanță.",
-      "article": "art. I pct. 3 (art. 44 alin. (2))",
-      "quote": "Notificarea care nu îndeplinește cerințele prevăzute la alin. (1) nu produce efecte față de consumator.",
+      "text": "Semnătura, data și numărul de înregistrare rămân obligatorii; se adaugă suportul durabil și confirmarea primirii. Vechea nulitate este înlocuită cu lipsa efectelor față de consumator pentru notificarea neconformă.",
+      "article": "Art. I pct. 3, art. 44 alin. (1)–(2)",
+      "quote": "Notificarea se comunică pe suport hârtie sau pe alt suport durabil și se transmite fie personal, contra semnătură și dată de primire",
+      "lawQuote": "Orice notificare ce nu conține aceste minime informații este considerată nulă de drept.",
       "weight": 2
     },
     {
-      "text": "Vânzarea datoriei trebuie anunțată omului în 10 zile, cu dovadă de primire, chiar dacă contractul s-a încheiat sau datoria e deja în recuperare.",
-      "article": "art. I pct. 4 (art. 71 alin. (3))",
-      "quote": "Obligația de notificare subzistă indiferent de cauza încetării raporturilor contractuale și de stadiul recuperării creanței.",
+      "text": "Dovada verificării se păstrează pe durata creditului și încă cinci ani pentru controlul ANPC. Obligațiile noi intră sub amenzile existente: 10.000–80.000 lei pentru identificare și 20.000–100.000 lei pentru art. 44.",
+      "article": "Art. I pct. 2 și 6, art. 30¹ alin. (6) și art. 86",
+      "quote": "Creditorul păstrează dovada efectuării verificării prevăzute la alin. (1) și (2) pe durata relației contractuale și timp de 5 ani de la încetarea acesteia",
+      "lawQuote": "Încălcarea prevederilor art. 35-44 constituie contravenție și se sancționează cu amendă de la 20.000 lei la 100.000 lei.",
       "weight": 2
     },
     {
-      "text": "Creditorul păstrează 5 ani dovada verificării identității și o arată ANPC la cerere, deci controlul și apărarea victimelor devin posibile.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (6))",
-      "quote": "păstrează dovada efectuării verificării prevăzute la alin. (1) și (2) pe durata relației contractuale și timp de 5 ani de la încetarea acesteia",
+      "text": "Cele șase luni până la aplicare permit adaptarea sistemelor. Regulile tranzitorii disting contractele, notificările, încetările și cesiunile viitoare, reducând riscul aplicării retroactive a obligațiilor.",
+      "article": "Art. II alin. (1)–(5)",
+      "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 2
-    },
-    {
-      "text": "Verificarea identității e plătită doar de creditor, nu poate fi trecută pe nota clientului ca taxă separată.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (5))",
-      "quote": "Costul verificării prevăzute la alin. (1) este suportat exclusiv de creditor.",
-      "weight": 2
-    },
-    {
-      "text": "Nerespectarea obligației de verificare a identității se amendează cu 10.000-80.000 lei, deci regula are dinți.",
-      "article": "art. I pct. 6 (art. 86 alin. (1))",
-      "quote": "constituie contravenție și se sancționează cu amendă de la 10.000 lei la 80.000 lei",
-      "weight": 2
-    },
-    {
-      "text": "Identificarea electronică europeană de nivel ridicat e acceptată ca alternativă, ceea ce e compatibil cu dreptul UE și evită blocaje dacă registrul nu răspunde.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (3))",
-      "quote": "mijloc de identificare electronică ce corespunde nivelului de asigurare ridicat",
-      "weight": 1
-    },
-    {
-      "text": "Regulile noi se aplică doar pe viitor și intră în vigoare după 6 luni, timp suficient pentru adaptarea creditorilor, fără efecte retroactive.",
-      "article": "art. II",
-      "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Verificarea în registru confirmă doar că buletinul e valabil, nu că omul care cere creditul e titularul lui; un buletin real furat sau un deepfake pot trece.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (2))",
-      "quote": "cel puțin cu privire la numele și prenumele consumatorului, codul numeric personal, tipul, seria, numărul, emitentul, data eliberării și data expirării actului de identitate",
+      "text": "Confirmarea primirii este cerută pentru orice notificare, fără clarificarea refuzului sau neridicării. Pot apărea litigii privind efectele notificărilor, blocarea recuperării și respectarea termenului de comunicare de cinci zile.",
+      "article": "Art. I pct. 3–5, art. 44 alin. (1)–(4) și art. 71 alin. (3)–(3¹)",
+      "quote": "Notificarea care nu îndeplinește cerințele prevăzute la alin. (1) nu produce efecte față de consumator.",
+      "lawQuote": "Orice notificare ce nu conține aceste minime informații este considerată nulă de drept.",
       "weight": 2
     },
     {
-      "text": "Protecția specială a victimei funcționează doar dacă banca nu are dovada verificării; dacă verificarea s-a făcut dar a fost păcălită, victima rămâne doar cu un proces obișnuit.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (7))",
-      "quote": "În lipsa dovezii prevăzute la alin. (6), creditorul nu poate opune contractul de credit",
+      "text": "RNEP confirmă datele actului, dar nu dovedește că solicitantul este titularul: o copie a unui act real și valabil poate trece acest control. Proiectul nu precizează un control suplimentar împotriva acestei fraude.",
+      "article": "Art. I pct. 2, art. 30¹ alin. (1)–(2)",
+      "quote": "confruntarea datelor din actul de identitate prezentat cu datele furnizate din Registrul național de evidență a persoanelor",
       "weight": 2
     },
     {
-      "text": "Verificarea în registru e obligatorie doar pentru cetățenii români; străinii rezidenți sunt mai puțin protejați, iar diferența de tratament nu e justificată în text.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (2))",
-      "quote": "În cazul consumatorului cetățean român, verificarea prevăzută la alin. (1) cuprinde confruntarea datelor",
+      "text": "Sancționarea întregului art. 30¹ include și respectarea GDPR, fără delimitarea rolului ANPC față de ANSPDCP. Apare un risc de suprapunere a controalelor și sancțiunilor, nu o dublă sancționare automată.",
+      "article": "Art. I pct. 2 și 6, art. 30¹ alin. (4) și art. 86 alin. (1)",
+      "quote": "Prelucrarea datelor cu caracter personal în scopul prevăzut la alin. (1) - (3) se realizează cu respectarea Regulamentului (UE) 2016/679",
+      "lawQuote": "constituie contravenție și se sancționează cu amendă de la 10.000 lei la 80.000 lei.",
       "weight": 2
     },
     {
-      "text": "Legea nu obligă ministerul să ofere acces tehnic rapid la registru și nici nu spune ce se întâmplă dacă accesul nu funcționează; aplicarea depinde de condiții stabilite în altă lege.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (2))",
-      "quote": "în condițiile art. 11 din Ordonanța de urgență a Guvernului nr. 97/2005 privind evidența, domiciliul, reședința și actele de identitate ale cetățenilor români",
+      "text": "Păstrarea dovezii trimite și la verificarea RNEP, fără să reia excepția pentru identificarea electronică de nivel ridicat. Nu este suficient de clar că, în acest caz, se păstrează dovada metodei alternative.",
+      "article": "Art. I pct. 2, art. 30¹ alin. (3), (6) și (7)",
+      "quote": "Creditorul păstrează dovada efectuării verificării prevăzute la alin. (1) și (2)",
       "weight": 2
     },
     {
-      "text": "Netrimiterea situației finale la încheierea creditului nu apare în lista amenzilor, deci obligația nouă poate rămâne fără sancțiune reală.",
-      "article": "art. I pct. 6 (art. 86 alin. (1))",
-      "quote": "Încălcarea prevederilor art. 8, 9, 11-20, 22-28, art. 29 alin. (2), art. 30 alin. (7), art. 30¹",
+      "text": "Cesiunea poate fi notificată prin orice mijloc cu confirmare, dar alin. (4) cere în continuare hârtie. Nu este clar dacă alternativa permite comunicarea exclusiv electronică; validitatea acesteia poate fi contestată.",
+      "article": "Art. I pct. 4, art. 71 alin. (3), în raport cu alin. (4) nemodificat",
+      "quote": "prin scrisoare recomandată cu confirmare de primire ori prin orice alt mijloc care asigură confirmarea primirii.",
+      "lawQuote": "Notificarea este redactată în scris, într-un limbaj clar, vizibil și ușor de citit, fontul utilizat fiind Times New Roman, mărimea de minimum 12, pe hârtie",
       "weight": 2
     },
     {
-      "text": "Termenul de 5 zile pentru corectarea raportărilor curge de când creditorul „ia cunoștință”, dar nu se spune cum se plânge victima sau ce dovadă trebuie să aducă.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (7))",
-      "quote": "rectifică, în termen de 5 zile lucrătoare de la data la care ia cunoștință despre aceasta, raportările efectuate în legătură cu acel contract",
+      "text": "Termenul de rectificare a raportărilor începe când creditorul află despre fraudă, fără o procedură de sesizare și verificare. Pot apărea dispute dacă sesizarea victimei declanșează termenul sau este necesară confirmarea fraudei.",
+      "article": "Art. I pct. 2, art. 30¹ alin. (7)",
+      "quote": "și rectifică, în termen de 5 zile lucrătoare de la data la care ia cunoștință despre aceasta, raportările efectuate în legătură cu acel contract către sistemele de evidență a riscului de credit.",
       "weight": 2
     },
     {
-      "text": "Obligația de verificare se aplică doar creditelor la distanță; fraudele cu acte false la ghișeu nu sunt acoperite de regula nouă.",
-      "article": "art. I pct. 2 (art. 30¹ alin. (1))",
-      "quote": "Înainte de încheierea unui contract de credit folosind un mijloc de comunicare la distanță",
+      "text": "Situația finală se suprapune documentului deja cerut de art. 43. Nu se precizează expres că același document poate îndeplini ambele obligații, ceea ce poate favoriza cerințe administrative neunitare.",
+      "article": "Art. I pct. 3, art. 44 alin. (3)–(4), în raport cu art. 43 nemodificat",
+      "quote": "La încetarea raporturilor contractuale dintre creditor și consumator, indiferent de cauza acesteia, creditorul comunică consumatorului, în condițiile alin. (1), o notificare privind situația finală a creditului",
       "weight": 1
     },
     {
-      "text": "Noua situație finală se suprapune cu documentul de la sfârșitul creditului prevăzut deja la art. 43, fără să se spună dacă sunt același act sau două diferite.",
-      "article": "art. I pct. 3 (art. 44 alin. (3))",
-      "quote": "creditorul comunică consumatorului, în condițiile alin. (1), o notificare privind situația finală a creditului",
-      "weight": 1
-    },
-    {
-      "text": "Dacă omul nu poate fi găsit, notificarea cesiunii nu ajunge și recuperarea poate fi blocată pe termen nedefinit; legea nu prevede o soluție pentru acest caz.",
-      "article": "art. I pct. 5 (art. 71 alin. (3¹))",
-      "quote": "Până la data comunicării notificării prevăzute la alin. (3), cesionarul nu poate iniția activități de recuperare a creanței",
-      "weight": 1
-    },
-    {
-      "text": "Lista plăților din situația finală e limitată la perioada în care creditorul trebuie să păstreze actele, deci la creditele lungi istoricul poate fi incomplet.",
-      "article": "art. I pct. 3 (art. 44 alin. (3) lit. d))",
-      "quote": "pentru perioada în care creditorul are obligația legală de păstrare a documentelor justificative aferente",
-      "weight": 1
-    },
-    {
-      "text": "„Orice alt mijloc” de comunicare nu e definit, așa că pot apărea dispute dacă un e-mail sau un SMS cu confirmare automată ajunge ca dovadă de primire.",
-      "article": "art. I pct. 3 (art. 44 alin. (1))",
-      "quote": "fie prin orice alt mijloc care asigură confirmarea primirii",
-      "weight": 1
-    },
-    {
-      "text": "Greșeală de redactare: articolul nou e numit „art. 30t” în partea introductivă și „Art. 30¹” în text.",
-      "article": "art. I pct. 2",
-      "quote": "După articolul 30 se introduce un nou articol, art. 30t, cu următorul cuprins",
+      "text": "Introducerea articolului folosește „30t”, dar articolul și trimiterile folosesc „30¹”; art. 44 este anunțat doar ca modificat, deși este și completat. Aceste neconcordanțe de redactare trebuie uniformizate.",
+      "article": "Art. I pct. 2–3",
+      "quote": "După articolul 30 se introduce un nou articol, art. 30t, cu următorul cuprins:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Să se ceară și confirmarea că solicitantul e titularul actului (de exemplu, verificare biometrică) și să se extindă verificarea în registru și la străinii rezidenți.",
+    "text": "Clarificați în art. 44 comunicarea în caz de refuz sau neridicare și respectarea termenului de cinci zile, inclusiv pentru cesiuni, iar în art. 86 delimitați sancțiunile ANPC de cele privind respectarea GDPR, aflate în competența ANSPDCP.",
     "removes": [
       0,
       2
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
+    "levelAfter": "yellow",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 25,
-    "verified": 25
+    "checked": 15,
+    "verified": 15,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

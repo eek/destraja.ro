@@ -1,82 +1,88 @@
 {
   "slug": "b628-2026",
   "billId": "B628/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:34:30.876Z",
-  "inputHash": "f8d11546eae4",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:30:08.934Z",
+  "inputHash": "43acd48cb9dd",
   "riskScore": 3.7,
-  "summary": "O măsură punctuală cu un scop practic rezonabil, dar formulată prea vag și fără garanții minime de concurență pentru noul plafon.",
+  "input": {
+    "textChars": 1106,
+    "memoChars": 8169,
+    "baseline": {
+      "file": "data/baseline/b628-2026.json",
+      "key": "559771eeb4dcf567",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O simplificare utilă pentru aprovizionarea instituțiilor, dar cu o excepție prea largă și insuficient fundamentată pentru protejarea banilor publici.",
   "good": [
     {
-      "text": "Reduce birocrația pentru școli, spitale și primării când scumpirea utilităților depășește pragul actual, scăzând riscul de a rămâne fără curent sau căldură.",
-      "article": "art. unic pct. 1 (art. 7 alin. (5¹))",
-      "quote": "poate achiziționa direct produse și servicii necesare asigurării utilităților, respectiv apă, canalizare, energie electrică și gaze naturale, precum și combustibili lichizi și solizi pentru încălzire",
+      "text": "Pentru achizițiile vizate între 270.120 și sub 400.000 lei fără TVA, instituțiile pot contracta mai repede, reducând formalitățile și riscul întreruperii utilităților sau încălzirii.",
+      "article": "art. unic pct. 1 — art. 7 alin. (5¹)",
+      "quote": "autoritatea contractantă poate achiziționa direct produse și servicii necesare asigurării utilităților",
+      "lawQuote": "Autoritatea contractantă are dreptul de a achiziționa direct produse sau servicii în cazul în care valoarea estimată a achiziției, fără TVA, este mai mică de 270.120 lei",
       "weight": 2
     },
     {
-      "text": "Menține regulile de transparență existente: rămân obligatorii catalogul SEAP sau anunțul public, raportarea trimestrială și interdicția de a sparge artificial contractele.",
-      "article": "art. unic pct. 1 (art. 7 alin. (5¹))",
+      "text": "Se păstrează regulile existente: catalog SEAP sau anunț peste 200.000 lei, notificare trimestrială cu excepția cumpărărilor din catalog și interdicția împărțirii artificiale a achizițiilor pentru evitarea pragului.",
+      "article": "art. unic pct. 1 — derogarea numai de la art. 7 alin. (5)",
       "quote": "Prin excepție de la prevederile alin. (5), autoritatea contractantă poate achiziționa direct",
+      "lawQuote": "are obligația de a utiliza catalogul electronic pus la dispoziție de SEAP sau de a publica un anunț într-o secțiune dedicată a website-ului propriu sau al SEAP",
       "weight": 2
     },
     {
-      "text": "Limitează noul prag strict la utilități și încălzire, păstrând regulile actuale neschimbate pentru lucrări și pentru toate celelalte achiziții publice.",
-      "article": "art. unic pct. 1 (art. 7 alin. (5¹))",
-      "quote": "Prin excepție de la prevederile alin. (5), autoritatea contractantă poate achiziționa direct produse și servicii necesare asigurării utilităților",
-      "weight": 2
-    },
-    {
-      "text": "Are un text scurt și curat, fără modificări ascunse ale altor legi, fără abrogări de sancțiuni sau excepții strecurate în articole finale.",
-      "article": "art. unic pct. 1",
-      "quote": "La articolul 7, după alineatul (5) se introduce un nou alineat, alin. (5¹), cu următorul cuprins:",
+      "text": "Excepția privește categoriile enumerate și numai valori sub 400.000 lei fără TVA. La exact 400.000 lei nu se aplică; pragurile pentru lucrări și celelalte produse și servicii rămân neschimbate.",
+      "article": "art. unic pct. 1 — art. 7 alin. (5¹)",
+      "quote": "în cazul în care valoarea estimată a achiziției, fără TVA, este mai mică de 400.000 lei.",
+      "lawQuote": "respectiv lucrări, în cazul în care valoarea estimată a achiziției, fără TVA, este mai mică de 900.400 lei.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Formula „produse și servicii necesare asigurării utilităților” e vagă și poate permite cumpărarea directă de centrale, generatoare, țevi sau mentenanță, nu doar utilități.",
-      "article": "art. unic pct. 1 (art. 7 alin. (5¹))",
-      "quote": "autoritatea contractantă poate achiziționa direct produse și servicii necesare asigurării utilităților, respectiv apă, canalizare, energie electrică și gaze naturale",
-      "weight": 3
-    },
-    {
-      "text": "Ridică pragul cumpărării directe cu 48% (la 400.000 lei fără TVA), eliminând licitația simplificată pe piețe cu concurență (curent, gaze, lemne, motorină), cu risc de prețuri mai mari.",
-      "article": "art. unic pct. 1 (art. 7 alin. (5¹))",
-      "quote": "precum și combustibili lichizi și solizi pentru încălzire, în cazul în care valoarea estimată a achiziției, fără TVA, este mai mică de 400.000 lei.",
-      "weight": 3
-    },
-    {
-      "text": "Nu cere compararea mai multor oferte între 270.120 și 400.000 lei; instituția poate cumpăra direct din catalogul SEAP sau pe baza unui simplu anunț, facilitând alegerea unor firme preferate.",
-      "article": "art. unic pct. 1 (art. 7 alin. (5¹))",
+      "text": "Pragul crește cu 48%: de la 270.120 până sub 400.000 lei fără TVA se permite cumpărarea directă, fără procedură simplificată sau minimum trei oferte, cu risc de prețuri mai mari și favorizarea furnizorilor.",
+      "article": "art. unic pct. 1 — art. 7 alin. (5¹)",
       "quote": "în cazul în care valoarea estimată a achiziției, fără TVA, este mai mică de 400.000 lei.",
+      "lawQuote": "Autoritatea contractantă are dreptul de a achiziționa direct produse sau servicii în cazul în care valoarea estimată a achiziției, fără TVA, este mai mică de 270.120 lei",
+      "weight": 3
+    },
+    {
+      "text": "Expresia „necesare asigurării utilităților” poate fi interpretată ca incluzând centrale, generatoare, mentenanță sau consultanță, extinzând cumpărarea directă dincolo de furnizarea utilităților.",
+      "article": "art. unic pct. 1 — art. 7 alin. (5¹)",
+      "quote": "produse și servicii necesare asigurării utilităților, respectiv apă, canalizare, energie electrică și gaze naturale",
       "weight": 2
     },
     {
-      "text": "Include apă și canalizare, unde legea permite deja contractarea fără licitație cu furnizorul unic, iar consumul anual de energie și încălzire e previzibil, deci urgența e slab justificată.",
-      "article": "art. unic pct. 1 (art. 7 alin. (5¹))",
-      "quote": "respectiv apă, canalizare, energie electrică și gaze naturale, precum și combustibili lichizi și solizi pentru încălzire",
+      "text": "Derogarea este permanentă și nu cere justificarea unei urgențe sau a riscului de întrerupere. Relaxarea poate fi folosită și pentru consumuri recurente, planificabile, deși motivarea invocă aprovizionarea urgentă.",
+      "article": "art. unic pct. 1 — art. 7 alin. (5¹)",
+      "quote": "autoritatea contractantă poate achiziționa direct produse și servicii necesare asigurării utilităților",
       "weight": 2
     },
     {
-      "text": "Lipsește orice analiză cu date despre câte instituții chiar depășesc pragul actual de 270.120 lei și cât ar putea pierde bugetul din lipsa competiției pe piață.",
-      "article": "întregul proiect",
+      "text": "Majorarea nu este susținută de date despre instituțiile care depășesc pragul actual sau de estimări privind prețurile; nu se demonstrează că economia administrativă compensează riscul pentru buget.",
+      "article": "art. unic pct. 1 și expunerea de motive",
       "quote": null,
-      "weight": 2
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Restrângerea textului strict la furnizarea propriu-zisă a utilităților și combustibililor (fără echipamente sau mentenanță) și introducerea obligației de a compara cel puțin trei oferte pentru sumele între 270.120 și 400.000 lei.",
+    "text": "Limitați excepția la furnizarea efectivă și la urgențe justificate, cereți minimum trei oferte pe piețele concurențiale și fundamentați pragul prin date despre nevoi și costuri.",
     "removes": [
       0,
-      2
+      1,
+      2,
+      3
     ],
-    "levelAfter": "green",
+    "levelAfter": "yellow",
     "scoreAfter": 2
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

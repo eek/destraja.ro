@@ -1,78 +1,95 @@
 {
   "slug": "b637-2026",
   "billId": "B637/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:36:09.757Z",
-  "inputHash": "2c12ccd2772d",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:31:04.573Z",
+  "inputHash": "ac28c3d722fd",
   "riskScore": 3.3,
-  "summary": "Un proiect util care modernizează transportul alternativ, dar redactat grăbit și cu riscuri pentru București-Ilfov.",
+  "input": {
+    "textChars": 1516,
+    "memoChars": 7892,
+    "baseline": {
+      "file": "data/baseline/b637-2026.json",
+      "key": "7013921df0600575",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O extindere utilă a transportului alternativ, cu riscuri corectabile privind București–Ilfov, limitele teritoriale și cursele de retur.",
   "good": [
     {
-      "text": "Șoferii de ridesharing pot lucra permanent și în localitățile vecine sau în zona metropolitană, rezolvând blocajele de la aeroporturi și naveta, fără taxe noi.",
-      "article": "art. unic pct. 1, lit. a)",
-      "quote": "permanent, în interiorul localității unde își are sediul sau domiciliul precum și în unitățile administrativ-teritoriale limitrofe acesteia, inclusiv în cadrul zonelor metropolitane din care acestea fac parte potrivit prevederilor legale în vigoare.",
-      "weight": 3
-    },
-    {
-      "text": "Cursele ocazionale spre alte orașe pot pleca și din localitățile zonei metropolitane, oferind mai multe opțiuni călătorilor din suburbii și de la aeroporturi.",
-      "article": "art. unic pct. 1, lit. b)",
-      "quote": "ocazional, cu plecare din localitatea unde își are sediul sau domiciliul precum și din zonele metropolitane din care acestea fac parte potrivit prevederilor legale în vigoare",
+      "text": "Extinde operarea permanentă la UAT-urile vecine și la zonele metropolitane, facilitând inclusiv preluarea pasagerilor de la aeroporturi aflate acolo, fără taxe sau reautorizări suplimentare introduse prin proiect.",
+      "article": "art. unic pct. 1, art. 13 alin. (4) lit. a)",
+      "quote": "precum și în unitățile administrativ-teritoriale limitrofe acesteia, inclusiv în cadrul zonelor metropolitane din care acestea fac parte potrivit prevederilor legale în vigoare.",
+      "lawQuote": "permanent, în interiorul localității unde își are sediul sau domiciliul sau în regiunea de dezvoltare București-Ilfov, după caz;",
       "weight": 2
     },
     {
-      "text": "Șoferii care fac o cursă ocazională în altă localitate pot prelua un pasager la întoarcere, reducând drumurile pe gol, costurile și poluarea.",
-      "article": "art. unic pct. 1, lit. b)",
-      "quote": "după caz, spre alte localități cu posibilitatea efectuării unei curse retur din localitățile tranzitate.",
+      "text": "Permite plecări ocazionale spre alte localități din întreaga zonă metropolitană relevantă. În afara București–Ilfov, legea actuală permite aceste plecări numai din localitatea sediului sau domiciliului.",
+      "article": "art. unic pct. 1, art. 13 alin. (4) lit. b)",
+      "quote": "precum și din zonele metropolitane din care acestea fac parte potrivit prevederilor legale în vigoare, după caz, spre alte localități",
+      "lawQuote": "ocazional, cu plecare din localitatea unde își are sediul sau domiciliul sau din regiunea de dezvoltare București-Ilfov, după caz, spre alte localități.",
+      "weight": 2
+    },
+    {
+      "text": "Introduce expres posibilitatea unei curse de retur din localitățile traversate. Aceasta poate reduce întoarcerile fără pasageri, consumul inutil de carburant și costurile operatorilor.",
+      "article": "art. unic pct. 1, art. 13 alin. (4) lit. b)",
+      "quote": "spre alte localități cu posibilitatea efectuării unei curse retur din localitățile tranzitate.",
+      "lawQuote": "ocazional, cu plecare din localitatea unde își are sediul sau domiciliul sau din regiunea de dezvoltare București-Ilfov, după caz, spre alte localități.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Eliminarea mențiunii exprese pentru București-Ilfov riscă să lase fără drept de lucru în Capitală șoferii din comunele din Ilfov dacă zona metropolitană nu e constituită formal.",
-      "article": "art. unic pct. 1, lit. a) și b)",
-      "quote": "inclusiv în cadrul zonelor metropolitane din care acestea fac parte potrivit prevederilor legale în vigoare.",
-      "weight": 3
+      "text": "Elimină dreptul expres pentru întreaga regiune București–Ilfov. Unde vecinătatea sau apartenența metropolitană nu acoperă aceeași arie, operatorii pot pierde drepturi actuale de operare permanentă și de plecare ocazională.",
+      "article": "art. unic pct. 1, art. 13 alin. (4) lit. a) și b)",
+      "quote": "precum și în unitățile administrativ-teritoriale limitrofe acesteia, inclusiv în cadrul zonelor metropolitane din care acestea fac parte potrivit prevederilor legale în vigoare.",
+      "lawQuote": "permanent, în interiorul localității unde își are sediul sau domiciliul sau în regiunea de dezvoltare București-Ilfov, după caz;",
+      "weight": 2
     },
     {
-      "text": "Formula «cursă retur din localitățile tranzitate» nu clarifică dacă șoferul poate lua un client chiar din localitatea de destinație, lăsând loc amenzilor abuzive.",
-      "article": "art. unic pct. 1, lit. b)",
+      "text": "Nu precizează dacă „acestea” desemnează localitatea sediului sau UAT-urile vecine. A doua interpretare permite operarea și în zonele metropolitane ale vecinilor, lărgind imprevizibil aria permisă.",
+      "article": "art. unic pct. 1, art. 13 alin. (4) lit. a) și b)",
+      "quote": "inclusiv în cadrul zonelor metropolitane din care acestea fac parte potrivit prevederilor legale în vigoare.",
+      "weight": 2
+    },
+    {
+      "text": "Returul este permis din localitățile „tranzitate”, fără să includă clar destinația cursei inițiale sau să precizeze unde trebuie să ajungă returul. Pot apărea refuzuri de preluare ori interpretări excesiv de largi.",
+      "article": "art. unic pct. 1, art. 13 alin. (4) lit. b)",
       "quote": "spre alte localități cu posibilitatea efectuării unei curse retur din localitățile tranzitate.",
       "weight": 2
     },
     {
-      "text": "Pronumele «acestea» e ambiguu și greșit acordat: poate extinde aria în lanț prin zonele metropolitane ale localităților vecine, generând interpretări diferite la controale.",
-      "article": "art. unic pct. 1, lit. a) și b)",
-      "quote": "unitățile administrativ-teritoriale limitrofe acesteia, inclusiv în cadrul zonelor metropolitane din care acestea fac parte",
-      "weight": 2
-    },
-    {
-      "text": "Localitățile vecine sunt incluse la activitatea permanentă, dar lipsesc la plecările pentru cursele ocazionale, creând o blocare absurdă în afara zonelor metropolitane.",
-      "article": "art. unic pct. 1, lit. b)",
+      "text": "Permite operarea permanentă în UAT-urile vecine, dar nu le include între plecările ocazionale dacă sunt în afara zonei metropolitane. Astfel, o cursă locală poate fi permisă, iar una spre altă localitate, interzisă.",
+      "article": "art. unic pct. 1, art. 13 alin. (4) lit. a) și b)",
       "quote": "ocazional, cu plecare din localitatea unde își are sediul sau domiciliul precum și din zonele metropolitane din care acestea fac parte",
       "weight": 2
     },
     {
-      "text": "Articolul unic anunță modificarea întregului alineat (4), dar rescrie doar literele a) și b), o eroare de redactare care poate crea confuzie asupra părții introductive a articolului.",
-      "article": "art. unic",
-      "quote": "1. La articolul 13 alineatul (4), literele a) și b) se modifică și vor avea următorul cuprins :",
+      "text": "Instrucțiunea anunță înlocuirea întregului alin. (4), apoi modifică numai literele a) și b). Neconcordanța trebuie corectată pentru integrarea clară a noilor reguli în lege.",
+      "article": "art. unic, partea introductivă și pct. 1",
+      "quote": "se modifică și va avea următorul cuprins:\n\n1. La articolul 13 alineatul (4), literele a) și b) se modifică și vor avea următorul cuprins :",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Păstrarea mențiunii exprese pentru regiunea București-Ilfov și clarificarea formulărilor din lit. a) și b) privind cursa retur (inclusiv din destinație), localitățile limitrofe și acordul gramatical ar elimina principalele riscuri.",
+    "text": "Rescrieți numai literele a) și b), păstrând expres drepturile pentru București–Ilfov, identificând zona metropolitană prin UAT-ul sediului sau domiciliului, corelând plecările ocazionale cu întreaga arie permanentă și definind returul inclusiv din destinație către aria de operare permanentă.",
     "removes": [
       0,
       1,
       2,
-      3
+      3,
+      4
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
     "checked": 8,
-    "verified": 8
+    "verified": 8,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

@@ -1,105 +1,138 @@
 {
   "slug": "b618-2026",
   "billId": "B618/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-09T09:33:25.661Z",
-  "inputHash": "7a4805e5d768",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:31:01.619Z",
+  "inputHash": "11d70c9c0f5b",
   "riskScore": 3.3,
-  "summary": "O lege bine intenționată care elimină autorizațiile și taxele pentru panourile solare de balcon, dar îngreunează instalarea în practică prin votul de 2/3 din bloc și cerința de „zero injecție” în rețea.",
+  "input": {
+    "textChars": 8668,
+    "memoChars": 27418,
+    "baseline": {
+      "file": "data/baseline/b618-2026.json",
+      "key": "525dc9e7ff6c247e",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "Un cadru util pentru autoconsumul la bloc, cu simplificări reale, dar frânat de formalități de construcții, injecția zero și bariere de montaj în condominii.",
   "good": [
     {
-      "text": "Interzice perceperea de taxe sau tarife la punerea în funcțiune și împiedică distribuitorii să ceară aviz tehnic, studiu de soluție sau întărirea rețelei.",
-      "article": "Art. II pct. 2 (art. 73² alin. (4))",
-      "quote": "Pentru punerea în funcțiune a sistemelor fotovoltaice de balcon nu se percep tarife sau taxe. Notificarea prevăzută la alin. (1) nu poate fi condiționată de obținerea unui aviz tehnic individual, de efectuarea unui studiu de soluție",
+      "text": "Permite folosirea sistemului prin notificarea distribuitorului, fără racordare ca prosumator, taxe de punere în funcțiune, aviz individual, studiu de soluție sau întărirea rețelei. Achiziția și montajul rămân contra cost.",
+      "article": "art. II pct. 2 – art. 73² alin. (1) și (4)",
+      "quote": "Notificarea prevăzută la alin. (1) nu poate fi condiționată de obținerea unui aviz tehnic individual, de efectuarea unui studiu de soluție sau de executarea unor lucrări de întărire a rețelei.",
       "weight": 3
     },
     {
-      "text": "Înlocuiește procedura greoaie de racordare ca prosumator cu o simplă notificare prealabilă trimisă operatorului de distribuție a energiei.",
-      "article": "Art. II pct. 2 (art. 73² alin. (1))",
-      "quote": "Clientul casnic poate utiliza la locul său de consum un singur sistem fotovoltaic de balcon pe baza notificării prealabile a operatorului de distribuție, potrivit procedurii aprobate de ANRE, fără racordarea ca prosumator prevăzută la art. 73¹ alin. (6).",
+      "text": "Impune prinderi rezistente și de rezervă, respectarea securității la incendiu și deconectarea la căderea rețelei; menține răspunderea proprietarului pentru pagube, potrivit regulilor existente.",
+      "article": "art. I pct. 2; art. II pct. 2 – art. 73² alin. (3); art. III pct. 1 – art. 34¹ a",
+      "quote": "Sistemul se asigură suplimentar printr-o prindere independentă de cea principală, iar fiecare panou fotovoltaic față de structura de susținere, prin mijloace de retenție independente de prinderile principale",
       "weight": 3
     },
     {
-      "text": "Scutește de autorizație de construire montarea panourilor pe balcon cu prinderi reversibile, fiind necesară doar înștiințarea prealabilă a primăriei.",
-      "article": "Art. I pct. 2 (art. 299 alin. (2) lit. a) pct. 13¹)",
-      "quote": "prin prinderi reversibile, fără intervenții asupra structurii de rezistență, cu respectarea reglementărilor privind securitatea la incendiu, a condițiilor stabilite prin regulamentul local de urbanism",
+      "text": "În afara zonelor protejate, primăria nu poate interzice sistemele prin regulamentul urbanistic și nici impune condiții care fac montajul imposibil sau excesiv de dificil. Protecția patrimoniului se păstrează.",
+      "article": "art. I pct. 1 – art. 78 alin. (7)",
+      "quote": "regulamentul local de urbanism nu poate interzice montarea pe balcoane și logiile locuințelor a sistemelor fotovoltaice de balcon",
       "weight": 3
     },
     {
-      "text": "Primăriile nu pot interzice panourile de balcon în afara zonelor istorice protejate și nu pot impune reguli estetice care să facă montajul imposibil.",
-      "article": "Art. I pct. 1 (art. 78 alin. (7))",
-      "quote": "În afara zonelor construite protejate și a zonelor de protecție a monumentelor istorice, regulamentul local de urbanism nu poate interzice montarea pe balcoane și logiile locuințelor a sistemelor fotovoltaice de balcon",
+      "text": "Include expres sistemele de balcon în lucrările fără autorizație, cu înștiințarea primăriei. Scutirea nu este nouă pentru toate panourile: legea o prevede deja pentru sistemele proprietarilor prosumatori.",
+      "article": "art. I pct. 2 – art. 299 alin. (2) lit. a) pct. 13¹",
+      "quote": "montarea pe balcoane și logiile locuințelor a sistemelor fotovoltaice de balcon, astfel cum sunt definite la art. 3 pct. 115¹ din Legea energiei electrice și a gazelor naturale nr. 123/2012",
+      "lawQuote": "montarea pe clădiri, anexe gospodărești și pe sol a sistemelor fotovoltaice pentru producerea energiei electrice de către proprietarii imobilelor prosumatori",
       "weight": 2
     },
     {
-      "text": "Impune prinderi duble de siguranță și montajul exterior doar pe metal sau beton armat, prevenind desprinderea panourilor la vânt puternic sau zăpadă.",
-      "article": "Art. III pct. 1 (art. 34¹ alin. (3))",
-      "quote": "Fixarea sistemului prevăzut la alin. (2) este permisă numai pe balustrade metalice sau parapete din beton armat. Sistemul se asigură suplimentar printr-o prindere independentă de cea principală",
+      "text": "Recunoaște montajul în interiorul balconului individual, fără prinderi în părțile comune și fără atribuirea acestora în folosință exclusivă; asociația nu poate impune condiții care fac instalarea imposibilă.",
+      "article": "art. III pct. 1 – art. 34¹ alin. (1); pct. 2 – art. 53 lit. e¹)",
+      "quote": "fără prinderi în elemente aflate în proprietate comună, cu respectarea condițiilor stabilite potrivit art. 53 lit. e¹)",
       "weight": 2
     },
     {
-      "text": "Obligă ca invertorul să se oprească automat la pene de curent, protejând electricienii din rețea, și să respecte normele europene de securitate cibernetică.",
-      "article": "Art. II pct. 2 (art. 73² alin. (3))",
-      "quote": "Invertorul sistemului fotovoltaic de balcon asigură deconectarea automată la pierderea tensiunii rețelei. Invertorul care se poate conecta la internet respectă cerințele esențiale aplicabile la data introducerii sale pe piață",
+      "text": "Limitează regimul simplificat la un singur sistem de maximum 800 VA pe loc de consum, fără modificarea racordului, și permite stocarea în baterie, pentru folosirea ulterioară a energiei produse.",
+      "article": "art. II pct. 1 – art. 3 pct. 115¹; pct. 2 – art. 73² alin. (1)",
+      "quote": "un inverter cu puterea maximă continuă la ieșire, în curent alternativ, de cel mult 800 VA și, opțional, o instalație de stocare a energiei electrice;",
       "weight": 2
     },
     {
-      "text": "Permite montarea în interiorul balconului fără vot de atribuire a părților comune, iar regulile estetice ale asociației nu pot face instalarea imposibilă.",
-      "article": "Art. III pct. 1 și 2 (art. 34¹ alin. (1) și art. 53 lit. e¹))",
-      "quote": "stabilește condițiile privind amplasarea, dimensiunile și culoarea sistemelor fotovoltaice de balcon, precum și numărul de panouri ce pot fi instalate, astfel încât să se păstreze aspectul armonios și unitar al condominiului",
-      "weight": 2
+      "text": "Precizează cerințele europene de securitate cibernetică pentru invertoarele conectabile la internet, în funcție de data introducerii pe piață. Trimiterea clarifică obligații europene, fără a crea de la zero protecția.",
+      "article": "art. II pct. 2 – art. 73² alin. (3)",
+      "quote": "Invertorul care se poate conecta la internet respectă cerințele esențiale aplicabile la data introducerii sale pe piață",
+      "weight": 1
     },
     {
-      "text": "Obligă ANRE să adopte procedura de notificare în 60 de zile, înainte ca legea să intre în vigoare la 90 de zile, evitând blocajul lipsei normelor.",
-      "article": "Art. IV alin. (1) și (2)",
-      "quote": "În termen de 60 de zile de la data publicării prezentei legi în Monitorul Oficial al României, Partea I, Autoritatea Națională de Reglementare în Domeniul Energiei aprobă, cu aplicare de la data intrării în vigoare a prezentei legi, procedura",
+      "text": "Obligă ANRE să aprobe procedura în 60 de zile, înaintea aplicării legii la 90 de zile, oferind timp pentru pregătire și reducând riscul ca notificarea să rămână fără procedură la început.",
+      "article": "art. IV alin. (1) și (2)",
+      "quote": "În termen de 60 de zile de la data publicării prezentei legi în Monitorul Oficial al României, Partea I, Autoritatea Națională de Reglementare în Domeniul Energiei aprobă",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Prinderea pe exteriorul balustradei cere acordul a 2/3 din toți proprietarii și 2/3 din cotele-părți din bloc, un prag aproape imposibil de strâns în practică.",
-      "article": "Art. III pct. 1 (art. 34¹ alin. (2))",
-      "quote": "Prinderea sistemului pe fața exterioară a parapetului balconului sau pe alte elemente de fațadă aflate în proprietate comună se face numai în baza hotărârii adunării generale privind atribuirea în folosință exclusivă a părții comune",
+      "text": "Scutirea de autorizație păstrează recepția cu antreprenor, proiectul de execuție și înscrierile în cartea tehnică și registrul național; aceste formalități pot face montajul unui kit mic disproporționat de scump.",
+      "article": "art. I pct. 2 – art. 299 alin. (2) lit. a) pct. 13¹, în raport cu alin. (5) exis",
+      "quote": "precum și cu înștiințarea prealabilă a autorităților administrației publice locale",
+      "lawQuote": "potrivit contractului încheiat între beneficiar și antreprenor/constructor și se înscrie, împreună cu proiectul de execuție, în cartea tehnică a construcției și în Registrul Național al Construcțiilor.",
       "weight": 3
     },
     {
-      "text": "Obligația de „zero injecție” în rețea anulează conceptul de băgare simplă în priză: impune montarea unui senzor în tabloul electric și irosește surplusul fără baterie.",
-      "article": "Art. II pct. 2 (art. 73² alin. (2))",
+      "text": "Injecția obligatoriu zero poate cere echipamente suplimentare și reduce energia valorificată; lipsesc toleranțele pentru vârfuri scurte, metoda de verificare și regula la defectarea limitatorului.",
+      "article": "art. II pct. 2 – art. 73² alin. (2)",
       "quote": "Sistemul fotovoltaic de balcon este configurat să limiteze efectiv la zero injecția de energie electrică în rețeaua de distribuție, prin soluții tehnice integrate în invertor sau externe acestuia.",
       "weight": 3
     },
     {
-      "text": "Chiriașii pot monta panouri doar cu acordul scris al proprietarului, fără termen de răspuns sau interzicerea refuzului nejustificat, contrar scopului declarat în expunere.",
-      "article": "Art. III pct. 1 (art. 34¹ alin. (4))",
+      "text": "Pentru exterior, cere dubla majoritate de două treimi, fără corelare expresă cu unanimitatea din art. 43 al Legii nr. 196/2018; pragul și disputa asupra regulii aplicabile pot bloca montajul.",
+      "article": "art. III pct. 1 – art. 34¹ alin. (2); pct. 2 – art. 53 lit. e²)",
+      "quote": "adoptate cu majoritatea prevăzută la art. 650 alin. (2) din Legea nr. 287/2009 privind Codul civil, republicată, cu modificările și completările ulterioare",
+      "weight": 2
+    },
+    {
+      "text": "Menține clauzele estetice convenite cu dezvoltatorul ca o condiție distinctă, chiar după acordul asociației; acestea pot bloca montajul exterior, fără o limită specială de durată sau proporționalitate.",
+      "article": "art. III pct. 1 – art. 34¹ alin. (6)",
+      "quote": "și a obligațiilor asumate prin contractul respectiv, acestea prevalând în raporturile dintre părțile contractante.",
+      "weight": 2
+    },
+    {
+      "text": "Asociația poate limita dimensiunile, culoarea și numărul panourilor. Limita expresă privește doar montajul imposibil, lăsând loc unor condiții excesiv de dificile sau costisitoare.",
+      "article": "art. III pct. 2 – art. 53 lit. e¹)",
+      "quote": "fără a putea face imposibilă, în fapt, montarea sistemului fotovoltaic de balcon.",
+      "weight": 2
+    },
+    {
+      "text": "Permite fixarea exterioară numai pe balustrade metalice sau parapete din beton armat; exclude zidăria fără a permite o soluție alternativă a cărei siguranță să fie demonstrată tehnic.",
+      "article": "art. III pct. 1 – art. 34¹ alin. (3)",
+      "quote": "Fixarea sistemului prevăzut la alin. (2) este permisă numai pe balustrade metalice sau parapete din beton armat.",
+      "weight": 2
+    },
+    {
+      "text": "Chiriașul are nevoie de acordul scris al proprietarului inclusiv pentru montajul interior reversibil; lipsesc criteriile de refuz și un termen de răspuns, astfel încât accesul poate fi blocat fără justificare.",
+      "article": "art. III pct. 1 – art. 34¹ alin. (4)",
       "quote": "Locatarul poate amplasa un sistem fotovoltaic de balcon numai cu acordul scris al proprietarului.",
       "weight": 2
     },
     {
-      "text": "În ansamblurile rezidențiale noi, clauzele contractuale impuse de dezvoltatori privind fațada pot bloca montarea panourilor pe exterior chiar și cu acordul vecinilor.",
-      "article": "Art. III pct. 1 (art. 34¹ alin. (6))",
-      "quote": "amplasarea pe elementele de fațadă aflate în proprietate comună este permisă numai cu respectarea cumulativă a condițiilor prevăzute la alin. (2) și a obligațiilor asumate prin contractul respectiv, acestea prevalând în raporturile dintre părțile contractante.",
-      "weight": 2
-    },
-    {
-      "text": "Definiția impune ca panourile să fie obligatoriu „alăturate”, excluzând inutil montarea lor pe laturi diferite ale aceluiași balcon sau cu un stâlp între ele.",
-      "article": "Art. II pct. 1 (art. 3 pct. 115¹)",
-      "quote": "formată din unul sau cel mult patru panouri fotovoltaice alăturate, un inverter cu puterea maximă continuă la ieșire, în curent alternativ, de cel mult 800 VA și, opțional, o instalație de stocare a energiei electrice;",
+      "text": "Limita de patru panouri alăturate exclude configurații cu mai multe panouri mici sau amplasări separate, chiar la aceeași putere de maximum 800 VA; criteriul rigid poate restrânge inutil soluțiile disponibile.",
+      "article": "art. II pct. 1 – art. 3 pct. 115¹",
+      "quote": "formată din unul sau cel mult patru panouri fotovoltaice alăturate",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Înlocuirea cvorumului de 2/3 cu acordul tacit al asociației de proprietari (modelul austriac invocat în expunere) și permiterea injecției reziduale în rețea în limita a 800 VA pentru locurile de consum cu contor bidirecțional.",
+    "text": "Exceptați aceste montaje de la formalitățile art. 299 alin. (5) și înlocuiți zero-injecția absolută cu cerințe verificabile și toleranțe explicite; rămân barierele contractuale și de acord din condominii.",
     "removes": [
       0,
       1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
+    "levelAfter": "yellow",
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 16,
+    "verified": 16,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

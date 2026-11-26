@@ -1,7 +1,11 @@
 {
   "slug": "plx-180-2026",
   "billId": "PL-x 180/2026",
-  "updatedAt": "2026-10-29T12:45:47.465Z",
+  "updatedAt": "2026-11-26T17:24:20.347Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Noi droguri interzise (nitazene, HHC), iar medicamentele cu stupefiante trec exclusiv în mâna farmacistului",
-      "summaryTlDr": "Lege în mare parte tehnică și necesară: pune sub control opioide sintetice extrem de periculoase (nitazene) și aplică decizii ONU obligatorii pentru România. Problemele sunt de redactare: o abrogare suspectă (Ethylone), termenul vag „manipulare” și lipsa unei perioade de tranziție pentru farmacii.",
+      "plainTitle": "Opioide noi interzise, iar medicamentele controlate se eliberează doar de farmacist",
+      "summaryTlDr": "Actualizare tehnică utilă: interzice patru opioide nitazene foarte periculoase și eutylone, după deciziile ONU din martie 2025. Două lucruri trebuie reparate. Radierea Ethylone scoate de sub control o substanță reală. Exclusivitatea farmacistului pentru morfină, codeină și benzodiazepine se aplică imediat, fără tranziție și fără test de proporționalitate.",
       "scores": {
-        "agy": 5,
+        "agy": null,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/80/0/se193.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Noi droguri interzise (nitazene, HHC), iar medicamentele controlate trec doar prin mâna farmacistului",
-      "summaryTlDr": "Lege tehnică și în mare parte utilă: pune sub control opioide sintetice extrem de periculoase (nitazenele) și HHC, cum cer deciziile ONU din martie 2025. Singurul punct care merită amendat este art. 37 alin. (6). Acesta rezervă exclusiv farmacistului toate operațiunile cu medicamentele din tabelele II și III, iar Expunerea nu analizează deloc impactul asupra asistenților de farmacie și a oficinelor rurale.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Noi droguri interzise (nitazeni, HHC) și doar farmacistul poate elibera medicamentele cu stupefiante",
+      "summaryTlDr": "Partea de tabele e utilă și obligatorie: preia deciziile ONU din martie 2025 privind opioidele de tip nitazen, HHC și carisoprodolul. Riscurile sunt două. Regula „doar farmacistul”, scrisă vag și fără perioadă de tranziție, poate bloca farmaciile mici și cele de spital. Abrogarea Ethylone, prezentată ca o simplă corectare, poate avea efect de dezincriminare.",
       "scores": {
         "agy": 4,
-        "claude": 3,
+        "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,89 +47,80 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond, doar cu corecturi de redactare",
-      "summary": "Senatul a votat textul inițiatorului fără schimbări de fond. S-au schimbat doar scrierea trimiterilor, majusculele și formula de adoptare. Rămân aceleași probleme, între care exclusivitatea farmacistului și abrogarea Ethylone fără explicație.",
+      "headline": "Senatul a păstrat textul inițiatorului; diferențele sunt doar de redactare",
+      "summary": "Forma adoptată de Senat are același conținut ca forma inițiatorului. S-au schimbat doar antetul, formula de adoptare și câteva caractere citite greșit la scanare. Riscurile și beneficiile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Doar farmacistul poate lucra cu medicamentele din tabelele II și III; asistenții excluși",
+            "text": "Numai farmacistul poate lucra cu medicamentele din tabelele II și III, fără tranziție",
             "major": true,
-            "article": "art. 37 alin. (6)"
+            "article": "art. unic pct. 3 (art. 37 alin. (6))"
           },
           {
-            "text": "Ethylone, abrogat ca „eroare materială”, fără să se arate unde rămâne controlat",
+            "text": "Oficinele rurale și farmaciile mici afectate, fără evaluare a impactului asupra pacienților din rural",
             "major": true,
-            "article": "art. unic pct. 8 (anexă, tabelul II pct. 18)"
+            "article": "art. unic pct. 3 (art. 37 alin. (6))"
           },
           {
-            "text": "Preparatele din tabelul II intră sub regim strict, fără estimarea efectului asupra pacienților",
+            "text": "Ethylone radiat din tabelul II ca «eroare materială», deși formula era corectă",
             "major": true,
-            "article": "art. 10 și art. unic pct. 9"
+            "article": "art. unic pct. 8"
           },
           {
-            "text": "Termenul „manipulare” nu e definit, deci nu se știe ce activități sunt rezervate",
-            "major": false,
-            "article": "art. 37 alin. (6)"
+            "text": "Preparatele cu substanțe din tabelul II pot deveni droguri de mare risc, efect neanalizat",
+            "major": true,
+            "article": "art. unic pct. 9"
           },
           {
-            "text": "Condițiile din Expunere pentru farmacist (liberă practică, contract) lipsesc din text",
+            "text": "Termenul «manipulare» nu e definit și poate acoperi chiar recepția mărfii",
             "major": false,
-            "article": "art. 37 alin. (6)"
+            "article": "art. unic pct. 3 (art. 37 alin. (6))"
           },
           {
-            "text": "Unele denumiri chimice folosesc litera „l” în loc de cifra „1”",
+            "text": "Textul spune doar «farmacist», expunerea de motive cere drept de liberă practică",
             "major": false,
-            "article": "art. unic pct. 5 și 6"
+            "article": "art. unic pct. 3 (art. 37 alin. (6))"
           }
         ],
         "good": [
           {
-            "text": "Patru nitazene, opioide sintetice foarte puternice, intră sub control strict în tabelul I",
+            "text": "Patru opioide nitazene, legate de decese prin supradoză, devin interzise în tabelul I",
             "major": true,
             "article": "art. unic pct. 5"
           },
           {
-            "text": "Eutylone și HHC trec la psihotropele din tabelul I, conform deciziilor ONU",
+            "text": "Catinona sintetică Eutylone devine interzisă, în tabelul I",
             "major": true,
-            "article": "art. unic pct. 6 și 7"
+            "article": "art. unic pct. 6"
           },
           {
-            "text": "Carisoprodolul intră în tabelul III, conform deciziilor ONU din martie 2025",
+            "text": "Carisoprodolul intră în tabelul III, doar cu prescripție pe formular securizat",
             "major": true,
             "article": "art. unic pct. 13"
           },
           {
-            "text": "Preparatele urmează regimul substanței conținute; amestecurile, pe cel al celei mai stricte",
-            "major": true,
-            "article": "art. 10"
-          },
-          {
-            "text": "Unitățile și transportatorii autorizați trebuie să prevină deturnarea din circuitul legal",
-            "major": true,
-            "article": "art. 33 alin. (1)"
-          },
-          {
-            "text": "Lista preparatelor se aprobă prin ordin al ministrului sănătății, publicat în Monitorul Oficial",
+            "text": "HHC, deja interzis, mutat la psihotrope, conform deciziei ONU 68/5",
             "major": false,
-            "article": "art. 10 alin. (4)"
-          },
-          {
-            "text": "Distrugerea se face doar de operatori cu autorizație de mediu, în fața unei comisii",
-            "major": false,
-            "article": "art. 48 alin. (3)"
+            "article": "art. unic pct. 6–7"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 28,
-        "removed": 29,
-        "same": 0.35
+        "added": 10,
+        "removed": 9,
+        "same": 0.81
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:45:47.465Z"
+      "schema": 4,
+      "basis": {
+        "a": "6e491b5e1ace9ba3",
+        "b": "d27101a36229f3de",
+        "findings": "79de2d73c4afbdbd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:24:20.347Z"
     }
   ]
 }

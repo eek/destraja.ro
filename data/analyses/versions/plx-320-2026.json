@@ -1,37 +1,45 @@
 {
   "slug": "plx-320-2026",
   "billId": "PL-x 320/2026",
-  "updatedAt": "2026-10-29T13:06:36.918Z",
+  "updatedAt": "2026-11-26T17:27:06.193Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L188FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
-      "riskLevel": "yellow",
-      "plainTitle": "«Primul venit» la fermă: protecție extinsă și pentru fabrici de furaje și unități de îngrășăminte",
-      "summaryTlDr": "Principiul de bază e legitim și util: o fermă existentă nu trebuie alungată de casele construite ulterior lângă ea. Problema e că textul întinde acest scut peste fabrici de furaje și unități de îngrășăminte, dă Ministerului Agriculturii drept de aviz asupra normelor sanitare și folosește formulări vagi.",
+      "riskScore": 3.5,
+      "riskLevel": "green",
+      "plainTitle": "Fermele vechi rămân pe loc, iar protecția față de casele din jur se extinde la fabrici de nutrețuri și îngrășăminte",
+      "summaryTlDr": "În cea mai mare parte, proiectul actualizează utile trimiteri învechite: ordinul de igienă din 1997 și PNDR. Totuși, strecoară în lista „exploatațiilor agricole” fabricile și depozitele de îngrășăminte, plus „alte instalații similare”, care primesc astfel zone în jurul lor unde vecinii nu mai pot construi.",
       "scores": {
-        "agy": 6,
-        "claude": 5,
-        "codex": 5
-      }
+        "agy": null,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/20/0/se343.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Protecția fermelor față de casele construite prea aproape, extinsă la fabrici de carne, furaje și îngrășăminte",
-      "summaryTlDr": "Fișa oficială vorbește doar despre fonduri PAC, dar efectul real al proiectului e altul: lărgește cercul celor care pot cere în instanță demolarea caselor construite în zona lor de protecție, incluzând fabrici de carne și furaje, unități de îngrășăminte și „alte instalații similare”. Scopul de a proteja fermele vechi de vecinii veniți ulterior e legitim. Textul însă e vag și nu rezolvă problema invocată de inițiatori, plângerile abuzive.",
+      "plainTitle": "Fermele, abatoarele, fabricile de furaje și unitățile de îngrășăminte primesc „zonă de protecție” în care vecinii nu pot construi",
+      "summaryTlDr": "Majoritatea modificărilor actualizează trimiteri învechite: Ordinul MS 536/1997, OUG 108/2001 și PNDR. Riscul real vine din extinderea zonei în care construirea e interzisă la fabrici de carne și furaje, la incubatoare, la „alte instalații similare” și la unitățile de producție sau distribuție de fertilizanți, definite vag. Asta restrânge dreptul de a construi al vecinilor fără criterii clare.",
       "scores": {
-        "agy": 7,
-        "claude": 5,
-        "codex": 4
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,24 +47,24 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a lăsat neschimbate prevederile riscante; doar art. 6 trimite acum la Legea 37/2015 și Planul PAC",
-      "summary": "Senatul a păstrat neschimbate prevederile riscante ale inițiatorului: fermierii pot cere în instanță demolarea caselor din zona de protecție, normele sanitare cer avizul Agriculturii, iar lista unităților protejate e deschisă. Se schimbă doar trimiterile de la art. 6.",
+      "headline": "Senatul a actualizat doar trimiterile de la art. 6 privind fondurile pentru ferme; riscurile rămân",
+      "summary": "Acum, fermele care pot cere fonduri structurale se raportează la Legea nr. 37/2015, nu la OUG nr. 108/2001, iar programul devine Planul Strategic PAC. Restul e identic: interdicția de construire se întinde și în jurul fabricilor, distribuitorilor de îngrășăminte și „altor instalații similare”.",
       "changes": [
         {
-          "title": "Fermele cu acces la fonduri, definite după altă lege",
-          "text": "La art. 6, inițial puteau accesa fonduri și fermele organizate după OUG nr. 108/2001; acum, cele organizate și dimensionate după Legea nr. 37/2015 privind clasificarea fermelor.",
-          "effect": "neutru",
+          "title": "Fondurile pentru ferme trimit la Legea 37/2015",
+          "text": "La art. 6, fermele care pot accesa fonduri structurale sunt raportate la Legea nr. 37/2015 privind clasificarea fermelor, nu la OUG nr. 108/2001, ca în forma inițiatorului.",
+          "effect": "mai_bine",
           "major": false,
           "article": "art. 6",
-          "before": "Guvernului nr. 108/2001 privind exploatațiile agricole, aprobată cu modificări și completări prin Legea nr. 166/2002, cu modificările și completările ulterioare",
-          "after": "în conformitate cu Legea nr.37/2015 privind clasificarea fermelor și exploatațiilor agricole, cu modificările ulterioare",
+          "before": "cât și ai celor organizate și dimensionate în conformitate cu Ordonanța de urgență a Guvernului nr. 108/2001 privind exploatațiile agricole, aprobată cu modificări și completări prin Legea nr. 166/2002, cu modificările și completările ulterioare",
+          "after": "cât și ai celor organizate și dimensionate în conformitate cu Legea nr.37/2015 privind clasificarea fermelor și exploatațiilor agricole, cu modificările ulterioare",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Programul de finanțare apare sub alt nume",
-          "text": "La art. 6, fondurile pentru modernizarea fermelor se accesează acum prin „Planul Strategic PAC 2023-2027”, nu prin „Programul Național Strategic 2023-2027”, cum scria inițial.",
-          "effect": "neutru",
+          "title": "Programul de finanțare: Planul Strategic PAC 2023-2027",
+          "text": "La art. 6, fondurile se accesează prin „Planul Strategic PAC 2023-2027”, nu prin „Programul Național Strategic 2023-2027”, cum scria inițial.",
+          "effect": "mai_bine",
           "major": false,
           "article": "art. 6",
           "before": "pot accesa fonduri structurale în vederea modernizării și restructurării fermelor agricole prin Programul Național Strategic 2023-2027.",
@@ -68,69 +76,59 @@
       "remaining": {
         "problems": [
           {
-            "text": "Fermele și unitățile nou protejate pot cere demolarea caselor, chiar autorizate, fără despăgubiri prevăzute",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Agricultura avizează normele sanitare ale Sănătății; nu se spune dacă avizul e obligatoriu",
-            "major": true,
-            "article": "art. 3 alin. (2)"
-          },
-          {
-            "text": "Fabrici și depozite de îngrășăminte devin protejate, fără diferență de mărime sau risc",
-            "major": true,
-            "article": "art. 2 lit. n)"
-          },
-          {
-            "text": "Fabrici de carne, nutrețuri și „alte instalații similare” devin protejate: listă deschisă",
+            "text": "Listă deschisă: „alte instalații similare” lasă neclar unde se interzice construirea",
             "major": true,
             "article": "art. 2 lit. j)"
           },
           {
-            "text": "„Condiții stricte de autorizare și control de mediu” nu trimite la reguli concrete",
-            "major": false,
+            "text": "Fabricile de carne și nutrețuri combinate primesc protecția exploatațiilor agricole",
+            "major": true,
+            "article": "art. 2 lit. j)"
+          },
+          {
+            "text": "Și unitățile de distribuție a îngrășămintelor pot bloca construcțiile din jur",
+            "major": true,
             "article": "art. 2 lit. n)"
           },
           {
-            "text": "Nu e clar cum se leagă demolarea de anularea autorizației de construire",
-            "major": false,
-            "article": "art. 5"
+            "text": "Condițiile „stricte” de autorizare și mediu nu sunt definite, nici cine le verifică",
+            "major": true,
+            "article": "art. 2 lit. n)"
           },
           {
-            "text": "„Scopul exclusiv” al acțiunii în demolare nu are criterii; nu e clar dacă e condiție",
-            "major": false,
-            "article": "art. 5"
-          },
-          {
-            "text": "„Distanțele minime de protecție” nu sunt delimitate de „zonele de protecție sanitară”",
+            "text": "Avizul Ministerului Agriculturii dă agriculturii o pârghie asupra distanțelor sanitare",
             "major": false,
             "article": "art. 3 alin. (2)"
           },
           {
-            "text": "Nu se precizează prin ce act se emit normele sanitare",
+            "text": "Nicio normă tranzitorie pentru normele sanitare actuale, emise fără avizul agriculturii",
             "major": false,
             "article": "art. 3 alin. (2)"
           },
           {
-            "text": "„Incubațiile” e un termen greșit; probabil s-a vrut „incubatoarele”",
+            "text": "Formula „la data respectivă” de la art. 1 nu este definită",
             "major": false,
-            "article": "art. 2 lit. j)"
+            "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Protecția și dreptul de a cere demolări sunt doar pentru fermele care funcționează legal",
+            "text": "Fermele vechi sunt judecate după legile în vigoare când au fost înființate",
             "major": true,
-            "article": "art. 1 și art. 5"
+            "article": "art. 1"
           },
           {
-            "text": "Distanțele sanitare rămân stabilite prin normele Ministerului Sănătății",
+            "text": "Protecția rămâne condiționată de funcționarea legală a exploatației",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Trimiterea depășită la Ordinul MS 536/1997 devine trimitere generală la normele sanitare",
             "major": false,
             "article": "art. 3 alin. (2)"
           },
           {
-            "text": "Fermele legale pot accesa fonduri de modernizare prin Planul Strategic PAC 2023-2027",
+            "text": "Fermele pot accesa fonduri prin Planul Strategic PAC, cu trimitere la Legea 37/2015",
             "major": false,
             "article": "art. 6"
           }
@@ -139,12 +137,18 @@
       },
       "diff": {
         "added": 14,
-        "removed": 33,
-        "same": 0.07
+        "removed": 27,
+        "same": 0.33
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:06:36.918Z"
+      "schema": 4,
+      "basis": {
+        "a": "a6f5a434a8bffef5",
+        "b": "14f76d055b2cf762",
+        "findings": "52076e1d2b774c5e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:27:06.193Z"
     }
   ]
 }

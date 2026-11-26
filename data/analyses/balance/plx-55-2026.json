@@ -1,85 +1,107 @@
 {
   "slug": "plx-55-2026",
   "billId": "Pl-x 55/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:23:20.531Z",
-  "inputHash": "841cd93353c9",
-  "riskScore": 7.7,
-  "summary": "Un proiect profund problematic care mută blocajele financiare ale statului pe umerii firmelor private, amânând pe termen nedeterminat plata lucrărilor publice.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:33:40.108Z",
+  "inputHash": "4a899930628b",
+  "riskScore": 7.3,
+  "input": {
+    "textChars": 5336,
+    "memoChars": 6418,
+    "baseline": {
+      "file": "data/baseline/plx-55-2026.json",
+      "key": "f40544f6c97ca6b9",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul poate ajuta creditorii comerciali și lichiditatea firmelor, dar are probleme în mai multe articole, cea mai gravă fiind amânarea fără limită a plăților publice.",
   "good": [
     {
-      "text": "Scade termenul standard de plată între firme de la 60 la 30 de zile calendaristice, ajutând furnizorii privați să își încaseze banii mai repede în contractele obișnuite.",
+      "text": "Reduce de la 60 la 30 de zile termenul contractual obișnuit între firme, ajutând creditorii să încaseze mai repede; termenele mai lungi rămân posibile prin contract.",
       "article": "art. I pct. 1",
       "quote": "În raporturile dintre profesioniști, termenul de plată nu poate fi mai mare de 30 de zile calendaristice.",
+      "lawQuote": "În raporturile dintre profesioniști, termenul de plată nu poate fi mai mare de 60 de zile calendaristice.",
+      "weight": 3
+    },
+    {
+      "text": "Extinderea TVA la încasare ar permite unor firme peste plafon să nu finanțeze taxa înainte de primirea banilor, dacă sunt corectate contradicțiile privind eligibilitatea.",
+      "article": "art. II pct. 3",
+      "quote": "cu condiția ca depășirea plafonului cifrei de afaceri în anul calendaristic precedent prevăzut la lit. a să fie exclusiv rezultatul contractelor de achiziții publice",
+      "lawQuote": "persoanele impozabile care în anul precedent au depășit plafonul pentru aplicarea sistemului TVA la încasare prevăzut pentru anul respectiv;",
       "weight": 2
     },
     {
-      "text": "Permite firmelor care lucrează cu autoritățile locale să plătească TVA doar după ce încasează facturile, chiar dacă au depășit plafonul cifrei de afaceri din cauza acestor contracte.",
-      "article": "art. II pct. 3",
-      "quote": "cu condiția ca depășirea plafonului cifrei de afaceri în anul calendaristic precedent prevăzut la lit. a să fie exclusiv rezultatul contractelor de achiziții publice încheiate cu instituțiile și autoritățile publice locale și județene.",
+      "text": "Dacă noua scadență prevalează, bugetele locale pot evita dobânzi de întârziere până la primirea finanțării; avantajul bugetar se obține însă prin transferarea costului către furnizori.",
+      "article": "art. I pct. 2",
+      "quote": "în termen de 10 zile calendaristice de la data admiterii cererii de plată și virarea sumei la bugetul instituțiilor publice",
+      "lawQuote": "30 de zile calendaristice de la data primirii facturii sau a oricărei altei cereri echivalente de plată;",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Primăriile și consiliile județene nu mai plătesc în 30 de zile de la factură, ci în 10 zile de când primesc banii de la finanțator, fără o limită maximă de timp, încălcând Directiva 2011/7/UE.",
+      "text": "Față de scadența actuală de 30 de zile, plata poate fi amânată fără limită până la finanțare sau finalul unui proces, mutând costul întârzierii la firmă și riscând încălcarea termenelor maxime europene.",
       "article": "art. I pct. 2",
-      "quote": "d) în termen de 10 zile calendaristice de la data admiterii cererii de plată și virarea sumei la bugetul instituțiilor publice, astfel cum sunt definite la art. 2 alin. (1) pct. 39 din Legea nr. 273/2006",
+      "quote": "sau de la data rămânerii definitive a hotărârii judecătorești pronunțate în litigiile privind contractele de finanțare.",
+      "lawQuote": "30 de zile calendaristice de la data primirii facturii sau a oricărei altei cereri echivalente de plată;",
       "weight": 3
     },
     {
-      "text": "Dacă primăria se judecă cu finanțatorul, plata către constructor sau furnizor poate fi amânată ani de zile până la finalul procesului, deși firma nu are nicio vină și nu e parte în litigiu.",
-      "article": "art. I pct. 2",
-      "quote": "în baza contractelor de finanțare încheiate în acest sens, sau de la data rămânerii definitive a hotărârii judecătorești pronunțate în litigiile privind contractele de finanțare.",
+      "text": "Noua eligibilitate este introdusă la alineatul plafoanelor, nu la (3^1); excluderea și ieșirea peste plafon rămân. Trimiterea la lit. a) ignoră plafonul din 2027: beneficiul fiscal devine contradictoriu.",
+      "article": "art. II pct. 3–4",
+      "quote": "La articolul 282, alineatul 3 se completează cu o nouă literă c), cu următorul conținut:",
+      "lawQuote": "persoanele impozabile care în anul precedent au depășit plafonul pentru aplicarea sistemului TVA la încasare prevăzut pentru anul respectiv;",
       "weight": 3
     },
     {
-      "text": "Nu impune niciun termen în care primăria să ceară banii sau în care finanțatorul să îi vireze, lăsând firmele complet la mâna birocrației, fără drept la dobânzi pentru întârziere.",
-      "article": "art. I pct. 2",
-      "quote": "beneficiare ale proiectelor de investiții de interes public local sau județean finanțate din fonduri nerambursabile de la bugetul de stat sau din fonduri europene nerambursabile, de către autoritățile publice coordonatoare de program, autorități de management sau organisme intermediare",
-      "weight": 3
-    },
-    {
-      "text": "Între firme private, contractele legate de finanțări nerambursabile pot avea termene de plată oricât de mari, iar formularea cu „sau” le scoate de sub interdicția clauzelor abuzive.",
+      "text": "Pentru finanțările nerambursabile, „sau” poate permite termene mai lungi fără condiția expresă de a nu fi abuzive. Protecțiile generale rămân, dar apare o portiță de interpretare inclusiv între firme.",
       "article": "art. I pct. 1",
-      "quote": "sub rezerva ca această clauză să nu fie abuzivă, potrivit art. 12, sau pentru situațiile în care raporturile dintre profesioniști se derulează în baza unor contracte de finanțare nerambursabilă astfel cum sunt reglementate în legislația specifică.",
-      "weight": 3
-    },
-    {
-      "text": "Pentru contractele în curs, firmele primesc dreptul la TVA la încasare doar dacă semnează un act adițional prin care renunță la termenul de plată de 30 de zile și la penalități.",
-      "article": "art. III alin. (2)",
-      "quote": "Actul adițional încheiat potrivit alin.1 constituie document justificativ pentru eligibilitatea în aplicarea sistemului TVA la încasare, în condițiile prevederilor articolului II din prezenta lege.",
+      "quote": "sau pentru situațiile în care raporturile dintre profesioniști se derulează în baza unor contracte de finanțare nerambursabilă",
+      "lawQuote": "Prin excepție, părțile pot stipula în contract un termen de plată mai mare, sub rezerva ca această clauză să nu fie abuzivă, potrivit art. 12.",
       "weight": 2
     },
     {
-      "text": "Nu precizează ce se întâmplă cu plata furnizorului dacă finanțarea este refuzată definitiv de minister sau dacă primăria pierde procesul cu finanțatorul.",
+      "text": "Termenele actuale de 30 de zile rămân alături de noul termen dependent de finanțare, fără să se precizeze care prevalează; autoritatea și furnizorul pot invoca scadențe diferite.",
       "article": "art. I pct. 2",
-      "quote": null,
+      "quote": "La articolul 6, alineatul 1 se completează cu lit. d), cu următorul conținut:",
+      "lawQuote": "Autoritățile contractante execută obligația de plată a sumelor de bani rezultând din contractele încheiate cu profesioniști cel târziu la:",
       "weight": 2
     },
     {
-      "text": "Acordă regimul de TVA la încasare pentru toată activitatea firmei și fără niciun plafon maxim, nu doar pentru facturile neîncasate din proiectele cu primăriile.",
-      "article": "art. II pct. 3",
-      "quote": "c) persoanele impozabile înregistrate în scopuri de TVA conform art. 316, care au sediul activității economice în România conform art. 266 alin. (2) lit. a), a căror încasare a facturilor depinde de virarea sumelor la bugetul instituțiilor publice",
+      "text": "Actul adițional care schimbă scadența devine dovadă pentru eligibilitatea fiscală, fără alternative clare. Firma poate fi presată să accepte plata incertă pentru avantajul TVA, deși semnarea nu este expres obligatorie.",
+      "article": "art. III alin. (1)–(2)",
+      "quote": "Actul adițional încheiat potrivit alin.1 constituie document justificativ pentru eligibilitatea în aplicarea sistemului TVA la încasare",
       "weight": 2
     },
     {
-      "text": "Modifică un alineat din Codul fiscal după o structură veche, necorelată cu OUG nr. 8/2026 și cu regulile de ieșire din sistemul TVA la încasare, și greșește numerotarea punctelor.",
+      "text": "Excepția fiscală nu stabilește un plafon superior și privește eligibilitatea firmei, nu doar facturile publice. Poate astfel amâna încasările bugetare și pentru alte vânzări ale beneficiarului.",
       "article": "art. II pct. 3",
-      "quote": "3. La articolul 282, alineatul 3 se completează cu o nouă literă c), cu următorul conținut:",
-      "weight": 1
+      "quote": "cu condiția ca depășirea plafonului cifrei de afaceri în anul calendaristic precedent prevăzut la lit. a să fie exclusiv rezultatul contractelor de achiziții publice",
+      "lawQuote": "Persoanele impozabile care optează pentru aplicarea sistemului TVA la încasare aplică sistemul respectiv numai pentru operațiuni pentru care locul livrării",
+      "weight": 2
     },
     {
-      "text": "Noua excepție pentru primării nu este corelată gramatical și juridic cu restul articolului 6 și cu articolul 7 din Legea nr. 72/2013, creând confuzie în aplicare.",
-      "article": "art. I pct. 2",
-      "quote": "2. La articolul 6, alineatul 1 se completează cu lit. d), cu următorul conținut: d) în termen de 10 zile calendaristice de la data admiterii cererii de plată",
-      "weight": 1
+      "text": "Actul adițional nu amână automat TVA deja exigibilă pentru facturile vechi. Firma poate accepta schimbarea scadenței unui contract în derulare fără să obțină ajutor fiscal pentru arieratele existente.",
+      "article": "art. II pct. 3; art. III alin. (1)–(2)",
+      "quote": "Actul adițional încheiat potrivit alin.1 constituie document justificativ pentru eligibilitatea în aplicarea sistemului TVA la încasare",
+      "lawQuote": "Exigibilitatea taxei intervine la data la care are loc faptul generator.",
+      "weight": 2
+    },
+    {
+      "text": "Legea se aplică după 3 zile, dar normele fiscale pot veni abia în 60. Lipsesc reguli tranzitorii clare pentru accesul la noua excepție, ceea ce poate produce practici diferite între firme și ANAF.",
+      "article": "art. II pct. 4; art. III alin. (3)",
+      "quote": "Guvernul revizuiește normele metodologice în 60 zile de la intrarea în vigoare a prezentei legi.",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 9,
+    "lawVerified": 9
   }
 }

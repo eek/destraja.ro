@@ -1,79 +1,119 @@
 {
   "slug": "plx-111-2026",
   "billId": "Pl-x 111/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:33:07.396Z",
-  "inputHash": "1749cc88d540",
-  "riskScore": 7.3,
-  "summary": "O intenție socială de diferențiere a salariului minim după studii și vechime, compromisă integral de erori grave de redactare, formule de calcul neclare și abrogarea tacită a mecanismului european al salariului minim.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:43:16.587Z",
+  "inputHash": "bdf7b960898c",
+  "riskScore": 7,
+  "input": {
+    "textChars": 5941,
+    "memoChars": 9354,
+    "baseline": {
+      "file": "data/baseline/plx-111-2026.json",
+      "key": "26cc4bd88657a521",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Majorări salariale utile, însoțite de eliminarea unor protecții actuale și de probleme importante de calcul, încadrare și sancționare.",
   "good": [
     {
-      "text": "Introduce creșterea obligatorie a salariului minim în 5 trepte de vechime (între 3 și peste 20 de ani), răsplătind experiența în muncă a salariaților plătiți la nivelul minim.",
-      "article": "art. unic pct. 1 (art. 164 alin. (2))",
-      "quote": "Salariul de bază minim brut pe țară garantat în plată prevăzut la alin. (1) se majorează diferențiat pe criteriile nivelului de vechime, în 5 gradații corespunzătoare tranșelor de vechime în muncă.",
+      "text": "Transformă majorările pentru vechime dintr-o posibilitate decisă de Guvern într-o obligație legală: pragul crește cu 10% de la trei ani și, prin gradații succesive, cu aproximativ 30,45% peste 20 de ani.",
+      "article": "art. unic pct. 1, art. 164 alin. (2)",
+      "quote": "se majorează diferențiat pe criteriile nivelului de vechime, în 5 gradații corespunzătoare tranșelor de vechime în muncă.",
+      "lawQuote": "Prin hotărâre a Guvernului se poate stabili o majorare a salariului de bază minim brut pe țară garantat în plată prevăzut la alin. (1), diferențiat pe criteriile nivelului de studii și vechimii în muncă.",
+      "weight": 3
+    },
+    {
+      "text": "Introduce praguri obligatorii de 1,20–2,00 ori minimul pentru categoriile eligibile de calificare și studii; în prezent, asemenea majorări sunt doar o posibilitate lăsată Guvernului.",
+      "article": "art. unic pct. 1, art. 164 alin. (3)–(3²)",
+      "quote": "un coeficient minim de ierarhizare de 1,25 pentru personalul cu studii liceale absolvite cu diplomă de bacalaureat;",
+      "lawQuote": "Prin hotărâre a Guvernului se poate stabili o majorare a salariului de bază minim brut pe țară garantat în plată prevăzut la alin. (1), diferențiat pe criteriile nivelului de studii și vechimii în muncă.",
+      "weight": 3
+    },
+    {
+      "text": "Extinde calculul minimului orar la noile praguri pentru programul normal legal sub opt ore și garantează minimul diferențiat salariatului prezent care nu poate lucra fără vina sa, exceptând greva.",
+      "article": "art. unic pct. 1, art. 164 alin. (4) și (7)",
+      "quote": "Aceste dispoziții se aplică și în cazul în care salariatul este prezent la lucru, în cadrul programului, dar nu poate să își desfășoare activitatea din motive neimputabile acestuia, cu excepția grevei.",
+      "lawQuote": "salariul de bază minim brut orar se calculează prin raportarea salariului de bază minim brut pe țară garantat în plată la numărul mediu lunar de ore, potrivit programului legal de muncă aprobat.",
       "weight": 2
     },
     {
-      "text": "Stabilește coeficienți minimi de salarizare în funcție de nivelul studiilor (între 1,00 și 2,00) pentru posturile care cer acea pregătire, încurajând calificarea profesională.",
-      "article": "art. unic pct. 1 (art. 164 alin. (3))",
-      "quote": "Salariul de bază minim brut pe țară garantat în plată prevăzut la alin. (1) se majorează diferențiat pe criteriile de studii prin aplicarea unui coeficient minim de ierarhizare",
+      "text": "Crește amenda pentru neacordarea majorărilor la 5.000–10.000 lei pentru fiecare salariat afectat, față de sancțiunea generală de 3.000–5.000 lei; poate descuraja plata sub noile praguri.",
+      "article": "art. unic pct. 2, art. 260 alin. (1) lit. v)",
+      "quote": "cu amendă de la 5.000 lei la 10.000 de lei pentru fiecare persoană căreia nu i s-au aplicat majorările pe criterii de vechime și studii",
+      "lawQuote": "cu amendă de la 3.000 lei la 5.000 lei pentru fiecare persoană pentru care s-a constatat nerespectarea acestor dispoziții legale, fără a depăși valoarea cumulată de 200.000 lei;",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Rescrierea art. 164 șterge mecanismul european de actualizare anuală a salariului minim și interdicția actuală de a plăti salariul minim mai mult de 24 de luni.",
-      "article": "art. unic pct. 1 (art. 164 alin. (1))",
-      "quote": "Salariul de bază minim brut pe țară garantat în plată, corespunzător programului normal de muncă, se stabilește prin hotărâre a Guvernului, după consultarea sindicatelor și a patronatelor.",
+      "text": "Dispar calendarul anual de la 1 ianuarie, criteriile, reperul 47%–52%, analizele de impact și cerințele de consultare reprezentativă și tripartită; crește riscul stagnării sau stabilirii arbitrare a minimului.",
+      "article": "art. unic pct. 1, art. 164 alin. (1), prin înlocuirea actualelor alin. (1)–(5)",
+      "quote": "se stabilește prin hotărâre a Guvernului, după consultarea sindicatelor și a patronatelor.",
+      "lawQuote": "se aplică de la data de 1 ianuarie a anului următor, cu actualizarea periodică o dată pe an, după consultarea confederațiilor sindicale și patronale reprezentative la nivel național.",
       "weight": 3
     },
     {
-      "text": "Legea nu precizează formula de calcul comună: nu se știe dacă procentele de vechime și coeficienții de studii se adună sau se înmulțesc între ei.",
-      "article": "art. unic pct. 1 (art. 164 alin. (2), (3) și (7))",
-      "quote": "Angajatorul este obligat să garanteze în plata un salariu brut lunar cel puțin egal cu salariul de bază minim brut calculat conform prevederilor alin. (2) și (3).",
-      "weight": 3
-    },
-    {
-      "text": "Raportarea tuturor drepturilor și obligațiilor legale la salariile minime diferențiate bulversează calculul plafoanelor fiscale (CAS/CASS) și al amenzilor, care cer o valoare unică.",
-      "article": "art. unic pct. 1 (art. 164 alin. (5))",
+      "text": "Înlocuiește reperul național unic cu trei trimiteri, fără să aleagă baza; drepturile, contribuțiile sau amenzile legate de minim pot fi calculate diferit dacă legea specială nu clarifică reperul.",
+      "article": "art. unic pct. 1, art. 164 alin. (5), în locul actualului alin. (11)",
       "quote": "se determină utilizând nivelul salariului de bază minim brut pe țară garantat în plată prevăzut la alin. (1), (2) și (3).",
+      "lawQuote": "se determină utilizând nivelul salariului de bază minim brut pe țară garantat în plată prevăzut la alin. (1).",
       "weight": 3
     },
     {
-      "text": "Eroare gravă la lit. k): coeficientul maxim 2,00 pentru doctorat e acordat doar celor cu „studii superioare de scurtă durată”, omițând absolvenții de studii de lungă durată cu doctorat.",
-      "article": "art. unic pct. 1 (art. 164 alin. (3) lit. h) și k))",
-      "quote": "un coeficient minim de ierarhizare de 2,00 pentru personalul cu studii superioare de scurtă durată absolvite cu diplomă de licență și doctorat în domeniul activității desfășurate.",
+      "text": "Elimină obligația unui salariu peste minim după maximum 24 de luni de contract, inclusiv pentru minimele diferențiate; prima gradație, la trei ani de vechime, nu înlocuiește această protecție.",
+      "article": "art. unic pct. 1, înlocuirea actualelor art. 164 alin. (8) și (10); noul alin. (",
+      "quote": "gradația 1 - de la 3 ani la 5 ani - și se determină prin majorarea salariului de bază minim brut pe țară garantat în plată",
+      "lawQuote": "poate fi acordat unui salariat pentru o perioadă de maximum 24 de luni, de la data încheierii contractului individual de muncă.",
       "weight": 3
     },
     {
-      "text": "Introduce amenzi de 5.000–10.000 lei/persoană fără plafon maxim, dublând sancțiunea deja existentă în Codul muncii pentru nerespectarea salariului minim (care e plafonată la 200.000 lei).",
-      "article": "art. unic pct. 2 (art. 260 alin. (1) lit. v))",
+      "text": "Nu precizează combinarea studiilor cu vechimea, baza minimului pe ramură, recalcularea după creșterea minimului național și încadrarea vechimii deja acumulate; pot rezulta praguri diferite pentru aceeași situație.",
+      "article": "art. unic pct. 1, art. 164 alin. (2)–(4) și (7)",
+      "quote": "calculate la salariul de baza minim brut avut la data îndeplinirii condițiilor de trecere în gradație și incluse în acesta",
+      "weight": 3
+    },
+    {
+      "text": "Noua amendă se suprapune sancțiunii existente, fără delimitarea aplicării și fără plafon propriu cumulat, precum cel actual de 200.000 lei; apar riscuri de sancționare neunitară și totaluri disproporționate.",
+      "article": "art. unic pct. 2, art. 260 alin. (1) lit. v), în raport cu lit. a)",
       "quote": "încălcarea de către angajator a obligației prevăzute la art. 164 alin. (2) și (3) cu amendă de la 5.000 lei la 10.000 de lei pentru fiecare persoană",
+      "lawQuote": "cu amendă de la 3.000 lei la 5.000 lei pentru fiecare persoană pentru care s-a constatat nerespectarea acestor dispoziții legale, fără a depăși valoarea cumulată de 200.000 lei;",
       "weight": 2
     },
     {
-      "text": "Pragurile de 5, 10 și 15 ani se suprapun în câte două gradații, iar legea nu clarifică dacă vechimea e totală sau la angajator și cum se aplică majorarea în cascadă la angajare.",
-      "article": "art. unic pct. 1 (art. 164 alin. (2))",
-      "quote": "Tranșele de vechime în muncă în funcție de care se acordă cele 5 gradații, precum și cotele procentuale corespunzătoare acestora, calculate la salariul de baza minim brut avut",
+      "text": "Garanțiile devin mai puțin clare: alin. (7) cere brut lunar, fără precizarea salariului de bază; alin. (6) trimite la calculul pentru programe sub opt ore și nu mai menționează contractele colective.",
+      "article": "art. unic pct. 1, art. 164 alin. (4), (6) și (7), față de actualele alin. (6), (",
+      "quote": "Angajatorul este obligat să garanteze în plata un salariu brut lunar cel puțin egal cu salariul de bază minim brut calculat conform prevederilor alin. (2) și (3).",
+      "lawQuote": "Angajatorul nu poate negocia și stabili salarii de bază brute, prin contractul individual de muncă și/sau contractul colectiv de muncă aplicabil, sub valoarea salariului de bază minim brut orar, prevăzut la alin. (1).",
       "weight": 2
     },
     {
-      "text": "Coeficienții de studii depind de cerințele din fișa postului (putând fi ocoliți de angajator), iar muncitorii calificați sunt amânați 2 ani pentru coeficientul 1,20, egal cu cel fără bacalaureat.",
-      "article": "art. unic pct. 1 (art. 164 alin. (3¹) și (3²))",
-      "quote": "se aplică personalului administrativ și de specialitate încadrat în funcții pentru care condiția de pregătire este cea prevăzută pentru fiecare categorie în parte",
+      "text": "Grila nu explică echivalarea studiilor de scurtă/lungă durată cu ciclurile actuale, iar doctoratul este asociat doar studiilor de scurtă durată; absolvenți cu pregătire comparabilă riscă excluderi sau încadrări diferite.",
+      "article": "art. unic pct. 1, art. 164 alin. (3) lit. h)–k)",
+      "quote": "un coeficient minim de ierarhizare de 2,00 pentru personalul cu studii superioare de scurtă durată absolvite cu diplomă de licență și doctorat în domeniul activității desfășurate.",
       "weight": 2
     },
     {
-      "text": "Trimite la un salariu minim „stabilit pe fiecare ramură de activitate”, fără să definească cine și prin ce procedură stabilește aceste salarii minime pe ramură.",
-      "article": "art. unic pct. 1 (art. 164 alin. (3))",
-      "quote": "prin aplicarea unui coeficient minim de ierarhizare raportat la salariu de bază minim brut pe țară garantat în plată corespunzător nivelului de studii, respective cel stabilit pe fiecare ramură de activitate:",
-      "weight": 1
+      "text": "Aplică lit. c)–k) doar personalului administrativ și de specialitate, fără delimitare clară; formularea cu „și/sau” și cerința „vechime în specialitate/experiență” permit interpretări diferite asupra beneficiarilor.",
+      "article": "art. unic pct. 1, art. 164 alin. (3¹) și (3²)",
+      "quote": "se aplică personalului administrativ și de specialitate încadrat în funcții pentru care condiția de pregătire este cea prevăzută pentru fiecare categorie în parte și/sau pentru care fișa postului are o condiție de pregătire sine qua non.",
+      "weight": 2
+    },
+    {
+      "text": "Pragurile pot depăși dublul minimului, dar nu există etapizare sau termen special de adaptare înaintea amenzilor; angajatorii trebuie să acopere rapid costurile suplimentare și să revizuiască încadrările salariale.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": null,
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 12,
+    "verified": 12,
+    "lawChecked": 9,
+    "lawVerified": 9
   }
 }

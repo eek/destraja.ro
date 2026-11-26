@@ -1,79 +1,108 @@
 {
   "slug": "plx-107-2026",
   "billId": "PL-x 107/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:32:11.646Z",
-  "inputHash": "e697c9d06e67",
-  "riskScore": 7.7,
-  "summary": "Proiect problematic în ansamblu, care slăbește protecția ariilor naturale, blochează extinderea lor pe termen nedeterminat și oferă drept de veto actorilor locali asupra măsurilor de conservare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:44:59.833Z",
+  "inputHash": "b6533a297687",
+  "riskScore": 7.3,
+  "input": {
+    "textChars": 5622,
+    "memoChars": 10700,
+    "baseline": {
+      "file": "data/baseline/plx-107-2026.json",
+      "key": "c94234988f091d28",
+      "articlesShown": 8,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect cu beneficii pentru servicii publice și participare locală, dar cu mai multe slăbiri ale protecției naturii și probleme de administrare, care necesită corectarea mai multor prevederi.",
   "good": [
     {
-      "text": "Menține condiția hotărârii consiliului științific și a avizului administrației ariei protejate pentru lucrările la infrastructura de transport și utilități publice.",
-      "article": "art. I pct. 6 (art. 29 alin. (5))",
-      "quote": "realizate cu respectarea prevederilor legale, cu avizul administrației ariei naturale protejate, în baza hotărârii consiliului științific.",
+      "text": "Facilitează proiecte pentru servicii de bază, transport public și utilități în comunitățile din arii protejate, păstrând avizele și obligațiile de mediu deja aplicabile.",
+      "article": "art. I pct. 1, 5 și 6",
+      "quote": "asigurarea accesului comunității la serviciile publice de interes național sau de interes local, care răspund unor nevoi de bază ale comunității",
+      "lawQuote": "Sunt permise activități pentru menținerea în stare de funcționare a infrastructurii de transport public și a celei de furnizare a utilităților publice existente, realizate cu respectarea prevederilor legale, cu avizul administrației ariei naturale protejate, în baza hotărârii consiliului științific.",
+      "weight": 2
+    },
+    {
+      "text": "Cere, pe lângă consultarea actuală, avizul consiliilor în care sunt reprezentate comunitățile, proprietarii și ONG-urile, întărind participarea lor la elaborarea planurilor de management.",
+      "article": "art. I pct. 4",
+      "quote": "prin consultarea și cu avizul obligatoriu al consiliilor consultative de administrare",
+      "lawQuote": "se elaborează de către administratorii acestora, prin consultarea consiliilor consultative de administrare",
+      "weight": 2
+    },
+    {
+      "text": "Consiliile își adoptă regulamentele proprii, în locul aprobării ministeriale de azi, ceea ce simplifică organizarea și le mărește autonomia.",
+      "article": "art. I pct. 3",
+      "quote": "Consiliile consultative de administrare se organizează și funcționează după regulamentele proprii adoptate în acest sens.",
+      "lawQuote": "Componența și regulamentul de organizare și funcționare a consiliilor consultative de administrare se propun de către administrația ariei naturale protejate și se aprobă prin ordin al conducătorului autorității publice centrale pentru protecția mediului și pădurilor.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Permite defrișarea sau scoaterea terenurilor din circuitul agricol chiar în zonele de protecție strictă, pentru o categorie vagă de servicii publice de bază.",
-      "article": "art. I pct. 5 (art. 27 alin. (1))",
-      "quote": "sau pentru obiectivele destinate cercetării științifice și bunei administrări a ariei naturale protejate sau obiective care asigură accesul comunității la serviciile publice care răspund unor nevoi de bază ale acesteia, reglementate prin legi speciale.",
+      "text": "Suspendă extinderi ale ariilor existente, inclusiv Natura 2000, până la finalizarea cadastrului, fără termen calendaristic ori excepție expresă pentru obligațiile UE, riscând blocarea protecției necesare și sancțiuni europene.",
+      "article": "art. I pct. 7 și 8",
+      "quote": "modificarea prin extindere a suprafețelor ariilor naturale protejate constituite la data intrării în vigoare a prezentei legi se suspendă până la încheierea Programului Național de Cadastru sau până la finalizarea cadastrării ariilor naturale protejate.",
+      "lawQuote": "Pe baza rezultatelor evaluărilor stării de conservare a habitatelor naturale și a speciilor de floră și faună sălbatică de interes comunitar, se poate propune modificarea listei naționale a siturilor \"Natura 2000\".",
       "weight": 3
     },
     {
-      "text": "Elimină prioritatea protejării naturii față de orice serviciu public considerat de bază, prin trimitere la Codul administrativ care nu definește o listă limitativă.",
-      "article": "art. I pct. 1 (art. 6 lit. d))",
-      "quote": "d) asigurarea accesului comunității la serviciile publice de interes național sau de interes local, care răspund unor nevoi de bază ale comunității, astfel cum sunt definite în Ordonanța de urgență a Guvernului nr.57/2019",
+      "text": "Serviciile publice de bază, definite larg, devin excepție de la prioritatea declarării ariilor și motiv de scoatere a terenurilor din circuit agricol/silvic, fără excluderea zonelor strict protejate; celelalte interdicții rămân.",
+      "article": "art. I pct. 1 și 5",
+      "quote": "sau obiective care asigură accesul comunității la serviciile publice care răspund unor nevoi de bază ale acesteia, reglementate prin legi speciale.",
+      "lawQuote": "se poate face numai pentru obiective care vizează asigurarea securității naționale, asigurarea securității, sănătății oamenilor și animalelor sau pentru obiectivele destinate cercetării științifice și bunei administrări a ariei naturale protejate.",
       "weight": 3
     },
     {
-      "text": "Oferă consiliilor consultative, formate din autorități și actori economici locali, drept de veto prin aviz obligatoriu asupra planurilor de management ale ariilor protejate.",
-      "article": "art. I pct. 4 (art. 21 alin. (1) și (2¹))",
-      "quote": "se elaborează de către administratorii acestora, prin consultarea și cu avizul obligatoriu al consiliilor consultative de administrare, se avizează de către consiliile științifice",
-      "weight": 3
-    },
-    {
-      "text": "Blochează pe termen nedeterminat extinderea ariilor protejate existente până la finalizarea cadastrului, fără un termen-limită sau o autoritate obligată să îl finalizeze.",
-      "article": "art. I pct. 7 și 8 (art. 32 alin. (2¹) și art. 56¹ alin. (8))",
-      "quote": "Prin excepție de la aplicarea alin.(2), modificarea prin extindere a suprafețelor ariilor naturale protejate constituite la data intrării în vigoare a prezentei legi se suspendă până la încheierea Programului Național de Cadastru",
-      "weight": 3
-    },
-    {
-      "text": "Impune revizuirea tuturor planurilor de management din țară în doar 90 de zile, un termen imposibil tehnic și procedural pentru sute de arii naturale protejate.",
-      "article": "art. II alin. (1)",
-      "quote": "cu modificările și completările ulterioare, se revizuiesc în termen de 90 zile de la data intrării în vigoare a legii.",
-      "weight": 3
-    },
-    {
-      "text": "Permite lucrări pentru infrastructură nouă de transport și utilități în ariile protejate, eliminând limitarea actuală la întreținerea infrastructurii existente.",
-      "article": "art. I pct. 6 (art. 29 alin. (5))",
+      "text": "În locul întreținerii infrastructurii existente, permite „activități necesare infrastructurii”, care pot include lucrări noi; avizele rămân, dar raportul cu interdicția extinderii construcțiilor este neclar.",
+      "article": "art. I pct. 6",
       "quote": "Sunt permise activități necesare infrastructurii de transport public și a celei de furnizare a utilităților publice, realizate cu respectarea prevederilor legale",
+      "lawQuote": "Sunt permise activități pentru menținerea în stare de funcționare a infrastructurii de transport public și a celei de furnizare a utilităților publice existente, realizate cu respectarea prevederilor legale, cu avizul administrației ariei naturale protejate, în baza hotărârii consiliului științific.",
+      "weight": 3
+    },
+    {
+      "text": "Elimină aprobarea ministerială a componenței consiliilor fără altă procedură de numire, deși avizul lor devine obligatoriu, sporind riscul de selecție netransparentă și de întârziere a planurilor.",
+      "article": "art. I pct. 3 și 4",
+      "quote": "Consiliile consultative de administrare se organizează și funcționează după regulamentele proprii adoptate în acest sens.",
+      "lawQuote": "Componența și regulamentul de organizare și funcționare a consiliilor consultative de administrare se propun de către administrația ariei naturale protejate și se aprobă prin ordin al conducătorului autorității publice centrale pentru protecția mediului și pădurilor.",
       "weight": 2
     },
     {
-      "text": "Îngrădește inițiativa cetățenilor și ONG-urilor de a propune noi arii protejate, cerând dovada unui interes public legitim fără criterii și procedură de verificare.",
-      "article": "art. I pct. 2 (art. 8 alin. (2))",
-      "quote": "Propunerile pentru instituirea regimului de arie naturală protejată se pot face din inițiativa oricărei persoane fizice sau juridice care justifică un interes public legitim și se înaintează autorității publice centrale",
+      "text": "În locul inițiativei deschise oricărei persoane, cere justificarea unui „interes public legitim”, fără procedură de verificare precizată, oferind un filtru suplimentar pentru respingerea propunerilor cetățenilor și ONG-urilor.",
+      "article": "art. I pct. 2",
+      "quote": "Propunerile pentru instituirea regimului de arie naturală protejată se pot face din inițiativa oricărei persoane fizice sau juridice care justifică un interes public legitim",
+      "lawQuote": "Propunerile pentru instituirea regimului de arie naturală protejată se pot face din inițiativa oricărei persoane fizice sau juridice",
       "weight": 2
     },
     {
-      "text": "Creează o contradicție în lege: art. 56¹ alin. (8) permite extinderea ariilor pe terenurile statului, dar art. 32 alin. (2¹) suspendă orice extindere, fără excepție.",
-      "article": "art. I pct. 7 și 8 (art. 32 alin. (2¹) și art. 56¹ alin. (8))",
-      "quote": "Până la încheierea Programului Național de Cadastru sau până la finalizarea cadastrării ariilor protejate, modificarea limitelor ariilor protejate naturale prevăzută la alin.(7) se suspendă, cu excepția situațiilor în care suprafața suplimentară ocupă teren",
+      "text": "Excepția pentru terenurile statului lipsește din art. 32, făcând neclar regimul ariilor supuse ambelor suspendări, iar terenurile localităților, județelor și privaților rămân blocate indiferent de valoarea lor ecologică.",
+      "article": "art. I pct. 7 și 8",
+      "quote": "cu excepția situațiilor în care suprafața suplimentară ocupă teren aflat în proprietatea publică sau privată a Statului.",
+      "lawQuote": "Modificarea limitelor ariilor naturale protejate prin extinderea suprafeței ocupate este posibilă, dacă suprafețele suplimentare îndeplinesc condițiile avute în vedere la desemnarea unei arii naturale protejate, în condițiile art. 11.",
       "weight": 2
     },
     {
-      "text": "Permite consiliilor consultative să își adopte singure regulamentele de funcționare, fără controlul ministerului, deși primesc putere de blocaj asupra planurilor.",
-      "article": "art. I pct. 3 (art. 19 alin. (3))",
-      "quote": "(3) Consiliile consultative de administrare se organizează și funcționează după regulamentele proprii adoptate în acest sens.",
+      "text": "Obligă la revizuirea măsurilor din toate planurile de management în 90 de zile, fără etapizare sau finanțare prevăzută, creând costuri administrative și riscul unui termen insuficient pentru procedurile de mediu aplicabile.",
+      "article": "art. II alin. (1)",
+      "quote": "se revizuiesc în termen de 90 zile de la data intrării în vigoare a legii.",
+      "weight": 2
+    },
+    {
+      "text": "Introduce încă un art. 56¹ alin. (8), deși cel existent permite scoaterea din arii a unor terenuri pentru amenajări hidroenergetice; lipsesc renumerotarea și trimiteri precise la programul de cadastru și la „legi speciale”.",
+      "article": "art. I pct. 5, 7 și 8",
+      "quote": "La articolul 56¹, după alineatul (7) se introduce un nou alineat, alin.(8), cu următorul cuprins:",
+      "lawQuote": "prin scoaterea unor suprafețe din interiorul ariilor naturale protejate, dacă, pentru suprafețele respective, la data de 29 iunie 2007, erau aprobate, prin hotărâre a Guvernului sau decrete de stat, obiective de investiții pentru realizarea de amenajări hidroenergetice",
       "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 10,
+    "lawVerified": 10
   }
 }

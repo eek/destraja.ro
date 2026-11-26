@@ -1,109 +1,73 @@
 {
   "slug": "plx-17-2026",
   "billId": "PL-x 17/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:40:00.215Z",
-  "inputHash": "9ac347f9f5c4",
-  "riskScore": 6.3,
-  "summary": "O problemă reală, pagubele din agricultură, tratată cu o lege scurtă și problematică în ambele prevederi: deschide vânătoarea tot anul, fără limită, și prin autorizații vag reglementate.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:31:14.428Z",
+  "inputHash": "048dbab2348f",
+  "riskScore": 7,
+  "input": {
+    "textChars": 1369,
+    "memoChars": 4053,
+    "baseline": {
+      "file": "data/baseline/plx-17-2026.json",
+      "key": "0f94ec088741ce48",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O simplificare potențial utilă a autorizării, compromisă de vânătoarea permanentă fără condițiile cerute de dreptul UE.",
   "good": [
     {
-      "text": "Recunoaște o problemă reală: ciorile și graurii produc pagube culturilor. Permite intervenția legală pe tot parcursul anului, deci și în perioadele cu pagube.",
-      "article": "art. unic pct. 2",
-      "quote": "5. Cioara de semănătură (Corvus frugilegus) | Tot timpul anului | 10 | -",
+      "text": "Autorizațiile valabile 6 sau 12 luni pot reduce formalitățile pentru intervenții repetate asupra celor două specii, inclusiv pentru protejarea culturilor.",
+      "article": "art. unic pct. 1, art. 31 alin. (2¹)",
+      "quote": "o autorizație de vânătoare specială, individuală sau colectivă, cu valabilitate de 6 luni sau 12 luni, după caz.",
       "weight": 2
-    },
-    {
-      "text": "Vânătoarea rămâne condiționată de o autorizație, individuală sau colectivă. Rămâne astfel o urmă scrisă a celor care vânează, nu o libertate totală.",
-      "article": "art. unic pct. 1 (art. 31 alin. (2¹))",
-      "quote": "va fi eliberată, la cerere, o autorizație de vânătoare specială, individuală sau colectivă, cu valabilitate de 6 luni sau 12 luni, după caz",
-      "weight": 1
-    },
-    {
-      "text": "Modificarea privește doar două specii. Regimul celorlalte păsări și animale vânate rămâne neschimbat.",
-      "article": "art. unic pct. 2",
-      "quote": "La Anexa nr.1 - Secțiunea B „Păsări” punctele 5 și 16 se modifică și vor avea următorul cuprins",
-      "weight": 1
-    },
-    {
-      "text": "Se păstrează valoarea despăgubirilor pentru exemplarele vânate ilegal (10 euro la cioară, 15 euro la graur).",
-      "article": "art. unic pct. 2",
-      "quote": "16. Graurul (Sturnus vulgaris) | Tot timpul anului | 15 | - |",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Vânătoarea devine permisă tot anul, inclusiv când păsările cuibăresc și își cresc puii. Directiva UE Păsări (art. 7 alin. 4) interzice acest lucru, deci există risc de infringement.",
-      "article": "art. unic pct. 2 (Anexa nr. 1, Secț. B, pct. 5 și 16)",
+      "text": "Vânătoarea permanentă include reproducerea, creșterea puilor și întoarcerea păsărilor migratoare, contrar art. 7 alin. (4) din Directiva 2009/147/CE. Autorizația specială nu asigură condițiile derogării din art. 9.",
+      "article": "art. unic pct. 1–2",
       "quote": "5. Cioara de semănătură (Corvus frugilegus) | Tot timpul anului | 10 | -",
       "weight": 3
     },
     {
-      "text": "La numărul de exemplare pe zi pe vânător apare doar o liniuță. Nu mai există nicio limită de recoltare, ceea ce permite împușcarea nelimitată a celor două specii.",
-      "article": "art. unic pct. 2 (Anexa nr. 1, Secț. B, pct. 5 și 16)",
-      "quote": "16. Graurul (Sturnus vulgaris) | Tot timpul anului | 15 | - |",
-      "weight": 3
-    },
-    {
-      "text": "Autorizația se eliberează obligatoriu, doar la cerere, fără să se dovedească vreo pagubă sau lipsa altor soluții, cum cere dreptul UE pentru excepții (art. 9 din Directivă).",
-      "article": "art. unic pct. 1 (art. 31 alin. (2¹))",
-      "quote": "Pentru speciile prevăzute la pct.5 și pct.16 din Anexa nr.1 - Secțiunea B „Păsări” va fi eliberată, la cerere, o autorizație de vânătoare specială",
-      "weight": 3
-    },
-    {
-      "text": "Legea nu spune cine eliberează autorizația, cui, pentru ce zonă, câte păsări, cu ce taxă sau cu ce raportare. Totul rămâne la interpretarea administrației.",
-      "article": "art. unic pct. 1 (art. 31 alin. (2¹))",
-      "quote": "va fi eliberată, la cerere, o autorizație de vânătoare specială, individuală sau colectivă, cu valabilitate de 6 luni sau 12 luni, după caz",
+      "text": "Durata de 6 sau 12 luni se alege fără criterii, ceea ce permite tratarea diferită a cererilor similare. Regula existentă privind emiterea de către gestionari nu este eliminată.",
+      "article": "art. unic pct. 1, art. 31 alin. (2¹)",
+      "quote": "cu valabilitate de 6 luni sau 12 luni, după caz.",
+      "lawQuote": "Autorizațiile de vânătoare individuale sau colective sunt documente cu regim special, emise și înseriate de gestionari printr-un sistem informatic",
       "weight": 2
     },
     {
-      "text": "Formula „6 luni sau 12 luni, după caz” nu are niciun criteriu. Alegerea duratei devine arbitrară și poate favoriza pe unii solicitanți.",
-      "article": "art. unic pct. 1 (art. 31 alin. (2¹))",
-      "quote": "o autorizație de vânătoare specială, individuală sau colectivă, cu valabilitate de 6 luni sau 12 luni, după caz",
+      "text": "Dreptul existent de a vâna pe terenurile din fondul cinegetic indiferent de proprietar ar putea fi exercitat tot anul pentru aceste specii, fără o nouă obligație de coordonare cu fermierii.",
+      "article": "art. unic pct. 2, coroborat cu art. 31 alin. (4) în vigoare",
+      "quote": "5. Cioara de semănătură (Corvus frugilegus) | Tot timpul anului | 10 | -",
+      "lawQuote": "pe terenurile incluse în fondul cinegetic respectiv, indiferent de categoria de proprietate și de proprietarul acestora.",
       "weight": 2
     },
     {
-      "text": "Expunerea vorbește de fermieri, dar textul nu limitează autorizația la proprietarii culturilor afectate. În practică, beneficiarii sunt vânătorii și gestionarii fondurilor de vânătoare.",
-      "article": "art. unic pct. 1 (art. 31 alin. (2¹))",
-      "quote": "va fi eliberată, la cerere, o autorizație de vânătoare specială, individuală sau colectivă",
-      "weight": 2
-    },
-    {
-      "text": "O autorizație valabilă luni întregi, fără obligație de raportare, înlocuiește controlul pe fiecare acțiune. Controlul scade, deși expunerea susține contrariul.",
-      "article": "art. unic pct. 1 (art. 31 alin. (2¹))",
-      "quote": "o autorizație de vânătoare specială, individuală sau colectivă, cu valabilitate de 6 luni sau 12 luni, după caz",
-      "weight": 2
-    },
-    {
-      "text": "Noua autorizație nu e corelată cu procedura de derogări deja existentă (art. 38 din OUG 57/2007). Cele două regimuri se suprapun și se creează confuzie.",
-      "article": "art. unic pct. 1 (art. 31 alin. (2¹))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Vânătoarea cu armă pe câmp în plin sezon de cuibărit poate deranja sau ucide din greșeală alte păsări, inclusiv specii protejate care cuibăresc acolo.",
-      "article": "art. unic pct. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Tabelul e scris greșit: antetul are mai multe coloane decât completează rândurile. Nu se înțelege clar ce înseamnă liniuța și ce valoare are coloana „interzisă”.",
-      "article": "art. unic pct. 2 (antetul Anexei nr. 1)",
-      "quote": "Denumirea Speciei | Perioada de vânătoare | Valoarea de despăgubiri (în euro) în perioada | Nr.exemplare/zi/ vânător",
-      "weight": 1
-    },
-    {
-      "text": "Nu există nicio evaluare a efectului asupra populațiilor de păsări sau a costurilor. Taxa promisă în expunere pentru acoperirea costurilor nu apare în text.",
-      "article": "art. unic (ansamblu)",
-      "quote": null,
+      "text": "Tabelul nu completează clar limita zilnică și poziția liniuțelor față de despăgubiri. Nu se poate deduce că elimină o limită existentă; nici cotele anuale nu sunt abrogate expres.",
+      "article": "art. unic pct. 2, anexa nr. 1, secțiunea B, pct. 5 și 16",
+      "quote": "5. Cioara de semănătură (Corvus frugilegus) | Tot timpul anului | 10 | -\n16. Graurul (Sturnus vulgaris) | Tot timpul anului | 15 | - |",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Eliminați pct. 2, păstrând sezoanele și tabelul existente, și precizați la pct. 1 că autorizațiile speciale permit vânătoarea numai în sezonul legal sau în condițiile unei derogări conforme cu art. 9 din Directiva 2009/147/CE.",
+    "removes": [
+      0,
+      2,
+      3
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

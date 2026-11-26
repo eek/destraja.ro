@@ -1,7 +1,11 @@
 {
   "slug": "plx-152-2026",
   "billId": "PL-x 152/2026",
-  "updatedAt": "2026-10-29T12:42:13.775Z",
+  "updatedAt": "2026-11-26T19:01:15.803Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,90 +14,94 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Medicii din radiologia intervențională pot deveni medicul curant al pacientului",
-      "summaryTlDr": "Inițiativa e utilă și nu ascunde capcane: scutește pacienții de un drum la alt medic doar pentru o trimitere. Textul e însă scris în grabă, cu categorii nedefinite, „neurologie” în loc de „neuroradiologie” intervențională și o fișă financiară goală, așa că merită corectat în comisie.",
+      "plainTitle": "Medicii de radiologie intervențională devin oficial „medici curanți”",
+      "summaryTlDr": "Idee utilă și cu risc redus: medicii care operează prin radiologie intervențională și-ar putea trata pacienții fără să-i mai trimită la alt medic doar pentru o prescriere. Textul este însă redactat neglijent: vorbește de o „neurologie intervențională” care nu corespunde expunerii de motive și nu atinge regulile CNAS care blochează azi prescrierea.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/50/2/se169.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Legea spune cine e „medicul curant”, inclusiv medicul care îți face o intervenție",
-      "summaryTlDr": "Lege tehnică și în esență inofensivă: introduce în Legea 95/2006 definiția medicului curant și a medicului curant intervenționist. Problema nu e un pericol ascuns, ci că textul nu face concret ce promite expunerea de motive: nu dă nimănui drept de prescriere și lasă efectul practic pe seama unor norme ale Ministerului Sănătății.",
+      "plainTitle": "Legea definește cine este „medicul curant” și „medicul curant intervenționist”",
+      "summaryTlDr": "Este o lege tehnică, cu risc mic, care pune în lege definiții folosite deja în practică. Problema ei este alta: scopul declarat, ca medicii de radiologie intervențională să poată prescrie direct proceduri, nu apare în text și depinde în întregime de norme ale Ministerului Sănătății, al căror conținut legea nu îl fixează.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_riscant",
-      "headline": "Senatul dă statut de medic curant intervenționist oricărui medic cu competență atestată",
-      "summary": "Inițial, doar medicii de radiologie și neurologie intervențională deveneau medici curanți. Acum statutul de medic curant intervenționist se extinde la orice medic cu competență atestată, fără să se spună cine o atestă, iar lista de atribuții dispare.",
+      "direction": "mai_putin_riscant",
+      "headline": "Intervenționiștii nu mai sunt automat medici curanți; cine face procedura răspunde de ea",
+      "summary": "Inițial, radiologii și neurologii intervenționiști deveneau medici curanți doar prin specialitate. Acum, medicul curant intervenționist trebuie să aibă competență atestată și răspunde de procedură, dar lista de atribuții, inclusiv informarea pacientului, a dispărut.",
       "changes": [
         {
-          "title": "Statutul intervenționist se extinde la orice medic atestat",
-          "text": "Inițial erau numiți doar medicii de radiologie și neurologie intervențională. Acum, art. 381 alin. (2³) cuprinde orice medic cu competență atestată în proceduri invazive, fără să spună cine o atestă.",
-          "effect": "mai_rau",
+          "title": "Intervenționiștii nu mai sunt automat medici curanți",
+          "text": "Art. I: inițial, medicii de radiologie și neurologie intervențională erau declarați medici curanți prin specialitate. Acum e nevoie de competență atestată și de preluarea directă a intervenției.",
+          "effect": "mai_bine",
           "major": true,
-          "article": "art. 381 alin. (2³)",
-          "before": "Medicii de radiologie intervențională și cei de neurologie intervențională sunt medici curanți.",
-          "after": "Medicul curant intervenționist este medicul specialist sau primar, cu competență atestată în proceduri intervenționale diagnostice și/sau terapeutice, care preia responsabilitatea directă pentru efectuarea unei intervenții medicale invazive sau minim invazive asupra unui pacient",
+          "article": "art. I, alin. (2³)",
+          "before": "(3) Medicii de radiologie intervențională și cei de neurologie intervențională sunt medici curanți.",
+          "after": "Medicul curant intervenționist este medicul specialist sau primar, cu competență atestată în proceduri intervenționale diagnostice și/sau terapeutice",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Intervenționistul răspunde pentru indicație, execuție și monitorizare",
-          "text": "Alin. (2³) spune explicit că intervenționistul răspunde pentru indicația, executarea și monitorizarea procedurii, dar nu arată cum se împarte răspunderea cu medicul curant al cazului.",
-          "effect": "neutru",
+          "title": "Cine face procedura răspunde explicit pentru ea",
+          "text": "Art. I alin. (2³): medicul curant intervenționist își asumă răspunderea profesională pentru indicația, executarea și monitorizarea procedurii, deci e mai clar cine răspunde în caz de malpraxis.",
+          "effect": "mai_bine",
           "major": true,
-          "article": "art. 381 alin. (2³)",
+          "article": "art. I, alin. (2³)",
           "before": null,
-          "after": "asumându-și răspunderea profesională pentru indicația, executarea și monitorizarea procedurii",
+          "after": "asumându-și răspunderea profesională pentru indicația, executarea și monitorizarea procedurii.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Dispare obligația scrisă de a informa pacientul",
-          "text": "Inițial, legea enumera atribuțiile medicului curant, inclusiv informarea pacientului și semnarea documentelor medicale. Acum lista lipsește; definiția păstrează doar evaluarea, diagnosticul și tratamentul.",
+          "title": "Dispare lista de atribuții, inclusiv informarea pacientului",
+          "text": "Inițial erau enumerate atribuțiile medicului curant, între care informarea pacientului și întocmirea documentelor medicale. Acum textul vorbește doar de evaluare, diagnostic și coordonarea tratamentului.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 133¹ alin. (2)",
-          "before": "informează pacientul despre starea sa de sănătate și despre evoluția tratamentului, întocmește și semnează documentele medicale",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
-        },
-        {
-          "title": "Medicul curant devine cel „desemnat sau ales”",
-          "text": "Inițial, medic curant era cel care are pacientul în îngrijire directă. Acum este medicul „desemnat sau ales” cu responsabilitatea principală, fără să se spună cine îl desemnează sau alege.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 381 alin. (2¹)",
-          "before": "În sensul prezentei legi, medicul curant este medicul care are în îngrijire directă un pacient",
-          "after": "Medicul curant este medicul desemnat sau ales care are responsabilitatea principală pentru evaluarea, diagnosticarea, indicarea și coordonarea tratamentului unui pacient",
+          "article": "art. I, alin. (2¹)",
+          "before": "informează pacientul despre starea sa de sănătate și despre evoluția tratamentului, întocmește și semnează documentele medicale.",
+          "after": "responsabilitatea principală pentru evaluarea, diagnosticarea, indicarea și coordonarea tratamentului unui pacient",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Reguli separate pentru spital, ambulatoriu și cazuri interdisciplinare",
-          "text": "Alin. (2²) arată cine e medicul curant în spital, ambulatoriu și cazuri interdisciplinare, dar „de regulă” lasă excepții nedefinite, iar în ambulatoriu pot fi doi medici curanți.",
+          "title": "Medicul curant devine medicul „desemnat sau ales”",
+          "text": "Art. I alin. (2¹): inițial, medicul curant era cel care are pacientul în îngrijire directă; acum e medicul „desemnat sau ales” cu responsabilitatea principală, fără să se spună cine îl desemnează.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 381 alin. (2²)",
+          "article": "art. I, alin. (2¹)",
+          "before": "medicul curant este medicul care are în îngrijire directă un pacient",
+          "after": "Medicul curant este medicul desemnat sau ales care are responsabilitatea principală",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Reguli separate pentru spital, ambulatoriu și cazuri complexe",
+          "text": "Art. I alin. (2²): în spital, medicul curant e, de regulă, cel trecut în foaia de observație; în ambulatoriu, specialistul sau medicul de familie; în cazurile interdisciplinare rămâne coordonatorul.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. I, alin. (2²)",
           "before": null,
-          "after": "în spital: medicul curant este, de regulă, medicul specialist sau primar desemnat prin foia de observație ca responsabil al cazului",
+          "after": "a) în spital: medicul curant este, de regulă, medicul specialist sau primar desemnat prin foia de observație ca responsabil al cazului;",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -101,103 +109,79 @@
       "remaining": {
         "problems": [
           {
-            "text": "Lipsesc atribuțiile concrete: informarea pacientului, prescriere, trimitere, semnarea documentelor",
+            "text": "Nu se spune cine desemnează medicul curant, nici legătura cu alegerea pacientului",
             "major": true,
-            "article": "art. 381 alin. (2¹)-(2⁴)"
+            "article": "art. I, alin. (2¹)"
           },
           {
-            "text": "Nu se spune cine desemnează sau alege medicul curant",
+            "text": "Nu se spune ce document atestă competența intervențională și cine îl emite",
             "major": true,
-            "article": "art. 381 alin. (2¹)"
+            "article": "art. I, alin. (2³)"
           },
           {
-            "text": "Orice medic cu competență atestată în proceduri invazive devine intervenționist, peste scopul declarat",
+            "text": "Lista de atribuții, inclusiv informarea pacientului, nu mai apare în lege",
             "major": true,
-            "article": "art. 381 alin. (2³)"
+            "article": "art. I, alin. (2¹)"
           },
           {
-            "text": "Legea nu spune cine atestă competența în proceduri intervenționale",
-            "major": true,
-            "article": "art. 381 alin. (2³)"
-          },
-          {
-            "text": "Neclar cum se împarte răspunderea pentru indicație cu medicul curant al cazului",
-            "major": true,
-            "article": "art. 381 alin. (2³)-(2⁴)"
-          },
-          {
-            "text": "Formula „de regulă” din spital lasă loc unor excepții nedefinite",
+            "text": "„De regulă” lasă neclar cine e medicul curant în spital",
             "major": false,
-            "article": "art. 381 alin. (2²) lit. a)"
+            "article": "art. I, alin. (2²) lit. a)"
           },
           {
-            "text": "În ambulatoriu pot exista doi medici curanți, cu criteriu de departajare vag",
+            "text": "În ambulatoriu, specialist sau medic de familie, fără criteriu clar de departajare",
             "major": false,
-            "article": "art. 381 alin. (2²) lit. b)"
+            "article": "art. I, alin. (2²) lit. b)"
           },
           {
-            "text": "Noțiunea, folosită și la concediile medicale, devine mai puțin previzibilă",
-            "major": false,
-            "article": "art. 381 alin. (2¹)-(2²)"
-          },
-          {
-            "text": "Normele doar de Ministerul Sănătății, fără CNAS și fără act de aprobare precizat",
-            "major": false,
-            "article": "art. II"
-          },
-          {
-            "text": "Alin. (2¹)-(2²), cele mai ambigue, rămân fără norme de aplicare",
-            "major": false,
-            "article": "art. II"
-          },
-          {
-            "text": "Depășirea termenului de 60 de zile pentru norme nu are nicio consecință",
+            "text": "Nu se spune prin ce act se aprobă normele Ministerului Sănătății",
             "major": false,
             "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Răspunderea intervenționistului pentru indicație, execuție și monitorizare este scrisă explicit",
+            "text": "Statutul de intervenționist cere competență atestată, nu doar o anumită specialitate",
             "major": true,
-            "article": "art. 381 alin. (2³)"
+            "article": "art. I, alin. (2³)"
           },
           {
-            "text": "Nu mai numește specialități, deci dispare confuzia neurologie/neuroradiologie intervențională",
-            "major": false,
-            "article": "art. 381 alin. (2³)"
+            "text": "Medicul intervenționist răspunde explicit pentru indicația, executarea și monitorizarea procedurii",
+            "major": true,
+            "article": "art. I, alin. (2³)"
           },
           {
-            "text": "În spital, medicul curant se stabilește prin foaia de observație",
+            "text": "În spital, responsabilul cazului e cel trecut în foaia de observație",
             "major": false,
-            "article": "art. 381 alin. (2²) lit. a)"
+            "article": "art. I, alin. (2²) lit. a)"
           },
           {
-            "text": "În cazuri interdisciplinare, medicul curant rămâne coordonatorul, chiar cu consultanți implicați",
+            "text": "În cazurile interdisciplinare, medicul curant rămâne coordonatorul cazului",
             "major": false,
-            "article": "art. 381 alin. (2²) lit. c)"
+            "article": "art. I, alin. (2²) lit. c)"
           },
           {
-            "text": "Intervenționistul poate fi și medicul curant al cazului, dacă îl coordonează integral",
+            "text": "Se precizează când intervenționistul coincide cu medicul curant al cazului",
             "major": false,
-            "article": "art. 381 alin. (2⁴)"
-          },
-          {
-            "text": "Termen de 60 de zile pentru normele privind medicul intervenționist",
-            "major": false,
-            "article": "art. II"
+            "article": "art. I, alin. (2⁴)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 7,
-        "removed": 8,
+        "added": 9,
+        "removed": 9,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:42:13.775Z"
+      "schema": 4,
+      "basis": {
+        "a": "514318eac36394f9",
+        "b": "0e65a88c77fee3ff",
+        "findings": "6ec6f4d9208145ec",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:01:15.803Z"
     }
   ]
 }

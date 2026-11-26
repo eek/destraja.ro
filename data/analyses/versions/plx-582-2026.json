@@ -1,7 +1,7 @@
 {
   "slug": "plx-582-2026",
   "billId": "PL-x 582/2026",
-  "updatedAt": "2026-11-25T11:55:25.703Z",
+  "updatedAt": "2026-11-26T19:02:38.167Z",
   "plan": [
     "initiator",
     "senat",
@@ -15,32 +15,32 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Gata cu adeverința de asigurat pe hârtie, dacă sistemul CNAS te confirmă",
-      "summaryTlDr": "Este o lege utilă de debirocratizare: medicul, laboratorul și farmacia trebuie să verifice electronic dacă ești asigurat și nu mai au voie să-ți ceară adeverință când sistemul funcționează. Textul are însă greșeli de redactare care slăbesc tocmai garanția principală și conține o adăugire neexplicată despre „alocația de hrană”. Ambele trebuie reparate în comisie.",
+      "plainTitle": "Medicul verifică online dacă ești asigurat, fără să-ți mai ceară adeverință",
+      "summaryTlDr": "E o lege bună de debirocratizare. Medicul, farmacia sau casa verifică electronic dacă ești asigurat și nu mai au voie să-ți ceară adeverință când sistemul funcționează. Textul e însă scris neglijent: are numerotări duble, o frază ambiguă tocmai la plata serviciilor și un termen decalat pentru ordinul CNAS, așa că trebuie curățat în comisie.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
+        "agy": null,
+        "claude": 2,
         "codex": 4
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/80/2/se664.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Fără drumuri după adeverința de asigurat: medicul verifică online",
-      "summaryTlDr": "Lege utilă de debirocratizare: dacă statul poate vedea electronic că ești asigurat, nimeni nu-ți mai poate cere hârtie. Are scăpări de redactare, iar când platforma CNAS cade, pacientul poate ajunge tot să plătească.",
+      "plainTitle": "Asigurarea de sănătate se verifică online, fără adeverință de la casă",
+      "summaryTlDr": "Lege utilă de debirocratizare: dacă verificarea online te găsește asigurat, adeverința nu-ți mai poate fi cerută și nu poți fi pus să plătești pentru lipsa ei. Textul Senatului are însă scăpări reparabile: șterge temeiul ordinului cu documentele justificative și regimul explicit al deținuților, rupe o trimitere privind angajații noi și intră în vigoare fără timp de pregătire.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
-        "codex": 3
+        "agy": null,
+        "claude": 3,
+        "codex": 4
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
@@ -65,124 +65,143 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Furnizorii trebuie să verifice electronic asigurarea; buletinul electronic poate înlocui cardul până în 2027",
-      "summary": "Acum furnizorii sunt obligați să verifice electronic asigurarea, nu să ceară cardul, iar până la finalul lui 2027 merge și cartea electronică de identitate. Însă interdicția privește doar adeverința, cu excepție pentru cei care refuză cardul, iar legea nu mai e amânată 120 de zile.",
+      "headline": "Cartea electronică de identitate poate ține loc de card de sănătate până la finalul lui 2027",
+      "summary": "Până la finalul lui 2027 poți folosi buletinul electronic în locul cardului de sănătate, iar furnizorii trebuie să verifice electronic dacă ești asigurat. Interdicția de a cere hârtii privește acum doar adeverința, pe care o pot cere în continuare celor ce refuză cardul din motive religioase.",
       "changes": [
         {
-          "title": "Furnizorii trebuie să verifice electronic, nu să ceară cardul",
-          "text": "La art. 342 alin. (1), inițial furnizorii trebuiau să ceară cardul sau să verifice electronic; acum sunt obligați să verifice electronic. Regulile de validare și decontare rămân neatinse.",
+          "title": "Buletinul electronic poate înlocui cardul de sănătate",
+          "text": "Art. 338 alin. (6)-(7), nou: până la 31 decembrie 2027, cartea electronică de identitate poate fi folosită alternativ cardului, inclusiv pentru dovada calității de asigurat; normele vin prin ordin MAI–CNAS.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 342 alin. (1)",
-          "before": "au obligația de a solicita cardul național de asigurări sociale de sănătate sau, după caz, de a verifica electronic calitatea de asigurat prin instrumentele puse la dispoziție de CNAS",
-          "after": "au obligația de a verifica electronic calitatea de asigurat prin Platforma informatică din asigurările de sănătate ori prin instrumentele electronice puse la dispoziție de CNAS",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Buletinul electronic poate înlocui cardul până în 2027",
-          "text": "Nou la art. 338 alin. (6): până la 31 decembrie 2027, cartea electronică de identitate poate fi folosită ca alternativă la card, inclusiv pentru dovedirea calității de asigurat. Detaliile vin prin ordin MAI–CNAS.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 338 alin. (6)",
+          "article": "art. 338 alin. (6)-(7)",
           "before": null,
           "after": "cardul național de asigurări sociale de sănătate și cartea electronică de identitate pot fi utilizate în mod alternativ ca instrumente de autentificare în Platforma informatică din asigurările de sănătate, precum și pentru dovedirea calității de asigurat/neasigurat",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Interdicția adeverinței se îngustează și are o excepție nouă",
-          "text": "La art. 223 alin. (1⁵), inițial era interzisă orice dovadă fizică în afară de card; acum doar adeverința, iar celor care refuză cardul din motive religioase sau de conștiință li se poate cere în continuare.",
+          "title": "Interdicția acoperă doar adeverința, cu excepție pentru refuzul cardului",
+          "text": "Art. 223 alin. (1⁵): inițial era interzisă orice dovadă fizică în afară de card; acum interdicția privește doar adeverința, iar celor care refuză cardul din motive religioase li se poate cere.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 223 alin. (1⁵)",
-          "before": "Este interzisă solicitarea adeverinței de asigurat sau a oricărei alte dovezi fizice privind calitatea de asigurat",
-          "after": "Este interzisă solicitarea adeverinței de asigurat în situația în care calitatea de asigurat poate fi verificată electronic potrivit alin.(1¹), cu excepția adeverinței de asigurat emise pentru persoanele care refuză în mod expres, din motive religioase sau de conștiință",
+          "before": "Este interzisă solicitarea adeverinței de asigurat sau a oricărei alte dovezi fizice privind calitatea de asigurat, cu excepția cardului național de asigurări sociale de sănătate utilizat în condițiile prezentei legi",
+          "after": "Este interzisă solicitarea adeverinței de asigurat în situația în care calitatea de asigurat poate fi verificată electronic potrivit alin.(1¹), cu excepția adeverinței de asigurat emise pentru persoanele care refuză în mod expres, din motive religioase sau de conștiință, primirea cardului",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Actele cerute excepțional trebuie să fie prevăzute în norme",
-          "text": "La art. 223 alin. (1⁶) și art. 231 lit. h), inițial se puteau cere „alte documente justificative”; acum doar adeverința sau documentele prevăzute în normele metodologice.",
+          "title": "Furnizorii sunt obligați să verifice electronic calitatea de asigurat",
+          "text": "Art. 342 alin. (1): inițial furnizorii trebuiau să ceară cardul sau să verifice electronic; acum verificarea electronică e obligatorie, fără a schimba regulile de validare și decontare.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 342 alin. (1)",
+          "before": "au obligația de a solicita cardul național de asigurări sociale de sănătate sau, după caz, de a verifica electronic calitatea de asigurat prin instrumentele puse la dispoziție de CNAS, la data acordării asistenței medicale",
+          "after": "au obligația de a verifica electronic calitatea de asigurat prin Platforma informatică din asigurările de sănătate ori prin instrumentele electronice puse la dispoziție de CNAS, la data acordării asistenței medicale",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Înscrisul electronic intră sub limitele de scop și audit",
+          "text": "Art. 322 alin. (8)-(9): trasabilitatea, auditul și limitarea la scopurile prezentei legi acoperă acum și generarea înscrisului electronic, nu doar verificarea.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 223 alin. (1⁶), art. 231 lit. h)",
-          "before": "Adeverința de asigurat sau alte documente justificative privind calitatea de asigurat pot fi solicitate persoanei numai în situații excepționale",
-          "after": "Adeverința de asigurat sau documentele necesare dovedirii calității de asigurat, prevăzute în normele metodologice, pot fi solicitate persoanei numai în situații excepționale",
+          "article": "art. 322 alin. (8)-(9)",
+          "before": "Verificarea electronică a calității de asigurat se realizează exclusiv în scopurile prevăzute de lege",
+          "after": "Verificarea electronică a calității de asigurat și generarea înscrisului prevăzut la art. 223 alin. (1²) se realizează exclusiv în scopurile prevăzute de prezenta lege",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Fără amânarea de 120 de zile până la aplicare",
-          "text": "Inițial legea intra în vigoare la 120 de zile de la publicare; acum amânarea dispare, iar ordinele de aplicare (art. II–III) pot veni până la 90 de zile după intrarea în vigoare.",
-          "effect": "mai_rau",
+          "title": "Dispare termenul de 120 de zile până la aplicare",
+          "text": "Inițial legea intra în vigoare la 120 de zile de la publicare; acum termenul a dispărut: regulile se aplică mai repede, dar CNAS și furnizorii au mai puțin timp să pregătească sistemele.",
+          "effect": "neutru",
           "major": false,
-          "article": "art. III inițial",
+          "article": "art. III",
           "before": "Art. III – Prezenta lege intră în vigoare la 120 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
-        },
-        {
-          "title": "Datele verificării, folosite doar în scopurile acestei legi",
-          "text": "La art. 322 alin. (9), limita de scop acoperă acum și generarea înscrisului, iar scopurile sunt cele din „prezenta lege”, nu din orice lege.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 322 alin. (9)",
-          "before": "(9) Verificarea electronică a calității de asigurat se realizează exclusiv în scopurile prevăzute de lege, cu respectarea cerințelor privind protecția datelor cu caracter personal.",
-          "after": "(9) Verificarea electronică a calității de asigurat și generarea înscrisului prevăzut la art. 223 alin. (1²) se realizează exclusiv în scopurile prevăzute de prezenta lege, cu respectarea cerințelor privind protecția datelor cu caracter personal.",
-          "beforeAbsent": false,
-          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Nu e clar că nu plătești dacă verificarea electronică te confirmă",
-            "major": true,
-            "article": "art. 343 alin. (3)"
-          },
-          {
-            "text": "Cine doar își comunică datele poate plăti integral când platforma CNAS e căzută",
-            "major": true,
-            "article": "art. 343 alin. (3)"
-          },
-          {
-            "text": "Celor care refuză cardul din motive religioase li se poate cere tot adeverința",
+            "text": "Nicio sancțiune pentru furnizorul care cere adeverința deși verificarea electronică merge",
             "major": true,
             "article": "art. 223 alin. (1⁵)"
           },
           {
-            "text": "Alocația de hrană pentru cei fără calitate atestată: neclar cine și cum o stabilește",
+            "text": "Fraza despre plata serviciilor e ambiguă și poate fi citită ca limitând excepția",
             "major": true,
-            "article": "art. 232 alin. (1)"
+            "article": "art. 343 alin. (3)"
           },
           {
-            "text": "Interdicția privește doar adeverința, nu și alte dovezi fizice cerute pacientului",
-            "major": false,
+            "text": "Deținuții, arestații și cei fără card emis nu mai sunt numiți la excepții",
+            "major": true,
+            "article": "art. 223 alin. (1¹)"
+          },
+          {
+            "text": "Celor care refuză cardul din motive religioase li se poate cere adeverința",
+            "major": true,
             "article": "art. 223 alin. (1⁵)"
           },
           {
-            "text": "Înscris sigilat la fiecare verificare: milioane de documente, cost necuantificat",
-            "major": false,
+            "text": "Costul sigiliului și mărcii temporale pentru fiecare verificare nu e estimat",
+            "major": true,
             "article": "art. 223 alin. (1²)"
           },
           {
-            "text": "Ordinele de aplicare pot veni la 90 de zile după intrarea în vigoare",
-            "major": false,
-            "article": "art. II–III"
+            "text": "Persoana verificată nu primește un drept expres la înscrisul electronic",
+            "major": true,
+            "article": "art. 223 alin. (1²)"
           },
           {
-            "text": "Greșeli de redactare rămase, de pildă la art. 322 alin. (10)",
+            "text": "Nu spune ce se întâmplă cu cel care nu-și comunică datele de identificare",
             "major": false,
-            "article": "art. 322 alin. (10)"
+            "article": "art. 343 alin. (3)"
+          },
+          {
+            "text": "Ordinul actual despre documentele justificative rămâne fără temei clar",
+            "major": false,
+            "article": "art. 222 alin. (6)"
+          },
+          {
+            "text": "Fără perioadă de pregătire, normele de verificare lipsesc până la ordinul CNAS",
+            "major": false,
+            "article": "art. 222 alin. (6), art. II"
+          },
+          {
+            "text": "Buletinul electronic e alternativă la card doar până la 31 decembrie 2027",
+            "major": false,
+            "article": "art. 338 alin. (6)"
+          },
+          {
+            "text": "Clauza despre validare și decontare poate păstra cererea cardului la furnizor",
+            "major": false,
+            "article": "art. 342 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Pacientul își comunică doar datele; adeverința se cere numai în situații excepționale",
+            "text": "Adeverința nu mai poate fi cerută când verificarea electronică funcționează",
             "major": true,
-            "article": "art. 223 alin. (1⁵)–(1⁶), art. 231 lit. h)"
+            "article": "art. 223 alin. (1⁵)-(1⁶)"
+          },
+          {
+            "text": "Pacientul fără card nu plătește dacă e găsit asigurat electronic",
+            "major": true,
+            "article": "art. 343 alin. (3)"
+          },
+          {
+            "text": "Asiguratul doar își comunică datele; documente doar în situații excepționale",
+            "major": true,
+            "article": "art. 231 lit. h)"
+          },
+          {
+            "text": "Buletinul electronic poate fi folosit în locul cardului de sănătate",
+            "major": true,
+            "article": "art. 338 alin. (6)"
           },
           {
             "text": "Furnizorii sunt obligați să verifice electronic calitatea de asigurat",
@@ -190,34 +209,24 @@
             "article": "art. 342 alin. (1)"
           },
           {
-            "text": "Până la finalul lui 2027, merge și cartea electronică de identitate",
-            "major": true,
-            "article": "art. 338 alin. (6)"
-          },
-          {
-            "text": "Cei absenți temporar din baza CNAS, inclusiv noii angajați, se dovedesc prin documente",
-            "major": true,
-            "article": "art. 223 alin. (1⁷)–(1⁸)"
-          },
-          {
-            "text": "Înscrisul electronic sigilat de CNAS are aceleași efecte ca adeverința",
-            "major": true,
-            "article": "art. 223 alin. (1²)"
-          },
-          {
-            "text": "Înscrisul nu conține date despre sănătate, doar datele strict necesare identificării",
+            "text": "Înscrisul electronic sigilat are efectul adeverinței și nu conține date medicale",
             "major": false,
-            "article": "art. 223 alin. (1³)"
+            "article": "art. 223 alin. (1²)-(1³)"
           },
           {
-            "text": "Verificările sunt trasabile, auditabile și folosite doar în scopurile legii",
+            "text": "Verificările sunt trasabile, auditabile, limitate la scopul legii, cu statistici anuale",
             "major": false,
-            "article": "art. 322 alin. (8)–(9)"
+            "article": "art. 322 alin. (8)-(10)"
           },
           {
-            "text": "CNAS publică anual statistici despre verificări și cazurile în care au eșuat",
+            "text": "Noii angajați pot dovedi calitatea cu documente până la declarația angajatorului",
             "major": false,
-            "article": "art. 322 alin. (10)"
+            "article": "art. 223 alin. (1⁸)"
+          },
+          {
+            "text": "Cei neatestați ca asigurați primesc în continuare pachetul minimal de servicii",
+            "major": false,
+            "article": "art. 232 alin. (1)"
           }
         ],
         "partial": false
@@ -229,18 +238,24 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-10T21:11:00.646Z"
+      "basis": {
+        "a": "174341646f5e8568",
+        "b": "ec7cf703c70c5eb6",
+        "findings": "73f2cf7c3e089037",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:01:01.119Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: doar furnizorii de dispozitive asistive scoși dintr-un alineat, rămași în art. 342",
-      "summary": "Forma adoptată de cameră păstrează practic textul inițial. Singura schimbare de conținut scoate furnizorii de tehnologii și dispozitive asistive din art. 223 alin. (1⁴), dar art. 342 îi obligă în continuare la verificare electronică. Restul sunt corecturi de redactare.",
+      "headline": "Doar retușuri: furnizorii de tehnologii asistive scoși din art. 223, dar rămân obligați prin art. 342",
+      "summary": "Camera a păstrat textul Senatului aproape neschimbat: în afară de corecturi, a scos furnizorii de tehnologii și dispozitive asistive din enumerarea de la art. 223 alin. (1⁴). Ei rămân obligați să verifice electronic prin art. 342, deci pentru pacienți nu se schimbă nimic.",
       "changes": [
         {
-          "title": "Furnizorii de dispozitive asistive, scoși dintr-un alineat",
-          "text": "Art. 223 alin. (1⁴) nu mai numește furnizorii de tehnologii și dispozitive asistive. Art. 342 alin. (1) și art. 223 alin. (1¹) îi includ în continuare, deci efectul practic e minim, dar apare o neconcordanță.",
+          "title": "Furnizorii de tehnologii asistive, scoși dintr-o enumerare",
+          "text": "Art. 223 alin. (1⁴) nu mai numește furnizorii de tehnologii și dispozitive asistive printre cei obligați să folosească instrumentele CNAS; art. 342 alin. (1) îi obligă în continuare.",
           "effect": "neutru",
           "major": false,
           "article": "art. 223 alin. (1⁴)",
@@ -253,56 +268,86 @@
       "remaining": {
         "problems": [
           {
-            "text": "Fraza finală ambiguă; omite documentele alternative, plată integrală posibilă la pană CNAS",
+            "text": "Formularea despre plata serviciilor fără card sau adeverință e ambiguă și trebuie reordonată",
             "major": true,
             "article": "art. 343 alin. (3)"
           },
           {
-            "text": "Excepția pentru refuzul cardului poate permite cererea adeverinței deși verificarea online merge",
+            "text": "Nu se spune ce se întâmplă cu cel care nu-și comunică datele de identificare",
+            "major": true,
+            "article": "art. 343 alin. (3)"
+          },
+          {
+            "text": "Excepția pentru cei care refuză cardul poate permite cererea adeverinței deși verificarea merge",
             "major": true,
             "article": "art. 223 alin. (1⁵)"
           },
           {
-            "text": "Înscris sigilat generat automat la fiecare verificare, cu cost tehnic necuantificat",
+            "text": "Ordinul CNAS nu mai stabilește documentele justificative, deși legea trimite încă la ele",
             "major": false,
-            "article": "art. 223 alin. (1²); art. 322 alin. (8)"
+            "article": "art. 222 alin. (6)"
           },
           {
-            "text": "Furnizorii de dispozitive asistive lipsesc din alin. (1⁴), dar apar în art. 342",
+            "text": "Normele privind verificarea electronică lipsesc până la ordinul CNAS cerut în 90 de zile",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Costul mărcilor temporale calificate și al dezvoltării, la fiecare verificare, nu e estimat",
+            "major": false,
+            "article": "art. 223 alin. (1²), art. 322 alin. (8)"
+          },
+          {
+            "text": "Persoana verificată nu are un drept expres să primească înscrisul electronic",
+            "major": false,
+            "article": "art. 223 alin. (1²)"
+          },
+          {
+            "text": "Furnizorii de tehnologii asistive lipsesc din alin. (1⁴), dar apar la art. 342",
             "major": false,
             "article": "art. 223 alin. (1⁴)"
           }
         ],
         "good": [
           {
-            "text": "Interzisă cererea adeverinței când verificarea electronică e posibilă; doar date de identificare",
+            "text": "Adeverința nu mai poate fi cerută când calitatea de asigurat se verifică electronic",
             "major": true,
-            "article": "art. 223 alin. (1⁵)-(1⁶); art. 231 lit. h)"
+            "article": "art. 223 alin. (1⁵)-(1⁶)"
           },
           {
-            "text": "Fără card sau adeverință nu se mai plătește dacă asigurarea e confirmată electronic",
+            "text": "Pacientul doar își comunică datele de identificare; documentele, numai în situații excepționale",
+            "major": true,
+            "article": "art. 231 lit. h)"
+          },
+          {
+            "text": "Fără card sau adeverință nu mai plătești dacă verificarea electronică te confirmă asigurat",
             "major": true,
             "article": "art. 343 alin. (3)"
           },
           {
-            "text": "Cardul și cartea electronică de identitate folosite alternativ până la 31.12.2027",
+            "text": "Înscrisul electronic sigilat are efectele adeverinței și nu conține date despre sănătate",
             "major": true,
-            "article": "art. 338 alin. (6)-(7)"
+            "article": "art. 223 alin. (1²)-(1³)"
           },
           {
-            "text": "Proaspăt angajații își pot dovedi calitatea de asigurat cu documente până la declarație",
+            "text": "Cei lipsă temporar din baza CNAS și noii angajați pot dovedi cu documente",
             "major": true,
             "article": "art. 223 alin. (1⁷)-(1⁸)"
           },
           {
-            "text": "Înscrisul electronic nu conține date despre sănătate și servește doar scopurilor legii",
-            "major": false,
-            "article": "art. 223 alin. (1³); art. 322 alin. (9)"
+            "text": "Cardul de sănătate și cartea electronică de identitate, folosite alternativ până la 31.12.2027",
+            "major": true,
+            "article": "art. 338 alin. (6)"
           },
           {
-            "text": "CNAS publică anual statistici despre verificări și situațiile în care n-au funcționat",
+            "text": "Furnizorii sunt obligați să verifice electronic calitatea de asigurat la data îngrijirii",
+            "major": true,
+            "article": "art. 342 alin. (1)"
+          },
+          {
+            "text": "Verificările sunt trasabile, auditabile, limitate la scopul legii, cu statistici publice anuale",
             "major": false,
-            "article": "art. 322 alin. (10)"
+            "article": "art. 322 alin. (8)-(10)"
           }
         ],
         "partial": false
@@ -314,7 +359,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-25T11:55:25.703Z"
+      "basis": {
+        "a": "ec7cf703c70c5eb6",
+        "b": "8828420e09732608",
+        "findings": "1019f39d2a8437fe",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:02:38.167Z"
     }
   ]
 }

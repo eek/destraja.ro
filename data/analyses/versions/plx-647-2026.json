@@ -1,22 +1,28 @@
 {
   "slug": "plx-647-2026",
   "billId": "PL-x 647/2026",
-  "updatedAt": "2026-10-29T13:12:21.089Z",
+  "updatedAt": "2026-11-26T18:54:20.030Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L523FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Panouri publicitare pe terenuri agricole din afara localităților",
-      "summaryTlDr": "Scopul e rezonabil: corelează Legea fondului funciar cu legea publicității. Textul dă însă mai mult decât promite expunerea. Garanțiile anunțate (scoatere doar temporară, doar suprafața de la sol, redarea terenului) lipsesc din articol, deci riscul pentru terenul agricol și pentru peisaj e moderat, fără să fie o capcană gravă.",
+      "plainTitle": "Panourile publicitare, permise explicit pe terenurile agricole din afara localităților",
+      "summaryTlDr": "Corecție tehnică cu risc mic, utilă firmelor de publicitate și proprietarilor de teren agricol de lângă drumuri. Problema e alta: garanțiile promise de inițiatori (doar scoatere temporară, doar suprafața de la sol, redarea terenului) nu apar în textul legii.",
       "scores": {
-        "agy": 3,
-        "claude": 4,
+        "agy": null,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Panouri publicitare pe terenurile agricole din afara localităților",
-      "summaryTlDr": "Lege tehnică și în mare parte rezonabilă. Scrie explicit în Legea fondului funciar ceea ce Legea 185/2013 presupune deja. Problema este că garanțiile promise în expunerea de motive (scoatere doar temporară din circuitul agricol, redarea terenului) nu au ajuns în textul votat.",
+      "plainTitle": "Panourile publicitare autorizate vor putea fi puse pe terenuri agricole din afara localităților",
+      "summaryTlDr": "Este o corelare tehnică, în mare parte benignă, între Legea fondului funciar și legea panourilor publicitare. Are însă o problemă: limitele promise în expunerea de motive (scoatere doar temporară, doar suprafața ocupată, redarea terenului) nu apar în textul votat.",
       "scores": {
         "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,65 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; s-au corectat doar trimiterile la Legea 185/2013 și OG 43/1997",
-      "summary": "Senatul a adoptat textul fără schimbări de fond, doar cu trimiterile la legi actualizate. Problemele rămân: un panou poate scoate definitiv teren agricol din circuit, iar garanțiile promise în expunerea de motive nu sunt scrise în lege.",
+      "headline": "Senatul a păstrat textul inițiatorului; s-au corectat doar trimiterile la alte acte și formula de adoptare",
+      "summary": "Inițial și acum, panourile publicitare autorizate pot fi amplasate pe terenuri agricole extravilane de clasa III–V. Senatul a schimbat doar felul în care sunt citate Legea nr. 185/2013 și OG nr. 43/1997 și formula de adoptare, fără efect asupra drepturilor sau obligațiilor.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Terenul agricol poate fi scos definitiv din circuit pentru un panou publicitar",
+            "text": "Legea nu limitează excepția la scoaterea temporară; permite și scoaterea definitivă a terenului",
             "major": true,
-            "article": "art. unic (art. 92 alin. (2))"
+            "article": "art. unic"
           },
           {
-            "text": "Lipsesc limita la suprafața ocupată și obligația de a reda terenul",
+            "text": "Suprafața ocupată la sol și redarea terenului, promise în motivare, lipsesc din lege",
             "major": true,
-            "article": "art. unic (art. 92 alin. (2) lit. i))"
+            "article": "art. unic"
           },
           {
-            "text": "Formula «definite și autorizate» e circulară; autoritățile pot refuza în continuare",
-            "major": true,
-            "article": "art. unic (art. 92 alin. (2) lit. i))"
+            "text": "Scoaterea temporară are durată limitată, deci panourile vechi pot duce la scoatere definitivă",
+            "major": false,
+            "article": "art. unic"
           },
           {
-            "text": "Condiția OG 43/1997 poate fi aplicată și drumurilor private și infrastructurii de comunicații",
-            "major": true,
-            "article": "art. unic (art. 92 alin. (2) lit. i))"
+            "text": "Trimiterea la OG nr. 43/1997 poate fi citită ca condiție pentru toată litera i)",
+            "major": false,
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Panourile publicitare autorizate pot fi amplasate legal pe teren agricol din extravilan",
+            "text": "Terenurile agricole de clasa I și II rămân protejate de interdicția din alin. (1)",
             "major": true,
-            "article": "art. unic (art. 92 alin. (2) lit. i))"
+            "article": "art. unic"
           },
           {
-            "text": "Terenurile agricole de clasa I și a II-a de calitate rămân protejate",
+            "text": "Firmele de publicitate primesc o bază legală clară pentru panouri în extravilan",
             "major": true,
-            "article": "art. unic (art. 92 alin. (2))"
+            "article": "art. unic"
           },
           {
-            "text": "Panourile trebuie autorizate conform legii privind mijloacele de publicitate",
+            "text": "Excepția acoperă doar mijloacele de publicitate definite și autorizate potrivit Legii nr. 185/2013",
             "major": false,
-            "article": "art. unic (art. 92 alin. (2) lit. i))"
+            "article": "art. unic"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
-        "removed": 3,
+        "added": 4,
+        "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:11:13.300Z"
+      "schema": 4,
+      "basis": {
+        "a": "516320e252676e89",
+        "b": "48b48c4a1889bd92",
+        "findings": "89dc8472d17892a4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:54:20.030Z"
     }
   ]
 }

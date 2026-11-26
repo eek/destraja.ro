@@ -1,66 +1,74 @@
 {
   "slug": "plx-619-2026",
   "billId": "PL-x 619/2026",
-  "updatedAt": "2026-10-29T13:24:24.900Z",
+  "updatedAt": "2026-11-26T18:56:16.777Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L409FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Societățile agricole pot deveni cooperative fără să fie lichidate",
-      "summaryTlDr": "Este o lege utilă: o societate agricolă care vrea să devină cooperativă nu mai trebuie să treacă prin lichidare și reînființare. Lasă însă nedefinite tocmai garanțiile pentru membrii care nu sunt de acord și pentru creditori, iar scutirea fiscală este formulată vag și plasată în afara Codului fiscal.",
+      "plainTitle": "Societățile agricole vor putea deveni cooperative agricole fără lichidare",
+      "summaryTlDr": "O lege tehnică și utilă: adaugă o cale care azi lipsește din Legea 36/1991 și scutește fermierii de lichidare. Textul e însă subțire: retragerea membrilor, protecția creditorilor, scutirea fiscală vagă și procedura lăsată pe seama unui HG fără termen trebuie precizate.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/10/9/se701.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Societățile agricole din 1991 pot deveni cooperative fără să fie lichidate",
-      "summaryTlDr": "Este o lege tehnică și utilă. O societate agricolă poate deveni cooperativă păstrându-și patrimoniul și contractele, fără lichidare. Textul e însă foarte sumar și lasă neclare trei lucruri: banii celor care se retrag, protecția creditorilor și întinderea scutirii fiscale.",
+      "plainTitle": "Societățile agricole vechi se pot transforma în cooperative agricole fără lichidare",
+      "summaryTlDr": "Este o lege tehnică și în general utilă. Le permite asociațiilor agricole din 1991 să devină cooperative fără să se desființeze și fără să piardă terenuri, contracte sau subvenții. Problemele sunt de redactare: procedura de radiere lipsește, dreptul de retragere nu are termene, iar scutirea fiscală e formulată vag.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "la_fel",
-      "headline": "Senatul a lăsat neschimbate regulile de trecere în cooperativă, cu tot cu lipsurile lor",
-      "summary": "Senatul a păstrat regulile de trecere în cooperativă exact ca inițial, cu aceleași lipsuri: retragere fără termen, creditori neprotejați, scutire fiscală vagă. A reformulat doar art. 4¹, precizând în ce forme de societate se pot transforma.",
+      "direction": "mai_putin_riscant",
+      "headline": "Transformarea în societate comercială urmează acum procedura din Legea 36/1991, nu o trimitere vagă",
+      "summary": "Singura schimbare de fond: transformarea în societate după Legea 31/1990 se face acum „în condițiile prezentei legi”, nu vag „în condițiile legii”. Restul e formă; lipsurile la retragerea membrilor, creditori și înregistrare rămân.",
       "changes": [
         {
-          "title": "Se spune clar în ce firme se pot transforma",
-          "text": "Art. 4¹ alin. (1): inițial cerea respectarea Legii 31/1990; acum spune doar că societatea agricolă se poate transforma într-una dintre formele de societate reglementate de această lege.",
-          "effect": "neutru",
+          "title": "Transformarea urmează clar procedura din legea societăților agricole",
+          "text": "Art. 4¹ alin. (1): inițial, transformarea se făcea „în condițiile legii”, fără să spună care; acum, cea în societate se face „în condițiile prezentei legi”, cu procedura din Legea 36/1991.",
+          "effect": "mai_bine",
           "major": false,
-          "article": "art. 4¹ alin. (1)",
-          "before": "cu respectarea dispozițiilor Legii societăților nr. 31/1990",
-          "after": "în una dintre formele societare prevăzute și reglementate de Legea nr. 31/1990",
+          "article": "art. I pct. 1 (art. 4¹ alin. (1))",
+          "before": "Societățile agricole se pot transforma, în condițiile legii",
+          "after": "Societățile agricole se pot reorganiza prin transformare, în condițiile prezentei legi",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Transformarea se face după regulile acestei legi",
-          "text": "Art. 4¹ alin. (1): inițial transformarea se făcea „în condițiile legii”; acum „în condițiile prezentei legi”. Proiectul detaliază însă doar trecerea în cooperativă.",
+          "title": "Formulare mai clară pentru transformarea în societate comercială",
+          "text": "Art. 4¹ alin. (1): în loc de transformare „cu respectarea dispozițiilor” Legii 31/1990, acum se spune că societatea agricolă devine una dintre formele de societate din acea lege. Sensul rămâne același.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 4¹ alin. (1)",
-          "before": "Societățile agricole se pot transforma, în condițiile legii",
-          "after": "Societățile agricole se pot reorganiza prin transformare, în condițiile prezentei legi",
+          "article": "art. I pct. 1 (art. 4¹ alin. (1))",
+          "before": "cu respectarea dispozițiilor Legii societăților nr. 31/1990, republicată",
+          "after": "în una dintre formele societare prevăzute și reglementate de Legea nr. 31/1990, republicată",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -68,71 +76,76 @@
       "remaining": {
         "problems": [
           {
-            "text": "Retragerea: fără termen, evaluare, termen de plată sau anunțarea membrilor absenți",
+            "text": "Retragerea: fără termene, evaluator sau lege precisă pentru calculul sumei cuvenite",
             "major": true,
             "article": "art. 77⁴"
           },
           {
-            "text": "Legea nu spune ce se întâmplă cu terenul adus de membri în folosință",
+            "text": "Nicio regulă pentru terenurile aduse în folosință de membrii care pleacă",
             "major": true,
             "article": "art. 77⁴"
           },
           {
-            "text": "Conversia aporturilor e lăsată adunării generale, fără criterii și evaluare independentă",
-            "major": true,
-            "article": "art. 77³ lit. e)"
-          },
-          {
-            "text": "Creditori neprotejați: fără publicare, fără opoziție, iar plățile către cei retrași scad patrimoniul",
-            "major": true,
-            "article": "art. 77¹–77⁶"
-          },
-          {
-            "text": "Scutire fiscală generică, în afara Codului fiscal, fără impozitele vizate",
-            "major": true,
-            "article": "art. II, art. 10² alin. (2)"
-          },
-          {
-            "text": "Lipsesc reguli de convocare, cvorum și informare a membrilor înainte de vot",
-            "major": false,
-            "article": "art. 77²"
-          },
-          {
-            "text": "Pragul de două treimi din toți membrii poate bloca societățile cu membri inactivi",
-            "major": false,
-            "article": "art. 77²"
-          },
-          {
-            "text": "Normele de înregistrare se stabilesc prin hotărâre de Guvern, fără termen",
-            "major": false,
-            "article": "art. 77⁶"
-          }
-        ],
-        "good": [
-          {
-            "text": "Transformare fără lichidare, deci fără costurile și blocajele unei lichidări",
+            "text": "Creditorii nu pot face opoziție la transformare",
             "major": true,
             "article": "art. 77¹ alin. (2)"
           },
           {
-            "text": "Contractele de arendă, creditele și datoriile continuă la cooperativa nou rezultată",
+            "text": "Lipsesc convocarea, informarea prealabilă a membrilor și publicarea hotărârii de transformare",
+            "major": false,
+            "article": "art. 77²–77³"
+          },
+          {
+            "text": "Înregistrarea depinde de o hotărâre de Guvern, fără termen de adoptare",
+            "major": false,
+            "article": "art. 77⁶"
+          },
+          {
+            "text": "Nu se prevede radierea din registrul societăților agricole de la judecătorie",
+            "major": false,
+            "article": "art. 77⁶"
+          },
+          {
+            "text": "Transformarea în cooperativă e reglementată în două locuri care se suprapun parțial",
+            "major": false,
+            "article": "art. 4¹ și art. 77¹–77⁶"
+          }
+        ],
+        "good": [
+          {
+            "text": "Societățile agricole se pot transforma și în cooperative agricole",
+            "major": true,
+            "article": "art. 77¹ alin. (1)"
+          },
+          {
+            "text": "Transformare fără lichidare, cu transmiterea universală a patrimoniului",
+            "major": true,
+            "article": "art. 77¹ alin. (2)"
+          },
+          {
+            "text": "Cooperativa preia toate drepturile și obligațiile; creditorii și arendatorii au același debitor",
             "major": true,
             "article": "art. 77⁵ alin. (1)"
           },
           {
-            "text": "Autorizațiile, avizele și subvențiile se păstrează după transformare",
-            "major": true,
-            "article": "art. 77⁵ alin. (2)"
-          },
-          {
-            "text": "Decizia cere două treimi din toți membrii, nu doar din cei prezenți",
+            "text": "Prag de două treimi din toți membrii, nu doar din cei prezenți",
             "major": true,
             "article": "art. 77²"
           },
           {
-            "text": "Membrii care nu sunt de acord se pot retrage și primesc contravaloarea părților",
+            "text": "Cei care nu sunt de acord se pot retrage cu contravaloarea părților sociale",
             "major": true,
             "article": "art. 77⁴"
+          },
+          {
+            "text": "Autorizațiile, avizele și subvențiile se mențin după transformare",
+            "major": true,
+            "article": "art. 77⁵ alin. (2)"
+          },
+          {
+            "text": "Transformarea nu este considerată transfer impozabil",
+            "major": true,
+            "article": "art. 10² alin. (2) din Legea 566/2004"
           },
           {
             "text": "Hotărârea trebuie să cuprindă patrimoniul, conversia aporturilor și drepturile membrilor",
@@ -140,7 +153,7 @@
             "article": "art. 77³"
           },
           {
-            "text": "Se precizează în ce forme de societate se pot transforma societățile agricole",
+            "text": "Transformarea în societate trimite explicit la procedura din Legea 36/1991",
             "major": false,
             "article": "art. 4¹ alin. (1)"
           }
@@ -148,13 +161,19 @@
         "partial": false
       },
       "diff": {
-        "added": 18,
-        "removed": 16,
-        "same": 0.4
+        "added": 11,
+        "removed": 9,
+        "same": 0.69
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:24:24.900Z"
+      "schema": 4,
+      "basis": {
+        "a": "3866eb5de924c7aa",
+        "b": "79de09944ebe2099",
+        "findings": "484be87ad8723bf5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:56:16.777Z"
     }
   ]
 }

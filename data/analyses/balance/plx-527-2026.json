@@ -1,195 +1,166 @@
 {
   "slug": "plx-527-2026",
   "billId": "PL-x 527/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:52:44.408Z",
-  "inputHash": "7ed68aaa3d92",
-  "riskScore": 5.3,
-  "summary": "O lege-pachet cu clarificări utile pentru firmele în restructurare și pentru continuitatea ROMATSA, umbrită de compensarea datoriilor cu executare suspendată și de aplicarea noilor restricții procedurilor deja în curs.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:27:45.366Z",
+  "inputHash": "2f08f66064fc",
+  "riskScore": 5.7,
+  "input": {
+    "textChars": 23754,
+    "memoChars": 46798,
+    "baseline": {
+      "file": "data/baseline/plx-527-2026.json",
+      "key": "cb74a4ab960ae5bd",
+      "articlesShown": 21,
+      "truncated": false
+    }
+  },
+  "summary": "Un pachet mixt, deja reflectat în mare parte în legea în vigoare, cu facilități utile, dar și cu riscuri serioase pentru redresarea firmelor, protecția judiciară și banii publici.",
   "good": [
     {
-      "text": "Ratele viitoare dintr-un acord sau plan de restructurare aprobat nu mai sunt socotite datorii restante, deci firma poate obține mai ușor certificat fiscal curat.",
-      "article": "art. IV pct. 1 (art. 157 alin. (2) lit. c¹) CPF)",
-      "quote": "obligațiile fiscale cu termene de plată viitoare stabilite în acordul de restructurare confirmat de instanța de judecată sau în planul de restructurare omologat",
+      "text": "Finanțarea întreprinderilor publice și înlocuirea veniturilor ROMATSA blocate pentru datoriile statului pot evita întreruperea activității, inclusiv a serviciilor esențiale de trafic aerian.",
+      "article": "art. VII pct. 1–4; art. VIII pct. 2",
+      "quote": "destinate exclusiv asigurării continuității activității, în cazul indisponibilizării totale sau parțiale a resurselor bănești proprii",
+      "lawQuote": "destinate exclusiv asigurării continuității activității, în cazul indisponibilizării totale sau parțiale a resurselor bănești proprii",
       "weight": 3
     },
     {
-      "text": "Datoriile reduse prin acord sau plan nu se mai cer în timpul procedurii și se anulează la final, ceea ce aduce claritate pentru firmele în restructurare.",
-      "article": "art. IV pct. 2, 13 și 14 (art. 157 alin. (2) lit. d¹), art. 266 alin. (8¹) și (1",
+      "text": "Datoriile cu scadențe viitoare din plan nu sunt restante, iar creanțele reduse sunt protejate de stingere și anulate la închiderea procedurii, dacă firma respectă planul; redresarea primește astfel efect fiscal.",
+      "article": "art. IV pct. 1–2 și 13–14",
       "quote": "creanțele care au fost reduse prin acordul de restructurare confirmat de instanța de judecată sau prin planul de restructurare omologat, după caz, se anulează",
+      "lawQuote": "creanțele care au fost reduse prin acordul de restructurare confirmat de instanța de judecată sau prin planul de restructurare omologat, după caz, se anulează",
+      "weight": 3
+    },
+    {
+      "text": "Scutirile TVA existente pot fi justificate cu un certificat obținut sau autentificat ulterior, inclusiv după inspecție, în termenul de prescripție; întârzierea documentului nu împiedică definitiv scutirea.",
+      "article": "art. II, art. 294 alin. (1¹) lit. a), c) și d)",
+      "quote": "dacă furnizorul/prestatorul este în posesia certificatului de scutire, dar se constată că acesta a fost autentificat ulterior livrării/prestării, în cadrul termenului legal de prescripție, scutirea se aplică de la data faptului generator de taxă.",
       "weight": 2
     },
     {
-      "text": "Companiile de stat ale căror bani sunt blocați pentru datoriile statului pot primi bani temporari ca să funcționeze în continuare, fără să sufere pentru greșeli care nu le aparțin.",
-      "article": "art. VII pct. 1 și 2 (art. 2 lit. p¹), art. 9 alin. (1) lit. a¹) din Legea nr. 9",
-      "quote": "destinate exclusiv asigurării continuității activității, în cazul indisponibilizării totale sau parțiale a resurselor bănești proprii ca urmare a unor măsuri de executare silită",
+      "text": "Certificatul ROMATSA este supus controlului tehnic al AACR și regulilor europene de siguranță, fiind protejat de suspendarea pe temeiurile unei simple autorizații de funcționare a persoanei juridice.",
+      "article": "art. VIII pct. 1, art. 2 alin. (2)–(4)",
+      "quote": "Emiterea, limitarea, suspendarea și revocarea certificatului prevăzut la alin. (2) sunt de competența exclusivă a Autorității Aeronautice Civile Române",
+      "lawQuote": "ROMATSA furnizează servicii de navigație aeriană în temeiul certificatului emis de Autoritatea Aeronautică Civilă Română",
       "weight": 2
     },
     {
-      "text": "Finanțarea de la EximBank are plafon, durată maximă de 5 ani, destinație strictă și interdicția de a crește salariile, ceea ce limitează risipa.",
-      "article": "art. VII pct. 3 (art. 9 alin. (2²) și (2³) din Legea nr. 96/2000)",
-      "quote": "Finanțarea temporară nu poate depăși cuantumul sumelor indisponibilizate pentru obligații ale statului și se acordă fără dobândă",
+      "text": "Sprijinul financiar are limite de sumă, durată și utilizare, iar recuperarea veniturilor obligă ROMATSA să restituie banii în cinci zile; aceste condiții reduc riscul folosirii nejustificate a fondurilor.",
+      "article": "art. VII pct. 3, art. 9 alin. (2²)–(2⁶); art. VIII pct. 2, art. 14 alin. (2)",
+      "quote": "Sumele trase au destinație specială și sunt utilizate exclusiv pentru cheltuielile necesare continuării activității, fără majorarea cheltuielilor de natură salarială peste nivelul aprobat prin bugetul de venituri și cheltuieli.",
+      "lawQuote": "ROMATSA restituie integral sumele primite la bugetul de stat, în termen de maximum 5 zile de la data încasării acestora.",
       "weight": 2
     },
     {
-      "text": "Certificatul ROMATSA poate fi retras doar după regulile europene de siguranță aeriană, ceea ce protejează continuitatea controlului traficului aerian.",
-      "article": "art. VIII pct. 1 (art. 2 alin. (3) și (4) din OG nr. 46/1998)",
-      "quote": "Certificatul de furnizor de servicii de navigație aeriană nu este asimilat autorizației de funcționare a persoanei juridice",
+      "text": "Plățile și rambursările TVA cerute după confirmarea sau omologarea restructurării prioritizează datoriile din afara planului; regula limitează noile restanțe și protejează calendarul planului.",
+      "article": "art. IV pct. 3 și 5",
+      "quote": "obligațiile fiscale, altele decât cele stabilite în acordul de restructurare confirmat de instanța de judecată sau în planul de restructurare omologat, după caz, în ordinea vechimii;",
+      "lawQuote": "obligațiile fiscale, altele decât cele stabilite în acordul de restructurare confirmat de instanța de judecată sau în planul de restructurare omologat, după caz, în ordinea vechimii;",
       "weight": 2
     },
     {
-      "text": "Dacă statul acoperă banii reținuți ROMATSA și aceștia sunt recuperați ulterior, ROMATSA trebuie să-i returneze integral în 5 zile, deci banii publici nu se pierd.",
-      "article": "art. VIII pct. 2 (art. 14 alin. (2) din OG nr. 46/1998)",
-      "quote": "ROMATSA restituie integral sumele primite la bugetul de stat, în termen de maximum 5 zile de la data încasării acestora",
+      "text": "ANS și COSR pot finanța apărarea rezultatelor olimpice și a drepturilor sportivilor în litigii internaționale, în bugetele aprobate; sportivii pot primi sprijin pentru costuri greu de suportat individual.",
+      "article": "art. XI pct. 1–2",
+      "quote": "poate sprijini apărarea rezultatelor obținute de sportivii români la competițiile sportive olimpice, în limita bugetului aprobat pentru programul «Promovarea sportului de performanță».",
+      "lawQuote": "Comitetul Olimpic și Sportiv Român poate susține, în limita bugetului aprobat, angajarea cheltuielilor ocazionate de litigii internaționale, respectiv onorarii, expertize, taxe judiciare",
       "weight": 2
     },
     {
-      "text": "Furnizorii către ambasade, organizații internaționale sau forțe NATO pot aplica scutirea de TVA și dacă primesc certificatul după livrare, nu pierd scutirea din formalism.",
-      "article": "art. II (art. 294 alin. (1¹) lit. a), c) și d) Cod fiscal)",
-      "quote": "dacă furnizorul/prestatorul intră în posesia certificatului de scutire ulterior livrării de bunuri/prestării de servicii, în cadrul termenului legal de prescripție, acesta aplică scutirea de TVA de la data faptului generator de taxă",
-      "weight": 2
-    },
-    {
-      "text": "Moștenitorii al căror termen de doi ani expira în vara 2026 nu plătesc impozit dacă au terminat succesiunea până la 30 septembrie 2026.",
+      "text": "Scutirea reduce povara moștenitorilor pentru succesiunile finalizate până la 30 septembrie 2026, dacă termenul de doi ani de la deces s-a împlinit între 14 iulie și 30 septembrie 2026.",
       "article": "art. III",
       "quote": "nu se datorează impozit pentru succesiunile dezbătute și finalizate până la data de 30 septembrie 2026 inclusiv",
       "weight": 2
     },
     {
-      "text": "Fixează data de 31 august 2026 pentru taxa de drum pe distanță pentru camioane, după principiul „plătește cine folosește”, cu venituri pentru drumuri.",
-      "article": "art. IX pct. 2 (art. 12 alin. (1) din Legea nr. 226/2023)",
-      "quote": "Începând cu data de 31 august 2026 se introduce TollRo care se aplică pe domeniul SETRE România",
-      "weight": 2
-    },
-    {
-      "text": "Rambursările de TVA primite după aprobarea planului se folosesc doar pentru datoriile din afara planului, deci nu încurcă calendarul agreat.",
-      "article": "art. IV pct. 5 (art. 167 alin. (11¹) CPF)",
-      "quote": "suma aprobată la rambursare se compensează, în condițiile prezentului articol, cu obligațiile fiscale înregistrate de către aceștia, altele decât cele stabilite în acordul de restructurare confirmat",
-      "weight": 1
-    },
-    {
-      "text": "Stabilește clar ordinea în care se plătesc datoriile fiscale ale firmelor în restructurare, eliminând interpretări diferite între ANAF și firme.",
-      "article": "art. IV pct. 3 (art. 165 alin. (6¹) CPF)",
-      "quote": "pentru debitorii care se află în procedurile de prevenire a insolvenței, ordinea de stingere este următoarea",
-      "weight": 1
-    },
-    {
-      "text": "Împiedică folosirea unui plan de restructurare pentru a scăpa de plățile curente promise la o eșalonare deja acordată, ceea ce protejează bugetul.",
-      "article": "art. IV pct. 9 și 12 (art. 194 alin. (4), art. 209⁴ alin. (4) CPF); art. V alin.",
-      "quote": "nu pot face obiectul acordului de restructurare confirmat sau planului de restructurare omologat, după caz, potrivit legii",
-      "weight": 1
-    },
-    {
-      "text": "Agenția Națională pentru Sport și COSR pot sprijini sportivii români în procesele internaționale, în limita bugetului aprobat.",
-      "article": "art. XI pct. 1 (art. 18 alin. (1¹) din Legea nr. 69/2000)",
-      "quote": "Agenția Națională pentru Sport împreună cu Comitetul Olimpic și Sportiv Român poate sprijini apărarea rezultatelor obținute de sportivii români la competițiile sportive olimpice",
+      "text": "Data comună pentru STRR și TollRo corelează aplicarea taxei camioanelor cu introducerea sistemului electronic de colectare, oferind un reper unic pentru transportatori.",
+      "article": "art. IX pct. 1–2",
+      "quote": "Începând cu data de 31 august 2026, pe domeniul SETRE România se introduce sistemul de tarifare rutieră electronică în România, denumit STRR.",
+      "lawQuote": "Începând cu data de 31 august 2026, pe domeniul SETRE România se introduce sistemul de tarifare rutieră electronică în România, denumit STRR.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "ANAF poate lua din rambursările de TVA bani pentru datorii a căror executare a fost suspendată, chiar și de instanță, deci suspendarea nu mai protejează efectiv firma.",
-      "article": "art. IV pct. 4 (art. 166 CPF)",
-      "quote": "se sting prin orice modalitate prevăzută de prezentul cod, cu excepția celei prin executare silită",
+      "text": "În cazurile vizate de art. 233 alin. (1) lit. a) și d), compensarea poate reține rambursările TVA în timpul suspendării executării silite, reducând protecția lichidității, inclusiv cea obținută în instanță.",
+      "article": "art. IV pct. 4, art. 166 Cod de procedură fiscală",
+      "quote": "se sting prin orice modalitate prevăzută de prezentul cod, cu excepția celei prin executare silită.",
+      "lawQuote": "se sting prin orice modalitate prevăzută de prezentul cod, cu excepția celei prin executare silită.",
       "weight": 3
     },
     {
-      "text": "Noile reguli se aplică și firmelor deja intrate în restructurare și cererilor de eșalonare depuse înainte, deci se schimbă regulile în timpul jocului.",
-      "article": "art. V alin. (2); art. VI alin. (1) și (2)",
-      "quote": "Prevederile art. IV se aplică și debitorilor care, la data intrării în vigoare a prezentei legi, se află în procedurile de prevenire a insolvenței",
+      "text": "Firmele în restructurare preventivă nu pot obține ori păstra eșalonări fiscale, iar anumite datorii sunt excluse din plan; combinarea regulilor poate compromite redresarea și favorizează fiscul față de alți creditori.",
+      "article": "art. IV pct. 7–12; art. V alin. (1)",
+      "quote": "să nu se afle în procedurile de prevenire a insolvenței potrivit legii.",
+      "lawQuote": "să nu se afle în procedurile de prevenire a insolvenței potrivit legii.",
       "weight": 3
     },
     {
-      "text": "Firmele aflate în restructurare preventivă nu mai pot primi eșalonare la ANAF decât dacă renunță la procedură, deci trebuie să aleagă între cele două soluții de salvare.",
-      "article": "art. IV pct. 7 și 10 (art. 186 alin. (1) lit. f), art. 209¹ alin. (8) lit. g) CP",
-      "quote": "să nu se afle în procedurile de prevenire a insolvenței potrivit legii. Debitorul care se află în procedurile de prevenire a insolvenței și dorește eșalonarea la plată",
+      "text": "Restricțiile ating și procedurile în curs și cererile nesoluționate, inclusiv cele de menținere a eșalonării; fără perioadă de adaptare, firmele pot pierde facilități pe care și-au bazat redresarea.",
+      "article": "art. V alin. (2); art. VI alin. (1)–(2)",
+      "quote": "se aplică și pentru cererile de acordare a eșalonării la plată/de modificare a deciziei de eșalonare la plată/de menținere a valabilității eșalonării la plată",
+      "lawQuote": "Prevederile art. IV se aplică și debitorilor care, la data intrării în vigoare a prezentei legi, se află în procedurile de prevenire a insolvenței",
       "weight": 3
     },
     {
-      "text": "O firmă care are deja eșalonare o pierde dacă intră în restructurare preventivă, ceea ce descurajează folosirea procedurilor de salvare.",
-      "article": "art. IV pct. 8 și 11 (art. 194 alin. (1) lit. k), art. 209⁴ alin. (1) lit. k) CP",
-      "quote": "să nu intre sub incidența uneia dintre situațiile prevăzute la art. 186 alin. (1) lit. c), d) și f)",
+      "text": "Analiza Exim privește exclusiv necesarul de lichiditate; dobânda zero și garanțiile facultative pe activele necesare activității sporesc riscul bugetar, fără reguli speciale pentru un blocaj care depășește cinci ani.",
+      "article": "art. VII pct. 3, art. 9 alin. (2¹)–(2⁶)",
+      "quote": "pe baza analizei întocmite de Exim Banca Românească – S.A. care va viza în mod exclusiv determinarea unui necesar estimat de lichiditate pentru continuarea activității",
+      "weight": 3
+    },
+    {
+      "text": "Finanțările aprobate prin HG nu au un plafon total în lege, iar ROMATSA poate primi bani din Fondul de rezervă prin derogare; expunerea bugetului la aceste plăți rămâne greu de anticipat.",
+      "article": "art. VII pct. 2–4; art. VIII pct. 2, art. 14 alin. (1)",
+      "quote": "prin derogare de la prevederile art. 30 alin. (2) din Legea nr. 500/2002 privind finanțele publice, cu modificările și completările ulterioare.",
+      "lawQuote": "prin derogare de la prevederile art. 30 alin. (2) din Legea nr. 500/2002 privind finanțele publice, cu modificările și completările ulterioare.",
       "weight": 2
     },
     {
-      "text": "TVA-ul de recuperat dinainte de aprobarea planului nu mai poate fi reportat, ci e luat în contul ratelor viitoare din plan, deci firma pierde bani lichizi când are cea mai mare nevoie.",
-      "article": "art. IV pct. 6 (art. 167 alin. (13) CPF)",
-      "quote": "nu se preia în decontul perioadei fiscale în care a fost confirmat acordul de restructurare sau omologat planul de restructurare",
+      "text": "Pentru întreprinderile cu activitate economică, dobânda zero poate constitui un avantaj selectiv; plafonarea la sumele blocate nu exclude automat ajutorul de stat, iar obligațiile europene rămân aplicabile.",
+      "article": "art. VII pct. 2–3, art. 9 alin. (1) lit. a¹) și alin. (2²)",
+      "quote": "Finanțarea temporară nu poate depăși cuantumul sumelor indisponibilizate pentru obligații ale statului și se acordă fără dobândă",
+      "lawQuote": "Operațiunile desfășurate în numele și contul statului, în conformitate cu art. 1 alin. (3), se acordă cu respectarea angajamentelor României față de Uniunea Europeană",
       "weight": 2
     },
     {
-      "text": "Statul își scoate unele datorii fiscale din negocierea planului, deci devine creditor privilegiat și poate bloca restructurări, cu posibilă tensiune cu Directiva UE 2019/1023.",
-      "article": "art. IV pct. 9 și 12 (art. 194 alin. (4), art. 209⁴ alin. (4) CPF); art. V alin.",
-      "quote": "precum și obligațiile fiscale exigibile la data comunicării deciziei de menținere a valabilității eșalonării, prevăzute la art. 200 alin. (2), nu pot face obiectul acordului de restructurare confirmat",
+      "text": "Soldul TVA anterior confirmării trebuie cerut prin corectarea decontului și compensat cu datoriile din plan; firma pierde posibilitatea de a-l reporta și poate avea mai puține lichidități pentru activitate.",
+      "article": "art. IV pct. 6, art. 167 alin. (13)",
+      "quote": "debitorul este obligat să solicite rambursarea taxei prin corectarea decontului perioadei fiscale anterioare.",
+      "lawQuote": "nu se preia în decontul perioadei fiscale în care a fost confirmat acordul de restructurare sau omologat planul de restructurare",
       "weight": 2
     },
     {
-      "text": "ROMATSA primește bani din fondul de rezervă prin simplă hotărâre de Guvern, fără plafon și ocolind regulile bugetare, cu control parlamentar redus.",
-      "article": "art. VIII pct. 2 (art. 14 alin. (1) din OG nr. 46/1998)",
-      "quote": "se suplimentează în mod corespunzător din Fondul de rezervă bugetară la dispoziția Guvernului, prin hotărâre a Guvernului, prin derogare de la prevederile art. 30 alin. (2) din Legea nr. 500/2002",
+      "text": "Lipsa certificatului la inspecție impune colectarea TVA chiar dacă documentul poate fi obținut ulterior; furnizorul suportă temporar costul și procedura de regularizare, cu reverificare decisă de organul fiscal.",
+      "article": "art. II, art. 294 alin. (1¹) lit. b)–c)",
+      "quote": "organele de inspecție fiscală obligă persoana impozabilă la colectarea TVA de la data faptului generator de taxă;",
       "weight": 2
     },
     {
-      "text": "Împrumuturile EximBank sunt fără dobândă și fără garanții obligatorii, iar condițiile se stabilesc prin hotărâre de Guvern; există risc de ajutor de stat și de bani nerecuperați.",
-      "article": "art. VII pct. 2 și 3 (art. 9 alin. (1) lit. a¹), alin. (2¹) și (2⁴) din Legea nr",
-      "quote": "Constituirea de garanții asupra activelor necesare desfășurării activității nu este obligatorie",
-      "weight": 2
-    },
-    {
-      "text": "Există două mecanisme pentru aceeași problemă, împrumut EximBank și bani de la buget pentru ROMATSA, fără reguli care să împiedice finanțarea de două ori.",
-      "article": "art. VII; art. VIII pct. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Dacă furnizorul nu are certificatul când vine inspecția, i se impune plata TVA, chiar dacă îl poate obține ulterior; recuperarea cere formalități și blochează bani temporar.",
-      "article": "art. II (art. 294 alin. (1¹) lit. b) Cod fiscal)",
-      "quote": "organele de inspecție fiscală obligă persoana impozabilă la colectarea TVA de la data faptului generator de taxă",
-      "weight": 1
-    },
-    {
-      "text": "Anularea datoriilor reduse e condiționată de respectarea planului, dar nu se spune ce se întâmplă dacă firma greșește după închiderea procedurii.",
-      "article": "art. IV pct. 13 (art. 266 alin. (8¹) CPF)",
-      "quote": "se anulează sub rezerva ca debitorul să se conformeze acordului de restructurare sau planului de restructurare, după caz",
-      "weight": 1
-    },
-    {
-      "text": "Scutirea la moșteniri acoperă o fereastră scurtă și deja trecută, cu dată limită arbitrară, și nu spune nimic despre cei care au plătit deja impozitul.",
+      "text": "Fereastra succesorală este deja închisă și favorizează un grup restrâns; pentru impozitele achitate înaintea intrării în vigoare nu există o regulă specială de restituire, rămânând aplicabile regulile generale.",
       "article": "art. III",
-      "quote": "pentru care termenul de doi ani de la data decesului autorului succesiunii se împlinește în perioada 14 iulie – 30 septembrie 2026",
-      "weight": 1
+      "quote": "pentru care termenul de doi ani de la data decesului autorului succesiunii se împlinește în perioada 14 iulie – 30 septembrie 2026.",
+      "weight": 2
     },
     {
-      "text": "Taxa TollRo pornește la doar o lună după votul din Cameră, termen foarte scurt pentru transportatori și posibil depășit până la intrarea legii în vigoare.",
-      "article": "art. IX pct. 1 și 2 (art. 11 alin. (1), art. 12 alin. (1) din Legea nr. 226/2023",
-      "quote": "Începând cu data de 31 august 2026, pe domeniul SETRE România se introduce sistemul de tarifare rutieră electronică în România, denumit STRR",
-      "weight": 1
+      "text": "Alegerea litigiilor sportive finanțate lasă o marjă largă: nu sunt prevăzute criterii specifice de selecție sau plafoane pe dosar, iar cheltuielile eligibile includ categorii foarte generale.",
+      "article": "art. XI pct. 1–2",
+      "quote": "onorarii, expertize, taxe judiciare, orice alte cheltuieli rezultate din instrumentarea litigiilor în cauză privind apărarea drepturilor sportivilor și performanța sportivă a României.",
+      "lawQuote": "onorarii, expertize, taxe judiciare, orice alte cheltuieli rezultate din instrumentarea litigiilor în cauză privind apărarea drepturilor sportivilor și performanța sportivă a României.",
+      "weight": 2
     },
     {
-      "text": "Legea amestecă teme fără legătură (TVA, insolvență, aviație, drumuri, sport) și abrogă un articol de ordonanță fără să spună ce conține, ceea ce scade transparența.",
-      "article": "art. X; art. XI",
-      "quote": "Articolul XVIII din Ordonanța de urgență a Guvernului nr. 17/2026 privind modificarea și completarea unor acte normative, publicată în Monitorul Oficial al României",
-      "weight": 1
-    },
-    {
-      "text": "COSR poate plăti avocați și expertize în procese internaționale fără criterii clare de selecție a cazurilor, deci banii pot fi folosiți discreționar.",
-      "article": "art. XI pct. 2 (art. 20² alin. (7¹) din Legea nr. 69/2000)",
-      "quote": "Comitetul Olimpic și Sportiv Român poate susține, în limita bugetului aprobat, angajarea cheltuielilor ocazionate de litigii internaționale",
-      "weight": 1
+      "text": "Pentru scutirea succesorală, data TollRo, abrogarea expresă a art. XVIII și cheltuielile sportive lipsesc justificări concrete; costurile pachetului nu sunt cuantificate, reducând transparența deciziei.",
+      "article": "art. III și VII–XI",
+      "quote": "Articolul XVIII din Ordonanța de urgență a Guvernului nr. 17/2026 privind modificarea și completarea unor acte normative, publicată în Monitorul Oficial al României, Partea I, nr. 199 din data de 13 martie 2026, se abrogă.",
+      "weight": 2
     }
   ],
-  "fix": {
-    "text": "Noul art. 166 ar trebui limitat la datoriile definitive și ar trebui exclusă compensarea când suspendarea e dispusă de instanță; aplicarea noilor reguli procedurilor și cererilor deja în curs ar trebui eliminată.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 27,
-    "verified": 27
+    "checked": 20,
+    "verified": 20,
+    "lawChecked": 14,
+    "lawVerified": 14
   }
 }

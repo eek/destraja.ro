@@ -1,143 +1,237 @@
 {
   "slug": "plx-532-2026",
   "billId": "PL-x 532/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:07:21.194Z",
-  "inputHash": "e5ab68764438",
-  "riskScore": 2.7,
-  "summary": "O lege în mare parte bună și transparentă, slăbită de plafonarea la minimul cerut de UE (art. 5) și de un aviz local formulat neclar (art. 3).",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:30:58.196Z",
+  "inputHash": "9805aa5c9270",
+  "riskScore": 6,
+  "input": {
+    "textChars": 429780,
+    "memoChars": 13065,
+    "baseline": "no-acts"
+  },
+  "summary": "O strategie cu măsuri utile pentru natură, proprietari și transparență, dar afectată de mai multe excepții și blocaje importante, care nu se rezolvă prin eliminarea unei singure prevederi.",
   "good": [
     {
-      "text": "Aprobă strategia și planul pentru biodiversitate. Astfel România își respectă obligația din Convenția ONU și jalonul din PNRR legat de o penalitate de circa 972 milioane euro.",
-      "article": "art. 1 alin. (1) și art. 4",
-      "quote": "Se aprobă Strategia națională pentru conservarea biodiversității 2026-2030, prevăzută în anexa nr. I.",
+      "text": "Cere bază legală, proporționalitate, analize de impact și consultare înaintea restricțiilor; protejează proprietarii și firmele împotriva deciziilor arbitrare, inclusiv prin motivarea individuală a blocării proiectelor strategice.",
+      "article": "art. 1 alin. (1)–(4), art. 2 și art. 5",
+      "quote": "se aplică numai după realizarea unei analize de impact economic și social și organizarea consultării publice",
       "weight": 3
     },
     {
-      "text": "Toate proiectele finanțate din strategie apar într-un registru public online, cu beneficiari, sume, indicatori și stadiu. Oricine poate vedea unde merg banii.",
+      "text": "Prevede planuri și structuri de management pentru toate ariile protejate, completarea obiectivelor de conservare și desemnarea coridoarelor ecologice; oferă instrumente concrete pentru protecție pe teren.",
+      "article": "anexa I, cap. 6.2, A1; anexa II, A.1.1.5 și A.1.2–A.1.4",
+      "quote": "100% arii naturale protejate cu plan de management aprobat; structuri de management funcționale pentru toate ariile.",
+      "weight": 3
+    },
+    {
+      "text": "Planifică restaurarea habitatelor degradate, inclusiv a turbăriilor și pădurilor, cu evaluări, cartare și ținte de suprafață; aceste intervenții pot proteja apa, solul și reziliența la secetă și inundații.",
+      "article": "anexa II, A.3.1–A.3.3, A.3.7.4 și A.3.8",
+      "quote": "Implementarea măsurilor de restaurare pe minimum 30% din suprafața turbăriilor drenate identificate",
+      "weight": 3
+    },
+    {
+      "text": "Obligă publicarea tuturor proiectelor finanțate, cu beneficiari, sume, indicatori și stadiu; cetățenii pot urmări destinația banilor și rezultatele promise.",
       "article": "art. 1 alin. (6)",
       "quote": "Toate proiectele finanțate pentru implementarea Strategiei naționale se publică într-un registru electronic care cuprinde beneficiarii, valoarea finanțării, indicatorii și stadiul implementării.",
       "weight": 3
     },
     {
-      "text": "Strategia nu poate fi folosită direct pentru interdicții sau obligații. Pentru orice restricție e nevoie de o lege separată, ceea ce dă siguranță juridică proprietarilor și firmelor.",
-      "article": "art. 1 alin. (2)",
-      "quote": "Strategia națională și Planul național de acțiune au caracter programatic și nu pot constitui temei direct pentru instituirea de obligații, interdicții sau restrângeri",
-      "weight": 2
-    },
-    {
-      "text": "Restricțiile noi pe terenuri private sau activități economice cer bază legală expresă și proporționalitate. Compensațiile se acordă acolo unde legea le prevede.",
-      "article": "art. 2",
-      "quote": "nu poate determina instituirea unor restricții suplimentare asupra proprietății private, utilizării terenurilor sau desfășurării activităților economice legale fără existența unei baze legale exprese",
-      "weight": 2
-    },
-    {
-      "text": "Măsurile care afectează economia sau proprietatea se aplică doar după un studiu de impact economic și social și după consultarea publicului.",
-      "article": "art. 1 alin. (3)",
-      "quote": "Măsurile prevăzute în Planul național de acțiune care afectează activități economice sau dreptul de proprietate se aplică numai după realizarea unei analize de impact economic și social și organizarea consultării publice.",
-      "weight": 2
-    },
-    {
-      "text": "Ministerul Mediului raportează anual Parlamentului ce s-a realizat, din ce bani și cu ce efecte economice și sociale. Parlamentul poate controla astfel implementarea.",
-      "article": "art. 1 alin. (5)",
+      "text": "Impune raportare anuală către Parlament și evaluare la doi ani, completate de evaluare finală cu sprijin independent; permite identificarea întârzierilor și corectarea măsurilor.",
+      "article": "art. 1 alin. (5) și (7); anexa I, cap. 7.2",
       "quote": "Ministerul Mediului, Apelor și Pădurilor prezintă anual Parlamentului un raport privind implementarea Strategiei naționale, gradul de realizare a indicatorilor, sursele de finanțare utilizate",
+      "weight": 3
+    },
+    {
+      "text": "Prevede compensații pentru utilizatorii eligibili ai terenurilor agricole și forestiere afectate de conservare; distribuie mai echitabil costul protejării naturii și poate reduce conflictele cu proprietarii.",
+      "article": "art. 2; anexa I, A1 și A3; anexa II, A.1.5.1–A.1.5.2",
+      "quote": "Asigurarea plăților compensatorii pentru toți utilizatorii eligibili de terenuri agricole și forestiere din-siturile Natura 2000.",
+      "weight": 3
+    },
+    {
+      "text": "Prevede registru, avertizare timpurie, intervenții rapide și controale pentru speciile invazive; poate limita pagubele asupra naturii, agriculturii și sănătății.",
+      "article": "anexa II, B.2.1–B.2.3",
+      "quote": "Declanșarea de intervenții rapide pentru sesizările cu risc ecologic ridicat, în termen de maximum 30 de zile de la raportare;",
+      "weight": 3
+    },
+    {
+      "text": "Leagă protecția speciilor de evaluări științifice validate, o bază de date și planuri de conservare; actualizarea listelor poate orienta intervențiile către speciile care au nevoie de ele.",
+      "article": "anexa II, A.2.1.1–A.2.2.2",
+      "quote": "Instituirea unui mecanism normativ flexibil de actualizare a listelor de specii protejate, pe baza evaluărilor științifice validate",
+      "weight": 3
+    },
+    {
+      "text": "Prevede protecție strictă pentru pădurile valoroase validate, limitarea exploatării comerciale în parcurile naționale, controale forestiere și sprijin pentru certificare; combină conservarea cu stimulente pentru proprietari.",
+      "article": "anexa II, A.1.1.1, A.1.1.3 și B.1.2.1–B.1.2.3",
+      "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Prevede cooperare împotriva traficului cu specii, recuperarea costurilor de la responsabili și centre pentru animale rănite ori confiscate; reduce povara asupra bugetului și a organizațiilor de salvare.",
+      "article": "anexa II, A.2.3.1–A.2.3.3",
+      "quote": "Adoptarea unui mecanism legal funcțional prin care costurile de repatriere și întreținere să fie recuperate de la contravenienți sau infractori.",
       "weight": 2
     },
     {
-      "text": "Comunitățile locale sunt întrebate înainte de măsurile care le afectează. Avizul e doar consultativ, are termen de 60 de zile, iar tăcerea consiliului nu blochează procesul.",
-      "article": "art. 3",
-      "quote": "Autoritățile publice competente au obligația solicitării unui aviz consultativ, prin hotărâre de consiliu",
+      "text": "Prevede planuri de înverzire, menținerea spațiilor verzi și a coronamentului arborilor, centuri verzi și refacerea zonelor urbane degradate; poate îmbunătăți sănătatea și confortul locuitorilor.",
+      "article": "anexa II, A.3.4.1–A.3.4.3",
+      "quote": "Menținerea suprafeței spațiilor verzi urbane și a acoperirii coronamentului arborilor până în 2030 și creșterea progresivă a acestora după 2030",
       "weight": 2
     },
     {
-      "text": "Peste cerințele UE se pot impune sarcini doar prin lege votată în Parlament, cu studiu de impact pe energie, transporturi și construcții. Asta limitează costurile adăugate de birocrație.",
-      "article": "art. 5 teza a II-a",
-      "quote": "Măsurile care depășesc aceste cerințe se pot institui numai prin lege, cu întocmirea analizei de impact",
+      "text": "Sprijină agricultura extensivă, soiurile și rasele locale prin stimulente și conservare, iar practicile intensive prin standarde pentru sol și peisaj; oferă fermierilor instrumente pentru activități favorabile naturii.",
+      "article": "anexa I, B1.4; anexa II, B.1.4.1.1 și B.1.4.2.1",
+      "quote": "Sprijinirea activă a soiurilor / raselor locale, prin: scheme financiare, programe de conservare in-situ și ex-situ, integrarea în lanțuri scurte de aprovizionare",
       "weight": 2
     },
     {
-      "text": "Proiectele strategice nu pot fi blocate fără o evaluare individuală și motivată. Legea reafirmă astfel regula existentă împotriva blocajelor arbitrare.",
-      "article": "art. 1 alin. (4)",
-      "quote": "decât în baza unei evaluări individuale și motivate, realizate potrivit legii",
-      "weight": 1
+      "text": "Prevede cofinanțare pentru proiecte europene, pregătirea proiectelor prioritare și evaluarea programelor AFM; poate crește absorbția fondurilor și eficiența cheltuielilor.",
+      "article": "anexa II, D.1.1.1–D.1.2.2",
+      "quote": "AFM va implementa un mecanism standardizat de monitorizare și evaluare pentru toate programele dedicate biodiversității.",
+      "weight": 2
     },
     {
-      "text": "Strategia se reevaluează la doi ani, iar Guvernul propune actualizări când indicatorii sau contextul european o cer. Documentul nu rămâne înghețat cinci ani.",
-      "article": "art. 1 alin. (7)",
-      "quote": "Strategia națională se evaluează la fiecare doi ani, iar Guvernul prezintă Parlamentului propuneri de actualizare",
-      "weight": 1
+      "text": "Prevede inventarierea băncilor de gene și colecțiilor biologice și standarde pentru instituțiile de conservare; poate preveni pierderea resurselor genetice și îmbunătăți bunăstarea animalelor captive.",
+      "article": "anexa II, A.4.1.1–A.4.1.2",
+      "quote": "includ principii privind conservarea diversității genetice, bunăstarea animalelor și educația publicului",
+      "weight": 2
+    },
+    {
+      "text": "Prevede integrarea biodiversității în urbanism și investiții, evaluarea serviciilor naturii și reguli pentru vehiculele off-road în zone sensibile; poate preveni fragmentarea și degradarea habitatelor.",
+      "article": "anexa II, B.1.a.1–B.1.a.2, B.1.1.1.1–B.1.1.1.3 și B.1.6.1.1",
+      "quote": "Elaborarea și adoptarea unui cadru normativ privind circulația vehiculelor off-road în ariile naturale și zonele sensibile din punct de vedere ecologic.",
+      "weight": 2
+    },
+    {
+      "text": "Prevede revizuirea regulilor de recoltare și capturare, bune practici și trasabilitate digitală pentru speciile valorificate economic; poate reduce supraexploatarea și comerțul ilegal.",
+      "article": "anexa II, B.1.3.1.1–B.1.3.1.4",
+      "quote": "Îmbunătățirea transparentizări i și trasabilității acțiunilor de vânare și comercializare a speciilor sălbatice",
+      "weight": 2
+    },
+    {
+      "text": "Prevede certificare turistică, monitorizarea vizitatorilor și acces controlat în zone fragile; poate susține veniturile locale fără degradarea atracțiilor naturale.",
+      "article": "anexa II, B.1.5.1.1–B.1.5.1.4",
+      "quote": "Stabilirea capacității de suport ecologic și aplicarea măsurilor de limitare a accesului în traseele și atracțiile turistice sensibile din ariile protejate;",
+      "weight": 2
+    },
+    {
+      "text": "Prevede protejarea cunoștințelor tradiționale și urmărirea accesului la resurse genetice și a împărțirii beneficiilor; poate proteja contribuția comunităților și valorificarea responsabilă a patrimoniului biologic.",
+      "article": "anexa II, B.3.1–B.3.2 și C.1.1.1–C.1.1.3",
+      "quote": "Aplicarea cadrului național privind accesul la resurse genetice și împărțirea beneficiilor rezultate din utilizarea acestora, în conformitate cu Protocolul de la Nagoya",
+      "weight": 2
+    },
+    {
+      "text": "Prevede o platformă publică de informare, sinteze științifice anuale, educație, formare profesională și voluntariat; poate îmbunătăți deciziile publice și participarea cetățenilor.",
+      "article": "anexa II, D.2.1.1–D.2.1.2 și D.3.1–D.3.3",
+      "quote": "Publicarea de informații accesibile privind specii, habitate, arii naturale protejate și măsuri de conservare;",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Măsurile sunt plafonate la minimul cerut de UE. Obligațiile din tratate internaționale neeuropene (Ramsar, Berna, Carpatică) și ariile protejate pur naționale pot cere lege separată pentru fiecare pas.",
-      "article": "art. 5",
-      "quote": "Măsurile prevăzute în anexe nu pot institui în sarcina persoanelor fizice și juridice obligații, restricții sau sarcini financiare care depășesc cerințele rezultate din actele obligatorii ale Uniunii Europene în materie.",
+      "text": "Declară fără efect restricțiile agricole Natura 2000 până la finanțarea compensațiilor, fără a exclude restricțiile existente; poate slăbi protecția obligatorie și permite invocarea clauzei în litigii.",
+      "article": "art. 1 alin. (2), art. 6; anexa I, cap. 6.2, B1.4 și cap. 7.4",
+      "quote": "În lipsa operaționalizării mecanismului de compensare, restricțiile respective nu produc efecte juridice asupra utilizatorilor de terenuri agricole.",
       "weight": 3
     },
     {
-      "text": "Nu e clar ce măsuri „produc efecte” asupra comunităților, câte consilii trebuie întrebate și ce se întâmplă dacă avizul nu e cerut. Neclaritatea deschide calea procesuluilor de anulare și a blocajelor.",
-      "article": "art. 3",
-      "quote": "anterior adoptării măsurilor prevăzute în Planul național de acțiune care produc efecte asupra comunităților locale/județene",
+      "text": "Condiționează desemnările de criterii economice, priorități de infrastructură și pregătirea compensațiilor; pentru Natura 2000, acestea riscă să blocheze selecția justificată ecologic.",
+      "article": "anexa I, cap. 6.2, A1 și B1.6; anexa II, A.1.1.1",
+      "quote": "identificarea, desemnarea și extinderea noilor arii naturale protejate se realizează exclusiv pe baza unor metodologii și criterii științifice și socio-economice clare, transparente și obiective",
+      "weight": 3
+    },
+    {
+      "text": "Avizul local este consultativ în articol, dar condiție în anexă; hotărârea este numită normativă fără clarificări, iar analizele multianuale pot întârzia desemnările și alimenta interpretarea unui veto local.",
+      "article": "art. 3; anexa II, A.1.1.1",
+      "quote": "se realizează numai cu avizul unităților administrativ teritoriale implicate, pe baza unei analize de impact multi-dimensionale",
+      "weight": 3
+    },
+    {
+      "text": "Introduce excepții largi pentru proiecte de interes național și prioritatea generală a securității naționale; fără delimitări, pot fi invocate pentru evitarea măsurilor de conservare și a evaluărilor necesare.",
+      "article": "art. 1 alin. (4); anexa I, cap. 3 și cap. 6.2, B1.6",
+      "quote": "Măsurile menționate nu afecteze politicile și proiectele de dezvoltare din sectoarele transport, energie și exploatarea resurselor neregenerabile, de interes public național",
+      "weight": 3
+    },
+    {
+      "text": "Plafonul pentru pesticide și nutrienți poate permite creșterea consumului, iar formulele se contrazic; comparația cu reziduurile alimentare nu măsoară același lucru și nu garantează înjumătățirea riscului.",
+      "article": "anexa I, cap. 7.1.1, tabelul 3, Ținta 7",
+      "quote": "plafonul național de referință pentru perioada 2026-2030 se stabilește la nivelul mediei aritmetice dintre:",
+      "weight": 3
+    },
+    {
+      "text": "Stabilește 25% protecție și 5% protecție strictă, sub reperele UE invocate de 30% și 10%, și rescrie greșit ținta ONU; necorelarea poate afecta biodiversitatea și acceptarea jalonului PNRR.",
+      "article": "anexa I, A1, cap. 6.3 și tabelul 3, Ținta 3; anexa II, A.1.1.1",
+      "quote": "pentru atingerea țintelor de 25% suprafață protejată și 5 % protecție strictă până în 2030.",
+      "weight": 3
+    },
+    {
+      "text": "Condiționează reducerea pesticidelor de alternative viabile și conservarea agricolă de păstrarea producției; fără termene și delimitări pentru obligațiile UE, măsurile necesare pot fi amânate pe termen nedefinit.",
+      "article": "anexa I, cap. 6.1, principiul 7 și B1.4; anexa II, B.1.4.1–B.1.4.2",
+      "quote": "Măsurile privind reducerea utilizării produselor de protecție a plantelor vor fi implementate numai atunci când există alternative eficiente, omologate și viabile din punct de vedere tehnic și economic pentru fermieri.",
+      "weight": 3
+    },
+    {
+      "text": "Exclude din inventarul râurilor barierele autorizate sau folosite și protejează inclusiv unele amplasamente energetice viitoare; planul nu programează îndepărtarea efectivă necesară țintei de circa 1.000 km.",
+      "article": "anexa I, A3 și cap. 7.4, tabelul 6; anexa II, A.3.5",
+      "quote": "Inventarul cuprinde exclusiv barierele abandonate, nefuncționale ori fără deținător identificabil.",
+      "weight": 3
+    },
+    {
+      "text": "Nu estimează costurile și nu asigură finanțare multianuală, deși promite compensații integrale și cofinanțare pentru toate proiectele eligibile; aplicarea măsurilor poate rămâne blocată din lipsă de bani.",
+      "article": "anexa I, cap. 6.1, B1.4 și cap. 8; anexa II, A.1.5 și D.1.1.1",
+      "quote": "urmând ca necesarul concret de resurse să fie stabilit la nivelul documentațiilor de implementare",
+      "weight": 3
+    },
+    {
+      "text": "Calendarul lasă planul de restaurare până în 2030, față de termenul UE din septembrie 2026; monitorizarea polenizatorilor la doi ani și alinierea listelor invazive în 12 luni lasă alte necorelări cu obligațiile descrise.",
+      "article": "anexa I, cap. 4.2.2; anexa II, A.3.1.1, A.3.6.1 și B.2.2.2",
+      "quote": "România trebuie să transmită proiectul planului național de restaurare până la 1 septembrie 2026.",
+      "weight": 3
+    },
+    {
+      "text": "Cere ca actualizarea protecției teritoriale să nu afecteze documentațiile și actele deja emise, inclusiv certificatele de urbanism; această exceptare fără termen poate perpetua soluții incompatibile cu protecția naturii.",
+      "article": "anexa I, cap. 7.4, tabelul 6, modificarea Legii nr. 5/2000",
+      "quote": "Actualizarea nu afectează planurile de amenajare a teritoriului și documentațiile de urbanism aprobate, certificatele de urbanism și autorizațiile de construire emise anterior intrării ei în vigoare.",
       "weight": 2
     },
     {
-      "text": "Aproape orice măsură de conservare „afectează” o activitate economică, așa că studiul și consultarea devin obligatorii peste tot. Pot apărea întârzieri și riscul de a rata termenele UE.",
-      "article": "art. 1 alin. (3)",
-      "quote": "care afectează activități economice sau dreptul de proprietate se aplică numai după realizarea unei analize de impact economic și social",
+      "text": "Prevede planuri de înverzire numai pentru localități cu peste 20.000 de locuitori; nu explică acoperirea localităților mai mici și corelarea pragului cu definițiile europene ale ecosistemelor urbane.",
+      "article": "anexa I, cap. 6.3; anexa II, A.3.4.2",
+      "quote": "Elaborarea planurilor de înverzire urbană pentru orașele cu peste 20.000 locuitori",
       "weight": 2
     },
     {
-      "text": "„Interes strategic” nu e definit, mai ales în agricultură. Eticheta poate fi folosită pentru presiuni asupra evaluărilor de mediu, deși articolul doar reia regula existentă.",
-      "article": "art. 1 alin. (4)",
-      "quote": "nu poate conduce la suspendarea sau blocarea proiectelor de interes strategic național ori european în domeniul energiei, transporturilor, agriculturii și infrastructurii",
+      "text": "Prezintă cifre incompatibile despre situri și starea speciilor, fără reconciliere clară; de exemplu, 268 de situri cu plan plus încă 27 devin un total de 278, ceea ce slăbește baza priorităților și bugetelor.",
+      "article": "anexa I, cap. 5.1–5.2 și cap. 6.2, A1–A2",
+      "quote": "iar în total un număr de 278 de SCI-uri/SAC-uri",
       "weight": 2
     },
     {
-      "text": "Un aviz despre o măsură concretă nu poate fi, prin natura lui, act normativ. Legea nu spune nici când e competent consiliul local și când cel județean, ceea ce creează confuzie juridică.",
-      "article": "art. 3",
-      "quote": null,
-      "weight": 1
+      "text": "Folosește frecvent indicatori de tip realizat/nerealizat și ținte fără praguri sau valori de referință; adoptarea unor acte poate apărea drept progres fără îmbunătățiri măsurabile în natură.",
+      "article": "anexa I, cap. 6.3 și 7.1–7.2; anexa II, A.1.2.1, A.2.2.2, B.1.2.2.1 și D.1.3.2",
+      "quote": "Crearea și ocuparea unui număr suficient de posturi noi pentru control forestier, raportat la suprafața fondului forestier",
+      "weight": 2
     },
     {
-      "text": "Termenul de 60 de zile nu are excepție pentru măsuri urgente, de exemplu eradicarea rapidă a speciilor invazive cerută de UE.",
-      "article": "art. 3",
-      "quote": "Consiliul are obligația de a se pronunța prin hotărâre în maximum 60 de zile",
-      "weight": 1
-    },
-    {
-      "text": "Registrul proiectelor nu are o instituție responsabilă, un termen de înființare sau sancțiuni. Riscă să rămână doar pe hârtie.",
+      "text": "Nu stabilește administratorul registrului proiectelor, termenul de pornire și frecvența actualizării; obligația de transparență poate fi îndeplinită târziu sau prin informații rămase neactualizate.",
       "article": "art. 1 alin. (6)",
       "quote": "se publică într-un registru electronic care cuprinde beneficiarii, valoarea finanțării, indicatorii și stadiul implementării",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Compensațiile pentru proprietari sunt doar cele deja prevăzute de alte legi. Articolul pare să promită mai mult decât oferă în realitate.",
-      "article": "art. 2",
-      "quote": "acordarea, după caz, a măsurilor compensatorii prevăzute de lege",
-      "weight": 1
-    },
-    {
-      "text": "Anexa vorbește de o țintă de 5% protecție strictă, iar expunerea de motive de 10%. Nu e clar ce țintă națională își asumă de fapt România.",
-      "article": "anexa nr. I, cap. 3",
-      "quote": "respectiv a zonelor prioritare pentru biodiversitate (pentru obiectivul 5 % protecție strictă)",
+      "text": "Trimiterile și denumirile sunt necorelate: apar alt număr de regulament, altă ordonanță, categorii IUCN diferite și hotărâre de Guvern indicată drept ordin; acestea pot orienta greșit aplicarea.",
+      "article": "anexa I, A.3.1 și tabelul 6; anexa II, A.1.1.3, A.1.1.8 și A.3.5.2",
+      "quote": "Elaborarea, adoptarea și implementarea Planului Național de Restaurare, în conformitate cu Regulamentul (UE) 2024/1191",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "La art. 5, plafonul trebuie să includă și tratatele ratificate de România și procedurile existente de desemnare a ariilor protejate. Art. 3 trebuie să definească măsurile vizate și consiliul competent, să renunțe la „caracter normativ” și să permită excepții pentru urgențe.",
-    "removes": [
-      0,
-      1,
-      4,
-      5
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 1.8
-  },
+  "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 18
+    "checked": 35,
+    "verified": 34,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

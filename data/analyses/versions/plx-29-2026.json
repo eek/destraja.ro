@@ -1,37 +1,45 @@
 {
   "slug": "plx-29-2026",
   "billId": "Pl-x 29/2026",
-  "updatedAt": "2026-10-29T13:51:06.700Z",
+  "updatedAt": "2026-11-26T12:10:48.240Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/20/9/pl8.pdf",
       "source": "cdep.ro",
-      "riskScore": 7.7,
+      "riskScore": 8,
       "riskLevel": "red",
-      "plainTitle": "Prezență obligatorie la CCR, dar încetarea mandatelor trece la politicieni",
-      "summaryTlDr": "Scopul e legitim: boicotul cvorumului și lipsa abținerii în cauze care îi privesc pe judecători sunt probleme reale. Dar pct. 7 mută la Parlament și la Președinte constatarea încetării mandatului judecătorilor CCR, inclusiv pentru «încălcări grave». Asta lovește direct inamovibilitatea garantată de art. 145 din Constituție.",
+      "plainTitle": "Judecătorii CCR: 10% din salariu pe absență, iar cine i-a numit le poate încheia mandatul",
+      "summaryTlDr": "Scopul e legitim: Curtea să nu mai poată fi blocată prin absențe, iar judecătorii în conflict de interese să se abțină. Miezul proiectului însă mută decizia de încetare a mandatului judecătorilor CCR de la plenul Curții la Camera Deputaților, Senat și Președinte, adică la cei care i-au numit. Asta lovește în inamovibilitatea garantată de art. 145 din Constituție și dă politicului o pârghie asupra instanței care îi judecă legile.",
       "scores": {
-        "agy": 8,
-        "claude": 7,
+        "agy": null,
+        "claude": 8,
         "codex": 8
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl029_plx_29_2026_cd.pdf",
       "source": "cdep.ro",
-      "riskScore": 7.3,
+      "riskScore": 8.7,
       "riskLevel": "red",
-      "plainTitle": "Judecătorii CCR care lipsesc de la ședințe: tăieri din salariu și demitere votată de politicieni",
-      "summaryTlDr": "Ținta e reală: boicotul ședințelor și judecătorii care decid în propria cauză. Remediul este însă periculos, pentru că Camera, Senatul și Președintele ar putea scoate din funcție judecători CCR printr-un act politic, fără majoritate specială, fără audiere și fără cale de atac. Prezența obligatorie și abținerea pot rămâne, dar revocarea politică ar trebui eliminată.",
+      "plainTitle": "Judecătorii CCR obligați să vină la ședințe, iar Parlamentul și Președintele le pot constata încetarea mandatului",
+      "summaryTlDr": "Obligația de prezență și cea de abținere la conflict de interese sunt rezonabile. Pct. 8 mută însă de la Plenul Curții la Camera Deputaților, Senat și Președinte decizia asupra încetării mandatului judecătorilor, inclusiv pentru «încălcarea gravă» a obligațiilor. Asta deschide calea revocării politice a judecătorilor constituționali.",
       "scores": {
-        "agy": 7,
-        "claude": 7,
-        "codex": 8
-      }
+        "agy": 9,
+        "claude": 8,
+        "codex": 9
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,90 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Adoptat tacit de Cameră, neschimbat: Parlamentul și Președintele constată încetarea mandatului la CCR",
-      "summary": "Camera a adoptat tacit proiectul în forma inițială. S-au corectat doar antetul și numerotarea. Rămân aceleași riscuri: Parlamentul și Președintele pot constata încetarea mandatului judecătorilor CCR, iar președintele Curții le taie singur indemnizația.",
+      "headline": "Camera a adoptat tacit textul inițiatorului: aceleași riscuri pentru independența Curții Constituționale",
+      "summary": "Camera nu a schimbat nimic de fond: textul s-a considerat adoptat în forma inițiatorului, după expirarea termenului; s-au corectat doar numerotări. Rămân încetarea mandatului judecătorilor decisă de politicieni și reducerile de indemnizație date de președintele Curții.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Camera, Senatul sau Președintele constată încetarea mandatului judecătorului pe care l-au numit",
+            "text": "Camera, Senatul sau Președintele decid încetarea mandatului, nu plenul Curții",
             "major": true,
             "article": "art. 67 alin. (3)"
           },
           {
-            "text": "Fără majoritate specială, audierea judecătorului sau cale de atac la încetarea mandatului",
+            "text": "Autoritățile politice pot aprecia „încălcarea gravă” a obligațiilor: revocare de facto a judecătorilor",
             "major": true,
-            "article": "art. 67 alin. (3)"
+            "article": "art. 67 alin. (1) lit. c) și alin. (3)"
           },
           {
-            "text": "Încălcarea gravă a noilor obligații, inclusiv abținerea, e judecată de un for politic",
-            "major": true,
-            "article": "art. 64 lit. a¹), a²), g) și art. 67 alin. (1) lit. c)"
-          },
-          {
-            "text": "Președintele CCR decide singur dacă absența unui coleg e justificată",
-            "major": true,
-            "article": "art. 9 alin. (1) lit. d¹)"
-          },
-          {
-            "text": "Tăiere de 10% pe absență, cumulativă, fără plafon, procedură contradictorie sau contestație",
+            "text": "Președintele Curții taie 10% din indemnizație la fiecare absență, fără plafon, apărare sau contestare",
             "major": true,
             "article": "art. 9 alin. (1) lit. e¹)"
           },
           {
-            "text": "Absențele președintelui Curții nu sunt verificate de nimeni",
-            "major": true,
-            "article": "art. 9 alin. (1)"
-          },
-          {
-            "text": "Misiunile oficiale, concediul de odihnă sau evenimentele de familie devin absențe sancționabile",
+            "text": "Doar boala, cazul fortuit, forța majoră justifică absența; misiunile oficiale și abținerea nu",
             "major": true,
             "article": "art. 9 alin. (1) lit. d¹)"
           },
           {
-            "text": "Mandatul încetează după 90 de zile de incapacitate; concediul medical permite 183",
+            "text": "Președintele verifică singur motivele colegilor, iar absențele lui nu le verifică nimeni",
             "major": true,
+            "article": "art. 9 alin. (1) lit. d¹)"
+          },
+          {
+            "text": "Trei absențe consecutive nemotivate pot aduce pierderea mandatului, cu motive admise foarte restrânse",
+            "major": true,
+            "article": "art. 67 alin. (1) lit. b)"
+          },
+          {
+            "text": "Mandatul poate înceta după 90 de zile de boală, față de 6 luni azi",
+            "major": true,
+            "article": "art. 67 alin. (1) lit. b)"
+          },
+          {
+            "text": "Conflict de interese nedefinit; multe abțineri pot lăsa Curtea fără cvorum",
+            "major": true,
+            "article": "art. 64 lit. g)"
+          },
+          {
+            "text": "Obligația de abținere contrazice interdicția de abținere de la vot, rămasă neschimbată",
+            "major": false,
+            "article": "art. 64 lit. c) și g)"
+          },
+          {
+            "text": "Formularea lit. b) poate face din absențe o formă de incompatibilitate",
+            "major": false,
             "article": "art. 67 alin. (1) lit. b)"
           }
         ],
         "good": [
           {
-            "text": "Prezența la Plen devine obligatorie, iar absențele se justifică în scris",
-            "major": true,
-            "article": "art. 52 alin. (1); art. 64 lit. a¹), a²)"
-          },
-          {
-            "text": "Judecătorii trebuie să se abțină în scris când au conflict de interese",
+            "text": "Obligația de abținere în caz de conflict de interese, utilă în principiu",
             "major": true,
             "article": "art. 64 lit. g)"
+          },
+          {
+            "text": "Prezența la Plen devine obligație expresă, iar absențele se justifică în scris",
+            "major": false,
+            "article": "art. 52 alin. (1), art. 64 lit. a¹)-a²)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 12,
+        "added": 11,
         "removed": 9,
-        "same": 0.54
+        "same": 0.58
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:38:04.807Z"
+      "schema": 4,
+      "basis": {
+        "a": "472475503203c981",
+        "b": "ae0cd1c0dd5e71c5",
+        "findings": "1e0da34c6d9cc8c2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:10:48.240Z"
     }
   ]
 }

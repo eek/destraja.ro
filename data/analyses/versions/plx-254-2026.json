@@ -1,7 +1,7 @@
 {
   "slug": "plx-254-2026",
   "billId": "PL-x 254/2026",
-  "updatedAt": "2026-11-11T13:21:57.580Z",
+  "updatedAt": "2026-11-26T12:05:34.356Z",
   "plan": [
     "initiator",
     "senat",
@@ -16,12 +16,14 @@
       "riskScore": 1,
       "riskLevel": "green",
       "plainTitle": "Târgoviște primește titlul simbolic de „Oraș Voievodal”",
-      "summaryTlDr": "Este o lege pur simbolică, de un singur articol, fără drepturi, obligații, taxe sau costuri, așa că riscul e practic nul. Singurele observații privesc lipsa unei precizări despre efectele titlului și câteva erori istorice din expunerea de motive.",
+      "summaryTlDr": "Lege pur simbolică, de un singur articol, fără costuri, obligații sau sancțiuni pentru nimeni. Singurul lucru discutabil e o formulare istorică superlativă pusă direct în textul legii.",
       "scores": {
-        "agy": 1,
+        "agy": null,
         "claude": 1,
         "codex": 1
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -30,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Târgoviștea primește oficial titlul onorific de „Oraș Voievodal”",
-      "summaryTlDr": "Lege pur simbolică și inofensivă: un singur articol, fără obligații, taxe, sancțiuni sau cheltuieli. Riscul juridic este practic nul. Singura problemă reală este o formulare istorică prea largă, care poate fi corectată ușor.",
+      "plainTitle": "Târgoviște primește titlul simbolic de „Oraș Voievodal”",
+      "summaryTlDr": "Lege pur simbolică, de un singur articol: recunoaște oficial trecutul Târgoviștei de capitală a Țării Românești. Nu aduce bani, obligații sau sancțiuni pentru nimeni, deci riscul practic e zero. Singurul cusur e că titlul nu are niciun efect juridic concret.",
       "scores": {
-        "agy": 1,
+        "agy": null,
         "claude": 1,
         "codex": 1
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl254_cd254_26_(3).pdf",
       "source": "cdep.ro",
-      "riskScore": 1.3,
+      "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Târgoviște primește titlul onorific de „Oraș Voievodal”",
-      "summaryTlDr": "Lege pur simbolică: un titlu onorific pentru fosta capitală a Țării Românești, fără obligații, taxe, sancțiuni sau bani publici. Riscul practic e nul. Singurul minus este că legea nu spune explicit că titlul nu are efecte juridice.",
+      "plainTitle": "Târgoviștea primește oficial titlul de „Oraș Voievodal”",
+      "summaryTlDr": "Lege pur simbolică, cu un singur articol. Nu creează obligații, taxe, sancțiuni sau cheltuieli. Riscul este practic nul; singura scăpare este că textul final nu mai spune explicit că titlul e doar onorific.",
       "scores": {
         "agy": 1,
         "claude": 1,
-        "codex": 2
-      }
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,40 +65,68 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițială; articolul unic are aceleași cuvinte",
-      "summary": "Senatul a adoptat proiectul tacit, fără modificări. Acum diferă doar antetul, ghilimelele din jurul titlului și formula de adoptare. Articolul unic rămâne pur declarativ și nu creează obligații, sancțiuni sau costuri.",
-      "changes": [],
+      "headline": "Textul legii rămâne același; Senatul l-a adoptat tacit, fără vot, în forma inițiatorului",
+      "summary": "Articolul unic are aceleași cuvinte: Târgoviștea primește titlul simbolic de Oraș Voievodal, fără bani, obligații sau sancțiuni. Acum s-au schimbat doar antetul și formula finală: Senatul a adoptat textul tacit, fără vot. Pentru cetățeni și firme nu se schimbă nimic.",
+      "changes": [
+        {
+          "title": "Senatul a adoptat textul tacit, fără vot",
+          "text": "Inițial, formula finală spunea că legea a fost adoptată de Parlament. Acum textul e considerat adoptat de Senat după depășirea termenului (art. 75 alin. (2) din Constituție). Conținutul nu se schimbă.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "Această lege a fost adoptată de Parlamentul României cu respectarea prevederilor art. 75 și ale art. 76 alin. (2) din Constituția României.",
+          "after": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2) teza a III-a din Constituția României, republicată.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Propunerea legislativă devine proiect de lege la Senat",
+          "text": "Antetul nu mai este cel al unei propuneri legislative, ci cel al unei legi adoptate de Senat. S-a corectat și formularea „pentru privind”. Schimbarea este doar de formă.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "ROMÂNIA PARLAMENTUL ROMÂNIEI CAMERA DEPUTAȚILOR SENAT Propunere legislativă pentru privind conferirea titlului simbolic de „Oraș Voievodal” municipiului Târgoviște.",
+          "after": "PARLAMENTUL ROMÂNIEI SENAT LEGE pentru conferirea titlului simbolic de Oraș Voievodal municipiului Târgoviște Senatul adoptă prezentul proiect de lege",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
       "remaining": {
         "problems": [
           {
-            "text": "„Principal centru al Evului Mediu românesc” ignoră Moldova și Transilvania, afirmație contestabilă",
+            "text": "Numește Târgoviștea principal centru al Evului Mediu românesc, afirmație superlativă discutabilă",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Adoptat tacit de Senat, fără dezbatere de fond în prima cameră",
+            "text": "Nu spune cum poate fi folosit titlul: stemă, documente oficiale, promovare",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Promisiunile din expunere despre fonduri și circuite turistice nu apar în lege",
             "major": false,
             "article": null
           },
           {
-            "text": "Expunerea de motive are erori istorice și o trimitere neverificată la Legea 361/2018",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Avantajele promise în expunere, ca finanțările sau programele culturale, lipsesc din lege",
+            "text": "Senatul nu a dezbătut și nu a votat textul, adoptat tacit",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Nu impune cheltuieli, obligații sau sancțiuni pentru cetățeni, firme ori autorități",
-            "major": true,
+            "text": "Nu schimbă statutul administrativ al municipiului și nu modifică alte legi",
+            "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Recunoaște simbolic rolul Târgoviștei de fostă capitală domnească a Țării Românești",
+            "text": "Nu cheltuie bani publici și nu impune obligații sau sancțiuni nimănui",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Recunoaște corect rolul de fostă capitală domnească a Țării Românești",
             "major": false,
             "article": "art. unic"
           }
@@ -106,19 +140,25 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:21:10.992Z"
+      "basis": {
+        "a": "d1f79a19d195a769",
+        "b": "3a75eef0ffa71228",
+        "findings": "7eba425d448068f9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:04:47.475Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Dispare „titlu simbolic”: Târgoviște e „declarată” Oraș Voievodal, „important”, nu „principal” centru",
-      "summary": "Camera a reformulat articolul unic. Târgoviște este acum „declarată” Oraș Voievodal, fără cuvântul „simbolic”, și e numită „important”, nu „principal” centru medieval. Legea rămâne pur onorifică: nu aduce obligații, costuri sau sancțiuni.",
+      "headline": "Legea nu mai numește titlul „simbolic” și descrie mai prudent rolul istoric; efectele rămân aceleași",
+      "summary": "Acum Târgoviște e „declarat” Oraș Voievodal, fără cuvântul „simbolic”, iar rolul lui istoric e descris mai prudent. Legea tot nu dă bani, drepturi sau obligații nimănui, deci pentru cetățeni și firme nu se schimbă nimic.",
       "changes": [
         {
-          "title": "Nu mai scrie că titlul este simbolic",
-          "text": "Articolul unic nu mai „conferă titlul simbolic”, ci „declară” orașul Oraș Voievodal. Și titlul legii pierde cuvântul „simbolic”, așa că faptul că titlul e doar onorific reiese numai implicit.",
-          "effect": "mai_rau",
+          "title": "Dispare cuvântul „simbolic” din titlu",
+          "text": "Inițial legea „conferea titlul simbolic”, acum „declară” Târgoviște Oraș Voievodal, și în titlul legii. Tot nu are efecte juridice, dar caracterul doar onorific e spus mai puțin clar.",
+          "effect": "neutru",
           "major": false,
           "article": "art. unic",
           "before": "Se conferă municipiului Târgoviște titlul simbolic de Oraș Voievodal",
@@ -127,30 +167,19 @@
           "afterAbsent": false
         },
         {
-          "title": "„Principal” devine „important” centru medieval",
-          "text": "Articolul unic nu mai spune că Târgoviște a fost „principal centru” al Evului Mediu românesc. Acum o numește „important centru” din spațiul românesc medieval, o formulare mai prudentă istoric.",
+          "title": "Rolul istoric al orașului, descris mai prudent",
+          "text": "În articolul unic, „fostă capitală domnească” devine „fostă reședință domnească și capitală”, iar „principal centru” devine „important centru”. Formularea nouă e mai ușor de susținut istoric.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. unic",
-          "before": "de principal centru politic, administrativ și cultural al Evului Mediu românesc",
-          "after": "de important centru politic, administrativ și cultural din spațiul românesc în perioada medievală",
+          "before": "de fostă capitală domnească a Țării Românești și de principal centru politic, administrativ și cultural al Evului Mediu românesc",
+          "after": "de fostă reședință domnească și capitală a Țării Românești și de important centru politic, administrativ și cultural din spațiul românesc în perioada medievală",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Fostă reședință domnească și capitală",
-          "text": "Articolul unic numește acum Târgoviște „fostă reședință domnească și capitală a Țării Românești”, în loc de „fostă capitală domnească”. Este o precizare fără efecte practice.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. unic",
-          "before": "de fostă capitală domnească a Țării Românești",
-          "after": "de fostă reședință domnească și capitală a Țării Românești",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Votat în Cameră, după adoptarea tacită în Senat",
-          "text": "Inițial, proiectul se considera adoptat tacit de Senat. Acum mențiunea finală arată votul Camerei Deputaților din 16 septembrie 2026. Schimbarea ține doar de procedură.",
+          "title": "Legea a fost votată efectiv, nu adoptată tacit",
+          "text": "Inițial proiectul trecuse de Senat tacit, după depășirea termenului. Acum Camera Deputaților l-a adoptat prin vot, în ședința din 16 septembrie 2026.",
           "effect": "neutru",
           "major": false,
           "article": null,
@@ -163,44 +192,44 @@
       "remaining": {
         "problems": [
           {
-            "text": "Caracterul pur onorific reiese doar implicit, fără cuvântul „simbolic”",
+            "text": "Legea nu spune cum se poate folosi titlul și nici dacă e exclusiv",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Nu precizează ce înseamnă statutul de Oraș Voievodal și nu numește autoritate responsabilă",
+            "text": "Fără cuvântul „simbolic”, caracterul doar onorific al titlului e mai puțin explicit",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Expunerea de motive are erori istorice despre primele tipărituri",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "În Senat a trecut tacit, fără dezbatere de fond",
+            "text": "Expunerea de motive conține afirmații istorice discutabile, care nu intră în lege",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Nu impune obligații, sancțiuni sau costuri și nu are impact asupra bugetului",
+            "text": "Nu alocă bani publici și nu are impact bugetar",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Formulare istorică mai prudentă: „important centru” din spațiul românesc medieval",
+            "text": "Nu impune obligații sau sancțiuni cetățenilor, firmelor ori autorităților",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu schimbă rangul sau statutul administrativ al municipiului",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Articolul nu preia afirmațiile greșite din expunerea de motive",
+            "text": "Formulare istorică mai prudentă: „important centru”, nu „principal centru”",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Camera Deputaților a votat explicit proiectul",
+            "text": "Textul a fost votat efectiv de Camera Deputaților, camera decizională",
             "major": false,
             "article": null
           }
@@ -214,7 +243,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:21:57.580Z"
+      "basis": {
+        "a": "3a75eef0ffa71228",
+        "b": "2c0d8ff4695dae03",
+        "findings": "85069cdcf6fd8ebf",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:05:34.356Z"
     }
   ]
 }

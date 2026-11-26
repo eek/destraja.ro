@@ -1,7 +1,11 @@
 {
   "slug": "plx-449-2026",
   "billId": "PL-x 449/2026",
-  "updatedAt": "2026-10-29T12:46:53.876Z",
+  "updatedAt": "2026-11-26T15:51:11.945Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Câinele nu mai poate sta legat mai mult de 2 ore pe zi: apă și adăpost obligatorii",
-      "summaryTlDr": "Scopul e bun și problema e reală, dar textul e scris în grabă. Are termeni vagi, nu prevede nicio excepție pentru câinii de stână sau de pază, iar noul art. 25^2, așa cum e formulat, poate introduce regula «întâi remediere, apoi amendă» pentru toate animalele, nu doar pentru câini. Merită adoptat doar după corecturi serioase în comisii.",
+      "plainTitle": "Câinii nu mai pot sta legați mai mult de 2 ore pe zi",
+      "summaryTlDr": "Scopul e bun: câinii să nu mai stea toată viața în lanț. Textul e însă scris în grabă: „legare”, „noapte” și „temperaturi extreme” nu sunt definite, iar regula de remediere în 24 de ore e formulată pentru toate animalele. Nu e o lege periculoasă, ci una greu de aplicat corect, care se poate repara la comisii.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/40/9/se493.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Câinii nu mai pot sta legați mai mult de două ore pe zi",
-      "summaryTlDr": "Intenția e bună și necesară: câinele ținut toată viața în lanț scurt devine ilegal. Textul e însă scris în grabă. Regula celor două ore, lanțul metalic obligatoriu și confiscarea automată la a doua abatere vor lovi gospodăriile rurale și vor fi greu de aplicat corect.",
+      "plainTitle": "Câinii nu mai pot fi ținuți legați la lanț mai mult de 2 ore pe zi",
+      "summaryTlDr": "Scopul este legitim și chiar necesar, dar redactarea e stângace. Pragul de 2 ore pe zi transformă peste noapte o practică rurală răspândită în «rău tratament». Textul suprapune amenzi diferite pentru aceeași faptă și impune confiscarea obligatorie a TUTUROR animalelor proprietarului după a doua abatere.",
       "scores": {
         "agy": 5,
-        "claude": 4,
-        "codex": 4
-      }
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,12 +47,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Câini legați greșit: amendă de 300–3.000 lei, iar la a doua abatere se confiscă animalele",
-      "summary": "Acum, regulile de legare a câinilor au amendă clară, 300–3.000 lei, iar a doua abatere aduce confiscarea obligatorie a animalelor. În schimb, nu mai e interzisă legarea noaptea și a puilor sub 6 luni. Per total, riscul de sancțiuni crește.",
+      "headline": "Câine legat peste 2 ore: amendă 300–3.000 lei; la a doua abatere, confiscarea tuturor animalelor",
+      "summary": "Acum regulile de legare a câinilor au amendă proprie de 300–3.000 lei, iar a doua abatere aduce obligatoriu confiscarea animalelor. În schimb, dispar interdicțiile pentru noapte și pentru puii sub 6 luni și e permis lanțul metalic, dar limita de 2 ore rămâne.",
       "changes": [
         {
-          "title": "Confiscarea animalelor devine obligatorie la a doua abatere",
-          "text": "Art. 27 nou: a doua faptă de la art. 5 alin. (4), de pildă legarea peste 2 ore, aduce confiscarea obligatorie a animalelor. Inițial confiscarea era doar posibilă (art. 25² alin. (3)).",
+          "title": "A doua abatere aduce confiscarea obligatorie a animalelor",
+          "text": "Art. 27 rescris: la a doua săvârșire a faptelor de la art. 5 alin. (4), confiscarea animalelor se aplică obligatoriu, pentru adopție sau valorificare. Art. 25² alin. (3) spune doar că „poate” duce la confiscare.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 27",
@@ -54,46 +62,57 @@
           "afterAbsent": false
         },
         {
-          "title": "Amenzi explicite de 300–3.000 lei pentru legarea câinilor",
-          "text": "Art. 26 alin. (1) lit. e) nou: încălcarea regulilor de legare și abuzurile față de câini se amendează cu 300–3.000 lei. Inițial nu exista o amendă anume; alin. (2) fixează 3.000–12.000 lei pentru lit. a)–d).",
+          "title": "Amendă proprie de 300–3.000 lei pentru legarea câinilor",
+          "text": "Art. 26 primește lit. e) și alin. (3): încălcarea regulilor de legare și relele tratamente față de câini se amendează cu 300–3.000 lei. Inițial, textul trimitea doar la sancțiunile „prevăzute de lege”.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 26 alin. (1) lit. e) și alin. (3)",
           "before": null,
-          "after": "Contravențiile prevăzute la alin. (1), lit. e) se sancționează cu amendă de la 300 de lei la 3.000 de lei.",
+          "after": "(3) Contravențiile prevăzute la alin. (1), lit. e) se sancționează cu amendă de la 300 de lei la 3.000 de lei.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Nu mai e interzisă legarea noaptea și a puilor",
-          "text": "Art. 5 alin. (3) lit. c): dispar interdicțiile de noapte și pentru puii sub 6 luni; rămâne doar vremea care poate provoca stres termic, arsuri sau degerături. Mai puține obligații, dar puii pierd protecția.",
+          "title": "Dispare interdicția legării noaptea și a puilor",
+          "text": "Art. 5 alin. (3) lit. c): inițial era interzisă legarea noaptea, pe caniculă sau ger și a puilor sub 6 luni. Acum e interzisă doar pe vreme care poate provoca stres termic, arsuri solare sau degerături.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 5 alin. (3) lit. c)",
-          "before": "Este interzisă legarea câinilor pe timp de noapte, în condiții de temperaturi extreme (caniculă/ger), în cazul puilor cu vârsta mai mică de 6 luni.",
-          "after": "este interzisă legarea câinilor în condiții meteorologice adverse ce pot provoca stres termic, arsuri solare sau degerături",
+          "before": "c) Este interzisă legarea câinilor pe timp de noapte, în condiții de temperaturi extreme (caniculă/ger), în cazul puilor cu vârsta mai mică de 6 luni.",
+          "after": "c) este interzisă legarea câinilor în condiții meteorologice adverse ce pot provoca stres termic, arsuri solare sau degerături.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Lanțul metalic e permis, cu vârtejuri la capete",
-          "text": "Art. 5 alin. (3) lit. b): inițial doar zgardă sau ham; acum e permis și lanțul din zale metalice, ancorat fix sau pe cablu culisant, cu vârtejuri. Formularea amestecă prinderea cu legătura.",
-          "effect": "neutru",
+          "title": "Lanțul metalic devine permis, cu cerințe tehnice",
+          "text": "Art. 5 alin. (3) lit. b): pe lângă zgardă sau ham, e permis și lanțul din zale metalice de minimum 3 m, ancorat sau pe cablu, cu „vârtej” la capete. Inițial erau admise doar zgarda sau hamul.",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. 5 alin. (3) lit. b)",
-          "before": "să fie realizat cu zgardă sau ham adecvat, să aibă o lungime minimă de 3 metri",
+          "before": "b) Sistemul de prindere utilizat trebuie să permită mișcarea liberă a animalului, să fie realizat cu zgardă sau ham adecvat, să aibă o lungime minimă de 3 metri.",
           "after": "să fie realizat cu zgardă, ham sau lanț confecționat din zale metalice, cu lungimea minimă de 3 m; lanțul va fi ancorat la punct fix sau va culisa pe un cablu metallic și va fi prevăzut la extremități cu dispozitive de tip „vârtej”",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Remedierea în 24 de ore privește doar art. 5",
-          "text": "Art. 25² alin. (1): inițial, remedierea obligatorie privea toată legea și «autoritățile competente»; acum doar condițiile de la art. 5, iar măsurile le dispune polițistul competent teritorial.",
-          "effect": "mai_bine",
+          "title": "Remedierea în 24 de ore o dispune polițistul",
+          "text": "Art. 25² alin. (1): termenul de remediere de 24 de ore privește acum doar condițiile de la art. 5, nu toată legea, și îl dă polițistul competent teritorial, nu „autoritățile competente”.",
+          "effect": "neutru",
           "major": false,
           "article": "art. 25² alin. (1)",
           "before": "La prima constatare a nerespectării condițiilor minime de întreținere și protecție prevăzute de prezenta lege, autoritățile competente dispun măsuri de remediere, cu termen de conformare de maximum 24 de ore.",
           "after": "La prima constatare a nerespectării condițiilor minime de întreținere și protecție prevăzute la art. 5, polițistul care are competența teritorială dispune măsuri de remediere, cu termen de conformare de maximum 24 de ore.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Contează doar riscul de răni vizibile",
+          "text": "Art. 5 alin. (4) lit. b): sistemul de prindere e rău tratament dacă limitează sever mișcarea sau poate provoca răni „vizibile”, nu orice răni. Fapta e ceva mai ușor de verificat.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 5 alin. (4) lit. b)",
+          "before": "b) utilizarea unor sisteme de prindere care limitează sever mișcarea sau pot provoca răni;",
+          "after": "b) utilizarea unor sisteme de prindere care limitează sever mișcarea sau pot provoca răni vizibile;",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -101,104 +120,79 @@
       "remaining": {
         "problems": [
           {
-            "text": "Peste 2 ore legat din 24 e abuz, fără excepție pentru câini de pază",
+            "text": "Legarea peste 2 ore din 24 e rău tratament; lovește câinii de pază rurali",
             "major": true,
             "article": "art. 5 alin. (4) lit. a)"
           },
           {
-            "text": "Confiscarea tuturor animalelor e obligatorie la a doua faptă, deși art. 25² spune «poate»",
+            "text": "Două abateri pot duce la confiscarea tuturor animalelor, pentru adopție sau valorificare",
             "major": true,
             "article": "art. 27"
           },
           {
-            "text": "Noțiuni nedefinite: «situații justificate», «condiții meteorologice adverse», «limitează sever»; decide agentul",
+            "text": "Confiscarea animalelor: obligatorie la art. 27, doar posibilă la art. 25² alin. (3)",
             "major": true,
-            "article": "art. 5 alin. (3) și (4)"
+            "article": "art. 27 și art. 25² alin. (3)"
           },
           {
-            "text": "Neclar dacă lesa de plimbare sau legarea scurtă la magazin intră sub reguli",
+            "text": "Lipsa apei sau adăpostului: amendă 300–3.000 sau 3.000–12.000 lei, la alegerea agentului",
             "major": true,
-            "article": "art. 5 alin. (3)"
+            "article": "art. 26"
           },
           {
-            "text": "Neclar dacă cele 2 ore se cumulează sau sunt continue și cum se dovedesc",
-            "major": false,
-            "article": "art. 5 alin. (4) lit. a)"
-          },
-          {
-            "text": "Cere «mișcarea liberă» la legare, amestecă zgarda cu lanțul și scrie «metallic»",
-            "major": false,
-            "article": "art. 5 alin. (3) lit. b)"
-          },
-          {
-            "text": "«Apă potabilă» permanent: iarna apa îngheață, apa de fântână nu e certificată",
-            "major": false,
-            "article": "art. 5 alin. (4) lit. c)"
-          },
-          {
-            "text": "Nu reglementează țarcul sau împrejmuirea; câinii pot ajunge în cuști mici",
-            "major": false,
-            "article": "art. 5"
-          },
-          {
-            "text": "Remediere în 24 de ore: prea scurt pentru un țarc; fără act sau contestare",
-            "major": false,
-            "article": "art. 25² alin. (1)"
-          },
-          {
-            "text": "Neclar dacă remedierea acoperă și abuzurile de la art. 5 alin. (4)",
-            "major": false,
-            "article": "art. 25² alin. (1)"
-          },
-          {
-            "text": "Doar polițistul dispune remedieri; poliția locală și medicii veterinari nu sunt menționați",
-            "major": false,
-            "article": "art. 25² alin. (1)"
-          },
-          {
-            "text": "Nu prevede ridicarea imediată a animalului aflat în pericol",
-            "major": false,
-            "article": "art. 25²"
-          }
-        ],
-        "good": [
-          {
-            "text": "Abuzurile față de câini sunt enumerate: legare permanentă, fără apă, fără adăpost",
+            "text": "Neclar dacă la prima abatere vine amendă sau doar termen de remediere",
             "major": true,
-            "article": "art. 5 alin. (4)"
+            "article": "art. 25² și art. 26"
           },
           {
-            "text": "La prima abatere, întâi remediere în 24 de ore, ca avertisment",
-            "major": true,
-            "article": "art. 25² alin. (1)"
-          },
-          {
-            "text": "Amenda pentru regulile de legare e stabilită clar: 300–3.000 lei",
-            "major": true,
-            "article": "art. 26 alin. (3)"
-          },
-          {
-            "text": "Lanțul trebuie să aibă minimum 3 m și vârtejuri la capete",
+            "text": "„Situații justificate” nedefinite și necorelate cu plafonul de 2 ore",
             "major": false,
-            "article": "art. 5 alin. (3) lit. b)"
+            "article": "art. 5 alin. (3) lit. a)"
           },
           {
-            "text": "Interzisă legarea pe vreme care poate provoca stres termic, arsuri sau degerături",
+            "text": "Vreme „adversă”, „stres termic”, „limitează sever” fără praguri: decide agentul",
+            "major": false,
+            "article": "art. 5 alin. (3)-(4)"
+          },
+          {
+            "text": "„Legare” nedefinită: interdicția pe vreme rea poate prinde și plimbarea în lesă",
             "major": false,
             "article": "art. 5 alin. (3) lit. c)"
           },
           {
-            "text": "Remedierea se limitează la art. 5, iar polițistul competent e numit",
+            "text": "Neclar dacă zgarda sau hamul pot înlocui lanțul; greșeala „metallic”",
+            "major": false,
+            "article": "art. 5 alin. (3) lit. b)"
+          },
+          {
+            "text": "Termenul de 24 de ore e prea scurt pentru un adăpost sau gard",
+            "major": false,
+            "article": "art. 25² alin. (1)"
+          }
+        ],
+        "good": [
+          {
+            "text": "La prima abatere se dă întâi termen de remediere, nu direct sancțiune",
+            "major": true,
+            "article": "art. 25² alin. (1)"
+          },
+          {
+            "text": "Câinii trebuie să aibă permanent apă potabilă și adăpost față de vreme rea",
+            "major": false,
+            "article": "art. 5 alin. (4) lit. c)-d)"
+          },
+          {
+            "text": "Lanțul permis doar cu minimum 3 m și vârtejuri, ca să nu rănească",
+            "major": false,
+            "article": "art. 5 alin. (3) lit. b)"
+          },
+          {
+            "text": "Remedierea o dispune polițistul competent teritorial, deci e clar cine verifică",
             "major": false,
             "article": "art. 25² alin. (1)"
           },
           {
-            "text": "Art. 6 include explicit abuzurile de la art. 5 alin. (4) în «rău tratament»",
-            "major": false,
-            "article": "art. 6 alin. (1)"
-          },
-          {
-            "text": "Intră în vigoare după 12 luni, timp de adaptare pentru proprietari",
+            "text": "Legea intră în vigoare după 12 luni: timp pentru țarcuri și adăposturi",
             "major": false,
             "article": "art. II"
           }
@@ -206,13 +200,19 @@
         "partial": false
       },
       "diff": {
-        "added": 26,
-        "removed": 19,
-        "same": 0.1
+        "added": 31,
+        "removed": 17,
+        "same": 0.16
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:46:53.876Z"
+      "schema": 4,
+      "basis": {
+        "a": "1c28a2f1078952c2",
+        "b": "a80b830e21739bf8",
+        "findings": "851a01eb81d71541",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:51:11.945Z"
     }
   ]
 }

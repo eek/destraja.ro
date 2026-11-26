@@ -1,37 +1,45 @@
 {
   "slug": "plx-450-2026",
   "billId": "PL-x 450/2026",
-  "updatedAt": "2026-10-29T12:46:53.883Z",
+  "updatedAt": "2026-11-26T15:50:13.956Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L301FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.5,
       "riskLevel": "yellow",
-      "plainTitle": "Abonamentul la coșul de la țăran: contracte directe între mici fermieri și grupuri de consumatori",
-      "summaryTlDr": "Ideea e bună, voluntară și utilă, dar textul e scris în grabă. Avantajele fiscale anunțate există deja în Codul fiscal. Noutățile reale vin împreună cu amenzi de 1.000–5.000 lei, notificări la DSVSA pentru fiecare parteneriat și un contract care devine titlu executoriu inclusiv împotriva consumatorilor. Merită reparată prin amendamente, nu respinsă.",
+      "plainTitle": "Abonament la coșul de legume direct de la țăran: reguli, scutiri și amenzi",
+      "summaryTlDr": "Scopul e bun, dar textul e făcut în grabă. „Beneficiile” fiscale există deja, iar noutățile reale sunt trei: un contract fără notar transformat în titlu executoriu, amenzi vagi pentru consumatori și obligații fără bani pentru primării.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
+        "agy": null,
+        "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/50/0/se506.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Abonament direct la fermier: reguli pentru coșul săptămânal de la micii producători",
-      "summaryTlDr": "Ideea e bună și chiar utilă pentru micii fermieri, dar textul e scris în grabă. Face din contractul cu un grup de vecini titlu executoriu, repetă de trei ori aceeași scutire cu condiții diferite și obligă primăriile să dea spații fără să le dea și bani. Trebuie amendat serios, nu respins.",
+      "plainTitle": "Abonamente directe între micii fermieri și grupuri de consumatori: coșul de legume plătit în avans",
+      "summaryTlDr": "Ideea e bună și utilă pentru micii fermieri, dar textul e scris neglijent. Transformă orice contract scris între un fermier și cinci cumpărători în titlu executoriu, obligă primăriile să ofere spații fără să spună de unde vin banii și scutește livrările de autorizări pe care nu le definește.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
-        "codex": 6
-      }
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,87 +47,77 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: contractul ASC rămâne titlu executoriu, amenzile rămân 1.000–5.000 lei",
-      "summary": "Senatul a adoptat textul inițiatorului aproape identic: s-au corectat doar trimiterile la Codul fiscal și la alte legi, formulele finale și grafia. Problemele rămân: executare silită fără instanță, amenzi mari, obligații fără bani pentru primării.",
+      "headline": "Senatul n-a schimbat nimic de fond: contractul ASC rămâne titlu executoriu, fără judecător",
+      "summary": "Senatul a făcut doar retușuri de formă: trimiteri complete la Codul fiscal și la alte legi și formula de adoptare. Riscurile rămân aceleași: contractul poate duce direct la executor, iar primăriile primesc obligații fără bani.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Contractul ASC e titlu executoriu: consumatori și fermieri, executați silit fără proces",
+            "text": "Contractul ASC devine titlu executoriu fără notar sau instanță, inclusiv pentru livrare",
             "major": true,
             "article": "art. 18"
           },
           {
-            "text": "Grupul de consumatori nu are personalitate juridică: neclar cine răspunde și pentru cât",
+            "text": "Grupul de consumatori n-are personalitate juridică: neclar împotriva cui se execută",
             "major": true,
-            "article": "art. 3 lit. c), art. 18"
+            "article": "art. 18"
           },
           {
-            "text": "Amenzi de 1.000–5.000 lei, disproporționate față de impozitul micilor fermieri",
+            "text": "Disputele despre forța majoră ajung în contestația la executare, nu la judecată",
             "major": true,
-            "article": "art. 16 alin. (1)"
+            "article": "art. 18"
           },
           {
-            "text": "Nu se spune cine plătește amenda pentru contract ASC incomplet",
+            "text": "Primăriile trebuie să dea spații gratuite sau ieftine, fără sursă de bani",
             "major": true,
-            "article": "art. 16 alin. (1) lit. a)"
+            "article": "art. 11, art. 23"
           },
           {
-            "text": "Autoritățile locale trebuie să ofere spații gratuite sau ieftine, fără finanțare",
+            "text": "Scutirea de „autorizare suplimentară” nu spune ce formalități elimină",
             "major": true,
-            "article": "art. 11 alin. (1), art. 23"
+            "article": "art. 19, art. 20"
           },
           {
-            "text": "Definiția parteneriatului nu cere mic producător: și fermele mari pot cere scutirile",
-            "major": true,
-            "article": "art. 3 lit. a)"
-          },
-          {
-            "text": "Țăranul cu atestat de producător, fără cooperativă, rămâne în afara definiției",
+            "text": "Limitele pentru animale ale micului producător sunt lăsate unui ghid MADR",
             "major": true,
             "article": "art. 3 lit. b)"
           },
           {
-            "text": "Aceeași scutire de autorizare apare de trei ori, cu condiții diferite",
+            "text": "Țăranii cu atestat de producător și micile SRL-uri agricole nu sunt numiți",
             "major": true,
-            "article": "art. 8 alin. (1) lit. b), art. 19, art. 20"
+            "article": "art. 3 lit. b)"
           },
           {
-            "text": "„Persoana împuternicită” la livrare poate fi chiar un distribuitor, adică un intermediar",
+            "text": "Facilitățile vorbesc de orice „producător agricol”; neclar dacă și fermele mari beneficiază",
             "major": true,
-            "article": "art. 19, art. 20"
+            "article": "art. 3 lit. a), art. 8"
           },
           {
-            "text": "Condiția „exclusivității” e neclară: vânzarea și în piață poate anula scutirea",
-            "major": true,
-            "article": "art. 8 alin. (1) lit. b)"
-          },
-          {
-            "text": "Regim fiscal neclar pentru coșuri cu produse procesate: brânză, zacuscă, dulceață",
-            "major": true,
-            "article": "art. 9"
-          },
-          {
-            "text": "Scutirea de TVA și impozitarea pe norme există deja, nu sunt avantaje noi",
+            "text": "Controalele DSVSA și raportul anual MADR nu au buget, deși expunerea neagă costurile",
             "major": false,
-            "article": "art. 8 alin. (1) lit. a) și c), art. 9"
+            "article": "art. 14, art. 15"
           },
           {
-            "text": "Nu se spune ce autorizații dispar și de la ce acte se derogă",
+            "text": "Excepția e pusă în Legea 321/2009, care nu reglementează autorizarea vânzării",
             "major": false,
-            "article": "art. 19, art. 20"
+            "article": "art. 20"
           },
           {
-            "text": "Limitele pentru animale depind de un ghid MADR emis după intrarea în vigoare",
+            "text": "Scutirea de TVA și impozitarea pe norme doar repetă Codul fiscal",
             "major": false,
-            "article": "art. 3 lit. b), art. 22"
+            "article": "art. 8, art. 9"
           }
         ],
         "good": [
           {
-            "text": "Cadru legal pentru vânzarea directă a micilor fermieri către grupuri de consumatori",
+            "text": "Plata cu cardul pentru livrările ASC nu mai cere bon fiscal",
             "major": true,
-            "article": "art. 1"
+            "article": "art. 17"
+          },
+          {
+            "text": "Fără autorizație de vânzare cu amănuntul, dacă vinde exclusiv prin ASC",
+            "major": true,
+            "article": "art. 8 alin. (1) lit. b)"
           },
           {
             "text": "Contract scris obligatoriu, cu plan de producție, preț și împărțirea riscurilor",
@@ -127,51 +125,32 @@
             "article": "art. 4"
           },
           {
-            "text": "Fără case de marcat la livrările ASC plătite prin bancă",
+            "text": "Produsele vin cu informații despre origine, metoda de producție și data recoltării",
             "major": true,
-            "article": "art. 17"
+            "article": "art. 12"
           },
           {
-            "text": "Siguranța alimentară și trasabilitatea rămân obligatorii, cu înregistrare la DSVSA",
-            "major": true,
-            "article": "art. 12, art. 14"
-          },
-          {
-            "text": "Consumatorii primesc informări cel puțin trimestriale despre producție și dificultăți",
-            "major": true,
-            "article": "art. 5 alin. (3), art. 6 alin. (5)"
-          },
-          {
-            "text": "Posibilitatea de a alege impozitarea în sistem real este păstrată",
+            "text": "Producătorul informează consumatorii despre culturi și dificultăți cel puțin trimestrial",
             "major": false,
-            "article": "art. 9 alin. (3)"
-          },
-          {
-            "text": "Producători și consumatori pot face asociații pentru logistică și livrări",
-            "major": false,
-            "article": "art. 10"
-          },
-          {
-            "text": "Raport anual al MADR despre efectele parteneriatelor și propuneri de îmbunătățire",
-            "major": false,
-            "article": "art. 15 alin. (2)–(3)"
-          },
-          {
-            "text": "Intrare în vigoare la 1 ianuarie, cu timp de pregătire",
-            "major": false,
-            "article": "art. 21"
+            "article": "art. 5 alin. (3)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 38,
-        "removed": 39,
-        "same": 0.57
+        "added": 18,
+        "removed": 18,
+        "same": 0.81
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:45:45.372Z"
+      "schema": 4,
+      "basis": {
+        "a": "3bb8f270361ef598",
+        "b": "f36a1cde0909e0ea",
+        "findings": "6c88e0447985d017",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:50:13.956Z"
     }
   ]
 }

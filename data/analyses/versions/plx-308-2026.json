@@ -1,37 +1,45 @@
 {
   "slug": "plx-308-2026",
   "billId": "PL-x 308/2026",
-  "updatedAt": "2026-10-29T13:03:31.518Z",
+  "updatedAt": "2026-11-26T15:36:20.563Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L151FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "BNR și ASF primesc puterea să sancționeze băncile, asigurătorii și firmele fintech care își neglijează securitatea IT",
-      "summaryTlDr": "Este o lege tehnică, obligatorie din dreptul UE, venită cu peste un an întârziere: numește polițiștii și stabilește amenzile pentru regulile europene DORA de reziliență digitală, care se aplică oricum din 17 ianuarie 2025. Singurul element pur național, obligația de notificare a procesatorilor de plăți (art. 4), e ușor, dar formulat prea larg.",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Controale și amenzi pentru securitatea IT a băncilor, asigurătorilor și brokerilor (DORA)",
+      "summaryTlDr": "Ordonanța e necesară, vine cu peste un an întârziere și pune în aplicare DORA, fiind în mare parte tehnică. Riscurile sunt la margini: acces nedefinit la datele de trafic telecom, amenzi personale de până la 23 de milioane lei cu control judiciar îngust și regimuri ASF/BNR inegale pentru aceeași faptă.",
       "scores": {
-        "agy": 3,
-        "claude": 2,
-        "codex": 4
-      }
+        "agy": null,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/00/8/se335.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Controale și amenzi BNR/ASF pentru securitatea IT a băncilor, asigurătorilor, brokerilor și firmelor cripto (DORA)",
-      "summaryTlDr": "Lege tehnică și necesară: România stabilește, cu aproape 14 luni întârziere, cine controlează și cine sancționează regulile UE de reziliență digitală din sectorul financiar. Singura extindere națională, înregistrarea procesatorilor de plăți la BNR, e rezonabilă ca idee, dar definiția lor e prea largă.",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Amenzi și controale pentru bănci, asigurători și firme financiare care nu își protejează sistemele IT (aplicarea DORA)",
+      "summaryTlDr": "Este o lege necesară și cerută de UE, venită cu peste un an întârziere, care dă BNR și ASF instrumente de sancționare pentru lipsa rezilienței IT. Are însă câteva zone neclare: o listă deschisă de măsuri, sancțiuni-cadru foarte largi și plafoane de amendă care diferă mult între BNR și ASF.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,100 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări de fond; s-au completat doar numărul și data ei",
-      "summary": "Acum legea aprobă ordonanța la fel ca inițial. S-au adăugat doar numărul, data și Monitorul Oficial în care a apărut. Rămân obligațiile noi pentru procesatorii de plăți față de BNR și definiția lor prea largă.",
+      "headline": "Senatul a aprobat ordonanța DORA fără modificări de fond; s-au completat doar numărul și data",
+      "summary": "Senatul a aprobat exact cum a propus Guvernul ordonanța despre reziliența digitală a băncilor, asigurătorilor și brokerilor. S-au completat doar numărul și data ordonanței și locul publicării. Amenzile, puterile BNR și ASF și problemele semnalate inițial rămân la fel.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Obligație națională peste DORA: procesatorii de plăți notifică BNR în 30 de zile",
+            "text": "BNR poate impune măsuri de remediere dintr-o listă deschisă, spre deosebire de ASF",
             "major": true,
-            "article": "art. 4"
+            "article": "art. 20"
           },
           {
-            "text": "Definiția prelucrării e deschisă și poate prinde orice firmă IT de securitate",
+            "text": "Amenzi de până la 23 de ori mai mari la BNR decât la ASF",
             "major": true,
-            "article": "art. 3 alin. (1) pct. 5–6"
+            "article": "art. 22 alin. (1), art. 14 alin. (7)"
           },
           {
-            "text": "Obligația vizează și firme din alte state membre sau din afara UE",
+            "text": "Neclar ce plafon se aplică și cum se calculează cifra de afaceri",
             "major": true,
-            "article": "art. 4"
+            "article": "art. 14 alin. (7), art. 22 alin. (1)"
           },
           {
-            "text": "Definiția cuprinde și persoane fizice, dar art. 4 vorbește doar de persoane juridice",
-            "major": false,
-            "article": "art. 3 alin. (1) și art. 4"
+            "text": "Sancțiuni în bloc pentru încălcarea art. 4–14 DORA, inclusiv principiul proporționalității",
+            "major": true,
+            "article": "art. 21 alin. (1) lit. c), art. 14 alin. (6) lit. a)"
           },
           {
-            "text": "BNR poate cere datele oricând, fără motivare și fără termen",
-            "major": false,
-            "article": "art. 4"
+            "text": "Acces la datele de trafic telecom fără procedură, judecător sau garanții precizate",
+            "major": true,
+            "article": "art. 15 alin. (2), art. 24 alin. (2)"
           },
           {
-            "text": "Recomandările BNR pentru procesatori au efect juridic neclar: obligatorii sau nu",
-            "major": false,
-            "article": "art. 4 alin. (3)"
+            "text": "Șefii structurilor TIC riscă amendă și interdicție de funcții până la 5 ani",
+            "major": true,
+            "article": "art. 14, art. 21–22"
           },
           {
-            "text": "Competența pentru cripto trimite la o autoritate MiCA nenumită în text",
+            "text": "Regula de imputabilitate există doar la BNR, nu și la ASF",
+            "major": true,
+            "article": "art. 22 alin. (3), art. 14"
+          },
+          {
+            "text": "Actele BNR se atacă direct la ÎCCJ, într-o singură instanță, în 15 zile",
+            "major": true,
+            "article": "art. 24"
+          },
+          {
+            "text": "Contestația nu suspendă executarea, nici la ASF, nici la BNR",
             "major": false,
-            "article": "art. 5"
+            "article": "art. 17, art. 24"
+          },
+          {
+            "text": "Expunerea de motive neagă impactul asupra drepturilor fundamentale, deși există acces la trafic",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Lista entităților vizate preia categoriile din DORA, de la bănci la prestatori cripto",
+            "text": "La BNR există regulă de imputabilitate pentru sancțiunile persoanelor fizice",
             "major": true,
-            "article": "art. 2 alin. (1)"
+            "article": "art. 22 alin. (3)"
           },
           {
-            "text": "Păstrează excepțiile DORA pentru IMM-uri și exclude furnizorii de servicii poștale giro",
-            "major": true,
-            "article": "art. 2 alin. (3)"
-          },
-          {
-            "text": "Competența BNR e împărțită clar pe categorii, inclusiv pentru depozitarul central",
+            "text": "Împărțire clară a supravegherii între BNR și ASF, cum cere DORA",
             "major": false,
             "article": "art. 5"
+          },
+          {
+            "text": "BNR coordonează unic testele TLPT; ASF alege entitățile sale testate",
+            "major": false,
+            "article": "art. 5 alin. (3)"
+          },
+          {
+            "text": "Actele ASF se atacă în 30 de zile la Curtea de Apel București",
+            "major": false,
+            "article": "art. 17"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:02:52.120Z"
+      "schema": 4,
+      "basis": {
+        "a": "4e461521450dc796",
+        "b": "2ff75f1d45222dde",
+        "findings": "a65e9d11a14521f7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:36:20.563Z"
     }
   ]
 }

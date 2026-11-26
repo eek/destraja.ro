@@ -1,159 +1,136 @@
 {
   "slug": "b564-2026",
   "billId": "B564/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:34:25.151Z",
-  "inputHash": "e8fc40682562",
-  "riskScore": 2,
-  "summary": "O lege tehnică în mare parte utilă pentru absorbția fondurilor UE, cu o breșă serioasă: colaboratorii publici sau privați pot fi aleși și finanțați fără reguli clare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:22:27.052Z",
+  "inputHash": "935fc3f57eed",
+  "riskScore": 4,
+  "input": {
+    "textChars": 13447,
+    "memoChars": 15601,
+    "baseline": {
+      "file": "data/baseline/b564-2026.json",
+      "key": "3db481d680eb65d2",
+      "articlesShown": 6,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu îmbunătățiri utile de finanțare, dar cu mai multe probleme distincte de selecție, recuperare a banilor și administrare a bunurilor publice.",
   "good": [
     {
-      "text": "Primăriile rurale primesc banii pentru serviciile sociale integrate direct în conturi la Trezorerie, ceea ce face posibil proiectul în comunele sărace.",
-      "article": "art. I pct. 3 (art. 7² alin. (1))",
-      "quote": "se pot vira sumele necesare pentru finanțarea cheltuielilor eligibile aferente implementării proiectului, în conturi distincte de venituri bugetare deschise la Trezoreria Statului",
+      "text": "Plafonul unei tranșe pentru proiectele FEDR–FSE+ crește de la 10% la 30% pe fiecare fond, aliniindu-se plafonului general deja existent. Beneficiarii primesc mai multă lichiditate; limitele și cererile separate pe fond se păstrează.",
+      "article": "art. I pct. 5 — art. 18 alin. (1¹)",
+      "quote": "prefinanțarea se poate acorda în tranșe de maximum 30% din valoarea totală eligibilă a cheltuielilor aferente fiecărui fond",
+      "lawQuote": "prefinanțarea se poate acorda în tranșe de maximum 10% din valoarea totală eligibilă a cheltuielilor aferente fiecărui fond",
       "weight": 3
     },
     {
-      "text": "Banii către primării vin în tranșe. Următoarea tranșă se dă doar după ce primăria arată că a cheltuit cel puțin 80% din cea anterioară, cu rapoarte verificate.",
-      "article": "art. I pct. 3 (art. 7² alin. (2) lit. b)-d))",
-      "quote": "prima tranșă intermediară în cuantum de până la 25% din valoarea contractului de sprijin comunitar, acordată la solicitarea beneficiarului, după justificarea utilizării a minimum 80% din avansul acordat",
+      "text": "Comunele participante la proiectul de servicii integrate pot primi până la 30% la semnare și restul în tranșe, prin conturi distincte la Trezorerie; pot începe activitățile fără să avanseze integral bani locali.",
+      "article": "art. I pct. 1 și 3 — art. 2 alin. (4) lit. u), art. 7² alin. (1)–(2)",
+      "quote": "avans de până la 30% din valoarea contractului, la semnarea contractului de sprijin comunitar",
       "weight": 3
     },
     {
-      "text": "Bugetul Ministerului Educației poate include bani FSE+ pentru proiectele agenției Erasmus+, cu respectarea regulilor UE privind ajutorul de stat. Asta deblochează finanțarea.",
-      "article": "art. I pct. 2 (art. 7 alin. (16))",
+      "text": "Beneficiarii FSE+ care au depus la timp cereri sub pragul de 50% primesc încă 90 de zile de la notificare înaintea recuperării. Răgazul nu acoperă lipsa oricărei cereri și nu poate depăși finalizarea proiectului.",
+      "article": "art. I pct. 6 — art. 18 alin. (9¹)",
+      "quote": "în termen de 90 de zile de la data transmitterii notificării, înaintea depunerii unei alte cereri de prefinanțare, dar nu mai târziu de finalizarea implementării proiectului",
+      "lawQuote": "au obligația restituirii integrale/parțiale a prefinanțării acordate, în cazul în care aceștia nu justifică prin cereri de rambursare utilizarea",
+      "weight": 2
+    },
+    {
+      "text": "Bugetul Educației va cuprinde finanțarea proiectelor FSE+ ale ANPCDEFP, cu fundamentare, avizul autorității de management și respectarea regulilor privind ajutorul de stat; se clarifică sursa banilor.",
+      "article": "art. I pct. 2 și 4 — art. 7 alin. (16), art. 10 alin. (1)",
       "quote": "creditele de angajament și creditele bugetare aferente proiectelor finanțate din Fondul Social European +, al căror beneficiar este Agenția Națională pentru Programe Comunitare în Domeniul Educației și Formării Profesionale",
       "weight": 2
     },
     {
-      "text": "Proiectele finanțate din două fonduri pot primi avans de până la 30% pe fiecare fond, la fel ca celelalte proiecte. Asta înseamnă tratament egal între beneficiari.",
-      "article": "art. I pct. 5 (art. 18 alin. (1¹))",
-      "quote": "prefinanțarea se poate acorda în tranșe de maximum 30% din valoarea totală eligibilă a cheltuielilor aferente fiecărui fond, fără depășirea valorii totale eligibile aferente fiecărui fond",
+      "text": "Tranșele ulterioare pentru comune depind de justificarea progresivă a banilor primiți și de aprobarea ministerului. Înaintea ultimei tranșe trebuie justificată integral finanțarea anterioară, ceea ce limitează acumularea avansurilor.",
+      "article": "art. I pct. 3 — art. 7² alin. (2) lit. b)–d)",
+      "quote": "după justificarea integrală a sumelor acordate anterior, pe baza rapoartelor tehnico-financiare transmise de unitatea administrativ-teritorială",
       "weight": 2
     },
     {
-      "text": "Beneficiarii FSE+ care au justificat prea puțin din avans primesc o notificare și încă 90 de zile, în loc să returneze banii pe loc. Asta evită blocarea proiectelor.",
-      "article": "art. I pct. 6 (art. 18 alin. (9¹))",
-      "quote": "este obligat să justificatione integral utilizarea tranșei de prefinanțare prin cereri de rambursare, în termen de 90 de zile de la data transmitterii notificării",
+      "text": "Pentru cererile de plată FSE+, după termenul actual de 10 zile lucrătoare se introduce notificarea și încă 10 zile lucrătoare pentru justificare; beneficiarii pot corecta întârzierea înaintea noii decizii de recuperare.",
+      "article": "art. I pct. 9–10 — art. 22 alin. (10¹), (10²) și (13)",
+      "quote": "beneficiarul/liderul de parteneriat/partenerul este obligat ca în termen de 10 zile lucrătoare de la data transmiterii notificării sa depună cererea de rambursare aferentă cererii de plată",
+      "lawQuote": "În termen de maximum 10 zile lucrătoare de la data încasării sumelor virate de către autoritatea de management conform alin. (7), beneficiarii au obligația de a depune cererea de rambursare",
       "weight": 2
     },
     {
-      "text": "Dacă avansul nu e justificat nici după termenul suplimentar, banii se recuperează printr-un titlu de creanță executabil. Asta protejează fondurile publice.",
-      "article": "art. I pct. 7 (art. 20 alin. (2¹))",
-      "quote": "autoritatea de management emite decizii de recuperare a prefinanțării pe numele beneficiarilor/liderilor de parteneriat/ partenerilor, după caz, prin care se individualizează sumele de restituit exprimate în moneda națională",
+      "text": "Noile decizii de recuperare a prefinanțării trebuie comunicate în cinci zile lucrătoare. Li se aplică garanțiile existente: contestație în 30 de zile și termen de plată de 30 de zile de la comunicare.",
+      "article": "art. I pct. 7–8 — art. 20 alin. (2¹) și (3), raportate la alin. (4) și (6)",
+      "quote": "Titlurile de creanță prevăzute la alin (2) și alin (2¹) se transmite debitorului în termen de cinci zile lucrătoare de la data emiterii.",
+      "lawQuote": "Împotriva titlului de creanță se poate formula contestație în termen de 30 de zile de la data comunicării, care se depune la emitentul titlului de creanță contestat.",
       "weight": 2
     },
     {
-      "text": "Înainte de recuperarea banilor, beneficiarul care nu a depus cererea de rambursare primește o notificare și un termen ca să se conformeze.",
-      "article": "art. I pct. 9 (art. 22 alin. (10¹))",
-      "quote": "autoritatea de management va emite o notificare prin care beneficiarul/liderul de parteneriat/partenerul este obligat ca în termen de 10 zile lucrătoare de la data transmiterii notificării sa depună cererea de rambursare",
-      "weight": 1
-    },
-    {
-      "text": "Cererile de bani ale noului beneficiar (agenția Erasmus+) sunt avizate de autoritatea de management. Asta adaugă un control în plus.",
-      "article": "art. I pct. 4 (art. 10 alin. (1))",
-      "quote": "Fișele de fundamentare ale beneficiarilor prevăzuți la art. 7, alin. (1)-(5), (15) și (16) sunt avizate de principiu de către autoritățile de management",
-      "weight": 1
-    },
-    {
-      "text": "Nedepunerea cererilor de rambursare este considerată încălcare a contractului, ceea ce dă statului o pârghie împotriva beneficiarilor neserioși.",
-      "article": "art. I pct. 10 (art. 22 alin. (12))",
-      "quote": "Nerespectarea prevederilor alin. (10) și (10¹) de către beneficiari/ lideri de parteneriat constituie încălcarea contractului/deciziei de finanțare",
-      "weight": 1
-    },
-    {
-      "text": "Titlurile de creanță trebuie comunicate debitorului în 5 zile lucrătoare. Așa omul află repede ce are de plătit și se poate apăra.",
-      "article": "art. I pct. 8 (art. 20 alin. (3))",
-      "quote": "Titlurile de creanță prevăzute la alin (2) și alin (2¹) se transmite debitorului în termen de cinci zile lucrătoare de la data emiterii",
-      "weight": 1
-    },
-    {
-      "text": "246 de tablete ale ministerului ajung la echipele județene care lucrează efectiv în proiect, în loc să stea nefolosite.",
-      "article": "art. II alin. (1)",
-      "quote": "se transferă cu titlu gratuit echipamentele IT, respectiv a 246 de tablete din proprietatea Ministerului Muncii, Familiei, Tineretului și Solidarității Sociale",
+      "text": "Cele 246 de tablete sunt repartizate membrilor echipelor județene pentru activitățile proiectului și sunt păstrate la nivel județean după perioada de sustenabilitate, evitând retrimiterea lor la minister.",
+      "article": "art. II alin. (1)–(2)",
+      "quote": "fără obligația de restituire către Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale după finalizarea perioadei de sustenabilitate a proiectului",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Autorități nenumite pot alege orice firmă, ONG sau altă structură drept colaborator, fără procedură, criterii, concurs sau transparență. Există risc de favoritism.",
-      "article": "art. I pct. 3 (art. 7² alin. (3)) și pct. 1 (art. 2 alin. (4) lit. v))",
+      "text": "Colaboratorii sunt definiți larg, fără reguli proprii privind cine îi selectează, criteriile, publicitatea și contestarea selecției. Trimiterea generică la lege lasă loc alegerii discreționare a entităților finanțate.",
+      "article": "art. I pct. 1 și 3 — art. 2 alin. (4) lit. v)–w), art. 7² alin. (3)",
       "quote": "autoritățile competente pot selecta colaboratori din domeniul de intervenție al acestuia. Pot avea calitatea de colaboratori servicii integrate, în condițiile legii, entități juridice de drept public sau privat",
       "weight": 3
     },
     {
-      "text": "Colaboratorii, inclusiv privați, pot cere bani direct ministerului pe baza unui acord nereglementat, fără tranșe, plafoane sau controale ca la primării.",
-      "article": "art. I pct. 1 (art. 2 alin. (4) lit. w) și x))",
-      "quote": "cererea depusă de către un colaborator servicii integrate, prin care se solicită Ministerului Muncii, Familiei, Tineretului și Solidarității Sociale, sumelor necesare pentru plata cheltuielilor eligibile",
+      "text": "Cererea de transfer este doar definită: lipsesc reguli specifice de plată și recuperare pentru colaboratori. Pentru comune nu sunt stabilite procedura de regularizare finală și termenul justificării ultimei tranșe de până la 20%.",
+      "article": "art. I pct. 1 și 3 — art. 2 alin. (4) lit. x), art. 7² alin. (1)–(3)",
+      "quote": "tranșa finală în cuantum de până la 20% din valoarea contractului de sprijin comunitar, acordată la solicitarea beneficiarului, după justificarea integrală a sumelor acordate anterior",
       "weight": 3
     },
     {
-      "text": "Se ocolesc regulile generale care limitează avansurile din bani publici. Avansul de 30% dat înainte de orice cheltuială crește riscul de bani blocați sau pierduți.",
-      "article": "art. I pct. 3 (art. 7² alin. (2))",
-      "quote": "prin derogare de la prevederile art. 52 alin. (8) din Legea nr. 500/2002 privind finanțele publice, cu modificările și completările ulterioare",
+      "text": "Răgazul impune justificarea a 100%, față de pragul inițial de 50%, înaintea unei noi prefinanțări. Apoi se emite direct decizia, fără etapa voluntară de 15 zile și fără limitarea expresă la partea nejustificată.",
+      "article": "art. I pct. 6–7 — art. 18 alin. (9¹), art. 20 alin. (2¹)",
+      "quote": "nu justifică integral, prin cereri de rambursare, tranșa de prefinanțare acordată în termenul prevăzut la art. 18 alin. (91), autoritatea de management emite decizii de recuperare a prefinanțării",
+      "lawQuote": "în termen de 15 zile de la data comunicării notificării, acestea emit decizii de recuperare a prefinanțării",
       "weight": 2
     },
     {
-      "text": "Drepturile și obligațiile primăriilor nu sunt scrise în lege. Ele sunt lăsate unei proceduri interne a ministerului, care poate fi schimbată oricând, fără control parlamentar.",
-      "article": "art. I pct. 1 (art. 2 alin. (4) lit. u))",
-      "quote": "prin care se stabilesc drepturile și obligațiile correlative ale părților, detaliate în Procedura-cadru de selecție a unităților administrativ - teritoriale rurale (comune)",
+      "text": "Tabletele sunt trecute în proprietatea unor structuri interne, fără identificarea persoanelor juridice titulare. Transferul individual prin lege ridică și un risc de încălcare a separației puterilor.",
+      "article": "art. II alin. (1)–(2)",
+      "quote": "în proprietatea structurilor județene de specialitate din cadrul Direcțiilor Județene de Sănătate Publică, Centrelor Județene de Resurse și Asistență Educațională, respectiv Agențiilor Județene pentru Plăți și Inspecție Socială",
       "weight": 2
     },
     {
-      "text": "Tabletele se dau personal angajaților și nu se mai returnează. Lipsesc valoarea, împărțirea pe instituții și precizarea că unele structuri nu au personalitate juridică.",
-      "article": "art. II alin. (2)",
-      "quote": "rămân în proprietatea structurilor județene de specialitate menționate la alin. (1), fără obligația de restituire către Ministerul Muncii",
+      "text": "Dobânzile și executarea prin ANAF rămân legate prin trimiteri de vechiul regim, fără corelare cu noile creanțe de prefinanțare. Aplicarea lor devine discutabilă, chiar dacă regulile generale din Codul de procedură fiscală rămân valabile.",
+      "article": "art. I pct. 7–8 — art. 20 alin. (2¹) și (3), raportate la alin. (8)–(10) și (15)",
+      "quote": "Pentru proiectele finanțate din Fondul social european Plus, în cazul în care beneficiarii/liderii de parteneriat/partenerii nu justifică integral",
+      "lawQuote": "În cazul nerecuperării sumelor care fac obiectul obligației de restituire conform prevederilor alin. (1)",
       "weight": 2
     },
     {
-      "text": "Procentele sunt doar maxime (până la), fără criterii și fără termen pentru aprobarea tranșelor. Ministerul poate trata diferit comunele sau poate întârzia plățile.",
-      "article": "art. I pct. 3 (art. 7² alin. (2) lit. a)-d))",
-      "quote": "avans de până la 30% din valoarea contractului, la semnarea contractului de sprijin comunitar",
-      "weight": 1
+      "text": "Notificările nu au termen de emitere, iar răgazurile curg de la transmitere. La cererile de plată, nu este clar dacă remedierea înlătură restituirea ori rezilierea, încă legate de încălcarea termenului inițial.",
+      "article": "art. I pct. 6 și 9–10 — art. 18 alin. (9¹), art. 22 alin. (10¹)–(13)",
+      "quote": "Nerespectarea prevederilor alin. (10) și (10¹) de către beneficiari/ lideri de parteneriat constituie încălcarea contractului/deciziei de finanțare, autoritatea de management putând decide rezilierea acestuia/revocarea acesteia.",
+      "lawQuote": "Nerespectarea prevederilor alin. (10) de către beneficiari/ lideri de parteneriat constituie încălcarea contractului/deciziei de finanțare, autoritatea de management putând decide rezilierea acestuia/revocarea acesteia.",
+      "weight": 2
     },
     {
-      "text": "La a doua tranșă lipsește mențiunea despre verificarea rapoartelor, prezentă la celelalte. Controlul pare mai slab exact la mijlocul proiectului.",
-      "article": "art. I pct. 3 (art. 7² alin. (2) lit. c))",
-      "quote": "după justificarea integrală a avansului și a utilizării a minimum 80% din prima tranșă intermediară, pe baza rapoartelor tehnico-financiare transmise de unitatea administrativ-teritorială și aprobate de Ministerul Muncii",
-      "weight": 1
+      "text": "La a doua tranșă intermediară de până la 25% lipsește verificarea expresă prin monitorizare și control, prevăzută pentru prima și ultima tranșă. Aprobarea ministerului rămâne, dar standardul de verificare este formulat neuniform.",
+      "article": "art. I pct. 3 — art. 7² alin. (2) lit. c), comparativ cu lit. b) și d)",
+      "quote": "pe baza rapoartelor tehnico-financiare transmise de unitatea administrativ-teritorială și aprobate de Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale",
+      "weight": 2
     },
     {
-      "text": "Doar 10 zile lucrătoare pentru depunerea cererii, apoi recuperarea banilor. Poate fi prea dur pentru ONG-uri mici sau comune cu puțin personal.",
-      "article": "art. I pct. 9 (art. 22 alin. (10²))",
-      "quote": "În cazul în care nu sunt respectate prevederile alin. (10¹), autoritatea de management emite decizii de recuperare a sumelor nejustificate",
-      "weight": 1
-    },
-    {
-      "text": "Termenul suplimentar poate lăsa avansuri nejustificate o perioadă lungă, iar limita legată de finalul proiectului e neclară.",
-      "article": "art. I pct. 6 (art. 18 alin. (9¹))",
-      "quote": "înaintea depunerii unei alte cereri de prefinanțare, dar nu mai târziu de finalizarea implementării proiectului",
-      "weight": 1
-    },
-    {
-      "text": "Rezilierea e lăsată la discreția autorității și vizează doar beneficiari și lideri, nu și partenerii. Asta permite tratament inegal.",
-      "article": "art. I pct. 10 (art. 22 alin. (12))",
-      "quote": "constituie încălcarea contractului/deciziei de finanțare, autoritatea de management putând decide rezilierea acestuia/revocarea acesteia",
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare: numerotări greșite (91, 21), cuvinte stâlcite, ghilimele lipsă. Acestea pot crea dispute de interpretare.",
-      "article": "art. I pct. 1, 6, 7, 8",
-      "quote": "(91) Prin excepție de la alin. (9), pentru proiectele finanțate din FSE+",
+      "text": "Corelarea bugetară omite extinderea termenului de un an pentru cererea de finanțare la noul beneficiar. Numerotările «(91)» și «(21)» și formulările greșite trebuie corectate pentru a evita confuzii la aplicare.",
+      "article": "art. I pct. 4 și 6–8 — art. 10 alin. (1), raportat la alin. (5); art. 18 alin. (",
+      "quote": "Fișele de fundamentare ale beneficiarilor prevăzuți la art. 7, alin. (1)-(5), (15) și (16) sunt avizate de principiu de către autoritățile de management",
+      "lawQuote": "care au obținut avizul de principiu al autorității de management sunt obligați să depună cereri de finanțare în condițiile stabilite prin ghidurile solicitantului în termen de cel mult un an de la data obținerii avizului.",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Colaboratorii trebuie selectați printr-o procedură publică și competitivă, cu criterii scrise în lege, iar plățile către ei trebuie supuse acelorași tranșe și verificări ca la primării.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 2.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 22,
-    "verified": 22
+    "checked": 16,
+    "verified": 16,
+    "lawChecked": 8,
+    "lawVerified": 8
   }
 }

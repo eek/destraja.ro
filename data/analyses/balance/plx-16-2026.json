@@ -1,98 +1,136 @@
 {
   "slug": "plx-16-2026",
   "billId": "PL-x 16/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:24:28.772Z",
-  "inputHash": "cc053f3ec2b9",
-  "riskScore": 3.7,
-  "summary": "Un scop bun cu măsuri utile pentru protecția victimelor, dar afectat de obligații fără finanțare, necorelări între cele două legi și o contravenție prost redactată.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:38:34.892Z",
+  "inputHash": "5a2b925d108d",
+  "riskScore": 4,
+  "input": {
+    "textChars": 8830,
+    "memoChars": 13023,
+    "baseline": {
+      "file": "data/baseline/plx-16-2026.json",
+      "key": "06dcfe976d5cd400",
+      "articlesShown": 11,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă utilă pentru protecția victimelor, cu probleme corectabile privind continuitatea protecției, terapia obligatorie și aplicarea amenzii.",
   "good": [
     {
-      "text": "Instanțele trimit hotărârea în cel mult 5 ore și către structura locală a primăriei, ceea ce permite intervenția și sprijinul rapid pentru victimă.",
-      "article": "Art. I pct. 5 și Art. II pct. 8",
-      "quote": "precum și reprezentantului autorității sau structurii competente, la nivelul unității administrativ-teritoriale, cu atribuții în materia protecției victimelor violenței domestice.",
+      "text": "Plafonul general rămâne de 12 luni, dar judecătorul poate acorda până la 24 de luni după un ordin anterior expirat, inclusiv pentru altă victimă; protecția sporește fără prelungire automată.",
+      "article": "Art. I pct. 3; Art. II pct. 5",
+      "quote": "durata măsurilor dispuse printr-un ordin de protecție emis în termen de 5 ani de la expirarea celui anterior se stabilește de judecător, fără a putea depăși 24 luni",
+      "lawQuote": "Durata măsurilor dispuse prin ordinul de protecție se stabilește de judecător, fără a putea depăși 12 luni de la data emiterii ordinului.",
       "weight": 3
     },
     {
-      "text": "Primăriile trebuie să contacteze victima în 3 zile de la emiterea ordinului, cu 14 zile înainte de expirare și la expirare, ca să își cunoască dreptul de prelungire.",
-      "article": "Art. I pct. 1 (art. 7 alin. (2¹)-(2²) L. 217/2003)",
+      "text": "Victima păstrează posibilitatea de a sesiza judecătoria domiciliului sau reședinței și poate alege și instanța locului violenței, ceea ce facilitează accesul la protecție.",
+      "article": "Art. I pct. 4; Art. II pct. 6",
+      "quote": "în care își are domiciliul sau reședința victima sau de pe raza teritorială a locului săvârșirii actelor de violență.",
+      "weight": 3
+    },
+    {
+      "text": "Obligația generală de informare primește termene concrete: autoritatea locală trebuie să contacteze victima violenței domestice în 3 zile, înaintea expirării și la expirarea ordinului.",
+      "article": "Art. I pct. 1",
       "quote": "autoritățile administrației publice locale au obligația de a contacta victima, în termen de 3 zile de la emiterea ordinului de protecție, precum și la expirarea măsurilor de protecție",
+      "lawQuote": "Autoritățile administrației publice centrale și locale au obligația să asigure exercitarea dreptului la informare al victimelor violenței domestice, potrivit competențelor ce le revin",
       "weight": 3
     },
     {
-      "text": "Judecătorii pot da ordine de protecție de până la 24 de luni împotriva agresorilor care au mai avut un ordin expirat în ultimii 5 ani, indiferent cine a fost victima.",
-      "article": "Art. I pct. 3 și Art. II pct. 5",
-      "quote": "durata măsurilor dispuse printr-un ordin de protecție emis în termen de 5 ani de la expirarea celui anterior se stabilește de judecător, fără a putea depăși 24 luni de la data emiterii acestuia.",
+      "text": "La expirarea protecției, procurorul și autoritatea locală pot cere un nou ordin în numele victimei, sprijinind persoanele care întâmpină dificultăți în folosirea procedurii.",
+      "article": "Art. II pct. 9",
+      "quote": "La expirarea duratei măsurilor de protecție, cererea de emitere a unui nou ordin de protecție poate fi introdusă în numele victimei și de către:",
       "weight": 3
     },
     {
-      "text": "Victimele pot cere ordinul de protecție și la judecătoria de la locul agresiunii, nu doar la cea de domiciliu, ceea ce le ușurează accesul rapid la justiție.",
-      "article": "Art. I pct. 4 și Art. II pct. 6",
-      "quote": "Cererea pentru emiterea ordinului de protecție este de competența judecătoriei de pe raza teritorială în care își are domiciliul sau reședința victima sau de pe raza teritorială a locului săvârșirii actelor de violență.",
+      "text": "Autoritatea locală este inclusă între destinatarii hotărârii, în termenul deja existent de 5 ore de la pronunțare, pentru a putea organiza sprijinul victimei.",
+      "article": "Art. I pct. 5; Art. II pct. 8",
+      "quote": "precum și reprezentantului autorității sau structurii competente, la nivelul unității administrativ-teritoriale, cu atribuții în materia protecției victimelor infracțiunilor.",
+      "lawQuote": "se comunică, în maximum 5 ore de la momentul pronunțării hotărârii, structurilor Poliției Române",
       "weight": 2
     },
     {
-      "text": "La expirarea ordinului, și procurorul sau autoritatea locală pot cere un nou ordin în numele victimei, sprijinind persoanele prea intimidate să meargă singure în instanță.",
-      "article": "Art. II pct. 9 (art. 24 alin. (2) L. 26/2024)",
-      "quote": "La expirarea duratei măsurilor de protecție, cererea de emitere a unui nou ordin de protecție poate fi introdusă în numele victimei și de către",
+      "text": "Consilierea sau psihoterapia devine obligatorie în ambele legi; în Legea nr. 26/2024 se desfășoară cel puțin lunar pe durata ordinului, cu potențial de reducere a repetării violenței.",
+      "article": "Art. I pct. 2; Art. II pct. 1–2",
+      "quote": "se dispune cu o frecvență stabilită potrivit împrejurărilor, dar nu mai puțin de o ședință pe lună.",
       "weight": 2
     },
     {
-      "text": "Instanțele obligă agresorii la consiliere psihologică, iar în Legea 26/2024 pot impune și raportarea lunară la poliție, pentru a reduce riscul de recidivă.",
-      "article": "Art. I pct. 2 și Art. II pct. 1, 3-4",
-      "quote": "obligarea agresorului de a da informații organului de poliție o dată pe lună cu privire la efectuarea fiecărei ședințe de consiliere psihologică și/sau psihoterapie dispusă potrivit alin. (3).",
+      "text": "În Legea nr. 26/2024, instanța trebuie să stabilească minimum o măsură de control și poate impune raportarea lunară a ședințelor la poliție, pentru verificarea respectării ordinului.",
+      "article": "Art. II pct. 3–4",
+      "quote": "Prin aceeași hotărâre, instanța dispune luare uneia sau mai multor măsuri de control al respectării ordinului de protecție și pentru prevenirea încălcării acestuia, precum:",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Amenda de 5.000–10.000 lei sancționează inclusiv încălcarea programelor de tratament dispuse doar cu acordul agresorului și nu stabilește ce instituție constată contravenția.",
-      "article": "Art. II pct. 7 (art. 18 alin. (4) L. 26/2024)",
-      "quote": "Încălcarea de către persoana împotriva căreia a fost emis un ordin de protecție a uneia dintre măsurile prevăzute la art. 12 alin. (3) și (3¹) și dispuse prin ordinul de protecție constituie contravenție",
+      "text": "Proiectul păstrează cererea pentru un nou ordin „la expirare”, dar informează victima despre „prelungire”; nu garantează o trecere fără întrerupere între ordinul vechi și cel nou.",
+      "article": "Art. I pct. 1; Art. II pct. 9",
+      "quote": "dreptul acesteia de a solicita prelungirea ordinului de protecție, în cazul în care motivele emiterii acestuia subzistă sau în cazul în care au apărut motive noi.",
+      "lawQuote": "La expirarea duratei măsurilor de protecție, persoana protejată sau reprezentantul legal poate solicita un nou ordin de protecție",
       "weight": 3
     },
     {
-      "text": "Consilierea devine obligatorie în toate ordinele, fără a stabili cine ține ședințele și cine le plătește, riscând blocaje din lipsă de specialiști și amendarea celor fără venituri.",
-      "article": "Art. I pct. 2 și Art. II pct. 1-2",
-      "quote": "Măsura privind obligarea agresorului să urmeze, pe întreaga durată a ordinului de protecție, consiliere psihologică și/sau psihoterapie, se dispune cu o frecvență stabilită potrivit împrejurărilor, dar nu mai puțin de o ședință pe lună.",
+      "text": "Amenda de 5.000–10.000 lei nu are agent constatator desemnat; trimiterea la întregul alineat care include intervenții voluntare lasă neclară și delimitarea obligațiilor sancționabile.",
+      "article": "Art. II pct. 7, raportat la pct. 1–2",
+      "quote": "a uneia dintre măsurile prevăzute la art. 12 alin. (3) și (3¹) și dispuse prin ordinul de protecție constituie contravenție",
       "weight": 3
     },
     {
-      "text": "Proiectul creează reguli inegale între cele două legi: frecvența lunară, raportarea la poliție și amenda lipsesc din legea violenței domestice, iar contactarea victimei lipsește din Legea 26/2024.",
-      "article": "Art. I pct. 1-2 și Art. II pct. 2, 4, 7",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Primăriile primesc obligații stricte de a contacta victimele și hotărârile în 5 ore, fără bani, personal în comunele mici, reguli de contactare sigură sau proceduri în weekend.",
-      "article": "Art. I pct. 1, pct. 5 și Art. II pct. 8",
-      "quote": "Cu cel puțin 14 zile anterioare expirării duratei pentru care a fost emis ordinul de protecție, autoritățile administrației publice locale au obligația de a contacta victima",
+      "text": "Terapia este obligatorie fără o evaluare de specialitate cerută expres și fără clarificarea plății ori a accesului când lipsesc terapeuții; obligația și amenda pot împovăra persoanele fără resurse.",
+      "article": "Art. I pct. 2; Art. II pct. 1–2 și 7",
+      "quote": "instanța dispune și obligarea agresorului să urmeze consiliere psihologică și/sau psihoterapie",
       "weight": 2
     },
     {
-      "text": "Un nou ordin după Legea 26/2024 se poate cere abia la expirarea celui vechi, nu înainte, ceea ce lasă victima fără protecție între expirare și noua hotărâre.",
-      "article": "Art. II pct. 9 (art. 24 L. 26/2024)",
-      "quote": "La expirarea duratei măsurilor de protecție, persoana protejată sau reprezentantul legal poate solicita un nou ordin de protecție, dacă există indicii că, în lipsa măsurilor de protecție",
+      "text": "Plafonul de 24 de luni cere un ordin anterior expirat la termen; un ordin încă activ, revocat sau înlocuit nu îndeplinește această condiție, chiar dacă apar alte acte de violență.",
+      "article": "Art. I pct. 3; Art. II pct. 5",
+      "quote": "În cazul în care împotriva unui agresor a fost emis un ordin de protecție care a expirat prin ajungere la termen",
       "weight": 2
     },
     {
-      "text": "Durata de 24 de luni se aplică doar dacă ordinul anterior a expirat la termen, excluzând alte încetări, și nu clarifică dacă ordinele din cele două legi se cumulează între ele.",
-      "article": "Art. I pct. 3 și Art. II pct. 5",
-      "quote": "În cazul în care împotriva unui agresor a fost emis un ordin de protecție care a expirat prin ajungere la termen, durata măsurilor dispuse printr-un ordin de protecție emis în termen de 5 ani",
+      "text": "Regimurile rămân necorelate: numai Legea nr. 26/2024 primește frecvență lunară, control obligatoriu și amendă pentru terapie; numai Legea nr. 217/2003 primește contactarea victimei la termene precise.",
+      "article": "Art. I pct. 1–2; Art. II pct. 1–4 și 7",
+      "quote": "obligarea agresorului de a da informații organului de poliție o dată pe lună cu privire la efectuarea fiecărei ședințe de consiliere psihologică și/sau psihoterapie",
+      "lawQuote": "Prin aceeași hotărâre, instanța poate dispune luarea unei măsuri de control al respectării ordinului de protecție și pentru prevenirea încălcării acestuia, precum:",
       "weight": 2
     },
     {
-      "text": "Formularea „sau, după caz, poate” din Legea 217/2003 lasă neclar dacă terapia este obligatorie cumulativ cu internarea, spre deosebire de Legea 26/2024 care folosește „și”.",
-      "article": "Art. I pct. 2 (art. 38 alin. (4) L. 217/2003)",
-      "quote": "instanța dispune și obligarea agresorului să urmeze consiliere psihologică, psihoterapie sau, după caz, poate recomanda internarea voluntară sau, poate solicita internarea nevoluntară",
+      "text": "Contactarea repetată a victimelor adaugă sarcini autorităților locale fără finanțare sau măsuri de implementare prevăzute în proiect; în localitățile cu personal insuficient, sprijinul riscă să rămână formal.",
+      "article": "Art. I pct. 1 și 5; Art. II pct. 8",
+      "quote": "autoritățile administrației publice locale au obligația de a contacta victima, în termen de 3 zile de la emiterea ordinului de protecție",
+      "weight": 2
+    },
+    {
+      "text": "Raportarea ședințelor poate fi impusă, dar proiectul nu cere o dovadă a participării și nu sancționează expres neraportarea; verificarea terapiei poate fi astfel slăbită.",
+      "article": "Art. II pct. 4 și 7; art. 18 alin. (1) nemodificat din Legea nr. 26/2024",
+      "quote": "obligarea agresorului de a da informații organului de poliție o dată pe lună cu privire la efectuarea fiecărei ședințe",
+      "lawQuote": "a oricăreia dintre măsurile prevăzute la art. 12 alin. (1) și alin. (4) lit. a) și c)",
+      "weight": 2
+    },
+    {
+      "text": "Pentru un ordin cu durată mai mică de 14 zile, contactarea victimei cu minimum 14 zile înainte de expirare este imposibilă; proiectul nu stabilește un termen alternativ.",
+      "article": "Art. I pct. 1, art. 7 alin. (2²)",
+      "quote": "Cu cel puțin 14 zile anterioare expirării duratei pentru care a fost emis ordinul de protecție",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Rescrieți regimul terapiei și al amenzii cu evaluare individuală, acces efectiv, reguli de plată, imposibilități justificate și agent competent; rămân riscurile privind continuitatea protecției și aplicarea neuniformă.",
+    "removes": [
+      1,
+      2
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 15,
+    "verified": 15,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

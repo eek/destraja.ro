@@ -1,0 +1,81 @@
+{
+  "slug": "b521-2026",
+  "billId": "B521/2026",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:33:01.380Z",
+  "inputHash": "33fdea243eb6",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 1049,
+    "memoChars": 8024,
+    "baseline": {
+      "file": "data/baseline/b521-2026.json",
+      "key": "b9a0c22e7b12e472",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O facilitate utilă pentru investițiile comune, afectată de o derogare TVA cu risc de incompatibilitate europeană și de condiții insuficient de clare.",
+  "good": [
+    {
+      "text": "Deducerea TVA pentru echipamente, utilaje și construcții folosite în comun poate reduce costul investițiilor cooperativei și facilita accesul membrilor la bunuri prea scumpe pentru achiziții individuale.",
+      "article": "art. I, noua lit. g)",
+      "quote": "au dreptul să deducă taxa pe valoarea adăugată aferentă operațiunilor de livrare de echipamente, utilaje și construcții utilizate în comun",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Derogarea poate permite deducerea pentru simpla folosire comună, fără legătură cu operațiunile cooperativei care dau acest drept. O asemenea aplicare ar încălca regulile UE privind TVA.",
+      "article": "art. I, noua lit. g)",
+      "quote": "prin excepție de la prevederile art. 297 alin.(4) din Legea nr. 227/2015, privind Codul fiscal",
+      "weight": 3
+    },
+    {
+      "text": "Deducerea include construcții, fără estimarea impactului bugetar, plafon sau termen propriu. Plafonul de 10 milioane euro și perioada de cinci ani de la lit. b) privesc scutirea de impozit pe profit, nu noua facilitate.",
+      "article": "art. I, noua lit. g)",
+      "quote": "taxa pe valoarea adăugată aferentă operațiunilor de livrare de echipamente, utilaje și construcții utilizate în comun",
+      "lawQuote": "pentru o perioadă de 5 ani pentru cele deja înființate, care au realizat la data de 31 decembrie a anului calendaristic precedent o cifră de afaceri anuală netă de până la 10.000.000 euro",
+      "weight": 2
+    },
+    {
+      "text": "TVA este descrisă ca aferentă „operațiunilor de livrare”, fără precizarea achizițiilor cooperativei; formularea poate crea confuzie între taxa deductibilă la cumpărare și cea colectată la vânzare.",
+      "article": "art. I, noua lit. g)",
+      "quote": "taxa pe valoarea adăugată aferentă operațiunilor de livrare de echipamente, utilaje și construcții",
+      "weight": 2
+    },
+    {
+      "text": "Nu sunt definite folosirea „în comun” și dovada ei când bunurile au utilizări mixte; apar riscuri de abuz și controale neuniforme. Pragul de 50% din alin. (2), legat de lit. e) abrogată, nu limitează noua deducere.",
+      "article": "art. I, noua lit. g)",
+      "quote": "utilizate în comun de membrii cooperatori prevăzuți la art. 9 lit. a)-b²),",
+      "lawQuote": "Facilitățile fiscale prevăzute la alin. (1) lit. e) se acordă în integralitate membrilor cooperatori care au valorificat în anul anterior celui pentru care se datorează impozitele cel puțin 50% din producția obținută prin/către cooperativele agricole.",
+      "weight": 2
+    },
+    {
+      "text": "Art. II este gol, iar noua literă se termină cu virgulă; redactarea trebuie finalizată. Lipsa unei date speciale de intrare în vigoare nu constituie, singură, un defect: se aplică regula constituțională generală.",
+      "article": "art. I, finalul lit. g); art. II",
+      "quote": "utilizate în comun de membrii cooperatori prevăzuți la art. 9 lit. a)-b²),",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți lit. g) pentru TVA aferentă achizițiilor cooperativei, păstrând condițiile europene ale deducerii și precizând dovada folosirii comune și tratamentul utilizărilor mixte, fundamentați impactul bugetar și eliminați art. II gol; rămâne de evaluat costul fiscal al aplicării măsurii.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

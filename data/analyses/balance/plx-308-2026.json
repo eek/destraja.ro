@@ -1,154 +1,183 @@
 {
   "slug": "plx-308-2026",
   "billId": "PL-x 308/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-24T11:16:58.314Z",
-  "inputHash": "0f0fc41eeb22",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:17:55.953Z",
+  "inputHash": "a46e9620c07e",
   "riskScore": 5,
-  "summary": "O lege necesară pentru securitatea cibernetică a sectorului financiar, dar afectată de vicii serioase privind datele telecom, controlul instanțelor și regimul sancționator.",
+  "input": {
+    "textChars": 45017,
+    "memoChars": 26694,
+    "baseline": "no-acts"
+  },
+  "summary": "Un cadru util pentru securitatea serviciilor financiare, cu mai multe riscuri importante privind sancțiunile, accesul la date și controlul puterilor autorităților.",
   "good": [
     {
-      "text": "Pune în aplicare regulile europene de securitate cibernetică (DORA) pentru bănci, asigurători și piețe financiare, protejând clienții și evitând amenzi UE pentru România.",
-      "article": "art. 1 și art. 5 alin. (1)",
-      "quote": "în ceea ce privește stabilirea autorităților competente cu supravegherea gestionării riscurilor legate de tehnologia informației și a comunicațiilor (TIC) în sectorul financiar și a regimului sancționator",
+      "text": "ASF și BNR primesc puteri de control și pot cere audituri cu termen de raportare, pentru a identifica vulnerabilități care pot întrerupe plățile sau alte servicii financiare.",
+      "article": "art. 5–7",
+      "quote": "obligația de a efectua un audit intern cu privire la cadrul de gestionare a riscurilor TIC",
       "weight": 3
     },
     {
-      "text": "Desemnează BNR coordonator unic pentru testele de atac cibernetic simulat (TLPT) și asigură recunoașterea lor reciprocă în UE, crescând protecția sistemelor financiare.",
-      "article": "art. 5 alin. (2) și art. 11",
-      "quote": "BNR este desemnată autoritatea publică unică pentru sectorul financiar la nivel național, responsabilă de coordonarea testelor de penetrare bazate pe amenințări, denumite în continuare TLPT.",
+      "text": "Autoritățile pot cere corectarea deficiențelor și planuri de remediere înainte ca riscurile informatice să producă pagube; intervenția preventivă poate proteja clienții și continuitatea serviciilor.",
+      "article": "art. 14 alin. (1)–(5) și (9), art. 19–20",
+      "quote": "un plan de măsuri în scopul prevenirii apariției/materializării unor riscuri în activitatea desfășurată de către entități",
       "weight": 3
     },
     {
-      "text": "Permite BNR și ASF să ceară audituri IT interne și planuri preventive de remediere înainte ca vulnerabilitățile informatice să blocheze serviciile pentru clienți.",
-      "article": "art. 7 alin. (2), art. 14 alin. (3) și art. 20",
-      "quote": "autoritatea competentă poate să impună unei entități aflate în aria sa de competență, potrivit dispozițiilor art. 5, obligația de a efectua un audit intern cu privire la cadrul de gestionare a riscurilor TIC",
+      "text": "Testele informatice avansate au un coordonator național, rezultate documentate și planuri de remediere; atestarea lor facilitează recunoașterea între autorități și reduce verificările duplicate.",
+      "article": "art. 5 alin. (2)–(3), art. 11",
+      "quote": "un rezumat al constatărilor relevante, planurile de remediere și documentația care demonstrează că testarea a fost efectuată",
+      "weight": 3
+    },
+    {
+      "text": "Legea permite sancționarea entităților și a conducătorilor responsabili, inclusiv suspendarea autorizațiilor și interzicerea temporară a funcțiilor; astfel pot fi oprite practici care pun clienții în pericol.",
+      "article": "art. 14 alin. (4), (6)–(8), art. 21–22",
+      "quote": "interdicția temporară, pentru o perioadă cuprinsă între 90 de zile și 5 ani, de a exercita funcții de conducere",
+      "weight": 3
+    },
+    {
+      "text": "Sancțiunile trebuie adaptate gravității și situației concrete; BNR trebuie să analizeze expres vinovăția, veniturile, pierderile clienților și cooperarea, iar ambele autorități pot aplica avertismente.",
+      "article": "art. 14 alin. (7), art. 16 alin. (1)–(2), art. 22 alin. (1), art. 23",
+      "quote": "soliditatea financiară a persoanei sau entității responsabile de încălcare, prin luarea în considerare a unor factori precum cifra de afaceri totală a entității sau venitul anual al persoanei fizice",
+      "weight": 3
+    },
+    {
+      "text": "Actele trebuie să descrie faptele și temeiul legal, iar sancțiunile pot fi contestate în instanță; aceste obligații permit persoanei să înțeleagă acuzația și să își pregătească apărarea.",
+      "article": "art. 15 alin. (3)–(4), art. 17 alin. (1), art. 24 alin. (3)–(6)",
+      "quote": "descrierea faptei și a circumstanțelor acesteia, temeiul de drept al dispunerii măsurii de remediere",
+      "weight": 3
+    },
+    {
+      "text": "Accesul la înregistrări telecom cere suspiciune rezonabilă, relevanță pentru investigație și autorizare judiciară; protocolul de cooperare ASF–BNR trebuie să respecte protecția datelor personale.",
+      "article": "art. 12 alin. (1), art. 15 alin. (2), art. 24 alin. (2)",
+      "quote": "cu autorizarea judiciară corespunzătoare, atunci când există o suspiciune rezonabilă privind o încălcare a Regulamentului (UE) 2022/2554",
+      "weight": 3
+    },
+    {
+      "text": "Procesatorii de plăți trebuie să prezinte BNR infrastructura, gestionarea riscurilor și continuitatea activității și să notifice schimbările; operatorii existenți primesc trei luni pentru prima notificare.",
+      "article": "art. 4, art. 26",
+      "quote": "un document care detaliază modalitatea prin care se asigură continuitatea activității",
       "weight": 2
     },
     {
-      "text": "Obligă firmele tehnice care procesează plăți electronice în România să notifice BNR despre infrastructura IT și planurile de continuitate, reducând riscul blocării plăților.",
-      "article": "art. 4 alin. (1) și (3)",
-      "quote": "entitățile de prelucrare, persoane juridice române sau persoane juridice stabilite în alte state membre ori în state terțe, care prestează servicii de prelucrare pe teritoriul României notifică Băncii Naționale a României",
+      "text": "ASF și BNR cooperează între ele și cu autoritățile europene pentru identificarea și remedierea abaterilor, ceea ce ajută supravegherea riscurilor care traversează sectoare și frontiere.",
+      "article": "art. 8, art. 12–13",
+      "quote": "pentru coordonarea activităților de supraveghere în scopul identificării și remedierii cazurilor de nerespectare a regulamentului",
       "weight": 2
     },
     {
-      "text": "Impune criterii de proporționalitate la sancționare (gravitate, durată, vinovăție, venituri, cooperare și pierderi), limitând aplicarea unor amenzi arbitrare.",
-      "article": "art. 16 alin. (1)-(2) și art. 23",
-      "quote": "Sancțiunile administrative și măsurile aplicate trebuie să fie eficace, proporționale cu gravitatea faptelor și deficiențelor constatate și de natură a avea un efect de descurajare.",
+      "text": "Reglementările ASF și BNR trebuie publicate în Monitorul Oficial, iar ASF publică deciziile de sancționare potrivit DORA; publicitatea face regulile și activitatea autorităților mai ușor de verificat.",
+      "article": "art. 9 alin. (4), art. 10 alin. (2), art. 18",
+      "quote": "Reglementările emise potrivit alin.(1) se publică în Monitorul Oficial al României, Partea I.",
       "weight": 2
     },
     {
-      "text": "Obligă ASF să publice pe site toate sancțiunile aplicate, ajutând cetățenii și investitorii să afle ce firme financiare au probleme de securitate digitală.",
-      "article": "art. 18",
-      "quote": "ASF publică pe site-ul propriu orice decizie prin care se impune o sancțiune sau măsură administrativă potrivit prevederilor prezentei ordonanțe de urgență, în conformitate cu prevederile art. 54 din Regulamentul (UE) 2022/2554.",
+      "text": "Pentru abateri multiple, cumulul este limitat la sancțiunea cea mai mare, majorată cu cel mult 50%; la BNR regula privește amenzile entităților. Aceasta limitează acumularea sancțiunilor.",
+      "article": "art. 16 alin. (3), art. 22 alin. (1) lit. c)",
+      "quote": "se aplică sancțiunea cea mai mare, majorată cu până la 50%, după caz",
       "weight": 2
     },
     {
-      "text": "Prevede cooperarea dintre BNR și ASF cu respectarea protecției datelor personale (GDPR), precum și schimbul de informații cu autoritățile europene de supraveghere.",
-      "article": "art. 12 și art. 13",
-      "quote": "ASF și BNR pot încheia, cu respectarea prevederilor Regulamentului (UE) 2016/679 al Parlamentului European și al Consiliului din 27 aprilie 2016 privind protecția persoanelor fizice",
-      "weight": 1
+      "text": "Sancțiunile administrative nu înlătură răspunderea civilă sau penală; persoanele prejudiciate păstrează posibilitatea de a cere despăgubiri, iar faptele penale pot fi urmărite separat.",
+      "article": "art. 17 alin. (4), art. 25 alin. (2)",
+      "quote": "Aplicarea sancțiunilor administrative prevăzute la art.22 nu înlătură răspunderea civilă sau penală, după caz.",
+      "weight": 2
     },
     {
-      "text": "Amenzile aplicate de BNR intră la bugetul de stat, iar sancțiunile administrative nu scapă vinovații de plata despăgubirilor civile sau de răspunderea penală.",
-      "article": "art. 17 alin. (4) și art. 25 alin. (1)-(2)",
-      "quote": "Actele de aplicare a sancțiunii amenzii prevăzute la art.22 alin. (1) constituie titluri executorii. Amenzile încasate se fac venit la bugetul de stat.",
+      "text": "Ocuparea prin concurs a posturilor vizate poate asigura personal pentru supravegherea riscurilor informatice și introduce o selecție competitivă pentru aceste angajări.",
+      "article": "art. 27",
+      "quote": "se pot ocupa prin concurs posturile prevăzute la art. X din Ordonanța de urgență a Guvernului nr. 132/2024",
+      "weight": 2
+    },
+    {
+      "text": "Amenzile încasate de BNR intră la bugetul de stat; legea stabilește astfel explicit destinația acestor venituri publice.",
+      "article": "art. 25 alin. (1)",
+      "quote": "Amenzile încasate se fac venit la bugetul de stat.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Permite ASF și BNR să ceară date de trafic telecom fără a stabili instanța competentă, organul solicitant, durata sau garanțiile, afectând viața privată și secretul corespondenței.",
-      "article": "art. 15 alin. (2) și art. 24 alin. (2)",
-      "quote": "ASF poate solicita, prin intermediul organelor competente, înregistrările schimburilor de date deținute de un operator de telecomunicații, cu autorizarea judiciară corespunzătoare, atunci când există o suspiciune rezonabilă privind o încălcare",
-      "weight": 3
-    },
-    {
-      "text": "Limitează controlul instanței doar la legalitate și lasă oportunitatea exclusiv la ASF și BNR, ceea ce poate bloca verificarea pe fond a unor amenzi uriașe (risc privind art. 6 CEDO).",
-      "article": "art. 17 alin. (6)-(7) și art. 24 alin. (7)-(8)",
+      "text": "Rezervarea evaluărilor calitative autorităților poate slăbi controlul judecătoresc dacă este interpretată ca excluzând verificarea faptelor, proporționalității sau erorilor de apreciere.",
+      "article": "art. 17 alin. (6)–(7), art. 24 alin. (7)–(8)",
       "quote": "BNR este singura autoritate în măsură să se pronunțe asupra considerentelor de oportunitate, a evaluărilor și analizelor calitative care stau la baza emiterii actelor sale.",
       "weight": 3
     },
     {
-      "text": "Plafoanele de amendă pentru firme sunt formulate neclar („sau 5%”, „sau până la 23.000.000 lei”), fără a spune care limită se aplică, lăsând loc la interpretări arbitrare.",
-      "article": "art. 14 alin. (7) lit. c) și art. 22 alin. (1) lit. c)",
-      "quote": "amendă aplicabilă entităților responsabile, de până la 10% din cifra de afaceri anuală totală, calculată în baza ultimelor situații financiare disponibile, aprobate de organul de conducere, sau până la 23.000.000 lei.",
+      "text": "Accesul la înregistrările telecom existente cere autorizare judiciară, dar legea nu precizează instanța, procedura, categoriile de date și limitele temporale; protecția vieții private rămâne insuficient clarificată.",
+      "article": "art. 15 alin. (2), art. 24 alin. (2)",
+      "quote": "prin intermediul organelor competente, înregistrările schimburilor de date deținute de un operator de telecomunicații, cu autorizarea judiciară corespunzătoare",
       "weight": 3
     },
     {
-      "text": "Creează două regimuri inegale pentru aceleași reguli UE: la ASF maxim 5% și 30 zile termen la Curtea de Apel, iar la BNR maxim 10%, 15 zile contestație prealabilă și o singură instanță (ÎCCJ).",
-      "article": "art. 14, art. 17 alin. (1), art. 22 și art. 24 alin. (5)-(6)",
-      "quote": "Hotărârea Consiliului de administrație al BNR poate fi atacată la Secția de Contencios Administrativ și Fiscal a Înaltei Curți de Casație și Justiție, în termen de 15 zile de la data comunicării.",
+      "text": "Plafoanele diferă fără justificare specifică: 23 mil. față de 1 mil. lei pentru persoane fizice și 10% față de 5% pentru firme, la BNR versus ASF; alegerea între plafoanele în lei și procente rămâne neclară.",
+      "article": "art. 14 alin. (7) lit. b)–c), art. 22 alin. (1) lit. c)–d)",
+      "quote": "amendă aplicabilă persoanei fizice responsabile, cuprinsă între 10.000 lei și 23.000.000 lei",
       "weight": 3
     },
     {
-      "text": "Contestația în instanță nu suspendă executarea amenzilor sau a măsurilor de suspendare a activității, putând produce pagube ireversibile înainte de o decizie definitivă.",
-      "article": "art. 17 alin. (3) și art. 24 alin. (9)",
-      "quote": "Până la adoptarea unei hotărâri de către Consiliul de administrație al BNR, potrivit alin. (5), sau până la pronunțarea unei hotărâri definitive de către instanța judecătorească, potrivit alin. (6), executarea actelor emise de BNR nu se suspendă.",
+      "text": "Sancțiunile folosesc trimiteri ample la DORA și la reguli emise de ASF/BNR; BNR include și principiul proporționalității. Faptele pedepsite și limitele completării lor prin reguli secundare sunt insuficient delimitate.",
+      "article": "art. 9–10, art. 14 alin. (6) lit. a) și e), art. 21 alin. (1) lit. c), e)–f)",
+      "quote": "nerespectarea reglementărilor emise de ASF potrivit art. 9 și art. 10",
+      "weight": 3
+    },
+    {
+      "text": "BNR poate restrânge activitatea și impune măsuri nemenționate în lege, inclusiv pentru neaplicarea unei recomandări; lista deschisă nu stabilește limite suficient de previzibile pentru intervenții atât de severe.",
+      "article": "art. 9 alin. (3), art. 20, art. 21 alin. (1) lit. a)",
+      "quote": "următoarele măsuri de remediere, fără a se limita la acestea",
+      "weight": 3
+    },
+    {
+      "text": "Contestațiile nu suspendă automat executarea; amenzile, oprirea activității și publicarea numelui pot produce prejudicii înaintea unei hotărâri definitive, inclusiv când sancțiunea este ulterior anulată.",
+      "article": "art. 14 alin. (5) lit. e) și alin. (8), art. 17 alin. (2)–(3), art. 18, art. 22,",
+      "quote": "Contestația adresată conform alin.(1) nu suspendă, pe timpul soluționării acesteia până la pronunțarea unei hotărâri definitive, măsurile dispuse de ASF.",
+      "weight": 3
+    },
+    {
+      "text": "Traseul BNR trece prin Consiliul propriu și are două termene de 15 zile, față de 30 de zile la ASF. La ASF, calea specială vizează doar actele contravenționale, lăsând neclar regimul măsurilor preventive.",
+      "article": "art. 14 alin. (3) și (9), art. 17 alin. (1), art. 24 alin. (5)–(6)",
+      "quote": "pot fi contestate, în termen de 15 zile de la data comunicării, la Consiliul de administrație al BNR",
       "weight": 2
     },
     {
-      "text": "Permite BNR să amendeze persoane fizice cu până la 23 de milioane de lei — același plafon ca pentru o bancă și de 23 de ori mai mare decât plafonul ASF (1 milion de lei).",
-      "article": "art. 22 alin. (1) lit. d)",
-      "quote": "d) amendă aplicabilă persoanei fizice responsabile, cuprinsă între 10.000 lei și 23.000.000 lei;",
-      "weight": 2
-    },
-    {
-      "text": "BNR poate impune măsuri nespecificate în lege („fără a se limita la acestea”) sau suspendarea unor sucursale chiar și pentru neimplementarea unei simple recomandări.",
-      "article": "art. 20",
-      "quote": "sau pentru neimplementarea unei recomandări în scopul reducerii riscurilor sau înlăturării deficiențelor și a cauzelor acestora, BNR poate dispune, față de entitățile prevăzute la art.5 alin.(1) lit.a), următoarele măsuri de remediere, fără a se limita la acestea:",
-      "weight": 2
-    },
-    {
-      "text": "Introduce o derogare de la restricțiile fiscal-bugetare din Legea 141/2025 pentru a permite angajări prin concurs la autoritățile competente, fără a indica numărul de posturi ori costul.",
-      "article": "art. 27",
-      "quote": "la nivelul autorităților competente prevăzute la art. 5 alin. (1) se pot ocupa prin concurs posturile prevăzute la art. X din Ordonanța de urgență a Guvernului nr. 132/2024",
-      "weight": 2
-    },
-    {
-      "text": "Lasă neacoperită sancționarea firmelor de criptoactive: autoritatea este desemnată vag prin trimitere la legislația MiCA, iar capitolul de sancțiuni vizează doar ASF și BNR.",
-      "article": "art. 5 alin. (1) lit. c) și cap. V",
-      "quote": "autoritatea/autoritățile desemnată/desemnate pentru punerea în aplicare a prevederilor Regulamentului (UE) 2023/1114, în ceea ce privește entitățile prevăzute la art. 2 alin. (1) lit. s)",
-      "weight": 2
-    },
-    {
-      "text": "Conține o eroare gravă de trimitere în norma de sancționare a persoanelor fizice la BNR: indică „Regulamentul (UE) 2022/2854” în loc de „2022/2554”, riscând anularea amenzilor în instanță.",
-      "article": "art. 22 alin. (3)",
-      "quote": "îndatorile funcției lor stabilite pentru îndeplinirea cerințelor prevăzute de Regulamentul (UE) 2022/2854, prezenta ordonanță de urgență, reglementările emise în aplicare și cadrul de reglementare intern al entității financiare.",
-      "weight": 2
-    },
-    {
-      "text": "Nu prevede pentru BNR obligația generală de a publica pe site toate sancțiunile aplicate (spre deosebire de ASF la art. 18), reducând transparența față de clienții băncilor.",
-      "article": "art. 22 alin. (1) lit. b)",
-      "quote": "b) avertisment public, ce va fi publicat pe pagina de internet a BNR, prin care se indică persoana fizică, entitatea responsabilă și fapta săvârșită;",
-      "weight": 1
-    },
-    {
-      "text": "Actele de sancționare ale BNR pot fi emise individual de un singur conducător și nu trebuie să menționeze obligatoriu dreptul și termenul scurt (15 zile) de contestare.",
-      "article": "art. 24 alin. (3)-(4)",
-      "quote": "Actele prin care sunt dispuse măsuri de remediere, sancțiuni administrative și măsurile sancționatoare prevăzute la art. 20 și 22 alin. (1) și (2) se emit de către guvernatorul, prim-viceguvernatorul sau viceguvernatorii BNR",
-      "weight": 1
-    },
-    {
-      "text": "Obligația procesatorilor tehnici de plăți de a notifica BNR nu este însoțită de nicio sancțiune în ordonanță, fiind limitată strict la art. 4.",
-      "article": "art. 2 alin. (2) și art. 4",
+      "text": "Capitolul V nu acoperă entitățile cripto atribuite autorității MiCA și nu sancționează notificările omise de procesatorii de plăți; obligațiile acestor actori au un mecanism de aplicare incomplet.",
+      "article": "art. 2 alin. (2), art. 4, art. 5 alin. (1) lit. c), art. 14, art. 21–22",
       "quote": "Entităților prevăzute la alin. (1) lit. ș) li se aplică exclusiv prevederile art.4.",
+      "weight": 2
+    },
+    {
+      "text": "Art. 27 permite ocuparea unor posturi prin derogare, dar nu indică numărul ori costul lor; expunerea omite evaluarea măsurii. Eventuala creștere a cheltuielilor de personal nu este fundamentată.",
+      "article": "art. 27; expunerea de motive, secțiunile 2.3 și 4",
+      "quote": "la nivelul autorităților competente prevăzute la art. 5 alin. (1) se pot ocupa prin concurs posturile prevăzute la art. X",
+      "weight": 2
+    },
+    {
+      "text": "Termenul special de prescripție de cinci ani al ASF omite sancțiunile complementare, deși BNR le include; corelarea cu regimul general poate genera dispute privind termenul pentru interzicerea funcțiilor sau retragerea autorizației.",
+      "article": "art. 14 alin. (8), art. 17 alin. (5) și (8), art. 25 alin. (3)",
+      "quote": "Aplicarea măsurilor de remediere și a sancțiunilor contravenționale prevăzute la art.14 alin.(5)-(7) se prescrie în termen de 5 ani",
+      "weight": 2
+    },
+    {
+      "text": "Preambulul motivează urgența prin întârzierea aplicării DORA, dar nu justifică distinct derogarea de personal; simpla depășire a termenului nu dovedește singură situația extraordinară necesară unei OUG.",
+      "article": "preambulul ordonanței, art. 27",
+      "quote": "Regulamentul (UE) 2022/2554 se aplică de la 17 ianuarie 2025, iar actul normativ național de punere în aplicare nu a fost adoptat",
+      "weight": 2
+    },
+    {
+      "text": "Trimiterea la 2022/2854 în răspunderea personală și la «art. 45 lit. (3)» este greșită; marcajul procesatorilor de plăți este neuniform, iar art. 27 se încheie cu o trimitere neterminată.",
+      "article": "art. 2 alin. (1)–(2), art. 14 alin. (6) lit. a), art. 22 alin. (3), art. 27",
+      "quote": "cerințelor prevăzute de Regulamentul (UE) 2022/2854, prezenta ordonanță de urgență, reglementările emise în aplicare",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Stabilirea prin lege a procedurii și garanțiilor pentru accesul la datele telecom și eliminarea limitării controlului instanței doar la legalitate ar rezolva principalele riscuri constituționale.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 21,
-    "verified": 21
+    "checked": 26,
+    "verified": 26,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

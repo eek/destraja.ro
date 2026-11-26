@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// A doua părere pe paginile proiectelor: locul fiecărui proiect printre toate cele analizate, din comparații pe perechi
+// Comparația pe perechi de pe paginile proiectelor: locul fiecărui proiect printre toate cele analizate, din comparații pe perechi
 // cu 12 proiecte de referință (scripts/lib/pairwise.mjs). Scrie data/pairwise.json (pozițiile) și citește
 // data/pairwise/anchors.json (reperele, cu fișele lor înghețate la rularea mare, ca orice proiect nou să fie comparat cu
 // aceleași texte pe care s-au fixat pozițiile lor).
@@ -66,7 +66,7 @@ for (const slug of arg('slug') ? [arg('slug')] : slugs) {
   const c = card(slug, ROOT, a);
   if (data.bills[slug]?.card !== c.hash) todo.push({ slug, card: c, fresh: !data.bills[slug] });
 }
-// Întâi proiectele noi (n-au deloc a doua părere), apoi cele refăcute.
+// Întâi proiectele noi (n-au deloc loc pe bandă), apoi cele refăcute.
 todo.sort((x, y) => Number(y.fresh) - Number(x.fresh) || x.slug.localeCompare(y.slug));
 const batch = todo.slice(0, max);
 console.log(`Comparația pe perechi: ${todo.length} de plasat (${todo.filter((t) => t.fresh).length} noi), acum ${batch.length}${dropped ? `; ${dropped} scoase` : ''}`);

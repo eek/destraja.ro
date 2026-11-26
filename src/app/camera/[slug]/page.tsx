@@ -41,7 +41,7 @@ import BillAmendments from '@/components/camera/BillAmendments';
 import { getMpPageSlugs } from '@/lib/mp-pages';
 import BillBalance from '@/components/bills/BillBalance';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
-import SecondOpinion from '@/components/bills/SecondOpinion';
+import PairwiseComparison from '@/components/bills/PairwiseComparison';
 import { getPairwise } from '@/lib/pairwise';
 import ReportIssue from '@/components/bills/ReportIssue';
 import RiskInfo from '@/components/bills/RiskInfo';
@@ -325,7 +325,7 @@ export default async function CameraBillPage({ params }: PageProps) {
 
         {c && analysis && (
           <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
-            {pairwise && <SecondOpinion view={pairwise} level={c.riskLevel} />}
+            {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
             <ScoreHistory analysis={analysis} versions={versions} />
             {isStale(fresh.analysis) && <StaleNote text="Legea modificată sau textul proiectului s-a schimbat de la această analiză; se actualizează." />}
             <ReportIssue billId={bill.numar} target="consensus" />

@@ -180,10 +180,10 @@ export const CHANGELOG: ChangeDay[] = [
       },
       {
         kind: 'nou',
-        title: 'A doua părere, lângă scorul celor trei modele',
-        text: 'Pe pagina fiecărui proiect analizat, sub ce spun Gemini, Claude și ChatGPT, apare acum o a doua părere: unde se așază proiectul printre toate cele analizate. Un model deschis, d3-ultra, l-a pus față în față cu 12 proiecte de referință, fiecare pereche în ambele ordini, fără să vadă scorurile. Pagina spune rezultatul într-o propoziție („mai riscant decât 82% dintre cele analizate”), îl arată pe o bandă, cu marja de eroare, și numește cele două proiecte de referință între care se așază. Nu schimbă scorul și nici culoarea; când cele două metode se contrazic puternic, pagina o spune, ca să știi că merită citite constatările. Proiectele noi primesc locul lor în fiecare dimineață.',
+        title: 'Comparație pe perechi, făcută cu d3-ultra',
+        text: 'Pe pagina fiecărui proiect analizat, sub ce spun Gemini, Claude și ChatGPT, apare acum o comparație pe perechi: unde se așază proiectul printre toate cele analizate. Un model deschis, d3-ultra, l-a pus față în față cu 12 proiecte de referință, fiecare pereche în ambele ordini, fără să vadă scorurile. Pagina spune rezultatul într-o propoziție („mai riscant decât 82% dintre cele analizate”), îl arată pe o bandă, cu marja de eroare, și numește cele două proiecte de referință între care se așază. Nu schimbă scorul și nici culoarea; când cele două metode se contrazic puternic, pagina o spune, ca să știi că merită citite constatările. Proiectele noi primesc locul lor în fiecare dimineață.',
         link: { href: '/metodologie#comparatii', label: 'Cum funcționează comparația' },
-        shot: { id: '2026-11-25-a-doua-parere', alt: 'Caseta „A doua părere: comparat cu alte proiecte” de pe pagina unui proiect: procentul proiectelor analizate față de care e mai riscant, banda cu poziția și marja de eroare și cele două proiecte de referință vecine.' },
+        shot: { id: '2026-11-25-comparatie-perechi', alt: 'Caseta „Comparație pe perechi, făcută cu d3-ultra” de pe pagina unui proiect: procentul proiectelor analizate față de care e mai riscant, banda cu poziția și marja de eroare și cele două proiecte de referință vecine.' },
       },
       {
         kind: 'nou',

@@ -12,7 +12,7 @@ import { trackAttrs } from '@/lib/analytics';
 import ActionKitClient from '@/components/ActionKitClient';
 import BillBalance from '@/components/bills/BillBalance';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
-import SecondOpinion from '@/components/bills/SecondOpinion';
+import PairwiseComparison from '@/components/bills/PairwiseComparison';
 import { getPairwise } from '@/lib/pairwise';
 import { getBalance } from '@/lib/balance';
 import LiveDeadline from '@/components/bills/LiveDeadline';
@@ -235,7 +235,7 @@ export default async function BillDetailPage({ params }: PageProps) {
         <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.id} />
 
         <ModelsVerdict score={c.riskScore} level={c.riskLevel} summary={c.summaryTlDr} council={bill.analysis.council} slug={slug}>
-          {pairwise && <SecondOpinion view={pairwise} level={c.riskLevel} />}
+          {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
           {corrected && (
             <a href="#greseli" className="mt-4 block rounded-lg bg-brand-soft px-3 py-2 text-sm leading-6 text-ink">
               <strong className="font-semibold">Corectat după raportul unui cititor,</strong> confirmat în textul oficial.{' '}

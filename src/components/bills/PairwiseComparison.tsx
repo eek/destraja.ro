@@ -37,17 +37,18 @@ function Strip({ v }: { v: PairwiseView }) {
 }
 
 /**
- * A doua părere, sub verdictele celor trei modele: locul proiectului printre toate cele analizate, din comparații pe perechi.
+ * Comparația pe perechi, la finalul secțiunii celor trei modele: locul proiectului printre toate cele analizate, din comparații cu
+ * 12 proiecte de referință făcute de d3-ultra.
  * Neutră ca formă și culoare (cerneală, nu culorile riscului): nu înlocuiește și nu recolorează scorul de deasupra.
  */
-export default function SecondOpinion({ view: v, level }: { view: PairwiseView; level: RiskLevel }) {
+export default function PairwiseComparison({ view: v, level }: { view: PairwiseView; level: RiskLevel }) {
   const riskier = v.pct >= 50;
   const share = riskier ? v.pct : 100 - v.pct;
   const [from, to] = riskier ? [v.lo, v.hi] : [100 - v.hi, 100 - v.lo];
   return (
-    <section aria-labelledby="a-doua-parere" className="mt-6 border-t border-line pt-5">
-      <h3 id="a-doua-parere" className="text-sm font-semibold text-muted">
-        A doua părere: comparat cu alte proiecte
+    <section aria-labelledby="comparatie-perechi" className="mt-6 border-t border-line pt-5">
+      <h3 id="comparatie-perechi" className="text-sm font-semibold text-muted">
+        Comparație pe perechi, făcută cu d3-ultra
       </h3>
       <p className="mt-1.5 text-base leading-relaxed text-ink">
         {riskier ? 'Mai riscant' : 'Mai puțin riscant'} decât <strong className="font-semibold tabular-nums">{share}%</strong> dintre cele{' '}
@@ -94,7 +95,7 @@ export default function SecondOpinion({ view: v, level }: { view: PairwiseView; 
         </p>
       )}
       <p className="mt-3 text-sm leading-6 text-muted">
-        Un model deschis (d3-ultra) a pus proiectul față în față cu fiecare proiect de referință, în ambele ordini, fără să vadă scorurile.{' '}
+        d3-ultra, un model deschis, a pus proiectul față în față cu fiecare proiect de referință, în ambele ordini, fără să vadă scorurile.{' '}
         <Link href="/metodologie#comparatii" className="underline decoration-1 underline-offset-4 hover:text-ink">
           Cum funcționează
         </Link>

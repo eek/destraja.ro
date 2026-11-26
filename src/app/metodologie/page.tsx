@@ -37,7 +37,7 @@ const TOC = [
   { href: '#lant', label: 'Lanțul de dimineață' },
   { href: '#modele', label: 'Cele trei lecturi' },
   { href: '#niveluri', label: 'Culorile' },
-  { href: '#comparatii', label: 'A doua părere' },
+  { href: '#comparatii', label: 'Comparația pe perechi' },
   { href: '#verificare', label: 'Presa' },
   { href: '#corecturi', label: 'Corecturile' },
   { href: '#siguranta', label: 'Ce au voie modelele' },
@@ -408,7 +408,7 @@ export default async function MethodPage() {
       <section id="comparatii" aria-labelledby="comparatii-title" className="deferred scroll-mt-20 border-t border-line py-16 sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <div>
-            <QHead id="comparatii-title" q="Ce e „a doua părere”?" a="O comparație pe perechi, nu un al patrulea scor." />
+            <QHead id="comparatii-title" q="Ce e comparația pe perechi?" a="Un loc printre celelalte proiecte, făcut cu d3-ultra, nu un al patrulea scor." />
             <p className="mt-5 max-w-[60ch] text-lg leading-8 text-body">
               Sub verdictele celor trei modele arătăm unde se așază proiectul printre toate cele analizate. Nu-l notăm de la 1 la 10: îl punem față în față
               cu 12 proiecte de referință și întrebăm, de fiecare dată, care dintre cele două e mai riscant așa cum e scris.

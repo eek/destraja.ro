@@ -100,8 +100,8 @@ export interface BillDossier extends BillSummary {
       eu_law: string | null;
     }[];
     corrections: number;
-    /** A doua părere: locul proiectului printre cele analizate, din comparații pe perechi (src/lib/pairwise.ts). Nu schimbă scorul. */
-    second_opinion: {
+    /** Comparația pe perechi, făcută cu d3-ultra: locul proiectului printre cele analizate (src/lib/pairwise.ts). Nu schimbă scorul. */
+    pairwise_comparison: {
       method: 'pairwise';
       model: string;
       riskier_than_pct: number;
@@ -174,7 +174,7 @@ async function memoUrl(id: string): Promise<string | null> {
   }
 }
 
-function secondOpinion(slug: string | undefined, level: RiskLevel): NonNullable<BillDossier['analysis']>['second_opinion'] {
+function pairwiseComparison(slug: string | undefined, level: RiskLevel): NonNullable<BillDossier['analysis']>['pairwise_comparison'] {
   const p = slug ? getPairwise(slug, level) : null;
   if (!p) return null;
   return {
@@ -218,7 +218,7 @@ function analysisOf(a: BillAnalysis | null, defaultForm: string): BillDossier['a
     models_completed: models.filter((m) => m.score !== null).length,
     models,
     corrections: a.corrections?.length ?? 0,
-    second_opinion: secondOpinion(a.slug, c.riskLevel),
+    pairwise_comparison: pairwiseComparison(a.slug, c.riskLevel),
   };
 }
 

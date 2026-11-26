@@ -1,4 +1,4 @@
-// Comparația pe perechi („a doua părere” de pe paginile proiectelor): fiecare proiect pus față în față cu 12 proiecte de
+// Comparația pe perechi de pe paginile proiectelor: fiecare proiect pus față în față cu 12 proiecte de
 // referință (reperele), de un model de decizie deschis (vllm-sr/d3-ultra, 27B, Apache-2.0), în ambele ordini. Din
 // răspunsuri iese o poziție pe o scară comună (θ, modelul Bradley–Terry), iar din ea locul proiectului printre toate
 // cele analizate. Rularea mare și reperele: ~/work/destraja-eval/pairwise (scale.mjs, scale-fit.mjs, reanchor.mjs).

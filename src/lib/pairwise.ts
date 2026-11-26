@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { RiskLevel } from './types';
 
-// A doua părere de pe paginile proiectelor: locul proiectului printre toate cele analizate, din comparații pe perechi cu
+// Comparația pe perechi de pe paginile proiectelor (făcută cu d3-ultra): locul proiectului printre toate cele analizate, din comparații pe perechi cu
 // 12 proiecte de referință (scripts/straja-pairwise.mjs → data/pairwise.json). Nu schimbă scorul și nici culoarea.
 
 type Raw = {

@@ -1,94 +1,96 @@
 {
   "slug": "plx-478-2026",
   "billId": "Pl-x 478/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:16:28.918Z",
-  "inputHash": "59fec856a0e6",
-  "riskScore": 3.7,
-  "summary": "O lege cu scop bun, care închide o portiță reală, dar formulată prea vag la „neurmărire” și fără excepții pentru măsurile contestate în instanță.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:09:57.507Z",
+  "inputHash": "61ab315d66d7",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 1106,
+    "memoChars": 6603,
+    "baseline": {
+      "file": "data/baseline/plx-478-2026.json",
+      "key": "8462e5586ae10085",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul întărește protecția banilor publici, dar extinde răspunderea penală și înăsprește pedepsele fără suficiente diferențieri.",
   "good": [
     {
-      "text": "Conducătorul care nu ia măsurile cerute de Curtea de Conturi sau le ia doar pe hârtie și apoi nu le urmărește poate fi tras la răspundere. Dispare scuza unei decizii formale lăsate în sertar.",
-      "article": "art. unic, art. 64 alin. (1) lit. a) și b)",
-      "quote": "b) neurmăririi de conducerea entității a măsurilor transmise de Curtea de Conturi,",
+      "text": "Separarea celor două omisiuni permite sancționarea conducerii care dispune formal măsurile, apoi nu le urmărește și astfel împiedică recuperarea prejudiciului; legea actuală cere omisiuni cumulative.",
+      "article": "art. unic – art. 64 alin. (1) lit. a) și b)",
+      "quote": "a) nedispunerii de către conducerea entității a măsurilor transmise de Curtea de Conturi;\n\nb) neurmăririi de conducerea entității a măsurilor transmise de Curtea de Conturi,",
+      "lawQuote": "Nerecuperarea prejudiciilor, ca urmare a nedispunerii și a neurmăririi de conducerea entității a măsurilor transmise de Curtea de Conturi,",
       "weight": 3
     },
     {
-      "text": "Pedeapsa maximă crește la 5 ani, așa că termenul în care fapta mai poate fi urmărită crește de la 3 la 5 ani. Verificările ulterioare ale Curții, care vin târziu, nu mai găsesc faptele prescrise.",
-      "article": "art. unic, art. 64 alin. (1)",
+      "text": "Păstrează cerința ca omisiunea conducerii să cauzeze nerecuperarea prejudiciului. Insolvabilitatea debitorului sau simplul eșec al recuperării nu atrag singure răspunderea penală.",
+      "article": "art. unic – art. 64 alin. (1), partea introductivă",
+      "quote": "Nerecuperarea prejudiciilor ca urmare a:\n\na) nedispunerii de către conducerea entității a măsurilor transmise de Curtea de Conturi;",
+      "lawQuote": "Nerecuperarea prejudiciilor, ca urmare a nedispunerii și a neurmăririi de conducerea entității a măsurilor transmise de Curtea de Conturi,",
+      "weight": 2
+    },
+    {
+      "text": "Interdicția conducerii unei persoane juridice de drept public devine obligatorie, prevenind repetarea faptelor. Formularea corespunde art. 66 alin. (1) lit. k) din Codul penal, care stabilește durata de 1–5 ani.",
+      "article": "art. unic – art. 64 alin. (1), teza finală",
+      "quote": "și interzicerea dreptului de a ocupa o funcție de conducere în cadrul unei persoane juridice de drept public",
+      "weight": 2
+    },
+    {
+      "text": "Creșterea maximului închisorii de la un an la cinci ani mărește prescripția generală de la 3 la 5 ani, oferind mai mult timp pentru cercetarea faptelor descoperite la controale ulterioare.",
+      "article": "art. unic – art. 64 alin. (1), teza finală",
       "quote": "constituie infracțiune și se pedepsește cu închisoare de la 1 la 5 ani",
+      "lawQuote": "constituie infracțiune și se pedepsește cu închisoare de la 3 luni la un an sau cu amendă.",
       "weight": 2
-    },
-    {
-      "text": "Cel condamnat nu mai poate conduce o instituție publică o perioadă, după regulile generale de 1–5 ani. Așa nu mai poate repeta fapta la conducerea altei instituții.",
-      "article": "art. unic, art. 64 alin. (1)",
-      "quote": "interzicerea dreptului de a ocupa o funcție de conducere în cadrul unei persoane juridice de drept public",
-      "weight": 2
-    },
-    {
-      "text": "Pedeapsa se dă doar dacă banii nu au fost recuperați din cauza conducerii. Simpla existență a unui prejudiciu sau un datornic falit nu duc automat la condamnare.",
-      "article": "art. unic, art. 64 alin. (1)",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu se spune ce înseamnă „neurmărire”: ce pași, în ce termen și până când. Unii o pot citi ca obligație de a recupera totul, alții ca simplă formalitate, deci aplicarea va fi inegală.",
-      "article": "art. unic, art. 64 alin. (1) lit. b)",
-      "quote": "b) neurmăririi de conducerea entității a măsurilor transmise de Curtea de Conturi,",
+      "text": "Pentru fapta intenționată, înlocuiește 3 luni–un an sau amendă cu 1–5 ani de închisoare, fără prag al prejudiciului. Restrânge astfel individualizarea pedepsei inclusiv pentru sume mici.",
+      "article": "art. unic – art. 64 alin. (1), teza finală",
+      "quote": "constituie infracțiune și se pedepsește cu închisoare de la 1 la 5 ani",
+      "lawQuote": "constituie infracțiune și se pedepsește cu închisoare de la 3 luni la un an sau cu amendă.",
       "weight": 3
     },
     {
-      "text": "Nu există excepție pentru măsurile contestate, suspendate sau anulate în instanță. Un conducător ar putea risca dosar penal pentru că nu aplică o măsură pe care o contestă legal.",
-      "article": "art. unic, art. 64 alin. (1) lit. a)",
-      "quote": "a) nedispunerii de către conducerea entității a măsurilor transmise de Curtea de Conturi;",
+      "text": "Prin alin. (2), păstrat, amenda penală se extinde și la neurmărirea neglijentă care cauzează nerecuperarea prejudiciului. Nu este cerută o culpă gravă, ceea ce lărgește riscul penal pentru erori de administrare.",
+      "article": "art. unic – art. 64 alin. (1) lit. b), în legătură cu alin. (2) nemodificat",
+      "quote": "b) neurmăririi de conducerea entității a măsurilor transmise de Curtea de Conturi,",
+      "lawQuote": "Dacă fapta prevăzută la alin. (1) a fost săvârșită din culpă, pedeapsa este amenda.",
       "weight": 2
     },
     {
-      "text": "Nu e clar cine e „conducerea entității” când deciziile se iau într-un consiliu sau de mai multe persoane. Asta poate duce la acuzații în bloc sau la pasarea vinei de la unul la altul.",
-      "article": "art. unic, art. 64 alin. (1)",
-      "quote": "nedispunerii de către conducerea entității a măsurilor transmise de Curtea de Conturi",
+      "text": "Extinde incriminarea fără să clarifice ce demersuri de urmărire sunt suficiente și când se constată nerecuperarea. Ambiguitățile existente capătă o miză mai mare pentru litigii și recuperări de durată.",
+      "article": "art. unic – art. 64 alin. (1), partea introductivă și lit. b)",
+      "quote": "b) neurmăririi de conducerea entității a măsurilor transmise de Curtea de Conturi,",
+      "lawQuote": "Nerecuperarea prejudiciilor, ca urmare a nedispunerii și a neurmăririi de conducerea entității a măsurilor transmise de Curtea de Conturi,",
       "weight": 2
     },
     {
-      "text": "Aceeași faptă poate fi încadrată și ca abuz sau neglijență în serviciu, iar legea nu spune care regulă se aplică. Procurorii pot alege încadrarea mai dură sau mai ușoară după caz.",
-      "article": "art. unic, art. 64 alin. (1)",
-      "quote": "constituie infracțiune și se pedepsește cu închisoare de la 1 la 5 ani",
-      "weight": 2
-    },
-    {
-      "text": "Amenda dispare și pedeapsa e aceeași, 1–5 ani închisoare, fie că prejudiciul e de câteva sute de lei, fie de milioane. Pentru cazurile mici sancțiunea poate fi disproporționată.",
-      "article": "art. unic, art. 64 alin. (1)",
-      "quote": "constituie infracțiune și se pedepsește cu închisoare de la 1 la 5 ani",
-      "weight": 2
-    },
-    {
-      "text": "Rămâne neclar dacă se pedepsește conducătorul care a luat doar o parte din măsurile cerute. Exact situația invocată în motivare nu e rezolvată explicit de text.",
-      "article": "art. unic, art. 64 alin. (1) lit. a)",
-      "quote": "a) nedispunerii de către conducerea entității a măsurilor transmise de Curtea de Conturi;",
-      "weight": 1
-    },
-    {
-      "text": "Lipsește o regulă de trecere pentru omisiunile începute înainte de lege și continuate după. Se vor certa instanțele dacă se aplică pedeapsa veche sau cea nouă.",
-      "article": "art. unic",
-      "quote": null,
+      "text": "Enumeră cele două omisiuni fără conjuncția „ori”. Deși structura indică alternative, exprimarea explicită ar reduce disputa asupra condițiilor răspunderii într-o normă penală.",
+      "article": "art. unic – art. 64 alin. (1) lit. a) și b)",
+      "quote": "a) nedispunerii de către conducerea entității a măsurilor transmise de Curtea de Conturi;\n\nb) neurmăririi de conducerea entității a măsurilor transmise de Curtea de Conturi,",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Definirea „neurmăririi” (acte minime și termene), clarificarea situației măsurilor luate doar parțial și excluderea măsurilor suspendate sau anulate de instanță.",
+    "text": "Reformulați alin. (1) cu alternativa expresă „ori”, obligații și termene clare, amendă alternativă pentru cazurile ușoare și pedepse gradate după gravitate, iar alin. (2) limitați-l la culpă gravă; ar rămâne riscul aplicării neuniforme în recuperări complexe.",
     "removes": [
       0,
       1,
-      5
+      2,
+      3
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

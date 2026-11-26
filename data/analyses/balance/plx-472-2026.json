@@ -1,226 +1,138 @@
 {
   "slug": "plx-472-2026",
   "billId": "PL-x 472/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:47:30.918Z",
-  "inputHash": "3553203c2147",
-  "riskScore": 5,
-  "summary": "O lege cu un scop util și cu controale de mediu reale, dar care permite extragerea fără garanție financiară, fără procedură competitivă și fără plată către stat, ceea ce poate lăsa depozite decopertate pe banii publici.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:10:11.910Z",
+  "inputHash": "79a8fce728cf",
+  "riskScore": 5.7,
+  "input": {
+    "textChars": 14350,
+    "memoChars": 20042,
+    "baseline": {
+      "file": "data/baseline/plx-472-2026.json",
+      "key": "4422bc3b5fe6e9b8",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un cadru util pentru recuperarea materialelor din deșeuri, dar cu mai multe lacune privind finanțarea refacerii, continuitatea răspunderii și autorizarea.",
   "good": [
     {
-      "text": "Extragerea nu se poate face fără acord de mediu și autorizații, cu evaluarea impactului după legislația de mediu, inclusiv Legea 292/2018.",
-      "article": "art. I pct. 3, art. 30¹ alin. (3)-(4) lit. a)",
-      "quote": "Autoritatea competentă pentru protecția mediului analizează documentația prevăzută la alin.(2) în cadrul procedurii de emitere a acordului de mediu",
+      "text": "Condiționează extragerea de acordul și autorizațiile de mediu necesare și păstrează legislația privind evaluarea impactului; nu introduce o scutire generală de evaluare sau consultare publică.",
+      "article": "art. I pct. 3 – art. 30¹ alin. (2)-(4)",
+      "quote": "Acordul de mediu, precum și autorizația de mediu sau/și autorizația integrată de mediu necesare, după caz, pentru operațiunile de extragere a deșeurilor",
       "weight": 3
     },
     {
-      "text": "Firma care extrage trebuie să refacă terenul și să îl monitorizeze după încheierea lucrărilor.",
-      "article": "art. I pct. 3, art. 30¹ alin. (6) lit. a)",
-      "quote": "operatorul economic are obligația de a realiza lucrările de refacere a perimetrului de extragere din cadrul amplasamentului și de a asigura monitorizarea post-intervenție a acestui perimetru",
+      "text": "Obligă operatorul să suporte refacerea și monitorizarea, să gestioneze legal deșeurile rămase și să răspundă pentru poluarea produsă prin reexpunerea contaminărilor istorice.",
+      "article": "art. I pct. 3 – art. 30¹ alin. (5)-(6)",
+      "quote": "este responsabil și pentru eventualele efecte asupra mediului generate prin reexpunerea contaminărilor istorice.",
       "weight": 3
     },
     {
-      "text": "Firma răspunde pentru poluarea veche pe care o scoate la suprafață când sapă în depozit, așa că riscul nu trece automat la stat.",
-      "article": "art. I pct. 3, art. 30¹ alin. (5)",
-      "quote": "este responsabil și pentru eventualele efecte asupra mediului generate prin reexpunerea contaminărilor istorice",
+      "text": "Extinde autorizarea, prevăzută acum pentru depozitare, la recuperarea materialelor din depozite industriale închise și cere ca intervenția să reducă deșeurile depozitate.",
+      "article": "art. I pct. 1 și pct. 3 – art. 3 alin. (2) lit. o) și art. 30¹ alin. (1), (4) li",
+      "quote": "operațiunile contribuie la reducerea cantității totale de deșeuri depozitate în cadrul perimetrului care face obiectul extragerii.",
+      "lawQuote": "solicitant - orice persoană care solicită un acord, o autorizație de mediu sau o autorizație integrată de mediu pentru depozitarea deșeurilor, conform prezentei ordonanțe;",
       "weight": 3
     },
     {
-      "text": "Pentru halde și iazuri, ANRMPSG verifică dacă se aplică Legea minelor. Dacă se aplică, firma are nevoie de licență și plătește redevențe, iar acordul de mediu nu se dă înainte de aviz.",
-      "article": "art. II pct. 1, art. II alin. (7)-(8) din OUG 61/2025",
-      "quote": "titularul proiectului are obligația respectării dispozițiilor legale aplicabile, inclusiv a celor referitoare la obținerea licențelor ori permiselor și la plata redevențelor miniere",
+      "text": "Cere documentație despre materiale, tehnologii, prevenirea poluării, destinația fracțiilor și potențialul energetic, precum și caracterizarea în laboratoare acreditate, pentru fundamentarea autorizării.",
+      "article": "art. I pct. 3 – art. 30¹ alin. (2) lit. a)-h)",
+      "quote": "caracterizarea materialelor extrase se realizează exclusiv în laboratoare acreditate conform SR EN ISO/IEC 17025.",
       "weight": 2
     },
     {
-      "text": "Extragerea nu are voie să reducă biodiversitatea. Dacă impactul e semnificativ, firma trebuie să ia măsuri compensatorii.",
-      "article": "art. I pct. 3, art. 30¹ alin. (11)",
+      "text": "Introduce audit independent anual, raportarea cantităților și destinațiilor, trasabilitate digitală pentru materiile prime critice și monitorizare prin teledetecție, facilitând verificarea activităților.",
+      "article": "art. I pct. 3 – art. 30¹ alin. (7)-(10)",
+      "quote": "Operatorii economici asigură trasabilitatea digitală a materiilor prime critice extrase, prin sisteme informatice securizate, interoperabile cu platformele europene CRMA.",
+      "weight": 2
+    },
+    {
+      "text": "Interzice pierderile nete de biodiversitate și cere compensarea impactului semnificativ, adăugând o obligație concretă de protejare a naturii.",
+      "article": "art. I pct. 3 – art. 30¹ alin. (11)",
       "quote": "Operațiunile de extragere nu pot conduce la pierderi nete de biodiversitate; operatorul implementează măsuri compensatorii dacă impactul este semnificativ.",
       "weight": 2
     },
     {
-      "text": "Cererea trebuie să cuprindă măsuri anti-poluare, un program de monitorizare, cele mai bune tehnici disponibile și un calendar care se încheie cu închiderea finală.",
-      "article": "art. I pct. 3, art. 30¹ alin. (2) lit. b)-d)",
-      "quote": "descrierea măsurilor de protecție a mediului aplicabile pe durata operațiunilor de extragere în vederea valorificării, inclusiv măsurile de prevenire și control al poluării",
+      "text": "Introduce verificarea aplicabilității Legii minelor și menține licențele și redevențele când aceasta se aplică, reducând riscul eludării obligațiilor miniere prin calificarea operațiunii ca valorificare.",
+      "article": "art. II pct. 1 – art. II alin. (7)-(8) din OUG nr. 61/2025",
+      "quote": "titularul proiectului are obligația respectării dispozițiilor legale aplicabile, inclusiv a celor referitoare la obținerea licențelor ori permiselor și la plata redevențelor miniere, potrivit legii.",
+      "lawQuote": "îndeplinește rolul de „ghișeu unic“ care eliberează licențe miniere conform Legii minelor nr. 85/2003, cu modificările și completările ulterioare, pentru activitatea de extracție a materiilor prime critice.",
       "weight": 2
     },
     {
-      "text": "Creează o bază legală clară pentru recuperarea resurselor din depozitele industriale închise și definește ce înseamnă extragerea și perimetrul ei.",
-      "article": "art. I pct. 2, art. 3 alin. (2) lit. q)-r)",
-      "quote": "suprafața delimitată din cadrul amplasamentului unui depozit de deșeuri industrial închis, stabilit prin documentația tehnică și actele de reglementare emise potrivit legii",
+      "text": "Instituie inventarierea depozitelor cu resurse și clasificarea lor după riscurile pentru mediu și sănătate, oferind autorităților o bază pentru identificarea amplasamentelor și prioritizarea intervențiilor.",
+      "article": "art. I pct. 3 – art. 30²-30³; art. II pct. 1 – art. II alin. (6)",
+      "quote": "Depozitele de deșeuri industriale închise sunt clasificate în funcție de riscul potențial asupra mediului și sănătății, pe baza criteriilor stabilite prin hotărâre a Guvernului.",
       "weight": 2
-    },
-    {
-      "text": "Firma trebuie să arate dinainte unde ajunge fiecare fracție de material și în ce instalații autorizate. Asta face mai greu ca deșeurile să fie aruncate în altă parte.",
-      "article": "art. I pct. 3, art. 30¹ alin. (2) lit. f)",
-      "quote": "traseul circular al materialelor, incluzând destinația fiecărei fracții, procentul estimat de valorificare, tehnologiile utilizate și instalațiile autorizate pentru valorificarea finală",
-      "weight": 2
-    },
-    {
-      "text": "Operatorii raportează anual ministerului cât au extras, cât au valorificat și unde au trimis materialele.",
-      "article": "art. I pct. 3, art. 30¹ alin. (9)",
-      "quote": "Operatorii transmit anual Ministerului Economiei, Digitalizării, Antreprenoriatului și Turismului un raport privind cantitățile de materii prime critic și materiale valorificabile extrase",
-      "weight": 1
-    },
-    {
-      "text": "Operațiunile sunt verificate în fiecare an printr-un audit tehnic și de mediu independent.",
-      "article": "art. I pct. 3, art. 30¹ alin. (10)",
-      "quote": "Operațiunile de extragere sunt supuse anual unui audit tehnic și de mediu independent.",
-      "weight": 1
-    },
-    {
-      "text": "Analizele materialelor extrase se fac doar în laboratoare acreditate, deci rezultatele sunt mai greu de falsificat.",
-      "article": "art. I pct. 3, art. 30¹ alin. (2) lit. h)",
-      "quote": "caracterizarea materialelor extrase se realizează exclusiv în laboratoare acreditate conform SR EN ISO/IEC 17025",
-      "weight": 1
-    },
-    {
-      "text": "După extragere, terenul este urmărit periodic prin teledetecție, pentru tasări, eroziune și refacerea vegetației.",
-      "article": "art. I pct. 3, art. 30¹ alin. (7)",
-      "quote": "Monitorizarea post intervenție include utilizarea periodică a tehnologiilor de teledetecție pentru evaluarea tasărilor, eroziunii și evoluției vegetației.",
-      "weight": 1
-    },
-    {
-      "text": "Materiile prime critice extrase trebuie urmărite digital, ceea ce ajută la controlul provenienței lor.",
-      "article": "art. I pct. 3, art. 30¹ alin. (8)",
-      "quote": "Operatorii economici asigură trasabilitatea digitală a materiilor prime critice extrase, prin sisteme informatice securizate",
-      "weight": 1
-    },
-    {
-      "text": "Depozitele închise vor fi clasificate după riscul pentru mediu și sănătate, ceea ce poate ajuta la stabilirea priorităților.",
-      "article": "art. I pct. 3, art. 30²",
-      "quote": "Depozitele de deșeuri industriale închise sunt clasificate în funcție de riscul potențial asupra mediului și sănătății",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Firma trebuie să refacă terenul pe banii ei, dar nu i se cere nicio garanție financiară. Dacă dă faliment după decopertare, costul rămâne la stat și la comunitate.",
-      "article": "art. I pct. 3, art. 30¹ alin. (6)",
-      "quote": "are obligația de a asigura, pe propria cheltuială, refacerea perimetrului de extragere din cadrul amplasamentului depozitului măsurile de monitorizare stabilite prin actele de reglementare de mediu",
+      "text": "Garanția și fondul de închidere există deja în OG, dar proiectul nu clarifică acoperirea noilor riscuri înainte de decopertare; insolvența poate lăsa refacerea nefinanțată, cu presiune asupra bugetului public.",
+      "article": "art. I pct. 2-3 – art. 3 alin. (2) lit. q) și art. 30¹ alin. (4)-(6)",
+      "quote": "inclusiv, dacă este cazul, decopertarea/îndepărtarea straturilor de impermeabilizare ale unui depozit de deșcuri închis",
+      "lawQuote": "garanție financiară de mediu - dovada pe care trebuie so prezinte titularul/operatorul depozitului la solicitarea autorizației de mediu",
       "weight": 3
     },
     {
-      "text": "Orice firmă interesată poate iniția extragerea. Legea nu cere acordul proprietarului, nu impune licitație pentru depozitele statului sau ale UAT-urilor și nu spune ale cui sunt materialele.",
-      "article": "art. I pct. 3, art. 30¹ alin. (1)",
-      "quote": "la inițiativa titularilor acestora, a reprezentanților statului sau a operatorilor economici interesați, exclusiv în scopul valorificării materialelor conținute",
-      "weight": 3
-    },
-    {
-      "text": "Dacă activitatea nu intră sub Legea minelor, legea nu prevede nicio plată către stat sau UAT pentru materialele valoroase scoase din depozitele lor.",
-      "article": "art. II pct. 2, art. II¹ alin. (1) din OUG 61/2025",
-      "quote": "Operațiunile prevăzute la prezentul alineat sunt considerate activități de valorificare a deșeurilor, în sensul legislației naționale în vigoare.",
-      "weight": 2
-    },
-    {
-      "text": "Scoate depozitele de sub regulile de închidere și monitorizare fără să spună ce obligații se suspendă și cât durează monitorizarea de după extragere.",
-      "article": "art. I pct. 3, art. 30¹ alin. (1) și (6)",
+      "text": "Derogă generic de la închidere și monitorizare fără să precizeze obligațiile păstrate sau înlocuite și împărțirea lor între titularul inițial și extractor, mai ales când se intervine doar pe o parte din depozit.",
+      "article": "art. I pct. 2-3 – art. 3 alin. (2) lit. r) și art. 30¹ alin. (1), (5)-(7)",
       "quote": "Prin excepție de la dispozițiile prezentei ordonanțe privind închiderea și monitorizarea post-închidere a depozitelor de deșeuri",
+      "weight": 3
+    },
+    {
+      "text": "Permite inițiativa unui operator interesat fără verificarea expresă a dreptului asupra terenului și deșeurilor, inclusiv publice; inițiativa nu conferă automat acces, dar legătura cu autorizarea rămâne neclară.",
+      "article": "art. I pct. 3 – art. 30¹ alin. (1)-(2), (4)",
+      "quote": "la inițiativa titularilor acestora, a reprezentanților statului sau a operatorilor economici interesați, exclusiv în scopul valorificării materialelor conținute.",
       "weight": 2
     },
     {
-      "text": "Deși vorbește de materii prime critice, permite redeschiderea pentru orice material valorificabil, inclusiv pentru arderea fracțiilor combustibile. Art. II¹ nu se limitează la depozite industriale.",
-      "article": "art. I pct. 3, art. 30¹ alin. (1) și alin. (2) lit. g); art. II¹ alin. (1)",
-      "quote": "evaluarea potențialului energetic al materialelor extrase (gaz de depozit, fracții combustibile) și opțiunile de valorificare energetică în condiții de siguranță",
+      "text": "Avizul ANRMPSG blochează acordul de mediu până la comunicare, fără termen special sau mecanism pentru întârziere; nu este explicată nici coordonarea cu cele două ghișee unice existente.",
+      "article": "art. II pct. 1-2 – art. II alin. (7)-(8) și art. II¹ alin. (1)",
+      "quote": "Acordul de mediu nu se emite anterior comunicării acestui aviz.",
+      "lawQuote": "Oficiul pentru Licență Industrială îndeplinește funcția de „ghișeu unic“, conform art. 9 din Regulament, pentru activitățile de prelucrare și reciclare a materiilor prime critice.",
       "weight": 2
     },
     {
-      "text": "Condițiile „cumulative” sunt mai mult declarative. Trimiterea la principii UE generale și cerința de „reducere a deșeurilor” sunt îndeplinite de practic orice proiect.",
-      "article": "art. I pct. 3, art. 30¹ alin. (4) lit. b)-c)",
-      "quote": "operațiunile contribuie la reducerea cantității totale de deșeuri depozitate în cadrul perimetrului care face obiectul extragerii",
+      "text": "Procedura detaliată privește depozite industriale închise definitiv, dar norma paralelă permite valorificarea din depozite redeschise fără această delimitare; domeniul de aplicare poate fi interpretat diferit.",
+      "article": "art. I pct. 3 – art. 30¹ alin. (1); art. II pct. 2 – art. II¹ alin. (1)",
+      "quote": "Activitățile de recuperare și valorificare a materiilor prime critice și/sau a altor materiale valorificabile din depozitele de deșeuri redeschise se pot desfășura de către operatorii economici",
       "weight": 2
     },
     {
-      "text": "Dacă rămân deșeuri, pe loc se poate amenaja un depozit nou. Legea nu spune clar cine plătește, pe ce durată și cu ce acord al comunității.",
-      "article": "art. I pct. 3, art. 30¹ alin. (6) lit. b)",
-      "quote": "inclusiv prin amenajarea unui deposit autorizat conform prezentei ordonanțe",
+      "text": "Auditul, trasabilitatea și biodiversitatea nu au reguli suficiente de verificare sau sancțiuni specifice; sancțiunile generale rămân aplicabile, dar lipsa criteriilor poate face noile obligații greu de controlat.",
+      "article": "art. I pct. 3 – art. 30¹ alin. (7)-(11); art. IV",
+      "quote": "Operațiunile de extragere sunt supuse anual unui audit tehnic și de mediu independent.",
       "weight": 2
     },
     {
-      "text": "Haldele și iazurile miniere invocate în motivare primesc doar un aviz ANRMPSG. Regulile noi din OG 2/2021 privesc depozitele industriale, deci regimul haldelor rămâne necorelat.",
-      "article": "art. II pct. 1, art. II alin. (7); art. I pct. 3",
-      "quote": "Pentru proiectele care vizează extracția, recuperarea sau valorificarea materiilor prime critice și a altor resurse minerale din halde și iazuri de decantare",
+      "text": "Instituie două registre cu domenii suprapuse la același minister, fără să le stabilească relația, alimentarea și accesul la date; pot apărea evidențe contradictorii și cheltuieli administrative duble.",
+      "article": "art. I pct. 3 – art. 30³; art. II pct. 1 – art. II alin. (6)",
+      "quote": "Ministerul Economiei, Digitalizării, Antreprenoriatului și Turismului instituie Registrul Digital al Depozitelor cu Potențial de Materii Prime Critice",
       "weight": 2
     },
     {
-      "text": "Răspunderea pentru poluarea veche e legată de „durata operațiunilor”. Nu e clar cine răspunde după aceea: firma sau vechiul titular.",
-      "article": "art. I pct. 3, art. 30¹ alin. (5)",
-      "quote": "Pe durata desfășurării operațiunilor de extragere în vederea valorificării, operatorul are obligația de a respecta prevederile stabilite prin actele de reglementare",
-      "weight": 2
-    },
-    {
-      "text": "Se creează două registre cu același obiect la același minister. Pentru RNDPR nu se spune ce conține și când apare, iar niciunul nu e declarat public.",
-      "article": "art. I pct. 3, art. 30³; art. II pct. 1, art. II alin. (6)",
-      "quote": "Se instituie Registrul Național al Depozitelor cu Potențial de Resurse, numit în continuare RNDPR, administrat de Ministerul Economiei, Digitalizării, Antreprenoriatului și Turismului.",
-      "weight": 2
-    },
-    {
-      "text": "Primăria și comunitatea locală nu au un rol propriu: nu se cere avizul UAT-ului, dincolo de consultarea generală din procedura de mediu.",
-      "article": "art. I pct. 3, art. 30¹ alin. (2)-(4)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Clasificarea după risc depinde de o hotărâre de Guvern fără termen și nu e legată de aprobarea extragerii.",
-      "article": "art. I pct. 3, art. 30²",
-      "quote": "clasificate în funcție de riscul potențial asupra mediului și sănătății, pe baza criteriilor stabilite prin hotărâre a Guvernului",
-      "weight": 1
-    },
-    {
-      "text": "Pentru auditul anual nu se spune cine îl alege și îl plătește, ce competențe trebuie să aibă auditorul și dacă rezultatele se publică.",
-      "article": "art. I pct. 3, art. 30¹ alin. (10)",
-      "quote": "sunt supuse anual unui audit tehnic și de mediu independent",
-      "weight": 1
-    },
-    {
-      "text": "Trasabilitatea trebuie să fie compatibilă cu „platforme europene” care nu sunt numite. Asta înseamnă costuri incerte pentru firmele mici și aplicare neuniformă.",
-      "article": "art. I pct. 3, art. 30¹ alin. (8)",
-      "quote": "prin sisteme informatice securizate, interoperabile cu platformele europene CRMA",
-      "weight": 1
-    },
-    {
-      "text": "Definește „deposit intelligent”, un termen în engleză și cu greșeli, care nu mai apare nicăieri în lege.",
-      "article": "art. I pct. 2, art. 3 alin. (2) lit. s)",
-      "quote": "deposit intelligent - deposit de descuri industriale închise, dotat cu sisteme digitale de monitorizare continuă",
-      "weight": 1
-    },
-    {
-      "text": "Cere o metodologie pentru un „studiu preliminar” pe care legea nu îl impune nicăieri. Nici „depozitele redeschise” nu sunt definite.",
-      "article": "art. III",
+      "text": "Cere aprobarea metodologiei studiului economic în 60 de zile, dar nu obligă solicitantul să depună studiul la autorizare și nu îi stabilește rolul în decizie; metodologia poate rămâne fără efect practic.",
+      "article": "art. III; art. I pct. 3 – art. 30¹ alin. (2), (4)",
       "quote": "Metodologia privind elaborarea studiului preliminar de evaluare economică a potențialului de valorificare a materiilor prime critice din depozitele de deșeuri redeschise",
       "weight": 1
     },
     {
-      "text": "Ministerele au 30 de zile să adapteze acte nenumite. Termenul e nerealist și poate duce la aplicarea legii fără reguli clare.",
-      "article": "art. IV",
-      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi",
-      "weight": 1
-    },
-    {
-      "text": "Prevederea despre „metode moderne” de explorare nu obligă pe nimeni la nimic concret.",
-      "article": "art. II pct. 2, art. II¹ alin. (3)",
-      "quote": "Explorarea resurselor secundare se realizează utilizând metode moderne în vederea identificării materiilor prime critice.",
-      "weight": 1
-    },
-    {
-      "text": "Greșelile de redactare („emit” fără „se”, „deșcuri”, „critic pe”, un „și” lipsă la alin. 6) fac textul neclar și ușor de contestat.",
-      "article": "art. I pct. 3, art. 30¹ alin. (1), (4) și (6)",
-      "quote": "emit, numai dacă, suplimentar sunt îndeplinite cumulativ următoarele condiții",
+      "text": "Definește „deposit intelligent” fără efecte juridice, cere „metode moderne” fără criterii și formulează incomplet obligația de refacere și monitorizare, reducând claritatea aplicării.",
+      "article": "art. I pct. 2 – art. 3 alin. (2) lit. s); art. I pct. 3 – art. 30¹ alin. (6); ar",
+      "quote": "deposit intelligent - deposit de descuri industriale închise, dotat cu sisteme digitale de monitorizare continuă",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "La art. 30¹ alin. (6) trebuie introdusă o garanție financiară obligatorie pentru refacere și monitorizare. La alin. (1) trebuie cerute acordul proprietarului, o procedură competitivă și o redevență pentru depozitele publice.",
-    "removes": [
-      0,
-      1,
-      2
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 32,
-    "verified": 32
+    "checked": 17,
+    "verified": 17,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

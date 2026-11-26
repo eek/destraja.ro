@@ -1,190 +1,135 @@
 {
   "slug": "plx-511-2026",
   "billId": "PL-x 511/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:44:34.331Z",
-  "inputHash": "5eaf9a811654",
-  "riskScore": 3.3,
-  "summary": "O lege utilă pentru controlul accesului în sistemele statului, slăbită de amenzi prost definite și de lipsa unui administrator clar al registrelor.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:20:56.616Z",
+  "inputHash": "26f90f1f142d",
+  "riskScore": 4,
+  "input": {
+    "textChars": 10394,
+    "memoChars": 11761,
+    "baseline": "no-acts"
+  },
+  "summary": "Un cadru util pentru securitatea administrației digitale, slăbit de mai multe lacune privind aplicarea, sancțiunile și garanțiile împotriva abuzurilor.",
   "good": [
     {
-      "text": "Drepturile de acces ale unui funcționar trebuie schimbate imediat când pleacă, e suspendat sau mutat, ca să nu mai rămână conturi active fără drept.",
+      "text": "Drepturile de acces trebuie legate de funcție, atribuțiile legale și operațiunile permise, prin reguli obligatorii pentru fiecare instituție; aceasta limitează acordarea arbitrară a accesului.",
+      "article": "art. 4 lit. b)–c), art. 10, art. 12 alin. (1)–(3), art. 14",
+      "quote": "Entitățile publice au obligația de a întocmi și actualiza, pentru aplicațiile, platformele și sistemele informatice proprii, matrici de autorizare",
+      "weight": 3
+    },
+    {
+      "text": "Schimbarea funcției, delegarea, suspendarea sau încetarea activității trebuie reflectate imediat în drepturile digitale, reducând riscul folosirii unor permisiuni care nu mai sunt justificate.",
       "article": "art. 13 alin. (1), art. 16",
-      "quote": "Drepturile de acces se actualizează fără întârziere, ori de câte ori intervin modificări privind funcția, raportul de serviciu sau de muncă, delegarea sau competențele legale ale entității publice.",
+      "quote": "Delegarea, exercitarea temporară a unei funcții, suspendarea ori încetarea raportului de serviciu sau de muncă, precum și orice modificare a competențelor legale ale entității publice produc, fără întârziere, efectele corespunzătoare asupra rolurilor digitale acordate.",
       "weight": 3
     },
     {
-      "text": "Fiecare instituție trebuie să scrie concret ce poate face fiecare post în fiecare aplicație. Asta reduce conturile cu mai multe drepturi decât e nevoie.",
-      "article": "art. 12 alin. (2)",
-      "quote": "matrici de autorizare care stabilesc, în concret, corespondența dintre funcțiile și posturile înscrise în ODN, rolurile digitale și operațiunile digitale administrative permise",
-      "weight": 3
-    },
-    {
-      "text": "Orice acces și orice operațiune se înregistrează cu ora exactă și cu autorul. Astfel se poate afla cine, ce și când a făcut în sistemele statului.",
-      "article": "art. 18 alin. (1)",
+      "text": "Înregistrarea deciziilor de acces și a operațiunilor, cu momentul efectuării și elemente de identificare, ajută la descoperirea abuzurilor și la stabilirea răspunderii.",
+      "article": "art. 18",
       "quote": "Deciziile de autorizare și operațiunile digitale administrative se jurnalizează cu marcă temporală și cu elemente de identificare suficiente pentru asigurarea trasabilității digitale.",
       "weight": 3
     },
     {
-      "text": "Drepturi digitale se pot da doar pentru posturi reale din organigramă. Așa se previn conturile fără temei legal.",
-      "article": "art. 10 alin. (2)",
-      "quote": "Atribuirea rolurilor digitale se realizează numai pentru funcțiile și posturile înscrise în ODN",
-      "weight": 2
-    },
-    {
-      "text": "Instituțiile verifică în fiecare an dacă drepturile de acces au fost date corect și dacă jurnalele sunt ținute cum trebuie.",
-      "article": "art. 19 alin. (1)",
-      "quote": "Entitățile publice efectuează anual auditul intern privind corectitudinea atribuirii rolurilor, respectarea cerințelor privind jurnalizarea și conformitatea mecanismelor de autorizare",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul publică în fiecare an un raport despre cât de bine se aplică legea, inclusiv despre incidentele de acces. Asta aduce transparență.",
-      "article": "art. 20 alin. (2)",
+      "text": "Auditul intern anual verifică drepturile și înregistrarea operațiunilor; raportul public agregat trebuie să arate conformarea, incidentele semnificative și măsurile dispuse, permițând urmărirea problemelor.",
+      "article": "art. 19, art. 20 alin. (2)",
       "quote": "Secretariatul General al Guvernului publică anual un raport agregat privind stadiul implementării, gradul de conformare, incidentele semnificative de acces și măsurile de remediere dispuse.",
       "weight": 2
     },
     {
-      "text": "Se creează o listă oficială unică a tuturor instituțiilor publice, cu cod unic și cu cine de cine ascultă. Apar mai puține confuzii între sisteme.",
-      "article": "art. 5 alin. (1), art. 6",
-      "quote": "Se înființează Registrul Unic al Instituțiilor Publice, denumit în continuare RUIP, ca registru național de referință pentru identificarea unică a entităților publice.",
+      "text": "Registrele comune identifică univoc instituțiile și descriu organizarea, posturile și relațiile dintre ele; acestea ajută sistemele publice să folosească date compatibile și să urmărească reorganizările.",
+      "article": "art. 5–6, art. 8–9",
+      "quote": "ODN cuprinde structura organizatorică internă a entității publice, funcțiile și posturile aferente fiecărei structuri, respectiv numărul acestora, relațiile ierarhice și funcționale interne",
       "weight": 2
     },
     {
-      "text": "Fiecare instituție numește un responsabil, iar datele din registrul instituțiilor trebuie actualizate în cel mult 10 zile lucrătoare.",
-      "article": "art. 7 alin. (1)",
+      "text": "Integrarea cu identitatea digitală națională și conectarea obligatorie a sistemelor la registrele comune pot reduce fragmentarea și cheltuielile cu soluții incompatibile.",
+      "article": "art. 15 alin. (1), art. 17",
+      "quote": "Mecanismele de autentificare utilizate de entitățile publice se integrează cu sistemele naționale de identitate digitală, în condițiile legii.",
+      "weight": 2
+    },
+    {
+      "text": "Fiecare instituție trebuie să desemneze un responsabil pentru RUIP și să actualizeze datele în cel mult 10 zile lucrătoare, exceptând actualizarea automată; evidența primește un responsabil și un termen concret.",
+      "article": "art. 7",
       "quote": "Actualizarea datelor prevăzute la art.6 se realizează în termen de cel mult 10 zile lucrătoare de la data producerii modificării",
       "weight": 2
     },
     {
-      "text": "Aplicațiile instituțiilor trebuie să poată comunica cu registrele naționale. Asta reduce sistemele izolate și costurile dublate.",
-      "article": "art. 17",
-      "quote": "Entitățile publice au obligația de a asigura interoperabilitatea aplicațiilor, platformelor și sistemelor informatice proprii cu RUIP, ODN, RFROD și mecanismul național de autorizare",
+      "text": "Aplicarea legii trebuie să respecte protecția datelor, securitatea, informațiile clasificate și competențele legale; pentru personalul cu statut special sunt păstrate reglementările și sistemele autorităților competente.",
+      "article": "art. 3, art. 9 alin. (2), art. 14 alin. (3)",
+      "quote": "Pentru funcțiile publice cu statut special și pentru categoriile de personal supuse unor regimuri juridice speciale, aplicarea prezentei legi se realizează cu respectarea reglementărilor speciale",
       "weight": 2
-    },
-    {
-      "text": "Autentificarea în sistemele publice trebuie legată de identitatea digitală națională, nu de soluții locale separate.",
-      "article": "art. 15 alin. (1)",
-      "quote": "Mecanismele de autentificare utilizate de entitățile publice se integrează cu sistemele naționale de identitate digitală, în condițiile legii.",
-      "weight": 1
-    },
-    {
-      "text": "Legea păstrează regulile pentru informații secrete, securitate cibernetică și date personale, precum și regimurile speciale de personal.",
-      "article": "art. 3, art. 9 alin. (2)",
-      "quote": "Aplicarea prezentei legi se realizează cu respectarea regimului juridic al informațiilor clasificate, a dispozițiilor legale privind securitatea cibernetică și a legislației privind protecția datelor cu caracter personal.",
-      "weight": 1
-    },
-    {
-      "text": "Legea separă clar verificarea identității de stabilirea a ceea ce are voie să facă persoana, o bază sănătoasă pentru securitate.",
-      "article": "art. 4 lit. a)-b), art. 14 alin. (4)",
-      "quote": "Autorizarea stabilește drepturile concrete ale persoanei autentificate de a efectua operațiuni asupra unor resurse digitale.",
-      "weight": 1
-    },
-    {
-      "text": "Amenzile sunt supuse regulilor generale ale contravențiilor, deci există garanții de contestare și individualizare.",
-      "article": "art. 21 alin. (4)",
-      "quote": "Contravenției prevăzute de prezenta lege îi sunt aplicabile dispozițiile Ordonanței Guvernului nr.2/2001 privind regimul juridic al contravențiilor",
-      "weight": 1
-    },
-    {
-      "text": "Legea intră în vigoare abia după 180 de zile, ceea ce lasă instituțiilor timp de pregătire.",
-      "article": "art. 23",
-      "quote": "Prezenta lege intră în vigoare la 180 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Se dă amendă pentru depășirea termenelor din lege, dar singurul termen e cel pentru RUIP. Pentru ODN, matrici și prima înscriere nu există termen.",
-      "article": "art. 21 alin. (1), art. 7",
-      "quote": "Constituie contravenție neînscrierea sau neactualizarea, în termenele prevăzute de prezenta lege, a datelor obligatorii în RUIP, ODN sau, după caz, a matricilor de autorizare",
+      "text": "Amenzile de 2.500–5.000 lei au termene lipsă pentru înscriere, ODN și matrici, destinatari insuficient precizați și inspectori desemnați vag; art. 7 atribuie răspunderea responsabilului doar pentru RUIP.",
+      "article": "art. 7, art. 12 alin. (2), art. 21",
+      "quote": "Constituie contravenție neînscrierea sau neactualizarea, în termenele prevăzute de prezenta lege, a datelor obligatorii în RUIP, ODN sau, după caz, a matricilor de autorizare prevăzute de prezenta lege.",
       "weight": 3
     },
     {
-      "text": "Nu se spune cine plătește amenda: instituția, responsabilul sau șeful. Dacă plătește instituția, banii publici doar se mută dintr-un buget în altul.",
-      "article": "art. 21 alin. (2), art. 7 alin. (2)",
-      "quote": "Contravenția prevăzută la alin.(1) se sancționează cu amendă de la 2.500 lei la 5.000 lei.",
+      "text": "Normele pot apărea la 90 de zile după intrarea în vigoare; lipsesc etapele de pornire a registrelor și de adaptare a aplicațiilor, astfel încât obligațiile și amenzile pot preceda posibilitatea de conformare.",
+      "article": "art. 10, art. 12–13, art. 15, art. 17–18, art. 21–23",
+      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, guvernul aprobă, prin hotărâre, normele metodologice de aplicare a legii.",
       "weight": 3
     },
     {
-      "text": "Legea creează registrele și mecanismul de autorizare, dar nu spune cine le construiește, le găzduiește și le administrează.",
-      "article": "art. 5 alin. (2), art. 8, art. 11, art. 14 alin. (2), art. 20",
-      "quote": "RUIP se organizează și se administrează potrivit prezentei legi și normelor metodologice de aplicare a legii.",
+      "text": "Legea nu desemnează operatorii registrelor și ai autorizării naționale și lasă normelor reguli esențiale de acces; nu este clar cine răspunde de funcționare și de conținutul obligatoriu al RFROD.",
+      "article": "art. 5, art. 8, art. 11–12, art. 13 alin. (2), art. 14–15, art. 17–18, art. 20–2",
+      "quote": "Structura RFROD, nivelul de detaliu al datelor, regulile de actualizare și modelul minim al matricilor de autorizare se stabilesc prin normele metodologice de aplicare a prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Expunerea spune că nu se prelucrează date personale, dar jurnalele identifică angajații. Cât se păstrează și cine le vede se decide doar prin norme.",
-      "article": "art. 18 alin. (2)",
+      "text": "Coordonarea și controlul Guvernului acoperă nediferențiat autoritățile centrale și locale; lipsesc delimitări care să prevină ingerințe în independența instituțiilor și autonomia locală.",
+      "article": "art. 1 alin. (2), art. 14 alin. (3), art. 19 alin. (2), art. 20, art. 21 alin. (",
+      "quote": "Coordonarea implementării prezentei legi se realizează de guvern, prin Secretariatul General al Guvernului.",
+      "weight": 3
+    },
+    {
+      "text": "Legea leagă accesul de posturi din ODN, fără să distingă accesul personalului de cel al cetățenilor, prestatorilor și conturilor tehnice; interpretarea literală poate bloca servicii sau mentenanța.",
+      "article": "art. 4 lit. a)–c), art. 10 alin. (2), art. 12 alin. (2), art. 14 alin. (2)",
+      "quote": "Atribuirea rolurilor digitale se realizează numai pentru funcțiile și posturile înscrise în ODN",
+      "weight": 2
+    },
+    {
+      "text": "Jurnalele pot identifica persoane, dar legea nu repartizează clar răspunderea pentru date și nu fixează criterii proprii de păstrare și acces; trimiterea generală la protecția datelor nu clarifică aceste aspecte.",
+      "article": "art. 3, art. 18",
       "quote": "Jurnalele prevăzute la alin. (1) se păstrează pe durata stabilită prin normele metodologice de aplicare a prezentei legi și se pun la dispoziția autorităților competente, în condițiile legii.",
       "weight": 2
     },
     {
-      "text": "Normele pot apărea până la 90 de zile după intrarea în vigoare. Obligațiile și amenzile pot exista înainte de regulile tehnice care le fac aplicabile.",
-      "article": "art. 22, art. 23",
-      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, guvernul aprobă, prin hotărâre, normele metodologice de aplicare a legii.",
+      "text": "Noile registre, integrarea sistemelor și auditurile anuale sunt obligatorii, fără costuri estimate, finanțare sau sprijin tehnic prevăzute în lege; instituțiile cu resurse reduse riscă întârzieri și cheltuieli greu de susținut.",
+      "article": "art. 5, art. 8, art. 11–12, art. 15, art. 17, art. 19",
+      "quote": "Entitățile publice au obligația de a asigura interoperabilitatea aplicațiilor, platformelor și sistemelor informatice proprii cu RUIP, ODN, RFROD și mecanismul național de autorizare, prin standarde și interfețe stabilite prin normele metodologice de aplicare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Obligația de a retrage accesul „fără întârziere” nu are termen și nici sancțiune. Expunerea promite amenzi pentru acces nelegal, dar textul nu le prevede.",
-      "article": "art. 13 alin. (1), art. 16, art. 21",
-      "quote": "orice modificare a competențelor legale ale entității publice produc, fără întârziere, efectele corespunzătoare asupra rolurilor digitale acordate.",
+      "text": "Legea nu impune explicit separarea operațiunilor incompatibile și revalidarea periodică a accesului critic; aceeași persoană poate păstra combinații periculoase de drepturi, chiar într-un sistem organizat pe roluri.",
+      "article": "art. 4 lit. c), art. 12, art. 19",
+      "quote": "matrici de autorizare care stabilesc, în concret, corespondența dintre funcțiile și posturile înscrise în ODN, rolurile digitale și operațiunile digitale administrative permise",
       "weight": 2
     },
     {
-      "text": "Aproape toate regulile concrete sunt lăsate pe seama unei hotărâri de guvern, deci legea în sine spune puțin despre ce trebuie făcut efectiv.",
-      "article": "art. 12 alin. (4), art. 13 alin. (2), art. 15 alin. (2), art. 17",
-      "quote": "Structura RFROD, nivelul de detaliu al datelor, regulile de actualizare și modelul minim al matricilor de autorizare se stabilesc prin normele metodologice de aplicare a prezentei legi.",
+      "text": "Lipsesc reguli pentru corectarea rapidă a erorilor și continuitatea accesului când registrele nu funcționează; actualizarea automată a RUIP este și exceptată de la termen, fără limită alternativă, putând perpetua date greșite.",
+      "article": "art. 7 alin. (1), art. 10, art. 17",
+      "quote": "cu excepția cazului în care datele sunt actualizate automat prin mecanisme de interoperabilitate.",
       "weight": 2
     },
     {
-      "text": "Legea impune costuri IT tuturor instituțiilor, inclusiv primăriilor mici, fără să spună de unde vin banii.",
-      "article": "art. 17, art. 19",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Cine dă amenzile e descris vag, ca „personal din cadrul guvernului”, iar condițiile se stabilesc ulterior prin hotărâre.",
-      "article": "art. 21 alin. (3)",
-      "quote": "Constatarea contravenției și aplicarea sancțiunii se realizează de personalul împuternicit din cadrul guvernului, în condițiile stabilite prin hotărâre a guvernului.",
-      "weight": 1
-    },
-    {
-      "text": "Alin. (3) trimite greșit la alin. (1), care vorbește despre autentificare. Mecanismul de autorizare apare de fapt la alin. (2).",
-      "article": "art. 14 alin. (3)",
+      "text": "Art. 14 alin. (3) trimite la alineatul despre autentificare, deși mecanismul de autorizare apare la alin. (2); trimiterea greșită creează confuzie între verificarea identității și stabilirea drepturilor.",
+      "article": "art. 14 alin. (1)–(3)",
       "quote": "Mecanismul prevăzut la alin.(1) stabilește cerințe minime obligatorii privind autorizarea, jurnalizarea, trasabilitatea, auditul și interoperabilitatea",
-      "weight": 1
-    },
-    {
-      "text": "Accesul se dă doar pe posturi din organigramă. Nu e clar ce se întâmplă cu contractorii, experții externi sau alte persoane care nu ocupă un post.",
-      "article": "art. 10",
-      "quote": "ODN constituie baza de referință pentru atribuirea rolurilor digitale și pentru autorizarea accesului la aplicațiile, platformele și sistemele informatice publice.",
-      "weight": 1
-    },
-    {
-      "text": "Termenii sunt folosiți inconsecvent: ODN vizează „instituții publice”, deși legea definește „entități publice”. Poate apărea dispută despre cine e obligat.",
-      "article": "art. 8, art. 4 lit. e)",
-      "quote": "ca sistem național de evidență standardizată a structurilor organizatorice interne ale instituțiilor publice",
-      "weight": 1
-    },
-    {
-      "text": "Expunerea promite implementare pe etape, dar textul nu are niciun calendar pentru conectarea sistemelor existente.",
-      "article": "art. 17, art. 23",
-      "quote": null,
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Art. 21 ar trebui rescris cu termene explicite pentru înscriere și pentru ODN și matrici, cu precizarea persoanei amendate, iar normele ar trebui aprobate înainte de intrarea în vigoare.",
-    "removes": [
-      0,
-      1,
-      4
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 25,
-    "verified": 25
+    "checked": 18,
+    "verified": 18,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

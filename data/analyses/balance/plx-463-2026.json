@@ -1,106 +1,97 @@
 {
   "slug": "plx-463-2026",
   "billId": "Pl-x 463/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:54:33.628Z",
-  "inputHash": "8cae67d24af0",
-  "riskScore": 3,
-  "summary": "O lege cu un scop bugetar clar și legitim, slăbită de prevederi de tranziție lacunare care lasă datoriile, închiderea instituției și unele bunuri fără un responsabil clar.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:06:31.074Z",
+  "inputHash": "ca3efac099b9",
+  "riskScore": 4,
+  "input": {
+    "textChars": 1833,
+    "memoChars": 8095,
+    "baseline": {
+      "file": "data/baseline/plx-463-2026.json",
+      "key": "fa60bc79773aae76",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul reduce cheltuieli recurente și protejează arhiva, dar are nevoie de reguli clare pentru închiderea instituției, patrimoniu și drepturile deja datorate.",
   "good": [
     {
-      "text": "Oprește plata indemnizațiilor lunare către membrii ASTR. Expunerea estimează o economie de circa 4 milioane lei pe an la bugetul de stat.",
-      "article": "art. 3",
+      "text": "Elimină indemnizațiile legale de bază de 1.800/1.400 lei, majorarea de 20% și indexarea anuală și desființează instituția subvenționată; reduce cheltuielile publice recurente aferente ASTR.",
+      "article": "art. 1–3 și 8",
       "quote": "Începând cu data intrării în vigoare a prezentei legi, încetează plata indemnizațiilor către oricare dintre membrii ASTR.",
+      "lawQuote": "Membrii titulari ai ASTR primesc o indemnizaţie lunară brută în valoare de 1.800 lei. Membrii corespondenţi primesc o indemnizaţie lunară brută de 1.400 lei.",
       "weight": 3
     },
     {
-      "text": "Desființează explicit instituția și abrogă legea ei de înființare. Nu rămân în vigoare norme moarte sau finanțări care s-ar putea relua.",
-      "article": "art. 1, art. 8",
-      "quote": "Academia de Științe Tehnice din România, denumită în continuare ASTR, înființată prin Legea nr. 230/2008, cu modificările ulterioare, se desființează.",
-      "weight": 2
-    },
-    {
-      "text": "Arhiva nu se pierde: o preia Academia Română într-un termen fix, deci documentele rămân păstrate și consultabile.",
+      "text": "Încredințează arhiva Academiei Române și fixează un termen de 30 de zile pentru preluare; protejează documentele instituției și posibilitatea de a dovedi ulterior drepturi și obligații.",
       "article": "art. 7",
       "quote": "Arhiva Academiei se preia de către Academia Română, în termen de 30 de zile de la data intrării în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Bunurile ASTR rămân sub controlul statului: Guvernul le stabilește destinația prin hotărâre, într-un termen scurt și fix.",
-      "article": "art. 5",
-      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Guvernul, prin hotărâre, va stabili destinația patrimoniului ASTR",
-      "weight": 2
-    },
-    {
-      "text": "Angajații nu sunt concediați peste noapte: contractele încetează în 45 de zile și potrivit legislației muncii, ceea ce permite preaviz.",
-      "article": "art. 4",
-      "quote": "În termen de 45 de zile de la data intrării în vigoare a prezentei legi, în condițiile legii, toate contractele de muncă ale angajaților ASTR încetează.",
-      "weight": 1
-    },
-    {
-      "text": "Ministerul preia raportările financiare, deci conturile instituției desființate pot fi închise și verificate.",
+      "text": "Desemnează Ministerul Educației și Cercetării să preia raportările financiare; păstrează un responsabil pentru aceste raportări după desființarea ASTR.",
       "article": "art. 6",
       "quote": "Obligațiile privind raportările financiare pentru Academia de Științe Tehnice din România se preiau de către Ministerul Educației și Cercetării.",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Ministerul preia doar raportările financiare. Nimeni nu preia datoriile, creanțele, contractele în curs și procesele ASTR, așa că creditorii și angajații nu au cui cere banii.",
-      "article": "art. 6",
+      "text": "Desființarea și abrogarea sunt imediate, fără desemnarea celui care gestionează închiderea, plățile, contractele și litigiile; preluarea raportărilor nu clarifică aceste responsabilități.",
+      "article": "art. 1–2, 4 și 6–8",
       "quote": "Obligațiile privind raportările financiare pentru Academia de Științe Tehnice din România se preiau de către Ministerul Educației și Cercetării.",
+      "lawQuote": "Preşedintele reprezintă ASTR în relaţiile cu terţe persoane fizice şi juridice din ţară şi străinătate şi este ordonator de credite.",
       "weight": 3
     },
     {
-      "text": "Activitatea și legea ASTR încetează imediat, dar concedierile și predările durează 30-45 de zile. Nimeni nu e desemnat să semneze actele sau să conducă închiderea în acest timp.",
-      "article": "art. 2, art. 8 față de art. 4, 5, 7",
-      "quote": "Începând cu data intrării în vigoare a prezentei legi, activitatea ASTR încetează",
+      "text": "Guvernul decide destinația patrimoniului fără criterii pentru bunurile proprii și cele ale statului ori primăriilor doar administrate sau folosite; aplicarea poate genera transferuri contestabile și litigii.",
+      "article": "art. 5 și 8",
+      "quote": "Guvernul, prin hotărâre, va stabili destinația patrimoniului ASTR",
+      "lawQuote": "bunuri mobile şi imobile, proprietate publică sau privată a statului ori a unităţilor administrativ-teritoriale, atribuite în administrare sau în folosinţă în condiţiile legii;",
       "weight": 3
     },
     {
-      "text": "Bunurile aduse de membrii fostei asociații «revin acestora». Nu se spune dacă revin asociației sau fiecărui membru, nici pe ce dovezi. Există riscul ca bunuri publice să iasă din patrimoniul statului.",
+      "text": "Restituie foștilor membri bunuri din patrimoniul al cărui succesor este deja ASTR, fără reguli de identificare, probă și protejare a creditorilor; contribuția trecută nu dovedește singură un drept actual de restituire.",
       "article": "art. 5",
       "quote": "cu excepția bunurilor care au făcut obiectul contribuției membrilor Asociației Academia de Științe Tehnice din România, care revin acestora, în condițiile legii, după caz.",
+      "lawQuote": "ASTR este continuatoarea şi unicul legatar al Asociaţiei \"Academia de Ştiinţe Tehnice din România\"",
       "weight": 2
     },
     {
-      "text": "Oprirea indemnizațiilor nu separă sumele viitoare de cele deja datorate. Nu se spune cine plătește restanțele, deși expunerea promite respectarea drepturilor câștigate.",
+      "text": "Acum, încetarea raporturilor de muncă se aprobă de biroul prezidiului; proiectul impune încetarea tuturor contractelor în 45 de zile, fără să clarifice data și procedura în raport cu desființarea imediată.",
+      "article": "art. 1–2, 4 și 8",
+      "quote": "În termen de 45 de zile de la data intrării în vigoare a prezentei legi, în condițiile legii, toate contractele de muncă ale angajaților ASTR încetează.",
+      "lawQuote": "Angajarea, încetarea raporturilor de serviciu şi salarizarea personalului de la nivel central şi din filialele teritoriale se fac în conformitate cu dispoziţiile legale aplicate personalului bugetar şi se aprobă de către biroul prezidiului ASTR.",
+      "weight": 2
+    },
+    {
+      "text": "Oprirea „plății” indemnizațiilor nu distinge drepturile viitoare de restanțele deja cuvenite; poate genera refuzuri de plată și litigii, deși neretroactivitatea protejează drepturile născute anterior.",
       "article": "art. 3",
       "quote": "Începând cu data intrării în vigoare a prezentei legi, încetează plata indemnizațiilor către oricare dintre membrii ASTR.",
+      "lawQuote": "Membrii titulari ai ASTR primesc o indemnizaţie lunară brută în valoare de 1.800 lei.",
       "weight": 2
-    },
-    {
-      "text": "Guvernul decide liber unde ajung bunurile, fără niciun criteriu. Legea nu separă bunurile proprii ale ASTR de cele ale statului sau de cele primite doar în folosință.",
-      "article": "art. 5",
-      "quote": "Guvernul, prin hotărâre, va stabili destinația patrimoniului ASTR",
-      "weight": 2
-    },
-    {
-      "text": "Nu se spune cine plătește salariile și eventualele compensații ale angajaților până la încetarea contractelor, după ce instituția nu mai are activitate.",
-      "article": "art. 4",
-      "quote": "toate contractele de muncă ale angajaților ASTR încetează",
-      "weight": 1
-    },
-    {
-      "text": "Nu e clar dacă «arhiva» include și dosarele de personal. Foștii angajați au nevoie de ele pentru a-și dovedi vechimea la pensie.",
-      "article": "art. 7",
-      "quote": "Arhiva Academiei se preia de către Academia Română",
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Ministerul Educației și Cercetării ar trebui desemnat succesor în toate drepturile și obligațiile ASTR și lichidator până la finalizarea predărilor. Bunurile restituibile ar trebui limitate la cele dovedite ca aport privat, restituite asociației pe bază de inventar.",
+    "text": "Rescrieți art. 5–6 pentru a desemna expres succesorul și administratorul închiderii, a reglementa transferurile după titlul bunurilor și protecția creditorilor și a asigura plata drepturilor deja născute și procedurile legale de încetare a contractelor; ar rămâne riscul costurilor și întârzierilor de tranziție.",
     "removes": [
       0,
       1,
-      2
+      2,
+      3,
+      4
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
+    "levelAfter": "yellow",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

@@ -31,6 +31,16 @@ export const CHANGELOG: ChangeDay[] = [
     date: '2026-11-26',
     items: [
       {
+        kind: 'schimbat',
+        title: 'Prima pagină arată ce e nou azi, la Senat și la Cameră',
+        text: 'Lângă căutare, „Ce e nou azi” arată ce s-a schimbat la proiectele din ambele camere: proiecte noi, voturi, trimiteri la cealaltă cameră, promulgări, publicări în Monitorul Oficial, analize noi și termenele care se închid. Fiecare rând are titlul pe înțeles, numărul, camera, riscul, ce s-a schimbat și data. Ordinea nu mai e doar după termen: întâi ce e nou de la ultima actualizare și are risc ridicat, apoi proiectele despre care se scrie și se vorbește (articole de presă verificate, poziții ale organizațiilor, opinii depuse pe senat.ro), apoi termenele din următoarele 3 zile. Tot așa sunt ordonate și termenele de la „Unde poți interveni acum”, așa că un proiect nou și riscant nu mai stă la coada listei doar pentru că termenul lui e departe. Abonarea la rezumatul pe e-mail e acum chiar pe prima pagină, cu cele trei niveluri, și la sfârșitul analizei fiecărui proiect. Satul cu avizierul Senatului s-a mutat mai jos, lângă cifrele celor două camere.',
+        link: { href: '/#noutati', label: 'Ce s-a schimbat în ultima săptămână' },
+        shot: {
+          id: '2026-11-26-acasa',
+          alt: 'Prima pagină pe calculator: în stânga titlul „Stăm de strajă. Să știi ce se pregătește.”, căutarea și caseta „Primește pe e-mail ce apare nou la proiectele de lege” cu adresa, butonul „Abonează-mă” și nivelurile Toate, Moderat și ridicat, Doar ridicat; în dreapta „Ce e nou azi”, cu cinci proiecte cu risc ridicat, primul B660/2026, „Primăriile și instituțiile vor putea refuza sau taxa mai ușor cererile de informații publice”, intrat azi în consultare la Senat, apoi B604/2026, adoptat ieri de Camera Deputaților.',
+        },
+      },
+      {
         kind: 'nou',
         title: 'O copie a fiecărui document oficial, păstrată de noi',
         text: 'Lângă PDF-urile de pe pagina unui proiect apare „copie destrajă.ro”: copia noastră a documentului, la o adresă care nu se schimbă, chiar dacă senat.ro sau cdep.ro mută ori înlocuiește fișierul. O dată pe săptămână descărcăm din nou documentele proiectelor aflate în dezbatere și le comparăm cu copia. Dacă unul s-a schimbat, pagina proiectului spune în ce zi și arată ambele versiuni, cu cea pe care am analizat-o, iar analiza se reface pe textul nou. Amprenta fiecărei copii e publică, așa că oricine poate verifica faptul că fișierul nu s-a schimbat.',

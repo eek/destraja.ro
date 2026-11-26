@@ -1,7 +1,7 @@
 {
   "slug": "plx-501-2026",
   "billId": "PL-x 501/2026",
-  "updatedAt": "2026-11-11T14:10:41.684Z",
+  "updatedAt": "2026-11-26T16:32:05.657Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L414FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Ajutor de criză pentru fermele de porci în 2026",
-      "summaryTlDr": "Este un ajutor de criză tehnic și util pentru crescătorii de porci, cu plafoane clare și puțină birocrație. Riscurile țin de redactare: suma totală e scrisă greșit în „mii lei”, iar eligibilitatea se verifică abia după plată, cu recuperarea banilor până în iunie 2027.",
+      "riskScore": 4.5,
+      "riskLevel": "yellow",
+      "plainTitle": "Bani de la stat pentru fermele de porci, pentru scumpirile din 2026",
+      "summaryTlDr": "Ajutor util pentru fermele de porci autorizate. Plafonul de 50.000 € pe firmă avantajează fermele mici și mijlocii. Forma inițiatorului are însă greșeli copiate din alte scheme: bugetul e scris în „mii lei”, iar formularul cere coduri CAEN pentru bovine. Are și o capcană: cine rămâne fără porci din cauza pestei porcine poate fi obligat să dea banii înapoi cu penalități.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/00/1/se577.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Ajutor de stat de până la 50.000 euro pentru fermierii care cresc porci, ca să compenseze scumpirea combustibilului în 2026",
-      "summaryTlDr": "Este o schemă de sprijin tehnică, temporară și benefică pentru fermieri, fără sancțiuni sau taxe noi pentru cetățeni. Textul are însă erori de redactare: suma totală e exprimată greșit în «mii lei», iar justificarea economică nu se potrivește cu ce compensează efectiv articolele.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Ajutor de stat pentru crescătorii de porci: 11,9–13,7 € pe loc în fermă, cel mult 50.000 €",
+      "summaryTlDr": "Sprijin util și modest (11,5 mil. €) pentru fermele de porci, notificat corect la Bruxelles. Textul e însă scris în grabă: are o eroare de 1.000 de ori la buget, un formular copiat de la bovine și o capcană de recuperare cu penalități pentru fermierii loviți de pesta porcină.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd501_26_(rev).pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Ajutor de stat de până la 50.000 € pentru fermele de porci, în 2026",
-      "summaryTlDr": "Este o schemă de sprijin utilă, cu buget modest (11,5 mil. €) și notificată corect la Comisia Europeană, dar redactată neglijent. Art. 3 îi lasă pe dinafară pe crescătorii organizați ca SRL/SA, iar mai multe termene și condiții se contrazic. Riscul pentru cetățeni e mic; riscul de blocaje la plată pentru fermieri e real.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Bani de la stat pentru crescătorii de porci afectați de scumpirea combustibilului în 2026",
+      "summaryTlDr": "Legea este o schemă de sprijin utilă, plafonată la 50.000 euro de fermier și supusă autorizării Comisiei Europene. Are însă capcane de redactare: îi exclude, aparent, pe crescătorii organizați ca SRL/SA, cere înapoi banii cu dobânzi fără nicio clauză de forță majoră și permite modificarea automată a legii printr-o decizie a Comisiei.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,12 +65,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a corectat doar forma; eroarea din buget a rămas, iar formularul datează cursul la 1 august",
-      "summary": "Senatul a schimbat aproape numai forma; sumele, condițiile și bugetul scris de circa 1.000 de ori prea mare au rămas la fel. Formularul datează acum cursul la 1 august, deși legea spune 1 martie.",
+      "headline": "Senatul doar a corectat textul; bugetul greșit și restituirea fără excepție pentru pestă rămân",
+      "summary": "Senatul a făcut aproape numai corecturi de formă, plus o dată greșită a cursului în cerere (1 august în loc de 1 martie). Problemele de fond rămân: bugetul scris de 1.000 de ori prea mare, restituirea cu dobânzi fără excepție pentru pesta porcină, coduri CAEN pentru bovine.",
       "changes": [
         {
-          "title": "Formularul pune cursul euro la 1 august, nu martie",
-          "text": "În cererea din anexa nr. 1, cursul de 5,0953 lei/euro e datat acum 1 august 2026, deși art. 5 alin. (5) spune 1 martie. Suma nu se schimbă, dar textul se contrazice.",
+          "title": "Cererea indică alt curs: 1 august, nu 1 martie",
+          "text": "În cererea din anexa nr. 1, cursul BNR e dat acum la 1 august 2026, deși art. 5 alin. (5) spune 1 martie 2026. Suma rămâne 5,0953 lei/euro, dar textele se contrazic.",
           "effect": "mai_rau",
           "major": false,
           "article": "anexa nr. 1",
@@ -74,8 +80,8 @@
           "afterAbsent": false
         },
         {
-          "title": "Declarația cere acum CNP și data actului de identitate",
-          "text": "În declarația din cerere (anexa nr. 1), cel care semnează trebuie să treacă acum și data eliberării actului de identitate și CNP-ul.",
+          "title": "Declarația din cerere cere și CNP-ul semnatarului",
+          "text": "În declarația din cerere (anexa nr. 1), semnatarul trebuie să treacă acum și data eliberării actului de identitate și CNP-ul.",
           "effect": "neutru",
           "major": false,
           "article": "anexa nr. 1",
@@ -88,66 +94,101 @@
       "remaining": {
         "problems": [
           {
-            "text": "Bugetul e scris în mii lei: 58,8 miliarde în loc de 58,8 milioane",
+            "text": "Bugetul schemei e scris „58.800.373,436 mii lei”, de 1.000 de ori prea mult",
             "major": true,
             "article": "art. 5 alin. (3)"
           },
           {
-            "text": "Plata vine înainte de verificarea activității, cu restituire și dobânzi în 2027",
+            "text": "Dacă cererile depășesc bugetul, toți primesc proporțional mai puțin; suma finală e incertă",
             "major": true,
-            "article": "art. 7 alin. (2), art. 8, art. 14"
+            "article": "art. 9 alin. (3)"
           },
           {
-            "text": "Pragul de activitate la porcul gras e foarte jos",
+            "text": "Restituire cu dobânzi de la încasare, fără excepție pentru pesta porcină sau forță majoră",
             "major": true,
-            "article": "art. 4 alin. (1) lit. b), art. 8 alin. (1)"
+            "article": "art. 8 alin. (2), art. 14 alin. (1)"
           },
           {
-            "text": "Sumele nu pot fi poprite, în dauna creditorilor fermierilor",
+            "text": "Fără regula firmelor legate, plafonul poate fi încasat prin mai multe SRL-uri",
             "major": true,
-            "article": "art. 1 alin. (8)"
+            "article": "art. 2 lit. c)"
           },
           {
-            "text": "Ajutorul se dă pe locuri de cazare, nu după pierderile reale",
+            "text": "Legea spune că „se modifică” singură dacă Comisia Europeană cere schimbări",
+            "major": true,
+            "article": "art. 15 alin. (2)"
+          },
+          {
+            "text": "Cererea cere coduri CAEN pentru bovine, nu codul 0146 pentru porcine",
+            "major": true,
+            "article": "anexa nr. 1"
+          },
+          {
+            "text": "Activitatea minimă se verifică abia în ianuarie 2027, după ce banii au fost plătiți",
             "major": false,
-            "article": "art. 1 alin. (1), art. 5 alin. (2)"
+            "article": "art. 8 alin. (1)"
           },
           {
-            "text": "Formularul datează cursul la 1 august, legea la 1 martie",
+            "text": "La depunere se cere mișcarea efectivelor până la 31.12.2026, încă inexistentă",
             "major": false,
             "article": "anexa nr. 1"
           },
           {
-            "text": "Formularul indică doar coduri CAEN pentru bovine, nu pentru porci",
+            "text": "Plata până la 31.12.2026 depinde de decizia Comisiei, care poate întârzia",
+            "major": false,
+            "article": "art. 7 alin. (2), art. 15 alin. (1)"
+          },
+          {
+            "text": "Cererea dă cursul la 1 august 2026, legea la 1 martie",
+            "major": false,
+            "article": "anexa nr. 1, art. 5 alin. (5)"
+          },
+          {
+            "text": "Formularul vorbește de „ajutor excepțional”, text copiat din alte scheme",
             "major": false,
             "article": "anexa nr. 1"
           }
         ],
         "good": [
           {
-            "text": "Plafonul de 50.000 euro favorizează fermele mici și mijlocii",
+            "text": "Ajutor de 11,9 euro/loc la porc gras și 13,7 euro/loc la scroafe",
             "major": true,
-            "article": "art. 5 alin. (1)-(2)"
+            "article": "art. 5 alin. (2)"
           },
           {
-            "text": "Sumele din alte scheme pe aceeași secțiune se scad din plafon",
+            "text": "Plafonul de 50.000 euro pe întreprindere favorizează fermele mici și mijlocii",
+            "major": true,
+            "article": "art. 5 alin. (1)"
+          },
+          {
+            "text": "Ajutorul nu poate fi poprit dacă fermierul e în executare silită",
+            "major": true,
+            "article": "art. 1 alin. (8)"
+          },
+          {
+            "text": "Eligibili: firme, PFA, întreprinderi individuale și familiale, societăți agricole",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Cine are DR-06 nu redepune documentele, doar pe cele modificate",
             "major": false,
-            "article": "art. 1 alin. (4)"
+            "article": "art. 6 alin. (2)"
+          },
+          {
+            "text": "Cererea se poate trimite prin fax, poștă sau e-mail",
+            "major": false,
+            "article": "art. 6 alin. (3)"
+          },
+          {
+            "text": "O singură cerere pentru toate fermele, chiar din județe diferite",
+            "major": false,
+            "article": "art. 6 alin. (4)"
           },
           {
             "text": "Beneficiarii cu peste 10.000 euro sunt publicați pe site-ul APIA",
             "major": false,
             "article": "art. 12 alin. (3)"
-          },
-          {
-            "text": "Documentele depuse deja pentru DR-06 nu mai trebuie depuse din nou",
-            "major": false,
-            "article": "art. 6 alin. (2)"
-          },
-          {
-            "text": "Cererea se poate trimite și prin poștă, fax sau e-mail",
-            "major": false,
-            "article": "art. 6 alin. (3)"
           }
         ],
         "partial": false
@@ -159,29 +200,35 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:07:57.888Z"
+      "basis": {
+        "a": "bed1b38e3b96e2e9",
+        "b": "b50fd97673f7a1d2",
+        "findings": "da01909be64ea111",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:29:24.926Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "SRL-urile și SA-urile nu mai apar printre beneficiarii ajutorului pentru crescătorii de porci",
-      "summary": "Acum ajutorul merge doar la PFA, întreprinderi individuale și familiale, cooperative și societăți agricole; SRL-urile și SA-urile nu mai apar. În schimb, eroarea din suma totală în lei a fost corectată, iar banii vin din Fondul de rezervă al Guvernului.",
+      "headline": "Fermele SRL și SA dispar din lista beneficiarilor; banii vin acum din Fondul de rezervă",
+      "summary": "Acum ajutorul merge doar la PFA, întreprinderi individuale și familiale, cooperative și societăți agricole: fermele SRL sau SA nu mai apar, deși formularul vorbește de persoane juridice. În schimb, banii vin din Fondul de rezervă, iar plafonul și formularul au fost corectate.",
       "changes": [
         {
-          "title": "SRL-urile și SA-urile nu mai apar printre beneficiari",
-          "text": "Art. 3 enumeră acum doar PFA, întreprinderi individuale și familiale, cooperative agricole și societăți agricole. Inițial apăreau toate persoanele juridice, deci și SRL-urile și SA-urile.",
+          "title": "Fermele SRL și SA dispar din lista beneficiarilor",
+          "text": "Art. 3 nu mai spune „persoane juridice”, ci enumeră doar PFA, întreprinderi individuale și familiale, cooperative și societăți agricole. SRL-urile și SA-urile nu mai apar, deși formularul vorbește de PJ.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 3",
-          "before": "se acordă beneficiarilor, crescători de suine persoane juridice, întreprinderi individuale sau familiale, persoane fizice autorizate, precum și societăți agricole constituite în baza Legii nr.36/1991",
-          "after": "crescători de suine constituiți conform prevederilor Ordonanței de urgență a Guvernului nr. 44/2008 privind desfășurarea activităților economice de către persoanele fizice autorizate, întreprinderile individuale și întreprinderile familiale",
+          "before": "Ajutorul de stat prevăzut la art.1 alin.(1) se acordă beneficiarilor, crescători de suine persoane juridice, întreprinderi individuale sau familiale, persoane fizice autorizate, precum și societăți agricole constituite în baza Legii nr.36/1991",
+          "after": "se acordă beneficiarilor, crescători de suine constituiți conform prevederilor Ordonanței de urgență a Guvernului nr. 44/2008 privind desfășurarea activităților economice de către persoanele fizice autorizate, întreprinderile individuale și întreprinderile familiale",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Banii vin acum din Fondul de rezervă",
-          "text": "Art. 5 alin. (3): inițial banii veneau din bugetul deja aprobat al Ministerului Agriculturii. Acum bugetul se suplimentează din Fondul de rezervă, prin hotărâre de Guvern în 10 zile lucrătoare.",
+          "title": "Banii schemei vin din Fondul de rezervă",
+          "text": "Art. 5 alin. (3): banii nu mai depind de bugetul deja aprobat al MADR, ci vin din Fondul de rezervă, prin hotărâre de Guvern inițiată în 10 zile lucrătoare. Plafonul greșit în „mii lei” e corectat.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 5 alin. (3)",
@@ -191,41 +238,19 @@
           "afterAbsent": false
         },
         {
-          "title": "Corectată eroarea de „mii lei” din buget",
-          "text": "Art. 5 alin. (3): inițial scria 58.800.373,436 mii lei, de circa 1.000 de ori mai mult decât cei 11.540.120 euro. Acum suma este în lei și corespunde cursului din lege.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 5 alin. (3)",
-          "before": "Valoarea totală maximă a schemei de ajutor de stat de 58.800.373,436 mii lei, echivalentul sumei de 11.540.120 euro.",
-          "after": "Valoarea totală maximă a schemei este de 11.540.120 euro, echivalentul în lei al sumei de 58.800.373,436 lei",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Factura către abator, document de decontare neclar",
-          "text": "Art. 5 alin. (5), nou, numește factura de livrare către abator „document de decontare”, fără să spună la ce folosește. Ajutorul se dă pe capacitate, iar fermele de reproducție vând mai ales purcei.",
+          "title": "Factură către abator, cerință nouă și neclară",
+          "text": "Art. 5 alin. (5) nou spune că documentul de decontare e factura de livrare către un abator, fără să spună când se cere. Fermele care nu livrează la abator ar putea rămâne fără el.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. 5 alin. (5)",
           "before": null,
-          "after": "(5) Documentul de decontare reprezintă factura de livrare către un abator autorizat sanitar-veterinar.",
+          "after": "Documentul de decontare reprezintă factura de livrare către un abator autorizat sanitar-veterinar.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Schema se aplică doar după aprobarea Comisiei Europene",
-          "text": "Art. 1 alin. (6) leagă acum aplicarea schemei de autorizarea Comisiei Europene. Asta evită plăți fără autorizare, dar dacă aprobarea întârzie, termenele de cerere și plata până la 31.12.2026 pot rămâne fără efect.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 1 alin. (6)",
-          "before": "(6) Schema se aplică pe întreg teritoriul României.",
-          "after": "(6) Schema se aplică pe întreg territoriul României, după autorizarea de către Comisia Europeană a ajutorului de stat.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Formularul cere codul CAEN pentru porci, nu bovine",
-          "text": "În anexa nr. 1, codurile CAEN cerute erau inițial pentru bovine (0141, 0142). Acum este 0146, creșterea porcinelor. Cursul din formular este acum cel de la 1 martie 2026, ca în lege.",
+          "title": "Formularul cere acum codul CAEN pentru porci",
+          "text": "Anexa nr. 1 cere acum codul CAEN 0146 (creșterea porcinelor) în loc de codurile pentru bovine, iar cursul de schimb e cel din 1 martie 2026, ca în lege, nu din 1 august.",
           "effect": "mai_bine",
           "major": false,
           "article": "anexa nr. 1",
@@ -233,89 +258,121 @@
           "after": "CAEN 0146 creșterea porcinelor, CAEN 0150 - Activități în ferme mixte",
           "beforeAbsent": false,
           "afterAbsent": false
+        },
+        {
+          "title": "Decizia Comisiei modifică direct schema",
+          "text": "Art. 15 alin. (2): inițial legea se modifica dacă Comisia cerea schimbări înainte de decizie; acum schema se completează sau se modifică după ce scrie în decizie. Nici acum nu se spune prin ce act.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 15 alin. (2)",
+          "before": "În situația în care, anterior emiterii deciziei Comisiei Europene, Comisia Europeană solicită modificări privind prezenta schemă, prevederile prezentei legi se modifică în mod corespunzător.",
+          "after": "În situația în care decizia Comisiei Europene de acordare a ajutorului de stat conține prevederi noi sau diferite față de Schema notificată, prevederile Schemei se completează și/sau se modifică în mod corespunzător.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Cererile pot fi semnate și electronic",
+          "text": "Art. 6 alin. (3): cererile trimise prin fax, poștă sau e-mail pot fi semnate acum și electronic, nu doar olograf.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 6 alin. (3)",
+          "before": "cu condiția asumării prin semnătură de către reprezentantul legal al beneficiarului pe fiecare pagină a documentului transmis",
+          "after": "cu condiția asumării prin semnătură olografă sau electronică de către reprezentantul legal al beneficiarului pe fiecare pagină a documentului transmis",
+          "beforeAbsent": false,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "SRL-urile și SA-urile sunt excluse, deși definiția întreprinderii acceptă orice formă juridică",
+            "text": "Fermele SRL sau SA lipsesc din beneficiari, deși formularul pomenește persoane juridice",
             "major": true,
             "article": "art. 3"
           },
           {
-            "text": "Activitatea se verifică abia în ianuarie 2027, după plată; riscă restituire cu penalități",
+            "text": "Activitatea se verifică după plată; restituire cu dobânzi și penalități de la încasare",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 8, art. 14"
           },
           {
-            "text": "Cererile curg de la intrarea în vigoare, deși schema așteaptă aprobarea Comisiei Europene",
+            "text": "Nicio excepție pentru depopulări din pesta porcină sau alte cazuri de forță majoră",
+            "major": true,
+            "article": "art. 14"
+          },
+          {
+            "text": "Fără regula firmelor legate, afacerea împărțită poate încasa plafonul de mai multe ori",
+            "major": true,
+            "article": "art. 2 lit. d)"
+          },
+          {
+            "text": "Dacă cererile depășesc banii, toți primesc proporțional mai puțin",
+            "major": true,
+            "article": "art. 9 alin. (3)"
+          },
+          {
+            "text": "Calendar fragil: plata până la 31.12.2026, dar schema așteaptă autorizarea Comisiei",
             "major": false,
-            "article": "art. 7 alin. (1)"
+            "article": "art. 1 alin. (6), art. 7"
           },
           {
-            "text": "Factura către abator ca document de decontare e neclară pentru fermele de reproducție",
+            "text": "Decizia Comisiei poate modifica schema fără a se spune prin ce act",
+            "major": false,
+            "article": "art. 15 alin. (2)"
+          },
+          {
+            "text": "Factura către abator ca document de decontare, fără rost precizat",
             "major": false,
             "article": "art. 5 alin. (5)"
           },
           {
-            "text": "Formularul de cerere se adresează încă tuturor persoanelor juridice, nu ca art. 3",
+            "text": "Formularul cere mișcarea efectivelor până la 31.12.2026, la depunerea cererii",
             "major": false,
             "article": "anexa nr. 1"
           },
           {
-            "text": "Decizia Comisiei poate schimba direct regulile schemei, fără ca legea să fie modificată",
+            "text": "Formularul vorbește încă de „ajutor excepțional”, copiat din alte scheme",
             "major": false,
-            "article": "art. 15 alin. (2)"
+            "article": "anexa nr. 1"
           }
         ],
         "good": [
           {
-            "text": "Plafonul de 50.000 euro pe întreprindere favorizează proporțional fermele mici și mijlocii",
-            "major": true,
-            "article": "art. 5 alin. (1)"
-          },
-          {
-            "text": "Bugetul de 11.540.120 euro, corect în lei, vine din Fondul de rezervă",
+            "text": "Bani din Fondul de rezervă, plafon corect de 11.540.120 euro",
             "major": true,
             "article": "art. 5 alin. (3)"
           },
           {
-            "text": "Ajutorul nu poate fi poprit în executare silită, deci ajunge la fermier",
+            "text": "Sume fixe pe loc și plafon de 50.000 € avantajează fermele mici și mijlocii",
+            "major": true,
+            "article": "art. 5 alin. (1)-(2)"
+          },
+          {
+            "text": "Ajutorul primit nu poate fi poprit în executări silite",
             "major": true,
             "article": "art. 1 alin. (8)"
           },
           {
-            "text": "Cooperativele agricole sunt menționate explicit printre beneficiari",
+            "text": "Ajutorul se cumulează cu cel de minimis, în limita de 50.000 €",
             "major": false,
-            "article": "art. 3"
+            "article": "art. 1 alin. (3)"
           },
           {
-            "text": "Dacă cererile depășesc bugetul, ajutorul scade proporțional pentru toți beneficiarii",
-            "major": false,
-            "article": "art. 9 alin. (3)"
-          },
-          {
-            "text": "Datele din intervenția DR-06 sunt preluate de APIA, fără documente depuse din nou",
+            "text": "Datele din DR-06 se preiau, fără a redepune aceleași documente",
             "major": false,
             "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Cererile se pot trimite prin fax, poștă sau e-mail, cu semnătură electronică",
+            "text": "Cereri prin fax, poștă sau e-mail, cu semnătură olografă sau electronică",
             "major": false,
             "article": "art. 6 alin. (3)"
           },
           {
-            "text": "Beneficiarii cu peste 10.000 euro sunt publicați pe site-ul APIA",
+            "text": "Beneficiarii de peste 10.000 € sunt publicați pe site-ul APIA",
             "major": false,
             "article": "art. 12 alin. (3)"
           },
           {
-            "text": "Deciziile de recuperare pot fi contestate la APIA, apoi în contencios administrativ",
-            "major": false,
-            "article": "art. 14 alin. (4)"
-          },
-          {
-            "text": "Formularul cere acum codul CAEN pentru porci și cursul de la 1 martie",
+            "text": "Formularul are codul CAEN pentru porci și cursul de la 1 martie",
             "major": false,
             "article": "anexa nr. 1"
           }
@@ -329,7 +386,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:10:41.684Z"
+      "basis": {
+        "a": "b50fd97673f7a1d2",
+        "b": "9b2eab1896cde788",
+        "findings": "fc85e8d162bbd85c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:32:05.657Z"
     }
   ]
 }

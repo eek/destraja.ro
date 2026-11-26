@@ -1,37 +1,45 @@
 {
   "slug": "plx-671-2026",
   "billId": "PL-x 671/2026",
-  "updatedAt": "2026-10-29T13:12:28.117Z",
+  "updatedAt": "2026-11-26T13:14:11.983Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L406FG.PDF",
       "source": "senat.ro",
-      "riskScore": 7.3,
-      "riskLevel": "red",
-      "plainTitle": "Firmele miniere ar putea lua fără licitație terenuri ale statului și ale comunelor de lângă carieră",
-      "summaryTlDr": "Problema e reală, pentru că un zăcământ nu se oprește la granița licenței, dar soluția e prea largă: terenuri publice date direct, fără licitație și fără preț minim, pe până la 49 de ani, iar consiliul local nu mai poate refuza decât pe cinci motive înguste. Redevența suplimentară de 5% pentru primării e o contrapondere bună, dar nu acoperă golurile.",
+      "riskScore": 6.5,
+      "riskLevel": "yellow",
+      "plainTitle": "Carierele ar putea lua fără licitație terenuri ale comunelor și ale statului de lângă exploatare",
+      "summaryTlDr": "Problema e reală: un zăcământ nu se oprește la limita perimetrului aprobat. Soluția propusă obligă însă practic consiliile locale să dea unei singure firme teren public, inclusiv pășuni comunale, pe până la 49 de ani, fără licitație și fără o regulă de preț. Lipsesc verificarea făcută de ANRMPSG și legătura cu durata licenței.",
       "scores": {
-        "agy": 8,
-        "claude": 7,
+        "agy": null,
+        "claude": 6,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/70/1/se765.pdf",
       "source": "cdep.ro",
-      "riskScore": 7.3,
+      "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "Carierele pot primi fără licitație, pe 49 de ani, terenurile comunei sau ale statului de lângă ele",
-      "summaryTlDr": "Proiectul obligă practic primăriile să cedeze firmelor miniere vecine, fără licitație și pe până la 49 de ani, terenuri publice, inclusiv pajiști comunale. Legea nu fixează un preț minim și nu leagă concesiunea de durata licenței. Redevența suplimentară de 5% pentru bugetul local face măsura mai ușor de acceptat, dar nu repară lipsa de claritate și nici riscul de ajutor de stat.",
+      "plainTitle": "Firmele miniere pot lua direct, fără licitație, terenuri ale statului și primăriilor de lângă carieră, inclusiv pășuni",
+      "summaryTlDr": "Proiectul rezolvă o problemă reală: zăcământul nu se oprește la limita perimetrului. Dar o face cu atribuire directă de teren public, cu o listă închisă de motive de refuz pentru consiliile locale și cu goluri serioase privind prețul, pășunile, ariile protejate și controlul ANRMPSG. Mecanismul e util, dar plasa de siguranță are găuri.",
       "scores": {
         "agy": 8,
-        "claude": 7,
+        "claude": 6,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,119 +47,130 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul, fără nicio schimbare de fond față de forma inițiatorului",
-      "summary": "Textul adoptat de Senat este identic în fond cu cel inițial. S-au schimbat doar antetul, formula finală (adoptare tacită, la expirarea termenului) și câteva spații. Rămân concesiunea directă, fără licitație, pe până la 49 de ani și dreptul limitat al consiliului de a refuza.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
+      "summary": "Textul nu s-a schimbat. Senatul l-a adoptat tacit, în forma inițială, iar diferențele sunt doar de redactare. Rămân problemele de dinainte: terenuri publice date fără licitație, pășuni neprotejate și un raport geo-minier adus de firmă.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Terenuri publice concesionate direct firmelor miniere, fără licitație și fără regulile obișnuite ale concesiunii",
+            "text": "Terenuri publice date firmelor miniere fără licitație, indiferent de categoria de folosință",
             "major": true,
-            "article": "art. 6¹ alin. (1)"
+            "article": "art. I, art. 6¹ alin. (1)"
           },
           {
-            "text": "Consiliul local poate refuza doar în cinci cazuri, nu pentru mediu sau opoziția comunității",
+            "text": "Nicio limită de suprafață: raportul geo-minier decide cât teren se concesionează",
             "major": true,
-            "article": "art. 6¹ alin. (7)"
+            "article": "art. I, art. 6¹ alin. (1) și (3)"
           },
           {
-            "text": "Pajiștile pot fi concesionate indiferent de fertilitate, scoase „temporar” până la 49 de ani",
+            "text": "Prețul concesiunii terenului nu e stabilit și nici legat de nivelul pieței",
             "major": true,
-            "article": "art. 6¹ alin. (3) lit. a)"
+            "article": "art. I, art. 6¹ alin. (1)"
           },
           {
-            "text": "Concesiunea, până la 49 de ani, nu încetează odată cu licența sau permisul minier",
+            "text": "Raportul geo-minier e comandat de firmă, fără verificare sau aviz ANRMPSG",
             "major": true,
-            "article": "art. 6¹ alin. (6)"
+            "article": "art. I, art. 6¹ alin. (3) și alin. (5) lit. f)"
           },
           {
-            "text": "Se aplică indiferent de folosință; regimul pentru păduri, ape și arii protejate rămâne neclar",
+            "text": "Firma poate lua terenul fără extinderea perimetrului licenței; efectul asupra licenței e neclar",
             "major": true,
-            "article": "art. 6¹ alin. (1)"
+            "article": "art. I, art. 6¹ alin. (1) și (3)"
           },
           {
-            "text": "Contractele de închiriere ale crescătorilor nu sunt drepturi reale și nu blochează concesiunea",
+            "text": "Pășunile intră fără niciun prag de fertilitate, deci și cele de calitate ridicată",
             "major": true,
-            "article": "art. 6¹ alin. (7) lit. a)"
+            "article": "art. I, art. 6¹ alin. (3) lit. a)"
           },
           {
-            "text": "Concesiunea nu cere extinderea prealabilă a perimetrului aprobată de autoritatea minieră",
+            "text": "Scoaterea temporară a pășunilor nu presupune plata taxei de recuperare",
             "major": true,
-            "article": "art. 6¹ alin. (1)"
+            "article": "art. I, art. 6¹ alin. (3) lit. a)"
           },
           {
-            "text": "Continuitatea zăcământului e dovedită de raportul adus de firmă, nu confirmată de autoritate",
+            "text": "Se pot concesiona și terenuri de clasa a III-a, de fertilitate mijlocie",
+            "major": true,
+            "article": "art. I, art. 6¹ alin. (3) lit. b)"
+          },
+          {
+            "text": "Consiliul nu poate refuza pentru arii protejate, pădure, apă, locuințe sau opoziția localnicilor",
+            "major": true,
+            "article": "art. I, art. 6¹ alin. (7)"
+          },
+          {
+            "text": "Pășunile închiriate crescătorilor nu sunt protejate; contează doar drepturile reale ale terților",
+            "major": true,
+            "article": "art. I, art. 6¹ alin. (7) lit. a)"
+          },
+          {
+            "text": "Proiectul comunei contează doar dacă era aprobat și început înainte de cerere",
+            "major": true,
+            "article": "art. I, art. 6¹ alin. (7) lit. e)"
+          },
+          {
+            "text": "Motivul de refuz pentru clasele III–V nu exceptează pășunile, contrazicând alin. (3)",
             "major": false,
-            "article": "art. 6¹ alin. (3)"
+            "article": "art. I, art. 6¹ alin. (7) lit. c)"
           },
           {
-            "text": "Proiectele publice locale protejate doar dacă aveau demersuri concrete înainte de cererea firmei",
+            "text": "Depășirea termenului de 60 de zile nu are niciun efect precizat",
             "major": false,
-            "article": "art. 6¹ alin. (7) lit. e)"
+            "article": "art. I, art. 6¹ alin. (7)"
           }
         ],
         "good": [
           {
-            "text": "Redevență suplimentară de 5% pentru producția de pe aceste terenuri, la bugetul local",
+            "text": "Redevență minieră suplimentară de 5%, venit la bugetul local, împărțit după suprafață",
             "major": true,
-            "article": "art. II (art. 45¹ alin. (3))"
+            "article": "art. II, art. 45¹ alin. (3)"
           },
           {
-            "text": "Firma minieră suportă integral costurile scoaterii terenului din circuitul agricol",
+            "text": "Pășunile se scot doar temporar și trebuie readuse la pajiște după exploatare",
             "major": true,
-            "article": "art. 6¹ alin. (2)"
+            "article": "art. I, art. 6¹ alin. (3) lit. a)"
           },
           {
-            "text": "Pajiștile trebuie readuse la folosința de pajiște după încetarea exploatării",
+            "text": "Celelalte terenuri agricole se dau doar dacă sunt de clasa III–V, atestată oficial",
             "major": true,
-            "article": "art. 6¹ alin. (3) lit. a)"
+            "article": "art. I, art. 6¹ alin. (3) lit. b)"
           },
           {
-            "text": "Celelalte terenuri agricole se concesionează doar în clasele de fertilitate III–V, atestate oficial",
+            "text": "Exploatarea începe doar după scoaterea din circuitul agricol; costurile le plătește integral titularul",
             "major": true,
-            "article": "art. 6¹ alin. (3) lit. b)"
+            "article": "art. I, art. 6¹ alin. (2)"
           },
           {
-            "text": "Refuzul e posibil pentru drepturi reale ale terților și proiecte publice locale demarate",
+            "text": "Consiliul refuză dacă există drepturi reale ale terților sau un proiect public început",
             "major": true,
-            "article": "art. 6¹ alin. (7)"
+            "article": "art. I, art. 6¹ alin. (7) lit. a) și e)"
           },
           {
-            "text": "Exploatarea începe doar după scoaterea legală din circuitul agricol, cu respectarea mediului",
+            "text": "Concesiunea durează cel mult 49 de ani de la hotărârea consiliului",
             "major": false,
-            "article": "art. 6¹ alin. (2)"
+            "article": "art. I, art. 6¹ alin. (6)"
           },
           {
-            "text": "Firma trebuie să depună un memoriu privind refacerea mediului afectat de exploatare",
+            "text": "Firma depune dovada activelor miniere, plan topografic și memoriu de refacere a mediului",
             "major": false,
-            "article": "art. 6¹ alin. (5) lit. d)"
-          },
-          {
-            "text": "Continuitatea zăcământului trebuie stabilită de un evaluator atestat de autoritatea minieră",
-            "major": false,
-            "article": "art. 6¹ alin. (3)"
-          },
-          {
-            "text": "Consiliul trebuie să decidă în 60 de zile de la depunerea documentației complete",
-            "major": false,
-            "article": "art. 6¹ alin. (7)"
-          },
-          {
-            "text": "Redevența se împarte între localități proporțional cu suprafața afectată",
-            "major": false,
-            "article": "art. II (art. 45¹ alin. (3))"
+            "article": "art. I, art. 6¹ alin. (5)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 12,
-        "removed": 15,
-        "same": 0.6
+        "added": 4,
+        "removed": 6,
+        "same": 0.87
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:12:28.117Z"
+      "schema": 4,
+      "basis": {
+        "a": "8b6d387aff8221ce",
+        "b": "5fb58b9491f4c090",
+        "findings": "dcf4f19b4f98da91",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:14:11.983Z"
     }
   ]
 }

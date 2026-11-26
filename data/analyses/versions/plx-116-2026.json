@@ -1,37 +1,45 @@
 {
   "slug": "plx-116-2026",
   "billId": "PL-x 116/2026",
-  "updatedAt": "2026-10-29T12:36:31.036Z",
+  "updatedAt": "2026-11-26T13:19:02.456Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L556FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Cultele își pot recupera mai ușor clădirile confiscate de comuniști",
-      "summaryTlDr": "Scopul e legitim: repararea confiscărilor comuniste. Redactarea însă înclină balanța, pentru că actul de confiscare devine dovadă de proprietate, iar la suprafață câștigă automat cifra cea mai mare. Nu e o lege toxică, dar are nevoie de „până la proba contrară” și de reguli clare pentru dosarele deja judecate.",
+      "plainTitle": "Cultele ar recupera mai ușor imobilele confiscate de comuniști",
+      "summaryTlDr": "Scopul e legitim: statul n-ar trebui să conteste o proprietate pe care chiar el a consemnat-o când a confiscat-o. Textul merge însă mai departe. Transformă o prezumție care putea fi răsturnată într-o probă aproape de neatacat, prezumă mereu cea mai mare suprafață și redeschide dosarele respinse, fără să le excludă pe cele judecate definitiv.",
       "scores": {
-        "agy": 8,
-        "claude": 5,
+        "agy": null,
+        "claude": 6,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/10/6/se100.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.3,
+      "riskScore": 6.7,
       "riskLevel": "yellow",
-      "plainTitle": "Retrocedări către culte: actul comunist de confiscare devine dovada proprietății",
-      "summaryTlDr": "Scopul e legitim: repararea confiscărilor comuniste împotriva cultelor. Problema e că proiectul face din actele de confiscare o probă aproape absolută, prezumă automat cea mai mare suprafață și redeschide cereri respinse fără să protejeze hotărârile definitive. Merită corectat, nu respins.",
+      "plainTitle": "Cultele religioase își pot recupera mai ușor imobilele confiscate de comuniști, iar cererile respinse pot fi depuse din nou",
+      "summaryTlDr": "Scopul, repararea confiscărilor comuniste de la culte, este legitim, iar o parte din mecanism există deja în lege. Totuși, proiectul transformă o prezumție care putea fi răsturnată într-o probă „cu deplină putere doveditoare” și redeschide pentru 60 de zile cereri închise de ani de zile, fără să excludă cauzele judecate definitiv. Asta creează riscuri reale pentru securitatea juridică și pentru buget.",
       "scores": {
-        "agy": 8,
+        "agy": 9,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,68 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
-      "summary": "Textul nu s-a schimbat: proiectul s-a considerat adoptat tacit de Senat, în forma inițiatorului. Rămân aceleași riscuri: actele de preluare devin probă aproape incontestabilă pentru culte, iar la suprafețe diferite se ia automat cea mai mare.",
+      "headline": "Senatul a adoptat tacit proiectul, cu același text ca forma inițiatorului",
+      "summary": "Senatul nu a modificat nimic de fond: proiectul s-a considerat adoptat tacit, în forma inițială. Regulile riscante rămân. Actul de preluare devine probă deplină a proprietății, iar dintre suprafețe se prezumă cea mai mare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Actul de preluare devine probă deplină; deținătorul actual poate rămâne fără apărare pe fond",
+            "text": "Actul de preluare devine probă cu deplină putere doveditoare, fără contraprobă clară",
             "major": true,
-            "article": "art. I pct. 2 (art. 4 alin. 4)"
+            "article": "art. I pct. 2 (art. 4 alin. (4))"
           },
           {
-            "text": "Cultele primesc un regim de probă mai puternic decât ceilalți foști proprietari, nejustificat",
+            "text": "Proba se extinde la orice înscris al autorităților, chiar pentru preluări doar prevăzute",
             "major": true,
-            "article": "art. I pct. 2 (art. 4 alin. 4)"
+            "article": "art. I pct. 2 (art. 4 alin. (4))"
           },
           {
-            "text": "La acte contradictorii se prezumă automat suprafața cea mai mare",
+            "text": "Orice cult menționat într-un document de preluare poate deveni „fost proprietar”",
             "major": true,
-            "article": "art. I pct. 3 (art. 4 alin. 4¹)"
+            "article": "art. I pct. 1 (art. 1 alin. (1²))"
           },
           {
-            "text": "Cultul poate dovedi o suprafață mai mare; proba contrară pentru deținător nu e prevăzută",
+            "text": "Când actele arată suprafețe diferite, se prezumă automat cea mai mare",
             "major": true,
-            "article": "art. I pct. 3 (art. 4 alin. 4¹)"
+            "article": "art. I pct. 3 (art. 4 alin. (4¹))"
           },
           {
-            "text": "Fostul proprietar e definit prin două criterii alternative, fără regulă când indică culte diferite",
+            "text": "Doar cultele pot dovedi o suprafață mai mare; deținătorul nu are contraprobă prevăzută",
             "major": true,
-            "article": "art. I pct. 1 (art. 1 alin. 1²)"
+            "article": "art. I pct. 3 (art. 4 alin. (4¹))"
           },
           {
-            "text": "Redepunerea cererilor nu are reguli pentru dosare pe rol sau respinse definitiv",
+            "text": "Diferențele nerestituibile în natură se compensează prin măsuri reparatorii din bani publici",
+            "major": true,
+            "article": "art. I pct. 3 (art. 4 alin. (4¹))"
+          },
+          {
+            "text": "Cererile deja depuse pot fi redepuse în 60 de zile, după regulile noi",
             "major": true,
             "article": "art. II"
           },
           {
-            "text": "Formularea definiției e confuză: „aflat” se poate raporta la cult, nu la imobil",
+            "text": "Contradicție cu art. 4 alin. (5), care păstrează „în absența unor probe contrare”",
             "major": false,
-            "article": "art. I pct. 1 (art. 1 alin. 1²)"
+            "article": "art. 4 alin. (5)"
           },
           {
-            "text": "Nu se precizează autoritatea la care se depun cererile",
+            "text": "Definiția „fostului proprietar” e greu de citit, cu legături neclare între părți",
             "major": false,
-            "article": "art. II"
+            "article": "art. I pct. 1 (art. 1 alin. (1²))"
           },
           {
-            "text": "Trimiterea la „prezenta lege”, nu la OUG 94/2000, e imprecisă",
+            "text": "Greșeala de redactare „întinderei” apare în textul Senatului",
             "major": false,
-            "article": "art. II"
+            "article": "art. I pct. 3 (art. 4 alin. (4¹))"
           }
         ],
-        "good": [],
+        "good": [
+          {
+            "text": "Ușurează restituirea către cultele deposedate abuziv între 1945 și 1989",
+            "major": true,
+            "article": "art. I"
+          }
+        ],
         "partial": false
       },
       "diff": {
-        "added": 11,
-        "removed": 11,
-        "same": 0.15
+        "added": 10,
+        "removed": 8,
+        "same": 0.38
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:36:22.355Z"
+      "schema": 4,
+      "basis": {
+        "a": "afeab225fa99af1b",
+        "b": "2cb8ac709b6d7ac2",
+        "findings": "f90c076e04e3a504",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:19:02.456Z"
     }
   ]
 }

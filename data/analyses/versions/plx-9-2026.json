@@ -1,37 +1,45 @@
 {
   "slug": "plx-9-2026",
   "billId": "PL-x 9/2026",
-  "updatedAt": "2026-10-29T12:25:44.357Z",
+  "updatedAt": "2026-11-26T13:20:06.721Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L582FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Accize: vinul micilor producători, tutunul de mestecat și țigările aduse din Bulgaria",
-      "summaryTlDr": "Pachetul anti-evaziune e în mare parte legitim, dar are două probleme reale. Ce înseamnă transport „ocazional”, criteriul care decide dacă plătești acciză, va stabili un ordin AVR-ANAF, nu legea. Iar depășirea limitei de 800 de țigarete devine automat comerț, deși directiva UE permite limitelor să fie doar element de probă.",
+      "plainTitle": "Țigarete plafonate înainte de scumpiri, acciză pe tutunul de mestecat și pe vin, cumpărături din UE doar „ocazional”",
+      "summaryTlDr": "Ordonanța conține măsuri în mare parte legitime împotriva evaziunii la tutun, dar are două probleme serioase. Criteriul care poate transforma cumpărăturile personale din alt stat UE în faptă sancționată e lăsat unui ordin, iar micilor producători de vin li se cere acciză pentru o perioadă trecută. Ordonanța nu trebuie respinsă în bloc, ci corectată la aprobare.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
+        "agy": null,
+        "claude": 6,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/00/9/se776.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 6.7,
       "riskLevel": "yellow",
-      "plainTitle": "Accize mai strânse: plafon la țigări înaintea scumpirilor, acciză pe vinul micilor producători, tutun de mestecat taxat și limite la drumurile dese după țigări în Bulgaria",
-      "summaryTlDr": "Ordonanța e în mare parte legitimă și tehnică. Închide portițe reale: stocarea țigărilor înaintea scumpirii, vinul micilor producători rămas fără mecanism de plată și micro-contrabanda. Punctul slab este că un ordin AVR–ANAF, nu legea, hotărăște când drumul unui om după țigări încetează să fie „ocazional” și devine taxabil.",
+      "plainTitle": "Plafon la țigaretele scoase pe piață înainte de scumpiri, acciză pe tutunul de mestecat și prizat, acciză pentru vinul micilor producători și limite pentru cine aduce țigări din Bulgaria",
+      "summaryTlDr": "Cea mai mare parte a ordonanței este o reparație fiscală legitimă: frânează stocarea masivă de țigarete înainte de scumpiri, taxează și marchează tutunul de mestecat și prizat, așa cum cere și dreptul UE. Problemele reale sunt trei: acciza cerută retroactiv micilor viticultori pentru august-decembrie 2025, criteriul «transport ocazional» lăsat pe seama unui ordin AVR-ANAF și o suspendare de amenzi pentru bonul fiscal care a expirat deja.",
       "scores": {
-        "agy": 6,
-        "claude": 4,
-        "codex": 6
-      }
+        "agy": 7,
+        "claude": 6,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,90 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; regulile despre accize rămân aceleași",
-      "summary": "Senatul a aprobat ordonanța despre accize exact cum a venit de la Guvern. S-au adăugat doar data ordonanței și Monitorul Oficial în care a apărut. Regulile pentru țigarete, vin, uz propriu și tutunul de mestecat sunt aceleași ca inițial.",
+      "headline": "Senatul a aprobat ordonanța pe accize fără modificări de fond",
+      "summary": "Senatul a aprobat ordonanța fără să schimbe nimic de fond. S-au modificat doar antetul legii de aprobare și trimiterea la Monitorul Oficial. Rămân plafonul la țigarete, acciza retroactivă pe vin și pedepsele mari pentru tutunul nemarcat.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Plafonul eliberărilor pre-majorare vizează doar țigaretele; tutunul de fumat și încălzit rămân neacoperite",
+            "text": "Plafonul de 110% nu prevede nimic pentru operatori noi, fuziuni sau vârfuri sezoniere",
             "major": true,
-            "article": "art. 340 alin. (13)-(14) CF"
+            "article": "art. 340 alin. (13)–(14)"
           },
           {
-            "text": "Criteriile transportului „ocazional” pentru uz propriu sunt lăsate unui ordin AVR–ANAF",
+            "text": "Depășirea plafonului: amendă 20.000–100.000 lei plus diferența de acciză",
             "major": true,
-            "article": "art. 413 alin. (1^1) CF"
+            "article": "art. 449"
           },
           {
-            "text": "Peste praguri, produsele „se consideră” comerciale și se datorează acciză în România",
+            "text": "Acciză cerută retroactiv micilor producători de vin pentru vânzări din 1.08–15.12.2025",
             "major": true,
-            "article": "art. 413 alin. (3)-(4) CF"
+            "article": "art. III alin. (2)"
           },
           {
-            "text": "Nicio regulă pentru operatorii cu mai puțin de 12 luni istoric sau vârfuri sezoniere",
+            "text": "Transportul „ocazional” pentru uz propriu e definit prin ordin AVR-ANAF, nu prin lege",
+            "major": true,
+            "article": "art. 413, art. II"
+          },
+          {
+            "text": "2–7 ani închisoare pentru peste 1 kg tutun de mestecat nemarcat",
+            "major": true,
+            "article": "art. I pct. 8–13, 16, 19–20"
+          },
+          {
+            "text": "Neclar dacă indexarea anuală a accizei intră sub mecanismul plafonului",
             "major": false,
-            "article": "art. 340 alin. (13)-(14) CF"
+            "article": "art. 340 alin. (14)"
+          },
+          {
+            "text": "Doar trei săptămâni pentru autorizare și timbre la tutunul de mestecat și prizat",
+            "major": false,
+            "article": "art. I pct. 8–13"
+          },
+          {
+            "text": "Modul de declarare a accizei pe vin e lăsat normelor metodologice",
+            "major": false,
+            "article": "art. I pct. 2–3"
           }
         ],
         "good": [
           {
-            "text": "Se clarifică cine plătește acciza la vinul micilor producători și când",
+            "text": "Vânzarea vinului micilor producători către antrepozite fiscale nu se taxează",
             "major": true,
-            "article": "art. 341 alin. (1) lit. g), art. 342 alin. (20)-(21) CF"
+            "article": "art. I pct. 2–3"
           },
           {
-            "text": "Plafon de 10% peste medie limitează stocarea anticipată de țigarete înainte de majorări",
-            "major": true,
-            "article": "art. 340 alin. (13)-(14) CF"
+            "text": "Plafonul se aplică doar la majorări anunțate cu cel puțin 3 luni înainte",
+            "major": false,
+            "article": "art. 340 alin. (14)"
           },
           {
-            "text": "Tutunul de mestecat și nazal: autorizare, timbre, antrepozit și restituire la export",
-            "major": true,
-            "article": "art. 439 alin. (2) lit. g), art. 444^1, art. 448^1-448^3 CF"
+            "text": "Limitele cantitative pentru uz propriu rămân la nivelurile anterioare",
+            "major": false,
+            "article": "art. 413"
+          },
+          {
+            "text": "Limite clare de uz propriu pentru tutun încălzit, de mestecat și de prizat",
+            "major": false,
+            "article": "art. 413"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:22:12.185Z"
+      "schema": 4,
+      "basis": {
+        "a": "395633ba3b40eae7",
+        "b": "aec7a9a09f08b5f2",
+        "findings": "2a244089ec44252e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:20:06.721Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-685-2026",
   "billId": "PL-x 685/2026",
-  "updatedAt": "2026-10-29T13:16:21.515Z",
+  "updatedAt": "2026-11-26T19:25:17.719Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L428FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Statul ar trebui să te anunțe cu 30 de zile înainte să-ți expire actele",
-      "summaryTlDr": "Lege utilă și fără capcane pentru cetățeni: primești un e-mail sau un SMS înainte să-ți expire pașaportul, permisul ori autorizația, dar amenda pentru actul expirat rămâne. Problemele sunt de tehnică legislativă: amendă pe un funcționar nedefinit, fără agenți constatatori, și un beneficiu care, pentru actele valabile mulți ani, apare abia la începutul anilor 2030.",
+      "plainTitle": "Statul să te anunțe cu o lună înainte să-ți expire actele",
+      "summaryTlDr": "Idee utilă și ieftină pentru cetățean: un e-mail sau un SMS înainte să-ți expire permisul, licența sau autorizația. Forma inițiatorului se aplică însă doar actelor emise din 2027 și amendează un „responsabil” nedefinit, așa că beneficiul real întârzie ani buni.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/80/5/se775.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Statul te anunță, dacă vrei, cu 30 de zile înainte să-ți expire un act",
-      "summaryTlDr": "Lege utilă și inofensivă pentru cetățeni: la cerere, primești un e-mail sau un SMS înainte să-ți expire un act, un permis sau o autorizație. Problemele sunt de redactare: termene de implementare care se contrazic, amenzi simbolice plătite din bani publici către bani publici și o excepție largă pentru legile speciale.",
+      "plainTitle": "Statul te anunță pe e-mail sau SMS, dacă vrei, cu 30 de zile înainte să-ți expire un act",
+      "summaryTlDr": "Este o lege utilă și favorabilă cetățeanului: notificarea e opțională, nu costă nimic pe titular și nu schimbă valabilitatea actelor. Problemele sunt de redactare: termene necorelate și o amendă între instituții publice, aplicată de aceeași autoritate care trebuie să livreze platforma.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
+        "agy": 3,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,13 +47,13 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Notificarea înainte de expirarea actelor devine opțională, prin platforma ADR, din iulie 2028",
-      "summary": "Acum primești notificare înainte să-ți expire un act doar dacă o ceri, iar datele tale de contact servesc doar la asta. Lista actelor e mai clară, dar legile speciale pot scoate acte importante din sistem, iar amenda pentru instituții e mică și greu de aplicat.",
+      "headline": "Avertizarea înainte de expirarea actelor nu mai e automată: o primești doar dacă o ceri",
+      "summary": "Acum autoritățile nu mai trimit automat avertizarea că un permis sau o autorizație expiră: o primești doar dacă o ceri, prin platforma ADR, din iulie 2028. În schimb, amenzile sunt mai mici, le plătește instituția, nu un funcționar, și poți cere avertizarea și pentru actele pe care le ai deja.",
       "changes": [
         {
-          "title": "Notificarea devine opțională, la cererea ta",
-          "text": "Inițial, toți titularii trebuiau notificați, fără să-și fi dat acordul. Acum primești notificarea doar dacă o ceri și o poți retrage oricând. Datele de contact servesc doar la asta (art. 4¹ alin. (1), (3), (5)).",
-          "effect": "mai_bine",
+          "title": "Avertizarea înainte de expirare devine doar la cerere",
+          "text": "Art. 4¹ alin. (1) și (3): inițial instituțiile erau obligate să notifice titularii; acum doar le oferă opțiunea, iar cine nu o cere nu primește nimic.",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. 4¹ alin. (1)",
           "before": "au obligația de a notifica beneficiarii/titularii acestora cu cel puțin 30 de zile înainte de data expirării.",
@@ -54,57 +62,57 @@
           "afterAbsent": false
         },
         {
-          "title": "Se acoperă doar acte administrative, nu orice act juridic",
-          "text": "Inițial, obligația privea și „alte acte juridice”, nedefinite, emise inclusiv de companii private. Acum: acte administrative individuale, permise, autorizații, certificate, licențe (art. 4¹ alin. (1)).",
+          "title": "Amenzi mai mici, plătite de instituție, nu de funcționar",
+          "text": "Art. 4¹ alin. (7)–(9): amenda scade de la 1.000–2.500 lei la 500–1.000 lei, o plătește instituția sau firma, o aplică ADR, pentru neimplementarea și neutilizarea sistemului.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 4¹ alin. (1)",
-          "before": "companiile și entitățile private cărora le-au fost delegate competențele pentru livrarea serviciului public care emit acte administrative sau alte acte juridice având termen de valabilitate",
-          "after": "care emit sau eliberează în condițiile legii acte administrative individuale, permise, autorizații, certificate, licențe sau alte documente administrative individuale, având o durată de valabilitate determinată",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Excepții noi pentru legi speciale și acte scurte",
-          "text": "Sistemul nu se aplică dacă o lege specială are deja o procedură de informare, chiar nedigitală sau fără avans de 30 de zile. Nu se aplică nici actelor valabile sub 30 de zile (art. 4¹ alin. (6), art. III alin. (3)).",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 4¹ alin. (6)",
-          "before": null,
-          "after": "Obligația de notificare prevăzută la alin. (1) nu se aplică în cazul în care, prin legi speciale, este reglementată o procedură privind notificarea sau informarea beneficiarilor sau titularilor",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Amendă mai mică, plătită de instituție, nu de persoană",
-          "text": "Inițial: 1.000–2.500 lei pentru „persoana responsabilă”, după o procedură stabilită prin HG. Acum: 500–1.000 lei pentru instituție, dacă nu implementează sistemul, după OG 2/2001 (art. 4¹ alin. (7), (9)).",
-          "effect": "neutru",
-          "major": true,
           "article": "art. 4¹ alin. (7)",
-          "before": "se sancționează cu amendă de la 1.000 lei la 2.500 lei, aplicată persoanei responsabile, potrivit procedurii stabilite prin Hotărâre a Guvernului.",
+          "before": "(4) Nerespectarea obligației prevăzute la alin. (1) constituie contravenție și se sancționează cu amendă de la 1.000 lei la 2.500 lei, aplicată persoanei responsabile, potrivit procedurii stabilite prin Hotărâre a Guvernului.",
           "after": "constituie contravenție și se sancționează cu amendă de la 500 lei la 1.000 lei. Amendă se aplică autorității, instituției, organismului sau entității prevăzute la alin. (1), cu personalitate juridică.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Și actele deja emise pot primi notificare",
-          "text": "Inițial, legea privea doar actele emise după intrarea ei în vigoare. Acum poți cere notificarea și pentru actele încă valabile la 1 iulie 2028, dacă mai e timp de avansul de 30 de zile (art. III alin. (5)).",
+          "title": "Poți cere avertizarea și pentru actele deja emise",
+          "text": "Art. III alin. (5): inițial erau acoperite doar actele emise după intrarea în vigoare; acum poți cere notificarea și pentru actele valabile la 1 iulie 2028, de pildă un permis din 2026.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. III alin. (5)",
-          "before": "Dispozițiile prezentei legi se aplică actelor administrative prevăzute la art. I, emise după data intrării sale în vigoare.",
-          "after": "emise sau eliberate anterior datei de 1 iulie 2028 și aflate în perioada de valabilitate la această dată, beneficiarul sau titularul poate opta pentru primirea notificării",
+          "before": "(2) Dispozițiile prezentei legi se aplică actelor administrative prevăzute la art. I, emise după data intrării sale în vigoare.",
+          "after": "emise sau eliberate anterior datei de 1 iulie 2028 și aflate în perioada de valabilitate la această dată, beneficiarul sau titularul poate opta pentru primirea notificării prevăzute la art. 4¹ alin.(1)",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Platformă unică ADR, funcțională abia din iulie 2028",
-          "text": "Inițial, legea intra în vigoare la 1 ianuarie 2027. Acum intră la 1 ianuarie 2028, iar platforma unică făcută de ADR trebuie să funcționeze până la 1 iulie 2028 (art. 4¹ alin. (2), art. II, art. III).",
+          "title": "Excepții: legile speciale și actele sub 30 de zile",
+          "text": "Art. 4¹ alin. (6) și art. III alin. (3): notificarea nu se aplică dacă o lege specială are deja o procedură de informare, nici actelor valabile mai puțin de 30 de zile.",
           "effect": "neutru",
+          "major": true,
+          "article": "art. 4¹ alin. (6)",
+          "before": null,
+          "after": "(6) Obligația de notificare prevăzută la alin. (1) nu se aplică în cazul în care, prin legi speciale, este reglementată o procedură privind notificarea sau informarea beneficiarilor sau titularilor",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Sistemul pornește cu un an și jumătate mai târziu",
+          "text": "Art. III: legea intra în vigoare la 1 ianuarie 2027; acum intră la 1 ianuarie 2028, iar notificările se aplică actelor emise din 1 iulie 2028.",
+          "effect": "mai_rau",
           "major": false,
-          "article": "art. II alin. (2)",
+          "article": "art. III",
           "before": "Prezenta lege intră în vigoare la data de 1 ianuarie 2027.",
-          "after": "se implementează și se pune în funcțiune până la data de 1 iulie 2028.",
+          "after": "se aplică actelor administrative individuale, permiselor, autorizațiilor, certificatelor, licențelor sau altor documente administrative individuale emise sau eliberate începând cu data de 1 iulie 2028.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "O singură platformă pentru notificări, făcută de ADR",
+          "text": "Art. 4¹ alin. (2): în loc ca fiecare emitent să trimită singur notificări, ADR face o platformă unică; nu se mai cere ca transmiterea să asigure dovada comunicării.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 4¹ alin. (2)",
+          "before": "(2) Notificarea se transmite prin mijloace electronice, inclusiv prin e-mail, SMS sau prin alte modalități care asigură dovada comunicării.",
+          "after": "Mijlocul tehnic de aplicare a sistemului digitalizat prevăzut la alin. (1) se asigură prin intermediul unei platforme/aplicații informatice unice, dezvoltată, administrată și pusă la dispoziția autorităților administrației publice",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -112,78 +120,114 @@
       "remaining": {
         "problems": [
           {
-            "text": "Excepția pentru legi speciale poate scoate din sistem tocmai actele importante",
-            "major": true,
-            "article": "art. 4¹ alin. (6)"
-          },
-          {
-            "text": "Riscul expirării rămâne la cetățean; notificarea lipsă nu poate fi invocată",
-            "major": true,
-            "article": "art. 4¹ alin. (4)"
-          },
-          {
-            "text": "Amenda pedepsește neimplementarea unei platforme construite de ADR, greu de imputat",
-            "major": true,
-            "article": "art. 4¹ alin. (7)"
-          },
-          {
-            "text": "Amenda de 500–1.000 lei e simbolică și se plătește din bani publici",
-            "major": true,
-            "article": "art. 4¹ alin. (7)"
-          },
-          {
-            "text": "Termenele se contrazic: 6 luni de la 1.01.2028, dar cel târziu 31.12.2027",
-            "major": false,
-            "article": "art. II alin. (1)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Notificarea e opțională și poate fi cerută sau retrasă oricând",
-            "major": true,
-            "article": "art. 4¹ alin. (3)"
-          },
-          {
-            "text": "Datele de contact se folosesc exclusiv pentru notificare",
-            "major": true,
-            "article": "art. 4¹ alin. (5)"
-          },
-          {
-            "text": "Ca titulari, cetățenii și firmele nu primesc obligații sau costuri noi",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Lista actelor acoperite e clară: permise, autorizații, certificate, licențe",
+            "text": "Notificarea vine doar la cerere; cine nu o cere nu primește nimic",
             "major": true,
             "article": "art. 4¹ alin. (1)"
           },
           {
-            "text": "Actele încă valabile la 1 iulie 2028 pot primi notificare la cerere",
+            "text": "Lipsa notificării nu te scapă de amendă; riscul expirării rămâne la titular",
+            "major": true,
+            "article": "art. 4¹ alin. (4)"
+          },
+          {
+            "text": "Amenda pentru «termenul prevăzut de lege» nu spune care termen",
+            "major": true,
+            "article": "art. 4¹ alin. (7)"
+          },
+          {
+            "text": "Instituțiile pot fi amendate pentru întârzierea ADR, care și constată amenda",
+            "major": true,
+            "article": "art. 4¹ alin. (7)–(8)"
+          },
+          {
+            "text": "Legea nu spune cine sancționează ADR dacă platforma întârzie",
+            "major": false,
+            "article": "art. 4¹ alin. (8)"
+          },
+          {
+            "text": "Termenele nu se leagă: adaptare până la 31.12.2027, platformă până la 1.07.2028",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Notificările încep abia pentru actele emise din 1 iulie 2028",
+            "major": false,
+            "article": "art. III alin. (2)"
+          },
+          {
+            "text": "Excepția pentru legi speciale e vagă și poate scoate multe acte",
+            "major": false,
+            "article": "art. 4¹ alin. (6)"
+          },
+          {
+            "text": "Textul nu mai cere ca transmiterea să asigure dovada comunicării",
+            "major": false,
+            "article": "art. 4¹ alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Poți cere avertizare cu 30 de zile înainte de expirarea actelor",
+            "major": true,
+            "article": "art. 4¹ alin. (1)"
+          },
+          {
+            "text": "Și actele valabile la 1 iulie 2028 pot primi notificare",
             "major": true,
             "article": "art. III alin. (5)"
           },
           {
-            "text": "Amenda se aplică instituției, după regulile generale din OG 2/2001",
+            "text": "Pentru cetățean nu apare nicio obligație sau taxă nouă",
             "major": true,
-            "article": "art. 4¹ alin. (9)"
+            "article": "art. 4¹"
           },
           {
-            "text": "O singură platformă, făcută de ADR, pentru toate instituțiile",
+            "text": "Amenda o plătește instituția, nu un funcționar anume",
+            "major": true,
+            "article": "art. 4¹ alin. (7)"
+          },
+          {
+            "text": "Opțiunea poate fi exprimată oricând și retrasă oricând",
+            "major": false,
+            "article": "art. 4¹ alin. (3)"
+          },
+          {
+            "text": "Datele de contact se folosesc doar pentru notificare",
+            "major": false,
+            "article": "art. 4¹ alin. (5)"
+          },
+          {
+            "text": "Se știe cine constată amenda și ce procedură se aplică",
+            "major": false,
+            "article": "art. 4¹ alin. (8)–(9)"
+          },
+          {
+            "text": "O singură platformă ADR, pusă la dispoziția tuturor emitenților",
             "major": false,
             "article": "art. 4¹ alin. (2)"
+          },
+          {
+            "text": "Se aplică explicit și autorităților autonome și organelor centrale",
+            "major": false,
+            "article": "art. 4¹ alin. (1)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 23,
+        "added": 25,
         "removed": 15,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:15:50.982Z"
+      "schema": 4,
+      "basis": {
+        "a": "659b75c615a0bd13",
+        "b": "e68a3e742a6eacf8",
+        "findings": "3646765328e355a7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:25:17.719Z"
     }
   ]
 }

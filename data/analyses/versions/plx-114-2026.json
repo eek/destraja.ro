@@ -1,37 +1,45 @@
 {
   "slug": "plx-114-2026",
   "billId": "PL-x 114/2026",
-  "updatedAt": "2026-10-29T12:36:31.032Z",
+  "updatedAt": "2026-11-26T19:28:39.206Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L005FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Reguli de pază și asigurare pentru obiectele de patrimoniu împrumutate și voie să folosești viori sau locomotive clasate",
-      "summaryTlDr": "Lege tehnică și în mare parte utilă. Pune în lege reguli de pază, asigurare și contract pentru expoziții, restaurări și exporturi temporare și permite folosirea efectivă a instrumentelor și utilajelor clasate. Singurul punct sensibil este folosirea unor bunuri unicat, unde condițiile sunt lăsate în mare parte pe seama contractelor.",
+      "plainTitle": "Reguli mai clare pentru exportul, expozițiile și folosirea obiectelor de patrimoniu (inclusiv viori Stradivarius)",
+      "summaryTlDr": "Lege tehnică și în mare parte utilă: pune ordine în exportul temporar, în asigurarea și în expozițiile din străinătate ale obiectelor de patrimoniu. Singurul punct de urmărit este folosirea bunurilor clasate funcționale, adică viori sau locomotive: contează cine aprobă și cum este ales utilizatorul.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/10/4/se133.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Viorile și utilajele istorice clasate pot fi folosite la concerte și evenimente, pe bază de contract",
-      "summaryTlDr": "Lege tehnică și în general utilă. O vioară Stradivarius clasată poate fi cântată, iar o locomotivă istorică poate fi pusă în funcțiune, în loc să stea doar în vitrină. Slăbiciunea reală: textul nu spune ce trebuie să conțină contractul, deși tocmai contractul protejează bunul.",
+      "plainTitle": "Viori de patrimoniu la concerte, locomotive de epocă pe șine și reguli mai clare pentru exportul temporar al bunurilor culturale",
+      "summaryTlDr": "Este o lege tehnică și în mare parte utilă, care aprobă o ordonanță deja în vigoare din ianuarie 2026. Amendamentul Senatului este pur redacțional. Riscul real ține de cât de puțin control de specialitate cere textul atunci când bunuri clasate, care se uzează prin folosire, sunt efectiv utilizate.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,50 +47,28 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a rescris doar regula pentru viori și bunuri tehnice clasate; clauzele contractului rămân vagi",
-      "summary": "Senatul a aprobat ordonanța cu o singură modificare: a rescris regula care permite folosirea instrumentelor muzicale și a bunurilor tehnice clasate în proiecte culturale. Acum spune cine semnează contractul, dar clauzele lui tot nu sunt definite.",
+      "headline": "Senatul a făcut doar o precizare de termeni la art. 23; regulile de export rămân aceleași",
+      "summary": "Senatul a corectat numărul și temeiul ordonanței aprobate și a precizat la art. 23 alin. (4) că e vorba de bunuri culturale mobile clasate. Regulile despre folosirea și exportul bunurilor de patrimoniu nu s-au schimbat în fond.",
       "changes": [
         {
-          "title": "Contractul numește clar cine dă și cine folosește bunul",
-          "text": "La art. 23 alin. (4), contractul se încheie între proprietar, administrator sau titularul altor drepturi reale și utilizator sau organizator. Astfel și un muzeu public poate da bunuri din domeniul public.",
+          "title": "Precizare de termeni la folosirea bunurilor clasate",
+          "text": "La art. 23 alin. (4) scrie acum „bunuri culturale mobile clasate”, nu „bunuri mobile clasate”. Regula rămâne: instrumentele și bunurile tehnice clasate se pot folosi prin contract.",
           "effect": "neutru",
           "major": false,
           "article": "art. 23 alin. (4)",
           "before": null,
-          "after": "încheiat între proprietar, titularul dreptului de administrare sau titularul altor drepturi reale asupra acestor bunuri, pe de o parte, și utilizatorul bunurilor sau organizatorul evenimentului, pe de altă parte",
+          "after": "sunt permise utilizarea și punerea în valoare, în cadrul unor proiecte culturale, a bunurilor culturale mobile clasate constând în instrumente muzicale și bunuri de importanță tehnică prevăzute la art.3 alin.(2) pct.5",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Contract civil cu clauze specifice, tot nedefinite",
-          "text": "Art. 23 alin. (4) cere acum un contract civil cu clauze specifice, ca excepție de la alin. (1) lit. e). Legea tot nu spune ce clauze, deci protecția bunului rămâne la latitudinea părților.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 23 alin. (4)",
-          "before": null,
-          "after": "pe baza unui contract civil cu clauze specifice",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Excepția trimite la lista bunurilor tehnice din lege",
-          "text": "Art. 23 alin. (4) se aplică instrumentelor muzicale și bunurilor de importanță tehnică de la art. 3 alin. (2) pct. 5. Nu reiese dacă trimiterea privește și instrumentele sau doar bunurile tehnice.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 23 alin. (4)",
-          "before": null,
-          "after": "instrumente muzicale și bunuri de importanță tehnică prevăzute la art.3 alin.(2) pct.5",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Ordonanța, aprobată cu o singură modificare",
-          "text": "Inițial legea aproba ordonanța ca atare. Acum Senatul o aprobă cu o singură modificare, la art. 23 alin. (4) din Legea 182/2000; restul ordonanței rămâne neschimbat.",
+          "title": "Corectat numărul și temeiul ordonanței aprobate",
+          "text": "Articolul unic numea inițial „nr. M /2026” și un temei greșit. Acum indică OG nr. 4 din 30 ianuarie 2026, temeiul din Legea 244/2025 și publicarea în Monitorul Oficial nr. 75.",
           "effect": "neutru",
           "major": false,
           "article": "art. unic",
-          "before": "Se aprobă Ordonanța Guvernului nr. M /2026 pentru modificarea și completarea Legii nr. 182/2000 privind protejarea patrimoniului cultural național mobil",
-          "after": "La articolul I punctul 1, alineatul (4) al articolului 23 va avea următorul cuprins:",
+          "before": "Se aprobă Ordonanța Guvernului nr. M /2026",
+          "after": "Se aprobă Ordonanța Guvernului nr.4 din 30 ianuarie 2026",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -90,58 +76,79 @@
       "remaining": {
         "problems": [
           {
-            "text": "Clauzele contractului pentru bunurile clasate folosite în proiecte nu sunt definite",
+            "text": "Bunurile Tezaur ale persoanelor private pot ieși din țară doar temporar",
             "major": true,
-            "article": "art. 23 alin. (4)"
+            "article": null
           },
           {
-            "text": "Uzura sau un accident pot distruge ireversibil un bun clasat unicat",
+            "text": "Bunurile neclasate se exportă definitiv doar dacă expertiza arată că nu pot fi clasate",
             "major": true,
-            "article": "art. 23 alin. (4)"
+            "article": null
           },
           {
-            "text": "Trimiterea la art. 3 alin. (2) pct. 5 e ambiguă pentru instrumentele muzicale",
+            "text": "Utilizarea bunurilor clasate fără aviz de conservare, raport de stare sau informarea ministerului",
+            "major": false,
+            "article": "art. 23 alin. (4)-(5)"
+          },
+          {
+            "text": "Export temporar al bunurilor clasate private cere propunerea CNMC și aprobarea ministrului",
+            "major": false,
+            "article": "art. 37 alin. (5)-(7)"
+          },
+          {
+            "text": "Terminologie inegală: „culturale” apare la bunurile mobile, dar lipsește la cele tehnice",
             "major": false,
             "article": "art. 23 alin. (4)"
           }
         ],
         "good": [
           {
-            "text": "Scoaterea unui bun clasat din loc cere contract cu pază și asigurare",
+            "text": "Bunurile statului și ale UAT-urilor pot ieși doar temporar, cu asigurare completă",
             "major": true,
             "article": "art. 38"
           },
           {
-            "text": "Instrumentele și bunurile tehnice clasate pot fi folosite legal în proiecte culturale",
+            "text": "Bunurile neclasate din proprietate publică nu pot fi exportate definitiv",
             "major": true,
-            "article": "art. 23 alin. (4)"
+            "article": null
           },
           {
-            "text": "Contractul arată clar cine răspunde: proprietarul sau administratorul și utilizatorul",
-            "major": false,
-            "article": "art. 23 alin. (4)"
+            "text": "Instrumentele și bunurile tehnice clasate pot fi folosite prin contract cu pază și asigurare",
+            "major": true,
+            "article": "art. 23 alin. (4)-(5)"
           },
           {
-            "text": "HG necesară doar dacă participă mai multe autorități centrale; conținut fixat prin lege",
-            "major": false,
-            "article": "art. 34^1"
+            "text": "Nerevenirea bunului la expirarea certificatului temporar este expres export ilegal",
+            "major": true,
+            "article": "art. 37 alin. (8)"
           },
           {
-            "text": "Procedura certificatului de export e acum scrisă în lege, nu doar în HG",
+            "text": "Termene clare: cerere cu 45 de zile înainte, certificat în maximum 30 de zile",
             "major": false,
             "article": "art. 37"
+          },
+          {
+            "text": "Numărul și temeiul ordonanței sunt corectate în legea de aprobare",
+            "major": false,
+            "article": "art. unic"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:36:31.032Z"
+      "schema": 4,
+      "basis": {
+        "a": "0c1c7bad2ab3094a",
+        "b": "8d81dd41e92928a0",
+        "findings": "53d21d753bf72496",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:28:39.206Z"
     }
   ]
 }

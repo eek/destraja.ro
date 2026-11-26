@@ -1,37 +1,45 @@
 {
   "slug": "plx-306-2026",
   "billId": "PL-x 306/2026",
-  "updatedAt": "2026-10-29T13:03:31.508Z",
+  "updatedAt": "2026-11-26T16:21:30.884Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L148FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
-      "riskLevel": "green",
-      "plainTitle": "Șomaj: mai mult sprijin pentru tinerii sub 30 de ani, victimele violenței și grupurile vulnerabile",
-      "summaryTlDr": "Ordonanța e în mare parte tehnică și utilă. Lărgește sprijinul pentru tineri, victimele violenței domestice și grupurile vulnerabile și dă 180 de zile fără penalități pentru returnarea indemnizației primite greșit. Are însă erori de redactare, între care o trimitere care pare să pună destituirea disciplinară printre motivele neimputabile, și scade discret plafonul asigurării facultative.",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Legea șomajului: primă de 27.000 lei pentru tineri, dar și tăieri ascunse și restituiri dure",
+      "summaryTlDr": "Ordonanța e în vigoare din 9 martie 2026 și face în mare parte bine: aduce o primă reală pentru tinerii NEET, mai puțină birocrație și protecție extinsă pentru victimele violenței. Ascunde însă tăieri prezentate drept «extindere» (subvenția pentru șomerii de 45–50 de ani și pentru cei aproape de pensie) și o restituire integrală de până la circa 25.000 lei, formulată ambiguu.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
-        "codex": 3
-      }
+        "agy": null,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/00/6/se333.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Legea șomajului: sprijin mai rapid pentru tinerii sub 30 de ani și pentru victime, reguli noi la recuperarea banilor",
-      "summaryTlDr": "OUG preponderent tehnică și, pe ansamblu, favorabilă: extinde sprijinul pentru tineri și pentru victimele violenței domestice și elimină o formalitate inutilă. Capcanele sunt mici, dar reale: plafon redus pentru asigurații facultativi, accesorii retroactive după ziua 180 și o redactare neglijentă.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Șomaj și locuri de muncă subvenționate: primă de 27.000 lei pentru tinerii NEET, condiții mai stricte la stimulente",
+      "summaryTlDr": "Este în mare parte o lege utilă și tehnică, care corelează Legea 76/2002 cu economia socială și cu fondurile UE 2021–2027 și introduce o primă reală pentru tinerii NEET. Sub eticheta de «extindere» se ascund însă și restrângeri: pragul de vârstă crește de la 45 la 50 de ani, intervalul până la pensie scade de la 5 la 2 ani, iar prima NEET se restituie integral și cu interdicție de 24 de luni după demisie.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
+        "agy": 5,
+        "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,84 +47,95 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat OUG 11/2026 fără modificări; diferențele față de forma inițială sunt doar de formă",
-      "summary": "Senatul a aprobat ordonanța așa cum a dat-o Guvernul, fără amendamente. S-au schimbat doar formula de adoptare, numărul corectat în titlu și trimiterea la Monitorul Oficial. Riscurile și avantajele rămân aceleași.",
+      "headline": "Senatul a aprobat ordonanța fără modificări de fond; problemele din forma inițiatorului rămân",
+      "summary": "Senatul a aprobat ordonanța așa cum a venit de la Guvern. S-au schimbat doar formula de adoptare și datele de publicare. Rămân prima de 27.000 lei pentru tinerii NEET, restituirea integrală la demisie și restrângerea subvenției pentru șomerii de 45–50 de ani.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Plafonul asigurării facultative scade la 5 salarii minime: indemnizații viitoare mai mici",
+            "text": "Restituire integrală a primei la demisie sau acord înainte de 24 de luni",
             "major": true,
-            "article": "art. I pct. 4 (art. 22 alin. 2)"
+            "article": "art. 76^5 alin. (5)"
           },
           {
-            "text": "După 180 de zile, accesoriile se calculează retroactiv și pentru perioada de grație",
+            "text": "Neclar dacă demisia urmată de reangajare în 60 de zile scapă de restituire",
             "major": true,
-            "article": "art. I pct. 6 (art. 47 alin. 4–5)"
+            "article": "art. 76^5 alin. (4)–(5)"
           },
           {
-            "text": "Nu tratează separat plățile necuvenite cauzate de eroarea agenției",
+            "text": "Angajatorii pierd subvenția de 2.250 lei pentru șomerii de 45–50 de ani",
             "major": true,
-            "article": "art. I pct. 6 (art. 47 alin. 4–5)"
+            "article": "art. 85 alin. (1)"
           },
           {
-            "text": "Ordinul de protecție provizoriu emis de poliție nu e menționat explicit",
+            "text": "Subvenția pentru cei apropiați de pensie: doar dacă pensia vine în 2 ani",
             "major": true,
-            "article": "art. I pct. 3 (art. 16 lit. g)"
+            "article": "art. 85 alin. (5)"
           },
           {
-            "text": "Nu reglementează plățile parțiale sau eșalonate în termenul de 180 de zile",
-            "major": false,
-            "article": "art. I pct. 6 (art. 47 alin. 4–5)"
+            "text": "Demisia de pe un post subvenționat blochează măsurile subvenționate minimum 24 de luni",
+            "major": true,
+            "article": "art. 95 alin. (1^1a)–(1^1b)"
           },
           {
-            "text": "Neclar ce se aplică deciziilor comunicate înainte de intrarea în vigoare",
-            "major": false,
-            "article": "art. I pct. 6 (art. 47 alin. 4–5)"
+            "text": "Interdicția nu are excepții pentru violență domestică sau motive de sănătate",
+            "major": true,
+            "article": "art. 95 alin. (1^1b)"
           },
           {
-            "text": "Eroare de redactare: „echivalentul a de 5 ori”",
+            "text": "Expunerea de motive numește extindere și măsuri care restrâng subvenția",
             "major": false,
-            "article": "art. I pct. 4 (art. 22 alin. 2)"
-          },
-          {
-            "text": "La tineri scrie „pe o perioadă de 6 luni”, nu „mai mare de”",
-            "major": false,
-            "article": "art. I pct. 1 (art. 5 pct. IV²)"
+            "article": "art. 85"
           }
         ],
         "good": [
           {
-            "text": "Victimele violenței domestice rămân protejate încă 12 luni după expirarea ordinului",
+            "text": "Tinerii NEET primesc 27.000 lei în 24 de luni la primul loc stabil",
             "major": true,
-            "article": "art. I pct. 3 (art. 16 lit. g)"
+            "article": "art. 76^5"
           },
           {
-            "text": "Pragul de vârstă urcă la 30 de ani: angajatorii tinerilor accesează mai devreme subvenții",
+            "text": "Prima pentru tineri e scutită de impozit și contribuții",
             "major": true,
-            "article": "art. I pct. 1 (art. 5 pct. IV²)"
+            "article": "art. 76^5"
           },
           {
-            "text": "Indemnizația încasată necuvenit se poate returna fără accesorii în 180 de zile",
+            "text": "Prima se păstrează dacă tânărul se reangajează în 60 de zile",
             "major": true,
-            "article": "art. I pct. 6 (art. 47 alin. 4)"
+            "article": "art. 76^5 alin. (4)"
           },
           {
-            "text": "Pragul de 30 de ani se aliniază cu Garanția pentru tineret",
-            "major": false,
-            "article": "art. I pct. 1 (art. 5 pct. IV²)"
+            "text": "Subvenție nouă pentru angajarea mamelor șomere cu cel puțin 3 copii",
+            "major": true,
+            "article": "art. 85 alin. (1)"
+          },
+          {
+            "text": "Subvenție nouă pentru angajarea persoanelor care au executat pedepse",
+            "major": true,
+            "article": "art. 85 alin. (1)"
+          },
+          {
+            "text": "Convențiile deja semnate cu angajatorii rămân pe regulile vechi",
+            "major": true,
+            "article": "art. III"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:01:42.114Z"
+      "schema": 4,
+      "basis": {
+        "a": "ae437594385da005",
+        "b": "2805f722d77a3846",
+        "findings": "e5dd295a9f2afc5c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:21:30.884Z"
     }
   ]
 }

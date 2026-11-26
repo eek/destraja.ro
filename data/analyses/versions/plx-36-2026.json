@@ -1,22 +1,28 @@
 {
   "slug": "plx-36-2026",
   "billId": "PL-x 36/2026",
-  "updatedAt": "2026-10-29T12:26:02.887Z",
+  "updatedAt": "2026-11-26T16:40:56.885Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L583FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Ultimatum pentru conducerile provizorii din firmele statului, plus o excepție pentru industria de armament",
-      "summaryTlDr": "Art. I repară temporar și cu întârziere o problemă creată chiar de autoritățile tutelare: mai prelungește o dată interimatele și amenință cu amenzi pe cei care au întârziat selecțiile. Efectul care rămâne după aprobare vine din Art. II, o excepție permanentă și vagă pentru industria de armament, introdusă fără nicio motivare de urgență în preambulul ordonanței.",
+      "plainTitle": "Companiile de stat primesc încă un termen pentru conduceri provizorii, cu amenzi pentru întârzieri",
+      "summaryTlDr": "O cârpeală pentru o problemă creată chiar de autorități: OUG-ul legalizează încă o rundă de administratori provizorii în circa 48 de companii de stat, deși exact interimatele trebuiau reduse prin PNRR. În schimb promite amenzi dublate, dar e incert dacă vor fi aplicate unor miniștri și primari. Termenele au expirat deja, iar ce rămâne cu adevărat în joc e excepția permanentă pentru firmele din industria de armament.",
       "scores": {
-        "agy": 5,
+        "agy": null,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Încă un răgaz pentru firmele de stat conduse de interimari, plus o excepție nouă pentru industria de armament",
-      "summaryTlDr": "Ordonanță de avarie: le mai dă câteva luni firmelor de stat conduse de interimari și dublează amenzile pentru șefii care întârzie selecția conducerii. Singura măsură permanentă este o excepție pentru industria de armament, pe care preambulul nu o motivează deloc și pe care textul nu o limitează.",
+      "plainTitle": "Prelungirea șefilor interimari la companiile de stat, amenzi duble pentru ministere și o excepție nouă pentru firmele de armament",
+      "summaryTlDr": "Este în mare o ordonanță de avarie, cu termene deja expirate, care a mai acordat o dată cu acte în regulă un provizorat pe care legea îl interzicea. Partea care rămâne în vigoare pe termen lung este excepția de la art. II pentru clauzele din industria de apărare. Aceasta e formulată vag și poate scoate unele societăți de sub regulile de guvernanță corporativă.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,79 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; derogările și amenzile dublate au rămas la fel",
-      "summary": "Senatul a aprobat ordonanța de urgență fără amendamente. S-au schimbat doar formulări de tehnică legislativă. Rămân provizoratul prelungit până la 31.03.2026, amenzile dublate pentru șefii autorităților și consilii și excepția permanentă pentru securitate națională.",
+      "headline": "Senatul aprobă ordonanța fără modificări de fond; s-au schimbat doar antetul și referințele",
+      "summary": "Forma adoptată de Senat aprobă ordonanța la fel ca forma inițiatorului. Au fost completate doar data ordonanței, Monitorul Oficial și antetul Senatului. Riscurile rămân: interimate prelungite până la 31 martie 2026 și amenzi dublate pentru consilii și autorități.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Administratorii provizorii pot fi numiți până la 31.03.2026, peste plafonul legal de 12 luni",
+            "text": "Interimate succesive până la 31.03.2026 peste plafonul de 12 luni, contrar țintei PNRR",
             "major": true,
-            "article": "art. I alin. (4)"
+            "article": "art. I alin. (4) din OUG 69/2025"
           },
           {
-            "text": "„Neîndeplinire culpabilă” nu e definită; cei sancționați pot da vina pe alții",
+            "text": "AMEPIP poate amenda conducători de ministere sau primari, cu limite dublate",
             "major": true,
-            "article": "art. I alin. (3), (6), (7)"
+            "article": "art. I alin. (3), (6) și (7) din OUG 69/2025"
           },
           {
-            "text": "Amenda pentru consiliu, organ colegial: nu e clar cine răspunde și plătește",
+            "text": "Amenda vizează consiliul ca organ colectiv; nu se știe cine plătește",
             "major": true,
-            "article": "art. I alin. (6)"
+            "article": "art. I alin. (6) din OUG 69/2025"
           },
           {
-            "text": "Prescripția de 6 luni poate bloca amenzile pentru întârzierile deja produse",
+            "text": "Textul obligă la desemnarea directorilor provizorii, motivarea vorbește doar de posibilitate",
             "major": true,
-            "article": "art. I alin. (2)"
+            "article": "art. I alin. (5) din OUG 69/2025"
           },
           {
-            "text": "Desemnarea directorilor provizorii e obligație sancționată, deși expunerea spune „să poată desemna”",
+            "text": "Excepția de securitate națională în armament nu are procedură de identificare a clauzelor",
             "major": true,
-            "article": "art. I alin. (5)"
+            "article": "art. II din OUG 69/2025"
           },
           {
-            "text": "Excepție permanentă pentru securitate națională, fără criteriu și fără autoritate care să certifice",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Lipsește limita promisă: fără efect asupra concurenței pentru produsele nemilitare (art. 346 TFUE)",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Nu spune ce se întâmplă dacă selecția nu se încheie nici la 31.03.2026",
+            "text": "Neclar cum se aplică consiliilor de supraveghere din sistemul dualist",
             "major": false,
-            "article": "art. I alin. (4)"
-          },
-          {
-            "text": "Fișa Camerei indică 30 mai, textul spune 31.05.2026",
-            "major": false,
-            "article": "art. I alin. (5)"
+            "article": "art. I alin. (5) și (6) din OUG 69/2025"
           }
         ],
         "good": [
           {
-            "text": "Amenzi dublate pentru conducătorii autorităților tutelare și consilii, nu pentru cetățeni",
+            "text": "Excepția de securitate atinge doar controlul prin clauze; firmele majoritar de stat rămân acoperite",
             "major": true,
-            "article": "art. I alin. (3), (6)"
+            "article": "art. II din OUG 69/2025"
           },
           {
-            "text": "AMEPIP trebuie să verifice în 30 de zile întârzierile deja produse",
+            "text": "Interimatele și desemnările provizorii au termene fixe: 31 martie, respectiv 31 mai 2026",
             "major": false,
-            "article": "art. I alin. (2)"
+            "article": "art. I alin. (4) și (5) din OUG 69/2025"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:26:02.887Z"
+      "schema": 4,
+      "basis": {
+        "a": "e9fe5c49b7deccdc",
+        "b": "8f736fd366db051f",
+        "findings": "2e237348129dae36",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:40:56.885Z"
     }
   ]
 }

@@ -2,11 +2,12 @@
 
 import { Fragment, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Megaphone, MessageCircle, PenLine } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { BillLite, RiskLevel } from '@/lib/types';
 import { RISK, RISK_LEVELS } from '@/lib/risk';
-import { addDays, countWord, fmt } from '@/lib/format';
-import { dayDiff, shortDate } from '@/lib/cdep-text';
+import { countWord, fmt } from '@/lib/format';
+import { dayDiff } from '@/lib/cdep-text';
+import { rankToday, type AziItem } from '@/lib/azi';
 import { riskCounts } from '@/lib/stats';
 import { useLiveBills, useToday } from '@/lib/useLiveBills';
 import { trackAttrs } from '@/lib/analytics';
@@ -17,6 +18,8 @@ import { Container, btnSecondary, linkCls } from '@/components/ui';
 import { WorstLine } from '@/components/bills/BalanceBlock';
 import VillageHero from './sat/VillageHero';
 import SearchBox from '@/components/search/SearchBox';
+import SubscribeForm from '@/components/alerts/SubscribeForm';
+import { DeadlineList, NewsList, TodayStrip } from './Azi';
 
 // Exemplele de sub căutarea din prima pagină: un subiect, un număr de proiect, o lege.
 const HERO_EXAMPLES = ['chirii pentru tineri', 'B598/2026', 'Codul fiscal'];
@@ -61,7 +64,6 @@ type Item = { ch: 'sen' | 'cam'; href: string; numar: string; title: string; lev
 const OLD_ANCHORS = ['#legi', '#cine-propune', '#aviz-ces'];
 
 const longDate = (iso: string) => new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
-const weekday = (iso: string) => new Intl.DateTimeFormat('ro-RO', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 /** senat.ro scrie termenele ZZ-LL-AAAA. */
 const isoFromRo = (d: string) => d.replace(/^(\d{2})-(\d{2})-(\d{4})$/, '$3-$2-$1');
 const byScore = (a: { score: number }, b: { score: number }) => b.score - a.score;
@@ -134,105 +136,6 @@ function SectionHead({ id, title, children }: { id: string; title: string; child
   );
 }
 
-function ItemRow({ p }: { p: Item }) {
-  return (
-    <li className="grid grid-cols-[54px_minmax(0,1fr)] gap-3 border-b border-line py-2.5">
-      <span className="flex items-center gap-1.5 text-[15px] font-semibold tabular-nums text-ink">
-        <RiskGlyph level={p.level} />
-        {fmt(p.score)}
-      </span>
-      <span>
-        <Link href={p.href} className="text-[15.5px] leading-snug text-ink hover:underline">
-          {p.title}
-        </Link>
-        <span className="mt-0.5 block text-[13px] text-muted">
-          {p.numar} · {RISK[p.level].label.toLowerCase()}
-          {p.note && <strong className="font-semibold text-ink"> · {p.note}</strong>}
-        </span>
-      </span>
-    </li>
-  );
-}
-
-/** Ce se închide într-o zi, la o cameră. */
-type Block = { ch: 'sen' | 'cam' | 'camc'; items: Item[] };
-const BLOCK_ORDER = { cam: 0, camc: 1, sen: 2 } as const;
-/** O zi din cronologie, cu termenele ambelor camere; „later” adună consultările care se închid mai târziu. */
-type Ev = { key: string; date: string; blocks: Block[]; later?: string };
-
-function EventBlock({ b, left, later, date }: { b: Block; left: number; later: boolean; date: string }) {
-  const show = later ? 5 : 3;
-  const reds = b.items.filter((p) => p.level === 'red').length;
-  return (
-    <div className="[&+&]:mt-7">
-      <p className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-surface px-2.5 py-0.5 text-[13.5px] font-bold text-ink">
-        {b.ch === 'cam' ? (
-          <PenLine className="h-[15px] w-[15px]" aria-hidden />
-        ) : b.ch === 'camc' ? (
-          <Megaphone className="h-[15px] w-[15px]" aria-hidden />
-        ) : (
-          <MessageCircle className="h-[15px] w-[15px]" aria-hidden />
-        )}
-        {b.ch === 'cam' ? 'Cameră · amendamente' : b.ch === 'camc' ? 'Cameră · consultare publică' : 'Senat · consultare publică'}
-      </p>
-      <h3 className="mt-2 text-[16.5px] leading-snug text-body">
-        {later ? (
-          `${countWord(b.items.length, 'consultare a Senatului rămâne deschisă', 'consultări ale Senatului rămân deschise')} mai mult. Cele mai riscante:`
-        ) : b.ch !== 'cam' ? (
-          'Se închide consultarea publică pentru:'
-        ) : (
-          <>
-            <b className="font-bold text-ink">{countWord(b.items.length, 'proiect', 'proiecte')}</b>{' '}
-            {left === 0 ? (b.items.length === 1 ? 'are azi ultima zi pentru amendamente' : 'au azi ultima zi pentru amendamente') : 'se mai pot amenda până atunci'}
-            {reds > 0 && `, dintre care ${reds} cu risc ridicat`}.
-          </>
-        )}
-      </h3>
-      <ul className="mt-1.5 border-t border-line">
-        {b.items.slice(0, show).map((p) => (
-          <ItemRow key={p.href} p={p} />
-        ))}
-      </ul>
-      {b.items.length > show && (
-        <Link href={b.ch === 'cam' ? `/camera?termen=${date}` : '/senat#legi'} className={`${linkCls} mt-2.5 inline-flex min-h-10 items-center gap-1.5 text-[15px]`}>
-          Și încă {countWord(b.items.length - show, 'proiect', 'proiecte')} {b.ch === 'cam' ? 'la Cameră' : 'la Senat'}
-          <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-      )}
-    </div>
-  );
-}
-
-function Event({ e, today }: { e: Ev; today: string }) {
-  const left = dayDiff(e.date, today);
-  const now = !e.later && left === 0;
-  return (
-    <li className="relative grid grid-cols-[20px_minmax(0,1fr)] gap-x-4 pb-9 last:pb-0 md:grid-cols-[20px_168px_minmax(0,1fr)] md:gap-x-6">
-      <span aria-hidden className="absolute top-[22px] -bottom-1 left-[9px] w-0.5 bg-line-strong [li:last-child>&]:hidden" />
-      <span
-        aria-hidden
-        className={`relative z-[1] mt-1.5 h-5 w-5 rounded-full border-2 ${now ? 'border-risk-red bg-risk-red shadow-[0_0_0_4px_var(--color-risk-red-soft)]' : 'border-ink bg-paper'}`}
-      />
-      <div className="col-start-2 mb-2.5 md:mb-0">
-        <p className="inline font-display text-[1.7rem] font-semibold leading-tight text-ink md:block">
-          {e.later ? 'Mai târziu' : left === 0 ? 'Azi' : left === 1 ? 'Mâine' : shortDate(e.date)}
-        </p>
-        <p className="ml-2.5 inline text-sm text-muted md:mt-0.5 md:ml-0 md:block">{e.later ?? `${weekday(e.date)}, ${longDate(e.date)}`}</p>
-        {!e.later && (
-          <span className={`mt-2 block w-max rounded-full px-2.5 py-0.5 text-[13px] font-bold ${now ? 'bg-risk-red-soft text-risk-red-text' : 'bg-sunken text-ink'}`}>
-            {left === 0 ? 'ultima zi' : left === 1 ? 'încă o zi' : `peste ${countWord(left, 'zi', 'zile')}`}
-          </span>
-        )}
-      </div>
-      <div className="col-start-2 min-w-0 md:col-start-3 md:row-start-1">
-        {e.blocks.map((b) => (
-          <EventBlock key={b.ch} b={b} left={left} later={Boolean(e.later)} date={e.date} />
-        ))}
-      </div>
-    </li>
-  );
-}
-
 function Meter({ p }: { p: Item }) {
   const x = Math.max(0, Math.min(10, p.score)) * 10;
   return (
@@ -301,6 +204,7 @@ export default function HomeClient({
   mpCount,
   cam,
   press,
+  azi,
 }: {
   bills: BillLite[];
   builtOn: string;
@@ -308,6 +212,8 @@ export default function HomeClient({
   mpCount: number;
   cam: Cam;
   press: { total: number; latest: HomePress[] };
+  /** Proiectele pentru „Ce e nou azi” și pentru termene (src/lib/azi-data.ts, tăiate cu forPage). */
+  azi: AziItem[];
 }) {
   const bills = useLiveBills(initial);
   const today = useToday(builtOn);
@@ -345,54 +251,9 @@ export default function HomeClient({
   const consult = cam.consult.filter((p) => dayDiff(p.consult!, today) >= 0);
   const lastCam = [amend.at(-1)?.deadline, consult.at(-1)?.consult].filter(Boolean).sort().at(-1) ?? null;
 
-  // Unde poți interveni: termenele Camerei pe zile, consultările Senatului care se închid până atunci (sau în 7 zile), apoi restul.
-  const events = useMemo(() => {
-    const limit = [lastCam ?? today, addDays(today, 7)].sort().at(-1)!;
-    const evs: Ev[] = [];
-    const group = (ch: Block['ch'], date: string, item: Item) => {
-      let e = evs.find((x) => x.date === date);
-      if (!e) evs.push((e = { key: date, date, blocks: [] }));
-      const b = e.blocks.find((x) => x.ch === ch);
-      if (b) b.items.push(item);
-      else e.blocks.push({ ch, items: [item] });
-    };
-    for (const p of amend) group('cam', p.deadline!, camItem(p, ''));
-    for (const p of consult) group('camc', p.consult!, { ...camItem(p, ''), href: `/camera/${p.slug}#consultare` });
-    const later: { b: BillLite; date: string }[] = [];
-    for (const s of senOpen) {
-      if (s.date <= limit) group('sen', s.date, senItem(s.b, ''));
-      else later.push(s);
-    }
-    for (const e of evs) {
-      e.blocks.sort((a, b) => BLOCK_ORDER[a.ch] - BLOCK_ORDER[b.ch]);
-      for (const b of e.blocks) b.items.sort(byScore);
-    }
-    evs.sort((a, b) => a.date.localeCompare(b.date));
-    if (later.length) {
-      const last = later.at(-1)!.date;
-      evs.push({
-        key: 'later',
-        date: last,
-        later: `până pe ${longDate(last)}`,
-        blocks: [{ ch: 'sen', items: later.map((s) => senItem(s.b, `până pe ${longDate(s.date)}`)).sort(byScore) }],
-      });
-    }
-    return evs;
-    // senItem e o funcție simplă, fără stare.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [amend.length, consult.length, lastCam, senOpen, today]);
-
-  // Banda de azi: ce se închide azi sau mâine.
-  const todayCam = amend.filter((p) => p.deadline === today).length;
-  const senToday = senOpen.filter((s) => s.date === today);
-  const senTomorrow = senOpen.filter((s) => dayDiff(s.date, today) === 1);
-  const which = (list: { b: BillLite }[]) => (list.length === 1 ? list[0].b.id : countWord(list.length, 'proiect', 'proiecte'));
-  const bits = [
-    todayCam > 0 && `E ultima zi pentru amendamente la ${countWord(todayCam, 'proiect', 'proiecte')} de la Cameră.`,
-    senToday.length > 0 && `Azi se închide consultarea Senatului pentru ${which(senToday)}.`,
-    senTomorrow.length > 0 && `Mâine se închide consultarea Senatului pentru ${which(senTomorrow)}.`,
-  ].filter(Boolean);
-  const nextEv = events.find((e) => !e.later);
+  // Ce e nou azi și termenele deschise, în ordinea importanței de acum (src/lib/azi.ts), refăcute pentru ziua de azi.
+  const ranked = useMemo(() => rankToday(azi, today), [azi, today]);
+  const deadlines = useMemo(() => rankToday(azi.filter((i) => i.deadlines.length), today, { deadlineDays: Infinity }).filter((p) => p.next), [azi, today]);
 
   // Ce merită urmărit: cele mai mari scoruri din ambele camere.
   const both = [...cam.riskiest.map((c) => camItem(c, c.stage)), ...senOpen.map((s) => senItem(s.b, `consultare deschisă până pe ${longDate(s.date)}`))].sort(byScore);
@@ -402,15 +263,16 @@ export default function HomeClient({
   return (
     <>
       <section aria-labelledby="hero-title">
-        <Container className="grid items-center gap-10 pt-10 pb-8 sm:pt-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:pt-20 lg:pb-12">
-          <div>
-            <h1 id="hero-title" className="font-display text-[clamp(2.7rem,6vw,4.4rem)] font-normal leading-[1.02] tracking-[-0.03em]">
+        {/* Pe telefon: căutarea, banda „Ce e nou azi”, abonarea. De la 1024px: căutarea și abonarea în stânga, banda în dreapta. */}
+        <Container className="grid gap-4 pt-5 pb-10 sm:gap-6 sm:pt-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-14 lg:gap-y-8 lg:pt-14 lg:pb-16">
+          <div className="lg:col-start-1 lg:row-start-1">
+            <h1 id="hero-title" className="font-display text-[clamp(1.85rem,5.4vw,3.5rem)] lg:text-[clamp(2.4rem,3.6vw,3.3rem)] font-normal leading-[1.04] tracking-[-0.025em]">
               <span className="block text-muted">Stăm de strajă.</span>
               <span className="block font-medium text-ink">Să știi ce se pregătește.</span>
             </h1>
-            <div className="mt-8 max-w-[40rem]">
+            <div className="mt-4 max-w-[40rem] sm:mt-6">
               <SearchBox variant="hero" />
-              <p className="mt-3 text-sm leading-6 text-muted">
+              <p className="mt-2.5 hidden text-sm leading-6 text-muted sm:block">
                 Încearcă{' '}
                 {HERO_EXAMPLES.map((e, i) => (
                   <Fragment key={e}>
@@ -423,88 +285,47 @@ export default function HomeClient({
                 sau numele unui senator ori deputat.
               </p>
             </div>
-            <p className="mt-7 max-w-[42ch] text-[clamp(1.12rem,1.9vw,1.3rem)] leading-relaxed text-body">
-              Urmărim proiectele de lege din Senat și din Camera Deputaților și le explicăm pe înțelesul tuturor. Fiecare primește un scor de risc, ca să vezi repede ce
-              merită atenția ta și unde mai poți interveni.
-            </p>
-            <div className="mt-7 flex max-w-[46ch] items-start gap-3 border-t border-line pt-4">
-              <TowerIcon className="mt-0.5 h-7 w-auto shrink-0 text-ink" />
-              <p className="text-sm leading-6 text-muted">
-                Fiecare proiect e citit de <strong className="font-semibold text-ink">Gemini, Claude și ChatGPT</strong>, cu scorul fiecăruia la vedere.
-                {syncedLabel && ` Date de pe senat.ro și cdep.ro, preluate la ${syncedLabel}.`}{' '}
-                <Link href="/metodologie" className="font-semibold text-link underline underline-offset-4">
-                  Cum citești scorul
-                </Link>
-              </p>
-            </div>
           </div>
-          <VillageHero bills={bills} counts={counts} />
-        </Container>
-        <Container className="grid gap-4 pb-12 sm:pb-16 md:grid-cols-2 lg:gap-6">
-          <Door
-            href="/senat"
-            track="senat"
-            title="Senatul"
-            state="consultare publică"
-            n={senOpen.length}
-            what={`${unit(senOpen.length)} în consultare, unde oricine poate trimite o opinie.`}
-            counts={senCounts}
-            next={
-              senOpen[0]
-                ? `Prima consultare se închide ${dayDiff(senOpen[0].date, today) === 0 ? 'azi,' : dayDiff(senOpen[0].date, today) === 1 ? 'mâine,' : 'pe'} ${longDate(senOpen[0].date)}.`
-                : 'Nicio consultare deschisă acum.'
-            }
-            cta="Vezi consultările"
-          />
-          <Door
-            href="/camera"
-            track="camera"
-            title="Camera Deputaților"
-            state="în dezbatere"
-            n={cam.total}
-            what={`${unit(cam.total)} în dezbatere. Camera are ultimul cuvânt pentru majoritatea legilor.`}
-            counts={cam.counts}
-            next={
-              amend.length
-                ? `${countWord(amend.length, 'proiect se mai poate', 'proiecte se mai pot')} amenda în următoarele ${countWord(dayDiff(lastCam!, today), 'zi', 'zile')}.`
-                : 'Niciun termen de amendamente deschis acum.'
-            }
-            cta="Vezi ce se dezbate"
-          />
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <TodayStrip ranked={ranked} today={today} syncedLabel={syncedLabel} />
+          </div>
+          {ALERTS_LIVE && (
+            <section id="abonare" aria-labelledby="abonare-title" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-3.5 sm:p-5 lg:col-start-1 lg:row-start-2 lg:p-6">
+              <h2 id="abonare-title" className="font-display text-[1.15rem] leading-snug text-ink sm:text-[1.3rem]">
+                <span className="sm:hidden">Primește noutățile pe e-mail</span>
+                <span className="hidden sm:inline">Primește pe e-mail ce apare nou la proiectele de lege</span>
+              </h2>
+              <p className="mt-1 hidden text-[14px] leading-6 text-muted sm:block">
+                Dimineața, doar în zilele lucrătoare cu ceva nou pe nivelul ales. Confirmi adresa dintr-un link; te dezabonezi dintr-un click.
+              </p>
+              <div className="mt-2.5 sm:mt-4">
+                <SubscribeForm variant="compact" initialLevel="all" from="acasa" />
+              </div>
+            </section>
+          )}
         </Container>
       </section>
 
-      <div role="region" aria-label="Azi" className="bg-band text-on-band">
-        <Container className="grid gap-2.5 py-5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-7">
-          <p className="font-display text-[1.35rem] font-semibold whitespace-nowrap">
-            Azi, {weekday(today)} {longDate(today)}
-          </p>
-          <p className="text-base leading-relaxed">
-            {bits.length
-              ? bits.join(' ')
-              : nextEv
-                ? `Următorul termen: ${weekday(nextEv.date)}, ${longDate(nextEv.date)}, ${nextEv.blocks[0].ch === 'cam' ? 'pentru amendamente la Cameră' : 'pentru consultarea Senatului'}.`
-                : 'Niciun termen deschis acum.'}{' '}
-            <span className="text-on-band-muted">Fiecare termen ratat e o șansă mai puțin să schimbi textul.</span>
-          </p>
-          <a href="#interveni" className="inline-flex min-h-11 items-center gap-2 font-bold whitespace-nowrap underline decoration-on-band-muted underline-offset-[5px]">
-            Vezi termenele
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </a>
+      <section id="noutati" aria-labelledby="noutati-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
+        <Container>
+          <SectionHead id="noutati-title" title="Ce s-a schimbat în ultima săptămână">
+            La Senat și la Cameră, câte un rând pe proiect. Întâi ce e nou de la ultima actualizare și are risc ridicat, apoi proiectele despre care se scrie
+            și se vorbește (presă, organizații, opinii depuse), apoi termenele care se închid în cel mult 3 zile.
+          </SectionHead>
+          <NewsList ranked={ranked} today={today} />
         </Container>
-      </div>
+      </section>
 
-      <section id="interveni" aria-labelledby="interveni-title" className="scroll-mt-20 py-14 lg:py-22">
+      <section id="interveni" aria-labelledby="interveni-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
         <Container>
           <SectionHead id="interveni-title" title="Unde poți interveni acum">
-            Termenele care se închid primele, la Senat și la Cameră. Cu cât e mai aproape termenul, cu atât e mai sus.
+            Toate termenele încă deschise, la Senat și la Cameră, după aceeași regulă: un proiect nou cu risc ridicat stă primul, chiar dacă termenul lui e
+            peste o lună.
           </SectionHead>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-14">
-            <ol>
-              {events.map((e) => (
-                <Event key={e.key} e={e} today={today} />
-              ))}
-            </ol>
+            <div>
+              <DeadlineList ranked={deadlines} today={today} />
+            </div>
             <aside aria-labelledby="cum-intervii" className="grid gap-5 rounded-[18px] bg-sunken p-6 lg:sticky lg:top-24">
               <h3 id="cum-intervii" className="font-display text-[1.35rem] font-semibold text-ink">
                 Cum intervii
@@ -536,6 +357,50 @@ export default function HomeClient({
                 </Link>
               </div>
             </aside>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="camere-title" className="border-t border-line py-14 lg:py-20">
+        <Container>
+          <SectionHead id="camere-title" title="Senatul și Camera, pe scurt">
+            Câte proiecte sunt în lucru în fiecare cameră și cât de riscante sunt. Avizierul satului arată consultările deschise la Senat, singurele la care
+            oricine poate trimite o opinie direct din formularul Senatului.
+          </SectionHead>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-10">
+            <div className="grid gap-4 lg:gap-6">
+              <Door
+                href="/senat"
+                track="senat"
+                title="Senatul"
+                state="consultare publică"
+                n={senOpen.length}
+                what={`${unit(senOpen.length)} în consultare, unde oricine poate trimite o opinie.`}
+                counts={senCounts}
+                next={
+                  senOpen[0]
+                    ? `Prima consultare se închide ${dayDiff(senOpen[0].date, today) === 0 ? 'azi,' : dayDiff(senOpen[0].date, today) === 1 ? 'mâine,' : 'pe'} ${longDate(senOpen[0].date)}.`
+                    : 'Nicio consultare deschisă acum.'
+                }
+                cta="Vezi consultările"
+              />
+              <Door
+                href="/camera"
+                track="camera"
+                title="Camera Deputaților"
+                state="în dezbatere"
+                n={cam.total}
+                what={`${unit(cam.total)} în dezbatere. Camera are ultimul cuvânt pentru majoritatea legilor.`}
+                counts={cam.counts}
+                next={
+                  amend.length
+                    ? `${countWord(amend.length, 'proiect se mai poate', 'proiecte se mai pot')} amenda în următoarele ${countWord(dayDiff(lastCam!, today), 'zi', 'zile')}.`
+                    : 'Niciun termen de amendamente deschis acum.'
+                }
+                cta="Vezi ce se dezbate"
+              />
+            </div>
+            <VillageHero bills={bills} counts={counts} />
           </div>
         </Container>
       </section>
@@ -707,39 +572,27 @@ export default function HomeClient({
               </Link>
             </p>
           </div>
-          {ALERTS_LIVE && (
-            <div className="rounded-[20px] bg-band p-6 text-on-band sm:p-9">
-              <h2 className="font-display text-[clamp(1.7rem,3vw,2.3rem)] leading-[1.12] font-medium tracking-[-0.015em] text-on-band">Nu vrei să verifici în fiecare zi? Îți scriem noi.</h2>
-              <p className="mt-3 text-base leading-relaxed text-on-band-muted">
-                Un e-mail dimineața, doar când apare ceva nou: un proiect intră în consultare sau se apropie un termen. Alegi tu nivelul:
+          <div className="grid content-start gap-5 rounded-[18px] bg-sunken p-6 sm:p-8">
+            <p className="font-display text-[clamp(1.35rem,2.4vw,1.7rem)] leading-[1.25] text-ink">
+              Urmărim proiectele de lege din Senat și din Camera Deputaților și le explicăm pe înțelesul tuturor.
+            </p>
+            <p className="text-[15.5px] leading-relaxed text-body">
+              Fiecare primește un scor de risc, ca să vezi repede ce merită atenția ta și unde mai poți interveni.
+            </p>
+            <div className="flex items-start gap-3 border-t border-line-strong pt-4">
+              <TowerIcon className="mt-0.5 h-7 w-auto shrink-0 text-ink" />
+              <p className="text-sm leading-6 text-muted">
+                Fiecare proiect e citit de <strong className="font-semibold text-ink">Gemini, Claude și ChatGPT</strong>, cu scorul fiecăruia la vedere.
+                {syncedLabel && ` Date de pe senat.ro și cdep.ro, preluate la ${syncedLabel}.`}
               </p>
-              <ul className="mt-5 grid gap-2">
-                {[
-                  { text: 'Toate proiectele', levels: ['red', 'yellow', 'green'] as RiskLevel[] },
-                  { text: 'Risc moderat și ridicat', levels: ['red', 'yellow'] as RiskLevel[] },
-                  { text: 'Doar risc ridicat', levels: ['red'] as RiskLevel[] },
-                ].map((o) => (
-                  <li key={o.text} className="flex min-h-12 items-center gap-3 rounded-xl border border-on-band/25 px-3.5 text-[15.5px]">
-                    {o.text}
-                    <span className="ml-auto inline-flex gap-1">
-                      {o.levels.map((l) => (
-                        <RiskGlyph key={l} level={l} />
-                      ))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/abonare"
-                {...trackAttrs('alerts_open', { from: 'home' })}
-                className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-on-band px-6 text-base font-bold text-band transition-colors hover:bg-white"
-              >
-                Alege alertele
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <p className="mt-3 text-[13.5px] text-on-band-muted">Te poți dezabona oricând, din orice e-mail.</p>
             </div>
-          )}
+            {ALERTS_LIVE && (
+              <a href="#abonare" {...trackAttrs('alerts_open', { from: 'home_cum' })} className={`${linkCls} inline-flex min-h-11 items-center gap-1.5 justify-self-start`}>
+                Primește noutățile pe e-mail
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
+            )}
+          </div>
         </Container>
       </section>
     </>

@@ -1,209 +1,141 @@
 {
   "slug": "plx-157-2026",
   "billId": "PL-x 157/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:24:07.365Z",
-  "inputHash": "5a74342290a6",
-  "riskScore": 3.7,
-  "summary": "O lege utilă pentru securitatea comunicării oficiale, slăbită de un calendar greșit de aplicare și de amenzi personale fără criterii clare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:20:01.692Z",
+  "inputHash": "7136e8385840",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 11355,
+    "memoChars": 7630,
+    "baseline": "no-acts"
+  },
+  "summary": "O reformă utilă a comunicării publice, cu probleme distincte de aplicare, sancționare și protecție a datelor, care cer mai multe corecții.",
   "good": [
     {
-      "text": "Instituțiile nu mai pot folosi Gmail, Yahoo sau alte adrese comerciale pentru corespondența oficială, ceea ce protejează mai bine datele cetățenilor.",
-      "article": "art. 8 alin. (1)",
-      "quote": "Se interzice entităților publice utilizarea adreselor de poștă electronică comerciale pentru realizarea comunicării electronice oficiale",
+      "text": "Legea creează un serviciu public comun și obligă instituțiile să comunice prin adrese oficiale înregistrate, reducând folosirea conturilor comerciale pentru activitatea administrației.",
+      "article": "art. 3 alin. (1)–(4), art. 6 alin. (1)–(2) și art. 8 alin. (1)",
+      "quote": "Comunicările electronice oficiale realizate de entitățile publice se efectuează prin adresele de poștă electronică oficiale înregistrate în RNAEO.",
       "weight": 3
     },
     {
-      "text": "Un registru public online permite oricui să verifice dacă un e-mail vine de la o instituție reală, ceea ce reduce fraudele de tip phishing.",
-      "article": "art. 7 alin. (3)",
+      "text": "Registrul public permite cetățenilor să verifice dacă o adresă este recunoscută oficial, iar notificarea modificărilor ajută la actualizarea evidenței și la identificarea adreselor false.",
+      "article": "art. 7 alin. (1)–(4)",
       "quote": "RNAEO este un registru public și accesibil online, asigurând verificarea autenticității oricărei adrese de poștă electronică oficială.",
       "weight": 3
     },
     {
-      "text": "Statul pune la dispoziție o platformă comună de e-mail, găzduită în cloudul guvernamental, în loc ca fiecare instituție să se descurce singură.",
-      "article": "art. 3 alin. (2)",
-      "quote": "SNCE face parte din infrastructura digitală a statului și este găzduită în Cloudul Privat Guvernamental, componenta de Cloud Intern.",
-      "weight": 2
-    },
-    {
-      "text": "Comunele și orașele sub 10.000 de locuitori pot cere ajutor tehnic, financiar și instruire pentru trecerea la sistemul oficial.",
+      "text": "UAT-urile cu mai puțin de 10.000 de locuitori pot solicita sprijin tehnic, financiar și pentru formarea personalului, reducând riscul ca lipsa resurselor să împiedice folosirea serviciului.",
       "article": "art. 5 alin. (1)",
-      "quote": "Pentru unitățile administrativ-teritoriale cu populație sub 10.000 de locuitori, stabilită conform datelor rezultate din ultimul recensământ al populației și locuințelor",
-      "weight": 2
+      "quote": "sprijinul tehnic și financiar necesar în vederea operaționalizării utilizării SNCE la nivelul acestora, precum și a formării personalului desemnat să asigure comunicarea electronică oficială",
+      "weight": 3
     },
     {
-      "text": "Anul dintre publicare și intrarea în vigoare le dă instituțiilor timp să se pregătească pentru schimbare.",
-      "article": "art. 11 alin. (1)",
-      "quote": "Prezenta lege intră în vigoare la 12 luni de la data publicării în Monitorul Oficial al României, Partea I.",
-      "weight": 2
-    },
-    {
-      "text": "Domeniile permise (gov.ro, e-adm.ro, domenii .ro ale instituțiilor) sunt ușor de recunoscut de cetățeni.",
-      "article": "art. 6 alin. (3)",
-      "quote": "domenii și subdomenii ale domeniului național „gov.ro” pentru autoritățile și instituțiile publice centrale",
-      "weight": 2
-    },
-    {
-      "text": "Instituțiile care au deja servere proprii bune le pot păstra, cu verificare anuală, fără să fie obligate să migreze.",
-      "article": "art. 9 alin. (1)-(2)",
+      "text": "Instituțiile pot păstra domenii proprii și găzduire independentă, sub verificarea ADR; această opțiune permite folosirea infrastructurii existente și evitarea unor migrări inutile.",
+      "article": "art. 6 alin. (4) și art. 9 alin. (1)–(2)",
       "quote": "pot opta pentru găzduirea acestora în infrastructura SNCE ori într-un sistem informatic independent de infrastructura SNCE",
       "weight": 2
     },
     {
-      "text": "Timp de un an, vechile adrese trimit un răspuns automat cu adresa nouă, așa că mesajele cetățenilor nu se pierd fără urmă.",
-      "article": "art. 8 alin. (2)",
-      "quote": "entitățile publice au obligația de a asigura funcționarea unui mesaj de răspuns automat, de tip auto-reply, pe adresele de poștă electronică comerciale utilizate anterior",
+      "text": "Evaluările anuale de securitate și raportul ADR către Guvern și Parlament creează obligații periodice de verificare și raportare, cu un termen precis pentru raportul de funcționare.",
+      "article": "art. 3 alin. (5) și (7), art. 9 alin. (2)",
+      "quote": "care se transmite Guvernului și comisiilor de specialitate ale Parlamentului, până la data de 15 martie a fiecărui an, pentru anul calendaristic precedent",
       "weight": 2
     },
     {
-      "text": "ADR raportează anual Guvernului și Parlamentului cum funcționează sistemul, ceea ce permite controlul public.",
-      "article": "art. 3 alin. (7)",
-      "quote": "ADR întocmește anual un raport privind funcționarea și conformitatea SNCE cu dispozițiile prezentei legi și a normelor metodologice de aplicare",
-      "weight": 1
-    },
-    {
-      "text": "Securitatea sistemului este evaluată anual, iar rezultatul este trimis Directoratului Național de Securitate Cibernetică.",
-      "article": "art. 3 alin. (5)",
-      "quote": "Administratorul tehnic al SNCE are obligația de a realiza anual o evaluare de securitate informatică",
-      "weight": 1
-    },
-    {
-      "text": "Instituțiile trebuie să anunțe orice schimbare de adresă în 30 de zile, ca registrul public să rămână corect.",
-      "article": "art. 7 alin. (4)",
-      "quote": "Entitățile publice notifică ADR, în termen de 30 de zile, cu privire la orice modificare a domeniilor instituționale și/sau a adreselor de poștă electronică oficiale utilizate.",
-      "weight": 1
-    },
-    {
-      "text": "Amenzile urmează regulile generale: trebuie dovedită vina, sancțiunea se individualizează și se poate da doar avertisment.",
+      "text": "Aplicarea expresă a regimului general al contravențiilor supune amenzile garanțiilor acelui regim; proiectul nu instituie o procedură de sancționare izolată de dreptul comun.",
       "article": "art. 10 alin. (4)",
       "quote": "Contravențiilor prevăzute la alin. (1) le sunt aplicabile dispozițiile Ordonanței Guvernului nr. 2/2001 privind regimul juridic al contravențiilor",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Arhivarea automată și urmărirea traseului documentelor sunt trecute ca obiective, dar legea nu spune concret cum se fac.",
-      "article": "art. 4 lit. c)",
-      "quote": null,
-      "weight": 1
+      "text": "Intrarea în vigoare după 12 luni oferă timp de pregătire, iar răspunsul automat obligatoriu pe vechile adrese îi ajută pe expeditori să afle noua adresă oficială.",
+      "article": "art. 8 alin. (2) și art. 11 alin. (1)",
+      "quote": "pentru informarea expeditorilor cu privire la adresa de poștă electronică oficială",
+      "weight": 2
     },
     {
-      "text": "Informațiile clasificate rămân sub regulile lor speciale, deci legea nu slăbește protecția secretelor de stat.",
-      "article": "art. 1 alin. (4)",
+      "text": "Informațiile clasificate rămân supuse regulilor speciale, iar instituțiile de apărare și securitate se interconectează la cerere, evitând includerea obligatorie a comunicațiilor speciale în sistemul general.",
+      "article": "art. 1 alin. (3)–(4)",
       "quote": "Prevederile prezentei legi nu se aplică comunicării informațiilor clasificate, care se realizează potrivit legii speciale și reglementărilor specifice în materie.",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Regulile tehnice și de finanțare se adoptă abia la 60 de zile după intrarea în vigoare, deci amenzile se pot aplica înainte ca instituțiile să știe ce cerințe au.",
-      "article": "art. 11 alin. (2)",
+      "text": "Obligațiile și amenzile devin aplicabile înainte de termenul pentru norme, inclusiv cele privind cerințele tehnice și sprijinul UAT-urilor; lipsesc termene exprese pentru operaționalizarea SNCE și RNAEO.",
+      "article": "art. 11 alin. (1)–(2), art. 5 alin. (1), art. 9 alin. (2) și art. 10",
       "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, Guvernul va adopta, prin hotărâre, normele metodologice de aplicare a acesteia.",
       "weight": 3
     },
     {
-      "text": "Nu există niciun termen până la care platforma SNCE și registrul trebuie să funcționeze, așa că instituțiile pot fi obligate să migreze către un sistem inexistent.",
-      "article": "art. 3 alin. (1), art. 7 alin. (1)",
-      "quote": "Se înființează Serviciul Național de Comunicare Electronică, denumit în continuare SNCE, aflat în administrarea, coordonarea și supravegherea Autorității pentru Digitalizarea României, denumită în continuare ADR.",
+      "text": "Interdicția folosirii adreselor comerciale nu distinge clar adresa instituției de adresa cetățeanului; poate fi interpretată ca interzicând răspunsurile și documentele trimise către Gmail sau Yahoo.",
+      "article": "art. 2 lit. b) și d), art. 8 alin. (1)",
+      "quote": "inclusiv pentru solicitarea de la persoanele fizice sau juridice sau furnizarea către acestea a documentelor și informațiilor prin intermediul unor astfel de adrese",
       "weight": 3
     },
     {
-      "text": "Obligația aparține instituției, dar amenda de 5.000–10.000 lei se dă personal oricărui angajat, fără criterii despre cine răspunde, inclusiv celor fără nicio putere de decizie.",
-      "article": "art. 10 alin. (1) lit. a)-b) și alin. (2) lit. a)",
+      "text": "Amenzile de până la 10.000 lei nu delimitează atribuțiile și controlul fiecărui angajat asupra obligațiilor instituției; încălcările art. 6 alin. (1) și (2) se pot suprapune pentru aceeași faptă.",
+      "article": "art. 6 alin. (1)–(2), art. 7 alin. (4), art. 8 alin. (2) și art. 10 alin. (1)–(2",
       "quote": "nerespectarea de către conducătorul entității publice, funcționarul public sau personalul contractual al entității publice a dispozițiilor prevăzute la art.6 alin.(1)",
       "weight": 3
     },
     {
-      "text": "Expunerea de motive promite că actele trimise de pe adrese greșite rămân valabile pentru cetățeanul de bună-credință, dar legea nu conține această garanție.",
-      "article": "art. 6 alin. (5), art. 10",
-      "quote": "Domeniile instituționale ale adreselor de poștă electronică care nu sunt prevăzute la alin.(3) ori nu sunt avizate favorabil de ADR potrivit alin.(4) nu pot fi utilizate pentru comunicarea electronică oficială.",
+      "text": "Arhivarea automată în SNCE poate concentra inclusiv date medicale, fără delimitarea în lege a accesului, duratei de păstrare și responsabilităților instituțiilor, ADR și STS pentru protejarea datelor.",
+      "article": "art. 1 alin. (2), art. 2 lit. b), art. 3 alin. (2)–(4) și art. 4 lit. c)",
+      "quote": "orice corespondență, notificare, transmitere sau recepție de documente și date efectuată de o entitate publică în exercitarea atribuțiilor sale legale",
+      "weight": 3
+    },
+    {
+      "text": "ADR radiază domeniul fără un termen de remediere, iar migrarea urmează în 30 de zile; adresele existente pot deveni neutilizabile legal înainte ca înlocuirea lor să funcționeze, întrerupând comunicarea.",
+      "article": "art. 9 alin. (3), coroborat cu art. 6 alin. (1)–(2)",
+      "quote": "ADR dispune radierea domeniilor instituționale respective din RNAEO, iar entitatea publică în cauză are obligația de a se integra în SNCE în termen de 30 de zile.",
+      "weight": 3
+    },
+    {
+      "text": "Tranziția asigură doar răspunsul automat: nu clarifică tratarea cererilor trimise la vechea adresă, protejarea termenelor sau validitatea actelor comunicate astfel destinatarilor de bună-credință.",
+      "article": "art. 8 alin. (1)–(2)",
+      "quote": "entitățile publice au obligația de a asigura funcționarea unui mesaj de răspuns automat, de tip auto-reply, pe adresele de poștă electronică comerciale utilizate anterior",
       "weight": 2
     },
     {
-      "text": "Definiția adresei comerciale nu spune clar dacă Microsoft 365 sau Google Workspace pe domeniul .ro al instituției sunt interzise. Instituțiile pot interpreta diferit.",
-      "article": "art. 2 lit. d)",
+      "text": "Registrul public include adresele active și istoricul modificărilor, fără separarea adreselor nominale sau delimitarea datelor afișate; poate expune inutil angajații și facilita atacuri informatice țintite.",
+      "article": "art. 7 alin. (2)–(3)",
+      "quote": "RNAEO conține evidența adreselor de poștă electronică oficiale active, a domeniilor instituționale aprobate de ADR și a istoricului modificărilor acestora.",
+      "weight": 2
+    },
+    {
+      "text": "Administratorul tehnic își evaluează singur securitatea; transmiterea evaluării către DNSC nu impune un audit independent, verificarea concluziilor sau remedierea deficiențelor constatate.",
+      "article": "art. 3 alin. (4)–(5)",
+      "quote": "Administratorul tehnic al SNCE are obligația de a realiza anual o evaluare de securitate informatică și protecția datelor informatice, pe care o va înainta DNSC.",
+      "weight": 2
+    },
+    {
+      "text": "Găzduirea externă pe domeniul instituției este permisă, dar poate intra în definiția adresei comerciale; aprobarea ADR nu are termen expres, ceea ce poate întârzia conformarea.",
+      "article": "art. 2 lit. c)–d) și f), art. 6 alin. (4), art. 8 alin. (1) și art. 9 alin. (1)",
       "quote": "alta decât cele furnizate în cadrul Serviciul Național de Comunicare Electronică sau cele operate în cadrul infrastructurii informatice proprii a entității publice",
       "weight": 2
     },
     {
-      "text": "Dacă serverul propriu nu trece verificarea, domeniul este radiat imediat, fără termen de remediere, iar comunicarea oficială se poate întrerupe.",
-      "article": "art. 9 alin. (3)",
-      "quote": "ADR dispune radierea domeniilor instituționale respective din RNAEO, iar entitatea publică în cauză are obligația de a se integra în SNCE în termen de 30 de zile.",
-      "weight": 2
-    },
-    {
-      "text": "Corespondența oficială cu cetățenii va fi arhivată central și gestionată de STS, fără reguli despre cine are acces, cât timp se păstrează și cum se protejează datele.",
-      "article": "art. 3 alin. (4), art. 4 lit. c)",
-      "quote": "Implementarea tehnică a SNCE este realizată de Serviciul de Telecomunicații Speciale, denumit în continuare STS, care este administratorul tehnic și de securitate al SNCE.",
-      "weight": 2
-    },
-    {
-      "text": "Formularea poate fi citită ca interzicerea corespondenței cu cetățenii care au adresă Gmail. Un funcționar prudent ar putea refuza astfel de mesaje.",
-      "article": "art. 8 alin. (1)",
-      "quote": "inclusiv pentru solicitarea de la persoanele fizice sau juridice sau furnizarea către acestea a documentelor și informațiilor prin intermediul unor astfel de adrese",
-      "weight": 2
-    },
-    {
-      "text": "Ajutorul pentru localitățile mici se dă doar la cerere, fără sume garantate, deși expunerea promite finanțare integrală. Instituțiile mai mari nu primesc niciun sprijin.",
-      "article": "art. 5 alin. (1)",
-      "quote": "ADR asigură, la solicitarea unităților administrativ-teritoriale, din fonduri proprii și/sau de la bugetul de stat, sprijinul tehnic și financiar necesar",
-      "weight": 2
-    },
-    {
-      "text": "ADR acordă avizul, ține registrul, verifică și amendează, dar legea nu stabilește criterii pentru aviz și nici o cale de contestare.",
-      "article": "art. 6 alin. (4), art. 10 alin. (3)",
-      "quote": "entitățile publice pot utiliza adrese de poștă electronică oficială care conțin domenii instituționale proprii, în urma avizării conforme prealabile de către ADR",
-      "weight": 2
-    },
-    {
-      "text": "Evaluarea anuală de securitate este făcută chiar de STS, care administrează sistemul, nu de un auditor independent, cum sugerează expunerea de motive.",
-      "article": "art. 3 alin. (5)",
-      "quote": "Administratorul tehnic al SNCE are obligația de a realiza anual o evaluare de securitate informatică și protecția datelor informatice, pe care o va înainta DNSC.",
-      "weight": 1
-    },
-    {
-      "text": "Nu e clar dacă domeniile .ro ale primăriilor sunt permise automat sau au nevoie de aviz ADR, pentru că definiția și art. 6 spun lucruri diferite.",
-      "article": "art. 2 lit. f), art. 6 alin. (3) lit. b) și alin. (4)",
-      "quote": "găzduit în cadrul Serviciului Național de Comunicare Electronică sau avizat favorabil de Autoritatea pentru Digitalizarea României pentru interoperabilitate și securitate",
-      "weight": 1
-    },
-    {
-      "text": "Poliția, armata și serviciile sunt scutite complet, fără obligația de a folosi măcar un sistem propriu securizat.",
-      "article": "art. 1 alin. (3)",
-      "quote": "prezenta lege nu se aplică autorităților și instituțiilor din sistemul național de apărare, ordine publică și securitate națională",
-      "weight": 1
-    },
-    {
-      "text": "Amenda pentru lipsa răspunsului automat lovește angajați chiar dacă instituția nu mai are acces la vechiul cont comercial.",
-      "article": "art. 10 alin. (1) lit. d) și alin. (2) lit. c)",
-      "quote": "cu amendă de la 2.500 lei la 5.000 lei, cea de la lit.d).",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu estimează costurile și nu alocă bani concreți, deci finanțarea sistemului rămâne incertă.",
-      "article": "art. 5 alin. (2)",
+      "text": "Finanțarea are surse enumerate, dar nu costuri estimate sau etape de alocare; sprijinul expres privește doar UAT-urile mici, deși și alte instituții pot avea dificultăți de finanțare a conformării.",
+      "article": "art. 5 alin. (1)–(2)",
       "quote": "Finanțarea implementării și funcționării SNCE și a RNAEO se asigură din bugetul ADR, din fonduri ale bugetului de stat sau din fonduri europene.",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Textul are erori de redactare: registrul apare ca „RNEAO”, iar ROeID este definit, dar nu mai e folosit nicăieri.",
-      "article": "art. 9 alin. (1), art. 2 lit. h)",
+      "text": "Art. 9 folosește abrevierea „RNEAO”, deși registrul înființat este RNAEO; trimiterea trebuie corectată pentru a identifica fără echivoc registrul în care se face înscrierea.",
+      "article": "art. 9 alin. (1), raportat la art. 7",
       "quote": "ori într-un sistem informatic independent de infrastructura SNCE, numai în urma înscrierii în RNEAO.",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Normele și operaționalizarea SNCE/RNAEO trebuie stabilite printr-un termen calculat de la publicare, iar amenzile trebuie aplicate numai după aceea. Art. 10 trebuie să vizeze doar persoanele cu atribuții efective și să includă garanția validității actelor față de cetățeanul de bună-credință.",
-    "removes": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 29,
-    "verified": 29
+    "checked": 19,
+    "verified": 19,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

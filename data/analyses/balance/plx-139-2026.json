@@ -1,100 +1,112 @@
 {
   "slug": "plx-139-2026",
   "billId": "Pl-x 139/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:58:27.097Z",
-  "inputHash": "19e4194e86aa",
-  "riskScore": 3,
-  "summary": "O lege bună pentru românii din străinătate, scrisă incomplet: nu spune ce se întâmplă cu urnele și voturile în nopțile dintre zilele de vot.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:14:15.576Z",
+  "inputHash": "453622d36835",
+  "riskScore": 4,
+  "input": {
+    "textChars": 3111,
+    "memoChars": 35521,
+    "baseline": {
+      "file": "data/baseline/plx-139-2026.json",
+      "key": "a5abe64df27827d0",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "O extindere utilă a accesului la vot în diaspora, dar cu garanții insuficiente pentru cele două nopți și reguli care trebuie corelate înainte de aplicare.",
   "good": [
     {
-      "text": "Românii din străinătate pot vota trei zile (vineri, sâmbătă, duminică), nu doar una. Asta reduce cozile și șansa ca oamenii să plece fără să fi votat.",
-      "article": "art. unic pct. 5 (art. 46 alin. (1¹))",
-      "quote": "votarea în străinătate se desfășoară și pe parcursul zilelor de vineri și sâmbătă imediat anterioare zilei votării",
+      "text": "Votul în străinătate crește de la 14 la 37 de ore, repartizate pe trei zile, oferind mai multe șanse celor care lucrează sau călătoresc mult și putând reduce cozile.",
+      "article": "art. unic pct. 1, 4 și 5",
+      "quote": "votarea în străinătate se desfășoară și pe parcursul zilelor de vineri și sâmbătă imediat anterioare zilei votării.",
+      "lawQuote": "Votarea începe la ora 7,00 și se încheie la ora 21,00.",
       "weight": 3
     },
     {
-      "text": "În țară votul rămâne doar duminică, între 7 și 21. Pentru alegătorii din România nu se schimbă nimic.",
-      "article": "art. unic pct. 4 (art. 46 alin. (1))",
-      "quote": "Votarea în ziua de duminică începe la ora 7,00 și se încheie la ora 21,00",
+      "text": "Verificarea urnelor, listelor, buletinelor și ștampilelor devine zilnică, în prezența membrilor și, după caz, a observatorilor; controlul existent nu mai este limitat la ziua de referință.",
+      "article": "art. unic pct. 3 — art. 45 alin. (5)",
+      "quote": "Activitatea birouului electoral al secției de votare începe în fiecare zi la ora 6,00.",
+      "lawQuote": "În ziua de referință, activitatea biroului electoral al secției de votare începe la ora 6,00.",
       "weight": 2
     },
     {
-      "text": "Secțiile din străinătate sunt organizate pentru cei aflați acolo pe toată perioada de vot, nu doar într-o zi. Regula se potrivește astfel cu votul pe trei zile.",
-      "article": "art. unic pct. 1 (art. 34 alin. (7))",
-      "quote": "se organizează una sau mai multe secții de votare pentru alegătorii care se află în străinătate în perioada de vot",
+      "text": "Afișarea modelului de buletin este mutată înaintea perioadei de vot, în locul ajunului alegerilor, astfel încât și alegătorii de vineri să îl poată consulta înainte de votare.",
+      "article": "art. unic pct. 2 — art. 44 alin. (5)",
+      "quote": "În preziua perioadei de vot, la sediul fiecărei secții de votare se afișează un buletin de vot",
+      "lawQuote": "În preziua alegerilor, la sediul fiecărei secții de votare se afișează un buletin de vot",
       "weight": 1
     },
     {
-      "text": "În fiecare dimineață, președintele secției verifică urnele, listele, buletinele și ștampilele, de față cu membrii biroului și cu observatorii, și notează totul în procesul-verbal.",
-      "article": "art. unic pct. 3 (art. 45 alin. (5))",
-      "quote": "Președintele birouului electoral al secției de votare, în prezența celorlalți membri și, după caz, a observatorilor, verifică urnele, listele electorale, buletinele de vot și ștampilele",
-      "weight": 1
-    },
-    {
-      "text": "Interdicția de a vinde și consuma alcool lângă secție se aplică în toate zilele de vot, nu doar duminică. Asta ajută la păstrarea ordinii.",
-      "article": "art. unic pct. 3 (art. 45 alin. (12))",
-      "quote": "În zilele de vot, între orele 7,00-21,00 sunt interzise comercializarea și consumul băuturilor alcoolice în spațiul de protecție",
+      "text": "Interdicția vânzării și consumului de alcool din zona secției este extinsă de la o zi la zilele de vot, protejând ordinea și alegătorii și în zilele suplimentare.",
+      "article": "art. unic pct. 3 — art. 45 alin. (12)",
+      "quote": "În zilele de vot, între orele 7,00-21,00 sunt interzise comercializarea și consumul băuturilor alcoolice",
+      "lawQuote": "În ziua votării, între orele 7,00-21,00 sunt interzise comercializarea și consumul băuturilor alcoolice",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu există reguli pentru închiderea de vineri și sâmbătă seara: sigilarea urnelor, numărarea celor care au votat, paza peste noapte a urnelor și ștampilelor, prezența observatorilor.",
-      "article": "art. unic pct. 5 (art. 46 alin. (1¹))",
-      "quote": "iar în ziua de sâmbătă, votarea se deschide la ora locală 7,00 și se încheie la ora locală 21,00",
+      "text": "Paza generală rămâne, dar lipsesc proceduri pentru nopți: sigilare, păstrarea materialelor, pază, accesul observatorilor și consemnarea verificării sigiliilor. Nu se distinge clar închiderea zilnică de cea urmată de numărare.",
+      "article": "art. unic pct. 3 și 5 — art. 45 alin. (5) și art. 46 alin. (1¹), în raport cu ar",
+      "quote": "După încheierea acestor operațiuni, președintele închide și sigilează urnele prin aplicarea ștampilei de control.",
+      "lawQuote": "În timpul suspendării, urnele de votare, ștampilele, buletinele de vot și celelalte documente și materiale ale biroului electoral al secției de votare vor rămâne sub pază permanentă.",
       "weight": 3
     },
     {
-      "text": "Biroul trebuie să înceapă activitatea zilnic la 6 și să sigileze urnele ca la deschidere. Dar vineri votul începe la 12, iar sâmbătă și duminică urnele au deja voturi în ele.",
-      "article": "art. unic pct. 3 (art. 45 alin. (5))",
-      "quote": "Activitatea birouului electoral al secției de votare începe în fiecare zi la ora 6,00",
-      "weight": 3
-    },
-    {
-      "text": "Regulile despre încheierea votului, numărare și anularea buletinelor nefolosite nu sunt adaptate. Nu se face diferența între închiderea de peste noapte și închiderea finală de duminică.",
-      "article": "art. unic pct. 3 (art. 45 alin. (5)); omisiune la art. 48–49 din lege",
-      "quote": "consemnând în procesul-verbal prevăzut la art. 49 numărul persoanelor înscrise în copiile listelor electorale permanente",
+      "text": "Cei aflați în străinătate doar vineri sau sâmbătă pot întâmpina refuzuri: secțiile deservesc întreaga perioadă, dar condițiile și verificările pentru alegătorii români și comunitari rămân legate de „ziua de referință”.",
+      "article": "art. unic pct. 1 și 5, în raport cu art. 46 alin. (5)–(6)",
+      "quote": "pentru alegătorii care se află în străinătate în perioada de vot.",
+      "lawQuote": "Cetățenii români care în ziua de referință se află în străinătate votează pentru alegerea membrilor din România în Parlamentul European numai dacă nu se regăsesc în tabelul întocmit de Autoritatea Electorală Permanentă",
       "weight": 2
     },
     {
-      "text": "Campania electorală se încheie tot sâmbătă dimineața, deși în străinătate se votează de vineri la prânz. Suprapunerea dintre campanie și vot nu este reglementată.",
-      "article": "omisiune (art. 35 alin. (1) din lege, nemodificat)",
+      "text": "Reuniunea obligatorie de pregătire rămâne sâmbătă la 18:00, după debutul votului; „perioada de vot” și activitatea „în fiecare zi” nu sunt delimitate pe secții, iar ora 6:00 se impune și vineri, cu șase ore înaintea votării.",
+      "article": "art. unic pct. 1–3 și 5, în raport cu art. 45 alin. (3)",
+      "quote": "Activitatea birouului electoral al secției de votare începe în fiecare zi la ora 6,00.",
+      "lawQuote": "Președintele biroului electoral al secției de votare împreună cu membrii acestuia trebuie să fie prezenți la sediul secției de votare, în ajunul zilei de referință, la ora 18,00",
+      "weight": 2
+    },
+    {
+      "text": "Votarea pe trei zile implică un cost suplimentar estimat la circa 10 milioane lei pe scrutin, pentru personal, spații, pază și organizare. Sursa indicată este bugetul de stat, prin bugetele instituțiilor implicate.",
+      "article": "art. unic pct. 5; expunerea de motive, cap. III",
       "quote": null,
+      "lawQuote": "Sediile secțiilor de votare prevăzute la alin. (7) și (8) se organizează și se dotează prin grija Ministerului Afacerilor Externe. În acest scop, Ministerul Finanțelor Publice alocă fondurile necesare.",
       "weight": 2
     },
     {
-      "text": "„Perioada de vot” nu este definită. „Preziua” ei poate fi joi pentru străinătate sau sâmbătă pentru țară, deci nu e clar când se afișează buletinul model.",
-      "article": "art. unic pct. 2 (art. 44 alin. (5))",
-      "quote": "În preziua perioadei de vot, la sediul fiecărei secții de votare se afișează un buletin de vot, vizat și anulat",
-      "weight": 2
-    },
-    {
-      "text": "Formula „zilele de vot” poate fi citită ca vineri–duminică și pentru secțiile din țară. Vineri, interdicția de alcool începe la 7, cu cinci ore înainte de deschiderea votului.",
-      "article": "art. unic pct. 3 (art. 45 alin. (12))",
-      "quote": "sunt interzise comercializarea și consumul băuturilor alcoolice în spațiul de protecție al secției de votare prevăzut la alin. (6)",
+      "text": "Interdicția alcoolului începe vineri la 7:00, deși votul începe la 12:00. Lipsa delimitării la zilele în care fiecare secție funcționează poate extinde restricțiile comerciale și în România vineri și sâmbătă.",
+      "article": "art. unic pct. 3 — art. 45 alin. (12)",
+      "quote": "În zilele de vot, între orele 7,00-21,00 sunt interzise comercializarea și consumul băuturilor alcoolice în spațiul de protecție al secției de votare",
+      "lawQuote": "În ziua votării, între orele 7,00-21,00 sunt interzise comercializarea și consumul băuturilor alcoolice în spațiul de protecție al secției de votare prevăzut la alin. (6).",
       "weight": 1
     },
     {
-      "text": "Textul are greșeli de redactare: „vineri” apare de două ori în aceeași frază, iar „birouului” este scris greșit. Nu schimbă sensul, dar textul pare neglijent.",
-      "article": "art. unic pct. 5 (art. 46 alin. (1¹)); art. unic pct. 3",
-      "quote": "În ziua de vineri, votarea începe în ziua de vineri, ora locală 12,00 și se încheie la ora locală 21,00",
+      "text": "Duminica păstrează programul 7:00–21:00, ca în prezent, dar numai pentru vineri și sâmbătă se precizează „ora locală”. Redactarea neuniformă lasă o ambiguitate evitabilă pentru secțiile din străinătate.",
+      "article": "art. unic pct. 4 și 5 — art. 46 alin. (1) și (1¹)",
+      "quote": "Votarea în ziua de duminică începe la ora 7,00 și se încheie la ora 21,00.",
+      "lawQuote": "Votarea începe la ora 7,00 și se încheie la ora 21,00.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Trebuie adăugate reguli pentru închiderea temporară de vineri și sâmbătă: sigilarea urnelor, un proces-verbal pentru fiecare zi, paza peste noapte și accesul observatorilor. Art. 45 alin. (5) și art. 48–49 trebuie adaptate pentru votul pe mai multe zile.",
+    "text": "Completați pct. 5 cu proceduri nocturne, numărare finală și verificări electorale pentru toate zilele; corelați pct. 3 și pregătirea secțiilor cu programul fiecăreia, definind perioada de vot și limitele interdicției alcoolului.",
     "removes": [
       0,
       1,
-      2
+      2,
+      4
     ],
-    "levelAfter": "green",
+    "levelAfter": "yellow",
     "scoreAfter": 2
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 10,
+    "lawVerified": 10
   }
 }

@@ -1,186 +1,138 @@
 {
   "slug": "plx-147-2026",
   "billId": "PL-x 147/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:59:44.133Z",
-  "inputHash": "a664a1c3e8b0",
-  "riskScore": 5.3,
-  "summary": "O lege cu măsuri utile de organizare și control, al cărei nucleu este tăierea primei zile de concediu medical; Parlamentul a atenuat-o, dar n-a reparat-o.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:17:42.534Z",
+  "inputHash": "19c3ad5458be",
+  "riskScore": 6,
+  "input": {
+    "textChars": 15632,
+    "memoChars": 19571,
+    "baseline": {
+      "file": "data/baseline/plx-147-2026.json",
+      "key": "a1643d89a04e6532",
+      "articlesShown": 7,
+      "truncated": false
+    }
+  },
+  "summary": "O lege mixtă, cu protecții și măsuri utile de organizare, dar afectată în principal de ziua de concediu neplătită și de posibilitatea pierderii întregii indemnizații pentru greșelile medicului.",
   "good": [
     {
-      "text": "La o boală continuă se taie o singură zi, oricâte certificate de prelungire primește omul. Fără asta, s-ar fi putut tăia câte o zi la fiecare certificat.",
-      "article": "art. unic pct. 2 (art. II alin. (1¹) din OUG)",
-      "quote": "În cazul concediului medical acordat fâră întrerupere pentru un episod de boală sau complicațiile care decurg din aceasta, indemnizațiile de asigurări sociale de sănătate se calculează și se plătesc prin diminuarea cu o singură zi",
+      "text": "Păstrează exceptarea maternității, riscului maternal, îngrijirii pacientului oncologic, bolnavilor din programele naționale și spitalizărilor de la ziua neplătită; protejează situații vulnerabile.",
+      "article": "art. unic pct. 3; art. II alin. (4)–(5) din OUG",
+      "quote": "Prevederile alin. (1) nu se aplică în cazul concediilor medicale prevăzute la art. 2 alin. (1) lit. c), d¹) și e)",
+      "lawQuote": "Prevederile alin. (1) nu se aplică în cazul certificatelor de concediu medical eliberate în situația bolnavilor care beneficiază de acordarea serviciilor medicale în regim de spitalizare.",
       "weight": 3
     },
     {
-      "text": "Gravidele (maternitate, risc maternal), cei care îngrijesc un bolnav de cancer și bolnavii din programele naționale de sănătate nu mai pierd prima zi.",
-      "article": "art. unic pct. 3 (art. II alin. (4) din OUG)",
-      "quote": "Prevederile alin. (1) nu se aplică în cazul concediilor medicale prevăzute la art. 2 alin. (1) lit. c), d¹) și e) din Ordonanța de urgență a Guvernului nr.158/2005",
+      "text": "Menține o singură zi neplătită pentru un episod de boală și complicațiile sale, dacă concediul continuă fără întrerupere; certificatele succesive nu produc pierderi repetate.",
+      "article": "art. unic pct. 2; art. II alin. (1¹) din OUG",
+      "quote": "indemnizațiile de asigurări sociale de sănătate se calculează și se plătesc prin diminuarea cu o singură zi, indiferent de numărul certificatelor de concediu medical eliberate.",
+      "lawQuote": "În cazul concediului medical acordat fără întrerupere pentru un episod de boală sau complicațiile care decurg din aceasta",
       "weight": 3
     },
     {
-      "text": "Pacienții internați în spital nu mai pierd prima zi de concediu medical.",
-      "article": "art. unic pct. 3 (art. II alin. (5) din OUG)",
-      "quote": "Prevederile alin. (1) nu se aplică în cazul certificatelor de concediu medical eliberate în situația bolnavilor care beneficiază de acordarea serviciilor medicale în regim de spitalizare.",
-      "weight": 3
-    },
-    {
-      "text": "Ziua neplătită contează totuși ca vechime în asigurare, deci omul nu pierde drepturi viitoare și rămâne asigurat.",
+      "text": "Ziua pentru care indemnizația este diminuată rămâne stagiu de asigurare, iar calitatea de asigurat se păstrează; pierderea banilor nu atrage și pierderea acestor drepturi.",
       "article": "art. II alin. (2) din OUG",
-      "quote": "Perioadele de diminuare a indemnizației de asigurări sociale de sănătate potrivit alin. (1) constituie stagiu de asigurare pentru concedii și indemnizații de asigurări sociale de sănătate",
+      "quote": "constituie stagiu de asigurare pentru concedii și indemnizații de asigurări sociale de sănătate, cu menținerea calității de asigurat în cadrul sistemului de asigurări sociale de sănătate.",
+      "lawQuote": "Perioadele de diminuare a indemnizației de asigurări sociale de sănătate potrivit alin. (1) constituie stagiu de asigurare",
       "weight": 2
     },
     {
-      "text": "Casele de sănătate primesc un temei clar ca să verifice concediile medicale suspecte, din proprie inițiativă sau la cererea angajatorului. Asta ajută la combaterea fraudei.",
-      "article": "art. I pct. 1 (art. 51 alin. (2¹)-(2³) din OUG 158/2005)",
-      "quote": "CNAS și casele de asigurări de sănătate pot efectua controlul concediilor medicale sub aspectul legalității și temeiniciei acordării acestora, la inițiativa proprie sau la solicitarea angajatorilor.",
+      "text": "Menține controale administrative și medicale, expertizarea certificatelor neconforme și răspunderea disciplinară a medicilor, protejând fondurile. Sesizarea de către plătitori exista deja; angajatorul nu anulează certificatul.",
+      "article": "art. I pct. 1–2 din OUG; art. 51 alin. (2¹)–(2⁴) și (5) din OUG 158/2005",
+      "quote": "Certificatele de concediu medical care în urma controlului efectuat de CNAS sau casa de asigurări de sănătate sunt neconforme se transmit cabinetelor de expertizare a capacității de muncă",
+      "lawQuote": "Controlul se realizează ca urmare a sesizării casei de asigurări de sănătate de către plătitori, precum și prin sondaj, la inițiativa autorităților abilitate să realizeze controlul.",
       "weight": 2
     },
     {
-      "text": "Certificatele găsite neconforme sunt verificate și de medici expertizori, nu doar de funcționari. Asta e o garanție pentru asigurat.",
-      "article": "art. I pct. 1 (art. 51 alin. (2⁴) din OUG 158/2005)",
-      "quote": "se transmit cabinetelor de expertizare a capacității de muncă în vederea analizării și verificării din punct de vedere medical a acestora",
-      "weight": 2
-    },
-    {
-      "text": "Medicii din spitale sunt obligați să consulte și în ambulatoriul spitalului. Pacienții au mai ușor acces la specialiști, iar consultațiile costă mai puțin decât internările.",
-      "article": "art. III din OUG (art. III alin. (1) din Legea 163/2025)",
-      "quote": "au obligația de a desfasura activitate în ambulatoriul integrat al spitalului, în cadrul normei lunare de lucru",
-      "weight": 2
-    },
-    {
-      "text": "Colegiul Medicilor poate sancționa medicii care eliberează concedii medicale fără să respecte regulile, deci răspunderea ajunge și la cel care emite certificatul.",
-      "article": "art. I pct. 2 (art. 51 alin. (5) din OUG 158/2005)",
-      "quote": "constată nerespectarea prevederilor cu privire la acordarea concediilor medicale și eliberarea certificatelor de concediu medical, aplică sancțiunile prevăzute de art. 455 din Legea nr. 95/2006",
-      "weight": 1
-    },
-    {
-      "text": "Medicii trimiși în ambulatoriu își păstrează salariul de la secția din spital, deci nu pierd bani din cauza obligației noi.",
-      "article": "art. III din OUG (art. III alin. (5) din Legea 163/2025)",
+      "text": "Păstrează consultațiile în ambulatoriu în norma medicilor de spital, exceptând șefii de secție, și drepturile salariale ale secției; sprijină accesul la consultații fără reducerea acestor drepturi.",
+      "article": "art. III alin. (1) și (5) din OUG",
       "quote": "Pe perioada în care medicii prevăzuți la alin. (1) desfășoară activitate în ambulatoriul integrat al spitalului beneficiază de acordarea drepturilor salariale corespunzătoare secției/compartmentului în care sunt încadrați.",
-      "weight": 1
+      "lawQuote": "au obligația de a desfășura activitate în ambulatoriul integrat al spitalului, în cadrul normei lunare de lucru",
+      "weight": 2
     },
     {
-      "text": "Medicii specialiști pot lucra pe două contracte cu casa de sănătate. Asta poate crește numărul de consultații decontate pentru pacienți.",
-      "article": "art. III din OUG (art. III alin. (2)-(3) din Legea 163/2025)",
-      "quote": "își pot desfășura activitatea în baza a maximum două contracte încheiate cu casele de asigurări de sănătate pentru acordarea de servicii medicale în ambulatoriul de specialitate",
-      "weight": 1
+      "text": "Menține maximum două contracte CAS și programul cabinetului separat de cel individual, permițând organizarea flexibilă a consultațiilor. Plafonul de 1,5 norme este prevăzut expres pentru etapa tranzitorie.",
+      "article": "art. III alin. (2)–(4) din OUG",
+      "quote": "În ambulatoriul integrat al spitalului, programul care face obiectul contractului cu casa de asigurări de sănătate este cel al cabinetului medical",
+      "lawQuote": "medicii pot desfășura activitate sub incidența a două contracte în ambulatoriul de specialitate, pentru un program care să nu depășească cumulat o normă și jumătate.",
+      "weight": 2
     },
     {
-      "text": "Persoanele izolate pentru risc epidemiologic primesc indemnizația din prima zi.",
-      "article": "art. II alin. (1) lit. A din OUG",
-      "quote": "cu excepția indemnizațiilor aferente certificatelor de concediu medical acordate persoanețor asigurate pentru care a fost instituită măsura izolării",
-      "weight": 1
+      "text": "Menține repartiția deja existentă de 25% pentru persoanele înscrise și 75% pentru servicii în medicina de familie; favorizează remunerarea serviciilor acordate față de simpla mărime a listei de pacienți.",
+      "article": "art. V din OUG; art. 261 alin. (1⁴) din Legea 95/2006",
+      "quote": "fondul destinat plății per capita și plății pe serviciu medical se distribuie în proporție de 25% pentru plata per capita și 75% pentru plata pe serviciu medical",
+      "lawQuote": "fondul destinat plății per capita și plății pe serviciu medical se distribuie în proporție de 25% pentru plata per capita și 75% pentru plata pe serviciu medical",
+      "weight": 2
     },
     {
-      "text": "Tăierea primei zile este temporară și se termină la 31 decembrie 2027.",
-      "article": "art. II alin. (1) din OUG",
-      "quote": "Pentru certificatele de concediu medical eliberate în perioada 1 februarie 2026 - 31 decembrie 2027",
-      "weight": 1
-    },
-    {
-      "text": "La medicul de familie, mai mulți bani merg pe serviciile efectiv prestate și mai puțini pe numărul de pacienți înscriși. Asta stimulează munca efectivă.",
-      "article": "art. V din OUG (art. 261 alin. (1⁴) din Legea 95/2006)",
-      "quote": "se distribuie în proporție de 25% pentru plata per capita și 75% pentru plata pe serviciu medical",
-      "weight": 1
-    },
-    {
-      "text": "Suma pentru stomatologi rămâne în 2026 la nivelul de la finalul lui 2025, ceea ce aduce predictibilitate pentru cabinete și pacienți.",
-      "article": "art. IV din OUG",
-      "quote": "În anul 2026, suma orientativă/medic specialist în asistența medicală stomatologică se menține la nivelul valabil în trimestrul IV al anului 2025.",
+      "text": "Limitează cheltuiala publică prin plafoanele din 2025 și ziua neplătită. Economia fondului din concedii apare la cele suficient de lungi ori suportate integral de fond; la cele scurte poate economisi angajatorul.",
+      "article": "art. II alin. (1), art. IV și art. V din OUG",
+      "quote": "cu încadrarea în fondul alocat asistenței medicale primare pentru anul 2026, care se menține la nivelul aprobat pentru anul 2025 prin Legea bugetului de stat.",
+      "lawQuote": "a 2-a zi în cazul indemnizațiilor care se suportă integral potrivit legii din bugetul Fondului național unic de asigurări sociale de sănătate.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Oricine are concediu medical pierde banii pe prima zi, chiar dacă e bolnav de-adevăratelea. E o tăiere de prestație pentru economii la buget, nu doar o măsură împotriva fraudei.",
-      "article": "art. II alin. (1) din OUG",
+      "text": "Menține în februarie 2026–decembrie 2027 prima zi neplătită, inclusiv la boala obișnuită, îngrijirea copilului bolnav și izolare/carantină; poate încuraja munca în boală. Tăierea poate reveni după întreruperi.",
+      "article": "art. II alin. (1), (1¹) și (4)–(5) din OUG",
       "quote": "se calculează și se plătesc prin diminuarea cu o zi și se suportă după cum urmează",
+      "lawQuote": "de către angajator, din a 2-a zi până inclusiv în a 6-a zi de incapacitate temporară de muncă",
       "weight": 3
     },
     {
-      "text": "Dacă certificatul încalcă orice regulă, inclusiv o greșeală de completare făcută de medic, pacientul pierde toată indemnizația, chiar dacă nu are nicio vină.",
-      "article": "art. unic pct. 1 (art. 51 alin. (2⁵) din OUG 158/2005)",
+      "text": "Menține riscul pierderii întregii indemnizații pentru erori ale medicului, fără diferențierea gravității sau a vinei asiguratului; Guvernul stabilește procedura și aplicarea, fără reguli legale clare de corectare.",
+      "article": "art. unic pct. 1; art. I pct. 1 din OUG; art. 51 alin. (2⁵)–(2⁶) din OUG 158/200",
       "quote": "se constată că certificatul de concediu medical a fost eliberat cu nerespectarea prevederilor legale, asiguratul nu beneficiază de indemnizația aferentă concediului medical.",
+      "lawQuote": "Procedura de desfășurare a controlului prevăzut la alin. (2^1)-(2^4), precum și modalitatea de aplicare a dispozițiilor alin. (2^5) se stabilesc prin hotărâre a Guvernului.",
       "weight": 3
     },
     {
-      "text": "Părinții cu copilul bolnav nu sunt scutiți. Pierd și ei o zi, pentru că acest tip de concediu lipsește din lista de excepții.",
-      "article": "art. II alin. (1) lit. B b) și alin. (4) din OUG",
-      "quote": "a 2-a zi în cazul indemnizațiilor care se suportă integral potrivit legii din bugetul Fondului național unic de asigurări sociale de sănătate.",
-      "weight": 3
-    },
-    {
-      "text": "Gravidele, pacienții internați și bolnavii cronici cărora li s-a tăiat ziua de la 1 februarie 2026 până la noua lege nu primesc banii înapoi.",
-      "article": "art. unic pct. 4 (art. VI alin. (4) din OUG)",
-      "quote": "Prevederile art. II alin. (4) și (5) se aplică concediilor medicale acordate începând cu data de 1 a lunii următoare intrării în vigoare a legii de aprobare",
+      "text": "Excepțiile protejează concediile abia din 1 iunie 2026, fără compensarea diminuărilor din februarie–mai; termenul de 30 de zile permite ca normele de aplicare să apară după începerea protecției.",
+      "article": "art. unic pct. 4; art. VI alin. (3)–(4) din OUG",
+      "quote": "se aplică concediilor medicale acordate începând cu data de 1 a lunii următoare intrării în vigoare a legii de aprobare a prezentei ordonanțe de urgență.",
+      "lawQuote": "la 18-05-2026, Articolul VI a fost completat de Punctul 4., ARTICOLUL UNIC din LEGEA nr. 64 din 15 mai 2026",
       "weight": 2
     },
     {
-      "text": "Un drept social a fost redus printr-o ordonanță de urgență. Constituția interzice ordonanțelor să afecteze drepturi fundamentale, inclusiv dreptul la asigurări sociale.",
-      "article": "preambulul OUG / art. II din OUG",
-      "quote": "În temeiul art. 115 alin. (4) din Constituția României, republicată,",
+      "text": "Păstrează bugetul medicinei de familie și suma orientativă per stomatolog la nivelul din 2025; costurile mai mari pot reduce accesul, iar ponderea mică per capita poate fragiliza cabinetele cu puține servicii decontate.",
+      "article": "art. IV–V din OUG",
+      "quote": "În anul 2026, suma orientativă/medic specialist în asistența medicală stomatologică se menține la nivelul valabil în trimestrul IV al anului 2025.",
+      "lawQuote": "cu încadrarea în fondul alocat asistenței medicale primare pentru anul 2026, care se menține la nivelul aprobat pentru anul 2025 prin Legea bugetului de stat.",
       "weight": 2
     },
     {
-      "text": "Angajatorii plătesc acum și ziua a 6-a, care înainte era plătită de fondul de sănătate. Costul este mutat pe firme.",
-      "article": "art. II alin. (1) lit. A din OUG",
-      "quote": "de către angajator, din a 2-a zi până inclusiv în a 6-a zi de incapacitate temporară de muncă",
+      "text": "Preambulul nu explică împrejurările extraordinare care impuneau imediat tăierea indemnizațiilor; există un risc privind justificarea urgenței cerută de Constituție, pe care simpla aprobare nu îl înlătură.",
+      "article": "articolul unic, teza de aprobare; preambulul și art. II din OUG",
+      "quote": "în considerarea faptului că aceste elemente vizează interesul general public și constituie situații de urgență și extraordinare a căror reglementare nu poate fi amânată",
       "weight": 2
     },
     {
-      "text": "Regulile controlului și cum se aplică pierderea indemnizației sunt lăsate Guvernului. Legea nu dă asiguratului un drept clar de a contesta.",
-      "article": "art. unic pct. 1 (art. 51 alin. (2⁶) din OUG 158/2005)",
-      "quote": "Procedura de desfășurare a controlului prevăzut la alin. (2¹)- (2⁴), precum și modalitatea de aplicare a dispozițiilor alin. (2⁵) se stabilesc prin hotărâre a Guvernului.",
-      "weight": 2
-    },
-    {
-      "text": "Banii pentru medicii de familie sunt înghețați la nivelul din 2025, iar plata pe pacient scade. Cabinetele cu mulți pacienți și puține servicii pot pierde.",
-      "article": "art. V din OUG (art. 261 alin. (1⁴) din Legea 95/2006)",
-      "quote": "cu încadrarea în fondul alocat asistenței medicale primare pentru anul 2026, care se menține la nivelul aprobat pentru anul 2025 prin Legea bugetului de stat",
-      "weight": 2
-    },
-    {
-      "text": "Managerul decide cât stă fiecare medic în ambulatoriu, fără limite în lege. Secțiile din spital pot rămâne cu mai puțini medici.",
-      "article": "art. III din OUG (art. III alin. (1) și (4) din Legea 163/2025)",
-      "quote": "conform graficului stabilit de managerul spitalului, la propunerea medicului șef de secție sau a medicului coordonator, după caz",
-      "weight": 1
-    },
-    {
-      "text": "Formula „fără întrerupere” e neclară: o pauză de o zi sau un weekend între certificate poate fi tratată ca boală nouă și poate duce la încă o zi tăiată.",
-      "article": "art. unic pct. 2 (art. II alin. (1¹) din OUG)",
-      "quote": "În cazul concediului medical acordat fâră întrerupere pentru un episod de boală",
-      "weight": 1
-    },
-    {
-      "text": "Până apar formularele noi, medicul marchează pe certificat doar „PNS”. Nu se spune cum se marchează spitalizarea, deci pot apărea erori de plată.",
-      "article": "art. unic pct. 4 (art. VI alin. (5) din OUG)",
-      "quote": "medicul curant va înscrie în rubrica \"Observații\" – \"PNS\", utilizând semnătura și parafa",
-      "weight": 1
-    },
-    {
-      "text": "Textul despre protocolul de verificare medicală e greșit redactat: părțile protocolului apar rupte în două paragrafe, ceea ce lasă loc de confuzii.",
-      "article": "art. I pct. 1 (art. 51 alin. (2⁴) din OUG 158/2005)",
-      "quote": "potrivit protocolului încheiat între Casa Națională de Asigurări de Sănătate.",
+      "text": "Trimiterea pentru noile formulare indică greșit protocolul de control; mențiunea „PNS” este cerută și pentru maternitate ori spitalizare, fără apartenență obligatorie la un program. Pot apărea completări și refuzuri neuniforme.",
+      "article": "art. unic pct. 4; art. VI alin. (5), raportat la alin. (1) și (3) din OUG",
+      "quote": "pe formatul în vigoare al formularelor de certificate de concediu medical, medicul curant va înscrie în rubrica \"Observații\" – \"PNS\", utilizând semnătura și parafa.",
+      "lawQuote": "Până la data emiterii noilor formulare de certificate de concediu medical, în condițiile alin. (1), pentru punerea în aplicare a prevederilor art. II alin. (4) și (5)",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Renunțarea la tăierea primei zile (art. II alin. (1)) sau măcar scutirea concediului pentru copilul bolnav cu restituirea zilelor reținute, plus pierderea indemnizației doar când asiguratul e vinovat (art. 51 alin. (2⁵)).",
+    "text": "Eliminați ziua neplătită și restituiți diminuările anterioare, iar pierderea indemnizației limitați-o la sumele dovedit necuvenite, cu posibilitatea corectării erorilor medicului și cu garanțiile esențiale ale controlului stabilite prin lege.",
     "removes": [
       0,
       1,
-      2,
-      3,
-      5
+      2
     ],
     "levelAfter": "yellow",
     "scoreAfter": 3
   },
   "quotes": {
-    "checked": 26,
-    "verified": 26
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 13,
+    "lawVerified": 13
   }
 }

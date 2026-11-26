@@ -1,48 +1,61 @@
 {
   "slug": "plx-37-2020",
   "billId": "PL-x 37/2020",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-13T09:07:40.497Z",
-  "inputHash": "d4f56bdf0730",
-  "riskScore": 6.7,
-  "summary": "O modificare cu un singur articol, redactată defectuos și contradictoriu, care încearcă să ocolească concursul la angajarea în instituțiile publice.",
-  "good": [],
-  "bad": [
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:19:08.832Z",
+  "inputHash": "456ac4c467c2",
+  "riskScore": 5.7,
+  "input": {
+    "textChars": 811,
+    "memoChars": 9489,
+    "baseline": {
+      "file": "data/baseline/plx-37-2020.json",
+      "key": "ea5ea7c0c707f64c",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O modificare punctuală, fără beneficiu nou clar, care creează neclaritate și poate fi invocată pentru angajări preferențiale la stat.",
+  "good": [
     {
-      "text": "Permite angajarea directă a internilor la stat fără concurs sau examen, doar pe baza evaluării interne, ceea ce favorizează nepotismul și încalcă accesul egal la posturile publice.",
-      "article": "art. unic (art. 22 alin. (1))",
-      "quote": "„(1) La încetarea contractului de internship, părțile pot conveni ca activitatea să continue prin încheierea, în condițiile prezentei legi, a unui contract individual de muncă.”",
-      "weight": 3
-    },
-    {
-      "text": "Creează o contradicție în lege: modifică doar art. 22 alin. (1), dar lasă neschimbate art. 10 alin. (5) și art. 22 alin. (2), unde angajarea internului rămâne tot „în condițiile legii”.",
-      "article": "art. unic",
-      "quote": "Alineatul (1) al art.22 din Legea nr.176/2018 privind internshipul, publicată în Monitorul Oficial al României, Partea I, nr.626 din 19 iulie 2018, cu modificările și completările ulterioare, se completează și va avea următorul cuprins:",
-      "weight": 3
-    },
-    {
-      "text": "Trimite la încheierea contractului de muncă „în condițiile prezentei legi”, deși Legea internshipului nu conține reguli pentru contractul de muncă, acestea fiind doar în Codul muncii.",
-      "article": "art. unic (art. 22 alin. (1))",
-      "quote": "La încetarea contractului de internship, părțile pot conveni ca activitatea să continue prin încheierea, în condițiile prezentei legi, a unui contract individual de muncă.",
-      "weight": 3
-    },
-    {
-      "text": "Nu prevede expres o excepție de la art. 30 din Codul muncii, care impune concurs la stat, generând blocaje și interpretări diferite de la o instituție publică la alta.",
-      "article": "art. unic (art. 22 alin. (1))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Înlocuiește concursul public cu o decizie internă a instituției-gazdă, fără criterii obiective de departajare între interni și fără garanții de transparență.",
-      "article": "art. unic (art. 22 alin. (1))",
-      "quote": null,
+      "text": "Păstrează acordul ambelor părți pentru continuarea activității prin angajare: internul nu este obligat să rămână, iar angajarea nu devine automată. Această garanție există deja în lege.",
+      "article": "art. unic – art. 22 alin. (1)",
+      "quote": "părțile pot conveni ca activitatea să continue prin încheierea, în condițiile prezentei legi, a unui contract individual de muncă.",
+      "lawQuote": "părțile pot conveni ca activitatea să continue prin încheierea, în condițiile legii, a unui contract individual de muncă.",
       "weight": 2
     }
   ],
-  "fix": null,
+  "bad": [
+    {
+      "text": "Înlocuiește trimiterea generală la lege cu una la legea internshipului. Dacă este interpretată ca scutire de concurs, permite favorizarea foștilor interni la posturi bugetare, fără garanții alternative de acces egal.",
+      "article": "art. unic – art. 22 alin. (1)",
+      "quote": "prin încheierea, în condițiile prezentei legi, a unui contract individual de muncă.",
+      "lawQuote": "prin încheierea, în condițiile legii, a unui contract individual de muncă.",
+      "weight": 3
+    },
+    {
+      "text": "Noua trimitere nu stabilește condiții de angajare și nu se corelează cu art. 10 alin. (5) și art. 22 alin. (2). Creează neclaritate în ambele sectoare, fără să înlăture automat Codul muncii sau obligația concursului.",
+      "article": "art. unic – art. 22 alin. (1), în raport cu art. 22 alin. (2) și art. 10 alin. (",
+      "quote": "prin încheierea, în condițiile prezentei legi, a unui contract individual de muncă.",
+      "lawQuote": "dacă nu s-a decis încheierea unui contract individual de muncă în condițiile art. 10 alin. (5), activitatea încetează.",
+      "weight": 3
+    }
+  ],
+  "fix": {
+    "text": "Păstrați formula „în condițiile legii” și precizați că angajarea în sectorul bugetar respectă obligația concursului sau examenului; astfel dispar riscurile suplimentare ale modificării, fără a elimina riscurile obișnuite de aplicare abuzivă.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
   "quotes": {
     "checked": 3,
-    "verified": 3
+    "verified": 3,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

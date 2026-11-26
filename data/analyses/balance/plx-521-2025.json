@@ -1,0 +1,59 @@
+{
+  "slug": "plx-521-2025",
+  "billId": "Pl-x 521/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:04:28.666Z",
+  "inputHash": "c3da971dc5cf",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 895,
+    "memoChars": 4260,
+    "baseline": {
+      "file": "data/baseline/plx-521-2025.json",
+      "key": "f9ec9b32994dafc3",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul nu aduce avantajul promis pentru categoria BE și introduce o definiție incompatibilă cu regulile UE, prin modificarea unei litere inexistente.",
+  "good": [],
+  "bad": [
+    {
+      "text": "Definiția propusă ar permite remorci de peste 3.500 kg cu BE, deși dreptul UE cere C1E pentru aceste ansambluri. Apare riscul conducerii fără categoria necesară în alte state UE; limitele tehnice de tractare rămân obligatorii.",
+      "article": "art. unic pct. 1",
+      "quote": "și o remorcă sau semiremorcă a cărei masă totală maximă autorizată depășește 750 kg, cu condiția ca ansamblul să nu depășească 7.000 kg.",
+      "weight": 3
+    },
+    {
+      "text": "Art. 24 alin. (2) reglementează forma permisului și nu are litere. Modificarea unei litere inexistente lasă definiția BE din anexă nemodificată și creează incertitudine asupra dreptului de a conduce, cu posibile consecințe penale.",
+      "article": "art. unic pct. 1",
+      "quote": "La art. 24 alin. (2) lit. b), definiția categoriei BE se modifică și va avea următorul cuprins:",
+      "lawQuote": "Forma și conținutul permisului de conducere se stabilesc prin ordin al ministrului afacerilor interne, care se publică în Monitorul Oficial al României, Partea I.",
+      "weight": 3
+    },
+    {
+      "text": "Avantajul principal promis există deja: BE permite un autovehicul de maximum 3.500 kg și o remorcă de maximum 3.500 kg. Motivarea confundă plafonul de 4.250 kg pentru anumite ansambluri B cu limita categoriei BE.",
+      "article": "art. unic pct. 1",
+      "quote": "cu condiția ca ansamblul să nu depășească 7.000 kg.",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți pct. 1 ca simplă clarificare a anexei nr. 1 lit. h), păstrând condițiile actuale ale categoriei BE, inclusiv plafonul remorcii de 3.500 kg, și corectați motivarea; ar rămâne doar o precizare redundantă privind totalul de 7.000 kg.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 0.5
+  },
+  "quotes": {
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

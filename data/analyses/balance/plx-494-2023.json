@@ -1,55 +1,81 @@
 {
   "slug": "plx-494-2023",
   "billId": "PL-x 494/2023",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-12T10:26:26.944Z",
-  "inputHash": "c87d51d61ce3",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:12:28.553Z",
+  "inputHash": "f48f67581003",
   "riskScore": 5,
-  "summary": "Un proiect cu intenție bună de salvare a unui monument istoric, dar redactat defectuos în toate cele trei articole, alocând bani fără destinație, fără deviz și către o entitate fără personalitate juridică.",
+  "input": {
+    "textChars": 799,
+    "memoChars": 5219,
+    "baseline": "no-acts"
+  },
+  "summary": "Un sprijin financiar concret și predictibil, dar cu probleme în toate cele trei articole privind folosirea banilor, beneficiarul și aplicarea finanțării.",
   "good": [
     {
-      "text": "Asigură o finanțare multianuală pentru salvarea unui monument istoric din secolul al XVII-lea aflat într-o stare critică de degradare.",
+      "text": "Asigură bisericii un sprijin financiar predictibil, de un milion de lei anual timp de 15 ani, reducând dependența de donații; suma și durata sunt stabilite expres.",
       "article": "art. 1",
-      "quote": "Se alocă anual, de la bugetul de stat, pe o perioadă de 15 ani, suma de 1.000.000 de lei către Biserica „Sfânta Treime” din Golești.",
+      "quote": "Se alocă anual, de la bugetul de stat, pe o perioadă de 15 ani, suma de 1.000.000 de lei",
+      "weight": 2
+    },
+    {
+      "text": "Desemnează Secretariatul de Stat pentru Culte ca instituție responsabilă de transfer și identifică bugetul din care se plătește, oferind un reper clar pentru urmărirea plăților.",
+      "article": "art. 2",
+      "quote": "va fi disponibilizată din bugetul Secretariatului de Stat pentru Culte și transferată de acesta, în calitate de ordonator principal de credite",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Alocă 15 milioane de lei pe 15 ani fără a impune folosirea banilor pentru restaurare, fără deviz de lucrări și fără controlul cheltuielilor.",
-      "article": "art. 1",
-      "quote": "Se alocă anual, de la bugetul de stat, pe o perioadă de 15 ani, suma de 1.000.000 de lei către Biserica „Sfânta Treime” din Golești.",
+      "text": "Nu obligă folosirea banilor pentru conservare sau restaurare. Justificarea patrimonială nu devine o condiție legală, astfel că sprijinul poate acoperi și alte cheltuieli permise de lege.",
+      "article": "art. 1–2",
+      "quote": "suma de 1.000.000 de lei către Biserica „Sfânta Treime” din Golești.",
       "weight": 3
     },
     {
-      "text": "Dispune transferul banilor către clădire („lăcașul de cult”), fără a indica persoana juridică (parohia sau muzeul) care încasează și răspunde de fonduri.",
-      "article": "art. 2",
-      "quote": "Suma alocată potrivit art.1 va fi disponibilizată din bugetul Secretariatului de Stat pentru Culte și transferată de acesta, în calitate de ordonator principal de credite, lăcașului de cult.",
+      "text": "Dispune transferul către un „lăcaș de cult”, fără să identifice persoana juridică beneficiară sau legătura sa cu administrarea bisericii; destinatarul plății și răspunderea pentru bani rămân neclare.",
+      "article": "art. 1–2",
+      "quote": "și transferată de acesta, în calitate de ordonator principal de credite, lăcașului de cult.",
       "weight": 3
     },
     {
-      "text": "Numește greșit Secretariatul de Stat pentru Culte „ordonator principal de credite”, deși este finanțat prin Secretariatul General al Guvernului.",
-      "article": "art. 2",
-      "quote": "disponibilizată din bugetul Secretariatului de Stat pentru Culte și transferată de acesta, în calitate de ordonator principal de credite, lăcașului de cult.",
-      "weight": 2
-    },
-    {
-      "text": "Impune o cheltuială bugetară fixă pe 15 ani fără a indica sursa de finanțare, ocolind procedurile obișnuite de finanțare a monumentelor istorice.",
+      "text": "Angajează nominal 15 milioane de lei, fără legarea sumelor de un deviz sau de nevoile constatate. Nu prevede reducerea ori oprirea plăților dacă lucrările se termină sau necesarul scade.",
       "article": "art. 1",
-      "quote": "Art.1.- Se alocă anual, de la bugetul de stat, pe o perioadă de 15 ani, suma de 1.000.000 de lei către Biserica „Sfânta Treime” din Golești.",
+      "quote": "Se alocă anual, de la bugetul de stat, pe o perioadă de 15 ani, suma de 1.000.000 de lei",
+      "weight": 3
+    },
+    {
+      "text": "Fixează intrarea în vigoare la 1 ianuarie 2024. Adoptarea după această dată ar ridica problema retroactivității și ar lăsa neclar începutul celor 15 ani și tratamentul anilor deja trecuți.",
+      "article": "art. 3, în raport cu art. 1",
+      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie 2024.",
+      "weight": 3
+    },
+    {
+      "text": "Nu condiționează tranșele de justificarea utilizării banilor anteriori și nu stabilește raportarea rezultatelor sau recuperarea sumelor neutilizate. Regulile generale aplicabile nu sunt însă înlăturate.",
+      "article": "art. 1–2",
+      "quote": "Suma alocată potrivit art.1 va fi disponibilizată din bugetul Secretariatului de Stat pentru Culte",
       "weight": 2
     },
     {
-      "text": "Stabilește intrarea în vigoare la 1 ianuarie 2024, dată deja trecută, încălcând neretroactivitatea legii și lăsând neclar începutul celor 15 ani.",
-      "article": "art. 3",
-      "quote": "Art.3.- Prezenta lege intră în vigoare la data de 1 ianuarie 2024.",
+      "text": "Acordă direct fonduri unei singure biserici, fără criterii de prioritate față de alte nevoi similare. Creează un risc de favorizare, fără ca textul singur să dovedească o încălcare a Constituției.",
+      "article": "art. 1",
+      "quote": "suma de 1.000.000 de lei către Biserica „Sfânta Treime” din Golești.",
+      "weight": 2
+    },
+    {
+      "text": "Indică bugetul plătitor, dar nu explică acoperirea cheltuielii suplimentare prin venituri sau redistribuiri. Finanțarea poate diminua resursele altor programe; simpla indicare a bugetului nu lămurește acest impact.",
+      "article": "art. 1–2",
+      "quote": "Suma alocată potrivit art.1 va fi disponibilizată din bugetul Secretariatului de Stat pentru Culte",
       "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 6,
-    "verified": 6
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

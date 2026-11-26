@@ -1,78 +1,91 @@
 {
   "slug": "plx-564-2023",
   "billId": "PL-x 564/2023",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-10T10:49:46.235Z",
-  "inputHash": "334ca733e441",
-  "riskScore": 7,
-  "summary": "O lege utilă pentru protejarea asiguraților RCA după falimentul unui asigurător, deturnată în Parlament prin adăugarea unei prelungiri cu dedicație a concordatului preventiv pentru anumite companii.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:13:55.947Z",
+  "inputHash": "b34ccf0d2bbd",
+  "riskScore": 6.3,
+  "input": {
+    "textChars": 8471,
+    "memoChars": 13190,
+    "baseline": "no-acts"
+  },
+  "summary": "O măsură utilă pentru asigurați, încărcată cu o derogare de restructurare selectivă și insuficient justificată, dar însoțită de unele garanții pentru creditori.",
   "good": [
     {
-      "text": "Aprobă prelungirea cu 90 de zile a valabilității polițelor RCA și de garanții emise de asigurătorii în faliment, protejând 1,7 milioane de șoferi și firme de rămânerea bruscă fără asigurare.",
-      "article": "art. I",
-      "quote": "Se aprobă Ordonanța de urgență a Guvernului nr. 71 din 31 august 2023 pentru instituirea unei prelungiri a termenelor prevăzute la art. 262 alin. (3²) din Legea nr. 85/2014",
+      "text": "Amână încetarea legală a polițelor încă valabile de la 90 la 180 de zile, respectiv de la 150 la 240, oferind timp pentru înlocuirea asigurării și reducând riscul întreruperii acoperirii.",
+      "article": "art. I și articolul unic al OUG",
+      "quote": "termenele de încetare de drept de 90 de zile, respectiv de 150 de zile",
+      "weight": 3
+    },
+    {
+      "text": "Permite firmelor eligibile încă cel mult cinci ani pentru restructurare; dacă redresarea este viabilă, poate păstra activitatea și îmbunătăți recuperarea creanțelor față de lichidare.",
+      "article": "art. II alin. (1)",
+      "quote": "durata de derulare a concordatului/planului de restructurare poate fi prelungită, la cererea debitorului, pentru motive justificate, cu cel mult 5 ani.",
       "weight": 2
     },
     {
-      "text": "Permite creditorilor care votează împotriva prelungirii concordatului, precum și celor din afara lui, să își recupereze banii prin orice căi legale, inclusiv cerând insolvența debitorului.",
-      "article": "art. II alin. (4)",
-      "quote": "Creditorii concordatari/afectați care au votat împotriva prelungirii termenului concordatului preventiv/planului de restructurare, precum și creditorii neconcordatari își pot recupera creanța prin orice alte modalități prevăzute de lege",
-      "weight": 2
-    },
-    {
-      "text": "Prelungirea cu până la 5 ani a concordatului nu se aplică automat, ci cere motive justificate, aprobarea prin vot a creditorilor și confirmarea de către judecătorul-sindic.",
-      "article": "art. II alin. (1)-(3)",
+      "text": "Prelungirea și modificarea măsurilor cer aprobarea creditorilor și omologarea instanței. Votul reflectă datoriile încă neachitate, iar debitorul nu poate impune singur prelungirea.",
+      "article": "art. II alin. (2)-(3)",
       "quote": "Cererea prevăzută la alin. (2) va fi însoțită de hotărârea de aprobare de către creditorii concordatari/afectați a prelungirii duratei de derulare a concordatului/planului de restructurare",
-      "weight": 1
+      "weight": 2
+    },
+    {
+      "text": "Protejează creditorii care votează împotrivă și creditorii neconcordatari, permițând recuperarea prin mijloacele legale, inclusiv cererea de insolvență; admiterea acesteia nu devine automată.",
+      "article": "art. II alin. (4)",
+      "quote": "precum și creditorii neconcordatari își pot recupera creanța prin orice alte modalități prevăzute de lege, inclusiv vor putea formula cereri de deschidere a procedurii insolvenței față de debitor.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Prelungirea cu 5 ani vizează doar firmele aflate deja în concordat și exact în al cincilea an de procedură, fiind o lege cu dedicație pentru un număr restrâns de debitori.",
-      "article": "art. II alin. (1) și (2)",
-      "quote": "Administratorul concordatar poate solicita judecătorului sindic, în al cincilea an de derulare a concordatului preventiv/planului de restructurare, omologarea prelungirii duratei de derulare a concordatului preventiv/planului de restructurare",
-      "weight": 3
-    },
-    {
-      "text": "Nu definește ce înseamnă „ramurile strategice ale economiei naționale” și nici „motive justificate”, lăsând loc de interpretări arbitrare privind firmele care pot primi prelungirea.",
-      "article": "art. II alin. (1)",
+      "text": "Rezervă avantajul firmelor deja în concordat, cu cerere doar în anul cinci. Nu definește „ramurile strategice” sau criteriile motivelor justificate, permițând interpretări largi și tratamente inegale.",
+      "article": "art. II alin. (1)-(2)",
       "quote": "În cazul operatorilor economici care funcționează în ramurile strategice ale economiei naționale, aflați, la data intrării în vigoare a prezentei legi, într-o procedură de concordat preventiv",
       "weight": 3
     },
     {
-      "text": "Introduce în legea de aprobare a unei ordonanțe despre polițe RCA o regulă fără nicio legătură, despre prelungirea concordatului unor companii, ocolind transparența legislativă.",
-      "article": "art. II",
-      "quote": "durata de derulare a concordatului/planului de restructurare poate fi prelungită, la cererea debitorului, pentru motive justificate, cu cel mult 5 ani.",
+      "text": "Dreptul celor care votează împotrivă de a urmări separat recuperarea poate încuraja votul negativ și poate destabiliza restructurarea aprobată, inclusiv prin cereri de insolvență.",
+      "article": "art. II alin. (3)-(4)",
+      "quote": "Creditorii concordatari/afectați care au votat împotriva prelungirii termenului concordatului preventiv/planului de restructurare",
       "weight": 3
     },
     {
-      "text": "Suprapune confuz termenii din două variante succesive ale legii insolvenței („concordat preventiv/plan de restructurare”), fără să clarifice ce reguli de vot și procedură se aplică.",
-      "article": "art. II alin. (2)-(4)",
-      "quote": "adoptată în condițiile de întocmire și votare a concordatului/planului de restructurare, cu creanțele rămase în sold la data votului.",
+      "text": "Încă cinci ani pot întârzia încasările și reduce valoarea reală recuperată de creditori, inclusiv de stat dacă are creanțe. Lipsesc evaluările costurilor bugetare și ale efectelor asupra concurenței.",
+      "article": "art. II alin. (1)-(3); expunerea de motive, secțiunile 3-4",
+      "quote": "durata de derulare a concordatului/planului de restructurare poate fi prelungită, la cererea debitorului, pentru motive justificate, cu cel mult 5 ani.",
       "weight": 2
     },
     {
-      "text": "Creează o contradicție: deși planul se prelungește cu încă 5 ani prin votul majorității, creditorii care au votat împotrivă pot cere imediat insolvența debitorului, generând blocaje în instanță.",
-      "article": "art. II alin. (3) și (4)",
-      "quote": "inclusiv vor putea formula cereri de deschidere a procedurii insolvenței față de debitor.",
+      "text": "Adaugă reguli despre concordate unei legi privind încetarea polițelor, fără justificarea noii derogări în expunerea de motive. Necesitatea tratamentului special nu poate fi evaluată din motivare.",
+      "article": "art. II, raportat la art. I și la expunerea de motive",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Amânarea încetării menține mai mult timp acoperirea la asigurători în insolvență, inclusiv pentru polițe fără legătură cu RCA. Nu sunt evaluate obligațiile suplimentare de despăgubire și finanțarea lor.",
+      "article": "art. I și articolul unic al OUG; expunerea de motive, secțiunile 3-4",
+      "quote": "Pentru polițele de asigurare/reasigurare, încheiate de societățile de asigurare/reasigurare aflate în procedură de insolvență în derulare la data intrării în vigoare a prezentei ordonanțe de urgență",
       "weight": 2
     }
   ],
   "fix": {
-    "text": "Eliminarea integrală a articolului II, păstrând doar aprobarea Ordonanței de urgență nr. 71/2023 la articolul I.",
+    "text": "Eliminarea art. II ar păstra măsura de protecție a asiguraților și ar înlătura derogarea selectivă privind concordatele; ar rămâne riscul obligațiilor de asigurare prelungite fără evaluarea finanțării.",
     "removes": [
       0,
       1,
       2,
-      3,
-      4
+      3
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
   },
   "quotes": {
     "checked": 8,
-    "verified": 8
+    "verified": 8,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

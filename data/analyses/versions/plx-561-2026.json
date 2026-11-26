@@ -1,37 +1,45 @@
 {
   "slug": "plx-561-2026",
   "billId": "PL-x 561/2026",
-  "updatedAt": "2026-10-29T13:07:09.464Z",
+  "updatedAt": "2026-11-26T13:08:16.975Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L329FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6,
+      "riskScore": 6.5,
       "riskLevel": "yellow",
-      "plainTitle": "Fără permis pentru șoferii nerezidenți care nu plătesc amenda pe loc",
-      "summaryTlDr": "Scopul e legitim, iar mecanismul există și în Italia sau Franța. Textul însă se contrazice la sumă și la durată, nu lămurește ce face Poliția de Frontieră și reține permise străine mai mult decât permite Convenția de la Viena, deci are nevoie de o rescriere serioasă în comisii.",
+      "plainTitle": "Șoferii fără domiciliu în România rămân fără permis până la 3 luni dacă nu plătesc amenda pe loc",
+      "summaryTlDr": "Scopul e legitim și are precedente europene, dar textul e scris în grabă. Reține obligatoriu permisul pentru orice abatere și se contrazice singur la durată și la suma garanției. Poate lovi românii din diaspora pentru amenzi despre care n-au aflat niciodată.",
       "scores": {
-        "agy": 6,
+        "agy": null,
         "claude": 5,
-        "codex": 7
-      }
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/60/1/se638.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Șoferii nerezidenți care nu plătesc amenda pe loc rămân fără permis până la 3 luni",
-      "summaryTlDr": "Problema e reală, iar o garanție pentru nerezidenți a fost acceptată în principiu de CJUE. Textul e însă scris în grabă: alineatele cer sume și durate diferite, plata se poate face doar cu cardul, reținerea la frontieră intră în tensiune cu Convenția de la Viena, iar baza de date pe care se sprijină nu există încă. Merită corectat prin amendamente, nu respins.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Poliția le poate lua permisul șoferilor nerezidenți care nu plătesc amenda pe loc",
+      "summaryTlDr": "Scopul e legitim: amenzile nerezidenților se încasează prost, iar expedierea actelor în străinătate e scumpă. Mecanismul ales are însă probleme serioase. Textul se contrazice singur. Condiționează contestația de o garanție. Ține permisul 3 luni chiar și după ce omul a plecat din țară. Lovește și românii din diaspora și cetățenii UE, fără o analiză de proporționalitate.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
+        "agy": 7,
+        "claude": 6,
         "codex": 8
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,70 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul nu a schimbat nimic de fond: proiectul se consideră adoptat în forma inițiatorului",
-      "summary": "Senatul nu a schimbat nimic de fond: proiectul se consideră adoptat în forma inițială. Diferențele sunt doar de redactare, așa că problemele de dinainte rămân, de exemplu cele două sume diferite de plată și durata neclară a reținerii permisului.",
+      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio schimbare de fond",
+      "summary": "Proiectul a trecut de Senat tacit, prin depășirea termenului, cu aceleași reguli. Rămân reținerea permisului nerezidenților pentru orice abatere, garanția cerută doar lor la contestare și regulile contradictorii despre sumă și durată.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Două sume diferite de plată pentru aceeași situație, șoferul nu știe cât datorează",
-            "major": true,
-            "article": "art. 111¹ alin. (1) lit. b) și alin. (3)"
-          },
-          {
-            "text": "Neclar cât durează reținerea: până la plata integrală sau cel mult 3 luni",
-            "major": true,
-            "article": "art. 111¹ alin. (2) și (4)"
-          },
-          {
-            "text": "Neclar dacă la frontieră permisul se reține doar pentru amenzi vechi, fără act contestabil",
-            "major": true,
-            "article": "art. 111¹ alin. (2)"
-          },
-          {
-            "text": "Reținut la ieșire, permisul rămâne în România, iar mașina blocată la graniță",
-            "major": true,
-            "article": "art. 111¹ alin. (2)"
-          },
-          {
-            "text": "Plata doar electronic, fără obligația de POS: șoferul poate rămâne fără permis",
-            "major": true,
-            "article": "art. 111¹ alin. (3)"
-          },
-          {
-            "text": "Cine vrea să conteste procesul-verbal trebuie să depună garanție pe loc",
-            "major": true,
-            "article": "art. 111¹ alin. (1) lit. b)"
-          },
-          {
-            "text": "Vizează și românii din diaspora și camionagiii străini în tranzit, nu doar turiștii",
+            "text": "Permisul nerezidenților se reține obligatoriu pentru orice contravenție rutieră, oricât de mică",
             "major": true,
             "article": "art. 111¹ alin. (1)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Permisul nu se reține dacă plătești pe loc jumătate din minimul amenzii",
-            "major": true,
-            "article": "art. 111¹ alin. (3)"
           },
           {
-            "text": "Permisul se restituie cel târziu după 3 luni de la reținere",
+            "text": "Criteriul e doar domiciliul: intră și românii stabiliți în străinătate",
             "major": true,
-            "article": "art. 111¹ alin. (4)"
+            "article": "art. 111¹ alin. (1)"
           },
           {
-            "text": "Doar amenzile definitive, neachitate și neprescrise pot duce la reținerea permisului",
+            "text": "Amenzile vechi contează fără verificarea comunicării procesului-verbal către nerezident",
             "major": true,
             "article": "art. 111¹ alin. (1) lit. a)"
           },
           {
-            "text": "Firmele de închiriere și leasing scapă de amendă dacă identifică șoferul nerezident",
+            "text": "Garanție egală cu amenda sau jumătate din minim: textul se contrazice",
+            "major": true,
+            "article": "art. 111¹ alin. (1) lit. b) și alin. (3)"
+          },
+          {
+            "text": "Doar nerezidenții trebuie să depună garanție ca să conteste procesul-verbal",
+            "major": true,
+            "article": "art. 111¹ alin. (1) lit. b)"
+          },
+          {
+            "text": "Durata se contrazice: până la plata integrală sau cel mult 3 luni",
+            "major": true,
+            "article": "art. 111¹ alin. (2) și (4)"
+          },
+          {
+            "text": "Permisul străin rămâne până la 3 luni în România; titularul nu conduce acasă",
+            "major": true,
+            "article": "art. 111¹ alin. (4)"
+          },
+          {
+            "text": "Plata pe loc se poate face exclusiv prin instrumente electronice",
+            "major": false,
+            "article": "art. 111¹ alin. (3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Reținerea cere amenzi vechi definitive și neprescrise sau refuzul plății",
+            "major": true,
+            "article": "art. 111¹ alin. (1)"
+          },
+          {
+            "text": "Reținerea nu se dispune sau încetează la plata a jumătate din minim",
+            "major": true,
+            "article": "art. 111¹ alin. (3)"
+          },
+          {
+            "text": "Permisul se restituie cel târziu după 3 luni, chiar fără plată",
+            "major": true,
+            "article": "art. 111¹ alin. (4)"
+          },
+          {
+            "text": "Firmele de închiriere sau leasing scapă de amendă dacă identifică șoferul nerezident",
             "major": true,
             "article": "art. 111¹ alin. (5)"
           },
           {
-            "text": "Bază de date comună MAI–Finanțe în 6 luni pentru verificarea amenzilor nerezidenților",
+            "text": "Bază de date comună, în timp real, pentru verificarea amenzilor în 6 luni",
             "major": false,
             "article": "art. 111¹ alin. (6)"
           }
@@ -110,13 +123,19 @@
         "partial": false
       },
       "diff": {
-        "added": 8,
-        "removed": 9,
-        "same": 0.38
+        "added": 4,
+        "removed": 4,
+        "same": 0.71
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:07:09.464Z"
+      "schema": 4,
+      "basis": {
+        "a": "aa4e8fc504a69692",
+        "b": "91910225d3e66277",
+        "findings": "ba8d7c2e4056176c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:08:16.975Z"
     }
   ]
 }

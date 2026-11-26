@@ -1,37 +1,45 @@
 {
   "slug": "plx-167-2026",
   "billId": "Pl-x 167/2026",
-  "updatedAt": "2026-10-30T09:11:25.274Z",
+  "updatedAt": "2026-11-26T16:45:58.208Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/100/60/7/pl179.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Comasarea comunelor prin referendum: prag de prezență redus de la 30% la 20%",
-      "summaryTlDr": "Este o inițiativă scurtă și în esență benignă, care urmează recomandările europene de a nu bloca referendumurile prin cvorum ridicat. Are însă o greșeală tehnică serioasă: dacă rămâne pragul de 25% voturi valabile din înscriși, o prezență de 20% nu poate valida niciodată rezultatul, deci legea riscă să nu aibă niciun efect.",
+      "plainTitle": "Referendumul pentru unirea sau separarea comunelor ar fi valabil cu 20% prezență",
+      "summaryTlDr": "Este o schimbare mică și în mare parte rezonabilă: referendumul local pentru comasarea sau separarea localităților ar fi valabil cu 20% prezență în loc de 30%, iar ultimul cuvânt rămâne la Parlament. Problema este redactarea. Derogarea de la «art. 5» în bloc nu spune ce se întâmplă cu pragul de 25% voturi valabile, așa că legea poate ieși fără efect sau poate elimina orice prag de aprobare.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl167_cd167_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Referendumul pentru comasarea sau separarea comunelor ar fi valabil de la 20% prezență, nu de la 30%",
-      "summaryTlDr": "Schimbarea este rezonabilă și merge în direcția recomandată de Comisia de la Veneția, dar e scrisă neglijent. Derogarea generică de la „art. 5” din Legea nr. 3/2000 lasă neclar dacă mai contează pragul de validare de 25% din înscriși, iar de asta depinde dacă legea chiar coboară pragul la 20%.",
+      "plainTitle": "Referendumul local pentru unirea sau separarea comunelor și orașelor ar fi valabil cu doar 20% prezență la vot",
+      "summaryTlDr": "Scopul de a debloca comasările voluntare e legitim, dar textul are o derogare vagă de la „art. 5” din Legea 3/2000. Aceasta fie face pragul de 20% inutil, fie elimină complet pragul de validare a rezultatului. În plus, nu are nicio regulă de tranziție, deși regulile unui referendum nu ar trebui schimbate cu puțin înainte de vot.",
       "scores": {
         "agy": 5,
-        "claude": 3,
+        "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,52 +47,47 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: pragul de 20% pentru referendumul local rămâne la fel ca inițial",
-      "summary": "Textul noului alineat a rămas identic. S-au schimbat doar diacriticele, ghilimelele și formula de adoptare, acum adoptare tacită de Cameră. Problemele inițiale rămân: pragul de validare de 25% nu e lămurit și nu există normă tranzitorie.",
+      "headline": "Text neschimbat: Camera l-a adoptat tacit, în forma inițiatorului, cu pragul de 20% la referendum",
+      "summary": "Conținutul a rămas identic: referendumul local pentru schimbarea limitelor unei comune, oraș sau județ e valabil cu 20% prezență în loc de 30%. Diferă doar formula de adoptare, fiindcă Camera Deputaților l-a adoptat tacit. Neclaritatea despre pragul de 25% rămâne.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Pragul de validare de 25% din Legea 3/2000 nu este tratat",
+            "text": "Derogă de la tot art. 5, fără alineate: neclar dacă pragul de 25% rămâne",
             "major": true,
-            "article": "art. 95 alin. (5)"
+            "article": "art. 95 alin. (5) din OUG nr. 57/2019"
           },
           {
-            "text": "Dacă pragul de 25% cade, circa 10% din înscriși pot decide",
+            "text": "Dacă pragul de 25% cade, circa 10% din alegători ar putea decide",
             "major": true,
-            "article": "art. 95 alin. (5)"
+            "article": "art. 95 alin. (5) din OUG nr. 57/2019"
           },
           {
-            "text": "La prezență de 20–24%, rezultatul poate fi imposibil de validat",
+            "text": "Pragul redus ușurează și desprinderea satelor, contrar motivării despre comasare",
             "major": true,
-            "article": "art. 95 alin. (5)"
+            "article": "art. 95 alin. (4) și (5) din OUG nr. 57/2019"
           },
           {
-            "text": "Se aplică și desprinderii de sate, nu doar comasărilor",
-            "major": true,
-            "article": "art. 95 alin. (5)"
-          },
-          {
-            "text": "Lipsește norma tranzitorie privind data de la care se aplică noul prag",
+            "text": "Dacă pragul de 25% rămâne, coborârea prezenței la 20% nu schimbă practic nimic",
             "major": false,
-            "article": null
+            "article": "art. 95 alin. (5) din OUG nr. 57/2019"
           },
           {
-            "text": "Listele electorale umflate de plecații în străinătate rămân baza de calcul",
+            "text": "Lipsesc dispozițiile tranzitorii: pragul nou s-ar aplica și referendumurilor deja stabilite",
             "major": false,
-            "article": "art. 95 alin. (5)"
+            "article": "art. 95 alin. (5) din OUG nr. 57/2019"
           }
         ],
         "good": [
           {
-            "text": "Prezența minimă scade de la 30% la 20%, ușurând comasarea localităților",
+            "text": "Referendumul rămâne consultativ: orice schimbare de limite cere tot o lege",
             "major": true,
-            "article": "art. 95 alin. (5)"
+            "article": "art. 95 alin. (4) din OUG nr. 57/2019"
           },
           {
-            "text": "Fără impact bugetar direct și fără sarcini noi pentru cetățeni sau IMM-uri",
+            "text": "Prezența minimă mai mică face mai ușor de validat consultarea pentru comasări",
             "major": false,
-            "article": null
+            "article": "art. 95 alin. (5) din OUG nr. 57/2019"
           }
         ],
         "partial": false
@@ -95,8 +98,14 @@
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:16:11.067Z"
+      "schema": 4,
+      "basis": {
+        "a": "a5175dc7879eb6c9",
+        "b": "6c3b01b6a38c0077",
+        "findings": "f75140f4f45bd3dd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:45:58.208Z"
     }
   ]
 }

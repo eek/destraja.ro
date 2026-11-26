@@ -1,37 +1,45 @@
 {
   "slug": "plx-59-2026",
   "billId": "PL-x 59/2026",
-  "updatedAt": "2026-10-29T14:01:10.187Z",
+  "updatedAt": "2026-11-26T12:55:44.555Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/50/9/pl49.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
-      "riskLevel": "yellow",
-      "plainTitle": "Fabrici de armament ale statului, făcute cu parteneri străini și bani UE/NATO, aprobate prin memorandum",
-      "summaryTlDr": "Scopul e legitim și chiar urgent: România are nevoie să producă în țară pulberi, muniție și echipamente, cu bani europeni. Problema e modul: partenerul străin poate primi controlul majoritar al societății mixte cu statul, iar condițiile se aprobă prin memorandum nepublicat. Textul folosește și noțiuni vagi, precum «state cu parteneriate strategice și economice».",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Fabrici de apărare cu parteneri străini: teren de stat fără licitație, bani de la buget și derogări de mediu",
+      "summaryTlDr": "Scopul e legitim și urgent, dar ordonanța acordă un pachet larg de derogări: mediu, expropriere și concesionare directă pe 49 de ani. Mai pune bani publici în societăți conduse de investitori străini, fără regula promisă de recuperare a activelor de stat. Plasele de siguranță descrise în expunerea de motive lipsesc în bună parte din text.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
-        "codex": 4
-      }
+        "agy": null,
+        "claude": 7,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl059_cd059_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
-      "riskLevel": "yellow",
-      "plainTitle": "Fabrici de armament făcute de firmele statului împreună cu investitori străini",
-      "summaryTlDr": "Scopul e legitim și presant: mai multă producție de muniție, pulberi și explozivi în România. Mecanismul este însă opac. Condițiile parteneriatelor se aprobă prin memorandum de Guvern, iar investitorul străin cu participație majoritară poate prelua controlul firmei mixte. Legea nu atinge direct buzunarul cetățenilor, dar lasă aproape totul la discreția Guvernului.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Fabrici de armament cu parteneri străini: teren de stat fără licitație, scutiri de mediu și exproprieri",
+      "summaryTlDr": "Scopul, refacerea industriei de apărare cu bani europeni (SAFE, ASAP), este legitim și urgent. Mecanismul ales are însă un pachet de derogări aproape în alb: concesiuni directe pe 49 de ani, exproprieri și scutiri de evaluare de mediu pentru societăți conduse de investitori străini. Garanțiile promise în expunerea de motive, cum ar fi trecerea investiției la stat, lipsesc din text.",
       "scores": {
-        "agy": 4,
-        "claude": 5,
-        "codex": 4
-      }
+        "agy": 7,
+        "claude": 7,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,57 +47,87 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Adoptată tacit de Cameră: ordonanța pe investiții în apărare rămâne neschimbată",
-      "summary": "Camera Deputaților nu s-a pronunțat la timp, așa că proiectul s-a considerat adoptat tacit, în forma inițială. Ordonanța e aprobată fără nicio modificare, deci rămân aceleași riscuri: investitorul străin majoritar controlează firma mixtă cu statul, iar statul „partener” nu e definit.",
+      "headline": "Adoptat tacit de Cameră, fără modificări: rămân concesiunile directe și exproprierile în bloc",
+      "summary": "Camera a adoptat proiectul tacit, în forma inițială, iar textul ordonanței a rămas neschimbat. Rămân concesionarea directă a bunurilor statului, exproprierea și scutirea de evaluare de mediu în bloc și lipsa regulii că investițiile finanțate de stat revin statului.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Investitorul străin majoritar controlează firma mixtă; textul nu dă statului drept de veto",
+            "text": "Concesionare directă a imobilelor statului, până la 49 de ani, fără licitație",
             "major": true,
-            "article": "art. 3 lit. a)"
+            "article": "art. 13"
           },
           {
-            "text": "Doar firme de stat și investitori străini; capitalul privat românesc e exclus",
+            "text": "Concesiunea fără plafon de suprafață sau valoare și fără publicarea contractului",
             "major": true,
-            "article": "art. 1 alin. (2) lit. a) și c)"
+            "article": "art. 13"
           },
           {
-            "text": "Statul „partener” al investitorului nu e definit și nu are o listă",
+            "text": "Orice investiție calificată devine automat utilitate publică pentru expropriere, fără decizie caz cu caz",
             "major": true,
-            "article": "art. 1 alin. (2) lit. c)"
+            "article": "art. 4"
           },
           {
-            "text": "Firma mixtă, poate controlată de investitor, poate prelua clienții și angajații firmei de stat",
+            "text": "Investițiile sunt scutite automat de evaluarea impactului asupra mediului, ca situații excepționale",
             "major": true,
-            "article": "art. 2 lit. h)"
+            "article": "art. 4"
           },
           {
-            "text": "Riscuri de securitate în negocieri: ministerul doar informează Guvernul, fără blocarea tranzacției",
+            "text": "Regim derogatoriu pentru arii protejate, ape, terenuri agricole și fond forestier",
             "major": true,
-            "article": "art. 2 lit. c)"
+            "article": "art. 4"
           },
           {
-            "text": "Zone de siguranță pot limita terenurile vecine; textul nu arată despăgubiri",
+            "text": "Terenul expropriat poate fi concesionat apoi direct societății mixte, chiar cu investitor străin",
             "major": true,
-            "article": "art. 1 alin. (2) lit. b)"
+            "article": "art. 4 și art. 13"
           },
           {
-            "text": "Condițiile investiției se aprobă prin memorandum, de regulă nepublicat în Monitorul Oficial",
+            "text": "Bani de la buget pentru «plata oricărei cheltuieli», inclusiv TVA, prin majorarea capitalului",
+            "major": true,
+            "article": "art. 7"
+          },
+          {
+            "text": "Investitorul majoritar primește controlul managerial, pe care clauzele de securitate nu-l pot atinge",
+            "major": true,
+            "article": "art. 3 și art. 6"
+          },
+          {
+            "text": "Strategia de management e lăsată investitorului fără condiții, aparent și când e minoritar",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "La încetare acționarii doar negociază; investițiile statului nu trec explicit în proprietatea statului",
+            "major": true,
+            "article": "art. 14"
+          },
+          {
+            "text": "Sancțiunea pentru țintele ratate trimite greșit la art. 12, care tratează auditul",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Fondurile publice verificate doar la cererea ministerului, de o autoritate nenumită",
             "major": false,
-            "article": "art. 2 lit. c)"
-          },
-          {
-            "text": "Adoptată tacit: deputații nu s-au pronunțat, nicio prevedere nu a fost corectată",
-            "major": false,
-            "article": null
+            "article": "art. 12"
           }
         ],
         "good": [
           {
-            "text": "Investiția cere aviz CSAT, examinare CEISD și verificarea de securitate a conducerii",
-            "major": true,
-            "article": "art. 2 lit. d)–e), art. 3 lit. c)"
+            "text": "Redevența se stabilește pe baza unui raport de evaluare",
+            "major": false,
+            "article": "art. 13"
+          },
+          {
+            "text": "Sunt prevăzute clauze de protecție a securității, deși nu ating controlul managerial",
+            "major": false,
+            "article": "art. 6"
+          },
+          {
+            "text": "Societatea are obligație de audit statutar",
+            "major": false,
+            "article": "art. 12"
           }
         ],
         "partial": false
@@ -100,8 +138,14 @@
         "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:50:47.124Z"
+      "schema": 4,
+      "basis": {
+        "a": "c76224d5f8a740dd",
+        "b": "3afc5c7af8b2f7d4",
+        "findings": "2ac899c9c3674602",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:55:44.555Z"
     }
   ]
 }

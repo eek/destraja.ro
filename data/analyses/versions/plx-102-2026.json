@@ -1,37 +1,45 @@
 {
   "slug": "plx-102-2026",
   "billId": "PL-x 102/2026",
-  "updatedAt": "2026-10-29T12:35:03.192Z",
+  "updatedAt": "2026-11-26T13:00:56.767Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L576FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Prețul la gunoi și apă: mai multă putere pentru ANRSC și asociațiile de localități, mai puțină pentru consiliile locale",
-      "summaryTlDr": "Proiectul are ținte reale: tarife blocate în consilii, organizații ale producătorilor care nu finanțează colectarea separată și pierderi mari de apă. Textul e însă scris neglijent și are o problemă constituțională clară: A.N.R.S.C. primește puterea de a aproba și de a modifica, la cererea operatorilor, taxa de salubrizare, o taxă locală pe care Constituția o rezervă consiliilor.",
+      "plainTitle": "Apă și gunoi: ANRSC decide scumpirile, consiliul local nu mai poate refuza",
+      "summaryTlDr": "Sub eticheta «întăririi autorităților locale», proiectul le ia consiliilor locale ultimul cuvânt asupra prețurilor la apă, canal și gunoi și îl dă A.N.R.S.C. și majorității din ADI. Lasă chiar A.N.R.S.C. să ajusteze taxa de salubrizare, în conflict cu art. 139 din Constituție. Are și câștiguri reale pentru consumatori, precum fondul de solidaritate și frâna la scumpiri pentru operatorii ineficienți, dar textul are trimiteri rupte și trebuie reparat în comisii.",
       "scores": {
-        "agy": 7,
+        "agy": null,
         "claude": 6,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/00/2/se106.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.7,
-      "riskLevel": "yellow",
-      "plainTitle": "Tarifele la gunoi și apă: ANRSC și asociațiile de primării decid mai mult, consiliile locale mai puțin",
-      "summaryTlDr": "Unele părți sunt utile: procedura de aprobare a tarifelor devine clară, primarul nu mai poate bloca cererea operatorului, iar instalațiile de tratare mecanobiologică intră în lege. Problema este că ANRSC primește dreptul de a aproba și ajusta taxa de salubrizare la cererea operatorilor, deși Constituția lasă taxele locale consiliilor alese. Textul are și trimiteri greșite și o sancțiune automată pentru organizațiile de reciclare.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Tarifele la apă, canalizare și gunoi trec în mâna A.N.R.S.C.; primăriile nu le mai pot refuza",
+      "summaryTlDr": "Proiectul se prezintă ca o întărire a autorităților locale, dar mută la A.N.R.S.C. decizia reală asupra tarifelor și chiar asupra taxei de salubrizare și elimină dreptul consiliilor de a refuza scumpirile. Textul e și incoerent: aceeași competență tarifară e dată simultan mai multor autorități, iar unele trimiteri duc la dispoziții abrogate sau inexistente.",
       "scores": {
-        "agy": 7,
+        "agy": 8,
         "claude": 6,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,99 +47,145 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului; textul nu s-a schimbat pe fond",
-      "summary": "Senatul nu a modificat proiectul: acesta s-a considerat adoptat tacit în forma inițială, iar diferențele sunt doar de redactare. Rămân aceleași probleme, de pildă A.N.R.S.C. poate crește taxa de salubrizare fără votul consiliului local.",
+      "headline": "Senatul l-a adoptat tacit, cu același text: consiliile tot pierd controlul asupra tarifelor",
+      "summary": "Senatul nu a votat proiectul: l-a adoptat tacit, cu același text ca inițial; diferențele sunt doar corecturi de scriere. Rămân problemele: ANRSC aprobă tarifele și taxa locală de salubrizare, consiliile pierd dreptul de refuz, iar ADI poate impune tarife comunelor care votează contra.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "A.N.R.S.C. ajustează taxa de salubrizare la cererea operatorilor, fără votul consiliului local",
+            "text": "ANRSC, autoritate centrală, aprobă ajustarea taxei locale de salubrizare",
             "major": true,
-            "article": "art. II pct. 7 și pct. 10 (art. 11 alin. 4 lit. c¹, art. 35 alin. 8 din Legea 10"
+            "article": "art. II pct. 7 și 10 (art. 11 alin. (4) lit. c¹), art. 35 alin. (8) din Legea 10"
           },
           {
-            "text": "Colectorii plătesc depozitele și stațiile doar la tarife aprobate de consilii sau ADI",
+            "text": "Consiliile locale pierd dreptul de a refuza justificat prețurile și tarifele propuse",
             "major": true,
-            "article": "art. II pct. 8 (art. 20 din Legea 101/2006)"
+            "article": "art. I pct. 2 și art. II pct. 5"
           },
           {
-            "text": "Ajustările prețului la apă le aprobă A.N.R.S.C., nu consiliul local sau ADI",
+            "text": "ANRSC aprobă tarifele de salubrizare la cererea operatorilor, fără condiția pasivității locale",
             "major": true,
-            "article": "art. III pct. 10, 11, 13 și 23 (art. 35 alin. 4, 5¹, 8¹, art. 36⁷ alin. 2 din Le"
+            "article": "art. II pct. 6 și 16 (art. 11 alin. (4) lit. c), art. 56 alin. (1) din Legea 101"
           },
           {
-            "text": "În ADI, tarifele se aprobă cu majoritatea celor prezenți și obligă și opozanții",
+            "text": "Dublă aprobare a tarifelor: consiliul sau ADI votează doar după decizia ANRSC",
             "major": true,
-            "article": "art. II pct. 3 și pct. 15 (art. 6 alin. 3, art. 45 alin. 7 din Legea 101/2006)"
+            "article": "art. I pct. 4; art. II pct. 14 și 15 (art. 43 alin. (6)-(7), art. 45 din Legea 1"
           },
           {
-            "text": "Primarul inițiază obligatoriu hotărârea de tarif în 5 zile, fără drept de respingere",
-            "major": false,
-            "article": "art. II pct. 15 (art. 45 alin. 2-3 din Legea 101/2006)"
+            "text": "ADI aprobă tarifele cu majoritate simplă, obligatorii și pentru UAT-urile care votează contra",
+            "major": true,
+            "article": "art. II pct. 15 (art. 45 alin. (7) din Legea 101/2006)"
           },
           {
-            "text": "Depozitele și stațiile județului pot fi delegate numai prin ADI din care face parte",
-            "major": false,
-            "article": "art. II pct. 4 (art. 7 alin. 4 din Legea 101/2006)"
+            "text": "Hotărârile ADI pe salubrizare se iau cu majoritatea asociaților prezenți",
+            "major": true,
+            "article": "art. II pct. 3 (art. 6 alin. (3) din Legea 101/2006)"
           },
           {
-            "text": "Art. 45 alin. (5) trimite la un alin. (9) care nu există",
-            "major": false,
-            "article": "art. II pct. 15 (art. 45 alin. 5 din Legea 101/2006)"
+            "text": "Condiția mandatului special din partea consiliilor dispare la aprobarea tarifelor prin ADI",
+            "major": true,
+            "article": "art. II pct. 8 și 15 (art. 20, art. 45 alin. (2) din Legea 101/2006)"
           },
           {
-            "text": "Termenul de 60 de zile nu acoperă ADI și nu are consecință la depășire",
-            "major": false,
-            "article": "art. II pct. 15 (art. 45 alin. 6 din Legea 101/2006)"
+            "text": "ADI, asociație de drept privat, poate calcula și aproba taxa de salubrizare",
+            "major": true,
+            "article": "art. II pct. 13 (art. 41 alin. (4) din Legea 101/2006)"
           },
           {
-            "text": "Art. 10 alin. (5) se contrazice și trimite la o literă abrogată",
+            "text": "La apă-canal, ajustările ulterioare ale prețurilor le aprobă ANRSC, nu autoritățile locale",
+            "major": true,
+            "article": "art. III pct. 10, 11, 13, 14 și 23 (art. 35, 36, 36⁷ din Legea 241/2006)"
+          },
+          {
+            "text": "Trimiteri rămase la refuzul justificat și la art. 9 alin. (2) lit. g) abrogat",
             "major": false,
-            "article": "art. I pct. 3 (art. 10 alin. 5 din Legea 51/2006)"
+            "article": "art. I pct. 3; art. II pct. 15 (art. 45 alin. (5)-(6) din Legea 101/2006)"
+          },
+          {
+            "text": "Art. 45 alin. (5) trimite la termenul din alin. (9), care nu există",
+            "major": false,
+            "article": "art. II pct. 15"
+          },
+          {
+            "text": "Niciun termen pentru votul pe tarife când decide adunarea generală a ADI",
+            "major": false,
+            "article": "art. II pct. 15 (art. 45 alin. (6) din Legea 101/2006)"
+          },
+          {
+            "text": "Lit. i) a art. 8 alin. (3) e și nedelegabilă, și condiționată de mandat",
+            "major": false,
+            "article": "art. I pct. 3 (art. 10 alin. (5) din Legea 51/2006)"
           }
         ],
         "good": [
           {
-            "text": "Fond de solidaritate obligatoriu când apa și canalizarea trec de 3% din venitul mediu",
+            "text": "Fond de solidaritate obligatoriu când apa costă peste 3% din venitul gospodăriei medii",
             "major": true,
-            "article": "art. III pct. 5 (art. 12¹ alin. 9 din Legea 241/2006)"
+            "article": "art. III pct. 5 (art. 12¹ alin. (9) din Legea 241/2006)"
           },
           {
-            "text": "Taxa pentru reciclabile scade cu sumele încasate de la organizațiile producătorilor",
+            "text": "Banii plătiți de producători pentru ambalaje reduc taxa de salubrizare a gospodăriilor",
             "major": true,
-            "article": "art. II pct. 13 (art. 41 alin. 4 din Legea 101/2006)"
-          },
-          {
-            "text": "Organizațiile de răspundere extinsă care nu contractează își pierd licența în 30 de zile",
-            "major": true,
-            "article": "art. II pct. 12 (art. 40 alin. 3¹ din Legea 101/2006)"
-          },
-          {
-            "text": "A.N.R.S.C. amână ajustările anuale de tarif dacă operatorul ratează repetat obiectivele",
-            "major": true,
-            "article": "art. III pct. 24 (art. 36⁷ alin. 2¹ din Legea 241/2006)"
+            "article": "art. II pct. 13 (art. 41 alin. (2) și (4) din Legea 101/2006)"
           },
           {
             "text": "Operatorii mari de apă trebuie să prezinte plan de reducere a pierderilor la 20%",
             "major": true,
-            "article": "art. III pct. 19 (art. 36³ alin. 5 din Legea 241/2006)"
+            "article": "art. III pct. 19 (art. 36³ alin. (5) din Legea 241/2006)"
           },
           {
-            "text": "Utilizatorii și asociațiile lor trebuie informați și consultați despre strategiile serviciului",
+            "text": "ANRSC amână ajustările anuale de tarife dacă operatorul nu-și atinge obiectivele",
+            "major": true,
+            "article": "art. III pct. 24 (art. 36⁷ alin. (2¹) din Legea 241/2006)"
+          },
+          {
+            "text": "Licența organizațiilor producătorilor care nu încheie contracte cu localitățile se retrage în 30 zile",
+            "major": true,
+            "article": "art. II pct. 12 (art. 40 alin. (3¹) din Legea 101/2006)"
+          },
+          {
+            "text": "Operatorul primește investițiile neamortizate dacă contractul încetează fără vina lui",
+            "major": true,
+            "article": "art. II pct. 11 (art. 37 alin. (4) din Legea 101/2006)"
+          },
+          {
+            "text": "Sunt interzise înțelegerile între operatori privind tarifele de sortare, tratare și depozitare",
+            "major": true,
+            "article": "art. II pct. 8 (art. 20 din Legea 101/2006)"
+          },
+          {
+            "text": "Primarul sau consiliul director nu pot respinge singuri cererea de aprobare a tarifelor",
             "major": false,
-            "article": "art. III pct. 7 (art. 14 lit. f din Legea 241/2006)"
+            "article": "art. II pct. 15 (art. 45 alin. (2) din Legea 101/2006)"
+          },
+          {
+            "text": "Termene: 5 zile lucrătoare pentru inițiere, 60 de zile pentru votul consiliului",
+            "major": false,
+            "article": "art. II pct. 15 (art. 45 alin. (3) și (6) din Legea 101/2006)"
+          },
+          {
+            "text": "Utilizatorii și asociațiile lor trebuie informați și consultați despre strategiile serviciului de apă",
+            "major": false,
+            "article": "art. III pct. 7 (art. 14 lit. f) din Legea 241/2006)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 96,
-        "removed": 123,
-        "same": 0.22
+        "added": 28,
+        "removed": 23,
+        "same": 0.83
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:35:03.192Z"
+      "schema": 4,
+      "basis": {
+        "a": "5a1c5f2b187bcab9",
+        "b": "7198b01432e84902",
+        "findings": "ecd5fb763a3b91d2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:00:56.767Z"
     }
   ]
 }

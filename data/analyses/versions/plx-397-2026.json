@@ -1,37 +1,45 @@
 {
   "slug": "plx-397-2026",
   "billId": "PL-x 397/2026",
-  "updatedAt": "2026-10-29T12:30:04.662Z",
+  "updatedAt": "2026-11-26T15:05:19.001Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L176FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Scutiri de taxe pentru fabricile care transformă gazul românesc în îngrășăminte, plastic și chimicale",
-      "summaryTlDr": "Ideea de politică industrială e legitimă și are susținere din toate partidele mari, dar textul pare scris în grabă. Scutirea de impozit pe profit nu are plafon, termen-limită sau obligația de a păstra investiția, iar clauza de ajutor de stat lipsește tocmai la măsurile cele mai costisitoare. Cetățenii nu sunt loviți direct, dar costul bugetar nu e estimat și firmele riscă să returneze ajutorul.",
+      "plainTitle": "Reduceri de impozite pentru fabricile care transformă gazul în îngrășăminte, plastic și alte chimicale",
+      "summaryTlDr": "Scopul e legitim: mai multă valoare din gazul românesc. Textul e însă scris în grabă: o scutire de impozit pe profit cu contur vag, cumulabilă cu o amortizare de 65% fără limită în timp, fără cost bugetar estimat și cu risc real de ajutor de stat ilegal, pe care l-ar returna chiar firmele beneficiare.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
+        "agy": null,
+        "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/90/7/se432.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Scutiri de impozite pentru fabricile chimice care folosesc gaz natural",
-      "summaryTlDr": "Obiectivul economic e legitim și are susținerea tuturor partidelor, dar textul e scris în grabă. Scutirea de impozit pe profit nu are plafon, nu definește investiția și nu are condiția de ajutor de stat pe care o promite chiar Expunerea de motive. Cetățenii nu sunt loviți direct, dar costul pentru buget nu e cuantificat, iar firmele riscă să fie obligate să returneze ajutorul.",
+      "plainTitle": "Scutiri de impozit pentru fabricile care transformă gazul în îngrășăminte, plastice și chimicale",
+      "summaryTlDr": "Scopul este legitim: să facem produse în țară din gazul nostru, nu doar să-l vindem brut. Textul este însă scris în grabă. Scutirea de impozit pe profit e vagă, nu are plafon, nu cere păstrarea investiției și nu are nicio garanție de ajutor de stat. Astfel riscă fie să nu poată fi aplicată, fie să fie recuperată de la firme la cererea Comisiei Europene.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
+        "agy": 6,
+        "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,39 +47,28 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a corectat doar numerotarea; scutirile fiscale pentru industria chimică au rămas la fel",
-      "summary": "Față de forma inițiatorului, Senatul a corectat doar numerotarea alineatelor și literelor și o trimitere la Legea fondului funciar. Scutirea de impozit pe profit, amortizarea de 65% în primul an și scutirile locale au rămas identice, cu aceleași probleme.",
+      "headline": "Senatul a corectat doar numerotări și o trimitere; avantajele fiscale pentru chimie rămân aceleași",
+      "summary": "Senatul a păstrat neschimbate scutirea profitului investit, amortizarea de 65% în primul an și scutirile locale. A corectat numerotări și a mutat trimiterea din Legea fondului funciar la art. 92¹, care trebuie verificat.",
       "changes": [
         {
-          "title": "Scutirea de impozit pe profit, numerotată corect",
-          "text": "Art. I pct. 1: alineatul nou din art. 22 Cod fiscal apare acum ca (1²), cum anunță textul, nu ca (2²). Conținutul scutirii a rămas identic.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)",
-          "before": "(2²) Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție.",
-          "after": "(1²) Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Literele noi la impozitele locale, corectate",
-          "text": "Art. I pct. 3–4: scutirea de impozit pe teren este acum lit. n), cum se anunță, nu r), iar trimiterea „și)” a devenit „ș)”. Scutirile locale nu s-au schimbat.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. I pct. 3–4 (art. 456 și art. 464 Cod fiscal)",
-          "before": "r) terenurile aferente clădirilor utilizate în industria chimică bazată pe gaze naturale",
-          "after": "n) terenurile aferente clădirilor utilizate în industria chimică bazată pe gaze naturale",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
           "title": "Altă trimitere în Legea fondului funciar",
-          "text": "Art. II: excepția pentru amplasarea obiectivelor chimice se introduce acum la art. 92¹ alin. (2) din Legea nr. 18/1991, nu la art. 92 alin. (6). Textul literei d) e același.",
+          "text": "Scutirea pentru scoaterea terenurilor din circuitul agricol se introduce acum la art. 92¹ alin. (2), nu la art. 92 alin. (6), din Legea 18/1991. Noua trimitere trebuie verificată.",
           "effect": "neutru",
           "major": false,
           "article": "art. II",
-          "before": "La articolul 92 alineatul (6) din Legea fondului funciar nr.18/1991",
-          "after": "La articolul 92¹ alineatul (2) din Legea fondului funciar nr.18/1991",
+          "before": "Art. II. – La articolul 92 alineatul (6) din Legea fondului funciar nr.18/1991",
+          "after": "Art.II.- La articolul 92¹ alineatul (2) din Legea fondului funciar nr.18/1991",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Numerotări greșite corectate, fără schimbare de conținut",
+          "text": "Scutirea profitului devine alin. (1²) al art. 22, iar scutirea la teren devine lit. n), cum anunțau textele introductive. Conținutul a rămas același.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. I pct. 1 și pct. 4",
+          "before": "(2²) Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție.",
+          "after": "(1²) Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -79,93 +76,89 @@
       "remaining": {
         "problems": [
           {
-            "text": "Scutirea pe profit nu are plafon, termen-limită sau obligația de a păstra activele",
+            "text": "Scutirea profitului investit nu spune ce profit, în ce active și de când",
             "major": true,
             "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)"
           },
           {
-            "text": "Nu spune în ce active trebuie investit profitul scutit",
+            "text": "Scutirea profitului nu are plafon, obligație de păstrare a activelor sau sancțiune",
             "major": true,
             "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)"
           },
           {
-            "text": "Neclar dacă e scutit tot profitul sau doar suma investită",
-            "major": true,
-            "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)"
-          },
-          {
-            "text": "Poate fi scutit și profitul din alte activități, ca extracția gazelor, investit în chimie",
-            "major": true,
-            "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)"
-          },
-          {
-            "text": "„Prima investiție” nu e definită, deci nu e clar de când curg cei 5 ani",
-            "major": true,
-            "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)"
-          },
-          {
-            "text": "Amortizarea de 65% în primul an s-ar putea aplica și clădirilor",
+            "text": "Amortizarea de 65% în primul an e permanentă și poate cuprinde clădirile",
             "major": true,
             "article": "art. I pct. 2 (art. 28 alin. (8⁴) Cod fiscal)"
           },
           {
-            "text": "Lipsește condiția ajutorului de stat la scutirea pe profit, amortizare și art. II",
+            "text": "Scutirea profitului și amortizarea de 65% se pot cumula pe aceeași investiție",
             "major": true,
-            "article": "art. I pct. 1–2, art. II"
+            "article": "art. I pct. 1–2 (art. 22 alin. (9), art. 28 alin. (8⁴))"
           },
           {
-            "text": "Scutirile locale, decise de consilii, reduc veniturile localităților cu combinate",
+            "text": "Noua lit. t) ar redirecționa trimiterea din art. 464 lit. m) pentru monumente istorice",
             "major": true,
-            "article": "art. I pct. 3–4 (art. 456 și art. 464 Cod fiscal)"
+            "article": "art. I pct. 3 (art. 456 alin. (2) lit. t))"
           },
           {
-            "text": "„Investiții noi” și „data investiției” sunt nedefinite și nepotrivite cu restul art. 28",
+            "text": "Scutirea taxelor de scoatere din circuitul agricol reduce resursele pentru ameliorarea fondului funciar",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Amortizarea folosește „data investiției”, restul articolului „data intrării în patrimoniu”",
             "major": false,
             "article": "art. I pct. 2 (art. 28 alin. (8⁴) Cod fiscal)"
           },
           {
-            "text": "Perioada de cel mult 5 ani a scutirilor locale nu are punct de plecare",
+            "text": "Scutirile locale de cel mult 5 ani nu au moment de început",
             "major": false,
-            "article": "art. I pct. 3–4 (art. 456 și art. 464 Cod fiscal)"
+            "article": "art. I pct. 3–4 (art. 456 lit. t), art. 464 lit. n))"
+          },
+          {
+            "text": "Trimiterea la art. 92¹ alin. (2) din Legea 18/1991 trebuie verificată",
+            "major": false,
+            "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Art. III definește investițiile vizate: chimie de bază din gaz, de firme din domeniu",
+            "text": "Scutirile de impozit pe clădiri și teren rămân la decizia consiliilor locale",
             "major": true,
+            "article": "art. I pct. 3–4 (art. 456 lit. t), art. 464 lit. n))"
+          },
+          {
+            "text": "Scutirile locale durează cel mult 5 ani și respectă regulile ajutorului de stat",
+            "major": true,
+            "article": "art. I pct. 3–4 (art. 456 lit. t), art. 464 lit. n))"
+          },
+          {
+            "text": "Legea definește ce înseamnă investiții în industria chimică bazată pe gaze naturale",
+            "major": false,
             "article": "art. III"
           },
           {
-            "text": "Numerotarea alineatelor și literelor noi se potrivește acum cu textul introdus",
+            "text": "Norme de aplicare în 60 de zile, intrare în vigoare de la 1 ianuarie",
             "major": false,
-            "article": "art. I pct. 1, 3–4"
-          },
-          {
-            "text": "Scutirile locale au limită de 5 ani și respectă regulile ajutorului de stat",
-            "major": false,
-            "article": "art. I pct. 3–4 (art. 456 și art. 464 Cod fiscal)"
-          },
-          {
-            "text": "Guvernul trebuie să adopte normele de aplicare în 60 de zile",
-            "major": false,
-            "article": "art. IV"
-          },
-          {
-            "text": "Legea intră în vigoare la 1 ianuarie a anului următor publicării",
-            "major": false,
-            "article": "art. V"
+            "article": "art. IV–V"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 15,
-        "removed": 16,
-        "same": 0.12
+        "added": 13,
+        "removed": 12,
+        "same": 0.43
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:27:37.907Z"
+      "schema": 4,
+      "basis": {
+        "a": "9e1fb48019206bd4",
+        "b": "ab1b4b8f6e4e173d",
+        "findings": "05ee1c441bc6de1e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:05:19.001Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-467-2026",
   "billId": "PL-x 467/2026",
-  "updatedAt": "2026-10-29T13:10:45.323Z",
+  "updatedAt": "2026-11-26T15:08:28.852Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L272FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Anchetatorii pot cere datele tale online direct de la furnizorii din UE (și invers)",
-      "summaryTlDr": "Lege tehnică și necesară. Pune în practică un regulament UE deja aplicabil și păstrează judecătorul pentru datele de trafic și conținut. Garanțiile pentru omul vizat sunt însă subțiri: contestația se face în 3 zile, nu oprește nimic și nu spune ce se întâmplă cu datele dacă o câștigi.",
+      "plainTitle": "Date de la Google, Meta & co. pentru dosare penale: cine le cere, cum le contești și ce amenzi iau furnizorii",
+      "summaryTlDr": "Este o lege tehnică și necesară, care pune un judecător înaintea accesului la mesaje și date de trafic. Are însă trei scăpări serioase: o clauză de urgență confuză, o contestație de 3 zile fără efect clar și o procedură pentru conflicte cu legi din afara UE care contrazice Regulamentul. Trebuie reparată, nu respinsă.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/60/7/se515.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Procurorii și judecătorii pot cere direct firmelor de internet din UE datele tale",
-      "summaryTlDr": "Lege tehnică și în mare parte necesară: pune în aplicare un regulament UE care se aplică deja din 18 august 2026, iar România e în întârziere. Are însă o clauză de urgență scrisă confuz (art.4 alin.(2)), care poate fi citită ca acces fără judecător la trafic și conținut. Are și o contestație de doar 3 zile, fără efect clar dacă e admisă.",
+      "plainTitle": "Cum obțin procurorii și judecătorii date de la Google, Meta & co. direct, oriunde în UE",
+      "summaryTlDr": "Este o lege tehnică și necesară. Fără ea, Regulamentul e-evidence, aplicabil de la 18 august 2026, nu poate funcționa în România. Are însă trei puncte slabe: o excepție de urgență redactată confuz, care poate fi citită ca permițând procurorului să ceară date de trafic și conținut fără judecător, o amendă cu minim fix de 100.000 lei fără criterii de individualizare și o contestație care nu spune ce se întâmplă cu datele dacă persoana câștigă.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,114 +47,100 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului fără schimbări de fond, doar corecturi de redactare",
-      "summary": "Senatul a păstrat forma inițiatorului. S-au corectat doar greșeli de scriere („invoice”, „consultârilor”), „patru luni” a devenit „4 luni” și s-a schimbat formatarea trimiterilor. Problemele rămân, mai ales excepția de urgență neclară și lipsa efectelor unei contestații admise.",
+      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond, doar corecturi de redactare",
+      "summary": "Senatul a păstrat fondul proiectului. A corectat doar greșeli de scriere și a scris „4 luni” în loc de „patru luni”. Riscurile rămân aceleași, inclusiv clauza de urgență neclară din art. 4 și amenda minimă de 100.000 lei pentru furnizori.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Excepția de urgență e vagă și trimite la ordine emise oricum fără judecător",
+            "text": "Urgența din art. 4 poate permite procurorului să ia trafic și conținut fără judecător",
             "major": true,
-            "article": "art. 4 alin. (2)"
+            "article": "art. 4"
           },
           {
-            "text": "Pragul pentru accesul la e-mailuri și fișiere e neclar: trimite la art. 152 CPP",
+            "text": "Pentru datele de conținut, trimiterea la art. 152 CPP lasă condițiile neclare",
             "major": true,
-            "article": "art. 4 alin. (1) lit. a)"
+            "article": "art. 4"
           },
           {
-            "text": "Admiterea contestației nu duce expres la ștergerea datelor sau interdicția folosirii lor",
+            "text": "Legea nu spune ce se întâmplă cu datele dacă contestația persoanei e admisă",
             "major": true,
             "article": "art. 7"
           },
           {
-            "text": "Amenda minimă de 100.000 lei e aceeași pentru orice furnizor, indiferent de mărime",
+            "text": "Informarea persoanei vizate nu are în lege termen sau condiții de amânare",
             "major": true,
-            "article": "art. 8 alin. (8)"
+            "article": "art. 7"
           },
           {
-            "text": "Confirmarea și infirmarea vizează doar divulgarea, deși urgența include și păstrarea",
-            "major": false,
-            "article": "art. 4 alin. (5)-(6)"
+            "text": "Amendă minimă de 100.000 lei pentru orice furnizor, fără criterii de individualizare",
+            "major": true,
+            "article": "art. 8"
           },
           {
-            "text": "Nu se definește ce înseamnă „restricționarea utilizării” datelor la infirmare",
-            "major": false,
-            "article": "art. 4 alin. (6)"
+            "text": "Nu e clar că un judecător controlează amenda aplicată de procuror",
+            "major": true,
+            "article": "art. 8"
           },
           {
-            "text": "Nu se spune ce verifică judecătorul: legalitate, necesitate sau proporționalitate",
+            "text": "Doar 3 zile pentru contestație, care nu oprește transmiterea datelor",
             "major": false,
             "article": "art. 7"
           },
           {
-            "text": "Termen scurt de 3 zile, iar contestația nu suspendă divulgarea datelor",
+            "text": "Confirmarea judecătorului la ordinele de urgență poate întârzia până la 72 de ore",
             "major": false,
-            "article": "art. 7 alin. (2)"
-          },
-          {
-            "text": "Contestația în urmărire penală ajunge la un judecător de aceeași instanță, fără incompatibilitate expresă",
-            "major": false,
-            "article": "art. 7 alin. (3)"
-          },
-          {
-            "text": "În urgență se cere traducere doar în română, ceea ce poate încetini cazul",
-            "major": false,
-            "article": "art. 6 alin. (8)"
+            "article": "art. 4"
           }
         ],
         "good": [
           {
-            "text": "Datele de trafic și conținut cer încheierea unui judecător sau a instanței",
+            "text": "Datele de trafic și conținutul se cer doar cu încheierea unui judecător",
             "major": true,
-            "article": "art. 4 alin. (1)"
+            "article": "art. 4"
           },
           {
-            "text": "Ordinele de urgență trebuie confirmate de judecător, altfel se retrag și datele se șterg",
+            "text": "Și părțile, inclusiv apărarea, pot cere emiterea ordinelor europene",
             "major": true,
-            "article": "art. 4 alin. (3)-(6)"
+            "article": "art. 2"
           },
           {
-            "text": "Persoana vizată poate contesta divulgarea datelor la judecător, cu citarea ei",
+            "text": "Dacă judecătorul infirmă ordinul de urgență, datele obținute se șterg sau se restricționează",
+            "major": true,
+            "article": "art. 4"
+          },
+          {
+            "text": "Persoana ale cărei date sunt cerute poate contesta divulgarea la un judecător",
             "major": true,
             "article": "art. 7"
           },
           {
-            "text": "Parchetele și instanțele române pot refuza sau condiționa folosirea datelor cerute din străinătate",
-            "major": true,
-            "article": "art. 6 alin. (3)"
-          },
-          {
-            "text": "Furnizorii pot formula obiecții și cere control judiciar la obligații contradictorii",
-            "major": true,
-            "article": "art. 8-9"
-          },
-          {
-            "text": "Termene clare pentru ordinele străine: 10 zile, 96 de ore în urgență, consultare prealabilă",
+            "text": "Furnizorul poate cere control judecătoresc în caz de obligații contradictorii",
             "major": false,
-            "article": "art. 6 alin. (5)-(7)"
+            "article": "art. 9"
           },
           {
-            "text": "Păstrarea și datele de abonat urmează aceleași reguli ca în procedurile românești",
+            "text": "Autoritățile române pot refuza ordine străine pe motivele prevăzute de Regulament",
             "major": false,
-            "article": "art. 2-3"
-          },
-          {
-            "text": "Ordinele emise înainte de lege rămân supuse regulilor în vigoare la primirea lor",
-            "major": false,
-            "article": "art. 11"
+            "article": "art. 6"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 42,
-        "removed": 41,
-        "same": 0.45
+        "added": 12,
+        "removed": 10,
+        "same": 0.84
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:10:45.323Z"
+      "schema": 4,
+      "basis": {
+        "a": "e6aa4dc08c2ded69",
+        "b": "6255cb0be73d91ea",
+        "findings": "ed25b4c8707ef0a1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:08:28.852Z"
     }
   ]
 }

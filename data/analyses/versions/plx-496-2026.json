@@ -1,37 +1,45 @@
 {
   "slug": "plx-496-2026",
   "billId": "PL-x 496/2026",
-  "updatedAt": "2026-10-29T12:52:07.785Z",
+  "updatedAt": "2026-11-26T15:11:01.310Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L399FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Farmaciile și drogheriile se autorizează online, fără dosar pe hârtie",
-      "summaryTlDr": "În esență, legea e utilă: autorizarea farmaciilor trece pe o platformă a Ministerului Sănătății, iar statul ia singur din registre actele pe care le are deja. Primește galben din cauza redactării: ministerul nu are termen pentru validarea cererii, solicitantul are termene scurte urmate de clasare, iar datele persoanelor din platformă pot fi verificate oricând, fără limite stabilite în lege.",
+      "riskScore": 5.5,
+      "riskLevel": "yellow",
+      "plainTitle": "Farmaciile și drogheriile se autorizează pe o platformă online, iar cele existente trebuie să se înroleze rapid",
+      "summaryTlDr": "Digitalizarea e utilă: statul își ia singur din registre actele pe care le cerea pe hârtie. Capcana e în tranziție. Farmaciile existente au un termen scurt și neclar, normele de aplicare pot veni după expirarea lui, iar cine nu se înrolează la timp pierde de drept contractul cu casa de sănătate.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/90/6/se558.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Autorizarea farmaciilor și drogheriilor trece online, fără dosar pe hârtie",
-      "summaryTlDr": "Este o lege utilă de digitalizare. Farmaciile își cer autorizația pe o platformă a Ministerului Sănătății, iar statul preia singur datele din propriile registre. Problemele sunt de redactare: termenele încep să curgă doar după o validare a ministerului pentru care legea nu fixează niciun termen, unele formulări sunt ambigue și multe detalii sunt lăsate pe seama normelor.",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Autorizarea farmaciilor și drogheriilor trece pe o platformă online a Ministerului Sănătății",
+      "summaryTlDr": "În esență e o lege utilă de debirocratizare: dispar dosarul pe hârtie și o mare parte din actele pe care statul le are deja. Are însă câteva capcane: un termen-cheie fără plafon, un cost nou pentru schița spațiului și sancțiuni dure, inclusiv suspendarea contractelor CNAS, pentru farmaciile existente care nu se înrolează la timp.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 6,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,61 +47,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Farmacia vândută sau adjudecată în insolvență nu mai pierde autorizația la radierea punctului de lucru",
-      "summary": "Acum, farmaciile vândute sau adjudecate în insolvență nu pierd autorizația la radierea punctului de lucru, firmele pot avea mai mulți împuterniciți, iar datele se preiau în aceeași zi. Validarea de către minister rămâne fără termen în lege.",
+      "headline": "Farmaciile vândute sau preluate din insolvență nu mai pierd autorizația la radierea punctului de lucru",
+      "summary": "Senatul a adăugat protecții: autorizația nu se mai anulează când farmacia e vândută sau preluată din insolvență, iar contractele cu casa de asigurări se suspendă doar din vina firmei. Rămân validarea fără termen și suspendarea pentru erori din registre.",
       "changes": [
         {
-          "title": "Vânzarea farmaciei nu mai duce la pierderea autorizației",
-          "text": "La art. 22 lit. g), radierea punctului de lucru nu mai anulează autorizația dacă farmacia e vândută prin fondul de comerț sau adjudecată în insolvență, în condițiile din norme.",
+          "title": "Vânzarea farmaciei nu mai duce la anularea autorizației",
+          "text": "Art. 22 lit. g): radierea punctului de lucru nu mai anulează autorizația dacă farmacia e vândută prin fondul de comerț sau adjudecată în insolvență, în condițiile din norme.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 22 lit. g)",
-          "before": "în cazul radierii punctului de lucru la adresa căruia este autorizată unitatea farmaceutică",
-          "after": "unitatea farmaceutică, cu excepția situațiilor în care aceasta face obiectul unei tranzacții privind transferul autorizației către o altă persoană juridică, prin vânzarea-cumpărarea fondului de comerț sau prin adjudecare în cadrul procedurii de insolvență",
+          "before": "g) în cazul radierii punctului de lucru la adresa căruia este autorizată unitatea farmaceutică;",
+          "after": "cu excepția situațiilor în care aceasta face obiectul unei tranzacții privind transferul autorizației către o altă persoană juridică, prin vânzarea-cumpărarea fondului de comerț sau prin adjudecare în cadrul procedurii de insolvență",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Firmele pot avea mai mulți împuterniciți pe platformă",
-          "text": "Inițial, înregistrarea o făcea reprezentantul legal sau un împuternicit. Acum sunt permiși 2 împuterniciți până la 15 puncte de lucru și încă unul peste, dar formula e neclară.",
+          "title": "Contractele cu casa se suspendă doar din vina firmei",
+          "text": "Art. II alin. (6): scoaterea din lista oficială și suspendarea contractelor cu casele de asigurări pentru neînrolare se aplică doar dacă întârzierea e din motive imputabile societății.",
           "effect": "mai_bine",
-          "major": false,
-          "article": "art. 10 alin. (3)",
-          "before": "(3) Înregistrarea pe platformă se realizează de către reprezentantul legal al societății sau împuternicitul acestuia, prin accesarea link-ului dedicat",
-          "after": "sau de către împuternicitul/ împuterniciții acestuia, respectiv 2 împuterniciți pentru până la 15 puncte de lucru și un nou împuternicit, pentru peste 15 puncte de lucru",
+          "major": true,
+          "article": "art. II alin. (6)",
+          "before": "(6) În cazul neîndeplinirii obligației prevăzute la alin. (1), unitatea farmaceutică nu este preluată în evidențele electronice ale Ministerului Sănătății",
+          "after": "(6) În cazul neîndeplinirii obligației prevăzute la alin.(1), din motive imputabile societății, unitatea farmaceutică nu este preluată în evidențele electronice ale Ministerului Sănătății",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Datele din registre se preiau în aceeași zi",
-          "text": "Art. 10 alin. (8) cere acum ca datele din registrele publice să fie preluate automat în aceeași zi în care se face solicitarea.",
+          "title": "Mai mult timp pentru înrolarea farmaciilor existente",
+          "text": "Art. II alin. (1): cele 30 de zile lucrătoare curg de la publicarea normelor, nu de la intrarea în vigoare, și se prelungesc cu perioada în care platforma nu funcționează.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 10 alin. (8)",
-          "before": "și preluarea automată a informațiilor în formularul electronic, fără a fi necesară depunerea de către solicitant a documentelor justificative aferente",
+          "article": "art. II alin. (1)",
+          "before": "au obligația ca în termen de 30 de zile lucrătoare de la această dată, să se înroleze și să finalizeze înrolarea în platforma",
+          "after": "au obligația ca în termen de 30 de zile lucrătoare de la publicarea normelor, să se înroleze și să finalizeze înrolarea în platforma",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Datele din registre, preluate în aceeași zi",
+          "text": "Art. 10 alin. (8) și (10): datele se preiau automat în ziua cererii, iar formularul e validat „în timp real”. Nu e clar dacă e validarea ministerului de care depinde inspecția (alin. 11).",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 10 alin. (8) și (10)",
+          "before": "și preluarea automată a informațiilor în formularul electronic, fără a fi necesară depunerea de către solicitant a documentelor justificative aferente.",
           "after": "și preluarea automată a informațiilor, în aceeași zi în care se face solicitarea, în formularul electronic",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Formularul se validează în timp real",
-          "text": "Art. 10 alin. (10) cere acum validarea formularului în timp real înainte de semnarea cererii. Nu e clar dacă e aceeași validare de care depinde termenul de inspecție.",
+          "title": "Lanțurile de farmacii pot avea mai mulți împuterniciți",
+          "text": "Art. 10 alin. (3): firma poate înregistra 2 împuterniciți pentru până la 15 puncte de lucru și încă unul peste 15, nu doar unul; regula se aplică și drogheriilor (art. 24 alin. 2).",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 10 alin. (10)",
-          "before": "(10) După completarea și validarea formularului prevăzut la alin. (6), solicitantul descarcă din platformă cererea de autorizare generată automat",
-          "after": "(10) După completarea și validarea în timp real a formularului prevăzut la alin.(6) solicitantul descarcă din platformă cererea de autorizare generată automat",
+          "article": "art. 10 alin. (3)",
+          "before": "(3) Înregistrarea pe platformă se realizează de către reprezentantul legal al societății sau împuternicitul acestuia, prin accesarea link-ului dedicat, publicat pe site-ul Ministerului Sănătății, în format electronic.",
+          "after": "respectiv 2 împuterniciți pentru până la 15 puncte de lucru și un nou împuternicit, pentru peste 15 puncte de lucru, în aceleași condiții",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Program mai flexibil pentru șeful drogheriei",
-          "text": "La art. 23 alin. (2), norma întreagă a șefului drogheriei e definită acum ca 8 ore și/sau 40 de ore pe săptămână. Formularea „și/sau” lasă loc de interpretări.",
+          "title": "Altă regulă de tranziție pentru cererile în curs",
+          "text": "Art. III: până la modificarea normelor, autorizările se fac după vechile reguli; dispare regula clară pentru cererile deja depuse, judecate după legea de la data depunerii.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 23 alin. (2)",
-          "before": "care își exercită profesia pentru o normă întreagă cu durata timpului de lucru de 8 ore.",
-          "after": "care își exercită profesia pentru o normă întreagă cu durata timpului de lucru de 8 ore și/sau 40 de ore pe săptămână.",
+          "article": "art. III",
+          "before": "Cererile de autorizare/modificare ulterioară a condițiilor care au stat la baza autorizării, înregistrate la Ministerul Sănătății, la data intrării în vigoare a prezentei legi, se soluționează, conform dispozițiilor legale în vigoare la data depunerii solicitării.",
+          "after": "Până la data intrării în vigoare a modificărilor aduse Normelor privind înființarea, organizarea și funcționarea unităților farmaceutice, procedurile de autorizare și de modificare a autorizațiilor se desfășoară și se finalizează potrivit reglementărilor anterior",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -101,96 +120,91 @@
       "remaining": {
         "problems": [
           {
-            "text": "Schița spațiului cere o persoană autorizată nedefinită, deci un cost nou",
+            "text": "Schița spațiului cere semnătura unei persoane autorizate nedefinite: cost nou",
             "major": true,
             "article": "art. 10 alin. (9) lit. b), art. 24 alin. (5) lit. a)"
           },
           {
-            "text": "Neînrolarea în 30 de zile lucrătoare suspendă de drept contractele cu casele de sănătate",
-            "major": true,
-            "article": "art. II alin. (6)"
-          },
-          {
-            "text": "Erori din registre pot duce la suspendarea autorizației după 30 de zile",
+            "text": "Eroare din registre neremediată în 30 de zile suspendă autorizația, apoi poate anula",
             "major": true,
             "article": "art. 31¹ alin. (5)"
           },
           {
-            "text": "Validarea de către minister, de la care curg cele 30 de zile, n-are termen",
-            "major": false,
-            "article": "art. 10 alin. (11)"
+            "text": "Autorizația fără punct de lucru activ la ONRC poate fi suspendată sau anulată",
+            "major": true,
+            "article": "art. II alin. (5)"
           },
           {
-            "text": "Termenul pentru aprobarea accesului în platformă e lăsat pe seama normelor",
+            "text": "Neînrolarea la timp suspendă de drept contractele cu casele de asigurări",
+            "major": true,
+            "article": "art. II alin. (6)"
+          },
+          {
+            "text": "Validarea formularului de către minister nu are termen, iar inspecția așteaptă după ea",
+            "major": false,
+            "article": "art. 10 alin. (11) și (20)"
+          },
+          {
+            "text": "Termenul de aprobare a accesului în platformă e lăsat pe seama normelor",
             "major": false,
             "article": "art. 10 alin. (4) lit. d)"
           },
           {
-            "text": "Decizia DSP poate ajunge la minister abia după 15 zile, deși totul e digital",
+            "text": "Toate validările trec la minister, care devine punct unic de blocaj",
             "major": false,
-            "article": "art. 10 alin. (14)"
+            "article": "art. 10"
           },
           {
-            "text": "Solicitantul are doar 15 zile lucrătoare pentru completări, altfel dosarul se clasează",
+            "text": "Frecvența verificărilor și procedura de contestare a datelor sunt lăsate normelor",
             "major": false,
-            "article": "art. 10 alin. (12)"
+            "article": "art. 31¹ alin. (3)-(4)"
           },
           {
-            "text": "Limita de împuterniciți e formulată neclar și e arbitrară pentru lanțurile mari",
+            "text": "Nu e clar ce reguli se aplică dosarelor deschise când se schimbă normele",
             "major": false,
-            "article": "art. 10 alin. (3)"
-          },
-          {
-            "text": "Clasarea o decide personalul de specialitate, deși conformitatea o aprobă directorul DSP",
-            "major": false,
-            "article": "art. 10 alin. (14)–(15)"
-          },
-          {
-            "text": "Fișele de atribuții rămân avizate separat la Colegiul Farmaciștilor, în afara platformei",
-            "major": false,
-            "article": "art. 10 alin. (9) lit. a)"
-          },
-          {
-            "text": "Trimitere probabil greșită: termenul de înrolare e în alin. (1), nu (2)",
-            "major": false,
-            "article": "art. II alin. (3)"
-          },
-          {
-            "text": "Formula „8 ore și/sau 40 de ore” pentru șeful drogheriei e ambiguă",
-            "major": false,
-            "article": "art. 23 alin. (2)"
+            "article": "art. III"
           }
         ],
         "good": [
           {
-            "text": "Dosarul pe hârtie la DSP dispare; cererea se depune și se semnează online",
+            "text": "Datele firmei și ale farmacistului-șef se preiau automat, fără acte depuse",
             "major": true,
-            "article": "art. 10 alin. (2)–(10)"
+            "article": "art. 10 alin. (8), art. 24 alin. (4)"
           },
           {
-            "text": "Datele se preiau automat din registre în aceeași zi; rămân cinci documente de încărcat",
-            "major": true,
-            "article": "art. 10 alin. (8)–(9)"
-          },
-          {
-            "text": "Farmacia vândută sau adjudecată în insolvență nu pierde autorizația la radierea punctului de lucru",
+            "text": "Vânzarea sau adjudecarea în insolvență nu mai duce la anularea autorizației",
             "major": true,
             "article": "art. 22 lit. g)"
           },
           {
-            "text": "După neconformitate, inspecția se reprogramează o dată și se poate contesta la minister",
+            "text": "Sancțiunile pentru neînrolare se aplică doar dacă întârzierea e vina firmei",
             "major": true,
-            "article": "art. 10 alin. (15)–(17)"
+            "article": "art. II alin. (6)"
           },
           {
-            "text": "Înainte de sancțiuni bazate doar pe registre, firma e notificată și poate contesta",
+            "text": "Drogheriile primesc drept de contestație la Ministerul Sănătății",
+            "major": true,
+            "article": "art. 24 alin. (7)"
+          },
+          {
+            "text": "Datele din registre pot fi contestate în 10 zile lucrătoare înainte de sancțiuni",
             "major": true,
             "article": "art. 31¹ alin. (3)"
           },
           {
-            "text": "Termene maxime pentru inspecție, contestație și eliberarea autorizației",
+            "text": "Termenul de completare a dosarului crește la 15 zile lucrătoare",
             "major": false,
-            "article": "art. 10 alin. (11)–(19)"
+            "article": "art. 10 alin. (12), art. 24 alin. (6)"
+          },
+          {
+            "text": "Înrolarea existenților: 30 de zile lucrătoare de la norme, prelungite la pana platformei",
+            "major": false,
+            "article": "art. II alin. (1)"
+          },
+          {
+            "text": "Datele se preiau în ziua cererii, iar formularul se validează în timp real",
+            "major": false,
+            "article": "art. 10 alin. (8) și (10)"
           },
           {
             "text": "Firmele cu multe puncte de lucru pot avea mai mulți împuterniciți",
@@ -198,36 +212,32 @@
             "article": "art. 10 alin. (3)"
           },
           {
-            "text": "Ministerul preîncarcă singur, în 5 zile lucrătoare, datele farmaciilor deja autorizate",
+            "text": "Termene maxime pentru decizia de conformitate, contestație și eliberarea autorizației",
             "major": false,
-            "article": "art. II alin. (2)"
+            "article": "art. 10 alin. (14)-(19)"
           },
           {
-            "text": "Termenul de înrolare se prelungește dacă platforma nu funcționează",
+            "text": "Drogheria poate fi condusă și pe o normă de 40 de ore pe săptămână",
             "major": false,
-            "article": "art. II alin. (1)"
-          },
-          {
-            "text": "Dosarele în curs se finalizează după regulile vechi până la noile norme",
-            "major": false,
-            "article": "art. III"
-          },
-          {
-            "text": "Drogheriile primesc aceeași procedură online, cu date preluate automat",
-            "major": false,
-            "article": "art. 24"
+            "article": "art. 23 alin. (2)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 64,
-        "removed": 65,
-        "same": 0.46
+        "added": 39,
+        "removed": 41,
+        "same": 0.69
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:52:07.785Z"
+      "schema": 4,
+      "basis": {
+        "a": "8d7ec0ae36f88d06",
+        "b": "e5b084cb19757cb6",
+        "findings": "812d1b1cf6a7d125",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:11:01.310Z"
     }
   ]
 }

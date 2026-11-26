@@ -1,149 +1,111 @@
 {
   "slug": "plx-622-2026",
   "billId": "PL-x 622/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:19:32.666Z",
-  "inputHash": "9ee439b2e00f",
-  "riskScore": 3.7,
-  "summary": "O idee rezonabilă de reducere a impozitului pentru micii crescători de animale, redactată neglijent: lipsa unui plafon pe exploatație și pragurile neclare o fac ușor de folosit abuziv.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:58:31.360Z",
+  "inputHash": "a650bd6e0205",
+  "riskScore": 4,
+  "input": {
+    "textChars": 2368,
+    "memoChars": 10437,
+    "baseline": {
+      "file": "data/baseline/plx-622-2026.json",
+      "key": "19449308556f9dd2",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O facilitate fiscală cu beneficii reale pentru deținătorii de animale, dar cu mai multe probleme de eligibilitate, echitate și aplicare, nu doar cu praguri suprapuse.",
   "good": [
     {
-      "text": "Micii fermieri care țin animale plătesc impozit pe teren mai mic sau deloc. Asta poate încuraja folosirea terenurilor agricole și ajută gospodăriile de la țară.",
-      "article": "art. I (art. 465 alin. (7²) partea introductivă)",
-      "quote": "nivelul impozitului/taxei prevăzut la alin. (7) se reduce în funcție de încărcătura animală aferentă exploatației agricole, după cum urmează:",
+      "text": "Față de calculul actual pe suprafață și categorie, proiectul reduce impozitul sau taxa cu 50–100% pentru terenurile eligibile, lăsând mai mulți bani contribuabililor care dețin animale.",
+      "article": "art. I, alin. (7²) lit. a)–b)",
+      "quote": "al căror titular deține un efectiv de minimum 0,5 UVM înscris în registrul agricol, impozitul/taxa pe teren se reduce cu 100%;",
+      "lawQuote": "impozitul/taxa pe teren se stabilește prin înmulțirea suprafeței terenului, exprimată în hectare, cu suma corespunzătoare prevăzută în următorul tabel",
       "weight": 3
     },
     {
-      "text": "Dreptul la reducere se stabilește din registrul agricol, ținut deja de primărie, la o dată fixă (31 decembrie). Criteriul e verificabil și previzibil.",
-      "article": "art. I (art. 465 alin. (7²) ultima frază)",
+      "text": "Calculul facilității folosește datele din registrul agricol și o dată de referință comună, ceea ce permite verificarea condițiilor și limitează schimbarea arbitrară a bazei de calcul.",
+      "article": "art. I, alin. (7²), teza finală",
       "quote": "Încărcătura animală se determină pe baza datelor înscrise în registrul agricol la data de 31 decembrie a anului fiscal anterior celui pentru care se calculează impozitul.",
       "weight": 2
     },
     {
-      "text": "Pentru terenurile de 1-5 ha reducerea crește treptat cu numărul de animale pe hectar (50%, 75%, 100%), nu e totul sau nimic.",
-      "article": "art. I (art. 465 alin. (7²) lit. b))",
-      "quote": "pentru terenurile cu suprafața mai mare de 1 ha și de până la 5 ha inclusiv se aplică reducerea astfel:",
-      "weight": 2
-    },
-    {
-      "text": "Facilitatea se aplică doar terenurilor agricole din afara localității, înscrise în registrul agricol. Asta limitează pierderea de venituri a primăriilor.",
-      "article": "art. I (art. 465 alin. (7²) partea introductivă)",
-      "quote": "Pentru terenurile din categoriile de folosință arabil, pășune, fâneață, vie sau livadă, situate în extravilan, înscrise în registrul agricol",
-      "weight": 2
-    },
-    {
-      "text": "Legea se aplică de la 1 ianuarie al anului următor. Primăriile și contribuabilii au timp să se pregătească, iar regula fiscală nu se schimbă în timpul anului.",
+      "text": "Aplicarea începe la începutul unui an fiscal, ceea ce evită împărțirea impozitului anual între două regimuri și ușurează calculul pentru contribuabili și primării.",
       "article": "art. III",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor de la data publicării în Monitorul Oficial",
-      "weight": 1
-    },
-    {
-      "text": "Guvernul este obligat să adopte reguli de aplicare, inclusiv pentru verificarea condițiilor. Asta poate preveni aplicarea diferită de la o primărie la alta.",
-      "article": "art. II",
-      "quote": "normele metodologice de aplicare a prevederilor prezentei legi, care vor stabili cel puțin:",
+      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor de la data publicării",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Plafonul de 5 ha pe exploatație din expunere nu apare în lege. Pragurile se aplică fiecărui teren, așa că cineva cu multe parcele mici și puține animale poate scăpa de impozit pe toate.",
-      "article": "art. I (art. 465 alin. (7²) lit. a) și b))",
-      "quote": "a) pentru terenurile cu suprafața de până la 1 ha inclusiv",
+      "text": "Nu se precizează cumularea parcelelor, inclusiv între localități, sau legătura dintre contribuabil, titular și deținătorul animalelor. Aceleași animale ar putea justifica scutiri repetate, inclusiv pentru exploatații mari.",
+      "article": "art. I, alin. (7²), partea introductivă și lit. a)–b)",
+      "quote": "pentru terenurile cu suprafața de până la 1 ha inclusiv, al căror titular deține un efectiv de minimum 0,5 UVM",
       "weight": 3
     },
     {
-      "text": "Nu se spune la ce suprafață se raportează animalele: parcela, toate terenurile sau întreaga exploatație. Aceleași animale pot fi folosite pentru mai multe terenuri sau localități.",
-      "article": "art. I (art. 465 alin. (7²) partea introductivă și lit. b))",
-      "quote": "se reduce în funcție de încărcătura animală aferentă exploatației agricole",
+      "text": "La exact 0,7 UVM/ha sunt aplicabile literal reducerile de 50% și 75%, iar la exact 1 UVM/ha cele de 75% și 100%. Primăriile pot calcula diferit aceeași obligație fiscală.",
+      "article": "art. I, alin. (7²) lit. b) pct. (i)–(iii)",
+      "quote": "(i) 50% reducere pentru cel puțin 0,5 UVM/ha, dar nu mai mult de 0,7\n\n(ii) 75% reducere pentru cel puțin 0,7 UVM/ha, dar nu mai mare de 1",
       "weight": 3
     },
     {
-      "text": "Contează doar animalele deținute, nu ce se întâmplă pe teren. 0,5 UVM înseamnă câteva oi sau un vițel, iar via, livada sau arabilul primesc reducere fără legătură cu pășunatul.",
-      "article": "art. I (art. 465 alin. (7²) lit. a))",
-      "quote": "al căror titular deține un efectiv de minimum 0,5 UVM înscris în registrul agricol",
-      "weight": 3
-    },
-    {
-      "text": "Tranșele se suprapun: la exact 0,7 UVM/ha se potrivesc și 50%, și 75%, iar la exact 1 UVM/ha și 75%, și 100%. Primăriile pot aplica regula diferit.",
-      "article": "art. I (art. 465 alin. (7²) lit. b) pct. (i)-(iii))",
-      "quote": "(ii) 75% reducere pentru cel puțin 0,7 UVM/ha, dar nu mai mare de 1",
-      "weight": 2
-    },
-    {
-      "text": "Salt brusc la 1 ha: pe 1 ha, 0,5 UVM dă 100% reducere; pe 1,01 ha, aceleași animale nu dau nimic; pe 1,1 ha, 0,55 UVM (aceeași densitate) dau doar 50%.",
-      "article": "art. I (art. 465 alin. (7²) lit. a) și b))",
+      "text": "Până la 1 ha se cer 0,5 UVM în total, apoi o densitate: cu aceleași animale, trecerea de la 1 la 1,01 ha elimină scutirea. Peste 5 ha dispare facilitatea; salturile pot încuraja fragmentarea.",
+      "article": "art. I, alin. (7²) lit. a)–b)",
       "quote": "pentru terenurile cu suprafața mai mare de 1 ha și de până la 5 ha inclusiv se aplică reducerea astfel:",
+      "weight": 3
+    },
+    {
+      "text": "Deținerea animalelor nu dovedește folosirea terenului: poate aduce reducere și pentru teren nelucrat. Cultivatorii activi fără animale sunt excluși inclusiv pentru arabil, vii și livezi.",
+      "article": "art. I, alin. (7²), partea introductivă și lit. a)–b)",
+      "quote": "nivelul impozitului/taxei prevăzut la alin. (7) se reduce în funcție de încărcătura animală aferentă exploatației agricole",
       "weight": 2
     },
     {
-      "text": "Guvernul stabilește prin hotărâre câte animale valorează o UVM, chiar și pentru specii noi. Astfel decide cine primește reducerea, deși facilitățile fiscale trebuie fixate prin lege.",
-      "article": "art. II lit. d)",
-      "quote": "stabilirea coeficienților de conversie în unități vită mare pentru speciile de animale, inclusiv pentru cele neprevăzute expres de normele în vigoare.",
+      "text": "Reducerea obligatorie taie venituri locale fără o estimare a pierderilor și fără compensare prevăzută. Impactul asupra comunelor beneficiare nu poate fi dedus din ponderea națională a impozitului.",
+      "article": "art. I, alin. (7²)",
+      "quote": "nivelul impozitului/taxei prevăzut la alin. (7) se reduce în funcție de încărcătura animală aferentă exploatației agricole",
       "weight": 2
     },
     {
-      "text": "Legea se aplică de la 1 ianuarie, dar normele pot apărea abia în aprilie, după termenul primei rate și al bonificației. Primăriile riscă să nu știe cum să o aplice.",
+      "text": "Facilitatea intră în vigoare înaintea termenului pentru norme. Guvernul poate stabili procedura și coeficienții UVM abia după aproape trei luni, creând incertitudine la calcul și posibile recalculări.",
       "article": "art. II și art. III",
-      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, la propunerea Ministerului Agriculturii și Dezvoltării Rurale",
+      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi",
       "weight": 2
     },
     {
-      "text": "Proiectul reduce veniturile primăriilor fără nicio estimare a costului și fără compensare. Expunerea recunoaște că impactul nu a fost calculat.",
-      "article": "art. I",
-      "quote": null,
+      "text": "Guvernul va stabili verificările și documentele justificative fără cerința folosirii cu prioritate a datelor deja existente. Procedura poate costa contribuabilii și primăriile disproporționat față de reducere.",
+      "article": "art. II lit. a)–c)",
+      "quote": "a) modalitatea de acordare a facilității;\n\nb) verificarea îndeplinirii condițiilor;\n\nc) documentele justificative;",
       "weight": 2
     },
     {
-      "text": "Contează doar situația din registru la 31 decembrie, adesea declarată de contribuabil. Animalele pot fi înscrise doar pentru acea zi sau mutate între gospodării pentru reducere.",
-      "article": "art. I (art. 465 alin. (7²) ultima frază)",
-      "quote": null,
+      "text": "Efectivul de la 31 decembrie determină reducerea pentru anul următor, fără durată minimă de deținere sau ajustare expresă la înstrăinarea animalelor. Deținerile temporare pot aduce un avantaj pentru întregul an.",
+      "article": "art. I, alin. (7²), teza finală",
+      "quote": "Încărcătura animală se determină pe baza datelor înscrise în registrul agricol la data de 31 decembrie a anului fiscal anterior celui pentru care se calculează impozitul.",
       "weight": 2
     },
     {
-      "text": "Nu e clar cine este „titularul” animalelor: proprietarul terenului, arendașul sau membrul gospodăriei. Dacă animalele sunt ale altcuiva, reducerea e incertă.",
-      "article": "art. I (art. 465 alin. (7²) lit. a))",
-      "quote": null,
+      "text": "Reducerea crește cu densitatea animalelor fără raportare la capacitatea pășunii. Pe terenurile fragile, stimulentul poate favoriza suprapășunatul; obligațiile generale de protecție a mediului rămân aplicabile.",
+      "article": "art. I, alin. (7²) lit. a)–b)",
+      "quote": "(iii) 100% reducere pentru cel puțin 1 UVM/ha.",
       "weight": 2
     },
     {
-      "text": "Normele se fac doar la propunerea Ministerului Agriculturii, fără Ministerul Finanțelor sau cel al Dezvoltării, care răspund de impozitele locale.",
-      "article": "art. II",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Se cer „documente justificative”, deși datele sunt deja în registrul agricol al primăriei. Oamenii pot ajunge să aducă hârtii inutile.",
-      "article": "art. II lit. c)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea nu spune cum se combină reducerea cu alte scutiri sau cu dreptul consiliului local de a modifica impozitele.",
-      "article": "art. I",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Textul de la lit. b) are rânduri amestecate („UVM/ha;” rupt de propoziție). Erorile de redactare îngreunează citirea și aplicarea.",
-      "article": "art. I (art. 465 alin. (7²) lit. b))",
-      "quote": null,
-      "weight": 1
+      "text": "Pentru beneficiarii care desfășoară activitate economică, reducerea poate constitui ajutor de stat. Proiectul nu stabilește încadrarea europeană și verificarea cumulului, ceea ce poate expune beneficiarii recuperării ajutorului.",
+      "article": "art. I, alin. (7²), și art. II",
+      "quote": "pentru care contribuabilul datorează impozit/taxă pe teren, nivelul impozitului/taxei prevăzut la alin. (7) se reduce",
+      "weight": 2
     }
   ],
-  "fix": {
-    "text": "Rescrieți alin. (7²) lit. a) și b): plafon de 5 ha calculat pe totalul terenurilor contribuabilului din UAT, animale raportate la acest total, fiecare animal folosit o singură dată, tranșe fără suprapuneri și trecere lină între 1 ha și peste 1 ha.",
-    "removes": [
-      0,
-      1,
-      3,
-      4
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.8
-  },
+  "fix": null,
   "quotes": {
     "checked": 13,
-    "verified": 13
+    "verified": 13,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

@@ -1,112 +1,96 @@
 {
   "slug": "plx-658-2026",
   "billId": "Pl-x 658/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:08:46.828Z",
-  "inputHash": "bec73f3f0379",
-  "riskScore": 5,
-  "summary": "Un scop legitim de siguranță rutieră, compromis de o interdicție formulată prea larg, neclar și sancționată prea dur.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:10:17.422Z",
+  "inputHash": "e77e9fcfaa01",
+  "riskScore": 5.7,
+  "input": {
+    "textChars": 3797,
+    "memoChars": 5500,
+    "baseline": {
+      "file": "data/baseline/plx-658-2026.json",
+      "key": "23a4a38fd3271390",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu măsuri utile de siguranță, afectată de o interdicție centrală neclară și necorelată cu excepțiile existente, precum și de sancțiuni rigide.",
   "good": [
     {
-      "text": "Interzice motocicliștilor și mopediștilor să se strecoare pe dreapta, între mașină și bordură, unde sunt greu de văzut la virajul la dreapta. Reduce un tip real de accident.",
-      "article": "art. I pct. 1 (art. 54² alin. (2))",
-      "quote": "prin spațiul lateral dintre un vehicul și bordura trotuarului, acostament sau marginea părții carosabile, dacă acel spațiu nu constituie bandă de circulație distinctă",
+      "text": "Interzice folosirea spațiilor laterale neamenajate pentru avansare, ceea ce poate reduce coliziunile dintre motociclete și vehiculele care virează, protejând persoanele și bunurile.",
+      "article": "art. I pct. 1, art. 54² alin. (2)–(3)",
+      "quote": "prin spațiul lateral dintre un vehicul și bordura trotuarului, acostament sau marginea părții carosabile",
       "weight": 3
     },
     {
-      "text": "Șoferul care virează sau schimbă banda rămâne obligat să semnalizeze și să se asigure. Răspunderea nu se mută în întregime pe motociclist.",
-      "article": "art. I pct. 1 (art. 54² alin. (5))",
-      "quote": "Prevederile prezentului articol nu aduc atingere obligației conducătorilor de vehicule de a semnaliza din timp și de a se asigura la efectuarea manevrelor",
+      "text": "Păstrează obligația șoferilor de a semnaliza și de a se asigura; abaterea motociclistului nu îl exonerează automat pe șoferul care virează și nu stabilește singură culpa exclusivă.",
+      "article": "art. I pct. 1, art. 54² alin. (5)",
+      "quote": "nu aduc atingere obligației conducătorilor de vehicule de a semnaliza din timp și de a se asigura",
       "weight": 2
     },
     {
-      "text": "Permite circulația pe benzi marcate, piste, culoare sau zone de așteptare amenajate pentru motociclete și acolo unde polițistul sau indicatoarele o permit.",
-      "article": "art. I pct. 1 (art. 54² alin. (4))",
+      "text": "Păstrează circulația pe benzi distincte marcate și în spații amenajate pentru categoria respectivă, precum și avansarea autorizată prin semnalizare sau de polițist, permițând organizarea locală a traficului.",
+      "article": "art. I pct. 1, art. 54² alin. (4)",
       "quote": "pe o bandă, pistă, zonă de așteptare, culoar sau spațiu special amenajat și semnalizat pentru categoria respectivă de vehicule",
       "weight": 2
     },
     {
-      "text": "Interzice strecurarea printre mașini oprite la trecerea de pietoni sau la calea ferată. Acolo, apariția bruscă a unei motociclete printre mașini pune pietonii în pericol.",
-      "article": "art. I pct. 1 (art. 54² alin. (3))",
-      "quote": "În situația în care circulația este oprită sau încetinită la semafor, la trecerea pentru pietoni, la intersecție, la trecerea la nivel cu calea ferată ori în ambuteiaj",
+      "text": "Sancțiunea agravată cere ca încălcarea interdicției să fi provocat accidentul cu pagube materiale; simpla implicare într-un accident nu este suficientă.",
+      "article": "art. I pct. 3, art. 101 alin. (3) lit. i)",
+      "quote": "dacă prin aceasta s-a produs un accident de circulație din care au rezultat numai avarierea unui vehicul sau alte pagube materiale.",
       "weight": 2
     },
     {
-      "text": "Fapta primește o încadrare juridică expresă. Poliția nu mai trebuie să aleagă între depășire neregulamentară, devansare sau alte încadrări aproximative.",
-      "article": "art. I pct. 2 (art. 100 alin. (3) lit. j))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Sancțiunea crește doar dacă încălcarea a provocat efectiv un accident cu pagube. Pedeapsa este astfel legată de urmarea concretă a faptei.",
-      "article": "art. I pct. 3 (art. 101 alin. (3) lit. i))",
-      "quote": "dacă prin aceasta s-a produs un accident de circulație din care au rezultat numai avarierea unui vehicul sau alte pagube materiale",
-      "weight": 1
-    },
-    {
-      "text": "Legea intră în vigoare la 30 de zile de la publicare, așa că oamenii au timp să afle de noua regulă.",
-      "article": "art. III",
+      "text": "Acordă 30 de zile înainte de aplicarea noilor reguli și obligă Guvernul să actualizeze regulamentul, oferind timp de informare și stabilind o obligație expresă de corelare.",
+      "article": "art. II și art. III",
       "quote": "Prezenta lege intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Interdicție generală, fără prag de viteză: trecerea la pas printre mașini oprite se pedepsește ca trecerea pe roșu, cu amendă și 30 de zile fără permis. Pare disproporționat.",
-      "article": "art. I pct. 1 (art. 54² alin. (2)) și pct. 2 (art. 100 alin. (3) lit. j))",
-      "quote": "le este interzisă deplasarea, în scopul avansării față de vehiculele care circulă în același sens ori se află oprite temporar, printre vehicule, între benzi",
+      "text": "Păstrează excepția pentru avansarea prudentă la roșu ori la calea ferată, dar sancționează aceeași conduită. Nu clarifică nici raportul cu sancțiunea existentă pentru depășire neregulamentară, favorizând încadrări diferite.",
+      "article": "art. I pct. 1–3, în raport cu art. 100 alin. (3) lit. a) și art. 101 alin. (3) l",
+      "quote": "j) nerespectarea de către conducătorii de motociclete, mopede sau tricicluri cu motor a interdicțiilor prevăzute la art. 54² alin. (2) și (3).",
+      "lawQuote": "constituie excepție bicicletele, motocicletele fără ataș și mopedele, dacă distanța laterală este suficientă, nu stânjenesc manevrele celorlalți participanți la trafic și viteza de deplasare este de cel mult 20 km/h;",
       "weight": 3
     },
     {
-      "text": "Termenii „circulație încetinită” și „pe lângă acestea” nu sunt definiți. Citit literal, textul poate interzice și depășirea regulamentară a unei coloane lente, deși Expunerea spune altceva.",
-      "article": "art. I pct. 1 (art. 54² alin. (3))",
-      "quote": "au obligația de a respecta ordinea de deplasare a coloanei de vehicule și de a nu se deplasa printre vehicule ori pe lângă acestea pentru a se poziționa înaintea lor",
+      "text": "„În scopul avansării” și „pe lângă acestea” nu delimitează clar depășirea legală; pe drumuri nemarcate pot deveni sancționabile inclusiv trecerea pe dreapta unui vehicul oprit pentru viraj la stânga sau ocolirea unuia imobilizat.",
+      "article": "art. I pct. 1, art. 54² alin. (1)–(4)",
+      "quote": "ori prin spațiul lateral dintre un vehicul și bordura trotuarului, acostament sau marginea părții carosabile, dacă acel spațiu nu constituie bandă de circulație distinctă, delimitată prin marcaje rutiere.",
       "weight": 3
     },
     {
-      "text": "Excepția acoperă doar benzile delimitate prin marcaje. Pe drumurile fără marcaje, chiar și depășirea sau ocolirea normală a unei coloane devine riscantă juridic.",
-      "article": "art. I pct. 1 (art. 54² alin. (4))",
-      "quote": "în cazul în care deplasarea se efectuează pe o bandă de circulație distinctă, delimitată prin marcaje rutiere",
-      "weight": 2
+      "text": "Adaugă amenzi și suspendări de 30 de zile fără accident, respectiv 60 la accident provocat cu pagube materiale, fără prag de risc. Abaterile obișnuite de bandă au doar amendă; severitatea poate afecta disproporționat și munca curierilor.",
+      "article": "art. I pct. 2–3, art. 100 alin. (3) lit. j) și art. 101 alin. (3) lit. i)",
+      "quote": "j) nerespectarea de către conducătorii de motociclete, mopede sau tricicluri cu motor a interdicțiilor prevăzute la art. 54² alin. (2) și (3).",
+      "lawQuote": "Constituie contravenție și se sancționează cu amenda prevăzută în clasa a II-a de sancțiuni și cu aplicarea sancțiunii contravenționale complementare a suspendării exercitării dreptului de a conduce pentru o perioadă de 30 de zile",
+      "weight": 3
     },
     {
-      "text": "Noile sancțiuni sunt puse în articole care vizează „conducătorul de autovehicul”. Dacă mopedul nu e încadrat ca autovehicul, amenzile date mopediștilor pot fi contestate în instanță.",
-      "article": "art. I pct. 2–3 (art. 100 alin. (3) lit. j) și art. 101 alin. (3) lit. i))",
-      "quote": "nerespectarea de către conducătorii de motociclete, mopede sau tricicluri cu motor a interdicțiilor prevăzute la art. 54² alin. (2) și (3).",
-      "weight": 2
-    },
-    {
-      "text": "Strecurarea pe dreapta poate fi pedepsită deja ca depășire neregulamentară. Legea nu spune care regulă se aplică, deci încadrarea poate rămâne diferită de la caz la caz.",
-      "article": "art. I pct. 1–2",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Obligația de a respecta ordinea în bandă (alin. 1) nu este cuprinsă în excepții. Poate fi invocată și împotriva unei depășiri corecte.",
-      "article": "art. I pct. 1 (art. 54² alin. (1))",
-      "quote": "cu respectarea ordinii de deplasare a vehiculelor aflate în aceeași bandă sau în același rând de circulație",
-      "weight": 1
-    },
-    {
-      "text": "Amenzile se aplică după 30 de zile, dar Guvernul are încă 90 de zile ca să actualizeze regulamentul. Sancțiunile pot porni înainte ca regulile de aplicare să fie corelate.",
+      "text": "Interdicțiile și suspendările se aplică înainte de termenul pentru actualizarea regulamentului. Acesta poate rămâne necorelat până la 90 de zile după intrarea în vigoare, favorizând confuzia și aplicarea neunitară.",
       "article": "art. II și art. III",
       "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, Guvernul va actualiza, în mod corespunzător, Regulamentul de aplicare",
-      "weight": 1
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Interdicția să vizeze doar strecurarea pe dreapta și printre vehicule în mers, cu termenii definiți, cu excepție expresă pentru depășirea regulamentară și pentru benzile fără marcaje, iar suspendarea permisului să nu mai fie automată pentru filtrarea lentă.",
+    "text": "Rescrie art. 54² pentru a păstra excepția de 20 km/h, a delimita depășirea și a defini obiectiv avansarea interzisă; rămân riscurile sancțiunilor rigide și ale actualizării întârziate a regulamentului.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 3.5
+    "scoreAfter": 4
   },
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

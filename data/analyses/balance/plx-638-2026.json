@@ -1,144 +1,120 @@
 {
   "slug": "plx-638-2026",
   "billId": "Pl-x 638/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:05:44.442Z",
-  "inputHash": "0f60f2b7e746",
-  "riskScore": 4.7,
-  "summary": "O lege cu un scop bun și o protecție reală pentru debitorii care plătesc la timp, dar redactată cu erori tehnice serioase și cu prețul pierderii efectului-surpriză al popririi.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:03:41.286Z",
+  "inputHash": "a3a06c48278b",
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 5238,
+    "memoChars": 8744,
+    "baseline": {
+      "file": "data/baseline/plx-638-2026.json",
+      "key": "543d3ae3cd4cc05b",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "Protecții utile pentru debitori, compromise de ștergerea unor garanții importante, modificarea articolelor greșite și reguli contradictorii.",
   "good": [
     {
-      "text": "Oricine primește o somație are cel puțin 7 zile lucrătoare să plătească de bunăvoie, în loc de o zi sau „de îndată”, cum se întâmplă azi în practică.",
-      "article": "art. I pct. 1 (art. 667 alin. (1))",
-      "quote": "Debitorul va fi somat să își îndeplinească obligația în termen de 7 zile lucrătoare de la data comunicării somației",
+      "text": "Acordă șapte zile lucrătoare de la comunicarea somației pentru plata voluntară și păstrează termenele legale mai lungi. Debitorul primește timp să verifice suma și să organizeze plata.",
+      "article": "Art. I pct. 1, art. 667 alin. (1) și (5) propuse",
+      "quote": "Debitorul va fi somat să își îndeplinească obligația în termen de 7 zile lucrătoare de la data comunicării somației, dacă legea nu prevede un termen mai lung.",
       "weight": 3
     },
     {
-      "text": "Cine plătește tot în termen nu mai poate fi obligat să plătească taxele executorului pentru popriri sau sechestre făcute înainte să expire termenul.",
-      "article": "art. I pct. 1 (art. 667 alin. (3))",
-      "quote": "În cazul în care debitorul achită integral obligația în termenul prevăzut la alin. (1), acesta nu poate fi obligat la plata cheltuielilor",
-      "weight": 3
-    },
-    {
-      "text": "Salariul, conturile și bunurile nu mai pot fi poprite sau sechestrate înainte de termen, deci nu mai apar conturi blocate și comisioane bancare înainte ca omul să poată plăti.",
-      "article": "art. I pct. 2 (art. 672 alin. (2)) și pct. 4 (art. 782 alin. (1))",
-      "quote": "actele de executare silită prin care se urmăresc veniturile, conturile bancare, bunurile mobile sau imobile ale debitorului nu pot fi dispuse, comunicate terților sau efectuate",
-      "weight": 3
-    },
-    {
-      "text": "Somația trebuie să arate clar cât datorezi pe fiecare componentă, în ce cont plătești și cum trimiți dovada, deci plata voluntară devine mai ușoară și mai verificabilă.",
-      "article": "art. I pct. 1 (art. 667 alin. (2))",
-      "quote": "Somația va cuprinde, în mod obligatoriu, cuantumul creanței principale, dobânzile, penalitățile, cheltuielile de executare efectiv efectuate până la data emiterii somației, contul în care poate fi efectuată plata",
+      "text": "Obligă executorul să arate separat datoria, accesoriile și cheltuielile, precum și unde se plătește și cum se trimite dovada. Debitorul poate verifica mai ușor suma și poate plăti corect.",
+      "article": "Art. I pct. 1, art. 667 alin. (2) propus",
+      "quote": "cuantumul creanței principale, dobânzile, penalitățile, cheltuielile de executare efectiv efectuate până la data emiterii somației, contul în care poate fi efectuată plata, modalitatea de transmitere a dovezii plății",
       "weight": 2
     },
     {
-      "text": "Creditorul nu rămâne descoperit: dacă debitorul încearcă să-și ascundă bunurile, instanța poate permite executarea imediată, iar cazurile legale de executare fără somație rămân.",
-      "article": "art. I pct. 1 (art. 667 alin. (4)) și pct. 5 (art. 782 alin. (1¹))",
-      "quote": "poprirea poate fi înființată înainte de expirarea termenului prevăzut la art. 667 alin. (1) numai în cazurile în care legea prevede în mod expres executarea fără somație",
+      "text": "Protejează debitorul care plătește integral la timp de costurile actelor făcute prematur. Păstrează însă cheltuielile necesare comunicării și pe cele efectuate înaintea comunicării somației.",
+      "article": "Art. I pct. 1–3, art. 667 alin. (3), art. 672 alin. (3) și art. 669 alin. (2¹) p",
+      "quote": "acesta nu poate fi obligat la plata cheltuielilor aferente unor acte de executare silită dispuse sau efectuate înainte de expirarea acestui termen",
       "weight": 2
     },
     {
-      "text": "Termenele legale mai lungi de 7 zile, prevăzute pentru unele forme de executare, sunt păstrate și nu sunt scurtate de noua regulă.",
-      "article": "art. I pct. 1 (art. 667 alin. (5))",
-      "quote": "Dispozițiile prezentului articol nu aduc atingere termenelor mai lungi prevăzute de lege pentru anumite forme de executare silită.",
-      "weight": 1
+      "text": "Permite măsuri înainte de expirarea termenului când creditorul dovedește riscul sustragerii sau înstrăinării bunurilor. Motivarea instanței oferă un control asupra folosirii acestei excepții.",
+      "article": "Art. I pct. 1, 2 și 5, art. 667 alin. (4), art. 672 alin. (2) și art. 782 alin. ",
+      "quote": "instanța de executare poate încuviința, prin încheiere motivată, efectuarea unor acte de executare înainte de împlinirea termenului prevăzut la alin. (1).",
+      "weight": 2
     },
     {
-      "text": "Regulile de tranziție sunt clare: legea se aplică executărilor noi, iar protecția privind cheltuielile se aplică și actelor viitoare din executările în curs.",
-      "article": "art. II",
+      "text": "Păstrează regulile de executare pentru dosarele deja începute, exceptând costurile actelor viitoare, și nu schimbă costurile actelor trecute. Cele 30 de zile până la aplicare lasă timp de adaptare.",
+      "article": "Art. II alin. (1)–(2) și art. III",
       "quote": "Prezenta lege se aplică executărilor silite pornite după data intrării sale în vigoare.",
-      "weight": 1
-    },
-    {
-      "text": "Intrarea în vigoare după 30 de zile le dă executorilor și băncilor timp să își adapteze procedurile.",
-      "article": "art. III",
-      "quote": "Prezenta lege intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Numerele articolelor par luate din forma veche a Codului, nu din cea republicată, cum semnalează și Consiliul Legislativ. Aplicată literal, legea ar modifica alte articole decât cele vizate.",
-      "article": "art. I pct. 1–5",
+      "text": "Înlocuirea art. 667 șterge obligația comunicării încheierii și copiei certificate a titlului, plus nulitatea expresă pentru necomunicarea titlului și somației. Alte garanții rămân, dar protecția debitorului scade.",
+      "article": "Art. I pct. 1",
       "quote": "Articolul 667 se modifică și va avea următorul cuprins:",
+      "lawQuote": "Comunicarea titlului executoriu și a somației, cu excepția cazurilor în care legea prevede că executarea se face fără somație ori fără comunicarea titlului executoriu către debitor, este prevăzută sub sancțiunea nulității executării.",
       "weight": 3
     },
     {
-      "text": "Articolele sunt rescrise în întregime, nu doar completate. Din cauza numerotării greșite, ar putea dispărea reguli existente, de exemplu cele despre înștiințarea debitorului.",
-      "article": "art. I pct. 1, 2 și 4",
+      "text": "Art. 668 păstrează somația cu plata imediată, iar art. 783 permite poprirea fără somație. Noile termene și excepții se suprapun acestor reguli, astfel că protecția de șapte zile poate fi ocolită sau aplicată diferit.",
+      "article": "Art. I pct. 1, 2, 4 și 5",
+      "quote": "numai în cazurile în care legea prevede în mod expres executarea fără somație ori atunci când instanța de executare a încuviințat",
+      "weight": 3
+    },
+    {
+      "text": "Dispar cerința specială a cererii creditorului și regula executorului din circumscripția curții de apel a debitorului. Regulile generale rămân, dar stabilirea competenței la poprire devine nesigură.",
+      "article": "Art. I pct. 4",
+      "quote": "Articolul 782 alineatul (1) se modifică și va avea următorul cuprins:",
+      "lawQuote": "Poprirea se înființează la cererea creditorului de către un executor judecătoresc al cărui birou se află în circumscripția curții de apel unde își are domiciliul sau sediul debitorul.",
+      "weight": 3
+    },
+    {
+      "text": "Înlocuirea art. 672 elimină regulile speciale despre comunicarea prin executor sau agent procedural și puterea doveditoare a comunicării. Regulile generale rămân, dar procedura devine mai puțin clară.",
+      "article": "Art. I pct. 2",
       "quote": "Articolul 672 se modifică și va avea următorul cuprins:",
+      "lawQuote": "Dovada comunicării prin agent procedural are aceeași forță probantă cu dovada comunicării efectuate de către executor însuși.",
       "weight": 2
     },
     {
-      "text": "Poprirea nu mai vine prin surprindere. Un debitor de rea-credință, avertizat prin somație, are 7 zile lucrătoare să își golească conturile înainte de blocarea lor.",
-      "article": "art. I pct. 4 (art. 782 alin. (1))",
-      "quote": "Poprirea se înființează, după expirarea termenului prevăzut la art. 667 alin. (1), fără o nouă somație, în baza încheierii de încuviințare a executării",
-      "weight": 3
-    },
-    {
-      "text": "Ca să execute mai devreme, creditorul trebuie să dovedească în avans riscul de sustragere. Asta e greu de probat, iar legea nu spune în cât timp și cum decide instanța.",
-      "article": "art. I pct. 1 (art. 667 alin. (4))",
-      "quote": "atunci când creditorul dovedește existența unui risc real de sustragere de la executare, de înstrăinare a bunurilor sau de diminuare frauduloasă a patrimoniului debitorului",
+      "text": "Introduce o regulă despre costuri după un alineat inexistent: art. 669 are două puncte despre excepțiile de la comunicare. Cheltuielile sunt reglementate la art. 670; noul alineat nu are un loc clar în Cod.",
+      "article": "Art. I pct. 3",
+      "quote": "La articolul 669, după alineatul (2) se introduce un nou alineat, alin. (2¹), cu următorul cuprins:",
+      "lawQuote": "Nu este necesară comunicarea titlului executoriu și a somației:\n1. în cazurile prevăzute la art. 675;\n2. în cazul ordonanțelor și încheierilor pronunțate de instanță și declarate de lege executorii.",
       "weight": 2
     },
     {
-      "text": "Actele făcute ilegal înainte de termen nu sunt declarate nule. Scutirea de costuri e legată de plata integrală, deci cine plătește doar o parte pare să suporte costul unei popriri ilegale.",
-      "article": "art. I pct. 2 (art. 672 alin. (3))",
-      "quote": "Actele de executare efectuate cu încălcarea alin. (2) nu pot genera cheltuieli de executare în sarcina debitorului, dacă acesta a achitat integral obligația",
+      "text": "Pauza poate permite ascunderea banilor sau bunurilor. Derogarea cere probe și autorizare judiciară, fără termen special de soluționare, ceea ce poate întârzia protecția creditorului și adăuga cereri în instanțe.",
+      "article": "Art. I pct. 1, 2, 4 și 5",
+      "quote": "în cazuri urgente și temeinic justificate, atunci când creditorul dovedește existența unui risc real de sustragere de la executare, de înstrăinare a bunurilor sau de diminuare frauduloasă a patrimoniului debitorului",
       "weight": 2
     },
     {
-      "text": "Aceeași regulă despre costuri apare de trei ori, cu formulări diferite. Unul dintre texte se raportează la termenul din somație, altele la cele 7 zile, ceea ce lasă loc de interpretări.",
-      "article": "art. I pct. 1 (art. 667 alin. (3)), pct. 2 (art. 672 alin. (3)), pct. 3 (art. 66",
-      "quote": "În cazul în care debitorul achită integral obligația în termenul prevăzut în somație, acesta nu datorează cheltuieli de executare",
+      "text": "Scutirea de costuri acoperă și măsurile urgente autorizate legal după comunicarea somației, dacă debitorul plătește la timp. Creditorul riscă să suporte cheltuieli necesare, deși măsurile au fost justificate.",
+      "article": "Art. I pct. 1, art. 667 alin. (3)–(4) propuse",
+      "quote": "cu excepția cheltuielilor necesare pentru comunicarea actelor de executare și a celor efectiv efectuate anterior comunicării somației.",
       "weight": 2
     },
     {
-      "text": "Debitorul plătește oricum costul comunicării actelor de executare, fără să se precizeze că e vorba doar de acte legale. Astfel ar putea plăti și comunicarea unei popriri făcute prematur.",
-      "article": "art. I pct. 1 (art. 667 alin. (3))",
-      "quote": "cu excepția cheltuielilor necesare pentru comunicarea actelor de executare și a celor efectiv efectuate anterior comunicării somației",
+      "text": "Pentru dosarele vechi se aplică noile reguli de costuri, dar acestea trimit la termenul și interdicțiile rezervate dosarelor noi. Nu se precizează cum funcționează protecția când somația lipsește sau termenul a trecut.",
+      "article": "Art. II alin. (1)–(2), raportat la Art. I pct. 1–3",
+      "quote": "dispozițiile privind suportarea cheltuielilor de executare se aplică numai actelor de executare efectuate după această dată.",
       "weight": 2
     },
     {
-      "text": "Nu e clar dacă termenele speciale mai scurte de 7 zile, prevăzute de alte legi, se mai aplică. Textul le păstrează expres doar pe cele mai lungi.",
-      "article": "art. I pct. 1 (art. 667 alin. (1) și (5)) și pct. 2 (art. 672 alin. (1))",
-      "quote": "Dispozițiile prezentului articol nu aduc atingere termenelor mai lungi prevăzute de lege pentru anumite forme de executare silită.",
-      "weight": 2
-    },
-    {
-      "text": "Art. 672 alin. (1) vorbește în continuare de „termenul arătat în somație” sau din încheiere, fără legătură clară cu minimul de 7 zile. Apare un al doilea reper de termen.",
-      "article": "art. I pct. 2 (art. 672 alin. (1))",
-      "quote": "actele de executare silită nu pot fi efectuate decât după expirarea termenului arătat în somație sau, în lipsa acesteia, în cel prevăzut în încheierea",
-      "weight": 1
-    },
-    {
-      "text": "Art. II alin. (1) spune că legea se aplică doar executărilor noi, iar alin. (2) o aplică parțial și celor în curs. Contradicția e mică, dar ar trebui formulată ca excepție.",
-      "article": "art. II",
-      "quote": "În cazul executărilor silite aflate în curs la data intrării în vigoare a prezentei legi, dispozițiile privind suportarea cheltuielilor de executare se aplică numai actelor",
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare (de exemplu „çare”), iar trimiterea la art. 780 alin. (1) trebuie verificată după numerotarea republicată.",
-      "article": "art. I pct. 2 (art. 672 alin. (1)) și pct. 4 (art. 782 alin. (1))",
-      "quote": "în cel prevăzut în încheierea prin çare s-a încuviințat executarea",
+      "text": "După formula de adoptare apare un paragraf în engleză despre un grafic, fără legătură cu legea, iar norma despre executare conține litera greșită «ç». Sunt resturi de redactare care trebuie eliminate.",
+      "article": "Finalul proiectului și Art. I pct. 2, art. 672 alin. (1) propus",
+      "quote": "The chart displays the relationship between two variables, showing a positive correlation where the value of one variable increases as the value of the other increases.",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Renumerotarea modificărilor după forma republicată a Codului, fără rescrierea integrală a articolelor, și unificarea regulii despre cheltuieli într-un singur text care anulează actele premature și costurile lor, indiferent de plata integrală.",
-    "removes": [
-      0,
-      1,
-      4,
-      5,
-      6
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 19
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

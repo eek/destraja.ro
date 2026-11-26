@@ -1,103 +1,171 @@
 {
   "slug": "plx-396-2026",
   "billId": "Pl-x 396/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:43:46.640Z",
-  "inputHash": "864218887691",
-  "riskScore": 8,
-  "summary": "Un proiect profund viciat, care sub pretextul sancționării crimelor grave comise la 12-13 ani elimină verificarea discernământului între 14 și 16 ani, impune privarea de libertate obligatorie și introduce contradicții grave în Codul penal.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:08:28.589Z",
+  "inputHash": "19269b183b22",
+  "riskScore": 8.3,
+  "input": {
+    "textChars": 11707,
+    "memoChars": 8408,
+    "baseline": {
+      "file": "data/baseline/plx-396-2026.json",
+      "key": "5ba6193515c7f9d7",
+      "articlesShown": 14,
+      "truncated": false
+    }
+  },
+  "summary": "O înăsprire amplă a răspunderii minorilor, cu unele beneficii și garanții educative păstrate, dar cu probleme majore în mai multe prevederi, care nu se rezolvă prin eliminarea unei singure excepții.",
   "good": [
     {
-      "text": "Permite tragerea la răspundere penală a minorilor de 12-13 ani, doar dacă au discernământ, pentru crime extrem de grave (omor, viol), oferind un cadru legal de intervenție și reeducare.",
-      "article": "art. unic pct. 1 (art. 113 alin. (2))",
-      "quote": "Prin excepție de la dispozițiile alin. 1 minorul care a a implinit varsta de 12 ani răspunde penal pentru săvârșirea infracțiunilor prevăzute de art. 188, art. 189",
+      "text": "Permite judecarea unor fapte grave comise la 12–13 ani, inclusiv omorul și violul, dacă se dovedește discernământul; oferă victimelor o cale de stabilire a răspunderii penale.",
+      "article": "art. unic pct. 1 — art. 113 alin. (2)",
+      "quote": "art. 188, art. 189, art.193 alin. 2, art. 194 alin. (1) si (2), art. 195, art. 218, art. 218^1 alin.3, art. 233 si art. 234, dacă se dovedește că a săvârșit fapta cu discernământ.",
+      "lawQuote": "Minorul care nu a împlinit vârsta de 14 ani nu răspunde penal.",
       "weight": 2
     },
     {
-      "text": "Asigură aplicarea regimului special pentru minori și tinerilor care au comis fapta la 12-13 ani, dar au împlinit 18 ani până la judecată, evitând pedepsirea lor ca adulți.",
-      "article": "art. unic pct. 15 (art. 134 alin. (1))",
-      "quote": "(1) Dispozițiile prezentului titlu se aplică și majorilor care, la data săvârșirii infracțiunii, nu aveau implinita vârsta de 18 ani.",
-      "weight": 1
+      "text": "Extinde regimul sancțiunilor pentru minori și asupra celor judecați după majorat pentru fapte comise înainte de 14 ani; împlinirea vârstei de 18 ani nu elimină acest regim.",
+      "article": "art. unic pct. 15 — art. 134 alin. (1)",
+      "quote": "Dispozițiile prezentului titlu se aplică și majorilor care, la data săvârșirii infracțiunii, nu aveau implinita vârsta de 18 ani.",
+      "lawQuote": "Dispozițiile prezentului titlu se aplică și majorilor care, la data săvârșirii infracțiunii, aveau vârsta cuprinsă între 14 și 18 ani.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează școlarizarea, formarea profesională și reintegrarea în centre, precum și posibilitatea ieșirii după jumătatea internării dacă există progrese. Aceste garanții există deja.",
+      "article": "art. unic pct. 11–12 — art. 124 și art. 125 alin. (1) și (4)",
+      "quote": "unde va urma un program de pregătire școlară și formare profesională potrivit aptitudinilor sale, precum și programe de reintegrare socială.",
+      "lawQuote": "unde va urma un program de pregătire școlară și formare profesională potrivit aptitudinilor sale, precum și programe de reintegrare socială.",
+      "weight": 2
+    },
+    {
+      "text": "Permite asistarea zilnică după ieșirea din detenție pentru până la doi ani, față de unul; reintegrarea poate continua mai mult timp în comunitate, ca alternativă la internare.",
+      "article": "art. unic pct. 12 — art. 125 alin. (4) lit. a)",
+      "quote": "înlocuirea internării cu măsura educativă a asistării zilnice pe o perioadă egală cu durata internării neexecutate, dar nu mai mult de 2 ani",
+      "lawQuote": "înlocuirea internării cu măsura educativă a asistării zilnice pe o perioadă egală cu durata internării neexecutate, dar nu mai mult de un an",
+      "weight": 2
+    },
+    {
+      "text": "Pentru faptele prescriptibile, lasă mai mult timp pentru investigare și judecată, reducând riscul închiderii cauzei prin trecerea timpului. Poate ajuta victimele când procedurile durează.",
+      "article": "art. unic pct. 14 — art. 131",
+      "quote": "Termenele de prescripție a răspunderii penale, prevăzute în art. 154, se reduc cu o treime pentru cei care la data săvârșirii infracțiunii erau minori",
+      "lawQuote": "Termenele de prescripție a răspunderii penale, prevăzute în art. 154, se reduc la jumătate pentru cei care la data săvârșirii infracțiunii erau minori",
+      "weight": 2
+    },
+    {
+      "text": "Sporul care combină internarea cu închisoarea devine fix, de o treime, în loc de minimum o pătrime. Calculul este mai previzibil și poate fi mai favorabil decât un spor anterior mai mare.",
+      "article": "art. unic pct. 13 — art. 129 alin. (2) lit. b)",
+      "quote": "se aplică pedeapsa închisorii, care se majorează cu o durată egală cu o treime din durata măsurii educative",
+      "lawQuote": "se aplică pedeapsa închisorii, care se majorează cu o durată egală cu cel puțin o pătrime din durata măsurii educative",
+      "weight": 2
+    },
+    {
+      "text": "Reduce durata inițială maximă a supravegherii și asistării zilnice de la un an la nouă luni. Limitează astfel controlul asupra vieții copilului, deși prelungirile rămân posibile.",
+      "article": "art. unic pct. 5 și 7 — art. 118 și art. 120 alin. (2)",
+      "quote": "Măsura educativă a asistării zilnice se ia pe o durată cuprinsă între 6-9 luni, iar supravegherea se face sub coordonarea serviciului de probațiune.",
+      "lawQuote": "Măsura educativă a asistării zilnice se ia pe o durată cuprinsă între 6 luni și un an, iar supravegherea se face sub coordonarea serviciului de probațiune.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Elimină obligația dovedirii discernământului pentru minorii între 14 și 16 ani la orice infracțiune, prezumând automat că au maturitatea penală a unui tânăr de 16-17 ani.",
-      "article": "art. unic pct. 1 (art. 113 alin. (3))",
-      "quote": "(3) Minorul care a împlinit vârsta de 14 ani răspunde penal potrivit legii.",
+      "text": "Introduce răspunderea penală de la 12 ani, inclusiv pentru loviri, în locul excluderii actuale sub 14 ani. Expune copii foarte mici proceselor și internării, cu riscuri pentru dezvoltare și reintegrare.",
+      "article": "art. unic pct. 1 — art. 113 alin. (2)",
+      "quote": "Prin excepție de la dispozițiile alin. 1 minorul care a a implinit varsta de 12 ani răspunde penal",
+      "lawQuote": "Minorul care nu a împlinit vârsta de 14 ani nu răspunde penal.",
       "weight": 3
     },
     {
-      "text": "Obligă judecătorul să interneze minorul pentru orice faptă cu maximul legal de cel puțin 7 ani (ex. furt calificat) sau la repetarea unei fapte ușoare, interzicând măsurile în libertate.",
-      "article": "art. unic pct. 2 (art. 114 alin. (2))",
-      "quote": "(2) Față de minorul prevăzut în alin. (1) se va lua o măsură educativă privativă de libertate în următoarele cazuri:",
+      "text": "Mută regula generală de răspundere de la 16 la 14 ani și elimină garanția expresă a dovedirii discernământului pentru toți cei de 14–15 ani. Cauzele generale care înlătură imputabilitatea rămân aplicabile.",
+      "article": "art. unic pct. 1 — art. 113 alin. (2)–(3)",
+      "quote": "Minorul care a împlinit vârsta de 14 ani răspunde penal potrivit legii.",
+      "lawQuote": "Minorul care are vârsta între 14 și 16 ani răspunde penal numai dacă se dovedește că a săvârșit fapta cu discernământ.",
       "weight": 3
     },
     {
-      "text": "Impune automat centrul de detenție copiilor de 12-13 ani pentru omor, deși un minor de 14-17 ani poate primi centru educativ pentru aceeași faptă, tratând copilul mai mic mai aspru.",
-      "article": "art. unic pct. 3 (art. 115 alin. (3)-(4))",
-      "quote": "(4) Față de minorul prevăzut la art.113 alin. (2), care a săvârșit una din infrațiunile prevăzute de art. 188, 189 si 195 se va lua măsura educativă privativă de libertate",
+      "text": "Impune internarea la antecedentul calificat ori maximul legal de minimum 7 ani și fixează centrul pentru unele fapte la 12–13 ani. Judecătorul pierde opțiunea unei măsuri mai blânde, chiar dacă ar fi suficientă.",
+      "article": "art. unic pct. 2–3 — art. 114 alin. (2) și art. 115 alin. (3)–(4)",
+      "quote": "Față de minorul prevăzut în alin. (1) se va lua o măsură educativă privativă de libertate în următoarele cazuri:",
+      "lawQuote": "Față de minorul prevăzut în alin. (1) se poate lua o măsură educativă privativă de libertate în următoarele cazuri:",
       "weight": 3
     },
     {
-      "text": "Include lovirile cu 1-90 de zile de îngrijiri medicale (art. 193 alin. 2) printre faptele pentru care răspund copiii de 12-13 ani, transformând bătăile școlare în dosare penale.",
-      "article": "art. unic pct. 1 (art. 113 alin. (2))",
-      "quote": "minorul care a a implinit varsta de 12 ani răspunde penal pentru săvârșirea infracțiunilor prevăzute de art. 188, art. 189, art.193 alin. 2, art. 194 alin. (1) si (2)",
+      "text": "Mărește internarea educativă de la 1–3 la 1–5 ani și detenția de la 2–5 la 2–7 ani. Regimul de 5–15 ani pornește de la pedepse legale de 15, nu 20 de ani; prelungirile permit depășiri cu încă unul, respectiv doi ani.",
+      "article": "art. unic pct. 11–12 — art. 124 și art. 125 alin. (2)–(3)",
+      "quote": "instanța prelungește măsura internării, fără a putea depăși cu mai mult 2 ani maximul prevăzut în alin. (2)",
+      "lawQuote": "instanța prelungește măsura internării, fără a depăși maximul prevăzut în alin. (2)",
       "weight": 3
     },
     {
-      "text": "Conține o eroare gravă („alin. (40 lit. b”) și se contrazice cu alin. (6): pentru încălcarea obligațiilor după liberare, un text trimite tânărul în penitenciar, iar celălalt în centru de detenție.",
-      "article": "art. unic pct. 12 (art. 125 alin. (6) și (6^1))",
-      "quote": "(6¹) Dacă persoana liberată în condițiile alin. (40 lit. b nu respectă, cu rea-credință, obligațiile impuse, instanța revine asupra liberării și dispune executarea restului rămas neexecutat din durata măsurii internării într-un penitenciar.",
+      "text": "Încălcarea cu rea-credință a obligațiilor poate duce din centrul educativ în detenție, iar după liberarea la majorat, în penitenciar. Azi restul se execută în același tip de centru; nu se cere o nouă infracțiune.",
+      "article": "art. unic pct. 11–12 — art. 124 alin. (6) și art. 125 alin. (6¹)",
+      "quote": "instanța revine asupra liberării și dispune executarea restului rămas neexecutat din durata măsurii internării într-un penitenciar.",
+      "lawQuote": "instanța revine asupra înlocuirii sau liberării și dispune executarea restului rămas neexecutat din durata măsurii internării într-un centru de detenție.",
       "weight": 3
     },
     {
-      "text": "Trimite minorul eliberat din centrul educativ direct în centrul de detenție pentru simpla încălcare a unei obligații, deși pentru o nouă infracțiune (alin. 7) poate rămâne în centrul educativ.",
-      "article": "art. unic pct. 11 (art. 124 alin. (6))",
-      "quote": "Dacă minorul nu respectă, cu rea-credință, condițiile de executare a măsurii asistării zilnice sau obligațiile impuse, instanța revine asupra înlocuirii sau liberării și dispune executarea restului rămas neexecutat din durata măsurii internării întrun centru de detenție.",
+      "text": "La cumulul cu fapte după majorat, dispare plafonul care împiedică sancționarea mai severă decât a unui adult. Sporul devine fix de 1/3; pentru amendă, crește de la 6 luni la un an, fără limita maximului internării.",
+      "article": "art. unic pct. 13 — art. 129 alin. (2) lit. b) și d)",
+      "quote": "se execută măsura educativă, a cărei durată se majorează cu cel mult 1 an.",
+      "lawQuote": "Pedeapsa astfel obținută nu poate depăși durata pedepsei rezultante aplicabile potrivit art. 39 alin. (1) lit. b), dacă ambele infracțiuni ar fi fost comise după majorat.",
+      "weight": 3
+    },
+    {
+      "text": "Excepția de la 12 ani nu are limita superioară de 14 ani. Suprapunerea cu regula generală face neclar dacă dovada discernământului și centrele impuse prin art. 115 se aplică și celor de 14–17 ani.",
+      "article": "art. unic pct. 1 și 3 — art. 113 alin. (2)–(3) și art. 115 alin. (3)–(4)",
+      "quote": "Prin excepție de la dispozițiile alin. 1 minorul care a a implinit varsta de 12 ani răspunde penal",
+      "lawQuote": "Minorul care are vârsta între 14 și 16 ani răspunde penal numai dacă se dovedește că a săvârșit fapta cu discernământ.",
+      "weight": 3
+    },
+    {
+      "text": "Pentru infracțiuni după liberarea la majorat, introduce reguli care se suprapun cu art. 129, inclusiv adăugarea unei treimi din internarea rămasă la închisoare. Nu clarifică aplicarea lor împreună, cu risc de calcul dublu.",
+      "article": "art. unic pct. 12–13 — art. 125 alin. (7¹) și art. 129 alin. (2)",
+      "quote": "dacă pedeapsa pentru infracțiunea săvârșită este închisoarea, se aplică pedeapsa închisorii, care se majorează cu o treime din restul rămas neexecutat din măsura internării.",
+      "lawQuote": "În cazul săvârșirii a două infracțiuni, dintre care una în timpul minorității și una după majorat, pentru infracțiunea comisă în timpul minorității se ia o măsură educativă",
       "weight": 2
     },
     {
-      "text": "Crește duratele internării (până la 5 ani în centru educativ și 7 ani în detenție), permite depășirea maximului legal cu 1-2 ani și scade pragul pentru internarea de 5-15 ani la pedepse de 15 ani.",
-      "article": "art. unic pct. 11 și 12 (art. 124 alin. (2)-(3), art. 125 alin. (2)-(3))",
-      "quote": "(2) Internarea se dispune pe o perioadă cuprinsă între 2 și 7 ani, afară de cazul în care pedeapsa prevăzută de lege pentru infracțiunea săvârșită este închisoarea de 15 de ani sau mai mare",
+      "text": "Ridică minimele: formare civică la 3 luni, supraveghere de la 4 la 6 luni, consemnare de la 8 la 12 săptămâni. Permite 3 luni peste maxime și asistare după detenție de 2 ani, nu unul; controlul devine mai lung.",
+      "article": "art. unic pct. 4–6, 9–10 și 12 — art. 117–119, art. 123 alin. (1) și (3) lit. a)",
+      "quote": "prelungirea măsurii educative luate inițial, fără a putea depăși cu mai mult de 3 luni maximul prevăzut de lege pentru aceasta;",
+      "lawQuote": "prelungirea măsurii educative luate inițial, fără a putea depăși maximul prevăzut de lege pentru aceasta;",
       "weight": 2
     },
     {
-      "text": "Mărește limitele minime și maxime pentru toate măsurile educative în libertate (ex. dublarea consemnării în weekend) și permite prelungirea lor cu încă 3 luni peste maximul legal.",
-      "article": "art. unic pct. 4-7, 9-10 (art. 117-120, art. 123)",
-      "quote": "(1) Măsura educativă a consemnării la sfârșit de săptămână constă în obligația minorului de a nu părăsi locuința în zilele de sâmbătă și duminică, pe o durată cuprinsă între 12-24 săptămâni",
+      "text": "Obligă la păstrarea unor obligații cel puțin două luni, chiar dacă judecătorul le consideră inutile. Azi pot înceta imediat ce nu mai sunt necesare; proiectul menține restricții fără o nevoie actuală.",
+      "article": "art. unic pct. 8 — art. 122 alin. (2)",
+      "quote": "Instanța dispune încetarea executării unora dintre obligațiile pe care le-a impus, când apreciază că menținerea acestora nu mai este necesară, dar nu mai devreme de 2 luni de la data impunerii acestora.",
+      "lawQuote": "Instanța dispune încetarea executării unora dintre obligațiile pe care le-a impus, când apreciază că menținerea acestora nu mai este necesară.",
       "weight": 2
     },
     {
-      "text": "Omite violul (art. 218), violul asupra unui minor (art. 218^1) și lovirea (art. 193 alin. 2) din regulile speciale de sancționare a copiilor de 12-13 ani, creând un regim juridic incoerent.",
-      "article": "art. unic pct. 3 (art. 115 alin. (3)-(4))",
-      "quote": "(3) Față de minorul prevăzut la art. 113 alin. (2), care a săvârșit una din infracțiunile prevăzute de art. 194 alin. (1) si (2), art. 233 si art. 234, se va lua măsura educativă",
+      "text": "Pentru faptele prescriptibile, mărește termenele minorilor de la jumătate la două treimi din cele pentru adulți. Copilul rămâne mai mult timp expus urmăririi penale, iar intervenția educativă poate veni mai târziu.",
+      "article": "art. unic pct. 14 — art. 131",
+      "quote": "Termenele de prescripție a răspunderii penale, prevăzute în art. 154, se reduc cu o treime pentru cei care la data săvârșirii infracțiunii erau minori",
+      "lawQuote": "Termenele de prescripție a răspunderii penale, prevăzute în art. 154, se reduc la jumătate pentru cei care la data săvârșirii infracțiunii erau minori",
       "weight": 2
     },
     {
-      "text": "Mărește termenele de prescripție a răspunderii penale pentru toți minorii, reducându-le doar cu o treime față de cele pentru adulți, în loc de înjumătățirea prevăzută în prezent.",
-      "article": "art. unic pct. 14 (art. 131)",
-      "quote": "Termenele de prescripție a răspunderii penale, prevăzute în art. 154, se reduc cu o treime pentru cei care la data săvârșirii infracțiunii erau minori și se întrerup sau se suspendă",
+      "text": "Extinderea răspunderii și internările mai lungi sporesc necesarul de centre, personal și expertize. Proiectul nu prevede resurse suplimentare, cu risc de supraaglomerare și de programe educative insuficiente.",
+      "article": "art. unic pct. 1–3 și 11–12",
+      "quote": "Internarea se dispune pe o perioadă cuprinsă între unu și 5 ani.",
+      "lawQuote": "Internarea se dispune pe o perioadă cuprinsă între unu și 3 ani.",
       "weight": 2
     },
     {
-      "text": "Interzice judecătorului să înlăture obligațiile impuse minorului în primele 2 luni, chiar și atunci când instanța constată că menținerea lor nu mai este necesară.",
-      "article": "art. unic pct. 8 (art. 122 alin. (2))",
-      "quote": "(2) Instanța dispune încetarea executării unora dintre obligațiile pe care le-a impus, când apreciază că menținerea acestora nu mai este necesară, dar nu mai devreme de 2 luni de la data impunerii acestora.",
-      "weight": 1
-    },
-    {
-      "text": "Înăsprește sancțiunile la concursul de infracțiuni și conține confuzii terminologice la art. 125 alin. (7^1), unde se dispune revenirea „asupra înlocuirii” pentru o persoană „liberată”.",
-      "article": "art. unic pct. 12 și 13 (art. 125 alin. (7^1), art. 129 alin. (2))",
-      "quote": "În cazul săvârșirii, până la împlinirea duratei internării, a unei noi infracțiuni de către o persoană liberată în condițiile alin. (4) lit. b, instanța revine asupra înlocuirii și dispune:",
+      "text": "Trimiterea la «alin. (40 lit. b» este greșită, iar alin. (7¹) spune «înlocuirii» deși privește liberarea. Aceste erori fac mai greu de aplicat reguli care pot trimite persoana în penitenciar.",
+      "article": "art. unic pct. 12 — art. 125 alin. (6¹) și (7¹)",
+      "quote": "Dacă persoana liberată în condițiile alin. (40 lit. b nu respectă, cu rea-credință, obligațiile impuse",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 20,
+    "verified": 20,
+    "lawChecked": 19,
+    "lawVerified": 19
   }
 }

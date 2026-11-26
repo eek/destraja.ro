@@ -1,72 +1,102 @@
 {
   "slug": "plx-414-2026",
   "billId": "PL-x 414/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:43:57.494Z",
-  "inputHash": "7a13b55189be",
-  "riskScore": 8.3,
-  "summary": "O lege profund abuzivă și neclară de la un capăt la altul, care sub pretextul transparenței expune public donatorii privați și permite desființarea automată a ONG-urilor pentru simple erori birocratice.",
-  "good": [],
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:10:53.072Z",
+  "inputHash": "66a5a316c86f",
+  "riskScore": 8,
+  "input": {
+    "textChars": 1759,
+    "memoChars": 6959,
+    "baseline": {
+      "file": "data/baseline/plx-414-2026.json",
+      "key": "1dbf62034375bf70",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect cu beneficii de transparență, dar cu sancțiuni excesive și publicarea riscantă a identității donatorilor; corectarea acestor două mecanisme ar elimina problemele principale.",
+  "good": [
+    {
+      "text": "Publicarea anuală la ANAF permite verificarea surselor de finanțare și a posibilelor dependențe ale ONG-urilor. Pentru banii publici, completează controlul deja prevăzut de art. 48¹.",
+      "article": "art. I — art. 48² alin. (1) și (2)",
+      "quote": "se publică într-o secțiune specială pe pagina de internet a Agenției Naționale de Administrare Fiscală.",
+      "lawQuote": "Controlul privind fundamentarea, acordarea și justificarea sumelor primite de la bugetul general consolidat al statului în condițiile prezentei ordonanțe",
+      "weight": 2
+    },
+    {
+      "text": "Pragul de peste 5.000 de lei limitează identificarea persoanelor fizice, iar publicarea trebuie să protejeze datele personale în afara numelui. Există astfel o protecție parțială a vieții private.",
+      "article": "art. I — art. 48² alin. (1) și (2)",
+      "quote": "Publicarea se face cu protejarea datelor cu caracter personal ale persoanelor fizice, cu excepția numelui.",
+      "weight": 2
+    },
+    {
+      "text": "Depunerea odată cu situațiile financiare anuale aliniază noua obligație cu raportarea existentă și evită un termen anual separat.",
+      "article": "art. I — art. 48² alin. (2)",
+      "quote": "Declarația se depune la structurile territoriale ale Agenției Naționale de Administrare Fiscală odată cu situațiile financiare anuale",
+      "weight": 1
+    }
+  ],
   "bad": [
     {
-      "text": "Desființarea automată a unei organizații pentru o abatere pur birocratică, fără notificare prealabilă, termen de remediere, amendă sau hotărâre judecătorească, încalcă libertatea de asociere.",
-      "article": "Art. I - art. 48² alin. (3)",
+      "text": "Pentru neraportare ori declarații incomplete, ONG-ul riscă suspendarea și apoi dizolvarea, afectând libertatea de asociere. Lipsesc sancțiuni graduale și reguli clare de constatare, notificare și protejare a angajaților și beneficiarilor.",
+      "article": "art. I — art. 48² alin. (3)",
       "quote": "Nerespectarea obligației prevăzute la alin.(1) atrage suspendarea de drept a activității persoanei juridice până la momentul conformării, dar nu mai mult de un an, după care aceasta este dizolvată de drept.",
       "weight": 3
     },
     {
-      "text": "Publicarea pe site-ul ANAF a numelor cetățenilor care donează peste 5.000 lei încalcă viața privată și dezvăluie indirect boala, religia sau convingerile acestora, descurajând donațiile.",
-      "article": "Art. I - art. 48² alin. (2)",
-      "quote": "se publică într-o secțiune specială pe pagina de internet a Agenției Naționale de Administrare Fiscală. Publicarea se face cu protejarea datelor cu caracter personal ale persoanelor fizice, cu excepția numelui.",
+      "text": "Publicarea numelor donatorilor poate dezvălui convingeri religioase sau politice ori date despre sănătate și descuraja donațiile. Lipsesc excepții pentru cazurile sensibile, cu riscuri pentru viața privată și respectarea GDPR.",
+      "article": "art. I — art. 48² alin. (1) și (2)",
+      "quote": "Publicarea se face cu protejarea datelor cu caracter personal ale persoanelor fizice, cu excepția numelui.",
       "weight": 3
     },
     {
-      "text": "Legea nu precizează cine constată suspendarea de drept și ce se întâmplă în acest timp cu angajații, contractele, proiectele europene sau centrele sociale ale organizației.",
-      "article": "Art. I - art. 48² alin. (3)",
-      "quote": "Nerespectarea obligației prevăzute la alin.(1) atrage suspendarea de drept a activității persoanei juridice până la momentul conformării",
-      "weight": 3
-    },
-    {
-      "text": "Raportarea „tuturor veniturilor” și a persoanelor juridice fără prag minim obligă la declararea publică a oricărui client, contract comercial, cotizație sau dobândă, indiferent de sumă.",
-      "article": "Art. I - art. 48² alin. (1)",
-      "quote": "toate veniturile și sursele de finanțare ale acestora din anul anterior, indiferent de proveniența lor, cu precizarea tuturor elementelor de identificare ale persoanelor fizice - pentru sume mai mari de 5.000 de lei, și juridice.",
-      "weight": 2
-    },
-    {
-      "text": "Legea nu precizează dacă pragul de 5.000 de lei pentru persoane fizice se calculează pe fiecare donație ori cumulat pe an, lăsând loc atât ocolirii regulii, cât și sancționării abuzive.",
-      "article": "Art. I - art. 48² alin. (1)",
+      "text": "Cerința privind „toate elementele de identificare” nu limitează datele cerute de ANAF; poate duce la colectarea excesivă de adrese ori identificatori personali, cu risc de încălcare a principiului minimizării datelor din GDPR.",
+      "article": "art. I — art. 48² alin. (1)",
       "quote": "cu precizarea tuturor elementelor de identificare ale persoanelor fizice - pentru sume mai mari de 5.000 de lei, și juridice.",
       "weight": 2
     },
     {
-      "text": "Formula vagă „toate elementele de identificare” nu spune ce date personale (CNP, adresă, serie de buletin) sunt obligate organizațiile să colecteze de la donatori și să predea către ANAF.",
-      "article": "Art. I - art. 48² alin. (1)",
-      "quote": "cu privire la toate veniturile și sursele de finanțare ale acestora din anul anterior, indiferent de proveniența lor, cu precizarea tuturor elementelor de identificare ale persoanelor fizice",
+      "text": "Raportarea acoperă și cotizații și venituri economice, fără prag pentru persoanele juridice sau adaptare la mărimea ONG-ului. Adaugă costuri administrative peste raportarea financiară anuală existentă.",
+      "article": "art. I — art. 48² alin. (1) și (2)",
+      "quote": "toate veniturile și sursele de finanțare ale acestora din anul anterior, indiferent de proveniența lor",
       "weight": 2
     },
     {
-      "text": "În lipsa unei reguli tranzitorii, legea se aplică retroactiv veniturilor din anul anterior, publicând numele unor oameni care au donat când legea nu le cerea divulgarea identității.",
-      "article": "Art. II",
-      "quote": "Art.II.- Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "text": "Prima declarație poate include numele unor donatori care au plătit înaintea legii, fără să anticipeze publicitatea. Lipsesc reguli tranzitorii pentru protejarea confidențialității acelor finanțări.",
+      "article": "art. I — art. 48² alin. (1) și (2); art. II",
+      "quote": "o declarație cu privire la toate veniturile și sursele de finanțare ale acestora din anul anterior, indiferent de proveniența lor",
       "weight": 2
     },
     {
-      "text": "Numele donatorilor se publică pe site-ul ANAF fără niciun termen-limită de ștergere, păstrarea pe vecie a acestor liste pe internet fiind contrară regulilor de protecție a datelor.",
-      "article": "Art. I - art. 48² alin. (2)",
-      "quote": "Declarația se depune la structurile territoriale ale Agenției Naționale de Administrare Fiscală odată cu situațiile financiare anuale și se publică într-o secțiune specială pe pagina de internet",
+      "text": "Pragul de 5.000 de lei nu precizează dacă se adună plățile anuale pe donator sau se verifică fiecare plată. Ambiguitatea permite interpretări diferite și posibila evitare a identificării prin donații fragmentate.",
+      "article": "art. I — art. 48² alin. (1)",
+      "quote": "persoanelor fizice - pentru sume mai mari de 5.000 de lei, și juridice.",
       "weight": 2
     },
     {
-      "text": "Motivarea proiectului pornește de la o informație falsă, afirmând că la ONG-uri nu există noțiunea de beneficiar real, deși aceasta este deja obligatorie prin Legea nr. 129/2019.",
-      "article": "Expunerea de motive",
-      "quote": null,
-      "weight": 1
+      "text": "Intrarea în vigoare „în termen de 30 de zile” nu fixează clar ziua aplicării. Lipsesc formularul, termenul publicării și regulile de corectare a declarațiilor, ceea ce favorizează practici neuniforme.",
+      "article": "art. II; art. I — art. 48² alin. (1) și (2)",
+      "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "weight": 2
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Înlocuiți art. 48² alin. (3) cu sancțiuni graduale și o procedură clară, cu termen de remediere și control judecătoresc, iar la alin. (2) publicați finanțările private doar agregat; rămân de clarificat datele colectate, pragul și aplicarea inițială.",
+    "removes": [
+      0,
+      1,
+      4
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 4
+  },
   "quotes": {
-    "checked": 9,
-    "verified": 8
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

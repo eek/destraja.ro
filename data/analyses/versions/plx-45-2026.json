@@ -1,37 +1,45 @@
 {
   "slug": "plx-45-2026",
   "billId": "PL-x 45/2026",
-  "updatedAt": "2026-10-29T12:28:42.501Z",
+  "updatedAt": "2026-11-26T13:37:31.820Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L461FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Bani europeni mai repede: avans de 30%, plată pe rezultat și aprobare automată a decontărilor după 30 de zile",
-      "summaryTlDr": "Intenția e bună și utilă pentru firme, ONG-uri și primării cu proiecte UE, dar textul e scris în grabă. Aprobarea tacită a plăților ocolește verificările cerute de Bruxelles, iar extinderea la 2021-2027 se suprapune cu OUG 133/2021, așa că riscul e ca statul să plătească apoi corecții financiare din bugetul național.",
+      "plainTitle": "Fonduri UE: avans de 30%, plată în 30 de zile și aprobare tacită, dar scrise în grabă",
+      "summaryTlDr": "Intenția e bună și câteva măsuri ajută real beneficiarii: avans mai mare și mai mult timp pentru justificarea lui. Textul e însă scris în grabă: suprapune două legi pentru 2021-2027, «aprobă de drept» bani UE neverificați și dublează discret termenul pentru plata finală, așa că riscul principal e confuzia juridică și costul pentru buget, nu un rău direct pentru cetățeni.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
+        "agy": null,
+        "claude": 4,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/40/5/se38.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Fonduri UE: avans de 30%, rambursare în 30 de zile, altfel aprobare automată",
-      "summaryTlDr": "Intenția e bună: bani europeni mai rapizi pentru firme, ONG-uri și primării. Textul însă a fost adoptat tacit de Senat și e scris în grabă: suprapune OUG 40/2015 peste OUG 133/2021 și introduce o aprobare tacită a plăților incompatibilă cu verificările cerute de UE. Riscul real nu cade pe cetățeni, ci pe buget, prin corecții financiare, și pe beneficiari, prin recuperări ulterioare.",
+      "plainTitle": "Avans de 30% pentru proiectele pe fonduri UE, plată pe rezultat, aprobare tacită a decontărilor și penalități pentru autorități",
+      "summaryTlDr": "Scopul de a plăti mai repede beneficiarii de fonduri UE este legitim, dar textul e scris neglijent. Aprobarea tacită a plăților din fonduri europene poate aduce corecții financiare plătite din bugetul național, iar art. 37^1 alin. (2) sugerează că prefinanțarea nejustificată poate rămâne la beneficiar.",
       "scores": {
-        "agy": 5,
+        "agy": 7,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,110 +47,105 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără modificări de fond",
-      "summary": "Senatul nu a schimbat nimic de fond: proiectul s-a considerat adoptat în forma inițială, prin depășirea termenului, iar diferențele sunt doar de redactare. Rămân toate problemele, inclusiv aprobarea tacită a plăților și penalitățile plătite din bani publici.",
+      "headline": "Senatul a adoptat tacit forma inițială; diferă doar antetul și o greșeală de scriere",
+      "summary": "Forma adoptată de Senat are același fond ca forma inițiatorului: proiectul s-a considerat adoptat tacit, în forma inițială. Diferă doar antetul, formula de final și o greșeală de scriere („ziile”), deci riscurile și beneficiile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Plata aprobată tacit după 30 de zile, fără verificarea cerută de regulile UE",
+            "text": "Justificarea avansului e vagă, iar sancțiunea (suspendare și/sau restituire) o alege autoritatea",
+            "major": true,
+            "article": "art. 15 alin. (4)"
+          },
+          {
+            "text": "Rata penalităților e incertă: amestecă dobânda civilă penalizatoare cu cea fiscală",
+            "major": true,
+            "article": "art. 22 alin. (1²)"
+          },
+          {
+            "text": "Penalitățile se plătesc din bugetul autorității, fără sursă de finanțare indicată",
+            "major": true,
+            "article": "art. 22 alin. (1²)"
+          },
+          {
+            "text": "Orice cerere de clarificări blochează aprobarea tacită, fără vreo limită",
             "major": true,
             "article": "art. 22 alin. (1¹)"
           },
           {
-            "text": "Extinderea la 2021-2027 se suprapune cu OUG 133/2021, fără regulă de prioritate",
+            "text": "Avansul nejustificat și nerecuperat ar deveni definitiv al beneficiarului, doar impozitat",
+            "major": true,
+            "article": "art. 37¹ alin. (2)"
+          },
+          {
+            "text": "Extinderea la perioada 2021-2027 e formulată confuz, prin înlocuirea unei sintagme",
             "major": true,
             "article": "art. I pct. 1"
           },
           {
-            "text": "Lista fondurilor e cea veche: include FEAD, omite FSE+ și Fondul pentru Tranziție Justă",
-            "major": true,
-            "article": "art. 15 alin. (1)"
+            "text": "Două termene pentru aceeași cerere: 30 de zile calendaristice și 20 lucrătoare",
+            "major": false,
+            "article": "art. 22 alin. (1¹) și art. 21 alin. (3)-(4)"
           },
           {
-            "text": "Penalitățile se plătesc din bugetul autorității, adică tot din bani publici",
-            "major": true,
-            "article": "art. 22 alin. (1²)"
-          },
-          {
-            "text": "Rata penalităților e neclară: amestecă dobânda legală cu accesoriile fiscale",
-            "major": true,
-            "article": "art. 22 alin. (1²)"
-          },
-          {
-            "text": "O cerere de clarificări oprește aprobarea tacită; nu se spune când reîncepe termenul",
+            "text": "Sumele sunt «aprobate tacit» și totodată «verificate», o contradicție",
             "major": false,
             "article": "art. 22 alin. (1¹)"
           },
           {
-            "text": "Se plătesc sumele „solicitate și verificate”, deși aprobarea tacită înseamnă fără verificare",
+            "text": "Plata «de îndată» ignoră condiția existenței resurselor în cont",
             "major": false,
             "article": "art. 22 alin. (1¹)"
           },
           {
-            "text": "Termenele se contrazic: 180 de zile pentru ultima cerere, dar 30 pentru toate",
-            "major": false,
-            "article": "art. 21 alin. (6) și art. 22 alin. (1¹)"
-          },
-          {
-            "text": "„180 de ziile”: greșeală de scriere; nu spune dacă zilele sunt calendaristice sau lucrătoare",
+            "text": "Verificarea ultimei cereri de rambursare se poate prelungi până la 180 de zile, dublu",
             "major": false,
             "article": "art. 21 alin. (6)"
           },
           {
-            "text": "Multe autorități de management sunt direcții în ministere, fără buget propriu",
-            "major": false,
-            "article": "art. 22 alin. (1²)"
-          },
-          {
-            "text": "Formula „nu o exonerează pe deplin” sugerează o exonerare parțială de răspundere",
-            "major": false,
-            "article": "art. 22 alin. (1²)"
-          },
-          {
-            "text": "Formula „perioadele de programare 2014-2020, cu modificările și completările ulterioare” e incoerentă",
-            "major": false,
-            "article": "art. I pct. 1"
-          },
-          {
-            "text": "Aceeași categorie de beneficiari e repetată de două ori",
+            "text": "Lista beneficiarilor excluși de la prefinanțare e repetată de două ori",
             "major": false,
             "article": "art. 15 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Plata se poate face pe baza rezultatelor, cu mai puține documente justificative",
+            "text": "Prefinanțarea generală crește de la maximum 10% la maximum 30%",
+            "major": true,
+            "article": "art. 15 alin. (1)"
+          },
+          {
+            "text": "Termen de 30 de zile pentru plăți, cu aprobare tacită la depășire",
+            "major": true,
+            "article": "art. 22 alin. (1¹)"
+          },
+          {
+            "text": "Beneficiarul primește penalități de întârziere când autoritatea plătește târziu",
+            "major": true,
+            "article": "art. 22 alin. (1²)"
+          },
+          {
+            "text": "Rambursare posibilă pe baza rezultatelor, fără documente pentru fiecare cheltuială",
             "major": true,
             "article": "art. 14 alin. (3)"
           },
           {
-            "text": "Tranșele următoare de prefinanțare se dau doar după progres verificat",
-            "major": true,
-            "article": "art. 15 alin. (3¹)"
-          },
-          {
-            "text": "Beneficiarii primesc penalități pentru fiecare zi de întârziere a plății",
-            "major": true,
-            "article": "art. 22 alin. (1²)"
-          },
-          {
-            "text": "Prefinanțarea nu e venit impozabil cât timp proiectul se derulează",
+            "text": "Avansul primit nu e venit impozabil pe durata proiectului",
             "major": true,
             "article": "art. 37¹ alin. (1)"
           },
           {
-            "text": "Termen de 30 de zile pentru verificarea cererilor de plată și rambursare",
+            "text": "Termen de 180 de zile, în loc de 90, pentru justificarea avansului",
             "major": false,
-            "article": "art. 22 alin. (1¹)"
+            "article": "art. 15 alin. (4)"
           },
           {
-            "text": "Penalitățile nu sunt cheltuieli eligibile, deci nu se plătesc din fonduri UE",
+            "text": "Tranșele următoare de avans depind de progresul verificat al proiectului",
             "major": false,
-            "article": "art. 22 alin. (1²)"
+            "article": "art. 15 alin. (3¹)"
           },
           {
-            "text": "Norme actualizate în 60 de zile, contracte în 90, cu drepturile dobândite protejate",
+            "text": "Actualizarea contractelor în derulare nu poate afecta drepturile dobândite",
             "major": false,
             "article": "art. II"
           }
@@ -150,13 +153,19 @@
         "partial": false
       },
       "diff": {
-        "added": 26,
-        "removed": 22,
-        "same": 0.28
+        "added": 7,
+        "removed": 5,
+        "same": 0.84
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:28:42.501Z"
+      "schema": 4,
+      "basis": {
+        "a": "92dd90e4c3310bb4",
+        "b": "05b35e48b80ff62d",
+        "findings": "085767dc69a9661a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:37:31.820Z"
     }
   ]
 }

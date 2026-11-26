@@ -1,37 +1,45 @@
 {
   "slug": "plx-78-2026",
   "billId": "PL-x 78/2026",
-  "updatedAt": "2026-10-29T12:30:47.359Z",
+  "updatedAt": "2026-11-26T13:39:58.473Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L617FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Mai mult timp pentru consolidarea școlilor și spitalelor, bani pentru blocurile distruse de explozii și riscul seismic trecut în cartea funciară",
-      "summaryTlDr": "Lege în mare parte utilă și tehnică: salvează de la expirare programele de consolidare a școlilor și spitalelor și permite statului să ajute victimele exploziilor și incendiilor. Capcana este termenul-ghilotină de 31.12.2026, care poate scoate din program tocmai clădirile expertizate ultimele.",
+      "plainTitle": "Programele antiseism prelungite, blocuri distruse refăcute din bani publici și reguli dure pentru proprietari",
+      "summaryTlDr": "Prelungirile pentru școli și spitale și ajutorul pentru blocurile distruse de explozii sunt necesare. Ordonanța aduce însă și restricții dure pentru proprietari: o interdicție de folosire fără termen final și amenzi pentru cadastru, scrise neclar și fără reguli de tranziție. Merită aprobată doar cu corecturi.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 5
-      }
+        "agy": null,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/70/8/se74.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Programele de consolidare a școlilor și spitalelor cu risc seismic, prelungite până în 2028; o parte din Palatul Parlamentului trece la Ministerul Dezvoltării",
-      "summaryTlDr": "Legea e în esență utilă: împiedică expirarea programelor de consolidare a școlilor și spitalelor și extinde sprijinul statului la clădirile afectate de explozii și accidente tehnice. Prelungirea depinde însă de bani care lipsesc. Termenul din 31.12.2026, după care proiectele fără contract sunt eliminate automat, poate scoate din liste tocmai proiectele întârziate din vina statului.",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Mai mult timp pentru consolidarea școlilor și spitalelor, ajutor pentru blocurile distruse de explozii, obligații noi pentru proprietari și Corpul B3 trecut la ministerul dezvoltării",
+      "summaryTlDr": "Cea mai mare parte a ordonanței e utilă: prelungește programele de consolidare și permite statului să reconstruiască blocuri ca cel din Rahova. Problema serioasă e la art. 20 alin. (3)-(5) din Legea 212/2022. Textul interzice „orice activități de orice natură” în spații, inclusiv în locuințe, după doar 45 de zile, deși le acordă proprietarilor 6 luni pentru eliberare, iar restricția a fost introdusă prin ordonanță de urgență.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 5
-      }
+        "agy": 6,
+        "claude": 5,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,90 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Senatul a aprobat OUG 82/2025 exact ca inițial",
-      "summary": "Senatul a aprobat ordonanța fără modificări. S-au adăugat doar data ordonanței și trimiterea la Monitorul Oficial. Riscurile rămân: obiectivele fără contract la 31.12.2026 se elimină, iar prelungirile depind de buget.",
+      "headline": "Senatul a aprobat ordonanța neschimbată; rămâne interdicția de activitate în blocurile din program",
+      "summary": "Senatul a aprobat ordonanța fără să schimbe nimic de fond; diferă doar antetul și datele de publicare. Rămân interdicția de activitate în blocurile din program, amenzile pentru cadastru și ștergerea obiectivelor fără contract la finalul lui 2026.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Obiectivele fără contract la 31.12.2026 se elimină automat, fără excepție pentru întârzierile ministerului",
+            "text": "Interdicție totală de activitate, inclusiv în locuințe, la 45 de zile de la notificare",
             "major": true,
-            "article": "art. I pct. 2, art. III pct. 2"
+            "article": "art. V pct. 13 (art. 20 alin. (3)-(5) din Legea 212/2022)"
           },
           {
-            "text": "Prelungirea contractelor depinde de bugetul anual; finanțarea nu e garantată nici după semnare",
+            "text": "Fără despăgubire sau relocare garantată pentru proprietarii care trebuie să elibereze spațiul",
             "major": true,
-            "article": "art. I pct. 3, art. III pct. 3"
+            "article": "art. V pct. 13 (art. 20 alin. (3)-(5) din Legea 212/2022)"
           },
           {
-            "text": "336 de obiective (circa 3,5 mld. lei) n-au contract din lipsă de bani",
+            "text": "Interdicția nu încetează dacă obiectivul iese din program",
             "major": true,
-            "article": null
+            "article": "art. V pct. 13 (art. 20 alin. (3)-(5) din Legea 212/2022)"
           },
           {
-            "text": "Doar 77,8 mil. lei decontați din 1,04 mld.; firmele și primăriile riscă întârzieri",
+            "text": "Interdicția se aplică și clădirilor RsII, deși motivarea vorbește doar de RsI",
             "major": true,
-            "article": null
+            "article": "art. V pct. 13 (art. 20 alin. (3)-(5) din Legea 212/2022)"
+          },
+          {
+            "text": "Cadastru obligatoriu într-un an, sub amendă de 5.000–10.000 lei, scump pentru blocuri",
+            "major": true,
+            "article": "art. V pct. 3 și 15 (art. 5¹ și art. 33 alin. (1) lit. a) pct. xii din Legea 212"
+          },
+          {
+            "text": "Neclar cum se împart obligația și amenda între proprietari și asociație",
+            "major": true,
+            "article": "art. V pct. 3 și 15 (art. 5¹ și art. 33 alin. (1) lit. a) pct. xii din Legea 212"
+          },
+          {
+            "text": "Clădirile încadrate de ani de zile pot avea termenul deja expirat de la 1.01.2026",
+            "major": true,
+            "article": "art. V pct. 3 și art. VI"
+          },
+          {
+            "text": "Obiectivele fără contract la 31.12.2026 se șterg, chiar dacă ministerul n-a avut bani",
+            "major": true,
+            "article": "art. I pct. 2 și art. III pct. 2 și 5 (art. 12 alin. (1¹) OUG 7/2023; art. 11 al"
+          },
+          {
+            "text": "Contractele nu se pot prelungi după 31.12.2028; lucrările neterminate pot rămâne pe bugetul local",
+            "major": true,
+            "article": "art. I și III (art. 12 alin. (2) OUG 7/2023; art. 11 alin. (5) OUG 49/2023)"
           }
         ],
         "good": [
           {
-            "text": "„Școli sigure și sănătoase” și „Mihail Cantacuzino” continuă până în 2028, nu 2025",
-            "major": false,
-            "article": "art. I pct. 1, art. III pct. 1"
+            "text": "Programele pentru școli și spitale sigure continuă până în 2028, expertizarea până în 2027",
+            "major": true,
+            "article": "art. I și III"
           },
           {
-            "text": "Contractele pot fi prelungite cu până la 2 ani, cel mult până la 31.12.2028",
-            "major": false,
-            "article": "art. I pct. 3, art. III pct. 3"
+            "text": "Blocurile afectate de explozii sau incendii pot fi demolate și reconstruite din programul național",
+            "major": true,
+            "article": "art. V pct. 9 și 10 (art. 15¹ și art. 17 alin. (1²)-(1⁴) din Legea 212/2022)"
           },
           {
-            "text": "Programul de expertizare a școlilor și spitalelor este prelungit până în 2027",
+            "text": "Reconstrucția păstrează aceeași compartimentare prin derogare de la suprafețele minime",
             "major": false,
-            "article": "art. III pct. 4"
+            "article": "art. V pct. 10 (art. 17 alin. (1²)-(1⁴) din Legea 212/2022)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:30:25.498Z"
+      "schema": 4,
+      "basis": {
+        "a": "c58b51fd69864b7f",
+        "b": "17b11112bc88b942",
+        "findings": "a5cc54296c6fa8b7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:39:58.473Z"
     }
   ]
 }

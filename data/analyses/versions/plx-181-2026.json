@@ -1,22 +1,28 @@
 {
   "slug": "plx-181-2026",
   "billId": "PL-x 181/2026",
-  "updatedAt": "2026-10-29T12:46:17.748Z",
+  "updatedAt": "2026-11-26T13:41:13.081Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L638FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.7,
+      "riskScore": 5.5,
       "riskLevel": "yellow",
-      "plainTitle": "Locuință socială doar cu dovadă anuală de căutare a unui loc de muncă și fără datorii la primărie",
-      "summaryTlDr": "E legitim să legi locuința socială de efortul de a te angaja, dar lit. f) e scrisă atât de neglijent încât fie îi exclude și pe salariații cu venituri mici, fie nu se aplică nimănui. Proiectul adaugă și excluderea oricui are o datorie la bugetul local, fără niciun cuvânt de justificare în expunerea de motive.",
+      "plainTitle": "Locuințe sociale: fără datorii la primărie și cu dovadă anuală de la AJOFM",
+      "summaryTlDr": "Scopul e legitim, dar textul e scris neglijent. Citită literal, noua lit. f) de la art. 48 cere și celor care muncesc o «solicitare anuală de angajare» la AJOFM. Lit. e) exclude familiile sărace pentru orice datorie la bugetul local, fără prag și fără eșalonare. Restul (art. 42, art. 68) e în mare declarativ sau există deja.",
       "scores": {
-        "agy": 6,
+        "agy": null,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Locuințe sociale: fără datorii la primărie și cu dovadă anuală de la AJOFM",
-      "summaryTlDr": "Scopurile sunt legitime: prioritizare locală și încurajarea angajării. Textul e însă redactat prost: lit. e) scoate de pe liste familii sărace pentru orice datorie la primărie, iar condiția AJOFM e atât de confuză încât fie nu se aplică nimănui, fie îi lovește și pe cei care lucrează. Noul art. 68 fixează un termen care, citit în Legea 114/1996, a expirat din 1996.",
+      "plainTitle": "Locuință socială doar fără datorii la primărie și cu dovadă anuală de căutare a unui loc de muncă",
+      "summaryTlDr": "O lege scurtă, cu intenție declarată de ordine, care în realitate poate tăia accesul la locuință socială pentru familiile sărace cu o datorie oricât de mică la primărie sau cu un membru care nu are «dovada anuală» la AJOFM. Redactarea e neglijentă, iar textul a trecut tacit de Senat, deci nimeni nu l-a corectat până acum.",
       "scores": {
         "agy": 6,
         "claude": 5,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,85 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Senatul a adoptat tacit forma inițiatorului",
-      "summary": "Textul adoptat de Senat e identic cu forma inițiatorului, fiindcă proiectul s-a considerat adoptat tacit. Riscurile rămân: orice datorie la bugetul local exclude familia, iar locuința socială cere dovada anuală a căutării unui loc de muncă.",
+      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio schimbare de fond",
+      "summary": "Senatul nu a votat textul. Proiectul s-a considerat adoptat tacit, în forma inițială, așa că prevederile sunt aceleași. Rămân excluderile de la locuința socială pentru orice datorie la bugetul local și pentru lipsa dovezii anuale de la AJOFM.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Orice datorie la bugetul local, fără prag, exclude toată familia, inclusiv copiii",
+            "text": "Orice datorie locală, inclusiv amenzi, exclude solicitantul, fără prag sau excepție pentru eșalonări",
             "major": true,
             "article": "art. 48 alin. (1) lit. e)"
           },
           {
-            "text": "Nu distinge impozite, amenzi, salubrizare, nici datorii eșalonate de cele restante",
-            "major": true,
-            "article": "art. 48 alin. (1) lit. e)"
-          },
-          {
-            "text": "Condiția lovește tocmai familiile cu venituri mici, cărora le e destinată locuința",
-            "major": true,
-            "article": "art. 48 alin. (1) lit. e)"
-          },
-          {
-            "text": "Excepția pentru cei fără obligația de a se înregistra ca șomeri e circulară",
+            "text": "Dovada anuală de angajare la AJOFM poate fi cerută și salariaților cu venit mic",
             "major": true,
             "article": "art. 48 alin. (1) lit. f)"
           },
           {
-            "text": "Salariații, elevii, studenții, părinții în concediu și îngrijitorii nu sunt exceptați explicit",
+            "text": "Excepțiile omit elevi, studenți, părinți în concediu, îngrijitori, persoane cu handicap mediu",
             "major": true,
             "article": "art. 48 alin. (1) lit. f)"
           },
           {
-            "text": "Persoanele cu handicap mediu sau ușor nu sunt exceptate de la condiția de angajare",
+            "text": "Nu e clar dacă dovada AJOFM o face doar solicitantul sau fiecare adult",
             "major": true,
             "article": "art. 48 alin. (1) lit. f)"
           },
           {
-            "text": "Nu precizează bugetul cărei unități administrativ-teritoriale contează",
+            "text": "Victimele violenței domestice nu sunt scutite de noile excluderi pentru datorii și AJOFM",
+            "major": true,
+            "article": "art. 48 alin. (2)"
+          },
+          {
+            "text": "Nu spune bugetul cărei localități contează, nici dacă datoria se poate achita ulterior",
             "major": false,
             "article": "art. 48 alin. (1) lit. e)"
           },
           {
-            "text": "„Solicitarea anuală de angajare” nu e reglementată legal; dovada o stabilesc normele metodologice",
+            "text": "„Solicitarea anuală de angajare” nu e definită; fiecare primărie o poate interpreta altfel",
             "major": false,
             "article": "art. 48 alin. (1) lit. f)"
           },
           {
-            "text": "Condiția cere o hârtie pe an, nu activare reală pe piața muncii",
+            "text": "Excepția trimite la o obligație de înregistrare ca șomer care, în general, nu există",
             "major": false,
             "article": "art. 48 alin. (1) lit. f)"
           },
           {
-            "text": "„Categorie de boală cronică atestată medical” nu corespunde unei clasificări legale clare",
+            "text": "„Categorie de boală cronică” e nedefinită și nu e clar dacă lista e completă",
             "major": false,
             "article": "art. 48 alin. (1) lit. f)"
           },
           {
-            "text": "„Transparență și nediscriminare” nu are control și nu oprește criterii ca vechimea domiciliului",
-            "major": false,
-            "article": "art. 42 alin. (2)"
-          },
-          {
-            "text": "Termenul pentru norme e formulat confuz: „elaborază metodologia” și „va adopta norme”",
+            "text": "Art. 68 e redactat confuz: „elaborază metodologia” și „va adopta norme” în aceeași frază",
             "major": false,
             "article": "art. 68"
           }
         ],
         "good": [
           {
-            "text": "Pensionarii, persoanele cu handicap grav sau accentuat și bolnavii cronici sunt exceptați",
-            "major": true,
-            "article": "art. 48 alin. (1) lit. f)"
-          },
-          {
-            "text": "Criteriile locale trebuie să respecte pragul de venit, transparența și nediscriminarea",
+            "text": "Criteriile de acces trebuie să respecte pragul de venit și condițiile de eligibilitate",
             "major": false,
             "article": "art. 42 alin. (2)"
           },
           {
-            "text": "Guvernul are termen de 90 de zile pentru normele de aplicare",
+            "text": "Criteriile locale suplimentare de prioritizare trebuie să fie transparente și nediscriminatorii",
+            "major": false,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "Guvernul trebuie să elaboreze metodologia de aplicare în 90 de zile",
             "major": false,
             "article": "art. 68"
           }
@@ -125,13 +123,19 @@
         "partial": false
       },
       "diff": {
-        "added": 10,
-        "removed": 10,
-        "same": 0.23
+        "added": 8,
+        "removed": 8,
+        "same": 0.47
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:46:17.748Z"
+      "schema": 4,
+      "basis": {
+        "a": "9b52b80ee1f4b6b1",
+        "b": "b9a7a97d6dff7f72",
+        "findings": "d688821c28cb105c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:41:13.081Z"
     }
   ]
 }

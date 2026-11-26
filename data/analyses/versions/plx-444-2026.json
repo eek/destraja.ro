@@ -1,37 +1,45 @@
 {
   "slug": "plx-444-2026",
   "billId": "PL-x 444/2026",
-  "updatedAt": "2026-10-29T12:41:56.088Z",
+  "updatedAt": "2026-11-26T13:33:57.476Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L306FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Paza firmelor și instituțiilor: mai puține avize de la poliție, jandarmii reorganizați pe pază de proximitate",
-      "summaryTlDr": "Simplificarea e în mare parte utilă: paza neînarmată nu mai are nevoie de avizul poliției, ajunge trimiterea electronică a planului. Însă textul se contrazice asupra cui întocmește planul de pază, îl lasă pe seama firmei care vinde paza, iar urgența OUG e motivată cu formule-tip.",
+      "plainTitle": "Paza privată cu mai puține hârtii, jandarmi mai rar la poartă și zone de securitate pe stradă",
+      "summaryTlDr": "Ordonanța e în mare parte o debirocratizare reală: dispare avizul poliției pentru paza neînarmată și pentru proiectele de alarmă, licențele nu se mai reînnoiesc, iar firmele mici fac o fișă de securitate în loc să plătească un evaluator. Problemele serioase sunt perimetrul de securitate pe domeniul public, nedefinit și introdus prin OUG, amenzile inegale pentru aceeași faptă și regulile contradictorii pentru evaluatorii de risc.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 4
-      }
+        "agy": null,
+        "claude": 5,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/40/4/se489.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 6.3,
       "riskLevel": "yellow",
-      "plainTitle": "Paza fără arme nu mai cere avizul poliției: planul de pază se trimite doar online",
-      "summaryTlDr": "Pentru firmele cu pază neînarmată, birocrația scade cu adevărat: avizul prealabil al poliției devine o simplă transmitere electronică. Problemele sunt de formă și de garanții: o ordonanță de urgență justificată prin „cererea asociațiilor” și prin programul de guvernare, plus o putere formulată vag a poliției de a retrage avizul conducătorilor și al personalului tehnic din firmele de pază.",
+      "plainTitle": "Paza firmelor și instituțiilor: mai puține avize de la poliție, licențe pe viață, reguli noi pentru evaluatorii de risc și zone de securitate în jurul obiectivelor păzite de jandarmi",
+      "summaryTlDr": "Cea mai mare parte e debirocratizare reală și utilă: dispar avizele poliției pentru paza neînarmată și pentru proiectele de alarmă, iar licențele nu mai trebuie reînnoite. Totuși, OUG introduce perimetre de securitate în spațiul public, cu măsuri nedefinite, și un regim rigid pentru evaluatorii de risc, ambele adoptate printr-o urgență motivată generic.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": 7,
+        "claude": 5,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,76 +47,107 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Poliția poate retrage avizul șefilor și tehnicienilor din pază, fără motivare sau cale de atac",
-      "summary": "Senatul a aprobat ordonanța cu o singură modificare: poliția poate retrage avizul conducătorilor și personalului tehnic al firmelor de pază dacă nu mai îndeplinesc condițiile legii, fără ca textul să ceară motivare, audiere sau cale de atac. Restul rămâne ca inițial.",
+      "headline": "Senatul permite retragerea avizului pentru conducătorii și tehnicienii firmelor specializate",
+      "summary": "Senatul aprobă ordonanța cu o singură modificare: avizul dat conducătorilor și personalului tehnic al firmelor specializate poate fi și retras, când nu mai îndeplinesc condițiile legii. Restul ordonanței rămâne neschimbat.",
       "changes": [
         {
-          "title": "Poliția poate retrage avizul șefilor și tehnicienilor din pază",
-          "text": "Senatul a rescris art. 53 lit. i): poliția poate retrage avizul conducătorilor și personalului tehnic al firmelor de pază dacă nu mai îndeplinesc condițiile legii. Nu se prevăd motivare, audiere sau cale de atac.",
+          "title": "Avizul șefilor și tehnicienilor firmelor specializate poate fi retras",
+          "text": "Art. 53 lit. i), modificat de Senat: pe lângă avizarea conducătorilor și a personalului tehnic al societăților specializate, avizul poate fi retras când condițiile legale nu mai sunt îndeplinite.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 53 lit. i)",
-          "before": null,
+          "before": "Articol unic. – Se aprobă Ordonanța de urgență a Guvernului nr. 37/2026 pentru modificarea și completarea Legii nr. 333/2003 privind paza obiectivelor, bunurilor, valorilor și protecția persoanelor.",
           "after": "i) avizează conducătorii și personalul tehnic al societăților specializate sau retrage acest aviz când nu mai sunt îndeplinite condițiile prevăzute de lege;",
-          "beforeAbsent": true,
+          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Retragerea avizului de către poliție: fără motivare, audiere, termene sau cale de atac",
+            "text": "Perimetru de securitate pe domeniul public, cu măsuri nedefinite stabilite de jandarmi",
+            "major": true,
+            "article": "art. 6^2"
+          },
+          {
+            "text": "Planul de pază care fixează perimetrul nu e public; legat de proteste",
+            "major": true,
+            "article": "art. 6^2"
+          },
+          {
+            "text": "Autoritățile care administrează domeniul, inclusiv locale, trebuie să implementeze măsurile",
+            "major": true,
+            "article": "art. 6^2"
+          },
+          {
+            "text": "Amendă 2.000–5.000 lei pentru netransmiterea planului, dar canalul de transmitere nu e precizat",
+            "major": true,
+            "article": "art. 58 lit. n), art. 59 lit. b)"
+          },
+          {
+            "text": "Aceeași omisiune a declarației, amendată diferit la firmele de pază și alarme",
+            "major": true,
+            "article": "art. 58 lit. b) și g), art. 59 lit. a)"
+          },
+          {
+            "text": "Aceeași faptă poate fi amendată după două articole, cu limite diferite",
+            "major": true,
+            "article": "art. 50 lit. l), art. 49^9 alin. (1)"
+          },
+          {
+            "text": "Evaluatorul de risc doar angajat sau conducător la firme CAEN 7112/8009, una singură",
+            "major": true,
+            "article": "art. 49^4 alin. (1) lit. e), art. 49^5 alin. (4)"
+          },
+          {
+            "text": "Excepții înguste: scutite doar sediile fără activitate și firmele online fără bunuri",
+            "major": true,
+            "article": "art. 49^2"
+          },
+          {
+            "text": "Avizul șefilor și tehnicienilor poate fi retras, fără procedură descrisă în text",
             "major": true,
             "article": "art. 53 lit. i)"
           },
           {
-            "text": "Fără aviz prealabil, paza neînarmată funcționează până la 15 zile fără plan la poliție",
-            "major": true,
-            "article": "art. 5 alin. (2)-(3)"
-          },
-          {
-            "text": "Neclar cine întocmește și răspunde de planul de pază: firma, unitatea sau ambele",
-            "major": true,
-            "article": "art. 5 alin. (1), (7); art. 3 alin. (2)"
-          },
-          {
-            "text": "Firma plătită pentru pază scrie planul care stabilește posturile și personalul",
-            "major": true,
-            "article": "art. 5 alin. (6)"
-          },
-          {
-            "text": "Poliția nu are termen sau pârghii să corecteze planurile primite electronic",
+            "text": "Fișa de securitate se aplică abia după modificarea normelor metodologice",
             "major": false,
-            "article": "art. 5 alin. (3)"
-          },
-          {
-            "text": "Urgența OUG invocă obiective de politică publică, fără date despre o situație extraordinară",
-            "major": false,
-            "article": null
+            "article": "art. VI alin. (3)"
           }
         ],
         "good": [
           {
-            "text": "Avizul poliției rămâne obligatoriu doar la paza înarmată; firmele mici scapă de birocrație",
+            "text": "Avizul poliției dispare pentru paza neînarmată și proiectele sistemelor de alarmă",
             "major": true,
-            "article": "art. 5 alin. (2)-(3)"
+            "article": "art. 5 alin. (2)–(3), art. 27 alin. (2^1)"
           },
           {
-            "text": "Planul și analiza de risc se trimit electronic, în 15 zile calendaristice",
-            "major": false,
-            "article": "art. 5 alin. (3)"
+            "text": "Licențele de pază și alarme devin pe perioadă nedeterminată, cu declarație la 3 ani",
+            "major": true,
+            "article": "art. 19 alin. (2)–(2^3), art. 31"
+          },
+          {
+            "text": "Analiza de risc de la evaluator, obligatorie doar pentru unitățile cu cerințe minimale",
+            "major": true,
+            "article": "art. 49^2, art. 49^9–49^10"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:40:56.155Z"
+      "schema": 4,
+      "basis": {
+        "a": "a3b4edf17c5bc78e",
+        "b": "20b22df2bf58ad28",
+        "findings": "0268a6be7ebd8c21",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:33:57.476Z"
     }
   ]
 }

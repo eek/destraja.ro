@@ -1,7 +1,7 @@
 {
   "slug": "plx-310-2026",
   "billId": "PL-x 310/2026",
-  "updatedAt": "2026-11-10T20:46:03.953Z",
+  "updatedAt": "2026-11-26T14:59:56.227Z",
   "plan": [
     "initiator",
     "senat"
@@ -14,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Despăgubiri la prețul pieții și casa refăcută în un an pentru victimele dezastrelor",
-      "summaryTlDr": "Scopul e corect: oamenii loviți de un dezastru să nu rămână fără casă și fără statutul de proprietar. Textul e însă scris în grabă. Promite bani la prețul pieții, reconstrucție în un an și cazare, fără metodă de evaluare, fără plafon, fără estimare de cost și fără legătură cu asigurările. Așa cum e, riscă să cadă la CCR sau să rămână o promisiune pe care nimeni nu o poate aplica.",
+      "plainTitle": "Victimele dezastrelor: despăgubiri la prețul pieței și locuință refăcută de primărie într-un an",
+      "summaryTlDr": "Scopul e corect: oamenii rămași fără casă după un dezastru să nu primească sume derizorii. Textul e însă scris ca o promisiune, nu ca o lege. Cumulează plata la prețul pieței, reconstrucția și cazarea, fără plafon, fără scăderea asigurărilor și fără sursă de bani, așa că riscă respingerea la CCR sau obligații pe care primăriile mici nu le pot duce.",
       "scores": {
-        "agy": 6,
-        "claude": 4,
+        "agy": null,
+        "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/10/0/se340.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.7,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Despăgubiri la prețul pieței și case reconstruite de primărie după dezastre",
-      "summaryTlDr": "Intenția e bună, dar textul e scris în grabă. Promite în același timp bani la prețul pieței, reconstrucție gratuită în maximum un an și cazare, fără să estimeze costul și fără o sursă clară de bani. Victimelor le-ar folosi, însă în forma aceasta legea riscă să pice la CCR sau să rămână literă moartă.",
+      "plainTitle": "Despăgubiri la preț de piață și reconstrucție pe banii primăriei pentru victimele dezastrelor",
+      "summaryTlDr": "Scopul e legitim și favorabil victimelor, dar textul e prost construit. Pune pe primării obligații nelimitate și cumulate: plată la valoarea de piață, plus reconstrucție în cel mult un an, plus cazare. Nu are sursă de finanțare, nu ține cont de asigurări și trimite la un „fond de urgență” care nu există ca atare în legislația bugetară.",
       "scores": {
         "agy": 6,
         "claude": 5,
-        "codex": 6
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -43,62 +47,87 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit forma inițiatorului, fără nicio schimbare la despăgubiri sau reconstrucție",
-      "summary": "Senatul nu a schimbat textul: proiectul se consideră adoptat în forma inițială. Art. 18 e identic, deci rămân aceleași riscuri: plată dublă posibilă, despăgubiri fără plafon sau evaluator și termene greu de respectat.",
+      "headline": "Senatul nu a schimbat nimic de fond: proiectul a fost considerat adoptat în forma inițială",
+      "summary": "Conținutul art. 18 a rămas identic; s-au schimbat doar antetul, formula de adoptare și semnăturile. Riscurile rămân: despăgubiri fără plafon, posibilă plată dublă, termen de 90 de zile nerealist și un „fond de urgență” care nu există.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Despăgubirea în bani și reconstrucția nu se exclud: același prejudiciu plătit de două ori",
+            "text": "Despăgubiri la prețul pieții fără plafon, metodă de evaluare sau evaluator desemnat",
+            "major": true,
+            "article": "art. 18 alin. (1)"
+          },
+          {
+            "text": "Nu e clar dacă reconstrucția înlocuiește despăgubirea sau se adaugă la ea",
             "major": true,
             "article": "art. 18 alin. (1) și (3)"
           },
           {
-            "text": "Despăgubire la prețul pieții, fără plafon și fără a preciza ce pierderi acoperă",
+            "text": "Indemnizațiile de asigurare nu se scad, deci păgubitul asigurat poate încasa de două ori",
             "major": true,
             "article": "art. 18 alin. (1)"
           },
           {
-            "text": "Și clădirile firmelor sau ale proprietarilor privați ar fi refăcute din bani publici",
+            "text": "Guvernul obligat să plătească dintr-un „fond de urgență” care nu există legal",
+            "major": true,
+            "article": "art. 18 alin. (4)"
+          },
+          {
+            "text": "Recuperarea de la vinovați după anchetă, nu după hotărâre judecătorească",
+            "major": true,
+            "article": "art. 18 alin. (4)"
+          },
+          {
+            "text": "Reconstrucție obligatorie în cel mult un an, greu de respectat cu autorizație și licitație",
             "major": true,
             "article": "art. 18 alin. (3)"
           },
           {
-            "text": "Nu se spune cine evaluează paguba și la ce dată se calculează valoarea",
-            "major": false,
-            "article": "art. 18 alin. (1)"
-          },
-          {
-            "text": "Cele 90 de zile curg de la incident, nu de la cerere; fără sancțiune",
+            "text": "Termenul de 90 de zile curge de la incident, nu de la cerere",
             "major": false,
             "article": "art. 18 alin. (2)"
           },
           {
-            "text": "Reconstrucție în un an «la starea inițială», ignorând autorizații, licitații și norme seismice",
-            "major": false,
-            "article": "art. 18 alin. (3)"
-          },
-          {
-            "text": "Obligația e pusă pe «primărie», care nu are personalitate juridică, nu pe UAT",
-            "major": false,
-            "article": "art. 18 alin. (3)"
-          },
-          {
-            "text": "Folosește «incident», deși restul legii vorbește de «dezastru»",
+            "text": "Nicio sancțiune sau remediu clar dacă plata depășește 90 de zile",
             "major": false,
             "article": "art. 18 alin. (2)"
+          },
+          {
+            "text": "„Starea inițială” poate contrazice normele seismice actuale",
+            "major": false,
+            "article": "art. 18 alin. (3)"
+          },
+          {
+            "text": "„În cel mai scurt timp posibil” nu stabilește un termen concret",
+            "major": false,
+            "article": "art. 18 alin. (4)"
           }
         ],
         "good": [
           {
-            "text": "Păgubiții își păstrează statutul de proprietari sau chiriași după reconstrucție",
+            "text": "Despăgubiri la valoarea reală de piață, nu doar ajutoare „după caz”",
+            "major": true,
+            "article": "art. 18 alin. (1)"
+          },
+          {
+            "text": "Acoperă și pagubele din conflict armat sau din intervenția serviciilor de urgență",
+            "major": true,
+            "article": "art. 18 alin. (1)"
+          },
+          {
+            "text": "Primăria plătește cazarea în condiții cel puțin similare până la reconstrucție",
             "major": true,
             "article": "art. 18 alin. (3)"
           },
           {
-            "text": "Primăria plătește cazarea păgubiților până la finalizarea lucrărilor, în condiții cel puțin similare",
+            "text": "Păgubiții își păstrează calitatea de proprietar sau chiriaș",
             "major": true,
             "article": "art. 18 alin. (3)"
+          },
+          {
+            "text": "Termen fix de plată, de cel mult 90 de zile",
+            "major": false,
+            "article": "art. 18 alin. (2)"
           }
         ],
         "partial": false
@@ -110,7 +139,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-10T20:46:03.953Z"
+      "basis": {
+        "a": "4d813323d2dd4d41",
+        "b": "4c3e5d37ca22cef0",
+        "findings": "d8b68f8d79a8de05",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:59:56.227Z"
     }
   ]
 }

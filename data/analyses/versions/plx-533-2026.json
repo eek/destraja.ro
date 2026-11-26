@@ -1,7 +1,7 @@
 {
   "slug": "plx-533-2026",
   "billId": "PL-x 533/2026",
-  "updatedAt": "2026-11-20T08:56:06.889Z",
+  "updatedAt": "2026-11-26T17:06:22.553Z",
   "plan": [
     "initiator",
     "senat",
@@ -32,15 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Banii SAFE pentru apărare, mutați contabil pe „sertarul” corect din buget",
-      "summaryTlDr": "Este o lege tehnică de contabilitate bugetară: banii deja contractați pentru proiectele SAFE sunt mutați pe titlul de cheltuieli dedicat, iar creditele eliberate sunt blocate. Riscul real e mic. Singura problemă notabilă este redactarea vagă („noul titlu de cheltuieli” nu este numit în lege).",
+      "plainTitle": "Banii SAFE pentru apărare, mutați contabil pe titlul lor din buget",
+      "summaryTlDr": "E o corecție contabilă de buget, fără bani noi și fără obligații pentru cetățeni sau firme. Permite mutarea pe titlul de cheltuieli SAFE a unor angajamente deja semnate în 2026. Punctul slab e redactarea: „noul titlu” nu e numit în lege, iar Parlamentul nu primește nicio raportare despre ce s-a mutat.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 2
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
@@ -49,15 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Corecție contabilă pentru banii de apărare SAFE, plus trei măsuri bugetare adăugate pe parcurs",
-      "summaryTlDr": "Nucleul legii (SAFE) este o corecție contabilă inofensivă și chiar prudentă. Problema sunt cele trei articole adăugate pe drum, neexplicate în expunerea de motive: o excepție pentru CNI, un regim favorabil pentru operatori economici care au avut restanțe și o portiță prin care se pot muta credite bugetare, fără plafon, spre capitalizarea unei bănci de stat.",
+      "plainTitle": "Mutarea banilor SAFE pe titlul bugetar corect, plus trei măsuri bugetare adăugate pe parcurs",
+      "summaryTlDr": "Nucleul legii e o corecție contabilă inofensivă pentru fondurile SAFE, cu frâne de disciplină bugetară. Problema e că pe drum s-au lipit trei măsuri fără legătură cu SAFE și fără motivare: angajări la companiile de stat cu datorii, mutarea unor fonduri spre injecția de capital în BND și o modificare cosmetică pentru CNI.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
-        "codex": 4
+        "codex": 3
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -65,47 +65,47 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Senatul a păstrat textul inițiatorului, cu ajustări doar de redactare",
-      "summary": "Forma adoptată de Senat are același conținut ca forma inițiatorului. S-au schimbat doar formulări („pe” devine „la”), antetul și formula de adoptare. Pentru cetățeni și firme riscul rămâne neschimbat.",
+      "headline": "Senatul a păstrat textul inițiatorului; s-au schimbat doar formulări și formula de adoptare",
+      "summary": "Senatul a adoptat același conținut: mutarea angajamentelor din 2026 pe titlul de cheltuieli SAFE și interdicția de a folosi creditele eliberate pentru alte cheltuieli. Inițial și acum diferă doar formulări („pe” devine „la”) și formula de adoptare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "„Noul titlu de cheltuieli” nu e definit; doar expunerea de motive indică titlul 66",
+            "text": "Titlul de destinație nu e numit în lege, doar în expunerea de motive",
             "major": false,
             "article": "art. 8¹⁰ alin. (1)"
           },
           {
-            "text": "Normă valabilă practic doar în 2026, inserată în act permanent, fără termen explicit",
+            "text": "Creditele vizate se află doar prin trimitere la art. 68 din Legea 43/2026",
+            "major": false,
+            "article": "art. 8¹⁰ alin. (1)"
+          },
+          {
+            "text": "Nu spune ce se întâmplă cu creditele bugetare și plățile pe vechile titluri",
+            "major": false,
+            "article": "art. 8¹⁰ alin. (1)"
+          },
+          {
+            "text": "Nicio raportare: fără listă a angajamentelor mutate, fără informarea comisiilor de buget",
             "major": false,
             "article": "art. 8¹⁰"
           },
           {
-            "text": "Expunerea de motive conține formulare copiată din alt act și nu are impact financiar",
+            "text": "Fără termen de aplicare, deși vizează doar 2026, într-o ordonanță permanentă",
             "major": false,
-            "article": null
+            "article": "art. 8¹⁰"
           }
         ],
         "good": [
           {
-            "text": "Banii dezangajați nu pot finanța cheltuieli noi, virări sau Fondul de rezervă",
+            "text": "Creditele eliberate nu pot finanța cheltuieli noi, virări sau Fondul de rezervă",
             "major": true,
             "article": "art. 8¹⁰ alin. (2)"
           },
           {
-            "text": "Doar reîncadrare contabilă, fără majorarea cheltuielilor aprobate sau schimbarea destinației fondurilor",
-            "major": true,
-            "article": "art. 8¹⁰ alin. (1)"
-          },
-          {
-            "text": "Angajamentele legale existente rămân valabile, deci contractorii SAFE nu sunt afectați",
+            "text": "Doar reîncadrare contabilă: nu schimbă contracte și nu mărește cheltuielile aprobate",
             "major": false,
             "article": "art. 8¹⁰ alin. (1)"
-          },
-          {
-            "text": "Nu creează obligații, taxe, sancțiuni sau proceduri noi pentru cetățeni și IMM-uri",
-            "major": false,
-            "article": null
           }
         ],
         "partial": false
@@ -117,29 +117,35 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-20T08:55:37.737Z"
+      "basis": {
+        "a": "a59c5380f034a035",
+        "b": "471aa1fe843ee3c4",
+        "findings": "4f496a6afc3817df",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:05:12.939Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Camera a adăugat trei articole: excepție pentru CNI, firme cu restanțe incluse, bani mutați spre BND",
-      "summary": "Inițial legea permitea doar mutarea angajamentelor SAFE pe noul titlu de cheltuieli. Acum conține și o excepție pentru CNI, o categorie nouă de operatori economici cu restanțe și redistribuirea fondurilor europene spre BND. Pentru ultima nu există plafon și nici obligație de raportare.",
+      "headline": "Camera a adăugat mutări de fonduri spre Banca de Dezvoltare și angajări la firme de stat",
+      "summary": "Reîncadrarea creditelor pentru SAFE a rămas neschimbată. Camera a adăugat însă prevederi fără legătură cu SAFE: bani din bugetul Finanțelor pot fi mutați spre capitalul Băncii Naționale de Dezvoltare, iar firmele de stat care au avut restanțe pot angaja mai ușor. Titlul nu mai pomenește SAFE.",
       "changes": [
         {
-          "title": "Bani din fonduri europene pot merge la BND",
-          "text": "Art. IV nou: creditele de la art. 01 „Fonduri europene nerambursabile” din bugetul MF – Acțiuni Generale pot fi redistribuite la injecția de capital în BND (PNRR). Nu există plafon și nici obligație de raportare.",
+          "title": "Bani pentru fonduri europene, mutabili spre Banca de Dezvoltare",
+          "text": "Art. IV nou permite mutarea creditelor pentru fonduri europene nerambursabile din bugetul MF – Acțiuni Generale la injecția de capital în Banca Națională de Dezvoltare. Legea nu precizează nicio sumă.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. IV",
           "before": null,
-          "after": "Creditele bugetare aferente articolului 01 „Fonduri europene nerambursabile” prevăzute în bugetul Ministerului Finanțelor – Acțiuni Generale pot fi redistribuite și la articolul 16",
+          "after": "Creditele bugetare aferente articolului 01 „Fonduri europene nerambursabile” prevăzute în bugetul Ministerului Finanțelor – Acțiuni Generale pot fi redistribuite și la articolul 16 „Sume aferente investiției 11 „Injectie de capital în Banca Națională de Dezvoltare”",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Operatori economici cu restanțe intră în regim favorabil",
-          "text": "Art. III nou: sunt incluși operatorii care aveau plăți restante la 31.12.2025, dar fără pierderi, dacă la 30.08.2026 nu mai au restanțe. Condiția finală poate fi citită cumulativ sau alternativ.",
+          "title": "Firmele de stat care au avut restanțe pot angaja mai ușor",
+          "text": "Art. III nou adaugă lit. c) în OUG 89/2025. Ea acoperă operatorii cu plăți restante, dar fără pierderi la 31.12.2025, dacă nu au restanțe la 30.08.2026. E o cale mai ușoară decât lit. b).",
           "effect": "neutru",
           "major": true,
           "article": "art. III",
@@ -149,84 +155,84 @@
           "afterAbsent": false
         },
         {
-          "title": "Regulile pentru CNI trec în acorduri contractuale",
-          "text": "Art. II nou: pentru proiectele din fonduri europene 2021–2027, CNI este scutită de art. 5 alin. (3) din OG 25/2001. Implementarea și eligibilitatea cheltuielilor se stabilesc prin acord și contract, nu prin lege.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. II",
-          "before": null,
-          "after": "mecanismul de implementare se stabilește prin Acordul de implementare încheiat cu liderul de parteneriat.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Titlul legii devine vag și nu mai numește SAFE",
-          "text": "Titlul nu mai trimite la OUG 62/2025 privind SAFE. Acum vorbește generic despre „completarea unor acte normative” și „măsuri bugetare”, așa că din titlu nu se mai vede conținutul.",
+          "title": "Titlul legii nu mai pomenește SAFE",
+          "text": "Titlul a devenit generic. Din el nu mai reiese că legea privește SAFE și nici ce acte normative modifică.",
           "effect": "mai_rau",
           "major": false,
           "article": null,
-          "before": "LEGE pentru completarea Ordonanței de urgență a Guvernului nr.62/2025 privind măsurile de punere în aplicare a Regulamentului (UE) 2025/1.106",
+          "before": "LEGE pentru completarea Ordonanței de urgență a Guvernului nr.62/2025 privind măsurile de punere în aplicare a Regulamentului (UE) 2025/1.106 al Consiliului din 27 mai 2025",
           "after": "pentru completarea unor acte normative precum și pentru reglementarea unor măsuri bugetare",
           "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Regula pentru CNI la fonduri europene, rescrisă",
+          "text": "Art. II nou rescrie alin. (1⁴) din OUG 133/2021 despre CNI și Acordul de implementare. Derogarea de la OG 25/2001 exista deja, așa că efectul practic e mic.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II",
+          "before": null,
+          "after": "mecanismul de implementare se stabilește prin Acordul de implementare încheiat cu liderul de parteneriat",
+          "beforeAbsent": true,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Redistribuirea spre BND nu are sumă maximă și nici obligație de raportare",
+            "text": "Fonduri pot fi mutate spre capitalul Băncii de Dezvoltare, fără sumă în lege",
             "major": true,
             "article": "art. IV"
           },
           {
-            "text": "Eligibilitatea cheltuielilor CNI se stabilește prin contract, greu de urmărit public",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Condiția „să nu prevadă pierderi și plăți restante” poate fi citită cumulativ sau alternativ",
+            "text": "Firmele de stat care au avut restanțe scapă mai ușor de limitele de personal",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Regimul de bază al art. XXXVI din OUG 89/2025 nu este reprodus",
+            "text": "„Noul titlu de cheltuieli” nu e numit în lege, doar în expunerea de motive",
             "major": false,
-            "article": "art. III"
+            "article": "art. I, art. 8¹⁰ alin. (1)"
           },
           {
-            "text": "„Noul titlu de cheltuieli” nu este definit; titlul 66 apare doar în expunerea de motive",
+            "text": "Fără art. 68 din Legea 43/2026 nu se înțelege ce credite sunt vizate",
             "major": false,
-            "article": "art. I"
+            "article": "art. I, art. 8¹⁰ alin. (1)"
           },
           {
-            "text": "Titlul legii este generic și nu reflectă conținutul",
+            "text": "Nu spune ce se întâmplă cu creditele bugetare și plățile deja făcute",
+            "major": false,
+            "article": "art. I, art. 8¹⁰ alin. (1)"
+          },
+          {
+            "text": "Nicio raportare către Parlament despre angajamentele mutate la titlul SAFE",
+            "major": false,
+            "article": "art. I, art. 8¹⁰"
+          },
+          {
+            "text": "Titlul generic ascunde prevederi fără legătură cu SAFE",
             "major": false,
             "article": null
           },
           {
-            "text": "Mențiunea de adoptare indică anul 2025 în loc de 2026",
+            "text": "Mențiunea de adoptare la Cameră indică anul 2025, după votul Senatului din 2026",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Creditele dezangajate nu pot fi folosite pentru cheltuieli noi, virări sau Fondul de rezervă",
+            "text": "Creditele eliberate nu pot finanța cheltuieli noi, virări sau Fondul de rezervă",
             "major": true,
-            "article": "art. I"
+            "article": "art. I, art. 8¹⁰ alin. (2)"
           },
           {
-            "text": "Angajamentele legale rămân valabile, deci contractorii SAFE nu sunt afectați",
+            "text": "Reîncadrarea angajamentelor la titlul SAFE e tehnică și nu adaugă cheltuieli",
             "major": false,
-            "article": "art. I"
+            "article": "art. I, art. 8¹⁰ alin. (1)"
           },
           {
-            "text": "Mutarea creditelor SAFE nu creează obligații, taxe sau sancțiuni pentru cetățeni și IMM-uri",
-            "major": false,
-            "article": "art. I"
-          },
-          {
-            "text": "Regimul nou cere ca restanțele să fie stinse până la 30.08.2026",
+            "text": "Excepția pentru firmele de stat cere zero restanțe la 30.08.2026 și fără pierderi",
             "major": false,
             "article": "art. III"
           }
@@ -240,7 +246,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-20T08:56:06.889Z"
+      "basis": {
+        "a": "471aa1fe843ee3c4",
+        "b": "4b77bae12763e741",
+        "findings": "8ba0ef395fdc13cd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:06:22.553Z"
     }
   ]
 }

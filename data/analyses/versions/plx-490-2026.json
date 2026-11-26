@@ -1,7 +1,7 @@
 {
   "slug": "plx-490-2026",
   "billId": "PL-x 490/2026",
-  "updatedAt": "2026-11-11T13:58:16.687Z",
+  "updatedAt": "2026-11-26T17:05:29.304Z",
   "plan": [
     "initiator",
     "senat",
@@ -15,78 +15,73 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Cercetarea finanțată de stat trece pe platforme digitale, cu un site unic pentru apeluri, un observator și un birou pentru inovare",
-      "summaryTlDr": "Este o lege tehnică cerută de PNRR și în mare parte utilă. Introduce un site unic pentru competițiile de cercetare, centralizează datele și creează două structuri noi în minister. Partea despre investițiile private e mai mult o listă de intenții, iar trei condiții sunt scrise neglijent: cota de 27% de proiecte cu firme, consorțiile cu firmă mare obligatorie și HRS4R obligatoriu din 2027.",
+      "plainTitle": "Concursurile de cercetare pe un site unic, plus un observator și un birou de inovare",
+      "summaryTlDr": "Lege-cadru utilă, dar mai mult declarativă: pune competițiile de cercetare pe un site unic și creează un observator și o unitate de inovare, fără buget, termene sau sancțiuni. Riscurile țin de claritate și de aplicare, nu de capcane pentru cetățeni sau firme.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/90/0/se553.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Competițiile pentru bani de cercetare trec integral online, iar ministerul primește un observator care măsoară cum se cheltuie fondurile",
-      "summaryTlDr": "Lege tehnică, în mare parte utilă: digitalizare obligatorie, transparență, alocare aleatorie a evaluatorilor și publicarea rezultatelor în acces deschis. Riscurile principale sunt operaționale și de redactare: interdicția de a lansa competiții din 2027 fără platformă interoperabilă poate bloca finanțarea dacă partea IT întârzie, iar unele criterii sunt vagi.",
+      "plainTitle": "Concursurile de cercetare trec integral online; apar Observatorul CDI și RoInovare",
+      "summaryTlDr": "Este o lege-cadru tehnică, cerută de PNRR, în mare parte utilă: un portal unic pentru apeluri, evaluatori alocați aleatoriu, observatori independenți și rezultate publicate în acces deschis. Riscurile sunt de execuție. Totul depinde de ordine de ministru emise în 90 de zile și de bani pe care fișa financiară îi trece la zero, iar un termen rigid din 2027 poate îngheța apelurile.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd490_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Granturile de cercetare trec integral online, cu evaluatori trași la sorți și rezultate publice",
-      "summaryTlDr": "Lege tehnică și în mare parte utilă. Mută competițiile de cercetare pe platforme care comunică între ele, alocă evaluatorii aleatoriu și cere publicarea rezultatelor plătite din bani publici. Riscurile țin de redactare: blocajul automat din 2027 nu are plan B, iar recuperarea banilor nu are o procedură clară.",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Granturile de cercetare trec integral online, iar statul înființează un observator și o agenție de inovare",
+      "summaryTlDr": "Este o lege în mare parte organizatorică și utilă, cerută ca jalon PNRR: digitalizează competițiile de cercetare, alocă aleatoriu evaluatorii și creează OCDI și RoInovare. Riscurile reale sunt trei: recuperarea obligatorie a banilor dacă rezultatele nu sunt publicate, termenele rigide din 2027 care depind de ordine ministeriale și o fișă financiară cu zero lei, deși legea creează structuri și platforme noi.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_putin_riscant",
-      "headline": "Evaluatori aleși aleatoriu și observatori independenți la competițiile de cercetare finanțate public",
-      "summary": "Acum evaluarea competițiilor de cercetare finanțate public are garanții noi (evaluatori aleși aleatoriu, observatori), iar rezultatele se publică în acces deschis. Dispare însă scutirea de contribuții sociale propusă inițial, iar fără platformă IT din 2027 competițiile se pot bloca.",
+      "direction": "mai_riscant",
+      "headline": "Ținta de proiecte cu firme urcă la o treime; din 2027, niciun apel fără platformă digitală conformă",
+      "summary": "Acum cel puțin o treime din proiectele CDI trebuie să aibă o firmă (inițial 27%), iar din 2027 niciun apel nu pornește fără platformă conformă. În schimb, evaluatorii se aleg aleatoriu, cu observatori independenți.",
       "changes": [
         {
-          "title": "Evaluatori aleși aleatoriu și observatori independenți",
-          "text": "Art. 2 alin. (18)-(20), noi: evaluatorii sunt alocați automat și aleatoriu, observatori independenți urmăresc evaluarea, iar proiectele finanțate sunt verificate ex-post prin eșantionare.",
-          "effect": "mai_bine",
+          "title": "Ținta de proiecte cu firme urcă la o treime",
+          "text": "Art. 4 alin. (1) lit. c): cel puțin o treime din proiectele CDI trebuie să aibă o firmă lider sau partener, față de 27% inițial. Se numără proiecte; cercetarea fundamentală nu e exclusă din calcul.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 2 alin. (18)-(20)",
-          "before": null,
-          "after": "Autoritatea de stat pentru cercetare-dezvoltare și agențiile de finanțare vor utiliza algoritmi de alocare automată și aleatorie a experților evaluatori, pentru fiecare competiție/apel de proiecte de CDI",
-          "beforeAbsent": true,
+          "article": "art. 4 alin. (1) lit. c)",
+          "before": "ponderea proiectelor de CDI în care o întreprindere să dețină calitatea de lider de parteneriat/partener să fie de cel puțin 27% din totalul proiectelor de CDI",
+          "after": "numărul proiectelor de CDI în care o întreprindere să dețină calitatea de lider de parteneriat/partener să fie de cel puțin o treime din totalul proiectelor de CDI",
+          "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Rezultatele cercetării pe bani publici, în acces deschis",
-          "text": "Art. 2 alin. (21), nou: beneficiarii proiectelor finanțate din bani publici trebuie să publice rezultatele în acces deschis, cu excepții pentru proprietatea intelectuală și securitate.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 2 alin. (21)",
-          "before": null,
-          "after": "Beneficiarii proiectelor de CDI finanțate integral sau parțial din fonduri publice au obligația de a publica rezultatele proiectelor pe pagina de internet dedicată proiectului, ori de a indica sursele unde acestea sunt publicate, în regim de acces deschis",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Fără platformă IT, competițiile nu pot porni din 2027",
-          "text": "Art. 2 alin. (9), nou: din 2027 nicio competiție finanțată public nu poate porni fără soluție IT interoperabilă; standardele vin prin ordin în 90 de zile, fără consecințe dacă întârzie.",
+          "title": "Din 2027, niciun apel fără platformă digitală conformă",
+          "text": "Art. 2 alin. (9): apelurile de cercetare finanțate public nu pot fi lansate fără o soluție informatică interoperabilă. Standardele vin prin ordin în 90 de zile; dacă întârzie, finanțarea se poate bloca.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 2 alin. (9)",
@@ -96,35 +91,46 @@
           "afterAbsent": false
         },
         {
-          "title": "Dispare scutirea parțială de contribuții sociale pentru cercetare",
-          "text": "Art. 4 alin. (1) lit. e): dintre instrumentele pe care autoritatea le poate propune dispare scutirea parțială de contribuții sociale pentru angajatori sau cercetători.",
+          "title": "Evaluatori aleși aleatoriu și observatori independenți",
+          "text": "Art. 2 alin. (18)-(20): evaluatorii se alocă automat și aleatoriu, cu observatori independenți și evaluare ex-post. Algoritmul nu trebuie publicat, iar „recunoașterea internațională” nu e definită.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 2 alin. (18)-(20)",
+          "before": null,
+          "after": "Autoritatea de stat pentru cercetare-dezvoltare și agențiile de finanțare vor utiliza algoritmi de alocare automată și aleatorie a experților evaluatori",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Rezultatele cercetării publice, obligatoriu în acces deschis",
+          "text": "Art. 2 alin. (21): beneficiarii proiectelor finanțate public trebuie să publice rezultatele în acces deschis, cu respectarea proprietății intelectuale; excepție securitatea și apărarea națională.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 2 alin. (21)",
+          "before": null,
+          "after": "Beneficiarii proiectelor de CDI finanțate integral sau parțial din fonduri publice au obligația de a publica rezultatele proiectelor pe pagina de internet dedicată proiectului, ori de a indica sursele unde acestea sunt publicate, în regim de acces deschis",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Scutirea de contribuții sociale dispare din stimulente",
+          "text": "Art. 4 alin. (1) lit. e): din lista de stimulente posibile a dispărut scutirea parțială de contribuții sociale pentru angajatori sau cercetători. Facilitățile fiscale se fac acum cu Ministerul Finanțelor.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 4 alin. (1) lit. e)",
-          "before": "ii. scutirea parțială a contribuțiilor de asigurări sociale ce poate fi aplicabilă angajatorilor sau personalului de cercetare-dezvoltare care lucrează în unități de cercetare-dezvoltare publice sau private;",
+          "before": "ii. scutirea parțială a contribuțiilor de asigurări sociale ce poate fi aplicabilă angajatorilor sau personalului de cercetare-dezvoltare care lucrează în unități de cercetare-dezvoltare publice sau private",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "O treime din proiecte trebuie să aibă o firmă",
-          "text": "Art. 4 alin. (1) lit. c): pragul proiectelor cu o firmă lider sau parteneră crește de la 27% la o treime. Ajută firmele, dar se numără tot proiecte, nu bani, deci pot apărea parteneriate formale.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 4 alin. (1) lit. c)",
-          "before": "ponderea proiectelor de CDI în care o întreprindere să dețină calitatea de lider de parteneriat/partener să fie de cel puțin 27% din totalul proiectelor de CDI",
-          "after": "numărul proiectelor de CDI în care o întreprindere să dețină calitatea de lider de parteneriat/partener să fie de cel puțin o treime din totalul proiectelor de CDI",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Condiția HRS4R intră în ghidurile tuturor finanțatorilor",
-          "text": "Art. 2 alin. (17): condiția HRS4R pentru instituțiile publice o pun acum autoritatea și toate agențiile de finanțare, nu „ANC”, nedefinit; inițierea procesului rămâne nedefinită.",
+          "title": "Condiția HRS4R trece la toate agențiile de finanțare",
+          "text": "Art. 2 alin. (17): obligația HRS4R nu mai cade pe o „ANC” nedefinită, ci pe autoritate și toate agențiile de finanțare, deci în toate apelurile CDI. Denumirea și „inițierea” rămân neclare.",
           "effect": "neutru",
           "major": true,
           "article": "art. 2 alin. (17)",
-          "before": "ANC prevede în pachetul de informații/ghidul solicitantului aferent competiției/apelului de proiecte obligația ca fiecare unitate sau instituție de drept public care contractează un proiect de cercetare-dezvoltare și inovare finanțat din fonduri publice",
-          "after": "autoritatea de stat pentru cercetare-dezvoltare și agențiile de finanțare prevăd în pachetele de informații/ghidurile solicitantului aferente competiției/apelului de proiecte de CDI obligația ca fiecare unitate sau instituție de drept public care contractează un proiect de CDI",
+          "before": "începând cu anul 2027, ANC prevede în pachetul de informații/ghidul solicitantului aferent competiției/apelului de proiecte obligația",
+          "after": "autoritatea de stat pentru cercetare-dezvoltare și agențiile de finanțare prevăd în pachetele de informații/ghidurile solicitantului aferente competiției/apelului de proiecte de CDI obligația",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -132,114 +138,104 @@
       "remaining": {
         "problems": [
           {
-            "text": "Din 2027, fără platformă IT interoperabilă, competițiile de cercetare se pot bloca",
+            "text": "Pragul de o treime proiecte cu firme depășește ținta PNRR de 27%",
+            "major": true,
+            "article": "art. 4 alin. (1) lit. c)"
+          },
+          {
+            "text": "Se numără proiecte, nu bani; cercetarea fundamentală nu e exclusă din calcul",
+            "major": true,
+            "article": "art. 4 alin. (1) lit. c)"
+          },
+          {
+            "text": "Din 2027, întârzierea ordinului sau a platformelor poate bloca apelurile de finanțare",
             "major": true,
             "article": "art. 2 alin. (9)"
           },
           {
-            "text": "Condiția HRS4R: „inițierea” nedefinită, fără termen, birocrație pentru institutele publice mici",
+            "text": "Condiția HRS4R atinge și spitale, muzee sau primării partenere",
             "major": true,
             "article": "art. 2 alin. (17)"
           },
           {
-            "text": "Nu se spune ce date personale primește OCDI și cât le păstrează",
+            "text": "Scutirea parțială de contribuții sociale a dispărut din stimulentele posibile",
             "major": true,
-            "article": "art. 3"
+            "article": "art. 4 alin. (1) lit. e)"
           },
           {
-            "text": "Pragul de o treime: neclar pe instrument sau total, numără proiecte, nu bani",
-            "major": true,
+            "text": "Nu e clar ce e „întreprindere” și dacă pragul e pe instrument",
+            "major": false,
             "article": "art. 4 alin. (1) lit. c)"
           },
           {
-            "text": "Întârzierea ordinelor de aplicare, cu termen de 90 de zile, nu are consecințe",
+            "text": "Denumirea HRS4R e greșită, iar „inițierea procesului” nu e definită",
             "major": false,
-            "article": "art. 2 alin. (11)"
+            "article": "art. 2 alin. (17)"
           },
           {
-            "text": "„Recunoașterea internațională” cerută evaluatorilor nu este definită",
+            "text": "Algoritmul de alocare a evaluatorilor nu trebuie publicat sau auditat",
+            "major": false,
+            "article": "art. 2 alin. (19)"
+          },
+          {
+            "text": "„Recunoaștere internațională” nedefinită poate exclude experți pe teme naționale sau din industrie",
             "major": false,
             "article": "art. 2 alin. (18)"
           },
           {
-            "text": "Eligibilitatea echipei cerută evaluatorilor poate goli corpul de evaluatori în nișe mici",
-            "major": false,
-            "article": "art. 2 alin. (18)"
-          },
-          {
-            "text": "Agențiile trebuie să actualizeze informațiile doar o dată pe an",
+            "text": "Agențiile actualizează datele doar anual, fără consecințe dacă nu o fac",
             "major": false,
             "article": "art. 2 alin. (16)"
-          },
-          {
-            "text": "Praguri mai mari de achiziție directă pot reduce concurența pe bani publici",
-            "major": false,
-            "article": "art. 3 alin. (8)"
-          },
-          {
-            "text": "Sprijinul „întregului sistem național” pentru OCDI rămâne o formulă fără conținut juridic",
-            "major": false,
-            "article": "art. 3 alin. (5)"
           }
         ],
         "good": [
           {
-            "text": "Evaluatori alocați automat și aleatoriu, cu evitarea conflictelor de interese",
+            "text": "Evaluatori alocați automat și aleatoriu, cu observatori independenți și evaluare ex-post",
             "major": true,
-            "article": "art. 2 alin. (18)-(19)"
+            "article": "art. 2 alin. (18)-(20)"
           },
           {
-            "text": "Observatori independenți și evaluare ex-post prin eșantionare la fiecare competiție",
-            "major": true,
-            "article": "art. 2 alin. (20)"
-          },
-          {
-            "text": "Rezultatele proiectelor finanțate din bani publici se publică în acces deschis",
+            "text": "Rezultatele proiectelor finanțate public se publică în acces deschis",
             "major": true,
             "article": "art. 2 alin. (21)"
           },
           {
-            "text": "Cel puțin o treime din proiecte trebuie să aibă o firmă implicată",
-            "major": true,
-            "article": "art. 4 alin. (1) lit. c)"
-          },
-          {
-            "text": "Punct unic electronic de contact pentru toate apelurile de cercetare finanțate public",
+            "text": "Punct unic electronic și proceduri integral digitale pentru toate apelurile CDI",
             "major": false,
-            "article": "art. 2 alin. (2)-(3)"
+            "article": "art. 2 alin. (1)-(4)"
           },
           {
-            "text": "Procedurile de finanțare a cercetării se desfășoară integral și exclusiv digital",
-            "major": false,
-            "article": "art. 2 alin. (4)"
-          },
-          {
-            "text": "Ordinele de aplicare se publică în Monitorul Oficial",
+            "text": "Standardele platformelor se fixează prin ordin publicat, în 90 de zile",
             "major": false,
             "article": "art. 2 alin. (11)"
           },
           {
-            "text": "OCDI devine direcție permanentă, independentă metodologic, cu raport anual public",
+            "text": "Obligația HRS4R are acum responsabili clari: autoritatea și agențiile de finanțare",
             "major": false,
-            "article": "art. 3 alin. (6)"
+            "article": "art. 2 alin. (17)"
           },
           {
-            "text": "Reguli unitare pentru finanțarea, monitorizarea și evaluarea proiectelor, din strategia următoare",
+            "text": "OCDI devine direcție permanentă, independentă analitic, cu raport anual public",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Reguli comune pentru toate instrumentele de finanțare, de la următoarea strategie",
             "major": false,
             "article": "art. 3 alin. (7)"
           },
           {
-            "text": "RoInovare: finanțare stabilă și comitet consultativ cu minimum o treime din mediul privat",
+            "text": "Proceduri simplificate pentru achiziția de echipamente și reactivi de cercetare",
             "major": false,
-            "article": "art. 4 alin. (5)-(8)"
+            "article": "art. 3 alin. (8)"
           },
           {
-            "text": "Instrumente posibile: credite fiscale, capital de risc, granturi, vouchere și sandbox",
+            "text": "RoInovare primește finanțare stabilă și comitet cu o treime reprezentanți privați",
             "major": false,
-            "article": "art. 4 alin. (1) lit. e)"
+            "article": "art. 4 alin. (4)-(9)"
           },
           {
-            "text": "Bugetare multianuală pentru instrumentele strategiei naționale de cercetare",
+            "text": "Bugetarea multianuală a instrumentelor de finanțare a cercetării",
             "major": false,
             "article": "art. 5"
           }
@@ -253,18 +249,24 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:56:49.952Z"
+      "basis": {
+        "a": "b56a1a8151aaf302",
+        "b": "08640e2decb3b7e4",
+        "findings": "bc638005003db6fa",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:03:51.292Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Banii de cercetare se recuperează dacă rezultatele nu sunt publicate în acces deschis",
-      "summary": "Acum, dacă un proiect finanțat public nu își publică rezultatele în acces deschis, banii se recuperează integral sau parțial. Legea nu definește însă „rezultatele” și nu prevede o somație. Evaluarea ex-post trebuie să includă impactul economic și social.",
+      "headline": "Nou: cine nu publică rezultatele în acces deschis trebuie să returneze banii publici",
+      "summary": "Forma adoptată de Cameră adaugă o sancțiune: dacă beneficiarii, inclusiv firmele, nu publică rezultatele în acces deschis, banii trebuie recuperați proporțional, fără termen de remediere și fără definiția «rezultatelor». Restul schimbărilor sunt mici.",
       "changes": [
         {
-          "title": "Bani returnați dacă rezultatele nu sunt publice",
-          "text": "Art. 2 alin. (22) e nou: dacă rezultatele nu sunt publicate în acces deschis, în termen de un an de la final, finanțarea se recuperează integral sau parțial după un audit CNCS. „Rezultate” nu e definit.",
+          "title": "Banii se recuperează dacă rezultatele nu sunt publicate",
+          "text": "Art. 2 alin. (22), nou: dacă beneficiarii nu publică rezultatele în acces deschis, autoritatea e obligată să recupereze banii, proporțional. Nu există termen de remediere sau definiția «rezultatelor».",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 2 alin. (22)",
@@ -274,41 +276,30 @@
           "afterAbsent": false
         },
         {
-          "title": "Evaluarea ex-post trebuie să includă impactul economic și social",
-          "text": "Art. 2 alin. (20): evaluarea prin eșantionare a proiectelor finanțate include acum obligatoriu impactul economic și social. Inițial, doar „putea include” acest impact.",
+          "title": "Evaluarea ulterioară trebuie să includă impactul economic și social",
+          "text": "Art. 2 alin. (20): evaluarea ex-post prin eșantionare a proiectelor finanțate trebuie să includă impactul economic și social; inițial doar putea să-l includă.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 2 alin. (20)",
-          "before": "evaluare ex-post prin eșantionare a proiectelor finanțate care poate include impactul economic și social",
-          "after": "evaluare ex-post prin esțanționare a proiectelor finanțate care include impactul economic și social",
+          "before": "a realiza o evaluare ex-post prin eșantionare a proiectelor finanțate care poate include impactul economic și social.",
+          "after": "a realiza o evaluare ex-post prin esțanționare a proiectelor finanțate care include impactul economic și social.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "RoInovare devine obligatoriu instituție separată în 4 ani",
-          "text": "Art. 4 alin. (9): inițial, unitatea de inovare RoInovare „putea” dobândi personalitate juridică. Acum o dobândește obligatoriu, în cel mult 4 ani de la operaționalizare.",
+          "title": "RoInovare primește obligatoriu personalitate juridică în 4 ani",
+          "text": "Art. 4 alin. (9): unitatea pentru inovare RoInovare dobândește personalitate juridică în cel mult 4 ani de la operaționalizare; inițial doar putea dobândi.",
           "effect": "neutru",
           "major": false,
           "article": "art. 4 alin. (9)",
-          "before": "(9) RoInovare poate dobândi personalitate juridică la propunerea autorității de stat pentru cercetare-dezvoltare",
-          "after": "(9) În termen de 4 ani de la data operaționalizării, RoInovare dobândește personalitate juridică la propunerea autorității de stat pentru cercetare-dezvoltare",
+          "before": "RoInovare poate dobândi personalitate juridică la propunerea autorității de stat pentru cercetare-dezvoltare",
+          "after": "În termen de 4 ani de la data operaționalizării, RoInovare dobândește personalitate juridică la propunerea autorității de stat pentru cercetare-dezvoltare",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Bugetul anual, în acord cu planificarea multianuală",
-          "text": "Art. 5: alocările anuale pentru cercetare se stabilesc acum „în acord cu” planificarea multianuală, nu doar „avându-se în vedere” planificarea. Câștigul de predictibilitate e mic.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 5",
-          "before": "alocările bugetare aferente fiecărui instrument stabilindu-se anual prin legea de aprobare a bugetului de stat, avându-se în vedere planificarea multianuală",
-          "after": "alocările bugetare aferente fiecărui instrument stabilindu-se anual prin legea bugetului de stat, în acord cu planificarea multianuală",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Colaborarea cu firmele și societatea civilă, doar „după caz”",
-          "text": "Art. 4 alin. (1): măsurile pentru investiții în cercetare se iau în colaborare cu autoritățile, institutele, mediul de afaceri și societatea civilă doar „după caz”, deci colaborarea devine opțională.",
+          "title": "Colaborarea cu firmele și societatea civilă devine „după caz”",
+          "text": "Art. 4 alin. (1): colaborarea autorității cu administrația, institutele, mediul de afaceri și societatea civilă se face acum „după caz”, ceea ce o face mai puțin obligatorie.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. 4 alin. (1)",
@@ -316,76 +307,127 @@
           "after": "cu mediul de afaceri și societatea civilă, după caz, autoritatea de stat pentru cercetare-dezvoltare:",
           "beforeAbsent": false,
           "afterAbsent": false
+        },
+        {
+          "title": "Alocările anuale, în acord cu planificarea multianuală",
+          "text": "Art. 5: alocările anuale din legea bugetului trebuie să fie „în acord cu” planificarea multianuală; inițial doar o „aveau în vedere”. Formulare ceva mai fermă.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 5",
+          "before": "alocările bugetare aferente fiecărui instrument stabilindu-se anual prin legea de aprobare a bugetului de stat, avându-se în vedere planificarea multianuală.",
+          "after": "alocările bugetare aferente fiecărui instrument stabilindu-se anual prin legea bugetului de stat, în acord cu planificarea multianuală.",
+          "beforeAbsent": false,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Recuperarea banilor: „rezultate” și „grad de neîndeplinire” nedefinite, fără somație sau remediere",
+            "text": "Recuperare obligatorie, și de la firme, fără notificare sau termen de remediere",
             "major": true,
             "article": "art. 2 alin. (22)"
           },
           {
-            "text": "Din 2027 nicio competiție fără platformă IT; fără tranziție, finanțarea poate îngheța",
+            "text": "Nu se definește ce «rezultate» trebuie publicate; termenul de un an e ambiguu",
             "major": true,
-            "article": "art. 2 alin. (9)"
+            "article": "art. 2 alin. (21)-(22)"
           },
           {
-            "text": "Obligația HRS4R: „inițierea procesului” nedefinită, birocrație în plus pentru institutele mici",
+            "text": "Amânarea publicării pentru brevet sau secret comercial nu e prevăzută expres",
+            "major": true,
+            "article": "art. 2 alin. (21)"
+          },
+          {
+            "text": "Din 2027, fără platformă conformă, apelurile se pot bloca; standardele așteaptă un ordin",
+            "major": true,
+            "article": "art. 2 alin. (9), (11)"
+          },
+          {
+            "text": "Cotă de o treime proiecte cu firme, peste ținta PNRR, numără proiecte, nu bani",
+            "major": true,
+            "article": "art. 4 alin. (1) lit. c)"
+          },
+          {
+            "text": "Cota poate împinge spre parteneri de formă și reduce cercetarea fundamentală",
+            "major": true,
+            "article": "art. 4 alin. (1) lit. c)"
+          },
+          {
+            "text": "HRS4R cerut din 2027 și spitalelor, muzeelor sau primăriilor partenere",
             "major": true,
             "article": "art. 2 alin. (17)"
           },
           {
-            "text": "Ordinul cu standardele IT: termen de 90 de zile, fără consecințe la depășire",
+            "text": "Denumirea HRS4R din lege e greșită, iar «inițierea» procesului nu e definită",
             "major": false,
-            "article": "art. 2 alin. (11)"
+            "article": "art. 2 alin. (17)"
           },
           {
-            "text": "„Recunoaștere internațională” nedefinită; în nișe mici pot lipsi evaluatorii",
+            "text": "Algoritmul de alocare a evaluatorilor nu trebuie publicat sau auditat",
+            "major": false,
+            "article": "art. 2 alin. (19)"
+          },
+          {
+            "text": "«Recunoașterea internațională» a evaluatorilor e nedefinită; poate exclude experți naționali sau din industrie",
             "major": false,
             "article": "art. 2 alin. (18)"
-          },
-          {
-            "text": "Colaborarea cu mediul de afaceri și societatea civilă este doar „după caz”",
-            "major": false,
-            "article": "art. 4 alin. (1)"
           }
         ],
         "good": [
-          {
-            "text": "Evaluatori alocați automat și aleatoriu, după aria tematică a proiectului",
-            "major": true,
-            "article": "art. 2 alin. (19)"
-          },
           {
             "text": "Rezultatele cercetării finanțate public trebuie publicate în acces deschis",
             "major": true,
             "article": "art. 2 alin. (21)"
           },
           {
-            "text": "Cel puțin o treime din proiectele CDI finanțate să aibă o firmă parteneră",
-            "major": true,
-            "article": "art. 4 alin. (1) lit. c)"
+            "text": "Alocare automată și aleatorie a evaluatorilor, contra conflictelor de interese",
+            "major": false,
+            "article": "art. 2 alin. (19)"
           },
           {
-            "text": "Observatori independenți la fiecare competiție și evaluare ex-post, inclusiv a impactului",
+            "text": "Observatori independenți la fiecare competiție de proiecte",
             "major": false,
             "article": "art. 2 alin. (20)"
           },
           {
-            "text": "Toate procedurile competițiilor se desfășoară digital, printr-un punct unic de contact",
+            "text": "Evaluare ex-post obligatorie, inclusiv a impactului economic și social",
             "major": false,
-            "article": "art. 2 alin. (1)-(4)"
+            "article": "art. 2 alin. (20)"
           },
           {
-            "text": "Planificare bugetară multianuală pentru finanțarea predictibilă a cercetării",
+            "text": "Competiții integral digitale, cu punct unic de acces la apeluri și rezultate",
+            "major": false,
+            "article": "art. 2 alin. (1)-(3)"
+          },
+          {
+            "text": "Planificare bugetară multianuală pentru instrumentele strategiei de cercetare",
             "major": false,
             "article": "art. 5"
           },
           {
-            "text": "Facilități fiscale și fonduri de risc propuse pentru investiții private în cercetare",
+            "text": "Proceduri simplificate și praguri mai mari pentru achiziția de echipamente și reactivi",
+            "major": false,
+            "article": "art. 3 alin. (8)"
+          },
+          {
+            "text": "Cadru comun de reguli pentru toate instrumentele de finanțare a cercetării",
+            "major": false,
+            "article": "art. 3 alin. (7)"
+          },
+          {
+            "text": "OCDI analizează independent politicile de cercetare și publică raport anual",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Instrumente pentru investiții private: facilități fiscale, vouchere, capital de risc",
             "major": false,
             "article": "art. 4 alin. (1) lit. e)"
+          },
+          {
+            "text": "Cel puțin o treime din comitetul consultativ RoInovare vine din mediul privat",
+            "major": false,
+            "article": "art. 4 alin. (8)"
           }
         ],
         "partial": false
@@ -397,7 +439,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:58:16.687Z"
+      "basis": {
+        "a": "08640e2decb3b7e4",
+        "b": "d9ecf4847fa6a2c0",
+        "findings": "2df09384c7341931",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:05:29.304Z"
     }
   ]
 }

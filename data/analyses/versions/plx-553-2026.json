@@ -1,37 +1,45 @@
 {
   "slug": "plx-553-2026",
   "billId": "PL-x 553/2026",
-  "updatedAt": "2026-10-29T13:06:45.276Z",
+  "updatedAt": "2026-11-26T17:10:39.111Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L385FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "O singură aplicație a statului pentru toate serviciile publice, fără să ți se mai ceară acte pe care statul le are deja",
-      "summaryTlDr": "Este o lege-cadru utilă. Obligă instituțiile să nu-ți mai ceară acte pe care statul le are deja, îți arată cine ți-a accesat datele și nu te obligă să folosești aplicația. Problemele sunt de redactare: amenzile sunt constatate de Poliție, unul dintre termenii sancționați privește doar ADR, iar normele de aplicare apar după ce legea intră deja în vigoare.",
+      "plainTitle": "O singură aplicație a statului pentru servicii publice online, fără acte cerute de două ori",
+      "summaryTlDr": "Lege utilă pentru cetățeni: promite servicii publice rezolvate complet online, interzice instituțiilor să ceară acte pe care statul le are deja și îți arată cine ți-a accesat datele. Problemele sunt la execuție: amenzi aplicate de Poliție șefilor de instituții după reguli neclare, un calendar lăsat pe seama Guvernului și nicio estimare a costului.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/50/3/se591.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Statul într-o singură aplicație: actele se cer o singură dată, iar ghișeul rămâne o opțiune",
-      "summaryTlDr": "Lege de modernizare utilă, cu garanții reale: folosirea e voluntară, canalele clasice rămân, iar cetățeanul vede cine i-a accesat datele. Riscurile țin de execuție, nu de abuz. Aproape totul e lăsat pe seama normelor metodologice, serviciile complete nu au termen ferm, iar în textul disponibil nu apare o estimare de cost.",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "O singură aplicație a statului pentru servicii publice online, fără acte cerute de două ori",
+      "summaryTlDr": "Lege în esență bună: dă oamenilor dreptul la servicii publice complet online, păstrează ghișeul pentru cine nu vrea sau nu poate, interzice cererea de acte pe care statul le are deja și arată cine ți-a accesat datele. Partea slabă e aplicarea: Poliția ar amenda instituții pentru alegeri informatice, iar sistemele locale care merg azi pot deveni ilegale înainte să existe reguli de tranziție.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
+        "agy": 5,
+        "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,23 +47,34 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Jurnalul cu cine ți-a accesat datele acoperă acum doar accesările prin infrastructura națională",
-      "summary": "Acum instituțiile trebuie să ofere canale alternative și asistență celor fără competențe digitale. În schimb, jurnalul accesărilor la date acoperă mai puțin, art. 2 numește mai puține entități, iar excepțiile și termenele sunt mai lejere.",
+      "headline": "Amenzile cad pe instituții, nu pe șefi, iar jurnalul accesărilor acoperă doar infrastructura națională",
+      "summary": "Acum instituțiile trebuie să ofere canale alternative și asistență celor fără mijloace digitale, dar jurnalul accesărilor se restrânge la infrastructura națională, amenzile trec de la șefi la instituții, iar termenul de 12 luni privește doar o versiune inițială.",
       "changes": [
         {
-          "title": "Jurnalul accesărilor la date acoperă mai puține cazuri",
-          "text": "Art. 16: inițial jurnalul cuprindea accesările făcute de autorități și instituții publice. Acum cuprinde doar pe cele prin infrastructura digitală națională, cu condiții stabilite prin norme. Apare și pe portal.",
+          "title": "Jurnalul accesărilor la date, restrâns la infrastructura națională",
+          "text": "Inițial, jurnalul cuprindea toate accesările datelor tale de către instituții. Acum cuprinde doar operațiunile prin infrastructura digitală națională, în condiții din norme. Devine accesibil și pe portal.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 16",
-          "before": "(1) Utilizatorii au dreptul de a accesa, prin intermediul AMU, istoricul accesărilor datelor cu caracter personal realizate de autorități și instituții publice.",
+          "article": "art. 16 alin. (1), (3)",
+          "before": "Utilizatorii au dreptul de a accesa, prin intermediul AMU, istoricul accesărilor datelor cu caracter personal realizate de autorități și instituții publice.",
           "after": "Utilizatorii au dreptul de a accesa, prin intermediul AMU sau al portalului web unitar al administrației publice, informații privind operațiunile de accesare a datelor lor cu caracter personal realizate prin infrastructura digitală națională",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Canale alternative și asistență pentru cei fără digital",
-          "text": "Art. 5 alin. (4) este nou. Instituțiile trebuie să ofere canale alternative și asistență celor fără mijloace digitale, fără acces la tehnologie sau fără competențe digitale, potrivit normelor metodologice.",
+          "title": "Amenzile trec de la șefii instituțiilor la instituții",
+          "text": "Amenda de 10.000–20.000 lei nu mai vizează conducătorii, ci entitățile publice, deci se plătește din bani publici. Pentru termenul de lansare răspunde acum explicit ADR, nu toți șefii.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 21 alin. (1)",
+          "before": "Art. 21 - (1) Constituie contravenție și se sancționează cu amendă de la 10.000 lei la 20.000 lei, nerespectarea de către conducătorii entităților publice a art. 8, art. 9 alin. (2) și art. 17 alin. (4).",
+          "after": "Art.21.- (1) Constituie contravenție și se sancționează cu amendă de la 10.000 lei la 20.000 lei nerespectarea de către entitățile publice a prevederilor art.8 și art.9 alin.(2), precum și nerespectarea de către ADR a obligației prevăzute la art.17 alin.(4).",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Instituțiile trebuie să ofere canale alternative și asistență",
+          "text": "Noul alin. (4) al art. 5 obligă instituțiile să ofere canale alternative și asistență celor fără mijloace digitale, fără acces la tehnologie sau fără competențe digitale, potrivit normelor.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 5 alin. (4)",
@@ -65,30 +84,30 @@
           "afterAbsent": false
         },
         {
-          "title": "Legea nu mai numește entitățile administrate sau controlate",
-          "text": "Art. 2 alin. (1) nu mai include entitățile aflate în administrarea sau controlul autorităților, deși definiția din art. 3 lit. g) le păstrează. Nu mai e clar dacă legea li se aplică.",
+          "title": "Legea nu mai numește entitățile aflate sub controlul instituțiilor",
+          "text": "Art. 2 alin. (1) scoate entitățile aflate în administrarea sau controlul instituțiilor publice, deși definiția de la art. 3 lit. g) le cuprinde încă. Rămâne neclar dacă legea li se aplică.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 2 alin. (1)",
-          "before": "(1) Prezenta lege se aplică autorităților și instituțiilor publice centrale și locale, precum și entităților aflate în subordinea, în administrarea, sub autoritatea, coordonarea sau controlul acestora.",
-          "after": "(1) Prezenta lege se aplică autorităților și instituțiilor publice centrale și locale, precum și entităților aflate în coordonarea, subordinea sau sub autoritatea acestora.",
+          "before": "Art. 2 - (1) Prezenta lege se aplică autorităților și instituțiilor publice centrale și locale, precum și entităților aflate în subordinea, în administrarea, sub autoritatea, coordonarea sau controlul acestora.",
+          "after": "Art.2.- (1) Prezenta lege se aplică autorităților și instituțiilor publice centrale și locale, precum și entităților aflate în coordonarea, subordinea sau sub autoritatea acestora.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Mai multe excepții pentru sistemele care dublează platformele",
-          "text": "Art. 8 alin. (2): instituțiile pot folosi sisteme care dublează platformele naționale și din motive administrative. Aprobarea se dă după normele metodologice, nu după lege, fără să se spună cine aprobă.",
-          "effect": "mai_rau",
+          "title": "Mai multe excepții de la interdicția sistemelor paralele",
+          "text": "Sistemele care dublează platformele naționale pot fi permise și din motive administrative, legate de specificul serviciului, nu doar tehnice sau operaționale. Aprobarea se face după normele metodologice.",
+          "effect": "neutru",
           "major": true,
           "article": "art. 8 alin. (2)",
-          "before": "(2) Este interzisă dezvoltarea sau utilizarea de sisteme informatice care dublează funcționalitățile platformelor naționale transversale, cu excepția situațiilor justificate tehnic sau operațional, aprobate potrivit legii.",
+          "before": "cu excepția situațiilor justificate tehnic sau operațional, aprobate potrivit legii.",
           "after": "cu excepția situațiilor justificate tehnic, operațional, sau administrativ, prin specificul serviciului public furnizat, aprobate potrivit normelor metodologice de aplicare a legii.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
           "title": "Termenul de 12 luni privește doar o versiune inițială",
-          "text": "Art. 17 alin. (4): în 12 luni trebuie să funcționeze doar o versiune inițială, cu serviciile prioritare alese prin normele metodologice. Amenda pentru ADR din art. 21 devine mai ușor de evitat.",
+          "text": "Inițial, AMU și portalul trebuiau să fie operaționale în maximum 12 luni. Acum termenul cere doar o versiune inițială, cu funcționalitățile și serviciile prioritare alese prin norme.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. 17 alin. (4)",
@@ -96,107 +115,86 @@
           "after": "(4) AMU și portalul web unitar al administrației publice devin operaționale, în versiune inițială, pentru funcționalitățile și serviciile prioritare stabilite prin normele metodologice de aplicare a legii, în termen de 12 luni de la intrarea în vigoare a prezentei legi.",
           "beforeAbsent": false,
           "afterAbsent": false
-        },
-        {
-          "title": "Conectarea sistemelor poate fi amânată pe motiv de resurse",
-          "text": "Art. 7 alin. (2): integrarea sistemelor se face acum etapizat și ține cont de capacitatea administrativă și de resursele instituțiilor. Asta le permite să întârzie.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. 7 alin. (2)",
-          "before": "(2) Integrarea și interconectarea sistemelor informatice se realizează în conformitate cu normele metodologice de aplicare a legii.",
-          "after": "(2) Integrarea și interconectarea sistemelor informatice se realizează etapizat, în conformitate cu normele metodologice de aplicare a legii, cu respectarea standardelor tehnice, a capacității administrative și a resurselor disponibile ale entităților publice.",
-          "beforeAbsent": false,
-          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Jurnalul acoperă doar accesările prin infrastructura națională; condițiile le stabilesc normele",
+            "text": "Jurnalul de acces arată doar operațiunile făcute prin infrastructura digitală națională",
             "major": true,
             "article": "art. 16"
           },
           {
-            "text": "Contravențiile le constată Poliția, care nu are competență tehnică în domeniu",
-            "major": true,
-            "article": "art. 21 alin. (2)"
-          },
-          {
-            "text": "Amenda se aplică instituției, deci o plătesc tot banii publici",
+            "text": "Amenzile lovesc instituțiile, deci se plătesc din bani publici, nu de șefi",
             "major": true,
             "article": "art. 21 alin. (1)"
           },
           {
-            "text": "Excepțiile de la interdicția sistemelor dublate sunt largi; nu se spune cine aprobă",
+            "text": "Excepțiile pentru aplicațiile locale depind de norme adoptate abia după intrarea în vigoare",
             "major": true,
-            "article": "art. 8 alin. (2)"
+            "article": "art. 8 alin. (2), art. 22 alin. (2)"
           },
           {
-            "text": "Art. 2 omite entitățile administrate sau controlate, deși definiția le include",
+            "text": "Art. 2 omite entitățile din administrarea sau controlul instituțiilor, spre deosebire de art. 3",
             "major": true,
-            "article": "art. 2 alin. (1)"
+            "article": "art. 2 alin. (1), art. 3 lit. g)"
           },
           {
-            "text": "Cetățeanul nu are o cale de contestare dacă i se cer acte existente",
-            "major": false,
-            "article": "art. 9"
-          },
-          {
-            "text": "În 12 luni e obligatorie doar o versiune inițială, cu servicii alese prin norme",
+            "text": "Termenul de 12 luni cere doar o versiune inițială, cu servicii alese prin norme",
             "major": false,
             "article": "art. 17 alin. (4)"
           },
           {
-            "text": "Instituțiile pot amâna integrarea invocând capacitatea administrativă și resursele",
+            "text": "Schimbul de date al AMU nu mai trece exclusiv prin platformele naționale",
+            "major": false,
+            "article": "art. 17 alin. (2)"
+          },
+          {
+            "text": "Integrarea sistemelor depinde de capacitatea și resursele instituțiilor, deci poate fi amânată",
             "major": false,
             "article": "art. 7 alin. (2)"
           },
           {
-            "text": "Un serviciu poate rămâne parțial nedigital dacă «natura serviciului» nu permite",
+            "text": "Poliția Română constată încălcări tehnice de interoperabilitate ale instituțiilor și ADR",
             "major": false,
-            "article": "art. 3 lit. d)"
+            "article": "art. 21 alin. (2)"
           },
           {
-            "text": "Garanții esențiale depind de normele metodologice, adoptate de Guvern în 60 de zile",
+            "text": "Raportul anual al ADR nu mai este transmis Parlamentului",
             "major": false,
-            "article": "art. 22 alin. (2)"
+            "article": "art. 20 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Folosirea aplicației e voluntară; nimeni nu pierde accesul pe căile clasice",
+            "text": "Folosirea serviciilor digitale e voluntară, iar accesul pe alte căi rămâne garantat",
             "major": true,
-            "article": "art. 5 alin. (2)-(3)"
+            "article": "art. 5 alin. (2)–(3)"
           },
           {
-            "text": "Instituțiile trebuie să ofere canale alternative și asistență celor fără digital",
+            "text": "Instituțiile trebuie să ofere canale alternative și asistență celor fără competențe digitale",
             "major": true,
             "article": "art. 5 alin. (4)"
           },
           {
-            "text": "Portalul web e echivalent cu aplicația, deci nu ai nevoie de smartphone",
+            "text": "Instituțiile nu pot cere acte pe care statul le are deja, sub amendă",
             "major": true,
-            "article": "art. 11 alin. (2)"
+            "article": "art. 9 alin. (2)–(3), art. 21"
           },
           {
-            "text": "Instituțiile nu mai pot cere acte care există deja în sistemele statului",
+            "text": "Jurnal electronic: cine ți-a accesat datele, când, ce date, în ce scop și temei",
             "major": true,
-            "article": "art. 9 alin. (2)-(3)"
+            "article": "art. 16"
           },
           {
-            "text": "Amenzi de 10.000-20.000 lei pentru acte cerute inutil și sisteme dublate",
+            "text": "ADR răspunde explicit pentru lansarea la termen a AMU și a portalului",
             "major": true,
             "article": "art. 21 alin. (1)"
           },
           {
-            "text": "Jurnal cu instituția, data, categoria datelor, scopul și temeiul fiecărei accesări",
-            "major": true,
-            "article": "art. 16 alin. (2)"
-          },
-          {
-            "text": "Interdicția sistemelor care dublează platformele naționale reduce risipa de bani publici",
-            "major": true,
-            "article": "art. 8"
+            "text": "AMU și portalul web sunt interfețe echivalente, deci nu e nevoie de smartphone",
+            "major": false,
+            "article": "art. 11 alin. (2)"
           },
           {
             "text": "Catalogul serviciilor publice poate fi consultat fără autentificare",
@@ -204,36 +202,37 @@
             "article": "art. 12 alin. (3)"
           },
           {
-            "text": "Autentificare și prin ROeID și prin portofelul european de identitate digitală",
-            "major": false,
-            "article": "art. 13"
-          },
-          {
-            "text": "Aplicația te anunță ce etape cer prezență fizică sau ridicarea actului",
+            "text": "Utilizatorul e anunțat în aplicație când trebuie să meargă fizic la ghișeu",
             "major": false,
             "article": "art. 15 alin. (3)"
           },
           {
-            "text": "ADR publică anual un raport despre funcționarea și folosirea serviciilor digitale",
+            "text": "Raportul anual privind funcționarea AMU se publică pe site-ul ADR",
             "major": false,
-            "article": "art. 20"
+            "article": "art. 20 alin. (2)"
           },
           {
-            "text": "Audit anual și reguli de securitate cibernetică pentru întreaga infrastructură",
+            "text": "Autentificare și prin ROeID și Portofelul european pentru identitate digitală",
             "major": false,
-            "article": "art. 19"
+            "article": "art. 13"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 63,
-        "removed": 65,
-        "same": 0.35
+        "added": 55,
+        "removed": 56,
+        "same": 0.44
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:04:00.651Z"
+      "schema": 4,
+      "basis": {
+        "a": "866adf80f7c7ecd7",
+        "b": "a8cc99e66817ff08",
+        "findings": "9843ced075a6e76d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:10:39.111Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-107-2026",
   "billId": "PL-x 107/2026",
-  "updatedAt": "2026-10-29T12:35:39.543Z",
+  "updatedAt": "2026-11-26T12:35:39.333Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L604FG.PDF",
       "source": "senat.ro",
-      "riskScore": 7.3,
+      "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "Excepții pentru utilități în ariile protejate și blocarea extinderii lor până la cadastru",
-      "summaryTlDr": "Proiectul pornește de la o problemă reală: comunități din ariile protejate care obțin greu apă, canalizare sau drumuri. O rezolvă însă cu unelte prea largi: o excepție nedefinită pentru scoaterea terenurilor din circuitul agricol și silvic și o înghețare pe termen nedeterminat a extinderii ariilor existente. Moratoriul legat de cadastru contrazice jurisprudența CJUE privind delimitarea siturilor Natura 2000 și expune România la infringement.",
+      "plainTitle": "Ariile protejate: mai ușor de construit în ele, mai greu de extins până la un cadastru fără termen",
+      "summaryTlDr": "Proiectul pornește de la o problemă reală: localitățile din ariile protejate au nevoie de apă, canal și drumuri. Soluția slăbește însă protecția mult mai larg. Orice serviciu public „de bază” trece înaintea naturii, extinderea ariilor existente se îngheață pe termen nedefinit, iar planurile de management pot fi blocate de consilii a căror componență nu o mai aprobă nimeni. Înghețarea extinderii siturilor Natura 2000 contrazice direct dreptul UE.",
       "scores": {
-        "agy": 8,
+        "agy": null,
         "claude": 7,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/00/7/se134.pdf",
       "source": "cdep.ro",
-      "riskScore": 7.7,
+      "riskScore": 7.3,
       "riskLevel": "red",
-      "plainTitle": "Arii protejate: extinderile blocate până la cadastru, mai multe excepții pentru lucrări",
-      "summaryTlDr": "Problema invocată e reală: unele comunități din arii protejate nu pot primi drumuri, apă sau canalizare. Legea însă o rezolvă la pachet cu un moratoriu fără termen pe extinderea ariilor și cu un filtru pentru cine le poate propune. Asta slăbește protecția naturii și expune România la infringement pe Natura 2000.",
+      "plainTitle": "Mai multe construcții în ariile protejate și extinderea lor blocată până la terminarea cadastrului",
+      "summaryTlDr": "Sub eticheta „acces la servicii publice de bază”, proiectul slăbește prioritatea protecției naturii. Permite infrastructură nouă și scoaterea terenurilor din circuit în ariile protejate. Totodată, îngheață pe termen nedefinit extinderea ariilor existente, ceea ce intră în coliziune directă cu directivele Natura 2000.",
       "scores": {
         "agy": 8,
         "claude": 7,
-        "codex": 8
-      }
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,100 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat forma inițiatorului fără schimbări de fond; extinderea ariilor protejate rămâne suspendată",
-      "summary": "Senatul a păstrat textul inițial; s-au schimbat doar redactarea și trimiterile la alte legi. Rămân suspendarea fără termen a extinderii ariilor protejate existente, excepția largă pentru scoaterea terenurilor din circuit și filtrul „interes public legitim” pentru propuneri.",
+      "headline": "Senatul a păstrat textul inițiatorului: doar renumerotări și formule de tehnică legislativă",
+      "summary": "Senatul n-a schimbat nimic de fond. Au rămas aceleași reguli despre servicii publice și infrastructură nouă în ariile protejate și suspendarea extinderii lor până la cadastru. S-au schimbat doar numerotarea punctelor și formulele juridice.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Extinderea ariilor protejate existente suspendată fără termen și fără autoritate obligată să cadastreze",
+            "text": "Serviciile publice «de bază», termen elastic, trec înaintea protecției ariilor",
             "major": true,
-            "article": "art. I pct. 7 și 8 (art. 32 alin. 2¹, art. 56¹ alin. 8)"
+            "article": "art. 6 lit. d)"
           },
           {
-            "text": "Terenuri strict protejate pot fi scoase din circuit pentru „servicii publice de bază”",
+            "text": "Se permit drumuri și rețele de utilități noi în ariile protejate",
             "major": true,
-            "article": "art. I pct. 5 (art. 27 alin. 1)"
+            "article": "art. 29 alin. (5)"
           },
           {
-            "text": "„Nevoi de bază” nedefinite: practic orice serviciu public poate fi invocat",
+            "text": "Terenuri din arii protejate, chiar zone strict protejate, pot fi scoase din circuit",
             "major": true,
-            "article": "art. I pct. 1 (art. 6 lit. d)"
+            "article": "art. 27 alin. (1)"
           },
           {
-            "text": "Activități de transport și utilități permise generic, fără zone și fără evaluare adecvată explicită",
+            "text": "Extinderea ariilor protejate e suspendată până la cadastru, fără niciun termen",
             "major": true,
-            "article": "art. I pct. 6 (art. 29 alin. 5)"
+            "article": "art. 32 alin. (2¹), art. 56¹ alin. (8)"
           },
           {
-            "text": "Cine propune o arie protejată trebuie să justifice „interes public legitim”, fără criterii clare",
+            "text": "Propunerile de arii noi cer un «interes public legitim», neexplicat în lege",
             "major": true,
-            "article": "art. I pct. 2 (art. 8 alin. 2)"
+            "article": "art. 8 alin. (2)"
           },
           {
-            "text": "Cele două texte despre suspendare se contrazic: doar unul exceptează terenurile statului",
+            "text": "Aviz obligatoriu fără termen: consiliile consultative pot bloca planurile de management",
             "major": false,
-            "article": "art. I pct. 7 și 8 (art. 32 alin. 2¹, art. 56¹ alin. 8)"
+            "article": "art. 21 alin. (1), (2¹)"
           },
           {
-            "text": "Suspendarea poate fi ocolită declarând o arie nouă lipită de cea veche",
+            "text": "Nu se spune cine adoptă regulamentul consiliilor consultative și cine le numește",
             "major": false,
-            "article": "art. I pct. 7 (art. 32 alin. 2¹)"
+            "article": "art. 19 alin. (3)"
           },
           {
-            "text": "Neclar la ce se referă „reglementate prin legi speciale”; lista excepțiilor rămâne deschisă",
+            "text": "Planurile de management trebuie revizuite în 90 de zile pentru noile servicii publice",
             "major": false,
-            "article": "art. I pct. 5 (art. 27 alin. 1)"
+            "article": "art. II alin. (1)"
+          },
+          {
+            "text": "Programul de cadastru e numit inexact, ceea ce poate crea dispute",
+            "major": false,
+            "article": "art. 32 alin. (2¹)"
           }
         ],
         "good": [
           {
-            "text": "Lucrările de transport și utilități cer avizul administrației ariei și al consiliului științific",
-            "major": false,
-            "article": "art. I pct. 6 (art. 29 alin. 5)"
+            "text": "Localnicii din ariile protejate pot obține mai ușor servicii publice de bază",
+            "major": true,
+            "article": "art. 6 lit. d)"
           },
           {
-            "text": "Art. 56¹ permite în continuare extinderi pe terenuri ale statului",
+            "text": "Lucrările de infrastructură cer avizul administrației ariei și al consiliului științific",
             "major": false,
-            "article": "art. I pct. 8 (art. 56¹ alin. 8)"
+            "article": "art. 29 alin. (5)"
+          },
+          {
+            "text": "Evaluarea de mediu rămâne obligatorie pentru planurile de management ale ariilor",
+            "major": false,
+            "article": "art. 21 alin. (1), (2¹)"
+          },
+          {
+            "text": "Ariile se pot extinde în continuare pe terenuri ale statului",
+            "major": false,
+            "article": "art. 56¹ alin. (8)"
+          },
+          {
+            "text": "Consiliile consultative au acum un cuvânt obligatoriu în planurile de management",
+            "major": false,
+            "article": "art. 21 alin. (1)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 20,
-        "removed": 29,
-        "same": 0.05
+        "added": 18,
+        "removed": 20,
+        "same": 0.4
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:35:39.543Z"
+      "schema": 4,
+      "basis": {
+        "a": "99fee718abfab31b",
+        "b": "2d998a7c3be46fe2",
+        "findings": "46f9a737a7d28915",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:35:39.333Z"
     }
   ]
 }

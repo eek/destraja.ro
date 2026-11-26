@@ -1,7 +1,7 @@
 {
   "slug": "plx-535-2026",
   "billId": "PL-x 535/2026",
-  "updatedAt": "2026-11-23T09:01:12.423Z",
+  "updatedAt": "2026-11-26T18:51:56.827Z",
   "plan": [
     "initiator",
     "senat",
@@ -30,17 +30,17 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/30/5/se621.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Statul le plătește mai repede furnizorilor de energie banii pentru plafonare: 60% în avans în loc de 40%",
-      "summaryTlDr": "Legea e în esență tehnică și rezolvă o problemă reală de lichiditate. Totuși, crește cu jumătate suma plătită din bani publici doar pe baza declarației furnizorului, înainte de verificare, și are erori de redactare care pot bloca exact plățile pe care vrea să le grăbească.",
+      "plainTitle": "Furnizorii de energie primesc 60% în avans din compensațiile pentru plafonare, în loc de 40%",
+      "summaryTlDr": "Lege tehnică, utilă furnizorilor ținuți luni de zile cu banii blocați în verificări, și cu frâne reale contra plăților necuvenite: dobânzi și penalități fiscale, plus un termen final. Riscul ține de bani publici: statul plătește mai devreme o parte mare din sume pe baza declarației furnizorului, înainte ca ANRE să le valideze.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
+        "agy": null,
+        "claude": 3,
         "codex": 3
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
@@ -49,15 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Statul plătește mai repede furnizorilor de energie banii pentru plafonarea prețurilor: 60% avans în loc de 40%",
-      "summaryTlDr": "Este o lege tehnică, în mare parte utilă: accelerează plata unor datorii pe care statul le are deja și introduce dobânzi pentru banii plătiți necuvenit și nereturnați. Riscurile sunt două: plăți mai mari acordate doar pe baza declarației furnizorului și un termen de plată neclar pentru tranșa suplimentară de 20%.",
+      "plainTitle": "Statul plătește mai repede furnizorilor de energie banii pentru facturile plafonate: 60% în avans în loc de 40%",
+      "summaryTlDr": "Este o lege tehnică și în mare parte utilă. Accelerează plata unor datorii pe care statul le are deja față de furnizori și adaugă penalități pentru banii primiți necuvenit și nereturnați. Riscurile reale sunt mici și țin de redactare: plata diferenței de 20% nu are un termen-limită ferm, iar momentul de la care curg penalitățile nu este precizat.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 4
+        "agy": 5,
+        "claude": 2,
+        "codex": 3
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -65,127 +65,127 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Dispare termenul de 10 zile în care statul trebuia să plătească avansul de 60% către furnizorii de energie",
-      "summary": "Avansul rămâne 60%, dar forma adoptată de Senat scoate termenul de 10 zile lucrătoare pentru plata lui. Furnizorii nu mai știu când primesc banii. În rest sunt mai ales precizări și un model de cerere care citează greșit temeiul legal.",
+      "headline": "Dispare termenul de 10 zile lucrătoare în care statul plătea furnizorilor avansul de 60%",
+      "summary": "Avansul de 60% pentru furnizorii de energie și gaze rămâne, dar forma adoptată de Senat scoate termenul de 10 zile lucrătoare în care trebuia plătit. Restul schimbărilor țin de formă. În lege apare și modelul cererii adiționale, care conține o trimitere greșită.",
       "changes": [
         {
-          "title": "Nu mai există termen pentru plata avansului de 60%",
-          "text": "La art. I pct. 1 și art. II pct. 1 dispare plata în 10 zile lucrătoare de la transferul fondurilor de către Ministerul Finanțelor. Plata avansului nu mai are niciun termen.",
+          "title": "Avansul de 60% nu mai are termen de plată",
+          "text": "Art. I pct. 1 și art. II pct. 1: avansul rămâne 60%, dar dispare plata în 10 zile lucrătoare de la transferul banilor de la Ministerul Finanțelor. Furnizorii nu mai au un termen sigur.",
           "effect": "mai_rau",
           "major": false,
-          "article": "art. I pct. 1; art. II pct. 1",
+          "article": "art. I pct. 1, art. II pct. 1",
           "before": "în termen de 10 zile lucrătoare de la transferul fondurilor cu această destinație de către Ministerul Finanțelor în contul Ministerului Energiei, respectiv Agenției Naționale pentru Plăți și Inspecție Socială din bugetul de stat și din alte surse legal constituite",
-          "after": "cu modificările și completările ulterioare, din bugetul de stat și din alte surse legal constituite; plata sumelor se realizează în baza declarației pe propria răspundere a furnizorului prevăzută la alin.(7)",
+          "after": "prin derogare de la prevederile art.52 alin.(8) din Legea nr.500/2002 privind finanțele publice, cu modificările și completările ulterioare, din bugetul de stat și din alte surse legal constituite",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Modelul cererii adiționale citează greșit temeiul legal",
-          "text": "Apare în text modelul cererii pentru diferența de 20%. Modelul invocă art. IV alin. 1 lit. A dintr-o ordonanță, nu art. IV alin. (2) lit. A din lege, și este adresat doar Ministerului Energiei.",
+          "title": "Modelul cererii adiționale de 20% apare în lege",
+          "text": "Anexa cu modelul cererii pentru diferența de 20% este acum inclusă în text. Modelul trimite însă greșit la „art. IV, alin. 1. litera A.” dintr-o ordonanță, în loc de art. IV alin. (2) lit. A din lege.",
           "effect": "neutru",
           "major": false,
-          "article": "anexa",
-          "before": null,
-          "after": "în temeiul prevederilor art. IV, alin. 1. litera A. din Ordonanța de urgență a Guvernului",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Declarația se trimite ambelor instituții",
-          "text": "La art. II pct. 1, cererea și declarația se comunică acum atât Ministerului Energiei, cât și ANPIS. Inițial se comunicau uneia sau alteia.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. II pct. 1",
-          "before": "comunicată Ministerului Energiei, respectiv Agenției Naționale pentru Plăți și Inspecție Socială, odată cu cererea de decontare",
-          "after": "comunicată Ministerului Energiei și Agenției Naționale pentru Plăți și Inspecție Socială, odată cu cererea de decontare",
+          "article": "art. IV alin. (2) lit. A, anexă",
+          "before": "(3) Anexa nr. 1 face parte integrantă din prezenta lege.",
+          "after": null,
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Precizare privind instituția care decontează regularizarea",
-          "text": "La art. 19 alin. (5) din OUG 6/2025 s-a adăugat „după caz”. Decontarea se face prin Ministerul Energiei sau prin ANPIS, după competență.",
+          "title": "Declarația furnizorului trimite la altă anexă",
+          "text": "Declarația pe propria răspundere se face acum după modelul din anexa nr. 3, nu din anexa nr. 1. La OUG 27/2022 declarația se comunică acum ambelor instituții.",
           "effect": "neutru",
           "major": false,
-          "article": "art. I pct. 3",
-          "before": "Decontarea facturilor de regularizare se va face prin Ministerul Energiei sau prin Agenția Națională pentru Plăți și Inspecție Socială, de la bugetul de stat, în conformitate cu valorile calculate și comunicate de ANRE.",
-          "after": "Decontarea facturilor de regularizare se va face prin Ministerul Energiei sau prin Agenția Națională pentru Plăți și Inspecție Socială, după caz, de la bugetul de stat, în conformitate cu valorile calculate și comunicate de ANRE.",
+          "article": "art. I pct. 1, art. II pct. 1",
+          "before": "emisă conform modelului din anexa nr. 1 și comunicată Ministerului Energiei, respectiv Agenției Naționale pentru Plăți și Inspecție Socială",
+          "after": "emisă conform modelului din anexa nr.3 și comunicată Ministerului Energiei și Agenției Naționale pentru Plăți și Inspecție Socială",
           "beforeAbsent": false,
           "afterAbsent": false
+        },
+        {
+          "title": "Scos articolul general despre măsuri fiscal-bugetare",
+          "text": "Dispare articolul introductiv care descria legea ca pachet de măsuri fiscal-bugetare și de administrare a creanțelor fiscale. Articolul nu avea legătură cu conținutul proiectului.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. I (forma inițiatorului)",
+          "before": "Art. I. – Prezenta lege instituie unele măsuri fiscal-bugetare, precum și măsuri pentru modificarea și completarea unor propuneri legislative, în scopul consolidării sustenabilității finanțelor publice",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Avansul de 60% se plătește înainte de verificare, doar pe declarație",
+            "text": "Avansul de 60% se plătește pe declarație proprie, înainte de verificarea ANRE",
             "major": true,
-            "article": "art. I pct. 1; art. II pct. 1"
+            "article": "art. I pct. 1, art. II pct. 1"
           },
           {
-            "text": "Plata avansului de 60% nu mai are niciun termen",
+            "text": "Nu există niciun termen pentru plata avansului de 60% către furnizori",
             "major": false,
-            "article": "art. I pct. 1; art. II pct. 1"
+            "article": "art. I pct. 1, art. II pct. 1"
           },
           {
-            "text": "Diferența de 20% depinde de un transfer al Finanțelor fără termen",
+            "text": "Plata celor 20% depinde de un transfer al Ministerului Finanțelor fără termen",
             "major": false,
-            "article": "art. IV alin. (2) lit. A lit. c)"
+            "article": "art. IV alin. (2) lit. A c)"
           },
           {
-            "text": "Nu se spune dacă penalitățile vizează și sumele scadente anterior legii",
+            "text": "Nu se precizează de când curge termenul pentru dobânzi și cine emite titlul",
             "major": false,
-            "article": "art. I pct. 2; art. II pct. 2"
+            "article": "art. I pct. 2, art. II pct. 2"
           },
           {
-            "text": "Lipsesc autoritatea care emite titlul de creanță și data de start",
+            "text": "Termenul de 30 de zile pentru cererea adițională nu e numit expres de decădere",
             "major": false,
-            "article": "art. I pct. 2; art. II pct. 2"
+            "article": "art. IV alin. (2) lit. A b)"
           },
           {
-            "text": "Modelul cererii adiționale invocă greșit art. IV alin. 1 dintr-o ordonanță",
-            "major": false,
-            "article": "anexa"
-          },
-          {
-            "text": "Cererea adițională e adresată doar Ministerului Energiei, deși plătește și ANPIS",
-            "major": false,
-            "article": "anexa"
-          },
-          {
-            "text": "Termenul de 30 de zile pentru cererea adițională e decădere neprecizată",
-            "major": false,
-            "article": "art. IV alin. (2) lit. A lit. b)"
-          },
-          {
-            "text": "Termenul final 31 decembrie 2026 pentru date este foarte apropiat",
+            "text": "Nu se spune ce se întâmplă cu datele depuse după 31 decembrie 2026",
             "major": false,
             "article": "art. I pct. 3"
+          },
+          {
+            "text": "Modelul cererii trimite greșit la art. IV alin. 1 dintr-o ordonanță",
+            "major": false,
+            "article": "anexă"
+          },
+          {
+            "text": "Modelul cererii se adresează doar Ministerului Energiei, deși plătește și ANPIS",
+            "major": false,
+            "article": "anexă"
           }
         ],
         "good": [
           {
-            "text": "Avansul plătit furnizorilor crește de la 40% la 60%",
+            "text": "Avansul plătit furnizorilor din cererea de decontare crește de la 40% la 60%",
             "major": true,
-            "article": "art. I pct. 1; art. II pct. 1"
+            "article": "art. I pct. 1, art. II pct. 1"
           },
           {
-            "text": "Dobânzi și penalități pentru sumele nerestituite la timp protejează bugetul",
+            "text": "Sumele nereturnate la timp suportă dobânzi și penalități după Codul de procedură fiscală",
             "major": true,
-            "article": "art. I pct. 2; art. II pct. 2"
+            "article": "art. I pct. 2, art. II pct. 2"
           },
           {
-            "text": "Cererile deja plătite la 40% pot primi diferența de 20%",
+            "text": "Cererile plătite la 40% primesc diferența de 20%, iar cele neplătite primesc direct 60%",
             "major": true,
-            "article": "art. IV alin. (2) lit. A"
+            "article": "art. IV alin. (2)"
           },
           {
-            "text": "Cererile încă neplătite se achită direct la 60%, fără cerere nouă",
-            "major": true,
-            "article": "art. IV alin. (2) lit. B"
-          },
-          {
-            "text": "Ordin comun al miniștrilor în 30 de zile pentru procedura de decontare",
+            "text": "Termen final unic, 31 decembrie 2026, pentru datele de decontare și regularizare",
             "major": false,
-            "article": "art. III"
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "Diferențele în minus din regularizare se returnează în 10 zile lucrătoare",
+            "major": false,
+            "article": "art. I pct. 3, art. II pct. 3"
+          },
+          {
+            "text": "Modelul cererii adiționale e inclus în lege, deci furnizorii știu ce depun",
+            "major": false,
+            "article": "anexă"
           }
         ],
         "partial": false
@@ -197,45 +197,40 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-23T09:00:39.553Z"
+      "basis": {
+        "a": "9ef7bb66ff6335e9",
+        "b": "100f48c62c831f3f",
+        "findings": "d2f09d17d0045d18",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:50:58.860Z"
     },
     {
       "from": "senat",
       "to": "camera",
-      "direction": "mai_putin_riscant",
-      "headline": "Cererea adițională pentru plata a încă 20% trimite acum la temeiul legal corect din lege",
-      "summary": "Camera a corectat trimiterile din formularul cererii adiționale și a precizat din ce ordonanțe provine declarația pe propria răspundere. Furnizorii riscă mai puțin ca cererile să fie contestate pentru temei greșit. Banii, termenele și sancțiunile au rămas neschimbate.",
+      "direction": "la_fel",
+      "headline": "Camera a corectat doar trimiteri; cei 60% plătiți înainte de verificare rămân",
+      "summary": "Față de forma adoptată de Senat, Camera a corectat doar trimiterile: declarația pentru diferența de 20% și temeiul din modelul de cerere arată acum exact legea și ordonanțele. Fondul rămâne: 60% plătit înainte de verificare și dobânzi pentru sumele nereturnate.",
       "changes": [
         {
-          "title": "Formularul cererii adiționale invocă acum temeiul legal corect",
-          "text": "În anexă, cererea adițională nu mai invocă art. IV alin. 1 lit. A dintr-o ordonanță de urgență. Acum invocă art. IV alin. (2) lit. A din lege, adică textul care acordă plata celor 20%.",
-          "effect": "mai_bine",
+          "title": "Temeiul din modelul de cerere, corectat",
+          "text": "Modelul de cerere adițională din anexă invoca un „alin. 1” dintr-o ordonanță. Acum invocă art. IV alin. (2) lit. A din lege, iar nota (***) numește legea.",
+          "effect": "neutru",
           "major": false,
-          "article": "Anexa",
+          "article": "anexă",
           "before": "în temeiul prevederilor art. IV, alin. 1. litera A. din Ordonanța de urgență a Guvernului nr.",
           "after": "în temeiul prevederilor art. IV, alin. (2). lit. A. din Legea nr.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Declarația furnizorului: se precizează ordonanțele la care trimite",
-          "text": "Art. IV alin. (2) lit. A lit. b) trimitea doar la „art.9 alin.(7)”, fără să spună din ce act. Acum indică explicit art. 9 alin. (7) din OUG 27/2022 și din OUG 6/2025.",
-          "effect": "mai_bine",
+          "title": "Declarația pentru diferența de 20%, trimitere completată",
+          "text": "Art. IV alin. (2) lit. A lit. b) spunea doar „art. 9 alin. (7)”, fără act. Acum precizează că e vorba de declarația din OUG 27/2022 și din OUG 6/2025.",
+          "effect": "neutru",
           "major": false,
           "article": "art. IV alin. (2) lit. A lit. b)",
-          "before": "b) cererea adițională este depusă în termen de 30 de zile de la data intrării în vigoare a prezentei legi și este însoțită de o declarație pe propria răspundere a furnizorului prevăzută la art.9 alin.(7), emisă conform modelului din anexă;",
+          "before": "cererea adițională este depusă în termen de 30 de zile de la data intrării în vigoare a prezentei legi și este însoțită de o declarație pe propria răspundere a furnizorului prevăzută la art.9 alin.(7), emisă conform modelului din anexă;",
           "after": "prevăzută la art. 9 alin. (7) din Ordonanța de urgență a Guvernului nr. 27/2022, aprobată cu modificări și completări prin Legea nr. 206/2022, cu modificările și completările ulterioare și respectiv art. 9 alin. (7) din Ordonanța de urgență a Guvernului nr. 6/2025",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Nota din formular trimite acum la lege, nu la ordonanță",
-          "text": "Nota (***) din anexă cerea numărul unei ordonanțe de urgență. Acum cere numărul acestei legi, deci formularul se leagă corect de temeiul plății suplimentare.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "Anexa",
-          "before": "(***) Ordonanța de urgență a Guvernului nr. . . . . . . . sau nr.",
-          "after": null,
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -243,76 +238,56 @@
       "remaining": {
         "problems": [
           {
-            "text": "Statul plătește 60% înainte de verificare, doar pe baza declarației furnizorului",
+            "text": "60% din bani se plătesc înainte de verificare, doar pe declarația furnizorului",
             "major": true,
             "article": "art. I pct. 1, art. II pct. 1"
           },
           {
-            "text": "Plata celor 20% depinde de un transfer al Finanțelor fără niciun termen",
-            "major": true,
+            "text": "Nu există termen pentru transferul banilor de la Ministerul Finanțelor pentru diferența de 20%",
+            "major": false,
             "article": "art. IV alin. (2) lit. A lit. c)"
           },
           {
-            "text": "Nu se spune dacă penalitățile se aplică și sumelor scadente înainte de lege",
-            "major": true,
-            "article": "art. I pct. 2, art. II pct. 2"
-          },
-          {
-            "text": "Crește suma de recuperat dacă valorile validate ulterior sunt mai mici",
-            "major": true,
-            "article": "art. I pct. 1, art. II pct. 1"
-          },
-          {
-            "text": "Nu e clar ce pățește furnizorul care depășește termenul din 31.12.2026",
+            "text": "Legea nu spune ce se întâmplă cu datele introduse după 31 decembrie 2026",
             "major": false,
             "article": "art. I pct. 3"
           },
           {
-            "text": "Pentru OUG 27/2022 nu se introduce un termen similar de introducere a datelor",
+            "text": "Modelul de cerere e adresat doar Ministerului Energiei, deși plătește și ANPIS",
             "major": false,
-            "article": "art. II"
-          },
-          {
-            "text": "Cererea adițională e adresată doar Ministerului Energiei, deși plătește și ANPIS",
-            "major": false,
-            "article": "Anexa"
+            "article": "anexă"
           }
         ],
         "good": [
           {
-            "text": "Dobânzi și penalități pentru sumele nerestituite la buget în 10 zile lucrătoare",
+            "text": "Dobânzi și penalități pentru sumele nereturnate la buget în 10 zile lucrătoare",
             "major": true,
             "article": "art. I pct. 2, art. II pct. 2"
           },
           {
-            "text": "Furnizorii deja plătiți cu 40% pot cere diferența de 20%",
+            "text": "Furnizorii primesc mai repede 60% din compensații, în loc de 40%",
             "major": true,
-            "article": "art. IV alin. (2) lit. A"
+            "article": "art. I pct. 1, art. II pct. 1"
+          },
+          {
+            "text": "Furnizorii restituie diferențele negative de regularizare și pot cere diferențele pozitive",
+            "major": true,
+            "article": "art. II pct. 3"
+          },
+          {
+            "text": "Termen final clar, 31 decembrie 2026, și returnare în 10 zile după ANRE",
+            "major": false,
+            "article": "art. I pct. 3"
           },
           {
             "text": "Cererile încă neplătite primesc direct 60%, fără cerere adițională",
-            "major": true,
-            "article": "art. IV alin. (2) lit. B"
-          },
-          {
-            "text": "Furnizorii trebuie să returneze în 10 zile diferențele rezultate din regularizare",
-            "major": true,
-            "article": "art. I pct. 3"
-          },
-          {
-            "text": "Termen final clar, 31 decembrie 2026, pentru datele de decontare și regularizare",
             "major": false,
-            "article": "art. I pct. 3"
+            "article": "art. IV alin. (2) lit. B"
           },
           {
             "text": "Ordin comun în 30 de zile pentru verificarea și plata cererilor",
             "major": false,
             "article": "art. III"
-          },
-          {
-            "text": "Formularul cererii adiționale trimite acum la temeiul legal corect",
-            "major": false,
-            "article": "Anexa"
           }
         ],
         "partial": false
@@ -324,7 +299,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-23T09:01:12.423Z"
+      "basis": {
+        "a": "100f48c62c831f3f",
+        "b": "3e085250f43b8e81",
+        "findings": "f0dd10eb1ec644c7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:51:56.827Z"
     }
   ]
 }

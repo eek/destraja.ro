@@ -1,7 +1,7 @@
 {
   "slug": "plx-500-2026",
   "billId": "PL-x 500/2026",
-  "updatedAt": "2026-11-11T14:03:54.961Z",
+  "updatedAt": "2026-11-26T18:51:14.013Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L413FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Portalul e-SănătateaMea și programările la medic prin platforma CNAS",
-      "summaryTlDr": "Este o lege utilă de digitalizare: pacienții primesc acces online la propriile date medicale, iar programările trec printr-un portal al CNAS. Textul este însă foarte sumar. Nu spune cine este obligat să folosească portalul, ce se întâmplă cu cei fără internet și cum sunt protejate datele despre programări.",
+      "plainTitle": "Portalul e-SănătateaMea și programările la medic prin portalul CNAS, obligatorii pentru furnizori",
+      "summaryTlDr": "E o lege de digitalizare utilă și deja în vigoare (Legea 157/2026), dar e scrisă în grabă. Obligă «toți furnizorii» să folosească portalul de programări al CNAS din trimestrul IV 2026, fără să spună cine anume, pentru ce servicii, după ce norme și ce se întâmplă cu pacienții fără internet.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": null,
+        "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/00/0/se576.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Portal național „e-SănătateaMea” și programări online obligatorii la medic prin CNAS",
-      "summaryTlDr": "Lege tehnică, utilă pentru digitalizare și aliniată la Spațiul European al Datelor de Sănătate. Problema ei este că e prea scurtă: impune o obligație („toți furnizorii”) fără să spună cine anume, cum, cu ce date și pe ce bază normativă.",
+      "plainTitle": "Portalul e-SănătateaMea și programarea obligatorie la medic prin sistemul CNAS",
+      "summaryTlDr": "Lege tehnică și utilă: pacienții primesc acces online la propriile date medicale și un sistem unic de programări în asigurările de sănătate. Punctul slab e redactarea: «toți furnizorii» sunt obligați din trimestrul IV 2026, fără să se spună care furnizori, pentru ce programări și cu ce garanții pentru date.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
@@ -45,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Portalul CNAS «e-SănătateaMea»: datele tale medicale online și programări obligatorii prin portal",
-      "summaryTlDr": "Este o lege utilă de digitalizare, care dă bază legală portalului e-SănătateaMea, finanțat din PNRR, și nu introduce taxe sau sancțiuni pentru cetățeni. Punctul slab este alin. (2³): obligă „toți furnizorii” să folosească portalul de programări din trimestrul IV 2026, fără să spună cine anume, cum, după ce norme și ce alternativă au pacienții fără internet.",
+      "plainTitle": "Portalul e-SănătateaMea și programările online obligatorii la medic prin CNAS",
+      "summaryTlDr": "Este o lege scurtă și utilă de digitalizare, legată de un proiect PNRR. Pacientul primește acces la propriile date medicale și programări centralizate. Problema principală este redactarea vagă: „toți furnizorii” trebuie să folosească portalul de programări, dar legea nu spune exact cine, de la ce dată, după ce norme și ce se întâmplă cu sistemele proprii ale clinicilor.",
       "scores": {
         "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,67 +65,87 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; diferențele sunt doar de formă",
-      "summary": "Senatul a adoptat același text ca inițiatorul. S-au schimbat doar titlul, formula de adoptare și scrierea numerelor de alineate. Problemele rămân: nu e clar căror furnizori li se aplică obligația de a folosi portalul de programări, iar datele medicale nu au reguli proprii de protecție.",
+      "headline": "Senatul a păstrat textul inițiatorului; schimbări doar de formă, riscurile rămân",
+      "summary": "Senatul nu a schimbat nimic de fond: s-au modificat doar titlul, formula de adoptare și scrierea numerelor alineatelor. Rămân aceleași probleme: obligație vagă pentru «toți furnizorii», termene neclare și nicio regulă pentru datele de sănătate.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu e clar dacă „toți furnizorii” include clinicile private fără contract sau farmaciile",
+            "text": "Obligația vizează «toți furnizorii», fără să precizeze dacă și pe cei fără contract CNAS",
             "major": true,
             "article": "art. 280 alin. (2³)"
           },
           {
-            "text": "Costul integrării cu programele de cabinet cade pe medici; CNAS nu oferă interfețe gratuite",
+            "text": "Neclar dacă intră și consultațiile private plătite integral de pacient",
             "major": true,
             "article": "art. 280 alin. (2³)"
           },
           {
-            "text": "Lipsesc reguli pentru datele medicale: operator, categorii de date, acces terți, autentificare",
+            "text": "Nu se spune ce înseamnă «să îl utilizeze»: exclusiv portalul sau și sistem propriu",
+            "major": true,
+            "article": "art. 280 alin. (2³)"
+          },
+          {
+            "text": "Nicio sancțiune în lege; poate apărea prin contractul-cadru, fără vot în Parlament",
+            "major": true,
+            "article": "art. 280 alin. (2³)"
+          },
+          {
+            "text": "Date de sănătate fără reguli în lege: scop, cine le vede, păstrare, jurnal",
             "major": true,
             "article": "art. 280 alin. (2²)"
           },
           {
-            "text": "Accesul părinților, tutorilor sau aparținătorilor la datele pacientului nu e reglementat",
+            "text": "Accesul aparținătorilor, reprezentanților și părinților pentru minori nu e reglementat",
             "major": true,
             "article": "art. 280 alin. (2²)"
           },
           {
-            "text": "Obligația se aplică din trimestrul IV 2026, fără perioadă de tranziție sau sancțiuni",
+            "text": "Nicio variantă telefonică sau la ghișeu pentru pacienții fără acces digital",
+            "major": true,
+            "article": "art. 280 alin. (2³)"
+          },
+          {
+            "text": "Nicio interfață pentru softurile cabinetelor; datele pot fi introduse de două ori",
             "major": false,
             "article": "art. 280 alin. (2³)"
           },
           {
-            "text": "Nu e clar dacă furnizorii pot folosi în paralel propriile sisteme de programări",
+            "text": "Termene vagi, «semestrul II» și «trimestrul IV» 2026, fără date exacte",
             "major": false,
-            "article": "art. 280 alin. (2³)"
+            "article": "art. 280 alin. (2¹) și (2³)"
           },
           {
-            "text": "Pacientul nu are un jurnal cu cine i-a consultat datele medicale",
-            "major": false,
-            "article": "art. 280 alin. (2²)"
-          },
-          {
-            "text": "Proiectul pilot nu are organizator, participanți, durată sau criterii de evaluare",
+            "text": "Pilot de doar câteva săptămâni, fără evaluare publică înainte de generalizare",
             "major": false,
             "article": "art. 280 alin. (2⁴)"
           },
           {
-            "text": "Legea nu cere norme metodologice sau ordin CNAS/MS și nici termen pentru ele",
+            "text": "Nu deleagă norme de aplicare și nu fixează termen pentru specificațiile tehnice CNAS",
             "major": false,
-            "article": "art. unic"
+            "article": "art. 280"
           }
         ],
         "good": [
           {
-            "text": "Pacienții primesc acces securizat online la propriile date medicale",
+            "text": "Pacienții își pot vedea online datele medicale, prescripțiile și istoricul",
             "major": true,
             "article": "art. 280 alin. (2²)"
           },
           {
-            "text": "Pacienții se vor putea programa la medici printr-un portal electronic unic",
+            "text": "Programări la furnizori printr-un singur portal electronic administrat de CNAS",
             "major": false,
             "article": "art. 280 alin. (2³)"
+          },
+          {
+            "text": "Proiect pilot înainte ca portalul de programări să devină obligatoriu",
+            "major": false,
+            "article": "art. 280 alin. (2⁴)"
+          },
+          {
+            "text": "Datele există deja în PIAS și dosarul electronic; portalul doar le face accesibile",
+            "major": false,
+            "article": "art. 280 alin. (2²)"
           }
         ],
         "partial": false
@@ -131,68 +157,74 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:03:24.775Z"
+      "basis": {
+        "a": "04d4f8f69c57ff82",
+        "b": "690793005561655c",
+        "findings": "8045ff3091cc5f3b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:50:40.035Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a păstrat textul Senatului; s-au corectat doar scrierea și formula de adoptare",
-      "summary": "Camera a păstrat neschimbat fondul textului adoptat de Senat. S-au corectat doar o greșeală de scriere („dispozitive”), ghilimelele și formula de adoptare. Obligația tuturor furnizorilor de a folosi portalul de programări din trimestrul IV 2026 rămâne, la fel și lipsurile despre datele medicale.",
+      "headline": "Doar corecturi de formă; obligația vagă de programare pe portalul CNAS rămâne neschimbată",
+      "summary": "Forma adoptată de cameră are același conținut ca forma adoptată de senat. S-au schimbat doar o literă greșită, ghilimelele și datele de adoptare. Riscurile rămân aceleași, inclusiv obligația neclară pentru «toți furnizorii».",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "„Toți furnizorii” neclar: pot fi incluse clinici private, farmacii, furnizori de dispozitive",
+            "text": "Obligația vizează «toți furnizorii», fără să spună dacă intră clinicile private sau farmaciile",
             "major": true,
-            "article": "art. unic, alin. (2³)"
+            "article": "art. 280 alin. (2³)"
           },
           {
-            "text": "Nu spune ce programări intră în obligație și cum se folosește portalul",
+            "text": "Nu se definește utilizarea portalului; fără API, cabinetele pot introduce datele de două ori",
             "major": true,
-            "article": "art. unic, alin. (2³)"
+            "article": "art. 280 alin. (2³)"
           },
           {
-            "text": "Date medicale fără reguli proprii; garanțiile GDPR doar în Expunerea de motive",
+            "text": "Nu reglementează accesul aparținătorilor, reprezentanților sau părinților la datele minorilor",
             "major": true,
-            "article": "art. unic, alin. (2²)"
+            "article": "art. 280 alin. (2²)"
           },
           {
-            "text": "Fără termen pentru normele de aplicare, fără ordin CNAS/MS și fără sancțiuni",
+            "text": "Termene vagi: «semestrul II» și «trimestrul IV al anului 2026», fără dată exactă",
             "major": false,
-            "article": "art. unic"
+            "article": "art. 280 alin. (2¹) și (2³)"
           },
           {
-            "text": "Proiectul-pilot nu are participanți, durată, criterii de evaluare sau raportare publică",
+            "text": "Legea nu cere CNAS norme de aplicare, calendar sau specificații tehnice",
             "major": false,
-            "article": "art. unic, alin. (2⁴)"
+            "article": "art. 280"
           },
           {
-            "text": "Termenul din trimestrul IV 2026 curge oricum, indiferent de rezultatul pilotului",
+            "text": "Proiectul-pilot nu are durată, participanți, criterii de evaluare sau obligație de raportare",
             "major": false,
-            "article": "art. unic, alin. (2⁴)"
+            "article": "art. 280 alin. (2⁴)"
+          },
+          {
+            "text": "Pilotul și adaptarea furnizorilor au avut doar câteva săptămâni înainte de trimestrul IV",
+            "major": false,
+            "article": "art. 280 alin. (2³) și (2⁴)"
+          },
+          {
+            "text": "Alin. (2¹) și (2²) sunt mai ales declarative; CNAS avea deja aceste competențe",
+            "major": false,
+            "article": "art. 280 alin. (2¹) și (2²)"
           }
         ],
         "good": [
           {
-            "text": "Pacienții primesc acces securizat online la informațiile lor medicale personale",
+            "text": "Pacienții au acces securizat la propriile date medicale, prescripții și istoric",
             "major": true,
-            "article": "art. unic, alin. (2²)"
+            "article": "art. 280 alin. (2²)"
           },
           {
-            "text": "Programări online printr-un singur portal, folosit obligatoriu de furnizori",
-            "major": true,
-            "article": "art. unic, alin. (2³)"
-          },
-          {
-            "text": "CNAS trebuie să pună portalul e-SănătateaMea la dispoziția asiguraților din semestrul II 2026",
+            "text": "Un singur portal CNAS pentru programarea pacienților la furnizori",
             "major": false,
-            "article": "art. unic, alin. (2¹)"
-          },
-          {
-            "text": "Obligația e precedată de un proiect-pilot de testare a portalului",
-            "major": false,
-            "article": "art. unic, alin. (2⁴)"
+            "article": "art. 280 alin. (2³)"
           }
         ],
         "partial": false
@@ -204,7 +236,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:03:54.961Z"
+      "basis": {
+        "a": "690793005561655c",
+        "b": "8b5bff67f9f7d8d3",
+        "findings": "05f06bcabcd00868",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:51:14.013Z"
     }
   ]
 }

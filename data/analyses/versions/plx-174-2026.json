@@ -1,7 +1,7 @@
 {
   "slug": "plx-174-2026",
   "billId": "PL-x 174/2026",
-  "updatedAt": "2026-11-17T09:15:45.953Z",
+  "updatedAt": "2026-11-26T19:35:43.081Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L120FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "Reciclarea electronicelor vechi: de când plătesc producătorii, ajustat după o decizie a Curții UE",
-      "summaryTlDr": "Este o lege tehnică de transpunere, obligatorie și întârziată. Ea corectează un efect retroactiv pe care Curtea UE l-a declarat nevalid pentru panourile fotovoltaice. Riscul e mic, iar problemele reale sunt de redactare: art. 37 alin. (2), citit literal, restrânge marcarea datei doar la panouri, iar ziua de 1 ianuarie 2007 cade în două regimuri de finanțare.",
+      "plainTitle": "Cine plătește reciclarea electronicelor și a panourilor solare vechi",
+      "summaryTlDr": "Lege tehnică și utilă. Aplică o hotărâre CJUE și scutește producătorii de panouri solare și de unele echipamente de o plată retroactivă pentru deșeuri din produse vândute înainte ca regula să li se aplice. Are trei scăpări de redactare: o dată care se suprapune, un alineat ambiguu la marcaj și „resortate” în loc de „nesortate”.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/70/4/se195.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "Cine plătește reciclarea electronicelor și a panourilor solare vechi",
-      "summaryTlDr": "Lege tehnică de transpunere, impusă de o hotărâre a CJUE, care scoate o obligație retroactivă de pe umerii producătorilor de panouri solare. Este utilă și necesară, dar scrisă neglijent: o zi încadrată în două regimuri, un cuvânt care inversează sensul («resortate») și o zonă neacoperită privind cine plătește pentru echipamentele vechi.",
+      "plainTitle": "Reciclarea electronicelor: producătorii de panouri solare nu mai plătesc pentru cele vândute înainte de august 2012",
+      "summaryTlDr": "Este o lege tehnică și necesară. Aplică o hotărâre a Curții UE care a interzis obligarea retroactivă a producătorilor de panouri solare să plătească reciclarea. Riscul e mic, dar textul are câteva scăpări de redactare (art. 37 alin. (2), art. 32 alin. (1), art. 34 alin. (5)) care trebuie corectate.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl174_cd174_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Cine plătește reciclarea electronicelor vechi: se aliniază datele la regulile UE",
-      "summaryTlDr": "Este o lege tehnică de transpunere, utilă și întârziată, fără taxe sau sancțiuni noi. Are însă câteva scăpări de redactare care pot crea confuzie: o suprapunere de o zi între regimuri și lipsa unei reguli clare pentru panourile fotovoltaice vechi.",
+      "plainTitle": "Cine plătește reciclarea electronicelor vechi și a panourilor solare: ajustare cerută de UE",
+      "summaryTlDr": "Lege tehnică de transpunere, utilă și în mare parte inofensivă. Aliniază legea română la o hotărâre CJUE care a interzis aplicarea retroactivă a obligațiilor de finanțare pentru panourile fotovoltaice. Are două scăpări de redactare (art. 32 și art. 33) care pot genera interpretări divergente, dar nu efecte grave.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,80 +65,81 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat forma inițiatorului fără modificări de fond; rămâne golul de finanțare la panourile vechi",
-      "summary": "Forma adoptată de Senat preia textul inițiatorului. S-au corectat doar o greșeală de scriere și formatarea. Rămân aceleași probleme: legea nu spune cine plătește reciclarea panourilor solare puse pe piață înainte de 13 august 2012.",
+      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond, doar retușuri de redactare",
+      "summary": "Senatul a păstrat textul inițiatorului: aceleași date de la care producătorii plătesc reciclarea și aceleași scăpări. Diferențele sunt doar de redactare (antet, „Art.28.-”, formula de adoptare) și nu schimbă nimic pentru cetățeni sau firme.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Niciun finanțator pentru deșeurile din panouri fotovoltaice introduse înainte de 13.08.2012",
-            "major": true,
-            "article": "art. 32 alin. (1), art. 33 alin. (2)-(3)"
-          },
-          {
-            "text": "Niciun finanțator pentru deșeurile din EEE open scope introduse între 2007 și 14.08.2018",
-            "major": true,
-            "article": "art. 28 alin. (1) lit. c), art. 33 alin. (1) lit. c)"
-          },
-          {
-            "text": "Citit literal, marcajul cu data ar fi obligatoriu doar pentru panourile fotovoltaice",
+            "text": "Marcajul datei pare obligatoriu doar pentru panouri fotovoltaice, din cauza formulării alin. (2)",
             "major": true,
             "article": "art. 37 alin. (2)"
           },
           {
-            "text": "„Deșeuri municipale resortate” în loc de „nesortate” răstoarnă sensul normei",
-            "major": false,
-            "article": "art. 34 alin. (5)"
+            "text": "Panourile vândute înainte de 13 august 2012 nu au plătitor special; plătește deținătorul",
+            "major": true,
+            "article": "art. 28 alin. (1), art. 32 alin. (1), art. 33 alin. (1)-(3)"
           },
           {
-            "text": "Ziua de 1 ianuarie 2007 intră și la deșeuri istorice, și la produse noi",
-            "major": false,
-            "article": "art. 32 alin. (1), art. 28 alin. (1), art. 33 alin. (1)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Fără răspundere retroactivă: panouri de la 13.08.2012, open scope de la 15.08.2018",
+            "text": "Echipamente din domeniul extins vândute înainte de 15 august 2018: fără finanțator clar",
             "major": true,
             "article": "art. 28 alin. (1), art. 33 alin. (1)"
           },
           {
-            "text": "Fiecare producător plătește pentru deșeurile provenite din propriile produse",
+            "text": "Echipamentele vândute pe 1 ianuarie 2007 intră în două regimuri de finanțare",
+            "major": false,
+            "article": "art. 32 alin. (1), art. 28 alin. (1) lit. a)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Producătorii nu mai plătesc retroactiv pentru panourile vândute în 2007–2012, conform CJUE C-181/20",
             "major": true,
-            "article": "art. 28 alin. (2)"
+            "article": "art. 28 alin. (1), art. 33 alin. (1)"
           },
           {
-            "text": "Marcaj obligatoriu cu simbolul DEEE și data, după standardul EN 50419:2022",
-            "major": false,
-            "article": "art. 34 alin. (5), art. 37 alin. (1)"
+            "text": "Date clare de la care producătorii plătesc reciclarea, pe trei categorii de echipamente",
+            "major": true,
+            "article": "art. 28 alin. (1), art. 33 alin. (1)"
           },
           {
-            "text": "Producătorii se înscriu în registrul național și comunică numărul rețelelor comerciale",
+            "text": "Marcarea cu simbolul pentru colectare separată, după standardul actualizat EN 50419:2022",
             "major": false,
-            "article": "art. 38 alin. (2)"
+            "article": "art. 34 alin. (5)"
+          },
+          {
+            "text": "Transpune Directiva (UE) 2024/884 privind deșeurile de echipamente electrice și electronice",
+            "major": false,
+            "article": null
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 18,
-        "removed": 17,
-        "same": 0.33
+        "added": 8,
+        "removed": 6,
+        "same": 0.76
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:43:25.977Z"
+      "schema": 4,
+      "basis": {
+        "a": "ad2cc1ee5b166966",
+        "b": "bff52dfab69fe293",
+        "findings": "88ff486f874c7cf2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:35:01.096Z"
     },
     {
       "from": "senat",
       "to": "camera",
-      "direction": "mai_putin_riscant",
-      "headline": "Camera a corectat o greșeală care inversa sensul marcării DEEE: „resortate” a devenit „nesortate”",
-      "summary": "Acum textul vorbește corect despre deșeuri municipale „nesortate”, cum prevede directiva. Mențiunea de transpunere a fost mutată în ordonanță. Golurile de finanțare pentru panourile vechi și suprapunerea datei de 1 ianuarie 2007 rămân.",
+      "direction": "la_fel",
+      "headline": "Camera a păstrat regulile Senatului; a corectat doar un cuvânt și mențiunea de transpunere",
+      "summary": "Camera a adoptat aceleași reguli ca Senatul pentru cine plătește reciclarea, inclusiv la panourile fotovoltaice. A corectat doar „resortate” în „nesortate” și a mutat mențiunea despre directiva UE în ordonanță. Problemele din text au rămas.",
       "changes": [
         {
-          "title": "Greșeala „resortate” corectată în „nesortate”",
-          "text": "La art. 34 alin. (5), scopul marcării se referă acum la deșeurile municipale nesortate, conform directivei. Inițial, cuvântul „resortate” răsturna sensul normei.",
+          "title": "Corectat „resortate” în „nesortate” la marcajul DEEE",
+          "text": "La art. 34 alin. (5), scopul marcajului vorbește acum corect de deșeuri municipale nesortate, nu „resortate”. Obligația de marcare rămâne aceeași.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 34 alin. (5)",
@@ -142,11 +149,11 @@
           "afterAbsent": false
         },
         {
-          "title": "Mențiunea de transpunere a directivelor, mutată în ordonanță",
-          "text": "Inițial, legea spunea că ea însăși transpune Directiva 2024/884. Acum se modifică mențiunea din ordonanță, care indică ambele directive (2012/19/UE și 2024/884).",
+          "title": "Mențiunea despre directiva UE, mutată în ordonanță",
+          "text": "Inițial, legea spunea separat că transpune Directiva (UE) 2024/884. Acum e rescrisă mențiunea de transpunere din ordonanță, care numește ambele directive. Este doar tehnică legislativă.",
           "effect": "neutru",
           "major": false,
-          "article": "pct. 7 (mențiunea de transpunere)",
+          "article": "art. unic pct. 7",
           "before": "Prezenta lege transpune în legislația națională Directiva (UE) 2024/884 a Parlamentului European și a Consiliului din 13 martie 2024 de modificare a Directivei 2012/19/UE privind deșeurile de echipamente electrice și electronice (DEEE)",
           "after": "Prezenta ordonanță de urgență transpune în legislația națională Directiva 2012/19/UE a Parlamentului European și a Consiliului din 4 iulie 2012 privind deșeurile de echipamente electrice și electronice (DEEE)",
           "beforeAbsent": false,
@@ -156,51 +163,51 @@
       "remaining": {
         "problems": [
           {
-            "text": "Ziua de 1 ianuarie 2007 intră și în regimul istoric, și în cel nou",
+            "text": "Panourile fotovoltaice vândute înainte de 13.08.2012 nu au niciun plătitor numit pentru reciclare",
             "major": true,
-            "article": "art. 32 alin. (1), art. 28 alin. (1), art. 33 alin. (1)"
+            "article": "art. 28, art. 32 alin. (1), art. 33"
           },
           {
-            "text": "Nu se spune cine finanțează DEEE din panouri introduse înainte de 13.08.2012",
+            "text": "Citit literal, marcajul datei devine obligatoriu doar pentru panourile fotovoltaice",
             "major": true,
-            "article": "art. 28 alin. (1) lit. b), art. 32 alin. (1), art. 33"
+            "article": "art. 37 alin. (2)"
           },
           {
-            "text": "Nu se spune cine finanțează EEE open scope introduse între 2007 și 14.08.2018",
+            "text": "Fără „altele decât cele de la alin. (2)”, producătorii și utilizatorii plătesc suprapus",
             "major": true,
-            "article": "art. 28 alin. (1) lit. c), art. 33 alin. (1) lit. c)"
+            "article": "art. 33 alin. (2)-(3)"
           },
           {
-            "text": "Standardul este scris greșit „SREN nr. 50419:2022” în loc de „SR EN 50419:2022”",
+            "text": "Echipamentele vândute pe 1 ianuarie 2007 intră în ambele regimuri de finanțare",
             "major": false,
-            "article": "art. 37 alin. (1)"
+            "article": "art. 32 alin. (1), art. 28 alin. (1) lit. a)"
           }
         ],
         "good": [
           {
-            "text": "Răspunderea pentru panouri și EEE open scope nu mai e retroactivă (CJUE C-181/20)",
+            "text": "Dispare obligația retroactivă pentru panourile vândute în 2007–2012, conform hotărârii CJUE C-181/20",
+            "major": true,
+            "article": "art. 28 alin. (1) lit. b), art. 33 alin. (1) lit. b)"
+          },
+          {
+            "text": "Date clare de la care producătorul plătește reciclarea, pe categorii de echipamente",
             "major": true,
             "article": "art. 28 alin. (1), art. 33 alin. (1)"
           },
           {
-            "text": "Fiecare producător plătește pentru deșeurile provenite din propriile produse",
+            "text": "Fiecare producător răspunde de deșeurile provenite de la propriile produse",
             "major": true,
             "article": "art. 28 alin. (2)"
           },
           {
-            "text": "Marcajul datei de introducere pe piață este aliniat la noile date de aplicare",
+            "text": "Transpunerea Directivei (UE) 2024/884 apare corect în mențiunea din ordonanță",
             "major": false,
-            "article": "art. 37 alin. (2)-(3)"
+            "article": "art. unic pct. 7"
           },
           {
-            "text": "Scopul marcării vizează corect deșeurile municipale nesortate",
+            "text": "Simbolul de colectare separată și marcajul datei urmează standardul EN 50419:2022",
             "major": false,
-            "article": "art. 34 alin. (5)"
-          },
-          {
-            "text": "Mențiunea de transpunere indică ambele directive DEEE",
-            "major": false,
-            "article": "pct. 7"
+            "article": "art. 34 alin. (5), art. 37 alin. (1)"
           }
         ],
         "partial": false
@@ -212,7 +219,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-17T09:15:45.953Z"
+      "basis": {
+        "a": "bff52dfab69fe293",
+        "b": "3b51841ec55d9506",
+        "findings": "4c6a3dfe1a4f6b85",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:35:43.081Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-294-2026",
   "billId": "PL-x 294/2026",
-  "updatedAt": "2026-10-29T12:59:49.809Z",
+  "updatedAt": "2026-11-26T19:34:53.660Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L033FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.7,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Minorii nu mai au voie să fumeze sau să vapeze în public, iar fumatul se interzice la locuri de joacă și terenuri de sport",
-      "summaryTlDr": "Scopul e legitim, dar textul e redactat neglijent. Definiția „spațiului public deschis” include trotuarele și drumurile publice, iar legea amendează minorii în loc să-i vizeze pe cei care le vând. Interdicția pe locuri de joacă și terenuri de sport e utilă și în linie cu recomandările UE, însă restul textului trebuie strâns la Cameră.",
+      "plainTitle": "Minorii, amendați dacă fumează sau folosesc vape în public; fumat interzis și pe terenurile de sport",
+      "summaryTlDr": "Scopul de sănătate publică e legitim, dar textul e redactat neglijent. «Precum» și noua definiție a «spațiului public deschis», care include străzi și trotuare, pot transforma interdicția într-una aproape totală în aer liber, cu amenzi dublate și cu risc de închidere pentru administratorii de stadioane și piețe. Partea despre minori e mai degrabă simbolică: sub 14 ani nu se poate sancționa, iar la 14–18 ani amenda se înjumătățește.",
       "scores": {
-        "agy": 6,
-        "claude": 5,
+        "agy": null,
+        "claude": 6,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/90/4/se312.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Minorii nu mai au voie să fumeze, să vapeze sau să folosească pliculețe cu nicotină (fără amendă)",
-      "summaryTlDr": "Risc mic. Forma Senatului este o interdicție declarativă pentru minori, fără amenzi și fără costuri. Defectele țin de redactare și de previzibilitate. Rămâne și riscul ca amenzile pentru copii din expunerea de motive să fie adăugate în Camera decizională.",
+      "plainTitle": "Minorilor li se interzice prin lege să fumeze, să folosească vape sau pliculețe cu nicotină",
+      "summaryTlDr": "E o lege bine intenționată, dar mai mult declarativă. Forma adoptată de Senat interzice minorilor consumul de tutun și nicotină, însă nu prevede nicio sancțiune și niciun mecanism prin care interdicția să fie aplicată.",
       "scores": {
-        "agy": 4,
+        "agy": 2,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,12 +47,23 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Senatul a scos amenzile pentru minori și extinderea interdicției de fumat în spațiile publice deschise",
-      "summary": "Acum legea doar le interzice minorilor tutunul și produsele cu nicotină, fără nicio amendă. Au dispărut amenda pentru minori, amenda mai mare pentru adulți și interdicția de fumat în spații deschise, care putea acoperi trotuare și terase.",
+      "headline": "Senatul a scos fumatul interzis pe stradă și amenzile; minorii au doar o interdicție fără sancțiune",
+      "summary": "Inițial, fumatul era interzis și în spațiile publice deschise, iar minorii și fumătorii primeau amenzi mai mari. Acum rămâne doar o interdicție pentru minori, valabilă oriunde, dar fără nicio amendă prevăzută.",
       "changes": [
         {
-          "title": "Minorii nu mai primesc amendă pentru fumat",
-          "text": "Inițial, art. 10 alin. (1) lit. a¹) dădea minorilor amendă de 100–500 lei sau avertisment. Acum nu există nicio sancțiune: adolescenții nu mai trebuie legitimați, dar interdicția rămâne fără efect.",
+          "title": "Fumatul în aer liber nu mai e interzis",
+          "text": "Inițial, art. 3 alin. (1) interzicea fumatul și în spațiile publice deschise, definite larg (străzi, trotuare, parcuri, gări). Acum interdicția pentru adulți nu se mai modifică.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 3 alin. (1)",
+          "before": "Se interzice fumatul în toate spațiile publice închise, spațiile închise de la locul de muncă, mijloacele de transport în comun, locurile de joacă pentru copii, cât și în spațiile publice deschise, precum terenuri de sport și locuri de joacă pentru copii.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Minorii nu mai riscă amendă pentru fumat",
+          "text": "Inițial, art. 10 alin. (1) lit. a¹) prevedea amendă de 100–500 lei sau avertisment pentru minorii care fumează. Acum nu există nicio sancțiune pentru încălcarea interdicției.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 10 alin. (1) lit. a¹)",
@@ -54,19 +73,8 @@
           "afterAbsent": true
         },
         {
-          "title": "Nu se mai interzice fumatul în spații publice deschise",
-          "text": "Inițial, art. 3 alin. (1) interzicea fumatul și în spații publice deschise, cu o listă exemplificativă ce putea cuprinde trotuare și terase. Acum dispare, inclusiv pe terenuri de sport și locuri de joacă.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 3 alin. (1)",
-          "before": "cât și în spațiile publice deschise, precum terenuri de sport și locuri de joacă pentru copii.",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
-        },
-        {
-          "title": "Amenda adulților nu mai crește la 1000 lei",
-          "text": "Inițial, art. 10 alin. (1) lit. a) stabilea pentru adulți amendă de 100–1000 lei sau avertisment. Acum articolul nu se modifică, deci rămân sancțiunile din legea în vigoare.",
+          "title": "Amenda pentru fumat nu mai crește la 1.000 lei",
+          "text": "Inițial, maximul amenzii pentru fumat în locuri interzise urca de la 500 la 1.000 lei (art. 10 alin. (1) lit. a)). Acum amenda rămâne cea din legea în vigoare.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 10 alin. (1) lit. a)",
@@ -76,78 +84,79 @@
           "afterAbsent": true
         },
         {
-          "title": "Dispare definiția largă a spațiului public deschis",
-          "text": "Inițial, art. 2 lit. m¹) numea spațiu public deschis și trotuarele, piețele, instituțiile sau unitățile economice și „alte locuri prevăzute de lege”. Acum definiția nu mai există.",
-          "effect": "mai_bine",
+          "title": "Interdicția pentru minori se aplică oriunde, inclusiv acasă",
+          "text": "Inițial, interdicția pentru minori era limitată la spațiile publice închise și deschise. Acum art. 3 alin. (1⁴) nu are limită de loc, deci acoperă și locuința, dar fără sancțiune.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 2 lit. m¹)",
-          "before": "spațiu public deschis se înțelege drum public, trotuar, alee pietonală, parcuri, piețe, locuri de agrement, stadioane și terenuri sportive, instituții culturale, instituții sau unități economice",
+          "article": "art. 3 alin. (1⁴)",
+          "before": "Interdicția se aplică atât în spațiile publice închise, cât și în spațiile publice deschise.",
+          "after": "Persoanelor care nu au împlinit vârsta de 18 ani le este strict interzis fumatul, precum și utilizarea tuturor categoriilor de produse care conțin tutun",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispare termenul de 90 de zile până la aplicare",
+          "text": "Inițial, legea intra în vigoare la 90 de zile de la publicare (art. IV). Acum nu are termen propriu, deci se aplică regula generală de intrare în vigoare.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. IV",
+          "before": "Prezenta Lege intră în vigoare în termen de 90 de zile de la data publicării acesteia în Monitorul Oficial al României.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
-        },
-        {
-          "title": "Interdicția pentru minori nu mai are limită de loc",
-          "text": "Inițial, art. 3 alin. (1⁴) spunea că interdicția se aplică în spațiile publice. Acum nu are limită de loc, deci acoperă și locuința; fără amendă, nu contează în practică.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 3 alin. (1⁴)",
-          "before": "a (pouchurilor) pliculețelor cu nicotină pentru uz oral și a produselor destinate inhalării fără ardere din înlocuitori de tutun. Interdicția se aplică atât în spațiile publice închise, cât și în spațiile publice deschise.",
-          "after": "precum și a pliculețelor cu nicotină pentru uz oral (pouch-uri).",
-          "beforeAbsent": false,
-          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Interdicția pentru minori nu are nicio sancțiune, deci e doar declarativă",
+            "text": "Interdicția pentru minori nu are nicio sancțiune, deci efectul practic e incert",
             "major": true,
             "article": "art. 3 alin. (1⁴)"
           },
           {
-            "text": "Se aplică și în locuință; o amendă ulterioară ar atinge viața privată",
-            "major": false,
+            "text": "Interdicția nu are limită de loc, acoperă și locuința minorului",
+            "major": true,
             "article": "art. 3 alin. (1⁴)"
           },
           {
-            "text": "Expunerea de motive descrie amenzi și interdicții care lipsesc din textul votat",
+            "text": "Expunerea de motive descrie o propunere mai amplă decât textul adoptat",
             "major": false,
             "article": null
-          },
-          {
-            "text": "„Strict interzis” nu are sens juridic; o interdicție nu are grade",
-            "major": false,
-            "article": "art. 3 alin. (1⁴)"
-          },
-          {
-            "text": "„Pouch-uri” și „înlocuitori de tutun” nu trimit la definițiile din Legea 201/2016",
-            "major": false,
-            "article": "art. 3 alin. (1⁴)"
-          },
-          {
-            "text": "Țigaretele electronice și pliculețele fără nicotină pot rămâne în afara textului",
-            "major": false,
-            "article": "art. 3 alin. (1⁴)"
           }
         ],
         "good": [
           {
-            "text": "Interzice minorilor tutunul, țigaretele electronice, tutunul încălzit și pliculețele cu nicotină",
+            "text": "Interzice minorilor tutunul, vape-ul, tutunul încălzit și pliculețele cu nicotină",
             "major": true,
+            "article": "art. 3 alin. (1⁴)"
+          },
+          {
+            "text": "Nu extinde fumatul interzis pentru adulți și nu mărește amenzile",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Lista de produse e aliniată cu interdicțiile existente din alin. (1³) și (6¹)",
+            "major": false,
             "article": "art. 3 alin. (1⁴)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
-        "removed": 18,
+        "added": 4,
+        "removed": 24,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:59:49.809Z"
+      "schema": 4,
+      "basis": {
+        "a": "032338f0c0904489",
+        "b": "9310b8c6a1729145",
+        "findings": "805906617495b78e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:34:53.660Z"
     }
   ]
 }

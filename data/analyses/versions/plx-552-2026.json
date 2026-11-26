@@ -1,37 +1,45 @@
 {
   "slug": "plx-552-2026",
   "billId": "PL-x 552/2026",
-  "updatedAt": "2026-10-29T13:06:45.275Z",
+  "updatedAt": "2026-11-26T19:43:58.409Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L374FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "ONG-urile și unitățile de cult pot plăti legal zilieri, chiar fără cod CAEN",
-      "summaryTlDr": "Lege tehnică și utilă: ONG-urile și unitățile de cult primesc o bază clară ca să plătească legal munca ocazională, în loc să o plătească la negru. Riscul e mic, dar noul alin. (3) e scris neglijent și trebuie corectat în comisie.",
+      "plainTitle": "ONG-urile și cultele religioase pot lucra legal cu zilieri",
+      "summaryTlDr": "Lege utilă, în mare parte de clarificare: asociațiile, fundațiile și unitățile de cult pot folosi zilieri la fel ca firmele, cu evidență și impozit, nu la negru. Singura problemă reală este noul alin. (3) de la art. 13. E scris neglijent și poate fi citit ca o portiță pentru orice beneficiar care nu are codul CAEN al activității.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
-        "codex": 3
-      }
+        "agy": null,
+        "claude": 3,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/50/2/se590.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "ONG-urile, parohiile și alte unități de cult pot plăti legal zilieri",
-      "summaryTlDr": "Lege tehnică și utilă: asociațiile, fundațiile și unitățile de cult pot plăti legal muncă ocazională, în loc să o plătească la negru. Problema reală este redactarea noului art. 13 alin. (3), care inversează rolurile și s-ar putea să nu acopere tocmai entitățile vizate.",
+      "plainTitle": "Asociațiile, fundațiile și bisericile pot lua zilieri, chiar dacă nu au cod CAEN",
+      "summaryTlDr": "Este o lege mică și în mare parte clarificatoare. Pune în scris că ONG-urile și unitățile de cult pot folosi legal zilieri și reduce munca la negru. Singura problemă reală este redactarea stângace a noului art. 13 alin. (3), care lasă loc de interpretări la controalele ITM.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
-        "codex": 2
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,80 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; s-au corectat doar trimiterile la art. 1 alin. (1)",
-      "summary": "Forma adoptată de Senat păstrează fondul formei inițiatorului: aceeași listă de beneficiari și același acces la zilieri pentru cei fără cod CAEN. S-au corectat doar trimiterile și formulele de adoptare; defectele de redactare și problema codului CAEN rămân.",
+      "headline": "Senatul a păstrat textul inițiatorului; s-au corectat doar trimiterile și formula de adoptare",
+      "summary": "Forma adoptată de Senat are aceleași reguli ca forma inițiatorului. ONG-urile și cultele sunt numite expres ca beneficiari, iar cei fără cod CAEN pot lua zilieri în domeniile permise. S-a corectat doar trimiterea la art. 1 alin. (1) lit. b).",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Codul CAEN din afara domeniilor permise exclude multe asociații și parohii",
+            "text": "Neclar dacă beneficiarii fără cod CAEN rămân limitați la domeniile din alin. (1)",
             "major": true,
             "article": "art. 13 alin. (3)"
           },
           {
-            "text": "Textul spune că beneficiarii prestează activitățile, deși le prestează zilierul",
-            "major": false,
-            "article": "art. 13 alin. (3)"
-          },
-          {
-            "text": "Acord ambiguu: „prevăzute” se poate lega de activități sau de beneficiari",
-            "major": false,
-            "article": "art. 13 alin. (3)"
-          },
-          {
-            "text": "UAT-urile sunt incluse între beneficiari fără justificare în expunerea de motive",
-            "major": false,
+            "text": "Neclar dacă «instituțiile aparținând cultelor» includ entități fără personalitate juridică",
+            "major": true,
             "article": "art. 1 alin. (1) lit. b)"
+          },
+          {
+            "text": "Textul nu spune care sunt beneficiarii fără cod CAEN vizați de excepție",
+            "major": true,
+            "article": "art. 13 alin. (3)"
+          },
+          {
+            "text": "Activitățile apar «prestate» de beneficiari, deși în lege zilierul este cel care prestează",
+            "major": false,
+            "article": "art. 13 alin. (3)"
+          },
+          {
+            "text": "Curățenia, reparațiile sau construcțiile la biserici și sedii de ONG rămân excluse",
+            "major": false,
+            "article": "art. 13"
           }
         ],
         "good": [
           {
-            "text": "Entitățile fără cod CAEN pot folosi zilieri pentru activitățile deja permise",
+            "text": "Asociațiile, fundațiile și unitățile de cult sunt numite expres ca beneficiari",
+            "major": true,
+            "article": "art. 1 alin. (1) lit. b)"
+          },
+          {
+            "text": "Beneficiarii fără cod CAEN pot plăti legal zilieri, cu registru și impozit reținut",
             "major": true,
             "article": "art. 13 alin. (3)"
           },
           {
-            "text": "Asociațiile, fundațiile și unitățile de cult sunt numite expres, oprind interpretări neunitare",
+            "text": "Niciun beneficiar existent nu este eliminat din lege",
             "major": false,
             "article": "art. 1 alin. (1) lit. b)"
           },
           {
-            "text": "Fără domenii noi; durata, remunerația minimă și drepturile zilierului rămân neschimbate",
+            "text": "Rămân lista închisă de domenii și excluderea instituțiilor publice",
             "major": false,
-            "article": null
+            "article": "art. 13 alin. (1); art. 1 alin. (3)"
+          },
+          {
+            "text": "Trimiterea la art. 1 alin. (1) lit. b) este acum corectă",
+            "major": false,
+            "article": "art. 13 alin. (3)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 10,
-        "same": 0.14
+        "added": 4,
+        "removed": 6,
+        "same": 0.56
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:55:35.124Z"
+      "schema": 4,
+      "basis": {
+        "a": "2365eab6efe8ceb6",
+        "b": "69107c022207722e",
+        "findings": "38bd35f34ab31f6f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:43:58.409Z"
     }
   ]
 }

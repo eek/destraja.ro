@@ -1,7 +1,7 @@
 {
   "slug": "plx-525-2026",
   "billId": "PL-x 525/2026",
-  "updatedAt": "2026-11-18T10:26:13.617Z",
+  "updatedAt": "2026-11-26T19:42:48.476Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L450FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "Încă două luni pentru cumpărătorii de locuințe cu TVA de 9%, după pana sistemului ANCPI",
-      "summaryTlDr": "Este o lege tehnică și în esență benignă. Mută termenul pentru TVA de 9% la locuințe de la 31 iulie la 1 octombrie 2026 și nu introduce taxe, sancțiuni sau monopoluri. Problemele reale sunt de redactare, de lipsă a cuantificării bugetare și de un posibil decalaj temporal la intrarea în vigoare.",
+      "plainTitle": "TVA de 9% la locuințe: încă două luni pentru cei care au semnat cu avans până în august 2025",
+      "summaryTlDr": "Este o prelungire punctuală și favorabilă cumpărătorilor a regimului tranzitoriu de TVA 9% la locuințe. Nu adaugă beneficiari noi. Riscul real ține de calendar: legea nu are o regulă tranzitorie pentru intervalul de după 31 iulie 2026, deși textul arată că a trecut printr-o reexaminare cerută de Președinte.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/20/5/se606.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "TVA de 9% la locuințe: termenul se prelungește până la 30 septembrie 2026, plus banii înapoi pentru cine a plătit 21% în august",
-      "summaryTlDr": "Este o lege tehnică, de grație temporară, care îi protejează pe cumpărătorii cu avans plătit până la 1 august 2025. Problemele reale sunt de redactare: restituirea retroactivă nu are termen-limită și nici termen de plată, iar impactul bugetar e prezentat drept nul fără o fișă financiară.",
+      "plainTitle": "TVA 9% la locuință: încă două luni pentru cine a dat avans până în august 2025, plus bani înapoi pentru august 2026",
+      "summaryTlDr": "Lege de tranziție favorabilă cumpărătorilor. Prelungește TVA 9% până la 30 septembrie 2026 doar pentru cei cu contract de avans dinainte de 1 august 2025 și dă diferența înapoi celor care au plătit cota standard între timp. Expunerea de motive spune că nu costă nimic, dar costul bugetar există, iar prelungirea acoperă și blocurile întârziate, nu doar dosarele blocate de pana ANCPI.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
@@ -45,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Încă două luni de TVA 9% la locuințe pentru cei cu antecontract din 2025",
-      "summaryTlDr": "Este o amânare punctuală și în esență benignă. Cine a semnat antecontract cu avans până la 31 iulie 2025 mai are timp până la 30 septembrie 2026 să cumpere cu TVA 9%, iar cine a plătit deja cota standard în august își poate cere diferența înapoi. Problemele țin de tehnica legislativă și de cost: impactul bugetar nu e zero, cum susține expunerea, iar restituirea depinde în întregime de un ordin ANAF.",
+      "plainTitle": "TVA de 9% la locuințe prelungit până la 30 septembrie 2026 pentru cei cu avans dat până în august 2025",
+      "summaryTlDr": "Este o măsură temporară, îngustă și favorabilă cumpărătorilor, care repară efectele unei pene a sistemelor ANCPI. Problemele reale sunt un posibil dublu beneficiu, restituirea TVA pentru tranzacții deja încheiate și afirmația nesusținută că măsura nu are cost bugetar.",
       "scores": {
         "agy": 2,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,72 +65,50 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Se introduce restituirea diferenței de TVA pentru locuințele cumpărate la cota standard după 1 august 2026",
-      "summary": "Acum, cine a cumpărat o locuință cu TVA standard între 1 august 2026 și intrarea în vigoare a legii poate cere înapoi diferența până la 9%. Primăriile pot face la fel. Termenele scad cu o zi, la 30 septembrie 2026, iar procedura de restituire e lăsată pe seama ANAF.",
+      "headline": "Locuințele cumpărate cu TVA standard în pauza de după 1 august 2026 pot primi restituire până la 9%",
+      "summary": "Acum, cine a plătit TVA standard pe o locuință între 1 august 2026 și intrarea legii în vigoare poate cere diferența până la 9%. Primăriile pot cere și ele această diferență. Fereastra cu 9% se închide însă cu o zi mai devreme, la 30 septembrie.",
       "changes": [
         {
-          "title": "Restituirea TVA pentru cei care au plătit cota standard",
-          "text": "Art. II alin. (1)-(3) e nou. Persoanele care au cumpărat cu cota standard între 1 august 2026 și intrarea în vigoare pot cere diferența până la 9%, pentru o singură locuință, cea cu primul fapt generator.",
+          "title": "Restituirea diferenței de TVA pentru cumpărările din august",
+          "text": "Art. II: cine a cumpărat cu TVA standard între 1 august 2026 și intrarea legii în vigoare poate cere diferența până la 9%, pentru o singură locuință și în aceleași condiții.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. II alin. (1)-(3)",
+          "article": "art. II alin. (1)–(3)",
           "before": null,
-          "after": "poate solicita restituirea sumei rezultate din diferența între cota standard de TVA și cota redusă de TVA de 9%, pentru o singură locuință achiziționată",
+          "after": "Persoana fizică, care a achiziționat în mod individual sau în comun cu altă persoană fizică/alte persoane fizice, una sau mai multe locuințe cu cota standard de TVA în perioada cuprinsă între data de 1 august 2026 și data intrării în vigoare a prezentei legi, poate solicita restituirea",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Și primăriile pot cere restituirea diferenței de TVA",
-          "text": "Art. II alin. (4) e nou. Primăriile care au cumpărat cu cota standard clădiri pentru chirie subvenționată în aceeași perioadă pot cere diferența, fără plafon de suprafață sau valoare.",
+          "title": "Primăriile primesc și ele restituirea TVA pentru august",
+          "text": "Art. II alin. (4): primăriile care au cumpărat cu TVA standard, după 1 august 2026, clădiri pentru chirii subvenționate pot cere diferența până la 9%.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. II alin. (4)",
           "before": null,
-          "after": "pot solicita restituirea sumei rezultate din diferența între cota standard de TVA și cota redusă de TVA de 9%, dacă au fost încheiate până la data de 1 august 2025 acte juridice între vii care au ca obiect plata în avans pentru achiziționarea acestora.",
+          "after": "Primăriile care au achiziționat cu cota standard de TVA, în perioada cuprinsă între data de 1 august 2026 și data intrării în vigoare a prezentei legi, clădiri, inclusiv terenul pe care sunt construite, în vederea atribuirii de către acestea cu chirie subvenționată",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Perioada pentru TVA de 9% se termină pe 30 septembrie",
-          "text": "Art. I alin. (1): inițial perioada era 1 august 2025 - 1 octombrie 2026 inclusiv. Acum începe la intrarea în vigoare și se termină pe 30 septembrie 2026 inclusiv, cu o zi mai devreme.",
+          "title": "Termenul pentru TVA 9% scurtat cu o zi",
+          "text": "Art. I: cota de 9% se aplică de la intrarea legii în vigoare până la 30 septembrie 2026, nu până la 1 octombrie. Pentru primării, termenul devine 1 octombrie în loc de 2 octombrie.",
           "effect": "mai_rau",
           "major": false,
-          "article": "art. I alin. (1)",
+          "article": "art. I alin. (1), (3), (4)",
           "before": "poate achiziționa în perioada 1 august 2025-1 octombrie 2026 inclusiv o singură locuință cu cota redusă de TVA de 9%",
           "after": "În perioada cuprinsă între data intrării în vigoare a prezentei legi și data de 30 septembrie 2026 inclusiv",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Livrarea și actele notariale, cu o zi mai devreme",
-          "text": "Art. I alin. (1) lit. b) și alin. (3): termenul pentru livrarea locuinței și pentru autentificarea actelor trece de la 1 octombrie la 30 septembrie 2026.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. I alin. (1) lit. b) și alin. (3)",
-          "before": "care nu poate depăși data de 1 octombrie 2026",
-          "after": "care nu poate depăși data de 30 septembrie 2026",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Termenul pentru primării scurtat cu o zi",
-          "text": "Art. I alin. (4): cota de 9% pentru clădirile cumpărate de primării se aplică acum până la 1 octombrie 2026. Inițial termenul era 2 octombrie 2026.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. I alin. (4)",
-          "before": "„(4) Până la data de 2 octombrie 2026 se aplică o cotă redusă de TVA de 9% pentru livrarea de clădiri",
-          "after": "(4) Până la data de 1 octombrie 2026 se aplică o cotă redusă de TVA de 9% pentru livrarea de clădiri",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Cererile de restituire, de la 1 octombrie 2026",
-          "text": "Art. II alin. (5) e nou. Cererile se pot depune din 1 octombrie 2026, după o procedură stabilită prin ordin ANAF în 30 de zile.",
+          "title": "Cererile de restituire, abia din 1 octombrie 2026",
+          "text": "Art. II alin. (5): restituirea se poate cere de la 1 octombrie 2026. Procedura o stabilește ANAF prin ordin, în 30 de zile. Legea nu spune cine plătește efectiv banii.",
           "effect": "neutru",
           "major": false,
           "article": "art. II alin. (5)",
           "before": null,
-          "after": "(5) Restituirea sumelor prevăzute la alin.(1) și (4) poate fi solicitată începând cu data de 1 octombrie 2026, potrivit procedurii aprobate în termen de 30 de zile de la data intrării în vigoare a prezentei legi",
+          "after": "Restituirea sumelor prevăzute la alin.(1) și (4) poate fi solicitată începând cu data de 1 octombrie 2026, potrivit procedurii aprobate în termen de 30 de zile de la data intrării în vigoare a prezentei legi, prin ordin al președintelui Agenției Naționale de Administrare Fiscală",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -132,66 +116,66 @@
       "remaining": {
         "problems": [
           {
-            "text": "Impact bugetar necuantificat al cotei de 9% și al restituirilor, deși expunerea îl neagă",
+            "text": "Restituirea nu e anunțată în expunere și nu are nicio estimare de cost",
             "major": true,
-            "article": "art. I și art. II"
+            "article": "art. II"
           },
           {
-            "text": "Restituirea către primării nu are plafon de suprafață, valoare sau număr de clădiri",
-            "major": true,
-            "article": "art. II alin. (4)"
-          },
-          {
-            "text": "Lipsesc termenul de depunere, termenul de plată și dobânzile pentru restituiri întârziate",
+            "text": "Legea nu spune cine restituie banii; totul e lăsat pe un ordin ANAF",
             "major": false,
             "article": "art. II alin. (5)"
           },
           {
-            "text": "Termenul de 30 septembrie nu concordă cu 1 octombrie din expunere și fișă",
+            "text": "Termenul de livrare ajută și proiectele imobiliare neterminate, nu doar actele blocate",
             "major": false,
-            "article": "art. I alin. (1) și (3)"
+            "article": "art. I alin. (1) lit. b)"
           },
           {
-            "text": "Formularea pentru primării, «până la 1 octombrie», diferă de «30 septembrie inclusiv»",
+            "text": "Pentru primării nu există plafon de suprafață sau de valoare",
             "major": false,
             "article": "art. I alin. (4)"
           },
           {
-            "text": "Termenul de livrare prelungit ajută și dezvoltatorii întârziați cu construcția",
+            "text": "Fereastra cu 9% se închide la 30 septembrie, o zi mai devreme",
             "major": false,
-            "article": "art. I alin. (1) lit. b)"
+            "article": "art. I alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Nu apar beneficiari noi: doar cei cu act de avans încheiat până la 1 august 2025",
-            "major": true,
-            "article": "art. I alin. (1) lit. d)"
-          },
-          {
-            "text": "Cei care au plătit cota standard în intervalul fără lege își recuperează diferența",
+            "text": "Restituire până la 9% pentru cine a plătit TVA standard după 1 august 2026",
             "major": true,
             "article": "art. II alin. (1)"
           },
           {
-            "text": "Restituirea se face pentru o singură locuință, cea cu primul fapt generator",
+            "text": "Primăriile pot recupera diferența de TVA pentru clădirile cumpărate în august",
             "major": true,
+            "article": "art. II alin. (4)"
+          },
+          {
+            "text": "Cota de 9% pentru locuințele sociale ale primăriilor, până la 1 octombrie 2026",
+            "major": true,
+            "article": "art. I alin. (4)"
+          },
+          {
+            "text": "Plafoanele de 120 mp și 600.000 lei rămân, deci nu apar beneficiari noi",
+            "major": true,
+            "article": "art. I alin. (1)"
+          },
+          {
+            "text": "La mai multe locuințe se restituie TVA doar pentru prima cumpărată",
+            "major": false,
             "article": "art. II alin. (3)"
           },
           {
-            "text": "Se păstrează plafoanele de 120 mp și 600.000 lei pentru persoane fizice",
-            "major": true,
-            "article": "art. I și art. II alin. (1) lit. a)"
-          },
-          {
-            "text": "Notarii verifică Registrul, ceea ce previne folosirea dublă a cotei reduse",
-            "major": false,
-            "article": "art. I alin. (3)"
-          },
-          {
-            "text": "Procedura ANAF trebuie aprobată în 30 de zile și publicată în Monitorul Oficial",
+            "text": "Cererile încep după închiderea ferestrei, iar Registrul blochează dubla beneficiere",
             "major": false,
             "article": "art. II alin. (5)"
+          },
+          {
+            "text": "Notarii verifică Registrul înainte de autentificare și înscriu cota aplicată",
+            "major": false,
+            "article": "art. I alin. (3)"
           }
         ],
         "partial": false
@@ -203,76 +187,72 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-18T10:25:52.865Z"
+      "basis": {
+        "a": "07ed6b9f66d9c67c",
+        "b": "7cd60ffbc097e7fb",
+        "findings": "4cedb7ffcce39796",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:42:18.519Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Camera a păstrat textul Senatului despre TVA 9% la locuințe și restituiri",
-      "summary": "Camera a adoptat aceleași reguli ca Senatul. Diferențele sunt doar de redactare: antetul, data adoptării și formulări ca „data de”. Cota de 9%, plafoanele, restituirile și termenele au rămas neschimbate.",
+      "headline": "Camera a votat același text ca Senatul; s-au schimbat doar detalii de redactare",
+      "summary": "Camera a adoptat aceeași lege ca Senatul, cu aceleași condiții pentru TVA de 9% la locuințe și aceeași restituire pentru cine a plătit cota standard. Diferă doar formularea („data de”), ghilimelele și formula de adoptare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Restituirea diferenței de TVA costă bugetul, deși expunerea neagă orice impact negativ",
+            "text": "Nicio estimare a costului bugetar, deși legea restituie TVA pentru tranzacții încheiate",
             "major": true,
             "article": "art. II"
           },
           {
-            "text": "Primăriile primesc 9% sau restituire fără plafon de suprafață, valoare ori număr",
+            "text": "Primăriile primesc 9% și restituire fără plafon de suprafață sau valoare",
             "major": true,
-            "article": "art. II alin. (4)"
+            "article": "art. I alin. (4); art. II alin. (4)"
           },
           {
-            "text": "Termen inconsecvent: 30 septembrie 2026 inclusiv, dar pentru primării „până la 1 octombrie 2026”",
+            "text": "Expunerea de motive anunță doar o prelungire de termen și impact zero",
             "major": false,
-            "article": "art. I"
+            "article": null
           },
           {
-            "text": "Nu există termen de soluționare, de plată sau dobânzi pentru restituirile întârziate",
-            "major": false,
-            "article": "art. II alin. (5)"
-          },
-          {
-            "text": "Procedura de restituire este lăsată integral pe seama unui ordin ANAF",
+            "text": "Restituirea depinde de un ordin ANAF ce urmează, cererile doar din 1 octombrie 2026",
             "major": false,
             "article": "art. II alin. (5)"
           }
         ],
         "good": [
           {
-            "text": "Cota de 9% rămâne pentru cei cu antecontract și avans până la 1 august 2025",
+            "text": "Cota de 9% doar pentru o singură locuință, verificată în Registru",
             "major": true,
             "article": "art. I alin. (1)"
           },
           {
-            "text": "Cine a plătit cota standard după 1 august 2026 poate cere diferența înapoi",
+            "text": "Avans de 20% plătit până la 31 iulie 2025 pentru promisiunile de ultim moment",
+            "major": true,
+            "article": "art. I alin. (2); art. II alin. (2)"
+          },
+          {
+            "text": "Cine a plătit cota standard din 1 august 2026 recuperează diferența de la ANAF",
             "major": true,
             "article": "art. II alin. (1)"
           },
           {
-            "text": "Plafoane clare: o locuință, maximum 120 mp și 600.000 lei fără TVA",
-            "major": true,
-            "article": "art. I alin. (1)"
-          },
-          {
-            "text": "Pentru antecontractele din iulie 2025 se cere avans de 20% plătit la timp",
-            "major": true,
-            "article": "art. I alin. (2)"
-          },
-          {
-            "text": "Restituirea se acordă doar pentru prima locuință cumpărată, ceea ce limitează abuzurile",
+            "text": "La mai multe locuințe cumpărate, restituirea doar pentru prima",
             "major": true,
             "article": "art. II alin. (3)"
           },
           {
-            "text": "Notarii verifică Registrul și consemnează cota de TVA aplicată",
+            "text": "Notarii verifică Registrul și înscriu cota de TVA în acte",
             "major": false,
             "article": "art. I alin. (3)"
           },
           {
-            "text": "ANAF trebuie să emită procedura de restituire în 30 de zile",
+            "text": "Cererile de restituire încep după închiderea ferestrei, deci fără dublă beneficiere",
             "major": false,
             "article": "art. II alin. (5)"
           }
@@ -286,7 +266,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-18T10:26:13.617Z"
+      "basis": {
+        "a": "7cd60ffbc097e7fb",
+        "b": "f00315af6e716f46",
+        "findings": "2a769274f0ab4ad7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:42:48.476Z"
     }
   ]
 }

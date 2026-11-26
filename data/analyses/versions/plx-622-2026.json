@@ -1,7 +1,11 @@
 {
   "slug": "plx-622-2026",
   "billId": "PL-x 622/2026",
-  "updatedAt": "2026-10-29T13:25:15.945Z",
+  "updatedAt": "2026-11-26T17:43:21.800Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -11,27 +15,31 @@
       "riskScore": 4,
       "riskLevel": "yellow",
       "plainTitle": "Impozit mai mic pe terenul agricol pentru micii fermieri care țin animale",
-      "summaryTlDr": "Ideea e bine intenționată, dar miza e mică: chiar expunerea de motive vorbește de zeci de lei pe hectar. Textul e scris neglijent. Treptele de reducere se suprapun, nu e clar dacă plafonul de 5 ha privește parcela sau ferma, iar numărul de animale nu arată dacă terenul e lucrat. Comunele pierd venituri fără compensare și fără o estimare a impactului.",
+      "summaryTlDr": "E o reducere de impozit modestă și bine intenționată pentru gospodăriile mici cu animale, dar textul e scris neclar. Nu spune dacă pragul de 5 ha se aplică pe parcelă sau pe fermă, leagă impozitul pe vii, livezi și arabil de numărul de animale și lasă comunele fără nicio estimare a banilor pierduți.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/20/2/se721.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Impozit pe teren redus sau zero pentru micii proprietari care țin animale",
-      "summaryTlDr": "O scutire bine intenționată pentru gospodăriile mici, dar scrisă neglijent. Plafonul de 5 ha pe exploatație există doar în Expunere, nu și în lege, iar pragurile se suprapun. Beneficiul real e de câteva zeci de lei pe an, prea puțin ca să convingă pe cineva să cumpere o vacă.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Impozit pe teren mai mic sau zero pentru micii fermieri care țin animale",
+      "summaryTlDr": "Este o facilitate fiscală mică, în favoarea gospodăriilor rurale, fără sancțiuni sau obligații noi. Redactarea are însă găuri reale: nu spune dacă pragurile se aplică pe parcelă sau pe exploatație, treptele se suprapun, iar la depășirea pragului de 1 ha reducerea cade brusc de la 100% la zero.",
       "scores": {
-        "agy": 3,
-        "claude": 4,
+        "agy": 5,
+        "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,57 +47,62 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul n-a schimbat nimic de fond: rămân pragurile suprapuse și reducerea pe fiecare parcelă",
-      "summary": "Senatul a păstrat textul inițiatorului. S-au corectat doar trimiterea la art. 465 și formula de adoptare. Reducerea impozitului pe teren după numărul de animale rămâne aceeași, cu aceleași probleme: praguri suprapuse, calcul pe fiecare parcelă și un salt brusc peste 1 ha.",
+      "headline": "Senatul a păstrat textul inițiatorului; rămân neclare pragul pe parcelă și treptele suprapuse",
+      "summary": "Senatul a schimbat doar formulări tehnice: titlul, trimiterea la art. 465 și formula de adoptare. Reducerea impozitului pe terenurile din extravilan după numărul de animale a rămas la fel, cu aceleași neclarități despre parcele și treptele de UVM/ha.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Fără plafon pe exploatație: fiecare parcelă mică poate primi separat reducerea de 100%",
+            "text": "Pragul de 1/5 ha și UVM/ha pot fi citite pe parcelă, nu pe exploatație",
+            "major": true,
+            "article": "art. I, alin. (7²) lit. a)–b)"
+          },
+          {
+            "text": "Praguri bruște: la 1,01 ha sau peste 5 ha reducerea poate dispărea complet",
+            "major": true,
+            "article": "art. I, alin. (7²) lit. a)–b)"
+          },
+          {
+            "text": "Criteriul doar zootehnic exclude cultivatorii activi de arabil, vie și livadă fără animale",
             "major": true,
             "article": "art. I, alin. (7²)"
           },
           {
-            "text": "Praguri suprapuse: 0,7 și 1 UVM/ha intră în două trepte de reducere",
-            "major": true,
-            "article": "art. I, alin. (7²) lit. b)"
-          },
-          {
-            "text": "Salt brusc peste 1 ha: aceeași încărcătură aduce 100% sau doar 50%",
-            "major": true,
-            "article": "art. I, alin. (7²) lit. a)-b)"
-          },
-          {
-            "text": "Nu spune dacă UVM/ha se raportează la parcelă sau la tot terenul",
-            "major": true,
-            "article": "art. I, alin. (7²) lit. b)"
-          },
-          {
-            "text": "Nu verifică folosirea terenului; vii, livezi și arabil fără animale nu primesc nimic",
+            "text": "Nu e limitată la persoane fizice sau mici fermieri; o pot primi și firmele",
             "major": true,
             "article": "art. I, alin. (7²)"
           },
           {
-            "text": "Prag mic: patru oi sau un vițel scutesc complet până la 1 ha",
-            "major": true,
-            "article": "art. I, alin. (7²) lit. a)"
+            "text": "Nu se cere ca animalele să pască sau să fie hrănite de pe teren",
+            "major": false,
+            "article": "art. I, alin. (7²)"
           },
           {
-            "text": "Neclar ale cui animale contează la terenul arendat: proprietar sau arendaș",
-            "major": true,
-            "article": "art. I, alin. (7²) lit. a)"
+            "text": "Treptele se suprapun la exact 0,7 și 1 UVM/ha",
+            "major": false,
+            "article": "art. I, alin. (7²) lit. b)"
           },
           {
-            "text": "Guvernul stabilește prin HG coeficienți UVM, inclusiv pentru specii neprevăzute expres",
-            "major": true,
-            "article": "art. II lit. d)"
+            "text": "Sub 1 ha se cer 0,5 UVM fix, indiferent cât de mic e terenul",
+            "major": false,
+            "article": "art. I, alin. (7²) lit. a)"
           }
         ],
         "good": [
           {
-            "text": "Impozit pe teren redus până la 100% pentru micii crescători de animale",
+            "text": "Reducerea e obligatorie și stabilită prin lege, nu lăsată consiliului local",
             "major": true,
             "article": "art. I, alin. (7²)"
+          },
+          {
+            "text": "Scutire de 100% sub 1 ha pentru titularii cu minimum 0,5 UVM",
+            "major": true,
+            "article": "art. I, alin. (7²) lit. a)"
+          },
+          {
+            "text": "Reduceri de 50%, 75% sau 100% între 1 și 5 ha, după animale",
+            "major": true,
+            "article": "art. I, alin. (7²) lit. b)"
           },
           {
             "text": "Încărcătura animală se ia din registrul agricol, la 31 decembrie anul anterior",
@@ -97,12 +110,12 @@
             "article": "art. I, alin. (7²)"
           },
           {
-            "text": "Guvernul trebuie să stabilească în 90 de zile verificarea și documentele",
+            "text": "Guvernul are 90 de zile pentru norme, inclusiv coeficienții de conversie UVM",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Intră în vigoare la 1 ianuarie, nu în mijlocul anului fiscal",
+            "text": "Intră în vigoare la 1 ianuarie, la începutul anului fiscal",
             "major": false,
             "article": "art. III"
           }
@@ -110,13 +123,19 @@
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 6,
-        "same": 0.54
+        "added": 5,
+        "removed": 5,
+        "same": 0.67
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:25:15.945Z"
+      "schema": 4,
+      "basis": {
+        "a": "6dc00427e6b8bcb2",
+        "b": "1a4cdcf77653b130",
+        "findings": "76838dc1e69c3483",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:43:21.800Z"
     }
   ]
 }

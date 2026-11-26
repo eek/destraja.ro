@@ -1,7 +1,7 @@
 {
   "slug": "plx-534-2026",
   "billId": "PL-x 534/2026",
-  "updatedAt": "2026-11-23T08:56:15.310Z",
+  "updatedAt": "2026-11-26T17:43:47.123Z",
   "plan": [
     "initiator",
     "senat",
@@ -30,34 +30,34 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/30/4/se620.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Reguli clare pentru banii de chirie, utilități și instalare ai adulților cu dizabilități care ies din centre",
-      "summaryTlDr": "Este o lege utilă și benignă, care dă o procedură concretă pentru două beneficii sociale deja existente. Nu creează taxe, sancțiuni sau monopoluri, dar are erori de redactare și o cerință circulară care pot bloca sau întârzia plata exact pentru cei mai vulnerabili.",
+      "riskScore": 4.5,
+      "riskLevel": "yellow",
+      "plainTitle": "Chiria și mutarea adulților cu dizabilități care ies din centre: regulile de plată trec în lege",
+      "summaryTlDr": "Lege utilă pe fond: dă un temei legal stabil banilor care ajută adulții cu dizabilități să trăiască în comunitate, nu într-un centru. Procedura le cere însă să avanseze chiria și să prezinte facturi plătite, deși nu au venituri, iar suspendările fără plată retroactivă îi pot împinge exact înapoi în instituții.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 4
+        "agy": null,
+        "claude": 4,
+        "codex": 5
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd534_26_(fin).pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Bani pentru locuință și mutare pentru adulții cu dizabilități care ies din centre",
-      "summaryTlDr": "Lege utilă. Mută în lege regulile pentru beneficiul de locuire și cel de tranziție și prelungește 24 de luni plata costului standard pentru cei care ies din centre. Problemele sunt de redactare: o definiție care îi lasă pe dinafară pe cei care n-au fost niciodată instituționalizați și reguli anti-cumul care se contrazic.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Regulile pentru banii de chirie, utilități și mutare ai persoanelor cu dizabilități care ies din centre trec din hotărâre de Guvern în lege",
+      "summaryTlDr": "Este o lege utilă, cu caracter în principal procedural. Ia procedura din HG nr. 569/2026, o ridică la rang de lege și garantează plata retroactivă a standardului de cost pentru cei ieșiți din centre după 30 iunie 2026. Problema reală e modelul de decontare ulterioară, combinat cu suspendarea dreptului pentru facturi neplătite: poate lovi tocmai persoanele fără bani, pe care legea vrea să le protejeze.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
-        "codex": 4
+        "codex": 5
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -65,23 +65,23 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Cei care ies din centre primesc 24 de luni standardul de cost al centrului, plătit și retroactiv",
-      "summary": "Senatul a adăugat bani pentru cei care părăsesc centrele: standardul de cost pe 24 de luni (6 luni la vârstnici), plătit și pentru perioada de după 30 iunie 2026. Rămân însă decontarea ulterioară și suspendarea pentru facturi neplătite.",
+      "headline": "Cei care ies din centre primesc 24 de luni standardul de cost; plata pe facturi plătite rămâne",
+      "summary": "Senatul a adăugat bani: cine iese din centru primește 24 de luni standardul de cost al centrului, plătit și pentru lunile de după 30 iunie 2026. A adăugat și un program de pregătire. Problema mare rămâne: indemnizația se dă doar pe facturi deja plătite.",
       "changes": [
         {
-          "title": "Standardul de cost al centrului, plătit 24 de luni",
-          "text": "Prin art. IV, cine iese din centru în locuire asistată sau în comunitate, fără beneficiile din L.448/2006, primește 24 de luni standardul de cost al centrului. Vârstnicii admiși în cămin îl primesc 6 luni.",
+          "title": "Bani 24 de luni pentru cei ieșiți din centre",
+          "text": "Art. IV, nou, rescrie art. III din OUG 90/2025: cine iese din centru primește 24 de luni standardul de cost al centrului, în locuire asistată sau în comunitate fără beneficii. Vârstnicii mutați în cămin, 6 luni.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. IV (art. III din OUG nr. 90/2025)",
+          "article": "art. IV",
           "before": null,
-          "after": "se acordă standardul de cost aferent centrului rezidențial din care provin, pe o perioadă de 24 de luni de la încetarea măsurii de protecție în centrul rezidențial.",
+          "after": "fără accesarea serviciului de locuire asistată în comunitate pentru viață independentă, beneficiază de standardul de cost aferent centrului rezidențial din care provin, pe o perioadă de 24 de luni de la încetarea măsurii de protecție în centrul rezidențial.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Plată retroactivă pentru ieșirile de după 30 iunie 2026",
-          "text": "Art. V prevede că sumele se plătesc și celor care au părăsit centrele după 30 iunie 2026. Plata acoperă și perioada de dinainte de intrarea în vigoare a legii.",
+          "title": "Plata acoperă și lunile de după 30 iunie 2026",
+          "text": "Art. V, nou: pentru cei ieșiți din centre după 30 iunie 2026, sumele din OUG 90/2025 se plătesc după intrarea în vigoare a legii, dar acoperă și perioada scursă de la acea dată.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. V",
@@ -92,7 +92,7 @@
         },
         {
           "title": "Fără cumul între beneficii și standardul de cost",
-          "text": "Art. VI acordă beneficiul de tranziție și de locuire doar celor care nu primesc sumele din art. III al OUG nr. 90/2025. Formularea este greoaie și poate crea dispute despre cine are dreptul.",
+          "text": "Art. VI, nou: beneficiul de tranziție și cel pentru locuire se dau celor care ies din centre și nu primesc sumele din OUG 90/2025. Persoana primește fie unele, fie altele.",
           "effect": "neutru",
           "major": true,
           "article": "art. VI",
@@ -102,35 +102,35 @@
           "afterAbsent": false
         },
         {
-          "title": "Program obligatoriu de pregătire pentru viață independentă",
-          "text": "Art. 4 alin. (1¹) din L.7/2023 cere ca persoana să urmeze un program de pregătire organizat de DGASPC cu cel puțin 12 luni înainte de dezinstituționalizare.",
+          "title": "Pregătire de 12 luni înainte de ieșirea din centru",
+          "text": "Art. 4 alin. (1¹) din Legea 7/2023, nou: cu cel puțin 12 luni înainte de dezinstituționalizare, persoana participă la un program de pregătire pentru viață independentă, organizat de DGASPC.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 4 alin. (1¹) din L.7/2023",
+          "article": "art. I pct. 2 (art. 4 alin. (1¹) din Legea 7/2023)",
           "before": null,
           "after": "Cu cel puțin 12 luni înainte de data estimată a dezinstituționalizării, persoana adultă cu dizabilități participă la un program de pregătire pentru viață independentă",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Cererea se poate depune online, prin e-mail sau poștă",
-          "text": "Anexa 1, art. 12 alin. (2) permite acum depunerea cererii personal, prin scrisoare recomandată, fax, e-mail sau online.",
+          "title": "Termen de 45 de zile pentru metodologia de evaluare",
+          "text": "Art. 4 lit. q): metodologia care identifică persoanele în risc de instituționalizare trebuie aprobată prin ordin ANPDPD în 45 de zile de la intrarea în vigoare. Inițial nu avea niciun termen.",
           "effect": "mai_bine",
           "major": false,
-          "article": "Anexa 1, art. 12 alin. (2)",
-          "before": "de către persoana adultă cu handicap dezinstituționalizată sau aflată în risc de instituționalizare, sau de reprezentantul legal al acesteia, după caz.",
-          "after": "ori de reprezentantul legal al acesteia, după caz, personal, prin scrisoare recomandată cu confirmare de primire, prin fax, prin e-mail sau online.",
+          "article": "art. 4 lit. q) din Legea 7/2023",
+          "before": "Persoana aflată în risc de instituționalizare este identificată în baza metodologiei de evaluare a nevoilor individuale de viață în comunitate, aprobată prin ordin al președintelui Autorității Naționale pentru Protecția Drepturilor Persoanelor cu Dizabilități.",
+          "after": "care se aprobă prin ordin al președintelui Autorității Naționale pentru Protecția Drepturilor Persoanelor cu Dizabilități în termen de 45 de zile de la data intrării în vigoare a prezentei legi.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Termen de 45 de zile pentru metodologia de evaluare",
-          "text": "Art. 4 lit. q) din L.7/2023 obligă ANPDPD să aprobe metodologia de identificare a persoanelor în risc în 45 de zile de la intrarea în vigoare a legii.",
+          "title": "Cererea se poate trimite poștal, pe e-mail sau online",
+          "text": "Anexa 1 art. 12 alin. (2): cererea se poate depune personal, prin scrisoare recomandată, fax, e-mail sau online. Inițial modul de depunere nu era precizat.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 4 lit. q) din L.7/2023",
-          "before": "Persoana aflată în risc de instituționalizare este identificată în baza metodologiei de evaluare a nevoilor individuale de viață în comunitate, aprobată prin ordin al președintelui Autorității Naționale pentru Protecția Drepturilor Persoanelor cu Dizabilități.",
-          "after": "care se aprobă prin ordin al președintelui Autorității Naționale pentru Protecția Drepturilor Persoanelor cu Dizabilități în termen de 45 de zile de la data intrării în vigoare a prezentei legi.",
+          "article": "anexa 1 art. 12 alin. (2)",
+          "before": "de către persoana adultă cu handicap dezinstituționalizată sau aflată în risc de instituționalizare, sau de reprezentantul legal al acesteia, după caz.",
+          "after": "ori de reprezentantul legal al acesteia, după caz, personal, prin scrisoare recomandată cu confirmare de primire, prin fax, prin e-mail sau online.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -138,151 +138,111 @@
       "remaining": {
         "problems": [
           {
-            "text": "Indemnizația de un salariu minim devine, de fapt, decontare ulterioară a cheltuielilor",
+            "text": "Indemnizația lunară e doar decontare: persoana avansează chiria și utilitățile",
             "major": true,
-            "article": "Anexa 1, art. 10 alin. (1), art. 12 alin. (6)"
+            "article": "anexa 1 art. 10 alin. (1), art. 12 alin. (6), art. 13 alin. (2)"
           },
           {
-            "text": "Dreptul se suspendă dacă facturile nu sunt plătite: cerc vicios pentru cei fără venit",
+            "text": "Dreptul se suspendă dacă facturile nu sunt prezentate sau plătite lunar",
             "major": true,
-            "article": "Anexa 1, art. 15 alin. (1) lit. d)-e)"
+            "article": "anexa 1 art. 15 alin. (1) lit. d)-e)"
           },
           {
             "text": "Dreptul încetează după 3 luni consecutive fără facturi de utilități",
             "major": true,
-            "article": "Anexa 1, art. 17 alin. (1) lit. d)"
+            "article": "anexa 1 art. 17 alin. (1) lit. d)"
           },
           {
-            "text": "Persoana în risc e definită ca dezinstituționalizată: exclude pe cei niciodată internați",
+            "text": "Definiția persoanei în risc pornește de la cei deja ieșiți din centre",
             "major": true,
-            "article": "art. 4 lit. q) din L.7/2023"
+            "article": "art. 4 lit. q) din Legea 7/2023"
           },
           {
-            "text": "În criză, beneficiul de tranziție îl pot cere doar cei care nu l-au primit",
+            "text": "În criză, beneficiul de tranziție e doar pentru cei care nu l-au primit",
             "major": true,
-            "article": "Anexa 1, art. 11 alin. (3)"
+            "article": "anexa 1 art. 11 alin. (3)"
           },
           {
             "text": "Persoanele în risc de instituționalizare primesc doar beneficiul pentru locuire",
             "major": true,
-            "article": "Anexa 1, art. 2 alin. (2)"
+            "article": "anexa 1 art. 2 alin. (2)"
           },
           {
-            "text": "Energia termică centralizată lipsește din utilitățile decontate",
+            "text": "Lunile de suspendare (curator, certificat expirat) nu se plătesc retroactiv",
             "major": true,
-            "article": "Anexa 1, art. 10 alin. (2)"
+            "article": "anexa 1 art. 15 alin. (1) lit. a)-b), alin. (2)"
           },
           {
-            "text": "Raportul de evaluare trebuie atașat cererii, dar se întocmește după depunerea ei",
+            "text": "Cererea trebuie însoțită de raportul de evaluare, care se face abia după cerere",
             "major": false,
-            "article": "Anexa 1, art. 12 alin. (1) lit. b), art. 9 alin. (5)"
+            "article": "anexa 1 art. 9 alin. (5), art. 12 alin. (1)-(2)"
           },
           {
-            "text": "Solicitantului i se cer acte pe care DGASPC le deține deja",
+            "text": "Termene de plată contradictorii: 5 zile lucrătoare față de 10 zile",
             "major": false,
-            "article": "Anexa 1, art. 12 alin. (1) lit. d)-f)"
+            "article": "anexa 1 art. 12 alin. (5), art. 13 alin. (3)"
           },
           {
-            "text": "Ancheta socială este cerută fără mențiunea „după caz”, deși privește doar persoanele în risc",
-            "major": false,
-            "article": "Anexa 1, art. 12 alin. (1) lit. g)"
-          },
-          {
-            "text": "Terminologia salarială diferă între beneficiul de locuire și cel de tranziție",
-            "major": false,
-            "article": "Anexa 1, art. 10-11"
-          },
-          {
-            "text": "Mutarea în alt județ stinge dreptul și obligă la o cerere nouă",
-            "major": false,
-            "article": "Anexa 1, art. 17 alin. (2)-(4)"
-          },
-          {
-            "text": "Trimitere la art. 1 alin. (2) și (3), care nu există",
-            "major": false,
-            "article": "Anexa 1, art. 5"
-          },
-          {
-            "text": "Lista de documente sare de la lit. h) la lit. j)",
-            "major": false,
-            "article": "Anexa 1, art. 12 alin. (1)"
-          },
-          {
-            "text": "Programul de pregătire de 12 luni poate amâna ieșirea din centre",
-            "major": false,
-            "article": "art. 4 alin. (1¹) din L.7/2023"
-          },
-          {
-            "text": "Raportul dintre beneficii și standardul de cost este formulat confuz",
+            "text": "Art. VI pomenește doar cei ieșiți din centre, neclar pentru persoanele în risc",
             "major": false,
             "article": "art. VI"
           }
         ],
         "good": [
           {
-            "text": "Standardul de cost al centrului, plătit 24 de luni după ieșirea din centru",
+            "text": "Standardul de cost al centrului se plătește 24 de luni după ieșire",
             "major": true,
-            "article": "art. IV (art. III alin. (1)-(2) din OUG nr. 90/2025)"
+            "article": "art. IV"
           },
           {
-            "text": "Vârstnicii mutați într-un cămin primesc 6 luni standardul de cost",
+            "text": "Vârstnicii mutați într-un cămin primesc standardul de cost 6 luni",
             "major": true,
-            "article": "art. IV (art. III alin. (3) din OUG nr. 90/2025)"
+            "article": "art. IV"
           },
           {
-            "text": "Plată retroactivă pentru cei ieșiți din centre după 30 iunie 2026",
+            "text": "Plata acoperă retroactiv perioada de după 30 iunie 2026",
             "major": true,
             "article": "art. V"
           },
           {
-            "text": "Beneficiul pentru locuire se acordă și persoanelor în risc de instituționalizare",
+            "text": "Program de pregătire pentru viață independentă, cu 12 luni înainte de ieșire",
             "major": true,
-            "article": "Anexa 1, art. 2 alin. (2)"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "Program de pregătire pentru viață independentă înainte de dezinstituționalizare",
+            "text": "Persoanele în risc, inclusiv din locuire asistată, pot primi beneficiul pentru locuire",
             "major": true,
-            "article": "art. 4 alin. (1¹) din L.7/2023"
+            "article": "anexa 1 art. 2 alin. (2)"
           },
           {
-            "text": "Cererea se poate depune personal, prin poștă, fax, e-mail sau online",
+            "text": "Procedura trece din hotărâre de guvern în lege",
             "major": false,
-            "article": "Anexa 1, art. 12 alin. (2)"
+            "article": "art. III"
           },
           {
-            "text": "O singură cerere pentru ambele beneficii",
+            "text": "Cererea se poate depune personal, poștal, prin fax, e-mail sau online",
             "major": false,
-            "article": "Anexa 1, art. 12 alin. (3)"
+            "article": "anexa 1 art. 12 alin. (2)"
           },
           {
-            "text": "Termene clare pentru raport, dispoziție și plată",
+            "text": "Metodologia pentru persoanele în risc are termen de 45 de zile",
             "major": false,
-            "article": "Anexa 1, art. 9 alin. (5), art. 12 alin. (4)-(5)"
+            "article": "art. 4 lit. q) din Legea 7/2023"
           },
           {
-            "text": "Cheltuielile se împart pe cotă-parte când nu există contract individual",
+            "text": "Fără contract individual, cheltuielile se calculează pe cota-parte",
             "major": false,
-            "article": "Anexa 1, art. 10 alin. (3)"
+            "article": "anexa 1 art. 10 alin. (3)"
           },
           {
-            "text": "Plata se face în contul bancar al persoanei îndreptățite",
+            "text": "Banii din luna decesului pot acoperi cheltuielile de locuire",
             "major": false,
-            "article": "Anexa 1, art. 13 alin. (4)"
+            "article": "anexa 1 art. 19"
           },
           {
-            "text": "Metodologia de evaluare trebuie aprobată în 45 de zile",
+            "text": "Dispozițiile pot fi atacate în contencios în 30 de zile",
             "major": false,
-            "article": "art. 4 lit. q) din L.7/2023"
-          },
-          {
-            "text": "Dispoziția poate fi atacată în contencios administrativ în 30 de zile",
-            "major": false,
-            "article": "Anexa 3, art. 4"
-          },
-          {
-            "text": "Drepturile din luna decesului pot acoperi cheltuielile rămase",
-            "major": false,
-            "article": "Anexa 1, art. 19"
+            "article": "anexa 3 art. 4"
           }
         ],
         "partial": false
@@ -294,67 +254,73 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-23T08:55:22.610Z"
+      "basis": {
+        "a": "2f7b2e52d38c3acc",
+        "b": "6671a71b2e70829e",
+        "findings": "a498aee1a991edc6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:41:06.394Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "La mutarea în alt județ, beneficiul pentru locuire și de tranziție se plătește fără întrerupere",
-      "summary": "Camera a păstrat aproape tot textul Senatului. A clarificat când se cere beneficiul de tranziție și a garantat plata fără pauză la mutare. Problemele de fond rămân: definiția restrictivă a persoanei în risc, anti-cumulul circular și actele cerute deja deținute de DGASPC.",
+      "headline": "Cine se mută în alt județ sau sector primește acum beneficiile fără întrerupere",
+      "summary": "Acum, cine se mută în alt județ primește beneficiile de la data încetării plății vechi, fără luni pierdute, iar termenele de transfer sunt clare. Problema de fond rămâne: banii vin doar după plata facturilor, iar neplata suspendă dreptul.",
       "changes": [
         {
-          "title": "Plata continuă când te muți în alt județ",
-          "text": "Anexa 1 art. 17 alin. (4): noua direcție plătește beneficiul de la data încetării dreptului la vechea direcție. Termenul de 10 zile curge de la primirea dosarului.",
+          "title": "Plata continuă fără pauză la mutarea în alt județ",
+          "text": "Art. 17 alin. (4) din Anexa nr. 1 precizează acum că noua direcție plătește începând cu data încetării dreptului la vechea direcție. Inițial nu se spunea de când, deci puteau rămâne luni neplătite.",
           "effect": "mai_bine",
           "major": true,
-          "article": "Anexa 1, art. 17 alin. (4)",
-          "before": "emite în termen de 10 zile o dispoziție pentru plata beneficiului pentru locuire și/sau a beneficiului de tranziție",
+          "article": "art. 17 alin. (4) din Anexa nr. 1",
+          "before": null,
           "after": "Plata beneficiului se efectuează începând cu data încetării prevăzută la alin. (2).",
-          "beforeAbsent": false,
+          "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Termen clar pentru cererea beneficiului de tranziție",
-          "text": "Anexa 1 art. 11 alin. (2): beneficiul se cere cel mai devreme cu 60 de zile înainte de ieșirea din centru și cel târziu la 12 luni după. Inițial formularea era confuză.",
+          "title": "Perioada pentru cererea beneficiului de tranziție, formulată clar",
+          "text": "Art. 11 alin. (2): acum cererea se poate face de la 60 de zile înainte de ieșirea din centru până la 12 luni după. Inițial formularea putea fi citită contradictoriu.",
           "effect": "mai_bine",
           "major": false,
-          "article": "Anexa 1, art. 11 alin. (2)",
-          "before": "(2) Sumele acordate persoanei adulte cu handicap potrivit prevederilor alin.(1) pot fi solicitate în primele 12 luni de la data încetării furnizării serviciului social rezidentțial și cu cel mult 60 de zile înainte de această dată.",
-          "after": "(2) Sumele acordate persoanei adulte cu handicap potrivit prevederilor alin. (1) pot fi solicitate cu cel mult 60 de zile înainte de data încetării furnizării serviciului social rezidentțial, dar nu mai mult de 12 luni după această dată.",
+          "article": "art. 11 alin. (2) din Anexa nr. 1",
+          "before": "pot fi solicitate în primele 12 luni de la data încetării furnizării serviciului social rezidentțial și cu cel mult 60 de zile înainte de această dată.",
+          "after": "pot fi solicitate cu cel mult 60 de zile înainte de data încetării furnizării serviciului social rezidentțial, dar nu mai mult de 12 luni după această dată.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Reprezentantul legal află și el de modificarea sumei",
-          "text": "Anexa 1 art. 16 alin. (2): decizia de modificare a cuantumului se comunică și reprezentantului legal. Se emite pe baza unui referat aprobat.",
+          "title": "Termene clare pentru transferul dosarului între direcții",
+          "text": "Art. 17 alin. (3)–(4): acum dosarul se trimite în 5 zile de la înregistrarea cererii, iar noua dispoziție de plată se emite în 10 zile de la primirea dosarului.",
           "effect": "mai_bine",
           "major": false,
-          "article": "Anexa 1, art. 16 alin. (2)",
-          "before": "se comunică persoanei îndreptățite în termen de 5 zile de la emitere.",
-          "after": "se comunică persoanei cu handicap sau reprezentantului legal în termen de 5 zile de la emiterea dispoziției.",
+          "article": "art. 17 alin. (3)–(4) din Anexa nr. 1",
+          "before": "emite în termen de 10 zile o dispoziție pentru plata beneficiului pentru locuire și/sau a beneficiului de tranziție",
+          "after": "emite în termen de 10 zile de la data primirii dosarului, o dispoziție pentru plata beneficiului pentru locuire și/sau a beneficiului de tranziție",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Încă un document la dosar, pentru reprezentant",
-          "text": "Anexa 1 art. 12 alin. (1) lit. i): se adaugă, după caz, copia actului de desemnare a reprezentantului legal.",
+          "title": "Actul de numire a reprezentantului legal intră la dosar",
+          "text": "Art. 12 alin. (1) lit. i): lista documentelor cere acum, după caz, actul de desemnare a reprezentantului legal. Inițial litera i) lipsea, deși alin. (2) trimitea la lit. b)–j).",
           "effect": "neutru",
           "major": false,
-          "article": "Anexa 1, art. 12 alin. (1) lit. i)",
+          "article": "art. 12 alin. (1) lit. i) din Anexa nr. 1",
           "before": null,
           "after": "i) documentul de desemnare a reprezentantului legal, după caz, în copie;",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Încetarea dreptului: condiție formulată mai clar",
-          "text": "Anexa 1 art. 17 alin. (1) lit. b): dreptul încetează când persoana nu mai e în situația de la art. 7 „sau” 8, în loc de „și”.",
+          "title": "Termenele de suspendare curg de la aprobarea unui referat",
+          "text": "Art. 15 alin. (4) și art. 16 alin. (2): cele 10 zile curg acum de la aprobarea unui referat intern, nu de la data propunerii. Decizia de modificare se comunică și reprezentantului legal.",
           "effect": "neutru",
           "major": false,
-          "article": "Anexa 1, art. 17 alin. (1) lit. b)",
-          "before": "b) persoana adultă cu handicap nu se mai află într-una din situațiile prevăzute la art.7 și 8 din prezenta procedură, după caz;",
-          "after": "b) persoana adultă cu handicap nu se mai află în una din situațiile prevăzute la art. 7 sau 8 din prezenta procedură, după caz;",
+          "article": "art. 15 alin. (4) și art. 16 alin. (2) din Anexa nr. 1",
+          "before": "pe baza propunerii formulată de structura de specialitate prevăzută la art.13 alin.(1) din prezenta procedură, în termen de 10 zile de la data acesteia",
+          "after": "pe baza referatului formulat de structura de specialitate prevăzută la art. 13 alin. (1) din prezenta procedură, în termen de 10 zile de la data aprobării acestuia",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -362,126 +328,126 @@
       "remaining": {
         "problems": [
           {
-            "text": "Persoana în risc e definită doar ca dezinstituționalizată; adulții din familie par excluși",
+            "text": "Banii se dau doar după plata facturilor, deci persoana trebuie să avanseze cheltuielile",
             "major": true,
-            "article": "art. I pct. 1 (art. 4 lit. q) din Legea nr. 7/2023)"
+            "article": "art. 12 alin. (6) și art. 13 alin. (2) din Anexa nr. 1"
           },
           {
-            "text": "Art. VI exclude locuirea asistată, anexa o include la persoanele în risc",
+            "text": "Neprezentarea sau neplata lunară a facturilor suspendă dreptul",
             "major": true,
-            "article": "art. VI; Anexa 1, art. 2 alin. (2)"
+            "article": "art. 15 alin. (1) lit. d)–e) din Anexa nr. 1"
           },
           {
-            "text": "Anti-cumul circular între costul standard și beneficii, fără termen de finanțare",
+            "text": "Trei luni fără facturi de utilități duc la pierderea dreptului",
             "major": true,
-            "article": "art. IV (art. III alin. (2) și (5) din OUG 90/2025); art. VI"
+            "article": "art. 17 alin. (1) lit. d) din Anexa nr. 1"
           },
           {
-            "text": "Beneficiul pentru locuire: neclar dacă e sumă fixă sau plafon decontat",
+            "text": "După suspendare, lunile pierdute nu se plătesc, chiar dacă întârzierea vine de la instituții",
             "major": true,
-            "article": "Anexa 1, art. 10 alin. (1)"
+            "article": "art. 15 alin. (1) lit. a)–b) și alin. (2) din Anexa nr. 1"
           },
           {
-            "text": "Energia termică centralizată lipsește din utilitățile decontate",
+            "text": "Definiția riscului de instituționalizare poate exclude persoanele care n-au fost niciodată în centre",
             "major": true,
-            "article": "Anexa 1, art. 10 alin. (2)"
+            "article": "art. I pct. 1 (art. 4 lit. q))"
           },
           {
-            "text": "Program obligatoriu de 12 luni înainte de ieșire, fără finanțare pentru DGASPC",
+            "text": "Beneficiile se dau doar celor care ies din centre publice, nu și private",
             "major": true,
-            "article": "art. I pct. 2 (art. 4 alin. (2) din Legea nr. 7/2023)"
+            "article": "art. VI și art. 2 alin. (1) din Anexa nr. 1"
           },
           {
-            "text": "Raportul de evaluare se cere la depunere, deși se face după cerere",
-            "major": false,
-            "article": "Anexa 1, art. 12 alin. (1) lit. b); art. 9 alin. (5)"
+            "text": "Finanțarea beneficiilor prin legea bugetară nu e încă asigurată; plata depinde de fondurile alocate",
+            "major": true,
+            "article": "art. IV (art. III alin. (5) din OUG nr. 90/2025) și art. 4 din Anexa nr. 1"
           },
           {
-            "text": "Se cer acte pe care DGASPC le deține deja (certificat, programe, plan)",
+            "text": "Raportul de evaluare trebuie depus cu cererea, dar se face după înregistrarea ei",
             "major": false,
-            "article": "Anexa 1, art. 12 alin. (1) lit. d)-f)"
+            "article": "art. 9 alin. (5) și art. 12 alin. (1) lit. b) din Anexa nr. 1"
           },
           {
-            "text": "Ancheta socială cerută fără „după caz”, deși privește doar persoanele în risc",
+            "text": "Termene de plată contradictorii: plata în 5 zile, dispoziția de plată în 10",
             "major": false,
-            "article": "Anexa 1, art. 12 alin. (1) lit. g)"
+            "article": "art. 12 alin. (5) și art. 13 alin. (3) din Anexa nr. 1"
           },
           {
-            "text": "Terminologie salarială diferită între beneficiul de locuire și cel de tranziție",
+            "text": "Termenul pentru suspendare sau modificare curge de la aprobarea unui referat intern fără termen",
             "major": false,
-            "article": "Anexa 1, art. 10 și 11"
+            "article": "art. 15 alin. (4) și art. 16 alin. (2) din Anexa nr. 1"
           },
           {
-            "text": "Termen legat de o „cerere” inexistentă la transmiterea dosarului după mutare",
+            "text": "Nu e clar de la ce cerere curg cele 5 zile pentru transferul dosarului",
             "major": false,
-            "article": "Anexa 1, art. 17 alin. (3)"
-          },
-          {
-            "text": "Antetul formularului de cerere trimite greșit la „Legea nr. 7/2025”",
-            "major": false,
-            "article": "Anexa nr. 2"
+            "article": "art. 17 alin. (3) din Anexa nr. 1"
           }
         ],
         "good": [
           {
-            "text": "Beneficiu pentru locuire și pentru persoanele în risc de instituționalizare",
+            "text": "Beneficiu pentru locuire de până la un salariu minim brut pe lună",
             "major": true,
-            "article": "Anexa 1, art. 2 alin. (2)"
+            "article": "art. 10 alin. (1) din Anexa nr. 1"
           },
           {
-            "text": "Plata continuă fără întrerupere la mutarea în alt județ",
+            "text": "Beneficiu de tranziție de până la două salarii minime pentru instalarea în comunitate",
             "major": true,
-            "article": "Anexa 1, art. 17 alin. (4)"
+            "article": "art. 11 alin. (1) din Anexa nr. 1"
           },
           {
-            "text": "Costul standard al centrului se acordă 24 de luni după ieșire",
+            "text": "Și persoanele în risc de instituționalizare pot primi beneficiul pentru locuire",
             "major": true,
-            "article": "art. IV (art. III alin. (1)-(2) din OUG 90/2025)"
+            "article": "art. 2 alin. (2) din Anexa nr. 1"
           },
           {
-            "text": "Sumele se plătesc și retroactiv, pentru ieșirile după 30 iunie 2026",
+            "text": "Beneficiul de tranziție poate fi cerut și în situații de criză, primele 12 luni",
+            "major": true,
+            "article": "art. 11 alin. (3) din Anexa nr. 1"
+          },
+          {
+            "text": "La mutarea în alt județ, plata continuă de la data încetării, fără pauză",
+            "major": true,
+            "article": "art. 17 alin. (4) din Anexa nr. 1"
+          },
+          {
+            "text": "Standardul de cost al centrului, plătit 24 de luni după ieșire (6 pentru vârstnici)",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "Sumele se plătesc retroactiv pentru cei ieșiți din centre după 30 iunie 2026",
             "major": true,
             "article": "art. V"
           },
           {
-            "text": "Beneficiu de tranziție posibil în situații de criză în primul an",
-            "major": true,
-            "article": "Anexa 1, art. 11 alin. (3)"
-          },
-          {
-            "text": "Facturile lipsă duc la suspendare, nu la pierderea dreptului; plata se reia",
-            "major": true,
-            "article": "Anexa 1, art. 15"
-          },
-          {
-            "text": "Dispoziția poate fi contestată în contencios administrativ în 30 de zile",
-            "major": true,
-            "article": "Anexa nr. 3, art. 4"
-          },
-          {
-            "text": "Cererea se poate depune personal, prin poștă, fax, e-mail sau online",
+            "text": "Program de pregătire pentru viață independentă cu 12 luni înainte de ieșire",
             "major": false,
-            "article": "Anexa 1, art. 12 alin. (2)"
+            "article": "art. I pct. 2 (art. 4 alin. (2))"
+          },
+          {
+            "text": "Cererea poate fi depusă personal, prin poștă, fax, e-mail sau online",
+            "major": false,
+            "article": "art. 12 alin. (2) din Anexa nr. 1"
           },
           {
             "text": "O singură cerere pentru ambele beneficii",
             "major": false,
-            "article": "Anexa 1, art. 12 alin. (3)"
+            "article": "art. 12 alin. (3) din Anexa nr. 1"
           },
           {
-            "text": "Fereastră clară pentru cererea beneficiului de tranziție",
+            "text": "Dispoziția de acordare se emite în 20 de zile și se comunică în 5",
             "major": false,
-            "article": "Anexa 1, art. 11 alin. (2)"
+            "article": "art. 12 alin. (4) din Anexa nr. 1"
           },
           {
-            "text": "Termene ferme pentru dispoziție (20 zile) și plată (5 zile lucrătoare)",
+            "text": "Cheltuieli calculate pe cotă-parte când nu există contract individual",
             "major": false,
-            "article": "Anexa 1, art. 12 alin. (4)-(5)"
+            "article": "art. 10 alin. (3) din Anexa nr. 1"
           },
           {
-            "text": "Cheltuielile din luna decesului pot fi acoperite",
+            "text": "Dispoziția poate fi atacată în contencios administrativ în 30 de zile",
             "major": false,
-            "article": "Anexa 1, art. 19"
+            "article": "art. 4 din modelul din Anexa nr. 3"
           }
         ],
         "partial": false
@@ -493,7 +459,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-23T08:56:15.310Z"
+      "basis": {
+        "a": "6671a71b2e70829e",
+        "b": "0ed556524a575abc",
+        "findings": "bf5f1ff0ea8d61e2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:43:47.123Z"
     }
   ]
 }

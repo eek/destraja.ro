@@ -1,50 +1,58 @@
 {
   "slug": "plx-596-2026",
   "billId": "PL-x 596/2026",
-  "updatedAt": "2026-10-29T13:17:49.329Z",
+  "updatedAt": "2026-11-26T17:40:44.040Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L566FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Bursă de stat și pentru elevii din liceele tehnologice duale",
-      "summaryTlDr": "Lege benignă și utilă: acoperă golul creat prin mutarea școlii profesionale în liceul tehnologic, care a lăsat fără bursa tehnologică de stat elevii de clasa a IX-a din dual. Problemele țin de execuție: textul vine după începerea anului școlar, nu are fișă financiară și trimite la «norme» printr-o procedură diferită de cea din lege.",
+      "plainTitle": "Bursă tehnologică și pentru elevii din liceul tehnologic dual",
+      "summaryTlDr": "Lege scurtă și utilă. Repară o scăpare: după desființarea treptată a școlii profesionale, elevii noi din liceul tehnologic dual au rămas fără bursa tehnologică din bani publici. Problemele țin de redactare, de costul necalculat și de lipsa unei date de plată, nu de fond.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/90/6/se682.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Bursa tehnologică și pentru elevii de la liceul tehnologic și dual, plătită și în vacanțe",
-      "summaryTlDr": "Lege utilă, care repară o problemă reală creată de reforma liceului tehnologic: bobocii din sistemul dual rămâneau fără bursa tehnologică. Problemele sunt de redactare și de cost nedeclarat, nu de fond, și nu pun nicio obligație nouă pe cetățeni sau pe firme.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Bursa tehnologică pentru toți elevii de la liceul tehnologic și dual, plus burse plătite și în vacanțe",
+      "summaryTlDr": "Scopul e bun și susținut de aproape toate partidele: elevii de la liceul tehnologic și dual nu mai pierd bursa din cauza reorganizării școlilor. Textul e însă formulat mult mai larg decât spune expunerea de motive și nu arată de unde vin banii. Asta creează riscuri de neconstituționalitate și de interpretare.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_putin_riscant",
-      "headline": "Senatul extinde bursa tehnologică la tot liceul tehnologic și acordă burse și în vacanțe, fără cost estimat",
-      "summary": "Acum bursa tehnologică pare să cuprindă tot liceul tehnologic, nu doar dualul, iar toate bursele se acordă și în vacanțe. E mai bine pentru elevi, dar costul nu a fost calculat, iar la școlile particulare o condiție a dispărut fără explicație.",
+      "direction": "mai_riscant",
+      "headline": "Bursa tehnologică se extinde la tot liceul tehnologic și în vacanțe, fără sursă de bani",
+      "summary": "Inițial, bursa tehnologică era extinsă doar la liceul tehnologic dual; acum o primesc toți elevii din liceul tehnologic, iar un text nou dă burse și în vacanțe, fără să spună care. Costul crește, dar nu există fișă financiară și nici sursă de bani.",
       "changes": [
         {
           "title": "Bursa tehnologică pentru tot liceul tehnologic, nu doar dual",
-          "text": "Inițial bursa era adăugată doar pentru liceul dual. Acum art. 108¹ alin. (2) lit. c) include și «liceal tehnologic», adică probabil încă 72.726 de locuri în clasa a IX-a, fără cost estimat.",
+          "text": "Inițial, bursa tehnologică era adăugată doar pentru liceul tehnologic dual. Acum lit. c) o dă tuturor elevilor din liceul tehnologic, la fiecare an de studiu. Costul nu e calculat și nu are o sursă.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. I pct. 1 (art. 108¹ alin. (2) lit. c))",
@@ -54,9 +62,9 @@
           "afterAbsent": false
         },
         {
-          "title": "Bursele se plătesc și în vacanțe",
-          "text": "Art. I pct. 3 adaugă alin. (15) în art. 108¹: bursele se acordă și în vacanțele școlare. Textul pare să privească toate bursele, iar Expunerea de motive nu pomenește vacanțele și nu dă un cost.",
-          "effect": "mai_bine",
+          "title": "Burse și în vacanțe, fără să spună care",
+          "text": "Noul alin. (15) dă burse și în vacanțe, dar nu spune care. Contrazice alin. (14) la bursa mamelor minore. Poate fi citit ca extins și la bursele contractuale plătite de firme sau primării.",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. I pct. 3 (art. 108¹ alin. (15))",
           "before": null,
@@ -65,8 +73,8 @@
           "afterAbsent": false
         },
         {
-          "title": "Școli particulare și confesionale: bursă fără condiția specializărilor",
-          "text": "La alin. (3) lit. b), pentru școlile particulare și confesionale, nu mai apare condiția încadrării în specializările din metodologia-cadru. Mai mulți elevi pot primi bursa, dar eliminarea nu e motivată.",
+          "title": "Școlile particulare: bursa de stat fără condiția de specializare",
+          "text": "La școlile particulare și confesionale, bursa de la stat nu mai depinde de specializările din metodologia-cadru și se extinde la tot liceul tehnologic. O primesc mai mulți elevi, dar cu mai puțin control.",
           "effect": "neutru",
           "major": true,
           "article": "art. I pct. 2 (art. 108¹ alin. (3) lit. b))",
@@ -76,13 +84,13 @@
           "afterAbsent": false
         },
         {
-          "title": "HG 732/2025 se modifică direct, fără norme separate",
-          "text": "Inițial art. II cerea norme metodologice noi prin HG la propunerea MEC, deși art. 108¹ cere metodologia-cadru la propunerea CNFIP. Acum se modifică direct HG nr. 732/2025, în 30 de zile.",
+          "title": "Guvernul modifică metodologia existentă, nu face alt act",
+          "text": "Inițial, Guvernul trebuia să aprobe norme noi, separat de metodologia-cadru existentă. Acum trebuie să modifice în 30 de zile HG nr. 732/2025, deci rămâne un singur act pentru bursă.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II",
-          "before": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi se aprobă normele metodologice de aplicare a prezentei legi, prin hotărâre a Guvernului, la propunerea Ministerului Educației și Cercetării.",
-          "after": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, se modifică în mod corespunzător Metodologia-cadru de acordare a burselor și cuantumul acestora, aprobată prin Hotărârea Guvernului nr.732/2025.",
+          "before": "Art. II. - În termen de 30 de zile de la data intrării în vigoare a prezentei legi se aprobă normele metodologice de aplicare a prezentei legi, prin hotărâre a Guvernului, la propunerea Ministerului Educației și Cercetării.",
+          "after": "Art.II.- În termen de 30 de zile de la data intrării în vigoare a prezentei legi, se modifică în mod corespunzător Metodologia-cadru de acordare a burselor și cuantumul acestora, aprobată prin Hotărârea Guvernului nr.732/2025.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -90,63 +98,84 @@
       "remaining": {
         "problems": [
           {
-            "text": "Costul extinderii la peste 85.000 de locuri în clasa a IX-a nu e estimat",
+            "text": "Lipsesc fișa financiară și sursa de finanțare, contrar art. 138 alin. (5) din Constituție",
             "major": true,
-            "article": "art. I pct. 1"
+            "article": "art. I"
           },
           {
-            "text": "Plata burselor în vacanțe, aparent pentru toate tipurile, nu are cost estimat",
+            "text": "Extinderea la tot liceul tehnologic contrazice expunerea, care vorbește doar de dual",
             "major": true,
-            "article": "art. I pct. 3"
+            "article": "art. 108¹ alin. (2) lit. c) și alin. (3) lit. b)"
           },
           {
-            "text": "La școlile particulare și confesionale, condiția specializărilor din metodologie dispare nemotivat",
+            "text": "Alin. (15) nu spune care burse se plătesc în vacanțe",
             "major": true,
-            "article": "art. I pct. 2"
+            "article": "art. 108¹ alin. (15)"
           },
           {
-            "text": "Bursa curge practic doar după modificarea HG, nu de la începutul anului școlar",
+            "text": "Alin. (15) contrazice alin. (14) privind bursa mamelor minore",
+            "major": true,
+            "article": "art. 108¹ alin. (15)"
+          },
+          {
+            "text": "Alin. (15) poate extinde la vacanțe și bursele plătite de firme sau primării",
+            "major": true,
+            "article": "art. 108¹ alin. (15)"
+          },
+          {
+            "text": "Bursa de stat la școlile particulare nu mai e legată de specializări",
+            "major": true,
+            "article": "art. 108¹ alin. (3) lit. b)"
+          },
+          {
+            "text": "Legea nu fixează cuantumul bursei; efectul depinde de hotărârea Guvernului",
             "major": false,
-            "article": "art. II și art. III"
+            "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Bursa tehnologică ajunge și la elevii din liceul tehnologic și din dual",
+            "text": "Elevii din liceul tehnologic, inclusiv din dual, primesc bursă tehnologică",
             "major": true,
-            "article": "art. I pct. 1 și 2"
+            "article": "art. 108¹ alin. (2) lit. c)"
           },
           {
-            "text": "Elevii primesc bursele și în vacanțele școlare",
+            "text": "Elevii din școlile particulare și confesionale primesc aceeași bursă, plătită de stat",
             "major": true,
-            "article": "art. I pct. 3"
+            "article": "art. 108¹ alin. (3) lit. b)"
           },
           {
-            "text": "Art. II cere expres modificarea HG 732/2025, fără o procedură paralelă",
+            "text": "Elevii primesc bursele și în vacanțele școlare, fără întrerupere",
+            "major": true,
+            "article": "art. 108¹ alin. (15)"
+          },
+          {
+            "text": "Bursa publică în dual înlătură un impediment invocat pentru bursele firmelor",
+            "major": false,
+            "article": "art. 108¹ alin. (2) lit. c)"
+          },
+          {
+            "text": "Guvernul modifică metodologia existentă (HG nr. 732/2025), nu face un act paralel",
             "major": false,
             "article": "art. II"
-          },
-          {
-            "text": "Intră în vigoare la 3 zile, util fiindcă anul școlar a început",
-            "major": false,
-            "article": "art. III"
-          },
-          {
-            "text": "Nu introduce taxe, sancțiuni sau obligații pentru firme",
-            "major": false,
-            "article": null
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 10,
+        "added": 12,
         "removed": 8,
-        "same": 0.09
+        "same": 0.2
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:14:29.014Z"
+      "schema": 4,
+      "basis": {
+        "a": "5168c3c68d02e938",
+        "b": "499aaa38f475b3fc",
+        "findings": "7c9c38d9d3f771ca",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:40:44.040Z"
     }
   ]
 }

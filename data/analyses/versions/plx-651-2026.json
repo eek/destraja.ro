@@ -1,37 +1,45 @@
 {
   "slug": "plx-651-2026",
   "billId": "PL-x 651/2026",
-  "updatedAt": "2026-10-29T13:25:15.951Z",
+  "updatedAt": "2026-11-26T17:43:46.043Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L376FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Viză și ședere pentru sportivii străini care joacă pe contract de activitate sportivă",
-      "summaryTlDr": "Lege tehnică și utilă. Le dă cluburilor un drum legal clar pentru sportivii din afara UE care nu au contract de muncă. Riscul e mic, dar textul are greșeli de redactare și nu se apără de cluburile de fațadă.",
+      "plainTitle": "Viză și drept de ședere pentru sportivii non-UE pe baza contractului de activitate sportivă",
+      "summaryTlDr": "Proiectul corectează o nepotrivire reală între legea străinilor și legea sportului: cluburile n-ar mai fi împinse să încheie contracte de muncă de formă pentru sportivii non-UE. Textul are însă scăpări de redactare, de exemplu un alin. (8) care există deja la art. 69. În plus, lasă noua viză în afara unor verificări pe care le au celelalte categorii, dar acestea se pot repara în comisii.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/50/1/se738.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Sportivii din afara UE pot primi viză și drept de ședere pe baza contractului sportiv, nu doar a celui de muncă",
-      "summaryTlDr": "Lege tehnică și utilă cluburilor, care pune capăt contractelor de muncă de fațadă pentru sportivii din afara UE. Riscul vine din redactarea grăbită și din lipsa câtorva garanții, nu din intenția legii.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Sportivii străini pot primi viză și ședere pe baza contractului de activitate sportivă, nu doar a celui de muncă",
+      "summaryTlDr": "Este o corecție utilă și punctuală: recunoaște în legea străinilor contractul de activitate sportivă, pe care legea sportului îl admite deja. Are însă greșeli de tehnică legislativă care trebuie reparate în comisie: un alineat (8) dublat și lipsa condițiilor generale de viză (cazier, asigurare, cazare).",
       "scores": {
-        "agy": 3,
+        "agy": 5,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,84 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio modificare de fond",
-      "summary": "Senatul nu a modificat nimic de fond: proiectul a fost considerat adoptat tacit, în forma inițială. Diferențele sunt doar de redactare, iar problemele rămân: viza pentru sportivi cere doar un contract, fără afiliere la federație sau acordul părinților pentru minori.",
+      "headline": "Senatul a adoptat tacit forma inițiatorului, fără modificări de fond",
+      "summary": "Senatul nu a votat proiectul, iar acesta s-a considerat adoptat tacit, în forma inițiatorului. Regulile despre viza și șederea sportivilor străini sunt aceleași. S-au schimbat doar formula de adoptare și redactarea art. II, deci riscurile rămân neschimbate.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Viza pentru sportivi cere doar contractul, fără afiliere la federație sau remunerație minimă",
+            "text": "Viza sportivă nu cere asigurare medicală, cazare sau cazier, ca alte vize",
             "major": true,
-            "article": "art. I pct. 1 (art. 49 alin. (1) lit. h) OUG 194/2002)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Ruta sportivă ocolește avizul de angajare și probabil contingentul, încurajând evitarea contractului de muncă",
+            "text": "Prelungirea șederii sportivilor nu cere dovada mijloacelor de întreținere",
             "major": true,
-            "article": "art. I pct. 1 (art. 49 alin. (1) lit. h) OUG 194/2002)"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "Pentru sportivii minori nu se cere acordul părinților sau al tutorelui",
+            "text": "Doar Registrul sportiv filtrează: fără salariu minim sau licență, cluburi de fațadă pot abuza",
             "major": true,
-            "article": "art. I pct. 1 (art. 49 alin. (1) lit. h) OUG 194/2002)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Nu spune ce se întâmplă la încetarea anticipată, transfer sau împrumut la alt club",
+            "text": "Alin. (8) dublat la art. 69; trimiterea au-pair ar putea acoperi și sportivii",
             "major": false,
-            "article": "art. I pct. 3 (art. 69 alin. (8) OUG 194/2002)"
+            "article": "art. I pct. 3"
           },
           {
-            "text": "Neclar dacă prelungirea acoperă toată durata contractului sau doar restul ei",
+            "text": "„Care desfășoară” nu se potrivește cererii de viză, făcute înainte de sosire",
             "major": false,
-            "article": "art. I pct. 3 (art. 69 alin. (8) OUG 194/2002)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Lit. h) vorbește de cei care „desfășoară” activitatea, deși viza se cere înainte",
-            "major": false,
-            "article": "art. I pct. 1 (art. 49 alin. (1) lit. h) OUG 194/2002)"
-          },
-          {
-            "text": "Art. II: nu e clar dacă „unuia” înseamnă alt contract sau alt drept",
-            "major": false,
-            "article": "art. II (art. 14 alin. (5) Legea 69/2000)"
-          },
-          {
-            "text": "Art. II omite formula care spune că se modifică alin. (5)",
+            "text": "Art. II nu mai spune explicit că se modifică alin. (5) al art. 14",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Greșeală de scriere în art. II: „territoriul”",
+            "text": "Adoptat tacit de Senat, fără vot, deci lipsurile inițiale n-au fost corectate",
             "major": false,
-            "article": "art. II (art. 14 alin. (5) Legea 69/2000)"
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Sportivii străini cu contract sportiv primesc o rută proprie de viză și ședere",
+            "text": "Categorie distinctă de viză pentru sportivii cu contract de activitate sportivă",
             "major": true,
-            "article": "art. I pct. 1-2 (art. 49 alin. (1) lit. h) și art. 69 alin. (1) lit. j) OUG 194/"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Prelungirea șederii pe durata contractului, maximum 2 ani, reduce birocrația",
-            "major": false,
-            "article": "art. I pct. 3 (art. 69 alin. (8) OUG 194/2002)"
+            "text": "Drept de ședere pe durata contractului sportiv, plafonat la 2 ani",
+            "major": true,
+            "article": "art. I pct. 3"
           },
           {
-            "text": "Contractul trebuie încheiat cu o structură înregistrată în Registrul Sportiv",
-            "major": false,
-            "article": "art. I pct. 1 (art. 49 alin. (1) lit. h) OUG 194/2002)"
+            "text": "Legea sportului permite explicit activitatea pe ședere obținută prin contract sportiv",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Contractul trebuie încheiat cu o structură înscrisă în Registrul sportiv",
+            "major": true,
+            "article": "art. I pct. 2"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 8,
-        "removed": 9,
-        "same": 0.2
+        "added": 3,
+        "removed": 4,
+        "same": 0.79
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:24:23.486Z"
+      "schema": 4,
+      "basis": {
+        "a": "2491c868f91e79a6",
+        "b": "9135d6dce7d105ec",
+        "findings": "b23eeecaade8a045",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:43:46.043Z"
     }
   ]
 }

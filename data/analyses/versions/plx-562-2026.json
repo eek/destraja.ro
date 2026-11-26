@@ -1,37 +1,45 @@
 {
   "slug": "plx-562-2026",
   "billId": "PL-x 562/2026",
-  "updatedAt": "2026-10-29T13:08:38.554Z",
+  "updatedAt": "2026-11-26T17:39:29.480Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L341FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Cine îți vinde în euro trebuie să-ți factureze în lei, la cursul BNR",
-      "summaryTlDr": "Lege utilă și simplă: cine îți vinde în euro trebuie să-ți factureze în lei, la cursul BNR, fără adaos ascuns. Are însă două găuri care o pot goli de efect: facturile de «diferențe de curs» și excepția «cu acordul expres». În plus, aplicarea automată pe contractele vechi o expune la CCR.",
+      "plainTitle": "Facturi în lei la cursul BNR, fără adaos, pentru contractele în euro",
+      "summaryTlDr": "Lege utilă pentru cine plătește leasing, avans la apartament sau abonamente cu preț în euro, pentru că interzice adaosul peste cursul BNR. Redactarea are însă găuri care o pot goli de efect: nu prevede nicio amendă, excepția «cu acordul expres al consumatorului» poate intra în contractul-tip, iar regula tranzitorie e lipită greșit în ordonanță.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/60/2/se640.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Facturi în lei la cursul BNR, fără comision, când prețul e în euro",
-      "summaryTlDr": "Lege utilă și fără capcane pentru cetățeni: cine îți vinde în euro trebuie să te factureze în lei la cursul BNR, fără „cursul casei” și fără comision. Textul are însă o portiță (prețul în lei indexat la euro), nu prevede amenzi și aplică regula de drept contractelor în curs, punct vulnerabil la CCR.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Prețurile în euro se facturează în lei la cursul BNR, fără adaos la curs",
+      "summaryTlDr": "Scopul e bun și concret: dispare „cursul casei” cu marjă ascunsă, întâlnit des la leasing, chirii sau apartamente vândute în euro. Textul e însă redactat neglijent: cursul aplicabil e ambiguu, nu e clar ce sancțiune primește cine încalcă regula, se aplică forțat contractelor în curs și nu ține cont de vânzătorii din alte state UE.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,89 +47,80 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio schimbare de fond",
-      "summary": "Textul de acum este același ca inițial. Senatul nu l-a modificat: proiectul s-a considerat adoptat tacit, după expirarea termenului din art. 75 din Constituție. Diferențele sunt doar de redactare, așa că rămân și regula facturării în lei la cursul BNR, și golurile ei.",
+      "headline": "Fără schimbări de fond: Senatul a adoptat tacit proiectul în forma inițială",
+      "summary": "Senatul a adoptat tacit proiectul, cu aceleași reguli: facturi în lei la cursul BNR, fără marje sau comisioane. Diferă doar formulări și o greșeală de scriere nouă („date emiterii”). Riscurile rămân aceleași, inclusiv lipsa amenzilor.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Plata în lei nu stinge expres datoria în euro; pot urma facturi de diferențe",
+            "text": "Acordul expres pentru plata în valută poate fi pus în contractul-tip",
+            "major": true,
+            "article": "art. 18¹ alin. (5)"
+          },
+          {
+            "text": "Nicio amendă: art. 18¹ nu e trecut între contravențiile din OG 21/1992",
             "major": true,
             "article": "art. 18¹"
           },
           {
-            "text": "Prețul în lei indexat la euro după cursul propriu poate scăpa de interdicție",
+            "text": "Nu interzice expres facturile ulterioare de diferență de curs, emise la plată",
+            "major": true,
+            "article": "art. 18¹ alin. (1)-(2)"
+          },
+          {
+            "text": "Ratele la creditele bancare, de regulă fără factură, rămân practic neatinse",
             "major": true,
             "article": "art. 18¹ alin. (1)"
           },
           {
-            "text": "Acordul pentru plata în valută nu trebuie dat separat; o bifă în contract ajunge",
-            "major": true,
-            "article": "art. 18¹ alin. (5)"
-          },
-          {
-            "text": "La plata în valută, consumatorul suportă oricum marja de schimb a propriei bănci",
-            "major": true,
-            "article": "art. 18¹ alin. (5)"
-          },
-          {
-            "text": "Aplicarea de drept la contractele în derulare după 90 de zile riscă neconstituționalitatea",
+            "text": "Aplicarea de drept contractelor în executare schimbă echilibrul economic convenit",
             "major": true,
             "article": "art. 70 alin. (4)"
           },
           {
-            "text": "Art. 70 spune „comercianți” și „prezenta lege” și ar trebui să fie art. II",
-            "major": false,
-            "article": "art. 70"
-          },
-          {
-            "text": "Greșeală de redactare: „date emiterii” în loc de „datei emiterii”",
+            "text": "Formula cursului BNR e ambiguă și conține greșeala de redactare „date emiterii”",
             "major": false,
             "article": "art. 18¹ alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Factura către consumator se emite în lei, la cursul BNR al zilei lucrătoare precedente",
+            "text": "Facturi în lei pentru contractele cu preț în valută, la cursul BNR",
             "major": true,
             "article": "art. 18¹ alin. (1)-(2)"
           },
           {
-            "text": "Interzice marjele, adaosurile și comisioanele aplicate peste cursul BNR",
+            "text": "Interzise marjele și comisioanele la curs, frecvente la leasing, chirii, imobiliare",
             "major": true,
             "article": "art. 18¹ alin. (3)"
           },
           {
-            "text": "Contractele în derulare se modifică prin act adițional, fără costuri pentru consumator",
+            "text": "Contractele în derulare se aliniază în 90 de zile, fără costuri pentru consumator",
             "major": true,
-            "article": "art. 70 alin. (3)"
+            "article": "art. 70 alin. (2)-(3)"
           },
           {
-            "text": "Consumatorul trebuie informat clar, înainte de contract, despre modul de facturare",
+            "text": "Consumatorul e informat clar, înainte de contract, despre modul de facturare",
             "major": false,
             "article": "art. 18¹ alin. (4)"
-          },
-          {
-            "text": "Excepția pentru plata în valută e limitată la cazurile permise de lege",
-            "major": false,
-            "article": "art. 18¹ alin. (5)"
-          },
-          {
-            "text": "Contractele aflate în derulare își păstrează valabilitatea",
-            "major": false,
-            "article": "art. 70 alin. (1)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 11,
-        "removed": 12,
-        "same": 0.21
+        "added": 7,
+        "removed": 7,
+        "same": 0.56
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:08:38.554Z"
+      "schema": 4,
+      "basis": {
+        "a": "043f71b2e8e839c6",
+        "b": "2d77a149d67ac4ee",
+        "findings": "54f507f81b63a6f3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:39:29.480Z"
     }
   ]
 }

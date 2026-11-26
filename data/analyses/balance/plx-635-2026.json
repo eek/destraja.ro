@@ -1,48 +1,61 @@
 {
   "slug": "plx-635-2026",
   "billId": "Pl-x 635/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T11:19:14.840Z",
-  "inputHash": "da9bafb114fd",
-  "riskScore": 7,
-  "summary": "Problematică în întregime: abrogă legea semnăturii electronice fără a pune nimic în loc, creând un vid legislativ național major.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:29:04.181Z",
+  "inputHash": "179449dda713",
+  "riskScore": 7.3,
+  "input": {
+    "textChars": 758,
+    "memoChars": 60000,
+    "baseline": {
+      "file": "data/baseline/plx-635-2026.json",
+      "key": "9d1e5429520ce5e4",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O abrogare problematică în ansamblu: elimină și reguli utile, fără înlocuitori sau tranziție, iar avantajele declarate nu sunt concretizate.",
   "good": [],
   "bad": [
     {
-      "text": "Abrogă integral Legea nr. 214/2024 fără a pune nimic în loc, iar vechea Lege nr. 455/2001 nu reintră în vigoare, lăsând domeniul semnăturii electronice fără cadru legal național.",
-      "article": "art. unic",
+      "text": "Elimină contravențiile și amenzile din lege, deși art. 16 eIDAS cere sancțiuni efective. Poate opri și sancționarea faptelor anterioare; lipsa unor sancțiuni adecvate expune România unei proceduri de încălcare a dreptului UE.",
+      "article": "Articol unic",
       "quote": "Legea nr. 214/2024 privind utilizarea semnăturii electronice, a mărcii temporale și prestarea serviciilor de încredere bazate pe acestea, publicată în Monitorul Oficial al României, Partea I, nr. 647 din data de 8 iulie 2024, se abrogă.",
       "weight": 3
     },
     {
-      "text": "Elimină desemnarea autorității naționale de supraveghere și sancțiunile obligatorii cerute de Regulamentul UE eIDAS, expunând România la procedura de infringement.",
-      "article": "art. unic",
+      "text": "Elimină regulile de supraveghere și temeiurile normelor de aplicare fără înlocuitori, riscând blocarea controalelor și autorizărilor. Nu dispar automat toate atribuțiile ADR, dar continuitatea cerută de eIDAS nu este asigurată.",
+      "article": "Articol unic",
       "quote": "Legea nr. 214/2024 privind utilizarea semnăturii electronice, a mărcii temporale și prestarea serviciilor de încredere bazate pe acestea, publicată în Monitorul Oficial al României, Partea I, nr. 647 din data de 8 iulie 2024, se abrogă.",
       "weight": 3
     },
     {
-      "text": "Anulează regulile care dau valoare de înscris sub semnătură privată semnăturilor electronice avansate și simple, împingând firmele și cetățenii spre semnături calificate scumpe.",
-      "article": "art. unic",
-      "quote": null,
+      "text": "Dispar regulile speciale care dau unor semnături avansate sau simple valoarea semnăturii de mână, ceea ce poate scumpi tranzacțiile și provoca litigii. Echivalența semnăturii calificate și celelalte garanții eIDAS rămân.",
+      "article": "Articol unic",
+      "quote": "Legea nr. 214/2024 privind utilizarea semnăturii electronice, a mărcii temporale și prestarea serviciilor de încredere bazate pe acestea, publicată în Monitorul Oficial al României, Partea I, nr. 647 din data de 8 iulie 2024, se abrogă.",
       "weight": 3
     },
     {
-      "text": "Șterge obligația instituțiilor publice de a primi documente semnate electronic, inclusiv pe e-mail când portalul nu funcționează, precum și amenzile pentru refuzul acestora.",
-      "article": "art. unic",
+      "text": "Abrogarea produce efecte la trei zile de la publicare, fără reguli de trecere pentru procedurile în curs sau timp distinct pentru adaptare. Legile anterior abrogate nu reînvie; eIDAS și dreptul general continuă să se aplice.",
+      "article": "Articol unic",
       "quote": "Legea nr. 214/2024 privind utilizarea semnăturii electronice, a mărcii temporale și prestarea serviciilor de încredere bazate pe acestea, publicată în Monitorul Oficial al României, Partea I, nr. 647 din data de 8 iulie 2024, se abrogă.",
       "weight": 2
     },
     {
-      "text": "Nu prevede nicio perioadă de tranziție sau reguli pentru procedurile în curs, abrogarea aplicându-se brusc, la doar 3 zile de la publicarea în Monitorul Oficial.",
-      "article": "art. unic",
-      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
+      "text": "Motivarea cere revizuiri, dar legea elimină totul. Invocă greșit eIDAS ca interdicție a regulilor naționale pentru sisteme închise și efectele semnăturilor necalificate; aceste argumente nu justifică abrogarea totală.",
+      "article": "Articol unic; expunerea de motive, secțiunea a 2-a pct. 4, 5, 7, 9 și 10",
+      "quote": null,
       "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 5,
-    "verified": 4
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

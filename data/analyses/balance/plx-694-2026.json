@@ -1,54 +1,75 @@
 {
   "slug": "plx-694-2026",
   "billId": "PL-x 694/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T11:20:57.281Z",
-  "inputHash": "ee5bd7dbfa30",
-  "riskScore": 7.3,
-  "summary": "Un proiect cu scop declarat antifraudă, dar redactat defectuos de la un capăt la altul, care penalizează și tranzacțiile reale dintre firmele românești.",
-  "good": [],
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:34:45.004Z",
+  "inputHash": "9bc1b9d54cbb",
+  "riskScore": 7,
+  "input": {
+    "textChars": 1378,
+    "memoChars": 6511,
+    "baseline": {
+      "file": "data/baseline/plx-694-2026.json",
+      "key": "a7523ed0559ed19a",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul poate proteja baza impozabilă, însă ambele măsuri fiscale necesită rescriere, iar termenul de aplicare nu asigură predictibilitatea fiscală.",
+  "good": [
+    {
+      "text": "Plafonul suplimentar poate reduce sumele deduse pentru finanțările din grup, protejând baza impozabilă din România. Acoperirea costurilor echivalente și a majorărilor îngreunează ocolirea plafonului prin redenumirea plăților.",
+      "article": "art. I pct. 1 — art. 25 alin. (3) lit. o)",
+      "quote": "dobânzile și alte costuri echivalente dobânzii din punct de vedere economic, precum și majorările de întârziere aferente creditelor contractate intra-grup",
+      "weight": 2
+    }
+  ],
   "bad": [
     {
-      "text": "Interzice total deducerea cheltuielilor cu managementul, consultanța, asistența și licențele sau mărcile între firme din același grup, chiar dacă serviciile sunt reale și la preț corect.",
-      "article": "art. I pct. 2",
+      "text": "Relația de grup devine motiv de refuz al deducerii chiar pentru servicii reale la preț de piață, inclusiv între firme românești. Apar riscuri de dublă impunere economică și de restrângere disproporționată a libertății de stabilire în UE.",
+      "article": "art. I pct. 2 — art. 25 alin. (4) lit. w)",
       "quote": "cheltuielile privind serviciile de management, consultanță, asistență sau transferul drepturilor de proprietate intelectuală ce sunt obiect al unor contracte intra-grup.",
       "weight": 3
     },
     {
-      "text": "Produce dublă impozitare între firme românești din același grup: prestatorul plătește impozit pe încasări, iar beneficiarul nu poate scădea costul, fiind lovite direct și IMM-urile.",
-      "article": "art. I pct. 2",
+      "text": "Nu definește „intra-grup” și legătura cu persoanele afiliate, întinderea „asistenței” ori dacă transferul proprietății intelectuale include licențe, redevențe sau amortizare. Aplicarea poate varia între controale fiscale.",
+      "article": "art. I pct. 1 și 2 — art. 25 alin. (3) lit. o) și alin. (4) lit. w)",
       "quote": "cheltuielile privind serviciile de management, consultanță, asistență sau transferul drepturilor de proprietate intelectuală ce sunt obiect al unor contracte intra-grup.",
       "weight": 3
     },
     {
-      "text": "Plafonează dobânda deductibilă la „dobânda medie plus cel mult 1%” din țara creditorului, fără să precizeze instituția care o calculează, moneda, durata creditului sau riscul debitorului.",
-      "article": "art. I pct. 1",
+      "text": "Nu precizează sursa, perioada, moneda și scadența dobânzii medii, cine fixează marja sau dacă 1% este un punct procentual. Nu explică transformarea ratei în plafon comun pentru dobânzi, costuri echivalente și majorări.",
+      "article": "art. I pct. 1 — art. 25 alin. (3) lit. o)",
       "quote": "în limita dobânzii medii plus o marjă fixă de cel mult 1% practicate pentru credite acordate pe piața financiară din statul de rezidență al creditorului.",
       "weight": 3
     },
     {
-      "text": "Se suprapune peste regulile existente din Codul fiscal privind prețurile între firme afiliate și plafonarea dobânzilor, fără să stabilească în ce ordine se aplică aceste limite.",
-      "article": "art. I pct. 1 și 2",
+      "text": "Aplicarea la 1 ianuarie 2027 nu asigură termenul fiscal obișnuit de șase luni prevăzut de art. 4 din Codul fiscal. Lipsesc regulile de tranziție pentru contractele existente, inclusiv pentru finanțări și licențe.",
+      "article": "art. II",
+      "quote": "Prevederile prezentei legi intră în vigoare la data de 1 ianuarie 2027.",
+      "weight": 3
+    },
+    {
+      "text": "Dobânzile sunt deja limitate prin lit. h), care trimite la art. 40^2. Proiectul adaugă un plafon fără să clarifice ordinea calculelor și dacă sumele respinse prin acesta pot beneficia de reportarea din regimul existent.",
+      "article": "art. I pct. 1 — art. 25 alin. (3) lit. o)",
       "quote": "cheltuielile privind dobânzile și alte costuri echivalente dobânzii din punct de vedere economic, precum și majorările de întârziere aferente creditelor contractate intra-grup",
+      "lawQuote": "h) cheltuielile cu dobânzile și alte costuri echivalente dobânzii din punct de vedere economic, potrivit art. 40^2;",
       "weight": 2
     },
     {
-      "text": "Folosește termenul „intra-grup”, care nu este definit în Codul fiscal (unde există doar noțiunea de „persoane afiliate”), lăsând neclar căror firme li se aplică interdicțiile.",
-      "article": "art. I pct. 1 și 2",
-      "quote": "cheltuielile privind serviciile de management, consultanță, asistență sau transferul drepturilor de proprietate intelectuală ce sunt obiect al unor contracte intra-grup.",
+      "text": "Raportarea la țara creditorului poate produce plafoane diferite pentru împrumuturi comparabile și nepotriviri cu moneda finanțării. Alegerea unui creditor dintr-o țară cu dobânzi mari poate permite deduceri mai mari.",
+      "article": "art. I pct. 1 — art. 25 alin. (3) lit. o)",
+      "quote": "practicate pentru credite acordate pe piața financiară din statul de rezidență al creditorului.",
       "weight": 2
-    },
-    {
-      "text": "Supune majorările de întârziere aceluiași plafon ca dobânda obișnuită a creditului, deși penalitățile pentru neplata la timp au alt rol decât costul curent al împrumutului.",
-      "article": "art. I pct. 1",
-      "quote": "majorările de întârziere aferente creditelor contractate intra-grup, în limita dobânzii medii plus o marjă fixă de cel mult 1% practicate pentru credite acordate pe piața financiară din statul de rezidență al creditorului.",
-      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 6,
-    "verified": 6
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

@@ -1,265 +1,248 @@
 {
   "slug": "plx-654-2026",
   "billId": "PL-x 654/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:09:21.507Z",
-  "inputHash": "321be3d591a6",
-  "riskScore": 6,
-  "summary": "Un scop legitim, cu instrumente utile contra falselor iazuri și pentru refacerea mediului, stricat de mai multe prevederi sancționatorii și tranzitorii prost croite, nu de una singură.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:36:51.362Z",
+  "inputHash": "95eba0912850",
+  "riskScore": 7,
+  "input": {
+    "textChars": 30334,
+    "memoChars": 21733,
+    "baseline": {
+      "file": "data/baseline/plx-654-2026.json",
+      "key": "d735500c5e4c5f8a",
+      "articlesShown": 12,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul aduce măsuri utile împotriva exploatărilor ilegale și pentru refacerea mediului, dar are mai multe defecte grave care cer corectări distincte, nu eliminarea unei singure prevederi.",
   "good": [
     {
-      "text": "Pune un termen ferm de 2 ani pentru iazurile și lacurile din care se scot agregate, cu obligația de a le termina, de a le pune în funcțiune și de a reface terenul.",
-      "article": "art. I pct. 2 (art. 48¹ alin. (1) și (3) Legea apelor)",
-      "quote": "se realizează în termen de maximum 2 ani de la data emiterii avizului de gospodărire a apelor",
+      "text": "Iazurile și lacurile cu extracție au termen de 2 ani, prelungibil o singură dată cu maximum 2 ani, și obligații sancționabile de finalizare și refacere. Pentru avizele vechi se acordă un an de tranziție.",
+      "article": "art. I pct. 2 și 6; art. II alin. (1)",
+      "quote": "Lucrările de înființare de iazuri piscicole și lacuri de agrement, care presupun și exploatarea agregatelor minerale, se realizează în termen de maximum 2 ani de la data emiterii avizului de gospodărire a apelor.",
       "weight": 3
     },
     {
-      "text": "Garanția pentru refacerea mediului devine anuală, nu poate fi mai mică decât costul lucrărilor din acel an și se actualizează cu inflația, deci banii chiar ajung pentru refacere.",
-      "article": "art. III pct. 6 (art. 20¹ alin. (4) Legea minelor)",
+      "text": "Garanția pentru refacerea mediului exista deja; proiectul impune constituirea anuală, un minim raportat la lucrări și actualizarea cu inflația, reducând riscul ca ecologizarea să ajungă în sarcina contribuabililor.",
+      "article": "art. III pct. 5–6 — art. 20 alin. (4) și art. 20¹",
       "quote": "Garanția financiară pentru refacerea mediului anuală nu poate fi mai mică decât valoarea lucrărilor de refacere a mediului aferente anului respectiv și se actualizează anual cu rata inflației.",
+      "lawQuote": "Titularul licenței de exploatare constituie o garanție financiară pentru refacerea mediului, în conformitate cu instrucțiunile tehnice emise de autoritatea competentă și de reglementare.",
       "weight": 3
     },
     {
-      "text": "Dacă firma pleacă fără să refacă terenul, statul încasează garanția și face singur lucrările prin achiziție publică. Așa costul nu mai cade pe comunitate.",
-      "article": "art. III pct. 10 (art. 31¹ alin. (1) și (3) Legea minelor)",
-      "quote": "autoritatea competentă și de reglementare execută garanția financiară de refacere a mediului",
+      "text": "La încetarea concesiunii, autoritatea execută garanția pentru lucrările neefectuate și sumele pentru monitorizare. Pentru operatorii privați, contractează refacerea prin achiziție publică și primește 20 de posturi.",
+      "article": "art. III pct. 10 — art. 31¹",
+      "quote": "autoritatea competentă și de reglementare execută garanția financiară de refacere a mediului, precum și suma reprezentând contravaloarea programului de monitorizare a factorilor de mediu postînchidere",
       "weight": 3
     },
     {
-      "text": "Interzice iazurile și lacurile de agrement în parcuri naturale, rezervații și situri Natura 2000.",
-      "article": "art. I pct. 2 (art. 48¹ alin. (5) Legea apelor)",
+      "text": "Interzice construirea și exploatarea iazurilor piscicole și lacurilor de agrement în categoriile de arii protejate indicate, prevenind excavările și afectarea habitatelor în aceste zone.",
+      "article": "art. I pct. 2 — art. 48¹ alin. (5)",
       "quote": "Este interzisă construirea și exploatarea de iazuri piscicole sau a lacurilor de agrement în ariile naturale protejate",
       "weight": 3
     },
     {
-      "text": "Depășirea termenelor și neterminarea iazului devin contravenții din categoria cea mai gravă, deci falsul iaz nu mai rămâne nesancționat.",
-      "article": "art. I pct. 6 (art. 87 pct. 71 Legea apelor)",
-      "quote": "nerespectarea termenelor prevăzute la art.48¹ alin.(1) și (2), neîndeplinirea obligației prevăzute la alin. (3), precum și a interdicției prevăzute la alin.(5)",
+      "text": "Mineritul fără titlu, deja infracțiune, trece de la 6 luni–3 ani la 1–5 ani ori amendă. Sunt incriminate și exploatarea terenurilor indicate, depășirile peste 7% și funcționarea iazurilor fără autorizație de mediu.",
+      "article": "art. I pct. 11 — art. 95¹; art. III pct. 14 — art. 57 alin. (2)–(4)",
+      "quote": "prin depășirea cu mai mult de 7% din suprafața perimetrului prevăzut în permis/licență constituie infracțiune și se pedepsește cu închisoare de la 1 an la 5 ani ori cu amendă.",
+      "lawQuote": "constituie infracțiune și se pedepsește cu închisoare de la 6 luni la 3 ani ori cu amendă.",
+      "weight": 3
+    },
+    {
+      "text": "Confiscarea mijloacelor folosite și amenzile mai mari cresc costul extracției ilegale și al poluării. Refuzul accesului controlorilor minieri primește o sancțiune expresă de 100.000–300.000 lei.",
+      "article": "art. I pct. 8, 10–11; art. III pct. 13–14 și 16",
+      "quote": "d) de la 100.000 la 300.000 lei, pentru încălcarea obligațiilor stabilite la art.39 alin. (1) lit. u) și v);",
+      "lawQuote": "cu amendă de la 75.000 lei la 80.000 lei, pentru persoane juridice",
       "weight": 2
     },
     {
-      "text": "Firmele condamnate pentru minerit ilegal nu pot primi acte noi timp de 5 ani, socotiți de la condamnarea definitivă. E o interdicție corectă, care respectă prezumția de nevinovăție.",
-      "article": "art. III pct. 16 (art. 58¹ alin. (3) Legea minelor)",
-      "quote": "nu pot obține un nou act de reglementare în domeniul activităților miniere pentru o perioadă de 5 ani de la data rămânerii definitive a hotărârii",
+      "text": "În minerit, interdicția de 5 ani începe după condamnarea definitivă și trebuie verificată înaintea unui nou act. La ape, includerea afiliaților și a noilor firme cu beneficiari comuni îngreunează ocolirea interdicției.",
+      "article": "art. I pct. 2 — art. 48¹ alin. (6)–(7); art. III pct. 16 — art. 58¹ alin. (3)–(5",
+      "quote": "pentru o perioadă de 5 ani de la data rămânerii definitive a hotărârii prin care a fost stabilită pedeapsa.",
       "weight": 2
     },
     {
-      "text": "Exploatarea care iese cu peste 7% din perimetrul aprobat devine infracțiune. Limita e clară și măsurabilă.",
-      "article": "art. III pct. 14 (art. 57 alin. (4) Legea minelor)",
-      "quote": "prin depășirea cu mai mult de 7% din suprafața perimetrului prevăzut în permis/licență constituie infracțiune",
+      "text": "Prelungirea licenței cere acum un act de mediu valabil. Lipsa actelor esențiale, inclusiv a autorizației de apă, permite anularea fără amenda prealabilă cerută de actualul art. 34.",
+      "article": "art. III pct. 3–4 și 11–12 — art. 20 alin. (2), art. 34 și 34¹",
+      "quote": "c) titularul nu mai deține acord și/sau autorizație privind protecția mediului și/sau de protecție a muncii ori autorizația de gospodărire a apelor;",
+      "lawQuote": "Autoritatea competentă și de reglementare anulează licența/permisul titularului sancționat contravențional, în termen de 30 de zile de la primirea notificării, când constată că:",
       "weight": 2
     },
     {
-      "text": "Licența de exploatare se prelungește doar dacă firma a făcut lucrările avizate și are act de mediu valabil.",
-      "article": "art. III pct. 3-4 (art. 20 alin. (2) lit. b)-c) Legea minelor)",
-      "quote": "să dețină act de reglementare emis de autoritatea competentă în domeniul protecției mediului, în vigoare la data solicitării prelungirii.",
+      "text": "Înregistrarea controalelor și a accesului în exploatări produce probe și poate descuraja abuzurile. Pentru înregistrările autorităților există limitarea scopului și ștergere după 6 luni, cu excepția probelor judiciare.",
+      "article": "art. I pct. 9; art. III pct. 13 lit. w) și pct. 17",
+      "quote": "Se interzice prelucrarea datelor cu caracter personal conținute de imaginile fotografice ori înregistrările audio și/sau video în alte scopuri decât cele în care au fost colectate",
       "weight": 2
     },
     {
-      "text": "Refacerea mediului și accesul controlorilor devin obligații exprese ale titularului, cu amenzi de 100.000–300.000 lei.",
-      "article": "art. III pct. 13-14 (art. 39 alin. (1) lit. u)-v), art. 57 alin. (1) lit. d) Leg",
-      "quote": "să execute lucrările de refacere a mediului conform proiectului tehnic aprobat de autoritatea competentă pentru protecția mediului",
+      "text": "Programul de explorare poate fi adaptat cu aprobare, fără reducerea volumelor și cu proiect de mediu refăcut. Rapoartele, deja obligatorii, trebuie acum să justifice prin documente valoarea lucrărilor.",
+      "article": "art. III pct. 1–2 — art. 16 alin. (2¹)–(2⁴) și alin. (4)",
+      "quote": "Volumele fizice și valorice ale programului de explorare modificat nu pot fi inferioare celor negotiate la încheierea licenței și trebuie să acopere integral perioada rămasă din durata licenței.",
+      "lawQuote": "rapoarte semestriale și anuale privind activitatea desfășurată și cheltuielile aferente acesteia",
       "weight": 2
     },
     {
-      "text": "Licența se anulează dacă firma pierde autorizația de mediu, de protecția muncii sau de gospodărire a apelor.",
-      "article": "art. III pct. 12 (art. 34¹ lit. c) Legea minelor)",
-      "quote": "titularul nu mai deține acord și/sau autorizație privind protecția mediului și/sau de protecție a muncii ori autorizația de gospodărire a apelor",
+      "text": "Sancționarea stocurilor de peste 20 m³ fără acte de proveniență oferă un instrument de urmărire a agregatelor și poate îngreuna comercializarea materialelor extrase ilegal.",
+      "article": "art. I pct. 5 și 8 — art. 87 pct. 5¹ și art. 88 alin. (1) lit. a)",
+      "quote": "depozitarea/stocarea de aggregate minerale, fără acte de proveniență, în cantități mai mari de 20 m³ în cazul persoanelor fizice și juridice;",
       "weight": 2
     },
     {
-      "text": "Roca scoasă la construcția unor obiective autorizate poate fi valorificată legal, cu redevență plătită statului, doar pe durata lucrării și doar pe terenul titularului.",
-      "article": "art. III pct. 9 (art. 28² alin. (2)-(4) Legea minelor)",
-      "quote": "titularul autorizației de construire este obligat la plata redevenței miniere și taxei pe activitatea minieră",
+      "text": "Pe lângă terții deja admiși, și titularul poate primi permis pentru alte resurse din perimetru, cu studiu de impact. Rocile rezultate din investiții pot fi valorificate cu taxe, capacitate tehnică și durată limitată.",
+      "article": "art. III pct. 7–9 — art. 25 alin. (1¹) și (3), art. 28²",
+      "quote": "Acordarea dreptului de exploatare în condițiile prevăzute la alin.(1¹) și (2) se poate face numai prin permis de exploatare, în condițiile prezentei legi și pe baza unui studiu privind impactul activităților miniere.",
+      "lawQuote": "unor persoane juridice, altele decât titularul licenței, dreptul de explorare și/sau exploatare pentru alte resurse minerale, cu acordul titularului.",
       "weight": 2
     },
     {
-      "text": "Tariful pentru apa iazului se plătește integral înainte de emiterea avizului, deci statul nu mai rămâne cu creanțe neîncasate.",
-      "article": "art. I pct. 4 (art. 50 alin. (2¹) Legea apelor)",
-      "quote": "Tariful se achită integral de către solicitant anterior emiterii avizului, iar dovada achitării constituie condiție obligatorie pentru emiterea acestuia.",
-      "weight": 2
-    },
-    {
-      "text": "Definește clar beneficiarul real și persoana afiliată prin trimitere la legi existente. Ajută la oprirea ocolirii sancțiunilor prin firme noi.",
-      "article": "art. I pct. 13 (anexa nr. 1 pct. 95-96 Legea apelor)",
-      "quote": "beneficiar real: astfel cum este definit potrivit dispozițiilor art. 4 din Legea nr.129/2019",
+      "text": "Pe lângă tarifele de avizare existente, proiectul cere plata anticipată aferentă volumului de apă și înscrierea tarifului în aviz, făcând obligația vizibilă și reducând riscul de neîncasare.",
+      "article": "art. I pct. 4 — art. 50 alin. (2¹)",
+      "quote": "avizul va cuprinde în mod expres tariful fix stabilit pe m³, aferent volumului de apă necesar conform planului avizat.",
+      "lawQuote": "Pentru serviciile de autorizare sau de avizare a lucrărilor, prevăzute la art. 48 și 54, se percep tarife care se stabilesc în condițiile legii.",
       "weight": 1
     },
     {
-      "text": "Controalele Apelor Române și ale ANRMPSG sunt filmate, cu păstrare 6 luni, distrugere ulterioară și respectarea GDPR. Asta protejează și cetățeanul, și controlorul.",
-      "article": "art. I pct. 9 (art. 90¹) și art. III pct. 17 (art. 59¹ Legea minelor)",
-      "quote": "La împlinirea acestui termen, imaginile și/sau înregistrările se distrug, prin proceduri irreversible.",
-      "weight": 1
-    },
-    {
-      "text": "Camerele obligatorii la intrarea în perimetrul minier permit verificarea ulterioară a cantităților scoase și a transporturilor.",
-      "article": "art. III pct. 13 (art. 39 alin. (1) lit. w) Legea minelor)",
-      "quote": "să păstreze înregistrările pe o perioadă de 6 luni de la data obținerii acestora",
-      "weight": 1
-    },
-    {
-      "text": "Rapoarte semestriale, anuale și finale, justificate prin documente, despre lucrările de explorare. Asta înseamnă mai multă transparență.",
-      "article": "art. III pct. 2 (art. 16 alin. (4) Legea minelor)",
-      "quote": "rapoarte semestriale și anuale privind lucrările executate și valoarea acestora, justificată prin documente",
-      "weight": 1
-    },
-    {
-      "text": "Programul de explorare poate fi modificat, dar fără a reduce volumele și valorile asumate inițial.",
-      "article": "art. III pct. 1 (art. 16 alin. (2¹) Legea minelor)",
-      "quote": "Volumele fizice și valorice ale programului de explorare modificat nu pot fi inferioare celor negotiate la încheierea licenței",
-      "weight": 1
-    },
-    {
-      "text": "Spune clar că iazurile, lacurile de agrement și stațiile de sortare-concasare sunt lucrări pe ape care au nevoie de aviz.",
-      "article": "art. I pct. 1 (art. 48 alin. (1) lit. b) Legea apelor)",
-      "quote": "iazuri piscicole, lacuri de agrement, centrale hidroelectrice, folosințe hidromecanice, amenajări pentru navigație",
-      "weight": 1
-    },
-    {
-      "text": "Normele tehnice pentru iazuri se stabilesc prin ordin comun, cu termen de 180 de zile.",
-      "article": "art. I pct. 3 (art. 49¹) și art. II alin. (3)",
-      "quote": "aspectele tehnice de realizare a iazurilor piscicole și a lacurilor de agrement se stabilesc prin ordin comun",
+      "text": "Stațiile de sortare-spălare-concasare sunt numite expres, iar cerințele tehnice pentru iazuri și lacuri vor fi stabilite unitar. Piscicultura și agrementul erau deja reglementate, nu sunt introduse pentru prima dată.",
+      "article": "art. I pct. 1 și 3; art. II alin. (3)",
+      "quote": "poduri plutitoare, stații de sortare-spălare-concasare, amenajări balneare, turistice sau pentru agrement, alte lucrări de acest fel;",
+      "lawQuote": "amenajări piscicole, centrale hidroelectrice, folosințe hidromecanice, amenajări pentru navigație, plutărit și flotaj, poduri plutitoare, amenajări balneare, turistice sau pentru agrement",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "După un an, încetează toate avizele de gospodărire a apelor emise înainte, nu doar cele pentru iazuri. Pot cădea și avizele pentru apă potabilă, irigații sau hidrocentrale.",
-      "article": "art. II alin. (2)",
-      "quote": "La expirarea termenului de un an prevăzut la alin.(1), valabilitatea avizelor de gospodărire a apelor emise anterior intrării în vigoare a prezentei legi încetează de drept.",
-      "weight": 3
-    },
-    {
-      "text": "Contestarea în instanță nu mai oprește executarea pentru nicio amendă din Legea apelor, inclusiv cele de 500.000 lei și confiscările. Plătești sau pierzi utilajul înainte să judece cineva.",
-      "article": "art. I pct. 7 (art. 87¹ Legea apelor)",
+      "text": "Plângerea nu suspendă nicio sancțiune din Legea apelor, inclusiv confiscările obligatorii pentru lista extinsă de fapte. Terții, inclusiv firmele de leasing, pot contesta, dar nu au garanții speciale contra executării imediate.",
+      "article": "art. I pct. 7 și 10 — art. 87¹ și art. 91 alin. (3)",
       "quote": "plângerea nu suspendă executarea în cazul sancțiunilor contravenționale prevăzute în prezenta lege.",
+      "lawQuote": "Contravențiilor prevăzute de prezenta lege le sunt aplicabile dispozițiile Ordonanței Guvernului nr. 2/2001 privind regimul juridic al contravențiilor",
       "weight": 3
     },
     {
-      "text": "Interdicția de 5 ani pentru avize noi curge de la aplicarea amenzii, nu de la confirmarea ei de instanță. O sancțiune anulată ulterior poate distruge o firmă.",
-      "article": "art. I pct. 2 (art. 48¹ alin. (6) teza I Legea apelor)",
-      "quote": "nu pot obține, timp de 5 ani de la data aplicării sancțiunii, un nou aviz de gospodărire a apelor pentru orice tip de exploatare a agregatelor minerale",
+      "text": "După un an încetează literal toate avizele anterioare, inclusiv pentru infrastructură și apă-canal. Regula contrazice termenele acordate avizelor recente; nu anulează automat autorizațiile de funcționare.",
+      "article": "art. II alin. (1)–(2)",
+      "quote": "La expirarea termenului de un an prevăzut la alin.(1), valabilitatea avizelor de gospodărire a apelor emise anterior intrării în vigoare a prezentei legi încetează de drept.",
+      "lawQuote": "Punerea în funcțiune sau exploatarea acestor lucrări se face numai în baza autorizației de gospodărire a apelor",
       "weight": 3
     },
     {
-      "text": "Licența se anulează abia după ce titularul prezintă dovada refacerii mediului. Cine nu reface terenul își poate păstra licența la nesfârșit, chiar dacă nu plătește redevențe.",
-      "article": "art. III pct. 12 (art. 34² alin. (2) Legea minelor)",
+      "text": "Anularea în 30 de zile depinde, aproape mereu, de dovada ecologizării adusă de titular. Refuzul acestuia poate bloca anularea și executarea garanției legate de încetarea concesiunii; excepția acoperă doar art. 34¹ lit. a).",
+      "article": "art. III pct. 10–12 — art. 31¹ și art. 34–34²",
       "quote": "Decizia de anulare a licenței/permisului se emite după prezentarea de către titular a documentului de atestare a execuției lucrărilor de refacere a mediului, cu excepția cazurilor prevăzute la art. 34¹ lit. a).",
+      "lawQuote": "anulează licența/permisul titularului sancționat contravențional, în termen de 30 de zile de la primirea notificării",
       "weight": 3
     },
     {
-      "text": "Peste 20 m³ de nisip sau balast fără acte de proveniență înseamnă amendă de 25.000–30.000 lei pentru o persoană. Actele nu sunt definite, nici cât timp trebuie păstrate.",
-      "article": "art. I pct. 5 (art. 87 pct. 5¹) și pct. 8 (art. 88 alin. (1) lit. a) Legea apelo",
-      "quote": "depozitarea/stocarea de aggregate minerale, fără acte de proveniență, în cantități mai mari de 20 m³ în cazul persoanelor fizice și juridice",
+      "text": "Interdicția de 5 ani pornește de la sancțiune ori suspendare/retragere, fără hotărâre definitivă, și atinge afiliați fără vinovăție proprie. Nu clarifică folosirea sancțiunilor vechi sau efectul anulării lor.",
+      "article": "art. I pct. 2 și 13 — art. 48¹ alin. (6)–(7), anexa nr. 1 pct. 95–96",
+      "quote": "Persoanele juridice sancționate pentru neîndeplinirea obligațiilor prevăzute în prezentul articol nu pot obține, timp de 5 ani de la data aplicării sancțiunii, un nou aviz de gospodărire a apelor pentru orice tip de exploatare a agregatelor minerale.",
       "weight": 3
     },
     {
-      "text": "Noua definiție a agregatelor le limitează la cele din albii, maluri și țărm. Exact agregatele din terasă, scoase la falsele iazuri, ar putea rămâne în afara legii.",
-      "article": "art. I pct. 12 (anexa nr. 1 pct. 4 Legea apelor)",
-      "quote": "existente în albiile si malurile cursurilor de apă, ale lacurilor, precum și pe țărmul mării",
+      "text": "Amenzile firmelor la ape cresc de la 25.000–80.000 la 150.000–500.000 lei, inclusiv pentru pășunat ori date; ale persoanelor fizice rămân neschimbate. Majorările, inclusiv în minerit, nu sunt calibrate după mărimea firmei.",
+      "article": "art. I pct. 8 — art. 88 alin. (1); art. III pct. 14 — art. 57 alin. (1)",
+      "quote": "cu amendă de la 250.000 la 500.000 lei pentru persoane juridice și de la 25.000 lei la 30.000 lei pentru persoane fizice",
+      "lawQuote": "cu amendă de la 25.000 lei la 30.000 lei, pentru persoane juridice",
+      "weight": 3
+    },
+    {
+      "text": "Interdicția din ariile protejate acoperă și exploatarea iazurilor existente, fără tranziție expresă. Nici ea, nici finalizarea impusă avizelor vechi nu sunt limitate clar la obiectivele cu extracție de agregate.",
+      "article": "art. I pct. 2 — art. 48¹ alin. (5); art. II alin. (1)",
+      "quote": "Este interzisă construirea și exploatarea de iazuri piscicole sau a lacurilor de agrement în ariile naturale protejate",
+      "weight": 3
+    },
+    {
+      "text": "Nu e clar dacă garanția anuală acoperă și degradările acumulate, nu doar lucrările anului. Refacerea publică e limitată la garanțiile disponibile, iar mecanismul de executare nu menționează expres permisele.",
+      "article": "art. III pct. 6 și 10 — art. 20¹ și art. 31¹",
+      "quote": "în baza unui acord-cadru încheiat conform legii și aprobat prin hotărâre a Guvernului, în limita garanțiilor de refacere a mediului disponibile.",
+      "lawQuote": "să mențină pe toată perioada exploatării garanția financiară pentru refacerea mediului;",
+      "weight": 3
+    },
+    {
+      "text": "Permisul simplificat pentru roci scoase la investiții nu are plafon de volum și nu limitează expres extracția la necesarul lucrării. O construcție pretext poate facilita extracții ample; regulile generale de mediu rămân aplicabile.",
+      "article": "art. III pct. 9 — art. 28²",
+      "quote": "exploatarea rocilor utilizabile în construcții, rezultate în urma realizării unor obiective de investiții, pentru care s-a obținut autorizație de construire, este permisă în baza unui permis de exploatare, emis în baza unei documentații simplificate",
       "weight": 2
     },
     {
-      "text": "Interdicția se întinde automat la firme afiliate sau cu beneficiar real comun, fără să se dovedească implicarea lor în încălcare. Poate lovi firme corecte.",
-      "article": "art. I pct. 2 (art. 48¹ alin. (6) teza II Legea apelor)",
-      "quote": "Interdicția se aplică, pe aceeași perioadă, și entităților afiliate persoanei juridice sancționate, precum și persoanelor juridice nou-înființate al căror beneficiar real coincide, total sau parțial, cu cel al persoanei juridice sancționate.",
+      "text": "Noua infracțiune vizează „funcționarea” unor „lucrări de înființare”, fără să distingă construcția de exploatarea iazului și actele de mediu necesare fiecăreia. Delimitarea neclară este riscantă pentru o pedeapsă cu închisoarea.",
+      "article": "art. I pct. 11 — art. 95¹",
+      "quote": "Funcționarea fără autorizație de mediu în cazul activităților prevăzute la art. 48¹, respectiv, a lucrărilor de înființare de iazuri piscicole și lacuri de agrement, constituie infracțiune și se pedepsește cu închisoare de la 1 an la 3 ani.",
       "weight": 2
     },
     {
-      "text": "Toate contravențiile din Legea apelor sunt reîncadrate: minimum 150.000 lei pentru orice firmă, chiar și o microîntreprindere. Pentru persoane fizice, plajele de 500 lei nu lasă loc de individualizare.",
-      "article": "art. I pct. 8 (art. 88 alin. (1) Legea apelor)",
-      "quote": "cu amendă de la 150.000 la 300.000 lei pentru persoane juridice și de la 6.500 la 7.000 lei pentru persoane fizice",
+      "text": "Toți titularii trebuie să filmeze și să înregistreze sunetul la exploatare și acces, păstrând datele 6 luni. Lipsesc criterii de necesitate și reguli speciale de acces și ștergere; GDPR rămâne aplicabil.",
+      "article": "art. III pct. 13–14 — art. 39 alin. (1) lit. w) și art. 57 alin. (1) lit. a)",
+      "quote": "să instaleze în perimetru mijloace de înregistrare audio-video, în zonele de exploatare și acces în și din perimetru și să păstreze înregistrările pe o perioadă de 6 luni de la data obținerii acestora.",
       "weight": 2
     },
     {
-      "text": "Interdicția de 5 ani se aplică și pentru suspendări sau retrageri anterioare, pentru orice sancțiune, poate și dinaintea legii. Nu se spune ce încălcări contează.",
-      "article": "art. I pct. 2 (art. 48¹ alin. (7) Legea apelor)",
-      "quote": "a deținut anterior autorizații care au fost suspendate sau retrase, ca urmare a unei sancțiuni aplicate",
+      "text": "Nerefacerii mediului i se pot aplica atât vechea obligație de la lit. k), cât și noua lit. u), cu amenzi diferite. Lipsa delimitării face sancțiunea imprevizibilă și complică aplicarea excepției existente pentru minele energetice.",
+      "article": "art. III pct. 13–14 — art. 39 alin. (1) lit. u), art. 57 alin. (1) lit. c)–d)",
+      "quote": "d) de la 100.000 la 300.000 lei, pentru încălcarea obligațiilor stabilite la art.39 alin. (1) lit. u) și v);",
+      "lawQuote": "să execute și să finalizeze lucrările de refacere a mediului în perimetrele afectate de activitățile miniere",
       "weight": 2
     },
     {
-      "text": "Confiscarea vehiculelor și utilajelor e automată, fără protecție pentru proprietari terți (leasing, închiriere) și fără verificarea proporționalității.",
-      "article": "art. I pct. 10 (art. 91 alin. (3)) și pct. 11 (art. 95² Legea apelor)",
-      "quote": "se confiscă vehiculele, utilajele și instalațiile sau orice alte mijloace folosite la săvârșirea infracțiunilor",
+      "text": "Stocarea peste 20 m³ fără acte de proveniență este sancționată oriunde, fără definirea actelor acceptate. Definiția agregatelor omite terasele și luncile, deși acestea apar în contravențiile existente și în obiectul proiectului.",
+      "article": "art. I pct. 5 și 12 — art. 87 pct. 5¹ și anexa nr. 1 pct. 4",
+      "quote": "depozitarea/stocarea de aggregate minerale, fără acte de proveniență, în cantități mai mari de 20 m³ în cazul persoanelor fizice și juridice;",
+      "lawQuote": "extragerea agregatelor minerale din albiile, malurile, luncile și terasele cursurilor de apă, canalelor, lacurilor, de pe plajă sau de pe faleza mării",
       "weight": 2
     },
     {
-      "text": "Infracțiunea pedepsește lipsa autorizației de mediu la lucrările de construire, deși pentru construire se cere acord de mediu. Textul neclar poate face pedeapsa inaplicabilă.",
-      "article": "art. I pct. 11 (art. 95¹ Legea apelor)",
-      "quote": "Funcționarea fără autorizație de mediu în cazul activităților prevăzute la art. 48¹, respectiv, a lucrărilor de înființare de iazuri piscicole și lacuri de agrement, constituie infracțiune",
+      "text": "Plata apei devine condiție pentru aviz, fără clarificarea calculului, a sursei apei ori a restituirii dacă proiectul nu se realizează. Pot apărea plăți pentru un volum planificat, dar neutilizat, fără garanția finalizării iazului.",
+      "article": "art. I pct. 4 — art. 50 alin. (2¹)",
+      "quote": "Tariful se achită integral de către solicitant anterior emiterii avizului, iar dovada achitării constituie condiție obligatorie pentru emiterea acestuia.",
+      "lawQuote": "Pentru serviciile de autorizare sau de avizare a lucrărilor, prevăzute la art. 48 și 54, se percep tarife care se stabilesc în condițiile legii.",
       "weight": 2
     },
     {
-      "text": "Prelungirea avizului nu are criterii, deci decizia rămâne la discreția autorității. Termenul nu se oprește nici când întârzierea vine din alte autorizații sau din forță majoră.",
-      "article": "art. I pct. 2 (art. 48¹ alin. (2) Legea apelor)",
-      "quote": "durata avizului de gospodărire a apelor poate fi prelungită o singură dată, pentru o perioadă de maximum 2 ani",
+      "text": "Noile garanții și refacerea publică depind de ordine emise în 180 de zile și de aprobarea unui acord-cadru prin hotărâre de Guvern, fără tranziție clară. Agrearea băncilor pentru garanții nu are criterii explicite.",
+      "article": "art. III pct. 6 și 10 — art. 20¹ și 31¹; art. IV",
+      "quote": "Depozitul bancar se constituie la o instituție de credit agreată de autoritatea competentă și de reglementare în domeniul minier",
       "weight": 2
     },
     {
-      "text": "Proiectele mai vechi de 2 ani primesc doar un an ca să fie gata, indiferent de mărime. Nu se distinge între cei corecți și cei care au abuzat.",
-      "article": "art. II alin. (1)",
-      "quote": "aflate de 2 ani sau mai mult în perioada de valabilitate la momentul intrării în vigoare a prezentei legi, au obligația finalizării lucrărilor",
+      "text": "Termenul curge de la aviz, fără suspendare expresă pentru întârzierea altor autorizații. Cererea tardivă de prelungire este exclusă; proiecte legale pot pierde timp util din motive independente de titular.",
+      "article": "art. I pct. 2 — art. 48¹ alin. (1)–(2); art. II alin. (1)",
+      "quote": "Titularul avizului are dreptul de a solicita prelungirea duratei avizului, cu cel puțin 30 de zile înainte de data expirării duratei inițiale a acestuia",
       "weight": 2
     },
     {
-      "text": "Autoritatea poate da titularului dreptul de a exploata și alte resurse din perimetru, fără concurs. Risc de favoritism la o proprietate publică.",
-      "article": "art. III pct. 7 (art. 25 alin. (1¹) Legea minelor)",
-      "quote": "autoritatea competentă și de reglementare poate acorda, în condițiile legii, titularului licenței de exploatare, dreptul de exploatare pentru alte resurse minerale",
+      "text": "Depășirea perimetrului peste 7% este omisă din confiscarea și interdicția speciale; regulile penale generale rămân. Confiscarea și sechestrul sunt numite greșit „pedepse complementare”, ceea ce complică aplicarea.",
+      "article": "art. III pct. 14 și 16 — art. 57 alin. (4), art. 58¹",
+      "quote": "Pentru activitățile miniere care constituie infracțiuni, potrivit art.57 alin.(2) și (3), se aplică pedeapsa complementară de sechestrare sau indisponibilizare a materialului excavat, în condițiile legii.",
       "weight": 2
     },
     {
-      "text": "Permisul pe documentație simplificată pentru roca din șantiere nu leagă volumul scos de nevoile proiectului. Poate deveni o portiță nouă, ca falsele iazuri.",
-      "article": "art. III pct. 9 (art. 28² alin. (1) Legea minelor)",
-      "quote": "este permisă în baza unui permis de exploatare, emis în baza unei documentații simplificate",
+      "text": "În minerit, plata redusă devine jumătate din amenda aplicată, în loc de jumătate din minimul legal. Suma depinde astfel mai mult de alegerea agentului; regula existentă de dublare a maximului la repetare rămâne.",
+      "article": "art. III pct. 15 — art. 58 alin. (3)",
+      "quote": "Contravenientul poate achita, în termen de cel mult 15 zile de la data înmânării sau comunicării procesului- verbal, jumătate din cuantumul amenzii stabilite de agentul constatator.",
+      "lawQuote": "Contravențiilor prevăzute la art. 57 le sunt aplicabile, în măsura în care prezenta lege nu dispune altfel, dispozițiile legale privind regimul juridic al contravențiilor.",
       "weight": 2
     },
     {
-      "text": "Anularea licenței pentru date false, blocarea controlului sau neplata redevențelor cere acum ca titularul să fi fost deja amendat. Asta îngustează motivele de anulare.",
-      "article": "art. III pct. 11 (art. 34 Legea minelor)",
-      "quote": "Autoritatea competentă și de reglementare anulează licența/permisul titularului sancționat contravențional, în termen de 30 de zile",
+      "text": "Nu este clar dacă volumele minime ale programului de explorare modificat includ lucrările deja executate. Interzicerea modificării primului an și avansul de 6 luni pot împiedica adaptarea la descoperiri sau riscuri geologice.",
+      "article": "art. III pct. 1 — art. 16 alin. (2¹)–(2⁴)",
+      "quote": "Volumele fizice și valorice ale programului de explorare modificat nu pot fi inferioare celor negotiate la încheierea licenței și trebuie să acopere integral perioada rămasă din durata licenței.",
+      "lawQuote": "Programul de explorare convenit se execută integral, până la expirarea duratei licenței de explorare.",
       "weight": 1
     },
     {
-      "text": "Confiscarea și sechestrul sunt numite pedepse complementare, deși în Codul penal nu sunt. Instanțele pot aplica textul diferit.",
-      "article": "art. III pct. 16 (art. 58¹ alin. (1)-(2) Legea minelor)",
-      "quote": "se aplică pedeapsa complementară de sechestrare sau indisponibilizare a materialului excavat, în condițiile legii",
-      "weight": 1
-    },
-    {
-      "text": "Amenda de la 20.000 la 500.000 lei, de 25 de ori între minim și maxim, lasă controlorului o putere aproape nelimitată de apreciere.",
-      "article": "art. III pct. 14 (art. 57 alin. (1) lit. e) Legea minelor)",
-      "quote": "de la 20.000 la 500.000 lei, pentru încălcarea obligațiilor stabilite la art.4 alin.(3)",
-      "weight": 1
-    },
-    {
-      "text": "Camerele obligatorii puse de firme îi filmează pe angajați și pe trecători, fără reguli despre acces la imagini și protecția datelor, spre deosebire de camerele autorităților.",
-      "article": "art. III pct. 13 (art. 39 alin. (1) lit. w) Legea minelor)",
-      "quote": "să instaleze în perimetru mijloace de înregistrare audio-video, în zonele de exploatare și acces în și din perimetru",
-      "weight": 1
-    },
-    {
-      "text": "Tariful fix pe m³ de apă nu are valoare sau metodă de calcul în lege. Rămâne la latitudinea autorității.",
-      "article": "art. I pct. 4 (art. 50 alin. (2¹) Legea apelor)",
-      "quote": "avizul va cuprinde în mod expres tariful fix stabilit pe m³, aferent volumului de apă necesar conform planului avizat",
-      "weight": 1
-    },
-    {
-      "text": "Cine răspunde de refacerea mediului lăsat de companiile de stat se stabilește ulterior prin ordin, nu în lege.",
-      "article": "art. III pct. 10 (art. 31¹ alin. (2) Legea minelor)",
-      "quote": "până la încetarea concesiunii se stabilește prin ordin comun al conducătorilor acestor autorități.",
-      "weight": 1
-    },
-    {
-      "text": "Erori de redactare (text amestecat la art. 48¹ alin. (3), trimitere la art. 87 pentru sancțiuni care sunt la art. 88, «pct.l)») pot crea dispute în aplicare.",
-      "article": "art. I pct. 2 (art. 48¹ alin. (3)-(4)) și pct. 8",
-      "quote": null,
+      "text": "Obligația de punere în funcțiune se întrerupe la „lacului de”, iar „agreement;” apare separat. Trimiterile care confundă „l” cu „1” și intrarea în vigoare formulată ca interval de 30 de zile cer corectare.",
+      "article": "art. I pct. 2 și 8; art. III pct. 14; art. V",
+      "quote": "b) punerii în funcțiune a iazului piscicol sau a lacului de",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 40,
-    "verified": 40
+    "checked": 33,
+    "verified": 33,
+    "lawChecked": 18,
+    "lawVerified": 18
   }
 }

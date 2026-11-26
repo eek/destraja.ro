@@ -1,110 +1,122 @@
 {
   "slug": "plx-459-2025",
   "billId": "Pl-x 459/2025",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:29:07.167Z",
-  "inputHash": "5fafec5b2058",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:45:34.142Z",
+  "inputHash": "0ffe7bd670ad",
   "riskScore": 7.7,
-  "summary": "Un scop bun de prevenție medicală, compromis în ansamblu de obligativitate, sancțiuni neclare, delegări neconstituționale și lipsa finanțării.",
+  "input": {
+    "textChars": 3485,
+    "memoChars": 4135,
+    "baseline": {
+      "file": "data/baseline/plx-459-2025.json",
+      "key": "d18afe8e5b11dbcf",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Extinde prevenția prin controale gratuite și notificări, dar obligația generală, sancțiunile neclare și lacunele de finanțare și aplicare cer o revizuire de ansamblu.",
   "good": [
     {
-      "text": "Controlul preventiv, analizele și screening-urile de bază sunt gratuite pentru cetățeni, fiind acoperite integral din bugetul asigurărilor de sănătate.",
-      "article": "art. 231¹ alin. (9)",
+      "text": "Acoperă integral costul controlului din FNUASS, inclusiv pentru adulții neasigurați cuprinși de obligație; gratuitatea poate reduce bariera financiară pentru accesul la prevenție.",
+      "article": "art. 231¹ alin. (1) și (9)",
       "quote": "Costurile controlului medical preventiv anual se suportă integral din Fondul național unic de asigurări sociale de sănătate.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Stabilește un pachet clar de investigații anuale (consultație, analize uzuale și screening-uri), care ajută la depistarea din timp a bolilor.",
+      "text": "Concretizează prevenția prin consultație, măsurători, analize și screening adaptat vârstei și sexului; acest pachet poate ajuta depistarea timpurie a bolilor.",
       "article": "art. 231¹ alin. (2)",
-      "quote": "screening-uri de bază adaptate vârstei și sexului, conform protocoalelor aprobate de Ministerul Sănătății.",
+      "quote": "c) analize uzuale de sânge și urină;\n\nd) screening-uri de bază adaptate vârstei și sexului, conform protocoalelor aprobate de Ministerul Sănătății.",
+      "weight": 3
+    },
+    {
+      "text": "Obligă CNAS să anunțe apropierea termenului, inclusiv prin poștă, și să înregistreze distinct controalele; acestea pot ajuta participarea și evitarea solicitării repetate a aceluiași control.",
+      "article": "art. 231¹ alin. (3) și alin. (7) lit. a)–b)",
+      "quote": "prin mijloace de comunicare disponibile (poștă, e-mail, SMS, dosar electronic al pacientului).",
       "weight": 2
     },
     {
-      "text": "Obligă CNAS să anunțe oamenii din timp prin poștă, SMS, e-mail sau dosarul electronic când se apropie termenul pentru controlul anual.",
-      "article": "art. 231¹ alin. (3)",
-      "quote": "Casa Națională de Asigurări de Sănătate (CNAS) are obligația de a notifica persoanele vizate privind apropierea termenului pentru efectuarea controlului",
+      "text": "Exceptează persoanele cu contraindicații medicale, imposibilitate medicală de deplasare sau tratamente continue înregistrate; reduce obligațiile dificil de îndeplinit pentru aceste categorii.",
+      "article": "art. 231¹ alin. (6)",
+      "quote": "a) urmează tratamente medicale continue, înregistrate în SIUI;\n\nb) prezintă contraindicații medicale justificate;\n\nc) se află în imposibilitate temporară sau permanentă de deplasare, justificată medical.",
       "weight": 2
     },
     {
-      "text": "Digitalizează evidența controalelor preventive și trimiterea automată a reamintirilor în sistemul informatic al asigurărilor de sănătate.",
-      "article": "art. 231¹ alin. (7) lit. a)-b)",
-      "quote": "Ministerul Sănătății și CNAS au obligația de a adapta platformele informatice naționale, inclusiv SIUI, astfel încât să permită:",
-      "weight": 1
+      "text": "Prevede mai întâi avertismentul și încă șase luni pentru prezentare; persoana are astfel posibilitatea să îndeplinească obligația înainte de amendă sau suspendare.",
+      "article": "art. 231¹ alin. (4)–(5)",
+      "quote": "În cazul în care persoana nu se prezintă nici în termen de 6 luni de la avertisment, fără o justificare medicală, se aplică sancțiuni contravenționale progresive",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Obligă toți adulții la examinare medicală și analize de sânge sub sancțiune, fără pericol epidemic, încălcând dreptul pacientului de a-și da liber consimțământul.",
-      "article": "art. 231¹ alin. (1) și (5)",
-      "quote": "Fiecare persoană adultă cu domiciliul sau reședința în România are obligația de a efectua anual un control medical preventiv de bază, prin intermediul medicului de familie.",
-      "weight": 3
-    },
-    {
-      "text": "Suspendă pe 6 luni servicii medicale «neesențiale», fără ca legea să spună care sunt acestea, lăsând o sancțiune gravă la decizia unui ordin de ministru.",
+      "text": "Permite suspendarea pe șase luni a unor beneficii medicale nedefinite, inclusiv pentru plătitorii CASS; alegerea lor prin ordin creează risc de arbitrar și afectare a dreptului la sănătate.",
       "article": "art. 231¹ alin. (5) lit. b) și alin. (8)",
       "quote": "suspendarea temporară, pe o perioadă de 6 luni, a accesului la unele beneficii neesențiale din sistemul public de sănătate, stabilite prin normele metodologice prevăzute la alin. (8).",
       "weight": 3
     },
     {
-      "text": "Nu stabilește cine emite avertismentul, cum se comunică sau cine dă amenda, și nici dacă amenda și suspendarea se aplică împreună ori pe rând.",
-      "article": "art. 231¹ alin. (4)-(5)",
-      "quote": "În cazul în care persoana nu se prezintă nici în termen de 6 luni de la avertisment, fără o justificare medicală, se aplică sancțiuni contravenționale progresive, după cum urmează:",
+      "text": "Impune tuturor adulților analize anuale de sânge și urină, sub amendă de 500–1.000 lei, fără diferențiere după risc; poate genera investigații inutile, presiune asupra consimțământului și poveri pentru cei săraci.",
+      "article": "art. 231¹ alin. (1), alin. (2) lit. c) și alin. (5) lit. a)",
+      "quote": "Fiecare persoană adultă cu domiciliul sau reședința în România are obligația de a efectua anual un control medical preventiv de bază, prin intermediul medicului de familie.",
       "weight": 3
     },
     {
-      "text": "Pune pe seama fondului de sănătate costul controalelor pentru milioane de adulți, inclusiv neasigurați, fără fișă financiară și fără sursă de bani indicată.",
-      "article": "art. 231¹ alin. (9)",
+      "text": "Include neasigurații și persoanele plecate din țară, fără să garanteze înscrierea la medic sau programările; excepțiile exclusiv medicale lasă persoanele cu bariere practice expuse procedurilor de sancționare.",
+      "article": "art. 231¹ alin. (1), (5) și (6)",
+      "quote": "Sunt exceptate de la obligația prevăzută la alin. (1) persoanele care:\n\na) urmează tratamente medicale continue, înregistrate în SIUI;\n\nb) prezintă contraindicații medicale justificate;",
+      "weight": 3
+    },
+    {
+      "text": "Indică FNUASS ca sursă, dar nu cuantifică impactul și nu prevede resurse suplimentare; controalele generale, notificările și adaptarea SIUI pot presa bugetul destinat celorlalte îngrijiri.",
+      "article": "art. 231¹ alin. (3), (7) și (9)",
       "quote": "Costurile controlului medical preventiv anual se suportă integral din Fondul național unic de asigurări sociale de sănătate.",
       "weight": 3
     },
     {
-      "text": "Numără termenul de 12 luni de la «ultimul control», lăsând fără termen de pornire oamenii care nu au făcut niciodată un astfel de control.",
-      "article": "art. 231¹ alin. (4)",
+      "text": "Nu desemnează cine constată și sancționează, nici când amenda și suspendarea se succed sau se cumulează. OG nr. 2/2001 rămâne aplicabilă, inclusiv pentru contestare și vinovăție, dar competențele speciale sunt neclare.",
+      "article": "art. 231¹ alin. (4)–(5) și alin. (7) lit. c)",
+      "quote": "În cazul în care persoana nu se prezintă nici în termen de 6 luni de la avertisment, fără o justificare medicală, se aplică sancțiuni contravenționale progresive, după cum urmează:",
+      "weight": 3
+    },
+    {
+      "text": "Calculează termenul de la ultimul control, fără să fixeze primul termen pentru cine nu a făcut unul; lipsesc reguli pentru controalele anterioare legii și dovezile lor, ceea ce permite aplicări diferite.",
+      "article": "art. 231¹ alin. (4) și alin. (7) lit. a)",
       "quote": "Neprezentarea la controlul medical preventiv într-un termen de 12 luni de la data efectuării ultimului control determină emiterea unui avertisment oficial.",
       "weight": 2
     },
     {
-      "text": "Prevede declanșarea automată a sancțiunilor direct din sistemul informatic, ceea ce creează riscul de amenzi din erori tehnice, fără verificare umană.",
-      "article": "art. 231¹ alin. (7) lit. c)",
+      "text": "SIUI identifică automat abaterile și pornește procedura fără verificare umană expresă a datelor și excepțiilor, cu risc de erori. Nu impune însă o sancțiune decisă exclusiv automat; GDPR continuă să se aplice.",
+      "article": "art. 231¹ alin. (6) lit. a) și alin. (7) lit. c)",
       "quote": "identificarea automată a cazurilor de neprezentare în termenul legal și declanșarea procedurii de sancționare.",
       "weight": 2
     },
     {
-      "text": "Scutește bolnavii cronici care au nevoie de control, dar îi ignoră pe românii plecați din țară, pe cei tratați la privat sau în UE și refuzul de conștiință.",
-      "article": "art. 231¹ alin. (6)",
-      "quote": "Sunt exceptate de la obligația prevăzută la alin. (1) persoanele care:",
+      "text": "Nu definește analizele uzuale, limitele pachetului minim sau dacă refuzul unei componente echivalează cu neprezentarea; întinderea obligației sancționate și costul ei rămân insuficient delimitate.",
+      "article": "art. 231¹ alin. (2), (4)–(5) și (8)",
+      "quote": "Controlul medical preventiv include, cel puțin:\n\na) consultație clinică generală;\n\nb) măsurarea tensiunii arteriale, greutății, înălțimii și a indicelui de masă corporală (IMC);\n\nc) analize uzuale de sânge și urină;",
       "weight": 2
     },
     {
-      "text": "Include obligația pentru toți adulții în capitolul despre asigurați, fără reguli prin care neasigurații sau cei fără medic de familie să poată face controlul.",
-      "article": "art. unic, art. 231¹ alin. (1)",
-      "quote": "La Titlul VIII – Asigurările sociale de sănătate, Capitolul II – Asigurații, Secțiunea 2: Drepturile și obligațiile asiguraților, după articolul 231 se introduce un nou articol",
+      "text": "Obligația intră în vigoare la 90 de zile de la publicare, dar normele pot apărea după încă 90; adaptarea SIUI nu are termen propriu. Aplicarea poate începe înainte ca regulile și infrastructura să fie pregătite.",
+      "article": "art. 231¹ alin. (7)–(8) și dispoziția finală privind intrarea în vigoare",
+      "quote": "Normele metodologice de aplicare se aprobă prin ordin comun al ministrului sănătății și al președintelui CNAS, în termen de 90 de zile de la intrarea în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Nu definește ce înseamnă «justificare medicală» sau «contraindicații justificate», lăsând loc la interpretări arbitrare când se dau sancțiuni.",
-      "article": "art. 231¹ alin. (5) și (6) lit. b)-c)",
-      "quote": "în termen de 6 luni de la avertisment, fără o justificare medicală, se aplică sancțiuni contravenționale progresive",
+      "text": "Scutește orice persoană cu tratament continuu înregistrat în SIUI, fără să ceară o evaluare preventivă echivalentă; pot rămâne în afara controlului persoane cu alte riscuri decât boala deja tratată.",
+      "article": "art. 231¹ alin. (6) lit. a)",
+      "quote": "persoanele care:\n\na) urmează tratamente medicale continue, înregistrate în SIUI;",
       "weight": 2
-    },
-    {
-      "text": "Cere aprobarea normelor în 90 de zile după intrarea în vigoare, deși amână aplicarea legii cu 90 de zile tocmai ca normele să fie gata înainte.",
-      "article": "art. 231¹ alin. (8) și art. unic, teza finală",
-      "quote": "Normele metodologice de aplicare se aprobă prin ordin comun al ministrului sănătății și al președintelui CNAS, în termen de 90 de zile de la intrarea în vigoare",
-      "weight": 1
-    },
-    {
-      "text": "Are o greșeală de tehnică legislativă: titlul anunță «completarea» legii, dar articolul unic spune că legea «se modifică», deși introduce un articol nou.",
-      "article": "titlu și art. unic",
-      "quote": "Legea nr. 95/2006 privind reforma în domeniul sănătății, publicată în Monitorul Oficial al României, Partea I, nr. 372 din 28 aprilie 2006, cu modificările și completările ulterioare, se modifică după cum urmează:",
-      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
     "checked": 15,
-    "verified": 15
+    "verified": 15,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

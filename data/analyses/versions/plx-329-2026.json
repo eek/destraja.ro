@@ -1,37 +1,45 @@
 {
   "slug": "plx-329-2026",
   "billId": "PL-x 329/2026",
-  "updatedAt": "2026-10-29T13:06:45.109Z",
+  "updatedAt": "2026-11-26T12:27:23.657Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L178FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 6.5,
       "riskLevel": "yellow",
-      "plainTitle": "Control mai larg pe investițiile străine, avize de mediu mai rapide și ISU cu putere de închidere",
-      "summaryTlDr": "Pachet mixt, cu intenții în mare parte bune: termene de mediu mai scurte și un ISU care poate închide clădirile periculoase. Problema e ambalajul: o ordonanță-omnibus cu urgență motivată generic, plus extinderea controlului CEISD la vânzările de active, care poate prinde și tranzacții banale dacă domeniile și pragurile nu sunt fixate strict.",
+      "plainTitle": "Investiții străine, avize ISU și de mediu, reguli anti-incendiu, plus tăieri bugetare strecurate la final",
+      "summaryTlDr": "Miezul ordonanței e în mare parte util: avize ISU și de mediu mai rapide, prag mai mare pentru controlul investițiilor străine și obligații anti-incendiu motivate de tragedii reale. La final însă apar măsuri bugetare fără legătură cu titlul și nemotivate: bani luați de la bugetele locale, din rovinietă și de la organizațiile minorităților. Se adaugă câteva sancțiuni excesive și o extindere largă și neclară a controlului asupra investițiilor.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 4
-      }
+        "agy": null,
+        "claude": 6,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/20/9/se359.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
-      "riskLevel": "yellow",
-      "plainTitle": "Control mai larg pe investițiile străine, avize de mediu mai rapide și ISU mai dur cu clădirile periculoase",
-      "summaryTlDr": "E o ordonanță „omnibus” care leagă trei regimuri diferite. Măsurile ISU și scurtarea termenelor de mediu sunt rezonabile, dar extinderea controlului CEISD la cumpărarea de active poate prinde în plasă și tranzacții banale. Problemele reale sunt definiția acestor active și urgența discutabilă a unei OUG care se aplică deja din martie 2026.",
+      "riskScore": 7.7,
+      "riskLevel": "red",
+      "plainTitle": "Ordonanța „investiții, mediu și incendii”, cu măsuri bugetare fără legătură strecurate la final",
+      "summaryTlDr": "Partea anunțată (investiții străine, termene de mediu, securitate la incendiu) este în mare parte justificată, deși are sancțiuni dure și câteva derogări discutabile. Problema gravă stă în ultimele articole: tăieri și redirecționări de bani publici (impozitul din declarația unică, rovinieta, ANCPI, fondurile minorităților) fără legătură cu obiectul ordonanței și fără motivarea urgenței.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
-        "codex": 5
-      }
+        "agy": 8,
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,54 +47,150 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat tacit ordonanța, fără modificări: regulile rămân aceleași",
-      "summary": "Senatul a adoptat tacit legea de aprobare, în forma inițială. Acum apar doar data ordonanței și Monitorul Oficial în care a fost publicată. Regulile despre controlul investițiilor (CEISD), termenele de mediu și securitatea la incendiu rămân neschimbate.",
+      "headline": "Senatul a adoptat tacit ordonanța neschimbată; toate problemele din forma inițială rămân",
+      "summary": "Senatul nu a schimbat nimic de fond. Proiectul se consideră adoptat tacit, în forma inițială, iar textul doar adaugă data ordonanței și Monitorul Oficial. Rămân controlul larg pe cumpărările de active, banii luați de la bugetele locale și tăierea pentru minorități.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Controlul CEISD se extinde la cumpărarea de active; amploarea depinde de definiții și praguri",
+            "text": "Impozitul din declarația unică încasat în 2026 rămâne integral la stat; bugetele locale pierd",
             "major": true,
-            "article": "art. I"
+            "article": "art. XVI"
           },
           {
-            "text": "Controlul ISU corelat cu «prioritatea finalizării» investițiilor pe fonduri europene; efect neclar",
+            "text": "CNAIR virează lunar la stat 50% din rovinietă și TollRO, fără dată de final",
+            "major": true,
+            "article": "art. XVIII"
+          },
+          {
+            "text": "Sumele pentru organizațiile minorităților naționale scad cu 10% față de 2025",
+            "major": true,
+            "article": "art. XX"
+          },
+          {
+            "text": "Finanțarea ANCPI se schimbă prin abrogări din Legea 7/1996; efectul complet neverificabil",
+            "major": true,
+            "article": "art. XIX"
+          },
+          {
+            "text": "Simpla cumpărare de active în domenii sensibile intră sub controlul CEISD",
+            "major": true,
+            "article": "art. I pct. 1–3"
+          },
+          {
+            "text": "Lista domeniilor sensibile e largă și vagă: inteligență artificială, terenuri agricole, silozuri, medicamente",
+            "major": true,
+            "article": "art. 2^1 din OUG 46/2022"
+          },
+          {
+            "text": "Controlul se aplică și investitorilor din UE, nu doar celor din afara Uniunii",
+            "major": true,
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "Amendă de până la 10% din cifra de afaceri mondială, acum și pentru active",
+            "major": true,
+            "article": "art. 12 din OUG 46/2022"
+          },
+          {
+            "text": "CEISD poate examina și investiții sub prag; plasa rămâne greu de anticipat",
+            "major": true,
+            "article": "art. 3 alin. (2) din OUG 46/2022"
+          },
+          {
+            "text": "Autorizarea nu trece la succesorul legal al investitorului",
+            "major": true,
+            "article": "art. 9 alin. (25) din OUG 46/2022"
+          },
+          {
+            "text": "Dosarul poate fi redeschis oricând pentru informații inexacte, fără termen",
+            "major": true,
+            "article": "art. 9 alin. (22) din OUG 46/2022"
+          },
+          {
+            "text": "Pe perioada de stocare fixată prin ordin, datele personale nu se șterg la cerere",
+            "major": true,
+            "article": "art. I pct. 18 (art. 15^1 alin. (3) din OUG 46/2022)"
+          },
+          {
+            "text": "Art. XVI–XX nu au legătură cu titlul, preambulul sau fișa Camerei",
             "major": false,
-            "article": null
+            "article": "art. XVI–XX"
+          },
+          {
+            "text": "Două liste de domenii se suprapun: HCSAT 73/2012 și art. 2^1",
+            "major": false,
+            "article": "art. 2^1 din OUG 46/2022"
+          },
+          {
+            "text": "Modul de calcul al valorii investiției e lăsat pe seama unui ordin",
+            "major": false,
+            "article": "art. 3 alin. (5) din OUG 46/2022"
+          },
+          {
+            "text": "Decizia trece de la Consiliul Concurenței la șeful Cancelariei Prim-Ministrului",
+            "major": false,
+            "article": "art. 9 alin. (8) din OUG 46/2022"
+          },
+          {
+            "text": "Consiliul Concurenței încasează în continuare taxa, deși doar participă la grupul de experți",
+            "major": false,
+            "article": "art. 31^2 din Legea concurenței"
+          },
+          {
+            "text": "Cu cercetare detaliată și aviz CSAT, procedura poate depăși șapte luni",
+            "major": false,
+            "article": "art. 9 din OUG 46/2022"
+          },
+          {
+            "text": "Senatul a adoptat-o tacit, fără dezbatere; nicio problemă nu a fost corectată",
+            "major": false,
+            "article": "articol unic"
           }
         ],
         "good": [
           {
-            "text": "ISU poate opri funcționarea la încălcări grave: cămine, stații GPL, metrou, depozite",
+            "text": "Pragul de notificare crește de la 2 la 5 milioane €",
             "major": true,
-            "article": null
+            "article": "art. 3 din OUG 46/2022"
           },
           {
-            "text": "Proiectanții și executanții răspund pentru calitate la cerința «securitate la incendiu»",
+            "text": "Taxa de examinare scade de la 10.000 la 5.000 €",
             "major": true,
-            "article": null
+            "article": "art. 31^2 din Legea concurenței"
           },
           {
-            "text": "Termene de mediu scurtate, încadrarea în 60 de zile; exceptate proiectele transfrontaliere",
-            "major": false,
-            "article": "art. 9-10 din anexa 5 la Legea 292/2018"
+            "text": "Taxa se restituie dacă CEISD întârzie avizul",
+            "major": true,
+            "article": "art. 31^2 din Legea concurenței"
           },
           {
-            "text": "Autorizarea unor servicii comerciale e corelată cu condițiile de securitate la incendiu",
+            "text": "Termenul de bază de examinare scade la 45 de zile",
             "major": false,
-            "article": null
+            "article": "art. 9 din OUG 46/2022"
+          },
+          {
+            "text": "Ordinul de autorizare trebuie emis în 10 zile",
+            "major": false,
+            "article": "art. 9 alin. (8) din OUG 46/2022"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:06:45.109Z"
+      "schema": 4,
+      "basis": {
+        "a": "92dd06764c9b52b3",
+        "b": "260b850692c17c29",
+        "findings": "433e3b387b484e55",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:27:23.657Z"
     }
   ]
 }

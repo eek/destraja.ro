@@ -1,22 +1,28 @@
 {
   "slug": "plx-438-2026",
   "billId": "PL-x 438/2026",
-  "updatedAt": "2026-10-29T12:41:56.085Z",
+  "updatedAt": "2026-11-26T12:30:19.613Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L222FG.PDF",
       "source": "senat.ro",
-      "riskScore": 7.3,
+      "riskScore": 7.5,
       "riskLevel": "red",
-      "plainTitle": "Internare forțată pentru persoanele dependente de droguri sau de alte adicții",
-      "summaryTlDr": "Scopul e legitim: oamenii dependenți pe care sistemul îi abandonează. Textul însă are un singur articol, scris imperativ, care cere internarea forțată fără să spună cine decide, cât durează și cine controlează decizia. Litera c) face din simpla vârstă minoră un temei de privare de libertate, așa că legea se poate repara în comisie, dar nu trebuie votată în forma aceasta.",
+      "plainTitle": "Internare forțată pentru dependenții care refuză tratamentul",
+      "summaryTlDr": "Scop de înțeles, text periculos: lit. c) cere internarea forțată a unui minor dependent care refuză tratamentul doar pentru că e minor. Formula «se instituie» nu spune cine decide, cât durează și cine controlează, iar restul repetă criterii pe care Legea 487/2002 le are deja.",
       "scores": {
-        "agy": 8,
-        "claude": 6,
+        "agy": null,
+        "claude": 7,
         "codex": 8
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 7.7,
       "riskLevel": "red",
-      "plainTitle": "Internare fără acord pentru persoanele dependente de droguri sau de alte adicții",
-      "summaryTlDr": "Problema e reală, dar textul e o singură frază care impune internarea forțată fără să spună cine decide, cât durează și cine verifică. Litera c) permite internarea minorilor și a persoanelor „puse sub interdicție” fără pericol și fără tulburare gravă, doar pe baza statutului lor, deși interdicția judecătorească nu mai există în lege.",
+      "plainTitle": "Internare forțată la psihiatrie pentru dependenții de droguri care refuză tratamentul",
+      "summaryTlDr": "Scopul e legitim: dependenții abandonați au nevoie de tratament. Textul are însă trei rânduri care privesc privarea de libertate, iar acestea nu spun cine decide internarea, cât durează, după ce procedură se face și cine o controlează. Mai mult, impun internarea ca obligatorie („se instituie”), inclusiv pentru minori, doar pe criteriul vârstei.",
       "scores": {
         "agy": 8,
         "claude": 7,
         "codex": 8
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio schimbare de fond la internarea nevoluntară",
-      "summary": "Senatul nu a votat propriu-zis textul: proiectul se consideră adoptat tacit, în forma inițială. Internarea nevoluntară a persoanelor cu dependențe rămâne obligatorie, inclusiv doar pentru că sunt minore. Nu se spune nici acum cine decide, cât durează și cum se contestă.",
+      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio modificare de fond",
+      "summary": "Senatul nu a schimbat textul: proiectul s-a considerat adoptat tacit, în forma inițiatorului. Internarea nevoluntară a persoanelor dependente rămâne aceeași, inclusiv pentru minori, doar pe baza vârstei.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Internarea e obligatorie („se instituie”), nu lăsată la aprecierea medicului sau instanței",
+            "text": "Minorii pot fi internați forțat doar pe baza vârstei, fără pericol sau boală gravă",
             "major": true,
-            "article": "art. 22²"
+            "article": "art. unic, art. 22² lit. c)"
           },
           {
-            "text": "Nu spune cine decide, cât durează, cum se contestă, nici dacă instanța controlează",
+            "text": "Formula „se instituie” face internarea nevoluntară automată, fără decizie medicală",
             "major": true,
-            "article": "art. 22²"
+            "article": "art. unic, art. 22²"
           },
           {
-            "text": "Lit. c) permite internarea forțată doar pentru că persoana e minoră, fără pericol",
+            "text": "Nu spune cine cere și cine dispune internarea, cât durează și ce control are instanța",
             "major": true,
-            "article": "art. 22² lit. c)"
+            "article": "art. unic, art. 22²"
           },
           {
-            "text": "Trimite la punerea sub interdicție, instituție declarată neconstituțională și înlocuită în 2022",
+            "text": "„Alte comportamente adictive” permite internarea forțată pentru jocuri de noroc sau internet",
             "major": true,
-            "article": "art. 22² lit. c)"
+            "article": "art. unic, art. 22²"
           },
           {
-            "text": "Nu e delimitat ce înseamnă „alte comportamente addictive”: jocuri de noroc, jocuri video?",
-            "major": true,
-            "article": "art. 22²"
-          },
-          {
-            "text": "Nu spune câte refuzuri contează, pe ce perioadă și cine constată degradarea",
+            "text": "Nicio trimitere la procedura și garanțiile existente din Legea 487/2002",
             "major": false,
-            "article": "art. 22²"
+            "article": "art. unic, art. 22²"
           },
           {
-            "text": "Lit. a) și b) dublează criteriile de internare nevoluntară deja existente în lege",
+            "text": "„Pus sub interdicție” e o noțiune depășită după Decizia CCR 601/2020",
             "major": false,
-            "article": "art. 22² lit. a) și b)"
+            "article": "art. unic, art. 22² lit. c)"
           },
           {
-            "text": "Greșeală de tipar în lege: „addictive” în loc de „adictive”",
+            "text": "Condițiile suplimentare pot îngreuna internarea unui dependent aflat în pericol iminent",
             "major": false,
-            "article": "art. 22²"
+            "article": "art. unic, art. 22²"
+          },
+          {
+            "text": "Lit. a) și b) repetă criteriile de internare nevoluntară deja existente în lege",
+            "major": false,
+            "article": "art. unic, art. 22² lit. a)-b)"
           }
         ],
         "good": [
           {
-            "text": "Lit. a) și b) cer pericol iminent sau tulburare psihică gravă",
+            "text": "Lit. a) și b) cer pericol iminent sau tulburare psihică gravă, criterii medicale consacrate",
             "major": false,
-            "article": "art. 22² lit. a) și b)"
-          },
-          {
-            "text": "Cere în prealabil refuz repetat al internării și degradarea continuă a stării",
-            "major": false,
-            "article": "art. 22²"
+            "article": "art. unic, art. 22² lit. a)-b)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 4,
-        "removed": 4,
-        "same": 0.33
+        "added": 5,
+        "removed": 5,
+        "same": 0.29
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:38:34.481Z"
+      "schema": 4,
+      "basis": {
+        "a": "63d88821b9d3ec96",
+        "b": "fdc989864c1f3493",
+        "findings": "fff98fe1fdbd2b3c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:30:19.613Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-171-2026",
   "billId": "PL-x 171/2026",
-  "updatedAt": "2026-10-29T12:45:23.650Z",
+  "updatedAt": "2026-11-26T17:58:38.405Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L011FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Ministerul Agriculturii comasează agenții și laboratoare: 73 de bugete separate și 216 posturi de șef mai puțin",
-      "summaryTlDr": "Este o reorganizare administrativă de economisire. Nu aduce taxe, obligații sau sancțiuni noi pentru fermieri, așa că riscul pe fond e mic. Problema reală e redactarea: în forma inițiatorului, articolul unic aprobă alt act (OUG nr. 32/2025) decât cel din titlu, iar câteva trimiteri la anexe sunt incomplete.",
+      "plainTitle": "Comasarea agențiilor din agricultură, deja în vigoare, ajunge la vot în Parlament",
+      "summaryTlDr": "Reorganizare administrativă tehnică, aplicată din 31 decembrie 2025. Păstrează locurile de muncă ale angajaților, deși unii vor avea salarii mai mici, și aduce economii modeste, de circa 8,2 milioane lei pe an. Problemele sunt de redactare și goluri de reglementare, nu capcane pentru cetățeni: articolul unic aprobă din greșeală altă ordonanță, iar agenția pentru calitatea produselor e desființată fără succesor.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/70/1/se187.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Ministerul Agriculturii comasează agenții și taie 216 posturi de conducere",
-      "summaryTlDr": "Este o reorganizare administrativă în mare parte tehnică, cu câștig bugetar și fără taxe sau sancțiuni noi pentru cetățeni. Riscul real este tranziția: certificări, laboratoare și controale cerute de dreptul UE trec la alte instituții fără un regim tranzitoriu clar, printr-o OUG pe care Senatul nici nu a dezbătut-o.",
+      "plainTitle": "Comasarea agențiilor din subordinea Ministerului Agriculturii: 73 de instituții desființate, șefii trecuți pe posturi de execuție",
+      "summaryTlDr": "Este o reorganizare administrativă tehnică, deja în vigoare din 31 decembrie 2025, care reduce numărul instituțiilor și al posturilor de conducere fără să impună ceva cetățenilor sau fermierilor. Problemele reale țin de redactare: o agenție (ACMPA) e desființată fără să se spună cine îi preia bunurile, contractele și oamenii, iar mai multe legi speciale trimit în continuare la instituții care nu mai există.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,23 +47,23 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Legea aprobă acum ordonanța corectă, OUG 92/2025, nu OUG 32/2025, trecută inițial din greșeală",
-      "summary": "Inițial, legea aproba din greșeală altă ordonanță (OUG 32/2025). Acum aprobă corect OUG 92/2025 privind reorganizarea instituțiilor din agricultură. Senatul a adoptat-o tacit, fără dezbatere, așa că problemele din ordonanță au rămas, de exemplu preluarea personalului.",
+      "headline": "Legea aprobă acum OUG nr. 92/2025, nu din greșeală o altă ordonanță, ca în forma inițială",
+      "summary": "Inițial, articolul unic aproba din eroare OUG nr. 32/2025, un alt act. Acum aprobă corect OUG nr. 92/2025 privind reorganizarea Ministerului Agriculturii. Conținutul ordonanței nu s-a schimbat, iar Senatul a adoptat proiectul tacit.",
       "changes": [
         {
-          "title": "Legea aprobă acum ordonanța corectă, OUG nr. 92/2025",
-          "text": "La articolul unic, inițial se aproba din greșeală OUG nr. 32/2025 pentru completarea OUG nr. 49/2015. Acum se aprobă OUG nr. 92/2025, cu data publicării în Monitorul Oficial.",
+          "title": "Se aprobă ordonanța corectă, nu un alt act",
+          "text": "Articolul unic aproba inițial, din eroare, OUG nr. 32/2025 pentru completarea OUG nr. 49/2015. Acum aprobă OUG nr. 92/2025, cu data adoptării și publicarea în Monitorul Oficial nr. 1225/2025.",
           "effect": "mai_bine",
-          "major": false,
+          "major": true,
           "article": "art. unic",
-          "before": "Se aprobă Ordonanța de urgență a Guvernului nr. 32/2025 pentru completarea Ordonanței de urgență a Guvernului nr. 49/2015",
+          "before": "Se aprobă Ordonanța de urgență a Guvernului nr. 32/2025 pentru completarea Ordonanței de urgență a Guvernului nr. 49/2015 privind modificarea și completarea Ordonanței de urgență a Guvernului nr. 85/2024",
           "after": "Se aprobă Ordonanța de urgență a Guvernului nr.92 din 30 decembrie 2025 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.85/2024",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Senatul a adoptat proiectul tacit, fără dezbatere",
-          "text": "Proiectul a trecut de Senat tacit, după expirarea termenului (art. 115 alin. 5 din Constituție), în forma inițială. Fără amendamente, problemele de fond din ordonanță au rămas neschimbate.",
+          "title": "Senatul n-a votat: proiectul, adoptat tacit",
+          "text": "Proiectul se consideră adoptat de Senat în forma inițială, prin adoptare tacită, în condițiile art. 115 alin. (5) din Constituție. Senatorii nu au adus amendamente.",
           "effect": "neutru",
           "major": false,
           "article": null,
@@ -68,53 +76,64 @@
       "remaining": {
         "problems": [
           {
-            "text": "Personalul e preluat „integral”, dar doar în limita posturilor aprobate: contradicție nelămurită",
+            "text": "Abrogă Legea nr. 133/2019 fără să spună cine preia atribuțiile, personalul și patrimoniul ACMPA",
             "major": true,
-            "article": "art. 4 alin. (1)–(2)"
+            "article": "art. IV din OUG nr. 92/2025"
           },
           {
-            "text": "Șefii ale căror funcții se desființează trec pe posturi de execuție",
+            "text": "Preluare „integrală” a personalului, dar în limita posturilor: se contrazic dacă posturile sunt puține",
             "major": true,
-            "article": "art. 4 alin. (2)"
+            "article": "art. I pct. 1 din OUG nr. 92/2025"
           },
           {
-            "text": "Plafonul de 8% pentru funcțiile de conducere exclude APIA, AFIR și altă agenție; efect neclar",
-            "major": false,
-            "article": "art. 11 alin. (4)"
+            "text": "Șefii ale căror posturi dispar trec pe posturi de execuție (216 funcții)",
+            "major": true,
+            "article": "art. I pct. 1 din OUG nr. 92/2025"
           },
           {
-            "text": "ISTIS, institut de testare a soiurilor, preia și laboratorul pentru vin",
+            "text": "Controlul pescuitului trece la ADS, care administrează și terenurile statului",
             "major": false,
-            "article": "art. 5^1–5^5"
+            "article": "art. II din OUG nr. 92/2025"
+          },
+          {
+            "text": "Adoptat tacit „în forma inițială”, deși textul articolului unic diferă de cel inițial",
+            "major": false,
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Legea aprobă acum corect OUG nr. 92/2025, nu o altă ordonanță",
-            "major": false,
+            "text": "Legea aprobă acum corect OUG nr. 92/2025, publicată în Monitorul Oficial nr. 1225/2025",
+            "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Patrimoniul instituțiilor desființate se transferă pe bază de protocol de predare-preluare",
-            "major": false,
-            "article": "art. 5^1–5^5"
+            "text": "Personalul instituțiilor desființate se preia integral; garanțiile Codului administrativ rămân aplicabile",
+            "major": true,
+            "article": "art. I pct. 1 din OUG nr. 92/2025"
           },
           {
-            "text": "Excedentele din anii precedenți ale oficiilor pedologice trec la direcțiile agricole județene",
+            "text": "Plafonul de 8% limitează funcțiile de conducere la cel mult 353",
             "major": false,
-            "article": "art. 7–8"
+            "article": "art. I pct. 6 din OUG nr. 92/2025"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:42:38.715Z"
+      "schema": 4,
+      "basis": {
+        "a": "85a42a9b9f18cdeb",
+        "b": "331d066367a6ebf2",
+        "findings": "005e4723d9a538d8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:58:38.405Z"
     }
   ]
 }

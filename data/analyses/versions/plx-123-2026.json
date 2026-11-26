@@ -1,37 +1,45 @@
 {
   "slug": "plx-123-2026",
   "billId": "PL-x 123/2026",
-  "updatedAt": "2026-10-29T12:40:35.736Z",
+  "updatedAt": "2026-11-26T17:54:55.674Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L599FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.5,
       "riskLevel": "green",
-      "plainTitle": "Specialiști cu experiență și maximum 8 ani în comisiile care dau certificatele de handicap",
-      "summaryTlDr": "Lege utilă, bine intenționată și cu impact bugetar neglijabil: profesionalizează și rotește comisiile care acordă gradul de handicap. Redactarea e însă grăbită: revocare fără motive prevăzute de lege, un prag tranzitoriu incoerent și risc de blocare a comisiilor. Toate se pot repara în comisiile Camerei.",
+      "plainTitle": "Experiență obligatorie și cel mult două mandate pentru membrii comisiilor care stabilesc gradul de handicap",
+      "summaryTlDr": "Idee bună și aproape fără cost: comisiile care decid gradul de handicap devin mai profesioniste și nu mai pot fi ocupate pe termen nelimitat. Textul e însă scris în grabă: tranziția vorbește de 10 ani, deși regula nouă permite cel mult 8, revocarea nu are motive definite, iar „experiența relevantă” nu e definită nicăieri.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/20/3/se112.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Comisiile care dau certificatul de handicap: membri cu experiență și cel mult două mandate",
-      "summaryTlDr": "Este o lege utilă, cu o direcție bună: cere ca psihologul, asistentul social și juristul din comisie să aibă experiență în dizabilitate și rotește membrii după 8 ani. Forma votată de Senat are însă două slăbiciuni: renunță la pragul de 3 ani promis de inițiatori și lasă o portiță, prelungirile fără limită, care poate anula limita de mandate.",
+      "plainTitle": "Membrii comisiilor de handicap: experiență obligatorie în dizabilitate și cel mult două mandate de 4 ani",
+      "summaryTlDr": "Lege utilă și cu intenție bună: profesionalizează și rotește comisiile care decid încadrarea în grad de handicap. Redactarea are însă trei probleme. Excepția de prelungire a mandatelor nu are limită, revocarea se poate face fără motive prevăzute de lege, iar experiența cerută nu are un prag minim.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,37 +47,37 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Comisiile de handicap: Senatul a scos pragul de 3 ani de experiență și permite mandate prelungite nelimitat",
-      "summary": "Inițial, psihologul, asistentul social și juristul din comisiile de handicap trebuiau să aibă minimum 3 ani de experiență în ultimii 5. Acum nu mai e cerută o durată minimă, iar mandatele se pot prelungi oricât dacă nu se găsesc alți specialiști, deci limita de două mandate poate fi ocolită.",
+      "headline": "Senatul a scos cerința de 3 ani de experiență și permite prelungirea nelimitată a mandatelor",
+      "summary": "Inițial, psihologul, asistentul social și juristul din comisiile de evaluare trebuiau să aibă minimum 3 ani de experiență; acum ajunge orice experiență dovedită cu documente, fără durată minimă. Limita de două mandate poate fi ocolită prin prelungiri repetate.",
       "changes": [
         {
-          "title": "Dispare pragul de 3 ani de experiență pentru specialiști",
-          "text": "Art. 85 alin. (4) lit. d)-f): inițial psihologul, asistentul social și juristul trebuiau să aibă minimum 3 ani de experiență în ultimii 5 ani. Acum se cere doar „experiență profesională”, fără durată minimă.",
+          "title": "Dispare pragul de 3 ani de experiență",
+          "text": "Art. I pct. 1: inițial psihologul, asistentul social și juristul aveau nevoie de minimum 3 ani de experiență în ultimii 5. Acum se cere doar „experiență profesională”, fără durată minimă.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. I pct. 1, alin. (4) lit. d)-f)",
+          "article": "art. I pct. 1 (art. 85 alin. (4) lit. d)-f))",
           "before": "d) un psiholog cu experiență relevantă în domeniul asistenței persoanelor cu dizabilități de minimum 3 ani, acumulată în ultimii 5 ani;",
           "after": "d) un psiholog cu experiență profesională în domeniul protecției și promovării drepturilor persoanelor cu dizabilități;",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Mandatele pot fi prelungite oricât, dacă lipsesc candidați",
-          "text": "Alin. (5³) nou: mandatul se poate prelungi „pentru perioade cu aceeași durată” când nu se găsesc alți specialiști, fără limită de prelungiri și fără anunț public care să dovedească lipsa candidaților.",
+          "title": "Mandatul se poate prelungi repetat, fără limită",
+          "text": "Alin. (5³) nou: dacă nu se găsesc alți specialiști, mandatul se prelungește cu perioade de 4 ani, fără limită de număr și fără procedură de selecție. Limita de două mandate poate deveni formală.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. I pct. 2, alin. (5³)",
-          "before": null,
-          "after": "Prin excepție de la prevederile alin.(5²), mandatul membrilor comisiilor de evaluare se poate prelungi pentru perioade cu aceeași durată în situația în care nu pot fi identificate alte persoane/specialiști care îndeplinesc condițiile",
-          "beforeAbsent": true,
+          "article": "art. I pct. 2 (art. 85 alin. (5³))",
+          "before": "O persoană nu poate face parte dintr-o comisie de evaluare pentru mai mult de două mandate.",
+          "after": "(5³) Prin excepție de la prevederile alin.(5²), mandatul membrilor comisiilor de evaluare se poate prelungi pentru perioade cu aceeași durată în situația în care nu pot fi identificate alte persoane/specialiști",
+          "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Experiența se poate dovedi și prin cursuri sau conferințe",
-          "text": "Alin. (5¹) nou: experiența se dovedește cu documente din oricare dintre trei categorii (formare, activitate în instituții, cercetare, conferințe sau proiecte), fără să fie stabilit cine le verifică.",
-          "effect": "mai_rau",
+          "title": "Se spune cum se dovedește experiența",
+          "text": "Alin. (5¹) nou: experiența se dovedește cu documente despre formare, activitate în instituții de profil sau cercetare și proiecte. Ajunge una dintre ele, fără prag de timp, deci dovada e ușor de obținut.",
+          "effect": "neutru",
           "major": false,
-          "article": "art. I pct. 2, alin. (5¹)",
+          "article": "art. I pct. 2 (art. 85 alin. (5¹))",
           "before": null,
           "after": "(5¹) Experiența profesională în domeniul protecției și promovării drepturilor persoanelor cu dizabilități poate fi dovedită prin documente care atestă una dintre următoarele cerințe:",
           "beforeAbsent": true,
@@ -79,61 +87,61 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nu mai există o durată minimă de experiență pentru psiholog, asistent social, jurist",
+            "text": "Experiența cerută nu mai are o durată minimă, deși expunerea promite 3 ani",
             "major": true,
-            "article": "art. I pct. 1, alin. (4) lit. d)-f)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Mandatele se pot prelungi nelimitat, fără anunț public care să arate lipsa candidaților",
+            "text": "Mandatul se poate prelungi repetat, fără limită și fără selecție publică",
             "major": true,
-            "article": "art. I pct. 2, alin. (5³)"
+            "article": "art. I pct. 2 (alin. (5³))"
           },
           {
-            "text": "Directorul DGASPC poate cere revocarea unui membru fără motive prevăzute în lege",
+            "text": "Revocarea la propunerea „motivată” a directorului DGASPC, fără motive definite în lege",
             "major": true,
-            "article": "art. I pct. 2, alin. (5⁵) lit. b)"
+            "article": "art. I pct. 2 (alin. (5⁵) lit. b))"
           },
           {
-            "text": "Art. II înlocuiește doar membrii cu peste 10 ani, deși limita e 8 ani",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Nu e clar dacă anii lucrați înainte de lege contează ca mandate",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Experiența se dovedește cu orice document din trei categorii, fără verificare stabilită",
+            "text": "Ajunge un curs, o conferință sau un proiect ca dovadă de experiență",
             "major": false,
-            "article": "art. I pct. 2, alin. (5¹)"
+            "article": "art. I pct. 2 (alin. (5¹))"
           },
           {
-            "text": "Se numără mandatele întrerupte prin demitere sau suspendare, care nu sunt reglementate",
+            "text": "Nu se spune cine verifică documentele care dovedesc experiența",
             "major": false,
-            "article": "art. I pct. 2, alin. (5⁴)"
+            "article": "art. I pct. 2 (alin. (5¹))"
           },
           {
-            "text": "Limita e de două mandate în total, nu consecutive: fără revenire după pauză",
+            "text": "Limita de două mandate pare pe viață; neclar dacă privește orice comisie",
             "major": false,
-            "article": "art. I pct. 2, alin. (5²)"
+            "article": "art. I pct. 2 (alin. (5²))"
           },
           {
-            "text": "Nu e clar dacă membrii vizați rămân în funcție până la numirea înlocuitorilor",
+            "text": "Neclar dacă un înlocuitor primește 4 ani sau doar restul mandatului",
             "major": false,
-            "article": "art. II"
+            "article": "art. I pct. 2 (alin. (5²))"
           },
           {
-            "text": "Nu e clar dacă un membru numit pe loc vacant primește mandat întreg",
+            "text": "Mandatele întrerupte prin „demitere” sau „suspendare”: termeni nereglementați în lege",
             "major": false,
-            "article": "art. I pct. 2, alin. (5²)"
+            "article": "art. I pct. 2 (alin. (5⁴))"
+          },
+          {
+            "text": "Un mandat abandonat după o lună contează ca mandat întreg",
+            "major": false,
+            "article": "art. I pct. 2 (alin. (5⁴))"
           }
         ],
         "good": [
           {
-            "text": "Mandat de 4 ani și maximum două mandate pentru toți membrii comisiilor",
+            "text": "Psihologul și asistentul social trebuie să aibă experiență în dizabilitate",
             "major": true,
-            "article": "art. I pct. 2, alin. (5²)"
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Mandat fix de 4 ani și cel mult două mandate pe persoană",
+            "major": true,
+            "article": "art. I pct. 2 (alin. (5²))"
           },
           {
             "text": "Membrii cu peste 10 ani în comisie sunt înlocuiți în 120 de zile",
@@ -141,36 +149,37 @@
             "article": "art. II"
           },
           {
-            "text": "Mandatele întrerupte prin demisie se numără, deci limita nu se ocolește prin demisie",
+            "text": "Legea arată ce documente pot dovedi experiența profesională",
             "major": false,
-            "article": "art. I pct. 2, alin. (5⁴)"
+            "article": "art. I pct. 2 (alin. (5¹))"
           },
           {
-            "text": "Condamnarea definitivă sau interdicția de a profesa încheie mandatul",
+            "text": "Mandatele incomplete se numără, ca limita să nu fie ocolită prin demisie",
             "major": false,
-            "article": "art. I pct. 2, alin. (5⁵) lit. c)"
+            "article": "art. I pct. 2 (alin. (5⁴))"
           },
           {
-            "text": "Comisiile pot funcționa și în județele cu puțini specialiști eligibili",
+            "text": "Motive clare de încetare: demisie, condamnare, interdicție profesională, deces",
             "major": false,
-            "article": "art. I pct. 2, alin. (5³)"
-          },
-          {
-            "text": "Noii membri sunt numiți cu avizul Autorității Naționale pentru Persoanele cu Dizabilități",
-            "major": false,
-            "article": "art. II"
+            "article": "art. I pct. 2 (alin. (5⁵))"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 15,
-        "removed": 11,
-        "same": 0.17
+        "added": 14,
+        "removed": 9,
+        "same": 0.33
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:39:51.668Z"
+      "schema": 4,
+      "basis": {
+        "a": "4cfed8abf2579c33",
+        "b": "bde62c4bdf620dd8",
+        "findings": "2567b17d34914ad5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:54:55.674Z"
     }
   ]
 }

@@ -1,22 +1,28 @@
 {
   "slug": "plx-80-2026",
   "billId": "PL-x 80/2026",
-  "updatedAt": "2026-10-29T12:31:00.814Z",
+  "updatedAt": "2026-11-26T19:46:41.771Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L641FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Proiectele rurale cu bani UE neterminate până la finalul lui 2025 pot fi plătite din noul program PAC",
-      "summaryTlDr": "Lege tehnică de salvare a fondurilor europene. Permite ca proiectele PNDR 2014-2020 neterminate să fie plătite din Planul Strategic PAC 2023-2027, ca să nu se piardă circa 750 milioane lei. Problema nu e abuzul, ci incertitudinea pentru beneficiari: preluarea depinde de aprobarea Comisiei Europene și de banii rămași.",
+      "plainTitle": "Proiectele agricole PNDR neterminate în 2025 trec pe banii PAC 2023-2027",
+      "summaryTlDr": "Lege tehnică și utilă. Aprobă fără modificări o ordonanță în vigoare din 23 decembrie 2025, care ferește de dezangajare circa 750 milioane lei din FEADR pentru peste 620 de beneficiari. Problemele țin de previzibilitate: eligibilitatea cheltuielilor pornește de la o dată pe care legea nu cere să fie publicată, iar riscul ca Bruxelles-ul să nu aprobe rămâne în mare parte pe umerii beneficiarilor.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
+        "agy": null,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Proiectele agricole PNDR neterminate până la 31.12.2025 trec în noul plan PAC, ca să nu se piardă bani UE",
-      "summaryTlDr": "Lege tehnică și utilă. Permite terminarea proiectelor rurale începute pe PNDR 2014-2020 cu bani din Planul Strategic PAC 2023-2027, așa cum prevede art. 155 din Reg. (UE) 2021/2115, și evită pierderea a circa 750 mil. lei FEADR. Are două puncte slabe: beneficiarii suportă riscul în cazul în care Comisia respinge tranziția, iar banii nu sunt noi, deci concurează cu apelurile noi.",
+      "plainTitle": "Proiectele agricole PNDR neterminate până la 31.12.2025 pot fi finanțate în continuare din noul plan PAC",
+      "summaryTlDr": "Lege tehnică și utilă. Aprobă fără modificări o ordonanță deja în vigoare din 23.12.2025, care salvează de la dezangajare aproximativ 750 milioane lei din fonduri europene pentru peste 620 de beneficiari. Problemele țin de previzibilitate și de o fișă financiară superficială, nu de capcane ascunse.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Senatul a aprobat ordonanța așa cum a venit de la Guvern",
-      "summary": "Senatul a aprobat ordonanța fără modificări. Diferențele sunt doar de formă: formula de adoptare, data ordonanței și numărul Monitorului Oficial. Riscurile rămân aceleași: preluarea proiectelor vechi nu e garantată, iar beneficiarii suportă riscul unui refuz al Comisiei.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; riscurile pentru beneficiari rămân aceleași",
+      "summary": "Forma adoptată de Senat aprobă ordonanța exact ca forma inițiatorului. S-au schimbat doar formula de adoptare și trimiterea la Monitorul Oficial. Rămân garanția nouă cerută pentru avans și riscul ca beneficiarul să plătească singur dacă Comisia refuză.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Preluarea proiectelor e opțională («pot fi preluate»), fără drept garantat pentru beneficiari",
+            "text": "Nu se spune cine alege proiectele preluate și după ce criterii",
             "major": true,
             "article": "art. 22 alin. (6) din OUG 49/2015"
           },
           {
-            "text": "Nicio ordine de prioritate dacă banii nu ajung pentru toate contractele eligibile",
+            "text": "Reducerea sprijinului se raportează la Regulament, nu la Plan; neclar dacă afectează tot proiectul",
             "major": true,
-            "article": "art. 22 alin. (6) din OUG 49/2015"
+            "article": "art. 22 alin. (7) lit. b) din OUG 49/2015"
           },
           {
-            "text": "Criteriile de selecție nu apar în textul analizat; risc de tratament inegal",
+            "text": "Garanție nouă pentru avansul nejustificat, pe toată durata prelungită: cost bancar pentru IMM-uri, comune",
             "major": true,
-            "article": "art. 22 alin. (7)-(9) din OUG 49/2015"
+            "article": "art. 22 alin. (8) din OUG 49/2015"
           },
           {
-            "text": "Cheltuielile făcute înainte de transmiterea modificării către Comisie nu au acoperire garantată",
+            "text": "Cheltuielile sunt eligibile abia de la o dată care nu trebuie publicată",
             "major": true,
-            "article": null
+            "article": "art. II din OUG 85/2025"
           },
           {
-            "text": "Actele adiționale sub condiție rezolutorie: dacă Comisia refuză, riscul cade pe beneficiari",
+            "text": "Dacă Comisia refuză, actul adițional cade și beneficiarul poate plăti singur finalizarea",
             "major": true,
-            "article": null
+            "article": "art. II din OUG 85/2025; art. 22 alin. (5) din OUG 49/2015"
           },
           {
-            "text": "Declarat fără impact financiar, deși poate reduce banii pentru intervențiile noi din plan",
-            "major": true,
-            "article": null
+            "text": "Termenul pentru garanție îl stabilește AFIR, fără un minim prevăzut în lege",
+            "major": false,
+            "article": "art. 22 alin. (8) din OUG 49/2015"
           }
         ],
         "good": [
           {
-            "text": "Proiectele nefinalizate din 2014-2020 pot fi terminate cu bani din PS 2023-2027",
+            "text": "Proiectele 2014-2020 neterminate pot fi preluate și finanțate în PS 2023-2027",
             "major": true,
             "article": "art. 22 alin. (6) din OUG 49/2015"
           },
           {
-            "text": "Pot continua și angajamentele în derulare din măsurile 8, 10, 11 și 15",
+            "text": "Sunt incluse și angajamentele multianuale din măsurile 8, 10, 11 și 15",
             "major": true,
             "article": "art. 22 alin. (6) din OUG 49/2015"
           },
           {
-            "text": "Listă închisă de submăsuri, inclusiv schemele de ajutor de stat și de minimis",
+            "text": "Actele adiționale se pot semna imediat, fără a aștepta aprobarea Comisiei",
             "major": false,
-            "article": "art. 22 alin. (6) din OUG 49/2015"
-          },
-          {
-            "text": "Finanțarea trebuie să respecte PS 2023-2027 și Regulamentul (UE) 2021/2115",
-            "major": false,
-            "article": "art. 22 alin. (7) lit. a) din OUG 49/2015"
+            "article": "art. II din OUG 85/2025"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:31:00.814Z"
+      "schema": 4,
+      "basis": {
+        "a": "880101523b89e4b3",
+        "b": "d5a39e1db1633a77",
+        "findings": "63930f18a740decf",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:46:41.771Z"
     }
   ]
 }

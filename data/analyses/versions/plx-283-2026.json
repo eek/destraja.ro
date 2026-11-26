@@ -1,7 +1,7 @@
 {
   "slug": "plx-283-2026",
   "billId": "PL-x 283/2026",
-  "updatedAt": "2026-11-11T13:19:13.220Z",
+  "updatedAt": "2026-11-26T13:51:00.275Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/200/80/3/pl304.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Cine gestionează împrumutul UE de ~16,7 miliarde euro pentru apărare (SAFE) și cum, plus câteva modificări fără legătură pentru primării",
-      "summaryTlDr": "Lege în mare parte tehnică și necesară pentru a nu pierde termenul SAFE din 30 mai 2026. Problemele reale sunt caracterul de «omnibus», cu măsuri de administrație locală lipite de un act de apărare, și controlul parlamentar slab asupra unei datorii publice uriașe.",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Împrumutul UE de circa 16,7 mld. euro pentru apărare: cine cumpără, cine controlează, plus măsuri lipite (PNRR, primării)",
+      "summaryTlDr": "Cadru necesar ca România să nu piardă împrumutul SAFE, cu banii blocați pe destinație și control financiar pe toate plățile. În schimb, permite modificarea fără plafon a prețurilor în contracte de apărare, anulări „fără daune” și depășiri de 30% plătite din buget, fără nicio cifră de impact. Lângă acestea sunt lipite măsuri fără legătură cu SAFE, a căror urgență nu e motivată.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
-        "codex": 3
-      }
+        "agy": null,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl283_cd283_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Cine cheltuie și cine controlează împrumutul UE de 16,7 miliarde € pentru apărare",
-      "summaryTlDr": "Lege tehnică și necesară: fără ea, România risca să rateze termenul de 30 mai 2026 pentru contractele finanțate prin SAFE. Problema e controlul. O datorie de cca. 16,68 mld. EUR e cheltuită inclusiv de servicii secrete, iar cheltuielile sunt certificate chiar de instituțiile care le fac. Camera a aprobat legea tacit, fără dezbatere.",
+      "plainTitle": "Regulile pentru cei 16,7 miliarde de euro împrumutați de la UE pentru armament (SAFE), plus modificări diverse: PNRR, posturi la primării și jurământul aleșilor locali",
+      "summaryTlDr": "Partea SAFE organizează un împrumut uriaș de care România chiar are nevoie și este în mare parte tehnică. Totuși, pune laolaltă derogări largi de la regulile achizițiilor publice, o depășire de buget de până la 30% fără nicio cifră estimată și modificări străine de subiect, toate aprobate tacit, fără dezbatere în Cameră.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.senat.ro/legis/PDF/2026/26L292FS.PDF",
       "source": "senat.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Regulile pentru împrumutul european de apărare SAFE (până la 16,68 mld. euro), plus câteva modificări pentru primării",
-      "summaryTlDr": "Lege în mare parte tehnică, necesară ca România să poată folosi împrumutul SAFE. Cele două modificări ale Senatului sunt utile. Problemele țin de transparență și de redactare: plafoanele de cheltuieli stau într-un plan pe care textul nu îl face public, art. 8⁷ e formulat ambiguu, iar ordonanța despre apărare conține și articole despre administrația locală.",
+      "riskScore": 5.5,
+      "riskLevel": "yellow",
+      "plainTitle": "Împrumutul SAFE de 16,7 mld. € pentru apărare: cine cumpără, cine plătește și ce derogări primește",
+      "summaryTlDr": "Cadrul e necesar ca România să poată folosi a doua cea mai mare alocare SAFE din UE. Modificarea Senatului e mică: banii pot fi angajați de la semnarea acordului de împrumut. Riscurile reale stau în ordonanța aprobată: contracte de apărare care pot fi scumpite fără plafon și fără competiție, depășiri de 30% plătite din bani naționali și măsuri administrative adăugate fără să se justifice urgența.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
-        "codex": 3
-      }
+        "agy": null,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     }
   ],
   "changes": [
@@ -59,15 +65,15 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat tacit ordonanța SAFE, fără nicio modificare față de forma inițială",
-      "summary": "Camera Deputaților nu a schimbat nimic. Ordonanța despre împrumutul SAFE de circa 16,68 mld. EUR e considerată adoptată tacit, în forma inițială. Riscurile rămân aceleași, inclusiv achizițiile greu de urmărit făcute de serviciile secrete.",
+      "headline": "Camera a adoptat tacit ordonanța SAFE, fără nicio modificare a textului",
+      "summary": "Camera Deputaților nu a schimbat nimic: proiectul s-a considerat adoptat tacit, în forma inițială. Rămân aceleași riscuri: contracte modificabile fără plafon, preselecție netransparentă a furnizorilor și costuri suplimentare de la buget.",
       "changes": [
         {
-          "title": "Adoptat tacit de Cameră, în forma inițială",
-          "text": "Camera Deputaților nu a adus amendamente. Proiectul se consideră adoptat în forma inițială, potrivit art. 115 alin. (5) din Constituție. Ordonanța aprobată rămâne identică.",
+          "title": "Adoptat tacit de Cameră, fără nicio modificare",
+          "text": "Camera nu s-a pronunțat în termen, așa că proiectul s-a considerat adoptat în forma inițială (art. 115 alin. 5 din Constituție). Conținutul ordonanței rămâne neschimbat.",
           "effect": "neutru",
           "major": false,
-          "article": "Articol unic",
+          "article": null,
           "before": null,
           "after": "Acest proiect de lege se consideră adoptat de Camera Deputaților în forma inițială, în condițiile art. 115 alin. (5) teza a III-a din Constituția României, republicată.",
           "beforeAbsent": true,
@@ -77,53 +83,42 @@
       "remaining": {
         "problems": [
           {
-            "text": "SRI, SIE, STS, SPP fac achiziții SAFE adesea clasificate, greu de urmărit public",
+            "text": "Contractele în derulare pot fi modificate, inclusiv prețurile, fără plafon, publicare sau motivare",
             "major": true,
-            "article": "art. 1^1 alin. (4) lit. a)"
+            "article": "art. I pct. 7 (art. 5^1 alin. 2)"
           },
           {
-            "text": "Instituțiile care cheltuie își confirmă singure cheltuielile; nu apare o verificare independentă",
+            "text": "Procedura necontractată până la 30 mai 2026 poate fi anulată fără daune pentru ofertanți",
             "major": true,
-            "article": "art. 1 alin. (2) lit. d) și art. 1^1 alin. (4) lit. c)"
+            "article": "art. I pct. 7 (art. 5^1 alin. 1)"
           },
           {
-            "text": "Planul de investiții e aprobat de CSAT, fără rol explicit pentru Parlament",
+            "text": "Furnizorii preselectați de Cancelarie doar după preț și termen, apoi negociere fără anunț",
             "major": true,
-            "article": "art. 1^1 alin. (2) lit. d)"
+            "article": "art. I pct. 6 (art. 5) și art. 4 alin. (2)"
           },
           {
-            "text": "Împrumut de circa 16,68 mld. EUR, datorie publică rambursată din bani publici",
+            "text": "Recepția echipamentului blocată fără certificat de cooperare industrială; fără termen sau contestație",
             "major": true,
-            "article": "art. 1^1 alin. (3)"
+            "article": "art. I pct. 6 (art. 5 alin. 8–11)"
           },
           {
-            "text": "Bani împrumutați pentru apărare pot ajunge în proiecte de drumuri cu dublă utilizare",
+            "text": "Drumurile din Plan pot depăși alocarea SAFE cu 30%, din bugetul de stat",
             "major": true,
-            "article": "art. 1^1 alin. (1) lit. c)"
+            "article": "art. I pct. 9 (art. 8^6 alin. 2)"
           },
           {
-            "text": "Cancelaria Prim-Ministrului negociază cu furnizori, dar nu răspunde pentru contracte",
+            "text": "Expunerea de motive nu are fișă de impact financiar",
             "major": false,
-            "article": "art. 1^1 alin. (2) lit. c)"
+            "article": null
+          },
+          {
+            "text": "Nu e clar cum se trece la achiziția în comun și cine semnează",
+            "major": false,
+            "article": "art. I pct. 7 (art. 5^1 alin. 1)"
           }
         ],
-        "good": [
-          {
-            "text": "Achizițiile SAFE sunt scutite de TVA, cu certificate autentificate de ANAF",
-            "major": true,
-            "article": "art. 1^1 alin. (3) lit. g)"
-          },
-          {
-            "text": "Rolurile instituțiilor sunt stabilite explicit: cine negociază, cine cumpără, cine rambursează",
-            "major": false,
-            "article": "art. 1^1"
-          },
-          {
-            "text": "Cheltuielile trebuie atestate printr-o declarație de legalitate, realitate și conformitate",
-            "major": false,
-            "article": "art. 1^1 alin. (4) lit. c)"
-          }
-        ],
+        "good": [],
         "partial": false
       },
       "diff": {
@@ -133,107 +128,118 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:13:07.464Z"
+      "basis": {
+        "a": "dd824d9dc2ff2ed3",
+        "b": "cbea646ab5f8d752",
+        "findings": "ea77626799a096d6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:49:54.743Z"
     },
     {
       "from": "camera",
       "to": "senat",
-      "direction": "la_fel",
-      "headline": "Instituțiile pot angaja bani SAFE de la semnarea împrumutului, în limita Planului",
-      "summary": "Acum legea modifică ordonanța: Guvernul împarte banii SAFE pe instituții prin hotărâre în 30 de zile de la semnarea împrumutului, iar instituțiile pot încheia angajamente de la semnare, în limita Planului și a bugetelor. Nu se vede ce prevedea ordonanța înainte, deci efectul net e neclar.",
+      "direction": "mai_riscant",
+      "headline": "Angajamentele SAFE pot începe de la semnarea împrumutului, înainte de HG-ul care împarte banii",
+      "summary": "Senatul a adăugat două modificări. Instituțiile de apărare și ordine publică pot încheia angajamente SAFE de la semnarea împrumutului, iar HG-ul care împarte banii vine abia în 30 de zile de la semnare. Deci se pot semna contracte înainte de repartizare.",
       "changes": [
         {
-          "title": "Contracte SAFE posibile din ziua semnării împrumutului",
-          "text": "Art. 8⁷ permite instituțiilor de apărare și siguranță națională să încheie angajamente de la semnarea împrumutului, deci înainte de hotărârea de repartizare, care poate veni în 30 de zile.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 8⁷ din OUG 62/2025",
+          "title": "Angajamente SAFE posibile înainte de HG-ul de repartizare",
+          "text": "Art. 8⁷: instituțiile de apărare și ordine publică pot încheia angajamente SAFE de la semnarea împrumutului, deci înainte de HG-ul de repartizare. Limita rămâne Planul și creditele aprobate.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. 8⁷ OUG 62/2025 (art. unic pct. 2)",
           "before": null,
-          "after": "au dreptul de a încheia angajamente legale în cadrul Instrumentului SAFE, de la data semnării acordului de împrumut",
+          "after": "au dreptul de a încheia angajamente legale în cadrul Instrumentului SAFE, de la data semnării acordului de împrumut, în limita sumelor prevăzute în Planul de investiții pentru industria europeană de apărare",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Angajamentele, limitate de Plan și de bugetele anuale",
-          "text": "Art. 8⁷ leagă angajamentele de sumele din Planul SAFE și de creditele de angajament din bugetele anuale, dar formula „precum și” nu spune clar că ambele limite se aplică deodată.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 8⁷ din OUG 62/2025",
-          "before": null,
-          "after": "în limita sumelor prevăzute în Planul de investiții pentru industria europeană de apărare, precum și a creditelor de angajament cuprinse în bugetele anuale aprobate în condițiile legii",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Guvernul împarte banii SAFE în 30 de zile",
-          "text": "Art. 8² alin. (2) cere ca împărțirea banilor pe instituții, conform Planului, să se facă prin hotărâre de Guvern inițiată de Ministerul Finanțelor, în 30 de zile de la semnarea împrumutului.",
+          "title": "Termen pentru HG-ul de repartizare: 30 de zile",
+          "text": "Art. 8² alin. (2): banii se repartizează către instituții prin HG inițiată de Ministerul Finanțelor, în 30 de zile de la semnarea acordului de împrumut.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 8² alin. (2) din OUG 62/2025",
+          "article": "art. 8² alin. (2) OUG 62/2025 (art. unic pct. 1)",
           "before": null,
-          "after": "(2) Repartizarea fondurilor acordate României către instituțiile prevăzute la art.1¹ alin.(1) lit.c) se stabilește, în conformitate cu Planul, prin hotărâre a Guvernului inițiată de Ministerul Finanțelor în termen de 30 de zile de la data semnării acordului de împrumut.",
+          "after": "Repartizarea fondurilor acordate României către instituțiile prevăzute la art.1¹ alin.(1) lit.c) se stabilește, în conformitate cu Planul, prin hotărâre a Guvernului inițiată de Ministerul Finanțelor în termen de 30 de zile de la data semnării acordului de împrumut.",
           "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Senatul a votat explicit, Camera adoptase tacit",
+          "text": "Camera nu a votat proiectul: acesta s-a considerat adoptat tacit (art. 115 alin. 5 din Constituție). Senatul l-a votat la 26 mai 2026, cu modificări.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "Acest proiect de lege se consideră adoptat de Camera Deputaților în forma inițială, în condițiile art. 115 alin. (5) teza a III-a din Constituția României, republicată.",
+          "after": "Acest proiect de lege a fost adoptat de Senat în ședința din 26 mai 2026, cu respectarea prevederilor articolului 76 alineatul (1) din Constituția României, republicată.",
+          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Achizițiile includ SRI, SIE, STS și SPP; cheltuieli greu de urmărit public",
+            "text": "Contractele în derulare pot fi modificate, inclusiv prețul, fără plafon și fără procedură nouă",
             "major": true,
-            "article": "art. 1¹ alin. (1) lit. c) din OUG 62/2025"
+            "article": "art. 5¹ alin. (2) OUG 62/2025"
           },
           {
-            "text": "Instituțiile care cheltuie își confirmă singure legalitatea cheltuielilor",
+            "text": "Procedurile necontractate până la 30.05.2026 pot fi anulate fără daune pentru ofertanți",
             "major": true,
-            "article": "art. 1 alin. (2) lit. d) și art. 1¹ alin. (4) lit. c) din OUG 62/2025"
+            "article": "art. 5¹ alin. (1) OUG 62/2025"
           },
           {
-            "text": "Nu e clar dacă limitele din Plan și buget se aplică cumulat",
+            "text": "Furnizor preselectat de Grupul de lucru, apoi negociere fără publicare prealabilă",
             "major": true,
-            "article": "art. 8⁷ din OUG 62/2025"
+            "article": "art. 5 alin. (6)-(8) și art. 4 alin. (2) OUG 62/2025"
           },
           {
-            "text": "Planul devine plafon legal pentru angajamente, dar nu trebuie publicat",
+            "text": "Drumurile pot depăși Planul cu până la 30%, din bugetul de stat",
             "major": true,
-            "article": "art. 1 alin. (2) lit. e) din OUG 62/2025"
+            "article": "art. 8⁶ alin. (2) OUG 62/2025"
           },
           {
-            "text": "Împrumut de cca. 16,68 mld. EUR, rambursat din bani publici",
+            "text": "TVA-ul nescutit se plătește din bugetul de stat",
             "major": true,
-            "article": "art. 1¹ alin. (3) din OUG 62/2025"
+            "article": "art. 8⁶ alin. (3) OUG 62/2025"
           },
           {
-            "text": "Angajamentele pot începe înainte de hotărârea de repartizare a banilor",
+            "text": "Împrumut de circa 16,68 mld. € fără impact financiar estimat în expunerea de motive",
+            "major": true,
+            "article": "art. 8⁴ OUG 62/2025; expunerea de motive, secț. 4"
+          },
+          {
+            "text": "Angajamente legale permise înainte de HG-ul de repartizare a fondurilor",
             "major": false,
-            "article": "art. 8² alin. (2) și art. 8⁷ din OUG 62/2025"
+            "article": "art. 8⁷ OUG 62/2025"
           },
           {
-            "text": "Cancelaria Prim-Ministrului negociază cu furnizorii, dar nu răspunde de contracte",
+            "text": "Achiziția în comun până la 31.12.2027 nu precizează partenerul și procedura",
             "major": false,
-            "article": "art. 1¹ alin. (2) lit. c) din OUG 62/2025"
+            "article": "art. 5¹ alin. (1) OUG 62/2025"
           }
         ],
         "good": [
           {
-            "text": "Angajamentele sunt limitate la sumele din Plan și la creditele bugetare",
-            "major": true,
-            "article": "art. 8⁷ din OUG 62/2025"
+            "text": "Modificarea contractelor în derulare cere acordul furnizorului",
+            "major": false,
+            "article": "art. 5¹ alin. (2) OUG 62/2025"
           },
           {
-            "text": "Repartizarea banilor pe instituții, prin hotărâre de Guvern în 30 de zile",
+            "text": "Angajamentele rămân limitate la Plan și la creditele de angajament aprobate",
             "major": false,
-            "article": "art. 8² alin. (2) din OUG 62/2025"
+            "article": "art. 8⁷ OUG 62/2025"
           },
           {
-            "text": "Planul trece prin CSAT și e aprobat prin decizie a Comisiei Europene",
+            "text": "HG-ul de repartizare are un termen fix de 30 de zile",
             "major": false,
-            "article": "art. 1¹ și art. 1 alin. (2) lit. e) din OUG 62/2025"
+            "article": "art. 8² alin. (2) OUG 62/2025"
           },
           {
-            "text": "Ministerul Finanțelor reglementează controlul financiar preventiv al cheltuielilor",
+            "text": "Criteriile de clasare a furnizorilor sunt fixate în lege: preț 60%, termen 40%",
             "major": false,
-            "article": "art. 1¹ alin. (3) din OUG 62/2025"
+            "article": "art. 5 alin. (6)-(8) OUG 62/2025"
           }
         ],
         "partial": false
@@ -245,7 +251,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:19:13.220Z"
+      "basis": {
+        "a": "cbea646ab5f8d752",
+        "b": "22020bf0ef5db0f1",
+        "findings": "7e24694a1a6a3dcc",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:51:00.275Z"
     }
   ]
 }

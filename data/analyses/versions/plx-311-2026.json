@@ -1,37 +1,45 @@
 {
   "slug": "plx-311-2026",
   "billId": "PL-x 311/2026",
-  "updatedAt": "2026-10-29T13:05:24.074Z",
+  "updatedAt": "2026-11-26T13:45:21.706Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L174FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 5.5,
       "riskLevel": "yellow",
-      "plainTitle": "Terenul stațiunii agricole din Oradea trece la primărie pentru un nou parc industrial",
-      "summaryTlDr": "Scopul e legitim și are susținere din toate partidele: o stațiune de cercetare îndatorată și abandonată de 14 ani devine parc industrial. Textul este însă redactat neglijent. Interdicția de schimbare a destinației contrazice chiar scopul legii, nu există clauză de revenire la stat, iar soarta salariaților și a cercetării nu este reglementată.",
+      "plainTitle": "53 ha ale stațiunii agricole din Oradea trec gratuit la primărie pentru un parc industrial",
+      "summaryTlDr": "Scopul e plauzibil: o stațiune de cercetare îndatorată și degradată, al cărei transfer e blocat din 2012, devine parc industrial. Textul e însă scris în grabă: interdicția de schimbare a destinației e ambiguă, nu există revenire la stat dacă parcul nu se face, iar art. 4 „modifică în mod corespunzător” o lege fără să spună cum.",
       "scores": {
-        "agy": 5,
+        "agy": null,
         "claude": 4,
-        "codex": 6
-      }
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/10/1/se342.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Stațiunea agricolă îndatorată din Oradea și 53 ha de teren de stat trec gratuit la Primăria Oradea",
-      "summaryTlDr": "Este o lege tehnică, de patrimoniu local, care închide un dosar blocat de peste un deceniu. Terenul rămâne proprietate publică, iar materialul de cercetare este salvat la Lovrin. Punctul slab: parcul industrial promis nu apare nicăieri în text, deci nimic nu obligă municipiul să-l și facă.",
+      "plainTitle": "Stațiunea agricolă din Oradea și 53 de hectare ale statului trec la Primăria Oradea, pentru un nou parc industrial",
+      "summaryTlDr": "Este o lege de transfer patrimonial cu justificare economică plauzibilă, fiindcă stațiunea e falimentară și reorganizarea e blocată din 2012. Textul însă nu spune nicăieri pentru ce primește municipiul terenul. Nici nu lămurește dacă stațiunea se desființează sau continuă sub primărie.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 6
-      }
+        "agy": 7,
+        "claude": 4,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,130 +47,161 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Stațiunea din Oradea nu mai e desființată prin lege, dar cele 53 ha trec fără nicio destinație impusă",
-      "summary": "Inițial stațiunea era desființată prin lege. Acum trece la municipiul Oradea cu datorii și procese, iar datele și brevetele merg la Lovrin. Terenul de 53 ha se dă însă fără scop sau interdicție, iar clădirile nu mai apar.",
+      "headline": "Stațiunea din Oradea nu mai e desființată, iar materialul ei de cercetare trece la Lovrin",
+      "summary": "Acum stațiunea nu mai e desființată, ci trece la municipiul Oradea cu datorii și procese, iar documentația, materialul biologic și brevetele merg la SCDA Lovrin. În schimb, cele 53 ha trec la municipiu fără scop scris și fără interdicția de schimbare a destinației.",
       "changes": [
         {
           "title": "Stațiunea nu mai e desființată, trece la municipiu",
-          "text": "Inițial art. 3 desființa stațiunea. Acum (art. 54 alin. (1¹²)) ea trece în subordinea municipiului Oradea cu datoriile, drepturile, obligațiile și procesele în curs; legea nu o mai desființează.",
+          "text": "Inițial stațiunea se desființa, fără nicio procedură. Acum trece în subordinea municipiului Oradea și continuă cu drepturile și obligațiile ei, dar municipiul preia datoriile și procesele în curs.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. I pct. 1 (art. 54 alin. (1¹²))",
-          "before": "Stațiunea de Cercetare Dezvoltare Agricolă – Oradea se desființează.",
+          "before": "(1) Stațiunea de Cercetare Dezvoltare Agricolă – Oradea se desființează.",
           "after": "trece în subordinea municipiului Oradea, județul Bihor, la data intrării în vigoare a prezentei legi cu tot patrimoniul activ și pasiv, toate drepturile și obligațiile, inclusiv litigiile aflate în curs pe rolul instanțelor judecătorești sau arbitrale ale acesteia.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Terenul nu mai are destinație impusă prin lege",
-          "text": "Inițial terenul se dădea pentru un parc industrial, iar schimbarea destinației era interzisă. Acum cele 53,2382 ha trec la municipiu fără scop, interdicție, termen sau revenire la stat.",
+          "title": "Dispare interdicția de a schimba destinația terenului",
+          "text": "Inițial terenul trecea la municipiu pentru un parc industrial, iar schimbarea destinației era interzisă. Acum art. 54 alin. (7) îl transferă fără niciun scop scris și fără nicio interdicție.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. I pct. 2 (art. 54 alin. (7))",
           "before": "Schimbarea destinației suprafețelor de teren transmise potrivit prevederilor alin.(1) este interzisă și se sancționează conform legii.",
-          "after": "aflată în domeniul public al statului și administrarea Stațiunii de Cercetare-Dezvoltare Agricolă Oradea, nepreluată în administrare de Universitatea din Oradea, trece în proprietatea publică a municipiului Oradea, județul Bihor.",
+          "after": "nepreluată în administrare de Universitatea din Oradea, trece în proprietatea publică a municipiului Oradea, județul Bihor.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Datele, materialul biologic și brevetele merg la Lovrin",
-          "text": "Nou (art. II alin. (2)): documentațiile științifice, materialul biologic vegetal și brevetele stațiunii trec fără plată la SCDA Lovrin în 60 de zile, deci nu se pierd. Lipsesc inventarul și procedura de predare.",
+          "title": "Materialul de cercetare și brevetele merg la Lovrin",
+          "text": "Nou: documentația științifică, materialul biologic vegetal și brevetele stațiunii trec gratuit la SCDA Lovrin în 60 de zile, deci rămân în sistemul de cercetare.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. II alin. (2)",
           "before": null,
-          "after": "Documentațiile și informațiile științifice, materialul biologic de cercetare vegetală și brevetele Stațiunii de Cercetare-Dezvoltare Agricolă Oradea se preiau fără plată de Stațiunea de Cercetare-Dezvoltare Agricolă Lovrin, județul Timiș",
+          "after": "(2) Documentațiile și informațiile științifice, materialul biologic de cercetare vegetală și brevetele Stațiunii de Cercetare-Dezvoltare Agricolă Oradea se preiau fără plată de Stațiunea de Cercetare-Dezvoltare Agricolă Lovrin, județul Timiș",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Cele trei clădiri nu mai apar în transfer",
-          "text": "Inițial legea transfera explicit terenul și trei clădiri. Acum alin. (7) și anexa nr. 2 cuprind doar terenul, așa că nu e clar cui aparțin clădirile din domeniul public al statului.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. I pct. 2 (art. 54 alin. (7))",
-          "before": "și a trei construcții din aceeași locație având nr inv MF 116314, 116454 și nr. MF 116461",
-          "after": "Prin derogare de la dispozițiile art.31 alin. (2) și (3) suprafața de teren de 53,2382 ha",
+          "title": "Cele trei clădiri nu mai sunt numite în lege",
+          "text": "Inițial se transferau explicit terenul și trei clădiri (MF 116314, 116454, 116461). Acum se transferă doar terenul, descris pe parcele; ce se întâmplă cu clădirile nu mai e spus direct.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. I pct. 7 (anexa nr. 2)",
+          "before": "transferul suprafeței de 53,2382 ha teren extravilan din Municipiul Oradea, Calea Aradului, nr.5, identificat cu nr MF 152071 și a trei construcții din aceeași locație având nr inv MF 116314, 116454 și nr. MF 116461",
+          "after": "Municipiul Oradea | 599/2 | 33/5 | curți, construcții | 2,1982",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Consiliul Local decide reorganizarea în 60 de zile",
-          "text": "Inițial bunurile se predau prin protocol în 30 de zile. Acum Consiliul Local stabilește prin hotărâre, în 60 de zile, organizarea stațiunii și reorganizarea, fără garanții scrise pentru salariați.",
-          "effect": "neutru",
+          "title": "Terenul cedat e trecut ca indispensabil cercetării",
+          "text": "În noua anexă 4, poziția 3, cele 53,2382 ha apar în coloana suprafeței minime indispensabile cercetării, deși trec la municipiu și ies din regimul terenurilor de cercetare.",
+          "effect": "mai_rau",
           "major": false,
-          "article": "art. II alin. (1)",
-          "before": "Predarea-preluarea bunurilor prevăzute la art. 1 se face pe bază de protocol încheiat între părțile interesate, în termen de 30 de zile de la data intrării în vigoare a prezentei legi.",
-          "after": "reglementarea aspectelor determinate de aplicarea măsurilor de reorganizare prevăzute de prezenta lege se adoptă prin hotărâre a Consiliului Local al Municipiului Oradea, în termen de 60 de zile",
-          "beforeAbsent": false,
+          "article": "art. I pct. 5 (anexa nr. 1)",
+          "before": null,
+          "after": "3. | Stațiunea de Cercetare-Dezvoltare Agricolă Oradea | Oradea | Bihor | Municipiul Oradea | 53,2382",
+          "beforeAbsent": true,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Cele 53 ha trec gratuit, fără destinație, termen sau revenire la stat",
+            "text": "Cele 53 ha trec gratuit, fără destinație impusă și fără clauză de retur",
             "major": true,
             "article": "art. I pct. 2 (art. 54 alin. (7))"
           },
           {
-            "text": "Nu e clar al cui devin cele trei clădiri ale stațiunii",
+            "text": "Terenul iese, prin derogare, din regimul de protecție al terenurilor de cercetare",
             "major": true,
             "article": "art. I pct. 2 (art. 54 alin. (7))"
           },
           {
-            "text": "Municipiul preia tot pasivul stațiunii, circa 2,1 milioane lei datorii după Expunere",
+            "text": "Nimic nu oprește trecerea ulterioară a terenului în domeniul privat și vânzarea",
+            "major": true,
+            "article": "art. I pct. 2 (art. 54 alin. (7))"
+          },
+          {
+            "text": "Municipiul preia datoriile de peste 2 milioane lei și procesele stațiunii",
             "major": true,
             "article": "art. I pct. 1 (art. 54 alin. (1¹²))"
           },
           {
-            "text": "Desființarea și soarta salariaților sunt lăsate Consiliului Local, fără nicio garanție",
+            "text": "Nimic despre salariați și despre ce cercetare mai face stațiunea",
             "major": true,
-            "article": "art. II alin. (1)"
+            "article": "art. II"
           },
           {
-            "text": "Lipsesc inventarul și procedura de predare a materialului științific către Lovrin",
+            "text": "Patrimoniul activ preluat de municipiu nu e inventariat nicăieri în lege",
             "major": false,
-            "article": "art. II alin. (2)"
+            "article": "art. I pct. 1 (art. 54 alin. (1¹²))"
+          },
+          {
+            "text": "Legea spune trecere în subordine, expunerea de motive spune desființare",
+            "major": false,
+            "article": "art. I pct. 1 (art. 54 alin. (1¹²))"
+          },
+          {
+            "text": "Anexa declară terenul indispensabil cercetării, deși trece la municipiu",
+            "major": false,
+            "article": "art. I pct. 5 (anexa nr. 1)"
+          },
+          {
+            "text": "Cele trei clădiri ale stațiunii nu sunt menționate; regimul lor e neclar",
+            "major": false,
+            "article": "art. I pct. 7 (anexa nr. 2)"
+          },
+          {
+            "text": "Terenul e identificat fără număr de carte funciară și fără valoare",
+            "major": false,
+            "article": "art. I pct. 7 (anexa nr. 2)"
           }
         ],
         "good": [
           {
-            "text": "Datele științifice, materialul biologic și brevetele stațiunii trec gratuit la SCDA Lovrin",
+            "text": "Documentația, materialul biologic și brevetele trec gratuit la SCDA Lovrin în 60 de zile",
             "major": true,
             "article": "art. II alin. (2)"
           },
           {
-            "text": "Stațiunea nu e desființată prin lege; drepturile, obligațiile și litigiile se preiau explicit",
+            "text": "Stațiunea nu e desființată: continuă ca instituție, cu drepturile și obligațiile ei",
             "major": true,
             "article": "art. I pct. 1 (art. 54 alin. (1¹²))"
           },
           {
-            "text": "Terenul transferat e identificat pe tarlale, parcele și categorii în anexa nr. 2",
+            "text": "Terenul e descris pe tarla, parcelă, categorie de folosință și suprafață",
             "major": false,
-            "article": "art. I pct. 7 (anexa nr. 10.3)"
+            "article": "art. I pct. 7 (anexa nr. 2)"
           },
           {
-            "text": "Legea 45/2009 e modificată explicit, nu „în mod corespunzător”",
+            "text": "Termen de 60 de zile pentru organizarea stațiunii și actualizarea evidențelor statului",
             "major": false,
-            "article": "art. I"
+            "article": "art. II alin. (1) și (3)"
           },
           {
-            "text": "Guvernul actualizează în 60 de zile inventarul bunurilor statului",
+            "text": "Legea nr. 45/2009 e modificată explicit, fără trimiteri vagi",
             "major": false,
-            "article": "art. II alin. (3)"
+            "article": "art. III"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 23,
-        "removed": 16,
-        "same": 0
+        "added": 25,
+        "removed": 15,
+        "same": 0.07
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:05:24.074Z"
+      "schema": 4,
+      "basis": {
+        "a": "79bb9983a0c376ee",
+        "b": "7d36a3147e0458c1",
+        "findings": "6ac6a477b5b6116d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:45:21.706Z"
     }
   ]
 }

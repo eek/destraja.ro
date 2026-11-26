@@ -1,37 +1,45 @@
 {
   "slug": "plx-374-2026",
   "billId": "PL-x 374/2026",
-  "updatedAt": "2026-10-29T13:07:48.225Z",
+  "updatedAt": "2026-11-26T13:47:07.928Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L251FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.5,
       "riskLevel": "yellow",
-      "plainTitle": "Noul sistem UE de date despre ferme, cu scutiri fiscale și tăieri la AFM la pachet",
-      "summaryTlDr": "Nucleul e o adaptare tehnică, necesară și în mare benignă, la regulile UE privind datele despre ferme. Problema e ambalajul: o ordonanță-omnibus care pune sub un titlu agricol scutiri fiscale, drepturi ale personalului silvic și restrângeri la programele AFM.",
+      "plainTitle": "Date despre ferme pentru UE, plus scutiri de impozit local, Rabla înghețată și indemnizații silvice limitate",
+      "summaryTlDr": "Rețeaua de date agricole e o adaptare tehnică necesară la regulile UE, cu scăpări de redactare și de protecție a datelor. Riscul real e în măsurile lipite la final, deja în vigoare din 16 aprilie 2026: scutiri obligatorii de impozit local aplicate retroactiv pe tot 2026, fără niciun calcul pentru primării, Rabla oprită pentru firme și persoane fizice și o condiție de 50 km ușor de ocolit la indemnizația silvicilor.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": null,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/70/4/se424.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Fosta RICA devine rețea de date despre durabilitatea fermelor, iar în aceeași ordonanță intră și scutiri fiscale, drepturi ale silvicultorilor și programe AFM suspendate",
-      "summaryTlDr": "Partea agricolă este o adaptare tehnică, utilă și impusă de UE, cu câteva greșeli de redactare. Problema reală este „trenulețul”: sub un titlu despre date agricole intră Codul fiscal, drepturile salariale ale silvicultorilor și suspendarea unor programe AFM, toate prin ordonanță de urgență.",
+      "plainTitle": "Rețeaua UE de date despre ferme, plus scutiri de impozit local, tăieri la silvicultori și înghețarea Rabla, toate într-o singură ordonanță",
+      "summaryTlDr": "Miezul agricol (RDDA) e o adaptare tehnică necesară la un regulament UE și e în mare parte benign. Riscul vine din ce s-a atașat: excepții largi de la confidențialitatea datelor fermierilor, amenzi mari și vagi, aplicarea retroactivă a scutirilor fiscale fără calcul de impact și suspendarea programelor AFM deja lansate, toate puse într-un OUG omnibus.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,110 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; conținutul a rămas același",
-      "summary": "Senatul a aprobat ordonanța exact cum a venit de la Guvern. În legea de aprobare s-au adăugat doar data ordonanței și Monitorul Oficial în care a fost publicată. Riscurile și beneficiile au rămas aceleași ca inițial.",
+      "headline": "Senatul a aprobat ordonanța fără nicio modificare; problemele cu datele fermierilor rămân",
+      "summary": "Senatul a aprobat ordonanța exact cum a venit de la Guvern, fără amendamente. S-au schimbat doar antetul și data publicării. Rămân aceleași probleme: datele fermierilor larg accesibile, scutiri de impozit fără compensare pentru primării și Rabla oprită.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Ministrul stabilește prin ordin datele culese, fără consultare și aviz de protecție a datelor",
+            "text": "Datele fermierilor pot ajunge la orice autoritate publică, pentru orice atribuție legală",
             "major": true,
-            "article": "art. I, art. 2 alin. (5)"
+            "article": "art. I, art. 14 alin. (2) lit. c)"
           },
           {
-            "text": "Pragul în euro pentru fermele vizate nu e precizat sau legat de actul UE",
+            "text": "Datele individuale ale fermierilor se păstrează fără termen și nu pot fi șterse",
             "major": true,
-            "article": "art. I, art. 3 lit. b)"
+            "article": "art. I, art. 11 alin. (5)"
           },
           {
-            "text": "Trimitere greșită la art. 1 alin. (3), care nu există",
+            "text": "Amenzi de până la 100.000 lei pentru obligații vagi de confidențialitate",
+            "major": true,
+            "article": "art. I, art. 16"
+          },
+          {
+            "text": "Scutirile de impozit devin obligatorii permanent, iar consiliile locale pierd decizia",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Scutiri pe tot 2026 fără estimarea pierderilor primăriilor și fără compensare",
+            "major": true,
+            "article": "art. III–IV"
+          },
+          {
+            "text": "Scutirea acoperă doar clădirile primite gratuit, nu cele deținute sau închiriate de ONG",
+            "major": true,
+            "article": "art. II, art. 456 alin. (1) lit. q)"
+          },
+          {
+            "text": "Neclar dacă spațiile folosite pentru activități economice sunt excluse de la scutire",
+            "major": true,
+            "article": "art. II, art. 456 alin. (1) lit. q)–r)"
+          },
+          {
+            "text": "Rabla pentru firme și fotovoltaicele pentru culte și servicii sociale, oprite până la 31.12.2026",
+            "major": true,
+            "article": "art. VI"
+          },
+          {
+            "text": "Fără Rabla pentru persoane fizice în 2026; instituțiile primesc doar 2–8 ecotichete",
+            "major": true,
+            "article": "art. VI"
+          },
+          {
+            "text": "Nu se spune ce se întâmplă cu dosarele suspendate după 31 decembrie",
+            "major": true,
+            "article": "art. VI"
+          },
+          {
+            "text": "Fără unanimitate în Comitetul Național, decide ministrul; comitetul devine consultativ",
             "major": false,
-            "article": "art. I, art. 2 alin. (3)"
+            "article": "art. I, art. 8 alin. (8)"
+          },
+          {
+            "text": "Reprezentantul fermierilor e desemnat doar de organizația căreia MADR îi plătește cotizații",
+            "major": false,
+            "article": "art. I, art. 8 alin. (2)"
+          },
+          {
+            "text": "Titlul legii nu anunță suspendarea programelor Rabla și fotovoltaice",
+            "major": false,
+            "article": "art. VI"
           }
         ],
         "good": [
           {
-            "text": "Scutiri de taxe locale pentru ONG-uri sociale și minorități, repuse în termen pentru 2026",
+            "text": "Clădirile primite gratuit de ONG-uri de servicii sociale, scutite obligatoriu de impozit",
             "major": true,
-            "article": null
+            "article": "art. II, art. 456 alin. (1) lit. q)"
           },
           {
-            "text": "Publicul primește doar date agregate și anonimizate despre ferme",
+            "text": "Organizațiile minorităților naționale de utilitate publică, scutite obligatoriu de impozit",
             "major": true,
-            "article": "art. I, art. 2 alin. (3)"
+            "article": "art. II, art. 456 alin. (1) lit. r)"
           },
           {
-            "text": "Fermierii pot primi consiliere și comparații cu alte ferme",
-            "major": false,
-            "article": "art. I, art. 2 alin. (4)"
-          },
-          {
-            "text": "Rețeaua se face prin reorganizarea RICA, fără instituție nouă, cu bani europeni",
-            "major": false,
-            "article": "art. I, art. 1"
+            "text": "Impozitele pe 2026 deja plătite de beneficiari se compensează sau se restituie",
+            "major": true,
+            "article": "art. III–IV"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:07:48.225Z"
+      "schema": 4,
+      "basis": {
+        "a": "53e62bb0a871063d",
+        "b": "fb13ec2c474bed42",
+        "findings": "dc56114c3b562fe8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:47:07.928Z"
     }
   ]
 }

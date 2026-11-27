@@ -2,7 +2,7 @@
   "billId": "PL-x 488/2026",
   "slug": "plx-488-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:06:30.434Z",
+  "updatedAt": "2026-11-27T10:33:55.715Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,15 @@
     "key": "81a5d1a899c6c440"
   },
   "consensus": {
-    "riskScore": 8.5,
+    "riskScore": 8.3,
     "riskLevel": "red",
     "plainTitle": "Conducte și depozite de gaze: avize ușurate, iar instanțele nu mai pot opri lucrările",
     "summaryTlDr": "Scopul e legitim: depozite de gaze și conducte construite mai repede, pentru securitatea energetică. Mijloacele trec însă linia. Instanțele nu mai pot suspenda lucrările, o autorizație căzută „din oricare cauze” trebuie reemisă în 5 zile, iar construcțiile deja ridicate pot fi menținute prin decizia Ministerului Energiei. Proiectele declarate de importanță națională ajung practic deasupra controlului judecătoresc.",
     "initiatorClaim": "Inițiatorii spun că Legea 185/2016 nu acoperă înmagazinarea gazelor, deși depozitele sunt critice pentru siguranța aprovizionării după criza declanșată de războiul din Ucraina. Mai spun că proiectele Transgaz au avut întârzieri administrative repetate. Vor accelerarea investițiilor în depozite și în rețeaua de transport.",
     "realityCheck": "Pe lângă extinderea utilă a legii la depozitele de gaze (art. 1 alin. 2), proiectul scoate lucrările de sub controlul efectiv al instanțelor (art. 21 alin. 10). Obligă autoritatea să reemită în 5 zile lucrătoare o autorizație suspendată sau încetată „din oricare cauze” (art. 22 alin. 6¹) și lasă Ministerul Energiei să decidă menținerea construcțiilor deja realizate, cu declararea ulterioară a proiectului ca fiind de importanță națională (art. 22¹). În plus, avizele rămân valabile până la recepție „indiferent de data emiterii”, terenurile forestiere publice se scot definitiv și gratuit din fondul forestier, iar chiria pentru pădurile private nu se mai stabilește prin înțelegere cu proprietarul.",
     "affectedGroups": [
-      "Proprietari & Imobiliare",
       "Justiție & Drepturi Civile",
+      "Proprietari & Imobiliare",
       "Agricultură & Mediu",
       "Toți cetățenii"
     ],
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 94684,
+      "sourceEndMarker": "SF-2452924B",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Proiecte de gaze imunizate împotriva instanțelor: fără suspendare, autorizații refăcute în 5 zile și legalizări retroactive",
+      "verdictShort": "Sub pretextul legitim al accelerării depozitelor de gaze, legea suprimă puterea instanțelor de a suspenda lucrările și obligă Ministerul Energiei să emită în 5 zile o nouă autorizație chiar dacă precedenta a fost suspendată sau anulată. Textul conține vicii grave de neconstituționalitate și de drept al UE și este deja la promulgare.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul acoperă o lacună legislativă prin extinderea Legii nr. 185/2016 la depozitele de înmagazinare a gazelor naturale, pentru a atinge țintele UE de stocare și a fluidiza procedurile administrative întâmpinate de operatori precum Transgaz, Romgaz-Depogaz sau Depomureș.",
+      "realityCheck": "Dincolo de includerea utilă a înmagazinării gazelor, proiectul introduce o imunitate juridică fără precedent pentru lucrările declarate prin HG de importanță națională: interzice absolut instanțelor să suspende lucrările, obligă autoritatea să reemită în 5 zile orice autorizație suspendată sau anulată și permite Ministerului Energiei să decidă menținerea unor construcții deja realizate. În plus, reduce protecția proprietarilor privați și a primăriilor, introducând scoaterea definitivă gratuită din fondul forestier inclusiv pentru terenuri proprietate privată a UAT-urilor.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Proprietari & Imobiliare",
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Interdicție absolută de suspendare în instanță (Art. I pct. 9 – art. 21 alin. 10): spre deosebire de legea în vigoare (care nu suspenda lucrările doar pe durata litigiilor privind despăgubirile de la art. 20), noul alineat derogă expres de la art. 14 și 15 din Legea contenciosului administrativ nr. 554/2004 și de la art. 997 CPC (ordonanța președințială), blocând complet măsurile provizorii judiciare.",
+        "Neutralizarea hotărârilor judecătorești în 5 zile (Art. I pct. 12 – art. 22 alin. 6¹): dacă o autorizație de construire „este suspendată sau își încetează efectele din oricare cauze” (formulă care include anularea sau suspendarea în instanță), autoritatea competentă este obligată să emită în maximum 5 zile lucrătoare o nouă autorizație pe motiv de securitate națională, cu menținerea vechilor avize.",
+        "Legalizare post-factum pe semnătura Ministerului Energiei (Art. I pct. 14 – art. 22¹): introduce un mecanism neclar prin care Ministerul Energiei decide menținerea sau desființarea unor „construcții realizate”, inclusiv pentru obiective declarate retroactiv prin HG ca proiecte de importanță națională anterior deciziei.",
+        "Atingeri aduse proprietății publice și private (Art. I pct. 4, 5, 7 și 8): art. 3 alin. (2¹) impune scoaterea definitivă cu titlu gratuit din fondul forestier inclusiv a terenurilor proprietate privată a UAT-urilor; art. 3 alin. (3) elimină stabilirea „prin înțelegere cu proprietarul” a chiriei pentru pădurile private; art. 4 alin. (1) și (6) extind scoaterea fără aviz agricol la scoaterea definitivă și elimină plata tarifului la Fondul de ameliorare; art. 8 elimină caracterul „lunar” al indemnizațiilor proprietarilor și le limitează strict la durata lucrărilor.",
+        "Derogare de la disciplina în construcții și avize perpetuate (Art. I pct. 10, 11 și 13 – art. 22): la alin. (4) lit. b) se elimină sintagma „cu respectarea prevederilor legale în domeniul autorizării construcțiilor” (Legea nr. 50/1991), iar la alin. (6) toate avizele și autorizațiile devin valabile până la recepție indiferent de data emiterii, eliminându-se condiția începerii lucrărilor în 12 luni."
+      ],
+      "blindSpotsCaught": "Combinarea dintre art. 21 alin. (10), art. 22 alin. (6¹) și art. 22¹ creează un cerc închis prin care controlul de legalitate devine iluzoriu: cetățenii sau ONG-urile nu pot opri lucrările pe durata procesului, dacă obțin totuși anularea autorizației aceasta trebuie reemisă în 5 zile, iar lucrările deja executate pot fi menținute printr-o simplă decizie a Ministerului Energiei după o HG retroactivă. De remarcat și eroarea de trimitere din art. 22¹ alin. (3) la „art. 22 alin. (2)” (care privește termenul de 15 zile al avizelor, nu autorizația de desființare de la alin. 4 lit. c), precum și contradictoria „scoatere definitivă” pe „durata de existență” de la art. 3 alin. (2¹).",
+      "constitutionalityNote": "Risc major de neconstituționalitate pe mai multe paliere: (1) Art. 1 alin. (4) (separația puterilor), art. 21 (accesul liber la justiție), art. 52 și art. 126 sunt încălcate frontal de interdicția absolută a suspendării lucrărilor (art. 21 alin. 10) și de obligația de a reemite în 5 zile o autorizație suspendată/anulată (art. 22 alin. 6¹), ceea ce lipsește hotărârile judecătorești de efect util și înfrânge autoritatea de lucru judecat; (2) Art. 1 alin. (5) (claritatea și previzibilitatea legii) este încălcat de art. 22¹ (nu precizează ipoteza și criteriile menținerii/desființării construcțiilor deja realizate) și de eliminarea trimiterii la legea construcțiilor la art. 22 alin. (4) lit. b); (3) Art. 44 și art. 120/136 sunt afectate de scoaterea definitivă cu titlu gratuit din fondul forestier a terenurilor proprietate privată a UAT-urilor (art. 3 alin. 2¹), fără justă și prealabilă despăgubire.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS – servicii digitale/standardizare tehnică) și nici a Directivei (UE) 2018/958 (profesii reglementate). Însă contravine grav dreptului UE al mediului și principiului protecției jurisdicționale efective: suprimarea măsurilor provizorii (art. 21 alin. 10), reemiterea automată în 5 zile după anulare (art. 22 alin. 6¹) și legalizarea post-factum (art. 22¹) încalcă art. 47 din Carta Drepturilor Fundamentale a UE, art. 11 din Directiva 2011/92/UE (EIA) și art. 9 alin. (4) din Convenția de la Aarhus (obligatorie în dreptul UE), care impun accesul la măsuri provizorii de suspendare și interzic eludarea evaluării de mediu (inclusiv în situri Natura 2000 – Directiva 92/43/CEE). În plus, scutirile de tarife funciare și forestiere acordate operatorilor comerciali de înmagazinare (inclusiv privați) pot ridica riscuri de ajutor de stat nenotificat (art. 107 TFUE).",
+      "senatForm": {
+        "articleRef": "Art. I pct. 9, 12 și 14 (art. 21, 22, 22¹)",
+        "proposalContent": "Se elimină pct. 9 (art. 21 alin. 10), pct. 12 (art. 22 alin. 6¹) și pct. 14 (art. 22¹). La pct. 4 (art. 3 alin. 2¹), se elimină referirea la proprietatea privată a UAT și se păstrează despăgubirea justă. La pct. 10 (art. 22 alin. 4 lit. b), se menține trimiterea la prevederile legale privind autorizarea construcțiilor.",
+        "argumentation": "Interzicerea suspendării lucrărilor (art. 21 alin. 10) și reemiterea în 5 zile a autorizației suspendate/anulate (art. 22 alin. 6¹) încalcă art. 1 alin. (4)-(5), art. 21 și 52 din Constituție și art. 47 Carta UE. Art. 22¹ permite legalizări retroactive neclare, iar art. 3 alin. (2¹) încalcă art. 44 pentru terenurile private ale UAT.",
+        "otherComments": "Extinderea Legii 185/2016 la depozitele de înmagazinare a gazelor este justificată pentru securitatea energetică, dar nu necesită suprimarea controlului judecătoresc. Întrucât proiectul este la promulgare, aceste vicii impun o cerere de reexaminare sau sesizarea Curții Constituționale înainte de promulgare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -153,7 +184,7 @@
         "codex": 8
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:06:30.434Z",
+      "replacedAt": "2026-11-27T10:33:55.715Z",
       "reasons": [
         "reluare"
       ]

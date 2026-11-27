@@ -2,7 +2,7 @@
   "billId": "PL-x 7/2026",
   "slug": "plx-7-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:31:41.173Z",
+  "updatedAt": "2026-11-27T10:48:08.496Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "b36a0e8fb44ce948"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Statul poate pune un supraveghetor la firmele lovite de sancțiunile altor țări",
     "summaryTlDr": "Scopul e legitim: să țină în funcțiune firme importante, de exemplu din energie, lovite de sancțiuni americane sau ale altor state. Guvernul primește însă o putere mare, cu criterii vagi și fără limită de timp, iar costul supraveghetorului cade pe firmă. Merită aprobată doar cu termene, plafon și formulări clare.",
     "initiatorClaim": "Guvernul spune că sancțiunile unilaterale ale altor state, neobligatorii pentru România, riscă să blocheze operatori importanți de aici, cu efecte asupra pieței, prețurilor, securității energetice și locurilor de muncă. Un supraveghetor numit de stat ar garanta partenerilor că firma respectă aceste sancțiuni, ca să își poată continua activitatea.",
     "realityCheck": "Ordonanța e în vigoare din 5 decembrie 2025. Ea permite Guvernului să instituie prin hotărâre, la cerere sau din oficiu și cu avizul CSAT, „supravegherea extinsă” a unei persoane juridice: un reprezentant numit de Guvern stă ca observator în AGA și în consiliu, are acces la toate sediile și documentele, avizează tranzacțiile și plățile externe și raportează lunar ministerului. Este plătit din banii firmei, cu cel puțin 10.000 lei brut. Criteriile de declanșare nu au praguri, măsura nu are durată maximă, revocarea depinde de aprecierea Guvernului, iar prin HG se poate stabili lista entităților sancționate de alte state cu care firma nu mai poate face afaceri.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile",
-      "Angajați & HR",
       "IMM & Antreprenori",
-      "Contabili & Fiscalitate"
+      "Contabili & Fiscalitate",
+      "Angajați & HR",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. unic pct. 2 – art. 8⁵ din OUG 202/2008",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 98309,
+      "sourceEndMarker": "SF-BFE5FE79",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Supraveghetor de stat în firme afectate de sancțiuni ale altor țări",
+      "verdictShort": "Un mecanism cu scop legitim (evitarea blocării unor operatori strategici de sancțiuni extrateritoriale neobligatorii pentru România), dar redactat periculos de larg: permite intervenția din oficiu a Guvernului prin HG, blocarea plăților externe fără termen de răspuns și remunerații neplafonate plătite de firmă unor supraveghetori fără criterii legale de selecție.",
+      "initiatorClaim": "Guvernul susține că introduce un mecanism tranzitoriu de „supraveghere extinsă” pentru a permite companiilor din România afectate de sancțiuni unilaterale ale altor state să își continue activitatea și să salveze locurile de muncă, asigurând totodată conformarea cu scopul acelor sancțiuni.",
+      "realityCheck": "În realitate, OUG nr. 66/2025 (deja în vigoare din 5 decembrie 2025 și supusă aprobării prin PL-x 7/2026) permite Guvernului să impună supravegherea și din oficiu, fără acordul firmei, pe termen nelimitat și pentru sancțiunile oricărui „alt stat” (nu doar aliați). Supraveghetorul desemnat prin HG trebuie să avizeze toate tranzacțiile și plățile externe — fără termen legal de răspuns și fără criterii de refuz — și este remunerat obligatoriu din banii firmei la nivelul maxim al indemnizației CA sau salariului de conducere (minim 10.000 lei brut, fără plafon), fără nicio cerință legală de competență sau integritate.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. 8⁵ alin. (1) și (5): Supravegherea extinsă poate fi instituită din oficiu prin HG (cu aviz CSAT) ca urmare a sancțiunilor unilaterale ale oricăror „alte state” (fără restrângere la parteneri UE/NATO), fără durată maximă și cu revocare discreționară („se apreciază că măsura nu se mai justifică”).",
+        "Art. 8⁶ alin. (1) lit. d): Supraveghetorul — pentru care ordonanța nu impune niciun criteriu de calificare, integritate sau incompatibilitate — este plătit obligatoriu din fondurile firmei supravegheate la nivelul maxim al indemnizației CA/salariului de conducere (minim 10.000 lei brut, fără plafon), creând risc evident de sinecură.",
+        "Art. 8⁶ alin. (2) lit. a) și alin. (3) lit. d): Firma trebuie să solicite avizul supraveghetorului pentru orice tranzacție sau plată externă, însă legea nu definește caracterul consultativ/conform al avizului, termenul de emitere, motivele de refuz ori calea rapidă de contestare, putând bloca activitatea curentă.",
+        "Art. 8⁵ alin. (1) lit. e): Guvernul își atribuie competența de a stabili prin HG „orice elemente necesare” și de a interzice unei persoane juridice private operațiuni comerciale/contractuale cu entități vizate de sancțiuni străine neobligatorii pentru România."
+      ],
+      "blindSpotsCaught": "Două chichițe majore: (1) În Articolul unic al proiectului de lege de aprobare apare „Ordonanța de urgență a Guvernului nr. 68/2025” în loc de „nr. 66/2025” (iar textul OUG extras se întrerupe brusc la art. 8⁶ alin. (3) lit. e)) — eroare critică de verificat și corectat în raportul comisiei; (2) referirea generică la sancțiuni ale „altor state” poate intra în conflict direct cu Regulamentul de blocaj al UE (CE) nr. 2271/96, iar Expunerea de motive trece „Nu este cazul” la drepturi fundamentale, concurență și drept UE, adoptând OUG la doar 6 zile de la afișare (art. 7 alin. 13 din Legea nr. 52/2003).",
+      "constitutionalityNote": "Probleme serioase față de art. 1 alin. (5) (lipsă de claritate și previzibilitate: noțiuni vagi precum „operator relevant” sau „impact negativ”, lipsa termenelor pentru avizarea plăților externe, lipsa duratei maxime și a condițiilor de selecție a supraveghetorului), precum și art. 44, art. 45, art. 53 și art. 115 alin. (6) din Constituție: restrângeri intruzive ale libertății economice și proprietății private (interdicții contractuale, blocaj pe plăți externe, cost salarial impus din oficiu) introduse prin OUG și delegate în alb către hotărâri individuale de Guvern.",
+      "euLawNote": "Obligația de avizare prealabilă a tuturor plăților și tranzacțiilor externe (inclusiv intra-UE), fără termene, criterii obiective și garanții de proporționalitate, constituie o restricție la libera circulație a capitalurilor și plăților (art. 63 TFUE) și a serviciilor (art. 56 TFUE). Totodată, impunerea conformării cu sancțiuni extrateritoriale ale unor state terțe nedefinite riscă încălcarea Regulamentului (CE) nr. 2271/96 (Statutul de blocaj al UE). Directivele (UE) 2018/958 (profesii reglementate) și 2015/1535 (TRIS) nu sunt aplicabile direct, însă lipsește avizul Consiliului Concurenței deși intervenția vizează piețe și operatori relevanți.",
+      "senatForm": {
+        "articleRef": "Art. 8⁵ și art. 8⁶ din OUG nr. 202/2008",
+        "proposalContent": "La art. 8⁵: durată maximă de 6 luni (prelungibilă motivat) și limitare la sancțiuni ale partenerilor strategici, cu respectarea Reg. (CE) 2271/96. La art. 8⁶: criterii de competență/integritate pentru supraveghetor, plafonarea indemnizației și termen ferm (48h) pentru avizarea plăților externe, cu căi de atac rapide.",
+        "argumentation": "Forma actuală încalcă art. 1 alin. (5), art. 44, 45 și 53 din Constituție și art. 63 TFUE: permite impunerea din oficiu a supravegherii fără termen, avizarea tuturor plăților externe fără termen de răspuns și obligarea firmei la plata unei indemnizații la nivel maxim fără criterii de selecție sau plafon, generând risc de blocaj economic și sinecuri.",
+        "otherComments": "Verificați și corectați eroarea din Articolul unic al proiectului de lege de aprobare, unde apare „OUG nr. 68/2025” în loc de „OUG nr. 66/2025”, precum și trunchierea textului la art. 8⁶ alin. (3) lit. e). Solicitați avizul Consiliului Concurenței și evaluarea compatibilității cu art. 63 TFUE și Regulamentul (CE) nr. 2271/96."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +177,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:31:41.173Z",
+      "replacedAt": "2026-11-27T10:48:08.496Z",
       "reasons": [
         "reluare"
       ]

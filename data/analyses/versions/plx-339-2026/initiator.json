@@ -2,7 +2,7 @@
   "billId": "PL-x 339/2026",
   "slug": "plx-339-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:23:02.011Z",
+  "updatedAt": "2026-11-27T10:42:41.261Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "58c5f8cda2ab551b"
   },
   "consensus": {
-    "riskScore": 6.5,
+    "riskScore": 6.7,
     "riskLevel": "yellow",
     "plainTitle": "Criza carburanților: marjă plafonată, export cu aprobare și gaze împărțite pentru iarnă",
     "summaryTlDr": "Scopul e legitim, iar plafonul pe marja proprie a fiecărei firme e mai puțin distorsionant decât un preț maxim. Problema sunt amenzile calculate pe toată cifra de afaceri (până la 10% plus confiscare pentru un export fără hârtie) și un acord de export fără criterii, cerut chiar și pentru livrările în UE. Aprobarea fără modificări le păstrează pe toate, iar amenzile pentru aprilie–iunie 2026 se pot aplica încă trei ani.",
     "initiatorClaim": "Guvernul spune că războiul din Orientul Mijlociu a scumpit benzina cu 1,41 lei/l și motorina cu 1,85 lei/l. Vrea să oprească specula și exportul care ar lăsa piața fără motorină. Separat, la cererea Transgaz, vrea reguli clare pentru împărțirea gazelor disponibile între furnizorii clienților casnici și pentru calculul stocurilor de iarnă.",
     "realityCheck": "Ordonanța se aplică din martie 2026, iar legea doar o aprobă, fără modificări. Plafonul nu oprește scumpirea la pompă când cresc cotațiile: împiedică fiecare firmă să ia pe litru o marjă mai mare decât media ei contabilă din 2025, iar firma poate verifica asta abia după închiderea perioadei. Exportul de motorină și țiței, inclusiv spre alte state UE, depinde de acordul a două ministere, pentru care legea nu dă criterii și nici termen. Sancțiunile se calculează pe cifra de afaceri totală, deci și pe vânzări fără legătură cu carburanții.",
     "affectedGroups": [
-      "Șoferi & Auto",
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
+      "Șoferi & Auto",
       "Agricultură & Mediu"
     ],
     "senatForm": {
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 98079,
+      "sourceEndMarker": "SF-3F595432",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Plafon la adaosul carburanților, frână ministerială la exportul de motorină și corecții la gaze",
+      "verdictShort": "Deși invocă o criză reală a prețurilor la petrol și rezolvă blocaje tehnice reale pe piața gazelor, proiectul introduce restricții discreționare la export și livrări intracomunitare cu risc major de infringement UE, plus amenzi disproporționate pe cifra de afaceri totală.",
+      "initiatorClaim": "Guvernul susține că declararea crizei petroliere, plafonarea adaosului comercial, controlul exporturilor de motorină și reducerea biocarburantului protejează populația și economia de scumpiri speculative, în timp ce modificările la OUG nr. 12/2026 deblochează constituirea stocurilor de gaze pentru iarna 2026-2027.",
+      "realityCheck": "În practică, legea blochează inclusiv executarea contractelor deja încheiate de export sau livrare în UE de motorină și țiței printr-un acord ministerial fără criterii stabilite în lege, sancționat cu 5%-10% din cifra de afaceri totală și confiscarea bunurilor folosite. Plafonarea adaosului la media nominală din 2025 omite firmele înființate în 2026, adaugă o capcană fiscală pe prețuri de transfer și impune raportări lunare la 4 autorități cu amenzi cumulabile pe cifra de afaceri.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Șoferi & Auto",
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Restricționarea livrărilor intracomunitare și a exporturilor de motorină și țiței (Art. 4): încheierea și chiar executarea contractelor existente depind de acordul prealabil scris al Ministerului Economiei și Ministerului Energiei, fără criterii legale — regulile sunt lăsate la un ordin comun emis în 5 zile.",
+        "Sancțiuni extrem de dure și derogatorii (Art. 6 și Art. 7): amenzi de 5%-10% din cifra de afaceri anuală totală plus confiscarea bunurilor destinate, folosite sau rezultate (pentru lipsa acordului de export), 0,5%-1% pentru depășirea adaosului și 0,1%-0,5% pentru raportări incomplete, fără posibilitatea avertismentului sau a plății a jumătate din minim.",
+        "Lacune și incoerențe la plafonarea adaosului (Art. 3 și Art. 6): adaosul se calculează ca sumă nominală pe litru/tonă la media din 2025, fără nicio regulă pentru operatorii înființați în 2026; Art. 3 alin. (1) vizează doar benzina și motorina, dar Art. 6 alin. (3) extinde competența de sancționare a Consiliului Concurenței și la țiței.",
+        "Birocrație multiplicată și termene nesincronizate (Art. 7 și Art. 8): operatorii trebuie să trimită rapoarte lunare la 4 instituții (ANAF, ANPC, Consiliul Concurenței, Ministerul Energiei), iar sancțiunile intră în vigoare în 5 zile de la publicare, deși metodologia de raportare se aprobă abia în 15 zile.",
+        "Corecții funcționale pe piața gazelor (Art. 9 și Art. 10): remedierea deficitului de vară și a excedentului de iarnă în alocările Transgaz și corectarea competenței ANRE către ANRMPSG sunt necesare operațional, dar termenul de 24 de ore pentru raportarea producătorilor și amestecarea cu criza petrolieră afectează coerența actului."
+      ],
+      "blindSpotsCaught": "Art. 3 alin. (8) ascunde o capcană fiscală pe prețuri de transfer: prevede că plafonarea legală a adaosului nu constituie «situație competitivă specială» față de principiul valorii de piață, lăsând firmele afiliate expuse ajustărilor ANAF chiar când respectă legea. În plus, Art. 6 alin. (3) extinde neobișnuit competența ANPC la cumpărători persoane juridice, Art. 2 alin. (2) permite prelungiri succesive din 3 în 3 luni fără criterii obiective, Art. 12 are fraza finală trunchiată («...și/sau asupra»), iar Expunerea de motive susține neadevărat că actul nu are legătură cu dreptul UE sau mediul.",
+      "constitutionalityNote": "Vulnerabilități serioase față de Art. 1 alin. (5) (lipsă de claritate și previzibilitate: nu există criterii legale pentru acordul ministerial de la Art. 4 sau pentru prelungirea crizei la Art. 2 alin. 2, lipsesc reguli pentru firmele nou-înființate în 2026, iar normele de sancționare intră în vigoare înaintea metodologiei), Art. 15 alin. (2) (afectarea executării contractelor în curs la Art. 4), precum și Art. 44, Art. 45 și Art. 53 (restrângere a libertății economice și sancțiuni confiscatorii de 5%-10% din cifra de afaceri totală aplicate prin proces-verbal vamal, potențial disproporționate).",
+      "euLawNote": "Risc major de infringement: condiționarea livrărilor intracomunitare de acord prealabil ministerial discreționar (Art. 4) constituie măsură cu efect echivalent unei restricții cantitative la export, interzisă de Art. 35 TFUE și greu de justificat sub Art. 36 TFUE în lipsa unor criterii legale de proporționalitate; restricționarea exporturilor extra-UE interferează cu politica comercială comună (competență exclusivă a UE — Art. 3 alin. 1 lit. e TFUE și Reg. (UE) 2015/479). Reducerea unilaterală a biocarburantului din benzină de la 8% la 2% (Art. 5) derogă de la transpunerea Directivei (UE) 2018/2001 (RED II) și, fiind o reglementare tehnică de produs, impunea verificarea notificării TRIS conform Directivei (UE) 2015/1535. Directiva (UE) 2018/958 nu este incidentă (nu reglementează profesii).",
+      "senatForm": {
+        "articleRef": "Art. unic - Art. 3, 4 și 6 din OUG nr. 19/2026",
+        "proposalContent": "Se propune completarea art. 3 pentru firmele înființate în 2026, eliminarea art. 3 alin. (8), stabilirea în lege a criteriilor obiective pentru acordul de la art. 4 doar la contracte noi și raportarea amenzilor din art. 6-7 exclusiv la cifra de afaceri pe carburanți, fără confiscarea mijloacelor folosite.",
+        "argumentation": "Actuala formă încalcă art. 1 alin. (5), art. 15 alin. (2) și art. 53 din Constituție (lipsă de previzibilitate, afectarea contractelor în curs, sancțiuni disproporționate pe cifra de afaceri totală) și art. 35 TFUE privind libera circulație a mărfurilor. Firmele noi din 2026 nu au plafon definit, iar art. 3 alin. (8) creează risc fiscal.",
+        "otherComments": "Se impune notificarea Comisiei Europene conform art. 36 TFUE, Reg. (UE) 2015/479 și Directivei (UE) 2015/1535 (TRIS) pentru derogarea la biocarburanți (art. 5), unificarea raportărilor lunare într-un singur punct (art. 7) și completarea frazei trunchiate din finalul art. 12 al OUG nr. 19/2026."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -155,7 +187,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:23:02.011Z",
+      "replacedAt": "2026-11-27T10:42:41.261Z",
       "reasons": [
         "metoda"
       ]

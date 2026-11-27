@@ -2,7 +2,7 @@
   "billId": "PL-x 217/2026",
   "slug": "plx-217-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:26:16.480Z",
+  "updatedAt": "2026-11-27T10:44:57.559Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "4310ea3abb0f6476"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Plângerile pentru mirosuri urâte trec de la Sănătate la Mediu",
     "summaryTlDr": "Mutarea are logică: plângerile pentru mirosuri ajung la instituțiile care dau autorizațiile și le pot revizui. Textul însă nu spune care structură răspunde și în cât timp, iar noul alin. (3) e circular, așa că oamenii riscă să fie plimbați în continuare de la o instituție la alta.",
@@ -39,8 +39,8 @@
     "realityCheck": "Acum, după art. 64^6, structurile autorității de sănătate răspund la plângeri și notifică mediul doar dacă găsesc o legătură cauzală cu sănătatea populației. Proiectul trece răspunderea la autoritatea centrală de mediu „prin structurile subordonate”, fără să aleagă între Garda de Mediu și agențiile de mediu, fără termen și fără resurse, iar sprijinul sănătății devine opțional. Noul alin. (3) păstrează mecanismul vechi, în care sănătatea notifică mediul, deși acum mediul face investigația, și trimite notificarea la ministerul central, nu la agenția care emite efectiv autorizația.",
     "affectedGroups": [
       "Agricultură & Mediu",
-      "Sănătate & Educație",
       "IMM & Antreprenori",
+      "Sănătate & Educație",
       "Toți cetățenii"
     ],
     "senatForm": {
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 56595,
+      "sourceEndMarker": "SF-7F3CE926",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Reclamațiile privind mirosurile trec de la Sănătate la Mediu, dar cu o definiție vagă și blocaje de competență",
+      "verdictShort": "Direcția proiectului este logică — autoritățile de mediu au pârghiile reale asupra poluatorilor, nu DSP-urile —, însă redactarea defectuoasă introduce o definiție excesiv de vagă a disconfortului olfactiv și o eroare instituțională la reexaminarea autorizațiilor de mediu.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul elimină suprapunerile dintre autoritățile de mediu și cele de sănătate, aliniază România la practicile UE și oferă o reacție mai rapidă la sesizările cetățenilor, extinzând definiția disconfortului olfactiv.",
+      "realityCheck": "În vigoare (art. 64^6 OUG 195/2005), plângerile privind mirosurile primesc răspuns de la Sănătate (DSP), care notifică autoritatea competentă de mediu dacă există impact sanitar. Proiectul mută investigarea și soluționarea plângerilor la autoritatea publică centrală pentru protecția mediului și structurile sale, făcând facultativ sprijinul Sănătății. Totuși, noul alin. (3) trimite notificările de reexaminare a autorizațiilor la minister (autoritatea centrală) în loc de agențiile emitente (autoritatea competentă), iar definiția extinsă de la art. 2 pct. 23^1 include criterii neclare și pur subiective, creând risc de aplicare arbitrară față de operatori.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Eroare instituțională la art. 64^6 alin. (3): proiectul înlocuiește expresia din legea în vigoare «autoritatea competentă pentru protecția mediului» (care, potrivit art. 2 pct. 12, include APM-urile județene și ANPM, emitentele efective ale autorizațiilor) cu «autoritatea publică centrală pentru protecția mediului» (Ministerul), creând necorelare legală și birocrație inutilă.",
+        "Definiție imprevizibilă la art. 2 pct. 23^1: noul text include formularea pleonastică și nedeterminată «impact asupra... calității vieții, impactului social și economic», permițând constatarea prin percepție subiectivă fără praguri legale, ceea ce vulnerabilizează IMM-urile, fermele zootehnice și operatorii de deșeuri la controale discreționare.",
+        "Mecanism trunchiat de cooperare (art. 64^6 alin. 2–3): deși Mediu devine responsabil principal și solicită sprijinul Sănătății doar facultativ («poate solicita... dacă este cazul»), declanșarea reexaminării actelor de reglementare la alin. (3) rămâne legată exclusiv de notificarea Sănătății privind impactul asupra sănătății, fără a reglementa reexaminarea pe baza constatărilor proprii ale autorității de mediu privind calitatea vieții sau mediul.",
+        "Lipsa termenelor și a instrumentelor procedurale: proiectul nu fixează termene de investigare/soluționare a plângerilor și nu rezolvă lipsa standardizării metodologiilor de măsurare, în timp ce redactarea prezintă vicii de tehnică legislativă («231.» în loc de «23^1», «discomfort», precum și formula de adoptare copiată eronat cu referire la art. 77 alin. (2) din Constituție — reexaminarea prezidențială)."
+      ],
+      "blindSpotsCaught": "Chichița cea mai subtilă este substituirea silențioasă din art. 64^6 alin. (3): în legea actuală, Sănătatea notifică «autoritatea competentă pentru protecția mediului» (APM/ANPM/ARBDD, conform art. 2 pct. 12), dar proiectul schimbă în «autoritatea publică centrală» (Ministerul), deși Ministerul nu este emitentul obișnuit al autorizațiilor de mediu. În plus, formula finală invocă eronat art. 77 alin. (2) din Constituție, deși proiectul nu este în procedură de reexaminare la cererea Președintelui.",
+      "constitutionalityNote": "Există vulnerabilități față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii). Extinderea definiției disconfortului olfactiv la noțiuni vagi precum «impact asupra... impactului social și economic» combinată cu percepția subiectivă poate sta la baza revizuirii autorizațiilor de mediu sau a sancțiunilor fără criterii obiective clare. De asemenea, necorelarea dintre art. 64^6 alin. (3) și art. 2 pct. 12 afectează coerența normativă, iar trimiterea eronată la art. 77 alin. (2) din Constituție în formula de adoptare trebuie eliminată obligatoriu la comisii.",
+      "euLawNote": "Proiectul este în principiu compatibil cu dreptul UE al mediului (Directiva 2010/75/UE privind emisiile industriale și concluziile BAT tratează mirosurile ca formă de poluare gestionată de autoritățile de mediu). Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează accesul la profesii) și nici a Directivei (UE) 2015/1535 TRIS (nu vizează servicii digitale sau standarde tehnice obligatorii pentru produse). Totuși, aplicarea unor măsuri restrictive împotriva operatorilor exclusiv pe criterii subiective, fără utilizarea standardelor europene (ex. EN 13725), ar putea ridica probleme de proporționalitate în piața internă.",
+      "senatForm": {
+        "articleRef": "Art. unic, pct. 1 și 3 (art. 2 și 64^6)",
+        "proposalContent": "La art. 2 pct. 23^1 se elimină «impactului social și economic» și se corectează «231» în «23^1». La art. 64^6 alin. (3), «autoritatea publică centrală pentru protecția mediului» se înlocuiește cu «autoritatea competentă pentru protecția mediului», permițând reexaminarea actelor și pe baza constatărilor proprii ale autorității de mediu.",
+        "argumentation": "Formula «impact asupra... impactului social și economic» din art. 2 pct. 23^1 e vagă și pleonastică, afectând previzibilitatea legii (art. 1 alin. 5 Constituție). La art. 64^6 alin. (3), actele de reglementare sunt emise de autoritatea competentă (APM/ANPM, art. 2 pct. 12), nu de minister, iar reexaminarea nu trebuie să depindă doar de DSP.",
+        "otherComments": "Se impune și corectarea greșelilor de redactare («discomfort» -> «disconfort»), eliminarea trimiterii eronate la art. 77 alin. (2) din formula de adoptare și stabilirea unui termen legal de soluționare a plângerilor, plus armonizarea cu normele metodologice de măsurare obiectivă a mirosurilor (standard EN 13725)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +173,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:26:16.480Z",
+      "replacedAt": "2026-11-27T10:44:57.559Z",
       "reasons": [
         "reluare"
       ]

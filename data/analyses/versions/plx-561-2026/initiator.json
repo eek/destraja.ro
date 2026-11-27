@@ -2,7 +2,7 @@
   "billId": "PL-x 561/2026",
   "slug": "plx-561-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:07:43.160Z",
+  "updatedAt": "2026-11-27T10:35:23.034Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "377161ba6768dc25"
   },
   "consensus": {
-    "riskScore": 6.5,
+    "riskScore": 6.3,
     "riskLevel": "yellow",
     "plainTitle": "Șoferii fără domiciliu în România rămân fără permis până la 3 luni dacă nu plătesc amenda pe loc",
     "summaryTlDr": "Scopul e legitim și are precedente europene, dar textul e scris în grabă. Reține obligatoriu permisul pentru orice abatere și se contrazice singur la durată și la suma garanției. Poate lovi românii din diaspora pentru amenzi despre care n-au aflat niciodată.",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 108812,
+      "sourceEndMarker": "SF-AA4E8FC5",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Reținerea permisului fără drept de circulație pentru șoferii nerezidenți și diaspora la orice amendă neplătită pe loc",
+      "verdictShort": "Scopul este legitim — recuperarea amenzilor rutiere de la nerezidenți —, dar mecanismul ales este disproporționat și plin de goluri procedurale grave. Confiscarea imediată a permisului fără drept de circulație (până la 3 luni) pentru orice contravenție minoră, plata exclusiv electronică și lipsa oricărei proceduri de restituire a garanției expun legea la neconstituționalitate și conflict cu dreptul UE.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul elimină impunitatea șoferilor străini care părăsesc România fără să plătească amenzile rutiere (un deficit estimat la circa 4 milioane de euro în 3 ani) și importă bune practici europene pentru a crește colectarea bugetară și siguranța rutieră.",
+      "realityCheck": "În realitate, art. 111^1 introdus în OUG nr. 195/2002 vizează orice șofer fără domiciliu sau reședință în România — inclusiv cetățenii români din diaspora — și permite reținerea fizică a permisului fără drept de circulație chiar și pentru abateri minore unde art. 111 în vigoare nu prevede o asemenea măsură. Legea impune plata exclusiv electronică (fără alternativă dacă POS-ul lipsește sau nu funcționează), nu reglementează deloc cum se depune și cum se restituie garanția dacă șoferul câștigă în instanță și intră în vigoare fără a aștepta baza de date promisă în 6 luni.",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Extindere disproporționată față de legea actuală (art. 111^1 alin. 1 și 4 vs. art. 111 OUG 195/2002): acum, permisul se reține fără drept de circulație doar pentru fapte grave (alcoolemie, 15 puncte, inaptitudine, accidente grave). Proiectul aplică interdicția imediată de a conduce până la 3 luni pentru absolut orice contravenție rutieră a unui nerezident (inclusiv români din diaspora) care nu plătește pe loc sau are restanțe.",
+        "Vid procedural și contradicții interne privind garanția și durata (art. 111^1 alin. 1 lit. b, alin. 2, 3 și 4): alin. (1) lit. b cere garanție egală cu „suma amenzii”, pe când alin. (3) o fixează la „jumătate din minimul amenzii”; nu există nicio normă privind contul, instituția sau procedura de restituire a garanției în caz de anulare a procesului-verbal. În plus, alin. (2) prevede reținerea de către Poliția de Frontieră „până la achitarea integrală a debitelor”, în timp ce limita de 3 luni din alin. (4) trimite expres doar la alin. (1).",
+        "Plata „exclusiv prin instrumente de plată electronică” (art. 111^1 alin. 3): interzicerea plății în numerar, fără excepție pentru lipsa terminalului POS funcțional sau a semnalului, poate lăsa șoferi de bună-credință imobilizați arbitrar pe marginea drumului.",
+        "Decalaj de aplicare și absența sursei de finanțare (art. 111^1 alin. 4 și 6): legea intră în vigoare la 3 zile de la publicare, dar baza de date comună MAI–MF are termen de 6 luni pentru operaționalizare, iar modificarea regulamentului (HG nr. 1391/2006) nu are termen și nu există estimare bugetară pentru infrastructura IT și POS.",
+        "Exonerare parțială pentru firmele de rent-a-car și leasing (art. 111^1 alin. 5): persoanele juridice proprietare sunt exonerate de sancțiuni dacă transmit datele șoferului nerezident, o clarificare utilă mediului de afaceri, însă beneficiul nu este prevăzut simetric și pentru proprietarii persoane fizice."
+      ],
+      "blindSpotsCaught": "Expunerea de motive vorbește de „cetățeni străini”, dar criteriul juridic din art. 111^1 alin. (1) („nu are domiciliul sau reședința în România”) lovește direct milioanele de români din diaspora (CRDS) veniți în concediu. În plus, competența Poliției de Frontieră din alin. (2) este neclară (nu precizează dacă presupune o contravenție nouă sau cum iese șoferul din punctul de trecere fără drept de circulație) și devine asimetrică după intrarea României în spațiul Schengen terestru, aplicându-se în fapt doar la frontierele externe UE (Moldova, Serbia, Ucraina). Totodată, reținerea fizică timp de 3 luni a unui permis emis de alt stat contravine practicii europene invocate chiar de inițiatori (unde se blochează vehiculul sau se ia o garanție reglementată, nu se confiscă documentul de conducere străin).",
+      "constitutionalityNote": "Proiectul prezintă riscuri serioase de neconstituționalitate raportat la art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii), din cauza lipsei totale a procedurii de depunere și restituire a garanției, a contradicțiilor dintre alin. (1) lit. b) și alin. (3) privind cuantumul garanției și dintre alin. (2) și alin. (4) privind durata reținerii, precum și a intrării în vigoare înainte de existența bazei de date (alin. 6). Sunt afectate și art. 21 (accesul liber la justiție, descurajat prin presiunea pierderii imediate a dreptului de a conduce și absența garanțiilor de rambursare), art. 25 și art. 53 (restrângerea disproporționată a liberei circulații prin interzicerea imediată a conducerii pentru abateri minore). De asemenea, alin. (6) impune crearea unei baze de date comune fără indicarea sursei de finanțare, vulnerabil față de art. 138 alin. (5) din Constituție.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS, servicii digitale/reglementări tehnice) nu sunt incidente. În schimb, proiectul intră în zonă de risc major față de art. 18 și art. 21 TFUE (nediscriminarea și libera circulație în UE): jurisprudența CJUE (ex. cauza C-224/00, Comisia/Italia) admite solicitarea unei garanții de la nerezidenți doar dacă este strict proporțională, echivalentă cuantumului minim și nu îngreunează contestarea sancțiunii; lipsa procedurii de restituire a garanției și interdicția imediată de a conduce pentru abateri minore încalcă acest test. În plus, confiscarea fizică a unui permis emis de alt stat membru până la 3 luni intră în tensiune cu Directiva 2006/126/CE privind permisele de conducere și cu art. 42 din Convenția de la Viena din 1968, care permit limitarea dreptului de a conduce pe teritoriul național, nu reținerea documentului străin ca gaj fiscal; recuperarea transfrontalieră este deja vizată de Directiva (UE) 2015/413 (modificată prin Directiva (UE) 2024/3237) și Decizia-cadru 2005/214/JAI.",
+      "senatForm": {
+        "articleRef": "Art. unic, art. 111^1 alin. (1)-(4) și (6)",
+        "proposalContent": "La alin. (1) lit. b), corelați garanția cu jumătate din minim și reglementați procedura de restituire. La alin. (3), eliminați restricția „exclusiv” electronic și prevedeți excepția lipsei POS funcțional. La alin. (4), limitați reținerea permisului străin la fapte grave/teritoriul RO. Amânați aplicarea până la operaționalizarea bazei de date din alin. (6).",
+        "argumentation": "Forma actuală încalcă art. 1 alin. (5) din Constituție (lipsește procedura de restituire a garanției; contradicții între alin. 1-4) și art. 21/53 (interdicția imediată de a conduce până la 3 luni pentru abateri minore, inclusiv pentru diaspora, e disproporționată). Confiscarea permiselor străine ridică riscuri majore față de dreptul UE și Convenția de la Viena.",
+        "otherComments": "Clarificați și aplicarea alin. (2) la Poliția de Frontieră (durata măsurii, situația ieșirii din țară și contextul Schengen), extindeți exonerarea din alin. (5) și la proprietarii persoane fizice și corelați intrarea în vigoare cu modificarea HG 1391/2006 și sursa de finanțare pentru baza de date (art. 138 alin. 5 Constituție)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +176,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:07:43.160Z",
+      "replacedAt": "2026-11-27T10:35:23.034Z",
       "reasons": [
         "reluare"
       ]

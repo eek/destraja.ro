@@ -2,7 +2,7 @@
   "billId": "PL-x 376/2026",
   "slug": "plx-376-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:22:39.010Z",
+  "updatedAt": "2026-11-27T10:43:40.398Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Statul nu are voie să-și vândă acțiunile la nicio companie până la sfârșitul lui 2027",
     "summaryTlDr": "Este un moratoriu politic legitim pe vânzarea acțiunilor statului, dar scris în grabă. Prinde mult mai mult decât «companiile strategice» invocate, lasă deschisă o portiță prin majorările de capital și pune în pericol contractele deja semnate.",
     "initiatorClaim": "Inițiatorii vor să oprească listarea la bursă și vânzarea de pachete de acțiuni la companiile de stat strategice (CEC Bank, Hidroelectrica, Romgaz, Salrom, Portul Constanța, Romarm). Motivul invocat este că, în criza economică și geopolitică actuală, acțiunile s-ar vinde sub valoare.",
     "realityCheck": "Art. 1 interzice până la 31.12.2027 orice înstrăinare a acțiunilor statului, la orice societate și indiferent de cotă, nu doar la companiile strategice. Excepțiile sunt firmele cu 5 ani de pierderi, cele aflate în insolvență și participațiile sub 5 mil. lei, iar acestea pot fi vândute numai pe bursă, altfel actul e lovit de nulitate absolută (art. 3). Art. 2 suspendă și operațiunile aflate deja în curs, inclusiv contractele semnate dar încă neexecutate, ceea ce poate aduce procese și despăgubiri. În schimb, legea nu interzice expres majorările de capital cu acțiuni noi pentru investitori privați, prin care statul poate fi diluat fără să «înstrăineze» nimic.",
     "affectedGroups": [
-      "Toți cetățenii",
       "IMM & Antreprenori",
       "Justiție & Drepturi Civile",
+      "Toți cetățenii",
       "Angajați & HR"
     ],
     "senatForm": {
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 89028,
+      "sourceEndMarker": "SF-6BB33A2E",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Interdicție generală de vânzare a acțiunilor statului până la finalul lui 2027",
+      "verdictShort": "Deși inițiatorii prezintă proiectul ca o protecție temporară pentru companiile strategice profitabile, textul impune o interdicție generală cu defecte serioase de redactare. Cea mai gravă chichiță blochează prin nulitate absolută tocmai vânzarea firmelor neperformante sau mici pe care legea pretinde că le exceptează.",
+      "initiatorClaim": "Potrivit expunerii de motive depuse de inițiatori, proiectul urmărește să protejeze până la 31 decembrie 2027 companiile de stat profitabile din sectoare strategice (energie, resurse critice, bancar, infrastructură, apărare) împotriva listării sau vânzării la valori subevaluate într-un context economic și geopolitic volatil.",
+      "realityCheck": "În realitate, Art. 1 alin. (1) interzice înstrăinarea acțiunilor statului la orice societate, indiferent de domeniu sau de cota deținută, nu doar la companii strategice, iar Art. 2 suspendă inclusiv operațiunile aflate deja în curs fără a reglementa despăgubiri sau efectele asupra terților. În plus, deși Art. 1 alin. (2) exceptează companiile cu 5 ani de pierderi, pe cele în insolvență și pachetele sub 5 milioane lei, Art. 3 alin. (2)-(3) impune vânzarea lor exclusiv pe piețe reglementate sau sisteme alternative de tranzacționare sub sancțiunea nulității absolute, blocând practic valorificarea firmelor nelistate sau insolvente.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Discrepanță între scop și normă (Art. 1 alin. 1): interdicția de înstrăinare până la 31 decembrie 2027 se aplică tuturor societăților unde statul este acționar, indiferent de cota deținută sau de caracterul strategic, depășind justificarea din expunerea de motive.",
+        "Capcană juridică asupra propriilor excepții (Art. 1 alin. 2 coroborat cu Art. 3 alin. 2-3): obligația de a vinde acțiunile exceptate (firme insolvente, cu 5 ani de pierderi sau participații sub 5 mil. lei) doar pe piețe reglementate sau sisteme alternative, sub sancțiunea nulității absolute, este în practică inaplicabilă societăților nelistate sau aflate în insolvență.",
+        "Lipsă de claritate și norme tranzitorii (Art. 1 alin. 2, Art. 2 alin. 1 și Art. 3 alin. 1): legea nu definește metoda de calcul pentru pragul de 5 milioane lei, omite «instituțiile de credit» din suspendarea operațiunilor în curs de la Art. 2 alin. (1), suspendă generic («în mod corespunzător») OUG 88/1997 și Legea 137/2002 și nu reglementează impactul asupra contractelor preexistente sau al jaloanelor PNRR."
+      ],
+      "blindSpotsCaught": "Două detalii subtile trădează redactarea grăbită și preluarea unui șablon mai vechi: (1) formula finală de atestare trimite eronat la art. 77 alin. (2) din Constituție (reexaminare la cererea Președintelui), deși proiectul abia intră în dezbatere (indiciu de copiere dintr-un act reexaminat anterior, precum Legea nr. 173/2020); (2) Art. 2 alin. (1) omite «instituțiile de credit» din lista entităților pentru care se suspendă operațiunile în curs, creând o asimetrie față de Art. 1 alin. (1), iar Art. 3 alin. (2)-(3) anulează practic posibilitatea vânzării directe a participațiilor reziduale/insolvente.",
+      "constitutionalityNote": "Proiectul ridică vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), prin lipsa criteriului de evaluare a pragului de 5 milioane lei (valoare nominală, contabilă sau de piață), suspendarea generică «în mod corespunzător» a două legi-cadru contrar Legii nr. 24/2000 și sancțiunea nulității absolute aplicată unei obligații neclare (Art. 3 alin. 2-3). De asemenea, blocarea fără norme tranzitorii a operațiunilor în curs (Art. 2) și interdicția universală pe orice societate pot genera dezbateri privind art. 135 (economia de piață și libertatea comerțului) și art. 1 alin. (4) (echilibrul dintre competența Parlamentului de legiferare și cea a Guvernului de administrare a participațiilor statului).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru norme tehnice/servicii digitale) nu sunt incidente. Potrivit art. 345 TFUE, Tratatele UE sunt neutre față de regimul proprietății publice sau private în statele membre, însă o interdicție generală cu efect asupra operațiunilor în curs trebuie evaluată prin prisma art. 63 TFUE (libera circulație a capitalurilor), a securității juridice și a angajamentelor asumate de România în PNRR (Regulamentul UE 2021/241) privind guvernanța corporativă și listarea unor participații, precum și a normelor privind ajutoarele de stat (art. 107 TFUE) pentru companiile cu pierderi persistente.",
+      "senatForm": {
+        "articleRef": "Art. 1 alin. (1)-(2) și Art. 3 alin. (1)-(3)",
+        "proposalContent": "Limitarea interdicției din Art. 1 alin. (1) strict la o anexă de companii strategice stabilită motivat. La Art. 1 alin. (2), definirea clară a valorii de 5 mil. lei (valoare contabilă/de piață). Eliminarea din Art. 3 alin. (2) a obligativității vânzării exclusiv pe piețe reglementate/SAT pentru societățile nelistate sau aflate în insolvență.",
+        "argumentation": "Textul actual afectează previzibilitatea (art. 1 alin. 5 Constituție): motivarea vizează doar companii strategice, dar Art. 1 blochează orice societate. Art. 3 alin. (2)-(3) impune vânzarea doar pe bursă/SAT sub sancțiunea nulității absolute, blocând în fapt vânzarea firmelor nelistate sau insolvente exceptate chiar de Art. 1 alin. (2).",
+        "otherComments": "Corectați și: 1) omiterea instituțiilor de credit din Art. 2 alin. (1); 2) indicarea exactă a articolelor suspendate din OUG 88/1997 și Legea 137/2002; 3) evaluarea impactului asupra jaloanelor PNRR și a operațiunilor în curs; 4) eliminarea trimiterii eronate la art. 77 alin. (2) din Constituție din formula finală de adoptare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +173,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:22:39.010Z",
+      "replacedAt": "2026-11-27T10:43:40.398Z",
       "reasons": [
         "reluare"
       ]

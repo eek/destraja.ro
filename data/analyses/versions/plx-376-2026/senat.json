@@ -2,7 +2,7 @@
   "billId": "PL-x 376/2026",
   "slug": "plx-376-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T13:26:38.711Z",
+  "updatedAt": "2026-11-27T10:45:34.287Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,15 +31,16 @@
     "key": "cf8bddea92814e9f"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Statul nu-și mai poate vinde acțiunile la companii până la finalul lui 2027",
     "summaryTlDr": "În principiu, moratoriul e o alegere politică legitimă: statul poate decide să nu-și vândă acțiunile. Textul e însă scris larg și grăbit. Prinde orice participație a statului, de la Hidroelectrica la o cotă minoritară dintr-o fabrică, suspendă și tranzacții deja începute, iar cotele permanente de alocare, cu criteriul „90% investit în România”, intră în conflict cu dreptul UE.",
     "initiatorClaim": "Inițiatorii, majoritar PSD, spun că, în plină criză energetică și geopolitică, vânzarea acum a unor pachete de la CEC Bank, Hidroelectrica, Romgaz, Salrom, Portul Constanța sau Romarm s-ar face la prețuri subevaluate și ar slăbi controlul statului asupra unor companii strategice. De aceea cer o pauză a vânzărilor până la 31 decembrie 2027.",
     "realityCheck": "Legea interzice până la 31.12.2027 orice vânzare de acțiuni ale statului, la orice societate și indiferent de cotă, nu doar la companiile strategice invocate. Suspendă și operațiunile deja începute, inclusiv contractele semnate, dar neexecutate (art. 2). Rămân permise vânzările la firmele cu 5 ani consecutivi de pierderi, la cele în insolvență și pachetele sub 5 mil. lei, dar numai pe bursă (art. 3). Majorările de capital cu acțiuni noi rămân și ele permise, așa că CEC sau alte companii pot fi listate prin emisiune nouă, fără ca statul să încaseze bani. Art. 4 introduce permanent în OUG 109/2011 cote obligatorii de alocare: 50% pentru retail și 30% pentru fondurile cu 90% din active în România.",
     "affectedGroups": [
-      "Toți cetățenii",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Justiție & Drepturi Civile",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. 4 – art. 46² alin. (2) din OUG nr. 109/2011",
@@ -51,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 113886,
+      "sourceEndMarker": "SF-FC4FA22C",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Înghețarea vânzării acțiunilor de stat până în 2027 și cote permanente pentru fonduri investite în România",
+      "verdictShort": "Deși Expunerea de Motive prezintă proiectul ca pe un moratoriu temporar pentru companii strategice profitabile, forma adoptată de Senat introduce permanent în OUG nr. 109/2011 o cotă de 30% rezervată fondurilor cu minimum 90% active în România, cu risc major de încălcare a liberei circulații a capitalurilor (Art. 63 TFUE). În plus, textul conține vicii serioase de claritate legislativă (Art. 1 alin. (5) din Constituție), contradicții privind dreptul de preferință și o sancțiune de nulitate absolută formulată defectuos.",
+      "initiatorClaim": "Potrivit Expunerii de Motive semnate de inițiatori (parlamentari PSD, PNL, PACE și neafiliați), proiectul urmărește protejarea intereselor economice și energetice ale României printr-o interdicție temporară de 2 ani a vânzării acțiunilor de stat la companii strategice profitabile (precum Hidroelectrica, Romgaz, CEC Bank, Salrom, Portul Constanța sau Romarm), invocând volatilitatea piețelor, riscul subevaluării activelor și practicile altor state UE.",
+      "realityCheck": "În realitate, Art. 1 alin. (1) blochează vânzarea acțiunilor de stat la absolut orice societate — inclusiv participații minoritare nestrategice — cu excepții înguste și vag definite. Mai important, Art. 4 introduce permanent un nou art. 46^2 în OUG nr. 109/2011 (care în forma în vigoare, la art. 46^1, reglementează doar numărul reprezentanților statului în AGA), permițând diluarea statului prin majorări de capital și impunând cote obligatorii de 50% pentru retail și 30% pentru fonduri cu cel puțin 90% active în România — prevedere complet absentă din Expunerea de Motive.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Modificare permanentă nemotivată și risc de infringement UE (Art. 4 — noul art. 46^2 alin. (2) lit. b) din OUG nr. 109/2011): rezervă cel puțin 30% din emisiunile de acțiuni noi sau obligațiuni convertibile fondurilor care dețin minimum 90% din active pe teritoriul României sau emise de entități românești, ceea ce creează o discriminare indirectă împotriva investitorilor din alte state membre UE.",
+        "Conflict juridic intern privind dreptul de preferință (Art. 4 — noul art. 46^2 alin. (1) vs. alin. (2)): alin. (1) impune respectarea dreptului de preferință al acționarilor existenți, însă alin. (2) pre-alocă obligatoriu cel puțin 80% din emisiune (50% retail + 30% fonduri locale) în măsura existenței cererii, fără a stabili ordinea de prioritate.",
+        "Capcană operațională și defect de sancțiune (Art. 3 alin. (2) și (3)): pentru acțiunile exceptate de la interdicție (companii insolvente, cu 5 ani consecutivi de pierderi sau sub 5 mil. lei), textul prevede vânzarea „pe piețe reglementate sau sisteme alternative de tranzacționare”, procedură inaplicabilă societăților nelistate; totodată, nulitatea absolută de la alin. (3) vizează expres doar încălcarea alin. (2), nu și pe cea a interdicțiilor din art. 1 alin. (1) și art. 2 alin. (1).",
+        "Neconcordanțe și termeni nedefiniți (Art. 1 alin. (2), Art. 2 alin. (1) și Art. 3 alin. (1)): pragul de 5 milioane lei de la Art. 1 alin. (2) nu precizează dacă se referă la valoarea nominală, contabilă sau de piață; Art. 2 alin. (1) omite „instituțiile de credit” incluse la Art. 1 alin. (1); Art. 3 alin. (1) suspendă „în mod corespunzător” întreaga OUG nr. 88/1997 și Legea nr. 137/2002 fără a indica articolele exacte."
+      ],
+      "blindSpotsCaught": "Art. 4, plasat la finalul proiectului, deturnează caracterul temporar al legii prin introducerea permanentă a art. 46^2 în OUG nr. 109/2011 (nejustificată în Expunerea de Motive): acesta permite majorări de capital și obligațiuni convertibile chiar în perioada moratoriului, dar blochează 80% din subscriere prin cote minime (50% retail + 30% fonduri cu ≥90% active în România). De asemenea, există o discrepanță directă între Art. 3 alin. (2) — care nu condiționează majorările de capital de păstrarea controlului statului — și Art. 46^2 alin. (1), care impune expres să nu se piardă controlul statului.",
+      "constitutionalityNote": "Proiectul prezintă riscuri serioase în raport cu Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): suspendarea „în mod corespunzător” a OUG nr. 88/1997 și Legii nr. 137/2002 fără enumerarea articolelor, nedefinirea „valorii totale” de 5 mil. lei, omisiunea instituțiilor de credit la Art. 2 alin. (1), contradicția dintre dreptul de preferință și cotele de 80% de la Art. 46^2, precum și introducerea unei modificări permanente nemotivate. Deși Art. 135 alin. (2) lit. b) permite protejarea intereselor naționale în activitatea economică, cota de 30% din Art. 46^2 alin. (2) lit. b) ridică probleme din perspectiva Art. 148 alin. (2) (prioritatea dreptului UE), iar suspendarea operațiunilor în curs (Art. 2 alin. (1)) poate genera litigii privind așteptările legitime și Art. 15 alin. (2) sau Art. 44 acolo unde există angajamente precontractuale anterioare transferului proprietății.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/reglementări tehnice) nu sunt incidente direct. În schimb, noul art. 46^2 alin. (2) lit. b) contravine probabil Art. 63 TFUE (libera circulație a capitalurilor) și principiului nediscriminării pe piața unică, deoarece condiția ca un fond să aibă minimum 90% din active investite în România favorizează de facto vehiculele locale în detrimentul fondurilor diversificate din alte state membre UE, fără o justificare proporțională admisă de Art. 65 TFUE. Pre-alocarea de 80% trebuie corelată și cu garanțiile dreptului de preferință din Directiva (UE) 2017/1132, cu normele pieței de capital și cu regulile privind ajutorul de stat (Art. 107 TFUE).",
+      "senatForm": {
+        "articleRef": "Art. 3 alin. (2)-(3) și Art. 4 (Art. 46^2)",
+        "proposalContent": "Eliminarea art. 46^2 alin. (2) lit. b) din Art. 4 și corelarea alin. (2) lit. a) cu dreptul de preferință al acționarilor. La Art. 3 alin. (2), permiterea înstrăinării acțiunilor exceptate și în afara piețelor reglementate pentru societățile nelistate; la Art. 1 alin. (2), definirea clară a „valorii totale” (contabilă/evaluată).",
+        "argumentation": "Cota de 30% pentru fonduri cu min. 90% active în România restricționează circulația capitalurilor (Art. 63 TFUE), riscând infringement și încălcarea Art. 148 alin. (2) Constituție. Alocarea obligatorie de 80% intră în conflict cu dreptul de preferință, iar „valoarea totală” nedefinită afectează claritatea legii (Art. 1 alin. (5)).",
+        "otherComments": "Expunerea de motive nu justifică modificarea permanentă a OUG 109/2011 (Art. 4). Recomandăm consultarea ASF, a Consiliului Concurenței și a Ministerului Finanțelor, indicarea exactă la Art. 3 alin. (1) a articolelor suspendate din OUG 88/1997 și Legea 137/2002, precum și corelarea Art. 2 alin. (1) și Art. 3 alin. (3)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +170,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:26:38.711Z",
+      "replacedAt": "2026-11-27T10:45:34.287Z",
       "reasons": [
         "reluare"
       ]

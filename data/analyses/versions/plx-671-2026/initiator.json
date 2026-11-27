@@ -2,7 +2,7 @@
   "billId": "PL-x 671/2026",
   "slug": "plx-671-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:13:18.173Z",
+  "updatedAt": "2026-11-27T10:39:00.634Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "5333bfb1e0618158"
   },
   "consensus": {
-    "riskScore": 6.5,
-    "riskLevel": "yellow",
+    "riskScore": 7,
+    "riskLevel": "red",
     "plainTitle": "Carierele ar putea lua fără licitație terenuri ale comunelor și ale statului de lângă exploatare",
     "summaryTlDr": "Problema e reală: un zăcământ nu se oprește la limita perimetrului aprobat. Soluția propusă obligă însă practic consiliile locale să dea unei singure firme teren public, inclusiv pășuni comunale, pe până la 49 de ani, fără licitație și fără o regulă de preț. Lipsesc verificarea făcută de ANRMPSG și legătura cu durata licenței.",
     "initiatorClaim": "Inițiatorii spun că zăcămintele exploatate legal continuă geologic dincolo de perimetrul aprobat, iar regimul terenurilor publice blochează lucrările, inclusiv pentru materialele necesare infrastructurii finanțate prin PNRR. Ei vor acces rapid la aceste terenuri și oferă comunelor, în schimb, o redevență suplimentară de 5%.",
     "realityCheck": "Art. 6¹ scoate concesionarea terenurilor statului și ale UAT-urilor de sub licitație și de sub procedura obișnuită din Codul administrativ (art. 308 alin. (2), 309–312). Terenul se atribuie direct titularului de licență sau de permis, pe baza unui raport geo-minier pe care îl comandă și îl depune chiar acesta. Consiliul are 60 de zile și poate refuza doar pentru cinci motive enumerate, deci nu poate spune nu din motive de oportunitate. Textul nu cere ca ANRMPSG să extindă întâi perimetrul, nu leagă concesiunea de durata licenței și nu spune cum se stabilește prețul terenului.",
     "affectedGroups": [
       "Agricultură & Mediu",
+      "Proprietari & Imobiliare",
       "IMM & Antreprenori",
-      "Toți cetățenii",
-      "Contabili & Fiscalitate"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. I – art. 6¹ alin. (6) din Legea 85/2003",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 103549,
+      "sourceEndMarker": "SF-8B6D387A",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Concesionare forțată și fără licitație a terenurilor publice pe 49 de ani pentru firme miniere",
+      "verdictShort": "Sub pretextul materiilor prime critice și al infrastructurii, proiectul obligă practic primăriile și statul să cedeze fără licitație terenuri pe până la 49 de ani firmelor miniere care vor să-și extindă exploatarea. Textul încalcă autonomia locală, lasă fermierii de pe pajiști fără protecție și introduce o redevență suplimentară de 5% fără a spune din ce se calculează.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul elimină blocajele privind accesul la terenuri pentru valorificarea resurselor minerale necesare infrastructurii (PNRR, reconstrucția Ucrainei) și aplicării Regulamentului UE privind materiile prime critice. Ei afirmă că autonomia locală e respectată și compensată printr-o redevență suplimentară de 5% la bugetul local.",
+      "realityCheck": "În realitate, deși art. 6¹ alin. (1) folosește formula „pot fi concesionate”, alin. (7) interzice autorităților locale să respingă cererea în afara a cinci motive strict limitate, transformând concesiunea într-o cedare forțată fără licitație, fără studiu de oportunitate și fără caiet de sarcini (înlăturând art. 308 alin. 2 și art. 309-312 din Codul administrativ). Oricine deține chiar și un simplu permis de exploatare de 1 an poate cere concesionarea pe 49 de ani a unor suprafețe nelimitate din afara perimetrului inițial, doar pe baza raportului unui evaluator privat, fără validarea prealabilă a ANRMPSG. În plus, Art. II adaugă o „redevență suplimentară de 5%” fără a defini baza de calcul, iar pajiștile pot fi scoase „temporar” până la 49 de ani fără obligația de recuperare.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Cedare forțată mascată (art. 6¹ alin. 1 și 7): Consiliile locale și județene au 60 de zile să aprobe atribuirea directă fără licitație și NU pot refuza din motive de oportunitate, impact local asupra mediului, opoziția comunității sau lipsa unui acord privind prețul concesiunii terenului.",
+        "Extindere nelimitată pe 49 de ani cu un permis de 1 an (art. 6¹ alin. 1, 3 și 6): Beneficiarii includ titularii de „permise” miniere (care au durată legală de max. 1 an și se acordă fără licitație), nu doar titularii de licențe; durata concesiunii terenului (până la 49 de ani) nu este corelată cu durata permisului/licenței, iar continuitatea zăcământului nu necesită validarea ANRMPSG, ci doar raportul unui evaluator atestat.",
+        "Pajiștile și fermierii sunt expuși fără compensare (art. 6¹ alin. 3 lit. a și alin. 7 lit. a): Prin trimiterea la art. 5 alin. (8) din OUG 34/2013, pajiștile pot fi scoase „temporar” din circuitul agricol până la 49 de ani fără obligația de a oferi pajiști compensatorii, iar motivul de respingere vizează doar „drepturile reale” preexistente, ignorând contractele de închiriere/arendă ale crescătorilor de animale (care sunt drepturi de creanță).",
+        "Redevență suplimentară neclară și preț al terenului nereglementat (Art. II — art. 45¹ alin. 3 și art. 6¹ alin. 1): Față de legea în vigoare (unde art. 45¹ împarte redevența de bază 45% comună/oraș, 35% județ, 20% stat), proiectul adaugă „o redevență minieră suplimentară de 5%” integral la bugetul local, dar omite baza de calcul (5% din valoarea producției sau 5% din redevența actuală, care la roci/agregate e fixă în euro/tonă?). Totodată, înlăturând art. 309-312 din Codul administrativ, nu mai rămâne nicio regulă de stabilire a redevenței pentru concesionarea terenului."
+      ],
+      "blindSpotsCaught": "Trei chichițe juridice majore trec neobservate la prima lectură: (1) Expunerea de motive susține fals că lit. b) a alin. (7) permite respingerea pentru „lipsa bonității financiare”, când textul real cere doar deținerea de „active” în sensul art. 1¹; (2) Există o contradicție internă între alin. (1) („indiferent de categoria de folosință”), alin. (3) lit. a) (pajiști fără restricție de fertilitate) și alin. (7) lit. c) (care permite respingerea generală pentru neîncadrarea în clasele de fertilitate III-V); (3) Alin. (7) lit. a) blochează concesionarea doar dacă există „drepturi reale” ale terților, lăsând descoperite contractele de închiriere a pajiștilor comunale ale fermierilor.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe mai multe paliere: (1) Art. 120, art. 121 alin. (2), art. 44 și art. 136 — obligarea de facto a autorităților locale să atribuie direct terenuri din domeniul public sau privat al UAT, pe până la 49 de ani, fără evaluare de oportunitate și fără procedură de expropriere cu dreaptă și prealabilă despăgubire, golește de conținut autonomia locală și dreptul de proprietate al UAT (jurisprudență constantă CCR); (2) Art. 1 alin. (5) — lipsa clarității și previzibilității privind baza de calcul a redevenței de 5%, prețul concesiunii terenului, corelarea cu durata permisului/licenței și contradicția de la alin. (7) lit. c); (3) Art. 16 și art. 135 alin. (2) lit. a) — privilegierea neconcurențială a titularilor existenți (inclusiv de permise obținute fără licitație) pe suprafețe nelimitate din afara perimetrului inițial; (4) Art. 35 — slăbirea protecției mediului și a pajiștilor pe o durată de până la jumătate de secol.",
+      "euLawNote": "Proiectul ridică riscuri serioase din perspectiva art. 107 TFUE (ajutor de stat ilegal) și a principiilor pieței interne (transparență, nediscriminare, tratament egal din TFUE și Directiva 2014/23/UE privind concesiunile), întrucât permite atribuirea directă fără licitație și fără mecanism transparent de stabilire la prețul pieței a redevenței pentru terenuri publice/private, extinzând nelimitat concesiuni dincolo de perimetrul inițial. Regulamentul (UE) 2024/1252 (CRMA) invocat de inițiatori vizează strict materii prime critice și proiecte strategice cu garanții stricte de mediu și consultare publică, nu orice carieră/balastieră; de asemenea, aprobarea obligatorie în 60 de zile înaintea acordului de mediu poate intra în tensiune cu Directiva 2011/92/UE (EIA). Directivele (UE) 2018/958 (profesii reglementate) și 2015/1535 (TRIS) nu sunt direct incidente.",
+      "senatForm": {
+        "articleRef": "Art. I (art. 6^1 alin. 1, 3, 6, 7) și Art. II",
+        "proposalContent": "Eliminarea listei limitative de respingere de la art. 6^1 alin. (7) și a „permiselor” din alin. (1). Condiționarea concesiunii de avizul ANRMPSG, acordul de mediu, protejarea chiriașilor de pajiști și corelarea duratei cu licența. La Art. II, definirea clară a bazei de calcul pentru cota de 5% și a redevenței terenului.",
+        "argumentation": "Obligarea consiliilor locale să atribuie direct terenuri pe 49 de ani, fără licitație și studiu de oportunitate, încalcă autonomia locală (art. 120) și proprietatea UAT (art. 44, 136). Extinderea în baza unui permis de 1 an și a unui raport privat, plus absența bazei de calcul pentru cota de 5%, încalcă art. 1 alin. (5) și art. 135 din Constituție.",
+        "otherComments": "Atenție la riscul de ajutor de stat ilegal (art. 107 TFUE) prin eliminarea licitației și a evaluării prețului terenului, precum și la impactul asupra fermierilor: alin. (7) lit. a) apără doar drepturile reale, ignorând contractele de închiriere a pajiștilor, iar alin. (3) lit. a) elimină recuperarea pajiștilor pe o durată de până la 49 de ani."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +179,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:13:18.173Z",
+      "replacedAt": "2026-11-27T10:39:00.634Z",
       "reasons": [
         "reluare"
       ]

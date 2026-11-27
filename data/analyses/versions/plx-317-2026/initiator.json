@@ -2,7 +2,7 @@
   "billId": "PL-x 317/2026",
   "slug": "plx-317-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:22:58.348Z",
+  "updatedAt": "2026-11-27T10:42:11.360Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "d2e76695e2180e78"
   },
   "consensus": {
-    "riskScore": 7.5,
+    "riskScore": 7.3,
     "riskLevel": "red",
     "plainTitle": "Câinii fără stăpân: sterilizare și repunere în stradă în loc de eutanasie, cu amenzi și pedepse foarte dure",
     "summaryTlDr": "Direcția aleasă e o opțiune legitimă: sterilizare, adopție și planuri pe termen lung în loc de eutanasierea câinilor sănătoși. Textul însă e scris haotic și împinge prea departe sancțiunile: 5.000–10.000 lei amendă pentru un microcip lipsă, 2–5 ani de închisoare pentru «abandonul» unui câine adoptat, firme excluse din gestionarea adăposturilor și cheltuieli obligatorii pentru toate primăriile, fără sursă de finanțare.",
@@ -39,8 +39,8 @@
     "realityCheck": "Proiectul înlocuiește regimul actual, descris în expunere ca eutanasiere la 14 zile: eutanasia rămâne doar pentru boli incurabile, iar câinii sănătoși «acceptați de comunitate» se sterilizează și se repun în stradă. Toate consiliile locale și județene devin obligate la recensământ, campanii lunare din poartă în poartă și subvenții anuale de sterilizare. În paralel, proiectul înăsprește mult sancțiunile pentru proprietari și adoptatori, rezervă gestiunea delegată doar ONG-urilor cu 5 ani vechime și leagă statutul de «câine de rasă» de un certificat de la o organizație recunoscută de FCI. Mai multe instrucțiuni de redactare (eliminarea expresiei «fără stăpân», trimiterile la «art. 3») fac textul greu sau imposibil de aplicat literal.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Justiție & Drepturi Civile",
       "IMM & Antreprenori",
+      "Justiție & Drepturi Civile",
       "Agricultură & Mediu"
     ],
     "senatForm": {
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 100262,
+      "sourceEndMarker": "SF-0BAD23EC",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Interzicerea eutanasierii câinilor, sterilizare obligatorie subvenționată și monopol ONG pe servicii",
+      "verdictShort": "Deși scopul preventiv (sterilizare în masă, microcipare, oprirea eutanasierii sănătoșilor) este legitim, textul conține defecte grave de constituționalitate, concurență și drept penal. Proiectul exclude complet firmele private din delegarea serviciului, introduce 2-5 ani de închisoare fără amendă pentru abandonul câinilor adoptați și impune cheltuieli masive fără sursă bugetară.",
+      "initiatorClaim": "Inițiatorii susțin că eutanasierea practicată în ultimii 25 de ani a costat 1 miliard de euro fără a rezolva problema și propun trecerea la prevenție: sterilizări subvenționate, recensământ, educație, repunerea în teritoriu a câinilor blânzi și coordonare la nivel de consilii județene.",
+      "realityCheck": "În practică, legea creează un monopol legislativ pentru un cerc restrâns de ONG-uri vechi (excluzând firmele private și aplicând criterii retroactive), introduce pedepse penale disproporționate și necorelate cu Codul penal, obligă toate UAT-urile și bugetul de stat la cheltuieli permanente nefinanțate și repune pe străzi inclusiv câini speriați de talie mare fără a clarifica răspunderea civilă pentru eventuale mușcături. În plus, redactarea este plină de contradicții interne care compromit previzibilitatea amenzilor și a excepțiilor de la sterilizare.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile",
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Art. 2 alin. (4) interzice delegarea serviciului de gestionare către societăți comerciale și o rezervă exclusiv asociațiilor/fundațiilor cu minimum 5 ani activitate, care nu au efectuat niciodată eutanasii (criteriu retroactiv față de fosta lege) și nu au colaboratori implicați în acțiuni nedefinite contrare protecției animalelor.",
+        "Art. 14 alin. (2) prevede la lit. c) închisoare de la 2 la 5 ani (fără alternativă de amendă) pentru abandonul unui câine adoptat/revendicat — abandon redefinit la art. 13 alin. (2) inclusiv ca lăsarea fără tratament medical pe proprietate privată —, pedeapsă mai aspră decât pentru cruzimile față de animale de la lit. a) (6 luni-3 ani sau amendă penală în lei, incompatibilă cu sistemul zilelor-amendă din art. 61 Cod penal).",
+        "Erori severe de tehnică legislativă (art. 1 alin. 5 Constituție): art. 1^1 și 1^2 dispun eliminarea expresiilor «fără stăpân» și «rasă comună» din articole pe care exact același proiect continuă să le redacteze cu aceste expresii, iar art. 8 alin. (1) și art. 13^2 trimit greșit la art. 3 în loc de art. 1^4 alin. (6) pentru definiția câinilor cu regim special exceptați de la sterilizare.",
+        "Art. 1 alin. (4), art. 2 alin. (1) și art. 2^1 impun cheltuieli obligatorii masive (structuri noi, ture permanente, camere corporale, campanii lunare din poartă în poartă, subvenționarea anuală a sterilizărilor) din bugetele locale și din bugetul de stat fără a indica sursa de finanțare și obligă consiliile județene să preia în coordonare adăposturi ale primăriilor pe criterii subiective.",
+        "Art. 2^1 alin. (7) și Anexa nr. 3 impun repunerea în teritoriu a câinilor blânzi, dar și a câinilor speriați, inclusiv de talie mare, pe baza unui formular simplu, fără reglementarea răspunderii civile pentru eventuale atacuri sau accidente rutiere."
+      ],
+      "blindSpotsCaught": "Art. 2^1 alin. (8) și art. 4 alin. (3) impun purtarea obligatorie de camere video corporale (bodycams) de către personalul din teren fără nicio regulă legală privind stocarea, accesul sau ștergerea datelor (încălcare a cerințelor GDPR și art. 26 Constituție). Totodată, art. 1^4 acordă de facto un monopol privat Federației Chinologice Internaționale (FCI) în stabilirea câinilor care pot rămâne nesterilizați, iar art. 11 alin. (2) și art. 13^5 conferă ONG-urilor drept obligatoriu de participare la acțiuni și controale din poartă în poartă (cu amendă de 10.000-20.000 lei pentru refuz), fără statut legal de agent constatator și fără garanții privind inviolabilitatea domiciliului.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe mai multe planuri: art. 1 alin. (5) și art. 23 alin. (12) (lipsă severă de claritate/previzibilitate prin art. 1^1-1^2 contradictorii, trimiteri greșite la art. 3 în loc de art. 1^4, lipsa verbului la art. 10, «angajatorul» în loc de «adoptatorul» la art. 8 alin. 3 lit. f, pedepse penale disproporționate și amendă penală în cuantum fix contrară Codului penal); art. 138 alin. (5) (cheltuieli bugetare obligatorii pe bugetul de stat și bugetele locale fără stabilirea sursei de finanțare); art. 15 alin. (2) (sancționarea retroactivă a entităților care au aplicat fosta lege privind eutanasia); art. 120 și 136 (preluarea de către consiliile județene a adăposturilor locale în afara principiului autonomiei locale); art. 135 (restrângerea arbitrară a concurenței); art. 26 (camere corporale fără garanții legale privind viața privată).",
+      "euLawNote": "Proiectul prezintă riscuri majore de neconformitate cu dreptul UE: (1) Art. 2 alin. (4) încalcă libertatea de stabilire/servicii (art. 49/56 TFUE) și Directivele 2014/24/UE și 2014/23/UE privind achizițiile și concesiunile, prin excluderea totală a operatorilor economici privați și impunerea unui prag de 5 ani vechime și a unor criterii subiective/retroactive; (2) Art. 2 alin. (2) introduce o nouă cerință obligatorie de diplomă profesională pentru toți angajații serviciilor de protecție a animalelor fără testul de proporționalitate impus de Directiva (UE) 2018/958; (3) Lipsa garanțiilor pentru camerele corporale și implicarea ONG-urilor în colectarea datelor proprietarilor (Anexa nr. 9) intră în conflict cu Regulamentul (UE) 2016/679 (GDPR). Directiva (UE) 2015/1535 (TRIS) nu este incidentă (nu reglementează servicii ale societății informaționale).",
+      "senatForm": {
+        "articleRef": "Art. I (art. 2 alin. 4 și art. 14 alin. 2)",
+        "proposalContent": "La art. 2 alin. (4), eliminați rezervarea gestiunii delegate doar ONG-urilor cu 5 ani vechime și criteriul retroactiv privind eutanasia, asigurând acces competitiv operatorilor autorizați. La art. 14 alin. (2), corelați amenda penală cu zilele-amendă din Codul penal și prevedeți pedepse proporționale, cu alternativă de amendă la lit. c).",
+        "argumentation": "Art. 2 alin. (4) încalcă libertatea concurenței (art. 135 Constituție), directivele UE privind achizițiile și neretroactivitatea (art. 15 alin. 2). Art. 14 alin. (2) încalcă art. 61 Cod penal (amendă în lei, nu zile-amendă) și impune la lit. c) 2-5 ani închisoare fără amendă, mai dur decât pentru cruzimea față de animale (6 luni-3 ani sau amendă).",
+        "otherComments": "Corectați și erorile grave de tehnică legislativă: art. 1^1-1^2 contrazic restul legii, art. 8(1) și 13^2 trimit eronat la art. 3 în loc de art. 1^4, lipsesc sursa bugetară (art. 138 alin. 5 Constituție) și garanțiile GDPR pentru camerele corporale. Clarificați răspunderea civilă pentru câinii repuși în teritoriu."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -160,7 +191,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:22:58.348Z",
+      "replacedAt": "2026-11-27T10:42:11.360Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 9/2026",
   "slug": "plx-9-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:19:39.769Z",
+  "updatedAt": "2026-11-27T10:41:03.173Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,15 @@
     "key": "1bf81e554cea9bdf"
   },
   "consensus": {
-    "riskScore": 6,
+    "riskScore": 6.3,
     "riskLevel": "yellow",
     "plainTitle": "Țigarete plafonate înainte de scumpiri, acciză pe tutunul de mestecat și pe vin, cumpărături din UE doar „ocazional”",
     "summaryTlDr": "Ordonanța conține măsuri în mare parte legitime împotriva evaziunii la tutun, dar are două probleme serioase. Criteriul care poate transforma cumpărăturile personale din alt stat UE în faptă sancționată e lăsat unui ordin, iar micilor producători de vin li se cere acciză pentru o perioadă trecută. Ordonanța nu trebuie respinsă în bloc, ci corectată la aprobare.",
     "initiatorClaim": "Guvernul spune că vrea să oprească eliberarea masivă de țigarete înainte de creșterea accizei și să taxeze și să marcheze tutunul de mestecat și de prizat. Mai vrea să combată micro-contrabanda de la granița cu Bulgaria, să clarifice cum plătesc acciza micii producători de vin liniștit și să amâne amenzile pentru bonurile fiscale fără cod QR.",
     "realityCheck": "Ordonanța e deja în vigoare: cele mai multe măsuri din 15 decembrie 2025, plafonul la țigarete din 1 iulie 2026. Forma inițiatorului doar o aprobă, fără modificări. Pe lângă măsurile utile împotriva evaziunii, ordonanța lasă unui ordin AVR-ANAF să decidă când cineva care aduce 800 de țigarete sau vin din alt stat UE nu mai face un transport „ocazional”. Asta poate duce la amenzi de 20.000–100.000 lei și, prin cumulare, la dosar penal. Micii producători de vin au primit un termen de plată pentru acciza pe vânzările din august–decembrie 2025, deși chiar expunerea de motive spune că pentru ei acciza nu era exigibilă în acea perioadă.",
     "affectedGroups": [
-      "IMM & Antreprenori",
       "Contabili & Fiscalitate",
+      "IMM & Antreprenori",
       "Agricultură & Mediu",
       "Justiție & Drepturi Civile"
     ],
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 122527,
+      "sourceEndMarker": "SF-FA6985C1",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Accize și infracțiuni noi prin OUG, reguli de frontieră lăsate la ordin ANAF și amânarea amenzilor pentru bonurile QR",
+      "verdictShort": "Deși include o măsură utilă și necesară (suspendarea amenzilor pentru codul QR de pe bonurile fiscale), aprobarea fără amendamente a OUG nr. 68/2025 validează o taxă nouă și extinderea unei infracțiuni cu închisoare de la 2 la 7 ani introduse în regim de urgență, delegarea neconstituțională a criteriilor fiscale/penale către ANAF/AVR și un registru al sancțiunilor lipsit de garanții legale.",
+      "initiatorClaim": "Guvernul susține că vizează combaterea contrabandei și a stocării speculative de țigarete înainte de scumpirea accizelor, alinierea fiscală a tutunului de mestecat și prizat, clarificarea accizării micilor producători de vin și protejarea firmelor de amenzile pentru neimplementarea codului QR pe bonurile fiscale.",
+      "realityCheck": "În realitate, ordonanța introduce prin derogare de la Codul fiscal (în doar 7–23 de zile) o acciză nouă de 1.172–1.198 lei/kg și extinde pedeapsa cu închisoarea de 2–7 ani pentru tutunul de mestecat/prizat nemarcat, lăsând o capcană pentru stocurile legale din 2024–2025. În plus, condiționează uzul personal la cumpărăturile din UE de un „caracter ocazional” definit printr-un simplu ordin ANAF/AVR, creează un registru centralizat de urmărire a recidivei contravenționale fără garanții GDPR în lege și cere retroactiv micilor vinificatori acciza pentru vânzările din august–decembrie 2025.",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori",
+        "Agricultură & Mediu",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Delegarea criteriilor de „caracter ocazional” la ordin ANAF/AVR (Art. I pct. 4–7 și 14, art. 413 și art. 448³): persoanelor fizice care aduc produse accizabile din alte state UE li se recunoaște uzul propriu doar dacă transportul este „ocazional”, dar definiția concretă a frecvenței este lăsată unui ordin comun ANAF–AVR, deși depășirea atrage taxare, confiscare și chiar răspundere penală prin cumulare.",
+        "Acciză nouă și extindere de infracțiune (2–7 ani închisoare) prin OUG cu termen de 7–23 de zile (Art. I pct. 8, 19, 20 și Art. V): se instituie acciza pe tutunul de mestecat/prizat (1.172,45 lei/kg în 2025, 1.198,28 lei/kg în 2026) prin derogare de la termenul de 6 luni al art. 4 alin. (1) Cod fiscal, iar din 31 decembrie 2025 deținerea a peste 1 kg fără timbre devine infracțiune (art. 452 alin. 1 lit. m).",
+        "Registru electronic centralizat al sancțiunilor fără garanții legale primare (Art. I pct. 18, art. 451¹): se înființează o bază de date administrată de AVR (cu ANAF și MAI) folosită pentru a transforma contravențiile repetate în infracțiuni de 2–7 ani închisoare, însă organizarea, datele colectate, durata stocării și ștergerea în caz de anulare în instanță sunt lăsate integral unui ordin administrativ.",
+        "Obligație fiscală retroactivă pentru micii producători de vin liniștit (Art. I pct. 2–3 și Art. III alin. 2): deși Expunerea de motive recunoaște că anterior nu exista eliberare pentru consum ori exigibilitate pentru aceștia, OUG adoptată în decembrie 2025 le impune plata accizelor până la 25 ianuarie 2026 pentru vinul vândut între 1 august și 15 decembrie 2025 (excepția pentru livrările către antrepozite fiscale din art. 342 alin. 21 fiind însă benefică).",
+        "Plafon rigid la eliberările de țigarete și amânare utilă, dar tardivă, a amenzilor pentru bonurile QR (Art. I pct. 1, 15, 17 și Art. IV): plafonarea eliberărilor de țigarete la +10% peste media ultimelor 12 luni (cu amendă 20.000–100.000 lei plus diferența de acciză) nu prevede excepții pentru operatori noi sau creșteri sezoniere/comerciale legitime; suspendarea amenzilor pentru bonurile QR până la 1 noiembrie 2026 (Art. IV) este pozitivă pentru cca. 900.000 de aparate, dar lasă neacoperit vidul de 3 luni dintre 1 septembrie și decembrie 2025."
+      ],
+      "blindSpotsCaught": "Art. V alin. (2) scutește temporar de timbrare (până la 20 mai 2026) exclusiv tutunul de mestecat/prizat produs sau importat în UE înainte de 20 mai 2024; stocurile intrate legal pe piață între 20 mai 2024 și 15 decembrie 2025 nu au nicio perioadă de grație și riscă să cadă direct sub incidența infracțiunii de 2–7 ani închisoare din art. 452 alin. (1) lit. m) încă din 31 decembrie 2025, înainte chiar ca HG nr. 1/2016 să fie modificată. Separat, Secțiunea a 4-a din Expunerea de motive (impactul bugetar pe 5 ani) este lăsată complet goală, fără nicio cifră de venituri sau cheltuieli (inclusiv costul registrului art. 451¹ și al timbrelor suportate de la buget), iar în Expunerea de motive la art. 451¹ apare și MDLPA ca autoritate constatatoare, omisă din textul OUG.",
+      "constitutionalityNote": "Probleme majore de constituționalitate: (1) Art. 139 alin. (1), Art. 1 alin. (5) și Art. 23 alin. (12) — definirea „caracterului ocazional” prin ordin ANAF/AVR (art. 413 alin. 2¹, art. 448³ alin. 4) deleagă administrației elemente esențiale ale obligației fiscale și granița spre răspunderea penală; (2) Art. 15 alin. (2) — impunerea plății accizei prin Art. III alin. (2) pentru vânzările de vin din aug.–dec. 2025, când legea nu îi desemna pe micii producători ca plătitori, are caracter retroactiv; (3) Art. 26 și Art. 53 — Registrul sancțiunilor (art. 451¹) nu conține în legea primară garanții privind datele personale, durata retenției și remediile; (4) Art. 115 alin. (4) și (6) — extinderea unei infracțiuni cu pedeapsă severă (2–7 ani) și introducerea unei taxe noi în 7 zile prin OUG contravin standardelor CCR de urgență și previzibilitate; (5) Art. 138 alin. (5) — lipsa fișei de impact financiar pentru cheltuielile cu timbrele și registrul electronic.",
+      "euLawNote": "Risc ridicat de neconformitate cu dreptul UE: (1) Art. 32 din Directiva (UE) 2020/262 și Art. 34 TFUE — plafoanele cantitative pentru persoane fizice sunt doar niveluri orientative probatorii, nu prezumții irefragabile, iar restrângerea libertății de circulație prin criterii administrative de frecvență (ordin ANAF/AVR) la frontierele interne UE (inclusiv pentru produse nearmonizate sub art. 448³, contrar art. 1 alin. 3 din Directiva 2020/262 care interzice formalități legate de trecerea frontierelor) este vulnerabilă la procedură de infringement; (2) Regulamentul (UE) 2016/679 (GDPR, art. 6 și 10) și Directiva (UE) 2016/680 — lipsa temeiului legal detaliat pentru Registrul sancțiunilor (art. 451¹); (3) Directiva (UE) 2015/1535 (TRIS) — nu reglementează servicii digitale/AI, dar noile obligații de marcare/ambalare fiscală din art. 444¹ pot impune verificarea notificării ca specificații tehnice legate de măsuri fiscale; (4) Directiva (UE) 2018/958 nu este aplicabilă (nu vizează profesii reglementate), însă plafonul rigid de +10% din art. 340 alin. (13) poate distorsiona concurența în defavoarea noilor intrați pe piața țigaretelor.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 6, 14 (art. 413, 448³) și pct. 18",
+        "proposalContent": "Criteriile pentru „caracterul ocazional” (art. 413 alin. 2¹, art. 448³ alin. 4) să fie definite prin lege, cu prezumție relativă conform art. 32 din Directiva (UE) 2020/262. La art. 451¹, să fie stabilite expres în Codul fiscal datele colectate, termenul de ștergere (max. 1 an) și radierea automată dacă instanța anulează sancțiunea.",
+        "argumentation": "Potrivit art. 139 alin. (1) și art. 1 alin. (5) din Constituție, obligațiile fiscale și pragurile care atrag răspunderea penală nu pot fi delegate unui ordin ANAF/AVR. Registrul sancțiunilor (art. 451¹) servește la calificarea faptelor ca infracțiuni (2-7 ani închisoare), deci necesită garanții legale primare conform art. 26 Constituție și GDPR.",
+        "otherComments": "Solicităm și: 1) excepție la art. 340(13) pentru firme noi/creșteri justificate; 2) eliminarea efectului retroactiv al art. III(2) pentru micii vinificatori (aug.–dec. 2025); 3) tranziție la art. V(2) pentru stocurile legale 2024–2025 de tutun de mestecat/prizat; 4) menținerea suspendării amenzilor pentru bonurile QR (art. IV)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -154,7 +186,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:19:39.769Z",
+      "replacedAt": "2026-11-27T10:41:03.173Z",
       "reasons": [
         "metoda"
       ]

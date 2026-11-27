@@ -2,7 +2,7 @@
   "billId": "PL-x 384/2026",
   "slug": "plx-384-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:29:18.395Z",
+  "updatedAt": "2026-11-27T10:46:30.181Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Fermierii pot da 0,5 euro pe hectar asociațiilor agricole, automat, prin bancă",
     "summaryTlDr": "Ideea e legitimă: fermierii își finanțează voluntar asociațiile. Textul e însă prost scris: spune că fermierii cu cont bancar „vor încheia” debitul direct, lasă MADR să aleagă fără criterii organizațiile „de notorietate” și pornește dintr-o campanie deja trecută. Riscul nu e o taxă nouă, ci o cotizație voluntară doar pe hârtie, dirijată spre câteva organizații consacrate.",
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 92614,
+      "sourceEndMarker": "SF-AF6D56C0",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Cotizație voluntară de 0,5 euro/ha pentru asociații agricole, cu debit direct ambiguu și criterii discreționare",
+      "verdictShort": "Deși își propune o cotizație voluntară de 0,5 euro/ha pentru asociațiile agricole, proiectul suferă de vicii legislative grave (legi și regulamente UE abrogate, anexe lipsă, calendar imposibil) și creează riscuri serioase: impune neclar convenții bancare de debit direct fermierilor și permite MADR să selecteze discreționar organizații «etalon».",
+      "initiatorClaim": "Inițiatorii susțin că organizațiile agroalimentare nu au finanțare stabilă pentru a reprezenta fermierii în politicile agricole naționale și europene (PAC 2023-2027) și propun o cotizație voluntară de 1-5 lei/ha redirecționată de fermieri, pentru a crește profesionalizarea și absorbția fondurilor UE.",
+      "realityCheck": "Textul legii nu prevede o opțiune între 1 și 5 lei/ha, ci o sumă fixă de 0,5 euro/ha (sau echivalent UVM) doar pentru fermierii cu minimum 5 ha, prelevată prin debit direct bancar imediat după încasarea subvenției APIA. Art. 4 alin. (4) este formulat imperativ pentru toți fermierii cu cont bancar, nu doar pentru cei care optează voluntar, iar Art. 4 alin. (7) lit. c) introduce o portiță subiectivă prin care MADR alege organizația «de notorietate/etalon», excluzând asociațiile independente.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Obligație bancară ambiguă care contrazice caracterul voluntar (Art. 4 alin. 4-6): toți fermierii care depun cerere unică și au cont bancar «vor încheia» o convenție de debit direct atașată contului de subvenții, iar băncile trebuie să vireze banii a doua zi, fără reglementarea comisioanelor sau a modului de împărțire între mai multe asociații nominalizate.",
+        "Portiță de monopol și favoritism sectorial (Art. 4 alin. 7 lit. c): în lipsa reprezentativității legale, se va opta pentru organizația «recunoscută ca fiind de notorietate» și «considerată etalon», fără criterii obiective sau procedură transparentă; totodată, asociațiile neafiliate federațiilor și micii fermieri sub 5 ha (Art. 3 alin. 2) sunt excluși.",
+        "Inaplicabilitate juridică prin trimiteri la acte abrogate și anexe lipsă: Art. 3 și Art. 4 trimit la Legea nr. 62/2011 (abrogată prin Legea nr. 367/2022), HG nr. 1068/2009 (abrogată), OUG nr. 11/2021 (citată eronat ca aplicabilă în 2025-2026) și Regulamentele UE 1306/2013 și 907/2014 (abrogate), iar Anexele nr. 1 și nr. 2 lipsesc complet din text.",
+        "Calendar administrativ matematic imposibil și recuperare neclară a fondurilor (Art. 5-7): depunerea dosarelor până la 15 februarie plus 15 zile verificare, 10 zile contestație și 5 zile soluționare depășesc cu mult termenul de 1 martie pentru publicarea listei (Art. 6 alin. 1); Art. 7 alin. (6) dispune recuperarea banilor privați cheltuiți greșit fără a stabili autoritatea competentă sau cui revin sumele."
+      ],
+      "blindSpotsCaught": "Expunerea de motive promite o contribuție flexibilă de «1-5 lei/ha», dar Art. 4 alin. (1) fixează 0,5 euro/ha; legea fixează rigid în text o adresă de e-mail (politici.agricole@madr.ro) și o direcție din organigrama MADR; în plus, prelevarea bancară «a doua zi» după încasarea subvenției (Art. 4 alin. 5) încearcă să ocolească interdicția UE de reținere directă din plățile PAC, dar leagă forțat infrastructura publică APIA și băncile de colectarea cotizațiilor private.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate prin încălcarea Art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): trimiteri la acte naționale și europene abrogate, lipsa anexelor obligatorii, termene procedurale contradictorii (Art. 5-6), noțiuni nedefinite și arbitrare («notorietate», «etalon») și contradicția dintre acordul voluntar (Art. 4 alin. 2) și obligația generală de debit direct (Art. 4 alin. 4). Ridică probleme și față de Art. 40 (libertatea de asociere, prin favorizarea federațiilor în dauna asociațiilor independente) și Art. 16 (excluderea fermierilor sub 5 ha de la un mecanism voluntar).",
+      "euLawNote": "Contrar afirmației din expunerea de motive, Art. 107 alin. (1) TFUE nu exclude automat calificarea ca ajutor de stat: folosirea infrastructurii publice APIA, selecția discreționară de către MADR (Art. 4 alin. 7 lit. c) și controlul/recuperarea fondurilor de către stat (Art. 7) pot genera riscuri de avantaj selectiv și implicare a resurselor de stat (jurisprudența CJUE Pearle / Doux Élevage), precum și fricțiuni cu Regulamentul (UE) nr. 1308/2013 (OCP) și Regulamentul (UE) 2021/2116 privind plata integrală a ajutoarelor PAC. Textul citează regulamente UE abrogate (1306/2013, 907/2014). Directivele (UE) 2018/958 și 2015/1535 (TRIS) nu sunt direct aplicabile, deși condițiile de eligibilitate restrâng disproporționat concurența între organizații.",
+      "senatForm": {
+        "articleRef": "Art. 4 alin. (4) și alin. (7) lit. a)-c)",
+        "proposalContent": "La art. 4 alin. (4), se precizează expres că acordul de debit direct se încheie exclusiv de fermierii care și-au exprimat acordul voluntar potrivit alin. (2). La art. 4 alin. (7), se actualizează trimiterile la Legea nr. 367/2022 și HG nr. 108/2019 și se elimină lit. c), stabilind criterii obiective și nediscriminatorii de eligibilitate pentru toate asociațiile.",
+        "argumentation": "Forma actuală a art. 4 alin. (4) obligă toți fermierii cu cont bancar să semneze convenții de debit direct, contrazicând caracterul voluntar. Art. 4 alin. (7) trimite la acte abrogate (Legea 62/2011, HG 1068/2009), iar lit. c) introduce criteriul subiectiv de „notorietate/etalon”, încălcând art. 1 alin. (5) din Constituție și riscând monopoluri sectoriale.",
+        "otherComments": "Este necesară și completarea proiectului cu Anexele 1 și 2 (lipsă din text), actualizarea trimiterilor abrogate din art. 3 și 4 (OUG 11/2021, Reg. UE 1306/2013 și 907/2014), corelarea termenelor imposibile de la art. 5-6 (contestațiile depășesc 1 martie) și clarificarea destinației sumelor recuperate la art. 7 alin. (6)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +176,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:29:18.395Z",
+      "replacedAt": "2026-11-27T10:46:30.181Z",
       "reasons": [
         "metoda"
       ]

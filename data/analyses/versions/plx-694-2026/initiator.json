@@ -2,7 +2,7 @@
   "billId": "PL-x 694/2026",
   "slug": "plx-694-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:14:58.337Z",
+  "updatedAt": "2026-11-27T10:39:17.140Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "ef5fe5b83ded549e"
   },
   "consensus": {
-    "riskScore": 7,
+    "riskScore": 7.3,
     "riskLevel": "red",
     "plainTitle": "Firmele din grupuri nu mai pot deduce managementul și consultanța cumpărate de la propriul grup, iar dobânzile din grup primesc un plafon",
     "summaryTlDr": "Ținta e reală: mutarea profiturilor prin facturi din interiorul grupului. Unealta e însă un baros, pentru că interzice deducerea oricărui serviciu de management, consultanță sau asistență din grup, chiar real și la preț de piață, inclusiv între firme românești. Plafonul pentru dobânzi e neclar și se suprapune peste limita europeană deja în vigoare (art. 40^2).",
@@ -39,8 +39,8 @@
     "realityCheck": "Din 2027, cheltuielile cu management, consultanță, asistență și transfer de proprietate intelectuală între firme din același grup devin integral nedeductibile. Nu există probă contrară și nicio deosebire între serviciile reale și cele fictive: prestatorul impozitează venitul, iar beneficiarul nu poate deduce costul. Dobânzile la creditele din grup se plafonează la dobânda medie din țara creditorului plus cel mult 1%, pe lângă limita europeană din art. 40^2, fără să se spună cum se combină cele două. Legea în vigoare are deja unelte țintite: exclude serviciile fără contract sau a căror necesitate nu se justifică și permite ANAF să ajusteze prețurile de transfer (art. 11).",
     "affectedGroups": [
       "IMM & Antreprenori",
-      "Contabili & Fiscalitate",
-      "IT & AI"
+      "IT & AI",
+      "Contabili & Fiscalitate"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 2 (art. 25 alin. (4) lit. w))",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 82295,
+      "sourceEndMarker": "SF-8F866C2B",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Firmele din același grup nu își mai pot deduce serviciile de management, consultanță, asistență sau proprietatea intelectuală și primesc un plafon neclar la dobânzi",
+      "verdictShort": "Sub pretextul combaterii externalizării profiturilor către paradisuri fiscale, proiectul introduce o interdicție absolută și nediferențiată care lovește inclusiv grupurile 100% românești, produce dublă impunere economică și încalcă atât Constituția, cât și dreptul UE. În plus, plafonul pentru dobânzile intra-grup este imposibil de aplicat în practică din lipsa definițiilor și se suprapune haotic cu regulile deja existente în Codul fiscal.",
+      "initiatorClaim": "Inițiatorii susțin că vor să oprească transferul artificial al profiturilor în interiorul grupurilor de societăți către jurisdicții cu fiscalitate redusă, prin servicii generice de management, consultanță, asistență, proprietate intelectuală sau credite intra-grup cu dobânzi excesive. Ei afirmă că regulile propuse sunt clare, previzibile și protejează bugetul fără a afecta activitățile economice legitime.",
+      "realityCheck": "În realitate, art. I pct. 2 face 100% nedeductibile cheltuielile cu managementul, consultanța, asistența și transferul drepturilor de proprietate intelectuală între firme din același grup, fără să le lase companiilor dreptul de a dovedi realitatea serviciilor sau prețul de piață și fără să facă diferența între paradisuri fiscale și grupuri 100% românești — generând dublă impunere economică. Totodată, art. I pct. 1 introduce o limită suplimentară pentru dobânzile și majorările de întârziere intra-grup raportată la o «dobândă medie» nedefinită din statul creditorului, fără corelare cu regimul actual din art. 25 alin. (3) lit. h) și art. 40^2 Cod fiscal.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Interdicție absolută și dublă impunere (Art. I pct. 2 — noua lit. w la art. 25 alin. (4)): orice cheltuială cu servicii de management, consultanță, asistență (termen extrem de larg, ce poate acoperi suport IT, tehnic sau juridic) ori transfer de proprietate intelectuală din contracte «intra-grup» devine integral nedeductibilă, chiar dacă serviciul este real, necesar, la preț de piață și prestat de o firmă românească impozitată tot în România.",
+        "Plafon de dobândă vag și necorelat cu legea în vigoare (Art. I pct. 1 — noua lit. o la art. 25 alin. (3)): Codul fiscal limitează deja deductibilitatea dobânzilor la art. 25 alin. (3) lit. h) prin trimitere la art. 40^2 (regulile ATAD și plafonul pentru afiliați). Proiectul adaugă un nou plafon («dobânda medie plus o marjă fixă de cel mult 1%» din statul creditorului) fără a preciza sursa oficială, moneda, scadența, garanțiile sau cum se combină cele două limite.",
+        "Termeni-cheie nedefiniți în Codul fiscal: proiectul operează cu noțiunile de «contracte intra-grup» și «credite contractate intra-grup», deși Codul fiscal (art. 7) definește «persoanele afiliate» (deținere de minimum 25%) și «grupul fiscal», nu «intra-grup», ceea ce deschide ușa unor interpretări arbitrare ale ANAF.",
+        "Termen de intrare în vigoare abrupt (Art. II): aplicarea de la 1 ianuarie 2027, în condițiile în care proiectul are termen de amendamente în noiembrie 2026, încalcă regula predictibilității fiscale de 6 luni din art. 4 alin. (1) Cod fiscal și lasă companiile fără timp real de adaptare a contractelor în derulare."
+      ],
+      "blindSpotsCaught": "Textul ascunde două capcane majore față de Expunerea de motive: (1) deși motivarea vorbește despre transferul profiturilor în străinătate, norma se aplică identic și grupurilor pur românești (inclusiv antreprenorilor cu două SRL-uri), taxând același profit de două ori; (2) la art. I pct. 1, legarea plafonului de «piața financiară din statul de rezidență al creditorului» ignoră moneda împrumutului — dacă o firmă-mamă din zona euro împrumută în lei o filială din România, plafonul ar fi raportat la dobânzile mici din zona euro, blocând deductibilitatea unei dobânzi reale în lei. În plus, art. 25 alin. (3) lit. n) era deja eliminată în legea în vigoare, iar noua lit. o) nu stabilește dacă excedentul nedeductibil se reportează sau se pierde definitiv.",
+      "constitutionalityNote": "Proiectul prezintă vicii serioase de neconstituționalitate: încalcă art. 1 alin. (5) (calitatea, claritatea și previzibilitatea legii) prin lipsa definițiilor pentru «intra-grup», «asistență» și «dobânda medie» și prin suprapunerea neclară cu art. 25 alin. (3) lit. h) și art. 40^2; contravine art. 56 alin. (2) (așezarea justă a sarcinilor fiscale) prin instituirea unei prezumții absolute de abuz care impozitează profituri fictive și creează dublă impunere; și restrânge disproporționat libertatea economică și concurența loială (art. 45, art. 135 alin. (2) lit. a) și art. 53), existând deja instrumente proporționale în Codul fiscal (prețurile de transfer — art. 11).",
+      "euLawNote": "Proiectul riscă grav declanșarea procedurii de infringement pentru încălcarea libertății de stabilire (art. 49 TFUE), a liberei prestări a serviciilor (art. 56 TFUE) și a liberei circulații a capitalurilor (art. 63 TFUE). Jurisprudența constantă a CJUE (ex. SIAT, Lexel, X BV) interzice regulile fiscale anti-abuz automate care blochează deductibilitatea cheltuielilor intra-grup fără a permite contribuabilului să dovedească substanța economică și caracterul de piață al tranzacției; în plus, diferențierea plafonului de dobândă după statul de rezidență al creditorului creează o restricție directă transfrontalieră și intră în tensiune cu convențiile de evitare a dublei impuneri (art. 9 și art. 24). Nu intră direct sub Directiva (UE) 2018/958 (nu reglementează profesii reglementate) și nici nu necesită notificare TRIS conform Directivei (UE) 2015/1535, dar încalcă principiul general al proporționalității din dreptul UE.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 și 2 (art. 25 alin. (3) și (4))",
+        "proposalContent": "Eliminarea art. I pct. 1 și 2 sau reformularea astfel: limitarea deductibilității să se aplice exclusiv tranzacțiilor cu persoane afiliate (art. 7) care nu respectă principiul valorii de piață (art. 11 alin. 4) ori nu au substanță economică dovedită, cu corelarea expresă cu art. 40^2 și definirea ratei de referință pe monedă și maturitate.",
+        "argumentation": "Nedeductibilitatea absolută, fără dreptul de a dovedi realitatea economică și prețul de piață, produce dublă impunere (inclusiv între firme românești) și încalcă art. 1 alin. (5) și art. 56 alin. (2) din Constituție, dar și art. 49 și 63 TFUE. Termenii „intra-grup” și „dobânda medie” sunt nedefiniți, iar lit. o) nu este corelată cu art. 40^2.",
+        "otherComments": "Data de intrare în vigoare de 1 ianuarie 2027 (art. II) încalcă termenul de 6 luni prevăzut de art. 4 alin. (1) din Codul fiscal pentru modificările ce majorează sarcina fiscală. Recomandăm solicitarea unui punct de vedere de la Ministerul Finanțelor, Consiliul Fiscal și evaluarea conformității cu jurisprudența CJUE privind regulile anti-abuz."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:14:58.337Z",
+      "replacedAt": "2026-11-27T10:39:17.140Z",
       "reasons": [
         "reluare"
       ]

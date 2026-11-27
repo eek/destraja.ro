@@ -2,7 +2,7 @@
   "billId": "PL-x 681/2026",
   "slug": "plx-681-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:23:58.390Z",
+  "updatedAt": "2026-11-27T10:44:00.956Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 7,
+    "riskScore": 7.3,
     "riskLevel": "red",
     "plainTitle": "Bănci obligate să dea înapoi dobânda umflată prin înțelegeri ilegale",
     "summaryTlDr": "Scopul e legitim: banii pierduți prin ROBOR-ul trucat ar trebui recuperați fără proces. Textul însă nu spune cum se calculează prejudiciul, pornește de la acte nedefinitive și suspendă dobânda la simpla cerere. Așa cum e scris, e greu de aplicat și expus la respingere la CCR, iar atunci datornicii ar ajunge tot în instanță.",
@@ -52,8 +52,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79689,
+      "sourceEndMarker": "SF-90374EA5",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Despăgubiri pentru credite cu dobânzi manipulate, dar fără formulă și fără decizie definitivă",
+      "verdictShort": "Deși urmărește protejarea consumatorilor prejudiciați de practici anticoncurențiale în sistemul bancar, forma actuală a proiectului are vicii severe de tehnică legislativă și constituționalitate. Legea suspendă automat dobânda variabilă pe baza unor acte administrative nedefinitive, omite formula de calcul promisă în expunerea de motive și introduce amenzi masive fără autoritate constatatoare.",
+      "initiatorClaim": "Potrivit expunerilor de motive, inițiatorii (parlamentari PSD și coinițiatori) doresc crearea unui mecanism extrajudiciar rapid și gratuit prin care consumatorii afectați de practici anticoncurențiale — cu trimitere explicită la investigația Consiliului Concurenței privind ROBOR — să recupereze prejudiciile fără procese costisitoare, pe baza diferenței dintre ROBOR și IRCC.",
+      "realityCheck": "În realitate, textul articolelor (Art. 1–6) nu menționează deloc ROBOR sau IRCC și nu stabilește nicio formulă legală pentru «indicele de referință ajustat» (Art. 2 lit. h). Mecanismul se declanșează pe baza unui simplu «act administrativ» nedefinitiv (inclusiv al ANPC, care nu are competențe de concurență), suspendă automat clauza de dobândă variabilă la simpla cerere a debitorului și pe durata eventualului proces (Art. 4 alin. 2 și Art. 5 nenumerotat alin. 7) și prevede amenzi de 0,5%–1% din cifra de afaceri fără a indica autoritatea care le aplică (Art. 6).",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Discrepanță majoră între expunerea de motive și lege: prima versiune a expunerii de motive promite recalcularea după IRCC în baza unei decizii definitive, însă articolele (Art. 2 lit. h, Art. 3–4) nu menționează IRCC, nu stabilesc nicio formulă de calcul și cer doar un «act administrativ», nu o decizie definitivă.",
+        "Suspendare automată și neclară a dobânzii variabile: conform Art. 4 alin. (2) și alin. (7) al articolului nenumerotat (Art. 5), simpla depunere a cererii sau deschiderea unui proces suspendă clauza de dobândă variabilă, fără a preciza ce dobândă se mai achită în acest interval.",
+        "Sancțiuni severe neaplicabile (Art. 6): nerespectarea generică a legii se sancționează cu amendă de 0,5%–1% din cifra de afaceri a instituției de credit, fără a desemna autoritatea competentă să constate și să aplice amenda și fără a defini baza de calcul specifică băncilor.",
+        "Viciu grav de redactare și termene contradictorii: marcajul «Art. 5» lipsește din text (deși Art. 3 lit. a face trimitere la el), iar alineatele (1) și (2) ale acestuia impun băncilor termene contradictorii de maxim 45 de zile, respectiv maxim 30 de zile pentru aceeași recalculare.",
+        "Confuzie de competențe și destinatari: Art. 3 permite declanșarea mecanismului pentru practici anticoncurențiale și prin anchete ANPC (deși doar Consiliul Concurenței are competență), iar textul alternează neunitar între «creditor» (include IFN), «instituție de credit» și «bancă», fără dispoziții tranzitorii."
+      ],
+      "blindSpotsCaught": "Dosarul conține două versiuni contradictorii ale expunerii de motive (prima invocă IRCC și decizii definitive, a doua invocă «indice ajustat» și act administrativ), în timp ce textul de lege omite chiar titlul «Art. 5», nu conține dispoziții tranzitorii pentru decizia Consiliului Concurenței din iunie 2026 care motivează inițiativa și nu clarifică dacă termenul de 45 de zile de la Art. 4 alin. (1) este de decădere sau dacă vizează și creditele deja rambursate (sugerate de Art. 5 nenumerotat alin. 9 lit. b).",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate raportat la Art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), din cauza nedefinirii «indicelui de referință ajustat», a termenelor contradictorii (30 vs. 45 zile), a lipsei normelor privind efectele suspendării dobânzii și a omiterii autorității sancționatoare la Art. 6 (contravenție neindividualizată, relevantă și sub principiul legalității din Art. 23 alin. 12). Impunerea de obligații patrimoniale și suspendarea clauzelor contractuale în baza unui act administrativ nedefinitiv ridică probleme serioase sub Art. 21 (accesul la justiție și proces echitabil), Art. 44 (dreptul de proprietate) și Art. 15 alin. (2) (neretroactivitatea) în lipsa normelor tranzitorii.",
+      "euLawNote": "Proiectul contravine arhitecturii Directivei 2014/104/UE privind acțiunile în despăgubire în materie de concurență (transpusă prin OUG nr. 170/2020), al cărei art. 9 leagă efectul probatoriu irefutabil de o decizie definitivă de constatare a încălcării, nu de un act administrativ contestabil. Prin impactul potențial asupra stabilității instituțiilor financiare (suspendarea dobânzilor pe portofolii largi și amenzi raportate la cifra de afaceri), proiectul intră sub incidența obligației de consultare a Băncii Centrale Europene (Art. 127 alin. 4 TFUE și Decizia 98/415/CE) și necesită corelare cu Regulamentul (UE) 2016/1011 privind indicii de referință. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. 2 lit. h), Art. 4, Art. 5 și Art. 6",
+        "proposalContent": "Condiționarea aplicării mecanismului de existența unei decizii definitive; definirea explicită a metodologiei pentru «indicele de referință ajustat»; eliminarea suspendării automate a dobânzii la simpla cerere; numerotarea Art. 5 și armonizarea termenelor (30/45 zile); indicarea autorității constatatoare și a faptelor sancționate la Art. 6.",
+        "argumentation": "Forma actuală încalcă art. 1 alin. (5) din Constituție și Directiva 2014/104/UE: impune recalculări și suspendarea dobânzii în baza unor acte administrative nedefinitive, fără formulă legală de calcul și cu amenzi de 0,5%-1% din cifra de afaceri fără autoritate constatatoare. Fără corecturi, legea riscă să fie declarată neconstituțională.",
+        "otherComments": "Se impun consultarea BNR și a Băncii Centrale Europene (Decizia 98/415/CE), corelarea cu OUG nr. 170/2020 și introducerea de dispoziții tranzitorii clare. De asemenea, trebuie clarificată sfera destinatarilor (instituții de credit vs. IFN), eliminată atribuirea competențelor de concurență către ANPC și corectate erorile materiale din text."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +174,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:23:58.390Z",
+      "replacedAt": "2026-11-27T10:44:00.956Z",
       "reasons": [
         "reluare"
       ]

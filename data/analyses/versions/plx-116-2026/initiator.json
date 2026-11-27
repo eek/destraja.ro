@@ -2,7 +2,7 @@
   "billId": "PL-x 116/2026",
   "slug": "plx-116-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:18:33.124Z",
+  "updatedAt": "2026-11-27T10:40:31.088Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "828ed3eb8aab95d3"
   },
   "consensus": {
-    "riskScore": 6,
+    "riskScore": 6.7,
     "riskLevel": "yellow",
     "plainTitle": "Cultele ar recupera mai ușor imobilele confiscate de comuniști",
     "summaryTlDr": "Scopul e legitim: statul n-ar trebui să conteste o proprietate pe care chiar el a consemnat-o când a confiscat-o. Textul merge însă mai departe. Transformă o prezumție care putea fi răsturnată într-o probă aproape de neatacat, prezumă mereu cea mai mare suprafață și redeschide dosarele respinse, fără să le excludă pe cele judecate definitiv.",
@@ -40,7 +40,8 @@
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "Justiție & Drepturi Civile",
-      "Sănătate & Educație"
+      "Sănătate & Educație",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 2 (art. 4 alin. (4) OUG 94/2000)",
@@ -52,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 73942,
+      "sourceEndMarker": "SF-AFEAB225",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Retrocedări pentru culte fără probă contrară și redeschiderea dosarelor respinse",
+      "verdictShort": "Proiectul transformă actele comuniste de preluare în dovezi absolute de proprietate peste evidențele Cărții Funciare și redeschide, după peste 20 de ani, depunerea și redepunerea cererilor de retrocedare. Prin această formulă, inițiativa riscă să anuleze indirect hotărâri judecătorești definitive și să genereze transferuri de bunuri publice sau despăgubiri masive din buget fără studiu de impact.",
+      "initiatorClaim": "Inițiatorii susțin că vor să elimine interpretările divergente ale noțiunii de „fost proprietar” din practica administrativă și judiciară, clarificând că dovada proprietății se raportează exclusiv la momentul preluării abuzive, și să ofere un termen scurt pentru depunerea sau redepunerea cererilor respinse anterior.",
+      "realityCheck": "În prezent, art. 4 alin. (4) din OUG nr. 94/2000 instituie doar o prezumție relativă („în absența unor probe contrare”) a proprietății pe baza actului de preluare; proiectul elimină această clauză și face din orice înscris public care menționează cultul „proba directă, cu deplină putere doveditoare”, ignorând deliberat istoricul proprietății și Cartea Funciară. În plus, art. 4 alin. (4¹) instituie o regulă asimetrică (întinderea cea mai mare e prezumată și doar cultul poate proba o întindere mai mare), iar Art. II redeschide pentru 60 de zile termenele expirate acum peste două decenii, permițând „redepunerea” cererilor deja respinse, fără a exclude dosarele tranșate prin hotărâri judecătorești definitive.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. I pct. 2 (modificarea art. 4 alin. 4 din OUG 94/2000): elimină sintagma „în absența unor probe contrare” și transformă prezumția relativă în „probă directă, cu deplină putere doveditoare”, aplicabilă chiar și pentru „orice alte înscrisuri emanate de la autoritățile publice” în care preluarea a fost doar „prevăzută” ori aplicată „chiar și în parte”.",
+        "Art. I pct. 1 (introducerea art. 1 alin. 1²): extinde definiția de „fost proprietar” prin conjuncția „sau” la orice cult simplu menționat în documentele de preluare, chiar dacă la data confiscării era doar administrator, uzufructuar sau chiriaș al unui imobil aparținând statului, unei fundații ori altei entități.",
+        "Art. I pct. 3 (introducerea art. 4 alin. 4¹): creează o asimetrie probatorie — în caz de acte contradictorii se prezumă automat cea mai mare întindere a proprietății, iar cultul poate dovedi o întindere și mai mare prin orice mijloc de probă, fără a recunoaște explicit statului sau deținătorului dreptul la proba contrară.",
+        "Art. II (dispoziție tranzitorie): deschide un nou termen de 60 de zile pentru a „depune sau redepune cereri de retrocedare”, deși art. 1 alin. (9) din legea în vigoare interzice formularea de cereri după expirarea termenului inițial de acum peste 20 de ani; expunerea de motive confirmă că vizează reluarea cererilor deja respinse."
+      ],
+      "blindSpotsCaught": "Proiectul lasă nemodificat art. 4 alin. (5) din OUG nr. 94/2000, care trimite la alin. (4) menținând expres formula „în absența unor probe contrare”, creând o contradicție normativă directă între două alineate consecutive. Mai grav, Art. II nu exclude de la „redepunere” cererile respinse prin hotărâri judecătorești definitive (autoritate de lucru judecat), nu indică instituția la care se depun cererile și nici nu evaluează impactul asupra școlilor, spitalelor (vizate de art. 1 alin. 10) sau bugetului de stat pentru despăgubiri în echivalent.",
+      "constitutionalityNote": "Vulnerabilități majore de neconstituționalitate: art. 1 alin. (4) și (5) și art. 126 (securitatea raporturilor juridice, separația puterilor și lipsa de claritate/corelare legislativă prin înfrângerea autorității de lucru judecat și contradicția cu art. 4 alin. 5); art. 15 alin. (2) (retroactivitatea regulilor probatorii aplicate situațiilor tranșate anterior); art. 16 alin. (1) (privilegiu probatoriu și redeschiderea termenelor exclusiv pentru culte, discriminatoriu față de foștii proprietari din Legea 10/2001 sau OUG 83/1999); art. 21 alin. (3) (încălcarea egalității de arme prin eliminarea probei contrare); art. 44 și art. 136 (afectarea proprietății publice/private fără dovada reală a titlului); art. 138 alin. (5) (impact financiar potențial ridicat fără indicarea sursei de finanțare).",
+      "euLawNote": "Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și nici a Directivei (UE) 2015/1535 / TRIS (nu vizează servicii ale societății informaționale sau reglementări tehnice). Potrivit art. 345 TFUE, regimul proprietății și legile de retrocedare țin de competența statelor membre; totuși, redeschiderea litigiilor tranșate definitiv și suprimarea egalității de arme intră în tensiune directă cu art. 6 CEDO (principiul securității juridice și al autorității de lucru judecat) și cu standardele statului de drept din art. 2 TUE.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 2-3 și Art. II (OUG 94/2000)",
+        "proposalContent": "Eliminarea Art. II și menținerea sintagmei „în absența unor probe contrare” la art. 4 alin. (4) și (4¹) din OUG 94/2000, cu recunoașterea dreptului ambelor părți de a administra probe privind existența și întinderea dreptului de proprietate. Eliminarea tezei privind prezumarea automată a întinderii celei mai mari.",
+        "argumentation": "Înlăturarea probei contrare încalcă egalitatea de arme (art. 21 Constituție, art. 6 CEDO). Redepunerea cererilor după 20+ ani afectează autoritatea de lucru judecat, neretroactivitatea și securitatea juridică (art. 1 alin. 5, art. 15 alin. 2) și creează discriminare față de alți foști proprietari (art. 16).",
+        "otherComments": "Lipsesc fișa financiară (art. 138 alin. 5 Constituție) și corelarea cu art. 4 alin. (5) rămas nemodificat, care menține „în absența unor probe contrare”. Art. II nu precizează instituția competentă și nu exceptează cererile respinse prin hotărâri judecătorești definitive. Se impune respingerea proiectului în forma actuală."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +173,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:18:33.124Z",
+      "replacedAt": "2026-11-27T10:40:31.088Z",
       "reasons": [
         "reluare"
       ]

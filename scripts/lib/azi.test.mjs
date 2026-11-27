@@ -32,20 +32,22 @@ test('ziua lucrătoare de dinainte sare peste weekend', () => {
   assert.equal(previousWorkday('2026-11-29'), '2026-11-27'); // duminică → vineri
 });
 
-test('un proiect nou cu risc ridicat trece înaintea celui care se închide mâine și a celui din presă', () => {
+test('un proiect nou cu risc ridicat și unul roșu care se închide mâine trec înaintea celui din presă', () => {
   const items = [
     item('inchide', { level: 'red', score: 8, deadlines: [dl('2026-11-27')] }),
     item('presa', { attention: { press: 2, positions: 0, opinions: 0 }, events: [ev('presa', '2026-11-24', 10)] }),
     // Analizat azi, cu un termen peste o lună: stătea ultimul într-o listă după termen.
     item('nou-rosu', { level: 'red', score: 7.7, events: [ev('nou', TODAY)], deadlines: [dl('2026-12-24')] }),
   ];
-  assert.deepEqual(order(items), ['nou-rosu', 'presa', 'inchide']);
+  assert.deepEqual(order(items), ['nou-rosu', 'inchide', 'presa']);
 });
 
-test('treptele: nou și roșu, atenție, termen apropiat, restul', () => {
+test('treptele: acum (nou și roșu, sau roșu ori galben care se închide), atenție, verde care se închide, restul', () => {
   const items = [
     item('rest-verde', { level: 'green', score: 2, events: [ev('etapa', '2026-11-20', 45)] }),
-    item('termen', { score: 4, deadlines: [dl('2026-11-28')] }),
+    item('termen-verde', { level: 'green', score: 3, deadlines: [dl('2026-11-28')] }),
+    item('termen-galben', { score: 4, deadlines: [dl('2026-11-29')] }),
+    item('termen-galben-departe', { score: 6, deadlines: [dl('2026-11-30')] }),
     item('atentie', { level: 'green', score: 1.5, attention: { press: 1, positions: 0, opinions: 0 }, events: [ev('presa', '2026-11-25', 10)] }),
     item('nou-rosu', { level: 'red', score: 7, events: [ev('etapa', '2026-11-25', 90)] }),
     item('rest-rosu-vechi', { level: 'red', score: 9, events: [ev('etapa', '2026-11-21', 90)] }),
@@ -55,9 +57,11 @@ test('treptele: nou și roșu, atenție, termen apropiat, restul', () => {
     r.map((i) => [i.key, i.tier]),
     [
       ['nou-rosu', 1],
+      ['termen-galben', 1],
       ['atentie', 2],
-      ['termen', 3],
+      ['termen-verde', 3],
       ['rest-rosu-vechi', 4],
+      ['termen-galben-departe', 4],
       ['rest-verde', 4],
     ],
   );
@@ -86,19 +90,48 @@ test('în treapta atenției ordinea e după puncte, apoi după scor', () => {
   assert.deepEqual(order(items), ['doua-articole', 'organizatie', 'un-articol', 'o-opinie']);
 });
 
-test('termenele: după zilele rămase, apoi după scor; cele trecute ies, cele departe intră doar în lista termenelor', () => {
+test('termenele verzi: după zilele rămase, apoi după scor; cele trecute ies, cele departe intră doar în lista termenelor', () => {
   const items = [
-    item('poimaine', { score: 3, deadlines: [dl('2026-11-28')] }),
-    item('maine-mic', { score: 2, deadlines: [dl('2026-11-27')] }),
-    item('maine-mare', { score: 6, deadlines: [dl('2026-11-27', 'amendamente')] }),
-    item('trecut', { score: 9, deadlines: [dl('2026-11-25')] }),
-    item('departe', { score: 9, deadlines: [dl('2026-12-20')] }),
+    item('poimaine', { level: 'green', score: 3, deadlines: [dl('2026-11-28')] }),
+    item('maine-mic', { level: 'green', score: 2, deadlines: [dl('2026-11-27')] }),
+    item('maine-mare', { level: 'green', score: 3.5, deadlines: [dl('2026-11-27', 'amendamente')] }),
+    item('trecut', { level: 'green', score: 9, deadlines: [dl('2026-11-25')] }),
+    item('departe', { level: 'green', score: 9, deadlines: [dl('2026-12-20')] }),
   ];
   assert.deepEqual(order(items), ['maine-mare', 'maine-mic', 'poimaine']);
   assert.deepEqual(order(items, TODAY, { deadlineDays: Infinity }), ['maine-mare', 'maine-mic', 'poimaine', 'departe']);
   const [first] = rankToday(items, TODAY);
   assert.equal(first.main.kind, 'termen');
   assert.match(first.main.text, /amendamente.*mâine/);
+});
+
+test('treapta 1: roșu cu consultarea deschisă (nou, apoi care se închide), alt roșu, apoi galben', () => {
+  // Ca pe 26 noiembrie: B660 nou în consultare, B597 roșu care se închide mâine, B604 roșu adoptat ieri (fără consultare),
+  // Pl-x 765 roșu nou la Cameră (doar amendamente), B602 galben care se închide mâine.
+  const items = [
+    item('b604', { level: 'red', score: 7.7, events: [ev('etapa', '2026-11-25', 90)] }),
+    item('plx765', { chamber: 'camera', level: 'red', score: 7.7, events: [ev('nou', '2026-11-25')], deadlines: [dl('2026-12-07', 'amendamente')] }),
+    item('b602', { score: 4.3, attention: { press: 0, positions: 0, opinions: 3 }, deadlines: [dl('2026-11-27')] }),
+    item('b597', { level: 'red', score: 7.3, attention: { press: 0, positions: 0, opinions: 3 }, deadlines: [dl('2026-11-27')] }),
+    item('b660', { level: 'red', score: 7.7, events: [ev('nou', TODAY)], deadlines: [dl('2026-12-24')] }),
+    item('galben-amendamente', { chamber: 'camera', score: 6, deadlines: [dl('2026-11-28', 'amendamente')] }),
+  ];
+  const r = rankToday(items, TODAY);
+  assert.deepEqual(
+    r.map((i) => [i.key, i.tier, i.group]),
+    [
+      ['b660', 1, 0],
+      ['b597', 1, 0],
+      ['b604', 1, 1],
+      ['plx765', 1, 1],
+      ['b602', 1, 2],
+      ['galben-amendamente', 1, 3],
+    ],
+  );
+  // Urcat doar de termen, rândul arată termenul, nu un pas mai vechi.
+  assert.equal(r[1].main.text, 'Consultarea publică la Senat se închide mâine');
+  // Un galben care se închide în 4 zile rămâne în treptele obișnuite.
+  assert.equal(rankToday([item('g', { score: 6, deadlines: [dl('2026-11-30')] })], TODAY, { deadlineDays: Infinity })[0].tier, 4);
 });
 
 test('pașii mai vechi de o săptămână nu mai țin proiectul în listă', () => {

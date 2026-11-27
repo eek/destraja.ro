@@ -309,8 +309,9 @@ export default function HomeClient({
       <section id="noutati" aria-labelledby="noutati-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
         <Container>
           <SectionHead id="noutati-title" title="Ce s-a schimbat în ultima săptămână">
-            La Senat și la Cameră, câte un rând pe proiect. Întâi ce e nou de la ultima actualizare și are risc ridicat, apoi proiectele despre care se scrie
-            și se vorbește (presă, organizații, opinii depuse), apoi termenele care se închid în cel mult 3 zile.
+            La Senat și la Cameră, câte un rând pe proiect. Întâi proiectele cu risc ridicat noi de la ultima actualizare și cele cu risc ridicat sau moderat
+            al căror termen se închide în cel mult 3 zile, cât încă poți trimite o opinie; apoi proiectele despre care se scrie și se vorbește (presă,
+            organizații, opinii depuse), apoi restul.
           </SectionHead>
           <NewsList ranked={ranked} today={today} />
         </Container>
@@ -319,8 +320,8 @@ export default function HomeClient({
       <section id="interveni" aria-labelledby="interveni-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
         <Container>
           <SectionHead id="interveni-title" title="Unde poți interveni acum">
-            Toate termenele încă deschise, la Senat și la Cameră, după aceeași regulă: un proiect nou cu risc ridicat stă primul, chiar dacă termenul lui e
-            peste o lună.
+            Toate termenele încă deschise, la Senat și la Cameră, după aceeași regulă: un proiect nou cu risc ridicat și cele riscante care se închid în
+            3 zile stau primele, chiar dacă termenul celui nou e peste o lună.
           </SectionHead>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-14">
             <div>

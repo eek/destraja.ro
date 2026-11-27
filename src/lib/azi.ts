@@ -7,13 +7,16 @@ import { countWord } from './format';
  * pentru ziua de azi (site-ul e static, iar între două actualizări pot trece zile).
  *
  * Regula de ordonare, pe trepte (rankToday):
- *   1. nou și cu risc ridicat: un proiect apărut, analizat sau mutat într-o etapă de la ultima actualizare (ziua lucrătoare
- *      de dinainte încoace), cu riscul roșu;
+ *   1. acum: un proiect cu risc ridicat nou de la ultima actualizare (apărut, analizat sau mutat într-o etapă din ziua
+ *      lucrătoare de dinainte încoace), sau un proiect cu risc ridicat ori moderat al cărui termen (consultarea la Senat
+ *      sau la Cameră, amendamentele) se închide în cel mult CLOSING_DAYS zile, cât încă se poate trimite o opinie.
+ *      Înăuntru: întâi cele roșii la care oricine poate trimite acum o opinie (consultarea publică e deschisă), apoi
+ *      celelalte roșii, apoi la fel cele galbene; în fiecare grup, cele noi întâi, apoi după atenție și scor;
  *   2. atenție: cel puțin ATTENTION_MIN puncte, unde un articol de presă verificat din ultimele 7 zile și o poziție a unei
  *      organizații valorează câte 3 puncte, iar o opinie depusă pe senat.ro în ultimele 7 zile, un punct;
- *   3. se închide curând: un termen (consultarea la Senat sau la Cameră, amendamentele) în cel mult CLOSING_DAYS zile;
+ *   3. se închide curând, cu risc redus;
  *   4. restul: întâi ce e de la ultima actualizare, apoi după risc.
- * În fiecare treaptă: 1 și 2 după atenție, apoi scor; 3 după zilele rămase, apoi scor; 4 după risc, scor și dată.
+ * În celelalte trepte: 2 după atenție, apoi scor; 3 după zilele rămase, apoi scor; 4 după risc, scor și dată.
  * Nu avem numărul de vizite pe pagini, deci atenția vine doar din presă, organizații și opinii.
  */
 
@@ -57,6 +60,8 @@ export type AziTier = 1 | 2 | 3 | 4;
 
 export interface RankedItem extends AziItem {
   tier: AziTier;
+  /** În treapta 1: 0 roșu cu consultarea deschisă, 1 alt roșu, 2 galben cu consultarea deschisă, 3 alt galben; altfel 0. */
+  group: number;
   /** Are un pas (nou, etapă, analiză) de la ultima actualizare. */
   fresh: boolean;
   points: number;
@@ -122,20 +127,26 @@ export function rankToday(items: AziItem[], today: string, { deadlineDays = WIND
 
     const fresh = events.some((e) => e.kind !== 'presa' && e.date >= since);
     const points = attentionPoints(item.attention);
-    const tier: AziTier = fresh && item.level === 'red' ? 1 : points >= ATTENTION_MIN ? 2 : next && next.days <= CLOSING_DAYS ? 3 : 4;
+    const closing = next !== null && next.days <= CLOSING_DAYS;
+    const newRed = fresh && item.level === 'red';
+    const tier: AziTier = newRed || (closing && item.level !== 'green') ? 1 : points >= ATTENTION_MIN ? 2 : closing ? 3 : 4;
+    // Cine poate trimite acum o opinie: consultarea publică (Senat sau Cameră) e deschisă. Amendamentele le depun deputații.
+    const consultation = open.some((d) => d.kind !== 'amendamente');
+    const group = tier === 1 ? (item.level === 'red' ? 0 : 2) + (consultation ? 0 : 1) : 0;
     // Pasul cel mai important, iar între pași la fel de importanți, cel mai nou. Un termen de cel mult CLOSING_DAYS zile
     // trece înaintea unui pas mărunt (presa, ordinea de zi, un raport de comisie).
     const top = [...events].sort((a, b) => b.weight - a.weight || b.date.localeCompare(a.date))[0];
-    const closing = next !== null && next.days <= CLOSING_DAYS;
     const main =
-      tier === 3 || !top || (closing && top.weight < MINOR_WEIGHT)
+      // Un proiect urcat în treapta 1 doar de termen arată termenul.
+      tier === 3 || (tier === 1 && !newRed) || !top || (closing && top.weight < MINOR_WEIGHT)
         ? { kind: 'termen' as const, date: next!.date, text: deadlineLine(next!, next!.days) }
         : { kind: top.kind, date: top.date, text: top.text };
-    out.push({ ...item, events, tier, fresh, points, main, next });
+    out.push({ ...item, events, tier, group, fresh, points, main, next });
   }
   return out.sort((a, b) => {
     if (a.tier !== b.tier) return a.tier - b.tier;
-    if (a.tier === 1 || a.tier === 2) return b.points - a.points || b.score - a.score || b.main.date.localeCompare(a.main.date);
+    if (a.tier === 1) return a.group - b.group || Number(b.fresh) - Number(a.fresh) || b.points - a.points || b.score - a.score || b.main.date.localeCompare(a.main.date);
+    if (a.tier === 2) return b.points - a.points || b.score - a.score || b.main.date.localeCompare(a.main.date);
     if (a.tier === 3) return a.next!.days - b.next!.days || b.score - a.score;
     return (
       Number(b.fresh) - Number(a.fresh) ||

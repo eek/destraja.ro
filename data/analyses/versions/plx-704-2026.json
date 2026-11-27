@@ -1,37 +1,45 @@
 {
   "slug": "plx-704-2026",
   "billId": "PL-x 704/2026",
-  "updatedAt": "2026-10-29T13:19:24.026Z",
+  "updatedAt": "2026-11-26T20:15:01.074Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L572FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "Instituțiile statului nu vor putea folosi antivirusuri rusești până în 2035",
-      "summaryTlDr": "Lege tehnică și utilă. Prelungește cu 9 ani o interdicție de securitate aplicată deja din 2022, fără costuri noi pentru cetățeni sau firme. Riscul real e calendarul: dacă legea nu e publicată înainte de 31 decembrie 2026, interdicția expiră și apare un gol.",
+      "plainTitle": "Instituțiile statului rămân fără antivirus rusesc până în 2035",
+      "summaryTlDr": "Proiectul doar prelungește o interdicție care se aplică deja din 2022. Nu adaugă obligații, costuri sau sancțiuni. Slăbiciunile reale sunt orizontul de 9 ani fără nicio reevaluare și calendarul strâns până la expirarea termenului actual.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/700/00/4/se803.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Instituțiile statului nu vor putea folosi antivirusuri și alte programe de securitate rusești până în 2035",
-      "summaryTlDr": "Lege tehnică și utilă: mută un singur termen, de la 31.12.2026 la 31.12.2035, pentru o interdicție care se aplică deja din 2022. Conținutul nu ridică probleme. Riscul real ține de calendar: dacă legea nu intră în vigoare înainte de 31 decembrie 2026, interdicția încetează.",
+      "plainTitle": "Instituțiile statului nu vor putea folosi antivirusuri rusești nici după 2026, ci până în 2035",
+      "summaryTlDr": "O prelungire tehnică și justificată a unei interdicții care există deja, fără costuri noi și fără efecte asupra cetățenilor sau firmelor private. Singura problemă reală e orizontul lung de 9 ani fără nicio reevaluare și termenul strâns: legea trebuie să intre în vigoare înainte de 1 ianuarie 2027.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,54 +47,55 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului: interdicția se prelungește până la 31 decembrie 2035",
-      "summary": "Senatul a adoptat proiectul fără modificări de fond. Interdicția din Legea nr. 354/2022 privind produsele de securitate de origine rusă în instituțiile publice se prelungește, ca inițial, până la 31.12.2035. Diferențele sunt doar de redactare.",
+      "headline": "Senatul nu a schimbat nimic de fond: interdicția se prelungește tot până la 31 decembrie 2035",
+      "summary": "Senatul a adoptat textul inițiatorului fără schimbări de fond. Diferențele sunt doar de redactare și formula de adoptare. Interdicția pentru instituțiile publice se prelungește tot până la 31 decembrie 2035, fără nicio clauză de reevaluare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Fără procedură de urgență; o întârziere ar lăsa interdicția fără efect după 31.12.2026",
+            "text": "Nicio clauză de raportare sau reevaluare pentru o prelungire de 9 ani",
             "major": false,
-            "article": null
+            "article": "art. 3"
           },
           {
-            "text": "Prelungire pe 9 ani fără raportare, reevaluare sau încetare anticipată",
+            "text": "Termenul nu mai depinde de conflict; măsura de criză devine practic permanentă",
             "major": false,
-            "article": "art. unic"
+            "article": "art. 3"
           },
           {
-            "text": "Expunerea neagă efectul asupra revânzătorilor excluși din achiziții publice încă 9 ani",
+            "text": "Dacă legea nu intră în vigoare până la 1.01.2027, interdicția încetează temporar",
             "major": false,
-            "article": null
+            "article": "art. 3"
           }
         ],
         "good": [
           {
-            "text": "Interdicția rămâne până în 2035 și evită reintroducerea produselor rusești în 2027",
+            "text": "Se aplică doar instituțiilor publice; fără obligații sau costuri pentru cetățeni și firme",
             "major": true,
-            "article": "art. unic"
-          },
-          {
-            "text": "Fără costuri bugetare noi; instituțiile lucrează deja fără aceste produse",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Nu adaugă produse, sancțiuni sau obligații noi față de 2022",
-            "major": false,
             "article": "art. 2"
+          },
+          {
+            "text": "Protecția sistemelor informatice publice continuă, cu același conținut al interdicției",
+            "major": false,
+            "article": "art. 3"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:18:05.708Z"
+      "schema": 4,
+      "basis": {
+        "a": "16f5d7806ed8154c",
+        "b": "c76e791259291a55",
+        "findings": "f358dc032ad69a4a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:15:01.074Z"
     }
   ]
 }

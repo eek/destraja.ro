@@ -1,37 +1,45 @@
 {
   "slug": "plx-179-2026",
   "billId": "PL-x 179/2026",
-  "updatedAt": "2026-10-29T12:45:23.657Z",
+  "updatedAt": "2026-11-26T20:24:20.953Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L001FG.PDF",
       "source": "senat.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Fondul care îți garantează depozitul bancar poate executa rapid garanțiile primite de la bănci",
-      "summaryTlDr": "Lege tehnică de o singură literă, fără taxe, sancțiuni sau obligații pentru cetățeni ori firme: pune Fondul de garantare a depozitelor bancare pe lista entităților protejate de OG 9/2004. Este utilă pentru stabilitatea financiară, iar scăpările găsite sunt doar redacționale și de documentare.",
+      "plainTitle": "Fondul care garantează depozitele bancare poate da și primi garanții cu executare rapidă",
+      "summaryTlDr": "Lege tehnică și utilă: pune Fondul de garantare a depozitelor bancare pe lista instituțiilor care pot încheia contracte de garanție financiară cu regim special. Nu costă bugetul, nu impune obligații cetățenilor sau firmelor, iar riscul real e minim.",
       "scores": {
-        "agy": 1,
+        "agy": null,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/70/9/se191.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Fondul care îți garantează depozitele poate folosi rapid garanțiile primite de la bănci",
-      "summaryTlDr": "Lege tehnică, utilă și fără costuri pentru cetățeni: închide o lacună existentă din 2015, prin care FGDB nu beneficia de regimul special al garanțiilor financiare. Am doar observații de redactare, nimic de fond.",
+      "plainTitle": "Fondul care garantează depozitele bancare intră pe lista celor care pot folosi garanțiile financiare rapide",
+      "summaryTlDr": "Este o corectură tehnică, benignă și utilă: FGDB primește același regim de garanții financiare pe care băncile, BNR și autoritățile publice îl au deja. Nu are costuri pentru cetățeni sau IMM-uri și nu creează monopoluri. Singurele observații țin de redactare.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,54 +47,65 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat același text; s-au adăugat doar trimiteri de formă la Legile 311 și 312/2015",
-      "summary": "Senatul a adăugat doar trimiterea „cu modificările și completările ulterioare” la Legile 311/2015 și 312/2015, o chestiune de formă. Fondul e același: FGDB poate încheia contracte de garanție financiară protejate, fără obligații noi pentru cetățeni sau firme.",
+      "headline": "Doar retușuri de redactare: FGDB intră în continuare în regimul garanțiilor financiare",
+      "summary": "Senatul a păstrat neschimbat conținutul proiectului: Fondul de garantare a depozitelor bancare poate folosi regimul garanțiilor financiare față de BNR și bănci. S-au adăugat doar formule de tehnică legislativă și mențiunea „cu modificările și completările ulterioare”.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Împrumuturile de la alte scheme din UE ori alte instituții pot rămâne neprotejate",
+            "text": "Denumirea scrisă cu literă mică poate crea dubii că e vorba de FGDB",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Extinderea regimului la agenții care acționează pe seama FGDB nu e spusă explicit",
             "major": false,
             "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Garanțiile date de bănci către FGDB rămân executabile rapid, chiar în insolvența băncii",
+            "text": "FGDB poate obține mai repede lichiditate într-o criză bancară, protejând depozitele",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "FGDB se poate împrumuta mai ieftin și rapid ca să plătească deponenții în criză",
+            "text": "Regimul se aplică doar între instituții financiare, nu persoanelor fizice sau firmelor obișnuite",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Nu creează taxe, obligații, autorizări sau sancțiuni pentru cetățeni ori IMM-uri",
+            "text": "Nu impune taxe, sancțiuni sau obligații noi cetățenilor ori IMM-urilor",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Corespunde Ghidului EBA/GL/2015/09 privind garantarea angajamentelor de plată ale băncilor",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Impactul bugetar declarat este nul, ceea ce e plauzibil",
+            "text": "Impact bugetar nul, plauzibil: FGDB se finanțează din contribuțiile băncilor",
             "major": false,
             "article": null
+          },
+          {
+            "text": "Trimiterile la Legile 311/2015 și 312/2015 acoperă și modificările lor ulterioare",
+            "major": false,
+            "article": "art. unic"
           }
         ],
         "partial": false
       },
       "diff": {
         "added": 3,
-        "removed": 3,
-        "same": 0
+        "removed": 2,
+        "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:44:46.318Z"
+      "schema": 4,
+      "basis": {
+        "a": "18e50edf82e8ad93",
+        "b": "b16c4b68009eab31",
+        "findings": "23819c1b8d2e8f29",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:24:20.953Z"
     }
   ]
 }

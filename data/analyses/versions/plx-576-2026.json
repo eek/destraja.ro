@@ -1,7 +1,7 @@
 {
   "slug": "plx-576-2026",
   "billId": "Pl-x 576/2026",
-  "updatedAt": "2026-11-25T11:52:20.762Z",
+  "updatedAt": "2026-11-26T20:58:22.840Z",
   "plan": [
     "initiator",
     "camera",
@@ -15,15 +15,15 @@
       "source": "cdep.ro",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "România aprobă votul prin procură pentru europarlamentarele însărcinate sau care au născut recent",
-      "summaryTlDr": "Lege tehnică și benignă: Parlamentul doar aprobă o decizie UE adoptată în unanimitate, care permite europarlamentarelor să voteze prin procură în jurul nașterii unui copil. Nu are efecte asupra cetățenilor, firmelor sau bugetului național.",
+      "plainTitle": "România aprobă votul prin procură pentru deputatele europene însărcinate sau proaspăt mame",
+      "summaryTlDr": "Lege tehnică și benignă: un singur articol prin care România își dă acordul la o schimbare a regulilor de vot din Parlamentul European. Nu atinge nicio lege românească și nu creează obligații, taxe sau sancțiuni pentru cetățeni ori firme.",
       "scores": {
-        "agy": 1,
+        "agy": null,
         "claude": 1,
         "codex": 1
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
@@ -32,15 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Eurodeputatele însărcinate sau proaspăt mame vor putea vota prin procură",
-      "summaryTlDr": "Lege tehnică și benignă: România își dă doar acordul ca deputatele în Parlamentul European să poată vota printr-un coleg în lunile din jurul nașterii. Nu creează taxe, sancțiuni sau obligații pentru cetățeni ori firme.",
+      "plainTitle": "România acceptă ca eurodeputatele însărcinate sau proaspăt mame să poată vota prin colegi",
+      "summaryTlDr": "Lege tehnică și benignă: un singur articol prin care România își dă acordul la o modificare a regulilor UE. Eurodeputatele aflate în preajma nașterii vor putea vota prin împuternicit. Nu are costuri, taxe sau obligații pentru cetățeni ori firme.",
       "scores": {
-        "agy": 1,
+        "agy": null,
         "claude": 1,
         "codex": 1
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -65,62 +65,37 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Doar formulări schimbate: „se acceptă” în loc de „se aprobă”, fără efect asupra cetățenilor sau firmelor",
-      "summary": "Acum legea „acceptă” decizia UE, iar inițial o „aproba”. Restul diferențelor țin de forma de adoptare de către Camera Deputaților. Efectul juridic rămâne același: România își dă acordul la votul prin procură al eurodeputaților în jurul nașterii unui copil.",
+      "headline": "Doar formulări schimbate: Camera „acceptă” decizia UE în loc să o „aprobe”, fondul rămâne același",
+      "summary": "Camera a schimbat doar formulări: decizia UE e acum „acceptată”, nu „aprobată”, iar formula de adoptare și semnătura sunt ale Camerei. Votul prin împuternicit pentru eurodeputatele însărcinate sau care au născut recent rămâne neschimbat.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Regulile concrete ale votului prin procură le stabilește doar Parlamentul European",
-            "major": true,
-            "article": "art. 6 alin. (1b) din Actul din 1976"
-          },
-          {
-            "text": "Se creează o excepție de la votul individual și personal al eurodeputaților",
-            "major": true,
-            "article": "art. 6 alin. (1a) din Actul din 1976"
-          },
-          {
-            "text": "Garanțiile anti-abuz sunt doar enunțate ca principii, fără reguli concrete",
+            "text": "Cine poate fi împuternicit și cum se dovedește situația decid ulterior instituțiile UE",
             "major": false,
-            "article": "art. 6 alin. (1b) din Actul din 1976"
+            "article": "art. 6 alin. (1b)-(1c) din Actul din 1976"
           },
           {
-            "text": "Parlamentul României nu mai are niciun rol după acceptarea deciziei",
+            "text": "Aplicarea așteaptă ultima notificare a statelor; legea nu spune cine notifică și când",
             "major": false,
-            "article": "art. unic"
+            "article": "art. 2 din Decizia (UE, Euratom) 2026/1296"
           }
         ],
         "good": [
           {
-            "text": "Nu creează obligații, taxe sau sancțiuni pentru cetățeni ori firme",
-            "major": true,
-            "article": "art. unic"
-          },
-          {
-            "text": "Impact bugetar zero și nicio birocrație nouă pentru cetățeni și IMM-uri",
-            "major": true,
-            "article": "art. unic"
-          },
-          {
-            "text": "Eurodeputații care devin părinți își pot exercita votul fără să fie prezenți",
+            "text": "Eurodeputatele însărcinate sau care au născut recent pot vota prin alt eurodeputat",
             "major": true,
             "article": "art. 6 alin. (1a) din Actul din 1976"
           },
           {
-            "text": "Votul prin procură e limitat: 3 luni înainte și 6 luni după naștere",
+            "text": "Votul prin împuternicit e limitat la 3 luni înainte și 6 luni după naștere",
             "major": false,
             "article": "art. 6 alin. (1a) din Actul din 1976"
           },
           {
-            "text": "Procura poate fi dată exclusiv altui membru al Parlamentului European",
+            "text": "Nu creează taxe, sancțiuni, autorități noi sau obligații pentru cetățeni și firme",
             "major": false,
-            "article": "art. 6 alin. (1a) din Actul din 1976"
-          },
-          {
-            "text": "Adoptarea la timp evită blocarea mecanismului pentru toate statele membre",
-            "major": false,
-            "article": "art. unic"
+            "article": "articol unic"
           }
         ],
         "partial": false
@@ -132,51 +107,57 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-25T11:52:08.151Z"
+      "basis": {
+        "a": "9cbad076afde2fb7",
+        "b": "eebf18001c1bd267",
+        "findings": "79120c23cc33ffa0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:58:01.102Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Senatul a adoptat același text de acceptare a Deciziei UE 2026/1296",
-      "summary": "Acum, textul este identic în fond cu cel adoptat inițial de Cameră. S-au schimbat doar camera care adoptă, data ședinței (21 septembrie 2026) și semnatarul. Efectul legii rămâne același, la fel și riscul pentru cetățeni și firme.",
+      "headline": "Senatul a votat același text ca Camera; s-au schimbat doar antetul, data și semnătura",
+      "summary": "Între forma adoptată de cameră și cea adoptată de senat diferă doar antetul, camera care adoptă, data ședinței și semnătura președintelui. Articolul unic, care acceptă decizia UE despre votul prin împuternicit al eurodeputatelor însărcinate sau care au născut, e identic.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Se creează o excepție de la votul personal al eurodeputaților",
-            "major": true,
-            "article": "art. unic"
-          },
-          {
-            "text": "Garanțiile pentru votul prin împuternicit sunt doar principii, fără reguli concrete",
+            "text": "Condițiile votului prin împuternicit vor fi stabilite ulterior de Statutul și Regulamentul PE",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Regulile detaliate le stabilește Parlamentul European, fără rol ulterior pentru Parlamentul României",
+            "text": "Votul prin alt eurodeputat derogă de la regula votului individual și personal",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Aplicarea depinde de notificarea ultimului stat membru; orice întârziere o amână",
             "major": false,
             "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Votul prin împuternicit este plafonat la 3 luni înainte și 6 luni după naștere",
+            "text": "Eurodeputatele însărcinate sau care au născut recent pot vota prin alt eurodeputat",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Votul se poate delega exclusiv unui alt membru al Parlamentului European",
+            "text": "Votul prin împuternicit e limitat: 3 luni înainte și 6 luni după naștere",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Fără impact bugetar și fără sarcini birocratice pentru cetățeni sau IMM-uri",
+            "text": "Nu creează taxe, sancțiuni, autorități sau obligații pentru cetățeni ori firme",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Nu modifică Legea nr. 33/2007 și nicio altă lege națională",
+            "text": "Nu modifică legislația electorală națională și nu are impact bugetar",
             "major": false,
             "article": "art. unic"
           }
@@ -190,7 +171,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-25T11:52:20.762Z"
+      "basis": {
+        "a": "eebf18001c1bd267",
+        "b": "a468b673c20bdb7f",
+        "findings": "d5d64fcb525c5840",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:58:22.840Z"
     }
   ]
 }

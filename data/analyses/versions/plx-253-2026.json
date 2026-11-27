@@ -1,7 +1,7 @@
 {
   "slug": "plx-253-2026",
   "billId": "PL-x 253/2026",
-  "updatedAt": "2026-11-11T13:22:36.240Z",
+  "updatedAt": "2026-11-26T20:32:24.775Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L660FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Sportivii pot veni cu avocat, consilier sau sindicat la negocieri și în fața comisiilor federațiilor",
-      "summaryTlDr": "Lege mică și în mare parte utilă: spune explicit că sportivul nu trebuie să stea singur în fața clubului sau a comisiei de disciplină. Problemele sunt de redactare: „consilierul sportiv” nu e definit, iar lista închisă de reprezentanți îi lasă pe dinafară pe părinții sportivilor minori.",
+      "plainTitle": "Sportivii și cluburile pot veni cu avocat, consilier sau sindicat la contracte și în comisiile federațiilor",
+      "summaryTlDr": "E o lege mică și utilă, care scrie expres că sportivii și cluburile pot fi asistați de avocat, consilier sportiv sau reprezentant sindical la negocieri și în fața comisiilor federațiilor. Riscul e minim. Problemele țin de redactare: nu se spune cine e „consilier sportiv”, sindicatul e prevăzut doar pentru „sportiv”, iar nerespectarea nu are nicio sancțiune.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/50/3/se264.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Sportivii pot avea avocat, consilier sau sindicat alături la contracte și la comisiile federațiilor",
-      "summaryTlDr": "Lege benignă și utilă, care scrie explicit în lege un drept care oricum nu era interzis: asistența la negocierea contractelor și reprezentarea în fața comisiilor sportive. Problema principală este tehnică: noțiunea de «consilier sportiv» nu este definită.",
+      "plainTitle": "Sportivii pot veni cu avocat, consilier sau sindicat la contracte și în fața comisiilor federațiilor",
+      "summaryTlDr": "Lege benignă și utilă, deja în vigoare din 23 iulie 2026 (Legea nr. 151/2026). Spune explicit că sportivii și cluburile pot fi asistați la negocieri și reprezentați în fața comisiilor federațiilor. Singura slăbiciune reală e „consilierul sportiv”: legea îl folosește fără să-l definească și fără reguli de conflict de interese.",
       "scores": {
-        "agy": 3,
+        "agy": null,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl253_cd253_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Sportivii pot fi asistați de avocat, consilier sau sindicat la contract și la comisiile federațiilor",
-      "summaryTlDr": "Lege benignă și utilă. Spune explicit că sportivii și cluburile pot avea alături un avocat, un consilier sportiv sau sindicatul, atât la contracte, cât și în fața comisiilor federațiilor. Problemele sunt de redactare, nu capcane: «consilierul sportiv» nu e definit, iar lista poate fi citită ca închisă.",
+      "plainTitle": "Sportivii și cluburile pot avea avocat, consilier sportiv sau sindicat la contracte și în comisiile federațiilor",
+      "summaryTlDr": "Este o lege scurtă, benignă și utilă: spune explicit în lege că sportivii și cluburile pot fi asistați la negocierea contractelor și reprezentați în fața comisiilor federațiilor. Are mici necorelări de redactare, dar nu creează taxe, sancțiuni sau monopoluri.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,55 +65,50 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio schimbare de fond",
-      "summary": "Textul nu s-a schimbat: Senatul l-a adoptat tacit, în forma inițiatorului. Diferă doar numerotarea alineatului și antetul. Rămân aceleași probleme: «consilier sportiv» nu e definit, iar lista celor care pot reprezenta sportivii și cluburile e închisă.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului; conținutul nu s-a schimbat",
+      "summary": "Senatul nu a schimbat nimic de fond. Proiectul s-a considerat adoptat tacit, în forma inițiatorului. Diferențele sunt doar de redactare: antetul, formula de adoptare și numerotarea alineatului (1⁵), citită greșit la scanare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "«Consilier sportiv» nedefinit: fără condiții de pregătire, mandat sau reguli privind conflictul de interese",
+            "text": "„Consilier sportiv” nedefinit: fără pregătire, registru, deontologie sau secret profesional",
             "major": true,
             "article": "art. 67¹ alin. (1⁵), art. 94¹ alin. (2)"
           },
           {
-            "text": "Listă închisă de reprezentanți, mai strictă decât la TAS, invocat în expunerea de motive",
-            "major": true,
-            "article": "art. 94¹ alin. (2)"
-          },
-          {
-            "text": "Părinții sau reprezentanții legali ai sportivilor minori nu sunt menționați printre reprezentanți",
-            "major": false,
-            "article": "art. 94¹ alin. (2)"
-          },
-          {
-            "text": "Consilierul juridic apare la federații, dar lipsește la negocierea contractului sportiv",
-            "major": false,
-            "article": "art. 67¹ alin. (1⁵), art. 94¹ alin. (2) lit. b)"
-          },
-          {
-            "text": "Erori de redactare: «al căror membri sunt», «sau după caz» fără virgule",
-            "major": false,
-            "article": "art. 94¹ alin. (2) lit. a), art. 67¹ alin. (1⁵)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Drept de asistență de avocat, consilier sportiv sau sindicat la contract și conflicte",
+            "text": "Asistența sindicală la contract e legată doar de sindicatul sportivului, nu al antrenorilor",
             "major": true,
             "article": "art. 67¹ alin. (1⁵)"
           },
           {
-            "text": "Sportivii și cluburile pot fi reprezentați în fața comisiilor federațiilor sportive",
+            "text": "Consilierului sportiv nu i se interzice să lucreze pentru ambele părți",
+            "major": false,
+            "article": "art. 67¹ alin. (1⁵)"
+          },
+          {
+            "text": "Niciun termen de adaptare a regulamentelor federațiilor și nicio sancțiune",
+            "major": false,
+            "article": "art. 94¹ alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Drept legal la avocat, consilier sportiv sau sindicat în fața comisiilor federațiilor",
             "major": true,
             "article": "art. 94¹ alin. (2)"
           },
           {
-            "text": "Fără taxe, autorizări sau sancțiuni noi; impact bugetar nul",
-            "major": false,
-            "article": null
+            "text": "Asistență la alegere la negocierea contractului de activitate sportivă și în conflicte",
+            "major": true,
+            "article": "art. 67¹ alin. (1⁵)"
           },
           {
-            "text": "Păstrează alegerea între instanță și arbitraj instituționalizat, conform Codului de procedură civilă",
+            "text": "Asistența e opțională, nu obligatorie: nu impune costuri noi părților",
+            "major": false,
+            "article": "art. 67¹ alin. (1⁵)"
+          },
+          {
+            "text": "Rămâne alegerea între instanță și arbitraj, dacă părțile o prevăd în contract",
             "major": false,
             "article": "art. 94¹ alin. (1)"
           }
@@ -121,86 +122,64 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:21:51.166Z"
+      "basis": {
+        "a": "f2c536e68b26866b",
+        "b": "df23bd46b36247be",
+        "findings": "21d17c73b00dbd2b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:31:17.009Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Doar corecturi de formă: alin. (1) al art. 94¹ nu mai e rescris, rămâne cel existent",
-      "summary": "Camera nu mai rescrie tot art. 94¹, ci doar îi adaugă alin. (2), iar regula existentă despre instanță sau arbitraj rămâne neatinsă. Corectează și un acord gramatical. Dreptul de a fi asistat de avocat, consilier sportiv sau sindicat rămâne același.",
-      "changes": [
-        {
-          "title": "Art. 94¹ alin. (1) nu mai este rescris",
-          "text": "Inițial era înlocuit tot art. 94¹, inclusiv alin. (1) despre instanță sau arbitraj. Acum se adaugă doar alin. (2), iar alin. (1) existent rămâne cum este.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 94¹",
-          "before": "Articolul 94¹ se modifică și va avea următorul cuprins:",
-          "after": "La articolul 94¹, după alineatul (1) se introduce un nou alineat, alin. (2), cu următorul cuprins:",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Corectat acordul la sindicatul participanților",
-          "text": "La art. 94¹ alin. (2) lit. a), formularea greșită «al căror membri sunt» devine «ai cărui membri sunt». Acum e clar că participanții sunt membri ai sindicatului.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 94¹ alin. (2) lit. a)",
-          "before": "a) participanții la activitatea sportivă de către avocat, consilier sportiv sau de către un reprezentant al sindicatului al căror membri sunt, conform propriei opțiuni;",
-          "after": "a) participanții la activitatea sportivă de către avocat, consilier sportiv sau de către un reprezentant al sindicatului ai cărui membri sunt, conform propriei opțiuni;",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        }
-      ],
+      "headline": "Doar corecturi de formă: drepturile de asistență și reprezentare în sport rămân aceleași",
+      "summary": "Forma adoptată de Cameră păstrează neschimbat în fond dreptul de a fi asistat de avocat, consilier sportiv sau sindicat la contract și în fața comisiilor federațiilor. S-au schimbat doar tehnica legislativă (art. 94¹ e completat, nu rescris) și acordul gramatical.",
+      "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "«Consilier sportiv» nedefinit, fără condiții de calificare sau reguli privind conflictul de interese",
+            "text": "Consilierul sportiv nu e definit: fără condiții de acces, registru sau răspundere profesională",
             "major": true,
-            "article": "art. 67¹ alin. (1⁵), art. 94¹ alin. (2)"
+            "article": "art. 67¹ alin. (1) lit. d)"
           },
           {
-            "text": "Consilierul juridic lipsește la art. 67¹, unde clubul negociază contractul",
-            "major": false,
-            "article": "art. 67¹ alin. (1⁵)"
-          },
-          {
-            "text": "Luat literal, și clubul poate fi asistat de reprezentantul sindicatului sportivului",
-            "major": false,
-            "article": "art. 67¹ alin. (1⁵)"
-          },
-          {
-            "text": "«sau după caz» scris fără virgule",
-            "major": false,
-            "article": "art. 67¹ alin. (1⁵)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Sportivul poate fi asistat de avocat, consilier sportiv sau sindicat la contract",
-            "major": true,
-            "article": "art. 67¹ alin. (1⁵)"
-          },
-          {
-            "text": "Asistență și reprezentare în fața comisiilor federațiilor, pentru sportivi și structuri",
+            "text": "Consilierul sportiv nu are deontologie, secret profesional sau interdicție de a servi ambele părți",
             "major": true,
             "article": "art. 94¹ alin. (2)"
           },
           {
-            "text": "Este doar o facultate: fără obligații, taxe sau sancțiuni noi",
-            "major": false,
-            "article": "art. unic"
+            "text": "Asistența sindicală la contract vizează doar sportivul, nu antrenori, medici sau arbitri",
+            "major": true,
+            "article": "art. 67¹ alin. (1⁵)"
           },
           {
-            "text": "Consilierul juridic este rezervat corect structurilor, conform Legii nr. 514/2003",
+            "text": "Art. 67¹ omite consilierul juridic, pe care art. 94¹ îl admite pentru cluburi",
             "major": false,
-            "article": "art. 94¹ alin. (2) lit. b)"
+            "article": "art. 67¹ alin. (1⁵)"
           },
           {
-            "text": "Alin. (1) existent, despre instanță sau arbitraj, rămâne neschimbat",
+            "text": "Fără termen de adaptare a regulamentelor federațiilor și fără sancțiuni pentru nerespectare",
             "major": false,
-            "article": "art. 94¹ alin. (1)"
+            "article": "art. 94¹ alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Asistență prin avocat, consilier sportiv sau sindicat la contract și în conflicte",
+            "major": true,
+            "article": "art. 67¹ alin. (1⁵)"
+          },
+          {
+            "text": "Reprezentare garantată în comisiile federațiilor; regulamentele care o interzic devin contrare legii",
+            "major": true,
+            "article": "art. 94¹ alin. (2)"
+          },
+          {
+            "text": "Ambele părți, sportiv și club, își aleg liber reprezentantul",
+            "major": false,
+            "article": "art. 67¹ alin. (1⁵) și art. 94¹ alin. (2)"
           }
         ],
         "partial": false
@@ -212,7 +191,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:22:36.240Z"
+      "basis": {
+        "a": "df23bd46b36247be",
+        "b": "40a8faa959a35359",
+        "findings": "b8076bf42d4587ee",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:32:24.775Z"
     }
   ]
 }

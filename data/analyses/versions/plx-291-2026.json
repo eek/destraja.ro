@@ -1,7 +1,11 @@
 {
   "slug": "plx-291-2026",
   "billId": "PL-x 291/2026",
-  "updatedAt": "2026-10-29T12:59:08.831Z",
+  "updatedAt": "2026-11-26T20:51:27.519Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +14,15 @@
       "source": "senat.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "2026 devine „Anul clerului militar”, cu un calendar de evenimente organizat de Parlament",
-      "summaryTlDr": "Lege simbolică, fără obligații, taxe sau sancțiuni pentru cetățeni ori firme. Problema reală e că vine târziu: aniversarea din 23 aprilie 2026 a trecut, iar proiectul e încă în dezbatere cu doar două luni rămase din an.",
+      "plainTitle": "2026 devine, prin lege, Anul preoților din armată",
+      "summaryTlDr": "Lege simbolică și inofensivă: nu impune nimic cetățenilor sau firmelor și doar cere comisiilor de apărare ale Parlamentului un calendar de evenimente. Problema reală e timpul: anul 2026 e aproape încheiat, iar textul nu are termen, nu spune ce formă are calendarul și nu arată de unde vin banii.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "Anul 2026 devine oficial «Anul preoților din armată»",
-      "summaryTlDr": "Lege simbolică și inofensivă: nu impune nimănui taxe, obligații sau sancțiuni, ci doar un calendar de evenimente organizat de Parlament. Problemele țin de tehnica legislativă: organizatorul e numit ambiguu, finanțarea nu e precizată, iar calendarul riscă să vină după ce anul aniversar s-a încheiat practic.",
+      "plainTitle": "2026 devine „Anul clerului militar”: o lege simbolică, cu evenimente organizate de Parlament",
+      "summaryTlDr": "Lege pur declarativă și comemorativă, fără obligații, taxe sau sancțiuni pentru cetățeni ori firme. Problema ei principală este calendarul: în noiembrie 2026 e încă pe ordinea de zi la Camera decizională, deci „anul” e aproape încheiat înainte ca legea să intre în vigoare.",
       "scores": {
-        "agy": 1,
-        "claude": 2,
+        "agy": 2,
+        "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul neschimbat în fond: doar ghilimele, diacritice și formula de adoptare",
-      "summary": "Senatul a adoptat legea practic în forma inițiatorului: au dispărut ghilimelele din jurul denumirii, s-a corectat „diplomăția” și s-a adăugat formula de adoptare. Legea rămâne declarativă, fără obligații pentru cetățeni sau firme.",
+      "headline": "Senatul a păstrat neschimbat conținutul; diferă doar antetul și formula de adoptare",
+      "summary": "Forma adoptată de Senat are același conținut ca forma inițiatorului. S-au schimbat doar antetul, formula de adoptare și mențiunea ședinței din 30 martie 2026. Legea rămâne declarativă, fără obligații pentru cetățeni sau firme.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu indică sursa banilor pentru evenimente; costurile ar cădea pe bugetul Parlamentului",
+            "text": "Costurile manifestărilor nu au fișă financiară, plafon sau sursă de finanțare precizată",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Nu fixează niciun termen pentru adoptarea calendarului de evenimente",
+            "text": "Nu există termen pentru adoptarea calendarului de evenimente",
             "major": false,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Nu cere publicarea calendarului și nu stabilește forma actului de adoptare",
+            "text": "Neclar ce sunt „Comisiile reunite” și prin ce act adoptă calendarul",
             "major": false,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Nu precizează clar dacă sunt implicate comisiile pentru apărare ale ambelor Camere",
+            "text": "Lista de manifestări e deschisă prin „alte manifestări specifice”",
             "major": false,
-            "article": "art. 2 alin. (1)"
+            "article": "art. 2 alin. (2) lit. f)"
+          },
+          {
+            "text": "Anul 2026 e aproape încheiat; legea riscă să rămână fără obiect",
+            "major": false,
+            "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Efect pur declarativ: fără drepturi, obligații, taxe sau sancțiuni pentru cetățeni și firme",
-            "major": false,
+            "text": "Legea e declarativă: fără obligații, taxe sau sancțiuni pentru cetățeni ori firme",
+            "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Nu modifică Legea nr. 195/2000 și nu creează posturi sau sporuri noi",
-            "major": false,
-            "article": "art. 1"
-          },
-          {
-            "text": "Se referă la clerul militar al tuturor cultelor recunoscute, nu doar al unuia",
-            "major": false,
-            "article": "art. 2 alin. (2) lit. a)"
-          },
-          {
-            "text": "Lista exemplificativă oferă flexibilitate rezonabilă, cu manifestări desfășurate în condițiile legii",
+            "text": "Manifestările trebuie desfășurate „în condițiile legii”",
             "major": false,
             "article": "art. 2 alin. (2) lit. f)"
+          },
+          {
+            "text": "Evenimentele au obiect precizat: clerul militar, memoria eroilor, mormintele de război",
+            "major": false,
+            "article": "art. 2 alin. (2)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 5,
-        "removed": 4,
-        "same": 0.55
+        "added": 3,
+        "removed": 1,
+        "same": 0.75
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:58:19.740Z"
+      "schema": 4,
+      "basis": {
+        "a": "35303014e9dde1f0",
+        "b": "d5482c5fc25aaf1c",
+        "findings": "1a94ad477e36a766",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:51:27.519Z"
     }
   ]
 }

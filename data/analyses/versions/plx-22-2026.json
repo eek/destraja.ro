@@ -1,7 +1,7 @@
 {
   "slug": "plx-22-2026",
   "billId": "Pl-x 22/2026",
-  "updatedAt": "2026-11-09T08:31:09.259Z",
+  "updatedAt": "2026-11-26T20:45:26.604Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/20/2/pl787.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
-      "riskLevel": "green",
-      "plainTitle": "Terenul de sub casele construite înainte de 1990 trece în proprietate prin ordinul prefectului",
-      "summaryTlDr": "Corectură tehnică, benignă. Scoate din lege o formulare care amesteca ordinul prefectului cu titlul de proprietate emis de comisia județeană de fond funciar. Nu creează taxe, sancțiuni sau beneficiari noi, dar lasă procedura fără termene și fără normă tranzitorie.",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Terenul de sub casele ridicate înainte de 1990 trece la proprietarul casei prin ordinul prefectului",
+      "summaryTlDr": "Intenția e o corectură tehnică utilă, dar forma inițiatorului rescrie tot alineatul. Pe drum dispar condițiile care protejau foștii proprietari și domeniul public, iar problema de vocabular invocată pare deja rezolvată în textul în vigoare.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
-        "codex": 3
-      }
+        "agy": null,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/cd022_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "Prefectul atribuie „dreptul”, nu „titlul” de proprietate pe terenul caselor construite înainte de 1990",
-      "summaryTlDr": "O corecție de terminologie, benignă: se schimbă un singur cuvânt, ca prefectul să nu mai pară că emite titluri de proprietate, care sunt competența comisiilor de fond funciar. Legea nu creează obligații, taxe sau sancțiuni noi. Îi lipsește doar o normă tranzitorie pentru ordinele deja emise.",
+      "plainTitle": "Prefectul atribuie „dreptul de proprietate”, nu „titlul de proprietate”, pentru terenul de sub casele vechi",
+      "summaryTlDr": "Este o corectură terminologică utilă și benignă: titlul de proprietate rămâne la comisiile de fond funciar, iar ordinul prefectului atribuie dreptul de proprietate. Nu aduce taxe, sancțiuni sau obligații noi. Rămân însă neatinse câteva neclarități vechi ale alineatului.",
       "scores": {
-        "agy": 2,
+        "agy": 1,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -44,34 +48,34 @@
       "from": "initiator",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Condițiile verificate de primărie rămân: Camera schimbă doar începutul alineatului, nu tot textul",
-      "summary": "Inițial se rescria tot alineatul, iar condițiile verificate de primărie ar fi dispărut. Acum se schimbă doar începutul: ordinul prefectului privește „dreptul de proprietate”, condițiile rămân, iar cererea merge la primăria unde e terenul.",
+      "headline": "Rămân verificările pentru casă și teren, iar casele vechi din extravilan nu mai sunt excluse",
+      "summary": "Acum se schimbă doar începutul alineatului: condițiile verificate de primărie rămân în lege, iar terenurile caselor vechi din extravilan nu mai sunt excluse. Prefectul atribuie dreptul prin ordin, la propunerea primăriei.",
       "changes": [
         {
-          "title": "Condițiile verificate de primărie rămân în lege",
-          "text": "Inițial se înlocuia tot alin. (2³), deci dispărea și lista de condiții cumulative. Acum se modifică doar partea introductivă, iar condițiile rămân. Conținutul lor nu apare în text.",
+          "title": "Verificările obligatorii pentru casă și teren rămân în lege",
+          "text": "Art. unic modifică acum doar partea introductivă a art. 27 alin. (2³), deci lit. a)–c) rămân: casa în evidențe, teren al statului/UAT, fără alte cereri de reconstituire.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 27 alin. (2³)",
+          "article": "art. unic",
           "before": "Alineatul (2^3) al articolului 27 din Legea fondului funciar nr. 18/1991, republicată în Monitorul Oficial al României, Partea I, nr. 1 din 5 ianuarie 1998, cu modificările și completările ulterioare, se modifică și va avea următorul cuprins:",
           "after": "partea introductivă a alineatului (2³) se modifică și va avea următorul cuprins:",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Intravilanul nu mai apare la începutul alineatului",
-          "text": "Inițial cererea viza terenurile aferente aflate în intravilan. Acum vizează terenurile deținute, fără mențiunea intravilanului. Dacă rămâne condiție depinde de literele alineatului, care nu apar în text.",
-          "effect": "neutru",
+          "title": "Casele vechi din extravilan nu mai sunt excluse",
+          "text": "Inițial, doar terenurile din intravilan puteau fi cerute; acum limita dispare, iar proprietarii caselor vechi din extravilan (cătune, case izolate) păstrează această cale.",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. 27 alin. (2³)",
-          "before": "să le atribuie dreptul de proprietate privată asupra terenurilor aferente, aflate în intravilanul localităților",
-          "after": "atribuirea în proprietate a terenurilor deținute",
+          "before": "să le atribuie dreptul de proprietate privată asupra terenurilor aferente, aflate în intravilanul localităților.",
+          "after": "atribuirea în proprietate a terenurilor deținute;",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Prefectul decide pe baza propunerii primăriei",
-          "text": "Inițial ordinul se emitea pe baza documentațiilor întocmite și validate conform legii, în condițiile art. 36 alin. (6). Acum prefectul îl emite pe propunerea primăriei, care verifică condițiile.",
+          "title": "Primăria verifică și propune, prefectul atribuie dreptul",
+          "text": "Inițial primăria „atribuia” dreptul, dar prefectul îl stabilea prin trimitere la art. 36 alin. (6); acum primăria verifică și propune, iar prefectul emite ordinul.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 27 alin. (2³)",
@@ -81,9 +85,9 @@
           "afterAbsent": false
         },
         {
-          "title": "Clar la ce primărie se depune cererea",
-          "text": "Inițial cererea mergea la primăriile localităților, fără altă precizare. Acum se depune la primăria sau primăriile în raza cărora se află terenul.",
-          "effect": "mai_bine",
+          "title": "Cerere la primăria unde se află terenul",
+          "text": "Cererea se depune la primăria în raza căreia se află terenul sau, dacă terenurile sunt în mai multe localități, la primăriile acestora.",
+          "effect": "neutru",
           "major": false,
           "article": "art. 27 alin. (2³)",
           "before": "pot solicita primăriilor localităților",
@@ -95,44 +99,39 @@
       "remaining": {
         "problems": [
           {
-            "text": "Lipsește norma tranzitorie: ordinele deja emise pe „titlul de proprietate” rămân incerte",
-            "major": true,
+            "text": "Nicio normă tranzitorie pentru ordinele emise cu formularea „titlului de proprietate”",
+            "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Intravilanul nu mai apare explicit; condițiile din litere nu sunt în text",
-            "major": true,
-            "article": "art. 27 alin. (2³)"
+            "text": "Lit. b) nu distinge între domeniul public și privat al statului/UAT",
+            "major": false,
+            "article": "art. 27 alin. (2³) lit. b)"
           },
           {
-            "text": "Nu stabilește termene pentru primărie sau prefect în soluționarea cererilor",
+            "text": "Formularea nouă poate exista deja în lege, după Legea 48/2026",
             "major": false,
-            "article": "art. 27 alin. (2³)"
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Ordinul prefectului privește „dreptul de proprietate”, nu „titlul de proprietate”",
+            "text": "Condițiile cumulative de la lit. a)–c) rămân și sunt verificate de primărie",
             "major": true,
             "article": "art. 27 alin. (2³)"
           },
           {
-            "text": "Condițiile cumulative verificate de primărie se păstrează",
+            "text": "Terenurile caselor vechi din extravilan rămân eligibile, ca în forma în vigoare",
             "major": true,
             "article": "art. 27 alin. (2³)"
           },
           {
-            "text": "Pot cere și cumpărătorii pe Legea 112/1995 și dobânditorii prin acte translative",
-            "major": true,
+            "text": "Prefectul atribuie dreptul prin ordin; titlurile rămân la comisiile de fond funciar",
+            "major": false,
             "article": "art. 27 alin. (2³)"
           },
           {
-            "text": "Nu introduce taxe, obligații sau sancțiuni noi; impactul bugetar e practic nul",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Procedură clară: cerere la primăria unde e terenul, apoi ordin al prefectului",
+            "text": "Cererea se depune la primăria sau primăriile unde se află terenul",
             "major": false,
             "article": "art. 27 alin. (2³)"
           }
@@ -145,8 +144,14 @@
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:43:11.212Z"
+      "schema": 4,
+      "basis": {
+        "a": "649944aeeb2071b3",
+        "b": "adc40935faad9774",
+        "findings": "51e995edea2bed9a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:45:26.604Z"
     }
   ]
 }

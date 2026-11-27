@@ -1,7 +1,7 @@
 {
   "slug": "plx-509-2026",
   "billId": "PL-x 509/2026",
-  "updatedAt": "2026-11-11T14:14:32.131Z",
+  "updatedAt": "2026-11-26T20:37:17.187Z",
   "plan": [
     "initiator",
     "senat",
@@ -15,43 +15,49 @@
       "source": "senat.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Fundațiile pot deschide sucursale în alte localități, fără să înființeze noi persoane juridice",
-      "summaryTlDr": "Este o lege tehnică și utilă. Fundațiile primesc dreptul, pe care asociațiile îl au deja, de a deschide sucursale fără personalitate juridică, ca să-și poată înregistra fiscal angajații din alte județe. Nu aduce taxe, sancțiuni sau monopoluri, doar câteva imprecizii de redactare.",
+      "plainTitle": "Fundațiile pot deschide sucursale locale, la fel ca asociațiile",
+      "summaryTlDr": "Lege tehnică și utilă. Repară un gol care împiedica fundațiile cu angajați în alte localități să se înregistreze corect la ANAF. Redactarea e sumară (un acord greșit, o trimitere vagă la art. 15-17), dar legea nu impune nimănui obligații noi.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/00/9/se566.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Fundațiile pot deschide sucursale în alte orașe, la fel ca asociațiile",
-      "summaryTlDr": "Lege tehnică și benignă. Repară o inegalitate reală dintre fundații și asociații și deblochează un impas practic între instanțe și ANAF, fără taxe, sancțiuni sau obligații noi pentru cetățeni.",
+      "plainTitle": "Fundațiile pot deschide sucursale fără să înființeze noi persoane juridice",
+      "summaryTlDr": "Lege tehnică și utilă: le permite fundațiilor să-și înregistreze sucursale în alte localități, ca să-și poată declara legal angajații de acolo la ANAF. Textul e scurt și lasă câteva goluri (cine conduce sucursala, cum se închide), dar nu creează taxe, sancțiuni sau privilegii.",
       "scores": {
-        "agy": 2,
-        "claude": 1,
+        "agy": null,
+        "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl509_cd509_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Fundațiile vor putea deschide sucursale în alte orașe",
-      "summaryTlDr": "Lege tehnică și utilă. Repară o scăpare din OG 26/2000 din cauza căreia fundațiile nu își puteau declara legal angajații din alte județe. Textul e foarte scurt și lasă câteva întrebări practice fără răspuns, dar nu ascunde taxe, sancțiuni sau privilegii.",
+      "plainTitle": "Fundațiile vor putea deschide sucursale în alte orașe, fără să înființeze persoane juridice noi",
+      "summaryTlDr": "Lege tehnică și utilă, care pune fundațiile pe picior de egalitate cu asociațiile. Nu are capcane, taxe sau sancțiuni, ci doar câteva scăpări de redactare.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,42 +65,67 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a schimbat doar formulări; regulile pentru sucursalele fundațiilor rămân aceleași",
-      "summary": "Față de forma inițiatorului, Senatul a schimbat doar formulări: formula de adoptare, modul de citare a ordonanței și un acord gramatical. Fundațiile pot avea în continuare sucursale fără personalitate juridică, înscrise în registru, în aceleași condiții.",
+      "headline": "Senatul a păstrat regulile inițiale: fundațiile pot avea sucursale fără personalitate juridică",
+      "summary": "Ca în forma inițiatorului, fundațiile pot înființa sucursale fără personalitate juridică, prin hotărârea consiliului director și înscriere la judecătoria sediului. Senatul a schimbat doar formularea și tehnica legislativă, nu regulile.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Trimiterea generică la art. 15-17 lasă grefelor libertate în privința actelor cerute",
+            "text": "Trimiterea în bloc la art. 15-17 poate duce la practici diferite între grefe",
             "major": false,
             "article": "art. 18¹ alin. (3)"
           },
           {
-            "text": "Nu reglementează modificarea, desființarea sau radierea sucursalei",
+            "text": "Nu se spune cine conduce sucursala și ce puteri de reprezentare are",
             "major": false,
             "article": "art. 18¹"
           },
           {
-            "text": "Nu spune cine reprezintă sucursala față de terți sau față de ANAF",
+            "text": "Cererea de înscriere nu trebuie să cuprindă adresa sucursalei",
+            "major": false,
+            "article": "art. 18¹ alin. (3)"
+          },
+          {
+            "text": "Lipsesc reguli pentru înscrierea modificărilor și pentru desființarea sucursalei",
             "major": false,
             "article": "art. 18¹"
+          },
+          {
+            "text": "Nu se cere anunțarea Secretariatului de Stat pentru Culte, ca la filiale",
+            "major": false,
+            "article": "art. 18¹"
+          },
+          {
+            "text": "Greșeală de tipar în text: „territoriale”",
+            "major": false,
+            "article": "art. 18¹ alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Fundațiile pot înființa sucursale fără personalitate juridică, la fel ca asociațiile",
+            "text": "Fundațiile pot avea sucursale fără personalitate juridică, la fel ca asociațiile",
             "major": true,
             "article": "art. 18¹ alin. (1)"
           },
           {
-            "text": "Înscrierea în registru oferă actul cerut de ANAF pentru plata salariilor",
+            "text": "Obligațiile sucursalei rămân ale fundației, deci creditorii și angajații își păstrează garanțiile",
+            "major": true,
+            "article": "art. 18¹ alin. (1), (4)"
+          },
+          {
+            "text": "Sucursala se înființează simplu, prin hotărârea consiliului director, fără patrimoniu separat",
+            "major": false,
+            "article": "art. 18¹ alin. (2)"
+          },
+          {
+            "text": "Încheierea de înscriere este actul cerut de ANAF pentru plata salariilor",
             "major": false,
             "article": "art. 18¹ alin. (3)"
           },
           {
-            "text": "Nu introduce taxe, sancțiuni sau obligații noi; sucursala e facultativă",
+            "text": "Sucursala face doar activitățile date de fundație",
             "major": false,
-            "article": null
+            "article": "art. 18¹ alin. (4)"
           }
         ],
         "partial": false
@@ -106,58 +137,64 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:14:07.904Z"
+      "basis": {
+        "a": "1952572dcff0be34",
+        "b": "196a010b379b873a",
+        "findings": "bd400e6834cbaa17",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:36:59.494Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a păstrat textul Senatului; s-au schimbat doar formulări și o greșeală de scriere",
-      "summary": "Camera Deputaților a adoptat același text ca Senatul: fundațiile pot înființa sucursale fără personalitate juridică, înscrise în Registru. Diferențele țin doar de redactare (o greșeală de scriere corectată, numele camerei, data), deci riscul rămâne același.",
+      "headline": "Camera a păstrat neschimbat textul Senatului; s-a corectat doar o greșeală de tipar",
+      "summary": "Forma adoptată de cameră are aceleași reguli ca forma adoptată de senat: fundațiile pot înființa sucursale fără personalitate juridică, înscrise la judecătorie. S-au schimbat doar detalii de redactare, ca scrierea corectă a cuvântului „teritoriale”.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Trimiterea vagă la art. 15-17 lasă instanța să ceară condiții nepotrivite, ca patrimoniul minim",
+            "text": "Nu se stabilește cine conduce sucursala și ce puteri de reprezentare are",
             "major": false,
-            "article": "art. 18¹ alin. (3)"
+            "article": "art. 18¹ alin. (2)"
           },
           {
-            "text": "Nu se reglementează modificarea, desființarea sau radierea sucursalei din Registru",
+            "text": "Hotărârea de înființare nu are conținut minim: sediu, limitele mandatului",
+            "major": false,
+            "article": "art. 18¹ alin. (2)"
+          },
+          {
+            "text": "Lipsește procedura de modificare, desființare și radiere a sucursalei",
             "major": false,
             "article": "art. 18¹"
           },
           {
-            "text": "Lipsesc reguli despre conducătorul sucursalei, dreptul de semnătură și reprezentarea față de terți",
+            "text": "Sucursalele cu activități religioase nu trebuie comunicate Secretariatului de Stat pentru Culte",
             "major": false,
-            "article": "art. 18¹ alin. (4)"
-          },
-          {
-            "text": "Înscrierea la judecătorie costă: taxă judiciară și, eventual, avocat",
-            "major": false,
-            "article": "art. 18¹ alin. (3)"
+            "article": "art. 18¹"
           }
         ],
         "good": [
           {
-            "text": "Fundațiile primesc dreptul expres de a înființa sucursale fără personalitate juridică",
+            "text": "Fundațiile pot înființa sucursale fără personalitate juridică, prin hotărârea consiliului director",
             "major": true,
             "article": "art. 18¹ alin. (1)-(2)"
           },
           {
-            "text": "Regimul sucursalelor fundațiilor e aliniat cu cel al asociațiilor din art. 13¹",
-            "major": false,
-            "article": "art. 18¹"
-          },
-          {
-            "text": "Înscrierea produce hotărârea judecătorească cerută de ANAF la înregistrarea ca plătitor de salarii",
-            "major": false,
+            "text": "Înscrierea în Registru dă actul cerut de ANAF pentru plata salariilor",
+            "major": true,
             "article": "art. 18¹ alin. (3)"
           },
           {
-            "text": "Fără taxe, sancțiuni sau obligații noi; sucursala este facultativă",
+            "text": "Obligațiile sucursalei rămân ale fundației; creditorii și angajații își păstrează garanțiile",
+            "major": true,
+            "article": "art. 18¹ alin. (1)"
+          },
+          {
+            "text": "Sucursala desfășoară doar activitățile date de fundație",
             "major": false,
-            "article": "art. 18¹"
+            "article": "art. 18¹ alin. (4)"
           }
         ],
         "partial": false
@@ -169,7 +206,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:14:32.131Z"
+      "basis": {
+        "a": "196a010b379b873a",
+        "b": "a5d54e9490bbf4c2",
+        "findings": "f36190cc0a9a4ea9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:37:17.187Z"
     }
   ]
 }

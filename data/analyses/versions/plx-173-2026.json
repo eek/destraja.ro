@@ -1,37 +1,45 @@
 {
   "slug": "plx-173-2026",
   "billId": "PL-x 173/2026",
-  "updatedAt": "2026-10-29T12:45:23.651Z",
+  "updatedAt": "2026-11-26T20:24:35.819Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L002FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Impozitul minim global: o singură declarație pentru grupurile mari și schimb automat de date între fiscurile din UE",
-      "summaryTlDr": "Lege tehnică de transpunere a directivei DAC9. Efectul real este mai degrabă o simplificare pentru marile grupuri multinaționale. Nu atinge cetățenii obișnuiți și nici IMM-urile; singurul punct slab este că modelul efectiv al declarației e lăsat pe seama unui ordin ANAF.",
+      "plainTitle": "ANAF schimbă automat cu statele UE datele despre impozitul minim global al multinaționalelor",
+      "summaryTlDr": "Lege tehnică de transpunere a unei directive UE întârziate (DAC9). Privește doar grupurile foarte mari care intră sub Legea 431/2023 și le scutește de depuneri multiple. Singurul punct sensibil este noua amendă pentru folosirea altui formular decât modelul standard: expunerea de motive nu dă cuantumul ei și nu prevede o regulă de tranziție.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/70/3/se192.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Impozitul minim global pe multinaționale: o singură declarație pe grup și schimb automat de date între fiscurile UE",
-      "summaryTlDr": "Lege tehnică, de transpunere obligatorie a DAC9. Nu creează taxe noi și nu atinge IMM-urile sau cetățenii, ci doar grupurile cu venituri consolidate de peste 750 de milioane de euro, cărora chiar le reduce birocrația. Riscurile sunt minore și procedurale.",
+      "plainTitle": "Marile grupuri multinaționale depun o singură declarație pentru impozitul minim global, iar ANAF o schimbă automat cu celelalte state UE",
+      "summaryTlDr": "Este o lege tehnică de transpunere a Directivei DAC9, utilă și cu termenul de transpunere (31.12.2025) deja depășit. Privește doar grupurile foarte mari (pragul Pilonului 2, de 750 mil. euro cifră de afaceri) și reduce raportarea multiplă. Riscurile reale sunt mărunte: delegarea modelului standard către un ordin ANAF și o contravenție legată de folosirea formularului.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,49 +47,93 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; s-au completat doar numărul și data ordonanței",
-      "summary": "Senatul a aprobat Ordonanța nr. 1/2026 exact cum a propus-o Guvernul. Acum legea doar precizează numărul, data și Monitorul Oficial. Regulile despre declarația privind impozitul suplimentar al grupurilor mari rămân aceleași.",
-      "changes": [],
+      "headline": "Doar formal: ordonanța aprobată e acum identificată (OG 1/2026), conținutul nu s-a schimbat",
+      "summary": "Acum legea numește exact ordonanța aprobată (OG nr. 1 din 30 ianuarie 2026, Monitorul Oficial nr. 75) și consemnează votul Senatului. Ordonanța se aprobă fără modificări, deci riscurile pentru firme rămân aceleași, inclusiv noua contravenție cu amendă necunoscută.",
+      "changes": [
+        {
+          "title": "Ordonanța aprobată e acum identificată precis",
+          "text": "Inițial numărul ordonanței era necompletat. Acum articolul unic indică OG nr. 1 din 30 ianuarie 2026, publicată în Monitorul Oficial nr. 75. Conținutul aprobat nu se schimbă.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. unic",
+          "before": "Se aprobă Ordonanța Guvernului nr. Ⓐ /2026 pentru modificarea și completarea Legii nr. 207/2015 privind Codul de procedură fiscală",
+          "after": "Se aprobă Ordonanța Guvernului nr.1 din 30 ianuarie 2026 pentru modificarea și completarea Legii nr.207/2015 privind Codul de procedură fiscală",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Se consemnează adoptarea de către Senat",
+          "text": "Acum textul arată că Senatul a adoptat proiectul pe 9 martie 2026, potrivit art. 76 alin. (2) din Constituție (lege ordinară). Este o mențiune procedurală, fără efect asupra obligațiilor.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": null,
+          "after": "Acest proiect de lege a fost adoptat de Senat în ședința din 9 martie 2026, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
       "remaining": {
         "problems": [
           {
-            "text": "Nu se spune cum este informată și ascultată firma semnalată de alt stat",
+            "text": "Contravenție nouă pentru formular greșit, cu amendă necunoscută; proporționalitatea nu se poate verifica",
             "major": true,
-            "article": "art. 291^9"
+            "article": "art. 336"
+          },
+          {
+            "text": "Nu se precizează soarta declarațiilor depuse înainte de publicarea ordinului ANAF",
+            "major": true,
+            "article": "art. 336"
+          },
+          {
+            "text": "Conținutul ordonanței nu apare în textul votat, se cunoaște doar din expunere",
+            "major": false,
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Grupurile pot depune centralizat declarația privind impozitul suplimentar, nu în fiecare stat",
-            "major": true,
-            "article": "art. 291^7"
+            "text": "Ordonanța aprobată este identificată clar: număr, dată și Monitorul Oficial",
+            "major": false,
+            "article": "art. unic"
           },
           {
-            "text": "Primele date despre impozitul suplimentar nu se transmit mai devreme de 1.12.2026",
+            "text": "Termene clare pentru primul schimb de informații: cel mai devreme 1 decembrie 2026",
             "major": false,
             "article": "art. 291^8"
           },
           {
-            "text": "Erorile din declarații se corectează prin cooperare între state, fără amenzi noi",
+            "text": "Reguli speciale pentru statele care au amânat IIR/UTPR",
+            "major": false,
+            "article": "art. 291^8"
+          },
+          {
+            "text": "ANAF trebuie să facă schimbul ratat în cel mult 90 de zile",
             "major": false,
             "article": "art. 291^9"
           },
           {
-            "text": "Se completează schimbul de informații despre noile tipuri de conturi financiare (DAC2)",
+            "text": "Reguli de cooperare între administrații, fără obligații noi pentru firmele mici",
             "major": false,
-            "article": "art. 291 alin. (4) și art. 291^2"
+            "article": "art. 291^9"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:42:41.586Z"
+      "schema": 4,
+      "basis": {
+        "a": "4936d7dae73e47bb",
+        "b": "6811f5b47b83d2b4",
+        "findings": "1b327cc15b5b870c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:24:35.818Z"
     }
   ]
 }

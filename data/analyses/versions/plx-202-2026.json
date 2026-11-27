@@ -1,7 +1,7 @@
 {
   "slug": "plx-202-2026",
   "billId": "PL-x 202/2026",
-  "updatedAt": "2026-11-24T10:04:47.338Z",
+  "updatedAt": "2026-11-26T20:27:31.180Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,17 +13,17 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L107FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "România își mărește participația la Banca Mării Negre: 34,6 mil. euro plătiți în 8 ani",
-      "summaryTlDr": "Lege tehnică și benignă. Aprobă o subscriere deja negociată, cu sume corecte aritmetic și cu sursa de finanțare indicată. Costul real este de circa 4,3 mil. euro pe an timp de 8 ani, plus un angajament contingent de 80,7 mil. euro pe care legea nu îl numește explicit.",
+      "plainTitle": "România își mărește partea la Banca Mării Negre: 34,6 mil. euro plătiți în 8 ani",
+      "summaryTlDr": "Lege tehnică și fără capcane. Aprobă o majorare de capital deja negociată, plătită în rate mici din bugetul Ministerului Finanțelor. Problemele sunt doar de transparență: restul de 80,7 mil. euro, capital apelabil, nu apare nicăieri în lege, iar fișa financiară e goală.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 3
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -32,15 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "România subscrie 115 milioane de euro la capitalul Băncii Mării Negre, din care plătește efectiv 34,6 milioane în 8 ani",
-      "summaryTlDr": "Lege tehnică și benignă: statul plătește partea vărsată de 30% (34,6 mil. EUR în 8 rate) ca să-și păstreze ponderea de circa 14% într-o bancă regională de dezvoltare. Riscul real nu e în text, ci în calendar: dacă legea nu intră în vigoare la timp, România poate rata termenul de 31.12.2026 din Rezoluția 220.",
+      "plainTitle": "România mai pune 115 milioane de euro în capitalul Băncii Mării Negre, din care plătește efectiv 34,6 milioane în 8 ani",
+      "summaryTlDr": "Lege tehnică, de finanțe internaționale, cu calcule corecte și sursă de finanțare indicată. Nu creează obligații pentru cetățeni sau firme. Problemele sunt de redactare: anexa conține erori de cifre și o traducere degradată, iar legea nu pomenește capitalul apelabil de circa 80,7 milioane EUR.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -65,50 +65,60 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat textul neschimbat: 34,6 mil. euro pentru BCDMN, plătiți în 8 tranșe din 2027",
-      "summary": "Senatul a adoptat proiectul fără modificări de fond: aceleași 100.256 acțiuni, 34.588.320 euro plătiți în 8 tranșe din 2027, din bugetul Ministerului Finanțelor. Diferențele sunt doar de redactare, iar capitalul apelabil de 80,7 mil. euro rămâne nemenționat în lege.",
+      "headline": "Senatul a adoptat proiectul fără schimbări de fond; capitalul apelabil de 80,7 mil. EUR rămâne nemenționat",
+      "summary": "Senatul a votat articolele exact ca Guvernul: România subscrie 100.256 acțiuni (115,3 mil. EUR) și plătește 34,6 mil. EUR în 8 tranșe din 2027. Diferențele sunt doar formale: formula de adoptare a Senatului și textul anexat al Rezoluției 220.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Legea nu menționează capitalul apelabil de 80,7 mil. euro, care poate deveni plată",
+            "text": "Capitalul apelabil de 80,7 mil. EUR (70%) lipsește din lege și fișa financiară",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Fără plată sau bilet la ordin până la 31.12.2026, România nu primește acțiunile noi",
+            "text": "Tabelul de impact bugetar din expunerea de motive e complet gol",
             "major": false,
             "article": null
           },
           {
-            "text": "Din acțiunile refuzate de Albania, România primește doar 352; câștigul de influență e mic",
+            "text": "Legea nu numește instrumentul de plată și cine emite biletele la ordin",
             "major": false,
-            "article": null
+            "article": "art. 2"
           },
           {
-            "text": "Anexa are greșeli de cifre la Bulgaria și Grecia, preluate din rezoluția originală",
+            "text": "Termenul de 31.12.2026 pentru dovada plății, cerut de Rezoluția 220, nu e reluat",
             "major": false,
-            "article": null
+            "article": "art. 2"
+          },
+          {
+            "text": "Anexa dă Bulgariei 321.286.400 EUR în loc de 421.286.400 EUR",
+            "major": false,
+            "article": "anexa"
+          },
+          {
+            "text": "Anexa și expunerea de motive scriu 447.774 acțiuni în loc de 447.744",
+            "major": false,
+            "article": "anexa"
           }
         ],
         "good": [
           {
-            "text": "Sursa banilor e clară: bugetul de stat, prin Ministerul Finanțelor",
+            "text": "Sursa banilor e numită expres: bugetul de stat, prin Ministerul Finanțelor",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Plata: 8 tranșe anuale de 4.323.540 euro (circa 21–22 mil. lei), din 2027",
+            "text": "Capitalul vărsat de 34,6 mil. EUR se plătește în 8 tranșe anuale, din 2027",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Calculele sunt corecte: 100.256 acțiuni × 1.150 euro = 115.294.400 euro",
+            "text": "Sumele din lege se verifică: 100.256 × 1.150 = 115.294.400 EUR",
             "major": false,
             "article": "art. 1"
           },
           {
-            "text": "România urcă la 380.256 acțiuni (14,08%), la egalitate cu Ucraina",
+            "text": "Rezoluția 220 e anexată și face parte integrantă din lege",
             "major": false,
             "article": "art. 1"
           }
@@ -117,30 +127,31 @@
       },
       "diff": {
         "added": 89,
-        "removed": 3,
-        "same": 0.01
+        "removed": 1,
+        "same": 0.03
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:47:32.088Z"
+      "schema": 4,
+      "basis": {
+        "a": "38aa7891d7fc8511",
+        "b": "ebdb76121bf4c09d",
+        "findings": "4285808113c52b0d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:26:37.756Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: art. 1 și art. 2 au rămas identice, s-au schimbat doar camera și data votului",
-      "summary": "Acum, la fel ca inițial, România cumpără 100.256 acțiuni la BCDMN cu 115,3 mil. EUR și plătește 34,6 mil. EUR în 8 rate anuale din 2027. S-au schimbat doar antetul, data votului și semnătura, iar textul anexei nu mai e reprodus.",
+      "headline": "Fără schimbări de fond: Camera a păstrat aceleași sume și aceleași tranșe ca Senatul",
+      "summary": "Camera a votat aceleași două articole ca Senatul: majorarea cu 115.294.400 EUR și plata în opt tranșe de 4.323.540 EUR din 2027. Diferă doar formula de adoptare, iar textul Rezoluției 220, la care trimite art. 1, nu mai e reprodus în documentul Camerei.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Capitalul apelabil de 80.706.080 EUR (70%) nu e menționat, deși e obligație potențială",
+            "text": "Capitalul apelabil de circa 80,7 mil. EUR, datorie potențială, nu apare în lege",
             "major": true,
-            "article": "art. 2"
-          },
-          {
-            "text": "Nu se precizează dacă plata se face prin bilet la ordin sau numerar",
-            "major": false,
             "article": "art. 2"
           },
           {
@@ -149,36 +160,36 @@
             "article": null
           },
           {
-            "text": "Câștig mic de influență: România primește doar 352 din acțiunile refuzate de Albania",
+            "text": "Legea nu spune dacă se plătește prin bilet la ordin sau numerar",
             "major": false,
-            "article": "art. 1"
+            "article": "art. 2"
           },
           {
-            "text": "Rezoluția 220, anexă la lege, nu apare în textul adoptat de cameră",
+            "text": "Nu e numită autoritatea care emite biletele la ordin",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Termenul-limită 31.12.2026 al Rezoluției lipsește din lege; Camera a votat abia pe 18 noiembrie",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Anexa cu Rezoluția 220, invocată la art. 1, nu e reprodusă în textul Camerei",
             "major": false,
             "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Plata e eșalonată în opt tranșe anuale egale de 4.323.540 EUR din 2027",
+            "text": "Calcule corecte: 100.256 acțiuni, 115.294.400 EUR, 30% vărsat în opt tranșe",
+            "major": true,
+            "article": "art. 1–2"
+          },
+          {
+            "text": "Sursa banilor e numită expres: bugetul de stat, prin Ministerul Finanțelor",
             "major": true,
             "article": "art. 2"
-          },
-          {
-            "text": "Sursa banilor e clară: bugetul de stat, prin Ministerul Finanțelor",
-            "major": true,
-            "article": "art. 2"
-          },
-          {
-            "text": "Calculele sunt corecte: 100.256 acțiuni × 1.150 EUR = 115.294.400 EUR",
-            "major": false,
-            "article": "art. 1"
-          },
-          {
-            "text": "Cota României crește la 14,08%, la egalitate cu Ucraina",
-            "major": false,
-            "article": "art. 1"
           }
         ],
         "partial": false
@@ -190,7 +201,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-24T10:04:47.338Z"
+      "basis": {
+        "a": "ebdb76121bf4c09d",
+        "b": "9dc40afdaefe0423",
+        "findings": "756aa6a24c21842e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:27:31.180Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-62-2026",
   "billId": "PL-x 62/2026",
-  "updatedAt": "2026-10-29T12:30:09.269Z",
+  "updatedAt": "2026-11-26T20:18:13.668Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L614FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2,
+      "riskScore": 2.5,
       "riskLevel": "green",
       "plainTitle": "Statul plătește TVA-ul de 1,1 milioane lei pentru programul anti-tuberculoză finanțat de Fondul Global",
-      "summaryTlDr": "Lege tehnică și utilă: statul acoperă din buget TVA-ul pe care banii donați de Fondul Global nu îl acoperă, pentru un program anti-TB deja încheiat. Problemele sunt minore: plata e legată strict de bugetul pe 2025, iar diferențele de curs valutar nu au plafon.",
+      "summaryTlDr": "Lege tehnică și benignă: statul acoperă din bugetul Sănătății TVA-ul de 1,12 mil. lei pe care Fondul Global nu îl finanțează, ca grantul anti-TBC să nu fie tăiat. Problemele sunt doar de execuție: plata e legată de bugetul pe 2025, iar urgența e motivată cu un risc medical pentru un program încheiat în 2024.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
-        "codex": 2
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/60/2/se55.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Statul plătește TVA-ul restant de 1,1 milioane lei din programul anti-tuberculoză finanțat de Fondul Global",
-      "summaryTlDr": "Lege tehnică și utilă: statul își îndeplinește obligația de a suporta TVA-ul unui grant extern de peste 10 milioane de euro pentru tuberculoză. Problemele sunt mărunte: urgența e justificată retoric, perioada se poate suprapune cu OUG nr. 37/2022, iar redactarea e neglijentă.",
+      "plainTitle": "Statul plătește TVA de 1,1 milioane lei pentru un program internațional anti-tuberculoză deja încheiat",
+      "summaryTlDr": "Este o lege tehnică și utilă. Statul acoperă TVA-ul pe care Fondul Global nu îl finanțează, ca să nu piardă România banii din grant. Nu creează obligații, taxe sau sancțiuni pentru cetățeni ori firme. Singura problemă vizibilă este o greșeală de redactare în forma Senatului: „Se aprobă aprobarea Ordonanța”.",
       "scores": {
         "agy": 2,
-        "claude": 2,
+        "claude": 1,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța neschimbată; s-au adăugat doar data și Monitorul Oficial",
-      "summary": "Senatul a aprobat ordonanța despre TVA-ul programului de tuberculoză fără să-i schimbe conținutul; a adăugat doar data și numărul Monitorului Oficial. Riscurile rămân: diferențele de curs valutar se plătesc fără plafon și nu există o regulă contra dublei decontări.",
+      "headline": "Fără schimbări de fond: Senatul aprobă ordonanța așa cum a venit de la Guvern",
+      "summary": "Senatul a aprobat ordonanța fără modificări: aceleași 1.118.317,97 lei pentru TVA-ul programului de tuberculoză. S-au corectat doar data și trimiterea la Monitorul Oficial, dar a apărut greșeala „Se aprobă aprobarea”.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Diferențe de curs valutar plătite din buget fără plafon și fără regulă de calcul",
+            "text": "Diferențele de curs valutar trec pe bugetul de stat fără plafon, metodologie sau termen",
             "major": true,
-            "article": "art. 2 alin. (2)"
+            "article": "art. 2 alin. (2) din OUG 81/2025"
           },
           {
-            "text": "Nicio regulă contra dublei decontări, deși perioada se suprapune cu OUG 37/2022",
+            "text": "ARAS, menționat în preambul, lipsește din lista celor care pot cere banii",
             "major": true,
-            "article": "art. 1 alin. (2)"
+            "article": "art. 2 alin. (1) din OUG 81/2025"
           },
           {
-            "text": "ARAS nu apare ca solicitant; nu e clar dacă TVA-ul ei se decontează",
+            "text": "Se plătesc 700.425,18 lei TVA din 2022, necerută la timp prin OUG 37/2022",
             "major": true,
-            "article": "art. 2 alin. (1)"
+            "article": "art. 1 alin. (2) lit. a) din OUG 81/2025"
           },
           {
-            "text": "Sumele se plătesc din bugetul 2025; soarta celor nedecontate până la închidere e neclară",
-            "major": false,
-            "article": "art. 1 alin. (2)"
-          },
-          {
-            "text": "Articolul unic are o greșeală de redactare: „Se aprobă aprobarea”",
+            "text": "Formula greșită „Se aprobă aprobarea Ordonanța” trebuie corectată",
             "major": false,
             "article": "art. unic"
+          },
+          {
+            "text": "Ordonanța scrie „subprimiter” în loc de „subprimitor”",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Suma totală e fixă în lei, defalcată pe ani și corectă aritmetic",
+            "text": "Totalul de 1.118.317,97 lei se verifică aritmetic și e defalcat pe ani",
             "major": true,
-            "article": "art. 1 alin. (1)–(2)"
+            "article": "art. 1 din OUG 81/2025"
           },
           {
             "text": "Plata se face doar pe documente justificative, către o listă închisă de solicitanți",
             "major": true,
-            "article": "art. 2 alin. (1)"
+            "article": "art. 2 alin. (1) din OUG 81/2025"
+          },
+          {
+            "text": "Toate sumele sunt plătibile din bugetul deja aprobat pentru 2025",
+            "major": true,
+            "article": "art. 1 din OUG 81/2025"
+          },
+          {
+            "text": "Data greșită „130 junie” corectată și adăugată trimiterea la Monitorul Oficial",
+            "major": false,
+            "article": "art. unic"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 4,
+        "added": 5,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:29:13.413Z"
+      "schema": 4,
+      "basis": {
+        "a": "55457a8958319b5d",
+        "b": "abb57b03e5243dc4",
+        "findings": "26bc8e56bcf4e0ef",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:18:13.668Z"
     }
   ]
 }

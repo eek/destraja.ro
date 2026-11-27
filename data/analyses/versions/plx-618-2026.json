@@ -1,22 +1,28 @@
 {
   "slug": "plx-618-2026",
   "billId": "PL-x 618/2026",
-  "updatedAt": "2026-10-29T13:22:14.922Z",
+  "updatedAt": "2026-11-26T20:52:35.187Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L356FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2,
+      "riskScore": 1,
       "riskLevel": "green",
       "plainTitle": "7 aprilie devine „Ziua Mircea Lucescu” (fără zi liberă)",
-      "summaryTlDr": "Lege simbolică și inofensivă: dă un nume zilei de 7 aprilie și permite, fără să oblige, manifestări în memoria lui Mircea Lucescu. Singura problemă reală este eticheta „sărbătoare națională”, care sugerează o zi liberă pe care textul nu o creează.",
+      "summaryTlDr": "Este o lege simbolică, fără obligații, taxe sau sancțiuni. Declară o zi comemorativă și permite, fără să impună, manifestări plătite din bugetele deja aprobate. Singura scăpare este formula „sărbătoare națională”, care ar trebui însoțită de precizarea că nu e zi liberă.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
-        "codex": 2
-      }
+        "agy": null,
+        "claude": 1,
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -26,12 +32,14 @@
       "riskScore": 1.7,
       "riskLevel": "green",
       "plainTitle": "7 aprilie devine „Ziua Mircea Lucescu”, fără zi liberă",
-      "summaryTlDr": "Lege pur simbolică și inofensivă: recunoaște oficial o zi de omagiu, fără zi liberă, fără obligații pentru nimeni și fără cheltuieli obligatorii. Singurele probleme sunt de redactare, nu de fond.",
+      "summaryTlDr": "Lege simbolică și benignă. Nu creează zi liberă, obligații, taxe sau sancțiuni. Singura problemă reală este termenul „sărbătoare națională”, care poate fi înțeles greșit ca zi nelucrătoare.",
       "scores": {
-        "agy": 2,
-        "claude": 1,
+        "agy": 1,
+        "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,80 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul l-a adoptat tacit, în forma inițială: textul legii nu s-a schimbat",
-      "summary": "Senatul a adoptat proiectul tacit, în forma inițiatorului, fără nicio schimbare de fond. Ziua de 7 aprilie rămâne lucrătoare, totul e facultativ și nu sunt bani noi de la buget, dar sprijinul pentru cluburi și ONG-uri tot nu trimite la regulile de finanțare.",
+      "headline": "Senatul a adoptat tacit proiectul, fără nicio modificare de conținut",
+      "summary": "Senatul nu a schimbat nimic de fond: proiectul a fost adoptat tacit, în forma inițiatorului. Diferă doar antetul, formula de adoptare și semnăturile, așa că pentru cetățeni și firme proiectul rămâne la fel de riscant ca inițial.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Sprijin pentru cluburi și ONG-uri fără trimitere la Legea 350/2005 sau ajutor de stat",
+            "text": "„Sărbătoare națională” fără precizarea explicită că ziua rămâne lucrătoare",
             "major": true,
-            "article": "art. 2"
+            "article": "art. 1"
           },
           {
-            "text": "Textul spune „sărbătoare națională”, dar nu precizează că ziua rămâne lucrătoare",
+            "text": "Formula neuzuală „sărbătoare națională” în loc de „zi națională”",
             "major": false,
             "article": "art. 1"
           },
           {
-            "text": "Formulare fără sens: „afirmarea României în sportul românesc european și mondial”",
+            "text": "Formulare redundantă: „afirmarea României în sportul românesc european și mondial”",
             "major": false,
             "article": "art. 2"
           },
           {
-            "text": "Folosește formula „și/sau”, evitată în tehnica legislativă",
+            "text": "Doar acest articol are titlu marginal, neobișnuit în tehnica legislativă",
             "major": false,
-            "article": "art. 2"
+            "article": "art. 5"
           }
         ],
         "good": [
           {
-            "text": "Ziua nu devine liberă: nimic nu se schimbă pentru angajați și angajatori",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Totul e facultativ: primării, școli, federații și cluburi nu au obligații sau sancțiuni",
+            "text": "Manifestările sunt facultative, fără obligații pentru autorități, școli sau cluburi",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Fără bani noi de la buget și fără costuri pentru cetățeni sau firme",
+            "text": "Finanțare doar din credite bugetare deja aprobate și surse private",
             "major": true,
             "article": "art. 4"
           },
           {
-            "text": "SRR și SRTV nu sunt obligate să difuzeze; independența editorială rămâne neatinsă",
+            "text": "Nicio taxă, cost sau birocrație nouă pentru cetățeni și IMM-uri",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Nu prevede sancțiuni",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "SRR și SRTV pot, dar nu sunt obligate, să difuzeze; autonomie editorială păstrată",
             "major": false,
             "article": "art. 3"
+          },
+          {
+            "text": "Termen rezonabil de 30 de zile până la intrarea în vigoare",
+            "major": false,
+            "article": "art. 5"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 7,
-        "removed": 9,
-        "same": 0
+        "added": 3,
+        "removed": 4,
+        "same": 0.63
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:20:32.520Z"
+      "schema": 4,
+      "basis": {
+        "a": "9b64444e1f77249c",
+        "b": "c99f0e6ebfba9014",
+        "findings": "ed612f4cc37248eb",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:52:35.187Z"
     }
   ]
 }

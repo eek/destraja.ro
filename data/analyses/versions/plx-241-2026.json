@@ -1,7 +1,7 @@
 {
   "slug": "plx-241-2026",
   "billId": "PL-x 241/2026",
-  "updatedAt": "2026-11-19T09:08:45.324Z",
+  "updatedAt": "2026-11-26T20:49:39.728Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/200/40/1/pl260.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.3,
+      "riskScore": 1.5,
       "riskLevel": "green",
-      "plainTitle": "România ratifică acordul de sediu pentru secretariatul regional de prevenire a dezastrelor de la Sarajevo",
-      "summaryTlDr": "Lege tehnică, de ratificare, cu efect practic minim pentru România: aproape toate obligațiile revin Bosniei și Herțegovina ca stat gazdă. Nu există capcane, taxe noi sau sancțiuni pentru cetățeni ori firme.",
+      "plainTitle": "România ratifică regulile de funcționare ale secretariatului regional anti-dezastre de la Sarajevo",
+      "summaryTlDr": "Lege tehnică și inofensivă: România își dă acordul final pentru statutul unui mic secretariat regional de protecție civilă aflat la Sarajevo. Pentru România obligațiile sunt minime: respectarea corespondenței oficiale a Secretariatului, libera circulație a publicațiilor lui și scutirea de taxe vamale pentru bunurile de uz oficial.",
       "scores": {
-        "agy": 1,
+        "agy": null,
         "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl241_cd241_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.3,
+      "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "România acceptă regulile pentru biroul regional anti-dezastre de la Sarajevo",
-      "summaryTlDr": "Ratificare tehnică, fără capcane: România acceptă regulile de funcționare ale secretariatului regional pentru prevenirea dezastrelor, care are sediul la Sarajevo. Problemele reale sunt doar procedurale: o întârziere de opt ani și adoptarea tacită la Cameră.",
+      "plainTitle": "România ratifică acordul de sediu pentru Secretariatul regional anti-dezastre de la Sarajevo",
+      "summaryTlDr": "Lege tehnică de ratificare, benignă și utilă pentru cooperarea regională în protecția civilă. Aproape toate obligațiile revin Bosniei și Herțegovina, ca stat gazdă. România își asumă doar câteva angajamente minore privind corespondența, publicațiile și scutirile vamale ale Secretariatului.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.senat.ro/legis/PDF/2026/26L363FS.PDF",
       "source": "senat.ro",
-      "riskScore": 1.3,
+      "riskScore": 1.5,
       "riskLevel": "green",
-      "plainTitle": "România ratifică acordul de sediu pentru Secretariatul regional anti-dezastre de la Sarajevo",
-      "summaryTlDr": "Este o lege de ratificare pur tehnică, cu două articole, fără costuri, taxe sau sancțiuni pentru cetățeni. Obligațiile reale cad aproape în întregime pe Bosnia și Herțegovina, ca stat gazdă.",
+      "plainTitle": "România ratifică regulile pentru sediul din Sarajevo al secretariatului regional pentru prevenirea dezastrelor",
+      "summaryTlDr": "Ratificare tehnică, fără capcane. Este un acord de sediu clasic pentru un mic secretariat regional, iar obligațiile cad aproape în întregime pe țara gazdă. Risc minim; de urmărit doar ca scutirile vamale să fie aplicate în limitele regulilor UE.",
       "scores": {
-        "agy": 1,
+        "agy": null,
         "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     }
   ],
   "changes": [
@@ -59,60 +65,42 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera Deputaților a adoptat tacit ratificarea, fără modificări de conținut; urmează Senatul",
-      "summary": "Textul ratificării este același ca inițial. Acum doar se menționează că Camera l-a adoptat tacit, fără vot și fără dezbatere. Pentru cetățeni și firme nu se schimbă nimic: nu apar obligații, taxe sau sancțiuni noi.",
-      "changes": [
-        {
-          "title": "Camera a adoptat proiectul tacit, fără vot",
-          "text": "S-a adăugat mențiunea că proiectul se consideră adoptat de Camera Deputaților în forma inițială, după depășirea termenului din art. 75 alin. (2) din Constituție.",
-          "effect": "neutru",
-          "major": false,
-          "article": null,
-          "before": null,
-          "after": "Acest proiect de lege se consideră adoptat de Camera Deputaților în forma inițială, în condițiile art. 75 alin. (2) teza a III-a din Constituția României, republicată.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Încă proiect de lege, decizia finală la Senat",
-          "text": "Formula de adoptare a Parlamentului a fost înlocuită cu cea a Camerei Deputaților. Textul este încă proiect, nu lege adoptată definitiv.",
-          "effect": "neutru",
-          "major": false,
-          "article": null,
-          "before": "Parlamentul României adoptă prezenta lege.",
-          "after": "Camera Deputaților adoptă prezentul proiect de lege.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        }
-      ],
+      "headline": "Camera a adoptat tacit ratificarea, cu același text; nicio schimbare de fond",
+      "summary": "Textul ratificării e identic cu cel inițial. S-au schimbat doar antetul și mențiunea că Camera Deputaților l-a adoptat tacit, prin depășirea termenului. Pentru cetățeni și firme nu se schimbă nimic.",
+      "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Declarația României privind neaplicarea provizorie lipsește din textul legii",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Adoptat tacit de Cameră, fără vot și fără dezbatere parlamentară",
+            "text": "Adoptat tacit de Camera Deputaților, fără dezbatere și vot în plen",
             "major": false,
             "article": null
+          },
+          {
+            "text": "Scutiri vamale pentru bunurile de uz oficial ale Secretariatului",
+            "major": false,
+            "article": "art. 14 din acord"
           }
         ],
         "good": [
           {
-            "text": "Nu creează obligații, taxe sau sancțiuni noi pentru cetățeni ori firme",
-            "major": true,
-            "article": "art. unic"
-          },
-          {
-            "text": "Obligațiile României se limitează la corespondență, publicații și scutiri vamale oficiale",
+            "text": "Doar ratifică acordul, fără modificări de legi, taxe, avize sau sancțiuni",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Acordul se aplică României doar după intrarea în vigoare, nu provizoriu",
+            "text": "Fără aplicare provizorie: se aplică doar după intrarea în vigoare pentru România",
             "major": false,
-            "article": "art. unic"
+            "article": "art. 28 alin. (3) din acord"
+          },
+          {
+            "text": "Pentru România contează doar corespondența, publicațiile și scutirile vamale",
+            "major": false,
+            "article": "art. 10, 11, 14 din acord"
+          },
+          {
+            "text": "Fișa financiară nu arată costuri pentru bugetul de stat",
+            "major": false,
+            "article": null
           }
         ],
         "partial": false
@@ -124,18 +112,24 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-19T09:08:21.403Z"
+      "basis": {
+        "a": "deb86231256c0bd5",
+        "b": "fe225cf9d80794cf",
+        "findings": "25c400459081c05f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:49:08.164Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul confirmă prin lege că Acordul se aplică doar după intrarea în vigoare pentru România",
-      "summary": "Acum legea preia explicit declarația făcută la semnare: Acordul nu se aplică provizoriu, ci doar după intrarea în vigoare pentru România. Senatul a votat proiectul, pe când Camera îl adoptase tacit. Pentru cetățeni și firme nu se schimbă nimic.",
+      "headline": "Senatul a trecut în lege declarația că acordul nu se aplică României înainte de intrarea în vigoare",
+      "summary": "Acum legea include declarația României că acordul nu se aplică provizoriu de la semnare, ci doar după intrarea în vigoare. Ratificarea rămâne fără obligații noi pentru cetățeni sau firme, iar riscul nu se schimbă.",
       "changes": [
         {
-          "title": "Fără aplicare provizorie, confirmat în textul legii",
-          "text": "S-a adăugat art. II, care reia declarația de la semnare: Acordul se aplică României doar de la intrarea în vigoare. Clarifică momentul aplicării, fără efect direct pentru cetățeni.",
+          "title": "Acordul nu se aplică înainte de intrarea în vigoare",
+          "text": "Art. II nou reia în lege declarația de la semnare: pentru România, acordul nu se aplică provizoriu, ci doar de la intrarea în vigoare pentru partea română.",
           "effect": "neutru",
           "major": false,
           "article": "art. II",
@@ -145,8 +139,8 @@
           "afterAbsent": false
         },
         {
-          "title": "Proiectul a fost votat, nu adoptat tacit",
-          "text": "Inițial, Camera a adoptat proiectul tacit, prin depășirea termenului. Acum Senatul l-a adoptat în ședința din 16 noiembrie 2026, în condițiile art. 76 alin. (2) din Constituție.",
+          "title": "Senatul a votat legea, Camera o adoptase tacit",
+          "text": "Inițial, proiectul era considerat adoptat de Cameră în forma inițială, prin depășirea termenului (art. 75 din Constituție). Acum Senatul l-a votat în ședința din 16 noiembrie 2026.",
           "effect": "neutru",
           "major": false,
           "article": null,
@@ -159,34 +153,24 @@
       "remaining": {
         "problems": [
           {
-            "text": "Camera a adoptat tacit, fără dezbatere; s-a votat doar în Senat",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Acordul aduce privilegii și imunități pentru oficialii și experții Secretariatului",
+            "text": "Scutiri vamale pentru bunurile oficiale ale Secretariatului, fără estimare a costului",
             "major": false,
             "article": "art. I"
           }
         ],
         "good": [
           {
-            "text": "Legea doar ratifică; nu creează taxe, sancțiuni sau obligații pentru cetățeni ori firme",
-            "major": true,
+            "text": "Nu introduce taxe, sancțiuni sau obligații noi pentru cetățeni ori firme",
+            "major": false,
             "article": "art. I"
           },
           {
-            "text": "Exclude aplicarea provizorie, coerent cu Legea nr. 590/2003 și controlul parlamentar",
+            "text": "Acordul nu se aplică provizoriu și obligă România doar după intrarea în vigoare",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Impact bugetar declarat zero; costurile sunt suportate de statul gazdă",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "România are obligații limitate: corespondență, publicații și scutiri vamale",
+            "text": "Imunitățile, spațiile și scutirile fiscale revin doar țării gazdă, Bosnia și Herțegovina",
             "major": false,
             "article": "art. I"
           }
@@ -200,7 +184,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-19T09:08:45.324Z"
+      "basis": {
+        "a": "fe225cf9d80794cf",
+        "b": "8b2041450e5338e4",
+        "findings": "da32eb01a7b456a2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:49:39.728Z"
     }
   ]
 }

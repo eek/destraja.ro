@@ -1,7 +1,7 @@
 {
   "slug": "plx-27-2026",
   "billId": "Pl-x 27/2026",
-  "updatedAt": "2026-11-09T08:31:10.786Z",
+  "updatedAt": "2026-11-26T20:17:55.758Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/20/7/pl794.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
       "plainTitle": "Consiliere psihologică gratuită pentru părinții copiilor cu sindrom Down sau autism",
-      "summaryTlDr": "Măsura socială e bună și a devenit deja lege, dar e scrisă vag. Dreptul există pe hârtie, însă cine îl primește, câte ședințe și din ce bani se decontează rămân pe seama contractului-cadru, fără niciun termen.",
+      "summaryTlDr": "Măsură socială utilă și cu risc mic: părinții și tutorii copiilor cu sindrom Down sau autism primesc dreptul la consiliere psihologică plătită integral din asigurările de sănătate. Textul e însă vag. Nu spune câte ședințe se decontează, pe ce dovadă, dacă părintele trebuie să fie asigurat și cine plătește, Casa sau Ministerul, așa că dreptul real depinde de normele care vin după bugetul pe 2027.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl027_cd027_26_(2).pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Consiliere psihologică gratuită pentru părinții copiilor cu autism sau sindrom Down",
-      "summaryTlDr": "Este o măsură socială utilă și nu ascunde capcane pentru cetățeni sau firme. Textul e însă vag: spune doar că părinții «pot beneficia», fără număr de ședințe, furnizori sau condiții, iar serviciul apare în trei locuri diferite ale legii. Riscul real nu e abuzul, ci ca dreptul să rămână pe hârtie sau să depindă de bugetul plafonat al unui program.",
+      "plainTitle": "Consiliere psihologică gratuită pentru părinții copiilor cu sindrom Down sau autism",
+      "summaryTlDr": "Lege socială utilă și fără capcane: părinții copiilor cu sindrom Down sau autism primesc dreptul la consiliere psihologică plătită integral de CNAS. Problemele sunt de redactare: nu spune cine e eligibil exact, cât de mult sprijin primește și de la cine. Aplicarea efectivă depinde aproape în întregime de normele Guvernului și de bugetul pe 2027.",
       "scores": {
         "agy": 2,
-        "claude": 3,
+        "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -44,25 +48,47 @@
       "from": "initiator",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Consilierea trece în programul național curativ, dar se aplică abia după bugetul pe 2027",
-      "summary": "Inițial, textul cerea centre „autorizate CNAS” și omitea tutorii din programele naționale. Acum ambele sunt corectate, iar normele au termen. Dar serviciul trece în programul curativ, cu fonduri limitate, iar legea se aplică abia după bugetul pe 2027.",
+      "headline": "Consilierea pentru părinți, finanțată acum coerent, se aplică abia după bugetul pe 2027",
+      "summary": "Acum consilierea pentru părinții și tutorii copiilor cu sindrom Down sau autism stă în programele curative, legate de banii asigurărilor, nu în cele de sănătate publică, iar lista confuză de furnizori a dispărut. Dar legea se aplică abia după bugetul pe 2027.",
       "changes": [
         {
-          "title": "Consilierea trece în programul național curativ",
-          "text": "La art. 48 alin. (2), consilierea nu mai e la promovarea sănătății mintale (lit. a), ci în programele curative (lit. b), cu fonduri limitate. Asta intră în tensiune cu decontarea integrală de la art. 230.",
-          "effect": "mai_rau",
+          "title": "Consilierea trece în programele curative, nu de sănătate publică",
+          "text": "La art. 48 alin. (2), consilierea trece din programele de sănătate publică (lit. a) în cele curative (lit. b), ca și decontarea din fondul asigurărilor de la art. 230: sursa banilor nu mai e contradictorie.",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. 48 alin. (2) lit. b)",
-          "before": "ix) măsuri pentru promovarea sănătății mintale, precum și servicii de consiliere psihologică",
+          "before": "ix) măsuri pentru promovarea sănătății mintale, precum și servicii de consiliere psihologică acordate părinților copiilor cu sindrom Down sau cu tulburări de spectru autist, în unități sanitare și comunitare.",
           "after": "b) programe naționale de sănătate curative care au drept scop asigurarea tratamentului specific în cazul bolilor cu impact major asupra sănătății publice",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Dispare lista de furnizori cu „autorizate CNAS”",
-          "text": "Alin. (6) de la art. 230 a fost scos. Nu mai apare formula greșită „autorizate CNAS” și nici lista care putea exclude unii psihologi. Legea nu mai spune însă unde se acordă serviciul.",
+          "title": "Tutorii legali sunt incluși și în programul de sănătate",
+          "text": "Inițial art. 48 vorbea doar de „părinți”, deși art. 6 și art. 230 includeau și tutorii. Acum tutorii legali apar în toate cele trei articole.",
           "effect": "mai_bine",
           "major": true,
+          "article": "art. 48 alin. (2) lit. b)",
+          "before": "acordate părinților copiilor cu sindrom Down sau cu tulburări de spectru autist",
+          "after": "acordate părinților ori tutorilor legali ai copiilor cu sindrom Down sau cu tulburări din spectrul autist",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Legea se aplică abia după bugetul pe 2027",
+          "text": "Art. II nou: legea intră în vigoare la 30 de zile după Legea bugetului pe 2027. Acoperă cerința unei surse de finanțare, dar părinții așteaptă cel puțin un an.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. II alin. (1)",
+          "before": null,
+          "after": "Prevederile prezentei legi intră în vigoare în termen de 30 de zile de la data intrării în vigoare a Legii bugetului de stat pe anul 2027.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispare lista locurilor unde se face consilierea",
+          "text": "Art. 230 alin. (6), cu ambulatoriu, cabinete de psihologie și „centre comunitare autorizate CNAS”, e scos. Acum art. 48 spune doar „în unități de specialitate”; centrele comunitare nu mai apar.",
+          "effect": "neutru",
+          "major": false,
           "article": "art. 230 alin. (6)",
           "before": "(6) Serviciile prevăzute la alin. (5) pot fi oferite în ambulatoriu, cabinete de psihologie clinică, centre de sănătate mentală și centre comunitare autorizate CNAS.",
           "after": null,
@@ -70,125 +96,88 @@
           "afterAbsent": true
         },
         {
-          "title": "Tutorii legali, incluși și în programele naționale",
-          "text": "La art. 48, consilierea din programele naționale se acordă acum și tutorilor legali, nu doar părinților, la fel ca la art. 230.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 48 alin. (2) lit. b)",
-          "before": "acordate părinților copiilor cu sindrom Down",
-          "after": "acordate părinților ori tutorilor legali ai copiilor cu sindrom Down",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Legea se aplică abia după bugetul pe 2027",
-          "text": "Art. II alin. (1): legea intră în vigoare la 30 de zile după Legea bugetului pe 2027. Costul poate fi planificat, dar până atunci legea nu produce niciun efect.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. II alin. (1)",
-          "before": null,
-          "after": "(1) Prevederile prezentei legi intră în vigoare în termen de 30 de zile de la data intrării în vigoare a Legii bugetului de stat pe anul 2027.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Guvernul are 90 de zile pentru norme",
-          "text": "Art. II alin. (2) obligă Guvernul să actualizeze normele în 90 de zile de la intrarea în vigoare. Inițial nu exista niciun termen de implementare.",
+          "title": "Guvernul are 90 de zile să actualizeze normele",
+          "text": "Art. II alin. (2) nou cere Guvernului să actualizeze normele metodologice în 90 de zile; acolo ar trebui stabilite detalii precum numărul de ședințe și trimiterea.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II alin. (2)",
           "before": null,
-          "after": "(2) În termen de 90 de zile de la intrarea în vigoare a prezentei legi, Guvernul României actualizează normele metodologice de aplicare ale legii.",
+          "after": "În termen de 90 de zile de la intrarea în vigoare a prezentei legi, Guvernul României actualizează normele metodologice de aplicare ale legii.",
           "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Doar „unități de specialitate”, noțiune nedefinită",
-          "text": "În programul curativ, serviciul se acordă acum „în unități de specialitate”, nu „în unități sanitare și comunitare”. Noțiunea nu e definită și poate lăsa pe dinafară centrele comunitare.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. 48 alin. (2) lit. b)",
-          "before": "în unități sanitare și comunitare",
-          "after": "în unități de specialitate",
-          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Dreptul e doar permisiv: fără ședințe, durată, furnizori sau condiția de asigurat",
+            "text": "Nu spune câte ședințe, pe ce trimitere și dacă părintele trebuie asigurat",
             "major": true,
             "article": "art. 230 alin. (5)"
           },
           {
-            "text": "Programul curativ are fonduri limitate, în tensiune cu decontarea integrală promisă",
+            "text": "Părinții adulților cu sindrom Down sau autism și alte dizabilități rămân pe dinafară",
             "major": true,
-            "article": "art. 48 alin. (2) lit. b)"
+            "article": "art. 230 alin. (5)"
           },
           {
-            "text": "Dubla bază legală permite Ministerului Sănătății și CNAS să-și paseze responsabilitatea",
-            "major": true,
-            "article": "art. 48 alin. (2) lit. b) și art. 230 alin. (5)"
-          },
-          {
-            "text": "Inserția rupe legătura enumerării cu persoanele diagnosticate cu autism",
+            "text": "Nu e clar dacă «în unități de specialitate» privește doar consilierea",
             "major": false,
             "article": "art. 48 alin. (2) lit. b)"
           },
           {
-            "text": "„Unități de specialitate” nu e definit și poate restrânge furnizorii",
-            "major": false,
-            "article": "art. 48 alin. (2) lit. b)"
-          },
-          {
-            "text": "Până după bugetul pe 2027, legea promulgată nu produce niciun efect",
+            "text": "Se aplică abia la 30 de zile după legea bugetului pe 2027",
             "major": false,
             "article": "art. II alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Părinții și tutorii pot primi consiliere psihologică decontată integral",
+            "text": "Consiliere psihologică decontată integral din fondul asigurărilor pentru părinți și tutori",
             "major": true,
             "article": "art. 230 alin. (5)"
           },
           {
-            "text": "Tutorii legali sunt incluși și în programul național, nu doar părinții",
+            "text": "Consilierea stă în programele curative, la fel ca decontarea din fondul asigurărilor",
             "major": true,
             "article": "art. 48 alin. (2) lit. b)"
           },
           {
-            "text": "Nu mai există lista de furnizori cu formula greșită „autorizate CNAS”",
+            "text": "Tutorii legali sunt incluși în toate cele trei articole, nu doar părinții",
             "major": true,
-            "article": "art. 230"
+            "article": "art. 6, art. 48, art. 230"
           },
           {
-            "text": "Consilierea pentru acești părinți e recunoscută explicit în lege",
-            "major": false,
-            "article": "art. 6 lit. h) pct. 11"
-          },
-          {
-            "text": "Legarea de bugetul pe 2027 lasă timp pentru planificarea costului",
+            "text": "Aplicarea legată de bugetul pe 2027 acoperă cerința constituțională a sursei de finanțare",
             "major": false,
             "article": "art. II alin. (1)"
           },
           {
-            "text": "Guvernul are termen de 90 de zile pentru actualizarea normelor",
+            "text": "Guvernul trebuie să actualizeze normele în 90 de zile",
             "major": false,
             "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Consilierea recunoscută explicit ca serviciu de sănătate publică",
+            "major": false,
+            "article": "art. 6 lit. h) pct. 11"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 11,
-        "removed": 5,
-        "same": 0.08
+        "added": 12,
+        "removed": 6,
+        "same": 0.2
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:37:57.926Z"
+      "schema": 4,
+      "basis": {
+        "a": "fa74da90fdae7d8f",
+        "b": "97d50af853a140ba",
+        "findings": "0c34a97e38ab294b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:17:55.758Z"
     }
   ]
 }

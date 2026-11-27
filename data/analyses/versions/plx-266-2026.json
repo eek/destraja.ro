@@ -1,7 +1,7 @@
 {
   "slug": "plx-266-2026",
   "billId": "Pl-x 266/2026",
-  "updatedAt": "2026-11-13T08:56:36.766Z",
+  "updatedAt": "2026-11-26T20:49:21.157Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,15 +13,17 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/200/60/6/pl283.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Lege care declară 2026 „Anul SUA în România” și cere instituțiilor și TVR/Radio România să promoveze evenimente pro-americane",
-      "summaryTlDr": "Lege în principal simbolică și temporară, fără taxe, sancțiuni sau monopoluri. Are însă două defecte tehnice: o obligație nefinanțată pentru toate autoritățile publice și o cotă de emisie impusă SRR/SRTV care atinge independența editorială.",
+      "plainTitle": "2026, Anul SUA în România: autoritățile trebuie să organizeze evenimente, iar TVR și Radio România să cedeze timp de antenă",
+      "summaryTlDr": "Lege simbolică și, în mare, inofensivă, care marchează 250 de ani de la independența SUA. Problemele sunt formulările imperative: autoritățile sunt obligate să organizeze sau să finanțeze evenimente fără să li se dea bani, iar TVR și Radio România trebuie să rezerve „la cerere” până la 1% din emisie, fără să se spună cine cere.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
@@ -30,13 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "2026 devine oficial «Anul Statelor Unite ale Americii» în România",
-      "summaryTlDr": "Lege simbolică, fără obligații, taxe sau sancțiuni: autoritățile și Radio România/TVR «pot», dar nu «trebuie», să organizeze sau să difuzeze ceva. Singurul risc real, mic, ține de banii publici cheltuiți pe lit. d), formulată foarte larg și fără reguli de transparență.",
+      "plainTitle": "2026 devine, simbolic, „Anul SUA în România”",
+      "summaryTlDr": "Este o lege declarativă și inofensivă. Nu creează obligații, taxe sau sancțiuni și nu alocă bani noi, ci doar permite autorităților să organizeze evenimente din bugetele deja aprobate.",
       "scores": {
-        "agy": 1,
-        "claude": 2,
+        "agy": 2,
+        "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -44,23 +48,23 @@
       "from": "initiator",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Autoritățile nu mai sunt obligate să organizeze evenimente, iar banii rămân în limita bugetelor aprobate",
-      "summary": "Inițial, autoritățile erau obligate să organizeze evenimente, iar radioul și televiziunea publică trebuiau să rezerve timp de emisie la cerere. Acum totul e opțional, iar cheltuielile se fac doar din bugetele deja aprobate.",
+      "headline": "Autoritățile nu mai sunt obligate să organizeze evenimente, ci pot, în limita bugetelor aprobate",
+      "summary": "Inițial, autoritățile centrale și locale trebuiau să organizeze sau să sprijine evenimente, iar radioul și televiziunea publică să rezerve până la 1% din emisie. Acum totul e facultativ și în limita bugetelor aprobate, deci legea devine pur simbolică.",
       "changes": [
         {
-          "title": "Evenimentele devin opționale, în limita bugetelor aprobate",
-          "text": "La art. 2 alin. (2), obligația autorităților centrale și locale de a organiza sau sprijini evenimente devine posibilitate, cu cheltuieli doar în limita alocărilor bugetare aprobate.",
+          "title": "Autoritățile nu mai sunt obligate să organizeze evenimente",
+          "text": "Art. 2 alin. (2): inițial autoritățile centrale și locale, inclusiv primăriile mici, trebuiau să organizeze sau să sprijine evenimente, fără sursă de bani; acum pot, în limita alocărilor bugetare aprobate.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 2 alin. (2)",
-          "before": "(2) În vederea îndeplinirii obiectivelor propuse autoritățile administrației publice centrale și locale organizează sau sprijină material ori logistic organizarea și desfășurarea de:",
-          "after": "(2) În vederea îndeplinirii obiectivelor propuse autoritățile administrației publice centrale și locale pot organiza sau sprijini material ori logistic, în limita alocărilor bugetare aprobate, organizarea și desfășurarea de:",
+          "before": "autoritățile administrației publice centrale și locale organizează sau sprijină material ori logistic organizarea și desfășurarea de:",
+          "after": "autoritățile administrației publice centrale și locale pot organiza sau sprijini material ori logistic, în limita alocărilor bugetare aprobate, organizarea și desfășurarea de:",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Radioul și televiziunea publică nu mai rezervă timp obligatoriu",
-          "text": "La art. 2 alin. (3) dispare cota de până la 1% din timpul de emisie rezervată la cerere. SRR și SRTV pot difuza materiale tematice, fără obligație, ceea ce le respectă autonomia editorială.",
+          "title": "Radioul și televiziunea publică nu mai rezervă timp de emisie",
+          "text": "Art. 2 alin. (3): inițial SRR și SRTV trebuiau să rezerve la cerere până la 1% din emisie; acum doar pot difuza materiale tematice, după propria decizie editorială.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 2 alin. (3)",
@@ -70,13 +74,13 @@
           "afterAbsent": false
         },
         {
-          "title": "Formularea generală despre evenimente devine permisivă",
-          "text": "La art. 2 alin. (1), „se organizează” devine „se pot organiza”, deci legea nu mai impune organizarea de evenimente.",
+          "title": "Evenimentele dedicate anului devin opționale",
+          "text": "Art. 2 alin. (1): evenimentele nu mai „se organizează”, ci „se pot organiza”, în acord cu caracterul facultativ al restului legii.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 2 alin. (1)",
-          "before": "Articolul 2 (1) Cu prilejul sărbătoririi Anului Statelor Unite ale Americii în România se organizează evenimente menite să consolidateze relația strategică româno-americană",
-          "after": "Art. 2. - (1) Cu prilejul sărbătoririi Anului Statelor Unite ale Americii în România se pot organiza evenimente menite să consolidateze relația strategică româno-americană",
+          "before": "se organizează evenimente menite să consolidateze relația strategică româno-americană",
+          "after": "se pot organiza evenimente menite să consolidateze relația strategică româno-americană",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -84,41 +88,41 @@
       "remaining": {
         "problems": [
           {
-            "text": "„Orice alte activități de promovare” lasă discreție foarte largă în folosirea banilor",
-            "major": true,
-            "article": "art. 2 alin. (2) lit. d)"
-          },
-          {
-            "text": "Nu există criterii, plafoane sau obligații de raportare pentru cheltuieli",
-            "major": true,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Eroare materială: „consolidateze” în loc de „consolideze”, trebuie corectată",
+            "text": "Sintagme vagi fără conținut juridic: „valorile lumii libere”, „democrația autentică”",
             "major": false,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Efectele încetează la sfârșitul lui 2026, iar adoptarea târzie le reduce",
+            "text": "Eroare materială „consolidateze” în loc de „consolideze”",
             "major": false,
-            "article": "art. 1"
+            "article": "art. 2 alin. (1)"
+          },
+          {
+            "text": "Nicio instituție coordonatoare, fără termene și fără raportare",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Lege declarativă, fără obligații, taxe sau sancțiuni pentru cetățeni și firme",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Cheltuielile se fac doar în limita alocărilor bugetare aprobate, fără bani noi",
+            "text": "Cheltuielile sunt facultative, în limita alocărilor bugetare aprobate, fără costuri obligatorii noi",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Difuzarea de către SRR și SRTV e opțională, respectând autonomia editorială",
+            "text": "Radioul și televiziunea publică decid liber ce difuzează; independența editorială rămâne neatinsă",
             "major": true,
             "article": "art. 2 alin. (3)"
+          },
+          {
+            "text": "Nu creează obligații, sancțiuni sau drepturi noi pentru cetățeni ori firme",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Textul articolelor e neutru politic, fără mesajele din expunerea de motive",
+            "major": false,
+            "article": null
           }
         ],
         "partial": false
@@ -130,7 +134,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-13T08:56:36.766Z"
+      "basis": {
+        "a": "94e45b0b61c4cb8d",
+        "b": "1e3382fb2884d15e",
+        "findings": "9a5168fe1baa1459",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:49:21.157Z"
     }
   ]
 }

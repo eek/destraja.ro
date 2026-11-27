@@ -1,22 +1,28 @@
 {
   "slug": "plx-373-2026",
   "billId": "Pl-x 373/2026",
-  "updatedAt": "2026-10-30T09:24:53.394Z",
+  "updatedAt": "2026-11-26T20:33:09.546Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/70/3/pl407.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Se elimină definitiv pensia specială a primarilor și șefilor de consilii județene",
-      "summaryTlDr": "Este o lege scurtă și pozitivă: abrogă un singur articol care acordă foștilor aleși locali o indemnizație fără contribuții, aflată în prezent suspendată. Riscul principal ține de calendar: dacă legea nu intră în vigoare înainte de 1 ianuarie 2027, abrogarea ar putea lovi drepturi deja intrate în plată.",
+      "plainTitle": "Fără pensii speciale pentru primari, viceprimari și șefii de consilii județene",
+      "summaryTlDr": "Lege scurtă și clară: abrogă definitiv indemnizația specială pentru foștii primari, viceprimari, președinți și vicepreședinți de CJ, care azi este doar suspendată. Economia apare abia la momentul în care dreptul ar fi fost reactivat, dar elimină o obligație bugetară viitoare. Îi lipsește doar o regulă de tranziție pentru cererile vechi.",
       "scores": {
-        "agy": 1,
+        "agy": null,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Pensia specială a primarilor și a șefilor de consilii județene se taie definitiv",
-      "summaryTlDr": "Lege de un singur articol, clară și utilă: șterge definitiv o pensie specială care acum nu se plătește, înainte să devină o cheltuială reală. Riscurile țin doar de tehnica legislativă și de calendar: legea trebuie să intre în vigoare înainte de 1 ianuarie 2027.",
+      "plainTitle": "Foștii primari și șefi de consilii județene nu mai primesc o indemnizație specială la pensie",
+      "summaryTlDr": "Este o lege scurtă și cu risc mic: abrogă un beneficiu necontributiv pentru aleșii locali, care oricum e suspendat. Singurul punct slab: nu are dispoziții tranzitorii pentru cei care au primit deja decizii de acordare.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,52 +47,62 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Camera a adoptat tacit textul inițial, care abrogă art. 210 din Codul administrativ",
-      "summary": "Camera Deputaților a adoptat tacit proiectul în forma inițială, fără amendamente. Textul abrogă în continuare indemnizația pentru limită de vârstă a aleșilor locali. Decizia finală se ia la Senat.",
+      "headline": "Camera a adoptat tacit textul inițiatorului, fără nicio modificare de fond",
+      "summary": "Camera Deputaților a adoptat tacit proiectul, fără dezbatere, în forma inițiatorului: același articol unic abrogă indemnizația pentru limită de vârstă a aleșilor locali. Diferențele sunt doar de redactare, iar normele tranzitorii lipsesc în continuare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Lipsesc dispozițiile tranzitorii pentru cererile depuse sau deciziile deja emise",
+            "text": "Nicio normă tranzitorie pentru deciziile de acordare deja emise",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Risc de contestare constituțională dacă intră în vigoare după reactivarea dreptului",
+            "text": "Nu se lămurește soarta sumelor aferente perioadei de suspendare",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Trimiterile la art. 210 și norma de suspendare din alte acte rămân neabrogate",
+            "text": "Foștii aleși care îndeplineau deja condițiile pot deschide litigii",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Hotărârea de Guvern de aplicare rămâne fără temei, dar neabrogată expres",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Inițiatorii nu estimează numărul beneficiarilor sau costul anual evitat",
+            "text": "Adoptat tacit de Cameră, fără dezbatere și fără amendamente",
             "major": false,
             "article": null
           },
           {
-            "text": "Adoptată tacit la Cameră, fără dezbatere în plen",
+            "text": "Titlul spune „pensii speciale” și are o greșeală gramaticală",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Elimină o cheltuială publică viitoare recurentă cu pensiile speciale ale aleșilor locali",
+            "text": "Elimină integral indemnizația pentru limită de vârstă a primarilor și șefilor de CJ",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Pensia contributivă din sistemul public a aleșilor locali rămâne neatinsă",
+            "text": "Dispar cumulul cu orice pensie și plata de la bugetul de stat",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Nu creează sarcini birocratice sau fiscale pentru cetățeni ori IMM-uri",
+            "text": "Evită reluarea plăților dacă suspendarea încetează sau e declarată neconstituțională",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Senatul, cameră decizională, poate încă adăuga norme tranzitorii",
             "major": false,
-            "article": "art. unic"
+            "article": null
           }
         ],
         "partial": false
@@ -95,8 +113,14 @@
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:25:58.020Z"
+      "schema": 4,
+      "basis": {
+        "a": "6aef5cd03dffd5b1",
+        "b": "952dc8ad2a96d176",
+        "findings": "e51c7fcf5a4c8a54",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:33:09.546Z"
     }
   ]
 }

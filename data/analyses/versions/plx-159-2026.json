@@ -1,7 +1,12 @@
 {
   "slug": "plx-159-2026",
   "billId": "PL-x 159/2026",
-  "updatedAt": "2026-10-30T09:11:25.271Z",
+  "updatedAt": "2026-11-26T20:25:10.152Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +15,15 @@
       "source": "senat.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "2026 declarat Anul Centenarului PNȚ: instituțiile pot organiza și finanța evenimente comemorative",
-      "summaryTlDr": "Este o lege simbolică și permisivă, fără obligații, taxe sau sancțiuni pentru cetățeni ori firme. Singura problemă reală este că permite cheltuirea banilor publici pentru aniversarea unei formațiuni al cărei continuator, PNȚCD, este astăzi partid politic activ. Plasa de siguranță din art. 2 alin. (3) este doar declarativă.",
+      "plainTitle": "2026 devine anul centenarului PNȚ: instituțiile pot organiza evenimente pe banii lor",
+      "summaryTlDr": "Este o lege comemorativă permisivă, care nu obligă pe nimeni și nu creează taxe, sancțiuni sau cheltuieli noi. Singura problemă reală este clauza de neutralitate politică: e formulată vag și poate fi citită mai degrabă ca un scut pentru evenimentele organizate decât ca o interdicție.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Legea care declară 2026 Anul Centenarului PNȚ și le permite instituțiilor să organizeze evenimente",
-      "summaryTlDr": "Este o lege comemorativă, aproape pur simbolică: nu impune obligații, taxe sau sancțiuni și nu atinge piața. Singura problemă reală este că permite folosirea banilor publici pentru omagierea unui brand de partid, iar garanția împotriva propagandei este doar declarativă.",
+      "plainTitle": "2026, anul centenarului PNȚ: comemorare cu bani publici opționali",
+      "summaryTlDr": "Lege comemorativă, aproape pur simbolică. Nu obligă pe nimeni, nu introduce taxe și nu sancționează pe nimeni. Singurul punct sensibil este că permite bani publici pentru evenimente legate de un partid politic: garanția de neutralitate e bine formulată, dar nu are niciun mecanism de control.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl159_cd159_26_(6).pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "2026 devine oficial Anul Centenar al PNȚ",
-      "summaryTlDr": "Lege comemorativă, fără obligații și fără bani noi: instituțiile pot, dar nu sunt obligate, să organizeze evenimente despre istoria PNȚ. Singurul punct slab este protecția împotriva folosirii banilor publici în favoarea unui partid de azi, care e formulată vag.",
+      "plainTitle": "2026 devine oficial Anul Centenar al PNȚ: instituțiile pot organiza evenimente și pot cheltui din bugetul propriu",
+      "summaryTlDr": "Este o lege comemorativă, simbolică, fără obligații, taxe sau sancțiuni. Singurul punct sensibil este că statul poate finanța, facultativ, evenimente legate de numele unui partid politic care are și astăzi un continuator activ.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,52 +65,57 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Doar corecturi de formă: diacriticele din numele partidului și formula de adoptare de către Senat",
-      "summary": "Conținutul nu s-a schimbat. Acum numele partidului e scris corect, „Țărănesc”, iar formula finală arată că proiectul a fost adoptat de Senat. Pentru cetățeni și firme legea rămâne simbolică și nu impune obligații.",
+      "headline": "Senatul a păstrat regulile inițiatorului; s-au schimbat doar formulări și diacritice",
+      "summary": "Față de forma inițiatorului, acum diferă doar formula de adoptare, felul în care sunt numerotate articolele și diacriticele. Regulile despre evenimente și bani publici sunt aceleași, deci riscurile rămân neschimbate.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Clauza anti-promovare partizană nu are criterii, interdicții concrete sau sancțiuni",
-            "major": true,
-            "article": "art. 2 alin. (3)"
-          },
-          {
-            "text": "Nu împiedică finanțarea unor evenimente co-organizate cu partide actuale care revendică PNȚ",
-            "major": true,
-            "article": "art. 2 alin. (3)"
-          },
-          {
-            "text": "Legea asociază statul cu o doctrină politică anume, prin aprecieri istorico-ideologice",
-            "major": false,
-            "article": "art. 1"
-          },
-          {
-            "text": "Nu cere raportarea sumelor publice cheltuite pentru manifestări",
-            "major": false,
-            "article": "art. 2"
-          },
-          {
-            "text": "Nu are termen de încetare; după 2026 rămâne în vigoare o normă epuizată",
-            "major": false,
-            "article": null
-          }
-        ],
-        "good": [
-          {
-            "text": "Nu creează obligații, cheltuieli sau sarcini birocratice pentru cetățeni ori IMM-uri",
-            "major": true,
-            "article": "art. 2 alin. (1)-(2)"
-          },
-          {
-            "text": "Cheltuielile sunt opționale și limitate la alocările bugetare deja aprobate",
+            "text": "Fonduri publice fără plafon, criterii pentru beneficiari sau obligația publicării sumelor",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Articolul de instituire este simbolic: fără zile libere, drepturi sau beneficii fiscale",
+            "text": "Interdicția promovării partizane nu e definită și nu are control sau sancțiune",
+            "major": true,
+            "article": "art. 2 alin. (3)"
+          },
+          {
+            "text": "Partidele care revendică moștenirea PNȚ pot beneficia indirect de evenimente plătite public",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Apreciere istorico-ideologică despre valori creștin-democrate, fără efect juridic propriu",
             "major": false,
             "article": "art. 1"
+          },
+          {
+            "text": "După 31 decembrie 2026 legea rămâne formal în vigoare, dar fără efect",
+            "major": false,
+            "article": "art. 1"
+          }
+        ],
+        "good": [
+          {
+            "text": "Nicio instituție nu este obligată să organizeze evenimente sau să cheltuiască bani",
+            "major": true,
+            "article": "art. 2 alin. (1)-(2)"
+          },
+          {
+            "text": "Banii pot veni doar din bugetele aprobate, fără cheltuieli bugetare noi",
+            "major": true,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Efect limitat la 2026, fără instituții sau obligații permanente",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Activitățile nu pot afecta independența instituțiilor publice",
+            "major": false,
+            "article": "art. 2 alin. (3)"
           }
         ],
         "partial": false
@@ -107,79 +123,91 @@
       "diff": {
         "added": 5,
         "removed": 5,
-        "same": 0.17
+        "same": 0.29
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:16:07.591Z"
+      "schema": 4,
+      "basis": {
+        "a": "20750d404b4ef1ca",
+        "b": "97fd0771c1648d9d",
+        "findings": "fcf222c6b362004a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:24:49.698Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat textul Senatului fără schimbări de fond, doar cu mici diferențe de scriere",
-      "summary": "Forma adoptată de Cameră reia aproape cuvânt cu cuvânt forma adoptată de Senat. Diferențele sunt doar de scriere („Tărănesc”, „Parliamentul”, spațieri), așa că riscurile pentru cetățeni și firme rămân aceleași.",
+      "headline": "Camera a păstrat textul Senatului: diferă doar antetul, data adoptării și o greșeală de scriere",
+      "summary": "Camera a adoptat practic același text ca Senatul. S-au schimbat doar antetul, data adoptării și o greșeală nouă de scriere („Parliamentul”). Finanțarea rămâne facultativă, fără plafon, criterii sau publicarea sumelor.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nimeni nu verifică neutralitatea politică, iar încălcarea ei nu are nicio sancțiune",
-            "major": true,
-            "article": "art. 2 alin. (3)"
-          },
-          {
-            "text": "Nu interzice expres transferul de bani sau bunuri către un partid existent",
-            "major": true,
-            "article": "art. 2 alin. (3)"
-          },
-          {
-            "text": "Administrația Prezidențială poate finanța evenimente dedicate unui partid, deși trebuie să fie neutră",
-            "major": true,
-            "article": "art. 2 alin. (1)-(2)"
-          },
-          {
-            "text": "Permite cheltuirea de bani publici, dar costul nu este estimat nicăieri",
+            "text": "Fondurile publice nu au plafon, criterii de alocare sau obligația publicării sumelor",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Legea consfințește aprecieri istorico-ideologice care asociază statul cu o doctrină politică",
+            "text": "Nu interzice expres finanțarea sau parteneriatele cu partide politice actuale",
+            "major": true,
+            "article": "art. 2 alin. (3)"
+          },
+          {
+            "text": "„Promovare politică partizană” nu e definită și nu are control sau sancțiune",
+            "major": false,
+            "article": "art. 2 alin. (3)"
+          },
+          {
+            "text": "Formulează o apreciere istorico-ideologică fără efect juridic propriu",
             "major": false,
             "article": "art. 1"
           },
           {
-            "text": "Nu are termen de încetare și nu cere raportarea sumelor cheltuite",
+            "text": "Efectul practic se încheie la 31 decembrie 2026, peste câteva săptămâni",
             "major": false,
-            "article": null
+            "article": "art. 1"
+          },
+          {
+            "text": "Greșeli de redactare: „Tărănesc” și „Parliamentul”",
+            "major": false,
+            "article": "art. 1, art. 2"
           }
         ],
         "good": [
           {
-            "text": "Nicio instituție nu este obligată să organizeze sau să finanțeze evenimente",
+            "text": "Nu creează obligații, zile libere sau sancțiuni pentru cetățeni ori firme",
             "major": true,
-            "article": "art. 2 alin. (1)-(2)"
+            "article": "art. 1"
           },
           {
-            "text": "Cheltuielile se fac doar în limita bugetelor deja aprobate, fără bani noi",
+            "text": "Cheltuielile sunt facultative și doar în limita bugetelor deja aprobate",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Nu creează obligații sau sarcini birocratice pentru cetățeni ori firme",
-            "major": true,
-            "article": "art. 2"
+            "text": "Interzice afectarea independenței instituțiilor și interpretarea activităților ca promovare partizană",
+            "major": false,
+            "article": "art. 2 alin. (3)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 5,
-        "same": 0.14
+        "added": 4,
+        "removed": 4,
+        "same": 0.43
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:16:22.338Z"
+      "schema": 4,
+      "basis": {
+        "a": "97fd0771c1648d9d",
+        "b": "72c6dd6f9e5b6d32",
+        "findings": "5138af12411ef806",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:25:10.152Z"
     }
   ]
 }

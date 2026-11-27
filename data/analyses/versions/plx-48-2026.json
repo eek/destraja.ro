@@ -1,22 +1,29 @@
 {
   "slug": "plx-48-2026",
   "billId": "PL-x 48/2026",
-  "updatedAt": "2026-10-29T13:59:04.944Z",
+  "updatedAt": "2026-11-26T20:21:56.810Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L501FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 2.5,
       "riskLevel": "green",
-      "plainTitle": "Stațiunile balneare devin prioritate națională, dar sprijinul rămâne promisiune fără bani alocați",
-      "summaryTlDr": "Lege declarativă, fără obligații, taxe sau sancțiuni pentru cetățeni ori firme, deci riscul e mic. Slăbiciunea ei e alta: promite un fond, facilități fiscale și centre de excelență fără sumă, sursă de finanțare sau criterii, iar anexa trimite la acte abrogate și la ministere care nu mai există.",
+      "plainTitle": "Turismul balnear declarat prioritate națională, deocamdată doar pe hârtie",
+      "summaryTlDr": "Este o lege-declarație de intenție. Declară turismul balnear prioritate și împarte sarcini ministerelor, dar nu alocă bani, nu stabilește facilități concrete și nu obligă pe nimeni din sectorul privat. E inofensivă, însă efectul real depinde de legi și hotărâri care încă nu există.",
       "scores": {
-        "agy": 4,
+        "agy": null,
         "claude": 2,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Turismul balnear declarat «prioritate națională», dar doar pe hârtie",
-      "summaryTlDr": "Lege inofensivă, dar aproape goală: declară turismul balnear «strategic prioritar» și trimite la o strategie aprobată de Guvern încă din 2019, fără bani, fără facilități fiscale și fără termene. Risc mic, efect juridic mic.",
+      "plainTitle": "Turismul balnear declarat prioritate națională, dar fără măsuri noi",
+      "summaryTlDr": "Este o lege-declarație. Proclamă turismul balnear „domeniu strategic prioritar”, dar nu aduce niciun ban, nicio facilitate și nicio obligație nouă, ci trimite la strategia guvernamentală din 2019. Nu face rău nimănui, dar nici nu schimbă mare lucru în practică.",
       "scores": {
-        "agy": 2,
+        "agy": null,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "camera",
@@ -40,37 +49,39 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Turismul balnear devine oficial „prioritate națională”, dar fără bani noi",
-      "summaryTlDr": "Lege-declarație, inofensivă: ridică turismul balnear la rang de prioritate pe hârtie, dar nu aduce niciun leu, nicio scutire și nicio obligație nouă pentru firme sau cetățeni. Riscul e mic. Problema reală e că promisiunile din expunerea de motive nu se regăsesc în text.",
+      "plainTitle": "Turismul balnear declarat prin lege domeniu strategic, fără bani și fără măsuri noi",
+      "summaryTlDr": "Este o lege-declarație inofensivă: proclamă turismul balnear prioritate națională, dar nu creează taxe, sancțiuni, monopoluri sau obligații pentru firme ori cetățeni. Riscul real este inutilitatea. Trimite la o strategie din 2019 și cere Guvernului s-o adapteze „permanent”, fără termen, fără indicatori și fără finanțare.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_putin_riscant",
-      "headline": "Senatul a scos fondul special și facilitățile fiscale; rămân doar măsurile din strategia din 2019",
-      "summary": "Acum legea nu mai promite fond special sau facilități fiscale și trimite doar la strategia din 2019, deja în vigoare. Nu mai încurcă instituțiile (Colegiul Medicilor, ministere desființate), deci e mai puțin riscantă, dar nu aduce nimic concret nou.",
+      "direction": "la_fel",
+      "headline": "Senatul a scos fondul special și facilitățile fiscale; sprijinul rămâne cel din strategia din 2019",
+      "summary": "Inițial legea promitea un fond special, facilități fiscale și termene clare pentru Guvern. Acum trimite doar la strategia din 2019 și nu aduce bani sau termene noi. Nici înainte, nici acum nu impune obligații firmelor sau cetățenilor.",
       "changes": [
         {
-          "title": "Fondul special dispare; rămân măsurile din strategia din 2019",
-          "text": "Inițial, art. 4 enumera un fond special, centre de excelență și alte măsuri noi, fără sume sau criterii. Acum măsurile sunt doar cele din planul aprobat prin HG 571/2019, deja în vigoare.",
+          "title": "Fondul special pentru stațiuni a dispărut",
+          "text": "Fostul art. 4 prevedea un fond special, centre de excelență și un program național de promovare. Acum art. 4 alin. (1) trimite doar la planul din HG 571/2019, fără bani noi.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 4",
+          "article": "art. 4 alin. (1)",
           "before": "(1) Instituirea unui fond special de finanțare pentru modernizarea și dezvoltarea infrastructurii turistice balneare.",
           "after": "(1) Măsurile de sprijin necesare pentru îndeplinirea obiectivelor strategice sunt cuprinse în planul de acțiune pentru implementarea strategiei pentru dezvoltarea turismului balnear, aprobat prin Hotărârea Guvernului nr.571/2019",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Facilitățile fiscale pentru investiții și angajați sunt scoase",
-          "text": "Inițial, art. 4 promitea facilități fiscale pentru investiții și pentru angajații calificați, fără sumă sau criterii. Acum legea nu mai conține nicio facilitate fiscală și nicio sursă de bani.",
+          "title": "Nu mai sunt promise facilități fiscale",
+          "text": "Fostul art. 4 promitea facilități fiscale pentru investiții și pentru angajații calificați. Acum nu mai apar. Oricum ar fi cerut o modificare a Codului fiscal prin lege.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 4",
@@ -80,96 +91,86 @@
           "afterAbsent": true
         },
         {
-          "title": "Colegiul Medicilor nu mai stabilește standarde pentru servicii turistice",
-          "text": "Inițial, art. 3 dădea standardele de calitate și siguranță ale serviciilor Colegiului Medicilor, care nu reglementează turismul. Acum obiectivul privind calitatea rămâne, fără această atribuire.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 3",
-          "before": "a) stabilirea standardelor de calitate și siguranță a serviciilor de către Colegiul Medicilor din România și Ministerul Sănătății;",
-          "after": "d) diversificarea ofertei și creșterea calității serviciilor turistice și conexe din stațiunile balneare, climatice și balneoclimatice;",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Dispar termenele, rapoartele anuale și planul de acțiune",
-          "text": "Inițial, art. 6 cerea norme de aplicare în 6 luni, rapoarte anuale și un plan de acțiune cu surse de finanțare în 90 de zile. Acum dispozițiile finale spun doar când intră legea în vigoare.",
+          "title": "Termenele clare, înlocuite de o obligație vagă",
+          "text": "Dispar normele în 6 luni, planul în 90 de zile cu surse de finanțare și rapoartele anuale. Rămâne doar obligația Guvernului de a adapta «permanent» strategia, fără niciun termen.",
           "effect": "mai_rau",
           "major": false,
-          "article": "art. 5",
+          "article": "art. 4 alin. (2)",
           "before": "(4) În termen de 90 de zile de la intrarea în vigoare a prezentei legi, Ministerul Economiei, Digitalizării, Antreprenoriatului și Turismului, împreună cu Ministerul Sănătății, respectiv Ministerul Educației și Cercetării, va întocmi un plan de acțiune",
-          "after": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+          "after": "(2) Guvernul României are obligația de a adapta permanent strategia pentru dezvoltarea turismului balnear",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Anexa cu instituțiile responsabile este eliminată",
-          "text": "Inițial, art. 3 și Anexa nr. 1 împărțeau sarcini între ministere, unele desființate sau numite contradictoriu. Acum obiectivele sunt doar enumerate, fără nicio instituție responsabilă.",
-          "effect": "neutru",
+          "title": "Scoasă anexa cu trimiteri la legi abrogate",
+          "text": "Anexa nr. 1 trimitea la legi abrogate sau greșit identificate, de pildă Legea educației nr. 1/2011. A fost scoasă, împreună cu articolul care o aproba.",
+          "effect": "mai_bine",
           "major": false,
-          "article": "art. 5",
-          "before": "(1) Se aprobă Anexa nr. 1 privind responsabilitățile instituționale și instrumentele de implementare a obiectivelor strategice în domeniul turismului de sănătate.",
+          "article": "Anexa nr. 1",
+          "before": "Legea educației nr. 1/2011 (formarea profesională)",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Guvernul trebuie să adapteze „permanent” strategia, fără termen",
-          "text": "Art. 4 alin. (2) este nou: Guvernul trebuie să adapteze permanent strategia din 2019 la cererea turistică, dar fără termen, minister responsabil, raportare sau consecințe.",
+          "title": "Nu mai e stabilit ce minister face ce",
+          "text": "Art. 3 nu mai împarte sarcini pe ministere, iar obiectivele rămân o simplă listă. Dispar denumirile de ministere depășite, dar nu mai răspunde nimeni de obiective.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 4 alin. (2)",
-          "before": null,
-          "after": "(2) Guvernul României are obligația de a adapta permanent strategia pentru dezvoltarea turismului balnear astfel încât acesta să poată răspunde tuturor solicitărilor și tendințelor manifestate de cererea turistică internă și internațională",
-          "beforeAbsent": true,
+          "article": "art. 3",
+          "before": "a) elaborarea și actualizarea actelor normative de către Ministerul Economiei, Antreprenoriatului și Turismului, în colaborare cu Ministerul Sănătății și Ministerul Finanțelor;",
+          "after": "a) crearea unui cadru legislativ și financiar favorabil dezvoltării sectorului turismului balnear;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Definiții mai precise pentru turismul balnear",
+          "text": "Art. 2 definește turismul balnear prin resurse terapeutice «dovedite» și trimite exact la art. 1 din OG 109/2000 pentru stațiuni. Regimul stațiunilor nu se schimbă.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 2",
+          "before": "(1) Turismul balnear cuprinde ansamblul factorilor naturali de cură precum: ape terapeutice, nămoluri terapeutice, gaze terapeutice, saline, dar fără a se limita la acestia",
+          "after": "(1) Turismul balnear - ramură a economiei naționale ce asigură servicii turistice și de terapie balneară prin utilizarea resurselor minerale terapeutice dovedite",
+          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Nu creează măsuri noi: trimite doar la planul din HG 571/2019, deja în vigoare",
+            "text": "Nicio sumă, fond sau facilitate fiscală; sprijinul e doar cel din HG 571/2019",
             "major": true,
             "article": "art. 4 alin. (1)"
           },
           {
-            "text": "Nicio facilitate fiscală, finanțare sau sursă bugetară, deși expunerea de motive le promite",
-            "major": true,
-            "article": "art. 4"
-          },
-          {
-            "text": "Adaptarea „permanentă” a strategiei nu are termen, responsabil, raportare sau consecințe",
+            "text": "Adaptarea «permanentă» a strategiei nu are termen, responsabil, indicatori sau raportare",
             "major": false,
             "article": "art. 4 alin. (2)"
           },
           {
-            "text": "Statutul de „domeniu strategic prioritar” nu aduce nicio prioritate concretă",
+            "text": "Eticheta «domeniu strategic prioritar» nu aduce niciun efect juridic concret",
             "major": false,
             "article": "art. 1"
           },
           {
-            "text": "Obiectivele strategice nu au instituții responsabile, termene sau mecanism de raportare",
+            "text": "Nicio autoritate nu răspunde de obiective și nimeni nu raportează progresul",
             "major": false,
             "article": "art. 3"
           }
         ],
         "good": [
           {
-            "text": "Colegiul Medicilor nu mai stabilește standarde pentru serviciile turistice",
+            "text": "Nu impune firmelor sau cetățenilor obligații, taxe, avize ori sancțiuni",
             "major": true,
-            "article": "art. 3"
+            "article": null
           },
           {
-            "text": "Ministerele nu mai apar cu denumiri contradictorii sau desființate",
-            "major": false,
-            "article": "art. 3"
-          },
-          {
-            "text": "Stațiunile sunt definite prin trimitere precisă la OG nr. 109/2000",
+            "text": "Stațiunile păstrează definițiile și regimul de atestare din OG 109/2000",
             "major": false,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Nu impune obligații sau sancțiuni noi cetățenilor ori firmelor",
+            "text": "Nu mai trimite la legi abrogate sau la ministere cu nume depășite",
             "major": false,
             "article": null
           }
@@ -177,39 +178,45 @@
         "partial": false
       },
       "diff": {
-        "added": 15,
-        "removed": 45,
-        "same": 0
+        "added": 14,
+        "removed": 44,
+        "same": 0.13
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:54:16.966Z"
+      "schema": 4,
+      "basis": {
+        "a": "a4ece05696665b7b",
+        "b": "de9aef810436e554",
+        "findings": "7c366cb169f8d1a0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:20:58.118Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Deputații au rescris doar definiția turismului balnear; legea rămâne fără bani sau măsuri noi",
-      "summary": "Camera Deputaților a schimbat doar definiția turismului balnear. Nu mai cere resurse terapeutice „dovedite” și adaugă rolul în sănătate și asistență socială. Restul e identic, iar legea rămâne declarativă: fără bani, facilități sau obligații verificabile.",
+      "headline": "Doar definiția turismului balnear e reformulată; legea rămâne fără măsuri sau obligații noi",
+      "summary": "Camera a reformulat definiția turismului balnear: nu mai cere resurse minerale „dovedite” și instalații din stațiuni, ci vorbește de factori terapeutici naturali, sănătate și asistență socială. Legea tot nu dă bani, nu impune obligații și nu schimbă nimic pentru cetățeni sau firme.",
       "changes": [
         {
-          "title": "Turismul balnear nu mai cere resurse terapeutice „dovedite”",
-          "text": "Art. 2 lit. a): definiția nu mai cere resurse minerale terapeutice dovedite și instalații în stațiuni, ci „valorificarea factorilor terapeutici naturali”. Legea nu acordă nimic, deci efectul e nul.",
+          "title": "Definiția nu mai cere resurse minerale „dovedite”",
+          "text": "La art. 2 lit. a), turismul balnear nu mai e legat de resurse minerale terapeutice dovedite și de instalații din stațiuni, ci de „factori terapeutici naturali”, un termen mai larg.",
           "effect": "neutru",
           "major": false,
           "article": "art. 2 lit. a)",
-          "before": "prin utilizarea resurselor minerale terapeutice dovedite și a instalațiilor specifice în stațiuni balneare",
-          "after": "prin valorificarea factorilor terapeutici naturali",
+          "before": "utilizarea resurselor minerale terapeutice dovedite și a instalațiilor specifice în stațiuni balneare",
+          "after": "valorificarea factorilor terapeutici naturali",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Definiția adaugă sănătatea și asistența socială a populației",
-          "text": "Art. 2 lit. a): în loc de factorii de climă din stațiunile climatice, definiția leagă turismul balnear de ocrotirea sănătății, asistența socială și turismul intern și internațional. Nu creează drepturi.",
+          "title": "Turismul balnear legat de sănătate și asistență socială",
+          "text": "Tot la art. 2 lit. a), dispare mențiunea explicită a stațiunilor climatice. Definiția adaugă ocrotirea sănătății, asistența socială și turismul intern și internațional, fără drepturi sau obligații noi.",
           "effect": "neutru",
           "major": false,
           "article": "art. 2 lit. a)",
-          "before": "sau prin beneficiile oferite de factorii de climă în stațiunile climatice",
+          "before": "prin beneficiile oferite de factorii de climă în stațiunile climatice",
           "after": "în domeniul ocrotirii sănătății și al asistenței sociale a populației, concomitent cu valorificarea economică, prin diferite forme de turism intern și internațional",
           "beforeAbsent": false,
           "afterAbsent": false
@@ -218,39 +225,59 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nicio facilitate fiscală sau finanțare, deși expunerea de motive le invocă explicit",
+            "text": "Nu creează măsuri, sume sau facilități noi; trimite doar la HG nr. 571/2019",
             "major": true,
-            "article": null
+            "article": "art. 4 alin. (1)"
           },
           {
-            "text": "Măsurile de sprijin sunt doar cele din HG 571/2019, deja în vigoare",
+            "text": "Trimiterea la HG nr. 571/2019 nu spune dacă include modificările ulterioare",
             "major": false,
             "article": "art. 4 alin. (1)"
           },
           {
-            "text": "Adaptarea „permanentă” a strategiei nu are termen, indicatori sau raportare către Parlament",
+            "text": "Obligația Guvernului de a adapta „permanent” strategia nu are termen, indicatori sau raportare",
             "major": false,
             "article": "art. 4 alin. (2)"
           },
           {
-            "text": "„Domeniu strategic prioritar” nu aduce nicio prioritate bugetară, procedurală sau de avizare",
+            "text": "Greșeală de acord: „acesta” ar trebui să se refere la strategie",
+            "major": false,
+            "article": "art. 4 alin. (2)"
+          },
+          {
+            "text": "Obiectivele nu au surse de finanțare, beneficiari, criterii sau autoritate responsabilă",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Eticheta „domeniu strategic prioritar” nu aduce prioritate la finanțare sau proceduri speciale",
             "major": false,
             "article": "art. 1"
+          },
+          {
+            "text": "Definiția turismului balnear e largă și nu mai cere resurse terapeutice dovedite",
+            "major": false,
+            "article": "art. 2 lit. a)"
           }
         ],
         "good": [
           {
-            "text": "Nicio taxă, sancțiune, autorizare sau raportare nouă pentru hoteluri, baze de tratament, turiști",
+            "text": "Nu impune cetățenilor sau firmelor obligații, taxe, avize ori sancțiuni",
             "major": true,
             "article": null
           },
           {
-            "text": "Stațiunile sunt definite prin trimitere la OG 109/2000, fără definiții paralele",
+            "text": "Preia definiția stațiunilor din OG nr. 109/2000, fără să schimbe atestarea",
             "major": false,
             "article": "art. 2 lit. b)"
           },
           {
-            "text": "Obiectivele vizează cercetare, investiții în infrastructură, calitatea serviciilor și promovare",
+            "text": "Nu are impact bugetar direct",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Obiectivele acoperă cercetare, investiții, calitatea serviciilor și promovarea stațiunilor",
             "major": false,
             "article": "art. 3"
           }
@@ -258,13 +285,19 @@
         "partial": false
       },
       "diff": {
-        "added": 11,
-        "removed": 10,
-        "same": 0.31
+        "added": 6,
+        "removed": 6,
+        "same": 0.63
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:55:20.913Z"
+      "schema": 4,
+      "basis": {
+        "a": "de9aef810436e554",
+        "b": "9cc3c2ab3a3b8594",
+        "findings": "9c277fe7c0cc231f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:21:56.810Z"
     }
   ]
 }

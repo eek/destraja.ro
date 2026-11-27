@@ -1,22 +1,28 @@
 {
   "slug": "plx-129-2026",
   "billId": "PL-x 129/2026",
-  "updatedAt": "2026-10-29T12:40:35.738Z",
+  "updatedAt": "2026-11-26T20:46:16.868Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L027FG.PDF",
       "source": "senat.ro",
-      "riskScore": 1.7,
+      "riskScore": 1.5,
       "riskLevel": "green",
       "plainTitle": "29 decembrie devine zi de comemorare a victimelor Mișcării Legionare",
-      "summaryTlDr": "Lege simbolică și benignă. Instituie o zi de comemorare fără obligații, taxe sau sancțiuni, iar tot ce prevede este facultativ («pot»). Singura problemă practică: data cade în vacanța de iarnă, așa că partea educativă din școli riscă să rămână pe hârtie.",
+      "summaryTlDr": "Lege simbolică și benignă: instituie o zi de comemorare fără nicio obligație, sancțiune sau cost impus cetățenilor ori firmelor. Toate măsurile sunt facultative («pot»), iar singurele probleme sunt de redactare.",
       "scores": {
-        "agy": 1,
-        "claude": 2,
+        "agy": null,
+        "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "29 decembrie devine zi națională de comemorare a victimelor Mișcării Legionare",
-      "summaryTlDr": "Lege simbolică și benignă: creează o zi de comemorare care nu este zi liberă, nu are sancțiuni și nu impune nicio obligație, pentru că totul e formulat cu „pot”. Problemele sunt doar de redactare și de calendar: 29 decembrie cade în vacanța de iarnă, deci partea educativă riscă să rămână pe hârtie.",
+      "plainTitle": "29 decembrie devine zi de comemorare a victimelor Mișcării Legionare",
+      "summaryTlDr": "Lege simbolică, benignă și declarativă: instituie o zi comemorativă care nu este liberă, iar măsurile sunt doar facultative. Nu creează obligații, taxe sau sancțiuni pentru cetățeni ori firme. Rămân doar două mici probleme de redactare: denumirea ambiguă a zilei și o greșeală de tipar.",
       "scores": {
-        "agy": 1,
-        "claude": 2,
+        "agy": 2,
+        "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,17 +47,39 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: se actualizează doar numele ministerului care recomandă activități școlare",
-      "summary": "Forma adoptată de Senat reia aproape cuvânt cu cuvânt forma inițiatorului: activitățile rămân facultative, fără obligații, iar ziua nu e liberă. Se schimbă doar numele ministerului, acum „Ministerul Educației și Cercetării”, plus detalii de redactare.",
+      "headline": "Senatul n-a schimbat fondul: doar numele ministerului actualizat și corecturi de redactare",
+      "summary": "Forma adoptată de Senat are aceleași reguli: ziua rămâne doar comemorativă, nu e liberă și nu obligă pe nimeni. Acum apare numele actual al ministerului, s-a corectat o greșeală la art. 2 și a apărut alta la art. 4.",
       "changes": [
         {
-          "title": "Se schimbă numele ministerului care recomandă activități școlare",
-          "text": "La art. 3 alin. (1), ministerul care poate recomanda școlilor activități tematice se numește acum „Ministerul Educației și Cercetării”, nu „Ministerul Educației”. Rolul lui rămâne același.",
+          "title": "Ministerul apare cu numele actual",
+          "text": "La art. 3 alin. (1), ministerul care poate recomanda școlilor activități tematice e numit acum „Ministerul Educației și Cercetării”. E aceeași instituție, iar recomandarea rămâne opțională.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 3 alin. (1)",
-          "before": "Ministerul Educației poate recomanda unităților de învățământ",
-          "after": "Ministerul Educației și Cercetării poate recomanda unităților de învățământ",
+          "article": "art. 3",
+          "before": "Ministerul Educației poate recomanda unităților de învățământ introducerea unor activități educative tematice",
+          "after": "Ministerul Educației și Cercetării poate recomanda unităților de învățământ introducerea unor activități educative tematice",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Greșeală nouă de redactare la art. 4",
+          "text": "La art. 4, „activități organizate” a devenit „activități organize”. Sensul nu se schimbă, dar textul trebuie corectat în comisie.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. 4",
+          "before": "conferințe, activități organizate în conformitate cu prevederile art. 2 alin (1)",
+          "after": "conferințe, activități organize în conformitate cu prevederile art.2 alin.(1)",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Corectată greșeala din numele Administrației Prezidențiale",
+          "text": "La art. 2 alin. (1), „Prezidentțială” a fost corectat în „Prezidențială”. Lista instituțiilor care pot organiza manifestări rămâne aceeași.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 2",
+          "before": "Parlamentul, Administrația Prezidentțială, Guvernul",
+          "after": "Parlamentul, Administrația Prezidențială, Guvernul",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -57,48 +87,64 @@
       "remaining": {
         "problems": [
           {
-            "text": "29 decembrie cade în vacanță; legea nu spune când se țin activitățile școlare",
+            "text": "Drapelul în bernă „conform legii”, fără trimitere precisă la legea aplicabilă",
             "major": false,
-            "article": "art. 3 alin. (1)"
+            "article": "art. 2"
           },
           {
-            "text": "Drapelul în bernă „conform legii”: nu se spune ce normă și cine decide",
-            "major": false,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Greșeală de redactare: „activități organize” în loc de „organizate”",
+            "text": "Greșeala „activități organize” în loc de „activități organizate”",
             "major": false,
             "article": "art. 4"
+          },
+          {
+            "text": "Terminologie neunitară: victimele legionarilor, Mișcarea Legionară, extremismul legionar",
+            "major": false,
+            "article": "art. 1, 2, 4"
           }
         ],
         "good": [
           {
-            "text": "Ziua nu este liberă, deci nu costă nimic angajatorii și IMM-urile",
+            "text": "Ziua nu este liberă legală, deci nu schimbă salariile sau programul de lucru",
             "major": true,
             "article": "art. 5"
           },
           {
-            "text": "Autoritățile și școlile pot organiza activități, dar nu sunt obligate și nu riscă sancțiuni",
+            "text": "Doar formula „pot”: fără obligații, termene sau sancțiuni pentru nimeni",
             "major": true,
-            "article": "art. 2, 3 și 6"
+            "article": "art. 2–4, 6"
           },
           {
-            "text": "Televiziunea, radioul public și AGERPRES nu sunt obligate să difuzeze, independența editorială rămâne",
+            "text": "SRTV, SRR și AGERPRES își păstrează libertatea editorială",
             "major": false,
             "article": "art. 4"
+          },
+          {
+            "text": "Sprijinul financiar e opțional și se acordă doar în condițiile legii",
+            "major": false,
+            "article": "art. 6"
+          },
+          {
+            "text": "Ministerul de resort apare cu denumirea actuală",
+            "major": false,
+            "article": "art. 3"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 9,
-        "removed": 10,
-        "same": 0.18
+        "added": 7,
+        "removed": 7,
+        "same": 0.42
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:39:34.365Z"
+      "schema": 4,
+      "basis": {
+        "a": "ec8486d7db5b9a67",
+        "b": "64167eaa4d3215b1",
+        "findings": "c7637865f28f5dcd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:46:16.868Z"
     }
   ]
 }

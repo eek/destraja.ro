@@ -2,7 +2,7 @@
   "billId": "PL-x 409/2026",
   "slug": "plx-409-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:41:23.436Z",
+  "updatedAt": "2026-11-27T10:19:21.429Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "2f1a814c8203a634"
   },
   "consensus": {
-    "riskScore": 6.5,
-    "riskLevel": "yellow",
+    "riskScore": 7,
+    "riskLevel": "red",
     "plainTitle": "Centru de apărare cibernetică pentru energie la Ministerul Energiei, scos de sub regulile de salarizare și austeritate",
     "summaryTlDr": "Ideea e bună și întârziată: energia are nevoie de o echipă proprie de răspuns la atacuri cibernetice, iar România trebuia să numească din decembrie 2024 autoritatea cerută de Regulamentul (UE) 2024/1366. Textul vine însă la pachet cu salarii fixate prin ordin de ministru, fără plafon, scutiri de la măsurile de austeritate, stimulente pentru tot personalul Fondului pentru modernizare, contracte de muncă dezavantajoase și puteri vagi de acces la datele companiilor din energie.",
     "initiatorClaim": "Expunerea de motive e un PDF scanat. În preambulul legii, inițiatorii invocă atacurile ransomware asupra DEER și Rompetrol, războiul din Ucraina și marile proiecte energetice care vor fi puternic digitalizate. Vor un centru sectorial cu specialiști plătiți la nivelul pieței, care să monitorizeze și să apere companiile din energie, și desemnarea autorității cerute de Regulamentul delegat (UE) 2024/1366, ca România să evite sancțiuni.",
     "realityCheck": "Legea înființează la Ministerul Energiei o direcție generală (CRISCE) cu trei roluri: centru de securitate sectorial, CSIRT pentru energie după autorizarea DNSC și autoritate competentă pentru Regulamentul 2024/1366. Centrul e finanțat din dobânzile banilor Fondului pentru modernizare și din tarifele plătite de firmele care nu primesc serviciile gratuit. Personalul e angajat numai pe contracte temporare, prelungibile fără limită, cu salarii stabilite prin ordin de ministru. Cine pleacă plătește o despăgubire de 12 salarii medii brute, iar scara de evaluare retrogradează chiar și nota 4,50 din 5. În același text sunt strecurate stimulente fără plafon pentru toți funcționarii care gestionează Fondul pentru modernizare și scutiri de la măsurile de austeritate din 2023-2025. Puterile CRISCE asupra datelor companiilor private sunt descrise larg, fără limite clare.",
     "affectedGroups": [
-      "IT & AI",
-      "Angajați & HR",
+      "Toți cetățenii",
       "IMM & Antreprenori",
-      "Justiție & Drepturi Civile"
+      "IT & AI",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. 13 pct. 1 și 3, art. 16 (OUG 60/2022)",
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 105640,
+      "sourceEndMarker": "SF-A0A92B19",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Centru cibernetic în energie cu monopol Rasirom, salarii fără plafon și stimulente ascunse",
+      "verdictShort": "Sub pretextul necesar al securității cibernetice din energie, proiectul livrează fără licitație implementarea către R.A. Rasirom, lasă salariile și stimulentele la pixul ministrului și introduce clauze abuzive de muncă. Costurile auditurilor pot ajunge direct în facturile la energie ale populației.",
+      "initiatorClaim": "Inițiatorii susțin că înființează un centru sectorial de securitate cibernetică (CRISCE) în Ministerul Energiei pentru a proteja infrastructura critică de atacuri (inclusiv în contextul războiului din Ucraina) și pentru a desemna autoritatea cerută de Regulamentul UE 2024/1366.",
+      "realityCheck": "Pe lângă structura CSIRT, proiectul numește direct prin lege R.A. Rasirom (regia SRI) ca unic integrator, ocolind achizițiile publice obișnuite, și introduce pe ușa din dos stimulente financiare neplafonate din Fondul pentru Modernizare pentru funcționarii Ministerului Energiei și ai organismelor delegate (cu ordin de plată în 10 zile). În plus, permite salarizarea discreționară prin ordin de ministru, pune o penalitate de 12 salarii medii brute angajaților care demisionează și retrogradează personalul chiar și la nota 4,50 din 5.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Monopol legal fără licitație (Art. 9 alin. 7): proiectul desemnează nominal Regia Autonomă «Rasirom» ca unic contractor-integrator pentru dotarea și operaționalizarea CRISCE (clădire dedicată, SIEM, XDR, SOAR, servere), calificând structura drept infrastructură de securitate națională pentru a folosi regimul derogatoriu al OUG 114/2011.",
+        "Stimulente ascunse și eliminarea restricției pentru mașini în OUG 60/2022 (Art. 13 pct. 1 și 3, Art. 16): spre deosebire de legea în vigoare, proiectul adaugă stimulente financiare neplafonate (cu derogare de la Legea 153/2017) pentru personalul care gestionează Fondul pentru Modernizare în Ministerul Energiei și organismele delegate (Transporturi și Agricultură), cu termen de aplicare de 10 zile, și elimină regula actuală de la art. 8 alin. (2) lit. h) care obliga ca achiziția de autovehicule să se facă exclusiv din dobânzi.",
+        "Salarizare discreționară și exceptări bugetare în cascadă (Art. 6, Art. 7, Art. 14, Art. 17–18): salariile și diurnele CRISCE se stabilesc exclusiv prin ordin al ministrului energiei, fără plafon legal și cu derogare de la Legea 153/2017, Legea 296/2023 (punând Ministerul Energiei pe lista excepțiilor rezervate acum CCR sau Administrației Prezidențiale), OUG 34/2023, OUG 107/2024 și OUG 156/2024; comisiile de concurs și evaluare primesc 50% din salariul minim per procedură.",
+        "Clauze abuzive și erori grave în raporturile de muncă (Art. 3 alin. 5, Art. 4 alin. 10–11): angajații care își dau demisia înainte de termen trebuie să plătească statului 12 salarii medii brute (fără legătură cu costuri reale de pregătire), iar la evaluarea anuală nota cuprinsă între 2,51 și 4,50 inclusiv atrage trecerea în nivelul profesional imediat inferior.",
+        "Conflict de interese comercial-reglementator și costuri în facturi (Art. 5, Art. 8): CRISCE este simultan autoritate de reglementare/audit (cu acces continuu la rețelele OT/ICS ale firmelor private și atribuții de «atacuri» și «inginerie socială») și prestator contra cost de servicii cibernetice; conform Art. 8 alin. (3), costurile plătite CRISCE pentru audit se recuperează prin tarifele de rețea, ajungând în facturile consumatorilor."
+      ],
+      "blindSpotsCaught": "Cea mai subtilă capcană stă la final, în Art. 13 și Art. 16: sub umbrela unei legi de securitate cibernetică, se modifică OUG 60/2022 pentru a crea stimulente financiare neplafonate din Fondul pentru Modernizare pentru trei ministere (Energia, Transporturile și Agricultura), fiind singura măsură cu termen fulger de 10 zile (față de 45–120 zile pentru operaționalizarea CRISCE), iar la achiziția de autovehicule se șterge discret condiția actuală a finanțării exclusiv din dobânzi. În plus, textul are vicii grave de redactare (Art. 4 alin. 10 retrogradează angajații și la nota 4,50/5, iar Art. 1 alin. 5, Art. 2 alin. 4 și Art. 15 alin. 1 fac trimiteri greșite).",
+      "constitutionalityNote": "Proiectul prezintă riscuri majore de neconstituționalitate: (1) Art. 1 alin. (5) (claritate și previzibilitate) este încălcat de salarizarea și stimulentele neplafonate prin ordin de ministru (Art. 7, Art. 13 pct. 3), de retrogradarea absurdă la nota 4,50/5 (Art. 4 alin. 10) și de trimiterile normative eronate; (2) Art. 41 alin. (1) și Art. 53 (libertatea muncii și proporționalitatea) sunt afectate de despăgubirea automată de 12 salarii medii brute la demisie (Art. 3 alin. 5); (3) Art. 73 alin. (3) lit. p) (rezerva de lege organică pentru raporturile de muncă) este eludat prin delegarea către ordin de ministru a criteriilor de evaluare care pot duce la concediere (Art. 4 alin. 1); (4) atribuțiile de acces la rețele private, «atacuri» și «inginerie socială» (Art. 5) lipsesc de garanții procedurale în raport cu Art. 26 și Art. 44.",
+      "euLawNote": "Deși desemnarea autorității competente pentru Regulamentul delegat (UE) 2024/1366 este obligatorie (termenul UE a expirat la 13 decembrie 2024), mijloacele alese intră în coliziune cu Dreptul UE: desemnarea prin lege a R.A. Rasirom ca unic integrator (Art. 9 alin. 7) încalcă probabil Directivele 2014/24/UE și 2009/81/CE și jurisprudența CJUE pe art. 346 TFUE (infrastructura energetică civilă nu justifică automat eliminarea concurenței); dublul rol de reglementator/auditor și prestator comercial (Art. 8) distorsionează piața serviciilor de cybersecurity (art. 106–107 TFUE); finanțarea CRISCE, a stimulentelor și a autovehiculelor din sumele/dobânzile Fondului pentru Modernizare riscă neeligibilitate și corecții pe Directiva 2003/87/CE (EU ETS). Ordinele comune privind cerințele pentru furnizorii TIC (Art. 5 alin. 5 lit. r–s) pot necesita notificare TRIS (Directiva 2015/1535) dacă impun specificații tehnice suplimentare normelor UE.",
+      "senatForm": {
+        "articleRef": "Art. 3(5), 4(10), 7, 9(7), 13 pct. 3 și 16",
+        "proposalContent": "Se elimină: (1) penalitatea de 12 salarii medii la demisie (art. 3 alin. 5); (2) desemnarea nominală a R.A. Rasirom ca integrator unic (art. 9 alin. 7); (3) stimulentele din OUG 60/2022 (art. 13 pct. 3 și art. 16). La art. 7, salarizarea se stabilește prin lege, cu plafon clar. La art. 4 alin. 10, retrogradarea se aplică doar sub nota 3,00.",
+        "argumentation": "Desemnarea prin lege a Rasirom încalcă regulile UE de achiziții publice și concurență. Penalitatea de 12 salarii încalcă libertatea muncii (art. 41 Constituție), iar retrogradarea la nota 4,50/5 este absurdă. Salarizarea și stimulentele neplafonate prin ordin de ministru încalcă art. 1 alin. 5 Constituție și riscă corecții UE pe Fondul pentru Modernizare.",
+        "otherComments": "Separați clar rolul de reglementator/auditor de cel comercial (art. 8) pentru a elimina conflictul de interese și transferul costurilor în facturile populației. Corectați trimiterile eronate din art. 1(5), art. 2(4) și art. 15(1) și eliminați referirea la inginerie socială fără garanții procedurale (art. 5 alin. 4 lit. t)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -157,7 +189,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:41:23.436Z",
+      "replacedAt": "2026-11-27T10:19:21.429Z",
       "reasons": [
         "metoda"
       ]

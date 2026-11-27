@@ -2,7 +2,7 @@
   "billId": "Pl-x 4/2026",
   "slug": "plx-4-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:46:32.568Z",
+  "updatedAt": "2026-11-27T10:24:01.896Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "bb8bbb156ab9eaf7"
   },
   "consensus": {
-    "riskScore": 6.5,
-    "riskLevel": "yellow",
+    "riskScore": 7,
+    "riskLevel": "red",
     "plainTitle": "Centrale noi pe cărbune, permise „pentru securitate națională” cu avizul CSAT",
     "summaryTlDr": "Sub eticheta securității naționale, proiectul deschide o portiță largă pentru centrale noi pe lignit și huilă. Ele ar fi aprobate de CSAT fără criterii și scoase de sub toate regulile de decarbonizare. Textul e redactat haotic și intră în conflict cu dreptul UE și cu angajamentele din PNRR.",
     "initiatorClaim": "Inițiatorii spun că războiul din Ucraina, atacurile asupra rețelelor energetice și prețurile mari cer centrale pe cărbune de rezervă pentru crize, mobilizare și război. Mai susțin că OUG 108/2022 interzice neconstituțional chiar și exploatarea cărbunelui în scop neenergetic.",
     "realityCheck": "Noul art. 2 extinde interdicția la antracit și turbă și elimină excepția pentru licențele emise înainte de iulie 2022. În schimb, golește interdicția pentru lignit și huilă prin opt excepții: lit. c) acoperă orice amenințare din Legea 51/1991, iar lit. f) și g) trimit una la alta. Singurul filtru e un aviz conform CSAT dat în 30 de zile, fără criterii, iar centralele aprobate scapă fără limită de timp de toate celelalte prevederi ale OUG 108/2022. Alin. (2) rezolvă o problemă care nu mai există: art. 2 în vigoare, modificat prin Legea 334/2022, interzice doar centralele noi, nu și exploatarea cărbunelui.",
     "affectedGroups": [
       "Agricultură & Mediu",
-      "Toți cetățenii",
       "IMM & Antreprenori",
+      "Toți cetățenii",
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 87174,
+      "sourceEndMarker": "SF-036658B1",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Portiță permanentă pentru termocentrale noi pe cărbune, cu aviz CSAT și risc major pentru banii din PNRR",
+      "verdictShort": "Sub pretextul securității naționale și al utilizării neenergetice a cărbunelui, proiectul golește de conținut OUG 108/2022 prin excepții extrem de largi și exceptează noile termocentrale de la toate celelalte reguli de decarbonizare. În plus, transformă CSAT într-un filtru discreționar pentru licențe comerciale și expune România riscului de reversare a Jalonului 119 din PNRR.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul asigură securitatea energetică în contextul războiului din Ucraina și al riscurilor geopolitice, permițând capacități de rezervă pe cărbune în situații excepționale. Totodată, afirmă că forma actuală a OUG 108/2022 ar interzice neconstituțional exploatarea cărbunelui în scopuri neenergetice (farmaceutice, chimice, construcții).",
+      "realityCheck": "În realitate, art. 2 în vigoare interzice doar punerea în funcțiune de noi capacități de producere a energiei electrice pe bază de lignit sau huilă, nu și exploatarea lor în scop neenergetic — premisa neconstituționalității din expunerea de motive fiind falsă. Proiectul elimină tacit excepția actuală pentru capacitățile deja licențiate înainte de OUG 108/2022, dar deschide portițe uriașe pentru termocentrale noi inclusiv pentru «electromobilitate», «interconexiuni» sau «servicii publice descentralizate», condiționate de un aviz conform al CSAT. Cel mai grav, alin. (7) scoate complet aceste capacități de sub restul OUG 108/2022, ceea ce înseamnă că nu li se mai aplică calendarul de eliminare a cărbunelui sau restricția de a funcționa doar în crize.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 2 alin. (7) scutește complet noile capacități pe cărbune autorizate prin excepție de aplicarea «celorlalte dispoziții» din OUG 108/2022, eliminând pentru acestea termenele de decarbonizare și obligația de a opera strict ca rezervă de criză.",
+        "Art. 2 alin. (3) lit. f)-h) extinde excepțiile mult dincolo de război sau urgențe reale, incluzând «electromobilitatea», «energia variabilă și flexibilă», «interconexiunile» și «consumul dispecerizabil», cu trimiteri circulare între lit. f) și g).",
+        "Art. 2 alin. (5)-(6) instituie un aviz conform obligatoriu al CSAT (cu termen de 30 de zile) pentru emiterea licențelor și permiselor de prospectare și punere în funcțiune, fără criterii obiective, creând un filtru opac și potențial anticoncurențial pe piața energiei.",
+        "Art. 2 alin. (1) elimină tăcut excepția tranzitorie în vigoare pentru capacitățile care aveau licențe/permise emise anterior OUG 108/2022 și extinde interdicția la antracit și turbă, în timp ce proiectul păstrează eronat un preambul de ordonanță de urgență copiat mot-à-mot."
+      ],
+      "blindSpotsCaught": "Trei capcane majore ascunse în text: (1) Alin. (7) decuplează noile termocentrale de întregul regim al OUG 108/2022 — odată aprobate sub o umbrelă vagă precum «prevenirea amenințărilor la securitatea națională» sau «electromobilitate», ele pot funcționa comercial pe termen nelimitat; (2) Prin rescrierea integrală a art. 2, dispare protecția actuală pentru capacitățile licențiate înainte de iulie 2022; (3) Textul are vicii grave de tehnică legislativă: preambulul cere «adoptarea unei ordonanțe de urgență» deși actul este lege a Parlamentului, partea introductivă a alin. (3) menționează doar lignit și huilă în timp ce lit. a), e) și alin. (4)-(7) adaugă antracit și turbă, iar lit. f) trimite circular la lit. c)-g) și lit. g) înapoi la c)-f).",
+      "constitutionalityNote": "Vulnerabilități majore față de Constituție: (1) Art. 1 alin. (5) — lipsă severă de claritate, previzibilitate și rigoare legislativă (preambul de OUG într-o lege, trimiteri circulare între lit. f și g, contradicție privind tipurile de cărbune între alin. 3 și alin. 4-7, noțiuni confuze precum «stocarea energiei pe bază de huilă»); (2) Art. 15 alin. (2) — suprimarea excepției existente pentru capacitățile licențiate anterior OUG 108/2022 afectează securitatea juridică și drepturile câștigate; (3) Art. 119 și Art. 21/52 — implicarea CSAT ca autoritate de avizare conformă în proceduri comerciale de licențiere energetică, într-un termen legal impus de 30 de zile, excedează rolului constituțional de coordonare strategică al CSAT și poate bloca accesul efectiv la justiție administrativă din cauza regimului clasificat/discreționar al actelor CSAT.",
+      "euLawNote": "Risc critic de încălcare a Regulamentului (UE) 2021/241 (MRR/PNRR): OUG 108/2022 reprezintă legislația de îndeplinire a Jalonului 119 (Componenta C6 Energie — eliminarea cărbunelui). Permisiunea de a construi noi termocentrale pe cărbune scutite integral de restul OUG 108/2022 (alin. 7) riscă să declanșeze mecanismul de reversare a jaloanelor (art. 24 MRR), cu suspendarea sau recuperarea fondurilor europene. În plus, interacționează negativ cu Regulamentul (UE) 2019/943 (limitări de emisii pentru mecanisme de capacitate), Legea europeană a climei (Reg. 2021/1119), regimul ETS și normele privind ajutoarele de stat (art. 107-108 TFUE), iar trimiterea la standardele BAT din Directiva 2010/75/UE (alin. 4) nu neutralizează aceste riscuri. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt direct aplicabile, însă filtrul discreționar al CSAT contravine principiilor de proporționalitate și nediscriminare pe piața internă a energiei.",
+      "senatForm": {
+        "articleRef": "Art. unic, Art. 2 alin. (3)-(7) OUG 108/2022",
+        "proposalContent": "Se elimină preambulul de OUG, art. 2 alin. (3) lit. f)-h) și alin. (5)-(7). La alin. (1) se menține excepția capacităților licențiate anterior OUG 108/2022. Capacitățile pentru situații excepționale (lit. a-e) pot funcționa strict ca rezervă tehnică, activate temporar doar pe durata crizelor declarate legal, fără derogare de la restul OUG 108/2022.",
+        "argumentation": "Forma actuală încalcă art. 1 alin. (5) și art. 15 alin. (2) din Constituție prin norme neclare, trimiteri circulare (lit. f-g) și eliminarea retroactivă a licențelor anterioare. Transformarea CSAT în avizator comercial (alin. 5) excedează art. 119, iar exceptarea totală din alin. (7) riscă reversarea Jalonului 119 PNRR și pierderea de fonduri europene.",
+        "otherComments": "Solicităm avizul Ministerului Energiei, MIPE (impact PNRR), Consiliului Concurenței și Consiliului Legislativ înainte de raport. De asemenea, clarificarea exploatării neenergetice (alin. 2) trebuie corectată gramatical („deservesc”), fără a deschide portițe permanente pentru termocentrale noi pe cărbune în afara calendarului de decarbonizare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +177,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:46:32.568Z",
+      "replacedAt": "2026-11-27T10:24:01.896Z",
       "reasons": [
         "reluare"
       ]

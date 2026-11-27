@@ -2,7 +2,7 @@
   "billId": "Pl-x 530/2026",
   "slug": "plx-530-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:48:15.438Z",
+  "updatedAt": "2026-11-27T10:21:29.667Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "29446a7790ee0699"
   },
   "consensus": {
-    "riskScore": 6.5,
+    "riskScore": 6.7,
     "riskLevel": "yellow",
     "plainTitle": "Declarațiile de avere nu mai sunt publice: doar un rezumat pe tranșe, pentru o parte din funcții",
     "summaryTlDr": "Un pachet în mare parte tehnic, util pe digitalizare și pe urmarea Deciziei CCR nr. 297/2025. Strecoară însă două slăbiri serioase: soțul/soția dispare din declarații, iar aleșii locali nu mai pot fi în conflict de interese când adoptă acte normative precum bugetul sau taxele locale.",
     "initiatorClaim": "Inițiatorii spun că armonizează legile integrității (ANI, declarații de avere, incompatibilități, PREVENT) și pun legislația în acord cu Decizia CCR nr. 297/2025 privind publicarea declarațiilor. Vor și să îndeplinească jalonul 431 din PNRR, prin digitalizare și proceduri mai clare.",
     "realityCheck": "Obligația de declarare rămâne, iar procesul trece integral pe e-DAI. Publicul nu mai vede declarațiile, ci doar un rezumat generat automat, cu valori pe tranșe, pentru o listă de funcții mai îngustă decât lista celor obligați să declare. Pe lângă ce cerea CCR, noile formulare nu-l mai cuprind pe soț/soție, aleșii locali sunt scutiți de conflict de interese la orice act normativ, iar art. XI ține regimul vechi pentru faptele anterioare, inclusiv acolo unde legea nouă e mai blândă.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile",
       "Toți cetățenii",
+      "Justiție & Drepturi Civile",
       "Angajați & HR",
-      "IMM & Antreprenori"
+      "Sănătate & Educație"
     ],
     "senatForm": {
       "articleRef": "L. 176/2010, art. 3 alin. (2) și anexele 1-2",
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 128211,
+      "sourceEndMarker": "SF-C4968077",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Secretizarea declarațiilor de avere și portițe majore în sancțiunile de integritate",
+      "verdictShort": "Sub pretextul punerii în acord cu Decizia CCR nr. 297/2025 și al Jalonului PNRR 431, proiectul taie masiv transparența publică, înjumătățește interdicțiile de 3 ani și introduce exonerări periculoase la conflictele de interese.",
+      "initiatorClaim": "Inițiatorii susțin că armonizează legislația de integritate (Legile 144/2007, 176/2010, 161/2003, 184/2016) pentru îndeplinirea Jalonului PNRR 431, digitalizarea prin e-DAI și respectarea Deciziei CCR nr. 297/2025 fără a diminua eficiența controlului.",
+      "realityCheck": "Deși aduce măsuri utile (amenzi pentru ignorarea PREVENT, incompatibilități pentru administratorul public și consilierii locali din ADI/ADR), legea scoate complet din zona publică averile magistraților, ale funcționarilor cu atribuții de control/fonduri UE și ale șefilor băncilor de stat, înlocuind declarațiile celorlalți cu grile opace. Totodată, exonerează aleșii locali de conflict de interese la acte normative, permite reducerea automată cu până la 50% a interdicției de 3 ani și deschide 3 ani de transferuri fără concurs la ANI.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile",
+        "Angajați & HR",
+        "Sănătate & Educație",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Secretizare mult peste cerința CCR (Art. II pct. 2 și 25 – art. 2 alin. 4-10 și Anexa 5 din Legea 176/2010): declarațiile complete nu se mai publică și exclud soții; din publicarea chiar și trunchiată („declarația de interese financiare”) dispar complet judecătorii, procurorii, funcționarii publici și de control (ANAF, poliție, vamă), auditorii Curții de Conturi, personalul pe fonduri UE și conducerile băncilor de stat. Anexa 5 ascunde județul imobilelor, comasează conturile/cash-ul/cripto într-un singur prag, omite numele firmelor la participații și împrumuturile acordate, iar datele se șterg după 5 ani (1 an la candidați).",
+        "Imunitate totală la conflict de interese pentru acte normative locale (Art. V – art. 228 alin. 1² din OUG 57/2019): aleșii locali nu mai pot fi în conflict de interese când emit sau votează acte administrative cu caracter normativ, lăsând descoperite hotărârile de urbanism (PUG), taxele, scutirile sau subvențiile locale care pot avantaja direct familia sau firmele lor.",
+        "Slăbirea sancțiunilor și a interdicțiilor (Art. II pct. 18-19 – art. 25 alin. 2³ din Legea 176/2010): interdicția fixă de 3 ani devine „până la 3 ani” și se reduce automat cu 10% + 20% + 20% (până la 50%, adică 1,5 ani) în lipsa unor sancțiuni anterioare recente sau pentru incompatibilități sub 6 luni; în plus, Art. III pct. 5 (art. 82¹ din Legea 161/2003) restrânge interdicția parlamentarilor-avocați doar la siguranță națională și genocid/crime de război, lăsând neacoperite cauzele de corupție.",
+        "Transferuri fără concurs la ANI timp de 3 ani (Art. X) și restricție excesivă pentru funcționarii suspendați (Art. III pct. 21 – art. 94 alin. 2⁴ din Legea 161/2003): inspectorii de integritate pot fi numiți prin transfer pe 36 de luni dacă nu se ocupă posturi sau concursurile sunt suspendate, iar funcționarii publici cu raport de serviciu suspendat au interdicția de a lucra chiar și în organizații internaționale sau companii de stat.",
+        "Măsuri pozitive reale: introducerea de amenzi pentru nerespectarea Sistemului PREVENT (Art. IV pct. 7 – art. 9¹ din Legea 184/2016), extinderea regimului primarilor la administratorul public (Art. III pct. 19 – art. 93¹), incompatibilitatea consilierilor locali angajați în ADI/ADR sau consilieri personali (Art. III pct. 13), excepția umanitară pentru asistenții personali ai persoanelor cu handicap grav (Art. III pct. 14) și garanțiile stricte pentru interimatul secretarului general al ANI (Art. I pct. 1)."
+      ],
+      "blindSpotsCaught": "Proiectul conține defecte grave de tehnică legislativă trecute cu vederea: (1) Art. II pct. 22 (art. 29 alin. 6 Legea 176/2010) leagă nulitatea absolută a actelor încheiate cu încălcarea interdicției de 3 ani de „alin. (4)” (nesancționarea de către șef) în loc de „alin. (5)” (încălcarea interdicției), riscând blocarea nulității în instanță; (2) Anexa 5 Cap. II lit. K cere „valoarea raportată la salariul minim”, dar pragurile sunt scrise în EURO, iar chiria/drepturile de autor sunt dublate între lit. J și K; (3) Art. 2 alin. (8) lit. a) pct. 2 permite publicarea județului imobilelor, dar tabelul din Anexa 5 conține doar „Țară”; (4) Art. X permite transfer fără concurs invocând simultan art. 18 alin. (2) din Legea 144/2007, care impune expres concursul; (5) Art. VI (încetarea mandatului la rapoartele rămase definitive după intrarea în vigoare) contrazice direct Art. XI (aplicare exclusivă faptelor comise ulterior).",
+      "constitutionalityNote": "Vulnerabilități serioase față de Art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): trimiterea eronată din art. 29 alin. (6) la alin. (4) în loc de alin. (5), contradicția dintre Art. VI și Art. XI privind aplicarea în timp (plus ignorarea principiului legii contravenționale mai favorabile din Art. 15 alin. 2), contradicția internă a Art. X și erorile din Anexa 5. Totodată, ficțiunea comunicării actelor prin e-DAI la 15 zile de la încărcare fără dovada citirii (art. 2¹ alin. 8) afectează dreptul la apărare (Art. 21 și 24), iar interdicția aplicată funcționarilor publici suspendați de a lucra în organizații internaționale sau companii de stat (art. 94 alin. 2⁴) ridică probleme de proporționalitate față de dreptul la muncă (Art. 41 și Art. 53). Crearea funcției de secretar general al ANI – înalt funcționar public numit după Codul administrativ – trebuie atent delimitată pentru a nu afecta autonomia autorității (Art. 117 alin. 3).",
+      "euLawNote": "Directiva (UE) 2015/1535 (TRIS) nu este incidentă (e-DAI și SEAP/PREVENT sunt platforme administrative, nu servicii comerciale ale societății informaționale), iar Directiva (UE) 2018/958 nu vizează direct funcția publică, deși testul de proporționalitate și Art. 45 TFUE (libera circulație a lucrătorilor) sunt tensionate de interdicția impusă funcționarilor suspendați de a lucra în organizații internaționale (art. 94 alin. 2⁴). Deși protejarea datelor soților și a adreselor/IBAN-urilor răspunde GDPR și jurisprudenței CJUE (cauza C-184/20), eliminarea completă din transparența publică a magistraților, auditorilor și funcționarilor pe fonduri UE, combinată cu exonerarea actelor normative locale și diluarea sancțiunilor, riscă să contravină angajamentelor din Jalonul PNRR 431, rapoartelor privind statul de drept și obligației de protecție efectivă a intereselor financiare ale UE (Art. 325 TFUE).",
+      "senatForm": {
+        "articleRef": "Art. II pct. 2, 19 și Art. V (Pl-x 530/2026)",
+        "proposalContent": "1. La Art. II pct. 2 (art. 2 alin. 7), reintroducerea magistraților, funcționarilor de control/fonduri UE și șefilor băncilor de stat, cu județul și numele firmelor în Anexa 5. 2. Eliminarea reducerii interdicției din Art. II pct. 19 (art. 25 alin. 2³). 3. Eliminarea imunității pentru acte normative din Art. V (art. 228 alin. 1² Cod administrativ).",
+        "argumentation": "Decizia CCR nr. 297/2025 vizează protecția datelor personale și ale terților, nu secretizarea averilor magistraților, auditorilor și funcționarilor de control. Reducerea automată a interdicției de 3 ani la 1,5 ani slăbește disuasiunea, iar exonerarea actelor normative locale creează o portiță pentru PUG-uri și taxe locale cu dedicație.",
+        "otherComments": "Corectați și trimiterea greșită din Art. II pct. 22 (art. 29 alin. 6 trimite la alin. 4 în loc de alin. 5), eroarea EUR vs. salarii minime din Anexa 5 lit. K, contradicția dintre Art. VI și Art. XI, interdicția excesivă pentru funcționarii suspendați (art. 94 alin. 2⁴) și transferurile fără concurs la ANI pe 36 de luni (Art. X)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -157,7 +189,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:48:15.438Z",
+      "replacedAt": "2026-11-27T10:21:29.667Z",
       "reasons": [
         "metoda"
       ]

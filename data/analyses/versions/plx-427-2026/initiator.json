@@ -2,7 +2,7 @@
   "billId": "PL-x 427/2026",
   "slug": "plx-427-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:01:50.196Z",
+  "updatedAt": "2026-11-27T10:32:21.021Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "7b279e2a557ce5f0"
   },
   "consensus": {
-    "riskScore": 7.5,
+    "riskScore": 7.7,
     "riskLevel": "red",
     "plainTitle": "Lucrătorii străini doar prin agenții autorizate: garanții mari, angajați legați 2 ani de agenție, viză de 300 €",
     "summaryTlDr": "Abuzul pe care îl țintește e real: agenții fantomă, comisioane luate de la lucrători, vize folosite ca bilet spre Vest. Remediul mută însă povara pe firmele mici și pe lucrători: IMM-urile sunt obligate să plătească agenții care blochează 75.000 €, lucrătorul rămâne legat 2 ani de agenție, iar respingerea dosarului nu poate fi atacată în instanță.",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 121668,
+      "sourceEndMarker": "SF-CD5461A0",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Oligopol pentru recrutarea străinilor, taxă de viză de 300 euro și respingeri fără drept de apel",
+      "verdictShort": "Sub pretextul digitalizării și combaterii abuzurilor, OUG nr. 32/2026 blochează recrutarea directă pentru firmele sub 50 de angajați, taie dreptul la justiție la respingerea cererii unice și majorează cu 150% taxa de viză de lungă ședere, virând până la 95% din bani direct la MAE.",
+      "initiatorClaim": "Guvernul susține că vrea să digitalizeze admisia muncitorilor străini prin platforma WorkinRomania.gov.ro, să elimine intermediarii abuzivi, să combată migrația ilegală secundară și traficul de persoane și să alinieze legislația la acquis-ul Schengen și Directiva (UE) 2024/1233.",
+      "realityCheck": "În practică, legea obligă toate IMM-urile cu sub 50 de salariați să recruteze lucrători non-UE (D/AM2) exclusiv prin agenții autorizate cu garanții de minimum 75.000 euro și impune fiecărui angajator să asigure 6 ore/săptămână de cursuri de limba română timp de 6 luni. În paralel, interzice contestarea în instanță a respingerii cererii unice (art. 44 alin. 13 OUG 194/2002), leagă muncitorul timp de 2 ani de aceeași agenție privată la schimbarea jobului și crește taxa pentru orice viză de lungă ședere la 300 euro (până la 95% venit propriu al MAE).",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Eliminarea accesului la justiție (art. 45 pct. 25 -> art. 44 alin. 13 OUG 194/2002): respingerea cererii unice de către IGI sau Ministerul Educației nu poate fi contestată deloc, deși duce automat la inadmisibilitatea vizei și la încetarea de drept a contractului de muncă (art. 46 pct. 4).",
+        "Barieră anticoncurențială pentru IMM-uri (art. 10–13 și art. 25): firmele sub 50 de angajați sau care nu au mai avut străini anul anterior nu pot recruta direct și sunt obligate să plătească agenții de plasare care blochează garanții de 75.000 euro (plus 50.000 euro la fiecare 250 de lucrători); angajatorii autorizați depun 1.000 euro/lucrător.",
+        "Obligație împovărătoare de școlarizare pentru angajatori (art. 7 alin. 1 lit. g și art. 42 alin. 2 lit. a): orice angajator de străini trebuie să asigure cursuri de limba română și integrare culturală cel puțin 6 ore/săptămână timp de 6 luni, sub sancțiunea unei amenzi de 5.000–10.000 lei per lucrător.",
+        "Răspundere obiectivă și confiscări administrative (art. 14, 19, 26, 30, 32): garanția integrală trece la bugetul de stat fără hotărâre judecătorească pentru «situații de exploatare» nedefinite; agenția își pierde autorizația dacă >20% dintre lucrători își pierd șederea în 6 luni sau este suspendată dacă >30% primesc refuz la viză/cerere unică, chiar fără culpă.",
+        "Taxă de viză +150% și buget dedicat la MAE (art. 47 — Titlul IV): taxa pentru toate vizele de lungă ședere (muncă, studii, familie etc.) crește de la 120 la 300 euro, iar 50% (2026) până la 95% (din 2030) din încasări sunt redirecționate prin derogare direct în bugetul MAE."
+      ],
+      "blindSpotsCaught": "În dispozițiile finale și modificările la OUG 194/2002 stau trei chichițe majore: (1) art. 45 pct. 3 (art. 5 alin. 5 OUG 194/2002) permite ministerelor să introducă facilități de intrare și ședere prin simplu memorandum de Guvern — act intern, nepublicat; (2) art. 45 pct. 10 (art. 27 alin. 4 lit. l) are o inversare logică gravă, prevăzând că viza se acordă numai dacă angajatorul NU mai îndeplinește condiția de activitate; (3) art. 52 introduce o fereastră discretă de regularizare până la 31.12.2026 pentru străinii rămași fără ședere legală, iar art. 3 alin. 5 dă acces instituțiilor de securitate națională la datele platformei prin simple protocoale cu MAI.",
+      "constitutionalityNote": "Probleme severe de neconstituționalitate: (1) Art. 44 alin. (13) OUG 194/2002 încalcă frontal art. 21 (accesul liber la justiție), art. 52 și art. 126 alin. (6) din Constituție prin excluderea oricărei căi de atac împotriva respingerii cererii unice; (2) Art. 22 alin. (3) și art. 36 alin. (4) omit sintagma «de drept» și trimiterea la art. 14–15 din Legea nr. 554/2004, blocând suspendarea judiciară a retragerii autorizației; (3) Art. 1 alin. (5) (claritate și previzibilitate) este încălcat de noțiuni nedefinite («situații de exploatare»), trimiteri eronate (art. 12 alin. 8 lit. c, art. 44 alin. 2 Titlul I, art. 53) și inversarea logică din art. 27 alin. (4) lit. l) OUG 194/2002; (4) Art. 115 alin. (4) și (6) sunt tensionate prin folosirea OUG pentru reformă structurală, majorare de taxe, afectarea libertății economice (art. 45) și derogări prin memorandum (art. 108).",
+      "euLawNote": "Deși declară transpunerea Directivei (UE) 2024/1233 (permisul unic), OUG o încalcă în două puncte cheie: art. 44 alin. (13) OUG 194/2002 elimină calea de atac impusă de art. 8 alin. (2) din Directivă și art. 47 din Carta UE, iar art. 40 alin. (4) blochează schimbarea angajatorului timp de 2 ani exclusiv prin aceeași agenție privată (restricție neprevăzută de art. 11 din Directivă). Condiția de cetățenie UE/SEE/Elveția pentru toți acționarii agențiilor (art. 24 alin. 1 lit. e), garanția de 75.000+ euro și intermedierea obligatorie pentru firmele sub 50 de salariați ridică probleme serioase de proporționalitate sub Directiva 2006/123/CE (servicii) și Directiva (UE) 2018/958 (fără un test real de proporționalitate). Art. 3 alin. (5) (acces extins prin protocoale MAI) tensionează GDPR (Reg. UE 2016/679). Directiva (UE) 2015/1535 (TRIS) nu este incidentă direct, platforma fiind un sistem administrativ public.",
+      "senatForm": {
+        "articleRef": "Art. 45 pct. 25 (art. 44 alin. 13 OUG 194/2002)",
+        "proposalContent": "Modificarea art. 44 alin. (13) din OUG nr. 194/2002 (art. 45 pct. 25) astfel: «(13) Soluționarea în sens negativ a cererii unice potrivit alin. (12) se motivează în scris și poate fi contestată în condițiile Legii contenciosului administrativ nr. 554/2004, cu modificările și completările ulterioare.»",
+        "argumentation": "Interzicerea contestării respingerii cererii unice încalcă art. 21, 52 și 126 alin. (6) din Constituție, art. 47 din Carta UE și art. 8 alin. (2) din Directiva (UE) 2024/1233, care garantează calea de atac. Mai mult, respingerea atrage inadmisibilitatea vizei și încetarea de drept a contractului de muncă.",
+        "otherComments": "Solicităm eliminarea pragului de 50 salariați pentru angajarea directă (art. 12 alin. 1 lit. d), a obligației de a schimba angajatorul timp de 2 ani doar prin aceeași agenție (art. 40 alin. 4), a derogărilor prin memorandum guvernamental (art. 5 alin. 5 OUG 194/2002) și corectarea inversării logice de la art. 27 alin. (4) lit. l) OUG 194/2002."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -160,7 +190,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:01:50.196Z",
+      "replacedAt": "2026-11-27T10:32:21.021Z",
       "reasons": [
         "metoda"
       ]

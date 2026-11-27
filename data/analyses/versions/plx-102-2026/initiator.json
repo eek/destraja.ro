@@ -2,7 +2,7 @@
   "billId": "PL-x 102/2026",
   "slug": "plx-102-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:59:22.059Z",
+  "updatedAt": "2026-11-27T10:30:19.319Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "c62e2f9e75706904"
   },
   "consensus": {
-    "riskScore": 6,
+    "riskScore": 6.7,
     "riskLevel": "yellow",
     "plainTitle": "Apă și gunoi: ANRSC decide scumpirile, consiliul local nu mai poate refuza",
     "summaryTlDr": "Sub eticheta «întăririi autorităților locale», proiectul le ia consiliilor locale ultimul cuvânt asupra prețurilor la apă, canal și gunoi și îl dă A.N.R.S.C. și majorității din ADI. Lasă chiar A.N.R.S.C. să ajusteze taxa de salubrizare, în conflict cu art. 139 din Constituție. Are și câștiguri reale pentru consumatori, precum fondul de solidaritate și frâna la scumpiri pentru operatorii ineficienți, dar textul are trimiteri rupte și trebuie reparat în comisii.",
@@ -39,9 +39,9 @@
     "realityCheck": "Proiectul mută puterea asupra tarifelor de la consiliile locale spre A.N.R.S.C. și spre majoritatea din ADI. Orice tarif cere întâi decizia sau avizul conform al A.N.R.S.C. (art. 43 alin. (5) din Legea 51/2006), ajustările ulterioare le aprobă A.N.R.S.C., iar dreptul consiliului de a refuza justificat prețurile propuse de operator e abrogat. Operatorii câștigă previzibilitate, iar consumatorii primesc un fond de solidaritate și o frână la scumpiri pentru operatorii ineficienți. În schimb, comunele pierd controlul asupra facturii locuitorilor, A.N.R.S.C. primește dosarele a mii de localități fără niciun termen de decizie, iar textul trimite la alineate abrogate sau inexistente.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Agricultură & Mediu",
       "IMM & Antreprenori",
-      "Proprietari & Imobiliare"
+      "Proprietari & Imobiliare",
+      "Agricultură & Mediu"
     ],
     "senatForm": {
       "articleRef": "Art. II pct. 7, 10 și 13 (L. 101/2006)",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 174759,
+      "sourceEndMarker": "SF-5A1C5F2B",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Tarifele la apă și taxa de gunoi, mutate de la consiliile locale la ANRSC și ADI",
+      "verdictShort": "Sub pretextul „întăririi autorităților locale”, proiectul le ia acestora controlul asupra tarifelor și chiar al taxei locale de salubrizare, mutându-le neconstituțional la ANRSC și la ADI. Deși aduce măsuri bune contra pierderilor de apă, textul conține erori grave de redactare și o sancțiune disproporționată care poate bloca piața reciclării ambalajelor.",
+      "initiatorClaim": "Inițiatorii susțin că vor să consolideze capacitatea decizională a autorităților locale și a ADI-urilor, să facă tarifele mai previzibile, să protejeze gospodăriile vulnerabile prin fondul de solidaritate și să reducă pierderile de apă la cel mult 20% în 5 ani.",
+      "realityCheck": "În realitate, proiectul golește de conținut votul consiliilor locale: abrogă dreptul lor de a refuza justificat tarifele propuse de operatori, dă ANRSC competența necondiționată de a aproba tarifele și chiar de a modifica taxa locală de salubrizare, iar ADI-urile (asociații de drept privat) pot impune tarife și taxe prin majoritate simplă, fără mandat special, chiar și comunelor care au votat împotrivă. În plus, obligă Ministerul Mediului să retragă automat licența oricărui OIREP care nu semnează contract în 30 de zile cu orice primărie/ADI, iar textul este plin de contradicții interne care ar bloca aplicarea celor trei legi.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Proprietari & Imobiliare",
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Transfer neconstituțional al taxei de salubrizare la ANRSC și ADI: Art. II pct. 7 (art. 11 alin. 4 lit. c^1) și pct. 10 (art. 35 alin. 8 din Legea 101/2006) mută ajustarea și modificarea taxei de salubrizare de la autoritățile locale la ANRSC, la cererea operatorilor, iar Art. II pct. 13 (art. 41 alin. 2 și 4) permite ADI să calculeze și să aprobe taxa, deși Constituția rezervă taxele locale exclusiv consiliilor locale și județene.",
+        "Eliminarea dreptului autorităților locale de a refuza tarife și centralizarea la ANRSC: Art. I pct. 2 (abrogarea art. 9 alin. 2 lit. g din Legea 51/2006) și Art. II pct. 5 (abrogarea art. 9 alin. 1 lit. g din Legea 101/2006) elimină dreptul de a refuza justificat tarifele; în paralel, Art. II pct. 6 și 16 (art. 11 alin. 4 lit. c și art. 56 alin. 1) elimină condiția pasivității consiliilor locale, astfel încât ANRSC aprobă direct tarifele de salubrizare, iar Art. III pct. 10, 11, 13, 14 și 23 mută la ANRSC toate ajustările ulterioare la apă și canalizare.",
+        "Impunerea tarifelor peste voința primăriilor membre ADI: Art. II pct. 8 și 15 (art. 20 și art. 45 alin. 2 și 7 din Legea 101/2006) elimină cerința mandatului special de la consiliile locale și stabilesc că hotărârea adunării generale ADI privind tarifele se ia cu majoritate simplă și este obligatorie inclusiv pentru membrii care au votat împotrivă; în plus, Art. II pct. 4 (art. 7 alin. 4) interzice județelor să delege direct stațiile/depozitele din propriul domeniu public, permițând delegarea numai prin ADI.",
+        "Sancțiune „nucleară” disproporționată pentru OIREP: Art. II pct. 12 (art. 40 alin. 3^1 din Legea 101/2006) obligă Ministerul Mediului să retragă licența de operare a oricărei organizații de răspundere extinsă a producătorilor care nu încheie contract/parteneriat în cel mult 30 de zile de la solicitarea oricărui UAT sau ADI, fără analiză de culpă, fără sancțiuni graduale și fără apărare în fața unor clauze abuzive.",
+        "Măsuri pozitive reale la apă, dar insuficient armonizate: Art. III pct. 19 (art. 36^3 alin. 5) obligă operatorii mari (peste 50.000 de locuitori sau 10.000 mc/zi) să prezinte planuri de investiții pe 5 ani pentru reducerea pierderilor de apă la 20% drept condiție pentru scumpiri, Art. III pct. 24 (art. 36^7 alin. 2^1) permite amânarea ajustărilor la neîndeplinirea țintelor (cu o excepție largă la preluarea de noi rețele), iar Art. III pct. 5 (art. 12^1 alin. 9) obligă la aprobarea fondului de solidaritate când factura depășește 3% din venitul gospodăriei medii."
+      ],
+      "blindSpotsCaught": "Proiectul conține defecte grave de redactare trecute cu vederea: (1) Art. I pct. 4 înlocuiește integral art. 43 alin. (2) din Legea 51/2006 cu o frază terminată în „:”, abrogând accidental principiile de la lit. a)–d); (2) Art. I pct. 3 (art. 10 alin. 5) trimite la art. 9 alin. (2) lit. g), abrogat chiar la pct. 2, și se contrazice în două fraze consecutive privind art. 8 alin. (3) lit. i) (întâi exceptat de la delegare, apoi delegabil cu mandat special); (3) Art. II pct. 15 reduce art. 45 la 7 alineate, dar alin. (5) trimite la un alin. (9) dispărut, alin. (6) se oprește cu punct și virgulă fără termenul pentru ADI, iar alin. (5)–(6) menționează „refuzul justificat” abrogat la pct. 5; (4) Art. III pct. 12 și 13 (art. 35 alin. 8 vs. 8^1 din Legea 241/2006) se contrazic direct cu privire la cine aprobă ajustările ulterioare; (5) Art. III pct. 17 înscrie direct în lege un act subsecvent (Ordinul ANRSC nr. 230/2022); (6) lipsesc total dispozițiile tranzitorii, inclusiv pentru cererile de tarife aflate în curs și pentru termenul de 30 de zile aplicabil OIREP.",
+      "constitutionalityNote": "Proiectul prezintă vicii majore de neconstituționalitate: (1) Art. 139 alin. (2) — impozitele și taxele locale se stabilesc exclusiv de consiliile locale sau județene; acordarea către ANRSC (agenție centrală) și către ADI (persoană juridică de drept privat) a competenței de a aproba sau modifica taxa de salubrizare este direct neconstituțională; (2) Art. 120 alin. (1), art. 121–122 și art. 136 — eliminarea dreptului de refuz justificat, a mandatului special și obligarea UAT-urilor disidente prin majoritate simplă în ADI, respectiv blocarea delegării directe a bunurilor din domeniul public județean, afectează autonomia locală și regimul proprietății publice; (3) Art. 1 alin. (5) — contradicțiile interne, trimiterile la alineate inexistente/abrogate și absența normelor tranzitorii încalcă cerințele de claritate și previzibilitate a legii; (4) Art. 45 și art. 53 — retragerea automată a licenței OIREP în 30 de zile, fără analiză de culpă sau sancțiuni graduale, este o restrângere disproporționată a libertății economice; (5) Art. 73 alin. (3) lit. m) și o) și art. 76 alin. (1) — legea este propusă spre adoptare ca lege ordinară (art. 76 alin. 2), deși intervine în regimul autonomiei locale și al exercitării dreptului de proprietate publică.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (notificarea TRIS pentru reglementări tehnice/servicii digitale) nu sunt declanșate direct de acest proiect. Totuși, retragerea automată și negraduală a licenței OIREP la 30 de zile (Art. II pct. 12) riscă să încalce principiul european al proporționalității, libertatea de a presta servicii (art. 49/56 TFUE) și cerințele de guvernanță echitabilă și nediscriminatorie pentru schemele EPR din art. 8a al Directivei-cadru privind deșeurile 2008/98/CE, perturbând piața reciclării și obligațiile producătorilor de bunuri ambalate. Restricționarea delegării infrastructurii județene exclusiv la ADI și transferul deciziei tarifare la autoritatea centrală trebuie corelate cu Directiva 2014/23/UE privind concesiunile și normele SGEI (art. 106 TFUE). Pozitiv, planul de reducere a pierderilor de apă la 20% în 5 ani (Art. III pct. 19) susține obiectivele Directivei (UE) 2020/2184 privind calitatea apei destinate consumului uman, transpusă prin OG nr. 7/2023.",
+      "senatForm": {
+        "articleRef": "Art. II pct. 5, 7, 10, 12, 13 (Legea 101/2006)",
+        "proposalContent": "Eliminarea pct. 5, 7 (lit. c^1), 10 și 13, păstrând competența consiliilor locale privind taxa de salubrizare și dreptul de refuz justificat al tarifelor. La pct. 12 (art. 40 alin. 3^1), înlocuirea retragerii automate a licenței OIREP în 30 de zile cu sancțiuni graduale, condiționate de constatarea culpei.",
+        "argumentation": "Conform art. 139 alin. (2) din Constituție, taxele locale se stabilesc exclusiv de consiliile locale/județene; transferul taxei de salubrizare la ANRSC și ADI încalcă art. 120, 121 și 139. Retragerea automată a licenței OIREP în 30 de zile, fără evaluarea culpei, încalcă art. 45 (libertatea economică) și proporționalitatea.",
+        "otherComments": "Corectați erorile de tehnică legislativă (art. 1 alin. 5 Constituție): Art. I pct. 4 șterge lit. a)-d) din art. 43(2); Art. I pct. 3 trimite la art. 9(2) lit. g) abrogat; Art. II pct. 15 citează un alin. (9) inexistent; Art. III pct. 12 și 13 se contrazic direct. Introduceți norme tranzitorii și păstrați obligația de reducere a pierderilor de apă."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -150,7 +181,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:59:22.059Z",
+      "replacedAt": "2026-11-27T10:30:19.319Z",
       "reasons": [
         "metoda"
       ]

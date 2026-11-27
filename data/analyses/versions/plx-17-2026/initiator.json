@@ -2,7 +2,7 @@
   "billId": "PL-x 17/2026",
   "slug": "plx-17-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:46:31.133Z",
+  "updatedAt": "2026-11-27T10:25:30.894Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,6 +39,7 @@
     "realityCheck": "Textul are doar două efecte. Perioada de vânătoare devine «tot timpul anului» pentru cele două specii, fără plafon zilnic pe vânător. Se creează și o autorizație specială de 6 sau 12 luni, eliberată «la cerere», fără să se spună cine o emite, pe ce criterii, pentru ce zonă și câte exemplare. Proiectul nu cere dovada pagubelor și nici raportare, iar fermierilor nu le dă un drept propriu: autorizația rămâne a gestionarului și a vânătorilor cu permis (art. 31 alin. (2) și (4) în vigoare). Trasabilitatea și conformitatea cu directiva, promise în expunere, nu se regăsesc în articole.",
     "affectedGroups": [
       "Agricultură & Mediu",
+      "Proprietari & Imobiliare",
       "IMM & Antreprenori",
       "Justiție & Drepturi Civile"
     ],
@@ -52,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 96743,
+      "sourceEndMarker": "SF-25BD6CDA",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Vânătoare fără limite tot anul la ciori și grauri, cu o gafă care șterge restul Anexei 1",
+      "verdictShort": "Deși invocă protejarea fermierilor și respectarea dreptului UE, proiectul încalcă frontal Directiva Păsări (permițând vânătoarea inclusiv în sezonul de cuibărit) și conține o eroare gravă de tehnică legislativă care înlocuiește formal întreaga Anexă nr. 1 cu doar două specii.",
+      "initiatorClaim": "Inițiatorii susțin că vor să ajute fermierii să protejeze rapid culturile de pagubele produse de ciorile de semănătură și grauri, creând un mecanism transparent și trasabil care ar respecta Directiva 2009/147/CE și ar evita riscul de infringement.",
+      "realityCheck": "În realitate, art. 31 alin. (2¹) nu dă fermierilor (care nu sunt vânători autorizați) dreptul să intervină, nu cere dovada pagubelor și nu introduce nicio obligație de raportare sau trasabilitate; în schimb, obligă la eliberarea „la cerere” a unor autorizații de 6 sau 12 luni fără cote de recoltă, aplicabile inclusiv pe terenuri private conform art. 31 alin. (4) în vigoare. În plus, pct. 2 rescrie integral Anexa nr. 1 cu doar două rânduri, ceea ce, aplicat literal, ar elimina toate celelalte specii de interes cinegetic din anexă.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Proprietari & Imobiliare"
+      ],
+      "keyFindings": [
+        "Eroare majoră de redactare la Articolul unic pct. 2: formula „Anexa nr. 1 se modifică și va avea următorul cuprins:” urmată doar de punctele 5 și 16 (Secțiunea B) ar abroga/elimina din lege toate celelalte specii de mamifere și păsări admise la vânătoare, cu tot cu perioadele de vânătoare și valorile de despăgubire folosite în sancționarea braconajului.",
+        "Încălcare directă a Directivei 2009/147/CE (Directiva Păsări): stabilirea perioadei de vânătoare „Tot timpul anului” fără cote încalcă art. 7 alin. (4), care interzice vânarea păsărilor sălbatice în perioada de reproducere și creștere a puilor, iar autorizarea automată „la cerere” nu îndeplinește condițiile stricte de derogare ale art. 9 (lipsa alternativelor, pagube grave dovedite, control strict).",
+        "Discrepanță totală între Expunerea de motive și art. 31 alin. (2¹): față de forma în vigoare a art. 31 (unde gestionarii emit autorizații conform reglementărilor de vânătoare, cu acces pe orice teren din fondul cinegetic indiferent de proprietar), noul alineat impune eliberarea „la cerere” pe 6 sau 12 luni „după caz”, fără a preciza cine poate solicita, criteriile de durată, condiția existenței pagubelor agricole sau mecanismul de monitorizare/raportare.",
+        "Tabel incomplet la pct. 2 și lipsă de rigoare tehnică: antetul Anexei nr. 1 are 5 coloane (inclusiv „Nr. exemplare/zi/vânător”), dar rândurile pentru cele două specii conțin doar 4 valori, lăsând necompletată limita zilnică, iar la pct. 1 lipsesc inclusiv ghilimelele de închidere."
+      ],
+      "blindSpotsCaught": "Cea mai gravă capcană ascunsă este contrastul dintre fișa Camerei Deputaților (care vorbește despre „modificarea punctelor 5 și 16 din Anexa nr. 1”) și textul efectiv al legii de la pct. 2 („Anexa nr. 1 se modifică și va avea următorul cuprins:”), care șterge tehnic restul anexei. De asemenea, păstrarea nemodificată a art. 31 alin. (4) în vigoare face ca autorizația de 12 luni să ofere vânătorilor acces permanent pe terenurile private fără acordul proprietarilor, în timp ce fermierii ne-vânători rămân fără mijloc legal propriu de intervenție.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase față de art. 1 alin. (5) din Constituție (claritatea, previzibilitatea legii și normele de tehnică legislativă din Legea nr. 24/2000), atât prin rescrierea trunchiată a întregii Anexe nr. 1 (care afectează indirect și legalitatea sancționării braconajului, în legătură cu art. 23 alin. 12), cât și prin formularea vagă „la cerere” / „după caz” din art. 31 alin. (2¹). Totodată, eliminarea protecției sezoniere fără bază științifică și fără cote contravine obligației statului de a ocroti mediul și echilibrul ecologic (art. 35 și art. 135 alin. 2 lit. e) și angajamentelor UE garantate prin art. 148 alin. (2) și (4).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS, reglementări tehnice/servicii digitale) nu sunt aplicabile. În schimb, proiectul intră în conflict direct cu Directiva 2009/147/CE privind conservarea păsărilor sălbatice — art. 7 alin. (4) (interdicția vânării în perioadele de reproducere și creștere a puilor) și art. 9 (derogările pentru prevenirea pagubelor agricole grave sunt permise doar punctual, dacă nu există altă soluție satisfăcătoare, sub control strict și cu raportare către Comisia Europeană). Contrar Expunerii de motive, adoptarea în această formă crește masiv riscul unei proceduri de infringement (art. 258 TFUE).",
+      "senatForm": {
+        "articleRef": "Articol unic, pct. 1 și 2 (art. 31, Anexa 1)",
+        "proposalContent": "Eliminarea modificării Anexei nr. 1 (vânătoare „tot timpul anului”) și reformularea art. 31 alin. (2¹) ca procedură de derogare punctuală conform art. 9 din Directiva 2009/147/CE: intervenții autorizate doar la constatarea pagubelor grave în culturi, în lipsa alternativelor neletale, cu cote maxime, durată limitată și raportare obligatorie.",
+        "argumentation": "Vânătoarea tot timpul anului încalcă art. 7 alin. (4) din Directiva 2009/147/CE (interdicția vânării în perioada de reproducere/creștere), expunând România la infringement. Totodată, pct. 2 înlocuiește formal întreaga Anexă nr. 1 cu doar două specii, afectând securitatea juridică (art. 1 alin. 5 Constituție), iar art. 31(2¹) omite dovada pagubelor.",
+        "otherComments": "Solicit avizul de specialitate al Ministerului Mediului și al Academiei Române privind starea populațiilor celor două specii și consultarea organizațiilor ornitologice și agricole pentru măsuri neletale eficiente. Totodată, textul nu conferă fermierilor ne-vânători dreptul de a interveni, contrar Expunerii de motive, deci nu rezolvă problema invocată."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +169,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:46:31.133Z",
+      "replacedAt": "2026-11-27T10:25:30.894Z",
       "reasons": [
         "reluare"
       ]

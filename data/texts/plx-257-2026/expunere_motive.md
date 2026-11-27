@@ -38,13 +38,23 @@ Ana-Cynțhia-Ioana PĂUN
 
 Adrian GIURGIU
 
-Tabel semnături
+## Tabel semnături
 
 Propunere legislativă pentru completarea Legii vânătorii și a protecției fondului cinegetic nr. 407/2006
 
-Nume si prenume Parlamentar
-
-Sos SOD G neo Deh SAI NEGel EUL fm [Prascuive Ovidiu 5 VASE CIPRIAN Vdet, tron tzin RE UJILEANI Geaf GET Iun rr PENT Uno PAUN RVE ZEITEI RENTORSE-
+| Nume si prenume | Semnătură | Parlamentar |
+| --- | --- | --- |
+| SiB3 SOR,UGHB2PGHE |  | USR |
+| Slofayapche Guenghe |  | USR |
+| NEGOI EUGEN PAMNE |  | USR |
+| Paraschivesu Ovidin |  | USR |
+| RUSVASILE CIPRIAN |  | USR |
+| Violet, Alexandn |  | USR |
+| BOCHILEANN GEORGE-VIANIN |  | USR |
+| DOBRA PAELINA |  | USR |
+| MIZCESCU NOICIS |  | USR |
+| ANGHE2 PAZUN |  | USR |
+| TAWAN88708A |  | USR |
 
 ## Lista susținătorilor
 

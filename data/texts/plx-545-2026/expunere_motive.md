@@ -211,17 +211,35 @@ pentru înființarea și funcționarea Conturilor Individuale de Investiții pen
 </tbody>
 </table>
 
-\_
+## Tabel susținători
 
-Tabel susținători
-
-LEGE
+## LEGE
 
 pentru înființarea și funcționarea Conturilor Individuale de Investiții pentru Pensie
 
-N Nume și prenume Grup parlamentar | Semnătura, LT | ATTA DBA | SL RUS NICOLRE| US R\_ Cit QfoRoă- VCR Drascliesum Ustdin USR DAFT V BECLOSACA na V3AI EACOLCĂ d ENUEET 3 R\_
-
-BUSA MIEL USE a oorci FOX AP fluwă, COLINA UTILE JSR\_ NASUL clu TG LCR ILVA \_\_AsLDRE/ VSZ/2 IZIR TJEONR USR Pool, Thea LV >. Minsk SED VCR. BOTET MID VE MTTE o EDD TIT | NL SIGHRTAY DBERT PL. Ma kRiMi- NR EU \* toxt US
+| Nr.crt. | Nume și prenume | Grup parlamentar | Semnătura |
+| --- | --- | --- | --- |
+|  | ATANAS IV CORIHA | USR |  |
+|  | ALESSANARU HAAR UUS-NICOLAE | USR |  |
+|  | GIMA GEORGE | USR |  |
+|  | Braschivescu Qvidin | USR |  |
+|  | Dimitmiv RACERANCAU | USR |  |
+|  | ECHERT AY RIAN | USR |  |
+|  | CHEORCHI IV ANDREI FLORIN | USR |  |
+|  | BIASA DANIEC | USR |  |
+|  | BULICARET FOUX | USR |  |
+|  | PDUWA CELISINA-MADASALWA | USR |  |
+|  | NASUI CLAUDIU | USR |  |
+|  | PLUSAN ANDREI | USR |  |
+|  | LAZAR TEODOR | USR |  |
+|  | Rody Mihain | USR |  |
+|  | TAMASK STEFAN | USR |  |
+|  | BOTEZ MIHAI | USR |  |
+|  | MITITELU EDUAND-TATIAN | PNL |  |
+|  | SIGHIARTAH ROBERT | PNL |  |
+|  | MOS ARINA | PNL |  |
+|  | Pandeg Cypran | PNL |  |
+|  | STELIAN WON | USR |  |
 
 ## Tabel susținători
 
@@ -289,31 +307,34 @@ pentru înființarea și funcționarea Conturilor Individuale de Investiții pen
 </tbody>
 </table>
 
-Tabel susținători
+Tabel susținători pentru înființarea și funcționarea Conturilor Individuale de Investiții pentru Pensie LEGE
 
-pentru înființarea și funcționarea Conturilor Individuale de Investiții pentru Pensie
-
-LEGE
-
-Semnătura
-
-Nr. | Nume și prenume Grup parlamentar crt. DiUHAVA COSTEL E 9) SENDROU VLAD 1044 USA
-
-Cleo MA
-
-VS
-
-Cons NT SSeu ca
-
-Peg
-
-TOMA ru
-
-PS]
-
-Si oaj \_CLolL Ade Ca LCR LOU RUE FUT |
-
-SA MIP TURE ALR
+<table>
+<tbody>
+<tr><td>Nr.crt.</td><td>Nume și prenume</td><td>Grup parlamentar</td><td rowspan="9">Semnătura</td></tr>
+<tr><td></td><td>DUNAVA COSTEC</td><td>PSO</td></tr>
+<tr><td></td><td>SENDROIU VLAD-104N</td><td>USR</td></tr>
+<tr><td></td><td>GIUCGIV ADRIAN</td><td>USR</td></tr>
+<tr><td></td><td>CONSTANTINESEU SERGII</td><td>PSA</td></tr>
+<tr><td></td><td>TOMA IUE</td><td>PSJ</td></tr>
+<tr><td></td><td>SIMION GEORST</td><td>LOR</td></tr>
+<tr><td></td><td>COLESA IUR-ALIN</td><td>AUR</td></tr>
+<tr><td></td><td>MICHAU SAMUEL-NIRKIL</td><td>AUR</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
 
 ## Tabel de semnături
 

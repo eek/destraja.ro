@@ -106,32 +106,27 @@ pentru modificarea anexei nr.6 la Legea Arhivelor Naționale nr.16/1996 cu privi
 </tbody>
 </table>
 
+## Tabel semnături
+
 PROPUNERE LEGISLATIVĂ pentru modificarea anexei nr.6 la Legea Arhivelor Naționale nr.16/1996 cu privire la accesul public la documentele privind politica externă
 
-Tabel semnături
-
-Nr. | Numeși prenume Grup parlamentar Semnătură
-
-\_ Beeteorcă Alex AR
-
-2 /Terrs>: George SL
-
-3,
-
-6\.
-
-7\.
-
-8\.
-
-10\.
-
-11\.
-
-2\.
-
-33\.
-
-14\.
-
-15\.
+<table>
+<tbody>
+<tr><td>Nr. crt.</td><td>Nume și prenume</td><td>Grup parlamentar</td><td>Semnătură</td></tr>
+<tr><td>1.</td><td>Bulearcă Felix</td><td>WR</td><td rowspan="2"></td></tr>
+<tr><td>2.</td><td>NorussiGeorye</td><td>VSR</td></tr>
+<tr><td>3.</td><td></td><td></td><td></td></tr>
+<tr><td>4.</td><td></td><td></td><td></td></tr>
+<tr><td>5.</td><td></td><td></td><td></td></tr>
+<tr><td>6.</td><td></td><td></td><td></td></tr>
+<tr><td>7.</td><td></td><td></td><td></td></tr>
+<tr><td>8.</td><td></td><td></td><td></td></tr>
+<tr><td>9.</td><td></td><td></td><td></td></tr>
+<tr><td>10.</td><td></td><td></td><td></td></tr>
+<tr><td>11.</td><td></td><td></td><td></td></tr>
+<tr><td>12.</td><td></td><td></td><td></td></tr>
+<tr><td>13.</td><td></td><td></td><td></td></tr>
+<tr><td>14.</td><td></td><td></td><td></td></tr>
+<tr><td>15.</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>

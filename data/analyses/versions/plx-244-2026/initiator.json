@@ -2,7 +2,7 @@
   "billId": "PL-x 244/2026",
   "slug": "plx-244-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:14:51.140Z",
+  "updatedAt": "2026-11-27T10:07:39.691Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 7.5,
+    "riskScore": 8,
     "riskLevel": "red",
     "plainTitle": "Primăriile cu datorii pot cere la tribunal amânarea și reducerea plăților către creditori",
     "summaryTlDr": "Un instrument de restructurare pentru primăriile cu datorii are sens, dar textul dă aproape toate pârghiile debitorului. Blochează orice executare și orice proces, iar planul poate fi impus chiar dacă toți creditorii votează împotrivă. Costul îl duc în primul rând firmele mici care lucrează cu primăriile, iar textul e plin de trimiteri greșite.",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 104519,
+      "sourceEndMarker": "SF-39DFF443",
+      "riskScore": 9,
+      "riskLevel": "red",
+      "plainTitle": "Primăriile pot îngheța datorii, procese și chiar tăia facturi fără acordul firmelor creditoare",
+      "verdictShort": "Sub pretextul protejării proiectelor cu fonduri europene, proiectul permite primarilor să blocheze toate procesele și executările silite, să forțeze furnizorii neplătiți să lucreze mai departe și să impună planuri cu eșalonări pe 3–4 ani sau tăieri de creanțe chiar dacă 0% dintre creditori le votează. În plus, primarul poate ocoli refuzul consiliului local, iar textul conține vicii grave de constituționalitate și redactare.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul oferă primăriilor și consiliilor județene un instrument preventiv pentru a evita criza financiară și insolvența, pentru a continua proiectele PNRR/europene și serviciile publice locale atunci când decontările de la nivel central întârzie, fără impact financiar negativ.",
+      "realityCheck": "În realitate, legea transferă efectele blocajelor bugetare ale statului în spatele firmelor private și al angajaților locali: un primar poate declanșa concordatul chiar împotriva votului consiliului local (Art. 10 alin. 2), suspendând de drept executările, procesele pe fond și penalitățile și interzicând furnizorilor să rezilieze contractele neplătite (Art. 25, 26, 46 alin. 2). Mai grav, Art. 29 alin. (2) lit. B obligă judecătorul-sindic să omologheze planul de restructurare (care poate include tăieri definitive de creanțe și plata a doar 10% în primul an) chiar și fără aprobarea creditorilor.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Omologare fără niciun vot al creditorilor (Art. 29 alin. 2 lit. B, Art. 27 alin. 6, Art. 29 alin. 5): chiar dacă nu se obține majoritatea în nicio categorie de creanțe, judecătorul-sindic admite omologarea planului (ce poate prevedea reduceri de creanțe conform Art. 30 alin. 3 și Art. 44 alin. 1 lit. a, eșalonate pe 36–48 luni, cu minimum 10% în primul an conform Art. 23 alin. 5), respingerea fiind permisă exclusiv pentru motive de legalitate. În plus, tăcerea creditorului valorează vot pozitiv (Art. 27 alin. 4).",
+        "Ocolirea consiliului local/județean ales (Art. 10 alin. 2): refuzul autorității deliberative de a aproba deschiderea procedurii nu îl împiedică pe ordonatorul principal de credite (primar/președinte CJ) să declanșeze concordatul prin simplă dispoziție unilaterală, angajând bugetul local și posibile concedieri (Art. 23 alin. 1 lit. h).",
+        "Blocarea totală a justiției, executărilor și rezilierii contractelor (Art. 25, Art. 26 alin. 1, Art. 46 alin. 2): de la deschiderea procedurii se suspendă de drept toate executările silite (fără posibilitatea ridicării măsurii — Art. 25 alin. 2), toate acțiunile judiciare pe fond pentru realizarea creanțelor (Art. 46 alin. 2) și curgerea dobânzilor/penalităților (Art. 25 alin. 7), iar creditorii nu pot refuza executarea sau rezilia contractele în derulare pentru neplata facturilor anterioare (Art. 26 alin. 1).",
+        "Conflict de interese în desemnarea administratorului concordatar (Art. 8 alin. 2, Art. 14, Art. 17 alin. 2 lit. b): practicianul în insolvență este ales direct de debitor fără procedură competitivă, întocmește raportul care atestă starea de dificultate necesar deschiderii procedurii și încasează ulterior onorariul din bugetul public al UAT.",
+        "Scut procedural împotriva apelului și intervenție în contracte (Art. 9 alin. 1, Art. 18 alin. 5, Art. 25 alin. 6, Art. 29 alin. 5 dublat, Art. 43 alin. 4): clauzele contractuale privind dificultatea financiară sunt declarate «nescrise», iar prin derogare de la Art. 450 CPC, hotărârile de deschidere, omologare și prelungire a concordatului nu pot fi suspendate în apel."
+      ],
+      "blindSpotsCaught": "În Capitolul VI (Dispoziții finale), Art. 46 alin. (2) ascunde suspendarea de drept a tuturor acțiunilor judiciare pe fond pentru realizarea creanțelor — o măsură mult mai dură decât concordatul din Legea 85/2014, care suspendă doar executările silite. De asemenea, Art. 4 alin. (2) derogă de la OUG 46/2013 permițând declanșarea concordatului pe baza restanțelor autorităților centrale către UAT, iar Art. 29 alin. (2) lit. B transformă în decor întregul capitol al votului creditorilor. Textul trădează un copy-paste necorelat: se numește «ordonanță de urgență» (Art. 4 alin. 1 lit. k, Art. 11 alin. 2), trimite la Legea 304/2004 abrogată (Art. 6 alin. 2), se contrazice între Art. 12 alin. (1) lit. f și Art. 25 alin. (2), are o frază tăiată la Art. 33 alin. (1), două alineate (5) la Art. 29 și numeroase trimiteri interne greșite (Art. 4 alin. 2, Art. 20 alin. 1, Art. 28 alin. 6, Art. 29 alin. 3, Art. 40 alin. 1, Art. 43 alin. 2).",
+      "constitutionalityNote": "Proiectul prezintă riscuri majore de neconstituționalitate: (1) Art. 44 și Art. 45 (dreptul de proprietate și libertatea economică) — impunerea de reduceri și eșalonări ale creanțelor fără votul creditorilor (Art. 29 alin. 2 lit. B) și obligarea la continuarea contractelor neplătite (Art. 26 alin. 1) încalcă proporționalitatea din Art. 53; (2) Art. 21 (accesul liber la justiție) — prin suspendarea de drept a proceselor pe fond (Art. 46 alin. 2) și interdicția absolută de suspendare a hotărârilor în apel; (3) Art. 120–121, Art. 73 alin. (3) lit. o) și Art. 76 alin. (1) — ocolirea refuzului consiliului local (Art. 10 alin. 2) afectează regimul general al autonomiei locale și necesită lege organică, nu ordinară cum prevede formula finală (Art. 76 alin. 2); (4) Art. 1 alin. (5) (claritatea și previzibilitatea legii) — erori grave de tehnică legislativă, norme contradictorii, trimiteri la legi abrogate și texte trunchiate.",
+      "euLawNote": "Proiectul intră în conflict direct cu Directiva 2011/7/UE privind combaterea întârzierii în efectuarea plăților în tranzacțiile comerciale, care impune autorităților publice termene stricte de plată (30/60 zile) și dreptul creditorilor la dobânzi penalizatoare — drepturi blocate sau reduse unilateral prin Art. 25 alin. (7) și Art. 29 alin. (2) lit. B. Deși Directiva (UE) 2019/1023 privind restructurarea preventivă nu vizează autoritățile publice, proiectul îi copiază parțial mecanismele eliminând tocmai garanțiile creditorilor (pragurile minime de vot și testul interesului superior). Alegerea directă a practicianului plătit din bani publici fără licitație (Art. 14, 17) ridică probleme față de Directiva 2014/24/UE (achiziții publice) și concurență. Pe Directiva (UE) 2018/958, rezervarea procedurii practicienilor în insolvență (Art. 3 pct. 8) continuă regimul existent, dar atribuirea discreționară distorsionează piața. Directiva (UE) 2015/1535 (TRIS) nu este aplicabilă.",
+      "senatForm": {
+        "articleRef": "Art. 29 alin. (2) lit. B și Art. 10 alin. (2)",
+        "proposalContent": "Eliminarea Art. 29 alin. (2) lit. B și a Art. 27 alin. (6) (planul nu poate fi omologat fără votul majorității categoriilor de creditori afectați). Eliminarea Art. 10 alin. (2): declanșarea concordatului necesită obligatoriu hotărârea autorității deliberative. Eliminarea Art. 46 alin. (2) privind suspendarea acțiunilor judiciare pe fond.",
+        "argumentation": "Omologarea unui plan cu reduceri și eșalonări pe 3-4 ani fără niciun vot al creditorilor încalcă Art. 44 Constituție (proprietatea) și Directiva 2011/7/UE, riscând falimentul IMM-urilor furnizoare. Ignorarea refuzului consiliului local încalcă autonomia locală (Art. 120-121) și cere lege organică (Art. 73 alin. 3 lit. o).",
+        "otherComments": "Textul încalcă Art. 1 alin. (5) Constituție prin erori grave: trimite la Legea 304/2004 (abrogată), se numește «ordonanță de urgență» (Art. 4, 11), are trimiteri greșite (Art. 20, 29, 43) și o frază tăiată la Art. 33(1). Selecția administratorului concordatar, plătit din bani publici, trebuie să fie competitivă, nu discreționară."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +182,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:14:51.140Z",
+      "replacedAt": "2026-11-27T10:07:39.691Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 329/2026",
   "slug": "plx-329-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:26:26.743Z",
+  "updatedAt": "2026-11-27T10:13:59.076Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "3b9c08feaa8c983e"
   },
   "consensus": {
-    "riskScore": 6.5,
-    "riskLevel": "yellow",
+    "riskScore": 7,
+    "riskLevel": "red",
     "plainTitle": "Investiții străine, avize ISU și de mediu, reguli anti-incendiu, plus tăieri bugetare strecurate la final",
     "summaryTlDr": "Miezul ordonanței e în mare parte util: avize ISU și de mediu mai rapide, prag mai mare pentru controlul investițiilor străine și obligații anti-incendiu motivate de tragedii reale. La final însă apar măsuri bugetare fără legătură cu titlul și nemotivate: bani luați de la bugetele locale, din rovinietă și de la organizațiile minorităților. Se adaugă câteva sancțiuni excesive și o extindere largă și neclară a controlului asupra investițiilor.",
     "initiatorClaim": "Guvernul spune că simplifică drumul unei investiții de la aviz la funcționare, tratând împreună examinarea investițiilor străine, evaluarea de mediu și avizele ISU. Tot Guvernul spune că, după Crevedia și Ferma Dacilor, îi responsabilizează pe administratori, proiectanți și cadrele tehnice în prevenirea incendiilor.",
     "realityCheck": "Ordonanța e în vigoare din 13 martie 2026, iar legea doar o aprobă, așa că Parlamentul o mai poate modifica sau corecta. Pe lângă simplificări reale (aviz ISU în 15 zile calendaristice, decizia de încadrare de mediu în 60 de zile, prag CEISD de 5 milioane €), ordonanța face mai multe lucruri. Extinde controlul statului la simpla cumpărare de active în domenii foarte largi, inclusiv de către investitori din UE. Mută decizia de autorizare de la Consiliul Concurenței la șeful Cancelariei Premierului. Adaugă amenzi grele, fără avertisment, pentru localuri și firme mici. Articolele XVI–XX n-au legătură cu titlul: impozitul din declarația unică rămâne integral la bugetul de stat, jumătate din rovinietă și TollRO pleacă de la CNAIR la buget, fără termen, iar sprijinul pentru minorități scade.",
     "affectedGroups": [
       "IMM & Antreprenori",
-      "Proprietari & Imobiliare",
-      "Agricultură & Mediu",
-      "Justiție & Drepturi Civile"
+      "Contabili & Fiscalitate",
+      "Șoferi & Auto",
+      "Proprietari & Imobiliare"
     ],
     "senatForm": {
       "articleRef": "Art. XVI, XVIII și XX din OUG nr. 17/2026",
@@ -53,8 +53,43 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 158867,
+      "sourceEndMarker": "SF-6D2438F5",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "OUG-trenuleț mascat: reguli ISU și filtru de investiții, cu confiscări bugetare și infracțiuni noi ascunse la final",
+      "verdictShort": "Sub pretextul simplificării avizelor de investiții, mediu și incendiu, ordonanța strecoară la final (Art. XVI–XX) tăieri și confiscări bugetare complet nemotivate, inclusiv retroactiv de la 1 martie 2026. În plus, introduce prin OUG infracțiuni vagi, restrânge drepturi GDPR prin ordin administrativ și elimină efectul suspensiv al contestațiilor contra închiderii firmelor.",
+      "initiatorClaim": "Guvernul susține că ordonanța reunește exclusiv trei etape complementare ale aceluiași flux investițional — filtrarea investițiilor (CEISD), avizele de mediu și autorizarea ISU — pentru a debloca investițiile, a reduce birocrația și a preveni tragedii precum Crevedia sau Ferma Dacilor.",
+      "realityCheck": "Pe lângă măsuri utile (ridicarea pragului CEISD la 5 mil. EUR, scurtarea unor termene de avizare, registrul public ISU și interzicerea pirotehnicelor în spații închise), ultimele cinci articole (Art. XVI–XX) modifică complet nemotivat legi fiscale și bugetare: rețin 100% la bugetul de stat impozitul din declarația unică retroactiv de la 1 martie 2026, preiau 50% din încasările CNAIR din rovinietă/TollRO, taie finanțarea de stat a ANCPI și reduc cu 10% fondurile minorităților. Separat, OUG instituie infracțiuni noi prin trimitere la norme tehnice infralegale, blochează ștergerea datelor personale în platforma STS/CEISD prin ordin al Cancelariei și permite închiderea operatorilor fără suspendare la contestarea în instanță.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Șoferi & Auto",
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Articole-parazit bugetare complet nemotivate (Art. XVI–XX): fără niciun cuvânt în preambul sau în fișa Camerei, OUG reține integral la bugetul de stat impozitul pe venit din declarația unică retroactiv de la 1 martie 2026 (Art. XVI), ia 50% din încasările CNAIR din rovinietă și TollRO începând cu 1 septembrie 2026 (Art. XVIII), elimină finanțarea de la buget pentru ANCPI din Legea 7/1996 (Art. XIX), modifică derogarea fiscală din OUG 9/2026 (Art. XVII) și taie cu 10% fondurile minorităților naționale (Art. XX).",
+        "Eliminarea dreptului la ștergerea datelor personale prin ordin (Art. I pct. 18 – art. 15¹ alin. 3 OUG 46/2022): în platforma CEISD administrată tehnic de STS, durata stocării datelor se stabilește prin ordin al Cancelariei Prim-Ministrului, iar pe toată această perioadă se interzice absolut ștergerea datelor la cererea persoanei vizate.",
+        "Infracțiuni noi instituite prin OUG și imprevizibile (Art. VII – art. 35 alin. 1¹ Legea 10/1995; Art. VI pct. 37 – art. 44 alin. 2 Legea 307/2006): nerespectarea generică a «reglementărilor tehnice privind securitatea la incendiu» devine infracțiune (1–5 ani închisoare, 3–10 ani în formă agravată) chiar și la construcții fără obligație de aviz ISU; prestarea fără autorizație ISU a serviciilor de cadru tehnic PSI devine infracțiune (art. 348 CP).",
+        "Restrângerea garanțiilor contravenționale și poveri noi pentru firme (Art. VI pct. 47–50): plângerea în instanță nu mai suspendă oprirea funcționării/sigilarea sau retragerea autorizațiilor (derogare de la OG 2/2001 în art. 47 alin. 4); dispare plata a jumătate din minim pentru amenzi de 20.000–100.000 lei (art. 47 alin. 6); ISU poate sancționa pe baza înregistrărilor CCTV/audio obligatorii ale operatorilor (art. 47 alin. 9); cluburile, barurile și sălile aglomerate trebuie să monteze sisteme de contorizare a persoanelor (art. 19 lit. r⁵).",
+        "Reconfigurarea CEISD și preluarea excedentelor (Art. I și Art. III): pragul crește de la 2 la 5 mil. EUR și taxa scade de la 10.000 la 5.000 EUR (restituibilă la depășirea termenului), dar filtrul se extinde la achiziții de active (asset deals) inclusiv pentru investitori din UE în domenii largi (ex. terenuri agricole, depozite, distribuție farma – art. 2¹), decizia trece la Cancelaria Prim-Ministrului (art. 9 alin. 8), iar 75% din excedentul Consiliului Concurenței din aceste taxe se virează la bugetul de stat prin derogare de la Legea 500/2002 (art. 31² alin. 5).",
+        "Măsuri pozitive și corecturi necesare: reducerea termenelor la CEISD (60->45 zile), Mediu/Legea 292/2018 (90->60 zile) și ISU (5 zile lucrătoare pentru fonduri UE), acordul ISU provizoriu de 60 de zile, registrul public al clădirilor autorizate și dotarea blocurilor noi cu detectoare autonome sunt utile, dar Parlamentul trebuie să curețe abuzurile atașate și eroarea de trimitere din Art. XIV alin. (1)."
+      ],
+      "blindSpotsCaught": "Preambulul OUG și Expunerea de Motive insistă explicit că actul conține doar «cele trei componente» complementare (CEISD, Mediu, ISU), iar fișa Camerei Deputaților omite total modificările aduse Legii 7/1996, CNAIR, OUG 9/2026, OUG 89/2025 și bugetelor locale — deși Art. XVI–XX introduc măsuri fiscale și bugetare majore (inclusiv retroactiv de la 1 martie 2026). În plus, Art. XIV alin. (1) conține o eroare materială de redactare: trimite la «art. 14 lit. r) din Legea nr. 307/2006», în timp ce litera introdusă la Art. VI pct. 7 este «art. 14 lit. p¹)», riscând să blocheze acordul provizoriu de funcționare pentru construcțiile existente.",
+      "constitutionalityNote": "Multiple vicii majore de neconstituționalitate: (1) Art. 115 alin. (4) — lipsa absolută a motivării urgenței și a situației extraordinare în preambul pentru Art. XVI–XX (măsuri fiscale, CNAIR, ANCPI, minorități), caracter eterogen contrar jurisprudenței CCR privind legiferarea prin OUG; (2) Art. 15 alin. (2) și Art. 120 — Art. XVI aplică retroactiv (de la 1 martie 2026, deși OUG a fost adoptată pe 12 martie) reținerea impozitului din declarația unică la bugetul de stat, afectând autonomia financiară locală; (3) Art. 1 alin. (5) și Art. 23 alin. (12) — Art. VII incriminează penal prin OUG încălcarea unor «reglementări tehnice» infralegale fără a defini clar conduita incriminată (contrar Deciziei CCR nr. 405/2016); (4) Art. 26 și Art. 53 — Art. I pct. 18 (art. 15¹ alin. 3) restrânge protecția datelor personale și stabilește durata retenției prin ordin administrativ, nu prin lege; (5) Art. 21 și Art. 45 — eliminarea efectului suspensiv al plângerii (art. 47 alin. 4 Legea 307/2006) poate produce prejudicii ireversibile înaintea controlului judiciar.",
+      "euLawNote": "Patru zone de fricțiune cu dreptul UE: (1) Regulamentul (UE) 2016/679 (GDPR) — Art. 15¹ alin. (3) OUG 46/2022 exclude absolut dreptul la ștergere (art. 17 GDPR) pe o durată stabilită prin ordin, încălcând condițiile de legalitate și proporționalitate din art. 23 GDPR; (2) Directiva (UE) 2018/958 (testul de proporționalitate) — Art. VI pct. 5–6 și 37 (art. 12², art. 44 alin. 2) instituie o nouă profesie/activitate reglementată și autorizată de ISU pentru cadrele tehnice PSI externe, fără dovada efectuării evaluării prealabile de proporționalitate; (3) Regulamentul (UE) 2019/452 și art. 49/63 TFUE (jurisprudența CJUE Xella, C-106/22) — extinderea filtrului CEISD la achiziții de active (asset deals) făcute de investitori din UE pe domenii largi (terenuri agricole, silozuri, distribuție farmaceutică) riscă să restrângă nejustificat piața internă; (4) Directiva 1999/62/CE (Eurovignette) — deturnarea a 50% din veniturile rovinietă/TollRO către bugetul general (Art. XVIII) contravine principiului european de alocare a taxelor rutiere către infrastructura de transport. Reducerea termenelor din Legea 292/2018 rămâne compatibilă cu Directiva EIA (2011/92/UE), iar normele subsecvente privind echipamentele obligatorii (detectoare, contoare) vor trebui verificate sub Directiva (UE) 2015/1535 (TRIS) dacă impun specificații tehnice naționale.",
+      "senatForm": {
+        "articleRef": "Art. XVI–XX, Art. VII și Art. I pct. 18",
+        "proposalContent": "Se propune abrogarea Art. XVI–XX din OUG nr. 17/2026 și modificarea Art. I pct. 18 (art. 15¹ alin. 3 OUG 46/2022) prin stabilirea prin lege a duratei stocării datelor și eliminarea interdicției de ștergere la cerere. La Art. VII (art. 35 alin. 1¹ Legea 10/1995), incriminarea penală să vizeze exclusiv încălcări grave definite expres în lege.",
+        "argumentation": "Art. XVI–XX (declarația unică, 50% rovinietă CNAIR, ANCPI, minorități) nu au motivarea urgenței în preambul (art. 115 alin. 4 Constituție), iar Art. XVI e retroactiv de la 1 martie 2026 (art. 15 alin. 2). Art. 15¹ alin. 3 încalcă art. 17 și 23 GDPR, iar Art. VII leagă răspunderea penală de norme tehnice infralegale (art. 1 alin. 5).",
+        "otherComments": "Corectați și eroarea materială din Art. XIV alin. (1), care trimite la «art. 14 lit. r)» în loc de «art. 14 lit. p¹)» din Legea 307/2006. Solicitați avizul de proporționalitate conform Directivei (UE) 2018/958 pentru autorizarea cadrelor tehnice PSI (art. 12²) și reanalizați lipsa efectului suspensiv al plângerii contravenționale (art. 47 alin. 4)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -167,7 +202,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:26:26.743Z",
+      "replacedAt": "2026-11-27T10:13:59.076Z",
       "reasons": [
         "metoda"
       ]

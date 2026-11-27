@@ -2,7 +2,7 @@
   "billId": "PL-x 414/2026",
   "slug": "plx-414-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:14:54.961Z",
+  "updatedAt": "2026-11-27T10:07:42.303Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "0532e0dd4f5ba519"
   },
   "consensus": {
-    "riskScore": 7,
+    "riskScore": 7.3,
     "riskLevel": "red",
     "plainTitle": "Toți donatorii ONG-urilor, cu numele pe site-ul Ministerului Finanțelor",
     "summaryTlDr": "Expunerea de motive vorbește despre banii publici și europeni. Textul legii obligă însă orice asociație să publice numele fiecărui om care i-a dat bani, fără prag și fără excepții. Transparența banilor publici e legitimă, dar deconspirarea tuturor donatorilor e disproporționată, adesea imposibil de aplicat și contrară jurisprudenței CJUE.",
@@ -39,8 +39,8 @@
     "realityCheck": "Noul art. 48² obligă orice asociație, fundație sau federație să depună anual la Ministerul Finanțelor lista tuturor veniturilor și surselor, cu toate datele de identificare ale fiecărei persoane fizice și juridice. Ministerul o publică pe site, cu numele persoanelor fizice. Legea nu are prag, definiții, format, excepții (cotizații, donații anonime, SMS, 3,5% din impozit) sau sancțiune. Rezultatul practic ar fi o evidență la stat cu toți donatorii ONG-urilor și o listă publică ce poate dezvălui religia, opțiunile politice sau boala celor care susțin o cauză.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
-      "Toți cetățenii",
       "Contabili & Fiscalitate",
+      "IMM & Antreprenori",
       "Sănătate & Educație"
     ],
     "senatForm": {
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 70663,
+      "sourceEndMarker": "SF-D86F1C3D",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Liste publice pe site-ul Finanțelor cu numele tuturor donatorilor și finanțatorilor de ONG-uri",
+      "verdictShort": "Sub pretextul transparenței fondurilor publice și europene, proiectul obligă toate ONG-urile să raporteze fiecare leu încasat cu datele complete ale fiecărei persoane și să publice pe site-ul Finanțelor numele tuturor donatorilor persoane fizice, fără niciun prag valoric. Măsura încalcă grav RGPD, Constituția și jurisprudența obligatorie a CJUE (cauza C-78/18), creând un efect sever de descurajare a filantropiei și a vieții asociative.",
+      "initiatorClaim": "Inițiatorii susțin că vor să sporească transparența finanțărilor publice și europene primite de asociații, fundații și federații și să prevină utilizarea acestora cu rea-credință sau pentru interese ascunse, invocând un raport special al UE din 2025 și pretinsa absență a noțiunii de beneficiar real.",
+      "realityCheck": "În prezent, OG nr. 26/2000 prevede deja (art. 48^1) controlul Ministerului Finanțelor asupra sumelor de la buget, iar Legea nr. 129/2019 impune deja declararea beneficiarului real pentru ONG-uri. Art. 48^2 propus nu se limitează însă la fonduri publice sau UE, ci obligă orice asociație, fundație sau federație să întocmească și să depună anual o listă cu absolut toate veniturile și sursele de finanțare, indiferent de proveniență și valoare, cu „toate elementele de identificare” ale persoanelor fizice și juridice, listă publicată online cu numele donatorilor persoane fizice la vedere.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 48^2 alin. (1)-(2) nu stabilește niciun prag valoric și nicio excepție: orice donație de 1 leu, cotizație de membru, redirecționare de 3,5% sau micro-plată trebuie raportată cu „toate elementele de identificare” ale plătitorului și publicată pe site-ul Ministerului Finanțelor cu numele persoanei fizice vizibil.",
+        "Expunerea publică a numelor persoanelor fizice care donează sau plătesc cotizații către ONG-uri de pacienți, religioase, de minorități, pentru victime ale violenței sau civice dezvăluie indirect date sensibile (stare de sănătate, convingeri religioase sau politice), cu încălcarea art. 9 RGPD și a dreptului la viață privată.",
+        "Obligația de a colecta „toate elementele de identificare” pentru „toate veniturile” este imposibil de îndeplinit în cazul donațiilor anonime (urne caritabile, SMS, strângeri de fonduri) sau al micilor activități economice ale ONG-urilor și creează o povară birocratică masivă pentru peste 100.000 de entități și contabilii lor.",
+        "Textul este deficitar tehnic: nu definește ce înseamnă „toate elementele de identificare” sau „numele” (nume de familie ori nume și prenume), nu prevede sancțiuni (lex imperfecta), folosește denumirea veche „Ministerul Finanțelor Publice” și stabilește la Art. II intrarea în vigoare în doar 30 de zile, fără norme metodologice sau buget pentru portalul IT."
+      ],
+      "blindSpotsCaught": "Există o ruptură majoră între Expunerea de motive și textul normativ: motivarea invocă eronat lipsa „beneficiarului real” (deși Legea nr. 129/2019 reglementează deja beneficiarul real al ONG-urilor) și vorbește despre fonduri publice/UE, dar art. 48^2 captează integral finanțarea privată a cetățenilor și firmelor. În plus, formula de adoptare invocă legea organică (art. 76 alin. 1 Constituție), deși OG nr. 26/2000 ține de domeniul legii ordinare, iar lipsa unui termen tranzitoriu raportat la exercițiul financiar și a normelor de anonimizare lasă Ministerul Finanțelor fără temei clar pentru ce date exacte publică sau șterge.",
+      "constitutionalityNote": "Proiectul prezintă vicii grave de neconstituționalitate: (1) Art. 1 alin. (5) privind calitatea și previzibilitatea legii — sintagmele „toate elementele de identificare” și „cu excepția numelui” sunt vagi, lipsesc pragurile, procedura și sancțiunile; (2) Art. 26 (viața privată) și Art. 40 (dreptul de asociere), coroborate cu Art. 53 — publicarea numelor tuturor donatorilor fără consimțământ și fără prag este o restrângere disproporționată, cu efect direct de intimidare și descurajare a implicării civice și caritabile; (3) Art. 138 alin. (5) — crearea unei secțiuni speciale pe site-ul Ministerului Finanțelor pentru procesarea și publicarea anuală a listelor de la toate ONG-urile generează costuri bugetare fără indicarea sursei de finanțare.",
+      "euLawNote": "Proiectul intră în coliziune directă cu dreptul Uniunii Europene. Prin Hotărârea Marii Camere a CJUE din cauza C-78/18 (Comisia c. Ungariei), s-a stabilit că obligațiile de publicare a identității donatorilor organizațiilor societății civile încalcă libera circulație a capitalurilor (art. 63 TFUE), libertatea de asociere (art. 12 din Carta UE) și protecția vieții private și a datelor (art. 7 și 8 din Cartă); prezenta propunere este chiar mai intruzivă, neavând niciun prag valoric. Totodată, încalcă RGPD (Regulamentul UE 2016/679) — principiul reducerii la minimum a datelor (art. 5), cerința proporționalității (art. 6 alin. 3) și interdicția prelucrării datelor sensibile (art. 9), în linia și a jurisprudenței CJUE C-37/20 & C-601/20. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt direct incidente, nefiind vizate profesii reglementate sau servicii ale societății informaționale.",
+      "senatForm": {
+        "articleRef": "Art. I (art. 48^2 din OG nr. 26/2000)",
+        "proposalContent": "Eliminarea art. 48^2 sau restrângerea lui strict la finanțările din fonduri publice și europene, fără colectarea ori publicarea numelor persoanelor fizice. Orice raportare nouă trebuie să prevadă un prag valoric, anonimizare completă pentru persoanele fizice, definiții clare și termen realist de intrare în vigoare.",
+        "argumentation": "Publicarea numelor tuturor donatorilor persoane fizice, fără prag, încalcă art. 26 și 40 din Constituție, RGPD (art. 5, 6, 9) și jurisprudența CJUE (C-78/18), descurajând filantropia. Textul este neclar („toate elementele de identificare”), inaplicabil donațiilor anonime/SMS și ignoră regimul beneficiarului real deja instituit de Legea 129/2019.",
+        "otherComments": "Proiectul folosește denumirea veche „Ministerul Finanțelor Publice”, nu prevede sancțiuni sau norme metodologice și acordă doar 30 de zile pentru un portal public ce ar prelucra datele a peste 100.000 de ONG-uri, fără evaluarea impactului bugetar (art. 138 alin. 5 Constituție). Solicităm avizul ANSPDCP și respingerea în forma actuală."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +174,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:14:54.961Z",
+      "replacedAt": "2026-11-27T10:07:42.303Z",
       "reasons": [
         "reluare"
       ]

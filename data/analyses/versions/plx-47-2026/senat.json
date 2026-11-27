@@ -2,7 +2,7 @@
   "billId": "PL-x 47/2026",
   "slug": "plx-47-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T12:24:16.503Z",
+  "updatedAt": "2026-11-27T10:11:20.175Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "a13af1f2aecc0fcc"
   },
   "consensus": {
-    "riskScore": 6,
+    "riskScore": 6.3,
     "riskLevel": "yellow",
     "plainTitle": "Reduceri de impozit pentru firmele care investesc și angajează în 6 județe",
     "summaryTlDr": "Un pachet de stimulente fiscale generos și bine intenționat pentru Hunedoara, Gorj, Dolj, Galați, Prahova și Mureș, dar construit pe teren minat. Creditul de până la 100% din impozitul pe profit nu are plafon legat de investiție, iar condițiile de sediu în județ și de furnizori locali contrazic regulile UE de ajutor de stat, așa că firmele care se bazează pe el pot ajunge să-l returneze cu dobândă.",
@@ -41,7 +41,7 @@
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
       "Angajați & HR",
-      "Agricultură & Mediu"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. VII, alin. (12) nou",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 107286,
+      "sourceEndMarker": "SF-3C7A2981",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Scutiri fiscale nebugetate, concesiuni fără licitație și restricții protecționiste în 6 județe",
+      "verdictShort": "Adoptat tacit de Senat cu grave vicii de redactare, proiectul creează un program de ajutoare de stat neplafonate și nebugetate care încalcă regulile Pieței Unice europene. Firmele care ar aplica riscă să fie obligate ulterior de Comisia Europeană să returneze facilitățile cu dobânzi, iar primăriile primesc portița concesionării de terenuri fără licitație.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul stimulează investițiile productive, formarea profesională și ocuparea forței de muncă în județele Hunedoara, Gorj, Dolj, Galați, Prahova și Mureș printr-un pachet fiscal simplu și conform cu dreptul UE.",
+      "realityCheck": "În realitate, legea introduce facilități fiscale masive fără calcul de impact bugetar și fără plafon de ajutor de stat sau autorizare prealabilă a Comisiei Europene, impune restricții protecționiste de externalizare regională (Art. VI) și cere sediul social în cele 6 județe (Art. I alin. 2). În plus, permite concesionarea prin negociere directă a terenurilor din domeniul privat al UAT (Art. XIII alin. 3) și modifică Codul fiscal prin formulări trunchiate, imposibil de aplicat juridic (Art. XVI).",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Restricție protecționistă ilegală la nivel UE (Art. VI și Anexa nr. 1): pe durata facilităților și 24 de luni după, beneficiarii pot externaliza servicii operaționale „numai” către firme din același județ sau regiune de dezvoltare (sub sancțiunea recuperării facilităților, Art. XV alin. 1), iar punctajul premiază achiziția a 30% din bunuri/servicii de la furnizori locali.",
+        "Concesionare de terenuri publice fără licitație (Art. XIII alin. 3): terenurile din domeniul privat al UAT pot fi concesionate prin „negociere directă” investitorilor selectați pe baza punctajului din anexă, eludând regula licitației publice din Codul administrativ și creând risc major de clientelism și ajutor de stat mascat.",
+        "Modificări nefuncționale și neclare ale Codului fiscal (Art. XVI): proiectul introduce art. 22^2, 22^3 și 22^4 după actualul art. 22^1 (care vizează strict cercetarea-dezvoltarea) sub forma unor titluri fără verb ce trimit la „prezenta lege” (adică la Codul fiscal însuși), iar la Titlul IX nu precizează nici măcar ce articole se modifică sau textul concret introdus.",
+        "Lipsă totală de impact bugetar și clauză de standstill UE (Art. XI și XIX): creditul fiscal de 60%-100% din impozitul pe profit pe 5-7 ani (Art. VII), deducerea suplimentară de 100% pentru formare (Art. IX) și scutirile locale pe 5 ani (Art. XII) nu au plafon valoric și nici fișă financiară, fiind asumate generic ca „pierdere de venit la bugetul de stat”, iar depunerea cererilor începe la 90 de zile de la publicare fără a aștepta aprobarea Comisiei Europene.",
+        "Discriminare prin cerința sediului social și selecția teritorială (Art. I alin. 2 și Art. III alin. 1): o firmă din alt județ sau alt stat UE care construiește o fabrică greenfield în cele 6 județe nu este eligibilă decât dacă își mută sediul social acolo; totodată, legea acordă facilități masive județului Prahova (unul dintre cele mai industrializate din țară) excluzând județe cu indicatori economici mult mai slabi."
+      ],
+      "blindSpotsCaught": "Trecut tacit prin Senat (art. 75 alin. 2 teza a III-a Constituție), textul conține erori flagrante de redactare rămase necorectate: Art. IV alin. (6) trimite greșit la „art. 69 din Legea nr. 85/2014” pentru răspunderea patrimonială a administratorilor (în realitate este art. 169); la finalul legii a rămas inserat chiar tabelul explicativ „Note de corelare”; Art. XI alin. (2) propune finanțarea costurilor administrative ale ministerului din vânzarea certificatelor de emisii (EU ETS), deși legislația europeană le alocă scopurilor climatice; Art. XIX alin. (1) desemnează o denumire depășită a ministerului („Ministerul Economiei, Antreprenoriatului și Turismului”); iar Art. X alin. (2) menționează punctaj suplimentar pentru „domenii prioritare pe județ” care nu există în grila din anexă.",
+      "constitutionalityNote": "Proiectul prezintă vicii majore de neconstituționalitate: încalcă Art. 138 alin. (5) (lipsa sursei reale de finanțare și a fișei financiare pentru reducerea veniturilor bugetare, în condițiile jurisprudenței constante CCR), Art. 1 alin. (5) privind calitatea, claritatea și previzibilitatea legii (texte non-normative în Art. XVI, trimitere eronată la art. 69 din Legea 85/2014, ambiguitate între caracterul facultativ/obligatoriu al scutirilor locale din Art. XII alin. 2 vs. Art. XVI alin. 3, respectiv sancțiuni necorelate în Art. XV alin. 5), precum și Art. 16 și Art. 135 alin. (2) lit. a) (discriminarea teritorială și condiția sediului social care distorsionează concurența loială) și Art. 120 (afectarea autonomiei financiare locale fără compensare).",
+      "euLawNote": "Proiectul intră în conflict direct cu dreptul primar al UE: Art. VI (obligația externalizării doar în județ/regiune) încalcă libertatea de prestare a serviciilor (Art. 56 TFUE), criteriul de 30% furnizori locali din grilă încalcă libera circulație a mărfurilor (Art. 34 TFUE), iar cerința sediului social local (Art. I alin. 2, Art. III alin. 1) restricționează libertatea de stabilire (Art. 49 TFUE). Facilitățile fiscale selective și neplafonate (Art. VII, VIII, IX, XII) și concesiunea fără licitație (Art. XIII alin. 3) constituie ajutor de stat în sensul Art. 107 TFUE; lipsa clauzei de standstill până la autorizarea Comisiei Europene încalcă Art. 108 alin. (3) TFUE, iar condițiile de conținut local fac ajutorul incompatibil cu piața internă și cu Regulamentul GBER (UE) 651/2014. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente direct, însă utilizarea veniturilor din certificatele de emisii pentru cheltuieli administrative (Art. XI alin. 2) contravine destinației climatice din Directiva EU ETS (2003/87/CE).",
+      "senatForm": {
+        "articleRef": "Art. VI, Art. XIII alin. (3), Art. XVI și XIX",
+        "proposalContent": "Eliminarea Art. VI (restricția de externalizare regională) și a Art. XIII(3) (concesionarea fără licitație). Condiționarea aplicării (Art. XIX) de avizul Comisiei Europene, cu plafoane conforme Regulamentului (UE) 651/2014. Rescrierea Art. XVI cu norme clare în Codul fiscal și eliminarea cerinței sediului social.",
+        "argumentation": "Restricția de externalizare (Art. VI) și cerința sediului social încalcă art. 49 și 56 TFUE. Ajutoarele neplafonate fără notificare CE încalcă art. 107-108 TFUE și riscă recuperarea cu dobânzi de la firme. Negocierea directă a terenurilor (Art. XIII) eludează licitația publică, iar Art. XVI e neclar (art. 1 alin. 5 Constituție).",
+        "otherComments": "Solicităm fișa financiară de la Guvern (art. 138 alin. 5 Constituție), corectarea trimiterii greșite din Art. IV(6) (art. 169, nu art. 69 din Legea 85/2014), actualizarea denumirii ministerului din Art. XIX(1), eliminarea tabelului explicativ din corpul legii și justificarea obiectivă a selectării celor 6 județe."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -158,7 +189,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:24:16.503Z",
+      "replacedAt": "2026-11-27T10:11:20.175Z",
       "reasons": [
         "metoda"
       ]

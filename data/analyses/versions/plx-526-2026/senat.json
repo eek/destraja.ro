@@ -2,7 +2,7 @@
   "billId": "PL-x 526/2026",
   "slug": "plx-526-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T12:37:58.069Z",
+  "updatedAt": "2026-11-27T10:15:54.899Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,16 +31,16 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 7,
+    "riskScore": 7.3,
     "riskLevel": "red",
     "plainTitle": "Criză la carburanți: acciză mai mică la motorină, adaos plafonat, export cu aviz și taxă pe țițeiul românesc",
     "summaryTlDr": "Pentru șoferi, legea e mai degrabă bună: acciza la motorină scade automat după o formulă clară, iar plafonul de adaos face ca reducerea să ajungă la pompă. Riscul stă în rest. Guvernul poate prelungi sau redeclara criza la nesfârșit prin hotărâre și pornește astfel o taxă de până la 60%, avize de export și amenzi calculate din cifra de afaceri, scrise cu trimiteri greșite.",
     "initiatorClaim": "Inițiatorii spun că războiul cu Iranul a scumpit țițeiul și motorina cu 25–50% și că trebuie protejate populația și firmele. Propun acciză mai mică la motorină, adaos plafonat împotriva speculei și export de motorină doar cu aviz, din cauza deficitului intern. Pierderea de la buget ar urma să fie acoperită de o contribuție de solidaritate.",
     "realityCheck": "Legea pune un plafon individual pe adaosul fiecărui operator: media proprie din 2025 plus inflația, verificată ca medie pe toată criza. Mai introduce un mecanism automat de reducere a accizei la motorină cu 5–25%, aviz ministerial pentru exportul și livrările în UE de motorină și țiței și o contribuție care, în practică, lovește mai ales producătorul integrat de țiței românesc. Chichițele: Guvernul poate prelungi sau redeclara criza fără limită, iar odată cu ea pornesc taxa și sancțiunile; articolul cu amenzile trimite la alineatul greșit; expunerea promite un plafon de 50% și o reducere a TVA la 19%, care nu există în text.",
     "affectedGroups": [
-      "Șoferi & Auto",
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
+      "Șoferi & Auto",
       "Agricultură & Mediu"
     ],
     "senatForm": {
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 94353,
+      "sourceEndMarker": "SF-C9F4341D",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Criză petrolieră prin HG: plafonări, blocarea exporturilor UE și suprataxă pe venituri",
+      "verdictShort": "Sub pretextul crizei carburanților, legea oferă Guvernului un cec în alb să redeclare și să prelungească nelimitat prin simplă HG o stare de criză ce reactivează suprataxe, restricții pe Piața Unică UE și amenzi pe cifra de afaceri. Textul adoptat de Senat suferă de vicii grave de constituționalitate, coliziune directă cu dreptul UE și erori flagrante de redactare în normele sancționatorii.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul protejează populația și economia de scumpirile carburanților cauzate de conflictul din Orientul Mijlociu, prin reducerea temporară a accizei la motorină, plafonarea adaosurilor împotriva speculei, securizarea stocurilor de motorină și finanțarea măsurii printr-o contribuție de solidaritate pe profituri excepționale.",
+      "realityCheck": "În realitate, legea permite Guvernului să prelungească sau să redeclare oricând criza prin simplă HG, reactivând automat taxe și restricții fără votul Parlamentului, blochează inclusiv executarea contractelor deja încheiate pentru livrări intracomunitare și impune o taxă pe venituri brute (nu pe profit) folosind ponderea istorică din 2025. În plus, exceptarea rafinării introdusă la art. 2 alin. (11) a dereglat trimiterile din art. 18, astfel încât amenzile de 1%-2% din cifra de afaceri trimit la un alineat greșit, iar Expunerea de motive nu conține nicio fișă financiară.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Șoferi & Auto",
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Delegare neconstituțională prin HG (Art. 1 alin. 1, 2 și 5): Guvernul poate prelungi nelimitat sau redeclara ulterior criza prin simplă HG (doar informând Parlamentul în 5 zile), reactivând automat o taxă fiscală (contribuția de solidaritate), plafoane de adaos, restricții de export și amenzi pe cifra de afaceri.",
+        "Blocarea livrărilor în UE și afectarea contractelor în curs (Art. 3 alin. 1 și Art. 19): Exporturile și livrările intracomunitare de motorină și țiței – inclusiv executarea contractelor deja încheiate – necesită acord prealabil scris de la două ministere, fără criterii stabilite în lege, sub sancțiunea amenzii de 0,5%-1% din cifra de afaceri și a confiscării bunurilor.",
+        "Eroare gravă în normele de sancționare și contradicție pe rafinare (Art. 2 alin. 11-12 și Art. 18 alin. 1, 3): Art. 2 alin. (1), (3) și (4) includ rafinarea în plafonul de adaos, dar alin. (11) o exclude complet; mai grav, Art. 18 alin. (1) și (3) trimit eronat la art. 2 alin. (11) în loc de alin. (12) pentru sancționarea cu 1%-2% din cifra de afaceri totală.",
+        "Contribuție pe venituri brute, nu pe profit, cu excluderea offshore (Art. 9-10): Operatorii integrați care extrag țiței onshore plătesc 1,5%-11,9% din veniturile lunare ale tuturor produselor energetice (ponderate cu ponderea țițeiului intern din 2025, chiar dacă în 2026 scade), indiferent dacă au profit sau pierdere, în timp ce extracția din marea teritorială este exceptată expres (Art. 9 alin. 10).",
+        "Birocrație quadruplă și intrare în vigoare prematură a sancțiunilor (Art. 15, Art. 20-21): Art. 15 obligă generic «operatorii economici, persoane fizice sau juridice» să raporteze lunar la 4 instituții (CC, ANAF, ANPC, Ministerul Energiei) sub amenzi de 0,1%-0,5% din cifra de afaceri aplicabile separat de 3 autorități, iar Art. 21 activează contravențiile în 5 zile, deși normele de raportare se emit în 15 zile."
+      ],
+      "blindSpotsCaught": "Mai multe detalii trădează o legiferare grăbită și incoerentă: (1) Art. 18 alin. (1) și (3) fac trimitere la art. 2 alin. (11) (care exclude rafinarea!) în loc de art. 2 alin. (12) (media pe durata crizei), probabil după inserarea excepției la Senat fără renumerotare; (2) Art. 8 alin. (2) are o frază trunchiată («mecanismul încetează de»); (3) Art. 19 pune «personalul vamal» să constate contravenții pentru livrări intracomunitare unde nu există vămi; (4) Art. 2 nu reglementează plafonul de adaos pentru firmele înființate în 2026; (5) Expunerea de motive conține pasaje copiate din alte proiecte (reducerea TVA la 19%, liberalizarea gazelor naturale, plafonarea la 50% a adaosului) și susține fals că nu sunt afectate contractele în derulare.",
+      "constitutionalityNote": "Proiectul ridică riscuri majore de neconstituționalitate: (1) Art. 1 alin. (4), Art. 108 alin. (2) și Art. 139 alin. (1) – activarea și modificarea reperelor unei contribuții fiscale și a unor restricții economice severe printr-o simplă HG (care organizează executarea legii, nu legiferează primar); (2) Art. 1 alin. (5) – lipsă gravă de claritate și previzibilitate prin contradicția art. 2 alin. (1) vs (11), trimiterea greșită din art. 18 la art. 2 alin. (11), fraza incompletă din art. 8 alin. (2), recalificarea fiscală discreționară din art. 13 alin. (2) și sfera nedefinită a raportorilor din art. 15; (3) Art. 45 și Art. 53 – restrângerea disproporționată a libertății economice și a contractelor în curs fără criterii legale pentru acordul de export și prin amenzi pe cifra de afaceri totală fără posibilitatea avertismentului sau a plății la jumătate; (4) Art. 56 alin. (2) – impunerea pe venituri brute fără legătură cu capacitatea contributivă/profitul real; (5) Art. 138 alin. (5) – absența completă a fișei financiare și a calculelor de impact bugetar în Expunerea de motive pentru o reducere de până la 25% a accizei.",
+      "euLawNote": "Măsura prezintă o coliziune frontală cu Art. 35 TFUE (interzicerea restricțiilor cantitative la export și a măsurilor cu efect echivalent între statele membre): impunerea unui acord ministerial prealabil, fără criterii obiective în lege, pentru livrările intracomunitare și executarea contractelor existente nu trece testul de proporționalitate al art. 36 TFUE și poate declanșa procedură de infringement. Reducerea accizei la motorină cu până la 25% (Art. 5-8) nu prevede niciun prag minim care să garanteze respectarea nivelului minim UE din Directiva 2003/96/CE (330 EUR/1.000 l). Diminuarea conținutului de biocarburant la 2% (Art. 4) tensionază obligațiile din Directivele (UE) 2018/2001 și 2023/2413 (RED II/III). Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/AI) nu sunt incidente direct, însă regulile tehnice naționale privind compoziția carburanților (Art. 4) și restricțiile comerciale pot intra sub obligațiile de notificare UE.",
+      "senatForm": {
+        "articleRef": "Art. 1 alin. (1)-(2), Art. 3 și Art. 18",
+        "proposalContent": "Art. 1: prelungirea/redeclararea crizei doar prin lege, nu HG. Art. 3 alin. (1): eliminați acordul prealabil pentru livrările intracomunitare și exceptați contractele deja încheiate. Art. 18 alin. (1), (3): corectați trimiterea de la art. 2 alin. (11) la alin. (12) și calculați amenda la cifra de afaceri din carburanți.",
+        "argumentation": "Activarea prin HG a unor taxe și restricții încalcă art. 108 și 139 din Constituție. Blocarea livrărilor intracomunitare fără criterii legale contravine art. 35 TFUE (Piața Unică). Trimiterea din art. 18 la art. 2 alin. (11) (excepția rafinării) în loc de alin. (12) creează un viciu grav de claritate a sancțiunii (art. 1 alin. 5 Constituție).",
+        "otherComments": "Clarificați art. 15 (raportarea lunară să vizeze doar operatorii din sectorul petrolier, la o singură platformă, nu la 4 instituții), corectați fraza trunchiată din art. 8 alin. (2), introduceți pragul minim UE de acciză (Directiva 2003/96/CE) și corelați art. 21 (intrarea în vigoare în 5 zile) cu termenele de 15 zile pentru normele de aplicare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -152,7 +184,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:37:58.069Z",
+      "replacedAt": "2026-11-27T10:15:54.899Z",
       "reasons": [
         "metoda"
       ]

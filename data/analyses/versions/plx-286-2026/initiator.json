@@ -2,7 +2,7 @@
   "billId": "PL-x 286/2026",
   "slug": "plx-286-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:18:24.702Z",
+  "updatedAt": "2026-11-27T10:05:55.162Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "1ee5847a6bdbbc0f"
   },
   "consensus": {
-    "riskScore": 8.5,
+    "riskScore": 8.3,
     "riskLevel": "red",
     "plainTitle": "Austeritate în administrație și încasare dură a taxelor locale: permis suspendat pentru amenzi, popriri pe ajutoare, liste de datornici",
     "summaryTlDr": "O ordonanță-ghiveci care pune lângă simplificări utile (transferuri de bunuri mai ușoare, cabinete politice mai mici) pârghii de încasare disproporționate. Printre ele: permis luat fără plafon pentru amenzi neplătite, popriri pe indemnizația pentru handicap grav și pe venitul minim, cumpărări anulate pentru datorii ale cumpărătorului. Ordonanța e deja în vigoare, iar Camera decide acum dacă o face definitivă în forma aceasta.",
@@ -39,9 +39,9 @@
     "realityCheck": "OUG 7/2026 e deja în vigoare și modifică peste 30 de acte normative. Taie 30% din plafonul de posturi al primăriilor și 25% din posturile prefecturilor, sub amenințarea opririi cotelor din impozitul pe venit, și introduce rotația obligatorie și evaluări care pot aduce tăierea a 10% din salariu sau concedierea. Pentru încasări folosește pârghii care lovesc dincolo de datoria în sine: suspendarea dreptului de a conduce (o zi la 50 de lei, fără plafon), poprirea indemnizației pentru handicap grav și a venitului minim de incluziune, nulitatea cumpărărilor dacă cumpărătorul are restanțe locale și liste publice cu numele și domiciliul datornicilor.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Șoferi & Auto",
       "Proprietari & Imobiliare",
-      "Angajați & HR"
+      "Șoferi & Auto",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. XVII din OUG nr. 7/2026",
@@ -53,8 +53,43 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 125336,
+      "sourceEndMarker": "SF-92E09B37",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Ordonanța austerității locale: permis suspendat de fisc, popriri pe ajutoare de handicap și nulitatea vânzărilor dacă are cumpărătorul datorii",
+      "verdictShort": "Aprobă un pachet masiv de reforme bugetare și administrative prin OUG, dar strecoară măsuri coercitive disproporționate și cu grave vicii constituționale care lovesc direct cetățenii, proprietarii, șoferii și persoanele vulnerabile.",
+      "initiatorClaim": "Guvernul susține că OUG nr. 7/2026 este necesară urgent pentru corectarea deficitului bugetar, reducerea cheltuielilor de personal, îndeplinirea jaloanelor PNRR privind funcția publică și creșterea colectării taxelor locale.",
+      "realityCheck": "Pe lângă măsuri utile de debirocratizare (eliminarea taxelor pentru certificate fiscale – Art. XV, înrolarea în SNEP – Art. XX), legea aprobă sancțiuni dure: anulează de drept contractele de vânzare imobiliară/auto dacă cumpărătorul are restanțe locale, permite fiscului local să suspende permise auto, execută silit indemnizațiile de handicap grav și VMI, publică online domiciliul debitorilor și autorizează inspecții fiscale cu drone. Totodată, taie posturi, permite trecerea unilaterală la jumătate de normă cu concediere la refuz și derogă în bloc de la 10 legi (inclusiv achiziții publice) prin ordin de ministru.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Proprietari & Imobiliare",
+        "Șoferi & Auto",
+        "Justiție & Drepturi Civile",
+        "Angajați & HR",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Nulitatea de drept a tranzacțiilor pentru datoriile cumpărătorului (Art. VI pct. 4–5 / art. 159 alin. 5^2 și 6 Cod procedură fiscală): nu doar vânzătorul, ci și cumpărătorul unei clădiri, unui teren sau al unei mașini trebuie să aducă certificat fiscal fără restanțe locale, altfel contractul este nul de drept.",
+        "Suspendarea permisului auto decisă de fiscul local (Art. XVII și Art. VIII pct. 2, 5, 7): neplata unei amenzi rutiere în 90 de zile atrage suspendarea automată a dreptului de a conduce (1 zi per 50 lei datorați), operată de primărie în PatrimVen/DGPCI fără hotărâre judecătorească și fără prevederea suspendării efectelor în caz de contestație în instanță.",
+        "Executarea silită a persoanelor cu handicap grav și a celor cu Venit Minim de Incluziune (Art. XII – art. 43^1 Legea 448/2006 și Art. XIII – art. 80^1 Legea 196/2016): prin derogare de la interdicția din Codul de procedură civilă (art. 729 alin. 7), primăriile și agențiile sociale pot reține din indemnizația de handicap și din VMI pentru plata taxelor locale restante.",
+        "Publicarea pe internet a domiciliului persoanelor fizice datoare (Art. VI pct. 6 și 8 / art. 162 alin. 1 și 6 CPF): primăriile devin obligate să publice în Monitorul Oficial Local lista persoanelor fizice cu restanțe, incluzând numele, rolul fiscal și adresa de domiciliu (lit. d), pragul minim fiind stabilit prin simplă HG.",
+        "Inspecții cu drone și penalități neplafonate (Art. V pct. 4–5 / art. 461 alin. 4 și 9^1–9^5 Cod fiscal): nedeclararea clădirilor atrage majorarea succesivă a impozitului cu 30% la fiecare 6 luni fără plafon maxim, iar primăriile pot folosi drone și imagini satelitare ca probe fiscale și pentru notări din oficiu în cartea funciară.",
+        "Tăieri și precarizarea funcției publice (Art. I pct. 32, 54, 68, Art. XL, XLIX, LIV): reducere cu 30% a plafonului de posturi locale (max. 20% ocupate) și cu 10% a cheltuielilor de personal centrale, eliberare din funcție pentru refuzul trecerii la jumătate de normă (art. 378^1 / art. 519 lit. l), tăiere salarială de 10% pentru calificativul „satisfăcător” (Anexa 6^1 art. 24) și plafonarea indemnizației de doctor la 500 lei brut."
+      ],
+      "blindSpotsCaught": "Patru capcane ascunse în text: (1) Art. I pct. 64 modifică art. 598 Cod administrativ la „Anexele nr. 1-11”, deși între timp Legea nr. 165/2026 l-a modificat la „Anexele nr. 1-13” – aprobarea fără amendament ar elimina involuntar anexele 12 și 13; (2) Art. XVIII instituie o derogare „în bloc” de la 10 legi (inclusiv Codul muncii și Legile achizițiilor publice nr. 98, 99 și 100/2016), delegând reglementarea unui simplu ordin comun de ministru; (3) Art. XVI pregătește externalizarea colectării creanțelor fiscale locale către terți până la 01.01.2027; (4) Art. V pct. 5 condiționează folosirea dronelor de „avizul instituțiilor care asigură respectarea drepturilor garantate inclusiv la nivelul UE”, formulare complet neclară și inaplicabilă.",
+      "constitutionalityNote": "Risc major de neconstituționalitate pe multiple planuri: Art. 115 alin. (6) (adoptarea prin OUG a unor măsuri care afectează drepturi și libertăți fundamentale și regimul instituțiilor fundamentale); Art. 115 alin. (4) (lipsa urgenței reale pentru măsuri care intră în vigoare abia peste 6 luni sau în 2027); Art. 44 (îngrădirea disproporționată a dobândirii proprietății prin nulitatea actelor pentru datoriile cumpărătorului); Art. 26 (încălcarea vieții private prin publicarea adresei de domiciliu și folosirea imprecis reglementată a dronelor); Art. 47 și 50 (executarea silită a veniturilor de subzistență – VMI și indemnizația de handicap grav); Art. 1 alin. (5) și Art. 53 (lipsă de previzibilitate la majorarea neplafonată de 30%/6 luni, taxele locale fără plafon pentru jocuri de noroc la Art. III, derogarea prin ordin de la 10 legi la Art. XVIII și suspendarea permisului auto de către fisc fără control judiciar).",
+      "euLawNote": "Conflict direct cu Regulamentul (UE) 2016/679 (GDPR) și Carta Drepturilor Fundamentale a UE (art. 7–8) prin publicarea online a domiciliului debitorilor persoane fizice (Art. VI pct. 8) – măsură disproporționată conform jurisprudenței CJUE – și prin colectarea de date cu drone fără garanții clare (Art. V pct. 5). Art. XVIII riscă încălcarea Directivelor UE privind achizițiile publice (2014/24/UE, 2014/25/UE, 2014/23/UE) prin derogarea de la Legile 98, 99 și 100/2016 printr-un ordin ministerial. Art. III (autorizare și taxare locală fără criterii și plafoane legale pentru jocurile de noroc) și Art. I pct. 25 (excepții largi de la licitația publică la închirieri) ridică riscuri pe art. 49/56 TFUE (libertatea de stabilire/servicii) și regulile privind concurența/ajutorul de stat. Nu intră sub incidența TRIS (2015/1535) pentru servicii digitale/AI și nici a Directivei 2018/958 privind profesiile reglementate.",
+      "senatForm": {
+        "articleRef": "Art. VI pct. 4,5,8; Art. XII, XIII, XVII",
+        "proposalContent": "Se elimină: 1) nulitatea actelor pentru datoriile cumpărătorului (Art. VI pct. 4-5); 2) publicarea domiciliului persoanelor fizice (Art. VI pct. 8 lit. d); 3) executarea silită a indemnizației de handicap și a VMI (Art. XII-XIII); 4) suspendarea permisului auto de către fiscul local (Art. XVII și Art. VIII pct. 2, 5, 7).",
+        "argumentation": "Aceste măsuri încalcă art. 115 alin. (6) din Constituție (afectarea drepturilor prin OUG): proprietatea (art. 44), viața privată și GDPR prin publicarea adresei (art. 26), protecția socială și a persoanelor cu handicap (art. 47, 50) și proporționalitatea (art. 53), fiscul suspendând permisul fără instanță și fără suspendare în caz de contestație.",
+        "otherComments": "Corelați art. 598 din Codul administrativ cu Legea nr. 165/2026 (anexele 1-13, nu 1-11), plafonați majorarea de 30%/6 luni la art. 461 Cod fiscal, clarificați temeiul legal al dronelor și eliminați derogarea în bloc din art. XVIII de la legile achizițiilor publice prin ordin de ministru."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -177,7 +212,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:18:24.702Z",
+      "replacedAt": "2026-11-27T10:05:55.162Z",
       "reasons": [
         "metoda"
       ]

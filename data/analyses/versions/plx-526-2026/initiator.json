@@ -2,7 +2,7 @@
   "billId": "PL-x 526/2026",
   "slug": "plx-526-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:32:14.348Z",
+  "updatedAt": "2026-11-27T10:14:20.543Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 7.5,
+    "riskScore": 7.7,
     "riskLevel": "red",
     "plainTitle": "Criza carburanților: plafon la adaos, acciză și TVA mai mici, taxă pe petroliști și export doar cu aprobare",
     "summaryTlDr": "Ieftinirea e modestă: ≈0,36 lei/l la motorină din acciză și ≈1,7% din preț din TVA, fără garanția că ajunge la pompă. Prețul plătit e mare: o TVA redusă pe care Directiva TVA nu o permite, un regim de export arbitrar pedepsit cu până la 10% din cifra de afaceri și o taxă de solidaritate mult mai blândă cu grupul integrat decât cu cei care doar extrag țiței.",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 83986,
+      "sourceEndMarker": "SF-53CA90B8",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Stare de criză la carburanți cu plafonări, taxă pe venituri, blocaj la livrări UE și amenzi uriașe",
+      "verdictShort": "Deși declară un scop legitim de temperare a scumpirilor la pompă, legea este un copy-paste grabit dintr-un proiect de OUG plin de vicii grave de constituționalitate și încălcări directe ale dreptului UE. Instituie restricții la livrările intracomunitare, un TVA redus incompatibil cu Directiva TVA, o taxă de solidaritate cu trimiteri greșite și sancțiuni draconice pe cifra de afaceri.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul protejează populația și economia de scumpirile carburanților cauzate de conflictul din Orientul Mijlociu, prin reducerea accizei la motorină și a TVA la 19%, plafonarea adaosurilor și taxarea profiturilor suplimentare ale producătorilor de țiței.",
+      "realityCheck": "În realitate, legea blochează și executarea contractelor deja încheiate de livrare intracomunitară de motorină și țiței fără aviz dublu ministerial (Art. 3), aplică o contribuție de solidaritate pe venituri (nu pe profit) cu praguri abrupte și o trimitere legislativă greșită (Art. 6), și impune raportări lunare la patru instituții sub amenințarea unor amenzi procentuale din cifra de afaceri totală, fără drept la avertisment sau plata a jumătate din minim (Art. 11–12). În plus, taie accize și TVA fără nicio fișă financiară și lasă neprecizat cine poate prelungi criza la nesfârșit (Art. 1).",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Restricționarea livrărilor intracomunitare și a contractelor în curs (Art. 3): orice export sau livrare în UE de motorină și țiței necesită acord prealabil scris de la două ministere, inclusiv pentru executarea contractelor deja semnate (contrar Expunerii de Motive), încălcarea fiind sancționată cu amendă de 5%–10% din cifra de afaceri și confiscarea mărfii (Art. 12 alin. 11–12).",
+        "Vicierea bazei fiscale a contribuției de solidaritate și a plafonării (Art. 6–7 și Art. 2): Art. 6 alin. (1) lit. b) face trimitere greșită la «produsele energetice prevăzute la art. 3 alin. (2)» (care reglementează ordinul de export, nu produsele energetice din Art. 7 alin. 2). Cotele de 1,5%–9,9% (Art. 6 alin. 5) se aplică întregului venit eligibil pe praguri cu salturi bruște (efect de prag), raportat la ponderea țițeiului intern din 2025, nu la profitul real. Totodată, Art. 2 omite complet firmele înființate în 2026.",
+        "Haos legislativ la intrarea în vigoare, prelungirea crizei și impactul bugetar (Art. 1, 13, 15): Art. 1 alin. (3)–(4) permit prelungirea succesivă sau încetarea crizei fără a indica autoritatea și actul normativ competente. Art. 13 alin. (4) prevede intrarea în vigoare la 10 zile, dar Art. 15 alin. (1) stabilește 5 zile pentru Art. 13 și 14. Expunerea de Motive are Secțiunea 4 complet goală, fără calcul al pierderilor din reducerea accizei (Art. 5) și a TVA la 19% (Art. 10).",
+        "Sancțiuni disproporționate și birocrație cvadruplă (Art. 11–12): operatorii trebuie să raporteze lunar la 4 autorități (ANAF, ANPC, Consiliul Concurenței, Ministerul Energiei); erorile se sancționează cu 0,1%–0,5% din cifra de afaceri, depășirea adaosului cu 0,5%–1%, iar o a doua scumpire în aceeași zi sau după ora 12:00 cu 100.000–500.000 lei, cu eliminarea avertismentului și a plății înjumătățite din OG 2/2001."
+      ],
+      "blindSpotsCaught": "Textul păstrează urme evidente de copy-paste dintr-o OUG și din alte proiecte: Art. 3 alin. (2), Art. 9 alin. (6), Art. 11 alin. (9) și Art. 12 alin. (3) se referă la «prezenta ordonanță de urgență» deși actul este lege; Expunerea de Motive vorbește la secț. 2.2 de limitarea adaosului la 50% (față de 100% din media 2025 în Art. 2), iar la secț. 3.1–3.2 promite «predictibilitatea prețurilor la gaze naturale», deși legea nu conține niciun articol despre gaze. În plus, Art. 12 alin. (9) transformă decizia Consiliului Concurenței în titlu executoriu după 30 de zile indiferent de contestare, iar Art. 15 alin. (2) folosește o abrogare generică («orice alte dispoziții contrare»), contrară Legii nr. 24/2000.",
+      "constitutionalityNote": "Risc major de neconstituționalitate pe Art. 1 alin. (5) (calitatea și previzibilitatea legii): nu se precizează cine prelungește/încetează starea de criză (Art. 1 alin. 3–4), Art. 6 alin. (1) lit. b) trimite la un articol greșit pentru stabilirea unei obligații fiscale (încălcând și Art. 56 privind așezarea justă a sarcinilor fiscale), Art. 13 și Art. 15 se contrazic la termenele de intrare în vigoare, iar firmele din 2026 nu au reper legal pentru plafonare. De asemenea, reducerea accizei (Art. 5) și a TVA (Art. 10) fără fișă financiară și fără dovezi de acoperire bugetară încalcă Art. 138 alin. (5) din Constituție, iar blocarea executării contractelor în curs și confiscările/amenzile pe cifră de afaceri ridică probleme de proporționalitate pe Art. 44, Art. 45 și Art. 53.",
+      "euLawNote": "Încălcări directe ale dreptului UE cu risc ridicat de infringement: (1) Art. 3 (acord prealabil pentru livrări intracomunitare de motorină/țiței) reprezintă o măsură cu efect echivalent unei restricții cantitative la export, interzisă de Art. 35 TFUE, greu de justificat proporțional pe Art. 36 TFUE în lipsa unor criterii obiective în lege; (2) Art. 10 (cotă redusă de TVA de 19% pentru benzină și motorină) încalcă Directiva TVA 2006/112/CE (Art. 98 și Anexa III), care nu permite cote reduse de TVA pentru carburanți fosili; (3) Art. 4 (reducerea biocarburantului în benzină la 2%) intră în tensiune cu țintele din Directivele (UE) 2018/2001 și 2023/2413 și necesită evaluarea obligației de notificare ca reglementare tehnică de produs sub Directiva (UE) 2015/1535 (TRIS), deși proiectul nu vizează servicii digitale/AI. Directiva (UE) 2018/958 nu este aplicabilă (nu reglementează profesii), însă principiul general al proporționalității pe piața unică este afectat.",
+      "senatForm": {
+        "articleRef": "Art. 1(3)-(4), Art. 3, Art. 6(1)b) și Art. 15",
+        "proposalContent": "La art. 1(3)-(4) stabiliți expres că prelungirea/încetarea crizei se face prin lege. La art. 3 eliminați acordul prealabil pentru livrările intracomunitare și contractele în curs. La art. 6(1)b) corectați trimiterea la art. 7(2). La art. 15 corelați termenele cu art. 13 și eliminați abrogarea generică. Adăugați regulă pentru firmele din 2026 la art. 2.",
+        "argumentation": "Textul încalcă art. 1(5) Constituție: lipsește autoritatea care prelungește criza, art. 6(1)b) trimite greșit la art. 3(2), iar art. 13 și 15 au termene contradictorii. Art. 3 încalcă art. 35 TFUE (restricție la livrări intracomunitare), iar lipsa fișei financiare pentru TVA/accize încalcă art. 138(5) Constituție.",
+        "otherComments": "Corectați în text referirile greșite la «prezenta ordonanță de urgență» (art. 3, 9, 11, 12), reevaluați compatibilitatea TVA de 19% la carburanți cu Directiva 2006/112/CE (Anexa III) și reduceți sancțiunile disproporționate din art. 11-12 (amenzi pe cifra de afaceri fără avertisment) pentru IMM-uri."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -156,7 +187,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:32:14.348Z",
+      "replacedAt": "2026-11-27T10:14:20.543Z",
       "reasons": [
         "metoda"
       ]

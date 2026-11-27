@@ -2,7 +2,7 @@
   "billId": "PL-x 616/2026",
   "slug": "plx-616-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:32:54.667Z",
+  "updatedAt": "2026-11-27T10:17:15.896Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 6.5,
-    "riskLevel": "yellow",
+    "riskScore": 7,
+    "riskLevel": "red",
     "plainTitle": "Băncile și furnizorii nu mai pot executa consumatorii direct pe contract; casa familiei, mai greu de luat",
     "summaryTlDr": "Miezul e bun și în parte cerut deja de dreptul UE: creditorul să propună o soluție înainte de executare, iar judecătorul să verifice din oficiu clauzele abuzive. Dar textul e scris neglijent și sare calul: un an de locuit gratuit în casa vândută altcuiva, aplicare pe executările deja pornite și suspendare automată fără cauțiune, toate cu șanse mari să cadă la CCR.",
     "initiatorClaim": "Inițiatorii spun că vor să echilibreze dreptul creditorului de a-și recupera banii cu protecția consumatorului. Țintesc executările făcute cu rea-credință sau prematur și vor ca evacuarea din locuința familiei să devină o măsură excepțională, verificată de judecător.",
     "realityCheck": "Art. 6 scoate puterea de titlu executoriu, față de consumatori, a contractelor de credit, de leasing și de împrumut, a actelor notariale, a cambiilor, a cecurilor și a facturilor de utilități. Creditorul trebuie astfel să obțină întâi o hotărâre în instanță, cu ani de proces și taxe pe care le va recupera prin dobânzi, tarife și condiții de creditare mai dure pentru toți. Peste asta, art. 5 alin. (4) îi dă debitorului evacuat dreptul să rămână un an în casă după evacuare, art. 8 alin. (3) impune suspendarea automată fără cauțiune, iar art. 10 aplică totul și executărilor în curs. Expunerea de motive invocă studii și date europene fără nicio cifră sau sursă.",
     "affectedGroups": [
+      "Toți cetățenii",
       "Proprietari & Imobiliare",
       "Justiție & Drepturi Civile",
-      "IMM & Antreprenori",
-      "Toți cetățenii"
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. 5 alin. (4) – dreptul de a rămâne un an",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 94953,
+      "sourceEndMarker": "SF-299B364E",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Contractele bancare, chiriile și facturile își pierd forța executorie contra consumatorilor, inclusiv retroactiv",
+      "verdictShort": "Sub pretextul legitim al protejării consumatorilor și al copiilor de evacuări abuzive, proiectul conține contradicții interne flagrante, vicii majore de neconstituționalitate (retroactivitate și atingere adusă dreptului de proprietate) și riscă să paralizeze instanțele și creditarea.",
+      "initiatorClaim": "Inițiatorii susțin că vor să echilibreze raportul dintre creditori și consumatori, prevenind executările silite abuzive sau premature prin obligații de restructurare prealabilă și prin protejarea specială a locuinței familiei și a minorilor.",
+      "realityCheck": "În realitate, Art. 6 desființează caracterul de titlu executoriu pentru toate contractele de credit, leasing, acte autentice notariale, contracte de închiriere, facturi de utilități și bilete la ordin încheiate cu consumatori, forțând procese de fond de ani de zile pentru orice datorie. Art. 8 alin. (3) obligă judecătorul să suspende automat și fără cauțiune efectele întregului contract la o simplă cerere, iar Art. 5 alin. (4) permite debitorului evacuat să mai stea un an în imobil fără despăgubire, blocând dreptul de proprietate al adjudecatarului. Prin Art. 10, aceste reguli se aplică retroactiv executărilor aflate deja în curs, generând haos judiciar și scumpirea creditelor pentru consumatorii onești.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Eliminarea generală a titlurilor executorii (Art. 6): declara inaplicabile normele care dau caracter executoriu contractelor bancare (OUG 99/2006), actelor autentice notariale (Legea 36/1995), contractelor de leasing (OG 51/1997), facturilor de utilități (Legea 51/2006), contractelor de locațiune și împrumut (art. 1798, 2157, 2165 C.civ.), cambiilor și cecurilor contra consumatorilor.",
+        "Aplicare retroactivă la executările în curs (Art. 10): întreaga lege — inclusiv desființarea titlurilor executorii (Art. 6) și obligația de a propune restructurare cu 30 de zile anterior executării (Art. 5 alin. 1) — se aplică procedurilor deja pornite, fiind exceptat doar Art. 3 alin. (1).",
+        "Ocupare post-evacuare de un an fără compensație (Art. 5 alin. 4): debitorul are dreptul legal de a nu părăsi locuința timp de un an după finalizarea procedurii de evacuare, fără chirie sau despăgubire pentru noul proprietar care a cumpărat imobilul la licitație.",
+        "Suspendare obligatorie fără cauțiune și fără regularizare (Art. 8 alin. 3): instanța „va dispune” (imperativ) suspendarea efectelor contractului până la soluționarea definitivă a procesului, fără cauțiune și fără aplicarea art. 200 CPC, încurajând blocarea abuzivă a oricărei creanțe; în plus, apelul împotriva încuviințării executării suspendă de drept executarea (Art. 7 alin. 3), iar citarea debitorului înainte de încuviințare (Art. 7 alin. 1) îi permite golirea conturilor.",
+        "Elemente utile amestecate cu excese (Art. 5 alin. 1 și Art. 9): obligația de a oferi restructurare înainte de executare și sesizarea serviciilor de asistență socială cu amânarea evacuării cu 30 de zile când există minori sunt măsuri sociale rezonabile, dar sunt subminate de restul mecanismelor disproporționate."
+      ],
+      "blindSpotsCaught": "Contradicție logică severă în propriul text: Art. 6 elimină complet caracterul de titlu executoriu al contractelor, facturilor și actelor juridice contra consumatorilor, dar imediat după, Art. 7 și Art. 8 reglementează procedura de încuviințare și contestația tocmai pentru „contractele, facturile sau actele juridice care au caracter executoriu în sine”. În plus, Expunerea de Motive promite un termen de 30 de zile de la publicare pentru pregătirea instituțiilor, dar textul legii nu conține acest termen (deci ar intra în vigoare în 3 zile, conform art. 78 Constituție), iar Art. 6 alin. (2) lit. d) trimite la un „art. 81” inexistent în OG nr. 51/1997.",
+      "constitutionalityNote": "Risc major de neconstituționalitate pe mai multe paliere: (1) Art. 15 alin. (2) (neretroactivitatea legii civile) — Art. 10 aplică reguli de fond și procedurale noi executărilor silite deja aflate în curs; (2) Art. 1 alin. (5) (claritatea și previzibilitatea legii) — contradicția directă dintre Art. 6 și Art. 7-8, termeni vagi („alte instrumente faptice”, „plăți vădit disproporționate”) și trimiteri la articole inexistente; (3) Art. 44 (dreptul de proprietate privată) și Art. 21 (accesul efectiv la justiție și executarea hotărârilor) — lipsirea adjudecatarului de folosința imobilului timp de 1 an fără despăgubire (Art. 5 alin. 4) și suspendarea obligatorie a efectelor contractului fără control judiciar real (Art. 8 alin. 3).",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS, servicii digitale/standarde tehnice). Deși controlul din oficiu al clauzelor abuzive și al proporționalității pierderii locuinței se aliniază cu Directiva 93/13/CEE și jurisprudența CJUE (ex. Aziz, Kušionová), iar restructurarea prealabilă are corespondent în Directivele 2014/17/UE și (UE) 2021/2167, desființarea generală și retroactivă a caracterului executoriu al contractelor bancare și blocarea executării garanțiilor imobiliare afectează eligibilitatea garanțiilor conform Regulamentului CRR (UE) nr. 575/2013, Art. 17 și Art. 47 din Carta DFUE și impune consultarea obligatorie a Băncii Centrale Europene conform Deciziei 98/415/CE, care lipsește.",
+      "senatForm": {
+        "articleRef": "Art. 5 alin. (4), Art. 6 și Art. 10",
+        "proposalContent": "Eliminarea art. 5 alin. (4) și a art. 6; modificarea art. 8 alin. (3) astfel încât suspendarea să fie facultativă („poate dispune”) și să vizeze doar executarea silită, nu efectele contractului; modificarea art. 10 astfel încât legea să se aplice exclusiv executărilor silite pornite după intrarea sa în vigoare.",
+        "argumentation": "Art. 6 contrazice art. 7-8 și blochează instanțele. Art. 5 alin. (4) încalcă art. 44 din Constituție, privând noul proprietar de imobil un an fără despăgubire. Art. 10 încalcă neretroactivitatea (art. 15 alin. 2 Constituție), afectând executări aflate în curs. Suspendarea obligatorie din art. 8 alin. (3) încurajează abuzul procesual.",
+        "otherComments": "Păstrați măsurile utile (restructurarea prealabilă în credite, controlul clauzelor abuzive și protecția minorilor din art. 9), dar corectați eroarea de trimitere din art. 6 alin. (2) lit. d) („art. 81” din OG 51/1997 nu există), adăugați termenul de 30 de zile pentru intrarea în vigoare promis în expunere și solicitați avizul BNR și al BCE."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +179,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:32:54.667Z",
+      "replacedAt": "2026-11-27T10:17:15.896Z",
       "reasons": [
         "reluare"
       ]

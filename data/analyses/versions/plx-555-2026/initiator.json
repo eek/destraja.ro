@@ -2,7 +2,7 @@
   "billId": "PL-x 555/2026",
   "slug": "plx-555-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T12:32:17.806Z",
+  "updatedAt": "2026-11-27T10:15:40.936Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "343ad29636df89b6"
   },
   "consensus": {
-    "riskScore": 7.5,
+    "riskScore": 7.3,
     "riskLevel": "red",
     "plainTitle": "Pensionarii de la stat rămân la muncă doar cu pensia de serviciu tăiată 85%; detașările și transferurile se opresc",
     "summaryTlDr": "Modificările din Codul administrativ sunt în mare parte utile, de exemplu vechimea pentru concediul de maternitate și menținerea în funcție până la 70 de ani. Problema e art. VII: pensionarii cu pensie de serviciu sau militară care lucrează la stat au 30 de zile să aleagă între post și 85% din pensie, fără tranziție și cu scutiri pentru unele categorii, iar în forma inițiatorului înghețarea mobilității „până la 31 decembrie 2026” expiră înainte ca legea să intre în vigoare.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 101849,
+      "sourceEndMarker": "SF-102FE647",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Tăierea cu 85% a pensiilor speciale/militare la cumulul cu salariul de la stat, blocarea detașărilor și derogări prin memorandum",
+      "verdictShort": "Sub pretextul corelării Codului administrativ și al disciplinei bugetare, proiectul introduce o tăiere de 85% a întregii pensii de serviciu/militare (inclusiv partea contributivă) sub amenințarea concedierii în 30 de zile, autorizează Guvernul să deroge de la lege prin simple memorandumuri nepublicate și conține vicii grave de redactare și portițe discriminatorii.",
+      "initiatorClaim": "Guvernul susține că proiectul corelează Codul administrativ cu noua lege a pensiilor (menținerea până la 70 de ani), limitează blocarea posturilor prin suspendări și detașări temporare și asigură disciplina bugetară evitând cumulul integral al pensiei de serviciu cu salariul din fonduri publice.",
+      "realityCheck": "Pe lângă câteva ajustări pozitive la Codul administrativ (vechime în grad la concediu de maternitate/medical, plafon de 6 ani pentru organisme internaționale), legea forțează pensionarii cu pensii de serviciu/militare din sectorul public și companiile de stat să aleagă în 30 de zile între tăierea cu 85% a întregii pensii și încetarea de drept a contractului. În același timp, exceptează tacit funcționarii publici de la această tăiere, protejează șefii și cadrele din apărare/securitate detașate în companii de stat și permite Guvernului derogări opace prin memorandum.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Tăierea cu 85% a pensiei fără protejarea părții contributive (Art. VII alin. 2 și 4): pensionarii cu pensii de serviciu sau militare din instituții publice, regii și companii de stat care nu acceptă reducerea cu 85% a întregii pensii își pierd de drept contractul în 30 de zile, măsură vulnerabilă la CCR (similar Deciziei nr. 521/2023).",
+        "Derogări de la lege prin memorandum nepublicat (Art. VIII alin. 1 și 2): Guvernul își acordă puterea de a stabili excepții de la interdicțiile din Art. II–VI și de a aproba concursuri prin simplu memorandum — act intern, nenormativ, care ocolește controlul parlamentar și publicarea în Monitorul Oficial.",
+        "Privilegii selective la blocarea detașărilor (Art. II alin. 2, Art. V alin. 2 și 7): interdicția detașărilor și obligația încetării lor în 10 zile nu se aplică înalților funcționari, conducătorilor de instituții și adjuncților acestora, nici personalului din apărare, ordine publică și securitate națională detașat în instituții civile, regii autonome și companii de stat.",
+        "Contravenții scrise defectuos și neaplicabile (Art. IX): trimite greșit la «OG nr. 1/2001» în loc de OG nr. 2/2001 (legea contravențiilor), sancționează cu 20.000–50.000 lei companiile de stat pentru încălcarea Art. II–VI (care nu li se aplică) și lasă nesancționată încălcarea Art. VII; în plus, Secțiunea a 4-a din Expunerea de motive (impactul bugetar) este complet goală."
+      ],
+      "blindSpotsCaught": "Portiță majoră în Art. VII alin. (1)-(2): textul exclude expres «cu excepția funcționarilor publici» din sfera alin. (1), iar alin. (2) impune tăierea cu 85% doar «persoanelor prevăzute la alin. (1)» — astfel, foștii militari/polițiști sau beneficiari de pensii de serviciu angajați ca funcționari publici scapă de reducerea pensiei, spre deosebire de personalul contractual. În plus, Art. I pct. 4 elimină tacit lit. l) din Art. 519 alin. (7) Cod administrativ fără nicio explicație, iar Art. II/V/VI folosesc formula ambiguă «în termen de 30 de zile [...] până la 31 decembrie 2026» (care, cumulată cu 30 zile vacatio legis din Art. X, riscă să facă măsura caducă).",
+      "constitutionalityNote": "Riscuri majore de neconstituționalitate: (1) Art. VII alin. (2) și (4) afectează dreptul de proprietate/pensie și componenta contributivă (art. 44 și art. 47 alin. 2), dreptul la muncă (art. 41) și egalitatea în drepturi (art. 16 — excepții arbitrare doar pentru funcționari publici și învățământul militar/juridic superior), reiterând vicii sancționate prin Decizia CCR nr. 521/2023; (2) Art. VIII încalcă art. 1 alin. (4)-(5) și art. 108 permițând derogări de la o lege printr-un memorandum nepublicat; (3) Art. VII alin. (8) («se suspendă orice dispoziții contrarii»), Art. VII alin. (9) și eroarea «OG nr. 1/2001» din Art. IX alin. (2) încalcă cerințele de claritate și previzibilitate (art. 1 alin. 5).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente direct, proiectul nevizând reglementări tehnice, servicii digitale ori bariere de acces la profesii private. Limitarea la 6 ani a suspendării posturilor pentru funcționarii din organisme UE (Art. I pct. 2 și Art. IV) se încadrează în marja de apreciere a statului membru. În schimb, reducerea forțată cu 85% a întregii pensii (inclusiv partea contributivă) la Art. VII ridică probleme de proporționalitate și nediscriminare pe art. 1 Protocolul 1 CEDO / art. 17 și 21 din Carta Drepturilor Fundamentale a UE.",
+      "senatForm": {
+        "articleRef": "Art. VII alin. (2) și Art. VIII alin. (1)",
+        "proposalContent": "La art. VII alin. (2), reducerea de 85% se aplică exclusiv componentei necontributive a pensiei de serviciu/militare (nu părții contributive) și se elimină exceptarea funcționarilor publici de la alin. (1). La art. VIII alin. (1), sintagma «prin memorandum aprobat de Guvern» se înlocuiește cu «prin hotărâre a Guvernului».",
+        "argumentation": "Tăierea cu 85% a întregii pensii atinge și partea contributivă (art. 44, 47 Constituție; Decizia CCR 521/2023), iar exceptarea funcționarilor publici din art. VII creează discriminare (art. 16). Derogările de la lege prin memorandum nepublicat încalcă art. 1 alin. (4)-(5) și art. 108 din Constituție.",
+        "otherComments": "Corectați eroarea de la art. IX alin. (2): legea contravențiilor este OG nr. 2/2001, nu OG nr. 1/2001. Eliminați din art. IX alin. (1) sancționarea companiilor de stat pentru art. II-VI (care nu li se aplică) și clarificați la art. II/V/VI data exactă de începere a suspendării (în locul formulei ambigue «în termen de 30 de zile»)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -152,7 +181,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T12:32:17.806Z",
+      "replacedAt": "2026-11-27T10:15:40.936Z",
       "reasons": [
         "metoda"
       ]

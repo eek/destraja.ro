@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -27,6 +29,8 @@ import { getMpPageSlugs } from '@/lib/mp-pages';
 import BillNews, { PressLink } from '@/components/bills/BillNews';
 import BillPositions, { PositionsLink } from '@/components/bills/BillPositions';
 import { Container, PartyTag, RiskChip, panel } from '@/components/ui';
+import OtherChamberPage from '@/components/bills/OtherChamberPage';
+import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
 import RiskInfo from '@/components/bills/RiskInfo';
 import { Flags } from '@/components/bills/Flags';
 import CiteBill from '@/components/bills/CiteBill';
@@ -47,6 +51,9 @@ import StaleNote from '@/components/bills/StaleNote';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { getBillHistory, senateHappenings, withdrawn } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
+import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
+import type { ShareInput } from '@/lib/share';
+import { SITE_URL } from '@/lib/site';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -67,6 +74,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${bill.id}: ${bill.analysis.consensus.plainTitle}`,
     description,
+    alternates: { canonical: await canonicalPath(`/legi/${slug}`) },
     openGraph: { title: `${bill.id}: ${bill.analysis.consensus.plainTitle}`, description },
   };
 }
@@ -87,6 +95,7 @@ export default async function BillDetailPage({ params }: PageProps) {
   const votes = await getBillVotes(slug);
   const mpPages = votes ? await getMpPageSlugs() : new Set<string>();
   const related = await getRelatedActs({ senat: slug });
+  const otherChamber = await nonCanonicalPair(`/legi/${slug}`);
   // Copiile noastre ale PDF-urilor de pe senat.ro (data/documente/manifest.jsonl, servite din R2 la /documente/…).
   const copies = await getDocumentCopies(slug);
   // Forma inițială și cea actualizată a inițiatorului, citite la fel și comparate (straja-council.mjs --versions --senat).
@@ -103,6 +112,10 @@ export default async function BillDetailPage({ params }: PageProps) {
   const c = bill.analysis.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă sau, memoriul static, deloc până se reface.
   const fresh = staleness(slug);
+  // Memoriile din public/docs se scriu separat (straja-docx.mjs): un proiect nou poate să nu-l aibă încă, iar unul învechit
+  // nu se arată până se reface. Fără el, butonul din kit face memoriul în browser.
+  const memoFile = `Punct_de_vedere_${slug.toUpperCase()}.docx`;
+  const memoHref = !isStale(fresh.docx) && existsSync(path.join(process.cwd(), 'public', 'docs', memoFile)) ? `/docs/${memoFile}` : null;
   const history = await getBillHistory(slug);
   // Ce s-a întâmplat de la analiză încoace; analiza e pe forma inițiatorului.
   const analysedOn = bill.analysis.updatedAt?.slice(0, 10) ?? builtOn;
@@ -115,6 +128,16 @@ export default async function BillDetailPage({ params }: PageProps) {
     textMoved ? 'Între timp au apărut documente oficiale despre text, mai jos.' : 'Textul oficial nu s-a schimbat de atunci.'
   }`;
   const gone = withdrawn(bill, history);
+  // Mesajul pentru „Trimite” (src/lib/share.ts); consultarea scoasă înainte de termen nu mai e deschisă.
+  const share: ShareInput = {
+    title: c.plainTitle,
+    number: bill.id,
+    url: `${SITE_URL}/legi/${slug}`,
+    risk: { level: c.riskLevel, score: c.riskScore },
+    stale: isStale(fresh.analysis),
+    consultationEnd: bill.leftListAt ? null : bill.consultationDeadline.split('-').reverse().join('-'),
+    canAct: true,
+  };
 
   const byParty: Record<string, typeof bill.initiators> = {};
   for (const init of bill.initiators) {
@@ -130,7 +153,8 @@ export default async function BillDetailPage({ params }: PageProps) {
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Toate proiectele
         </Link>
-        <div className="flex flex-wrap items-center gap-x-4 text-muted">
+        <ShareBillButtons share={share} billId={bill.id} builtOn={builtOn} className="flex sm:hidden" />
+        <div className="flex w-full flex-wrap items-center gap-x-4 text-muted sm:w-auto">
           <a
             href={bill.sheetUrl}
             target="_blank"
@@ -150,6 +174,8 @@ export default async function BillDetailPage({ params }: PageProps) {
         </div>
       </div>
 
+      {otherChamber && <OtherChamberPage pair={otherChamber} here="senat" />}
+
       <article className="mt-4">
         <header className={`${panel} overflow-hidden shadow-[var(--shadow-card)]`}>
           <div className={`h-1.5 ${RISK[c.riskLevel].fill}`} aria-hidden />
@@ -162,6 +188,7 @@ export default async function BillDetailPage({ params }: PageProps) {
               <span className="tabular-nums text-muted">
                 {bill.id} · cod Senat {bill.cod}
               </span>
+              <ShareBillButtons share={share} billId={bill.id} builtOn={builtOn} className="hidden sm:flex" />
             </div>
             {/* Starea proiectului, sub insignă: întâi „niciun pas din …” (StuckLine), apoi prospețimea analizei. */}
             <BillHeaderStatus>
@@ -276,21 +303,23 @@ export default async function BillDetailPage({ params }: PageProps) {
               billId={bill.id}
             />
           </div>
-          {!isStale(fresh.docx) && <a
-            href={`/docs/Punct_de_vedere_${bill.slug.toUpperCase()}.docx`}
-            download
-            {...trackAttrs('docx_download', { bill_id: bill.id, personalized: 'no', source: 'header' })}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-sunken"
-          >
-            <FileDown className="h-3.5 w-3.5" aria-hidden />
-            Memoriu complet (.docx)
-          </a>}
+          {memoHref && (
+            <a
+              href={memoHref}
+              download
+              {...trackAttrs('docx_download', { bill_id: bill.id, personalized: 'no', source: 'header' })}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-sunken"
+            >
+              <FileDown className="h-3.5 w-3.5" aria-hidden />
+              Memoriu complet (.docx)
+            </a>
+          )}
         </div>
 
         <div className="mt-12">
           <ActionKitClient
             bill={bill}
-            docxStale={isStale(fresh.docx)}
+            memoHref={memoHref}
             press={
               <>
                 {bill.positions && <BillPositions billId={bill.id} data={bill.positions} summary={lite.positions} />}
@@ -363,7 +392,8 @@ export default async function BillDetailPage({ params }: PageProps) {
           </section>
         )}
 
-        <FollowLine billId={bill.id} className="mt-10" />
+        <ShareBill share={share} billId={bill.id} builtOn={builtOn} />
+        <FollowLine billId={bill.id} className="mt-6" />
 
         <RelatedActs acts={related} className="mt-14" />
 

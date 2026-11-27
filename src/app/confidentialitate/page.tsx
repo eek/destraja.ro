@@ -8,6 +8,7 @@ import ClearPreferences from '@/components/site/ClearPreferences';
 import ConsentControls from '@/components/site/ConsentControls';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/confidentialitate' },
   title: 'Confidențialitate și cookies',
   description:
     'Ce date păstrează destrajă.ro despre tine (alerte pe e-mail, rapoarte de greșeli, statistici doar cu acordul tău), cât timp, cine le prelucrează și ce drepturi ai.',
@@ -29,9 +30,9 @@ const ANALYTICS_COOKIES = [
 ];
 
 const MEASURED = [
-  'Paginile deschise și site-ul de pe care ai ajuns aici.',
+  'Paginile deschise și site-ul de pe care ai ajuns aici. Linkurile trimise cu butonul „Trimite” al unui proiect au eticheta „share” (utm_source), care nu spune cine le-a trimis.',
   'Tipul dispozitivului, sistemul de operare, browserul, limba și, aproximativ, țara și orașul.',
-  'Ce funcții folosești, fără conținutul lor: deschiderea formularului Senatului, copierea unui text, descărcarea documentului .docx, alegerea unui filtru, a unui partid sau a temei.',
+  'Ce funcții folosești, fără conținutul lor: deschiderea formularului Senatului, copierea unui text, descărcarea documentului .docx, trimiterea unui proiect (pe ce cale, nu cui), alegerea unui filtru, a unui partid sau a temei.',
 ];
 
 const NOT_SENT = [

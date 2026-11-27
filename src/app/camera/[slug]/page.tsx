@@ -30,6 +30,8 @@ import { RISK } from '@/lib/risk';
 import { formatDateRo, todayISO } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { Container, PartyTag, RiskChip, btnPrimary, linkCls, panel } from '@/components/ui';
+import OtherChamberPage from '@/components/bills/OtherChamberPage';
+import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
 import { RouteSteps, type RouteStep } from '@/components/bills/BillRoute';
 import WriteCommittee from '@/components/camera/WriteCommittee';
 import BillVersions from '@/components/camera/BillVersions';
@@ -58,6 +60,9 @@ import { getBillAvize, getCommitteeAvize } from '@/lib/avize';
 import ProcedureTimeline from '@/components/camera/ProcedureTimeline';
 import { chamberHappenings, getBillHistory } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
+import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
+import type { ShareInput } from '@/lib/share';
+import { SITE_URL } from '@/lib/site';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -74,8 +79,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const [bill, analysis] = await Promise.all([getCdepBill(slug), getCdepAnalysis(slug)]);
   if (!bill) return { title: 'Proiect negăsit' };
   const title = `${bill.numar}: ${analysis?.consensus.plainTitle ?? bill.titlu.replace(/^(Proiect de Lege|Propunere legislativă) /i, '')}`;
-  const description = analysis?.consensus.summaryTlDr ?? bill.fisa.obiect ?? bill.titlu;
-  return { title, description, openGraph: { title, description } };
+  // Fișa are uneori obiectul gol („”), nu lipsă: cu ?? descrierea ieșea goală.
+  const description = analysis?.consensus.summaryTlDr || bill.fisa.obiect || bill.titlu;
+  return { title, description, alternates: { canonical: await canonicalPath(`/camera/${slug}`) }, openGraph: { title, description } };
 }
 
 // „26.10.2026” → „2026-10-26”.
@@ -101,6 +107,7 @@ export default async function CameraBillPage({ params }: PageProps) {
     getCommitteeAvize(slug),
   ]);
   const mpPages = amendments || votes ? await getMpPageSlugs() : new Set<string>();
+  const otherChamber = await nonCanonicalPair(`/camera/${slug}`);
   // Copiile noastre ale PDF-urilor de pe cdep.ro (data/documente/manifest.jsonl, servite din R2 la /documente/…).
   const copies = await getDocumentCopies(slug);
   const comparing = !versions && versionsStatus?.pending.includes(slug);
@@ -192,6 +199,17 @@ export default async function CameraBillPage({ params }: PageProps) {
     'Vă rog să o luați în considerare la întocmirea raportului.',
     'Cu stimă,\n[Numele și prenumele]\n[Localitatea]',
   ].join('\n\n');
+  // Mesajul pentru „Trimite” (src/lib/share.ts): fără analiză, titlul oficial și stadiul.
+  const share: ShareInput = {
+    title: c?.plainTitle ?? bill.titlu,
+    number: bill.numar,
+    url: `${SITE_URL}/camera/${slug}`,
+    risk: c ? { level: c.riskLevel, score: c.riskScore } : null,
+    stale: isStale(fresh.analysis),
+    stage: status.title,
+    consultationEnd: f.consultare?.termen ?? null,
+    canAct: atChamber && report.length > 0,
+  };
 
   return (
     <Container className="max-w-[920px] py-8 sm:py-12">
@@ -200,16 +218,19 @@ export default async function CameraBillPage({ params }: PageProps) {
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Toate proiectele de la Cameră
         </Link>
+        <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="flex sm:hidden" />
         <a
           href={bill.url}
           target="_blank"
           rel="noopener noreferrer"
           {...trackAttrs('official_source_open', { bill_id: bill.numar, source: 'cdep_sheet' })}
-          className="inline-flex min-h-11 items-center gap-1 text-muted underline underline-offset-4 hover:text-ink"
+          className="inline-flex min-h-11 w-full items-center gap-1 text-muted underline underline-offset-4 hover:text-ink sm:w-auto"
         >
           Fișa {bill.numar} pe cdep.ro <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
       </div>
+
+      {otherChamber && <OtherChamberPage pair={otherChamber} here="camera" />}
 
       <article className="mt-4">
         <header className={`${panel} overflow-hidden shadow-[var(--shadow-card)]`}>
@@ -230,6 +251,7 @@ export default async function CameraBillPage({ params }: PageProps) {
                 {f.numarSenat && ` · ${f.numarSenat} la Senat`}
                 {older && ` · înregistrat în ${year}`}
               </span>
+              <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="hidden sm:flex" />
             </div>
             {/* Starea proiectului, sub insignă: întâi „niciun pas din …” (StuckLine), apoi prospețimea analizei. */}
             {(still || analysis) && (
@@ -410,7 +432,8 @@ export default async function CameraBillPage({ params }: PageProps) {
                 </p>
               </div>
             </section>
-            <FollowLine billId={bill.numar} className="mt-8" />
+            <ShareBill share={share} billId={bill.numar} builtOn={builtOn} className="mt-10" />
+            <FollowLine billId={bill.numar} className="mt-6" />
           </>
         )}
 

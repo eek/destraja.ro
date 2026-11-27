@@ -2,7 +2,7 @@
   "billId": "PL-x 21/2026",
   "slug": "plx-21-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:34:49.627Z",
+  "updatedAt": "2026-11-27T10:48:57.770Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,12 +14,24 @@
   },
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-21-2026/initiator.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: fără răspuns în 45 s"
+    "textHash": "835414ee22a258ed",
+    "fetchedAt": "2026-11-27T10:47:40.090Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 2,
+    "articlesShown": 2,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 2734,
+    "truncated": false,
+    "included": true,
+    "key": "83863e5870ea7ed6"
   },
   "consensus": {
-    "riskScore": 6.5,
+    "riskScore": 6.3,
     "riskLevel": "yellow",
     "plainTitle": "Suspendare obligatorie pentru medicii care răspândesc informații false despre sănătate",
     "summaryTlDr": "Scopul e legitim, pentru că medicii antivacciniști fac rău real. Textul însă e vag („contrare dovezilor”), nu cere intenție, nu exceptează dezbaterea științifică și impune automat suspendarea, apoi excluderea din profesie. Aplicat literal, poate lovi deopotrivă dezinformarea și disidența științifică legitimă.",
@@ -28,8 +40,8 @@
     "affectedGroups": [
       "Sănătate & Educație",
       "Justiție & Drepturi Civile",
-      "IMM & Antreprenori",
-      "Toți cetățenii"
+      "Toți cetățenii",
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 1-2 (art. 450(1), art. 455(4))",
@@ -41,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 77674,
+      "sourceEndMarker": "SF-835414EE",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Suspendare și excludere automată din profesie pentru medicii acuzați de dezinformare publică",
+      "verdictShort": "Scopul de protejare a sănătății publice este legitim, dar legea este scrisă periculos de vag și impune automat cele mai dure sancțiuni profesionale fără drept de individualizare. Fără excepția dezbaterii științifice și fără reguli clare privind recidiva, textul poate intimida inclusiv opiniile medicale legitime.",
+      "initiatorClaim": "Inițiatorii susțin că vor să combată dezinformarea medicală (în special discursul antivaccinist al unor medici) prin reguli clare, proceduri disciplinare mai rapide și sancțiuni proporționale care să protejeze sănătatea publică și prestigiul profesiei.",
+      "realityCheck": "În prezent, Legea nr. 95/2006 (art. 450 și art. 455) sancționează deja încălcarea Codului deontologic – care interzice recomandarea tratamentelor nefundamentate – cu o scară graduală de la mustrare până la excluderea din CMR. În realitate, proiectul nu accelerează nicio procedură disciplinară, ci elimină sancțiunile ușoare (lit. a–d) și impune automat suspendarea de la 1 lună la 1 an la prima abatere și retragerea calității de membru CMR (pierderea dreptului de practică) la a doua abatere, pe baza unor termeni nedefiniți.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Sancțiuni rigide fără individualizare (Art. 455 alin. 4): spre deosebire de forma în vigoare, care lasă comisia disciplinară să aleagă între mustrare, avertisment, vot de blam, amendă, suspendare sau excludere, proiectul obligă la interdicția exercitării profesiei (1 lună–1 an) la prima abatere și la retragerea calității de membru CMR la a doua abatere, indiferent de gravitate sau intenție.",
+        "Formulări vagi și potențial conflictuale (Art. 450 alin. 1 și Art. 455 alin. 4): expresii precum „informații false sau contrare dovezilor științifice recunoscute la nivel național și internațional” și „care pot pune în pericol sănătatea publică” nu sunt definite, nu cer intenție/rea-credință și nu clarifică situația în care ghidurile naționale și internaționale diferă sau evoluează.",
+        "Eliminarea excepției dezbaterii științifice: deși Expunerea de motive citează art. 22 din Codul deontologic care protejează explicit „dezbaterile din comunitatea medicală”, textul propus pentru Legea nr. 95/2006 omite complet această excepție, acoperind orice apariție „în spațiul public, prin orice mijloace”."
+      ],
+      "blindSpotsCaught": "Proiectul nu definește când intervine „a doua abatere” din Art. 455 alin. (4): nu există nici un termen de prescripție/reabilitare a recidivei disciplinare (două abateri la 15 ani distanță ar duce automat la excludere), nici condiția ca prima sancțiune să fie rămasă definitivă în instanță (două postări consecutive în aceeași săptămână ar putea fi încadrate ca a doua abatere). În plus, Expunerea de motive promite „rapiditatea procedurilor disciplinare”, dar textul normativ nu modifică absolut nimic în procedura disciplinară.",
+      "constitutionalityNote": "Există riscuri serioase privind art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), din cauza termenilor nedefiniți („dovezi științifice recunoscute”, pericol potențial, absența criteriilor de recidivă). Sancționarea automată cu suspendarea și apoi excluderea din profesie, fără posibilitatea individualizării și fără excepția dezbaterii științifice, ridică probleme de proporționalitate în raport cu art. 30 (libertatea de exprimare), art. 41 (dreptul la muncă/exercitarea profesiei) și art. 53 (restrângerea exercițiului unor drepturi).",
+      "euLawNote": "Medicul este o profesie reglementată la nivelul UE (Directiva 2005/36/CE). Introducerea unor sancțiuni automate ce restrâng sau retrag accesul la exercitarea profesiei intră sub incidența Directivei (UE) 2018/958 privind testul de proporționalitate, evaluare care lipsește din Expunerea de motive. Nu declanșează în mod tipic obligația de notificare TRIS (Directiva 2015/1535), întrucât vizează conduita profesională indiferent de canal („prin orice mijloace”), nu reglementarea directă a platformelor digitale sau a serviciilor societății informaționale; rămân însă relevante art. 11 și art. 15 din Carta Drepturilor Fundamentale a UE.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1-2 (Art. 450(1) și Art. 455(4))",
+        "proposalContent": "La art. 450(1) și 455(4), se adaugă excepția: „cu excepția dezbaterilor științifice și academice de bună-credință”. La art. 455(4), sancțiunile se individualizează proporțional cu gravitatea faptei și forma de vinovăție, iar retragerea calității de membru intervine doar la recidivă în termen de 3 ani după o sancțiune rămasă definitivă.",
+        "argumentation": "Textul actual omite excepția dezbaterii medicale din Codul deontologic și impune sancțiuni automate (suspendare la prima abatere, excludere la a doua) fără criterii de intenție, gravitate sau termen de recidivă. Astfel riscă neconstituționalitate (art. 1(5), 30, 41, 53 Constituție) și intimidarea opiniilor științifice legitime.",
+        "otherComments": "Combaterii dezinformării medicale îi trebuie norme clare, nu sancțiuni rigide. Recomandăm definirea noțiunii de „dovezi științifice recunoscute” (ex. ghiduri oficiale/OMS), efectuarea testului de proporționalitate conform Directivei (UE) 2018/958 și precizarea duratei sau condițiilor redobândirii calității de membru CMR."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -130,7 +170,7 @@
         "codex": 7
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:34:49.627Z",
+      "replacedAt": "2026-11-27T10:48:57.770Z",
       "reasons": [
         "reluare"
       ]

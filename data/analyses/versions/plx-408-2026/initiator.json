@@ -2,7 +2,7 @@
   "billId": "PL-x 408/2026",
   "slug": "plx-408-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:48:23.777Z",
+  "updatedAt": "2026-11-27T10:56:03.734Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "5f92f066c90bb9d0"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Datoriile la stat ale firmelor „strategice”, inclusiv private, pot trece la AAAS",
     "summaryTlDr": "Mecanismul poate ține în viață firme importante, dar Guvernul alege singur, prin HG și firmă cu firmă, ce companii, inclusiv private, primesc un creditor de stat mai flexibil. Nu există criterii, analiză de ajutor de stat sau raportare. OUG se aplică deja din aprilie, iar votul Camerei o face definitivă.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
-      "Angajați & HR",
-      "Justiție & Drepturi Civile"
+      "Justiție & Drepturi Civile",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Pct. 6 (art. 5 din OUG 49/2024)",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 100494,
+      "sourceEndMarker": "SF-4E012E95",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Guvernul poate muta discreționar la AAAS datoriile fiscale și bancare ale firmelor private «strategice»",
+      "verdictShort": "Proiectul confirmă definitiv o portiță prin care Guvernul poate prelua la AAAS, prin simple HG-uri individuale și fără criterii legale, datoriile la ANAF și la băncile de stat ale unor companii private în insolvență. Lipsa avizului Consiliului Concurenței, absența garanțiilor privind ajutorul de stat și un impact bugetar negativ neacoperit de 30 mil. lei în 5 ani fac actul riscant fiscal și vulnerabil la sancțiuni UE.",
+      "initiatorClaim": "Guvernul susține că instabilitatea geopolitică impune un cadru urgent care să permită AAAS să preia creanțele statului asupra companiilor strategice aflate în dificultate, pentru a eficientiza recuperarea, a preveni colapsul economic și a proteja locurile de muncă.",
+      "realityCheck": "Față de forma inițială a OUG nr. 49/2024 (limitată la firmele de stat și creanțele ANAF), OUG nr. 31/2026 — deja în vigoare din 21.04.2026 și propusă acum spre aprobare permanentă — extinde mecanismul la societăți cu capital integral sau majoritar privat declarate «de interes strategic» prin orice act normativ și la creanțe administrate de instituții publice centrale sau bănci cu capital majoritar ori integral de stat. Deși expunerea de motive invocă valorificarea prin OUG nr. 51/1998 și respectarea regulilor de ajutor de stat, textul ordonanței nu conține nicio limită, niciun criteriu de selecție și nicio obligație privind testul creditorului privat prudent.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Discreționarism fără criterii (Art. 1 și Art. 5 din OUG 49/2024 modificată): preluarea creanțelor pentru firme private declarate «de interes strategic» prin «acte normative» (formulă ce permite chiar simple HG-uri, nu doar legi) se decide prin HG individual pentru fiecare societate, fără condiții obiective de eligibilitate sau control parlamentar.",
+        "Risc major de ajutor de stat ilegal ignorat (Secțiunile 3.4.2 și 6.5 din Expunerea de motive): deși măsura vizează salvarea unor firme private în proceduri de insolvență/prevenire a insolvenței (Legea nr. 85/2014), Guvernul a declarat «Nu este cazul» la impactul concurențial și la avizul Consiliului Concurenței și nu a introdus nicio clauză de ajutor de stat în articolele ordonanței.",
+        "Impact bugetar negativ neacoperit (Secțiunea a 4-a din Expunerea de motive): propriul tabel al Guvernului estimează o scădere a veniturilor bugetului de stat de -6.000 mii lei/an (-30 milioane lei pe 5 ani), dar rubricile pentru compensarea veniturilor (4.5), calcule de fundamentare (4.6) și fișa financiară (4.7) sunt complet goale.",
+        "Lacună gravă privind băncile de stat (Art. 5, Art. 8 și Art. 9): instituțiile de credit cu capital majoritar sau integral de stat sunt obligate să scadă creanțele predate din contabilitate (Art. 8 alin. 1) pe baza unui vag «aviz al BNR, după caz» (Art. 5), însă lipsesc complet din lista beneficiarilor cărora AAAS le virează sumele recuperate (Art. 9), fără a se reglementa nici situația acționarilor minoritari privați.",
+        "Redacție defectuoasă cu risc de litigii (Art. 3 alin. 2 și Art. 9): Art. 3 alin. (2) prevede că «data stingerii creanțelor» este data preluării de către AAAS (fără a preciza că stingerea privește doar evidențele cedentului), în contradicție aparentă cu subrogarea din Art. 4 alin. (1), iar Art. 9 permite AAAS să își deducă fără plafon «cheltuielile aferente recuperării» înainte de a vira banii la buget."
+      ],
+      "blindSpotsCaught": "O contradicție subtilă apare între expunerea de motive și corpul normativ: Secțiunea 2.3 afirmă că AAAS va aplica metodele de valorificare din OUG nr. 51/1998 (care includ conversii în acțiuni, eșalonări sau vânzări cu discount) cu respectarea ajutorului de stat, însă OUG nr. 31/2026 nu face nicio trimitere la OUG nr. 51/1998 și nici la regulile de concurență. În plus, fișa Camerei Deputaților menționează aplicarea și pentru societăți aflate «în executare silită», deși Art. 1 limitează sfera strict la procedurile din Legea nr. 85/2014; iar Guvernul a ocolit consultarea publică standard invocând urgența (art. 7 alin. 13 din Legea nr. 52/2003) și a bifat «Nu este cazul» la avizul Consiliului Economic și Social.",
+      "constitutionalityNote": "Proiectul ridică vulnerabilități serioase față de: (1) Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), din cauza nedefinirii nivelului «actului normativ» care declară interesul strategic, a sintagmei contradictorii «data stingerii creanțelor» (Art. 3 alin. 2), a avizului BNR «după caz» (Art. 5) și a omiterii instituțiilor de credit din Art. 9; (2) Art. 115 alin. (4), deoarece justificarea urgenței prin conflicte geopolitice generale este slabă cât timp măsura nu produce efecte fără HG-uri ulterioare; (3) Art. 138 alin. (5) și Legea nr. 500/2002, prin raportarea unui impact bugetar negativ de -6 mil. lei/an fără indicarea sursei de compensare; (4) Art. 44 și Art. 135, dacă preluarea afectează creanțe ale unor bănci cu acționari minoritari privați sau distorsionează concurența loială.",
+      "euLawNote": "Măsura prezintă risc ridicat de incompatibilitate cu art. 107–108 TFUE (ajutor de stat): preluarea selectivă, prin HG individual, a datoriilor fiscale și bancare ale unor întreprinderi private aflate în dificultate (Legea nr. 85/2014) și restructurarea lor de către AAAS fără aplicarea demonstrată a principiului creditorului privat prudent (MEOP) și fără notificarea prealabilă a Comisiei Europene poate constitui ajutor de stat ilegal, supus recuperării cu dobânzi. De asemenea, scăderea forțată din contabilitatea băncilor cu capital majoritar de stat necesită aliniere strictă la normele prudențiale UE (CRR/CRD). Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS – servicii digitale/reglementări tehnice) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. unic (privind art. 5 din OUG nr. 49/2024)",
+        "proposalContent": "Art. 5 se completează: preluarea creanțelor asupra societăților private declarate de interes strategic exclusiv prin lege se aprobă prin HG doar cu avizul conform al Consiliului Concurenței privind ajutorul de stat, testul creditorului privat prudent, criterii obiective de eligibilitate și avizul conform al BNR pentru instituțiile de credit.",
+        "argumentation": "Forma actuală permite Guvernului să mute discreționar datoriile fiscale și bancare ale unor firme private la AAAS prin simple HG, fără criterii legale și fără avizul Consiliului Concurenței. Lipsa garanțiilor de ajutor de stat încalcă art. 107-108 TFUE și riscă sancțiuni UE, iar formularea vagă încalcă art. 1 alin. (5) din Constituție.",
+        "otherComments": "Recomandăm și corectarea art. 3 alin. (2) (înlocuirea «stingerii creanțelor» cu scăderea din evidențele cedentului), includerea instituțiilor de credit în art. 9, plafonarea cheltuielilor deduse de AAAS și depunerea fișei financiare conform art. 15 din Legea 500/2002 pentru impactul estimat de -6 mil. lei/an."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +175,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:48:23.777Z",
+      "replacedAt": "2026-11-27T10:56:03.734Z",
       "reasons": [
         "reluare"
       ]

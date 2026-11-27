@@ -2,7 +2,7 @@
   "billId": "PL-x 147/2026",
   "slug": "plx-147-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:40:39.084Z",
+  "updatedAt": "2026-11-27T10:52:48.536Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "69de2f97b171b8ca"
   },
   "consensus": {
-    "riskScore": 6,
+    "riskScore": 6.7,
     "riskLevel": "yellow",
     "plainTitle": "Prima zi de concediu medical, neplătită până la finalul lui 2027. Control mai dur al concediilor și alt calcul al banilor pentru medicii de familie",
     "summaryTlDr": "E o ordonanță de austeritate prezentată ca «măsuri în sănătate». Până la 31 decembrie 2027, orice concediu medical pierde o zi de plată, iar indemnizația poate fi tăiată pentru orice neregulă găsită la control, fără ca legea să dea omului vreo garanție de procedură. Partea despre medicii din ambulatoriu e utilă. Restul e o reducere de drepturi făcută prin OUG, fără nicio cifră despre cât se economisește.",
     "initiatorClaim": "Guvernul spune că vrea un cadru clar pentru controlul concediilor medicale, inclusiv la cererea angajatorilor, mai multă flexibilitate pentru medicii din ambulatoriu și corelarea regulilor de finanțare a medicinei de familie. Mai invocă nevoia de a plăti «fără sincope» indemnizațiile din FNUASS.",
     "realityCheck": "Cel mai larg efect îl are art. II. Pentru certificatele eliberate între 1 februarie 2026 și 31 decembrie 2027, prima zi de concediu medical nu se mai plătește: angajatorul plătește zilele 2–6, FNUASS plătește de la ziua 7, iar indemnizațiile suportate integral de FNUASS se plătesc de la ziua 2. Controlul la cererea angajatorului exista deja (art. 51 alin. 2 din OUG 158/2005). Nou e că o neregulă constatată duce automat la pierderea indemnizației, iar procedura e lăsată pe seama unei hotărâri de Guvern. La medicina de familie, garanția valorilor de punct dispare, iar fondul pe 2026 rămâne nominal la nivelul din 2025. Cum împărțirea 25/75 era deja în lege, banii pentru plata per capita scad cu circa 29%.",
     "affectedGroups": [
+      "Toți cetățenii",
       "Angajați & HR",
       "Sănătate & Educație",
-      "IMM & Antreprenori",
-      "Contabili & Fiscalitate"
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. 51 alin. (2^5) din OUG 158/2005",
@@ -53,8 +53,41 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 111730,
+      "sourceEndMarker": "SF-F9C63B2C",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Prima zi de concediu medical neplătită și pierderea indemnizației la controlul CNAS",
+      "verdictShort": "Sub pretextul combaterii fraudelor și al flexibilizării ambulatoriilor, ordonanța taie prima zi de plată pentru toate concediile medicale timp de aproape doi ani și lasă asigurații fără indemnizație la orice neregulă formală constatată de CNAS. Măsurile utile pentru medicii din ambulatoriu sunt amestecate într-o OUG adoptată peste noapte, cu vicii serioase de constituționalitate.",
+      "initiatorClaim": "Guvernul susține că vrea să combată acordarea nelegală a concediilor medicale printr-un control clar la sesizarea angajatorilor, să asigure decontarea fără sincope din FNUASS, să flexibilizeze activitatea medicilor din ambulatorii (până la două contracte cu CAS) și să coreleze finanțarea medicinei de familie (25% per capita / 75% pe serviciu) în 2026.",
+      "realityCheck": "Art. II taie prima zi plătită pentru toate indemnizațiile din OUG 158/2005 (1 feb. 2026 – 31 dec. 2027), mutând costul exclusiv pe umerii asiguraților: angajatorii plătesc tot 5 zile (zilele 2–6 în loc de 1–5), iar FNUASS economisește o zi, afectând în forma OUG inclusiv concediile de maternitate, risc maternal, îngrijire copil bolnav, pacienți oncologici sau spitalizați și chiar fiecare certificat în continuare. În plus, Art. I alin. (2⁵)–(2⁶) anulează indemnizația asiguratului pentru orice nerespectare a legii la eliberarea certificatului — chiar din vina medicului — și deleagă regulile de aplicare unei hotărâri de Guvern, în timp ce Art. IV–V îngheață bugetul medicinei de familie la nivelul nominal din 2025.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Angajați & HR",
+        "Sănătate & Educație",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Tăierea nediferențiată a primei zile (Art. II alin. 1): între 1 februarie 2026 și 31 decembrie 2027, toate indemnizațiile din OUG 158/2005 sunt diminuate cu o zi (inclusiv cele suportate integral din FNUASS de la lit. B.b — maternitate, risc maternal, îngrijire copil bolnav, îngrijire pacient oncologic, carantină), iar formularea „pentru certificatele eliberate” riscă să taie câte o zi la fiecare certificat emis în continuare.",
+        "Pierderea indemnizației fără distincția culpei (Art. I pct. 1, art. 51 alin. 2⁵–2⁶): dacă controlul CNAS/CAS constată eliberarea certificatului „cu nerespectarea prevederilor legale” (inclusiv erori de completare ale medicului de la alin. 2² lit. c), asiguratul pierde indemnizația; legea nu reglementează procedura de contestare sau recuperarea sumelor deja plătite, delegând totul unei HG ce urmează a fi adoptată în 90 de zile (Art. VI alin. 2).",
+        "Pretext exagerat privind sesizarea controlului (Art. I pct. 1, art. 51 alin. 2¹): art. 51 alin. (2) în vigoare permitea deja controlul la sesizarea plătitorilor; noutatea reală este verificarea „temeiniciei” pe documente medicale și legarea directă de neacordarea indemnizației.",
+        "Flexibilizare utilă în ambulatorii, cu o asimetrie internă (Art. III): modificarea Legii 163/2025 permite medicilor maximum două contracte cu CAS în limita a 1,5 norme cumulat și contractarea programului pe cabinet (nu pe medic) în ambulatoriul integrat al spitalului, păstrând salariul de secție; totuși, șefii de secție sunt exceptați de la obligația activității în ambulatoriul integrat.",
+        "Înghețare bugetară mascată în medicina de familie și stomatologie (Art. IV–V): eliminarea garanției valorii punctului din 2025 pentru medicii de familie și redistribuirea 25% per capita / 75% pe serviciu se fac într-un buget global pentru 2026 înghețat nominal la nivelul din 2025 (iar stomatologia rămâne la plafonul T4 2025), ceea ce scade automat punctul per capita și afectează disproporționat cabinetele rurale sau cu liste mici."
+      ],
+      "blindSpotsCaught": "Expunerea de motive conține contradicții și omisiuni procedurale majore: secțiunea 3.3 (impactul asupra drepturilor fundamentale) este complet goală, secțiunea 3.5 susține că mediul de afaceri nu este vizat (deși angajatorii trebuie să modifice statele de plată pe zilele 2–6 în 30 de zile), iar secțiunea 4 recunoaște reducerea sumelor decontate din FNUASS (trimitând eronat la „art. V” în loc de art. II), pentru ca imediat la pct. 1.8 să afirme că proiectul nu are impact asupra bugetului FNUASS, fără niciun calcul. Mai mult, proiectul a stat în transparență decizională o singură zi (29–30 decembrie 2025), nu are avizul CES, iar art. 51 alin. (5) omite sancționarea de către Colegiul Medicilor Dentiști (menționat la alin. 4).",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe mai multe paliere: (1) Art. 115 alin. (4) și (6) — tăierea unui drept contributiv de asigurări sociale prin OUG afectează drepturi fundamentale (art. 44 dreptul de proprietate/speranța legitimă, art. 47 protecția socială, art. 34 dreptul la ocrotirea sănătății și art. 49 protecția mamei și copilului), fără justificarea unei situații extraordinare specifice pentru amputarea primei zile; (2) Art. 1 alin. (5) și art. 53 — restrângerea/retragerea indemnizației la art. 51 alin. (2⁵)–(2⁶) prin HG și fără definirea culpei asiguratului ori a căii de atac încalcă cerința calității legii și principiul că restrângerea drepturilor se face numai prin lege, proporțional și fără a atinge substanța dreptului.",
+      "euLawNote": "Nu intră sub incidența Directivei (UE) 2015/1535 (TRIS) și nu impune restricții noi de acces la profesii în sensul Directivei (UE) 2018/958 (Art. III relaxează de la 1 la 2 contracte cu CAS, menținând plafonul de 1,5 norme fără test de proporționalitate documentat). În schimb, diminuarea cu prima zi aplicată nediferențiat concediului de maternitate și de risc maternal (Art. II alin. 1 lit. B.b) tensionează garanțiile de protecție a maternității din Directiva 92/85/CEE și art. 33 alin. (2) din Carta Drepturilor Fundamentale a UE. Totodată, accesul și transferul documentelor medicale sensibile către CNAS/CNPP/INEMRCM în baza unui protocol și a unei HG (Art. I alin. 2²–2⁴), la sesizarea angajatorului, necesită garanții legale stricte de minimizare a datelor și confidențialitate conform art. 9 din GDPR (Regulamentul UE 2016/679).",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 și Art. II din OUG nr. 91/2025",
+        "proposalContent": "Eliminarea tăierii primei zile de la Art. II alin. (1) sau exceptarea expresă a concediilor de maternitate, risc maternal, îngrijire copil bolnav, pacienți oncologici/cronici, spitalizare și certificate în continuare. La Art. I alin. (2^5), pierderea indemnizației să opereze doar pentru frauda/culpa asiguratului, nu pentru erori ale medicului.",
+        "argumentation": "Tăierea nediferențiată a indemnizațiilor contributive prin OUG vulnerabilizează art. 115 alin. (6), art. 44, 47 și 49 din Constituție, afectând mamele și bolnavii gravi. Retragerea indemnizației prin HG pentru orice neregulă pedepsește pacientul de bună-credință pentru erorile medicului și încalcă previzibilitatea legii (art. 1 alin. 5 și art. 53).",
+        "otherComments": "Introduceți în lege procedura de contestare a controlului CNAS și garanții GDPR privind secretul medical față de angajator. Corelați art. 51 alin. (5) cu Colegiul Medicilor Dentiști. Evaluați impactul înghețării bugetului medicinei de familie (Art. V) asupra cabinetelor rurale și prezentați calculul financiar omis din Expunerea de motive."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +184,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:40:39.084Z",
+      "replacedAt": "2026-11-27T10:52:48.536Z",
       "reasons": [
         "reluare"
       ]

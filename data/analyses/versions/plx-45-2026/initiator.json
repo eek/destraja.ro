@@ -2,7 +2,7 @@
   "billId": "PL-x 45/2026",
   "slug": "plx-45-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:36:32.303Z",
+  "updatedAt": "2026-11-27T10:49:49.737Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "5c1fbf3c6ab474b2"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Fonduri UE: avans de 30%, plată în 30 de zile și aprobare tacită, dar scrise în grabă",
     "summaryTlDr": "Intenția e bună și câteva măsuri ajută real beneficiarii: avans mai mare și mai mult timp pentru justificarea lui. Textul e însă scris în grabă: suprapune două legi pentru 2021-2027, «aprobă de drept» bani UE neverificați și dublează discret termenul pentru plata finală, așa că riscul principal e confuzia juridică și costul pentru buget, nu un rău direct pentru cetățeni.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 101234,
+      "sourceEndMarker": "SF-92DD90E4",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Fonduri europene: avans mai mare și aprobare tacită, dar cu blocaj juridic major",
+      "verdictShort": "Intenția de a debirocratiza absorbția fondurilor UE (avans 30%, plată pe rezultat, sancționarea întârzierilor) este bună, dar textul este scris atât de defectuos încât riscă să blocheze cadrul 2021–2027 și să expună bugetul de stat la corecții europene.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul accelerează absorbția fondurilor europene prin majorarea prefinanțării la 30%, extinderea termenului de justificare la 180 de zile, introducerea plății pe rezultat și a aprobării tacite cu penalități după 30 de zile, plus clarificarea neimpozitării avansurilor.",
+      "realityCheck": "În realitate, legea extinde mecanic OUG 40/2015 (cadrul 2014–2020) la perioada 2021–2027, ignorând că aceasta este deja reglementată de OUG 133/2021, creând două legi paralele și contradictorii. Aprobarea tacită a plăților după 30 de zile contravine regulilor UE privind verificarea obligatorie a cheltuielilor și se bate cap în cap cu art. 21 alin. (3) (rămas la 20 zile lucrătoare) și cu art. 21 alin. (6), unde proiectul dublează pe tăcute termenul plății finale de la 90 la 180 de zile.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Paralelism legislativ grav (Art. I pct. 1): extinderea OUG 40/2015 (care vizează programele 2014–2020) la perioada 2021–2027, fără a modifica sau abroga OUG 133/2021, creează regimuri concurente pentru aceleași fonduri și inserează mecanic formula «cu modificările și completările ulterioare» în interiorul textului.",
+        "Aprobarea tacită și penalități nebugetate (Art. I pct. 7 – art. 22 alin. 1¹–1²): impune plata automată a cererilor de plată/rambursare după 30 de zile calendaristice și penalități din bugetul propriu al autorităților de management, contrazicând atât art. 21 alin. (3)–(4) (20 de zile lucrătoare + 10 zile clarificări, nemodificat), cât și obligația europeană de verificare prealabilă a legalității cheltuielilor.",
+        "Majorarea ascunsă a termenului plății finale (Art. I pct. 6 – art. 21 alin. 6): deși expunerea de motive promite accelerarea plăților și nu menționează deloc această modificare, textul dublează termenul maxim pentru verificarea ultimei cereri de rambursare de la 90 la 180 de zile.",
+        "Măsuri utile beneficiarilor, dar cu redactare precară (Art. I pct. 2–5 și 8): ridicarea prefinanțării generale de la 10% la 30% (art. 15 alin. 1, cu o frază duplicată accidental), extinderea justificării de la 90 la 180 de zile (art. 15 alin. 4), condiționarea tranșelor de progres (art. 15 alin. 3¹) și plata pe rezultat (plasată greșit în art. 14, care reglementează reportarea soldurilor anuale). Art. 37¹ introduce norme fiscale în afara Codului fiscal și evocă ipoteza bizară a nerecuperării avansurilor nejustificate."
+      ],
+      "blindSpotsCaught": "Proiectul conține două capcane majore nemenționate în expunerea de motive: (1) la Art. I pct. 6 (art. 21 alin. 6) dublează termenul de verificare pentru ultima cerere de rambursare de la 90 la 180 de zile — depășind limita europeană de 80/90 de zile și contrazicând direct termenul general de 30 de zile introdus imediat după, la art. 22 alin. (1¹); (2) chiar în interiorul art. 22 alin. (1¹), aprobarea tacită obligă la plata sumelor «solicitate și verificate», deși aprobarea tacită intervine tocmai când autoritatea nu a verificat cererea.",
+      "constitutionalityNote": "Riscuri serioase de neconstituționalitate: (1) Art. 1 alin. (5) din Constituție (claritate, previzibilitate și interdicția paralelismului legislativ din art. 16 Legea 24/2000) – suprapunerea OUG 40/2015 cu OUG 133/2021 pe 2021–2027, contradicția frontală între termenele de 20 zile lucrătoare (art. 21 alin. 3), 180 zile (art. 21 alin. 6) și 30 zile calendaristice (art. 22 alin. 1¹), plus reglementarea fiscală paralelă Codului fiscal (art. 37¹); (2) Art. 138 alin. (5) – penalitățile suportate din bugetele autorităților (art. 22 alin. 1²) și majorarea avansurilor nu au fișă financiară și nici sursă de finanțare indicată; (3) Art. 148 alin. (2) și (4) – coliziunea aprobării tacite și a termenului de 180 de zile cu regulamentele UE obligatorii.",
+      "euLawNote": "Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS – servicii digitale/AI) nu sunt incidente. Există însă un conflict direct cu dreptul primar și regulamentele UE aplicabile fondurilor europene: aprobarea tacită a plăților fără verificări de gestiune încalcă art. 325 TFUE, art. 74 din Regulamentul (UE) 2021/1060 și art. 125 din Regulamentul (UE) nr. 1303/2013, atrăgând corecții financiare din bugetul național; termenul de 180 de zile pentru cererea finală (art. 21 alin. 6) depășește plafonul UE de plată de 80 de zile (Reg. 2021/1060, art. 74 alin. 1 lit. b) / 90 de zile (Reg. 1303/2013, art. 132); iar ipoteza nerecuperării prefinanțărilor nejustificate (art. 37¹ alin. 2) contravine obligației de recuperare a neregulilor și regulilor privind ajutorul de stat (art. 107–108 TFUE).",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1, 6 și 7 (OUG 40/2015)",
+        "proposalContent": "Eliminarea pct. 1 (modificările pt. 2021-2027 să fie operate în OUG 133/2021). Menținerea termenului de 90 zile la art. 21 alin. (6) (maxim 80 zile pt. 2021-2027). La art. 22 alin. (1¹)-(1²), înlocuirea aprobării tacite cu sancțiuni clare și dobânzi de întârziere corelate cu art. 21 alin. (3)-(4), fără plata cheltuielilor neverificate.",
+        "argumentation": "Extinderea OUG 40/2015 la 2021-2027 creează paralelism legislativ cu OUG 133/2021 (art. 1 alin. 5 Constituție). Aprobarea tacită încalcă verificările obligatorii din art. 74 Reg. (UE) 2021/1060 și art. 325 TFUE, riscând corecții UE. Termenul de 180 zile la art. 21(6) depășește limita UE de 80/90 zile și contrazice art. 22(1¹).",
+        "otherComments": "Solicităm și: (1) fișă financiară cf. art. 138(5) Constituție pt. impactul penalităților și prefinanțării de 30%; (2) mutarea regimului fiscal (art. 37¹) în Codul fiscal, fără ipoteza nerecuperării avansurilor nejustificate; (3) corectarea erorilor de redactare (plasarea art. 14 alin. 3, fraza duplicată la art. 15 alin. 1)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +176,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:36:32.303Z",
+      "replacedAt": "2026-11-27T10:49:49.737Z",
       "reasons": [
         "reluare"
       ]

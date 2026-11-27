@@ -2,7 +2,7 @@
   "billId": "PL-x 374/2026",
   "slug": "plx-374-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:46:29.674Z",
+  "updatedAt": "2026-11-27T10:55:40.143Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "4f193c0203ce5807"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Date despre ferme pentru UE, plus scutiri de impozit local, Rabla înghețată și indemnizații silvice limitate",
     "summaryTlDr": "Rețeaua de date agricole e o adaptare tehnică necesară la regulile UE, cu scăpări de redactare și de protecție a datelor. Riscul real e în măsurile lipite la final, deja în vigoare din 16 aprilie 2026: scutiri obligatorii de impozit local aplicate retroactiv pe tot 2026, fără niciun calcul pentru primării, Rabla oprită pentru firme și persoane fizice și o condiție de 50 km ușor de ocolit la indemnizația silvicilor.",
@@ -39,9 +39,9 @@
     "realityCheck": "Art. I înlocuiește OG 67/2004 (RICA) cu RDDA. Prevede un comitet în care 4 din 11 membri reprezintă colectorii plătiți și acces gratuit la IACS, registrul animalelor, registrul viticol și la „orice altă sursă de date relevantă”. Fermele din eșantion primesc 50 €/an și un punctaj suplimentar la fonduri PAC rezervat lor, iar încălcarea confidențialității se amendează cu 5.000–100.000 lei. Restul OUG n-are legătură cu agricultura: două scutiri de impozit local pe clădiri și teren devin obligatorii și permanente, aplicate pe tot 2026 cu restituiri și fără calculul pierderii primăriilor. În plus, indemnizația silvicilor depinde de 50 km față de domiciliu, iar până la 31.12.2026 se suspendă Rabla pentru firme, sesiunile noi pentru persoane fizice și fotovoltaicele pentru unități de cult și servicii sociale.",
     "affectedGroups": [
       "Agricultură & Mediu",
-      "Proprietari & Imobiliare",
-      "Contabili & Fiscalitate",
-      "Angajați & HR"
+      "Șoferi & Auto",
+      "IMM & Antreprenori",
+      "Contabili & Fiscalitate"
     ],
     "senatForm": {
       "articleRef": "Art. I art. 14 alin. (2) lit. c) din OUG 26/2026",
@@ -53,8 +53,41 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 97460,
+      "sourceEndMarker": "SF-A8EB475F",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "OUG-camuflaj: rețea agricolă UE pe față, dar la final blochează Rabla și fotovoltaicele în 2026",
+      "verdictShort": "Sub paravanul unei obligații europene utile pentru agricultură, Guvernul a lipit la finalul ordonanței tăieri bruște ale programelor Rabla și Fotovoltaice pentru cetățeni, firme și ONG-uri, păstrând însă finanțarea Rabla pentru instituțiile statului. Proiectul mai introduce scutiri fiscale retroactive pe banii primăriilor, fără calcul de impact, și lasă portițe riscante privind confidențialitatea datelor fermierilor.",
+      "initiatorClaim": "Guvernul susține că ordonanța este urgentă pentru a transforma rețeaua statistică agricolă (RICA în RDDA) conform regulamentelor europene, a corecta scutiri locale de taxe pe 2026, a opri abuzurile la indemnizația de chirie a silvicultorilor și a gestiona prudent bugetul Fondului pentru mediu.",
+      "realityCheck": "În realitate, este un act normativ „omnibus” care ascunde în Art. VI suspendarea până la finalul lui 2026 a programului Rabla pentru persoane fizice și a sesiunilor deja deschise (2024–2025) pentru firme, ONG-uri sociale și culte, în timp ce primăriile și autoritățile statului își păstrează ecotichetele. În plus, modifică retroactiv Codul Fiscal fără nicio estimare a pierderilor pentru bugetele locale, iar în partea agricolă (Art. I) creează riscuri de confidențialitate și GDPR pentru fermieri.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Șoferi & Auto",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. VI alin. (1)-(3) blochează până la 31.12.2026 sesiunile deja deschise la AFM pentru Rabla persoane juridice (mai 2025) și Fotovoltaice pentru culte și ONG-uri sociale (martie 2024), interzice sesiuni noi Rabla pentru cetățeni, dar menține Rabla 2026 pentru instituții publice și UAT-uri (2–8 ecotichete).",
+        "Art. I art. 14 alin. (2) lit. c) permite transmiterea datelor individuale ale fermierilor către autorități publice „pentru îndeplinirea atribuțiilor prevăzute de lege”, o portiță periculoasă care poate expune datele contabile la controale fiscale, contrar regulilor europene RDDA.",
+        "Art. I art. 11 alin. (5) interzice ștergerea sau arhivarea „datelor individuale” (care identifică fermierul, cf. art. 3 lit. g), generând o contradicție juridică și un conflict direct cu principiul limitării stocării din GDPR.",
+        "Art. II–IV mută din scutiri locale facultative în scutiri obligatorii de drept impozitele pe clădiri și terenuri pentru anumite ONG-uri/întreprinderi sociale și organizații ale minorităților de utilitate publică, cu aplicare retroactivă pe tot anul 2026 și restituiri din bugetele locale, deși Secțiunea a 4-a a expunerii de motive nu calculează niciun impact financiar.",
+        "Art. V modifică art. 25 din OUG 59/2000 (Statutul personalului silvic), condiționând indemnizația neimpozabilă de 30% de o distanță de peste 50 km față de domiciliu, fără a defini cum se măsoară și afectând inclusiv personalul silvic din mediul rural/montan care face naveta sub 50 km."
+      ],
+      "blindSpotsCaught": "Suspendarea Rabla și a programului de fotovoltaice (Art. VI) și tăierea indemnizației silvicultorilor (Art. V) lipsesc complet din „Obiectul de reglementare” din fișa oficială a Camerei Deputaților. Proiectul a fost pus în consultare publică la MADR în septembrie 2025 și avizat de Consiliul Legislativ în 2025 doar pentru partea agricolă, iar articolele II–VI au fost lipite ulterior în aprilie 2026 fără dezbatere publică și fără consultarea primăriilor. Mai grav, la Camera Deputaților (decizională, urgență), raportul îl fac doar comisiile de Agricultură și IT&C, ocolind comisiile de Buget și Mediu. Textul are și erori grosolane de redactare (ex: Art. VI alin. 3 lit. e) se termină trunchiat cu „/unitate administrativ-teritorială”, iar Art. I art. 2 alin. 3 trimite la un „art. 1 alin. 3” inexistent).",
+      "constitutionalityNote": "Probleme serioase pe patru paliere: (1) Art. 1 alin. (5) – securitatea juridică și claritatea legii, prin blocarea retroactivă a unor sesiuni AFM aflate deja în derulare din 2024–2025, criteriul neclar al distanței de 50 km din Art. V, contravențiile vagi de până la 100.000 lei din Art. I art. 16 și erorile de redactare; (2) Art. 16 alin. (1) – tratament discriminatoriu între instituțiile publice (care își păstrează Rabla în 2026) și cetățeni/firme (blocați); (3) Art. 115 alin. (4) – abuzul de OUG „omnibus” cu materii fără legătură între ele; (4) Art. 120 și Art. 138 alin. (5) – amputarea retroactivă a veniturilor proprii ale bugetelor locale pentru 2026 fără fișă financiară și fără compensare.",
+      "euLawNote": "Partea principală (Art. I) pune în aplicare regulamente UE obligatorii (Reg. UE 2023/2674, 2024/2746 și 2024/2499 privind RDDA), însă prezintă două riscuri de neconformitate: (a) Art. 14 alin. (2) lit. c) contravine spiritului și interdicției stricte din art. 16 al Regulamentului (CE) nr. 1217/2009 modificat, care interzice utilizarea datelor individuale RDDA în scopuri fiscale sau de control administrativ; (b) Art. 11 alin. (5) contravine art. 5 alin. (1) lit. e) din GDPR (Reg. UE 2016/679) prin interzicerea ștergerii datelor individuale. Proiectul nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii reglementate) și nu necesită notificare TRIS (Directiva 2015/1535), sistemul RDDA fiind o infrastructură statistică publică impusă de dreptul UE.",
+      "senatForm": {
+        "articleRef": "Art. VI din OUG nr. 26/2026",
+        "proposalContent": "Se elimină Art. VI din OUG nr. 26/2026 (sau se modifică pentru a permite continuarea sesiunilor Rabla 2025 pentru firme și Fotovoltaice 2024 pentru ONG-uri sociale și culte aflate deja în derulare, respectiv tratament egal între cetățeni și instituțiile publice în 2026).",
+        "argumentation": "Art. VI blochează retroactiv sesiuni deja deschise (2024-2025) și exclude cetățenii de la Rabla 2026, păstrând însă ecotichetele pentru instituțiile statului (art. 16 Constituție). Măsura e străină de obiectul legii (RDDA), lipsește din consultarea publică și încalcă securitatea juridică (art. 1 alin. 5 Constituție).",
+        "otherComments": "Solicităm și: 1) sesizarea comisiilor de Buget și Mediu pentru aviz/raport; 2) clarificarea art. 14 alin. (2) lit. c) din Art. I pentru a interzice explicit folosirea datelor RDDA în scopuri fiscale/de control (conform Reg. CE 1217/2009); 3) eliminarea interdicției de ștergere a datelor individuale din art. 11 alin. (5) (conflict GDPR)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -158,7 +191,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:46:29.674Z",
+      "replacedAt": "2026-11-27T10:55:40.143Z",
       "reasons": [
         "metoda"
       ]

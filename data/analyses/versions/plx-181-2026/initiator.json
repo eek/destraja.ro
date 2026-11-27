@@ -2,7 +2,7 @@
   "billId": "PL-x 181/2026",
   "slug": "plx-181-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:40:37.772Z",
+  "updatedAt": "2026-11-27T10:52:32.173Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "10d4271aae5816bb"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Locuințe sociale: fără datorii la primărie și cu dovadă anuală de la AJOFM",
     "summaryTlDr": "Scopul e legitim, dar textul e scris neglijent. Citită literal, noua lit. f) de la art. 48 cere și celor care muncesc o «solicitare anuală de angajare» la AJOFM. Lit. e) exclude familiile sărace pentru orice datorie la bugetul local, fără prag și fără eșalonare. Restul (art. 42, art. 68) e în mare declarativ sau există deja.",
@@ -39,8 +39,8 @@
     "realityCheck": "Proiectul nu clarifică, ci restrânge accesul: adaugă două cauze noi de excludere, datoriile la bugetul local și lipsa dovezii unei solicitări anuale de angajare. Textul nu se limitează la «persoanele apte de muncă», cum spune expunerea de motive, și nu spune cine din familie trebuie să facă dovada: solicitantul, toți adulții, inclusiv cei angajați? Dreptul autorităților locale de a stabili criterii de prioritate există deja la art. 43, așa că noul art. 42 alin. (2) aduce puțin.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
-      "Angajați & HR",
-      "Proprietari & Imobiliare"
+      "Proprietari & Imobiliare",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. 48 alin. (1) lit. e)-f) din Legea 114/1996",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76710,
+      "sourceEndMarker": "SF-9B52B80E",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Condiții mai restrictive și redactate defectuos pentru accesul la locuințe sociale",
+      "verdictShort": "Proiectul introduce două noi bariere dure pentru solicitanții de locuințe sociale, dintre care una lipsește complet din expunerea de motive, iar cealaltă este redactată atât de neglijent încât poate exclude inclusiv salariații cu venituri mici. Textul conține vicii grave de tehnică legislativă care îl fac vulnerabil la neconstituționalitate.",
+      "initiatorClaim": "Inițiatorii susțin că vor să clarifice accesul la locuințele sociale, să permită consiliilor locale să stabilească criterii suplimentare transparente de prioritizare și să încurajeze integrarea pe piața muncii prin dovada căutării unui loc de muncă.",
+      "realityCheck": "Față de legea în vigoare (care exclude la art. 48 alin. 1 doar deținătorii/foștii proprietari de locuințe sau chiriașii din fondul de stat), proiectul adaugă excluderea totală pentru orice datorie la bugetul local (lit. e) — restricție nemotivată nicăieri în expunerea de motive — și condiția unei „solicitări anuale de angajare” la AJOFM (lit. f), fără a excepta persoanele deja angajate, elevii, studenții sau părinții în concediu de creștere a copilului. În plus, textul sare de la punctul 1 la 3 și inserează un art. 68 fără dispoziție de modificare și cu o frază coruptă gramatical.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Proprietari & Imobiliare",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Art. 48 alin. (1) lit. e) exclude automat de la locuințe sociale persoanele sau familiile care „înregistrează datorii la bugetul local la data analizării cererii”, fără prag valoric, fără excepție pentru datorii eșalonate sau contestate și fără ca această măsură să fie măcar menționată în expunerea de motive.",
+        "Art. 48 alin. (1) lit. f) impune „dovada solicitării anuale de angajare” la AJOFM (noțiune inexistentă ca atare în legislația șomajului), exceptând doar pensionarii, persoanele cu handicap grav/accentuat și pe cele cu boli cronice — omițând astfel persoanele deja angajate cu salariu mic, elevii/studenții, părinții în concediu de creștere a copilului și persoanele cu handicap mediu.",
+        "Art. 48 alin. (2) în vigoare exceptează victimele violenței domestice doar de la interdicția de la lit. a) (deținerea unei locuințe), astfel încât noile excluderi de la lit. e) și f) le pot bloca accesul la locuință socială în momente de criză.",
+        "Viciu major de tehnică legislativă: Articolul unic sare de la pct. 1 la pct. 3, iar noul art. 68 este introdus fără punct de modificare, conține eroarea evidentă „elaborază ... prezentei legiva adopta norme metodologice” și leagă termenul de 90 de zile de „intrarea în vigoare a prezentei legi” (în corpul Legii nr. 114/1996, nu într-un articol distinct al legii de modificare)."
+      ],
+      "blindSpotsCaught": "Excluderea de la art. 48 alin. (1) lit. e) pentru orice datorie la bugetul local apare în textul normativ fără nicio explicație în expunerea de motive — o modificare „strecurată” cu impact social dur asupra familiilor în sărăcie extremă (unde o amendă sau o taxă locală restantă a unui singur membru blochează toată familia). Totodată, reintroducerea art. 42 alin. (2) (abrogat în 2008) nu este corelată cu regimul de prioritizare deja existent în lege și lasă consiliilor locale o marjă largă, nedelimitată clar, pentru „criterii suplimentare”.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), din cauza textului corupt al art. 68, a lipsei părții dispozitive și a numerotării rupte, dar și a noțiunilor nedefinite („solicitare anuală de angajare”, „categorie de boală cronică”). De asemenea, excluderea absolută pentru orice restanță locală (lit. e) și omisiunea exceptării lucrătorilor cu venituri mici ori a părinților în concediu de creștere copil (lit. f) riscă să încalce art. 16 (egalitatea în drepturi) și art. 47 (protecția socială), prin măsuri disproporționate în raport cu art. 53.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS), întrucât nu vizează profesii reglementate, produse sau servicii digitale. Politica de locuire socială ține de competența națională, însă criteriile suplimentare pe care consiliile locale le pot adopta conform art. 42 alin. (2) trebuie să respecte interdicția discriminării din art. 21 al Cartei Drepturilor Fundamentale a UE și Directiva 2000/43/CE (egalitatea de tratament fără deosebire de rasă sau origine etnică), domeniu în care criteriile locale din România au generat anterior litigii.",
+      "senatForm": {
+        "articleRef": "Art. unic pct. 3 (art. 48 alin. 1 lit. e-f)",
+        "proposalContent": "Se elimină lit. e), iar lit. f) se reformulează: „f) fiind apte de muncă, neîncadrate în muncă și necuprinse într-o formă de învățământ, nu fac dovada înregistrării la AJOFM; sunt exceptați pensionarii, persoanele cu handicap, boli cronice, în concediu de creștere copil și victimele violenței domestice.”",
+        "argumentation": "Lit. e) nu apare în expunerea de motive și exclude persoanele sărace pentru orice restanță minoră, fără prag sau eșalonare. Lit. f) omite să excepteze salariații cu venituri mici, studenții și părinții în concediu de creștere copil și folosește sintagma nedefinită „solicitare anuală de angajare”, încălcând art. 1 alin. (5) și art. 47 din Constituție.",
+        "otherComments": "Corectați viciile de tehnică legislativă: numerotarea sare de la pct. 1 la 3; art. 68 nu are parte introductivă, conține eroarea „legiva adopta” și leagă termenul de 90 de zile de legea din 1996 (mutați-l în Art. II). Corelați art. 42 alin. (2) cu art. 43 și extindeți protecția art. 48 alin. (2) pentru victimele violenței domestice."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +172,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:40:37.772Z",
+      "replacedAt": "2026-11-27T10:52:32.173Z",
       "reasons": [
         "reluare"
       ]

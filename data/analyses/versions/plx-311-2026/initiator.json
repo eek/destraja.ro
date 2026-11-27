@@ -2,7 +2,7 @@
   "billId": "PL-x 311/2026",
   "slug": "plx-311-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:42:37.298Z",
+  "updatedAt": "2026-11-27T10:54:02.671Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "53 ha ale stațiunii agricole din Oradea trec gratuit la primărie pentru un parc industrial",
     "summaryTlDr": "Scopul e plauzibil: o stațiune de cercetare îndatorată și degradată, al cărei transfer e blocat din 2012, devine parc industrial. Textul e însă scris în grabă: interdicția de schimbare a destinației e ambiguă, nu există revenire la stat dacă parcul nu se face, iar art. 4 „modifică în mod corespunzător” o lege fără să spună cum.",
@@ -39,8 +39,8 @@
     "realityCheck": "Legea scoate 53,2382 ha extravilan (din care 50 ha arabil) și trei clădiri din patrimoniul cercetării agricole și le dă gratuit municipiului, fără valoare de inventar, compensație sau număr cadastral. Tot ea desființează stațiunea și trece la primărie toate activele și datoriile acesteia. Parcul industrial apare doar ca scop declarat, fără termen și fără clauză de revenire. Personalul, proiectele de cercetare și eventualele colecții ale stațiunii nu sunt reglementate deloc.",
     "affectedGroups": [
       "Agricultură & Mediu",
+      "Sănătate & Educație",
       "Angajați & HR",
-      "IMM & Antreprenori",
       "Proprietari & Imobiliare"
     ],
     "senatForm": {
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 90490,
+      "sourceEndMarker": "SF-79BB9983",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Desființarea Stațiunii Agricole Oradea și cedarea a 53 ha de teren public pentru parc industrial",
+      "verdictShort": "Deși rezolvă un blocaj administrativ real, proiectul folosește o lege individuală neconstituțională pentru transferul a 53,2 ha de teren public al statului și desființează o stațiune de cercetare fără garanții pentru angajați și fără clauză de revenire a terenului.",
+      "initiatorClaim": "Inițiatorii susțin că vor să oprească degradarea și pierderile Stațiunii de Cercetare-Dezvoltare Agricolă Oradea (datorii de 2,1 milioane lei) și să transfere terenul către Municipiul Oradea pentru ca ADLO S.A. să construiască un nou parc industrial generator de investiții și locuri de muncă.",
+      "realityCheck": "În realitate, legea derogă de la protecția terenurilor de cercetare agricolă din Legea nr. 45/2009 și transferă direct 53,23 ha (50 ha arabil, plus un laborator și două clădiri) și întregul pasiv al stațiunii către Municipiul Oradea, prin procedură de urgență. Textul nu stabilește niciun termen de realizare a parcului industrial, nicio clauză de revenire la stat dacă proiectul eșuează, nicio sancțiune concretă pentru schimbarea destinației și lasă personalul stațiunii într-un vid legislativ total.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. 1 alin. (1) operează un transfer individual de proprietate publică de la stat la UAT prin lege, nu prin Hotărâre de Guvern (conform Codului administrativ), eludând controlul executiv și necondiționând transferul de o hotărâre prealabilă a Consiliului Local Oradea.",
+        "Art. 1 alin. (3) interzice schimbarea destinației și dispune că aceasta «se sancționează conform legii», dar nu definește sancțiunea, nu stabilește un termen de construire a parcului industrial și nu include o clauză de revenire de drept a celor 53,23 ha în domeniul public al statului.",
+        "Art. 3 alin. (1)-(2) desființează SCDA Oradea și transferă activul și pasivul (datorii de cca. 2,1 mil. lei) către Municipiul Oradea fără nicio dispoziție tranzitorie privind salariații, arhivele sau proiectele de cercetare, deși Expunerea de motive invocă explicit «reducerea personalului».",
+        "Art. 4 conține formula neconstituțională «Legea nr. 45/2009 (...) se modifică în mod corespunzător», fără a arăta articolele modificate, iar Art. 1 alin. (2) abrogă «ANEXA Nr. 4.3» fără măcar a menționa actul normativ din care aceasta face parte."
+      ],
+      "blindSpotsCaught": "Proiectul poartă formula de adoptare a unei legi ordinare (art. 76 alin. 2), deși intervine în regimul proprietății publice și modifică Legea nr. 45/2009, domeniu de lege organică (art. 73 alin. 3 lit. m). În plus, Expunerea de motive recunoaște neconcordanțe cadastrale față de Legea nr. 7/1996, dar Art. 2 impune predarea pe protocol în doar 30 de zile; apare și o discrepanță între titlul oficial de la Cameră (modificarea Legii 45/2009) și titlul textului inițiatorului (lege de transfer).",
+      "constitutionalityNote": "Risc major de neconstituționalitate: jurisprudența constantă a CCR sancționează legile cu caracter individual (ut singuli) care transferă bunuri determinate din domeniul public al statului în cel al UAT-urilor ca încălcând separația puterilor (art. 1 alin. 4, art. 61 alin. 1, art. 102 alin. 1 și art. 136). Sunt afectate și art. 1 alin. (5) (norma în alb din art. 1 alin. 3, formula vagă din art. 4, vidul privind personalul), art. 120 alin. (1) (preluarea forțată a pasivului fără acordul CL) și art. 73 alin. (3) lit. m / art. 76 alin. (1) prin calificarea ca lege ordinară.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/reglementări tehnice) nu sunt aplicabile. Totuși, transferul gratuit al unui teren de 53,2 ha lângă Aeroportul Oradea pentru dezvoltarea unui parc industrial operat prin societatea comercială ADLO S.A. necesită verificarea conformității cu regulile UE privind ajutorul de stat (art. 107–108 TFUE și Regulamentul GBER nr. 651/2014).",
+      "senatForm": {
+        "articleRef": "Art. 1, Art. 3 și Art. 4",
+        "proposalContent": "Să se înlocuiască transferul direct prin lege cu un cadru general care să permită transferul prin HG la cererea CL Oradea, cu termen de 5 ani pentru parcul industrial și clauză de revenire de drept în domeniul statului. Art. 3 să prevadă preluarea/protecția salariaților SCDA, iar Art. 4 să precizeze exact articolele modificate din Legea 45/2009.",
+        "argumentation": "Transferul individual al bunurilor publice prin lege încalcă separația puterilor (art. 1 alin. 4 Constituție) conform jurisprudenței CCR și autonomia locală fără hotărâre a CL. Art. 1(3) prevede o sancțiune în alb, Art. 3 desființează stațiunea fără nicio garanție pentru angajați, iar formula „se modifică corespunzător” din Art. 4 încalcă art. 1 alin. 5.",
+        "otherComments": "Clarificați regimul juridic al legii (organică vs. ordinară, art. 73 alin. 3 lit. m Constituție), rezolvați neconcordanțele cadastrale (Legea 7/1996) înainte de predare și solicitați avizul Consiliului Concurenței privind compatibilitatea operării parcului industrial prin ADLO S.A. cu regulile UE privind ajutorul de stat (art. 107 TFUE)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +177,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:42:37.298Z",
+      "replacedAt": "2026-11-27T10:54:02.671Z",
       "reasons": [
         "reluare"
       ]

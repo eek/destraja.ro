@@ -2,7 +2,7 @@
   "billId": "PL-x 115/2026",
   "slug": "plx-115-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:38:51.968Z",
+  "updatedAt": "2026-11-27T10:51:15.453Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "22d35a878baafcfb"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Alimentele cumpărate de stat: punctaj pentru prospețime și proveniență apropiată, prețul cântărește cel mult 50%",
     "summaryTlDr": "Ideea e bună: alimente proaspete de la producători apropiați pentru școli și spitale. Scara „lanțului scurt” clasează însă ofertele după granițe, așa că orice produs românesc trece înaintea unuia din UE, ceea ce dreptul UE interzice. În plus, o greșeală de redactare („contracte de servicii” pentru produse) poate face ca regulile obligatorii să ocolească tocmai cumpărarea de alimente.",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 85707,
+      "sourceEndMarker": "SF-38F62A42",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Achiziții publice de alimente prin «lanț scurt», cu criterii teritoriale riscante și erori de redactare",
+      "verdictShort": "Intenție legitimă de a sprijini hrana proaspătă și producătorii locali, dar executată juridic deficitar: legea maschează preferințe naționale incompatibile cu Piața Unică UE, introduce o derogare generică periculoasă și conține o greșeală gravă («servicii» în loc de «produse») care îi subminează propriul mecanism.",
+      "initiatorClaim": "Inițiatorii susțin că Legea 98/2016 nu conține dispoziții privind lanțul scurt de aprovizionare și propun integrarea acestuia în licitațiile de produse agroalimentare pentru alimente mai proaspete, emisii reduse și susținerea producătorilor locali, fără impact bugetar.",
+      "realityCheck": "În realitate, Legea 98/2016 include deja din 2022 factori privind «canale scurte de aprovizionare» și «cea mai scurtă distanță» (art. 188 alin. 3), iar proiectul introduce o scară pe 8 niveluri care plasează întreg teritoriul României înaintea UE, chiar dacă un producător din alt stat membru e mult mai aproape. În plus, plafonarea obligatorie a prețului la maximum 50% (sub sancțiunea amenzii de 5.000-30.000 lei) poate scumpi achizițiile spitalelor și școlilor, iar trimiterea eronată doar la «contracte de servicii» la art. 187 alin. (8) lit. d) riscă să scoată din sfera regulilor exact achizițiile directe de produse agroalimentare.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Discriminare teritorială contrară Pieței Unice UE (Art. unic pct. 1 - art. 3 alin. 1 pct. 60.hhh): ierarhia lanțului scurt pune nivelurile naționale (Lanțurile 4-6, pe teritoriul României) înaintea nivelului UE (Lanțul 7), defavorizând un producător transfrontalier (ex. Ungaria sau Bulgaria) aflat la 20 km față de unul român aflat la 500 km.",
+        "Derogare generală neclară în specificațiile tehnice (Art. unic pct. 2 - art. 155 alin. 4¹): textul începe cu «Prin excepție de la prevederile prezentei legi», fără a preciza de la ce articole derogă, putând fi interpretat ca o înlăturare a garanțiilor de acces egal și concurență de la art. 155 alin. (6) și art. 2.",
+        "Eroare majoră de obiect între «servicii» și «produse» (Art. unic pct. 5 - art. 187 alin. 8 lit. d): noua categorie interzisă la «prețul cel mai scăzut» vizează doar contractele «de servicii care au ca obiect produse agroalimentare» (ex. catering), nu și contractele de furnizare de produse (definite distinct la art. 3 alin. 1 lit. n), deși toate obligațiile de la pct. 3, 6, 7, 8 și amenda de la pct. 9 trimit exclusiv la această literă d).",
+        "Plafon de 50% pentru preț și sancțiuni pe criterii nedefinite (Art. unic pct. 3, 6 și 9 - art. 187 alin. 4², 9² și art. 224 alin. 1 lit. g¹): autoritățile riscă amenzi de 5.000-30.000 lei dacă nu includ «impactul social al ofertelor», noțiune complet nedefinită în lege, iar limitarea ponderii prețului la 50% contrazice afirmația din Expunerea de motive că legea nu are impact bugetar.",
+        "Necorelare cu legea în vigoare și trimitere anacronică (Art. unic pct. 1 și 4): Lanțul 2 se raportează la Ordinul OPANAF nr. 3631/2015 privind competența fiscală, iar la art. 187 alin. (5) se introduce «lit. e) după lit. c)», ignorând lit. d) deja în vigoare din 2024 (contractul colectiv de muncă)."
+      ],
+      "blindSpotsCaught": "Există o ruptură clară între Expunerea de motive și articolele efective: motivarea pretinde că legea obligă și «entitățile private cu capital majoritar de stat» și se va aplica pe baza unor «norme metodologice», dar textul legii nu modifică sfera autorităților contractante, nu mandatează modificarea HG 395/2016 și nu conține nicio dispoziție tranzitorie pentru licitațiile aflate în derulare la 3 zile de la publicare. Totodată, Expunerea de motive omite că art. 188 alin. (3) lit. b)-c) reglementează deja din 2022 factorii de evaluare pentru canale scurte de aprovizionare.",
+      "constitutionalityNote": "Proiectul prezintă vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): sintagma generică «Prin excepție de la prevederile prezentei legi» (art. 155 alin. 4¹), contradicția «contracte de servicii care au ca obiect produse» (art. 187 alin. 8 lit. d), lipsa normelor tranzitorii și sancționarea contravențională (5.000-30.000 lei) a nerespectării unui criteriu nedefinit («impactul social al ofertelor»). De asemenea, impunerea plafonului de 50% la preț fără fișă financiară pentru creșterea cheltuielilor publice de achiziție ridică semne de întrebare față de art. 138 alin. (5) din Constituție.",
+      "euLawNote": "Risc ridicat de incompatibilitate cu art. 18 și art. 34 TFUE (interzicerea discriminării pe motiv de naționalitate și a măsurilor cu efect echivalent restricțiilor cantitative) și cu art. 18 alin. (1) și art. 42 din Directiva 2014/24/UE: clasificarea «lanțului scurt» pe frontiere administrative/naționale (Lanțurile 1-6 în România vs. Lanțul 7 în UE) creează o preferință națională nejustificată față de ofertanții din state membre vecine și expune România la proceduri de infringement și corecții pe fonduri europene. Directiva (UE) 2018/958 (profesii reglementate) nu este aplicabilă, iar Directiva (UE) 2015/1535 (TRIS) nu se aplică în principiu specificațiilor de achiziții publice decât dacă impun restricții generale de comercializare.",
+      "senatForm": {
+        "articleRef": "Art. unic pct. 1 (art. 3), pct. 2 și pct. 5",
+        "proposalContent": "1. La art. 3 pct. 60.hhh), înlocuiți nivelurile naționale/administrative cu praguri obiective de distanță (km), fără discriminare UE. 2. La art. 155 alin. (4¹), eliminați «Prin excepție de la prevederile prezentei legi». 3. La art. 187 alin. (8) lit. d), menționați expres contractele de produse și de servicii agroalimentare.",
+        "argumentation": "Clasarea nivelului național înaintea UE discriminează producătorii vecini din UE, încălcând art. 34 TFUE și Directiva 2014/24/UE. Derogarea generică de la art. 155 alin. (4¹) amenință principiul concurenței și încalcă art. 1 alin. (5) din Constituție. Referirea doar la «servicii» la lit. d) ratează achizițiile directe de produse.",
+        "otherComments": "Definiți obiectiv «impactul social» înainte de a-l sancționa contravențional (5.000-30.000 lei), eliminați trimiterea la OPANAF 3631/2015, corelați lit. e) cu lit. d) existentă din art. 187 alin. (5) și introduceți norme tranzitorii (termen pentru HG 395/2016) și o analiză de impact bugetar pentru plafonul de 50%."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +176,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:38:51.968Z",
+      "replacedAt": "2026-11-27T10:51:15.453Z",
       "reasons": [
         "reluare"
       ]

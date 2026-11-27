@@ -2,7 +2,7 @@
   "billId": "PL-x 428/2026",
   "slug": "plx-428-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:50:44.112Z",
+  "updatedAt": "2026-11-27T10:56:45.633Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "f7114458e7bcb5cb"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Reguli pentru organizarea evenimentelor olimpice în România (Festivalul Olimpic al Tineretului 2027)",
     "summaryTlDr": "Ordonanță organizatorică, aplicată din aprilie 2026, fără taxe, sancțiuni sau obligații pentru cetățeni și firme. Problemele sunt de claritate și de transparență: comitetul de organizare e o asociație privată fără reguli despre bani, iar costul evenimentului nu e estimat nicăieri.",
     "initiatorClaim": "Guvernul spune că România, desemnată gazdă a Festivalului Olimpic al Tineretului European de iarnă 2027, are nevoie urgent de un cadru legal care să stabilească rolurile COSR, ANS și ale autorităților locale. Cadrul trebuie să permită și crearea unui comitet de organizare cu personalitate juridică, pe care Carta FOTE îl cere în cel mult 6 luni de la semnarea contractului.",
     "realityCheck": "Ordonanța e în vigoare din 27.04.2026 (MO nr. 334), cu toate cele cinci puncte, inclusiv art. 20^3, iar legea de acum doar o aprobă. Concret: ANS primește rolul de a conlucra cu COSR la evenimentele olimpice, consiliile locale pot finanța aceste evenimente, COSR le organizează sau le tutelează cu acordul Guvernului, iar pentru fiecare eveniment se înființează o asociație privată din care fac parte reprezentanți ai COSR, ANS, orașului gazdă și UAT-urilor implicate. Restul e lăsat actului de înființare: cine plătește, cât, cine răspunde de un deficit, ce reguli de achiziții și de transparență se aplică. Asta deși expunerea de motive promite un „mecanism clar de repartizare a rolurilor”.",
     "affectedGroups": [
+      "Toți cetățenii",
       "Sănătate & Educație",
-      "IMM & Antreprenori",
-      "Toți cetățenii"
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "OUG 33/2026 pct. 5, art. 20^3, alin. (6) nou",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 65480,
+      "sourceEndMarker": "SF-9AD5472A",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "ONG hibrid cu bani publici pentru organizarea competițiilor olimpice (FOTE 2027)",
+      "verdictShort": "Scopul legii este legitim și necesar pentru organizarea FOTE 2027, dar textul creează un vehicul de drept privat finanțat din bani publici fără garanții exprese de transparență, control și achiziții publice. Merită aprobat doar după completarea în Parlament cu reguli clare de guvernanță financiară.",
+      "initiatorClaim": "Guvernul susține că OUG nr. 33/2026 creează un cadru legal clar și predictibil pentru organizarea competițiilor olimpice în România (în special FOTE de iarnă 2027), repartizând responsabilitățile instituțiilor și permițând înființarea unui comitet de organizare conform Cartei Olimpice.",
+      "realityCheck": "În realitate, proiectul extinde temeiurile de finanțare de la bugetul de stat și bugetele locale către evenimentele olimpice și introduce un Comitet de organizare constituit ca asociație de drept privat (OG nr. 26/2000) format din COSR, ANS, primării/județe și eventuali parteneri privați cooptați. Contrar promisiunii din expunerea de motive, legea nu împarte concret atribuțiile între instituții, lasă toată organizarea la „actul de înființare” și nu impune noului ONG obligațiile de transparență care se aplică deja COSR.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. 20³ creează un Comitet de organizare ca asociație de drept privat (OG nr. 26/2000) care poate coopta și parteneri privați (alin. 5), dar legea nu îi extinde obligațiile stricte de transparență bugetară și salarială aplicabile COSR (art. 20² alin. 8-9) și nici nu reglementează destinația banilor publici sau a bunurilor rămase la dizolvare.",
+        "Art. 18 alin. (1) lit. e¹), art. 18¹ alin. (2) lit. e) și art. 20² alin. (5) deschid explicit finanțarea de la bugetul de stat (cu prioritate pentru COSR) și de la bugetele locale pentru evenimentele olimpice, însă Secțiunea a 4-a din Expunerea de motive raportează impact financiar zero („-” la toate rubricile) și omite fișa financiară.",
+        "Art. 20² alin. (1¹) condiționează organizarea evenimentelor olimpice de „acordul Guvernului României”, fără a stabili forma juridică a acestui acord (hotărâre de Guvern sau memorandum), iar art. 20³ alin. (4) trimite direct la cerințele unor organisme internaționale private, lăsând întreaga guvernanță la actul constitutiv."
+      ],
+      "blindSpotsCaught": "În timp ce legea lasă neclar dacă asociația de drept privat (Comitetul de organizare) se supune Legii nr. 98/2016 privind achizițiile publice, conform Directivei (UE) 2014/24/UE aceasta poate fi calificată drept „organism de drept public” dacă este finanțată majoritar din bani publici sau controlată de ANS și UAT-uri. În plus, legea omite complet regula privind restituirea fondurilor publice necheltuite la lichidarea asociației pe durată determinată, unde regulile generale ale OG nr. 26/2000 permit transferul patrimoniului către alte entități private fără scop patrimonial.",
+      "constitutionalityNote": "Sub aspectul art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), textul are lacune de claritate: trimite la norme ale unor organizații internaționale private (Carta Olimpică/FOTE) fără a tranșa ierarhia în caz de conflict cu legea română, nu definește actul prin care se dă „acordul Guvernului” (art. 20² alin. 1¹) și nu fixează reguli minime de guvernanță și lichidare pentru art. 20³. Utilizarea OUG (art. 115 alin. 4) este vulnerabilă la critică, deoarece găzduirea FOTE 2027 era cunoscută din timp, iar proiectul a stat 45 de zile în consultare publică (06.03–20.04.2026); totuși, OUG nu afectează drepturi fundamentale (art. 115 alin. 6), iar art. 138 alin. (5) nu este încălcat direct, întrucât sumele efective se aprobă prin legile bugetare anuale și hotărârile consiliilor locale.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (procedura TRIS) nu sunt incidente, proiectul nereglementând profesii sau servicii digitale/reglementări tehnice. Sunt însă relevante Directiva 2014/24/UE privind achizițiile publice (Comitetul de organizare finanțat/controlat de autorități publice va trebui să aplice procedurile de achiziție publică) și normele UE privind ajutoarele de stat (art. 107 TFUE), care impun ca fondurile publice alocate comitetului să nu confere avantaje economice selective partenerilor privați cooptați potrivit art. 20³ alin. (5).",
+      "senatForm": {
+        "articleRef": "Art. unic, pct. 5 - Art. 20³ (Legea 69/2000)",
+        "proposalContent": "După alin. (5) al art. 20³ se introduc alin. (6) și (7): „(6) Comitetului de organizare i se aplică obligațiile de transparență de la art. 20² alin. (8)-(9), controlul Curții de Conturi și legislația achizițiilor publice pentru fondurile publice gestionate. (7) La dizolvare, fondurile publice necheltuite se restituie bugetelor din care au fost alocate.”",
+        "argumentation": "Comitetul este un ONG de drept privat (OG 26/2000) care poate coopta parteneri privați, dar va gestiona bani de la bugetul de stat și bugetele locale. Fără garanții exprese de transparență, achiziții publice, control al Curții de Conturi și restituirea sumelor necheltuite, există riscul eludării regulilor privind gestionarea fondurilor publice.",
+        "otherComments": "Recomandăm și precizarea la art. 20² alin. (1¹) că „acordul Guvernului” se dă prin hotărâre de Guvern, corectarea erorilor de redactare („organize”, „territoriul”, „objectivelor”) și prezentarea unei estimări bugetare reale pentru FOTE 2027, întrucât expunerea de motive indică impact financiar zero."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +167,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:50:44.112Z",
+      "replacedAt": "2026-11-27T10:56:45.633Z",
       "reasons": [
         "reluare"
       ]

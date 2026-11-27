@@ -2,7 +2,7 @@
   "billId": "PL-x 147/2026",
   "slug": "plx-147-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T13:44:21.016Z",
+  "updatedAt": "2026-11-27T10:54:23.230Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "69de2f97b171b8ca"
   },
   "consensus": {
-    "riskScore": 6.5,
+    "riskScore": 6.7,
     "riskLevel": "yellow",
     "plainTitle": "Concediul medical: prima zi neplătită până la finalul lui 2027, cu câteva excepții adăugate de Senat",
     "summaryTlDr": "Legea confirmă o economie bugetară făcută pe seama bolnavilor. Prima zi de concediu medical nu se mai plătește timp de doi ani, iar un certificat eliberat nelegal, chiar din vina medicului, poate costa asiguratul toată indemnizația. Senatul a scos din tăiere maternitatea, riscul maternal, îngrijirea bolnavului oncologic, pacienții din programele naționale și spitalizații, dar i-a lăsat pe dinafară pe părinții copiilor bolnavi.",
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 94690,
+      "sourceEndMarker": "SF-0517EDF4",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Prima zi de concediu medical neplătită și pierderea indemnizației la control",
+      "verdictShort": "Deși include măsuri utile de flexibilizare a activității medicilor din ambulatoriu și amendamente binevenite ale Senatului pentru cazurile grave, proiectul validează tăierea primei zile de concediu medical pe doi ani și permite sancționarea financiară a pacientului chiar și pentru greșelile formale ale medicului.",
+      "initiatorClaim": "Guvernul susține că urmărește utilizarea eficientă a fondurilor FNUASS, combaterea concediilor medicale nelegale, „decontarea fără sincope” a indemnizațiilor și creșterea accesului pacienților la ambulatoriile de specialitate.",
+      "realityCheck": "În realitate, Art. II transferă costul economiilor bugetare direct pe umerii salariaților bolnavi: angajatorul plătește tot 5 zile (mutate pe zilele 2–6), FNUASS plătește o zi mai puțin, iar prima zi de boală nu este plătită de nimeni între 1 februarie 2026 și 31 decembrie 2027. Deși Senatul a exceptat maternitatea, riscul maternal, îngrijirea bolnavilor oncologici, programele naționale de sănătate și spitalizările, părinții care îngrijesc copii bolnavi și cazurile de carantină/izolare rămân afectați, iar formularea „pentru certificatele” riscă să taie câte o zi la fiecare certificat succesiv din același episod de boală. În plus, Art. I permite reținerea întregii indemnizații de la asigurat la constatarea oricărei nelegalități a certificatului, fără a distinge între frauda pacientului și eroarea medicului.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "Sănătate & Educație",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Neplata primei zile de concediu medical (Art. II alin. 1): pentru certificatele emise între 1 februarie 2026 și 31 decembrie 2027, prima zi nu este suportată nici de angajator (care plătește zilele 2–6), nici de FNUASS. Amendamentul Senatului (alin. 4 și 5) exceptează maternitatea, riscul maternal, îngrijirea pacientului oncologic, programele naționale de sănătate și spitalizările, dar omite îngrijirea copilului bolnav (art. 2 alin. 1 lit. d din OUG 158/2005) și concediile de prevenire/carantină (lit. b).",
+        "Răspunderea pacientului fără culpă (Art. I pct. 1 — art. 51 alin. 2^5 din OUG 158/2005): dacă la controlul CNAS/CAS (ce poate fi declanșat și la cererea angajatorului) se constată că certificatul a fost eliberat cu nerespectarea legii, asiguratul pierde indemnizația aferentă. Textul nu face diferența între fraudă și erori formale ori de completare imputabile exclusiv medicului, iar aplicarea concretă a sancțiunii este delegată unei simple Hotărâri de Guvern (alin. 2^6).",
+        "Risc de penalizare multiplă pe același episod de boală (Art. II alin. 1): în forma adoptată de Senat, diminuarea cu o zi se raportează la „certificatele de concediu medical”, fără a clarifica în lege că se aplică o singură dată per episod continuu de boală, lăsând modul de calcul pe seama normelor metodologice (alin. 3).",
+        "Flexibilizare utilă în ambulatoriu, dar înghețare bugetară la medicii de familie (Art. III–V): medicii de specialitate pot avea maximum 2 contracte cu CAS în limita a 1,5 norme, iar în ambulatoriul integrat contractul vizează programul cabinetului, nu al fiecărui medic (măsură pozitivă). Totuși, Art. V menține în 2026 bugetul medicinei de familie la nivelul anului 2025, redistribuindu-l 25% per capita / 75% pe serviciu, ceea ce scade valoarea punctului per capita.",
+        "Controlul la sesizarea plătitorilor exista deja generic la art. 51 alin. (2) din OUG 158/2005; noutatea reală a Art. I constă în extinderea verificării la „temeinicia” medicală (prin protocol CNAS–CNPP–INEMRCM) și în sancțiunea directă a pierderii indemnizației."
+      ],
+      "blindSpotsCaught": "OUG nr. 91/2025 a fost adoptată pe 30 decembrie 2025 la doar o zi după publicarea în transparență decizională (29 decembrie 2025), fără avizul Consiliului Economic și Social (deși modifică drepturi de asigurări sociale și raporturi de muncă) și cu secțiunea de impact financiar complet goală în Expunerea de motive (unde se afirmă contradictoriu că „nu există impact asupra FNUASS”). De asemenea, forma Senatului nu conține o dispoziție tranzitorie pentru restituirea primei zile deja reținute între 1 februarie 2026 și intrarea în vigoare a legii de aprobare în cazul categoriilor nou-exceptate (gravide, pacienți oncologici, spitalizați).",
+      "constitutionalityNote": "Ridică serioase probleme de constituționalitate sub patru aspecte: (1) Art. 115 alin. (4) și (6) — tăierea unui drept contributiv de asigurări sociale (art. 47 alin. 2) pentru aproape doi ani prin ordonanță de urgență, fără justificarea unei situații extraordinare reale; (2) Art. 1 alin. (5) privind calitatea și previzibilitatea legii — art. 51 alin. (2^5)–(2^6) lasă reglementarea privării de un drept patrimonial (indemnizația) pe seama unei HG, fără criterii de culpă, prescripție sau cale de atac, iar Art. II alin. (1) este ambiguu în privința certificatelor succesive; (3) Art. 141 și jurisprudența CCR — lipsa solicitării avizului obligatoriu al CES într-un domeniu economic și social; (4) Art. 26 (viața privată) — lipsa garanțiilor legale privind confidențialitatea documentelor medicale verificate la sesizarea angajatorului.",
+      "euLawNote": "Directiva (UE) 2015/1535 (TRIS) nu este incidentă, nefiind reglementate servicii digitale sau standarde tehnice. În raport cu Directiva (UE) 2018/958 privind testul de proporționalitate pentru profesii reglementate, Art. III relaxează restricția anterioară de la un singur contract la maximum două contracte cu CAS (în limita a 1,5 norme), având un efect pro-concurențial, deși lipsește o evaluare formală de proporționalitate privind obligația de lucru în ambulatoriul integrat al spitalelor publice. Risc semnificativ pe Regulamentul (UE) 2016/679 (GDPR, art. 9 — date privind sănătatea): Art. I alin. (2^1)–(2^4) autorizează controlul documentelor medicale la sesizarea angajatorilor fără garanții primare de minimizare a datelor și de interzicere a divulgării informațiilor clinice către angajator. Deși perioadele scurte de carență (1 zi) sunt admise în principiu în sistemele europene de securitate socială, reținerea integrală a indemnizației fără culpa asiguratului contravine principiului proporționalității și art. 34 și 47 din Carta Drepturilor Fundamentale a UE.",
+      "senatForm": {
+        "articleRef": "Art. II alin. (1) și (4) din OUG nr. 91/2025",
+        "proposalContent": "Se propune abrogarea art. II (eliminarea neplății primei zile de concediu medical). În subsidiar, la art. II alin. (4) să se includă și art. 2 alin. (1) lit. b) și d) din OUG 158/2005 (îngrijirea copilului bolnav, carantină), iar la alin. (1) să se precizeze că diminuarea se aplică o singură dată per episod de boală, indiferent de numărul certificatelor.",
+        "argumentation": "Neplata primei zile reduce un drept contributiv de asigurări sociale (art. 47 Constituție) prin OUG adoptată fără aviz CES și fără studiu de impact. Textul actual lasă neexceptați părinții care îngrijesc copii bolnavi și riscă tăierea repetată a câte unei zile la fiecare certificat eliberat în continuare pentru același episod de boală.",
+        "otherComments": "De asemenea, modificați art. I pct. 1 (art. 51 alin. 2^5 din OUG 158/2005): asiguratul de bună-credință nu trebuie să piardă indemnizația pentru erori formale sau vicii imputabile exclusiv medicului curant. Introduceți și garanții legale GDPR ca angajatorul care solicită controlul să nu primească date medicale ale salariatului."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +183,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:44:21.016Z",
+      "replacedAt": "2026-11-27T10:54:23.230Z",
       "reasons": [
         "reluare"
       ]

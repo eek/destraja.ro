@@ -1,13 +1,12 @@
 {
   "slug": "b653-2026",
   "billId": "B653/2026",
-  "checkedAt": "2026-11-23T11:30:43.624Z",
+  "checkedAt": "2026-11-30T11:42:53.840Z",
   "indexCheckedAt": "2026-11-26T11:34:11.651Z",
   "models": {
-    "agy": "error: cod 3: error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 9m2s. AGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 9m2s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"err",
+    "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "ok"
+    "codex": "ok"
   },
   "articles": [
     {
@@ -17,7 +16,8 @@
       "domain": "jurnalul.ro",
       "publishedAt": "2026-11-24",
       "foundBy": [
-        "index"
+        "index",
+        "claude"
       ],
       "quote": "AUR, în schimb, vrea ca anul 2027 să fie „Anul României în UE – bilanț și perspective la 20 de ani de la aderare”.",
       "match": "quote",
@@ -61,7 +61,8 @@
       "domain": "b1tv.ro",
       "publishedAt": "2026-11-23",
       "foundBy": [
-        "index"
+        "index",
+        "agy"
       ],
       "quote": "AUR a depus în Parlament un proiect de lege prin care propune ca anul 2027 să fie declarat „Anul România în Uniunea Europeană – bilanţ şi perspective la 20 de ani de la aderare”.",
       "match": "quote",
@@ -105,9 +106,11 @@
       "domain": "digi24.ro",
       "publishedAt": "2026-11-23",
       "foundBy": [
-        "index"
+        "index",
+        "agy",
+        "claude"
       ],
-      "quote": "AUR a depus în Parlament o iniţiativă legislativă prin care propune ca anul 2027 să fie declarat „Anul România în Uniunea Europeană - bilanţ şi perspective la 20 de ani de la aderare”.",
+      "quote": "AUR a depus în Parlament o iniţiativă legislativă prin care propune ca anul 2027 să fie declarat",
       "match": "quote",
       "firstSeenAt": "2026-11-24",
       "decision": {
@@ -149,9 +152,10 @@
       "domain": "evz.ro",
       "publishedAt": "2026-11-23",
       "foundBy": [
-        "index"
+        "index",
+        "agy"
       ],
-      "quote": "Reprezentanții Alianței pentru Unirea Românilor ( AUR ) au înregistrat în Parlament un nou proiect de lege prin care solicită ca anul 2027 să devină oficial „Anul România în Uniunea Europeană - bilanţ şi perspective la 20 de ani de la aderare”.",
+      "quote": "Reprezentanții Alianței pentru Unirea Românilor (AUR) au înregistrat în Parlament un nou proiect de lege prin care solicită ca anul 2027 să devină oficial „Anul România în Uniunea Europeană - bilanţ şi perspective la 20 de ani de la aderare”.",
       "match": "quote",
       "firstSeenAt": "2026-11-24",
       "decision": {
@@ -193,7 +197,8 @@
       "domain": "gandul.ro",
       "publishedAt": "2026-11-23",
       "foundBy": [
-        "index"
+        "index",
+        "agy"
       ],
       "quote": "AUR a depus în Parlament o inițiativă legislativă prin care propune ca anul 2027 să fie declarat „Anul România în Uniunea Europeană – bilanț și perspective la 20 de ani de la aderare”.",
       "match": "quote",
@@ -237,9 +242,10 @@
       "domain": "sfin.ro",
       "publishedAt": "2026-11-23",
       "foundBy": [
-        "index"
+        "index",
+        "claude"
       ],
-      "quote": "AUR a depus în Parlament o inițiativă legislativă prin care propune declararea anului 2027 drept „Anul România în Uniunea Europeană – bilanț și perspective la 20 de ani de la aderare”.",
+      "quote": "Potrivit inițiatorilor, demersul urmărește marcarea împlinirii a două decenii de la aderarea României la Uniunea Europeană.",
       "match": "quote",
       "firstSeenAt": "2026-11-24",
       "decision": {
@@ -281,9 +287,10 @@
       "domain": "ziare.com",
       "publishedAt": "2026-11-23",
       "foundBy": [
-        "index"
+        "index",
+        "claude"
       ],
-      "quote": "AUR a depus în Parlament o inițiativă legislativ ă prin care propune ca anul 2027 să fie declarat „Anul România în Uniunea Europeană – bilanț și perspective la 20 de ani de la aderare”.",
+      "quote": "Proiectul, inițiat de senatoarea Daniela Ștefănescu, urmărește o evaluare a celor două decenii de apartenență la UE, prin dezbateri publice și analize privind fondurile europene, dezvoltarea economică, agricultura, infrastructura și nivelul de trai.",
       "match": "quote",
       "firstSeenAt": "2026-11-24",
       "decision": {
@@ -319,5 +326,19 @@
       }
     }
   ],
-  "pending": []
+  "pending": [
+    {
+      "url": "https://primanews.ro/stiri/propunere-aur-anul-2027-sa-fie-declarat-anul-romania-in-uniunea-europeana-intrucat-se-implinesc-20-de-ani-de-la-aderare-23006327",
+      "title": "Propunere AUR: anul 2027 să fie declarat „Anul România în Uniunea Europeană”, întrucât se împlinesc 20 de ani de la aderare",
+      "outlet": "Primanews",
+      "domain": "primanews.ro",
+      "publishedAt": null,
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "Alianţa pentru Unirea Românilor (AUR) a depus în Parlament un proiect de lege prin care propune ca anul 2027 să fie declarat „Anul România în Uniunea Europeană - bilanţ şi perspective la 20 de ani de la aderare”.",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30"
+    }
+  ]
 }

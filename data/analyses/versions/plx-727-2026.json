@@ -1,0 +1,131 @@
+{
+  "slug": "plx-727-2026",
+  "billId": "PL-x 727/2026",
+  "updatedAt": "2026-11-30T08:21:55.527Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L549FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Desființarea taxei de 0,5% pe cifra de afaceri a companiilor de petrol și gaze",
+      "summaryTlDr": "Este o abrogare simplă, fără capcane ascunse, care scutește tot sectorul de petrol și gaze, nu doar operatorii de tranzit invocați în motivare. Problemele reale sunt pierderea de venituri bugetare necuantificată, lipsa oricărei dispoziții tranzitorii și riscul ca proiectul să rămână fără obiect dacă impozitul expiră oricum la 31.12.2026.",
+      "scores": {
+        "agy": 3,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/20/7/se838.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Se elimină taxa suplimentară de 0,5% pe cifra de afaceri a firmelor din petrol și gaze",
+      "summaryTlDr": "E o abrogare simplă a unui impozit temporar și nu impune obligații noi nimănui. Problemele sunt altele: lipsesc normele tranzitorii, efectul bugetar nu e cuantificat, iar soluția e mult mai largă decât problema invocată (tranzitul prin Portul Constanța).",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit, fără modificări, abrogarea impozitului pe cifra de afaceri din petrol (ICAS)",
+      "summary": "Textul abrogării nu s-a schimbat: art. 46² din Codul fiscal se abrogă integral, ca în forma inițiatorului. Diferența este doar procedurală, pentru că Senatul a adoptat tacit proiectul. Rămân aceleași probleme: lipsesc normele tranzitorii și cifrele de impact bugetar.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Lipsesc dispoziții tranzitorii pentru ICAS din trimestrul în curs și trimestrul IV",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Impactul bugetar negativ nu e cuantificat, fără fișă financiară și sursă de compensare",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Scutirea se extinde și la firmele românești, fără analiză separată",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Neclar dacă obligația de păstrare a activelor deduse și recalcularea mai se aplică",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Eliberarea garanțiilor de 1 milion euro ale nerezidenților nu e reglementată expres",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Compensarea pierderilor prin activitate portuară crescută nu e susținută cu date",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără dezbatere de fond",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Efect real incert, deoarece art. 46² expiră oricum la 31.12.2026",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "good": [
+          {
+            "text": "Elimină impozitul suplimentar pe cifra de afaceri pentru sectorul petrolier",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nerezidenții nu mai trebuie să constituie garanția de 1 milion euro",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Text scurt și clar: abrogare integrală, fără excepții interpretabile",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.25
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "d0c7e0d3e4fd44c7",
+        "b": "50d3073054838c10",
+        "findings": "f150c3aca636024b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-30T08:21:55.527Z"
+    }
+  ]
+}

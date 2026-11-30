@@ -1,13 +1,12 @@
 {
   "slug": "b633-2026",
   "billId": "B633/2026",
-  "checkedAt": "2026-11-23T11:28:56.721Z",
+  "checkedAt": "2026-11-30T11:25:37.259Z",
   "indexCheckedAt": "2026-11-27T09:58:22.356Z",
   "models": {
-    "agy": "error: cod 3: error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 10m23s. AGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 10m23s.\",\"status\":\"RESOURCE_EXHAUSTED\",",
+    "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "ok"
+    "codex": "ok"
   },
   "articles": [
     {
@@ -17,9 +16,10 @@
       "domain": "alba24.ro",
       "publishedAt": "2026-11-26",
       "foundBy": [
-        "index"
+        "index",
+        "claude"
       ],
-      "quote": "Filmările și înregistrările audio realizate în timpul controalelor statului ar putea deveni secrete de serviciu, potrivit unui proiect depus la Senat.",
+      "quote": "Propunerea legislativă B633/2026 a fost înregistrată pe 11 noiembrie la Senat, prima Cameră sesizată.",
       "match": "quote",
       "firstSeenAt": "2026-11-27",
       "decision": {
@@ -105,9 +105,11 @@
       "domain": "stiripesurse.ro",
       "publishedAt": "2026-11-25",
       "foundBy": [
-        "index"
+        "index",
+        "agy",
+        "claude"
       ],
-      "quote": "Propunerea legislativă B633/2026, intitulată „Lege privind regimul înregistrărilor efectuate cu ocazia controalelor din partea autorităților și instituțiilor publice”, a fost înregistrată la Senat pe 11 noiembrie.",
+      "quote": "Propunerea este înregistrată la Senat, prima Cameră sesizată, fără procedură de urgență.",
       "match": "quote",
       "firstSeenAt": "2026-11-26",
       "decision": {
@@ -150,9 +152,10 @@
       "publishedAt": "2026-11-13",
       "foundBy": [
         "index",
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "Proiectul prevede interzicerea folosirii dispozitivelor personale pentru înregistrarea activităților de control.",
+      "quote": "O propunere legislativă înregistrată recent la Senat prevede utilizarea echipamentelor oficiale, reguli stricte pentru păstrarea înregistrărilor și amenzi de până la 30.000 de lei pentru anumite încălcări ale obligațiilor instituțiilor.",
       "match": "quote",
       "firstSeenAt": "2026-11-13",
       "decision": {
@@ -238,7 +241,8 @@
       "domain": "realitatea.net",
       "publishedAt": "2026-11-12",
       "foundBy": [
-        "claude"
+        "claude",
+        "agy"
       ],
       "quote": "Inițiativa a fost depusă la Senat pe 11 noiembrie 2026 și se află în prezent în prima etapă a procedurii legislative.",
       "match": "quote",
@@ -274,9 +278,48 @@
           }
         }
       }
+    },
+    {
+      "url": "https://www.ziuaconstanta.ro/stiri/actualitate/horia-constantinescu-comisar-sef-adjunct-al-cjpc-constanta-cere-respingerea-proiectului-care-ar-secretiza-filmarile-controalelor-autoritatilor-documente-961761.html",
+      "title": "Horia Constantinescu, comisar-șef adjunct al CJPC Constanța, cere respingerea proiectului care ar secretiza filmările controalelor autorităților (DOCUMENTE)",
+      "outlet": "Ziua de Constanța",
+      "domain": "ziuaconstanta.ro",
+      "publishedAt": null,
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "Horia Constantinescu, comisar-șef adjunct în cadrul Comisariatului Județean pentru Protecția Consumatorilor (CJPC) Constanța și fost președinte al Autorității Naționale pentru Protecția Consumatorilor (ANPC), solicită respingerea unei propuneri legislative care vizează regimul înregistrărilor realizate în timpul controalelor efectuate de autorități și instituții publice.",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30"
     }
   ],
   "pending": [
+    {
+      "url": "https://www.presasm.ro/psd-si-aur-vor-ca-imaginile-din-controalele-anpc-si-ansvsa-sa-devina-secret-de-serviciu/54490",
+      "title": "PSD și AUR vor ca imaginile din controalele ANPC și ANSVSA să devină ”Secret de Serviciu” - PresaSM",
+      "outlet": "PresaSM",
+      "domain": "presasm.ro",
+      "publishedAt": "2026-11-26",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Propunerea legislativă B633/2026 a fost înregistrată pe 11 noiembrie la Senat, prima Cameră sesizată.",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30"
+    },
+    {
+      "url": "https://www.dobrogeaonline.ro/imaginile-surprinse-in-timpul-controalelor-ar-putea-fi-clasificate-drept-secrete-de-serviciu-iar-horia-constantinescu-solicita-respingerea-proiectului",
+      "title": "Imaginile surprinse în timpul controalelor ar putea fi clasificate drept secrete de serviciu, iar Horia Constantinescu solicită respingerea proiectului. - Dobrogea Online",
+      "outlet": "Dobrogea Online",
+      "domain": "dobrogeaonline.ro",
+      "publishedAt": "2026-11-25",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Inițiativa, înregistrată la Senat cu numărul B633/2026, se află în dezbatere.",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30"
+    },
     {
       "url": "https://national.ro/dezvaluiri/functionarii-nu-mai-au-voie-sa-filmeze-controalele-cu-telefonul-ce-risca-cei-care-posteaza-imaginile-pe-retele-sociale",
       "title": "Filmarea controalelor, interzisă printr-un proiect AUR-PSD",
@@ -284,7 +327,8 @@
       "domain": "national.ro",
       "publishedAt": "2026-11-15",
       "foundBy": [
-        "claude"
+        "claude",
+        "agy"
       ],
       "quote": "Prevederea se regăsește într-un proiect de lege depus la Senat și inițiat de deputați de la AUR și PSD.",
       "match": "quote",

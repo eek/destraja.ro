@@ -1,61 +1,71 @@
 {
   "slug": "b654-2026",
   "billId": "B654/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-24T11:12:15.631Z",
-  "inputHash": "5f15971a00e2",
+  "updatedAt": "2026-11-30T08:59:19.116Z",
+  "inputHash": "d454c933efd4",
   "riskScore": 7.3,
-  "summary": "Proiect problematic în ansamblu, care introduce o discriminare neconstituțională față de cetățenii naturalizați și conține erori grave de redactare ce blochează accesul în funcții chiar și pentru cetățenii din naștere.",
+  "input": {
+    "textChars": 2683,
+    "memoChars": 7213,
+    "baseline": {
+      "file": "data/baseline/b654-2026.json",
+      "key": "250da677e252b1ec",
+      "articlesShown": 5,
+      "truncated": false
+    }
+  },
+  "summary": "Proiect problematic în ansamblu: restrânge accesul cetățenilor naturalizați la funcții publice și, prin erori grave de redactare, exclude literal chiar cetățenii din naștere din Guvern, prefecturi și diplomație.",
   "good": [],
   "bad": [
     {
-      "text": "Formularea greșită cere tuturor miniștrilor, prefecților și diplomaților să fi dobândit cetățenia la cerere, excluzându-i literal din funcții pe cetățenii români din naștere.",
-      "article": "Art. II pct. 1, pct. 4 și Art. III",
-      "quote": "au domiciliul în România de cel puțin 10 ani de la data dobândirii cetățeniei române prin acordare la cerere",
+      "text": "Condiția de 10 ani după naturalizare e adăugată afirmativ în liste cumulative; citit literal, textul exclude cetățenii din naștere din Guvern, prefecturi și diplomație, încălcând claritatea legii.",
+      "article": "art. II pct. 1 și 4, art. III",
+      "quote": "d) au domiciliul în România de cel puțin 10 ani de la data dobândirii cetățeniei române prin acordare la cerere",
+      "lawQuote": "Pot fi membri ai Guvernului persoanele care îndeplinesc, cumulativ, următoarele condiții:",
       "weight": 3
     },
     {
-      "text": "Creează două categorii de cetățeni, interzicând 10 ani celor naturalizați să candideze la Președinție sau să ocupe funcții publice, deși Constituția garantează egalitatea.",
-      "article": "Art. I și Art. II pct. 1–4",
+      "text": "Față de legea actuală, care cere doar cetățenie și domiciliu în țară, proiectul impune 10 ani de domiciliu după naturalizare pentru funcții de vârf și diplomați, ridicând riscuri privind egalitatea cetățenilor.",
+      "article": "art. I, art. II pct. 1–4, art. III",
       "quote": "Nu pot candida persoanele care au dobândit cetățenia română prin acordare la cerere și care, la data depunerii candidaturii, nu au domiciliul în România de cel puțin 10 ani de la data dobândirii cetățeniei.",
+      "lawQuote": "Nu pot candida persoanele care, la data depunerii candidaturii, nu îndeplinesc condițiile prevăzute la art. 37 din Constituția României, republicată, pentru a fi alese sau care au fost alese anterior, de două ori, ca Președinte al României.",
       "weight": 3
     },
     {
-      "text": "Nu exceptează expres redobândirea cetățeniei, astfel că formula „acordare la cerere” îi poate bloca din funcții inclusiv pe cetățenii din Republica Moldova, contrar expunerii.",
-      "article": "Art. I, Art. II și Art. III",
+      "text": "Folosește sintagma generală „acordare la cerere” fără a excepta expres redobândirea cetățeniei (de exemplu din Republica Moldova), deși expunerea de motive susține că această categorie nu ar fi vizată.",
+      "article": "art. I, art. II pct. 1–4, art. III",
       "quote": "persoanele care au dobândit cetățenia română prin acordare la cerere și care nu au domiciliul în România de cel puțin 10 ani de la data dobândirii cetățeniei.",
       "weight": 3
     },
     {
-      "text": "Blochează accesul la întreaga carieră diplomatică și consulară, nu doar la funcții politice de conducere, restrângând disproporționat accesul la profesie al celor naturalizați.",
-      "article": "Art. III",
+      "text": "Față de condițiile profesionale actuale din Corpul diplomatic și consular, restricția de 10 ani blochează accesul naturalizaților la întreaga carieră, nu doar la demnitari, contrar expunerii de motive.",
+      "article": "art. III",
       "quote": "i) are domiciliul în România de cel puțin 10 ani de la data dobândirii cetățeniei române prin acordare la cerere",
+      "lawQuote": "Calitatea de membru al Corpului diplomatic și consular al României poate fi dobândită de persoana care îndeplinește cumulativ următoarele condiții:",
       "weight": 2
     },
     {
-      "text": "Intră în vigoare în 30 de zile fără norme tranzitorii, lăsând neclar dacă demnitarii și diplomații deja aflați în funcție își pierd posturile sau își pot continua mandatul.",
-      "article": "Art. IV",
+      "text": "Legea intră în vigoare în 30 de zile fără norme tranzitorii pentru demnitarii și diplomații deja numiți și fără a clarifica dacă cei 10 ani de domiciliu trebuie să fie neîntrerupți ori cumulați.",
+      "article": "art. I–IV",
       "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
       "weight": 2
     },
     {
-      "text": "Nu clarifică dacă cei 10 ani de domiciliu trebuie să fie neîntrerupți ori cumulați sau cum sunt tratate plecările temporare în străinătate, permițând interpretări arbitrare.",
-      "article": "Art. I, Art. II și Art. III",
-      "quote": "nu au domiciliul în România de cel puțin 10 ani de la data dobândirii cetățeniei",
-      "weight": 2
-    },
-    {
-      "text": "Introduce condiția de eligibilitate în articolul privind incompatibilitățile și o extinde la consilierii viceprim-ministrului, creând confuzie privind sancțiunea aplicabilă.",
-      "article": "Art. II pct. 2–3",
+      "text": "Condiția pentru secretarii de stat, subsecretarii de stat și consilierii vicepremierului e introdusă în art. 60, care reglementează acum incompatibilitățile și conflictele de interese, creând confuzie privind sancțiunea.",
+      "article": "art. II pct. 2–3",
       "quote": "Prevederile alin. (1)-(3¹) se aplică și corpului secretarilor de stat și al consilierilor de stat din aparatul de lucru al viceprim-ministrului, după caz.",
-      "weight": 1
+      "lawQuote": "Regimul incompatibilităților și al conflictului de interese aplicabil funcției de secretar de stat și subsecretar de stat",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

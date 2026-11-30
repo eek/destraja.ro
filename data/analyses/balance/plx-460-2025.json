@@ -1,67 +1,70 @@
 {
   "slug": "plx-460-2025",
   "billId": "Pl-x 460/2025",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:29:10.345Z",
-  "inputHash": "bf3dbfe0fdd7",
-  "riskScore": 7,
-  "summary": "O inițiativă problematică în ansamblu, care intervine în articole greșite din legea executării pedepselor, blochează fără excepții liberarea deținuților insolvabili și creează conflicte cu Codul penal și Constituția.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-11-30T09:08:10.845Z",
+  "inputHash": "735b2071f2a2",
+  "riskScore": 7.3,
+  "input": {
+    "textChars": 2171,
+    "memoChars": 5800,
+    "baseline": {
+      "file": "data/baseline/plx-460-2025.json",
+      "key": "2a00d345266fb53e",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect ratat din temelii: modifică legea greșită, elimină accidental un drept al deținuților, adaugă norme inaplicabile și intră în conflict cu Codul penal.",
   "good": [],
   "bad": [
     {
-      "text": "Proiectul modifică art. 99 și 100 din Legea nr. 254/2013, care privesc ieșirea din penitenciar și abaterile disciplinare, nu liberarea condiționată, ștergând și o regulă existentă la art. 99 alin. (2).",
-      "article": "art. unic (art. 99 și art. 100)",
-      "quote": "La articolul 99, alineatul (2) se modifică și va avea următorul cuprins:",
+      "text": "Proiectul modifică legea greșită: introduce condiții pentru liberarea condiționată în art. 99–100 din Legea nr. 254/2013 (despre ieșiri din penitenciar și abateri disciplinare), în loc de art. 99–100 din Codul penal.",
+      "article": "art. unic",
+      "quote": "Legea nr. 254/2013 privind executarea pedepselor și a măsurilor privative de libertate dispuse de organele judiciare în cursul procesului penal",
+      "lawQuote": "Permisiunea de ieșire din penitenciar poate fi acordată, în condițiile art. 98, în următoarele cazuri:",
       "weight": 3
     },
     {
-      "text": "Interzice liberarea condiționată fără plata integrală a prejudiciului, fără excepție pentru cei care dovedesc imposibilitatea de plată, contrazicând Codul penal și defavorizând deținuții săraci.",
-      "article": "art. unic (art. 99 alin. (1¹))",
-      "quote": "Persoanele condamnate pentru infracțiuni care au produs un prejudiciu material ori financiar nu pot beneficia de liberare condiționată decât după achitarea integrală a prejudiciului",
-      "weight": 3
-    },
-    {
-      "text": "Chiar dacă deținutul dovedește că nu poate plăti din motive neimputabile, instanța poate doar amâna liberarea cu cel mult 6 luni, fără a spune ce urmează, creând riscul unor amânări infinite.",
+      "text": "Înlocuirea art. 99 alin. (2) elimină accidental dreptul deținuților din regim închis de a primi o zi de ieșire din penitenciar pentru interviuri de muncă, examene, relații de familie sau reintegrare socială.",
       "article": "art. unic (art. 99 alin. (2))",
-      "quote": "instanța de judecată poate dispune amânarea liberării condiționate până la o nouă verificare, la un termen ce nu poate depăși 6 luni.",
+      "quote": "La articolul 99, alineatul (2) se modifică și va avea următorul cuprins:",
+      "lawQuote": "Permisiunea de ieșire din penitenciar pe durata unei zile, pentru cazurile prevăzute la alin. (1) lit. a)-d), se poate acorda persoanelor condamnate care execută pedeapsa privativă de libertate în regim închis.",
       "weight": 3
     },
     {
-      "text": "Intră în vigoare în 30 de zile fără reguli tranzitorii pentru faptele deja comise sau pedepsele în curs, riscând aplicarea retroactivă a unei legi penale mai severe.",
-      "article": "art. unic (dispoziția de intrare în vigoare)",
+      "text": "Art. 100 din Legea nr. 254/2013 tratează abaterile disciplinare în trei alineate și nu are nicio literă d), deci introducerea lit. d¹) despre plata prejudiciului nu are unde să fie inserată și este inaplicabilă.",
+      "article": "art. unic (art. 100 lit. d¹))",
+      "quote": "La articolul 100, după litera d) se introduce o nouă literă, lit. d¹), cu următorul cuprins:",
+      "lawQuote": "Constituie abateri disciplinare foarte grave încălcarea dispozițiilor prevăzute la art. 81 lit. a)-c) și la art. 82 lit. a)-p)",
+      "weight": 3
+    },
+    {
+      "text": "Codul penal cere deja plata daunelor, cu excepția lipsei obiective de posibilități; proiectul nu permite liberarea nici când neplata e neimputabilă, ci doar amânări de cel mult 6 luni, creând o capcană și legi contradictorii.",
+      "article": "art. unic (art. 99 alin. (1¹) și (2))",
+      "quote": "nu pot beneficia de liberare condiționată decât după achitarea integrală a prejudiciului stabilit prin hotărâre judecătorească definitivă, inclusiv a dobânzilor și penalităților aferente, după caz.",
+      "weight": 3
+    },
+    {
+      "text": "Textele propuse se contrazic și folosesc formule vagi: alin. (1¹) cere și dobânzi ori penalități, lit. d¹) nu le menționează, „diligențe reale și constante” nu e definit, iar amânarea de 6 luni nu clarifică dacă se poate repeta.",
+      "article": "art. unic (art. 99 alin. (1¹), (2) și art. 100 lit. d¹))",
+      "quote": "dovedește că a depus diligențe reale și constante pentru acoperirea prejudiciului, dar acesta nu a putut fi recuperat integral din motive neimputabile acesteia",
+      "weight": 2
+    },
+    {
+      "text": "Redactare defectuoasă: modificările din articolul unic nu sunt numerotate, intrarea în vigoare nu are articol separat, iar expunerea de motive cere la final adoptarea altei legi (despre contul escrow).",
+      "article": "art. unic și expunerea de motive",
       "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
-      "weight": 3
-    },
-    {
-      "text": "Art. 99 alin. (1¹) și art. 100 lit. d¹) folosesc termeni diferiți („prejudiciu material ori financiar” vs. „consecințe patrimoniale”) și cer lucruri diferite (cu sau fără dobânzi și penalități).",
-      "article": "art. unic (art. 99 alin. (1¹) și art. 100 lit. d¹))",
-      "quote": "să fi achitat integral prejudiciul stabilit prin hotărâre judecătorească definitivă, în cazul infracțiunilor care au produs consecințe patrimoniale.",
-      "weight": 2
-    },
-    {
-      "text": "Nu clarifică ce sunt „penalitățile”, dacă includ dobânzile acumulate în detenție sau dacă un condamnat trebuie să achite și partea complicilor în cazul prejudiciilor solidare.",
-      "article": "art. unic (art. 99 alin. (1¹))",
-      "quote": "achitarea integrală a prejudiciului stabilit prin hotărâre judecătorească definitivă, inclusiv a dobânzilor și penalităților aferente, după caz.",
-      "weight": 2
-    },
-    {
-      "text": "Ținerea în închisoare până la termen a deținuților fără bani crește cheltuielile statului cu detenția și le scade șansa de a munci legal în libertate pentru a despăgubi victimele.",
-      "article": "art. unic (efect de ansamblu)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Expunerea de motive conține erori grave de redactare, cerând în final adoptarea unui alt proiect de lege privind conturile escrow și repetând o secțiune fără conținut.",
-      "article": "Expunerea de motive, pct. VII–VIII",
-      "quote": null,
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 7,
-    "verified": 6
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

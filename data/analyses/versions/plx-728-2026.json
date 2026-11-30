@@ -1,0 +1,111 @@
+{
+  "slug": "plx-728-2026",
+  "billId": "PL-x 728/2026",
+  "updatedAt": "2026-11-30T08:23:18.070Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L565FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 1.7,
+      "riskLevel": "green",
+      "plainTitle": "2027 devine anul arhitectului și scriitorului Kós Károly",
+      "summaryTlDr": "Este o lege comemorativă benignă, de două articole, fără obligații, taxe sau sancțiuni pentru cetățeni sau firme. Singurele probleme sunt de redactare: o sintagmă trunchiată și grafia greșită a numelui.",
+      "scores": {
+        "agy": 2,
+        "claude": 1,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/20/8/se839.pdf",
+      "source": "cdep.ro",
+      "riskScore": 1.7,
+      "riskLevel": "green",
+      "plainTitle": "Anul 2027 devine „Anul Kós Károly”, cu evenimente culturale opționale",
+      "summaryTlDr": "Este o lege comemorativă simbolică, fără obligații pentru cetățeni sau firme și fără cheltuieli impuse. Singurele probleme țin de redactare.",
+      "scores": {
+        "agy": 2,
+        "claude": 1,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul pentru „Anul Kós Károly” 2027, fără modificări de fond",
+      "summary": "Textul articolelor a rămas același. Proiectul a fost considerat adoptat de Senat în forma inițială, prin depășirea termenului, iar schimbările privesc doar antetul și formula de adoptare. Pentru cetățeni și firme nu apare nimic nou.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "„Se organizează evenimente” fără autoritate responsabilă, termen sau sursă de finanțare",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Formulare defectuoasă și redundantă: „programe de promovare, organizare în vederea respectării”",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Numele apare scris „Kăroly” în loc de „Károly”, ca în titlul oficial",
+            "major": false,
+            "article": "art. 1"
+          }
+        ],
+        "good": [
+          {
+            "text": "Finanțarea e facultativă, în limita alocărilor bugetare aprobate, fără cheltuieli obligatorii noi",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Instituirea anului comemorativ are efect doar simbolic, cu precedente similare",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "SRR și SRTV doar „pot” difuza programe, deci autonomia editorială e respectată",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Nu impune obligații sau costuri cetățenilor ori firmelor",
+            "major": false,
+            "article": null
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.57
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "0c440201f31421aa",
+        "b": "58c16c31b8392a9d",
+        "findings": "8df2b4fce5a3aea3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-30T08:23:18.070Z"
+    }
+  ]
+}

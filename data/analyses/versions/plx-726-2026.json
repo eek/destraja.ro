@@ -1,0 +1,126 @@
+{
+  "slug": "plx-726-2026",
+  "billId": "PL-x 726/2026",
+  "updatedAt": "2026-11-30T08:19:51.281Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L519FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Pensionarii militari nu mai trebuie să dea înapoi banii primiți din greșeala casei de pensii",
+      "summaryTlDr": "Proiectul este benign și social: extinde la pensionarii militari o iertare de datorii care există deja pentru pensionarii din sistemul public. Problemele sunt de redactare și de procedură bugetară, iar expunerea de motive anunță o normă tranzitorie care lipsește din text.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/20/6/se835.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Pensionarii militari nu mai trebuie să dea înapoi pensia plătită din greșeală, la fel ca pensionarii civili",
+      "summaryTlDr": "Proiectul extinde la pensionarii militari o scutire care există deja pentru pensionarii din sistemul public. Ideea are sens și e în favoarea oamenilor, dar textul e redactat neglijent, iar costul bugetar nu a fost estimat deloc.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit textul inițiatorului: pensionarii militari nu mai returnează sumele încasate greșit",
+      "summary": "Fondul nu s-a schimbat. Senatul a adoptat tacit textul inițiatorului, cu mici retușuri de redactare. Ca și inițial, nici pensionarii din sistemul militar nu mai trebuie să dea înapoi pensiile sau indemnizațiile primite necuvenit.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Lipsește norma tranzitorie promisă; regimul debitelor recuperate parțial rămâne neclar",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Excepția pentru culpa debitorului nu e repetată; neclar dacă acoperă pensionarii militari",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Impact bugetar necuantificat, fără fișă financiară, deși statul renunță la creanțe",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Bara oblică între sisteme de pensii contravine normelor de tehnică legislativă",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Formula introductivă repetă inutil trimiterea la art. 1",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Titlul conține greșeala „protecție social”",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără dezbatere, potrivit art. 75 din Constituție",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Scutirea de la recuperarea sumelor încasate necuvenit se extinde la pensionarii militari",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Acoperă debitele deja constituite și cele viitoare, inclusiv cele vechi nerecuperate",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Art. 2 din Legea 125/2014 rămâne aplicabil pentru debitele din culpa beneficiarului",
+            "major": true,
+            "article": "art. 2"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 5,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "bbb4e34c2903a1fb",
+        "b": "d012a33862bd14fc",
+        "findings": "84c03a85251f54a7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-30T08:19:51.281Z"
+    }
+  ]
+}

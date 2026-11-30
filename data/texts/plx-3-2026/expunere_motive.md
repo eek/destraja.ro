@@ -244,28 +244,56 @@ Tabel susținători Lege privind unele măsuri necesare pentru implementarea pro
 | 30 | SIGHIARTAU ROBERT | PNL |  |
 | 31 | COLEȘA IJIE ALIN | AUR |  |
 
-Tabel susținători
+Tabel susținători privind unele măsuri necesare pentru implementarea proiectelor de securitate națională Lege în domeniul hidroenergiei
 
-privind unele măsuri necesare pentru implementarea proiectelor de securitate națională
+| Nr. crt. | Nume și prenume | Grup parlamentar | Semnătura |
+| --- | --- | --- | --- |
+| 1 | BURDUJA SEBASTIAN-ION | PNL |  |
+| 2 | ROMAN FOELM | PHL |  |
+| 3 | ANDREZI ALEXANDRU | PNL |  |
+| 4 | Alexandru MURARU | PNL |  |
+| 5. | Cijulian Xibn | PNL |  |
+| 6. | DONAN IONE L | PNL |  |
+| 7 | Lucian BODE | PNL |  |
+| 8. | ROSCA HIRCEA | PHL |  |
+| 9. | Vela Ion Marcel | PNL |  |
+| 10 | Bende Sjudan | DDM R |  |
+| 11 | Qua Dtoniom | PNL |  |
+| 12. | MITITELU EDUARJ-TATIAX | PNL |  |
+| 13 | Crysovanu Marian | PHL |  |
+| 14 | Dowel Pereolu | PHL |  |
+| 15 | VARGA GLAS | PNL |  |
+| 16 | MITHI CORIN | PNC |  |
+| 17 | Ovidiu Jifam | PNL |  |
+| 18 | Mowan Colu | PHC |  |
+| 19 | Rosu Weim | PNL |  |
+| 20 | Phaulesiu Veto | PHL |  |
 
-Lege
+## Tabel susținători
 
-în domeniul hidroenergiei
+Lege privind unele măsuri necesare pentru implementarea proiectelor de securitate națională în domeniul hidroenergiei
 
-L LDURDZN SEPNSTIA Im | PNL
-
-d | ROMHH Fubl PY 3 | ANDQZL ÎEAGSDQRU | ÎN 4| fletoandyu Mutu | TNL
-
-6| lina ou VE el PN IONEL PL
-
-\+ Lucio BOAE PC 8 |/DscA 1 || POLL 9 Nefe (ou Var) PN IQ tocle Stud | Dna R [1 (ro Tour | PV 2 | HikiTE ENoM-TATIAĂ | PAL
-
-I3 | CIvrorzan /7arTaa Pa | Bowl fivacu PH Pr Doi filma | PNL 2 fTontas Col (PrIC [5] Bwsv \_ Luedra fr UL | Pub Ve fH LC
-
-Semnătura
-
-Tabel susținători Lege privind unele măsuri necesare pentru implementarea proiectelor de securitate națională în domeniul hidroenergiei
-
-Nr. | Nume și prenume Grup parlamentar Semnătura
-
-MANET ZI PS
+<table>
+<tbody>
+<tr><td>Nr. crt.</td><td>Nume și prenume</td><td>Grup parlamentar</td><td rowspan="3">Semnătura</td></tr>
+<tr><td></td><td>JANIEL ZAMF R</td><td>PSD</td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>

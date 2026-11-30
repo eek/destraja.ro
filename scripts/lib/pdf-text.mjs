@@ -466,7 +466,7 @@ export function wordCoverage(tessText, mineruText, vocab = null) {
       .map(plain)
       .filter((w) => w.length >= 3 && (!vocab || vocab.has(w)));
   const tessLines = normalizeRo(tessText).split('\n');
-  const words = tessLines.flatMap(realWords);
+  const words = tessLines.flatMap((line, i) => realWords(line).map((w) => ({ w, line: i })));
   if (words.length < 15) return null;
   const bag = new Map();
   for (const w of plain(mineruText).split(' ')) if (w) bag.set(w, (bag.get(w) ?? 0) + 1);
@@ -478,19 +478,25 @@ export function wordCoverage(tessText, mineruText, vocab = null) {
   // pereche de cuvinte alăturate: un paragraf sărit. Perechile sunt mult mai rare decât cuvintele luate separat.
   const own = plain(mineruText).split(' ');
   const pairs = new Set(own.slice(1).map((w, i) => `${own[i]} ${w}`));
-  const lostLines = tessLines.filter((line) => {
+  const lost = [];
+  tessLines.forEach((line, i) => {
     const ws = plain(line).split(' ').filter(Boolean);
-    if (ws.length < 6 || realWords(line).length < 4) return false;
-    const found = ws.slice(1).filter((w, i) => pairs.has(`${ws[i]} ${w}`)).length;
-    return found < 0.4 * (ws.length - 1);
-  }).length;
+    if (ws.length < 6 || realWords(line).length < 4) return;
+    const found = ws.slice(1).filter((w, j) => pairs.has(`${ws[j]} ${w}`)).length;
+    if (found < 0.4 * (ws.length - 1)) lost.push(i);
+  });
   const missing = [];
-  for (const w of words) {
+  const missingAt = [];
+  for (const { w, line } of words) {
     const c = bag.get(w);
     if (c) bag.set(w, c - 1);
-    else if (!fuzzy(w)) missing.push(w);
+    else if (!fuzzy(w)) {
+      missing.push(w);
+      missingAt.push(line);
+    }
   }
-  return { coverage: 1 - missing.length / words.length, words: words.length, missing, lostLines };
+  // `missingAt` și `lost` sunt rândurile lui Tesseract (după normalizeRo) ale cuvintelor lipsă și ale rândurilor sărite.
+  return { coverage: 1 - missing.length / words.length, words: words.length, missing, lostLines: lost.length, missingAt, lost, lines: tessLines };
 }
 
 /** Cât din conținutul paginii e grafic sau imagine pentru MinerU: textul de acolo (titluri, etichete, axe) nu îl transcrie. */
@@ -506,10 +512,90 @@ function figureShare(page) {
   return all ? Math.min(1, figures / all) : 0;
 }
 
+// Antetul unui tabel de semnături: o coloană a semnăturii și una a numelor („Numele și prenumele”, „Deputat/Senator”,
+// „Parlamentar”), după plain().
+const SIG_HEAD = /semnatur/;
+const NAME_HEAD = /\bnume|deputat|senator|parlamentar\b/;
+// Câte rânduri de deasupra unui tabel de semnături se pot lua de la Tesseract (titlul tabelului are 1–4).
+const MAX_RESCUED = 4;
+
+/** Primul tabel de semnături al paginii MinerU: indicele blocului, numărul de rânduri, cuvintele antetului și ale tabelului. */
+function signatureTable(blocks) {
+  const words = (s) => plain(s).split(' ').filter((w) => w.length >= 3 && /\p{L}/u.test(w));
+  for (let at = 0; at < blocks.length; at++) {
+    if (blocks[at].kind !== 'table') continue;
+    for (const row of blocks[at].rows.slice(0, 2)) {
+      const cells = row.cells.map((c) => plain(c.text));
+      if (cells.some((c) => SIG_HEAD.test(c)) && cells.some((c) => NAME_HEAD.test(c))) {
+        const { rows } = blocks[at];
+        return { at, rows: rows.length, head: new Set(words(cells.join(' '))), all: new Set(words(tableToText(rows))) };
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Un rând Tesseract fără gunoiul de la capete (puncte de scanare, litere răzlețe): de la primul la ultimul cuvânt
+ * adevărat sau cunoscut din document („în”).
+ */
+function tidyLine(line, vocab) {
+  const ws = line.split(/\s+/).filter(Boolean);
+  const real = (w) => REAL_WORD.test(strip(w)) || (/^\p{L}{2,}$/u.test(strip(w)) && !!vocab?.has(plain(w)));
+  let a = ws.findIndex(real);
+  if (a < 0) return '';
+  let b = ws.findLastIndex(real);
+  // Numărul unui act de la capătul rândului („Legii 18/1991”, „360/2023 privind…”) rămâne.
+  const act = (w) => /^\d+\/\d{4}\W?$/.test(w ?? '');
+  while (act(ws[a - 1])) a--;
+  while (act(ws[b + 1])) b++;
+  return ws
+    .slice(a, b + 1)
+    .join(' ')
+    .replace(/\s[-–—](?:\s+[-–—])+\s/g, ' - ')
+    .replace(/[,;:]+$/, '');
+}
+
+/** Rând tipărit, nu scris de mână citit de Tesseract: cel puțin două treimi din cuvintele lui apar în document. */
+function typedLine(line, vocab) {
+  const ws = plain(line).split(' ').filter((w) => /\p{L}/u.test(w));
+  return !vocab || (ws.length > 0 && ws.filter((w) => vocab.has(w)).length >= (2 / 3) * ws.length);
+}
+
+/**
+ * Pe paginile cu un tabel de semnături, MinerU lasă de obicei deoparte titlul de deasupra tabelului („Tabel
+ * susținătorilor propunerii legislative…”), iar numele scrise de mână le citește altfel decât Tesseract: acoperirea
+ * cuvintelor respingea tabele citite bine (B658/2026, expunerea de motive, p. 4: 35%, deși toate cele 8 nume erau
+ * acolo). Începutul tabelului în textul lui Tesseract e rândul cu antetul (două cuvinte din el) sau, când Tesseract
+ * nu l-a citit, primul rând cu un cuvânt din tabel. Pagina rămâne a lui MinerU dacă deasupra lipsesc cel mult
+ * MAX_RESCUED rânduri tipărite, iar de acolo în jos nu lipsește niciun rând de text tipărit și nici mai multe cuvinte
+ * decât un sfert din rândurile tabelului (cel puțin 3): numele de mână, citite diferit de cele două unelte, care pot
+ * ajunge și deasupra (pe cele 29 de pagini de felul acesta din cache, în noiembrie 2026, lipseau cel mult 2).
+ * Rândurile tipărite lipsă de deasupra se iau de la Tesseract și se pun înaintea tabelului (`text`). Altfel null:
+ * verdictul obișnuit rămâne.
+ */
+function signaturePage(mine, cov, vocab) {
+  const sig = signatureTable(mine.blocks);
+  if (!sig) return null;
+  const has = (set, n) => (line) => plain(line).split(' ').filter((w) => set.has(w)).length >= n;
+  let start = cov.lines.findIndex(has(sig.head, 2));
+  if (start < 0) start = cov.lines.findIndex(has(sig.all, 1));
+  if (start < 0) return null;
+  const typed = [...new Set(cov.missingAt.filter((i) => i < start))].filter((i) => typedLine(cov.lines[i], vocab));
+  const scrawl = cov.missingAt.filter((i) => !typed.includes(i)).length;
+  if (typed.length > MAX_RESCUED || scrawl > Math.max(3, sig.rows / 4) || cov.lost.some((i) => i >= start)) return null;
+  const text = typed
+    .map((i) => tidyLine(cov.lines[i], vocab))
+    .filter(Boolean)
+    .join(' ');
+  return { at: sig.at, text };
+}
+
 /**
  * Pagina MinerU e bună dacă nu buclează, nu e mult mai lungă decât ce a citit Tesseract, nu sare peste rânduri întregi
  * de text și conține cel puțin 85% din cuvintele citite de Tesseract (proporțional mai puțin pe paginile cu grafice,
- * al căror text MinerU nu îl transcrie).
+ * al căror text MinerU nu îl transcrie). Paginile cu un tabel de semnături au regula lor (signaturePage): verdictul
+ * poate aduce atunci `rescued`, rândurile de pus înaintea tabelului.
  */
 export function checkPage(mine, tessText, vocab = null) {
   const loop = mine.prose.match(LOOP);
@@ -520,13 +606,26 @@ export function checkPage(mine, tessText, vocab = null) {
   if (own.length > 3 * tess.length + 4000) return { ok: false, reason: `text de ${Math.round(own.length / Math.max(1, tess.length))}× mai lung decât la Tesseract` };
   const cov = wordCoverage(tessText, mine.ref, vocab);
   if (!cov) return { ok: true };
+  const fail = (reason) => {
+    const sig = signaturePage(mine, cov, vocab);
+    if (!sig) return { ok: false, reason, coverage: cov.coverage };
+    return { ok: true, coverage: cov.coverage, ...(sig.text && { rescued: { at: sig.at, text: sig.text } }), signatures: reason };
+  };
   // Pe paginile cu grafice, titlurile și legendele lor (transcrise doar de Tesseract) arată și ele ca rânduri lipsă.
-  if (cov.lostLines >= (mine.figures > 0.1 ? 6 : 3)) return { ok: false, reason: `a sărit ${cov.lostLines} rânduri de text`, coverage: cov.coverage };
+  if (cov.lostLines >= (mine.figures > 0.1 ? 6 : 3)) return fail(`a sărit ${cov.lostLines} rânduri de text`);
   const need = MIN_COVERAGE * (1 - mine.figures);
   if (cov.coverage < need && cov.missing.length >= 8) {
-    return { ok: false, reason: `are doar ${Math.round(cov.coverage * 100)}% din cuvintele citite de Tesseract (lipsesc: ${cov.missing.slice(0, 6).join(', ')}…)`, coverage: cov.coverage };
+    return fail(`are doar ${Math.round(cov.coverage * 100)}% din cuvintele citite de Tesseract (lipsesc: ${cov.missing.slice(0, 6).join(', ')}…)`);
   }
   return { ok: true, coverage: cov.coverage };
+}
+
+/** Blocurile paginii MinerU cu rândurile luate de la Tesseract (verdictul lui checkPage) puse înaintea tabelului. */
+function withRescued(blocks, rescued) {
+  if (!rescued) return blocks;
+  // `rescued`: nu se lipește de paragraful de la sfârșitul paginii de dinainte, chiar dacă începe cu literă mică.
+  const line = { kind: 'p', text: rescued.text, md: escInline(rescued.text), rescued: true };
+  return [...blocks.slice(0, rescued.at), line, ...blocks.slice(rescued.at)];
 }
 
 // ─── documentul ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -565,7 +664,7 @@ class DocBuilder {
       }
       // Paragraful rupt de sfârșitul paginii, pe care MinerU nu l-a marcat: pagina nouă începe cu literă mică,
       // iar cea veche nu s-a terminat cu punct („…cu o durată medie a” / „arestului preventiv…”).
-      const runOn = first && b.kind === 'p' && !b.note && tail?.kind === 'p' && /^\p{Ll}{2,}/u.test(b.text) && !/[.:;!?”"»)]$/.test(tail.text);
+      const runOn = first && b.kind === 'p' && !b.note && !b.rescued && tail?.kind === 'p' && /^\p{Ll}{2,}/u.test(b.text) && !/[.:;!?”"»)]$/.test(tail.text);
       if (!b.note) first = false;
       if ((b.cont || runOn) && b.kind === 'p' && tail?.kind === 'p') {
         const glue = /\p{L}-$/u.test(tail.text) ? '' : ' ';
@@ -619,7 +718,8 @@ export function assemble(mineruPages, tess, label = '') {
   for (let i = 0; i < n; i++) {
     const page = pages[i];
     const verdict = checkPage(page, byPage ? byPage[i] : null, vocab);
-    if (verdict.ok) doc.addMineru(byPage ? fixBlocks(page.blocks, diacriticFixer(byPage[i])) : page.blocks);
+    if (verdict.signatures) console.warn(`ℹ️ ${label} p. ${i + 1}: MinerU ${verdict.signatures}, dar lipsurile sunt la tabelul de semnături (titlul, numele de mână); pagina rămâne a lui MinerU${verdict.rescued ? ', cu titlul de la Tesseract' : ''}`);
+    if (verdict.ok) doc.addMineru(byPage ? fixBlocks(withRescued(page.blocks, verdict.rescued), diacriticFixer(byPage[i])) : page.blocks);
     else if (byPage) {
       fallbacks.push({ page: i + 1, reason: verdict.reason });
       console.warn(`⚠️ ${label} p. ${i + 1}: MinerU ${verdict.reason}; pagina vine de la Tesseract`);

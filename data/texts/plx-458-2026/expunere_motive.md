@@ -85,15 +85,23 @@ Lege pentru pentru completarea art. 2 din Legea nr. 361/2022 privind protecția 
 
 Lege pentru pentru completarea art. 2 din Legea nr. 361/2022 privind protecția avertizorilor în interes public
 
-DULe OPEpIU
-
-Nume și prenume Semnătură Grup parlamentar MTNMU CĂrAI/ n -ENL Voe SEZASTIN CEDO US & fos Zob VS2 Fu ct Tant UR LL =
-
-ARIS e 7 NS e lac? 121 USA BocHILEANU GEROT VSR corel Mueruk USE CRISTA CstinEp U SR NEQGO, SI TVA Ie
-
-UT
-
-USE
+| Nume și prenume | Semnătură | Grup parlamentar |
+| --- | --- | --- |
+| MINARU CATALIN-EMIL |  | USR |
+| SEBASTIAN CEINIIC |  | USR |
+| Bodea Marus |  | USR |
+| S.103. SORIPE |  | USR |
+| PAUN CYNTHIA |  | USR |
+| EIBU DEACONU |  | USR |
+| RUXANDRA |  | USR |
+| SHENEGAL CHOCILE |  | USR |
+| JOBEA ADUJHA |  | USR |
+| BOCHILEANU GEORGE-ATFIN |  | USR |
+| WAREL MIRASNE |  | USR |
+| CRISTIAN GRINER |  | USR |
+| NEGAI EVREM AOMUY |  | USR |
+| HUNGHEL RASEVAN PAUL |  | USR |
+| AUREE OPRINOIU |  | USR |
 
 # PARLAMENTUL ROMÂNIEI
 

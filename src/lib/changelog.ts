@@ -28,7 +28,7 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
-    date: '2026-11-27',
+    date: '2026-11-30',
     items: [
       {
         kind: 'schimbat',
@@ -38,6 +38,16 @@ export const CHANGELOG: ChangeDay[] = [
         shot: {
           id: '2026-11-27-acasa',
           alt: 'Prima pagină pe calculator: în stânga titlul „Stăm de strajă. Să știi ce se pregătește.”, căutarea și caseta „Primește pe e-mail ce apare nou la proiectele de lege” cu adresa, butonul „Abonează-mă” și nivelurile Toate, Moderat și ridicat, Doar ridicat; în dreapta „Ce e nou azi”: întâi B660/2026, cu risc ridicat, intrat în consultare la Senat, apoi B597/2026, cu risc ridicat, a cărui consultare se închide azi, apoi trei proiecte cu risc moderat ale căror consultări se închid în cel mult două zile.',
+        },
+      },
+      {
+        kind: 'corectat',
+        title: 'Tabelele de semnături de pe scanările pătate nu mai lipsesc',
+        text: 'Textul documentelor scanate e citit de un program și verificat cu un al doilea. La tabelele de semnături, primul sărea de obicei peste titlul de deasupra tabelului, iar verificarea lua asta drept o pagină citită prost și o înlocuia cu citirea celui de-al doilea program, care pe scanările pline de puncte negre scoate doar fragmente fără sens („TIMER ELEVA tub SO.”). La B658/2026, tabelul cu cei 8 inițiatori din expunerea de motive nu apărea deloc. Acum tabelul rămâne, cu numele puse pe lista oficială a inițiatorilor și cu titlul lui deasupra, luat de la al doilea program. Paginile din care lipsește text adevărat merg în continuare la verificare. S-au corectat 29 de pagini din 22 de proiecte, de la Senat și de la Cameră.',
+        link: { href: '/legi/b658-2026', label: 'Un exemplu: B658/2026' },
+        shot: {
+          id: '2026-11-27-semnaturi-scanari',
+          alt: 'Textul expunerii de motive pentru B658/2026, la tabelul de semnături: titlul „Tabel - Propunere legislativă pentru modificarea și completarea Legii nr. 223/2015…”, legătura „Tabelul semnat, în PDF: pagina 4”, apoi rândurile 2–9 cu Goidescu Ionel, Țiu Mihai-Adrian, Oltenașu Sorin-George, Toader Elena-Laura, Pascalini Nini-Alexandru, Caragață Florin, Ionescu Tudor și Vidra Vlad-Andrei, toți cu grupul SOS.',
         },
       },
     ],

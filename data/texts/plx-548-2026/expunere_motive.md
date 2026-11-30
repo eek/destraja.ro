@@ -77,36 +77,27 @@ Deputat AUR – Eugen-Cristian Șipoș
 | 12 | CHENIF -C. | AVR |  |
 | 13 | LUMINITA MAUCEAN -FERNANDES | AVR |  |
 
-Susținătorilor propunerii legislative - Lege pentru completarea art. 22 din Legea
+## LISTA
 
-LISTA
+Susținătorilor propunerii legislative - Lege pentru completarea art. 22 din Legea minelor nr. 85/2003
 
-minelor nr. 85/2003
-
-Nr. Numele și prenumele Grupul -Semnătura , parlamentar d STEIÎNESCU
-
-dak cai Aouio-
-
-Pus
-
-pot Cocea - Crthan
-
-ful
-
-AOAR TEI
-
-fug
-
-d
-
-SAU N TAU
-
-AU
-
-/5.
-
-NR
-
-Powaau oltanu „Veti
-
-ue
+<table>
+<tbody>
+<tr><td>Nr.</td><td>Numele și prenumele</td><td>Grupul parlamentar</td><td rowspan="9">Semnătura</td></tr>
+<tr><td>14</td><td>DANIEKASTEFANESCO</td><td>AJR</td></tr>
+<tr><td>15</td><td>Bakcari Arohuc</td><td>Aur</td></tr>
+<tr><td>16</td><td>Sipos Eugen - Cnștiân</td><td>AUR</td></tr>
+<tr><td>17</td><td>PARASDA TEOPIL</td><td>AUR</td></tr>
+<tr><td>18</td><td>SPAU AUMITRU</td><td>A.U.R.</td></tr>
+<tr><td>19.</td><td>Silyezonu Boblari</td><td>AVR</td></tr>
+<tr><td>20</td><td>Roman dearunu -Valiatru</td><td>AUR</td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>

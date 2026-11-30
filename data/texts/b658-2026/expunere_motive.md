@@ -94,47 +94,32 @@ Pentru considerentele expuse, se propune adoptarea Propunerii legislative pentru
 
 Inițiatori, Deputat Prof. univ. dr. Verginia VEDINAȘ Deputat Ionel Goidescu
 
-— a a ra Bra a Pr \*
+Tabel - Propunere legislativă pentru modificarea și completarea Legii nr. 223/2015 Privind Pensiile militare de stat
 
-Li
-
-4 ,
-
-\- , ea, , n, Tabel - - Propunere legislativă pentru modificarea și completarea Legii nr. 223/2015 Privind,
-
-. a Pensiile militare de stat 7 : a A Deputat/Senator Grup parlamentar Semnătura
-
-2,
-
-\_ Cebu Ionel | BT Tu
-
-3\.
-
-80% Ro
-
-4\.
-
-2 OEI SORin Sos RO:
-
-5\. ENG | 1
-
-TIMER ELEVA tub SO. 3" £0
-
-” ITI Peart 80. o
-
-.. JoNES\<cu TUDOR S.o-s, RO
-
-\> “Vibes Miso-svei| , (0? DO
-
-12."
-
-14\.
-
-16\.
-
-18\.
-
-19\.
+<table>
+<tbody>
+<tr><td>Nr. crt.</td><td>Deputat/Senator</td><td>Grup parlamentar</td><td>Semnătura</td></tr>
+<tr><td>1.</td><td></td><td></td><td rowspan="9"></td></tr>
+<tr><td>2.</td><td>GODESCU LOHEL</td><td>S.O.S. Ro</td></tr>
+<tr><td>3.</td><td>Tiu Mihai</td><td>S.O.S. RO</td></tr>
+<tr><td>4.</td><td>OLIENASU SORIN</td><td>S.O.S. RO</td></tr>
+<tr><td>5.</td><td>TOADER ELENA-LAURA</td><td>S.O.S. RO</td></tr>
+<tr><td>6.</td><td>PASCAUIM NIMI</td><td>S.O.S. RO</td></tr>
+<tr><td>7.</td><td>CARAGAJE FZORIN</td><td>S.O.S. RO</td></tr>
+<tr><td>8.</td><td>JONESCU TUDOR</td><td>S.O.S. RO</td></tr>
+<tr><td>9.</td><td>VIDRA VLAD-AVDREI</td><td>S.O.S. RO</td></tr>
+<tr><td>10.</td><td></td><td></td><td></td></tr>
+<tr><td>11.</td><td></td><td></td><td></td></tr>
+<tr><td>12.</td><td></td><td></td><td></td></tr>
+<tr><td>13.</td><td></td><td></td><td></td></tr>
+<tr><td>14.</td><td></td><td></td><td></td></tr>
+<tr><td>15.</td><td></td><td></td><td></td></tr>
+<tr><td>16.</td><td></td><td></td><td></td></tr>
+<tr><td>17.</td><td></td><td></td><td></td></tr>
+<tr><td>18.</td><td></td><td></td><td></td></tr>
+<tr><td>19.</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
 
 # PARLAMENTUL ROMÂNIEI CAMERA DEPUTAȚILOR Grupul Parlamentar S.O.S. România
 

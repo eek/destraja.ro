@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import type { BillAnalysis, EnrichedBill } from './types';
+import type { BillAnalysis, EnrichedBill, RiskLevel } from './types';
+import { getPairwise, PAIRWISE_MODEL } from './pairwise';
 import { getAllBills, getBillBySlug, getDataSyncedAt } from './bills';
 import { getCdepAnalysis, getCdepBill, getCdepIndex, getCommittees, type CdepBill, type CdepRow } from './cdep';
 import { resolveStatus } from './bill-status';
@@ -99,6 +100,16 @@ export interface BillDossier extends BillSummary {
       eu_law: string | null;
     }[];
     corrections: number;
+    /** Comparația pe perechi, făcută cu d3-ultra: locul proiectului printre cele analizate (src/lib/pairwise.ts). Nu schimbă scorul. */
+    pairwise_comparison: {
+      method: 'pairwise';
+      model: string;
+      riskier_than_pct: number;
+      range_pct: [number, number];
+      bills_compared: number;
+      between: [string | null, string | null];
+      disagrees: 'higher' | 'lower' | null;
+    } | null;
   } | null;
   submission: {
     window: SubmissionWindow;
@@ -163,6 +174,20 @@ async function memoUrl(id: string): Promise<string | null> {
   }
 }
 
+function pairwiseComparison(slug: string | undefined, level: RiskLevel): NonNullable<BillDossier['analysis']>['pairwise_comparison'] {
+  const p = slug ? getPairwise(slug, level) : null;
+  if (!p) return null;
+  return {
+    method: 'pairwise',
+    model: PAIRWISE_MODEL,
+    riskier_than_pct: p.pct,
+    range_pct: [p.lo, p.hi],
+    bills_compared: p.total,
+    between: [p.below?.id ?? null, p.above?.id ?? null],
+    disagrees: p.disagreement,
+  };
+}
+
 function analysisOf(a: BillAnalysis | null, defaultForm: string): BillDossier['analysis'] {
   if (!a?.consensus) return null;
   const c = a.consensus;
@@ -193,6 +218,7 @@ function analysisOf(a: BillAnalysis | null, defaultForm: string): BillDossier['a
     models_completed: models.filter((m) => m.score !== null).length,
     models,
     corrections: a.corrections?.length ?? 0,
+    pairwise_comparison: pairwiseComparison(a.slug, c.riskLevel),
   };
 }
 

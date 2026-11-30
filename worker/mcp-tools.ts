@@ -482,6 +482,7 @@ async function getBill(ctx: McpContext, args: Json) {
       affected_groups: a.affected_groups,
       models_completed: a.models_completed,
       models: (a.models ?? []).map((m) => ({ model: m.model, model_id: m.model_id, score: m.score, level: m.level, verdict: m.verdict, key_findings_count: (m.key_findings ?? []).length })),
+      pairwise_comparison: a.pairwise_comparison ?? null,
       corrections: a.corrections,
     },
     more: 'section=analysis pentru constatările complete ale fiecărui model; section=submission (sau get_submission_context) pentru punctul de vedere.',

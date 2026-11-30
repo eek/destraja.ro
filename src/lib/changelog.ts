@@ -31,6 +31,13 @@ export const CHANGELOG: ChangeDay[] = [
     date: '2026-11-30',
     items: [
       {
+        kind: 'nou',
+        title: 'Comparație pe perechi, făcută cu d3-ultra',
+        text: 'Pe pagina fiecărui proiect analizat, sub ce spun Gemini, Claude și ChatGPT, apare acum o comparație pe perechi: unde se așază proiectul printre toate cele analizate. Un model deschis, d3-ultra, l-a pus față în față cu 12 proiecte de referință, fiecare pereche în ambele ordini, fără să vadă scorurile. Pagina spune rezultatul într-o propoziție („mai riscant decât 82% dintre cele analizate”), îl arată pe o bandă, cu marja de eroare, și numește cele două proiecte de referință între care se așază. Nu schimbă scorul și nici culoarea; când cele două metode se contrazic puternic, pagina o spune, ca să știi că merită citite constatările. Proiectele noi primesc locul lor în fiecare dimineață.',
+        link: { href: '/metodologie#comparatii', label: 'Cum funcționează comparația' },
+        shot: { id: '2026-11-25-comparatie-perechi', alt: 'Caseta „Comparație pe perechi, făcută cu d3-ultra” de pe pagina unui proiect: procentul proiectelor analizate față de care e mai riscant, banda cu poziția și marja de eroare și cele două proiecte de referință vecine.' },
+      },
+      {
         kind: 'schimbat',
         title: 'Prima pagină arată ce e nou azi, la Senat și la Cameră',
         text: 'Lângă căutare, „Ce e nou azi” arată ce s-a schimbat la proiectele din ambele camere: proiecte noi, voturi, trimiteri la cealaltă cameră, promulgări, publicări în Monitorul Oficial, analize noi și termenele care se închid. Fiecare rând are titlul pe înțeles, numărul, camera, riscul, ce s-a schimbat și data. Ordinea nu mai e doar după termen: întâi proiectele cu risc ridicat apărute sau schimbate de la ultima actualizare și cele cu risc ridicat sau moderat al căror termen se închide în cel mult 3 zile, cât încă poți trimite o opinie; apoi proiectele despre care se scrie și se vorbește (articole de presă verificate, poziții ale organizațiilor, opinii depuse pe senat.ro), apoi restul. Tot așa sunt ordonate și termenele de la „Unde poți interveni acum”, așa că un proiect nou și riscant nu mai stă la coada listei doar pentru că termenul lui e departe. Abonarea la rezumatul pe e-mail e acum chiar pe prima pagină, cu cele trei niveluri, și la sfârșitul analizei fiecărui proiect. Satul cu avizierul Senatului s-a mutat mai jos, lângă cifrele celor două camere.',
@@ -177,13 +184,6 @@ export const CHANGELOG: ChangeDay[] = [
           id: '2026-11-25-antet',
           alt: 'Antetul nou pe prima pagină, cu meniul Parlament deschis: Senat, Camera, Agenda, Parlamentari și Proiecte uitate, fiecare cu un rând despre ce găsești acolo; alături, Monitorul Oficial, Date și Despre, iar în dreapta câmpul de căutare cu tasta „/” și butonul Alerte.',
         },
-      },
-      {
-        kind: 'nou',
-        title: 'Comparație pe perechi, făcută cu d3-ultra',
-        text: 'Pe pagina fiecărui proiect analizat, sub ce spun Gemini, Claude și ChatGPT, apare acum o comparație pe perechi: unde se așază proiectul printre toate cele analizate. Un model deschis, d3-ultra, l-a pus față în față cu 12 proiecte de referință, fiecare pereche în ambele ordini, fără să vadă scorurile. Pagina spune rezultatul într-o propoziție („mai riscant decât 82% dintre cele analizate”), îl arată pe o bandă, cu marja de eroare, și numește cele două proiecte de referință între care se așază. Nu schimbă scorul și nici culoarea; când cele două metode se contrazic puternic, pagina o spune, ca să știi că merită citite constatările. Proiectele noi primesc locul lor în fiecare dimineață.',
-        link: { href: '/metodologie#comparatii', label: 'Cum funcționează comparația' },
-        shot: { id: '2026-11-25-comparatie-perechi', alt: 'Caseta „Comparație pe perechi, făcută cu d3-ultra” de pe pagina unui proiect: procentul proiectelor analizate față de care e mai riscant, banda cu poziția și marja de eroare și cele două proiecte de referință vecine.' },
       },
       {
         kind: 'nou',

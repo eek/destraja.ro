@@ -410,6 +410,8 @@ export function agyParts(prompt) {
 // mode: 'vision' (doar agy) lasă modelul să deschidă imaginile din SANDBOX_DIR și rulează mereu aici, unde sunt imaginile.
 // agyModel: alt model Gemini pentru apelul acesta (de exemplu gemini-4-hydrogen-low), ca codexModel pentru GPT.
 export async function runModel(model, prompt, { mode = 'offline', timeoutMs = 300000, codexModel, agyModel, label, text = false } = {}) {
+  // Gemini oprit de mână: cu .cache/agy-paused, agy se poartă ca la limita de cotă, fără niciun apel.
+  if (model === 'agy' && fs.existsSync(path.join(ROOT_DIR, '.cache', 'agy-paused'))) throw new Error('agy: quota oprită de mână (.cache/agy-paused)');
   const start = Date.now();
   const live = liveFile(model, label);
   fs.writeFileSync(live, `# ${model} · ${label ?? path.basename(process.argv[1] ?? '', '.mjs')} · ${new Date(start).toLocaleTimeString('ro-RO')} · limită ${Math.round(timeoutMs / 1000)}s · prompt ${prompt.length} caractere\n`);

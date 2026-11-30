@@ -1,4 +1,4 @@
-// Poarta numărătorilor cu scăderi declarate (`merges`, contract §6.1): baze sqlite minuscule pentru logică, apoi
+// Poarta numărătorilor cu scăderi declarate (`merges`, contract §7.2): baze sqlite minuscule pentru logică, apoi
 // activate-data.mjs pe un /srv/acte local, cu generațiile de test.
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,4 +1,4 @@
-// Poarta numărătorilor la activare (contract §7 pasul 3, §6.1 `merges`). Fără efecte: primește numărătorile și,
+// Poarta numărătorilor la activare (contract §7 pasul 3 și §7.2 `merges`, v1.5). Fără efecte: primește numărătorile și,
 // pentru acte, o funcție care verifică sluguri; activate-data.mjs transformă { ok: false } în respingere.
 
 export const COUNTED = ['acts', 'relations', 'texts', 'versions'];

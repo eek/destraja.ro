@@ -1,121 +1,99 @@
 {
   "slug": "plx-581-2026",
   "billId": "PL-x 581/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:58:48.245Z",
-  "inputHash": "93afb147c8bd",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:47:49.092Z",
+  "inputHash": "045e8dce0b80",
   "riskScore": 5.3,
-  "summary": "O idee bună, contestația gratuită la casa de pensii, stricată de limita «o singură contestație per dosar» și de termene redactate neclar.",
+  "input": {
+    "textChars": 2939,
+    "memoChars": 6208,
+    "baseline": {
+      "file": "data/baseline/plx-581-2026.json",
+      "key": "78997bb38b8eac46",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O cale utilă de reanalizare a pensiei, afectată de restricții excesive și reguli contradictorii privind accesul la instanță.",
   "good": [
     {
-      "text": "Pensionarul poate cere gratuit casei de pensii să își reanalizeze decizia. Casa trebuie să răspundă motivat în 45 de zile, deci o eroare se poate corecta fără proces și fără avocat.",
+      "text": "Proiectul adaugă reanalizarea la casa de pensii, cu răspuns motivat obligatoriu în 45 de zile. Față de contestarea în instanță prevăzută acum, această cale poate permite corectarea deciziei fără proces.",
       "article": "art. unic, art. 127 alin. (2)",
       "quote": "Aceasta are obligația de a reanaliza dosarul de pensie și de a comunica un răspuns motivat în termen de 45 de zile de la data înregistrării contestației.",
+      "lawQuote": "Deciziile emise de casele teritoriale de pensii pot fi contestate, în termen de 45 de zile de la comunicare, la instanța judecătorească competentă.",
       "weight": 3
     },
     {
-      "text": "Cât timp casa de pensii analizează contestația, termenul pentru a merge în instanță nu curge. Omul nu pierde dreptul la proces pentru că a încercat întâi calea amiabilă.",
-      "article": "art. unic, art. 127 alin. (3)",
-      "quote": "se suspendă de drept pe durata parcurgerii procedurii administrative prealabile, de la data înregistrării contestației la casa teritorială de pensii emitentă",
-      "weight": 3
-    },
-    {
-      "text": "Dacă casa de pensii nu răspunde sau răspunsul nu îl mulțumește, omul poate merge direct în instanță. Tăcerea instituției nu îl blochează.",
+      "text": "Alin. (4) permite sesizarea instanței dacă răspunsul este nesatisfăcător sau întârzie peste 45 de zile și acordă încă 45 de zile pentru acțiune. Protecția este însă slăbită de contradicția cu alin. (3).",
       "article": "art. unic, art. 127 alin. (4)",
-      "quote": "În cazul necomunicării răspunsului de către casa teritorială de pensii în termenul legal prevăzut la alin.(2), sau în cazul unui răspuns nesatisfăcător, titularul drepturilor se poate adresa direct instanței judecătorești competente",
+      "quote": "titularul drepturilor se poate adresa direct instanței judecătorești competente, în termen de 45 de zile, calculat de la data expirării termenului de răspuns",
       "weight": 2
     },
     {
-      "text": "Erorile de calcul sau de introducere a datelor făcute de casa de pensii și actele noi care nu au putut fi depuse mai devreme permit o nouă contestație.",
-      "article": "art. unic, art. 127 alin. (6) lit. a)-b)",
-      "quote": "în cazul descoperirii unor erori materiale evidente de calcul sau de introducere a datelor imputabile exclusiv casei territoriale de pensii",
-      "weight": 1
-    }
-  ],
-  "bad": [
-    {
-      "text": "Se permite o singură contestație „per dosar de pensie”, nu per decizie. Un dosar primește în timp multe decizii (recalculări, revizuiri), iar limita poate bloca contestarea celor noi.",
-      "article": "art. unic, art. 127 alin. (5) teza I",
-      "quote": "se poate formula o singură contestație administrativă prealabilă per dosar de pensie cu privire la aceleași elemente de fapt și de drept",
-      "weight": 3
-    },
-    {
-      "text": "Pensionarul trebuie să pună toate obiecțiile, stagiile și adeverințele într-o singură contestație. Un vârstnic fără avocat care uită ceva pierde calea administrativă.",
-      "article": "art. unic, art. 127 alin. (5) teza a II-a",
-      "quote": "Titularul are obligația de a cumula toate obiecțiile, stagiile de cotizare disputate și adeverințele disponibile în cuprinsul acestei unice contestații administrativ-jurisdicționale.",
-      "weight": 3
-    },
-    {
-      "text": "Textul nu mai spune că omul poate merge direct în instanță. Instanțele pot respinge acțiunile fără contestație prealabilă, deși Constituția (art. 21) cere ca aceste proceduri să fie facultative.",
-      "article": "art. unic, art. 127 alin. (2) și (5)",
-      "quote": "Deciziile emise de casele territoriale de pensii pot fi contestate în termen de 45 de zile de la comunicare, prin procedură administrativă prealabilă, adresată casei territoriale de pensii emitente.",
-      "weight": 3
-    },
-    {
-      "text": "Limitarea se aplică și completării unui proces aflat deja în curs. O lege de pensii restrânge astfel ce poate aduce omul în fața judecătorului, ceea ce afectează accesul la justiție.",
-      "article": "art. unic, art. 127 alin. (6) partea introductivă",
-      "quote": "dreptul de a formula o nouă contestație sau de a completa acțiunea aflată în curs se reactivează în următoarele cazuri exprese",
-      "weight": 3
-    },
-    {
-      "text": "Excepțiile sunt foarte strânse: eroarea trebuie să fie „exclusiv” a casei, iar omul trebuie să dovedească de ce nu a depus actele. Erorile de interpretare și cele cu vină mixtă nu sunt acoperite.",
-      "article": "art. unic, art. 127 alin. (6) lit. a)-b)",
-      "quote": "care nu au putut fi depuse de către solicitant anterior din motive obiective, independente de voința sa",
-      "weight": 2
-    },
-    {
-      "text": "Noile limite intră în conflict cu dreptul la revizuire și recalculare din art. 94 al legii, fără să îl modifice. Rezultă interpretări contradictorii.",
-      "article": "art. unic, art. 127 alin. (5)-(6)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Alin. (3) spune că termenul de instanță se suspendă (rămân doar zilele nefolosite), iar alin. (4) dă 45 de zile noi. Nu e clar dacă omul mai are 5 zile sau 45.",
-      "article": "art. unic, art. 127 alin. (3) și (4)",
-      "quote": "în termen de 45 de zile, calculat de la data expirării termenului de răspuns sau, după caz, de la data comunicării acestuia",
-      "weight": 2
-    },
-    {
-      "text": "Alin. (3) trimite la un termen de instanță „prevăzut de lege”, dar noul articol nu mai stabilește acest termen pentru acțiunea directă. Trimiterea rămâne fără acoperire.",
-      "article": "art. unic, art. 127 alin. (3)",
-      "quote": "Termenul de 45 de zile prevăzut de lege pentru introducerea acțiunii la instanța judecătorească competentă",
-      "weight": 2
-    },
-    {
-      "text": "Expunerea de motive promite eliminarea termenului de 45 de zile și a caracterului definitiv al deciziilor, dar textul le păstrează pe amândouă.",
-      "article": "art. unic, art. 127 alin. (2) și (4)",
-      "quote": "Deciziile necontestate în termenele prevăzute de prezentul articol devin definitive.",
-      "weight": 2
-    },
-    {
-      "text": "Imprescriptibilitatea și interdicția cedării dreptului la pensie există deja între principiile legii. Alăturate termenelor de contestare, pot crea confuzie despre ce se mai poate contesta.",
+      "text": "Reafirmă că dreptul la pensie nu se pierde prin trecerea timpului și nu poate fi cedat. Sunt principii deja consacrate în legislația pensiilor; reluarea lor nu elimină termenele pentru contestarea deciziilor.",
       "article": "art. unic, art. 127 alin. (1)",
       "quote": "Dreptul de pensie este imprescriptibil și nu poate fi cedat total sau parțial.",
       "weight": 1
     },
     {
-      "text": "Redactarea are greșeli („territoriale”) și scrie inconsecvent aceeași instituție. Asta arată o calitate legislativă slabă.",
-      "article": "art. unic, art. 127 alin. (2), (5), (6)",
-      "quote": null,
+      "text": "Reunirea obiecțiilor și a actelor disponibile într-o contestație poate ajuta examinarea completă a dosarului și reduce repetarea aceleiași dispute. Acest avantaj nu justifică blocarea contestațiilor ulterioare legitime.",
+      "article": "art. unic, art. 127 alin. (5)",
+      "quote": "Titularul are obligația de a cumula toate obiecțiile, stagiile de cotizare disputate și adeverințele disponibile în cuprinsul acestei unice contestații administrativ-jurisdicționale.",
       "weight": 1
     }
   ],
+  "bad": [
+    {
+      "text": "Limita unei contestații pe dosar poate bloca obiecții omise și contestații la decizii ulterioare privind aceleași elemente. Alin. (6) riscă să limiteze și completarea procesului la două excepții înguste.",
+      "article": "art. unic, art. 127 alin. (5)–(6)",
+      "quote": "se poate formula o singură contestație administrativă prealabilă per dosar de pensie cu privire la aceleași elemente de fapt și de drept",
+      "weight": 3
+    },
+    {
+      "text": "Acum, pensionarul poate merge direct în instanță în 45 de zile de la comunicare. Proiectul elimină regula explicită, fără să clarifice dacă etapa administrativă este facultativă și ce termen are acțiunea directă.",
+      "article": "art. unic, art. 127 alin. (2)–(4)",
+      "quote": "Deciziile emise de casele territoriale de pensii pot fi contestate în termen de 45 de zile de la comunicare, prin procedură administrativă prealabilă",
+      "lawQuote": "Deciziile emise de casele teritoriale de pensii pot fi contestate, în termen de 45 de zile de la comunicare, la instanța judecătorească competentă.",
+      "weight": 3
+    },
+    {
+      "text": "Suspendarea păstrează timpul rămas, dar alin. (4) acordă alte 45 de zile. Fără răspuns, suspendarea continuă textual, deși termenul judiciar începe; aceeași acțiune riscă să fie considerată la timp sau tardivă.",
+      "article": "art. unic, art. 127 alin. (3)–(4)",
+      "quote": "se suspendă de drept pe durata parcurgerii procedurii administrative prealabile, de la data înregistrării contestației la casa teritorială de pensii emitentă și până la data comunicării răspunsului motivat către solicitant.",
+      "weight": 3
+    },
+    {
+      "text": "Reanalizarea la emitent este numită și „administrativ-jurisdicțională”, lăsând neclară natura procedurii. Dacă este jurisdicție specială, caracterul facultativ și gratuit este obligatoriu potrivit Constituției.",
+      "article": "art. unic, art. 127 alin. (2) și (5)",
+      "quote": "Titularul are obligația de a cumula toate obiecțiile, stagiile de cotizare disputate și adeverințele disponibile în cuprinsul acestei unice contestații administrativ-jurisdicționale.",
+      "weight": 2
+    },
+    {
+      "text": "Deciziile necontestate rămân definitive, ca acum. Imprescriptibilitatea pensiei nu permite atacarea oricând a unui calcul greșit. Proiectul păstrează această barieră, fără să abroge căile distincte de revizuire din lege.",
+      "article": "art. unic, art. 127 alin. (1) și (4)",
+      "quote": "Deciziile necontestate în termenele prevăzute de prezentul articol devin definitive.",
+      "lawQuote": "Deciziile necontestate în termenul prevăzut la alin. (1) sunt definitive.",
+      "weight": 2
+    }
+  ],
   "fix": {
-    "text": "Eliminarea alin. (5) și (6) și precizarea expresă că contestația la casa de pensii este facultativă, gratuită și nu împiedică sesizarea directă a instanței.",
+    "text": "Eliminați alin. (5)–(6) și rescrieți alin. (2)–(4) ca procedură administrativă facultativă, cu acces direct la instanță în 45 de zile de la comunicarea deciziei și un nou termen integral de 45 de zile după răspuns sau expirarea termenului de răspuns; rămâne riscul pierderii contestării obișnuite prin depășirea termenului.",
     "removes": [
       0,
       1,
       2,
-      3,
-      4,
-      5
+      3
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 3
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

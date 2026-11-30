@@ -2,9 +2,9 @@
   "slug": "plx-347-2026",
   "billId": "Pl-x 347/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-30T09:07:20.916Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:57:18.680Z",
   "inputHash": "557967f323d0",
   "riskScore": 7.3,
   "input": {
@@ -17,47 +17,40 @@
       "truncated": false
     }
   },
-  "summary": "Problematică de la un capăt la altul: deturnează un proiect despre viceprimari pentru a elimina nemotivat reguli de integritate și a șterge retroactiv răspunderea.",
+  "summary": "O lege care elimină reguli de integritate și introduce o exonerare pentru trecut, fără justificarea acestor măsuri; problemele privesc ambele articole.",
   "good": [],
   "bad": [
     {
-      "text": "Deturnează obiectul legii: motivată doar pentru vechimea viceprimarilor (art. 152), legea adoptată elimină reguli de integritate (art. 550) fără nicio justificare, viciind transparența și constituționalitatea.",
-      "article": "Titlu, Art. I–II",
-      "quote": "pentru abrogarea unor dispoziții din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
-      "weight": 3
-    },
-    {
-      "text": "Șterge retroactiv incompatibilitățile și conflictele de interese apărute sub Legea nr. 165/2026 și înlătură răspunderea juridică pentru fapte deja comise, putând bloca evaluări ANI sau proceduri disciplinare în curs.",
-      "article": "Art. II",
-      "quote": "ar fi fost de natură să genereze o stare de incompatibilitate sau un conflict de interese, după caz, nu constituie incompatibilități sau conflict de interese, după caz, și nu atrag răspunderea juridică aferentă acestora.",
-      "weight": 3
-    },
-    {
-      "text": "Elimină cinci alineate ale art. 550 privind incompatibilitățile și conflictele de interese ale personalului contractual, lăsând în vigoare doar declarațiile de avere, legile speciale și procedura ANI.",
-      "article": "Art. I",
-      "quote": "Art. 550 alin. (2) – (6) din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ, publicată în Monitorul Oficial al României, Partea I, nr. 555 din 5 iulie 2019, cu modificările și completările ulterioare, se abrogă.",
-      "lawQuote": "Constatarea și sancționarea stării de incompatibilitate și a conflictului de interese pentru personalul contractual se fac în condițiile Legii nr. 176/2010, cu modificările și completările ulterioare.",
-      "weight": 3
-    },
-    {
-      "text": "Folosește formula vagă „nu atrag răspunderea juridică aferentă”, fără a clarifica dacă scutirea vizează doar sancțiuni disciplinare și administrative sau și nulitatea actelor semnate în conflict de interese.",
-      "article": "Art. II",
+      "text": "Șterge pentru trecut incompatibilitățile și conflictele de interese vizate și răspunderea aferentă. Dincolo de legea penală sau contravențională mai favorabilă, există un risc de retroactivitate neconstituțională.",
+      "article": "art. II",
       "quote": "nu constituie incompatibilități sau conflict de interese, după caz, și nu atrag răspunderea juridică aferentă acestora.",
+      "weight": 3
+    },
+    {
+      "text": "Elimină cinci alineate privind integritatea personalului contractual, fără reguli înlocuitoare, cu riscul reducerii protecției împotriva intereselor private. Incompatibilitățile din legile speciale rămân aplicabile.",
+      "article": "art. I",
+      "quote": "Art. 550 alin. (2) – (6) din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
+      "lawQuote": "Prin legi speciale pot fi prevăzute și alte categorii de incompatibilități pentru personalul contractual.",
+      "weight": 3
+    },
+    {
+      "text": "Nu delimitează formele răspunderii înlăturate și efectele asupra actelor deja emise ori procedurilor în curs, permițând interpretări divergente. Nu elimină expres infracțiunile prevăzute independent în alte legi.",
+      "article": "art. II",
+      "quote": "și nu atrag răspunderea juridică aferentă acestora.",
       "weight": 2
     },
     {
-      "text": "Lasă art. 550 necorelat: după abrogarea alin. (2)–(6), alin. (7) menționează „și alte categorii” de incompatibilități, iar alin. (9) definește excepția didactică fără regula de bază, creând incoerență legislativă.",
-      "article": "Art. I",
-      "quote": "Art. 550 alin. (2) – (6) din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
-      "lawQuote": "Prin legi speciale pot fi prevăzute și alte categorii de incompatibilități pentru personalul contractual.",
-      "weight": 1
+      "text": "Expunerea de motive justifică numai vechimea viceprimarilor, fără să explice eliminarea regulilor de integritate sau exonerarea. Schimbarea radicală a obiectului ridică și problema respectării bicameralismului.",
+      "article": "art. I–II și titlul legii",
+      "quote": "pentru abrogarea unor dispoziții din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 5,
-    "verified": 5,
-    "lawChecked": 2,
-    "lawVerified": 2
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

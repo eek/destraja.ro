@@ -1,94 +1,96 @@
 {
   "slug": "plx-440-2025",
   "billId": "PL-x 440/2025",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:29:11.713Z",
-  "inputHash": "112c61b50baa",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:55:24.416Z",
+  "inputHash": "78bd92a5576f",
   "riskScore": 4,
-  "summary": "O inițiativă utilă pentru transparența banilor publici din sport, dar slăbită de o excepție contractuală largă și de sancțiuni formulate neclar.",
+  "input": {
+    "textChars": 2876,
+    "memoChars": 12612,
+    "baseline": {
+      "file": "data/baseline/plx-440-2025.json",
+      "key": "d6cc2f8b4c40d923",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util de transparență a banilor din sport, slăbit de excepții largi și de probleme de sancționare, corelare și aplicare care necesită mai multe corecții.",
   "good": [
     {
-      "text": "Înființează Registrul național al premiilor acordate din fonduri publice, publicat pe site-ul ANS, cu numele premiatului, plătitorul, motivul, sportul, anul și suma primită.",
-      "article": "art. I pct. 1 (art. 67¹ alin. (4))",
-      "quote": "Agenția Națională pentru Sport organizează Registrul național al premiilor acordate din fonduri publice, care va cuprinde cel puțin următoarele informații: numele și prenumele persoanei premiate",
+      "text": "Registrul public centralizează beneficiarii, plătitorii, motivele și sumele premiilor, ajutând cetățenii și organismele de control să urmărească folosirea banilor publici.",
+      "article": "art. I pct. 1, art. 67¹ alin. (4)",
+      "quote": "numele și prenumele persoanei premiate, denumirea persoanei juridice care a acordat premiul, motivul premierii, ramura sportivă, anul acordării premiului și suma primită din fonduri publice.",
       "weight": 3
     },
     {
-      "text": "Obligă orice instituție care acordă premii din bani publici să transmită datele către ANS în cel mult 5 zile de la premiere, asigurând actualizarea rapidă a registrului.",
-      "article": "art. I pct. 1 (art. 67¹ alin. (5))",
+      "text": "Obligația de raportare revine oricărei persoane juridice care acordă premii publice, inclusiv cluburilor private; termenul de cinci zile poate asigura transmiterea rapidă a informațiilor către ANS.",
+      "article": "art. I pct. 1, art. 67¹ alin. (5)",
       "quote": "Persoana juridică care a acordat premiul din fonduri publice are obligația ca în termen de 5 zile de la premiere să comunice Agenției Naționale pentru Sport",
       "weight": 2
     },
     {
-      "text": "Sancționează neraportarea premiilor cu amendă de la 3.000 la 10.000 de lei și posibila pierdere a finanțării de la ANS.",
-      "article": "art. I pct. 2 și 3 (art. 88 lit. q) și art. 89 alin. (1) lit. e))",
+      "text": "Amenda de 3.000–10.000 lei, deja prevăzută pentru încălcarea art. 88 lit. m), este extinsă la neraportare; răspunderea persoanei juridice plătitoare poate descuraja ascunderea premiilor.",
+      "article": "art. I pct. 2–3",
       "quote": "cu amendă de la 3.000 lei la 10.000 lei și/sau pierderea eligibilității pentru finanțare din fondurile Agenției Naționale pentru Sport, pentru persoanele juridice, faptele prevăzute la art.88 lit.m) și q);",
+      "lawQuote": "cu amendă de la 3.000 lei la 10.000 lei și/sau pierderea eligibilității pentru finanțare din fondurile Ministerului Sportului, pentru persoanele juridice, faptele prevăzute la art. 88 lit. m);",
       "weight": 2
-    },
-    {
-      "text": "Amână intrarea în vigoare a noii contravenții la 6 luni de la publicare, oferind instituțiilor timp de adaptare față de restul legii, care se aplică de la 90 de zile.",
-      "article": "art. III",
-      "quote": "Prezenta lege intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial al României, Partea I, cu excepția prevederilor art.I punctul 2, care intră în vigoare la 6 luni",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Scutește de raportare și publicare premiile din contracte înregistrate la federații, chiar dacă provin din bani publici, deschizând o portiță majoră de ocolire a registrului.",
-      "article": "art. I pct. 1 (art. 67¹ alin. (6))",
-      "quote": "Prevederile alin.(4) și (5) nu se aplică în cazul în care premiile reprezintă drepturi contractuale stabilite prin contractele individuale încheiate cu sportivi, profesori-antrenori și antrenori, dacă aceste contracte au fost înregistrate la federațiile naționale",
+      "text": "Premiile sportivilor, profesorilor-antrenori și antrenorilor pot evita registrul prin contracte înregistrate la federații; nici primele, distincte de premii în lege, nu sunt incluse, deși pot proveni din bani publici.",
+      "article": "art. I pct. 1, art. 67¹ alin. (4)–(6)",
+      "quote": "Prevederile alin.(4) și (5) nu se aplică în cazul în care premiile reprezintă drepturi contractuale stabilite prin contractele individuale încheiate cu sportivi, profesori-antrenori și antrenori",
+      "lawQuote": "b) alimentație de efort;\nc) indemnizații sportive, premii, prime, burse;",
       "weight": 3
     },
     {
-      "text": "Pierderea finanțării ANS nu are durată sau condiții de redobândire, iar formula «și/sau» nu stabilește când se aplică amenda ori interdicția și nu o limitează la abateri grave sau repetate.",
-      "article": "art. I pct. 3 (art. 89 alin. (1) lit. e))",
-      "quote": "cu amendă de la 3.000 lei la 10.000 lei și/sau pierderea eligibilității pentru finanțare din fondurile Agenției Naționale pentru Sport, pentru persoanele juridice, faptele prevăzute la art.88 lit.m) și q);",
+      "text": "Art. 88 are deja lit. q), privind art. 35¹ alin. (3); introducerea încă unei litere q) face neclară identificarea faptelor și poate extinde sancțiunea de la art. 89 lit. e) asupra contravenției existente.",
+      "article": "art. I pct. 2–3",
+      "quote": "La articolul 88, după litera p) se introduce o nouă literă, lit.q), cu următorul cuprins:",
+      "lawQuote": "p) nerespectarea prevederilor art. 29 alin. (6).\nq) nerespectarea prevederilor art. 35^1 alin. (3).",
       "weight": 3
     },
     {
-      "text": "Impune publicarea pe internet a numelui și sumei fără protecție pentru sportivii minori și fără limită de timp a afișării, încălcând regulile de protejare a datelor personale.",
-      "article": "art. I pct. 1 (art. 67¹ alin. (4))",
-      "quote": "numele și prenumele persoanei premiate, denumirea persoanei juridice care a acordat premiul, motivul premierii, ramura sportivă, anul acordării premiului și suma primită din fonduri publice. Registrul se publică pe pagina de internet a instituției.",
+      "text": "Pierderea eligibilității, existentă pentru lit. m), se extinde la neraportare fără durată maximă ori condiție expresă de gravitate sau repetare; finanțarea sportivilor poate suferi pentru întârzierea plătitorului.",
+      "article": "art. I pct. 3, art. 89 alin. (1) lit. e)",
+      "quote": "și/sau pierderea eligibilității pentru finanțare din fondurile Agenției Naționale pentru Sport, pentru persoanele juridice, faptele prevăzute la art.88 lit.m) și q);",
+      "lawQuote": "și/sau pierderea eligibilității pentru finanțare din fondurile Ministerului Sportului, pentru persoanele juridice, faptele prevăzute la art. 88 lit. m);",
+      "weight": 3
+    },
+    {
+      "text": "Raportarea începe după 90 de zile, dar metodologia poate apărea abia după 180; sancțiunea intră în vigoare înaintea noii contravenții, aplicabile după șase luni, lăsând foarte puțin timp de adaptare la metodologie.",
+      "article": "art. II și art. III, raportate la art. I pct. 1–3",
+      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, se elaborază metodologia privind înregistrarea datelor",
       "weight": 2
     },
     {
-      "text": "Obligația de raportare începe la 90 de zile de la publicare, dar metodologia ANS se face în alte 90 de zile, lăsând trei luni în care instituțiile trebuie să raporteze fără reguli tehnice.",
-      "article": "art. II și art. III",
-      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, se elaborază metodologia privind înregistrarea datelor în Registrul național al premiilor acordate din fonduri publice",
+      "text": "Lista datelor rămâne deschisă prin «cel puțin» și «toate informațiile», fără termen de afișare nominală sau reguli specifice minorilor; există risc de expunere excesivă, chiar dacă protecția generală a datelor se aplică.",
+      "article": "art. I pct. 1, art. 67¹ alin. (4)–(5)",
+      "quote": "care va cuprinde cel puțin următoarele informații: numele și prenumele persoanei premiate",
       "weight": 2
     },
     {
-      "text": "Termenul de 5 zile de la premiere pentru trimiterea «tuturor informațiilor referitoare la premiu» este vag și prea scurt, mai ales când suma nu este plătită efectiv la data premierii.",
-      "article": "art. I pct. 1 (art. 67¹ alin. (5))",
-      "quote": "în termen de 5 zile de la premiere să comunice Agenției Naționale pentru Sport toate informațiile referitoare la premiu, în vederea completării Registrului prevăzut la alin.(4).",
+      "text": "Cele cinci zile curg «de la premiere», fără a preciza dacă momentul este decizia, festivitatea sau plata; plătitorii pot calcula diferit termenul, deși întârzierea poate atrage sancțiuni.",
+      "article": "art. I pct. 1, art. 67¹ alin. (5)",
+      "quote": "în termen de 5 zile de la premiere să comunice Agenției Naționale pentru Sport toate informațiile referitoare la premiu",
       "weight": 2
     },
     {
-      "text": "Pierderea eligibilității privește doar fondurile ANS, nu toate fondurile publice, astfel că sancțiunea nu are efect asupra primăriilor sau altor instituții care nu iau bani de la ANS.",
-      "article": "art. I pct. 3 (art. 89 alin. (1) lit. e))",
-      "quote": "pierderea eligibilității pentru finanțare din fondurile Agenției Naționale pentru Sport, pentru persoanele juridice, faptele prevăzute la art.88 lit.m) și q);",
-      "weight": 1
-    },
-    {
-      "text": "Registrul nu cere publicarea sursei bugetare exacte, a datei plății sau a actului de acordare, ceea ce îngreunează urmărirea traseului banilor publici.",
-      "article": "art. I pct. 1 (art. 67¹ alin. (4))",
-      "quote": "va cuprinde cel puțin următoarele informații: numele și prenumele persoanei premiate, denumirea persoanei juridice care a acordat premiul, motivul premierii, ramura sportivă, anul acordării premiului și suma primită din fonduri publice.",
-      "weight": 1
+      "text": "Plătitorii au cinci zile pentru raportare, dar ANS nu primește un termen de publicare sau actualizare; informațiile pot ajunge târziu la public chiar dacă au fost transmise la timp.",
+      "article": "art. I pct. 1, art. 67¹ alin. (4)–(5)",
+      "quote": "Registrul se publică pe pagina de internet a instituției.",
+      "weight": 2
     }
   ],
-  "fix": {
-    "text": "Eliminarea excepției contractuale de la art. 67¹ alin. (6) pentru premiile din bani publici și stabilirea unei durate, a condițiilor de redobândire și a criteriilor de gravitate pentru pierderea finanțării ANS.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

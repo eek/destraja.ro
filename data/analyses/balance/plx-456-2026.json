@@ -1,96 +1,74 @@
 {
   "slug": "plx-456-2026",
   "billId": "Pl-x 456/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:45:21.392Z",
-  "inputHash": "61256a5ce933",
-  "riskScore": 4.3,
-  "summary": "Un scop rezonabil, dar singurul alineat al legii face contrariul a ce promite motivarea: formatul examenului se poate schimba de la un examen la altul, fără obligația de a-l anunța public.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:04:51.439Z",
+  "inputHash": "1d20f12301f6",
+  "riskScore": 4,
+  "input": {
+    "textChars": 1004,
+    "memoChars": 2999,
+    "baseline": {
+      "file": "data/baseline/plx-456-2026.json",
+      "key": "f053a3d9755b7903",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O completare restrânsă, cu un termen util pentru organizare, dar cu reguli insuficiente pentru alegerea formatului și informarea candidaților.",
   "good": [
     {
-      "text": "Legea spune clar cine alege forma examenului de notar: Consiliul Uniunii. Asta reduce disputele despre competență.",
-      "article": "art. unic, alin. (15) nou al art. 25",
-      "quote": "Modalitatea de examinare se stabileste de catre Consiliul Uniunii, pentru toate formele de intrare in profesie",
-      "weight": 2
-    },
-    {
-      "text": "Aceeași regulă se aplică tuturor căilor de intrare în profesie, deci nu se mai pot face diferențe între ele.",
-      "article": "art. unic, alin. (15) nou al art. 25",
-      "quote": "se stabileste de catre Consiliul Uniunii, pentru toate formele de intrare in profesie",
-      "weight": 2
-    },
-    {
-      "text": "Forma examenului trebuie decisă înainte de anunțarea concursului, nu după. Asta oferă un minim de previzibilitate.",
-      "article": "art. unic, alin. (15) nou al art. 25",
+      "text": "Obligă Consiliul să aleagă formatul cu 30 de zile înainte de anunțarea concursului, oferind organizatorilor un interval pentru pregătirea examenului.",
+      "article": "art. unic — art. 25 alin. (15) propus",
       "quote": "cu 30 de zile înainte de anunțarea datei concursului",
-      "weight": 1
-    },
-    {
-      "text": "Consiliul poate alege doar între două formate, sinteză sau grilă, nu orice formă de examinare.",
-      "article": "art. unic, alin. (15) nou al art. 25",
-      "quote": "la fiecare examen in parte, respectiv prin probă de tip sinteza sau grila",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Motivarea promite o decizie anuală, în prima ședință a anului. Legea permite însă schimbarea formatului la fiecare examen, adică exact variația pe care spune că o elimină.",
-      "article": "art. unic, alin. (15) nou al art. 25",
+      "text": "Permite alegerea formatului separat pentru fiecare examen, fără criterii obiective sau obligația motivării. Această libertate permite decizii arbitrare care afectează pregătirea candidaților.",
+      "article": "art. unic — art. 25 alin. (15) propus",
       "quote": "la fiecare examen in parte, respectiv prin probă de tip sinteza sau grila",
       "weight": 3
     },
     {
-      "text": "Legea nu obligă la publicarea deciziei, nici pe site, nici în anunțul de concurs. Candidații pot afla târziu ce tip de examen vor da.",
-      "article": "art. unic, alin. (15) nou al art. 25",
-      "quote": "Modalitatea de examinare se stabileste de catre Consiliul Uniunii, pentru toate formele de intrare in profesie",
-      "weight": 3
-    },
-    {
-      "text": "Cele 30 de zile se socotesc până la anunțul concursului, a cărui dată o fixează tot Consiliul. Nu e garantat un timp minim de pregătire și nu e clar dacă înseamnă exact 30 sau cel puțin 30 de zile.",
-      "article": "art. unic, alin. (15) nou al art. 25",
+      "text": "Cele 30 de zile privesc adoptarea deciziei, nu informarea candidaților. Noua regulă nu cere publicarea formatului și nu garantează un interval minim între informarea candidaților și examen.",
+      "article": "art. unic — art. 25 alin. (15) propus",
       "quote": "cu 30 de zile înainte de anunțarea datei concursului",
       "weight": 2
     },
     {
-      "text": "Nu există criterii pentru alegerea între grilă și sinteză. Pregătirea și corectarea diferă mult între ele, iar alegerea rămâne la discreția Consiliului.",
-      "article": "art. unic, alin. (15) nou al art. 25",
-      "quote": "respectiv prin probă de tip sinteza sau grila, cu 30 de zile",
+      "text": "Regulamentele rămân aprobate de ministrul justiției, dar Consiliul primește alegerea formatului. Nu este clar cum se rezolvă o contradicție între decizia Consiliului și regulamentul aprobat.",
+      "article": "art. unic — art. 25 alin. (15) propus, în raport cu alin. (12) și (14)",
+      "quote": "Modalitatea de examinare se stabileste de catre Consiliul Uniunii, pentru toate formele de intrare in profesie",
+      "lawQuote": "Regulamentul pentru organizarea și desfășurarea examenului de definitivat și a concursului pentru dobândirea calității de notar public se aprobă prin ordin al ministrului justiției, la propunerea Consiliului Uniunii.",
       "weight": 2
     },
     {
-      "text": "Nu e clar dacă cele două tipuri se pot combina. Nici nu e clar cum se leagă «proba» unică de probele deja prevăzute în restul legii și în regulamentul examenului.",
-      "article": "art. unic, alin. (15) nou al art. 25",
-      "quote": "la fiecare examen in parte, respectiv prin probă de tip sinteza sau grila",
+      "text": "Definitivatul păstrează două probe obligatorii, teoretică și practică. Alegerea între sinteză și grilă nu precizează formatul fiecăreia și nici dacă cele două probe pot avea formate diferite.",
+      "article": "art. unic — art. 25 alin. (15) propus, în raport cu alin. (6)",
+      "quote": "pentru toate formele de intrare in profesie, la fiecare examen in parte, respectiv prin probă de tip sinteza sau grila",
+      "lawQuote": "Examenul de definitivat constă în două probe scrise, respectiv una cu caracter teoretic și una cu caracter practic, din tematica de concurs.",
       "weight": 2
-    },
-    {
-      "text": "Legea nu spune ce se întâmplă cu sesiunile deja anunțate când intră în vigoare.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Formula de introducere spune «se modifică și se completează», deși legea doar adaugă un alineat. Este o greșeală de redactare legislativă.",
-      "article": "art. unic, partea introductivă",
-      "quote": "se modifică și se completează cu următorul alineat",
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Alineatul (15) ar trebui rescris: formatul să fie stabilit anual, în prima ședință a Consiliului, apoi publicat pe site-ul Uniunii, cu cel puțin un termen fix înainte de examen, plus o regulă pentru sesiunile deja anunțate și formula corectă «se completează».",
+    "text": "Rescrieți alin. (15) pentru o alegere anuală după criterii obiective, prin decizie motivată publicată cu minimum 90 de zile înaintea examenului, în limitele regulamentelor aprobate de ministru și cu precizarea formatului fiecărei probe obligatorii.",
     "removes": [
       0,
       1,
       2,
-      5,
-      6
+      3
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "levelAfter": "green",
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

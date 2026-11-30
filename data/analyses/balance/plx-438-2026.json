@@ -2,9 +2,9 @@
   "slug": "plx-438-2026",
   "billId": "PL-x 438/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-27T09:56:44.783Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:13:32.395Z",
   "inputHash": "c0921723540e",
   "riskScore": 7.7,
   "input": {
@@ -17,57 +17,76 @@
       "truncated": false
     }
   },
-  "summary": "Un scop legitim (tratarea dependențelor grave), compromis de un singur articol redactat vag, necorelat procedural și cu riscuri majore de internare forțată abuzivă.",
+  "summary": "Un proiect de tratament al dependențelor cu unele filtre utile, dar cu riscuri majore de internare nejustificată.",
   "good": [
     {
-      "text": "Permite expres tratamentul de specialitate prin internare nevoluntară pentru dependenții de substanțe psihoactive aflați în pericol iminent de viață ori cu o tulburare psihică gravă și fără discernământ al bolii.",
-      "article": "art. unic (art. 22² lit. a) și b))",
-      "quote": "b) persoana suferă de o tulburare psihică gravă ca urmare a consumului, judecata îi este afectată, nu are capacitatea psihică de a înțelege starea de boală și necesită de urgență instituirea tratamentului;",
+      "text": "Noul temei cere cumulativ dependență, degradare continuă și refuzuri repetate; simplul consum sau un singur refuz nu sunt suficiente pentru aplicarea lui.",
+      "article": "art. unic — art. 22², partea introductivă",
+      "quote": "În cazul persoanei care suferă de dependențe de substanțe psihoactive sau alte comportamente addictive, a cărei stare s-a degradat continuu și care în mod repetat a refuzat internarea în vederea tratamentului,",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite internarea forțată a minorilor doar pe baza vârstei, a unui „comportament adictiv” și a refuzului tratamentului, fără să ceară pericol iminent pentru viață sau tulburare psihică gravă, literele a)–c) fiind alternative.",
-      "article": "art. unic (art. 22² lit. c))",
+      "text": "În lectura alternativă a enumerării, minoritatea sau „interdicția” înlocuiesc criteriul medical suplimentar: dependența, degradarea și refuzurile repetate pot permite internarea fără pericol iminent ori tulburare gravă.",
+      "article": "art. unic — art. 22² lit. a)–c)",
+      "quote": "și necesită de urgență instituirea tratamentului;\n\nc) persoana este minor sau pus sub interdicție.",
+      "weight": 3
+    },
+    {
+      "text": "Nu precizează ce comportamente „addictive” justifică internarea și cum se constată degradarea continuă ori refuzul repetat; permite interpretări largi ale condițiilor pentru privarea de libertate.",
+      "article": "art. unic — art. 22², partea introductivă",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Permite privarea de libertate pe termeni vagi și nedefiniți („alte comportamente addictive”, „starea s-a degradat continuu”, „în mod repetat”), putând acoperi arbitrar jocuri de noroc, ecrane sau alte obiceiuri.",
-      "article": "art. unic (art. 22²)",
-      "quote": "În cazul persoanei care suferă de dependențe de substanțe psihoactive sau alte comportamente addictive, a cărei stare s-a degradat continuu și care în mod repetat a refuzat internarea în vederea tratamentului",
+      "text": "Formula „se instituie” sugerează internarea obligatorie la îndeplinirea condițiilor, în tensiune cu evaluarea individuală și folosirea internării ca ultimă soluție, cerute de regimul general.",
+      "article": "art. unic — art. 22², partea introductivă",
+      "quote": "se instituie internarea nevoluntară și tratament de specialitate în următoarele situații:",
       "weight": 3
     },
     {
-      "text": "Plasează articolul izolat și folosește formula obligatorie „se instituie”, fără trimitere la procedura internării nevoluntare (evaluare psihiatrică, comisie, instanță, avocat, durată), lăsând neclar cum se controlează abuzurile.",
-      "article": "art. unic (art. 22²)",
-      "quote": "care în mod repetat a refuzat internarea în vederea tratamentului, se instituie internarea nevoluntară și tratament de specialitate în următoarele situații:",
+      "text": "Procedura generală și controlul judiciar rămân în lege, dar proiectul nu clarifică raportul noului temei cu acestea; apar interpretări concurente despre condițiile și aprobarea internării.",
+      "article": "art. unic — art. 22²",
+      "quote": "se instituie internarea nevoluntară și tratament de specialitate în următoarele situații:",
       "weight": 3
     },
     {
-      "text": "Folosește noțiunea „pus sub interdicție”, declarată neconstituțională (CCR nr. 601/2020) și înlocuită în 2022 cu consilierea judiciară și tutela specială, măsuri care nu suprimă automat dreptul de a decide asupra tratamentului.",
-      "article": "art. unic (art. 22² lit. c))",
-      "quote": null,
+      "text": "Impune împreună internarea și tratamentul, fără să distingă acordul pentru intervențiile medicale; poate fi interpretat ca autorizare generală a tratamentului forțat, deși regulile generale de consimțământ rămân.",
+      "article": "art. unic — art. 22², partea introductivă",
+      "quote": "se instituie internarea nevoluntară și tratament de specialitate în următoarele situații:",
+      "weight": 3
+    },
+    {
+      "text": "Folosește „pus sub interdicție”, instituție înlocuită prin Legea nr. 140/2022; consilierea judiciară și tutela specială nu dovedesc automat incapacitatea de a decide asupra unui tratament.",
+      "article": "art. unic — art. 22² lit. c)",
+      "quote": "și necesită de urgență instituirea tratamentului;\n\nc) persoana este minor sau pus sub interdicție.",
       "weight": 2
     },
     {
-      "text": "Impune obligatoriu internarea și tratamentul de specialitate pentru dependențe, dar nu prevede finanțare, capacitate de tratament ori mecanisme post-internare, deși expunerea de motive arată lipsa centrelor funcționale.",
-      "article": "art. unic (art. 22²)",
-      "quote": null,
+      "text": "Impune internări și tratament fără să prevadă resurse suplimentare sau finanțarea necesară; extinderea obligației poate aglomera spitalele și reduce accesul efectiv la îngrijire.",
+      "article": "art. unic — art. 22²",
+      "quote": "se instituie internarea nevoluntară și tratament de specialitate în următoarele situații:",
       "weight": 2
-    },
-    {
-      "text": "Conține numeroase erori de redactare și tehnică legislativă: grafia greșită „addictive”, marcarea articolului ca alineat „(22²)”, dezacorduri de gen („persoana” / „viața lui”, „pus”) și lipsa legăturii explicite între literele a)–c).",
-      "article": "art. unic (art. 22²)",
-      "quote": "a) persoana reprezintă un pericol iminent pentru viața lui sau a altor persoane;",
-      "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Rescrieți art. 22²: eliminați lit. c), definiți criteriile medicale, păstrați evaluarea individuală și ultima soluție, impuneți procedura existentă și regulile distincte de consimțământ la tratament și asigurați finanțarea.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
   "quotes": {
-    "checked": 4,
-    "verified": 4,
+    "checked": 8,
+    "verified": 7,
     "lawChecked": 0,
     "lawVerified": 0
   }

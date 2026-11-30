@@ -1,25 +1,57 @@
 {
   "slug": "b573-2026",
   "billId": "B573/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-26T11:26:46.782Z",
-  "inputHash": "abac898fd623",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:17:26.917Z",
+  "inputHash": "567ac2d7eb71",
   "riskScore": 5.3,
-  "summary": "O lege scurtă care uniformizează pragul electoral la 5%, dar riscă neconstituționalitatea procedurală și restrânge reprezentarea regională în Senat.",
+  "input": {
+    "textChars": 973,
+    "memoChars": 9329,
+    "baseline": {
+      "file": "data/baseline/b573-2026.json",
+      "key": "642c0b40a33572a0",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O regulă mai simplă, dar cu riscuri pentru reprezentarea teritorială, insuficient evaluate, și cu o trimitere constituțională greșită în formula de adoptare.",
   "good": [
     {
-      "text": "Stabilește o regulă unică și clară de 5% la nivel național, tratând egal competitorii cu același număr de voturi, indiferent de județele unde sunt concentrați.",
-      "article": "art. unic",
-      "quote": "5% din totalul voturilor valabil exprimate la nivel național pentru toți competitorii electorali",
+      "text": "Eliminarea alternativei teritoriale simplifică verificarea pragului pentru partidele care candidează separat: contează aceeași cotă națională, indiferent de distribuția geografică a voturilor.",
+      "article": "art. unic — art. 94 alin. (2) lit. a)",
+      "quote": "5% din totalul voturilor valabil exprimate la nivel național pentru toți competitorii electorali;",
+      "lawQuote": "sau 20% din totalul voturilor valabil exprimate în cel puțin 4 circumscripții electorale pentru toți competitorii electorali;",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Listele sub 5% național pierd accesul chiar cu 20% în minimum patru circumscripții. Poate scădea reprezentarea comunităților concentrate teritorial, inclusiv a minorităților; Senatul nu are locuri rezervate pentru acestea.",
+      "article": "art. unic — art. 94 alin. (2) lit. a)",
+      "quote": "5% din totalul voturilor valabil exprimate la nivel național pentru toți competitorii electorali;",
+      "lawQuote": "sau 20% din totalul voturilor valabil exprimate în cel puțin 4 circumscripții electorale pentru toți competitorii electorali;",
+      "weight": 3
+    },
+    {
+      "text": "Formula finală indică majoritatea pentru legi ordinare, deși sistemul electoral cere lege organică. Trimiterea trebuie corectată; neconstituționalitatea procedurală depinde de majoritatea efectiv obținută la adoptare.",
+      "article": "formula finală de adoptare — raportată la art. 73 alin. (3) lit. a) și art. 76 a",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (2) din Constituția României, republicată.",
+      "weight": 3
+    },
+    {
+      "text": "Eliminarea căii teritoriale nu este susținută de simulări pe alegerile anterioare. Nu se arată câte voturi și mandate ar fi afectate sau dacă avantajele justifică restrângerea accesului la reprezentare.",
+      "article": "expunerea de motive — justificarea art. unic",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "Modifică strict o singură literă și păstrează neschimbate regulile pentru alianțe, independenți și locurile minorităților la Camera Deputaților, fără a crea blocaje tehnice.",
-      "article": "art. unic",
-      "quote": "La articolul 94 alineatul (2) din Legea nr. 208/2015 privind alegerea Senatului și a Camerei Deputaților",
-      "weight": 1
+      "text": "Fără aplicare amânată, regula poate afecta alegeri anticipate organizate în mai puțin de un an, contrar recomandării Comisiei de la Veneția privind stabilitatea regulilor electorale.",
+      "article": "art. unic — lipsa unei dispoziții de aplicare amânată",
+      "quote": null,
+      "weight": 2
     }
   ],
   "bad": [
@@ -64,7 +96,9 @@
     "scoreAfter": 3.5
   },
   "quotes": {
-    "checked": 5,
-    "verified": 5
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

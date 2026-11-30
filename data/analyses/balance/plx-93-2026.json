@@ -2,9 +2,9 @@
   "slug": "plx-93-2026",
   "billId": "Pl-x 93/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-30T09:03:06.618Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:40:50.523Z",
   "inputHash": "b57294240dc7",
   "riskScore": 7.3,
   "input": {
@@ -17,93 +17,117 @@
       "truncated": false
     }
   },
-  "summary": "Un scop social legitim, dar o lege neaplicabilă de la un capăt la altul, cu plafonări nefinanțate, interdicții vagi și sancțiuni greșit construite.",
+  "summary": "Măsuri utile pentru accesul la apă, însoțite de probleme majore de finanțare, protecție a resursei și aplicare, care afectează mai multe părți ale proiectului.",
   "good": [
     {
-      "text": "Obligă montarea de cișmele cu apă gratuită în piețe, parcuri, școli, gări și baze sportive, concretizând regula generală actuală despre echipamente în spații publice și reducând consumul de plastic.",
+      "text": "Reduce facturile gospodăriilor printr-un preț maxim care include apa, canalizarea, epurarea și mentenanța, împiedicând adăugarea acestor costuri peste plafon.",
+      "article": "art. 1 alin. (1), (2) și (4)",
+      "quote": "În tariful prevăzut la alin. (1) vor fi incluse și cheltuielile legate de canalizare, epurare, mentenanță sau alte costuri conexe",
+      "weight": 3
+    },
+    {
+      "text": "Completează obligația actuală de instalare a echipamentelor publice cu cișmele expres gratuite în piețe, parcuri, școli și noduri de transport, utile inclusiv persoanelor fără locuință.",
       "article": "art. 2 pct. 1",
-      "quote": "montarea unor cișmele stradale conectate la rețeaua publică de aprovizionare cu apă și furnizarea gratuită a apei potabile în următoarele locuri: piețe agroalimentare și zone comerciale pietonale, parcuri publice, locuri de joacă",
+      "quote": "montarea unor cișmele stradale conectate la rețeaua publică de aprovizionare cu apă și furnizarea gratuită a apei potabile",
       "lawQuote": "autoritățile administrației publice locale în colaborare cu furnizorii de apă instalează în spațiile publice echipamente de exterior și interior, atunci când este fezabil din punct de vedere tehnic",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Introduce amenda ANPC de 1.000–2.000 lei și servirea în recipient reutilizabil pentru apa gratuită la cerere în restaurante și cantine, făcând aplicabilă obligația deja existentă din 2024 și reducând deșeurile.",
-      "article": "art. 2 pct. 2",
-      "quote": "Toate restaurantele și cantinele sunt obligate să pună la dispoziția fiecărui client, la cerere, apă potabilă gratuit, servită într-un recipient reutilizabil, sub sancțiunea unei amenzi de la 1.000 lei la 2.000 lei.",
-      "lawQuote": "furnizarea gratuită a apei potabile prin rețeaua de distribuție, pentru consumatorii din restaurante, cantine și servicii de catering.",
-      "weight": 2
-    },
-    {
-      "text": "Extinde folosirea gratuită a apei de suprafață sau subterane de la 0,2 l/s pentru gospodării la 0,5 l/s pentru persoanele fizice cu mici exploatații agricole de până la 5 hectare, sprijinind micii fermieri.",
-      "article": "art. 3 pct. 1",
-      "quote": "exclusiv pentru satisfacerea necesităților gospodăriilor proprii, precum și exclusiv de către persoanele fizice pentru o exploatație agricolă de până la 5 hectare, dacă debitul prelevat nu depășește 0,5 litri/secundă.",
+      "text": "Extinde folosința gratuită de la nevoile gospodăriei la exploatațiile persoanelor fizice de până la 5 ha și 0,5 l/s și plafonează prețul peste aceste praguri, reducând cheltuielile utilizatorilor.",
+      "article": "art. 3 pct. 1 și pct. 2, alin. (2¹)",
+      "quote": "precum și exclusiv de către persoanele fizice pentru o exploatație agricolă de până la 5 hectare, dacă debitul prelevat nu depășește 0,5 litri/secundă.",
       "lawQuote": "dacă pentru aceasta nu se folosesc instalații sau dacă debitul prelevat nu depășește 0,2 litri/secundă, exclusiv pentru satisfacerea necesităților gospodăriilor proprii.",
       "weight": 2
     },
     {
-      "text": "Plafonează tariful la 0,2% din salariul minim net doar pentru consumatorii casnici, nu și pentru firme sau instituții, țintind protecția gospodăriilor împotriva facturilor mari la apă.",
-      "article": "art. 1 alin. (1) și (4)",
-      "quote": "Plafonarea tarifului se aplică exclusiv apei potabile produse, transportate și distribuite către consumatorii casnici, nu și către operatori economici, organizații non-profit, culte religioase, autorități sau instituții publice ori altele asemenea.",
+      "text": "Adaugă amenzi ANPC pentru restaurantele și cantinele care nu oferă apă gratuită la cerere și cere recipiente reutilizabile; gratuitatea există deja în lege, inclusiv pentru catering.",
+      "article": "art. 2 pct. 2, alin. (4) și (5) lit. b)",
+      "quote": "Toate restaurantele și cantinele sunt obligate să pună la dispoziția fiecărui client, la cerere, apă potabilă gratuit, servită într-un recipient reutilizabil",
+      "lawQuote": "furnizarea gratuită a apei potabile prin rețeaua de distribuție, pentru consumatorii din restaurante, cantine și servicii de catering.",
       "weight": 2
+    },
+    {
+      "text": "Interzice concesiunile exclusive ale apelor de suprafață către firme în localitățile cu agricultură, limitând posibilitatea rezervării resursei unui singur operator.",
+      "article": "art. 3 pct. 2, alin. (2²)",
+      "quote": "Concesionarea exclusivă a apelor de suprafață către operatori economici este interzisă la nivelul unităților administrativ-teritoriale unde există suprafețe agricole exploatate.",
+      "weight": 2
+    },
+    {
+      "text": "Sancționează revânzarea și deturnarea apei, inclusiv prin pierderea folosinței gratuite, descurajând transformarea facilității într-o sursă de profit prin revânzare.",
+      "article": "art. 3 pct. 2, alin. (2³)",
+      "quote": "Este interzisă acumularea, revânzarea sau deturnarea apei în alte scopuri, inclusiv comerciale, sub sancțiunea pierderii dreptului de utilizare gratuită",
+      "weight": 2
+    },
+    {
+      "text": "Dispune republicarea Legii apelor cu modificările integrate, ceea ce facilitează consultarea regulilor aplicabile de către cetățeni și autorități.",
+      "article": "art. 4",
+      "quote": "se va republica în Monitorul Oficial al României, Partea I, dându-se textelor o nouă numerotare.",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Plafonul de ~5,15 lei/mc include și canalizarea, dar compensarea (peste 1,78 mld. lei/an doar la apă) nu are surse sau proceduri. Operatorii riscă amenzi de 20.000–50.000 lei chiar necompensați, amenințând continuitatea serviciului.",
-      "article": "art. 1 alin. (1)-(3) și (5)",
-      "quote": "autoritățile publice locale și centrale vor lua măsuri de compensare financiară pentru diferență, din bugetele proprii sau din fonduri naționale, în vederea respectării acestui plafon.",
-      "lawQuote": "Ținând cont de principiul recuperării costurilor serviciilor de apă prevăzut la art. 80 alin. (1^1) din Legea nr. 107/1996, cu modificările și completările ulterioare, de principiile subsidiarității și proporționalității",
+      "text": "Compensația nu are plătitor, termene și procedură clare, dar operatorul riscă amenzi fără plată; calculul dă 1,778 mld. lei/an, peste estimare și fără canalizarea inclusă în plafon, punând finanțarea serviciului în pericol.",
+      "article": "art. 1 alin. (1)–(3) și (5); expunerea de motive, secțiunea III",
+      "quote": "autoritățile publice locale și centrale vor lua măsuri de compensare financiară pentru diferență, din bugetele proprii sau din fonduri naționale",
       "weight": 3
     },
     {
-      "text": "Plafonează prețul apei la ~2,57 lei/1.000 mc pentru orice consum peste pragul gratuit, fără a limita măsura la agricultură. Favorizează marii consumatori industriali, lovește bugetul Apelor Române și încurajează risipa resursei.",
-      "article": "art. 3 pct. 2",
+      "text": "Plafonul pentru captări mai mari este circa 2,57 lei/1.000 m³ la reperul din expunere, fără compensarea costurilor sau beneficiari clar delimitați; poate subfinanța administrarea apei și încuraja consumul excesiv.",
+      "article": "art. 3 pct. 2, alin. (2¹)",
       "quote": "Pentru debite mai mari sau suprafețe mai extinse decât cele prevăzute la alin. (2), prețul apei este plafonat la nivelul de 0,1% din salariul minim net pe economie per mia de metri cubi de apă.",
       "weight": 3
     },
     {
-      "text": "Interzice «concesionarea exclusivă» (nedefinită) a apelor de suprafață în orice localitate cu terenuri agricole, adică aproape în toată țara, blocând proiecte economice legitime și creând incertitudine pentru contractele în derulare.",
-      "article": "art. 3 pct. 2",
+      "text": "Gratuitatea agricolă permite captări de până la 43,2 m³/zi pe exploatație, față de folosința liberă limitată acum la gospodării; captările cumulate pot agrava seceta, deși regulile generale de protecție rămân aplicabile.",
+      "article": "art. 3 pct. 1",
+      "quote": "pentru o exploatație agricolă de până la 5 hectare, dacă debitul prelevat nu depășește 0,5 litri/secundă.",
+      "lawQuote": "dacă pentru aceasta nu se folosesc instalații sau dacă debitul prelevat nu depășește 0,2 litri/secundă, exclusiv pentru satisfacerea necesităților gospodăriilor proprii.",
+      "weight": 3
+    },
+    {
+      "text": "Impune cișmele fără finanțare și fără corelare cu fezabilitatea tehnică păstrată în lege; termenul fix de 30 iunie 2026 este deja depășit și nu oferă un calendar practic pentru aplicare.",
+      "article": "art. 2 pct. 1 și pct. 2, alin. (3)",
+      "quote": "până la data de 30 iunie 2026, montarea unor cișmele stradale conectate la rețeaua publică de aprovizionare cu apă",
+      "lawQuote": "atunci când este fezabil din punct de vedere tehnic, într-un mod care să fie proporțional cu necesitatea unor astfel de măsuri și ținând cont de condițiile locale specifice",
+      "weight": 3
+    },
+    {
+      "text": "Interzice concesiunile exclusive în orice localitate cu agricultură, fără excepții pentru alimentarea publică ori energie și fără reguli pentru contractele existente; poate afecta investiții și provoca litigii.",
+      "article": "art. 3 pct. 2, alin. (2²)",
       "quote": "Concesionarea exclusivă a apelor de suprafață către operatori economici este interzisă la nivelul unităților administrativ-teritoriale unde există suprafețe agricole exploatate.",
       "weight": 3
     },
     {
-      "text": "Obligă primăriile să pună cișmele până la 30 iunie 2026 fără bani, fără condiția fezabilității și pe proprietăți ale statului (gări, aeroporturi), amendându-le cu 25.000–50.000 lei chiar și pentru obligația restaurantelor din lit. d).",
-      "article": "art. 2 pct. 1 și 2",
-      "quote": "Nerespectarea art. 16 alin. 4 lit. d) și e) de către unitățile administrativ-teritoriale vor fi sancționate cu amendă de la 25.000 lei la 50.000 lei.",
-      "lawQuote": "instalează în spațiile publice echipamente de exterior și interior, atunci când este fezabil din punct de vedere tehnic, într-un mod care să fie proporțional cu necesitatea unor astfel de măsuri",
-      "weight": 3
-    },
-    {
-      "text": "Instituie amenzi de 50.000–100.000 lei și pierderea dreptului la apă gratuită fără a stabili cine le constată și aplică. Interzice vag «acumularea» apei și nu precizează durata sau limitele pierderii dreptului.",
-      "article": "art. 3 pct. 2",
+      "text": "Interdicția neclară a „acumulării” și a scopurilor comerciale poate lovi stocarea pentru irigații și agricultura pentru vânzare; prevede amenzi de 50.000–100.000 lei, fără a desemna expres autoritatea competentă.",
+      "article": "art. 3 pct. 2, alin. (2³)",
       "quote": "Este interzisă acumularea, revânzarea sau deturnarea apei în alte scopuri, inclusiv comerciale, sub sancțiunea pierderii dreptului de utilizare gratuită și aplicării unei amenzi de la 50.000 lei la 100.000 lei.",
       "weight": 2
     },
     {
-      "text": "Interzice evidențierea separată pe factură a canalizării, epurării și mentenanței, reducând transparența și creând confuzie pentru casele fără canalizare. Nu clarifică dacă plafonul include TVA și cum se calculează salariul minim net.",
-      "article": "art. 1 alin. (1) și (2)",
-      "quote": "În tariful prevăzut la alin. (1) vor fi incluse și cheltuielile legate de canalizare, epurare, mentenanță sau alte costuri conexe, fără a fi evidențiate separat în factura emisă consumatorului final.",
+      "text": "UAT-urile riscă amenzi inclusiv pentru obligații din localuri și spații ale altor administratori, fără delimitarea răspunderii; cateringul rămâne obligat la apă gratuită, dar nu intră în noua amendă directă ANPC.",
+      "article": "art. 2 pct. 1 și pct. 2, alin. (3)–(5)",
+      "quote": "Nerespectarea art. 16 alin. 4 lit. d) și e) de către unitățile administrativ-teritoriale vor fi sancționate cu amendă de la 25.000 lei la 50.000 lei.",
+      "lawQuote": "furnizarea gratuită a apei potabile prin rețeaua de distribuție, pentru consumatorii din restaurante, cantine și servicii de catering.",
       "weight": 2
     },
     {
-      "text": "Permite prelevarea liberă a până la 0,5 l/s (~43 mc/zi) pentru fiecare fermă de până la 5 ha, fără contorizare, autorizație sau limite în perioade secetoase, putând seca pânza freatică și râurile locale.",
-      "article": "art. 3 pct. 1",
-      "quote": "exclusiv de către persoanele fizice pentru o exploatație agricolă de până la 5 hectare, dacă debitul prelevat nu depășește 0,5 litri/secundă.",
-      "lawQuote": "Utilizarea apelor subterane se face pe baza rezervelor determinate prin studii hidrogeologice.",
+      "text": "Plafonul casnic nu depinde de venit sau de un consum de bază; compensația crește cu volumul consumat, inclusiv pentru gospodăriile înstărite, fără un sprijin echivalent pentru racordarea celor fără rețea.",
+      "article": "art. 1 alin. (1), (3) și (4)",
+      "quote": "Plafonarea tarifului se aplică exclusiv apei potabile produse, transportate și distribuite către consumatorii casnici",
       "weight": 2
     },
     {
-      "text": "Textul omite normele de aplicare, planul prin HG și excepția pentru operatori promise în expunerea de motive, exclude cateringul din amenda ANPC, nu are reguli tranzitorii și conține dezacorduri gramaticale.",
-      "article": "art. 1–3",
-      "quote": null,
-      "weight": 1
+      "text": "Factura nu mai separă serviciile; lipsesc reguli clare pentru cei fără canalizare, calculul salariului minim net, TVA și actualizarea plafoanelor, iar excluderea organizațiilor non-profit poate afecta asociațiile de proprietari.",
+      "article": "art. 1 alin. (1), (2) și (4); art. 3 pct. 2, alin. (2¹)",
+      "quote": "fără a fi evidențiate separat în factura emisă consumatorului final.",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 11,
-    "verified": 11,
+    "checked": 16,
+    "verified": 16,
     "lawChecked": 6,
     "lawVerified": 6
   }

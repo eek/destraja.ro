@@ -1,83 +1,77 @@
 {
   "slug": "b653-2026",
   "billId": "B653/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-23T09:43:20.848Z",
-  "inputHash": "2a2fc8e1e812",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:35:29.550Z",
+  "inputHash": "04a02a8ca54a",
   "riskScore": 1.7,
-  "summary": "O lege simbolică fără riscuri majore și fără fonduri noi de la buget, cu câteva neclarități tehnice privind termenele și coordonarea de către SGG.",
+  "input": {
+    "textChars": 2166,
+    "memoChars": 13528,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege aniversară cu risc redus, cu participare voluntară și limite bugetare, dar cu reguli incomplete pentru programare și raportare.",
   "good": [
     {
-      "text": "Nu permite alocarea de bani suplimentari de la bugetul de stat, limitând cheltuielile instituțiilor publice la bugetele deja aprobate.",
+      "text": "Organizarea activităților și folosirea denumirii sunt facultative; instituțiile de învățământ și ONG-urile își păstrează alegerea, iar cetățenii și firmele nu sunt obligați să participe.",
+      "article": "art. 2 alin. (1) și art. 3 alin. (4)",
+      "quote": "instituțiile de învățământ și cercetare, precum și organizațiile neguvernamentale pot organiza activități de cercetare, dezbatere publică, informare și educație",
+      "weight": 2
+    },
+    {
+      "text": "Cheltuielile trebuie încadrate în creditele bugetare aprobate, iar fondurile suplimentare de la bugetul de stat sunt interzise; legea limitează astfel finanțarea publică disponibilă.",
       "article": "art. 2 alin. (2)",
-      "quote": "Cheltuielile aferente organizării și desfășurării activităților se suportă din bugetele autorităților și instituțiilor publice implicate, în limita creditelor bugetare aprobate, fără alocarea de fonduri suplimentare de la bugetul de stat.",
+      "quote": "în limita creditelor bugetare aprobate, fără alocarea de fonduri suplimentare de la bugetul de stat.",
       "weight": 2
     },
     {
-      "text": "Participarea este strict voluntară: instituțiile, școlile, universitățile și ONG-urile decid liber dacă organizează evenimente, fără obligații sau sancțiuni.",
+      "text": "SGG primește responsabilitatea coordonării administrației centrale și trebuie să publice programul și raportul final; publicul poate urmări activitățile anunțate și realizate.",
+      "article": "art. 3 alin. (1)–(3)",
+      "quote": "Secretariatul General al Guvernului întocmește și publică pe pagina proprie de internet un raport privind activitățile desfășurate în aplicarea prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Activitățile permise includ cercetare, educație și dezbatere despre beneficiile și dificultățile aderării, ceea ce permite examinarea critică a apartenenței la UE, fără concluzii impuse.",
       "article": "art. 2 alin. (1)",
-      "quote": "autoritățile și instituțiile publice, instituțiile de învățământ și cercetare, precum și organizațiile neguvernamentale pot organiza activități de cercetare, dezbatere publică, informare și educație",
-      "weight": 2
-    },
-    {
-      "text": "Încurajează dezbateri echilibrate, fără concluzii impuse, care analizează atât beneficiile, cât și dificultățile apartenenței României la UE.",
-      "article": "art. 2 alin. (1)",
-      "quote": "evaluarea beneficiilor, dificultăților și așteptărilor asociate apartenenței României la Uniunea Europeană.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă Secretariatul General al Guvernului să publice online programul activităților centrale și un raport final până la 31 martie 2028.",
-      "article": "art. 3 alin. (2)-(3)",
-      "quote": "Până la data de 31 martie 2028, Secretariatul General al Guvernului întocmește și publică pe pagina proprie de internet un raport privind activitățile desfășurate în aplicarea prezentei legi.",
+      "quote": "precum și evaluarea beneficiilor, dificultăților și așteptărilor asociate apartenenței României la Uniunea Europeană.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Programul trebuie publicat la 60 de zile de la intrarea în vigoare, ceea ce riscă să împingă activitățile în cursul anului 2027, după data aniversării.",
+      "text": "Legea nu precizează cine transmite datele către SGG, termenele, sfera raportului sau conținutul minim despre costuri și rezultate; programul și raportul pot fi incomplete și greu de evaluat.",
+      "article": "art. 3 alin. (1)–(3)",
+      "quote": "un raport privind activitățile desfășurate în aplicarea prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Termenul de 60 de zile nu garantează publicarea programului înaintea activităților; dacă legea intră târziu în vigoare, programul poate apărea chiar după încheierea anului aniversar.",
       "article": "art. 3 alin. (2)",
-      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, Secretariatul General al Guvernului elaborează și publică pe pagina proprie de internet programul activităților prevăzute la alin. (1).",
-      "weight": 2
-    },
-    {
-      "text": "SGG trebuie să coordoneze autoritățile centrale, dar legea nu obligă ministerele să îi transmită activitățile, lăsând programul la voia colaborării voluntare.",
-      "article": "art. 3 alin. (1)",
-      "quote": "Coordonarea activităților organizate de autoritățile administrației publice centrale privind „Anul România în Uniunea Europeană – bilanț și perspective la 20 de ani de la aderare” se realizează de către Secretariatul General al Guvernului.",
-      "weight": 2
-    },
-    {
-      "text": "Raportul final cere activitățile desfășurate „în aplicarea prezentei legi”, fără a clarifica dacă include doar ministerele sau și primării, școli ori ONG-uri.",
-      "article": "art. 3 alin. (3)",
-      "quote": "Până la data de 31 martie 2028, Secretariatul General al Guvernului întocmește și publică pe pagina proprie de internet un raport privind activitățile desfășurate în aplicarea prezentei legi.",
+      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi",
       "weight": 1
     },
     {
-      "text": "Deși interzice fonduri noi, legea permite redirecționarea banilor din bugetele publice existente fără obligația de a raporta public cât s-a cheltuit.",
-      "article": "art. 2 alin. (2)",
-      "quote": "Cheltuielile aferente organizării și desfășurării activităților se suportă din bugetele autorităților și instituțiilor publice implicate, în limita creditelor bugetare aprobate",
-      "weight": 1
-    },
-    {
-      "text": "Folosește verbul „a comemora”, care are înțeles funebru sau trist și nu se potrivește cu scopul aniversar declarat în expunerea de motive.",
-      "article": "art. 1",
-      "quote": "cu scopul de a comemora douăzeci de ani de la aderarea României la Uniunea Europeană.",
+      "text": "Evenimentele și obligațiile administrative ale SGG consumă resurse existente, fără costuri estimate; interzicerea fondurilor suplimentare nu exclude reducerea resurselor disponibile pentru alte atribuții.",
+      "article": "art. 2 alin. (2) și art. 3 alin. (1)–(3)",
+      "quote": "Cheltuielile aferente organizării și desfășurării activităților se suportă din bugetele autorităților și instituțiilor publice implicate",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Clarificarea art. 3 prin scurtarea termenului de publicare a programului, obligarea ministerelor să transmită datele către SGG și delimitarea clară a raportului final.",
+    "text": "Completați art. 3 alin. (2)–(3) cu publicarea programului înaintea activităților, actualizarea lui, transmiterea datelor de către autoritățile centrale și delimitarea raportului, inclusiv costurile și rezultatele; rămâne consumul de resurse existente.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.6
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

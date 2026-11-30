@@ -1,149 +1,127 @@
 {
   "slug": "plx-542-2026",
   "billId": "Pl-x 542/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:54:09.320Z",
-  "inputHash": "7d0e4cf7c728",
-  "riskScore": 4.3,
-  "summary": "Un scop legitim de separare a conducerii în școli, compromis de faptul că același consiliu de administrație recrutează, validează și demite directorul fără niciun control extern.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:35:47.006Z",
+  "inputHash": "0593aa4e1efe",
+  "riskScore": 5,
+  "input": {
+    "textChars": 6398,
+    "memoChars": 15916,
+    "baseline": {
+      "file": "data/baseline/plx-542-2026.json",
+      "key": "1d39c2f80cc2f824",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O descentralizare cu beneficii concrete, slăbită de garanții insuficiente la selecție și demitere și de reguli de aplicare incomplete; problemele nu se reduc la o singură prevedere.",
   "good": [
     {
-      "text": "Directorul nu mai conduce consiliul care îl supraveghează: președintele CA e ales prin vot secret dintre ceilalți membri, ceea ce reduce conflictul de interese.",
-      "article": "art. I pct. 2 (art. 128 alin. (4))",
+      "text": "Directorul nu mai prezidează consiliul care îi controlează activitatea; un alt membru, ales prin vot secret, conduce ședințele și semnează hotărârile. Se reduce concentrarea puterii, fără eliminarea directorului din consiliu.",
+      "article": "art. I pct. 1–2",
       "quote": "Directorul și directorul adjunct nu pot fi aleși în funcția de președinte al consiliului de administrație.",
+      "lawQuote": "Președintele consiliului de administrație este directorul unității de învățământ, cu excepția situației prevăzute la alin. (2) lit. f).",
       "weight": 3
     },
     {
-      "text": "Concursul pentru director trebuie pornit obligatoriu în 30 de zile de la vacantare, ca să nu mai fie amânat la nesfârșit.",
-      "article": "art. I pct. 3 (art. 196 alin. (2))",
+      "text": "Numirea directorului trece de la conducerea județeană la consiliul școlii; profesorii, părinții și, unde sunt reprezentați, elevii participă direct la decizia privind conducerea.",
+      "article": "art. I pct. 3–4 și 7",
+      "quote": "Persoanele care au câștigat concursul sunt numite în funcțiile de director și de director adjunct pentru o perioadă de 4 ani, prin hotărâre a consiliului de administrație al unității de învățământ.",
+      "lawQuote": "Persoanele care au câștigat concursul sunt numite în funcțiile de director și de director adjunct pentru o perioadă de 4 ani, prin decizie a directorului general al DJIP/DMBIP.",
+      "weight": 2
+    },
+    {
+      "text": "Recrutarea trebuie începută în cel mult 30 de zile de la vacantare; apare o obligație concretă împotriva amânării concursurilor, deși termenul nu garantează și finalizarea lor rapidă.",
+      "article": "art. I pct. 3",
       "quote": "Recrutarea se demarează în mod obligatoriu în termen de 30 de zile de la vacantarea funcției de director sau de director adjunct.",
       "weight": 2
     },
     {
-      "text": "Directorii în funcție își păstrează mandatul până la expirare; nu există o înlocuire în masă a conducerilor școlilor.",
-      "article": "art. II alin. (2)",
-      "quote": "Mandatele directorilor și directorilor adjuncți aflate în curs de desfășurare la data intrării în vigoare a prezentei legi continuă până la expirarea termenului pentru care au fost acordate.",
-      "weight": 2
-    },
-    {
-      "text": "Concursurile deja începute se termină după regulile vechi, ceea ce asigură predictibilitate pentru candidați.",
-      "article": "art. II alin. (3)",
-      "quote": "Concursurile pentru ocuparea funcțiilor de director și director adjunct aflate în desfășurare la data intrării în vigoare a prezentei legi se finalizează potrivit dispozițiilor aplicabile la data inițierii procedurii de concurs.",
-      "weight": 2
-    },
-    {
-      "text": "Membrii CA care candidează la funcția de director nu pot face parte din comisia de concurs.",
-      "article": "art. I pct. 6 (art. 198 alin. (1))",
-      "quote": "cu excepția persoanelor care candidează la concursul pentru ocuparea funcției de director și director adjunct",
-      "weight": 1
-    },
-    {
-      "text": "Concursul se desfășoară după o metodologie unică stabilită prin ordin al ministrului, nu după reguli inventate de fiecare școală.",
-      "article": "art. I pct. 3 (art. 196 alin. (2))",
-      "quote": "potrivit metodologiei aprobate prin ordin al ministrului educației și cercetării",
-      "weight": 1
-    },
-    {
-      "text": "Directorul interimar nu poate fi numit fără acordul său scris, deci nimeni nu e obligat să preia conducerea.",
-      "article": "art. I pct. 11 (art. 198 alin. (6))",
-      "quote": "numit prin detașare în interesul învățământului, prin hotărârea consiliului de administrație, cu acordul scris al persoanei solicitate",
-      "weight": 1
-    },
-    {
-      "text": "Propunerea președintelui CA de a demite directorul trebuie să fie motivată, nu poate fi arbitrară în formă.",
-      "article": "art. I pct. 9 (art. 198 alin. (4) lit. a))",
-      "quote": "la propunerea motivată a președintelui consiliului de administrație al unității de învățământ",
-      "weight": 1
-    },
-    {
-      "text": "Legea intră în vigoare după 90 de zile, lăsând timp școlilor și ministerului să se pregătească.",
-      "article": "art. III",
-      "quote": "Prezenta lege intră în vigoare în termen de 90 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
-      "weight": 1
-    }
-  ],
-  "bad": [
-    {
-      "text": "Același CA organizează concursul, îl evaluează, validează rezultatul și numește directorul. Nu există niciun evaluator extern sau independent.",
-      "article": "art. I pct. 3, 6 și 7 (art. 196 alin. (2), art. 198 alin. (1) și (3))",
-      "quote": "Consiliul de administrație al unității de învățământ validează rezultatele concursului de ocupare a funcțiilor de director și director adjunct și adoptă hotărârea de numire în funcție.",
-      "weight": 3
-    },
-    {
-      "text": "CA poate demite directorul fără majoritate calificată, fără audierea lui și fără verificare externă; președintele care propune demiterea votează și el.",
-      "article": "art. I pct. 8 (art. 198 alin. (4))",
-      "quote": "Directorul, respectiv directorul adjunct al unității de învățământ de stat, numiți în urma concursului sau detașați în interesul învățământului, pot fi eliberați din funcție de către consiliul de administrație",
-      "weight": 3
-    },
-    {
-      "text": "Litera c) e rescrisă integral: votul a 2/3 din profesori ajunge ca propunere de demitere fără nicio verificare prealabilă a motivelor.",
-      "article": "art. I pct. 10 (art. 198 alin. (4) lit. c))",
-      "quote": "la propunerea consiliului profesoral, cu votul secret a 2/3 dintre membri.",
-      "weight": 2
-    },
-    {
-      "text": "Primăria poate cere anual demiterea directorului, iar decizia rămâne la CA, fără control al inspectoratului; crește riscul de presiuni politice locale.",
-      "article": "art. I pct. 5 (art. 196 alin. (7))",
-      "quote": "poate propune consiliului de administrație al unității de învățământ eliberarea din funcție a directorului unității de învățământ preuniversitar. Hotărârea finală aparține consiliului de administrație al unității de învățământ.",
-      "weight": 2
-    },
-    {
-      "text": "Legea nu spune cine judecă contestațiile la concurs, așa că CA riscă să-și verifice singur propria evaluare.",
-      "article": "art. I pct. 6 și 7 (art. 198 alin. (1) și (3))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Sunt excluși din comisie doar candidații, nu și rudele sau apropiații lor din CA, deci conflictul de interese rămâne posibil.",
-      "article": "art. I pct. 6 (art. 198 alin. (1))",
+      "text": "Membrii consiliului care candidează sunt excluși expres din comisia de concurs; nu își pot evalua propria candidatură sau concurenții din această poziție.",
+      "article": "art. I pct. 6",
       "quote": "Comisia de concurs este compusă din membrii consiliului de administrație, cu excepția persoanelor care candidează la concursul pentru ocuparea funcției de director și director adjunct.",
       "weight": 2
     },
     {
-      "text": "Directorii aleși prin concursul inspectoratului își păstrează mandatul, dar devin imediat demisibili de un CA cu președinte nou, după regulile noi.",
-      "article": "art. II alin. (2) coroborat cu art. I pct. 8",
-      "quote": "Contractele de management educațional în vigoare se modifică, prin act adițional, în sensul substituirii DJIP/DMBIP cu unitatea de învățământ, reprezentată de președintele consiliului de administrație",
+      "text": "Reorganizarea nu scurtează automat mandatele existente, iar concursurile începute continuă după regulile inițiale; sunt protejate continuitatea conducerii și previzibilitatea pentru candidați.",
+      "article": "art. II alin. (2)–(3)",
+      "quote": "Concursurile pentru ocuparea funcțiilor de director și director adjunct aflate în desfășurare la data intrării în vigoare a prezentei legi se finalizează potrivit dispozițiilor aplicabile la data inițierii procedurii de concurs.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Dispare auditul județean obligatoriu la cererea profesorilor; președintele poate propune motivat demiterea, decisă de consiliul școlii. Scade controlul extern, fără clarificarea expresă a majorității pentru noua competență.",
+      "article": "art. I pct. 8–10",
+      "quote": "la propunerea consiliului profesoral, cu votul secret a 2/3 dintre membri.",
+      "lawQuote": "În această situație, este obligatorie realizarea unui audit de către DJIP/DMBIP. Rezultatele auditului se analizează în consiliul de administrație al DJIP/DMBIP.",
+      "weight": 3
+    },
+    {
+      "text": "Consiliul organizează concursul, evaluează candidații și validează rezultatele; excluderea candidaților doar din comisie nu este corelată expres cu votul de numire, crescând riscul favorizării și al conflictelor de interese.",
+      "article": "art. I pct. 3–4 și 6–7",
+      "quote": "Consiliul de administrație al unității de învățământ validează rezultatele concursului de ocupare a funcțiilor de director și director adjunct și adoptă hotărârea de numire în funcție.",
+      "lawQuote": "Consiliul de administrație al DJIP/DMBIP validează rezultatele concursului de ocupare a funcțiilor de director și director adjunct. Directorul general al DJIP/DMBIP emite decizia de numire în funcția de director și de director adjunct.",
+      "weight": 3
+    },
+    {
+      "text": "Propunerea primăriei de demitere ajunge la consiliul școlii, unde autoritățile locale au membri și pot obține președinția; eliminarea deciziei județene crește riscul presiunilor politice asupra directorului.",
+      "article": "art. I pct. 2, 5 și 9",
+      "quote": "poate propune consiliului de administrație al unității de învățământ eliberarea din funcție a directorului unității de învățământ preuniversitar. Hotărârea finală aparține consiliului de administrație al unității de învățământ.",
+      "lawQuote": "poate propune consiliului de administrație al DJIP/DMBIP eliberarea din funcție a directorului unității de învățământ preuniversitar. Hotărârea finală aparține DJIP/DMBIP.",
+      "weight": 3
+    },
+    {
+      "text": "Comisia este alcătuită din membrii consiliului, dar legea cere în continuare și reprezentanți ai mediului economic; în școlile fără asemenea membri în consiliu, regulile nu se potrivesc și concursul poate fi contestat.",
+      "article": "art. I pct. 6, în raport cu art. 198 alin. (2) nemodificat",
+      "quote": "Comisia de concurs este compusă din membrii consiliului de administrație, cu excepția persoanelor care candidează la concursul pentru ocuparea funcției de director și director adjunct.",
+      "lawQuote": "Din comisia de concurs fac parte și reprezentanți ai mediului economic și de afaceri.",
       "weight": 2
     },
     {
-      "text": "Interimarul poate fi doar un titular din aceeași școală și doar până la final de an școlar; în școlile mici, dacă nimeni nu acceptă, școala rămâne fără conducere.",
-      "article": "art. I pct. 11 (art. 198 alin. (6))",
-      "quote": "până la organizarea concursului, dar nu mai târziu de sfârșitul anului școlar, de un cadru didactic titular din aceeași unitate de învățământ",
+      "text": "Interimatul este restrâns la titularii aceleiași școli, față de posibilitatea actuală de a aduce titulari din alte școli; dacă niciun titular local nu acceptă, nu este prevăzută o alternativă pentru asigurarea conducerii.",
+      "article": "art. I pct. 11",
+      "quote": "de un cadru didactic titular din aceeași unitate de învățământ, numit prin detașare în interesul învățământului,",
+      "lawQuote": "de un cadru didactic titular, numit prin detașare în interesul învățământului, prin decizia directorului general,",
       "weight": 2
     },
     {
-      "text": "Formula „50%+1 din total” e neclară la număr impar de membri; lipsesc al doilea tur, durata mandatului, revocarea și soluția dacă nimeni nu e ales.",
-      "article": "art. I pct. 2 (art. 128 alin. (4))",
+      "text": "Formula «50%+1» poate fi citită ca minimum 5 voturi din 7, 6 din 9 ori 7 din 11, peste majoritatea absolută uzuală; lipsa unei soluții pentru alegeri repetat nereușite poate bloca desemnarea președintelui.",
+      "article": "art. I pct. 1–2; art. II alin. (1)",
       "quote": "Președintele consiliului de administrație este ales, prin vot secret, cu o majoritate de 50%+1 din numărul total al membrilor consiliului de administrație, dintre membrii acestuia.",
+      "lawQuote": "consiliul de administrație este organul deliberativ de conducere al unității de învățământ și este constituit din 7, 9 sau 11 membri, astfel:",
       "weight": 2
     },
     {
-      "text": "Concursul trebuie doar început în 30 de zile; nu există termen pentru finalizare, deci poate fi tărăgănat.",
-      "article": "art. I pct. 3 (art. 196 alin. (2))",
-      "quote": "Recrutarea se demarează în mod obligatoriu în termen de 30 de zile",
-      "weight": 1
+      "text": "Concursurile trec la fiecare școală, dar nu este stabilit sprijinul pentru accesul la psihometricienii ceruți în continuare de lege și pentru organizare; diferențele de resurse pot produce întârzieri și selecții inegale.",
+      "article": "art. I pct. 3 și 6, în raport cu art. 196 alin. (1) nemodificat",
+      "quote": "Recrutarea pentru ocuparea funcțiilor de director și de director adjunct din unitățile de învățământ se realizează prin concurs organizat la nivelul unității de învățământ de către consiliul de administrație,",
+      "lawQuote": "Evaluarea se realizează de comisia de concurs împreună cu specialiști în psihometrie;",
+      "weight": 2
     },
     {
-      "text": "Contractul de management al directorului e semnat de președintele CA, care poate fi orice membru ales, fără reguli despre cine îi urmărește executarea.",
-      "article": "art. I pct. 4 (art. 196 alin. (4))",
-      "quote": "încheie cu unitatea de învățământ, reprezentată de președintele consiliului de administrație, un contract de management educațional",
+      "text": "Noile metodologii nu au termen, data intrării în vigoare este imprecisă, iar schimbarea contractelor cere acte adiționale fără soluție expresă la refuz; tranziția poate întârzia concursurile și preluarea contractelor.",
+      "article": "art. I pct. 3; art. II alin. (1)–(2); art. III",
+      "quote": "Contractele de management educațional în vigoare se modifică, prin act adițional, în sensul substituirii DJIP/DMBIP cu unitatea de învățământ, reprezentată de președintele consiliului de administrație, în termen de 60 de zile de la alegerea acestuia.",
+      "lawQuote": "directorul și directorul adjunct încheie cu directorul general al DJIP/DMBIP un contract de management educațional.",
+      "weight": 2
+    },
+    {
+      "text": "Pct. 8 anunță înlocuirea întregului alineat, dar redă numai introducerea: apare un dubiu privind păstrarea lit. b) și d), inclusiv cercetarea disciplinară. Rămâne și propunerea consiliului către el însuși, la lit. b).",
+      "article": "art. I pct. 8–10",
+      "quote": "La articolul 198, alineatul (4) se modifică și va avea următorul cuprins:",
+      "lawQuote": "pentru încălcarea cu vinovăție a obligațiilor stabilite prin contractul de management, cu respectarea procedurii de cercetare disciplinară prevăzută de prezenta lege.",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Comisia de concurs să includă evaluatori externi independenți (inclusiv pentru contestații și cu excluderea rudelor), iar demiterea să ceară 2/3 din CA, audierea directorului și verificarea motivelor de inspectorat.",
-    "removes": [
-      0,
-      1,
-      2,
-      5
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 19
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 11,
+    "lawVerified": 11
   }
 }

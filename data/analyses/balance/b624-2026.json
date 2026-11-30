@@ -1,146 +1,179 @@
 {
   "slug": "b624-2026",
   "billId": "B624/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:30:43.356Z",
-  "inputHash": "000a23c03c2e",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:03:48.289Z",
+  "inputHash": "d2403651d910",
   "riskScore": 5.3,
-  "summary": "Scop legitim și măsuri utile de protecție a consumatorilor, dar redactare grav defectuoasă în aproape fiecare articol, cu erori juridice majore și riscuri neacoperite.",
+  "input": {
+    "textChars": 17176,
+    "memoChars": 10956,
+    "baseline": {
+      "file": "data/baseline/b624-2026.json",
+      "key": "a68379980d8509ea",
+      "articlesShown": 6,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu protecții sociale utile, dar cu mai multe defecte independente de aplicare și o prevedere care poate bloca nejustificat ieșirea din termoficare.",
   "good": [
     {
-      "text": "Interzice deconectarea de la utilități și telecomunicații pentru datorii mici, sub maximul dintre 50 de euro și media facturilor pe un an, prevenind tăierea serviciilor pentru sume infime.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (1)-(2)), Art. II pct. 1 (art. 36¹ alin. (1)-(2)),",
-      "quote": "Este interzisă deconectarea consumatorului atunci când datoria restantă aferentă contractului și locului de consum sau punctului de furnizare respectiv este inferioară pragului de protecție prevăzut la alin. (2).",
-      "weight": 3
-    },
-    {
-      "text": "Interzice permanent tăierea curentului pentru persoanele dependente de aparate medicale și protejează confidențialitatea, cerând o adeverință medicală fără menționarea diagnosticului.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (12))",
-      "quote": "Este interzisă deconectarea de la furnizarea de energie electrică a consumatorului dependent de echipamente medicale, pe tot parcursul anului, indiferent de cuantumul datoriei restante.",
-      "weight": 3
-    },
-    {
-      "text": "Obligă furnizorii de energie și utilități să notifice clientul cu 30 de zile înainte și să ofere eșalonare pe 3 sau 6 luni fără costuri extra, sarcina dovezii revenind furnizorului.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (5)-(10)), Art. II pct. 1 (art. 36¹ alin. (5)-(10)",
-      "quote": "Consumatorul a cărui datorie restantă este egală cu sau superioară pragului de protecție are dreptul la eșalonarea acesteia, fără costuri suplimentare.",
-      "weight": 3
-    },
-    {
-      "text": "Plafonează taxa de reconectare la costul tehnic real, fără penalități ascunse, și impune reconectarea gratuită dacă furnizorul a deconectat clientul ilegal.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (17)), Art. II pct. 1 (art. 36¹ alin. (14)), Art. ",
-      "quote": "Taxa de reconectare nu poate depăși costul efectiv al operațiunii tehnice și nu poate include penalități, dobânzi sau alte costuri suplimentare. Reconectarea ca urmare a constatării unei deconectări efectuate cu încălcarea prezentei legi este gratuită.",
-      "weight": 2
-    },
-    {
-      "text": "Oprește deconectarea persoanelor fizice cât timp contestă o factură la furnizor, la autorități sau în instanță, cu condiția să plătească sumele necontestate.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (13)), Art. II pct. 1 (art. 36¹ alin. (12))",
-      "quote": "Este interzisă deconectarea oricărui consumator persoană fizică pentru neplata unei sume contestate, cu condiția ca acesta să achite toate sumele scadente necontestate, inclusiv partea necontestată a facturii care cuprinde suma contestată.",
-      "weight": 2
-    },
-    {
-      "text": "Protejează bun-platnicii din blocuri, interzicând operatorilor să taie furnizarea la nivelul întregului condominiu din cauza unor facturi individuale neplătite.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (14)), Art. II pct. 1 (art. 36¹ alin. (13))",
-      "quote": "Pentru situațiile prevăzute în prezentul articol, operatorul are obligația să nu sisteze furnizarea/prestarea serviciului la nivel de condominiu în caz de neplată a facturilor individuale.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă furnizorul de energie să declare expres operatorului de rețea că a respectat procedura și pragul legal înainte de deconectare, crescând responsabilitatea și trasabilitatea.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (16))",
-      "quote": "Solicitarea de deconectare transmisă operatorului de rețea cuprinde, declarația furnizorului că datoria restantă atinge pragul de protecție, că procedura prevăzută a fost parcursă integral, cu indicarea datei la care notificarea a fost pusă la dispoziția consumatorului",
-      "weight": 1
-    },
-    {
-      "text": "Acordă un termen de 90 de zile până la intrarea în vigoare, oferind timp furnizorilor și autorităților să își adapteze sistemele de facturare și procedurile.",
-      "article": "Art. VI",
-      "quote": "Prezenta lege intră în vigoare în termen de 90 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
-      "weight": 1
-    }
-  ],
-  "bad": [
-    {
-      "text": "Blochează debranșarea voluntară de la termoficare (de ex. pentru centrală proprie), eliminând termenul de 45 de zile și cerând absurd procedura pentru datornici din Legea 51/2006.",
-      "article": "Art. III (art. 33 alin. (5) din Legea 325/2006)",
-      "quote": "Deconectările/Debranșările prevăzute la alin. (1)-(3) se efectuează numai de către operatorul care are și calitatea de furnizor, numai după parcurgerea procedurii prevăzute la art. 36¹ din Legea nr. 51/2006, republicată, cu completările ulterioare",
-      "weight": 3
-    },
-    {
-      "text": "Amenda pentru încălcarea regulilor la energie (10.000–200.000 lei) modifică un text inexistent (alin. 1 pct. 2 lit. b, în loc de alin. 2), lăsând noile obligații fără sancțiune aplicabilă.",
-      "article": "Art. I pct. 3 (art. 93 din Legea 123/2012)",
-      "quote": "La articolul 93, alin. (1), pct. 2, litera b) se modifică și va avea următorul cuprins:",
-      "weight": 3
-    },
-    {
-      "text": "Interzice permanent deconectarea vulnerabililor indiferent de datorie, fără definiții, fără mod de verificare și fără compensare bugetară, pasând pierderile în facturile celorlalți clienți.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (11)), Art. II pct. 1 (art. 36¹ alin. (11))",
+      "text": "Protejează tot anul persoanele vulnerabile de oprirea electricității, gazelor, apei și căldurii; la electricitate și gaze, îi include și pe cei afectați de sărăcie energetică.",
+      "article": "art. I pct. 1, art. 23¹ alin. (11); art. II pct. 1, art. 36¹ alin. (11)",
       "quote": "Este interzisă deconectarea de la furnizarea de energie electrică și de gaze naturale a consumatorului vulnerabil și a consumatorului afectat de sărăcie energetică, pe tot parcursul anului, indiferent de cuantumul datoriei restante.",
       "weight": 3
     },
     {
-      "text": "Aplică pragul egal cu factura medie și eșalonarea obligatorie de 6 luni și firmelor mari sau instituțiilor (nu doar persoanelor fizice), forțând furnizorii să crediteze mari datornici comerciali.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (1)-(10)), Art. II pct. 1 (art. 36¹ alin. (1)-(10)",
-      "quote": "Este interzisă deconectarea utilizatorului atunci când datoria restantă aferentă contractului și locului de consum sau punctului de furnizare respectiv este inferioară pragului de protecție prevăzut la alin. (2).",
+      "text": "Protejează persoanele dependente de echipamente medicale; pentru electricitate cere o atestare medicală fără diagnostic, protejând atât viața, cât și datele de sănătate.",
+      "article": "art. I pct. 1, art. 23¹ alin. (12); art. II pct. 1, art. 36¹ alin. (11)",
+      "quote": "care certifică exclusiv existența dependenței critice de echipament alimentat electric și perioda de valabilitate a atestării, fără menționarea diagnosticului, și comunicat furnizorului;",
       "weight": 3
     },
     {
-      "text": "În telecomunicații, condiționează deconectarea de obligațiile de la alin. (3) (fără legătură cu neplata) și de un plan de eșalonare nereglementat nicăieri în articol, creând un blocaj legal.",
-      "article": "Art. V pct. 1 (art. 84 alin. (21) din OUG 111/2011)",
-      "quote": "furnizorul poate solicita deconectarea numai după îndeplinirea obligațiilor prevăzute la alin. (3) și numai dacă utilizatorul nu a acceptat planul de eșalonare ori nu a respectat ratele stabilite.",
+      "text": "Interzice deconectarea pentru datorii sub maximul dintre 50 euro și media facturilor. Datoria rămâne de plată, iar după peste 12 luni există o excepție condiționată, evitând protejarea nelimitată a restanțelor mici.",
+      "article": "art. I pct. 1, art. 23¹ alin. (1)-(4); art. II pct. 1, art. 36¹ alin. (1)-(4); a",
+      "quote": "Pragul de protecție este reprezentat de cea mai mare dintre următoarele valori, determinată distinct pentru fiecare contract și pentru fiecare loc de consum:",
       "weight": 3
     },
     {
-      "text": "Include gazele naturale în interdicția de la art. 23¹, dar modifică doar Titlul I (energie electrică) al Legii 123/2012, lăsând Titlul II (gaze naturale) fără procedură și fără sancțiuni.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (11)) și pct. 2-3 (art. 93)",
-      "quote": "nerespectarea de către furnizor sau operator, în relația cu consumatorul, a prevederilor art. 23¹.",
-      "weight": 2
+      "text": "La energie și utilități, cere notificare detaliată cu minimum 30 de zile înainte și 15 zile pentru reacție; la apă dispare posibilitatea debranșării la doar 5 zile lucrătoare după primirea notificării.",
+      "article": "art. I pct. 1, art. 23¹ alin. (5) și (9); art. II pct. 1, art. 36¹ alin. (5) și ",
+      "quote": "cu cel puțin 30 de zile calendaristice înainte de data preconizată a deconectării;",
+      "lawQuote": "se poate pune în aplicare după 5 zile lucrătoare de la data primirii acesteia;",
+      "weight": 3
     },
     {
-      "text": "La apă și căldură interzice deconectarea celor dependenți de aparate medicale, dar nu definește categoria și nici dovada necesară (spre deosebire de curent), deschizând ușa abuzurilor.",
-      "article": "Art. II pct. 1 (art. 36¹ alin. (11))",
-      "quote": "serviciul de alimentare cu apă și de canalizare și serviciul de alimentare cu energie termică, a consumatorului/utilizatorului vulnerabil, pe tot parcursul anului, indiferent de cuantumul datoriei restante, precum și a consumatorului/utilizatorului dependent de echipamente medicale.",
-      "weight": 2
+      "text": "Dă dreptul la rate fără costuri suplimentare, pe minimum 3 sau 6 luni, și protejează clientul care le respectă. Cererea de modificare depusă la timp împiedică deconectarea până la răspuns și încă 10 zile.",
+      "article": "art. I pct. 1, art. 23¹ alin. (5)-(10); art. II pct. 1, art. 36¹ alin. (5)-(10)",
+      "quote": "Consumatorul a cărui datorie restantă este egală cu sau superioară pragului de protecție are dreptul la eșalonarea acesteia, fără costuri suplimentare.",
+      "weight": 3
     },
     {
-      "text": "Nu clarifică ce curs BNR se aplică pragului de 50 euro când restanța vine din mai multe facturi cu date diferite și nici dacă penalitățile intră în suma care depășește pragul.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (2)-(3)), Art. II pct. 1 (art. 36¹ alin. (2)-(3)),",
-      "quote": "echivalentul în lei al sumei de 50 euro, calculat la cursul de schimb comunicat de Banca Națională a României pentru ziua emiterii facturii;",
-      "weight": 2
-    },
-    {
-      "text": "Permite blocarea deconectării ani la rând prin contestări succesive și de rea-credință ale întregii facturi, fără niciun filtru pentru reclamații vădit neîntemeiate sau repetitive.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (13)), Art. II pct. 1 (art. 36¹ alin. (12))",
+      "text": "Stabilește termene explicite de protecție pentru persoanele fizice care contestă facturi și plătesc partea necontestată, inclusiv 30 de zile pentru sesizarea instanței și protecție până la hotărârea definitivă.",
+      "article": "art. I pct. 1, art. 23¹ alin. (13); art. II pct. 1, art. 36¹ alin. (12)",
       "quote": "în cazul acțiunii în justiție introduse în termenele prevăzute la lit. a) sau b), până la rămânerea definitivă a hotărârii.",
+      "weight": 3
+    },
+    {
+      "text": "Extinde protecția blocului împotriva opririi serviciului pentru facturi individuale neachitate. La apă există deja o protecție legată de condițiile cesiunii restanțelor de peste 60 de zile, plafonate la 15% din factura lunară.",
+      "article": "art. I pct. 1, art. 23¹ alin. (14); art. II pct. 1, art. 36¹ alin. (13)",
+      "quote": "Pentru situațiile prevăzute în prezentul articol, furnizorul are obligația să nu sisteze furnizarea/prestarea serviciului la nivel de condominiu în caz de neplată a facturilor individuale.",
+      "lawQuote": "Operatorii/Operatorii regionali nu au dreptul să sisteze furnizarea/prestarea serviciului de alimentare cu apă și canalizare în imobilele de tip condominiu dacă sunt îndeplinite condițiile prevăzute la alin. (5).",
+      "weight": 3
+    },
+    {
+      "text": "Limitează taxa de reconectare la costul tehnic și o elimină când deconectarea a fost ilegală; la apă, cheltuielile trebuiau deja justificate. Reduce riscul taxelor care împiedică revenirea la serviciu.",
+      "article": "art. I pct. 1, art. 23¹ alin. (17); art. II pct. 1, art. 36¹ alin. (14); art. V ",
+      "quote": "Taxa de reconectare nu poate depăși costul efectiv al operațiunii tehnice și nu poate include penalități, dobânzi sau alte costuri suplimentare.",
+      "lawQuote": "cheltuielile justificate aferente sistării, respectiv reluării furnizării/prestării serviciului, se suportă de utilizator.",
       "weight": 2
     },
     {
-      "text": "Confuzii de termeni din copierea articolelor: în Legea 51/2006 protejează „utilizatorul”, dar sancționează fapta doar față de „consumator”, iar în telecom amestecă „consumatori” cu „utilizatori”.",
-      "article": "Art. II pct. 1-2 (art. 36¹ și art. 47 alin. (4) lit. j)), Art. V pct. 1 (art. 84",
+      "text": "Introduce contravenții explicite pentru noile protecții la utilități și telecom și extinde competența ANPC în energie, întărind posibilitatea controlului și sancționării abuzurilor.",
+      "article": "art. I pct. 2 și 4; art. II pct. 2; art. V pct. 2",
       "quote": "nerespectarea de către furnizor sau operator, în relația cu consumatorul, a prevederilor art. 36¹.",
       "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "La termoficare, elimină termenul actual de maximum 45 de zile pentru plecarea voluntară și impune procedura pentru restanțe inclusiv celui fără datorii. Operatorul poate întârzia sau bloca nejustificat renunțarea la serviciu.",
+      "article": "art. III, art. 33 alin. (5)",
+      "quote": "numai după parcurgerea procedurii prevăzute la art. 36¹ din Legea nr. 51/2006, republicată, cu completările ulterioare,",
+      "lawQuote": "în termen de maximum 45 de zile de la data solicitării, după verificarea documentelor care dovedesc îndeplinirea condițiilor cumulative impuse.",
+      "weight": 3
     },
     {
-      "text": "Nu stabilește un termen de răspuns sau o limită pentru cererile de modificare a eșalonării și lasă neclar ce se întâmplă cu datoria sub prag dacă clientul plătește sume simbolice înainte de 12 luni.",
-      "article": "Art. I pct. 1 (art. 23¹ alin. (4) și (8)), Art. II pct. 1 (art. 36¹ alin. (4) și",
-      "quote": "Deconectarea este interzisă și pe durata soluționării cererii consumatorului de modificare a planului de eșalonare, formulate în termenul prevăzut la alin. (5) lit. c), până la comunicarea răspunsului furnizorului și încă 10 zile calendaristice de la aceasta.",
-      "weight": 1
+      "text": "Amenda de 10.000–200.000 lei este introdusă prin modificarea unei litere inexistente: art. 93 alin. (1) pct. 2 descrie lucrări electrice și nu are litere. Eroarea compromite aplicarea noii sancțiuni.",
+      "article": "art. I pct. 3",
+      "quote": "La articolul 93, alin. (1), pct. 2, litera b) se modifică și va avea următorul cuprins:",
+      "lawQuote": "proiectarea, executarea și verificarea instalațiilor electrice fără atestat și/sau autorizație;",
+      "weight": 3
     },
     {
-      "text": "Dă ANPC atribuții de sancționare pentru art. 23¹, dar ANPC are competență legală doar pentru persoane fizice, lăsând neacoperite eventualele încălcări față de firmele incluse în articol.",
-      "article": "Art. I pct. 4 (art. 93 alin. (3) lit. a¹))",
-      "quote": "reprezentații împuterniciți ai Autorității Naționale pentru Protecția Consumatorilor, pentru contravenția prevăzută la alin. (1) pct. 55 și pct. 56, conform prevederilor legale în materia protecției consumatorilor;",
-      "weight": 1
+      "text": "Interdicția permanentă pentru categoriile protejate nu cere plata consumului curent și nu are sprijin financiar asociat; datoriile pot crește nelimitat, cu risc pentru furnizori, tarife și operatorii publici.",
+      "article": "art. I pct. 1, art. 23¹ alin. (11)-(12); art. II pct. 1, art. 36¹ alin. (11)",
+      "quote": "pe tot parcursul anului, indiferent de cuantumul datoriei restante.",
+      "weight": 3
     },
     {
-      "text": "La apă-canal reglementează notificarea prin curier sau scrisoare recomandată (valabilă și la refuz), fără a o corela cu notificarea prin mijlocul convenit contractual cerută de art. 36¹.",
-      "article": "Art. IV (art. 32 alin. (2) din Legea 241/2006)",
-      "quote": "transmiterea se poate face prin curier sau prin scrisoare recomandată. Procedura de notificare se va considera îndeplinită și în cazul unui eventual refuz de primire a acesteia din partea utilizatorului.",
+      "text": "Pragul și ratele obligatorii nu sunt limitate clar la gospodării; la utilități acoperă și firmele și instituțiile, putând impune furnizorilor să finanțeze luni întregi consumuri foarte mari.",
+      "article": "art. I pct. 1, art. 23¹ alin. (1)-(10); art. II pct. 1, art. 36¹ alin. (1)-(10)",
+      "quote": "Utilizatorul a cărui datorie restantă este egală cu sau superioară pragului de protecție are dreptul la eșalonarea acesteia, fără costuri suplimentare.",
+      "weight": 3
+    },
+    {
+      "text": "Pragul, notificarea și ratele sunt plasate în titlul electricității, deși protecția vulnerabililor menționează și gazele. Aplicarea regulilor generale la gaze rămâne neclară, fără corelarea sancțiunilor din titlul gazelor.",
+      "article": "art. I pct. 1-4, în special art. 23¹ alin. (11)",
+      "quote": "Este interzisă deconectarea de la furnizarea de energie electrică și de gaze naturale a consumatorului vulnerabil și a consumatorului afectat de sărăcie energetică",
+      "weight": 3
+    },
+    {
+      "text": "Nu corelează clar categoriile protejate cu definițiile legale și nu stabilește cum află furnizorul statutul; pentru apă și căldură lipsește și procedura de atestare a dependenței medicale, permițând aplicare inegală.",
+      "article": "art. I pct. 1, art. 23¹ alin. (11)-(12); art. II pct. 1, art. 36¹ alin. (11)",
+      "quote": "a consumatorului/utilizatorului vulnerabil, pe tot parcursul anului, indiferent de cuantumul datoriei restante, precum și a consumatorului/utilizatorului dependent de echipamente medicale.",
+      "weight": 2
+    },
+    {
+      "text": "La utilități, noile abateri intră la amenda de 30.000–50.000 lei și, la repetare, la sancțiunea existentă de 5% fix din cifra de afaceri; includerea omisiunilor procedurale în același regim creează risc de disproporție.",
+      "article": "art. II pct. 2, prin art. 47 alin. (4) lit. j) și alin. (4¹) existent",
+      "quote": "nerespectarea de către furnizor sau operator, în relația cu consumatorul, a prevederilor art. 36¹.",
+      "lawQuote": "pentru încălcarea repetată a faptelor prevăzute la alin. (3) și (4) operatorii economici se sancționează cu amendă în cuantum de 5% din cifra de afaceri.",
+      "weight": 2
+    },
+    {
+      "text": "Pragul interzice deconectarea, fără să acopere clar suspendarea ori limitarea; în telecom, suspendarea este distinctă și poate reduce accesul chiar pentru datorii sub prag.",
+      "article": "art. I pct. 1, art. 23¹ alin. (1); art. II pct. 1, art. 36¹ alin. (1); art. V pc",
+      "quote": "Este interzisă deconectarea consumatorilor atunci când datoria restantă este inferioară pragului de protecție prevăzut la alin. (19).",
+      "lawQuote": "Deconectarea de la rețeaua publică de comunicații electronice nu poate avea loc mai devreme de 60 de zile de la suspendare",
+      "weight": 2
+    },
+    {
+      "text": "În telecom, ratele existente privesc conectarea, nu restanțele. Proiectul cere un plan pentru datorii fără să-l reglementeze și trimite la alin. (3); notificarea și cele 60 de zile din alin. (12) rămân.",
+      "article": "art. V pct. 1, art. 84 alin. (21)",
+      "quote": "furnizorul poate solicita deconectarea numai după îndeplinirea obligațiilor prevăzute la alin. (3) și numai dacă utilizatorul nu a acceptat planul de eșalonare ori nu a respectat ratele stabilite.",
+      "lawQuote": "plata eșalonată a tarifelor de conectare la rețeaua publică de comunicații electronice;",
+      "weight": 2
+    },
+    {
+      "text": "Protecția pe durata ratelor nu lămurește efectul facturilor curente neachitate; poate fi interpretată ca blocând deconectarea și pentru datorii noi, obligând furnizorul să continue creditarea.",
+      "article": "art. I pct. 1, art. 23¹ alin. (5) lit. d) și alin. (7); art. II pct. 1, art. 36¹",
+      "quote": "Pe durata eșalonării, furnizorul nu poate solicita deconectarea dacă consumatorul respectă ratele stabilite.",
+      "weight": 2
+    },
+    {
+      "text": "Calculul pragului nu lămurește cursul pentru mai multe facturi, includerea penalităților ori tratarea corecțiilor; media este pe factură, nu pe lună, astfel că frecvența facturării poate schimba protecția.",
+      "article": "art. I pct. 1, art. 23¹ alin. (2)-(3); art. II pct. 1, art. 36¹ alin. (2)-(3); a",
+      "quote": "valoarea medie a facturilor emise consumatorului la același loc de consum în ultimele 12 luni anterioare lunii în care se constată restanța",
+      "weight": 2
+    },
+    {
+      "text": "La energie, alin. (4) permite deconectarea după peste 12 luni pentru datorii sub prag, dar alin. (16) cere declarația că datoria atinge pragul. Cele două condiții se contrazic și fac excepția dificil de aplicat legal.",
+      "article": "art. I pct. 1, art. 23¹ alin. (4) și (16)",
+      "quote": "Solicitarea de deconectare transmisă operatorului de rețea cuprinde, declarația furnizorului că datoria restantă atinge pragul de protecție,",
+      "weight": 2
+    },
+    {
+      "text": "Nu obligă la reconectare după acceptarea ratelor pentru un client deja deconectat; la apă rămâne cerința achitării sumelor facturate, ceea ce poate împiedica folosirea eșalonării pentru reluarea serviciului.",
+      "article": "art. I pct. 1, art. 23¹ alin. (5)-(10); art. II pct. 1, art. 36¹ alin. (5)-(10);",
+      "quote": "Pe durata eșalonării, furnizorul nu poate solicita deconectarea dacă utilizatorul respectă ratele stabilite.",
+      "lawQuote": "Reluarea furnizării/prestării serviciului de alimentare cu apă și de canalizare către utilizator se face după achitarea sumelor facturate de operator",
+      "weight": 2
+    },
+    {
+      "text": "Intrarea în vigoare este exprimată ca termen de 90 de zile, fără o zi neechivocă; art. V folosește și o formulă de înlocuire a ordonanței, deși modifică doar două articole. Formulele trebuie corectate.",
+      "article": "art. V, partea introductivă; art. VI",
+      "quote": "Prezenta lege intră în vigoare în termen de 90 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 21,
-    "verified": 21
+    "checked": 23,
+    "verified": 23,
+    "lawChecked": 9,
+    "lawVerified": 9
   }
 }

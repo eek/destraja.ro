@@ -1,92 +1,132 @@
 {
   "slug": "plx-722-2026",
   "billId": "Pl-x 722/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:30:24.581Z",
-  "inputHash": "04d6493df23f",
-  "riskScore": 4.3,
-  "summary": "Un scop legitim de a salva proiectele europene începute înainte de mandat, dar redactat neclar și cu lacune juridice majore.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:26:03.308Z",
+  "inputHash": "a686e0bead16",
+  "riskScore": 4,
+  "input": {
+    "textChars": 3497,
+    "memoChars": 23347,
+    "baseline": {
+      "file": "data/baseline/plx-722-2026.json",
+      "key": "77c9cd90b3d0406c",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O excepție utilă pentru continuarea proiectelor europene, cu garanții concrete, dar cu neclarități care pot compromite protecția oferită și prevenirea abuzurilor.",
   "good": [
     {
-      "text": "Permite aleșilor locali să termine proiectele europene începute înainte de mandat, evitând rezilierea și returnarea banilor publici.",
-      "article": "art. I (art. 87 alin. (4) teza I)",
+      "text": "Față de interdicția actuală de a fi comerciant persoană fizică, permite continuarea unor proiecte europene deja contractate, ceea ce poate evita abandonarea investițiilor și restituirea finanțării.",
+      "article": "Art. I – art. 87 alin. (4), partea introductivă",
       "quote": "a dobândit calitatea de comerciant persoană fizică exclusiv în scopul implementării unuia sau mai multor proiecte finanțate din fonduri europene",
+      "lawQuote": "g) calitatea de comerciant persoană fizică;\nh) calitatea de membru al unui grup de interes economic;",
       "weight": 3
     },
     {
-      "text": "Interzice implicarea în proiect a primăriei sau consiliului unde lucrează alesul și a firmelor ori instituțiilor subordonate, reducând conflictele directe.",
-      "article": "art. I (art. 87 alin. (4) lit. b))",
-      "quote": "proiectul nu are ca beneficiar, partener, cofinanțator sau furnizor de bunuri, servicii ori lucrări unitatea administrativ-territorială în care persoana exercită funcția de ales local",
-      "weight": 3
-    },
-    {
-      "text": "Obligă alesul să se abțină de la orice decizie, act administrativ sau contract care privește direct ori indirect proiectul său.",
-      "article": "art. I (art. 87 alin. (4) lit. d))",
+      "text": "Condiționează excepția de abținerea alesului de la acte și decizii care privesc direct sau indirect proiectul, protejând deciziile publice împotriva interesului financiar personal.",
+      "article": "Art. I – art. 87 alin. (4) lit. d)",
       "quote": "alesul local nu participă, în exercitarea atribuțiilor sale, la adoptarea sau emiterea de acte administrative, la încheierea de acte juridice ori la luarea de decizii care privesc direct sau indirect proiectul respectiv",
-      "weight": 3
-    },
-    {
-      "text": "Interzice creșterea banilor publici alocați sau prelungirea proiectului pe durata mandatului, limitând folosirea funcției pentru avantaje financiare.",
-      "article": "art. I (art. 87 alin. (4) lit. c))",
-      "quote": "pe durata mandatului alesului local nu se modifică, prin acte adiționale sau alte acte juridice, durata de implementare, valoarea totală eligibilă sau structura de finanțare a proiectului în sensul majorării contribuției publice",
       "weight": 2
     },
     {
-      "text": "Limitează scutirea doar la contractele semnate înainte de validarea mandatului și cere încetarea statutului după finalizarea proiectelor.",
-      "article": "art. I (art. 87 alin. (4) lit. a))",
-      "quote": "contractul de finanțare a fost semnat înainte de data validării mandatului alesului local, iar perioada de implementare prevăzută inițial în contract se întinde, în tot sau în parte, peste această dată",
+      "text": "Exclude proiectele în care UAT sau entitățile sale sunt beneficiari, parteneri, cofinanțatori ori furnizori, inclusiv societățile cu participație minoritară, reducând folosirea resurselor locale pentru afacerea alesului.",
+      "article": "Art. I – art. 87 alin. (4) lit. b)",
+      "quote": "proiectul nu are ca beneficiar, partener, cofinanțator sau furnizor de bunuri, servicii ori lucrări unitatea administrativ-territorială în care persoana exercită funcția de ales local",
       "weight": 2
+    },
+    {
+      "text": "Cere ca înregistrarea comerciantului și contractarea proiectului să preceadă validarea mandatului, iar implementarea să depășească această dată; excepția nu acoperă proiecte noi contractate ulterior.",
+      "article": "Art. I – art. 87 alin. (4), partea introductivă și lit. a)",
+      "quote": "contractul de finanțare a fost semnat înainte de data validării mandatului alesului local",
+      "weight": 2
+    },
+    {
+      "text": "Limitează modificările care cresc contribuția publică sau prelungesc implementarea, reducând posibilitatea măririi avantajului financiar în timpul mandatului, fără să blocheze orice ajustare contractuală.",
+      "article": "Art. I – art. 87 alin. (4) lit. c)",
+      "quote": "în sensul majorării contribuției publice ori al extinderii perioadei de implementare peste termenul inițial",
+      "weight": 2
+    },
+    {
+      "text": "Leagă păstrarea calității de comerciant de finalizarea proiectelor inițiale și cere încetarea ei ulterior, astfel încât excepția să nu devină o permisiune permanentă de cumul.",
+      "article": "Art. I – art. 87 alin. (4) lit. e)",
+      "quote": "calitatea de comerciant persoană fizică este menținută strict pe durata necesară finalizării implementării proiectului sau proiectelor pentru care a fost dobândită",
+      "weight": 2
+    },
+    {
+      "text": "Dispune republicarea legii cu modificările integrate, facilitând consultarea regulilor aplicabile într-un singur text.",
+      "article": "Art. II",
+      "quote": "se va republica în Monitorul Oficial al României, Partea I, dându-se textelor o nouă numerotare",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Trimite doar la regula pentru primari, deși include șefii consiliilor județene vizați de alt articol, lăsându-i într-o zonă neclară.",
-      "article": "art. I (art. 87 alin. (4) teza I)",
-      "quote": "Prin excepție de la prevederile alin. (1) lit. g), nu se află în stare de incompatibilitate primarul, viceprimarul, primarul general și viceprimarul municipiului București, președintele și vicepreședintele consiliului județean",
+      "text": "Derogă numai de la interdicția calității de comerciant; interdicția activităților remunerate rămâne. Nu clarifică situația muncii plătite necesare proiectului, cu risc de interpretări divergente și incompatibilitate.",
+      "article": "Art. I – art. 87 alin. (4), partea introductivă, raportat la alin. (1) lit. k)",
+      "quote": "Prin excepție de la prevederile alin. (1) lit. g), nu se află în stare de incompatibilitate",
+      "lawQuote": "orice alte funcții publice sau activități remunerate, în țară sau în străinătate, cu excepția funcției de cadru didactic",
       "weight": 3
     },
     {
-      "text": "Cere închiderea firmei la 30 de zile după implementare, fără a defini «închiderea oficială» și ignorând anii de monitorizare ceruți de UE.",
-      "article": "art. I (art. 87 alin. (4) lit. e))",
-      "quote": "calitatea de comerciant persoană fizică este menținută strict pe durata necesară finalizării implementării proiectului sau proiectelor pentru care a fost dobândită, încetând în termen de 30 de zile de la data închiderii oficiale a acestora.",
+      "text": "Nu definește „închiderea oficială” și nu acoperă clar obligațiile de durabilitate: încetarea în 30 de zile poate provoca recuperarea finanțării, dacă aceasta cere continuarea activității, ori interpretări care prelungesc excepția.",
+      "article": "Art. I – art. 87 alin. (4) lit. e)",
+      "quote": "încetând în termen de 30 de zile de la data închiderii oficiale a acestora",
       "weight": 3
     },
     {
-      "text": "Cere ca firma să fie făcută exclusiv pentru proiect, dar nu interzice clar desfășurarea altor activități comerciale în timpul mandatului.",
-      "article": "art. I (art. 87 alin. (4) teza I)",
-      "quote": "a dobândit calitatea de comerciant persoană fizică exclusiv în scopul implementării unuia sau mai multor proiecte finanțate din fonduri europene, cu condiția îndeplinirii cumulative a următoarelor cerințe",
+      "text": "Nu exclude UAT ca simplu client al afacerii, furnizorii privați contractanți ai UAT ori primăriile din județ pentru conducerea CJ; pot rămâne interese economice încrucișate, deși regulile generale de conflict se aplică.",
+      "article": "Art. I – art. 87 alin. (4) lit. b)",
+      "quote": "proiectul nu are ca beneficiar, partener, cofinanțator sau furnizor de bunuri, servicii ori lucrări unitatea administrativ-territorială",
       "weight": 2
     },
     {
-      "text": "Folosește termenul vechi «comerciant persoană fizică», fără să spună clar dacă acoperă PFA, întreprindere individuală sau familială.",
-      "article": "art. I (art. 87 alin. (4) teza I și lit. e))",
+      "text": "Scopul exclusiv privește dobândirea calității de comerciant, fără criterii de probă sau limitarea expresă a activității ulterioare la proiectele inițiale; această ambiguitate poate susține invocări abuzive ale excepției.",
+      "article": "Art. I – art. 87 alin. (4), partea introductivă și lit. e)",
       "quote": "a dobândit calitatea de comerciant persoană fizică exclusiv în scopul implementării unuia sau mai multor proiecte finanțate din fonduri europene",
       "weight": 2
     },
     {
-      "text": "Oprește legăturile doar cu propria instituție, permițând colaborări cu primării vecine sau cu consiliul județean, unde influența politică rămâne.",
-      "article": "art. I (art. 87 alin. (4) lit. b))",
-      "quote": "o instituție publică aflată în subordinea, coordonarea sau sub autoritatea acesteia ori o societate sau regie la care unitatea administrativ-territorială deține participație",
+      "text": "Nu cere notificarea ANI sau depunerea contractelor și dovezilor într-un termen; îndeplinirea condițiilor poate fi verificată tardiv, prin controalele generale care continuă să se aplice.",
+      "article": "Art. I – art. 87 alin. (4)",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "Sancționează și prelungirile obiective aprobate individual de finanțator, dar nu oprește modificările care nu cresc contribuția publică.",
-      "article": "art. I (art. 87 alin. (4) lit. c))",
-      "quote": "în sensul majorării contribuției publice ori al extinderii perioadei de implementare peste termenul inițial, cu excepția modificărilor impuse de autoritatea de management sau de organismul intermediar, în temeiul unor dispoziții legale sau al unor acte normative cu caracter general",
+      "text": "Acceptă înregistrări și contracte făcute după alegeri, până la validare; un câștigător deja cunoscut își poate pregăti în acest interval accesul la excepție.",
+      "article": "Art. I – art. 87 alin. (4), partea introductivă și lit. a)",
+      "quote": "contractul de finanțare a fost semnat înainte de data validării mandatului alesului local",
       "weight": 2
     },
     {
-      "text": "Pentru mai multe proiecte, nu clarifică dacă firma trebuie închisă după fiecare proiect în parte sau abia după ultimul.",
-      "article": "art. I (art. 87 alin. (4) lit. e))",
-      "quote": "menținută strict pe durata necesară finalizării implementării proiectului sau proiectelor pentru care a fost dobândită, încetând în termen de 30 de zile de la data închiderii oficiale a acestora",
-      "weight": 1
+      "text": "Poate exclude și prelungiri necesare pentru blocaje obiective, fără favorizarea alesului: aprobarea lor de către finanțator nu ajunge dacă nu sunt impuse în condițiile speciale prevăzute, punând proiectul în pericol.",
+      "article": "Art. I – art. 87 alin. (4) lit. c)",
+      "quote": "cu excepția modificărilor impuse de autoritatea de management sau de organismul intermediar, în temeiul unor dispoziții legale sau al unor acte normative cu caracter general",
+      "weight": 2
+    },
+    {
+      "text": "Nu fixează o durată maximă a excepției: proiectele inițial lungi și prelungirile impuse admise pot menține cumulul ani de zile, prelungind expunerea la conflicte de interese.",
+      "article": "Art. I – art. 87 alin. (4) lit. a), c) și e)",
+      "quote": "cu excepția modificărilor impuse de autoritatea de management sau de organismul intermediar",
+      "weight": 2
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Corelați expres excepția cu lit. k), strict pentru activitățile necesare proiectelor eligibile, și definiți la lit. e) încetarea prin raportare la obligațiile de implementare și durabilitate confirmate de finanțator; rămân riscurile de control tardiv, influență economică indirectă și folosire oportunistă a excepției.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

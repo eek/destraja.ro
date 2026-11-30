@@ -1,77 +1,66 @@
 {
   "slug": "b659-2026",
   "billId": "B659/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-24T11:14:25.204Z",
-  "inputHash": "40ef76097e57",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:35:31.455Z",
+  "inputHash": "a50c9835fdbc",
   "riskScore": 2.3,
-  "summary": "O inițiativă simplă și transparentă în beneficiul salariaților, afectată doar de lipsa estimării costurilor și de mici greșeli de redactare.",
+  "input": {
+    "textChars": 845,
+    "memoChars": 8176,
+    "baseline": {
+      "file": "data/baseline/b659-2026.json",
+      "key": "46fbc6288bd49aa1",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O zi liberă utilă salariaților, cu efecte financiare insuficient fundamentate și erori minore de redactare.",
   "good": [
     {
-      "text": "Declararea zilei de 24 decembrie ca sărbătoare legală garantează tuturor salariaților timp liber pentru pregătirea Crăciunului, eliminând diferențele dintre angajatori.",
+      "text": "24 decembrie devine zi liberă legală, alături de cele două zile de Crăciun existente, oferind timp pentru odihnă și familie inclusiv salariaților care nu pot negocia acest beneficiu.",
       "article": "art. unic",
       "quote": "după liniuța ”- 1 decembrie;” se introduce o nouă liniuță, cu următorul cuprins:\n\n„- 24 decembrie – Ajunul Crăciunului;”",
+      "lawQuote": "– 1 decembrie;– prima și a doua zi de Crăciun;",
       "weight": 3
     },
     {
-      "text": "Menține regulile Codului muncii pentru servicii esențiale precum spitalele sau transportul, care pot lucra în continuare oferind timp liber compensatoriu sau spor.",
-      "article": "art. unic",
+      "text": "Pentru munca pe 24 decembrie în activitățile exceptate se aplică regimul existent: timp liber în următoarele 30 de zile și, dacă acesta nu poate fi acordat din motive justificate, spor de cel puțin 100%.",
+      "article": "art. unic; expunerea de motive pct. 1.2",
       "quote": null,
       "weight": 2
-    },
-    {
-      "text": "Intervine punctual și transparent, adăugând o singură liniuță în ordine cronologică, fără derogări ascunse, portițe sau alte modificări colaterale.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Motivarea neagă impactul bugetar, dar admite costuri cu sporuri în sănătate, ordine publică și asistență socială, fără calcule și fără fișă financiară.",
-      "article": "Expunere de motive pct. 3.1–3.2",
+      "text": "Ziua suplimentară poate genera costuri pentru angajatori și servicii publice. Expunerea neagă cheltuieli bugetare suplimentare, dar admite sporuri, fără estimări sau fișă financiară care să justifice acoperirea lor.",
+      "article": "art. unic; expunerea de motive pct. 2.1 și 3.1–3.2",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Creșterea la 18 sărbători legale scade zilele lucrătoare și sporește costurile firmelor cu sporuri sau compensări, fără o analiză de impact bazată pe date.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Formula „La alineatul (1) al articolului 139 alineatul (1)” repetă greșit trimiterea la alineat, încalcă normele de redactare a legilor și trebuie corectată.",
-      "article": "art. unic",
-      "quote": "La alineatul (1) al articolului 139 alineatul (1) din Legea nr. 53/2003 – Codul muncii, republicată în Monitorul Oficial al României",
-      "weight": 1
-    },
-    {
-      "text": "Lipsește o dată clară de aplicare; dacă legea ar intra în vigoare aproape de final de an, ar bulversa programul și bugetele deja stabilite ale angajatorilor.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Motivarea citează greșit art. 139 alin. (2) pentru zilele libere ale cultelor necreștine, deși acel alineat reglementează doar obligația angajatorului de a acorda liberele.",
-      "article": "Expunere de motive pct. 2.2",
-      "quote": null,
+      "text": "Articolul unic repetă «alineatul (1)», iar expunerea atribuie greșit alin. (2) protecția cultelor necreștine, prevăzută la alin. (1) și (3). Erorile trebuie corectate, dar nu schimbă sensul modificării.",
+      "article": "art. unic; expunerea de motive pct. 2.2",
+      "quote": "La alineatul (1) al articolului 139 alineatul (1) din Legea nr. 53/2003",
+      "lawQuote": "(2) Acordarea zilelor libere se face de către angajator.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Corectarea pleonasmului din articolul unic, stabilirea unei date clare de aplicare din anul următor și atașarea unei fișe financiare cu estimarea costurilor pentru sporurile din sectorul public.",
+    "text": "Cuantificați impactul asupra angajatorilor și bugetelor, prezentați fișa financiară cu acoperirea justificată a costurilor și corectați redactarea și trimiterea privind cultele necreștine; rămâne costul previzibil al zilei libere suplimentare.",
     "removes": [
       0,
-      2,
-      3
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 1.5
   },
   "quotes": {
     "checked": 4,
-    "verified": 2
+    "verified": 2,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

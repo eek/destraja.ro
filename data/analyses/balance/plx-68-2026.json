@@ -1,139 +1,129 @@
 {
   "slug": "plx-68-2026",
   "billId": "Pl-x 68/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:47:43.704Z",
-  "inputHash": "c070060cb936",
-  "riskScore": 5.7,
-  "summary": "Un scop legitim de protecție a cumpărătorilor de mașini, dar o lege scrisă neglijent, cu reguli prea largi, dublură cu legislația existentă și sancțiuni disproporționate.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:53:12.743Z",
+  "inputHash": "0eecb37575ca",
+  "riskScore": 5,
+  "input": {
+    "textChars": 6143,
+    "memoChars": 7638,
+    "baseline": "no-acts"
+  },
+  "summary": "Protecții utile pentru cumpărătorii auto, dar mai multe prevederi centrale necesită corectare pentru a evita obligații neclare, restrângerea unor drepturi și sancțiuni disproporționate.",
   "good": [
     {
-      "text": "Stabilește clar că frânele, direcția, airbagurile, șasiul și răcirea motorului nu pot fi scoase din garanție, inclusiv pierderile de lichide excluse azi frecvent în certificate.",
-      "article": "art. 4 alin. (1)",
-      "quote": "Este interzisă excluderea de la acoperirea prin garanție a următoarelor defecțiuni, considerate esențiale pentru siguranța rutieră și funcționarea vehiculului",
+      "text": "Declară nule excluderile pentru frâne, direcție, protecția pasagerilor, structură, răcire și etanșeitatea climatizării, sprijinind siguranța, prevenirea avariilor și remedierea scurgerilor.",
+      "article": "art. 4 alin. (1) și (2)",
+      "quote": "Orice clauză contractuală prin care se încearcă excluderea acestor defecte din garanție este nulă de drept.",
       "weight": 3
     },
     {
-      "text": "Clauzele din certificatele de garanție care exclud aceste defecte sunt nule automat, deci consumatorul nu mai trebuie să le conteste separat în instanță.",
-      "article": "art. 4 alin. (2)",
-      "quote": "Orice clauză contractuală prin care se încearcă excluderea acestor defecte din garanție este nulă de drept.",
-      "weight": 2
-    },
-    {
-      "text": "Manopera, piesele și materialele pentru aceste reparații sunt plătite integral de garant, indiferent de service-ul autorizat ales.",
-      "article": "art. 7 alin. (3), art. 5 lit. b)",
+      "text": "Pune manopera, piesele și materialele pentru reparațiile acoperite exclusiv în sarcina garantului, inclusiv când consumatorul alege un service partener.",
+      "article": "art. 5 lit. a) și b); art. 7 alin. (1) și (3)",
       "quote": "Toate costurile legate de manoperă, piesE de schimb și materiale necesare remedierii cad exclusiv în sarcina garantului, indiferent de unitatea reparatoare aleasă.",
+      "weight": 3
+    },
+    {
+      "text": "Recunoaște repararea sau înlocuirea gratuită și, dacă acestea sunt imposibile, reducerea prețului ori desființarea vânzării, oferind consumatorului alternative la păstrarea unui vehicul neconform.",
+      "article": "art. 6 alin. (4)",
+      "quote": "prin reparare sau înlocuire, iar în caz de imposibilitate, reducerea corespunzătoare a prețului ori rezoluțiunea contractului",
       "weight": 2
     },
     {
-      "text": "Cumpărătorul poate alege orice service autorizat din rețea, fără să fie obligat să meargă doar la dealerul de la care a cumpărat.",
-      "article": "art. 7 alin. (2)",
+      "text": "În primul an, consumatorul beneficiază de prezumția că neconformitatea exista la livrare, ceea ce îi ușurează obținerea remedierii fără să demonstreze singur originea defectului.",
+      "article": "art. 6 alin. (3)",
+      "quote": "prezumția legală este că orice lipsă de conformitate care apare în termen de 12 luni de la livrare exista la momentul predării vehiculului",
+      "weight": 2
+    },
+    {
+      "text": "Include vehiculele noi și rulate, indiferent de proveniență, și ambele tipuri de garanție; protecția nu poate fi refuzată doar pentru că mașina este importată sau cumpărată second-hand.",
+      "article": "art. 3 alin. (1) și (2)",
+      "quote": "Dispozițiile prezentei legi se aplică tuturor vehiculelor rutiere noi sau second-hand vândute cu garanție în România, indiferent de proveniență.",
+      "weight": 2
+    },
+    {
+      "text": "Permite alegerea între service-urile proprii și partenere din rețeaua garantului și cere aceleași standarde de calitate, siguranță și termene, reducând blocarea clientului într-un singur atelier.",
+      "article": "art. 7 alin. (1), (2) și (4)",
       "quote": "Consumatorul are dreptul să aleagă oricare dintre aceste unități reparatoare autorizate, fără ca producătorul, importatorul sau dealerul să poată impune restricții abuzive privind locul efectuării reparației.",
       "weight": 2
     },
     {
-      "text": "Vânzătorul trebuie să-i spună în scris cumpărătorului, la vânzare, ce drepturi are, ceea ce reduce surprizele din certificatele de garanție.",
+      "text": "Obligă profesioniștii să comunice drepturile în scris la vânzare, astfel încât cumpărătorul să le cunoască și să poată invoca informațiile primite.",
       "article": "art. 5 lit. c)",
       "quote": "să informeze consumatorii, în scris, despre aceste drepturi la momentul vânzării.",
       "weight": 2
     },
     {
-      "text": "Service-urile partenere trebuie să ofere aceeași calitate și aceleași termene ca service-urile proprii ale garantului.",
-      "article": "art. 7 alin. (4)",
-      "quote": "Unitățile reparatoare partenere au obligația să asigure aceleași standarde de calitate, siguranță și termene de execuție ca unitățile proprii ale garantului.",
-      "weight": 1
-    },
-    {
-      "text": "Reamintește că repararea sau înlocuirea se face gratuit; drept care există deja prin OUG 140/2021, dar e reafirmat explicit pentru vehicule.",
-      "article": "art. 6 alin. (4)",
-      "quote": "Consumatorul are dreptul să solicite, fără costuri, aducerea vehiculului la conformitate prin reparare sau înlocuire",
-      "weight": 1
+      "text": "Evaluează conformitatea și prin calitatea, siguranța și performanța rezonabil așteptate, inclusiv prin declarațiile publice ale vânzătorului sau producătorului, protejând cumpărătorul față de promisiuni neîndeplinite.",
+      "article": "art. 2 lit. d); art. 6 alin. (1) și (2)",
+      "quote": "ținând cont de natura bunului și de declarațiile publice făcute de vânzător, producător sau reprezentantul acestuia.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Lista nu exclude uzura normală (plăcuțe, discuri), accidentele sau întreținerea greșită; pot apărea litigii și costuri mari, mai ales la mașinile second-hand.",
-      "article": "art. 4 alin. (1) lit. a)-f)",
-      "quote": "sistemul de frânare, inclusiv pierderi de lichid de frână, defectarea pompei de frână, etrierilor sau conductelor",
+      "text": "Interdicția excluderilor nu distinge între defecte imputabile profesionistului și uzură, accidente ori întreținere necorespunzătoare; poate obliga garantul, prin interpretare, să suporte și avarii produse după vânzare.",
+      "article": "art. 3 alin. (2); art. 4 alin. (1) și (2); art. 5 lit. a)",
+      "quote": "Este interzisă excluderea de la acoperirea prin garanție a următoarelor defecțiuni, considerate esențiale pentru siguranța rutieră și funcționarea vehiculului:",
       "weight": 3
     },
     {
-      "text": "Regulile se aplică și garanțiilor comerciale voluntare: o garanție extinsă doar pentru baterie sau motor ar trebui să acopere și frâne sau freon, deci producătorii pot renunța la ele.",
-      "article": "art. 3 alin. (2)",
-      "quote": "Prevederile se aplică atât garanției legale de conformitate, cât și oricărei garanții comerciale suplimentare oferite de producător, importator sau dealer",
+      "text": "Orice încălcare atrage 50.000–200.000 lei, fără descrierea distinctă a faptelor; «recidiva» nedefinită permite suspendarea tuturor vânzărilor fără durată maximă. Sancțiunile pot fi excesive, mai ales pentru firme mici.",
+      "article": "art. 8 alin. (1) și (2)",
+      "quote": "În caz de recidivă, ANPC poate dispune suspendarea temporară a activității de vânzare a vehiculelor de către producătorul, importatorul sau dealerul în cauză, până la remedierea situației.",
       "weight": 3
     },
     {
-      "text": "Amenda de 50.000–200.000 lei se dă pentru orice încălcare, fără ca faptele să fie descrise; o informare omisă costă la fel ca refuzul reparării frânelor.",
-      "article": "art. 8 alin. (1)",
-      "quote": "Nerespectarea prevederilor prezentei legi se sancționează cu amendă între 50.000 lei și 200.000 lei",
+      "text": "Reducerea prețului și desființarea vânzării sunt legate de imposibilitatea reparării sau înlocuirii; formularea poate restrânge protecția când reparația este posibilă, dar întârzie, este refuzată ori eșuează.",
+      "article": "art. 6 alin. (4); art. 9 alin. (1)",
+      "quote": "iar în caz de imposibilitate, reducerea corespunzătoare a prețului ori rezoluțiunea contractului, potrivit legislației europene și naționale aplicabile.",
       "weight": 3
     },
     {
-      "text": "La recidivă, ANPC poate opri toate vânzările de mașini ale firmei, fără criterii și fără o durată maximă, ceea ce lasă loc de abuz și e disproporționat.",
-      "article": "art. 8 alin. (2)",
-      "quote": "ANPC poate dispune suspendarea temporară a activității de vânzare a vehiculelor de către producătorul, importatorul sau dealerul în cauză, până la remedierea situației",
+      "text": "Formula «vândute cu garanție» și amestecarea vânzătorului cu garantul comercial fac neclare vânzările acoperite și persoana obligată; nu se precizează dacă producătorul, importatorul și dealerul răspund împreună.",
+      "article": "art. 2 lit. b); art. 3; art. 5; art. 7 alin. (3)",
+      "quote": "garant – producătorul, importatorul sau dealerul care acordă garanția legală ori comercială;",
+      "weight": 3
+    },
+    {
+      "text": "Orice garanție comercială, inclusiv una limitată la motor și cutie, trebuie să acopere lista obligatorie; costul suplimentar poate scumpi ofertele sau determina retragerea unor garanții suplimentare.",
+      "article": "art. 3 alin. (2); art. 4",
+      "quote": "Prevederile se aplică atât garanției legale de conformitate, cât și oricărei garanții comerciale suplimentare oferite de producător, importator sau dealer direct sau printr-o unitate reparatoare autorizată.",
       "weight": 2
     },
     {
-      "text": "„Orice altă defecțiune” stabilită prin „expertiză autorizată” lasă lista deschisă; nu se spune cine autorizează expertiza, cine o plătește și în cât timp.",
-      "article": "art. 4 alin. (1) lit. g)",
-      "quote": "orice altă defecțiune care, potrivit expertizei tehnice autorizate, compromite siguranța circulației sau poate conduce la avarierea gravă a motorului",
+      "text": "Expertizele pentru alte defecte grave și pentru răsturnarea prezumției nu au reguli despre expert ori plată; formularea poate exclude alte probe și omite excepția incompatibilității cu natura bunului sau a defectului.",
+      "article": "art. 4 alin. (1) lit. g); art. 6 alin. (3)",
+      "quote": "exista la momentul predării vehiculului, dacă nu se dovedește contrariul printr-o expertiză tehnică.",
       "weight": 2
     },
     {
-      "text": "Redefinește neconformitatea și remediile în alți termeni decât OUG 140/2021 și Directiva 2019/771 (armonizare maximă); două texte paralele pot duce la interpretări contradictorii.",
-      "article": "art. 2 lit. d), art. 6",
-      "quote": "Vehiculul este considerat neconform cu contractul atunci când nu corespunde cerințelor de calitate, siguranță, funcționalitate și performanță",
+      "text": "Legea devine obligatorie înaintea termenului pentru adoptarea normelor: acestea pot apărea abia la 90 de zile de la publicare, lăsând până la 60 de zile de aplicare și sancționare fără detaliile promise.",
+      "article": "art. 9 alin. (2); art. 10",
+      "quote": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Guvernul va adopta normele metodologice de aplicare.",
       "weight": 2
     },
     {
-      "text": "Amestecă răspunderea legală a vânzătorului cu garanția comercială a producătorului și nu spune dacă producătorul, importatorul și dealerul răspund împreună sau pe rând.",
-      "article": "art. 2 lit. b), art. 5",
-      "quote": "garant – producătorul, importatorul sau dealerul care acordă garanția legală ori comercială",
-      "weight": 2
-    },
-    {
-      "text": "Prezumția poate fi răsturnată doar prin expertiză tehnică, dar nu se spune cine o plătește; cadrul existent admite orice probă contrară, deci apar reguli diferite.",
-      "article": "art. 6 alin. (3)",
-      "quote": "prezumția legală este că orice lipsă de conformitate care apare în termen de 12 luni de la livrare exista la momentul predării vehiculului, dacă nu se dovedește contrariul printr-o expertiză tehnică",
+      "text": "Reparația este promisă într-un «termen rezonabil», fără plafon propriu în zile. Corelarea cu termenele din legislația generală rămâne implicită; textul creează confuzie, dar nu dovedește abrogarea termenelor existente.",
+      "article": "art. 5 lit. a); art. 7 alin. (4); art. 9 alin. (1)",
+      "quote": "să garanteze remedierea gratuită, într-un termen rezonabil, a defecțiunilor prevăzute la art. 4;",
       "weight": 1
     },
     {
-      "text": "Trimiterea greșită la art. 3 (domeniul de aplicare) în loc de art. 4 (lista defectelor) arată o redactare neatentă și creează confuzie.",
-      "article": "art. 6 alin. (2)",
+      "text": "Articolul despre neconformitate trimite la art. 3 pentru lista defectelor, deși lista este la art. 4; definiția autovehiculului și domeniul formulat ca «vehicule rutiere» nu sunt nici ele perfect corelate.",
+      "article": "art. 2 lit. a); art. 3 alin. (1); art. 6 alin. (2)",
       "quote": "Lipsa de conformitate include, în mod exemplificativ, defecțiunile prevăzute la art. 3",
-      "weight": 1
-    },
-    {
-      "text": "Formula „vândute cu garanție” poate sugera greșit că garanția legală există doar dacă se dă un certificat, deși ea decurge direct din lege.",
-      "article": "art. 3 alin. (1)",
-      "quote": "Dispozițiile prezentei legi se aplică tuturor vehiculelor rutiere noi sau second-hand vândute cu garanție în România, indiferent de proveniență.",
-      "weight": 1
-    },
-    {
-      "text": "Reducerea prețului sau desființarea contractului sunt legate doar de „imposibilitate”, mai îngust decât directiva, care le permite și la refuz, întârziere sau defect repetat.",
-      "article": "art. 6 alin. (4)",
-      "quote": "iar în caz de imposibilitate, reducerea corespunzătoare a prețului ori rezoluțiunea contractului",
-      "weight": 1
-    },
-    {
-      "text": "Reparația gratuită e legată doar de rețeaua autorizată; nu se spune ce se întâmplă dacă mașina e reparată în altă parte în caz de urgență.",
-      "article": "art. 7 alin. (1)",
-      "quote": "Remedierea defecțiunilor prevăzute la art. 4 se realizează gratuit în cadrul rețelei de service-uri autorizate",
-      "weight": 1
-    },
-    {
-      "text": "Lipsesc dispozițiile tranzitorii: nu e clar dacă legea se aplică mașinilor vândute înainte, iar 30 de zile e puțin pentru refacerea contractelor de garanție.",
-      "article": "art. 10",
-      "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 20,
-    "verified": 20
+    "checked": 17,
+    "verified": 17,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

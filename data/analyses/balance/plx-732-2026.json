@@ -1,62 +1,75 @@
 {
   "slug": "plx-732-2026",
   "billId": "Pl-x 732/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:32:27.127Z",
-  "inputHash": "7a6163c491e9",
-  "riskScore": 4.3,
-  "summary": "Un scop social legitim, dar redactat deficitar: un singur articol fără surse concrete de finanțare, fără norme tranzitorii și cu o fișă financiară incompletă.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:28:05.896Z",
+  "inputHash": "720847e2c0f9",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 652,
+    "memoChars": 12633,
+    "baseline": {
+      "file": "data/baseline/plx-732-2026.json",
+      "key": "97ebb247119d3992",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul urmărește creșterea pensiilor prin eliminarea înghețării, dar nu rezolvă aplicarea în timp și finanțarea unui cost permanent.",
   "good": [
     {
-      "text": "Elimină înghețarea valorii punctului de referință la 81 de lei și amânarea indexării până în 2027, urmărind protejarea puterii de cumpărare a pensionarilor față de inflație.",
+      "text": "Elimină înghețarea punctului de referință la 81 lei și amânarea indexării până în 2027, înlăturând obstacolele speciale pentru majorarea pensiilor în 2026; efectul concret depinde de momentul aplicării.",
       "article": "art. unic",
       "quote": "Articolul XXXI din Legea nr. 141/2025 privind unele măsuri fiscal-bugetare, publicată în Monitorul Oficial al României, Partea I, nr. 699 din 25 iulie 2025, se abrogă.",
+      "lawQuote": "se menține la nivelul de 81 lei.\n(2) Prevederile art. 84 alin. (3)-(5), (7) și (8) din Legea nr. 360/2023 se aplică începând cu anul 2027.",
       "weight": 3
-    },
-    {
-      "text": "Are un obiect strict limitat la abrogarea unui singur articol, păstrând restul Legii nr. 141/2025 și fără a impune proceduri sau obligații birocratice noi cetățenilor ori firmelor.",
-      "article": "expunere de motive pct. 1.2",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu indică surse concrete de finanțare pentru o cheltuială majoră, trimițând doar la rectificări bugetare viitoare, ceea ce riscă să încalce art. 138 alin. (5) din Constituție.",
+      "text": "Nu reglementează majorarea în cursul anului sau diferențele pentru lunile trecute din 2026. Dacă intră în vigoare în 2027, simpla abrogare nu acordă restanțe pentru 2026; lipsa regulilor poate genera litigii.",
       "article": "art. unic",
+      "quote": "Articolul XXXI din Legea nr. 141/2025 privind unele măsuri fiscal-bugetare, publicată în Monitorul Oficial al României, Partea I, nr. 699 din 25 iulie 2025, se abrogă.",
+      "lawQuote": "(2) Prevederile art. 84 alin. (3)-(5), (7) și (8) din Legea nr. 360/2023 se aplică începând cu anul 2027.",
+      "weight": 3
+    },
+    {
+      "text": "Scenariul indexării din ianuarie estimează 11,3–12,9 mld. lei în 2026 și 60,7–69,0 mld. lei în cinci ani. Baza majorată produce costuri și ulterior, dar veniturile suplimentare sau economiile necesare nu sunt cuantificate.",
+      "article": "art. unic; fișa financiară, pct. 1–2",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Articolul unic nu stabilește de când se aplică abrogarea și nu are norme tranzitorii, deși indexarea legală se face în ianuarie și expunerea o vizează pentru tot anul 2026.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Înghețarea și amânarea vizate de abrogare expiră oricum la începutul lui 2027, așa că adoptarea târzie a legii fără reguli de aplicare pentru 2026 o poate lăsa fără efect practic.",
-      "article": "art. unic",
+      "text": "Estimarea folosește cheltuielile aprobate pentru 2025 și exclude schimbările numărului de pensionari și ajustările structurale. Costul trebuie recalculat pentru populația de beneficiari și data efectivă a majorării.",
+      "article": "art. unic; fișa financiară, pct. 1",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Fișa financiară din document este trunchiată înainte de tabelul de impact și de secțiunea privind acoperirea costurilor, iar rata de 7,3% trebuie încă verificată de Ministerul Finanțelor.",
-      "article": "anexă fișa financiară pct. 1",
+      "text": "Expunerea de motive indică art. 83 alin. (2), deși regula abrogată trimite la alin. (1). Necorelarea îngreunează verificarea justificării, fără să schimbe identificarea articolului abrogat.",
+      "article": "expunerea de motive, pct. 1.1",
       "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Fișa financiară afirmă că majorarea VPR crește direct fiecare pensie publică, ignorând situațiile în care pensia rămâne la un cuantum mai avantajos ori se reduce suplimentul social.",
-      "article": "anexă fișa financiară pct. 1",
-      "quote": null,
+      "lawQuote": "În anul 2026, valoarea punctului de referință prevăzut la art. 83 alin. (1) din Legea nr. 360/2023 privind sistemul public de pensii se menține la nivelul de 81 lei.",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Înlocuiți abrogarea simplă cu reguli explicite privind data majorării și tratamentul lunilor deja trecute, susținute de un impact recalculat și finanțare cuantificată, și corectați trimiterea din expunerea de motive.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
   "quotes": {
-    "checked": 6,
-    "verified": 1
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

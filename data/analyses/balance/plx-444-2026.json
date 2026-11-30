@@ -1,217 +1,253 @@
 {
   "slug": "plx-444-2026",
   "billId": "PL-x 444/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:44:03.519Z",
-  "inputHash": "ee5bc7c0bf53",
-  "riskScore": 4.3,
-  "summary": "O debirocratizare reală pentru firme și beneficiari, adoptată însă printr-o urgență nejustificată și însoțită de un regim de sancțiuni pentru evaluatori fără garanții procedurale și de texte scrise neglijent.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:04:48.008Z",
+  "inputHash": "0814f8c364cc",
+  "riskScore": 6.3,
+  "input": {
+    "textChars": 53629,
+    "memoChars": 52676,
+    "baseline": {
+      "file": "data/baseline/plx-444-2026.json",
+      "key": "e27dd3192855b900",
+      "articlesShown": 17,
+      "truncated": false
+    }
+  },
+  "summary": "Aprobă un regim deja în vigoare, cu simplificări administrative utile și mai multe vulnerabilități serioase privind drepturile, exercitarea profesiei și sancțiunile.",
   "good": [
     {
-      "text": "Pentru paza fără arme nu mai trebuie așteptat avizul Poliției: planul de pază și analiza de risc sau fișa de securitate se trimit online în 15 zile. Asta scutește majoritatea firmelor de drumuri și întârzieri.",
-      "article": "art. I pct. 2 (art. 5 alin. (3))",
-      "quote": "conducătorul unității ale cărei bunuri sau valori se păzesc este obligat să transmită în format electronic",
-      "weight": 3
-    },
-    {
-      "text": "Licențele firmelor de pază și ale celor de sisteme de alarmă nu mai expiră și nu mai trebuie reînnoite la 3 ani. Scad costurile și riscul de a rămâne fără licență din motive birocratice.",
-      "article": "art. I pct. 6 (art. 19 alin. (2)) și pct. 17 (art. 31 alin. (1))",
+      "text": "Menține licențele pe durată nedeterminată, raportarea la trei ani și preschimbarea din oficiu a celor vechi; reduce costurile și riscul pierderii contractelor din motive de reînnoire.",
+      "article": "art. I pct. 6–7 și 17 – art. 19 alin. (2)–(2³), art. 31 alin. (1)–(5); art. II",
       "quote": "Societățile specializate de pază și protecție funcționează în baza licenței de funcționare emise, pe perioadă nedeterminată, de Inspectoratul General al Poliției Române",
+      "lawQuote": "Societățile specializate de pază și protecție funcționează în baza licenței de funcționare emise, pe perioadă nedeterminată, de Inspectoratul General al Poliției Române",
       "weight": 3
     },
     {
-      "text": "Proiectul sistemului de alarmă nu mai are nevoie de avizul Poliției, doar se trimite online. Instalarea rămâne însă controlată de Poliție.",
-      "article": "art. I pct. 14 și 16 (art. 27 alin. (2¹), abrogarea alin. (7))",
-      "quote": "proiectul sistemului de alarmare împotriva efracției și analiza de risc la securitate fizică ori fișa de securitate, după caz",
-      "weight": 2
+      "text": "Confirmă evaluarea proprie prin fișă pentru unitățile fără cerințe minimale și scutirea sediilor inactive ori a afacerilor online fără valori proprii depozitate; evită contractarea inutilă a evaluatorilor.",
+      "article": "art. I pct. 20 – art. 49² alin. (2), art. 49⁹–49¹⁰",
+      "quote": "implementează măsuri de securitate potrivit propriilor necesități, conform evaluării proprii a riscului la securitate fizică, care se materializează în fișa de securitate.",
+      "weight": 3
     },
     {
-      "text": "Analiza de risc făcută de un evaluator plătit devine obligatorie doar pentru unitățile cu cerințe minime de securitate stabilite prin norme, nu pentru toate firmele.",
-      "article": "art. I pct. 20 (art. 49² alin. (2))",
-      "quote": "Analiza de risc la securitate fizică este obligatorie numai pentru unitățile prevăzute la art. 2 alin. (1) pentru care sunt instituite cerințele minimale de securitate",
-      "weight": 2
+      "text": "Menține transmiterea electronică în 15 zile în locul avizului pentru paza neînarmată și proiectele de alarmă; reduce întârzierile, păstrând avizarea pazei înarmate și controlul poliției.",
+      "article": "art. I pct. 2 și 13–16 – art. 5 alin. (2)–(3), art. 27 alin. (2), (2¹), (6)–(7)",
+      "quote": "Pentru obiectivele la care paza este neînarmată, conducătorul unității ale cărei bunuri sau valori se păzesc este obligat să transmită în format electronic",
+      "lawQuote": "Instalarea ori modificarea sistemelor de alarmare împotriva efracției se realizează conform proiectului prevăzut la alin. (2) și se controlează de către organele de poliție cu atribuții în domeniu.",
+      "weight": 3
     },
     {
-      "text": "Celelalte unități își pot evalua singure riscul printr-o fișă de securitate, fără să plătească un evaluator. Măsura se aplică însă abia după modificarea normelor.",
-      "article": "art. I pct. 20 (art. 49⁹ alin. (1)); art. VI alin. (3)",
-      "quote": "implementează măsuri de securitate potrivit propriilor necesități, conform evaluării proprii a riscului la securitate fizică",
-      "weight": 2
-    },
-    {
-      "text": "Sediile sociale fără activitate și firmele exclusiv online fără bani sau bunuri depozitate nu mai trebuie să facă nici analiză de risc, nici fișă de securitate.",
-      "article": "art. I pct. 20 (art. 49¹⁰)",
-      "quote": "sediile sociale ale unităților declarate la Oficiul Național al Registrului Comerțului, unde nu se desfășoară activitate",
-      "weight": 2
-    },
-    {
-      "text": "Evaluatorul nu poate analiza riscul la un client căruia propria firmă îi vinde pază sau alarme. Astfel se evită recomandarea de măsuri inutile doar pentru a vinde servicii.",
-      "article": "art. I pct. 20 (art. 49⁷ alin. (1)-(3))",
-      "quote": "Evaluatorul de risc la securitate fizică nu poate efectua analize de risc la securitate fizică pentru unitățile cu care societatea",
-      "weight": 2
-    },
-    {
-      "text": "Evaluatorul trebuie să facă analiza personal, pe baza datelor culese la fața locului. Se reduc analizele copiate sau făcute de la birou.",
-      "article": "art. I pct. 20 (art. 49³ alin. (4))",
-      "quote": "Evaluatorul de risc la securitate fizică are obligația de a efectua personal analiza de risc la securitate fizică, exclusiv pe baza datelor identificate la unitatea ce face obiectul analizei",
-      "weight": 2
-    },
-    {
-      "text": "Agenții firmelor private de pază nu pot purta măști, cagule sau cătușe metalice. Asta protejează cetățenii de intimidare și de abuzuri ale pazei private.",
-      "article": "art. I pct. 18 (art. 42 alin. (3))",
+      "text": "Păstrează interdicțiile privind cagulele, cătușele metalice, imitarea autorităților și semnalele auto nepermise; limitează intimidarea și ajută oamenii să distingă agenții privați de forțele publice.",
+      "article": "art. I pct. 11, 18 și 24 – art. 21 alin. (4)–(5), art. 42 alin. (3), art. 58 lit",
       "quote": "Se interzice societăților private de pază să folosească măști pentru protecția feței, cagule și cătușe metalice",
+      "lawQuote": "Se interzice societăților private de pază să folosească măști pentru protecția feței, cagule și cătușe metalice.",
       "weight": 2
     },
     {
-      "text": "Firmele de pază nu pot folosi girofaruri sau sirene și nici însemne care să le facă să semene cu Poliția. Excepție face lumina galbenă pe autostrăzi.",
-      "article": "art. I pct. 11 (art. 21 alin. (4)-(5))",
-      "quote": "Se interzice montarea sau folosirea mijloacelor de semnalizare luminoasă sau acustică pe autovehiculele societăților de pază și protecție",
+      "text": "Păstrează motivarea și contestarea în instanță a anulării licenței; contractele nu trebuie reziliate până la hotărârea definitivă, ceea ce protejează firmele, angajații și beneficiarii.",
+      "article": "art. I pct. 26–27 – art. 60 alin. (1)–(2), coroborat cu alin. (4)–(6), nemodific",
+      "quote": "hotărârii judecătorești prin care s-a respins plângerea împotriva procesului-verbal de contravenție.",
+      "lawQuote": "Măsura anulării licenței de funcționare poate fi atacată în justiție, potrivit legii, de către societatea sancționată, iar până la rămânerea definitivă a hotărârii judecătorești nu se aplică prevederile alin. (5)",
+      "weight": 2
+    },
+    {
+      "text": "Confirmă interdicția ca entitatea evaluatorului să presteze pază ori servicii de alarmare clientului în timpul analizei și implementării; reduce recomandările care urmăresc vânzarea propriilor servicii.",
+      "article": "art. I pct. 20 – art. 49⁷ alin. (1)–(3)",
+      "quote": "nu poate încheia sau avea în derulare contracte privind prestarea activităților prevăzute la alin. (1), cu unitatea beneficiară a analizei de risc la securitate fizică",
+      "weight": 2
+    },
+    {
+      "text": "Confirmă evaluarea personală a obiectivului de către specialiști calificați și controlul prin polițiști pregătiți; reduce analizele fictive și măsurile nepotrivite riscurilor reale.",
+      "article": "art. I pct. 20 – art. 49³ alin. (1), (4)–(5), art. 49⁴ alin. (1) lit. d), art. 4",
+      "quote": "Evaluatorul de risc la securitate fizică are obligația de a efectua personal analiza de risc la securitate fizică, exclusiv pe baza datelor identificate la unitatea ce face obiectul analizei.",
+      "weight": 2
+    },
+    {
+      "text": "Confirmă confidențialitatea și evidența cronologică a analizelor; protejează informațiile despre vulnerabilități și permite urmărirea responsabilității evaluatorilor.",
+      "article": "art. I pct. 20 și 24 – art. 49⁵ alin. (1), art. 58 lit. r)",
+      "quote": "Evaluatorul de risc la securitate fizică are obligația semnării unui angajament de confidențialitate cu unitatea beneficiară, anterior elaborării analizei de risc la securitate fizică",
+      "weight": 2
+    },
+    {
+      "text": "Confirmă termene de 30–90 de zile pentru revizuirea analizei la schimbarea riscurilor, activității sau configurației obiectivului și prevede revizuirea după incidente relevante; permite actualizarea protecției.",
+      "article": "art. I pct. 20 și 22 – art. 49³ alin. (6), art. 50 lit. l)",
+      "quote": "în cel mult 90 de zile calendaristice de la modificarea parametrilor interni și externi care generează și/sau modifică riscurile la securitatea fizică a unității;",
+      "weight": 2
+    },
+    {
+      "text": "Confirmă monitorizarea și intervenția ca alternative la prezența continuă și intervenția celei mai apropiate patrule MAI în urgențe; permite folosirea mai eficientă a efectivelor.",
+      "article": "art. I pct. 3–4 – art. 6 alin. (5), art. 6¹",
+      "quote": "Intervenția se realizează de către effective de jandarmi, iar în caz de urgență, după principiul „cea mai apropiată patrulă intervine”, și de către alte structuri de ordine publică din cadrul Ministerului Afacerilor Interne.",
+      "weight": 2
+    },
+    {
+      "text": "Menține opțiunea băncilor de a transporta valorile proprii și ale clienților cu pază proprie calificată, sub avizul poliției; oferă o alternativă la externalizare, cu responsabilități explicite.",
+      "article": "art. I pct. 12 – art. 25 alin. (1)–(3)",
+      "quote": "Unitățile bancare își pot asigura, în regim propriu, cu mijloace de transport anume destinate și personal de pază calificat și atestat, paza transporturilor de bunuri și valori proprii și/sau ale clienților acestora",
+      "lawQuote": "Unitățile bancare își pot asigura, în regim propriu, cu mijloace de transport anume destinate și personal de pază calificat și atestat, paza transporturilor de bunuri și valori proprii și/sau ale clienților acestora",
+      "weight": 2
+    },
+    {
+      "text": "Menține eliminate din dosarul licenței dovezile privind marca, notificarea consiliului județean, taxa și atestatele deja emise de poliție; reduce actele cerute, fără să desființeze calificarea personalului.",
+      "article": "art. I pct. 8 – art. 19 alin. (3) lit. c)–f)",
+      "quote": "La articolul 19 alineatul (3), literele c) - f) se abrogă.",
+      "lawQuote": "c) abrogată;\nd) abrogată;\ne) abrogată;\nf) abrogată.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează posibilitatea pazei comune pentru unități din același spațiu, cu obligațiile fiecăreia stabilite de conducători; permite împărțirea costurilor și evitarea posturilor de pază duplicate.",
+      "article": "art. I pct. 1 – art. 3 alin. (2)",
+      "quote": "Unitățile grupate pe un anumit spațiu pot organiza paza în comun cu polițiști locali, pază proprie sau prin societățile specializate de pază și protecție.",
+      "lawQuote": "Unitățile grupate pe un anumit spațiu pot organiza paza în comun cu polițiști locali, pază proprie sau prin societățile specializate de pază și protecție.",
+      "weight": 2
+    },
+    {
+      "text": "Menține evidența informatică națională a licențelor, avizelor și atestatelor și registrul evaluatorilor; ajută poliția să urmărească autorizările și sancțiunile.",
+      "article": "art. I pct. 23 – art. 53 lit. l)–m)",
+      "quote": "ține evidența informatizată a atestatelor, licențelor, avizelor acordate, suspendate, anulate sau retrase, după caz, prin intermediul registrelor naționale întocmite în acest sens",
+      "lawQuote": "ține evidența informatizată a atestatelor, licențelor, avizelor acordate, suspendate, anulate sau retrase, după caz, prin intermediul registrelor naționale întocmite în acest sens",
+      "weight": 2
+    },
+    {
+      "text": "Prevede reguli pentru cererile și contractele în curs, informare publică timp de 60 de zile și un răgaz de 30 de zile pentru noile amenzi; reduce schimbările bruște la trecerea între regimuri.",
+      "article": "art. III–V; art. VI alin. (3)",
+      "quote": "Solicitările de eliberare ori de reînnoire a licenței de funcționare se soluționează conform legislației în vigoare la data înregistrării acestora la unitatea de poliție competentă teritorial.",
       "weight": 1
     },
     {
-      "text": "Firmele de alarme licențiate în alt stat UE sau SEE pot lucra în România pe bază de simplă notificare, fără o nouă licență.",
-      "article": "art. I pct. 17 (art. 31 alin. (7))",
-      "quote": "Persoanele licențiate sau autorizate într-unul dintre statele membre ale Uniunii Europene sau ale Spațiului Economic European pot desfășura activitățile prevăzute la alin. (1)",
-      "weight": 1
-    },
-    {
-      "text": "Licențele în vigoare rămân valabile, iar cererile deja depuse se rezolvă după regulile vechi. Nimeni nu pierde un drept peste noapte.",
-      "article": "art. II alin. (1); art. III alin. (1)",
-      "quote": "aflate în perioada de valabilitate la data intrării în vigoare a prezentei ordonanțe de urgență, își mențin valabilitatea",
-      "weight": 1
-    },
-    {
-      "text": "Noile amenzi intră în vigoare abia după 30 de zile, ca firmele să aibă timp să se adapteze.",
-      "article": "art. V",
-      "quote": "Prevederile art. I pct. 24 și 25 intră în vigoare la 30 de zile de la data publicării prezentei ordonanțe de urgență",
-      "weight": 1
-    },
-    {
-      "text": "Poliția este obligată să informeze public, timp de 60 de zile, despre noile obligații.",
-      "article": "art. IV",
-      "quote": "Poliția Română desfășoară activități de informare cu privire la drepturile și obligațiile unităților",
-      "weight": 1
-    },
-    {
-      "text": "Senatul corectează o greșeală de redactare din OUG (lipsea „și”), care făcea neclar cine este avizat de Poliție.",
-      "article": "art. unic (art. I pct. 23, art. 53 lit. i))",
-      "quote": "avizează conducătorii și personalul tehnic al societăților specializate sau retrage acest aviz",
+      "text": "Singura modificare adusă ordonanței clarifică avizarea atât a conducătorilor, cât și a personalului tehnic; elimină ambiguitatea formulării actuale și o corelează cu condițiile din art. 31.",
+      "article": "art. unic – modificarea art. I pct. 23 din OUG, art. 53 lit. i)",
+      "quote": "avizează conducătorii și personalul tehnic al societăților specializate sau retrage acest aviz când nu mai sunt îndeplinite condițiile prevăzute de lege;",
+      "lawQuote": "avizează conducătorii personalului tehnic al societăților specializate sau retrage acest aviz când nu mai sunt îndeplinite condițiile prevăzute de lege;",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Urgența se sprijină pe cererea asociațiilor din industrie, pe debirocratizare și pe programul de guvernare, adică obiective politice, nu o situație extraordinară. Formula CCR e copiată fără date.",
-      "article": "Preambulul OUG",
-      "quote": "Considerând imperativă necesitatea valorificării cerinței exprese a unor asociații profesionale, structuri asociative ori organizații ale mediului de afaceri reprezentative din România",
+      "text": "Jandarmii pot impune în spațiul public măsuri nedefinite, fără limite clare de întindere și durată ori obligația publicării; amenda de 2.000–5.000 lei poate afecta circulația și protestele.",
+      "article": "art. I pct. 4, 24–25 – art. 6² alin. (1)–(4), art. 58 lit. c), art. 59 alin. (1)",
+      "quote": "Perimetrul de securitate reprezintă zona adiacentă limitei de proprietate a obiectivului păzit, stabilită și delimitată în planul de pază, în aria căreia se instituie una sau mai multe măsuri de securitate.",
+      "lawQuote": "și neîndeplinirea sarcinilor prevăzute în acestea ori a măsurilor stabilite de unitatea de jandarmi;",
       "weight": 3
     },
     {
-      "text": "Poliția poate anula o analiză de risc pentru „omisiuni semnificative”, un criteriu vag. Asta lasă loc de decizii arbitrare împotriva evaluatorilor.",
-      "article": "art. I pct. 20 (art. 49⁶ alin. (1) lit. a))",
-      "quote": "la constatarea că a fost elaborată pe baza unor date eronate sau prezintă omisiuni semnificative privind obiectivele protejate",
-      "weight": 2
-    },
-    {
-      "text": "Analiza evaluatorului poate fi anulată pentru că clientul nu a revizuit-o. Evaluatorul este astfel sancționat pentru greșeala altcuiva, iar anularea contează la suspendarea lui.",
-      "article": "art. I pct. 20 (art. 49⁶ alin. (1) lit. h))",
-      "quote": "la constatarea că unitatea beneficiară nu a procedat la revizuirea analizei de risc la securitate fizică",
-      "weight": 2
-    },
-    {
-      "text": "Evaluatorul este suspendat după trei anulări într-un an, dar legea nu spune pe cât timp. Suspendarea poate dura oricât, deci e imprevizibilă.",
-      "article": "art. I pct. 20 (art. 49⁶ alin. (4))",
-      "quote": "precum și în situația anulării a trei analize de risc la securitate fizică într-un an",
-      "weight": 2
-    },
-    {
-      "text": "Evaluatorul poate lucra pentru o singură firmă, sub amendă de 2.000-5.000 lei. Conflictele de interese sunt deja reglementate separat, deci restricția limitează inutil munca și concurența.",
-      "article": "art. I pct. 20 (art. 49⁵ alin. (4)); art. 58 lit. n)",
-      "quote": "Evaluatorul de risc la securitate fizică desfășoară activitatea numai pentru o singură societate sau altă formă de organizare",
-      "weight": 2
-    },
-    {
-      "text": "Sunt lăsate pe seama normelor Guvernului elemente esențiale: procedura de anulare, abilitarea evaluatorilor, etapele analizei, fișa de securitate. Regulile pot fi schimbate fără Parlament.",
-      "article": "art. I pct. 20 (art. 49³ alin. (2), 49⁴ alin. (2), 49⁶ alin. (2), 49⁸, 49⁹); art",
-      "quote": "Procedura anulării analizei de risc la securitate fizică se stabilește prin normele metodologice de aplicare a prezentei legi.",
-      "weight": 2
-    },
-    {
-      "text": "Poliția poate retrage avizul conducătorilor și tehnicienilor firmelor fără obligația de a motiva, fără audiere prealabilă și fără termen sau cale de atac prevăzută în lege.",
-      "article": "art. I pct. 23 (art. 53 lit. i)), forma Senatului; similar lit. b)",
-      "quote": "retrage acest aviz când nu mai sunt îndeplinite condițiile prevăzute de lege",
-      "weight": 2
-    },
-    {
-      "text": "Licența poate fi anulată în 30 de zile de la constatarea faptei, chiar dacă amenda nu e încă definitivă. O firmă poate fi închisă înainte ca instanța să judece contestația.",
-      "article": "art. I pct. 26-27 (art. 60 alin. (1)-(2))",
-      "quote": "Anularea licenței de funcționare se dispune de către Inspectoratul General al Poliției Române, în termen de 30 de zile lucrătoare de la constatarea faptei",
-      "weight": 2
-    },
-    {
-      "text": "Jandarmii pot institui un „perimetru de securitate” pe zona din afara proprietății, inclusiv pe domeniul public. Legea nu stabilește limite, criterii sau consultarea celor afectați.",
-      "article": "art. I pct. 4 (art. 6² alin. (1)-(3))",
-      "quote": "Perimetrul de securitate reprezintă zona adiacentă limitei de proprietate a obiectivului păzit, stabilită și delimitată în planul de pază, în aria căreia se instituie una sau mai multe măsuri de securitate",
-      "weight": 2
-    },
-    {
-      "text": "Textul amenzilor e trunchiat: încălcarea suspendării dreptului de a încheia contracte (lit. p) nu are nicio amendă stabilită, deci contravenția nu poate fi sancționată.",
-      "article": "art. I pct. 25 (art. 59 alin. (1) lit. a))",
-      "quote": "a) cu amendă de la 5.000 lei la 10.000 lei, contravențiile prevăzute la lit. f) - m) și",
-      "weight": 2
-    },
-    {
-      "text": "Fraza de bază despre planul de pază e neterminată („conform evaluării de risc la”). Un text de lege incomplet, care e și sancționat contravențional, nu e clar.",
-      "article": "art. I pct. 2 (art. 5 alin. (1)); art. 58 lit. a)",
-      "quote": "în baza contractului de prestări servicii, conform evaluării de risc la",
-      "weight": 2
-    },
-    {
-      "text": "Nu e clar cine întocmește planul: firma de pază (alin. 1), firma împreună cu clientul (alin. 7) sau conducătorii unităților grupate (art. 3). Nu se știe nici cine răspunde de un plan greșit.",
-      "article": "art. I pct. 1 (art. 3 alin. (2)) și pct. 2 (art. 5 alin. (1) și (7))",
-      "quote": "întocmirea planului de pază se face de către conducătorii unităților beneficiare împreună cu comandanții/șefii acestor efective",
-      "weight": 2
-    },
-    {
-      "text": "Clientul răspunde de trimitere în 15 zile „de la elaborare”, deși planul îl face firma de pază și îl poate data mai devreme. Întârzierea se amendează cu 2.000-5.000 lei.",
-      "article": "art. I pct. 2 (art. 5 alin. (3)); art. 58 lit. n), art. 59 alin. (1) lit. b)",
-      "quote": "în termen de 15 zile calendaristice de la elaborarea acestuia, planul de pază și analiza de risc la securitate fizică",
-      "weight": 1
-    },
-    {
-      "text": "Avizul Poliției pare să se aplice doar armelor de foc și doar la paza înarmată. Rămâne neclar dacă dotarea cu bastoane și spray-uri mai e controlată de cineva.",
-      "article": "art. I pct. 5 (art. 14 alin. (1)) și pct. 19 (art. 43 alin. (1))",
-      "quote": "cu avizul poliției, doar pentru obiectivele cu pază înarmată, sau al jandarmeriei, după caz, personalul de pază sau gardă de corp poate fi dotat cu arme de foc",
-      "weight": 1
-    },
-    {
-      "text": "Retragerea avizului SRI duce automat la anularea licenței, fără motivare și fără cale de atac prevăzută.",
-      "article": "art. I pct. 6 (art. 19 alin. (2)) și pct. 17 (art. 31 alin. (2))",
+      "text": "Menține anularea licenței la primul refuz al unui document cerut legal ori la retragerea avizului SRI, fără criterii pentru retragere sau gradație după gravitate; controlul judiciar rămâne disponibil.",
+      "article": "art. I pct. 6, 17 și 26 – art. 19 alin. (2), art. 31 alin. (2), art. 60 alin. (1",
       "quote": "Retragerea avizului prealabil al Serviciului Român de Informații constituie temei pentru anularea licenței de funcționare.",
-      "weight": 1
+      "lawQuote": "În cazurile prevăzute la alin. (1) lit. a)-d), anularea licenței se dispune în baza actului de constatare motivat",
+      "weight": 3
     },
     {
-      "text": "Paza cu jandarmi poate trece de la prezență fizică la monitorizare și patrulare, iar detaliile sunt lăsate normelor. Protecția efectivă a unor obiective importante poate scădea.",
-      "article": "art. I pct. 4 (art. 6¹ alin. (2), (6))",
+      "text": "Permite anularea analizelor pentru lipsuri formale, statutul evaluatorului sau lipsa revizuirii de către client; trei anulări într-un an suspendă evaluatorul fără durată legală și reguli clare de revenire în profesie.",
+      "article": "art. I pct. 20 – art. 49⁶ alin. (1)–(4), art. 49⁷ alin. (3)",
+      "quote": "precum și în situația anulării a trei analize de risc la securitate fizică într-un an.",
+      "weight": 3
+    },
+    {
+      "text": "Evaluarea este permisă numai printr-o singură entitate cu coduri CAEN impuse, cetățenilor UE/SEE fără condamnări pentru fapte intenționate; restricțiile nu sunt adaptate la riscul concret al activității.",
+      "article": "art. I pct. 20 – art. 49⁴ alin. (1) lit. a), c), e), art. 49⁵ alin. (4)",
+      "quote": "Evaluatorul de risc la securitate fizică desfășoară activitatea numai pentru o singură societate sau altă formă de organizare, care a fost comunicată și înscrisă în R.N.E.R.S.F.",
+      "weight": 2
+    },
+    {
+      "text": "Urgența este motivată mai ales prin birocrație și reforme planificate, fără un eveniment precis; aprobarea păstrează un risc de neconstituționalitate, sporit dacă perimetrele restrâng drepturi prin ordonanță.",
+      "article": "art. unic; preambulul OUG; art. I pct. 4",
+      "quote": "situația extraordinară este determinată de riscul producerii unor blocaje, ineficiență și pierderi, precum și afectarea în continuare a cetățenilor și mediului de afaceri din România",
+      "weight": 2
+    },
+    {
+      "text": "Cine trebuie să facă analiza, grilele, termenele și procedurile de abilitare și anulare sunt lăsate Guvernului, cu puține limite legale; costurile și accesul la profesie pot fi schimbate prin norme.",
+      "article": "art. I pct. 20 – art. 49² alin. (2), art. 49³ alin. (2), art. 49⁴ alin. (2), art",
+      "quote": "Procedura abilitării evaluatorului de risc la securitate fizică se stabilește prin normele metodologice de aplicare a prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Obligațiile și anulările pot opera înaintea normelor, actualizate în 90 de zile; doar unele reguli sunt amânate, iar evaluatorii nu au o tranziție clară pentru toate noile condiții de exercitare.",
+      "article": "art. I pct. 20 și 26; art. III alin. (3); art. V; art. VI alin. (1)–(4)",
+      "quote": "Prevederile art. I pct. 24 și 25 intră în vigoare la 30 de zile de la data publicării prezentei ordonanțe de urgență în Monitorul Oficial al României, Partea I.",
+      "weight": 2
+    },
+    {
+      "text": "Paza fără prezență continuă nu este condiționată expres de verificarea capacității de intervenție și de un timp maxim de răspuns; un obiectiv poate rămâne vulnerabil între alarmă și intervenție.",
+      "article": "art. I pct. 3–4 – art. 6 alin. (5), art. 6¹ alin. (2)–(3), (6)",
       "quote": "Paza fizică de proximitate se realizează prin monitorizare, intervenție și, după caz, cu patrulare.",
+      "weight": 2
+    },
+    {
+      "text": "Plafoanele de 2.000–5.000 și 5.000–10.000 lei acoperă și omisiuni administrative; minimele mari pot apăsa disproporționat asupra firmelor mici, deși individualizarea sancțiunii potrivit dreptului comun rămâne.",
+      "article": "art. I pct. 24–25 – art. 58 lit. b), g), n), r), art. 59 alin. (1) lit. a)–b)",
+      "quote": "cu amendă de la 2.000 lei la 5.000 lei, contravențiile prevăzute la lit. a) - d), n), o), q) și r);",
+      "lawQuote": "cu amendă de la 2.000 lei la 5.000 lei, contravențiile prevăzute la lit. a)-d), n), o), q) și r);",
+      "weight": 2
+    },
+    {
+      "text": "Exceptează revizuirea declanșată de incident dacă alarma a ajutat la identificarea autorilor; astfel pot persista vulnerabilități chiar când paguba s-a produs.",
+      "article": "art. I pct. 20 – art. 49³ alin. (6) lit. b)",
+      "quote": "cu excepția situațiilor în care sistemul de alarmare împotriva efracției implementat a furnizat informații și date concrete pentru identificarea autorilor sau a condus la întreruperea producerii incidentului;",
+      "weight": 2
+    },
+    {
+      "text": "Scutirea afacerilor online verifică doar banii și bunurile proprii, nu și pe cele ale clienților; poate excepta un operator care depozitează valori ale altora, deși riscul de furt există.",
+      "article": "art. I pct. 20 – art. 49¹⁰ lit. b)",
+      "quote": "unitățile care funcționează în sistem online și în care nu sunt depozitate sume de bani, bunuri sau valori ce aparțin acestora.",
+      "weight": 2
+    },
+    {
+      "text": "Interdicția conflictului de interese vizează doar entitatea evaluatorului și perioada până la implementarea măsurilor; firmele afiliate sau contractele ulterioare pot permite recomandări interesate.",
+      "article": "art. I pct. 20 – art. 49⁷ alin. (1)–(2)",
+      "quote": "atât pe perioada efectuării analizei de risc la securitate fizică, cât și în cursul termenului de implementare a măsurilor de securitate.",
+      "weight": 2
+    },
+    {
+      "text": "Obligă beneficiarii să finanțeze echipamentele și întreținerea perimetrelor, iar administratorii domeniului să aplice măsurile, fără estimarea costurilor; extinderea perimetrelor poate încărca bugetele publice.",
+      "article": "art. I pct. 4 – art. 6² alin. (4)–(6)",
+      "quote": "Fondurile necesare pentru asigurarea echipamentelor și sistemelor tehnice necesare pentru implementarea măsurilor de securitate, precum și pentru menținerea în funcțiune a echipamentelor și sistemelor tehnice se asigură din bugetul beneficiarului pazei.",
+      "weight": 2
+    },
+    {
+      "text": "Transmiterea electronică a planurilor și analizelor nu este însoțită de cerințe speciale privind canalul și accesul; divulgarea vulnerabilităților poate facilita atacuri, chiar dacă regulile generale de protecție rămân.",
+      "article": "art. I pct. 2 și 14 – art. 5 alin. (3), art. 27 alin. (2¹)",
+      "quote": "se transmit în format electronic, de către conducătorul unității beneficiare, la unitatea de poliție competentă.",
+      "lawQuote": "planul de pază și analiza de risc la securitate fizică ori fișa de securitate, după caz, precum și modificările ulterioare ale acestora.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează minimum trei agenți în localitate și doi înarmați în afara ei, indiferent de natura transportului; costul fix poate fi excesiv pentru transporturi mici și poate împiedica soluții tehnice echivalente.",
+      "article": "art. I pct. 12 – art. 25 alin. (5)",
+      "quote": "Indiferent de natura transportului, paza acestuia se va asigura cu cel puțin trei agenți de pază, dintre care unul înarmat, în cadrul localității, și de minimum doi înarmați, în afara acesteia.",
+      "lawQuote": "Indiferent de natura transportului, paza acestuia se va asigura cu cel puțin trei agenți de pază, dintre care unul înarmat, în cadrul localității, și de minimum doi înarmați, în afara acesteia.",
+      "weight": 2
+    },
+    {
+      "text": "Interdicția măștilor pentru protecția feței nu distinge cagulele de echipamentele medicale ori de protecție la muncă; poate afecta sănătatea agenților și aplicarea regulilor de securitate în muncă.",
+      "article": "art. I pct. 18 și 24 – art. 42 alin. (3), art. 58 lit. n)",
+      "quote": "Se interzice societăților private de pază să folosească măști pentru protecția feței, cagule și cătușe metalice",
+      "lawQuote": "Se interzice societăților private de pază să folosească măști pentru protecția feței, cagule și cătușe metalice.",
+      "weight": 2
+    },
+    {
+      "text": "Condiționează sigla de un certificat OSIM, fără a menționa mărcile UE ori internaționale valabile în România; poate obliga firmele la formalități suplimentare pentru drepturi deja protejate.",
+      "article": "art. I pct. 18 – art. 42 alin. (2)",
+      "quote": "Uniforma poate fi inscripționată și cu sigla societății angajatoare, dacă aceasta deține un certificat de înregistrare a mărcii, aflat în perioada de valabilitate, eliberat de Oficiul de Stat pentru Invenții și Mărci.",
+      "lawQuote": "Uniforma poate fi inscripționată și cu sigla societății angajatoare, dacă aceasta deține un certificat de înregistrare a mărcii, aflat în perioada de valabilitate, eliberat de Oficiul de Stat pentru Invenții și Mărci.",
       "weight": 1
     },
     {
-      "text": "Costul echipamentelor pentru perimetrul de securitate cade pe beneficiar, adesea o instituție publică. Impactul asupra banilor publici nu e estimat.",
-      "article": "art. I pct. 4 (art. 6² alin. (6))",
-      "quote": "Fondurile necesare pentru asigurarea echipamentelor și sistemelor tehnice necesare pentru implementarea măsurilor de securitate",
-      "weight": 1
-    },
-    {
-      "text": "Cu licențe pe viață, verificarea firmelor se reduce la o declarație proprie la 3 ani. Controlul real al Poliției poate slăbi.",
-      "article": "art. I pct. 7 (art. 19 alin. (2²)) și pct. 17 (art. 31 alin. (4))",
-      "quote": "Periodic, la intervale de 3 ani începând cu data obținerii licenței, societățile prevăzute la alin. (2) au obligația să comunice",
-      "weight": 1
+      "text": "Față de legea actuală, art. 59 lasă neterminată lista amenzilor mari; art. 5, 31 și VII au fraze incomplete, datele ordonanței se contrazic, iar responsabilitatea pentru planul de pază este atribuită neunitar.",
+      "article": "art. unic; art. I pct. 2, 17 și 25 – art. 5 alin. (1), (7), art. 31 alin. (7), a",
+      "quote": "cu amendă de la 5.000 lei la 10.000 lei, contravențiile prevăzute la lit. f) - m) și",
+      "lawQuote": "cu amendă de la 5.000 lei la 10.000 lei, contravențiile prevăzute la lit. f)-m) și p);",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 33,
-    "verified": 33
+    "checked": 34,
+    "verified": 34,
+    "lawChecked": 17,
+    "lawVerified": 17
   }
 }

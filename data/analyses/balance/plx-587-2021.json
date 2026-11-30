@@ -1,82 +1,110 @@
 {
   "slug": "plx-587-2021",
   "billId": "PL-x 587/2021",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-13T09:08:01.172Z",
-  "inputHash": "e173f8fdf443",
-  "riskScore": 4.5,
-  "summary": "Un proiect cu intenția bună de a răsplăti mai mulți sportivi și antrenori, dar redactat neglijent, fără criterii pentru identificarea antrenorilor eligibili și fără estimarea costului bugetar.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:19:13.962Z",
+  "inputHash": "ab8d24cc31a7",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 3490,
+    "memoChars": 7418,
+    "baseline": {
+      "file": "data/baseline/plx-587-2021.json",
+      "key": "b23a3d73fe0ee07c",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul îmbunătățește sprijinul pentru sportivii medaliați, dar introduce pentru antrenori un regim insuficient definit, cu riscuri de aplicare neuniformă și cheltuieli neplafonate.",
   "good": [
     {
-      "text": "Extinde dreptul la rentă viageră pentru sportivii medaliați cu argint și bronz la campionatele mondiale și europene de seniori, oferind sprijin financiar mai multor performeri.",
-      "article": "art. unic pct. 1 și pct. 3",
-      "quote": "o medalie de aur, de argint sau de bronz la campionatele mondiale sau europene de seniori, la campionatele mondiale paralimpice sau campionatele europene paralimpice de seniori",
+      "text": "Extinde renta la argintul și bronzul mondial sau european de seniori, cu 70%, respectiv 60% din bază; mai mulți sportivi retrași primesc sprijin, păstrând condițiile de cetățenie și reprezentare a României.",
+      "article": "art. unic pct. 1 și 3",
+      "quote": "ori o medalie de aur, de argint sau de bronz la campionatele mondiale sau europene de seniori",
+      "lawQuote": "ori o medalie de aur la campionatele mondiale sau europene de seniori",
+      "weight": 3
+    },
+    {
+      "text": "Introduce rentă viageră pentru antrenorii sportivilor medaliați, oferindu-le sprijin financiar pe viață pentru contribuția la performanță.",
+      "article": "art. unic pct. 2 și 4",
+      "quote": "Beneficiază de rentă viageră și antrenorii sportivilor care au obținut medalii în condițiile alin.(1).",
       "weight": 2
     },
     {
-      "text": "Recunoaște rolul antrenorilor acordându-le dreptul la rentă viageră în procente între 60% și 100%, în funcție de medalia obținută de sportivii pregătiți și de nivelul competiției.",
-      "article": "art. unic pct. 2 și pct. 4",
-      "quote": "- 80% pentru antrenorii ai căror sportivi au obținut prima medalie de argint la jocurile olimpice, la jocurile paralimpice sau pentru prima medalie de aur",
+      "text": "Crește renta aferentă primei medalii de aur europene de la 70% la 80% din bază; medaliații primesc astfel un sprijin financiar mai mare.",
+      "article": "art. unic pct. 3",
+      "quote": "80% pentru prima medalie de argint obținută la jocurile olimpice, la jocurile paralimpice sau pentru prima medalie de aur obținută la campionatele mondiale ori europene,",
+      "lawQuote": "70% pentru prima medalie de bronz obținută la jocurile olimpice, la jocurile paralimpice sau pentru prima medalie de aur obținută la campionatele europene;",
       "weight": 2
     },
     {
-      "text": "Include expres Jocurile Paralimpice și campionatele mondiale și europene paralimpice în condiții de deplină egalitate cu competițiile olimpice, atât pentru sportivi, cât și pentru antrenori.",
-      "article": "art. unic pct. 1, pct. 3 și pct. 4",
-      "quote": "Sportivul de performanță care a obținut o medalie de aur, de argint sau de bronz în probele sportive individuale ori pe echipe din cadrul Jocurilor Olimpice sau Jocurilor Paralimpice",
+      "text": "Menționează expres Mondialele și Europenele paralimpice de seniori, clarificând eligibilitatea medaliaților; păstrează cerința ca probele să fi figurat în programul olimpic sau paralimpic.",
+      "article": "art. unic pct. 1 și 3",
+      "quote": "la campionatele mondiale paralimpice sau campionatele europene paralimpice de seniori",
+      "lawQuote": "ori o medalie de aur la campionatele mondiale sau europene de seniori",
       "weight": 2
-    },
-    {
-      "text": "Aplică și antrenorilor regulile de calcul de la art. 64 alin. (5) lit. b) din lege, păstrând un tratament simetric între sportivi și antrenori.",
-      "article": "art. unic pct. 5",
-      "quote": "„b¹) dispozițiile lit.b) se aplică și în cazul antrenorilor;”",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Acordă rentă viageră antrenorilor fără a defini care antrenor este eligibil (de lot, de club, durata pregătirii), riscând plăți multiple pentru aceeași medalie sau decizii arbitrare.",
-      "article": "art. unic pct. 2 și pct. 4",
-      "quote": "„(1²) Beneficiază de rentă viageră și antrenorii sportivilor care au obținut medalii în condițiile alin.(1).”",
+      "text": "Nu definește antrenorul îndreptățit, perioada de pregătire sau atribuirea medaliilor între antrenori; aceeași performanță poate genera cereri concurente și plăți multiple, fără criterii clare de departajare.",
+      "article": "art. unic pct. 2, 4 și 5",
+      "quote": "Beneficiază de rentă viageră și antrenorii sportivilor care au obținut medalii în condițiile alin.(1).",
       "weight": 3
     },
     {
-      "text": "Nu stabilește momentul și condițiile în care antrenorii pot cere renta (cum ar fi retragerea din activitatea de antrenorat sau documentele doveditoare), lăsând aplicarea legii neclară.",
-      "article": "art. unic pct. 1 și pct. 2",
-      "quote": "are dreptul, la cerere și cu confirmarea Ministerului Tineretului și Sportului, la o rentă viageră.”",
+      "text": "Plafonul de cinci câștiguri salariale medii rămâne legat de calculul pentru sportivi, fără includerea expresă a noilor litere pentru antrenori; cumulul acestora poate fi interpretat ca neplafonat.",
+      "article": "art. unic pct. 4 și 5, raportat la art. 64 alin. (5) lit. c)",
+      "quote": "b¹) dispozițiile lit.b) se aplică și în cazul antrenorilor;",
+      "lawQuote": "valoarea maximă a rentei viagere calculată potrivit lit. a) și b) nu poate depăși echivalentul a cinci câștiguri salariale medii brute pe economie.",
       "weight": 3
     },
     {
-      "text": "Lărgește masiv sfera beneficiarilor de rente viagere pe viață (argint și bronz mondial/european, plus antrenori) fără nicio estimare a numărului de beneficiari și a costului bugetar.",
-      "article": "art. unic pct. 1 - 4",
-      "quote": "- 60% pentru prima medalie de bronz obținută la campionatele mondiale ori europene, la câmpionatele mondiale paralimpice sau campionatele europene paralimpice;”",
+      "text": "Nu extinde clar la antrenori condițiile de retragere, cetățenie și performanțe pentru România; poate permite cumulul cu salariul de antrenor activ și lasă neclară eligibilitatea antrenorilor străini.",
+      "article": "art. unic pct. 2, raportat la art. 64 alin. (1¹) și (10)",
+      "quote": "Beneficiază de rentă viageră și antrenorii sportivilor care au obținut medalii în condițiile alin.(1).",
+      "lawQuote": "Beneficiază de rentă viageră în condițiile alin. (1) sportivul de performanță care îndeplinește cumulativ următoarele condiții:\na) s-a retras din activitatea sportivă;",
       "weight": 2
     },
     {
-      "text": "Permite acordarea rentei pentru probe incluse doar o singură dată în programul olimpic sau paralimpic, chiar dacă proba nu mai avea statut olimpic la data obținerii medaliei.",
-      "article": "art. unic pct. 1",
-      "quote": "la probele sportive individuale sau pe echipe ce au fost incluse cel puțin o dată în programul Jocurilor Olimpice sau al Jocurilor Paralimpice are dreptul",
-      "weight": 1
+      "text": "Extinderea beneficiarilor și majorarea pentru aurul european cresc cheltuielile permanente ale bugetului de stat; proiectul nu cuantifică acest cost și nici resursele necesare acoperirii creșterii.",
+      "article": "art. unic pct. 1–5, raportat la art. 64 alin. (7)",
+      "quote": "ori o medalie de aur, de argint sau de bronz la campionatele mondiale sau europene de seniori",
+      "lawQuote": "Fondurile necesare pentru plata drepturilor prevăzute în prezentul articol se aloca de la bugetul de stat și se plătesc de Ministerul Tineretului și Sportului.",
+      "weight": 2
     },
     {
-      "text": "Eroare de tehnică legislativă: textul noii litere a¹) începe direct cu liniuța de la 100%, fără marcarea literei „a¹)” și fără ghilimelele de deschidere.",
-      "article": "art. unic pct. 4",
-      "quote": "- 100% pentru antrenorii ai căror sportivi au obținut prima medalie de aur la jocurile olimpice sau la jocurile paralimpice;",
+      "text": "Introduce procente pentru antrenori, dar nu adaptează baza de calcul, începutul plății și regulile administrative, formulate pentru sportivi; cuantumul și momentul acordării pot genera refuzuri sau litigii.",
+      "article": "art. unic pct. 2 și 4, raportat la art. 64 alin. (2), (4) și (8)",
+      "quote": "100% pentru antrenorii ai căror sportivi au obținut prima medalie de aur la jocurile olimpice sau la jocurile paralimpice;",
+      "lawQuote": "Renta viageră prevăzută la alin. (1) reprezintă echivalentul a 1,5 câștiguri salariale medii brute pe economie.",
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește reguli de trecere la noua grilă pentru rentele deja acordate și pentru medaliile obținute anterior; momentul recalculării ori al acordării noilor drepturi poate genera interpretări diferite.",
+      "article": "art. unic pct. 1 și 3",
+      "quote": "80% pentru prima medalie de argint obținută la jocurile olimpice, la jocurile paralimpice sau pentru prima medalie de aur obținută la campionatele mondiale ori europene,",
+      "lawQuote": "Renta viageră se acordă începând cu data de 1 ianuarie a anului următor celui în care sportivul se retrage din activitate",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Definirea clară a criteriilor de eligibilitate pentru antrenori (calitatea oficială la lot/club, perioada minimă de pregătire, condiția retragerii din activitate și regula în cazul mai multor antrenori) și corectarea erorii de redactare de la lit. a¹).",
+    "text": "Elimină renta pentru antrenori și regulile aferente de la pct. 2, 4 și 5; rămân cheltuielile suplimentare neestimate pentru sportivi și neclaritatea trecerii la noua grilă.",
     "removes": [
       0,
       1,
+      2,
       4
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 8,
+    "lawVerified": 8
   }
 }

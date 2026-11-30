@@ -1,145 +1,135 @@
 {
   "slug": "plx-250-2026",
   "billId": "PL-x 250/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:13:14.743Z",
-  "inputHash": "35e168d7c4a7",
-  "riskScore": 4.3,
-  "summary": "O idee utilă (acces mai larg și preluarea blocurilor ANL de primării), dar redactată atât de neglijent încât cele două prevederi principale pot produce efecte opuse scopului declarat.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:55:15.796Z",
+  "inputHash": "9d7f2b61e7d6",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 3576,
+    "memoChars": 6180,
+    "baseline": {
+      "file": "data/baseline/plx-250-2026.json",
+      "key": "4ecca64c0bd99aad",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect cu beneficii reale pentru accesul la locuințe, dar cu o derogare prea largă și un mecanism de achiziție locală insuficient reglementat.",
   "good": [
     {
-      "text": "Chiriașii din blocurile preluate de primării păstrează dreptul de a-și cumpăra locuința în aceleași condiții ca până acum.",
-      "article": "art. I pct. 2 (art. 10¹ alin. (3))",
-      "quote": "soluționează cererile de vânzare cu respectarea tuturor condițiilor din Legea nr.152/1998, republicată, cu modificările și completările ulterioare",
-      "weight": 3
-    },
-    {
-      "text": "Primăria care cumpără blocul este obligată să îl păstreze ca locuințe pentru tineri și este sancționată dacă schimbă destinația.",
-      "article": "art. I pct. 2 (art. 10¹ alin. (1))",
-      "quote": "au obligația păstrării destinației acestora, în caz contrar devenind incidente prevederile art.11",
-      "weight": 3
-    },
-    {
-      "text": "Prețul minim este costul construcției actualizat cu inflația, ceea ce împiedică vânzarea blocurilor statului sub valoare.",
-      "article": "art. I pct. 2 (art. 10¹ alin. (2))",
-      "quote": "Valoarea de vânzare a blocului reprezintă valoarea de investiție a construcției, actualizată cu rata inflației, comunicată de către Institutul Național de Statistică",
-      "weight": 2
-    },
-    {
-      "text": "Vânzarea se face doar la cererea primăriei și doar pe bloc întreg sau pe apartamentele rămase, ceea ce evită fărâmițarea administrării.",
-      "article": "art. I pct. 2 (art. 10¹ alin. (1))",
-      "quote": "numai la solicitarea acestora, cu condiția achiziției întregului bloc, sau a locuințelor nevândute în situația în care a fost vândută vreo locuință",
-      "weight": 2
-    },
-    {
-      "text": "Tinerii care locuiesc într-o localitate, dar lucrează în alta, pot primi locuință ANL acasă, ceea ce poate umple locuințele goale din localitățile mici.",
-      "article": "art. I pct. 1 (art. 8 alin. (1⁴))",
+      "text": "Permite accesul la închiriere și persoanelor care locuiesc în localitate, dar lucrează în altă parte, înlăturând o barieră pentru navetiști.",
+      "article": "Art. I pct. 1, art. 8 alin. (1⁴)",
       "quote": "persoanele care au domiciliul/reședința/locul de muncă în raza unității administrativ-teritoriale au dreptul la obținerea unei locuințe",
+      "weight": 3
+    },
+    {
+      "text": "Permite dobândirea locală a locuințelor deja administrate local, numai la solicitarea autorităților interesate; cumpărarea nu este impusă tuturor localităților.",
+      "article": "Art. I pct. 2, art. 10¹ alin. (1)",
+      "quote": "în care acestea sunt amplasate numai la solicitarea acestora, cu condiția achiziției întregului bloc",
+      "lawQuote": "Locuințele pentru tineri destinate închirierii sunt administrate, în conformitate cu prevederile legale în materie aflate în vigoare, de autoritățile administrației publice locale",
       "weight": 2
     },
     {
-      "text": "Banii din vânzarea apartamentelor către chiriași rămân la bugetul local care a cumpărat blocul.",
-      "article": "art. I pct. 2 (art. 10¹ alin. (3))",
-      "quote": "cu excepția destinației sumelor rezultate din vânzare, care constituie venituri ale autorităților publice locale sau ale sectoarelor municipiului București",
-      "weight": 1
+      "text": "Obligă administrația locală să păstreze destinația locuințelor cumpărate, protejând folosirea acestora în cadrul programului de locuire.",
+      "article": "Art. I pct. 2, art. 10¹ alin. (1)",
+      "quote": "au obligația păstrării destinației acestora, în caz contrar devenind incidente prevederile art.11.",
+      "weight": 2
     },
     {
-      "text": "Guvernul și primăriile au termen clar de 30 de zile ca să își adapteze regulile, deci legea nu rămâne neaplicată.",
-      "article": "art. II alin. (1)-(2)",
-      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, se vor modifica corespunzător Normele metodologice",
+      "text": "Păstrează posibilitatea chiriașilor de a solicita cumpărarea în condițiile legii și după achiziția locală a blocului; schimbarea proprietarului nu înlătură această cale.",
+      "article": "Art. I pct. 2, art. 10¹ alin. (3)",
+      "quote": "soluționează cererile de vânzare cu respectarea tuturor condițiilor din Legea nr.152/1998, republicată, cu modificările și completările ulterioare",
+      "weight": 2
+    },
+    {
+      "text": "Lasă veniturile din revânzare la nivel local, unde pot contribui la recuperarea cheltuielii de achiziție.",
+      "article": "Art. I pct. 2, art. 10¹ alin. (3)",
+      "quote": "cu excepția destinației sumelor rezultate din vânzare, care constituie venituri ale autorităților publice locale sau ale sectoarelor municipiului București.",
+      "weight": 2
+    },
+    {
+      "text": "Prevede un interval de pregătire înainte de intrarea în vigoare și termene obligatorii pentru adaptarea normelor și criteriilor locale.",
+      "article": "Art. II alin. (1)-(2) și art. III",
+      "quote": "În termen de 30 de zile de la intrarea în vigoare a prezentei legi, unitățile administrativ-teritoriale actualizează în mod corespunzător procedurile și criteriile proprii de atribuire a locuințelor A.N.L.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Excepția anulează tot alin. (1) și (1¹), nu doar condiția locului de muncă; poate fi citită ca eliminând limita de 35 de ani și regulile pentru medici și profesori.",
-      "article": "art. I pct. 1 (art. 8 alin. (1⁴))",
+      "text": "Derogarea poate înlătura pragul de 35 de ani la cerere și cele 60 de luni pentru repartizare, dar și rezervarea pentru specialiști angajați local, fără locuință acolo, în dauna grupurilor protejate acum.",
+      "article": "Art. I pct. 1, art. 8 alin. (1⁴)",
       "quote": "Prin excepție de la prevederile alin.(1), respectiv alin.(1¹) persoanele care au domiciliul/reședința/locul de muncă în raza unității administrativ-teritoriale",
+      "lawQuote": "vârsta de până la 35 de ani la data depunerii cererii pentru repartizarea unei locuințe construite prin programele A.N.L., destinate închirierii, și care pot primi repartiții în cel mult 60 de luni de la împlinirea acestei vârste.",
       "weight": 3
     },
     {
-      "text": "Legea permite vânzarea blocurilor statului, dar nu spune cine vinde (ANL sau ministerul), prin ce act și cine încasează banii.",
-      "article": "art. I pct. 2 (art. 10¹ alin. (1))",
+      "text": "Numește cumpărătoare autoritățile, fără să clarifice proprietarul local, domeniul bunurilor, cine vinde pentru stat, aprobarea, plata și destinația prețului; transferul, inclusiv către sectoare, rămâne nesigur juridic.",
+      "article": "Art. I pct. 2, art. 10¹ alin. (1)-(3)",
       "quote": "locuințele pentru tineri destinate închirierii pot fi vândute către autoritățile administrației publice locale ale unităților administrativ-teritoriale și ale sectoarelor municipiului București",
+      "lawQuote": "Locuințele pentru tineri destinate închirierii, inclusiv cele construite și destinate în mod exclusiv închirierii tinerilor specialiști din învățământ sau sănătate, realizate în condițiile prezentei legi, fac obiectul proprietății private a statului.",
       "weight": 3
     },
     {
-      "text": "Formula de preț e agramată: nu se înțelege dacă se scade prețul încasat de la chiriași sau costul acelor apartamente, deci prețul poate fi calculat arbitrar.",
-      "article": "art. I pct. 2 (art. 10¹ alin. (2))",
-      "quote": "În situația în care au fost vândute locuințe către deținătorii contractelor de închiriere din valoarea de investiție se diminuează cu contravaloarea acestora",
+      "text": "Cumpărarea tuturor locuințelor nevândute la investiția indexată, fără ajustare pentru uzură ori investiția recuperată prin chirii, poate împovăra bugetul local; revânzarea nu garantează recuperarea costului.",
+      "article": "Art. I pct. 2, art. 10¹ alin. (1)-(3)",
+      "quote": "Valoarea de vânzare a blocului reprezintă valoarea de investiție a construcției, actualizată cu rata inflației, comunicată de către Institutul Național de Statistică.",
+      "lawQuote": "recuperarea investiției calculate din valoarea de investiție a construcției, în funcție de durata normată stabilită potrivit prevederilor legale, cu respectarea prevederilor alin. (9^1), care se virează în contul A.N.L.;",
       "weight": 3
     },
     {
-      "text": "Textul dă un „drept” la locuință, deși locuințele sunt puține; promite ce nu poate garanta și deschide calea procesurilor.",
-      "article": "art. I pct. 1 (art. 8 alin. (1⁴))",
-      "quote": "au dreptul la obținerea unei locuințe construite prin programele A.N.L. destinate închirierii",
+      "text": "Nu definește valoarea apartamentelor deja vândute care se scade din investiție și nici ordinea scăderii și indexării; interpretări diferite pot schimba substanțial prețul plătit din bani publici.",
+      "article": "Art. I pct. 2, art. 10¹ alin. (2)",
+      "quote": "În situația în care au fost vândute locuințe către deținătorii contractelor de închiriere din valoarea de investiție se diminuează cu contravaloarea acestora.",
+      "weight": 3
+    },
+    {
+      "text": "Nu clarifică regimul chiriilor după cumpărarea locală: art. 8 alin. (7) prevede virarea recuperării investiției către ANL, existând riscul continuării plăților după achitarea prețului de către localitate.",
+      "article": "Art. I pct. 2, art. 10¹ alin. (1)-(3), în raport cu art. 8 alin. (7) lit. a)",
+      "quote": "Autoritățile administrației publice locale ale unităților administrativ-teritoriale și ale sectoarelor municipiului București au obligația păstrării destinației acestora",
+      "lawQuote": "recuperarea investiției calculate din valoarea de investiție a construcției, în funcție de durata normată stabilită potrivit prevederilor legale, cu respectarea prevederilor alin. (9^1), care se virează în contul A.N.L.;",
       "weight": 2
     },
     {
-      "text": "Cumpărătorii sunt numiți „autoritățile” și „sectoarele”, nu localitatea ca titular de bunuri; nu se spune dacă blocul intră în proprietatea publică sau privată.",
-      "article": "art. I pct. 2 (art. 10¹ alin. (1))",
-      "quote": null,
+      "text": "Formularea sugerează un drept garantat la locuință, deși prioritățile existente rămân aplicabile; localitatea relevantă nu e identificată și nu se instituie o prioritate pentru cei care lucrează acolo.",
+      "article": "Art. I pct. 1, art. 8 alin. (1⁴)",
+      "quote": "persoanele care au domiciliul/reședința/locul de muncă în raza unității administrativ-teritoriale au dreptul la obținerea unei locuințe",
+      "lawQuote": "pe baza unor criterii-cadru de acces la locuințe și, respectiv, de prioritate în repartizarea locuințelor, aprobate prin hotărâre a Guvernului.",
       "weight": 2
     },
     {
-      "text": "Barele oblice lasă neclar dacă e suficientă oricare condiție (domiciliu, reședință sau loc de muncă) sau sunt necesare toate.",
-      "article": "art. I pct. 1 (art. 8 alin. (1⁴))",
-      "quote": "domiciliul/reședința/locul de muncă în raza unității administrativ-teritoriale au dreptul",
+      "text": "Lasă veniturile din revânzare fără o destinație obligatorie pentru locuire; banii pot finanța alte cheltuieli, fără să contribuie la locuințe pentru viitorii solicitanți.",
+      "article": "Art. I pct. 2, art. 10¹ alin. (3)",
+      "quote": "cu excepția destinației sumelor rezultate din vânzare, care constituie venituri ale autorităților publice locale sau ale sectoarelor municipiului București.",
       "weight": 2
     },
     {
-      "text": "Accesul se extinde peste tot, nu doar în localitățile mici cu locuințe goale; în orașe mari poate crește concurența pentru cei care lucrează local.",
-      "article": "art. I pct. 1 (art. 8 alin. (1⁴))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Prețul nu scade cu uzura clădirii, iar inflația se calculează de la darea în folosință a „locuinței”, deși se vinde blocul întreg.",
-      "article": "art. I pct. 2 (art. 10¹ alin. (2))",
-      "quote": "Rata inflației se calculează de la data punerii în funcțiune a locuinței până la data vânzării acesteia",
-      "weight": 1
-    },
-    {
-      "text": "Condiția locului de muncă stă în Normele Guvernului, nu în lege; schimbarea reală depinde de modificarea ulterioară a Normelor.",
-      "article": "art. I pct. 1 și art. II alin. (1)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Sancțiunea pentru schimbarea destinației doar trimite la art. 11, fără să spună concret ce pierde primăria (blocul, banii).",
-      "article": "art. I pct. 2 (art. 10¹ alin. (1))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Primăriile trebuie să își schimbe criteriile în același termen ca Guvernul Normele, deci riscă să le adopte înaintea regulilor naționale.",
-      "article": "art. II alin. (2)",
-      "quote": "unitățile administrativ-teritoriale actualizează în mod corespunzător procedurile și criteriile proprii de atribuire a locuințelor A.N.L.",
-      "weight": 1
-    },
-    {
-      "text": "Expunerea de motive afirmă că nu există costuri pentru buget, deși vânzarea blocurilor statului are efecte financiare neevaluate.",
-      "article": "expunerea de motive",
-      "quote": null,
+      "text": "Legea intră în vigoare înainte să expire termenul de adaptare a normelor și criteriilor, fără reguli tranzitorii pentru cererile în curs; pot apărea practici diferite în perioada de trecere.",
+      "article": "Art. II alin. (1)-(2) și art. III",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, se vor modifica corespunzător Normele metodologice",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Excepția din art. 8 alin. (1⁴) să privească doar locul de muncă, fără „dreptul”; art. 10¹ să precizeze vânzătorul, UAT-ul cumpărător, regimul proprietății, bugetul și formula de preț.",
+    "text": "Limitați art. 8 alin. (1⁴) la relaxarea condiției locului de muncă, precizând localitatea și păstrând vârsta, protecția specialiștilor și prioritățile, iar în art. 10¹ clarificați proprietarii, procedura, prețul fără dublă recuperare, chiriile și folosirea încasărilor pentru locuire, cu protejarea bugetelor locale; ar rămâne riscul temporar de aplicare neuniformă până la adaptarea normelor.",
     "removes": [
       0,
       1,
       2,
       3,
       4,
-      5
+      5,
+      6
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
+    "levelAfter": "green",
+    "scoreAfter": 1.5
   },
   "quotes": {
     "checked": 14,
-    "verified": 14
+    "verified": 14,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

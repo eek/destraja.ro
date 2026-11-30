@@ -1,85 +1,94 @@
 {
   "slug": "b572-2026",
   "billId": "B572/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-26T11:26:07.287Z",
-  "inputHash": "6420382f4b90",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:39:06.497Z",
+  "inputHash": "0e28e4c31e76",
   "riskScore": 2.3,
-  "summary": "O lege bună pentru protejarea victimelor violenței domestice, cu câteva neclarități de redactare ușor de corectat.",
+  "input": {
+    "textChars": 2543,
+    "memoChars": 13133,
+    "baseline": {
+      "file": "data/baseline/b572-2026.json",
+      "key": "8264a60a90aa6aef",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru protejarea victimelor violenței domestice, cu neclarități de aplicare și o excepție mai largă decât problema partajului.",
   "good": [
     {
-      "text": "Elimină pierderea automată a locuinței sociale la finalul partajului și leagă sprijinul de nevoia reală: dacă victima și copiii au efectiv unde sta.",
-      "article": "art. I pct. 1",
-      "quote": "pot beneficia de locuințe sociale victimele violenței domestice care, în urma separării de agresor, nu beneficiază în mod efectiv de folosința unei locuințe",
+      "text": "Acum, excepția pentru victimele proprietare se oprește la finalizarea partajului; proiectul permite sprijinul și după acest moment, dacă victima și copiii întreținuți nu au efectiv unde locui.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "finalizarea procedurii de partaj, deținerea unei cote-părți din dreptul de proprietate asupra unei locuințe",
+      "lawQuote": "pot beneficia de locuințe sociale victimele violenței domestice numai până la data finalizării partajului prin una dintre modalitățile prevăzute de lege.",
       "weight": 3
     },
     {
-      "text": "Protejează victimele care au deja un contract de locuință socială, oprind încetarea automată a închirierii după partaj dacă tot nu au o locuință utilizabilă.",
+      "text": "Contractele deja încheiate sunt protejate: finalizarea partajului nu mai duce singură la pierderea locuinței sociale, dacă victima dovedește că nevoia de locuire continuă.",
       "article": "art. II",
-      "quote": "Contractele de închiriere pentru locuințele sociale încheiate anterior intrării în vigoare a prezentei legi, în beneficiul victimelor violenței domestice, nu încetează ca urmare a finalizării procedurii de partaj",
+      "quote": "nu încetează ca urmare a finalizării procedurii de partaj, dacă beneficiarul dovedește că nu beneficiază în mod efectiv de folosința unei locuințe",
+      "lawQuote": "pot beneficia de locuințe sociale victimele violenței domestice numai până la data finalizării partajului prin una dintre modalitățile prevăzute de lege.",
       "weight": 3
     },
     {
-      "text": "Clarifică faptul că o cotă-parte pe hârtie sau vânzarea casei comune în partaj nu blochează accesul la locuință socială dacă victima nu are efectiv unde locui.",
-      "article": "art. I pct. 2",
-      "quote": "finalizarea procedurii de partaj, deținerea unei cote-părți din dreptul de proprietate asupra unei locuințe sau înstrăinarea unei locuințe în cadrul procedurii de partaj nu constituie motive de excludere",
+      "text": "Interdicția actuală pentru cine a înstrăinat o locuință după 1990 nu mai exclude automat victima; inclusiv vânzarea la partaj permite accesul dacă lipsește folosința efectivă a unei locuințe.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "Prin excepție de la prevederile alin. (1) lit. a) și b), pot beneficia de locuințe sociale victimele violenței domestice",
+      "lawQuote": "au înstrăinat o locuință după data de 1 ianuarie 1990;",
       "weight": 2
     },
     {
-      "text": "Fixează termene clare pentru actualizarea normelor de aplicare (30 de zile) și a regulamentelor locale (60 de zile), ca legea să nu rămână blocată.",
-      "article": "art. III și art. IV",
-      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, autoritățile administrației publice locale vor proceda, după caz, la modificarea regulamentelor și criteriilor aplicabile",
-      "weight": 1
+      "text": "Guvernul trebuie să adapteze normele în 30 de zile, iar autoritățile locale regulamentele în 60 de zile, reducând riscul păstrării unor reguli administrative incompatibile cu noua protecție.",
+      "article": "art. III și IV",
+      "quote": "autoritățile administrației publice locale vor proceda, după caz, la modificarea regulamentelor și criteriilor aplicabile acordării locuințelor sociale",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Nu stabilește ce dovezi probează lipsa folosinței efective și nici cine sau cât de des o verifică, riscând reguli și practici diferite de la o primărie la alta.",
-      "article": "art. I pct. 2",
-      "quote": "în măsura în care persoana în cauză dovedește că nu beneficiază în mod efectiv de folosința unei locuințe pentru sine și, după caz, pentru copiii aflați în întreținere",
+      "text": "Lipsesc criteriile pentru folosința efectivă, probele și reevaluarea; pot apărea soluții diferite între primării, iar lipsa precizării «altei locuințe» permite chiar invocarea locuinței sociale pentru excludere.",
+      "article": "art. I pct. 1 și 2; art. II–IV",
+      "quote": "dovedește că nu beneficiază în mod efectiv de folosința unei locuințe pentru sine și, după caz, pentru copiii aflați în întreținere",
       "weight": 2
     },
     {
-      "text": "Excepția de la interdicția vânzării unei locuințe după 1990 nu este limitată la partaj în alin. (2), putând acoperi și vânzări mai vechi fără legătură cu abuzul.",
+      "text": "Interdicția actuală a înstrăinărilor după 1990 este înlăturată pentru victime inclusiv la cedări voluntare fără legătură cu agresorul sau partajul; astfel, excepția poate favoriza și lipsa locuinței creată voluntar.",
       "article": "art. I pct. 1",
-      "quote": "Prin excepție de la prevederile alin. (1) lit. a) și b), pot beneficia de locuințe sociale victimele violenței domestice care, în urma separării de agresor",
+      "quote": "Prin excepție de la prevederile alin. (1) lit. a) și b), pot beneficia de locuințe sociale victimele violenței domestice",
+      "lawQuote": "au înstrăinat o locuință după data de 1 ianuarie 1990;",
       "weight": 2
     },
     {
-      "text": "Textul nu precizează lipsa folosinței unei „alte” locuințe; la verificarea contractelor în curs, însăși locuința socială ocupată ar putea fi interpretată contradictoriu.",
-      "article": "art. II",
-      "quote": "dacă beneficiarul dovedește că nu beneficiază în mod efectiv de folosința unei locuințe pentru sine și, după caz, pentru copiii aflați în întreținere",
-      "weight": 2
-    },
-    {
-      "text": "Alin. (2) și alin. (2¹) se suprapun neclar: primul scoate general interdicția vânzării, al doilea o limitează la partaj și doar el cere explicit dovada lipsei folosinței.",
-      "article": "art. I pct. 1 și pct. 2",
-      "quote": "înstrăinarea unei locuințe în cadrul procedurii de partaj nu constituie motive de excludere de la accesul la o locuință socială",
+      "text": "Eligibilitatea mai largă și menținerea contractelor după partaj pot prelungi așteptarea altor solicitanți; proiectul nu prevede locuințe sau resurse suplimentare pentru cererea astfel extinsă.",
+      "article": "art. I și II",
+      "quote": "nu încetează ca urmare a finalizării procedurii de partaj, dacă beneficiarul dovedește",
+      "lawQuote": "numai până la data finalizării partajului prin una dintre modalitățile prevăzute de lege.",
       "weight": 1
     },
     {
-      "text": "Condiția nouă „în urma separării de agresor” nu este definită în lege, ceea ce poate duce la cerințe birocratice abuzive (de exemplu, dovada divorțului definitiv).",
-      "article": "art. I pct. 1",
-      "quote": "victimele violenței domestice care, în urma separării de agresor, nu beneficiază în mod efectiv de folosința unei locuințe pentru sine",
+      "text": "Noul alin. (2¹) nu trimite la condiția separării de agresor din alin. (2); formularea permite disputa dacă instituie o excepție distinctă, accesibilă și victimelor care nu îndeplinesc această condiție.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "În cazul victimelor violenței domestice, finalizarea procedurii de partaj",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. I și art. II ar trebui unificate și clarificate pentru a preciza că lipsa folosinței privește o altă locuință, a limita derogarea de la vânzare la partaj sau separare și a stabili în lege modul de dovedire și verificare.",
+    "text": "Definiți în alin. (2), cu aplicare expresă la alin. (2¹) și art. II, lipsa unei alte locuințe utilizabile, probele și reevaluarea, legați ambele alineate de separarea de agresor și limitați derogarea privind înstrăinarea la situații justificate de violență sau partaj; rămâne presiunea asupra fondului locativ disponibil.",
     "removes": [
       0,
       1,
-      2,
-      3,
-      4
+      3
     ],
     "levelAfter": "green",
     "scoreAfter": 0.8
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

@@ -1,0 +1,52 @@
+{
+  "slug": "plx-757-2026",
+  "billId": "Pl-x 757/2026",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:35:36.579Z",
+  "inputHash": "9a237b79c8d7",
+  "riskScore": 4,
+  "input": {
+    "textChars": 1289,
+    "memoChars": 18604,
+    "baseline": {
+      "file": "data/baseline/plx-757-2026.json",
+      "key": "75c3ee600e5c9cfd",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul urmărește acces egal la burse, dar nu îl pune efectiv în practică: intervine asupra unui articol abrogat și fundamentează incomplet finanțarea extinderii.",
+  "good": [],
+  "bad": [
+    {
+      "text": "Art. 108 este abrogat din 1 septembrie 2025. Modificarea alin. (1) și abrogarea fostului alin. (15) nu refac cadrul legal și nu asigură elevilor bursele urmărite.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "Articolul 108 din Legea învățământului preuniversitar nr. 198/2023, publicată în Monitorul Oficial al României, Partea I, nr. 613 din 05 iulie 2023",
+      "lawQuote": "Articolul 108, Sectiunea a 4-a, Capitolul VIII, Titlul I a fost abrogat de Articolul LV din LEGEA nr. 141 din 25 iulie 2025",
+      "weight": 3
+    },
+    {
+      "text": "Extinderea urmărită nu are costul total și finanțarea precizate: estimarea acoperă numai meritul, fără reziliență și fără bursele sociale pentru elevii care plătesc taxe, ceea ce riscă să lase drepturi neacoperite.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "Elevii de la cursurile cu frecvență de zi din învățământul preuniversitar de stat, particular și confesional obligatoriu beneficiază de burse.",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți articolul unic prin raportare la regimul burselor efectiv în vigoare, precizând beneficiarii și condițiile extinderii, cu estimarea integrală a costurilor și indicarea sursei de finanțare.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

@@ -1,151 +1,123 @@
 {
   "slug": "plx-561-2026",
   "billId": "PL-x 561/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:56:21.055Z",
-  "inputHash": "ada2ef8dd832",
-  "riskScore": 6,
-  "summary": "Un scop legitim, colectarea amenzilor de la șoferii străini, dar textul are contradicții și goluri în aproape toate alineatele, deci nu e o lege bună cu o singură prevedere stricată.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:24:31.964Z",
+  "inputHash": "9c304c960547",
+  "riskScore": 7,
+  "input": {
+    "textChars": 3401,
+    "memoChars": 7754,
+    "baseline": {
+      "file": "data/baseline/plx-561-2026.json",
+      "key": "c56db6bfa932858f",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul are măsuri utile pentru recuperarea amenzilor, dar mecanismul central de reținere a permisului și regulile sale de aplicare au probleme multiple, care cer o rescriere substanțială.",
   "good": [
     {
-      "text": "Șoferul străin oprit în trafic poate scăpa de reținerea permisului dacă plătește pe loc jumătate din minimul amenzii, la fel ca un român. Statul încasează banii imediat.",
-      "article": "art. unic, art. 111¹ alin. (3)",
-      "quote": "Măsura reținerii permisului de conducere nu se dispune, sau, după caz, încetează imediat, dacă persoana sancționată achită pe loc contravaloarea a jumătate din minimul amenzii prevăzute de lege pentru contravenția săvârșită",
+      "text": "Pentru restanțe, sunt luate în calcul numai amenzile rutiere aplicate în România, definitive, neachitate și neprescrise. Aceste condiții limitează datoriile care pot justifica reținerea.",
+      "article": "art. unic – art. 111¹ alin. (1) lit. a)",
+      "quote": "amenzi contravenționale rutiere definitive și neachitate, pentru care dreptul la executare silită nu este prescris, aplicate anterior pe teritoriul României",
       "weight": 3
     },
     {
-      "text": "Reținerea permisului are o limită de 3 luni. După aceea permisul se restituie chiar dacă datoria nu e plătită, deci măsura nu poate dura la nesfârșit.",
-      "article": "art. unic, art. 111¹ alin. (4)",
-      "quote": "la prezentarea dovezii achitării integrale a sumelor datorate sau la expirarea termenului de 3 luni de la data reținerii",
+      "text": "Plata sau garanția prevăzută oprește imediat măsura. Pentru reținerile de la alin. (1), permisul se restituie și fără plată după 3 luni, inclusiv prin reprezentant, limitând durata și dificultatea recuperării.",
+      "article": "art. unic – art. 111¹ alin. (3) și (4)",
+      "quote": "la prezentarea dovezii achitării integrale a sumelor datorate sau la expirarea termenului de 3 luni de la data reținerii.",
+      "weight": 3
+    },
+    {
+      "text": "Leagă încetarea reținerii de achitarea restanțelor și permite intervenția la frontieră, creând o pârghie concretă pentru recuperarea amenzilor datorate bugetului.",
+      "article": "art. unic – art. 111¹ alin. (1) lit. a), alin. (2) și (3)",
+      "quote": "Măsura se dispune până la achitarea integrală a debitelor.",
       "weight": 2
     },
     {
-      "text": "Amenzile vechi contează doar dacă sunt definitive, neplătite și încă executabile. Amenzile contestate în instanță sau prescrise nu pot duce la reținerea permisului.",
-      "article": "art. unic, art. 111¹ alin. (1) lit. a)",
-      "quote": "amenzi contravenționale rutiere definitive și neachitate, pentru care dreptul la executare silită nu este prescris, aplicate anterior pe teritoriul României",
+      "text": "Baza comună MAI–Finanțe, actualizată în timp real, poate permite verificarea rapidă a restanțelor și plăților, reducând verificările fragmentate și riscul solicitării unor sume deja achitate.",
+      "article": "art. unic – art. 111¹ alin. (6)",
+      "quote": "o bază de date electronică comună, actualizată în timp real, accesibilă agenților constatatori, pentru verificarea istoricului contravențional al nerezidenților.",
       "weight": 2
     },
     {
-      "text": "Cine vrea să conteste amenda poate depune o garanție în loc să plătească. Astfel păstrează dreptul de a merge în instanță și își păstrează și permisul.",
-      "article": "art. unic, art. 111¹ alin. (1) lit. b)",
-      "quote": "depunerea unei garanții echivalente sumei amenzii, în cazul în care intenționează să conteste procesul-verbal de contravenție",
+      "text": "Păstrează cuantumul redus de jumătate din minimul amenzii și permite depunerea unei garanții pentru evitarea reținerii, fără a obliga șoferul să achite definitiv amenda pe care intenționează să o conteste.",
+      "article": "art. unic – art. 111¹ alin. (3)",
+      "quote": "contravaloarea a jumătate din minimul amenzii prevăzute de lege pentru contravenția săvârșită ori depune garanția echivalentă acesteia",
       "weight": 2
     },
     {
-      "text": "Firmele de închiriere și leasing nu mai plătesc amenzile clienților străini dacă îl indică pe cel care a condus. Amenda ajunge la vinovatul real.",
-      "article": "art. unic, art. 111¹ alin. (5)",
-      "quote": "persoana juridică proprietară a vehiculului, inclusiv cea care desfășoară activități de închiriere auto sau leasing, este exonerată de plata oricărei sancțiuni dacă transmite autorităților",
+      "text": "Cere urmărirea șoferului identificat prin instrumentele existente de cooperare internațională și protejează firma proprietară de plata abaterii acestuia, dacă transmite datele cerute în termen.",
+      "article": "art. unic – art. 111¹ alin. (5)",
+      "quote": "Sancțiunea va fi direcționată și executată asupra utilizatorului nerezident, prin intermediul instrumentelor de cooperare internațională în vigoare.",
       "weight": 2
-    },
-    {
-      "text": "Se creează o bază de date comună MAI–Finanțe, cu termen de 6 luni. Polițiștii pot verifica pe loc dacă un străin are amenzi neplătite.",
-      "article": "art. unic, art. 111¹ alin. (6)",
-      "quote": "Ministerul Afacerilor Interne și Ministerul Finanțelor vor operaționaliza o bază de date electronică comună, actualizată în timp real, accesibilă agenților constatatori",
-      "weight": 2
-    },
-    {
-      "text": "Plata doar electronică lasă urme. Riscul de mită sau de bani încasați în numerar și nevărsați la buget scade.",
-      "article": "art. unic, art. 111¹ alin. (3)",
-      "quote": "Plata acestor sume se realizează exclusiv prin instrumente de plată electronică.",
-      "weight": 1
-    },
-    {
-      "text": "Permisul poate fi ridicat și de un reprezentant împuternicit. Titularul plecat din țară nu e obligat să revină personal.",
-      "article": "art. unic, art. 111¹ alin. (4)",
-      "quote": "se restituie titularului sau reprezentantului convențional al acestuia de către poliția rutieră, în condițiile stabilite în regulament",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Alin. (1) cere o garanție egală cu toată amenda, iar alin. (3) se mulțumește cu jumătate din minim. Șoferul nu poate ști ce sumă îl scapă de reținere, iar agentul poate alege arbitrar.",
-      "article": "art. unic, art. 111¹ alin. (1) lit. b) și alin. (3)",
-      "quote": "achită pe loc contravaloarea a jumătate din minimul amenzii prevăzute de lege pentru contravenția săvârșită ori depune garanția echivalentă acesteia",
+      "text": "Față de art. 111 actual, neplata devine motiv de reținere pentru orice abatere, fără prag al datoriei. Șoferul pierde imediat dreptul de circulație și documentul, a cărui lipsă poate afecta și conducerea în alte țări.",
+      "article": "art. unic – art. 111¹ alin. (1), (3) și (4)",
+      "quote": "polițistul rutier dispune măsura tehnico-administrativă a reținerii permisului de conducere, eliberând o dovadă înlocuitoare fără drept de circulație",
+      "lawQuote": "la săvârșirea uneia dintre contravențiile prevăzute la art. 100 alin. (3), art. 101 alin. (3), art. 102 alin. (3) și (4) și în situația prevăzută la art. 115 alin. (1);",
       "weight": 3
     },
     {
-      "text": "Alin. (2) spune că permisul se reține până se plătește tot, iar alin. (4) spune că se restituie după 3 luni. Cele două se bat cap în cap, iar durata reținerii e neclară.",
-      "article": "art. unic, art. 111¹ alin. (2) și (4)",
-      "quote": "Măsura se dispune până la achitarea integrală a debitelor.",
+      "text": "Numai nerezidenții suportă această constrângere pentru aceeași abatere și datorie. Diferența ridică probleme de egalitate și, pentru cetățenii UE, de liberă circulație, dacă depășește necesarul recuperării amenzii.",
+      "article": "art. unic – art. 111¹ alin. (1)",
+      "quote": "un conducător de autovehicul care nu are domiciliul sau reședința în România săvârșește o contravenție la regimul rutier",
       "weight": 3
     },
     {
-      "text": "Plata se poate face doar electronic, dar legea nu obligă poliția să aibă POS și nu prevede nimic pentru POS lipsă, fără semnal sau card străin refuzat. Șoferul pierde permisul fără vina lui.",
-      "article": "art. unic, art. 111¹ alin. (3)",
+      "text": "Amenda curentă trebuie plătită sau garantată imediat pentru continuarea conducerii, reducând folosul termenului general de 15 zile. Garanția nu condiționează formal plângerea, dar efectul plângerii asupra reținerii rămâne neclar.",
+      "article": "art. unic – art. 111¹ alin. (1) lit. b), alin. (3) și (4)",
+      "quote": "conducătorul auto refuză achitarea pe loc a amenzii contravenționale curente sau depunerea unei garanții echivalente sumei amenzii, în cazul în care intenționează să conteste procesul-verbal de contravenție.",
+      "weight": 3
+    },
+    {
+      "text": "Garanția are două valori necorelate clar: amenda aplicată și jumătate din minim. Lipsesc reguli specifice despre depunere, administrare, folosire și restituire după anularea amenzii, expunând banii șoferului la blocaje.",
+      "article": "art. unic – art. 111¹ alin. (1) lit. b) și alin. (3)",
+      "quote": "refuză achitarea pe loc a amenzii contravenționale curente sau depunerea unei garanții echivalente sumei amenzii",
+      "weight": 3
+    },
+    {
+      "text": "La frontieră, durata până la plata integrală nu este corelată cu restituirea după 3 luni. Nu e clar dacă trebuie o abatere nouă și cum se recuperează permisul reținut la frontieră, restituirea revenind poliției rutiere.",
+      "article": "art. unic – art. 111¹ alin. (2) și (4)",
+      "quote": "Competența aplicării prevederilor alin.(1) lit.a) revine, în mod corespunzător, și personalului Poliției de Frontieră Române în punctele de trecere a frontierei de stat. Măsura se dispune până la achitarea integrală a debitelor.",
+      "weight": 2
+    },
+    {
+      "text": "Plata exclusiv electronică nu are alternativă pentru lipsa semnalului, defectarea echipamentului sau respingerea cardului. Fără o excepție pentru imposibilitatea tehnică, șoferul riscă reținerea deși dorește să plătească.",
+      "article": "art. unic – art. 111¹ alin. (1) lit. b) și alin. (3)",
       "quote": "Plata acestor sume se realizează exclusiv prin instrumente de plată electronică.",
-      "weight": 3
-    },
-    {
-      "text": "Nu e clar dacă la frontieră permisul se poate reține doar pentru amenzi vechi, fără o abatere nouă. La ieșirea din țară, mașina rămâne blocată, iar permisul rămâne în România 3 luni.",
-      "article": "art. unic, art. 111¹ alin. (2)",
-      "quote": "Competența aplicării prevederilor alin.(1) lit.a) revine, în mod corespunzător, și personalului Poliției de Frontieră Române în punctele de trecere a frontierei de stat.",
-      "weight": 3
-    },
-    {
-      "text": "Măsura se aplică doar nerezidenților, deci și cetățenilor UE. Fără o justificare de proporționalitate, riscă să fie considerată discriminare indirectă contrară dreptului UE.",
-      "article": "art. unic, art. 111¹ alin. (1)",
-      "quote": "În cazul în care un conducător de autovehicul care nu are domiciliul sau reședința în România săvârșește o contravenție la regimul rutier",
       "weight": 2
     },
     {
-      "text": "Și românii din diaspora, cu domiciliul în străinătate, intră sub incidența măsurii. Venind acasă, pot rămâne fără permis în condiții în care un rezident nu ar păți asta.",
-      "article": "art. unic, art. 111¹ alin. (1)",
-      "quote": "care nu are domiciliul sau reședința în România",
+      "text": "Exonerarea firmei de plata oricărei sancțiuni este prea largă: poate fi invocată și pentru încălcări proprii ale proprietarului, deși identificarea șoferului ar trebui să privească doar răspunderea pentru abaterea acestuia.",
+      "article": "art. unic – art. 111¹ alin. (5)",
+      "quote": "este exonerată de plata oricărei sancțiuni dacă transmite autorităților, în termenul prevăzut de lege, datele de identificare ale utilizatorului nerezident care a condus vehiculul.",
       "weight": 2
     },
     {
-      "text": "Reținerea permisului se poate aplica pentru orice abatere, oricât de mică, dacă șoferul nu plătește pe loc. Măsura poate fi disproporționată față de fapta comisă.",
-      "article": "art. unic, art. 111¹ alin. (1)",
-      "quote": "săvârșește o contravenție la regimul rutier, polițistul rutier dispune măsura tehnico-administrativă a reținerii permisului de conducere",
+      "text": "Reținerile pot începe înaintea bazei comune, pentru care se acordă 6 luni. Lipsesc reguli tranzitorii și un termen pentru adaptarea regulamentului de restituire, ceea ce poate produce verificări și practici neuniforme.",
+      "article": "art. unic – art. 111¹ alin. (4) și (6)",
+      "quote": "În termen de 6 luni de la intrarea în vigoare a prezentei legi, Ministerul Afacerilor Interne și Ministerul Finanțelor vor operaționaliza o bază de date electronică comună",
       "weight": 2
     },
     {
-      "text": "Șoferul primește o dovadă fără drept de a conduce, oriunde ar fi, chiar pe autostradă. Legea nu spune ce se întâmplă cu mașina, pasagerii sau o mașină închiriată.",
-      "article": "art. unic, art. 111¹ alin. (1)",
-      "quote": "eliberând o dovadă înlocuitoare fără drept de circulație, dacă este îndeplinită cel puțin una dintre următoarele condiții",
+      "text": "Baza vizează istoricul contravențional fără limite specifice de conținut și păstrare sau o procedură rapidă pentru erorile care pot bloca permisul. Normele generale de protecție a datelor rămân aplicabile.",
+      "article": "art. unic – art. 111¹ alin. (6)",
+      "quote": "o bază de date electronică comună, actualizată în timp real, accesibilă agenților constatatori, pentru verificarea istoricului contravențional al nerezidenților.",
       "weight": 2
-    },
-    {
-      "text": "Amenda curentă nu e definitivă, dar se cer bani pe loc. Nu se spune cine păstrează garanția, cum se restituie dacă amenda e anulată sau cum se leagă de art. 118.",
-      "article": "art. unic, art. 111¹ alin. (1) lit. b)",
-      "quote": "conducătorul auto refuză achitarea pe loc a amenzii contravenționale curente",
-      "weight": 2
-    },
-    {
-      "text": "Baza de date are 6 luni pentru a fi gata, dar reținerea pentru amenzi vechi se aplică imediat. Până atunci, verificările se fac pe date incomplete și apar erori.",
-      "article": "art. unic, art. 111¹ alin. (6)",
-      "quote": "În termen de 6 luni de la intrarea în vigoare a prezentei legi",
-      "weight": 2
-    },
-    {
-      "text": "Baza de date nu are reguli privind protecția datelor personale, corectarea erorilor sau actualizarea plăților. Un străin cu amenda plătită poate fi totuși oprit.",
-      "article": "art. unic, art. 111¹ alin. (6)",
-      "quote": "actualizată în timp real, accesibilă agenților constatatori, pentru verificarea istoricului contravențional al nerezidenților",
-      "weight": 2
-    },
-    {
-      "text": "Alin. (4) prevede restituirea doar la plata integrală sau după 3 luni. Nu menționează depunerea garanției, deși alin. (3) spune că și ea oprește măsura.",
-      "article": "art. unic, art. 111¹ alin. (3) și (4)",
-      "quote": "la prezentarea dovezii achitării integrale a sumelor datorate",
-      "weight": 1
-    },
-    {
-      "text": "Restituirea permisului depinde de un regulament care nu are termen de modificare. Nu e prevăzută trimiterea permisului prin poștă către un titular aflat deja în străinătate.",
-      "article": "art. unic, art. 111¹ alin. (4)",
-      "quote": "de către poliția rutieră, în condițiile stabilite în regulament",
-      "weight": 1
-    },
-    {
-      "text": "Scutirea firmelor trimite la un termen „prevăzut de lege” nedefinit. Amenda e mutată pe mecanisme internaționale pe care chiar expunerea de motive le numește greoaie, deci poate rămâne neîncasată.",
-      "article": "art. unic, art. 111¹ alin. (5)",
-      "quote": "Sancțiunea va fi direcționată și executată asupra utilizatorului nerezident, prin intermediul instrumentelor de cooperare internațională în vigoare.",
-      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 22,
-    "verified": 22
+    "checked": 15,
+    "verified": 15,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

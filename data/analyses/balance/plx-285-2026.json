@@ -2,9 +2,9 @@
   "slug": "plx-285-2026",
   "billId": "Pl-x 285/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-30T09:04:50.578Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:50:01.484Z",
   "inputHash": "7180abd715d3",
   "riskScore": 7.3,
   "input": {
@@ -12,93 +12,135 @@
     "memoChars": 5268,
     "baseline": "no-acts"
   },
-  "summary": "Un obiectiv legitim de protecție a minorilor, dar redactat atât de vag și disproporționat încât riscă abuzuri penale, cenzură și blocaje în piața unică UE.",
+  "summary": "O lege cu măsuri utile de protecție și educație, dar cu probleme majore în mai multe articole, care cer o revizuire amplă.",
   "good": [
     {
-      "text": "Interzice ca verificarea vârstei să creeze baze de date biometrice sau să fie folosită pentru profilare și impune respectarea regulilor de protecție a datelor.",
-      "article": "art. 3 alin. (3), art. 1¹ lit. d)",
-      "quote": "Sistemele prevăzute la alin.(1) nu pot conduce la crearea de baze de date biometrice și nu pot fi utilizate în scop de profilare, fiind supuse strict regulilor prevăzute de legislația privind protecția datelor cu caracter personal.",
-      "weight": 2
+      "text": "Verificarea vârstei trebuie să fie proporțională, să limiteze datele colectate și să evite bazele biometrice și profilarea; normele necesită avizul autorității pentru protecția datelor.",
+      "article": "art. 1¹ lit. d) și art. 3",
+      "quote": "nu pot conduce la crearea de baze de date biometrice și nu pot fi utilizate în scop de profilare",
+      "weight": 3
     },
     {
-      "text": "Obligă platformele să instituie mecanisme de raportare prioritară și să soluționeze în cel mult 24 de ore sesizările despre conținut cu risc extrem, precum suicidul sau automutilarea, când e implicat un minor.",
-      "article": "art. 4 alin. (1) lit. a), alin. (2)",
-      "quote": "Furnizorii instituie mecanisme de raportare prioritară a conținutului cu risc extrem, care se soluționează în termen de maximum 24 de ore atunci când este implicat un minor.",
-      "weight": 2
-    },
-    {
-      "text": "Introduce în programa școlară obligatorie cursuri despre riscurile psihologice din mediul digital, funcționarea algoritmilor și protecția sănătății mintale online.",
+      "text": "Educația digitală devine obligatorie în școală, incluzând riscurile psihologice, influența algoritmilor și protejarea sănătății mintale.",
       "article": "art. 6",
       "quote": "Ministerul Educației introduce în curricula școlară obligatorie programe privind:",
+      "weight": 3
+    },
+    {
+      "text": "Platformele trebuie să intervină asupra conținutului care promovează suicidul, automutilarea și violența extremă, oferind o bază concretă pentru protejarea minorilor.",
+      "article": "art. 4 alin. (1) lit. a)–b)",
+      "quote": "Furnizorii de servicii de rețele sociale au obligația de a preveni și de a elimina cu celeritate conținuturile care:",
+      "weight": 3
+    },
+    {
+      "text": "Sesizările despre conținut cu risc extrem primesc prioritate și trebuie soluționate în maximum 24 de ore când este implicat un minor.",
+      "article": "art. 4 alin. (2)",
+      "quote": "se soluționează în termen de maximum 24 de ore atunci când este implicat un minor",
       "weight": 2
     },
     {
-      "text": "Reglementează interzicerea telefoanelor mobile în timpul programului școlar, permițând însă școlilor să stabilească excepții pentru nevoile educaționale speciale și interesul superior al copilului.",
-      "article": "art. 7",
-      "quote": "Utilizarea telefoanelor mobile în unitățile de învățământ preuniversitar este interzisă în timpul programului școlar, cu excepțiile stabilite prin regulamentul intern, cu respectarea interesului superior al copilului și a nevoilor educaționale speciale.",
-      "weight": 1
+      "text": "Refuzarea conturilor și suspendarea celor existente sub 15 ani pot reduce expunerea copiilor mici la riscurile rețelelor sociale care intră sub interdicție.",
+      "article": "art. 2 alin. (1)–(2)",
+      "quote": "au obligația de a refuza crearea de conturi pentru persoanele cu vârsta sub 15 ani",
+      "weight": 2
     },
     {
-      "text": "Obligă reclamele la rețelele sociale să includă un avertisment vizibil că utilizarea excesivă poate afecta sănătatea mintală a minorilor.",
+      "text": "Limitarea telefoanelor în timpul școlii poate reduce distragerea atenției; regulamentele trebuie să respecte interesul copilului și nevoile educaționale speciale.",
+      "article": "art. 7",
+      "quote": "cu excepțiile stabilite prin regulamentul intern, cu respectarea interesului superior al copilului și a nevoilor educaționale speciale",
+      "weight": 2
+    },
+    {
+      "text": "Publicitatea pentru rețele sociale trebuie să avertizeze despre efectele utilizării excesive asupra sănătății mintale a minorilor.",
       "article": "art. 5 alin. (1)",
-      "quote": "„Utilizarea excesivă poate afecta sănătatea mintală a minorilor.”",
+      "quote": "Utilizarea excesivă poate afecta sănătatea mintală a minorilor.",
+      "weight": 2
+    },
+    {
+      "text": "Pentru neglijența parentală vizată se cer cumulativ expunere gravă, repetată, nesupravegheată și consecințe dovedite; simpla utilizare a rețelelor nu este suficientă.",
+      "article": "art. 9 alin. (1)",
+      "quote": "Expunerea gravă, repetată și nesupravegheată a minorului la rețele sociale, cu consecințe dovedite asupra sănătății sau dezvoltării acestuia",
+      "weight": 2
+    },
+    {
+      "text": "Aplicarea generală este amânată șase luni, iar articolul despre neglijența parentală trei ani, oferind timp pentru pregătire și adaptare.",
+      "article": "art. 9 alin. (2) și art. 10",
+      "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Permite cercetarea penală a părinților pentru „expunerea gravă, repetată și nesupravegheată” a copilului la rețele sociale, fără o infracțiune clară în Codul penal, încălcând previzibilitatea legii penale.",
-      "article": "art. 9 alin. (1)",
-      "quote": "Expunerea gravă, repetată și nesupravegheată a minorului la rețele sociale, cu consecințe dovedite asupra sănătății sau dezvoltării acestuia, poate constitui formă de neglijență, în condițiile Codului penal.",
+      "text": "ANCOM poate sancționa orice obligație încălcată, până la 3% din cifra globală ori suspendarea activității, fără fapte și destinatari clar delimitați, criterii de individualizare sau durată maximă a suspendării.",
+      "article": "art. 8",
+      "quote": "Încălcarea obligațiilor prevăzute de prezenta lege atrage, după caz:",
       "weight": 3
     },
     {
-      "text": "Prevede amenzi de până la 3% din cifra de afaceri globală sau suspendarea activității pentru orice încălcare a legii, fără a defini faptele, cine răspunde sau criterii de proporționalitate, și trimite vag la răspunderea penală.",
-      "article": "art. 8, art. 4 alin. (3)",
-      "quote": "a) amendă de până la 3% din cifra de afaceri globală;",
+      "text": "Obligația de prevenire și eliminare a conținutului definit larg poate încuraja supravegherea generală și ștergerea excesivă, inclusiv a materialelor educative ori de sprijin; există risc de conflict cu dreptul UE.",
+      "article": "art. 1¹ lit. c) și art. 4 alin. (1)–(2)",
+      "quote": "au obligația de a preveni și de a elimina cu celeritate conținuturile care:",
       "weight": 3
     },
     {
-      "text": "Blochează complet accesul sub 15 ani și suspendă conturile existente fără opțiunea acordului părinților, fără perioadă de tranziție și fără procedură de contestare ori reactivare în caz de eroare.",
-      "article": "art. 2 alin. (1)-(2)",
+      "text": "Trimiterile penale nu identifică infracțiunile aplicabile. Art. 9 nu creează singur o infracțiune, dar termenii neclari despre expunere și supraveghere pot favoriza presiuni arbitrare asupra părinților.",
+      "article": "art. 4 alin. (3) și art. 9 alin. (1)",
+      "quote": "poate constitui formă de neglijență, în condițiile Codului penal",
+      "weight": 3
+    },
+    {
+      "text": "Interdicția sub 15 ani nu permite acordul parental și nu diferențiază riscurile serviciilor vizate; poate restrânge excesiv exprimarea, informarea, socializarea și deciziile familiei.",
+      "article": "art. 2 alin. (1)–(2)",
       "quote": "Conturile existente aparținând persoanelor care nu au împlinit vârsta de 15 ani se suspendă până la împlinirea vârstei legale.",
       "weight": 3
     },
     {
-      "text": "Deleagă către ANCOM stabilirea verificării vârstei pentru toți utilizatorii, fără termen, metode, durate de păstrare a datelor sau căi de atac în lege, riscând identificarea generalizată a adulților online.",
-      "article": "art. 3 alin. (1)-(2)",
-      "quote": "Sistemele de verificare a vârstei se stabilesc prin norme emise de Autoritatea Națională pentru Administrare și Reglementare în Comunicații, cu avizul Autorității Naționale de Supraveghere a Prelucrării Datelor cu Caracter Personal",
+      "text": "Verificarea vârstei îi privește și pe adulți. Datele cerute, păstrarea lor și corectarea erorilor nu sunt precizate; garanții esențiale rămân pentru normele ANCOM, fără termen de adoptare.",
+      "article": "art. 1¹ lit. d) și art. 3",
+      "quote": "Furnizorii de servicii de rețele sociale au obligația de a implementa sisteme eficiente și proporționale de verificare a vârstei utilizatorilor.",
       "weight": 3
     },
     {
-      "text": "Obligă platformele să „prevină” conținut definit vag („exploatează vulnerabilitatea psihologică”, „violența extremă”), încurajând monitorizarea generală și cenzura excesivă a conținutului jurnalistic ori educațional.",
-      "article": "art. 4 alin. (1), art. 1¹ lit. c)",
-      "quote": "Furnizorii de servicii de rețele sociale au obligația de a preveni și de a elimina cu celeritate conținuturile care:",
-      "weight": 2
+      "text": "Obligațiile platformelor și puterile ANCOM nu sunt coordonate cu regulile UE pentru serviciile din alte state, ceea ce creează risc de suprapunere a competențelor și de restricții naționale incompatibile.",
+      "article": "art. 2 alin. (1), art. 3–4 și art. 8",
+      "quote": "Furnizorii de servicii de rețele sociale care își desfășoară activitatea pe territoriul României",
+      "weight": 3
     },
     {
-      "text": "Impune eticheta „Nerecomandat minorilor sub 13 ani” pe telefoane și pe orice dispozitiv conectat la internet (laptopuri, routere, ceasuri, electrocasnice), fără a stabili cine răspunde și creând bariere în piața unică UE.",
+      "text": "Avertismentul pe toate dispozitivele conectate la internet vizează și echipamente fără legătură cu rețelele sociale; nu indică responsabilul și poate impune costuri și bariere comerciale nejustificate în UE.",
       "article": "art. 5 alin. (2)",
       "quote": "Ambalajele telefoanelor mobile și ale dispozitivelor conectate la internet vor include mențiunea:",
       "weight": 2
     },
     {
-      "text": "Include orice serviciu cu profiluri și interacțiune (forumuri, jocuri), dar scutește automat serviciile „fără scop lucrativ” și „platformele educaționale” nedefinite, indiferent de riscurile reale și distorsionând concurența.",
-      "article": "art. 1¹ lit. a), art. 2 alin. (3)",
+      "text": "Definiția poate cuprinde forumuri și jocuri, iar excepțiile educaționale și nelucrative sunt neclare; servicii cu riscuri similare pot primi tratamente diferite doar după scopul comercial.",
+      "article": "art. 1¹ lit. a) și art. 2 alin. (3)",
       "quote": "Dispozițiile alin.(1) și (2) nu se aplică platformelor educaționale, enciclopediilor online și serviciilor digitale fără scop lucrativ.",
       "weight": 2
     },
     {
-      "text": "Nu fixează termene pentru normele ANCOM și programa școlară înainte de aplicarea în 6 luni, ignoră regulile UE de competență pentru platformele din alte state (DSA) și conține erori de numerotare și redactare.",
-      "article": "art. 1¹, art. 2 alin. (1), art. 3 alin. (2), art. 6, art. 10",
-      "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
-      "weight": 1
+      "text": "După termenul general de șase luni, conturile sub 15 ani se suspendă. Lipsesc reguli speciale pentru contestarea unei vârste greșite, păstrarea datelor și reactivare; suspendarea nu impune ștergerea contului.",
+      "article": "art. 2 alin. (2) și art. 10",
+      "quote": "Conturile existente aparținând persoanelor care nu au împlinit vârsta de 15 ani se suspendă până la împlinirea vârstei legale.",
+      "weight": 2
+    },
+    {
+      "text": "Interdicția telefoanelor acoperă întregul program școlar, inclusiv pauzele; accesul pentru urgențe, sănătate sau activități didactice depinde de regulamente locale, fără excepții minime explicite.",
+      "article": "art. 7",
+      "quote": "Utilizarea telefoanelor mobile în unitățile de învățământ preuniversitar este interzisă în timpul programului școlar, cu excepțiile stabilite prin regulamentul intern",
+      "weight": 2
+    },
+    {
+      "text": "Educația digitală și controlul platformelor cer pregătire, timp și resurse. Proiectul nu stabilește finanțarea și pașii de aplicare, iar impactul bugetar declarat neutru nu este susținut prin calcule.",
+      "article": "art. 3, art. 6 și art. 8 alin. (2)",
+      "quote": "Ministerul Educației introduce în curricula școlară obligatorie programe privind:",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 13,
-    "verified": 13,
+    "checked": 20,
+    "verified": 20,
     "lawChecked": 0,
     "lawVerified": 0
   }

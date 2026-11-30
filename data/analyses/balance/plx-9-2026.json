@@ -1,134 +1,167 @@
 {
   "slug": "plx-9-2026",
   "billId": "PL-x 9/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:41:03.441Z",
-  "inputHash": "a8ebbeb47407",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:39:10.611Z",
+  "inputHash": "1e40ff5b6787",
   "riskScore": 6.7,
-  "summary": "Un pachet fiscal cu câteva scopuri legitime, dar afectat de vicii grave în aproape fiecare măsură: neconstituționalitate procedurală, taxare retroactivă, termene imposibile și reguli arbitrare.",
+  "input": {
+    "textChars": 20913,
+    "memoChars": 53291,
+    "baseline": {
+      "file": "data/baseline/plx-9-2026.json",
+      "key": "a70d53b24fab1800",
+      "articlesShown": 12,
+      "truncated": false
+    }
+  },
+  "summary": "Aprobă măsuri fiscale deja aplicabile prin OUG, cu beneficii pentru colectare și conformare, dar cu mai multe probleme serioase și distincte, care nu se rezolvă prin eliminarea unei singure prevederi.",
   "good": [
     {
-      "text": "Suspendă până la 1 noiembrie 2026 amenzile pentru lipsa codului QR și a noilor date pe bonul fiscal, protejând firmele care nu s-au putut conforma din motive tehnice.",
-      "article": "art. IV",
-      "quote": "numărul de identificare al bonului, precum și, sub formă de cod QR, datele prevăzute la art. 4 alin. (2¹) din aceeași ordonanță de urgență, se suspendă până la data de 1 noiembrie 2026.",
+      "text": "Menține taxarea, autorizarea și timbrarea tutunului de mestecat și nazal, introduse prin OUG. Aceste măsuri permit colectarea accizelor și controlul produselor comercializate.",
+      "article": "art. unic; OUG, art. I pct. 8, 10–12, 16, 19–20",
+      "quote": "trebuie să se autorizeze la autoritatea competentă, potrivit prevederilor din normele metodologice.",
+      "lawQuote": "g) tutunuri pentru mestecat și tutunuri pentru uz nazal de la codul NC 2403 99 10 00.",
+      "weight": 3
+    },
+    {
+      "text": "Suspendă până la 1 noiembrie 2026 sancțiunile pentru lipsa codului beneficiarului, a numărului bonului și a codului QR, oferind comercianților timp pentru adaptarea caselor de marcat.",
+      "article": "OUG, art. IV",
+      "quote": "se suspendă până la data de 1 noiembrie 2026.",
       "weight": 2
     },
     {
-      "text": "Clarifică faptul că vânzarea vinului liniștit de către micii producători către antrepozite fiscale nu declanșează plata accizei, evitând blocajele comerciale și dubla taxare.",
-      "article": "art. I pct. 3",
-      "quote": "nu se consideră eliberare pentru consum, comercializarea de către micii producători independenți către antrepozite fiscale a vinurilor liniștite realizate de aceștia și deplasate din spațiul lor de producție către antrepozite fiscale.",
+      "text": "Limitează eliberările masive de țigarete înaintea majorării accizei și cere diferența de taxă pentru depășirea plafonului. Mecanismul reduce avantajul fiscal al aprovizionării anticipate.",
+      "article": "OUG, art. I pct. 1, 15 și 17; art. V alin. (1) lit. b)",
+      "quote": "plata unei sume egale cu diferența între acciza aplicată anterior majorării și acciza majorată, aferentă cantității de țigarete eliberate pentru consum peste limita stabilită",
+      "lawQuote": "să nu elibereze pentru consum o cantitate de țigarete care să depășească cu mai mult de 10% media eliberărilor pentru consum din ultimele 12 luni calendaristice",
       "weight": 2
     },
     {
-      "text": "Supune tutunul de mestecat și cel nazal accizării, autorizării și timbrării, aducând venituri la buget și reducând vânzarea necontrolată a unor produse nocive.",
-      "article": "art. I pct. 8 și 11",
-      "quote": "Produsele accizabile prevăzute la art. 439 alin. (2) lit. a) și g) pot fi comercializate pe territoriul României numai dacă acestea sunt marcate conform prevederilor prezentului articol.",
+      "text": "Menține pentru micii viticultori taxarea la comercializarea vinului și exceptarea livrărilor către antrepozite fiscale. Acciza nu blochează astfel banii în vinul încă nevândut sau transferat pentru antrepozitare.",
+      "article": "OUG, art. I pct. 2–3",
+      "quote": "nu se consideră eliberare pentru consum, comercializarea de către micii producători independenți către antrepozite fiscale a vinurilor liniștite realizate de aceștia",
+      "lawQuote": "În cazul vinurilor liniștite realizate de micii producători independenți, eliberare pentru consum se consideră atunci când vinul liniștit realizat de micii producători independenți este comercializat.",
       "weight": 2
     },
     {
-      "text": "Împiedică firmele să elibereze artificial cantități mari de țigarete imediat înaintea creșterii accizelor, protejând bugetul de pierderi de venituri fiscale.",
-      "article": "art. I pct. 1 și 17",
-      "quote": "să nu elibereze pentru consum o cantitate de țigarete care să depășească cu mai mult de 10% media eliberărilor pentru consum din ultimele 12 luni calendaristice, anterioare perioadei controlate",
-      "weight": 2
-    },
-    {
-      "text": "Înființează un registru electronic centralizat al sancțiunilor pentru produse accizabile nemarcate, facilitând colaborarea între Vamă, ANAF și Poliție contra contrabandei.",
-      "article": "art. I pct. 18",
-      "quote": "Se înființează Registrul electronic de evidență centralizată a sancțiunilor aplicate în temeiul art. 449 alin. (2) lit. k) și ț), administrat de Autoritatea Vamală Română.",
-      "weight": 2
-    },
-    {
-      "text": "Permite deducerea costului timbrelor din acciză și restituirea accizei plătite pentru produsele exportate sau livrate în alte state UE, evitând dubla impozitare.",
-      "article": "art. I pct. 9 și 13",
+      "text": "Păstrează deducerea costului timbrelor și restituirea accizei pentru livrările în UE sau exporturile din antrepozite, extinse prin OUG la tutunul de mestecat și nazal. Reduce costurile suplimentare ale operatorilor.",
+      "article": "OUG, art. I pct. 9, 11 și 13",
       "quote": "accizele nearmonizate aferente, virate la bugetul de stat, pot fi restituite la solicitarea antrepozitarilor autorizați care livrează aceste produse în alte state membre ori le exportă.",
-      "weight": 1
+      "lawQuote": "Din valoarea accizelor datorate, determinată potrivit alin. (4), se deduce contravaloarea timbrelor utilizate pentru marcarea produselor accizabile prevăzute la art. 439 alin. (2) lit. a) și g).",
+      "weight": 2
     },
     {
-      "text": "Pentru stocurile de tutun de mestecat și nazal aflate pe piață la 15 decembrie 2025, acciza se datorează abia la vânzare, nu imediat, protejând lichiditățile firmelor.",
-      "article": "art. III alin. (1)",
-      "quote": "pentru produsele prevăzute la art. 439 alin. (2) lit. g) din același act normativ, aflate în stoc la data de 15 decembrie 2025, faptul generator și exigibilitatea intervin la data vânzării pe piața internă a produselor.",
-      "weight": 1
+      "text": "Pentru tutunul de mestecat și nazal existent în stoc, acciza devine exigibilă la vânzare. Loturile produse sau importate în UE înainte de 20 mai 2024 beneficiază temporar de exceptarea de la timbrare.",
+      "article": "OUG, art. III alin. (1); art. V alin. (2)",
+      "quote": "faptul generator și exigibilitatea intervin la data vânzării pe piața internă a produselor.",
+      "weight": 2
     },
     {
-      "text": "Amână până la 1 iulie 2026 plafonul pentru eliberarea țigaretelor înainte de scumpirea accizei, oferind firmelor peste șase luni pentru a se pregăti.",
-      "article": "art. V alin. (1) lit. b)",
-      "quote": "prevederile pct. 1, 15 și 17 care intră în vigoare la data de 1 iulie 2026.",
-      "weight": 1
+      "text": "Pentru tutunul încălzit, de mestecat și nazal adus personal din UE, prevede expres taxarea numai în statul cumpărării, dacă sunt îndeplinite condițiile de uz propriu. Protejează cumpărătorul de dubla accizare.",
+      "article": "OUG, art. I pct. 14 — art. 448³ alin. (1)",
+      "quote": "sunt exigibile numai în statul membru în care se achiziționează produsele accizabile.",
+      "weight": 2
+    },
+    {
+      "text": "Registrul centralizat ajută autoritățile să identifice abaterile repetate și să aplice unitar regulile penale de cumul. Aceste reguli există deja; registrul îmbunătățește evidența lor.",
+      "article": "OUG, art. I pct. 18; art. II alin. (2)",
+      "quote": "Se înființează Registrul electronic de evidență centralizată a sancțiunilor aplicate în temeiul art. 449 alin. (2) lit. k) și ț), administrat de Autoritatea Vamală Română.",
+      "lawQuote": "săvârșirea de două sau mai multe ori în decursul unui an a faptelor prevăzute la art. 449 alin. (2) lit. ț), dacă prin cumulare se depășește limita cantitativă prevăzută la lit. m).",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Senatul a adoptat legea ca lege ordinară, deși ordonanța extinde o infracțiune (art. 452 Cod fiscal) pentru tutunul nemarcat, încălcând Constituția care cere lege organică.",
-      "article": "formula de adoptare a Senatului și art. I pct. 19",
+      "text": "Senatul indică adoptarea ca lege ordinară, deși aprobă extinderea unei infracțiuni, materie de lege organică. Există risc de viciu procedural; formula de adoptare nu dovedește singură lipsa majorității necesare.",
+      "article": "formula de adoptare a proiectului; art. unic; OUG, art. I pct. 19",
       "quote": "Acest proiect de lege a fost adoptat de Senat, în ședința din 22 decembrie 2025, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.",
+      "lawQuote": "cu închisoare de la 2 ani la 7 ani, cele prevăzute la lit. a), c), d), h), h^1), l), m) și n).",
       "weight": 3
     },
     {
-      "text": "Obligă micii viticultori să plătească accize până pe 25 ianuarie 2026 pentru vinul vândut între 1 august și 15 decembrie 2025, deși atunci legea nu prevedea plata acestei taxe.",
-      "article": "art. III alin. (2)",
+      "text": "Cere accize inclusiv pentru vinul vândut înainte de 15 decembrie 2025, când introduce regula expresă a taxării la vânzare. Există un risc major de retroactivitate și de pierderi pentru micii producători.",
+      "article": "OUG, art. III alin. (2), coroborat cu art. I pct. 2–3 și art. V alin. (1)",
       "quote": "în perioada 1 august 2025 – 15 decembrie 2025, termenul de plată a accizelor este până la data de 25 ianuarie 2026, inclusiv.",
+      "lawQuote": "În cazul vinurilor liniștite realizate de micii producători independenți, eliberare pentru consum se consideră atunci când vinul liniștit realizat de micii producători independenți este comercializat.",
       "weight": 3
     },
     {
-      "text": "Impune acciza, autorizarea și timbrarea pentru tutunul de mestecat și nazal în 7 zile și infracțiunea la 31 decembrie 2025, fără norme actualizate și fără tranziție pentru stocurile recente.",
-      "article": "art. V alin. (1)–(2)",
-      "quote": "Prin derogare de la prevederile art. 4 alin. (1) din Legea nr. 227/2015, cu modificările și completările ulterioare, prevederile art. I intră în vigoare la data de 15 decembrie 2025",
-      "weight": 3
-    },
-    {
-      "text": "Lasă la latitudinea unui ordin comun AVR–ANAF criteriile pentru «transportul ocazional» din UE, permițând administrației să decidă fără lege când cetățenii datorează accize și riscă amenzi.",
-      "article": "art. I pct. 6, pct. 14 și art. II alin. (1)",
+      "text": "Cumpărăturile repetate din UE pot pierde tratamentul pentru uz propriu chiar fără revânzare, inclusiv la alcool. Criteriile decisive sunt lăsate unui ordin AVR–ANAF, cu risc de taxare arbitrară și conflict cu dreptul UE.",
+      "article": "OUG, art. I pct. 4–7 și 14 — art. 413 alin. (1¹)–(3), art. 448³ alin. (2)–(5); a",
       "quote": "Caracterul ocazional al transportului se stabilește pe baza criteriilor prevăzute prin ordin comun al președintelui Autorității Vamale Române și al președintelui Agenției Naționale de Administrare Fiscală.",
+      "lawQuote": "sunt destinate pentru uzul său propriu doar în măsura în care transportul în România din alte state membre al produselor accizabile are caracter ocazional",
       "weight": 3
     },
     {
-      "text": "Refuză prezumția de uz propriu dacă transporturile din UE sunt repetate, chiar sub limitele legale, penalizând cetățenii care fac cumpărături personale frecvente de alcool sau tutun.",
-      "article": "art. I pct. 4 și 14",
-      "quote": "se consideră că produsele accizabile achiziționate de o persoană fizică sunt destinate pentru uzul său propriu, doar în măsura în care transportul în România din alte state membre a produselor accizabile are caracter ocazional",
+      "text": "Păstrează calificarea automată drept comerț peste praguri, deși pentru accizele armonizate UE cere repere orientative. Pentru tutunul nearmonizat, noile limite pot taxa consumul personal și necesită justificare distinctă.",
+      "article": "OUG, art. I pct. 7 și 14 — art. 413 alin. (3)–(4), art. 448³ alin. (5)–(6)",
+      "quote": "Produsele achiziționate și transportate ocazional în cantități superioare limitelor prevăzute la alin. (3) și destinate consumului în România se consideră a fi achiziționate în scopuri comerciale",
+      "lawQuote": "Produsele achiziționate și transportate ocazional în cantități superioare limitelor prevăzute la alin. (3) și destinate consumului în România se consideră a fi achiziționate în scopuri comerciale",
+      "weight": 3
+    },
+    {
+      "text": "Pentru tutunul de mestecat/nazal nemarcat, aprobă amenzi de 20.000–100.000 lei și închisoare de 2–7 ani, inclusiv pentru deținere ori cumul anual peste prag. Sancțiunile riscă să fie disproporționate față de prejudiciu.",
+      "article": "OUG, art. I pct. 16 și 19; Cod fiscal, art. 449 alin. (3), art. 452 alin. (1) li",
+      "quote": "deținerea de către orice persoană sau comercializarea pe territoriul României a produselor accizabile prevăzute la art. 439 alin. (2) lit. a) și g) supuse marcării",
+      "lawQuote": "Contravențiile prevăzute la alin. (2) se sancționează cu amendă de la 20.000 lei la 100.000 lei, precum și cu:",
       "weight": 2
     },
     {
-      "text": "Menține prezumția automată de scop comercial peste limitele cantitative la alcool și tutun aduse din UE, în conflict cu dreptul UE unde plafoanele sunt doar orientative.",
-      "article": "art. I pct. 7",
-      "quote": "Produsele achiziționate și transportate ocazional în cantități superioare limitelor prevăzute la alin. (3) și destinate consumului în România se consideră a fi achiziționate în scopuri comerciale și, în acest caz, se datorează acciza în România.",
+      "text": "Taxarea, autorizarea și timbrarea încep după șapte zile de la publicare, iar extinderea penală după 23 de zile. Stocurile recente nu au o perioadă de lichidare, iar disponibilitatea normelor și timbrelor nu este garantată.",
+      "article": "OUG, art. I pct. 8–12, 16 și 19–20; art. V alin. (1)–(2)",
+      "quote": "prevederile art. I intră în vigoare la data de 15 decembrie 2025, cu următoarele excepții:",
+      "lawQuote": "Dimensiunea și elementele inscripționate pe timbre sunt stabilite prin normele metodologice.",
       "weight": 2
     },
     {
-      "text": "Impune prin ordonanță de urgență limite stricte (250 g / 800 stick-uri) și prezumție comercială automată pentru produse nearmonizate din UE, riscând restricții nejustificate la libera circulație.",
-      "article": "art. I pct. 14",
-      "quote": "Produsele achiziționate și transportate ocazional în cantități superioare limitelor prevăzute la alin. (5) și destinate consumului în România se consideră a fi achiziționate în scopuri comerciale și, în acest caz, se datorează acciza în România.",
+      "text": "Preambulul nu explică precis urgența tuturor măsurilor, mai ales a plafonului aplicabil abia din iulie 2026. Invocarea interesului public nu este suficientă, singură, pentru justificarea constituțională a unei OUG.",
+      "article": "OUG, preambul; art. I pct. 1, 15 și 17; art. V alin. (1) lit. b)",
+      "quote": "în considerarea faptului că aspectele sus-menționate vizează interesul general public și constituie situații extraordinare a căror reglementare nu poate fi amânată,",
       "weight": 2
     },
     {
-      "text": "Plafonul de +10% față de media ultimelor 12 luni nu are reguli pentru firmele noi, fără istoric, și nici excepții pentru creșteri reale de cerere sau sezonalitate, favorizând operatorii vechi.",
-      "article": "art. I pct. 1, 15 și 17",
-      "quote": "să nu elibereze pentru consum o cantitate de țigarete care să depășească cu mai mult de 10% media eliberărilor pentru consum din ultimele 12 luni calendaristice, anterioare perioadei controlate, în fiecare lună calendaristică din perioada controlată.",
+      "text": "Plafonul lunar de 110% nu stabilește calculul pentru operatorii fără 12 luni de activitate și nu permite ajustări pentru creșteri reale sau sezoniere. Poate bloca firme noi ori în dezvoltare și avantaja operatorii stabili.",
+      "article": "OUG, art. I pct. 1, 15 și 17 — art. 340 alin. (13), art. 449",
+      "quote": "media eliberărilor pentru consum din ultimele 12 luni calendaristice, anterioare perioadei controlate, în fiecare lună calendaristică din perioada controlată.",
+      "lawQuote": "media eliberărilor pentru consum din ultimele 12 luni calendaristice, anterioare perioadei controlate, în fiecare lună calendaristică din perioada controlată.",
       "weight": 2
     },
     {
-      "text": "Nu clarifică dacă indexarea anuală automată a accizei se consideră «stabilită cu minimum 3 luni» înainte și nici baza exactă a diferenței de plată, lăsând loc de litigii fiscale.",
-      "article": "art. I pct. 1 și 17",
-      "quote": "Prevederile alin. (13) se aplică în cazul în care majorarea nivelului accizelor pentru țigarete este stabilită cu minimum 3 luni calendaristice anterior măsurii de majorare.",
+      "text": "Contravenția privește cantitățile sub prag, iar infracțiunea pe cele peste prag: exact 1 kg sau 7 kg rămâne neclar sancționat. Enumerarea categoriilor prin „și” poate crea și dispute privind cumularea lor.",
+      "article": "OUG, art. I pct. 16 și 19 — art. 449 alin. (2) lit. ț), art. 452 alin. (1) lit. ",
+      "quote": "sub limitele prevăzute la art. 452 alin. (1) lit. m).",
+      "lawQuote": "peste limita a 1 kg de tutunuri pentru mestecat care se încadrează la codul NC 2403 99 10 00",
       "weight": 2
     },
     {
-      "text": "Înființează un registru electronic de sancțiuni fără a stabili în lege ce date personale se colectează, cine are acces și cât timp se păstrează, lăsând aceste garanții la un ordin comun.",
-      "article": "art. I pct. 18",
-      "quote": "Modul de organizare și funcționare a Registrului electronic de evidență centralizată a sancțiunilor, precum și raportarea contravențiilor se stabilesc prin ordin comun emis de președintele Autorității Vamale Române",
+      "text": "Registrul sancțiunilor poate influența încadrarea penală, dar legea nu fixează datele colectate, accesul ori durata păstrării. Lăsarea acestor limite ordinului creează risc de utilizare excesivă a datelor.",
+      "article": "OUG, art. I pct. 18 — art. 451¹; art. II alin. (2)",
+      "quote": "Modul de organizare și funcționare a Registrului electronic de evidență centralizată a sancțiunilor, precum și raportarea contravențiilor se stabilesc prin ordin comun",
+      "weight": 2
+    },
+    {
+      "text": "Nu clarifică dacă majorarea este „stabilită” când există formula legală de indexare sau când se publică suma concretă. Plafonul de 110% poate fi aplicat diferit dacă suma este anunțată cu mai puțin de trei luni înainte.",
+      "article": "OUG, art. I pct. 1 — art. 340 alin. (14), coroborat cu art. 342 alin. (1) Cod fi",
+      "quote": "majorarea nivelului accizelor pentru țigarete este stabilită cu minimum 3 luni calendaristice anterior măsurii de majorare.",
+      "lawQuote": "Nivelul accizelor actualizat se publică pe site-ul Ministerului Finanțelor Publice, de regulă până la data de 20 octombrie, dar nu mai târziu de data de 31 decembrie a fiecărui an.",
       "weight": 1
     },
     {
-      "text": "Suspendă amenzile pentru lipsa codului QR abia din decembrie 2025, deși fosta suspendare expirase pe 1 septembrie 2025, lăsând firmele expuse sancțiunilor timp de trei luni.",
-      "article": "art. IV și preambul",
-      "quote": "Având în vedere că, la data de 1 septembrie 2025, a expirat termenul instituit de art.II din Ordonanța de urgență a Guvernului nr. 125/2024",
+      "text": "Formularea care identifică micul producător plătitor este dezordonată, iar art. V alin. (2) se încheie cu o trimitere incompletă. Redactarea trebuie corectată pentru identificarea clară a obligațiilor și excepțiilor.",
+      "article": "OUG, art. I pct. 2; art. V alin. (2)",
+      "quote": "g) în cazul prevăzut la art. 342 alin. (20), micul producător liniștite.",
+      "lawQuote": "g) în cazul prevăzut la art. 342 alin. (20), micul producător independent de vinuri liniștite.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 19
+    "checked": 20,
+    "verified": 20,
+    "lawChecked": 15,
+    "lawVerified": 15
   }
 }

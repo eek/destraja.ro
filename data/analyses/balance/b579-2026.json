@@ -2,9 +2,9 @@
   "slug": "b579-2026",
   "billId": "B579/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-30T08:58:57.120Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:25:35.193Z",
   "inputHash": "4f31c906f0a4",
   "riskScore": 7.3,
   "input": {
@@ -12,28 +12,40 @@
     "memoChars": 4696,
     "baseline": "no-acts"
   },
-  "summary": "Un scop social legitim, dar redactat nefuncțional de la un capăt la altul, cu obligații imposibile pentru primării, finanțare neacoperită și restricții excesive de proprietate.",
+  "summary": "Un sprijin concret pentru prima locuință, afectat de probleme sistemice de finanțare, aplicare și protecție a proprietății, care cer modificarea mai multor articole.",
   "good": [
     {
-      "text": "Limitează sprijinul exclusiv la terenurile din intravilan, evitând încurajarea construcțiilor risipite în afara localităților și costurile uriașe cu extinderea rețelelor în câmp.",
-      "article": "art. 3 alin. (2), art. 6 alin. (1) lit. b)",
-      "quote": "Obligația prevăzută la alin. (1) se aplică exclusiv construcțiilor situate pe terenuri intravilane.",
+      "text": "Racordarea gratuită reduce cheltuielile construirii primei locuințe și facilitează accesul la apă, canalizare, energie și internet.",
+      "article": "art. 2 lit. c), art. 3",
+      "quote": "Autoritățile administrației publice locale, prin primării sau consilii locale, au obligația de a asigura, în mod gratuit, racordarea beneficiarilor la toate utilitățile esențiale.",
+      "weight": 3
+    },
+    {
+      "text": "Termenul obligatoriu și despăgubirea către beneficiar oferă un instrument concret împotriva întârzierilor și compensează așteptarea.",
+      "article": "art. 4",
+      "quote": "În cazul depășirii acestui termen, autoritatea locală are obligația de a achita beneficiarului o despăgubire lunară în cuantum de 500 euro, echivalent în lei, până la finalizarea lucrărilor.",
       "weight": 2
     },
     {
-      "text": "Cere returnarea banilor pentru racordare dacă beneficiarul nu locuiește în casă cel puțin 10 ani, măsură proporțională care descurajează folosirea sprijinului pentru speculă.",
+      "text": "Condiția folosirii ca reședință principală și recuperarea ajutorului la încălcarea ei orientează subvenția spre locuire efectivă și protejează banii publici.",
       "article": "art. 6 alin. (1) lit. c) și alin. (2)",
       "quote": "Nerespectarea obligației prevăzute la alin. (1) lit. c) atrage obligația beneficiarului de a rambursa integral contravaloarea serviciilor de racordare acordate gratuit.",
       "weight": 2
     },
     {
-      "text": "Prevede excepții pentru cazuri de forță majoră, precum decesul sau incapacitatea permanentă, astfel încât familiile aflate în situații grave să nu rămână complet blocate de interdicția de vânzare.",
-      "article": "art. 7 alin. (2)",
-      "quote": "Prin excepție, înstrăinarea este permisă în cazuri de forță majoră, precum decesul beneficiarului sau incapacitatea permanentă a acestuia de a locui în respectivul imobil.",
+      "text": "Limitarea sprijinului la terenurile intravilane evită finanțarea prin acest program a racordării construcțiilor din extravilan.",
+      "article": "art. 3 alin. (2)",
+      "quote": "Obligația prevăzută la alin. (1) se aplică exclusiv construcțiilor situate pe terenuri intravilane.",
+      "weight": 2
+    },
+    {
+      "text": "Pentru gaze, obligația depinde de existența rețelei în localitate, evitând impunerea introducerii gazului într-o localitate fără rețea.",
+      "article": "art. 2 lit. c)",
+      "quote": "energie electrică, gaze naturale (dacă există rețea în localitate) și acces la internet fix.",
       "weight": 1
     },
     {
-      "text": "Acordă un termen de 6 luni de la publicare până la intrarea în vigoare, lăsând autorităților locale un interval de tranziție pentru pregătire.",
+      "text": "Intrarea în vigoare după șase luni oferă autorităților o perioadă de pregătire înainte de aplicarea obligațiilor.",
       "article": "art. 9",
       "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
@@ -41,58 +53,76 @@
   ],
   "bad": [
     {
-      "text": "Obligă primăriile să racordeze gratuit la curent, gaze și internet, rețele pe care nu le controlează, fără limită de cost și fără excepție pentru localitățile fără apă, canalizare sau internet.",
-      "article": "art. 2 lit. c), art. 3 alin. (1)",
-      "quote": "Autoritățile administrației publice locale, prin primării sau consilii locale, au obligația de a asigura, în mod gratuit, racordarea beneficiarilor la toate utilitățile esențiale.",
+      "text": "Racordarea tuturor utilităților este obligatorie fără plafon de cost, distanță sau verificarea necesității; numai gazul are excepție pentru lipsa rețelei. Pot fi necesare extinderi foarte scumpe.",
+      "article": "art. 2 lit. c), art. 3",
+      "quote": "au obligația de a asigura, în mod gratuit, racordarea beneficiarilor la toate utilitățile esențiale.",
       "weight": 3
     },
     {
-      "text": "Împovărează bugetele locale cu o dublă sancțiune automată la întârziere — 500 euro/lună beneficiarului și 1.000 lei/zi penalitate — chiar fără vina primăriei și fără a spune cine încasează penalitatea.",
+      "text": "Aceeași întârziere declanșează 500 euro/lună și 1.000 lei/zi, fără plafon, destinatar al penalității zilnice sau procedură de aplicare; lipsesc exonerările pentru întârzieri neimputabile primăriei.",
       "article": "art. 4 alin. (2), art. 8 alin. (1)",
       "quote": "Nerespectarea termenului prevăzut la art. 4 alin. (1) atrage aplicarea unei penalități în cuantum de 1.000 lei pentru fiecare zi de întârziere, achitată din bugetul local.",
       "weight": 3
     },
     {
-      "text": "Nu indică bani reali și nici estimarea costurilor, ci enumeră surse vagi și trimite la un Fond Național pentru Dezvoltarea Infrastructurii de Locuire pe care legea nici nu îl înființează.",
-      "article": "art. 5 alin. (1) și (2)",
+      "text": "Finanțarea enumeră surse posibile, fără costuri estimate ori alocări certe. Fondul invocat nu are reguli de constituire, alimentare și acces, iar obligațiile locale pot rămâne fără acoperire.",
+      "article": "art. 5",
       "quote": "Autoritățile locale pot solicita sprijin financiar din Fondul Național pentru Dezvoltarea Infrastructurii de Locuire, înființat și administrat de Guvern.",
       "weight": 3
     },
     {
-      "text": "Interzice total vânzarea, donarea sau închirierea casei timp de 10 ani, deși rambursarea costurilor există deja; măsura restrânge excesiv proprietatea și poate bloca obținerea unui credit ipotecar.",
-      "article": "art. 7 alin. (1) și (2)",
+      "text": "Cele 90 de zile curg de la autorizația de construire, fără cerere, documentație ori condiții tehnice definite. Primăriile primesc obligații fără reguli corelative pentru operatori și fără coordonarea procedurilor sectoriale.",
+      "article": "art. 3, art. 4 alin. (1)",
+      "quote": "Racordarea la utilitățile esențiale se realizează în termen de maximum 90 de zile calendaristice de la data eliberării autorizației de construire.",
+      "weight": 3
+    },
+    {
+      "text": "Interdicția de vânzare, donare și închiriere pe 10 ani nu poate fi ridicată expres prin restituirea ajutorului. Excepțiile sunt neclare; poate îngreuna mutarea și creditarea, dar ipoteca nu este interzisă expres.",
+      "article": "art. 6 alin. (2), art. 7",
       "quote": "Locuințele construite în baza acestei legi nu pot fi înstrăinate (vândute, donate sau închiriate) în primii 10 ani de la finalizarea lucrărilor.",
       "weight": 3
     },
     {
-      "text": "Pornește termenul de 90 de zile direct de la autorizația de construire, când casa nu există, fără cerere de racordare, documentație sau obligații pentru proprietar.",
-      "article": "art. 4 alin. (1)",
-      "quote": "Racordarea la utilitățile esențiale se realizează în termen de maximum 90 de zile calendaristice de la data eliberării autorizației de construire.",
+      "text": "Sprijinul nu depinde de venit sau de valoarea locuinței și nu există priorități sociale; bugetul poate subvenționa case scumpe ale unor persoane înstărite, fără prioritate pentru cei vulnerabili.",
+      "article": "art. 3 alin. (1), art. 6 alin. (1)",
+      "quote": "Pot beneficia de prevederile prezentei legi persoanele fizice care îndeplinesc cumulativ următoarele condiții:",
       "weight": 2
     },
     {
-      "text": "Se contrazice la cine poate primi sprijin: un articol cere să nu ai casă acum, altul să nu fi avut niciodată, iar limitarea la cetățeni români poate discrimina cetățenii UE rezidenți.",
-      "article": "art. 1, art. 2 lit. b), art. 6 alin. (1) lit. a)",
-      "quote": "Beneficiar – orice cetățean român care construiește prima locuință pe un teren intravilan și care nu deține, la momentul solicitării, o altă locuință în proprietate;",
+      "text": "Ajutorul este rezervat cetățenilor români; excluderea cetățenilor UE aflați în situații comparabile creează un risc de incompatibilitate cu obligațiile de egalitate de tratament.",
+      "article": "art. 2 lit. b)",
+      "quote": "Beneficiar – orice cetățean român care construiește prima locuință pe un teren intravilan",
       "weight": 2
     },
     {
-      "text": "Lasă legea fără reguli de aplicare timp de 3 luni, deoarece Guvernul are termen de 90 de zile pentru norme abia după intrarea ei în vigoare.",
+      "text": "Definiția privește lipsa unei locuințe în prezent, dar eligibilitatea exclude și foștii proprietari. Criteriul istoric poate exclude inclusiv persoane care au avut doar cote moștenite, fără excepții.",
+      "article": "art. 2 lit. b), art. 6 alin. (1) lit. a)",
+      "quote": "care nu deține, la momentul solicitării, o altă locuință în proprietate;",
+      "weight": 2
+    },
+    {
+      "text": "Obligația de reședință nu are început sau verificare definite. Restituirea integrală nu scade cu anii locuiți, nu are reguli de calcul și nici excepții explicite pentru deces sau incapacitate.",
+      "article": "art. 6 alin. (1) lit. c) și alin. (2), art. 7 alin. (2)",
+      "quote": "se angajează să utilizeze locuința ca reședință principală pentru o perioadă de minimum 10 ani.",
+      "weight": 2
+    },
+    {
+      "text": "Normele pot apărea abia la 90 de zile după intrarea în vigoare, deși obligațiile sunt deja active; primele racordări pot ajunge la termen înainte de existența procedurilor de aplicare.",
       "article": "art. 9, art. 10",
       "quote": "În termen de 90 de zile de la data intrării în vigoare, Guvernul României, prin Ministerul Dezvoltării, va elabora și aproba normele metodologice de aplicare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Conține erori de redactare și neclarități juridice: invocă greșit art. 69 din Constituție, include închirierea în «înstrăinare» și lasă vagă răspunderea penală a primarilor.",
-      "article": "preambul, art. 7 alin. (1), art. 8 alin. (2)",
-      "quote": "Primarul, precum și persoanele cu responsabilități tehnice în cadrul proiectului, pot fi trași la răspundere disciplinară, contravențională sau, după caz, penală, în condițiile legii.",
-      "weight": 1
+      "text": "Scopul promite furnizarea gratuită a utilităților, dar obligația concretă privește racordarea; diferența lasă neclar dacă gratuitatea include consumul și poate genera litigii.",
+      "article": "art. 1, art. 3",
+      "quote": "prin garantarea furnizării gratuite și în termen optim a utilităților esențiale, de către autoritățile administrației publice locale.",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 12,
-    "verified": 12,
+    "checked": 17,
+    "verified": 17,
     "lawChecked": 0,
     "lawVerified": 0
   }

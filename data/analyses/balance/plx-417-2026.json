@@ -1,101 +1,78 @@
 {
   "slug": "plx-417-2026",
   "billId": "Pl-x 417/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:38:01.137Z",
-  "inputHash": "5a802016c161",
-  "riskScore": 4.3,
-  "summary": "Un scop util pentru fermieri, pus în practică printr-o singură literă scrisă vag și fără acordul UE de care are nevoie.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:49:06.457Z",
+  "inputHash": "fe5e0c20f2bf",
+  "riskScore": 5,
+  "input": {
+    "textChars": 8917,
+    "memoChars": 2923,
+    "baseline": {
+      "file": "data/baseline/plx-417-2026.json",
+      "key": "ada5c7f06e18a6fd",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură utilă de lichiditate pentru unele ferme, afectată de lipsa condiționării europene și de reguli de aplicare insuficient de clare.",
   "good": [
     {
-      "text": "Fermierii înregistrați în scopuri de TVA nu mai plătesc dealerului 21% TVA la tractoare și utilaje noi. Taxa se declară și se deduce în același decont, deci nu le mai blochează bani.",
-      "article": "art. unic (art. 331 alin. (2) lit. m) Cod fiscal)",
-      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
+      "text": "Pentru cumpărătorii cu drept integral de deducere, elimină avansarea TVA la echipamentele eligibile, eliberând bani pentru investiții și reducând dezavantajul achizițiilor interne față de cele intracomunitare.",
+      "article": "art. unic – art. 331 alin. (2) lit. m)",
+      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
       "weight": 3
-    },
-    {
-      "text": "Fermierii vor cere mai rar rambursări de TVA, deci au mai puține dosare și controale. ANAF are mai puțină muncă administrativă.",
-      "article": "art. unic (art. 331 alin. (2) lit. m) Cod fiscal)",
-      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
-      "weight": 2
-    },
-    {
-      "text": "Cumpărarea de la un dealer din România devine la fel de avantajoasă ca de la unul din UE, unde fermierul deja nu avansează TVA. Asta ajută firmele locale.",
-      "article": "art. unic (art. 331 alin. (2) lit. m) Cod fiscal)",
-      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
-      "weight": 2
-    },
-    {
-      "text": "Măsura nu scade TVA-ul încasat de stat, ci schimbă doar cine îl declară. Pentru cumpărătorii cu drept integral de deducere, bugetul nu pierde bani.",
-      "article": "art. unic (art. 331 alin. (2) lit. m) Cod fiscal)",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Tractoarele și utilajele agricole nu sunt pe lista UE de bunuri unde se poate aplica taxarea inversă. Fără o aprobare de la Consiliul UE, măsura încalcă Directiva TVA.",
-      "article": "art. unic (art. 331 alin. (2) lit. m) Cod fiscal)",
-      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
+      "text": "Fără o derogare UE aplicabilă, taxarea inversă pentru aceste utilaje contravine Directivei TVA: bunurile nu intră în listele generale permise, iar proiectul nu condiționează aplicarea de autorizarea Consiliului UE.",
+      "article": "art. unic – art. 331 alin. (2) lit. m)",
+      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
       "weight": 3
     },
     {
-      "text": "Nu e clar ce înseamnă „utilaje agricole”, pentru că nu sunt date coduri vamale (NC). Remorcile, dronele sau irigațiile rămân la aprecierea ANAF, cu risc de TVA în plus și penalități.",
-      "article": "art. unic (art. 331 alin. (2) lit. m) Cod fiscal)",
-      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
-      "weight": 3
+      "text": "Nu delimitează «utilaje agricole» și «noi» prin definiții sau clasificări precise. Bunurile demonstrative, recondiționate ori multifuncționale pot genera încadrări diferite și corecții fiscale pentru ambele părți.",
+      "article": "art. unic – art. 331 alin. (2) lit. m), raportat la alin. (4) existent",
+      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
+      "lawQuote": "De aplicarea prevederilor prezentului articol sunt responsabili atât furnizorii, cât și beneficiarii.",
+      "weight": 2
     },
     {
-      "text": "Legea nu are dată de aplicare, termenul de 6 luni cerut de Codul fiscal sau reguli pentru contractele în curs. Nici nu își condiționează aplicarea de aprobarea UE.",
-      "article": "art. unic (lipsă dispoziții tranzitorii)",
+      "text": "Nu stabilește o dată amânată de aplicare care să respecte intervalul de șase luni prevăzut de art. 4 din Codul fiscal; intrarea în vigoare după regula generală poate obliga firmele să adapteze rapid facturarea.",
+      "article": "art. unic – lipsa unei dispoziții privind intrarea în vigoare",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Nu se spune când un utilaj e „nou”. Utilajele demonstrative, recondiționate sau cumpărate și revândute repede pot fi încadrate diferit la control.",
-      "article": "art. unic (art. 331 alin. (2) lit. m) Cod fiscal)",
-      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
+      "text": "Blocajele de numerar și rambursările TVA se pot muta către furnizori. Impactul net asupra fluxurilor bugetare nu este cuantificat; cele 2 milioane EUR invocate provin din ipoteze despre impozitarea profitului.",
+      "article": "art. unic – art. 331 alin. (2) lit. m)",
+      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
       "weight": 2
     },
     {
-      "text": "Câștigul de 2 milioane EUR pe an promis la buget nu decurge din text. Taxarea inversă nu hotărăște în ce țară își înregistrează firmele profitul.",
-      "article": "art. unic (justificare bugetară)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "TVA-ul de recuperat poate trece de la fermieri la distribuitori, care plătesc în continuare TVA la propriile cheltuieli. Problema se mută, nu dispare.",
-      "article": "art. unic (art. 331 alin. (2) lit. m) Cod fiscal)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Micii fermieri neînregistrați în scopuri de TVA nu beneficiază de măsură. Ei plătesc TVA ca înainte, deci ajutorul merge doar la fermele mai mari.",
-      "article": "art. unic (art. 331 alin. (2) lit. m) Cod fiscal)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Formularea e neglijentă: legea spune că alineatul „se modifică”, deși doar adaugă o literă. Nici trimiterea „Alin (2) – m)” nu respectă tehnica legislativă.",
-      "article": "art. unic, partea introductivă",
-      "quote": "se modifică si se completeaza cu o nouă literă, litera m), care va avea următorul cuprins",
-      "weight": 1
+      "text": "Păstrează condiția existentă ca ambele părți să fie înregistrate în scopuri de TVA. Fermierii neînregistrați continuă să plătească TVA furnizorului și nu primesc avantajul de numerar promis fermierilor în general.",
+      "article": "art. unic – art. 331 alin. (2) lit. m), raportat la alin. (1) existent",
+      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Lit. m) trebuie rescrisă: produsele să fie definite prin coduri NC și criterii pentru „nou”, aplicarea să fie condiționată de derogarea Consiliului UE (art. 395), iar intrarea în vigoare să fie la cel puțin 6 luni.",
+    "text": "Condiționați aplicarea de o derogare UE valabilă, delimitați bunurile și caracterul «nou» și stabiliți un termen conform art. 4 din Codul fiscal; rămân accesul limitat la persoanele înregistrate în scopuri de TVA și posibila mutare a blocajelor către furnizori.",
     "removes": [
       0,
       1,
-      2,
-      3
+      2
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

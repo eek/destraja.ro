@@ -1,125 +1,122 @@
 {
   "slug": "plx-142-2026",
   "billId": "Pl-x 142/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:58:41.854Z",
-  "inputHash": "d07426a98c7c",
-  "riskScore": 6.3,
-  "summary": "O idee bună de retenție a tinerilor, stricată de o clauză de restituire copiată greșit, care pedepsește absolventul concediat și nu pe cel care demisionează.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:15:46.199Z",
+  "inputHash": "fa9d0b6fdbd9",
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 2923,
+    "memoChars": 7491,
+    "baseline": {
+      "file": "data/baseline/plx-142-2026.json",
+      "key": "2b1729320f1388a2",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un bonus util pentru absolvenți, afectat de restituirea banilor fără vină și de o redistribuire necorelată care poate descuraja angajările.",
   "good": [
     {
-      "text": "Absolventul primește direct 12.000 lei după un an la același angajator. Este un stimulent real pentru tânăr să rămână, nu doar pentru firmă.",
-      "article": "art. I pct. 1 (art. 80 alin. (1¹) lit. b))",
-      "quote": "1.000 lei/lună se acordă absolventului sub forma unui bonus de retenție, cu plata într-o singură tranșă la împlinirea a 12 luni de la data încadrării",
+      "text": "O parte din subvenția acordată astăzi angajatorului ajunge direct la absolvent: 12.000 lei după 12 luni, neimpozabili și fără caracter salarial.",
+      "article": "art. I pct. 1 — art. 80 alin. (1¹) lit. b) și alin. (1²)",
+      "quote": "1.000 lei/lună se acordă absolventului sub forma unui bonus de retenție, cu plata într-o singură tranșă la împlinirea a 12 luni de la data încadrării;",
+      "lawQuote": "primesc lunar, pe o perioadă de 12 luni, pentru fiecare absolvent încadrat, o sumă în cuantum de 2.250 lei.",
       "weight": 3
     },
     {
-      "text": "Banii publici se plătesc abia după 12 luni de angajare efectivă. Asta reduce angajările de formă, făcute doar pentru a încasa subvenția.",
-      "article": "art. I pct. 1 (art. 80 alin. (1¹) lit. a))",
-      "quote": "1.250 lei/lună se acordă angajatorului ca tranșă de retenție",
+      "text": "Plata la 12 luni păstrează temporar banii în buget; pierderea bonusului la plecare voluntară sau concediere disciplinară înainte de termen stimulează continuitatea angajării.",
+      "article": "art. I pct. 1 — art. 80 alin. (1¹)",
+      "quote": "în cazul încetării raportului de muncă înainte de 12 luni din inițiativa salariatului sau pentru motive disciplinare, bonusul nu se acordă.",
+      "lawQuote": "primesc lunar, pe o perioadă de 12 luni, pentru fiecare absolvent încadrat, o sumă în cuantum de 2.250 lei.",
       "weight": 2
     },
     {
-      "text": "Suma totală pe absolvent rămâne 2.250 lei/lună. Proiectul doar o împarte altfel, deci nu adaugă cheltuieli noi la buget.",
-      "article": "art. I pct. 1 (art. 80 alin. (1¹))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Bonusul tânărului nu este impozitat și nu contează ca salariu, așa că acesta îl primește întreg.",
-      "article": "art. I pct. 1 (art. 80 alin. (1²))",
-      "quote": "se acordă fără a fi considerate venituri salariale și sunt neimpozabile",
+      "text": "Obligația de a stabili o procedură și documente justificative oferă o bază pentru verificarea cererilor și justificarea noilor plăți.",
+      "article": "art. I pct. 1 — art. 80 alin. (1²)",
+      "quote": "procedura de acordare și documentele justificative se stabilesc prin norme metodologice",
       "weight": 1
     },
     {
-      "text": "Legea intră în vigoare după 30 de zile, ceea ce lasă un scurt timp de pregătire pentru agenții și firme.",
-      "article": "art. III",
-      "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial al României, Partea I",
+      "text": "Republicarea legii cu toate completările într-un singur text facilitează consultarea regulilor de către absolvenți, angajatori și autorități.",
+      "article": "art. II",
+      "quote": "se va republica în Monitorul Oficial al României, Partea I, dându-se textelor o nouă numerotare.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Tânărul dă înapoi tot bonusul, cu dobândă, și când e dat afară fără vina lui: post desființat, boală, reorganizare, contract anulat. Măsura e disproporționată și riscă neconstituționalitatea.",
-      "article": "art. I pct. 2 (art. 83 alin. (2¹) lit. a))",
-      "quote": "încetarea raportului de muncă în temeiul art. 55 lit. b), art. 56 lit. d) și e), art. 61 și art. 65 din Legea nr. 53/2003 privind Codul muncii",
+      "text": "Absolventul devine și el debitor: poate restitui integral cei 12.000 lei, cu dobândă, dacă pierde postul fără vină între lunile 12 și 18, inclusiv prin desființare ori inaptitudine medicală.",
+      "article": "art. I pct. 2 — art. 83 alin. (2¹) lit. a)–b), raportat la alin. (1)",
+      "quote": "sunt obligați să restituie, în totalitate, agențiilor pentru ocuparea forței de muncă sumele încasate, plus dobânda de referință a Băncii Naționale a României",
+      "lawQuote": "Angajatorii care încetează raporturile de muncă sau de serviciu ale absolvenților, anterior termenului prevăzut la alin. (1), sunt obligați să restituie, în totalitate,",
       "weight": 3
     },
     {
-      "text": "Demisia după încasarea bonusului nu obligă la restituire. Cine pleacă singur în luna 13 păstrează banii, iar cine e concediat îi returnează: efectul e invers față de scopul de retenție.",
-      "article": "art. I pct. 2 (art. 83 alin. (2¹))",
-      "quote": "sunt obligați să restituie, în totalitate, agențiilor pentru ocuparea forței de muncă sumele încasate",
-      "weight": 3
-    },
-    {
-      "text": "Textul spune „angajații” și „sumele încasate”, fără să precizeze că e vorba doar de absolvenții cu bonus. Poate fi citit ca obligație pentru orice salariat din alte programe.",
-      "article": "art. I pct. 2 (art. 83 alin. (2¹))",
-      "quote": "Angajații care încetează raporturile de muncă sau de serviciu, anterior termenului prevăzut la alin. (1)",
-      "weight": 2
-    },
-    {
-      "text": "Alin. (1) rămâne neschimbat și spune că firma primește lunar 2.250 lei, iar noul alineat spune altceva: sume mai mici, plătite o dată după 12 luni. Agenția nu știe ce să aplice.",
-      "article": "art. I pct. 1 (art. 80 alin. (1) și (1¹))",
+      "text": "Art. 80 păstrează plata lunară de 2.250 lei angajatorului și regimul de 18 luni pentru absolvenții cu handicap, dar adaugă împărțirea banilor și plata la 12 luni, fără să armonizeze beneficiarii și termenele.",
+      "article": "art. I pct. 1 — art. 80 alin. (1¹), raportat la alin. (1) și (2)",
       "quote": "Din suma prevăzută la alin. (1), în cuantum de 2.250 lei/lună:",
+      "lawQuote": "Angajatorii care încadrează în muncă pe durată nedeterminată absolvenți din rândul persoanelor cu handicap primesc lunar, pentru fiecare absolvent, suma prevăzută la alin. (1) pe o perioadă de 18 luni.",
+      "weight": 3
+    },
+    {
+      "text": "În repartizarea propusă, sprijinul angajatorului scade de la 27.000 la 15.000 lei, cu 44,4%, și vine după un an; firmele mici pot renunța la angajări, deși obligația actuală de menținere a postului 18 luni rămâne.",
+      "article": "art. I pct. 1 — art. 80 alin. (1¹) lit. a), raportat la art. 83 alin. (1)–(2)",
+      "quote": "1.250 lei/lună se acordă angajatorului ca tranșă de retenție, cu plata într-o singură tranșă la împlinirea a 12 luni de la data încadrării;",
+      "lawQuote": "Angajatorii care încadrează absolvenți în condițiile art. 80 sunt obligați să mențină raporturile de muncă sau de serviciu ale acestora cel puțin 18 luni",
+      "weight": 3
+    },
+    {
+      "text": "După încasarea bonusului, demisia înainte de 18 luni nu declanșează restituirea prevăzută aici, dar concedierea economică o declanșează; diferența slăbește retenția și penalizează pierderea involuntară a postului.",
+      "article": "art. I pct. 1–2 — art. 80 alin. (1¹) lit. b) și art. 83 alin. (2¹) lit. a)",
+      "quote": "încetarea raportului de muncă în temeiul art. 55 lit. b), art. 56 lit. d) și e), art. 61 și art. 65 din Legea nr. 53/2003 privind Codul muncii;",
       "weight": 2
     },
     {
-      "text": "Firma primește 15.000 în loc de 27.000 lei (−44%) și abia după un an. Micile firme plătesc singure primul an, deci pot angaja mai puțini tineri.",
-      "article": "art. I pct. 1 (art. 80 alin. (1¹) lit. a))",
-      "quote": "1.250 lei/lună se acordă angajatorului ca tranșă de retenție, cu plata într-o singură tranșă la împlinirea a 12 luni de la data încadrării",
+      "text": "Pentru încetarea fără vină înainte de 12 luni, nu este clar dacă bonusul se pierde, se plătește proporțional sau integral; excluderea expresă privește numai inițiativa salariatului și motivele disciplinare.",
+      "article": "art. I pct. 1 — art. 80 alin. (1¹) lit. b)",
+      "quote": "în cazul încetării raportului de muncă înainte de 12 luni din inițiativa salariatului sau pentru motive disciplinare, bonusul nu se acordă.",
       "weight": 2
     },
     {
-      "text": "Nu e clar ce se întâmplă cu banii dacă contractul se termină înainte de 12 luni din alte motive: tânărul concediat primește ceva? Firma pierde tot sau primește proporțional?",
-      "article": "art. I pct. 1 (art. 80 alin. (1¹))",
-      "quote": "în cazul încetării raportului de muncă înainte de 12 luni din inițiativa salariatului sau pentru motive disciplinare, bonusul nu se acordă",
+      "text": "Lipsesc reguli explicite pentru convențiile AJOFM în derulare și plățile deja efectuate; schimbarea beneficiarilor și scadențelor poate genera dispute privind drepturile existente.",
+      "article": "art. III, raportat la art. I pct. 1–2",
+      "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "lawQuote": "primesc lunar, pe o perioadă de 12 luni, pentru fiecare absolvent încadrat, o sumă în cuantum de 2.250 lei.",
       "weight": 2
     },
     {
-      "text": "Scutirea de impozit derogă de la Codul fiscal fără să-l modifice. Nu se spune nimic despre contribuțiile la pensie și sănătate (CAS/CASS).",
-      "article": "art. I pct. 1 (art. 80 alin. (1²))",
-      "quote": "Sumele prevăzute la alin. (1¹) se acordă fără a fi considerate venituri salariale și sunt neimpozabile",
+      "text": "Scutirea de impozit privește ambele tranșe, inclusiv suma angajatorului; poate reduce încasările fiscale, astfel că păstrarea plafonului de 2.250 lei nu garantează un cost bugetar neschimbat.",
+      "article": "art. I pct. 1 — art. 80 alin. (1²)",
+      "quote": "Sumele prevăzute la alin. (1¹) se acordă fără a fi considerate venituri salariale și sunt neimpozabile;",
       "weight": 2
     },
     {
-      "text": "Lipsesc reguli de tranziție. Nu se știe dacă noile condiții, inclusiv restituirea, se aplică și contractelor deja subvenționate la intrarea în vigoare.",
-      "article": "art. I – art. III",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Cum ajung banii direct la tânăr, care nu semnează convenția cu agenția, rămâne lăsat pe seama unui ordin de ministru, fără vreun termen de emitere.",
-      "article": "art. I pct. 1 (art. 80 alin. (1²))",
+      "text": "Nu există termen pentru adoptarea normelor de plată, deși legea intră în vigoare în 30 de zile; beneficiarii pot rămâne fără o procedură clară de solicitare și justificare.",
+      "article": "art. I pct. 1 — art. 80 alin. (1²), raportat la art. III",
       "quote": "procedura de acordare și documentele justificative se stabilesc prin norme metodologice aprobate prin ordin comun",
-      "weight": 1
-    },
-    {
-      "text": "Dobânda de restituire e definită doar prin rată. Nu se spune pentru ce perioadă se calculează, ceea ce lasă loc de calcule diferite.",
-      "article": "art. I pct. 2 (art. 83 alin. (2¹))",
-      "quote": "plus dobânda de referință a Băncii Naționale a României în vigoare la data încetării raporturilor de muncă sau de serviciu",
-      "weight": 1
-    },
-    {
-      "text": "Expunerea promite lucruri care nu apar în text, de pildă condiționarea tranșei firmei de art. 83 alin. (2) și economii de 54 mil. lei. Afirmația că sprijinul nu scade e falsă pentru angajator.",
-      "article": "expunerea de motive față de art. I",
-      "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Restituirea din art. 83 alin. (2¹) ar trebui limitată la absolvenții care au primit bonusul și la demisie sau concediere disciplinară; art. 80 alin. (1) trebuie corelat cu noul alin. (1¹).",
+    "text": "Rescrieți art. I pct. 1 cu plăți lunare, reguli corelate de eligibilitate, tranziție și termen pentru norme, iar pct. 2 cu restituire proporțională doar pentru încetări imputabile absolventului, inclusiv demisia.",
     "removes": [
       0,
       1,
-      2,
-      3
+      3,
+      4,
+      5,
+      7
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 4
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 12,
+    "verified": 12,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

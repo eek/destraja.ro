@@ -1,109 +1,76 @@
 {
   "slug": "b523-2026",
   "billId": "B523/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:38:24.431Z",
-  "inputHash": "e646e586ccfd",
-  "riskScore": 1.2,
-  "summary": "Lege simbolică și benignă, cu efect juridic redus, fără obligații noi și cu doar câteva neclarități și greșeli de redactare minore.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:46:49.539Z",
+  "inputHash": "a43fefb8e4b7",
+  "riskScore": 1.7,
+  "input": {
+    "textChars": 2023,
+    "memoChars": 10114,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege comemorativă cu finanțare limitată la bugetele aprobate și aplicare facultativă, dar cu o prevedere de intrare în vigoare contrară Constituției.",
   "good": [
     {
-      "text": "Finanțarea se face doar din bugetele deja aprobate, deci legea nu obligă statul la cheltuieli noi și nu creează presiune pe buget.",
-      "article": "art. 5 lit. a)",
-      "quote": "bugetele autorităților și instituțiilor publice implicate, în limita fondurilor aprobate anual",
-      "weight": 3
-    },
-    {
-      "text": "Toate măsurile sunt opționale („pot”), deci legea nu impune obligații sau restricții pentru cetățeni, firme sau autorități.",
-      "article": "art. 2 alin. (1)",
-      "quote": "Autoritățile administrației publice centrale și locale, instituțiile publice de cultură din țară și din străinătate, instituțiile de învățământ, precum și organizațiile neguvernamentale pot organiza sau sprijini logistic și financiar manifestări culturale",
+      "text": "Limitează finanțarea publică la fondurile aprobate anual și permite folosirea veniturilor proprii, sponsorizărilor și donațiilor, fără să impună alocări bugetare suplimentare.",
+      "article": "art. 2–3 și art. 5",
+      "quote": "a) bugetele autorităților și instituțiilor publice implicate, în limita fondurilor aprobate anual;\n\nb) venituri proprii;\n\nc) sponsorizări, donații, parteneriate și alte surse legal constituite, potrivit legii.",
       "weight": 2
     },
     {
-      "text": "Declară oficial anul 2027 drept an cultural dedicat lui Ion Voicu, la 30 de ani de la moartea lui, ceea ce dă un cadru pentru promovarea muzicii clasice românești.",
-      "article": "art. 1",
-      "quote": "Se declară anul 2027 drept „Anul cultural Ion Voicu”, pentru comemorarea a 30 de ani de la dispariția marelui violonist și dirijor român Ion Voicu",
+      "text": "Lasă instituțiilor alegerea participării și permite SRR și SRTV să decidă dacă difuzează programe dedicate, respectând autonomia organizatorică și libertatea editorială.",
+      "article": "art. 2–4",
+      "quote": "Societatea Română de Radiodifuziune și Societatea Română de Televiziune pot include în programele lor emisiuni, documentare și producții culturale dedicate vieții și activității lui Ion Voicu.",
       "weight": 2
     },
     {
-      "text": "Permite finanțarea și din sponsorizări și donații, ceea ce poate reduce costul pentru bani publici.",
-      "article": "art. 5 lit. c)",
-      "quote": "sponsorizări, donații, parteneriate și alte surse legal constituite, potrivit legii",
-      "weight": 1
-    },
-    {
-      "text": "Prevede explicit programe educaționale pentru tinerii muzicieni, cu beneficiu concret pentru educația muzicală.",
-      "article": "art. 2 alin. (2) lit. d)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Ministerul Culturii poate face un program național, ceea ce ajută la coordonarea evenimentelor și evită risipa prin dublări.",
-      "article": "art. 3",
-      "quote": "poate elabora un program național de manifestări dedicate anului Ion Voicu",
-      "weight": 1
-    },
-    {
-      "text": "Radioul și televiziunea publică doar „pot” difuza emisiuni dedicate, deci independența lor editorială este respectată.",
-      "article": "art. 4",
-      "quote": "Societatea Română de Radiodifuziune și Societatea Română de Televiziune pot include în programele lor emisiuni",
+      "text": "Prevede concret organizarea și sprijinirea concertelor, concursurilor și programelor pentru tineri muzicieni, care pot susține educația muzicală dacă sunt realizate.",
+      "article": "art. 2 alin. (1)–(2)",
+      "quote": "pot organiza sau sprijini logistic și financiar manifestări culturale, artistice și educaționale dedicate vieții și operei lui Ion voicu.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Autoritățile, inclusiv cele locale, pot finanța evenimente și ONG-uri fără criterii sau proceduri precizate în lege, ceea ce lasă loc la alocări discreționare.",
-      "article": "art. 2 alin. (1)",
-      "quote": "pot organiza sau sprijini logistic și financiar manifestări culturale, artistice și educaționale dedicate vieții și operei lui Ion voicu",
-      "weight": 2
+      "text": "Stabilește intrarea în vigoare chiar la publicare, contrar art. 78 din Constituție, care permite intrarea în vigoare la trei zile de la publicare sau la o dată ulterioară.",
+      "article": "art. 6",
+      "quote": "Prezenta lege intră în vigoare la data publicării în Monitorul Oficial al României, Partea I.",
+      "weight": 3
     },
     {
-      "text": "Legea este aproape în întregime declarativă: tot ce permite se putea face și fără ea, deci efectul juridic real e foarte mic.",
+      "text": "Nu obligă nicio instituție să organizeze activități sau să elaboreze programul național și nu stabilește un minim de manifestări; anul comemorativ poate rămâne fără rezultate concrete.",
       "article": "art. 2–4",
-      "quote": null,
+      "quote": "poate elabora un program național de manifestări dedicate anului Ion Voicu.",
       "weight": 2
     },
     {
-      "text": "Este numit un concurs anume, fără să se spună cine îl organizează, ceea ce poate favoriza un organizator anume la obținerea de fonduri publice.",
-      "article": "art. 2 alin. (2) lit. f)",
-      "quote": "organizarea ediției a II-a a Concursului Internațional de Vioară „Ion Voicu”.",
+      "text": "Nu estimează costurile posibile ale manifestărilor. Încadrarea în bugetele aprobate nu înseamnă cost zero: activitățile pot consuma fonduri disponibile pentru alte nevoi.",
+      "article": "art. 5",
+      "quote": "Finanțarea cheltuielilor aferente manifestărilor prevăzute de prezenta lege se asigură din:\n\na) bugetele autorităților și instituțiilor publice implicate, în limita fondurilor aprobate anual;",
       "weight": 1
     },
     {
-      "text": "Legea se adresează și instituțiilor de cultură „din străinătate”, pe care legea română nu le poate reglementa; formularea e neclară.",
-      "article": "art. 2 alin. (1)",
-      "quote": "instituțiile publice de cultură din țară și din străinătate, instituțiile de învățământ",
-      "weight": 1
-    },
-    {
-      "text": "Nu există nicio estimare a costurilor, deci nu se știe cât ar putea cheltui autoritățile din bugetele existente.",
-      "article": "art. 5 / expunerea de motive",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "„Venituri proprii” nu precizează ale cui, deci sursa de finanțare rămâne neclară.",
-      "article": "art. 5 lit. b)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Există greșeli de redactare: „Ministerul culturii”, „Ion voicu”, iar „alte organizații neguvernamentale” sugerează greșit că instituțiile publice ar fi ONG-uri.",
-      "article": "art. 3",
-      "quote": "Ministerul culturii, în colaborare cu instituțiile publice aflate în coordonarea sau sub autoritatea sa sau cu alte organizații neguvernamentale",
-      "weight": 1
-    },
-    {
-      "text": "„Festivaluri” apare de două ori, la lit. a) și lit. b), o repetare inutilă.",
-      "article": "art. 2 alin. (2) lit. a)–b)",
-      "quote": null,
+      "text": "Repetă festivalurile în două litere, scrie greșit majusculele în «Ion voicu» și «Ministerul culturii» și folosește impropriu «alte organizații neguvernamentale», după referirea la instituții publice.",
+      "article": "art. 2 alin. (1), alin. (2) lit. a)–b) și art. 3",
+      "quote": "a) concerte aniversare, recitaluri și festivaluri muzicale;\n\nb) festivaluri și concursuri muzicale;",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Modificați art. 6 pentru intrarea în vigoare la trei zile de la publicare; rămân riscuri reduse privind lipsa activităților garantate și costurile neestimate.",
+    "removes": [
+      0
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

@@ -1,88 +1,105 @@
 {
   "slug": "plx-582-2023",
   "billId": "PL-x 582/2023",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-10T10:49:42.335Z",
-  "inputHash": "913ae0374133",
-  "riskScore": 3.7,
-  "summary": "O măsură utilă pentru finalizarea investițiilor locale începute, dar vulnerabilă prin lipsa unui termen maxim și posibilitatea de prelungire la nesfârșit.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:14:54.836Z",
+  "inputHash": "bae4504dcb60",
+  "riskScore": 4,
+  "input": {
+    "textChars": 3698,
+    "memoChars": 4354,
+    "baseline": {
+      "file": "data/baseline/plx-582-2023.json",
+      "key": "ef9637aadeff2f89",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un mecanism util pentru continuarea investițiilor locale, slăbit de prelungiri fără plafon și de neclarități procedurale.",
   "good": [
     {
-      "text": "Permite primăriilor și consiliilor județene să păstreze bunul și să termine o investiție deja începută după expirarea termenului, evitând abandonarea șantierelor și risipa banilor publici.",
-      "article": "art. unic - art. 292 alin. (12)",
-      "quote": "în situația în care obiectivul de investiții a fost început dar nu a fost realizat până la împlinirea termenului stabilit inițial, sau prelungit potrivit lit.b), iar autoritățile administrației publice locale își asumă continuarea lucrărilor",
+      "text": "Legea permite deja prelungiri; proiectul oferă o procedură expresă de păstrare a bunului după ratarea termenului, pentru continuarea investițiilor începute și protejarea lucrărilor utile.",
+      "article": "art. unic, alin. (12)-(16) propuse",
+      "quote": "autoritățile administrației publice locale își asumă continuarea lucrărilor și finalizarea investiției de interes public local",
+      "lawQuote": "să solicite motivat prelungirea termenului de realizare a investiției, în vederea finalizării și recepției lucrărilor;",
       "weight": 3
     },
     {
-      "text": "Obligă autoritățile locale să justifice de ce a întârziat proiectul, din ce bani îl vor termina și de ce investiția rămâne utilă comunității.",
-      "article": "art. unic - art. 292 alin. (14)",
-      "quote": "sunt prezentate, în mod obligatoriu, motivele obiective care au condus la nerealizarea investiției până la împlinirea termenului, sursa/sursele de finanțare avute în vedere pentru finalizarea investiției, precum și justificarea temeinică",
+      "text": "Păstrarea bunului prin noua procedură cere o hotărâre a consiliului local sau județean și aprobarea Guvernului, împiedicând autoritatea locală să decidă singură.",
+      "article": "art. unic, alin. (13) și (15) propuse",
+      "quote": "Solicitarea prevăzută la alin.(12) se aprobă prin hotărâre a Guvernului, inițiată de autoritățile prevăzute la art.287 lit.a)",
       "weight": 2
     },
     {
-      "text": "Păstrarea bunului la nivel local cere aprobarea Guvernului și motivarea clară a faptului că statul nu mai are nevoie de acel bun.",
-      "article": "art. unic - art. 292 alin. (15) și (16)",
-      "quote": "În instrumentul de prezentare și motivare al hotărârii prevăzute la alin.(15) sunt prezentate, în mod obligatoriu, motivele obiective pentru care autoritatea care a avut în administrare bunul nu este interesată",
+      "text": "Cere justificarea întârzierii, a finanțării avute în vedere, a interesului public local și a lipsei interesului fostului administrator pentru revenire, oferind motive verificabile pentru decizie.",
+      "article": "art. unic, alin. (14) și (16) propuse",
+      "quote": "sunt prezentate, în mod obligatoriu, motivele obiective pentru care autoritatea care a avut în administrare bunul nu este interesată de revenirea bunului în proprietatea publică a statului.",
       "weight": 2
     },
     {
-      "text": "Obligă primăriile să trimită Guvernului dovada recepției la final sau să anunțe dacă nu mai pot face lucrarea, caz în care bunul revine la stat.",
-      "article": "art. unic - art. 292 alin. (17) lit. a)-b) și alin. (18)",
-      "quote": "să transmită Guvernului procesul-verbal sau orice alt document care atestă recepția investiției, cel târziu la data expirării termenului stabilit prin hotărârea prevăzută la alin.(15);",
-      "weight": 1
+      "text": "Dacă autoritatea locală declară că nu poate termina investiția, păstrează procedura existentă de constatare a eșecului, de revenire a bunului la stat și regulile privind eventualele despăgubiri.",
+      "article": "art. unic, alin. (17) lit. b) și alin. (18) propuse",
+      "quote": "În situația prevăzută la alin.(17) lit.b), se aplică în mod corespunzător dispozițiile alin.(9) - (11)",
+      "lawQuote": "În hotărârea menționată la alin. (9) se prevede, în mod obligatoriu, regimul juridic al obiectivului investițional nerealizat sau realizat parțial, precum și eventualele despăgubiri, potrivit dreptului comun în materie.",
+      "weight": 2
+    },
+    {
+      "text": "Extinde obligația de a dovedi recepția investiției la termenul aprobat prin noua procedură și cere transmiterea dovezii Guvernului, pentru verificarea finalizării.",
+      "article": "art. unic, alin. (17) lit. a) propus",
+      "quote": "să transmită Guvernului procesul-verbal sau orice alt document care atestă recepția investiției, cel târziu la data expirării termenului",
+      "lawQuote": "să transmită autorităților prevăzute la art. 287 lit. a) procesul-verbal sau orice alt document care atestă recepția investiției, cel târziu la data expirării termenului",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite reînnoirea la nesfârșit a cererii de păstrare a bunului dacă lucrarea tot nu e gata la noul termen, golind de conținut condiția realizării investiției.",
-      "article": "art. unic - art. 292 alin. (17) lit. c) și alin. (18)",
-      "quote": "în situația prevăzută la alin.(17) lit. c) se aplică în mod corespunzător dispozițiile alin.(13) - (16).",
+      "text": "Permite reluări fără limită de număr sau durată și fără progres minim dovedit, putând bloca bunul public în investiții întârziate repetat; fiecare reluare necesită totuși aprobarea Guvernului.",
+      "article": "art. unic, alin. (17) lit. c) și alin. (18) propuse",
+      "quote": "iar în situația prevăzută la alin.(17) lit. c) se aplică în mod corespunzător dispozițiile alin.(13) - (16).",
       "weight": 3
     },
     {
-      "text": "Nu impune o durată maximă pentru noul termen de finalizare și nici nu definește ce înseamnă „investiție începută”, permițând blocarea bunului cu lucrări minime.",
-      "article": "art. unic - art. 292 alin. (12) și (13)",
-      "quote": "în cuprinsul căreia se menționează decizia de a continua lucrările și de a finaliza investiția de interes public local, precum și perioada de timp necesară pentru finalizarea investiției.",
-      "weight": 3
-    },
-    {
-      "text": "Conține o eroare de redactare: pune cererea de păstrare a bunului în sarcina autorităților centrale (art. 287 lit. a), deși în restul textului cererea vine de la autoritățile locale.",
-      "article": "art. unic - art. 292 alin. (12)",
-      "quote": "iar autoritățile administrației publice locale își asumă continuarea lucrărilor și finalizarea investiției de interes public local, autoritățile prevăzute la art.287 lit.a) solicită rămânerea bunului în domeniul public al unității administrativ-teritoriale.",
+      "text": "Cere doar indicarea finanțării avute în vedere, fără dovada disponibilității banilor; pot fi aprobate continuări care păstrează bunul ocupat fără perspective financiare credibile de finalizare.",
+      "article": "art. unic, alin. (14) propus",
+      "quote": "sursa/sursele de finanțare avute în vedere pentru finalizarea investiției, precum și justificarea temeinică a menținerii uzului sau interesului public județean sau local.",
       "weight": 2
     },
     {
-      "text": "Nu fixează termene pentru depunerea cererii după expirarea termenului inițial și nici pentru adoptarea hotărârii de Guvern, lăsând statutul bunului incert.",
-      "article": "art. unic - art. 292 alin. (13) și (15)",
-      "quote": "Solicitarea prevăzută la alin.(12) se aprobă prin hotărâre a Guvernului, inițiată de autoritățile prevăzute la art.287 lit.a) care aveau în administrare bunul respectiv la momentul trecerii acestuia",
+      "text": "Nu fixează termene pentru cerere și decizie sau efectele așteptării și refuzului; corelarea cu obligația existentă de întoarcere a bunului rămâne neclară, favorizând blocaje.",
+      "article": "art. unic, alin. (12)-(18) propuse",
+      "quote": "Prin excepție de la prevederile alin.(7), în situația în care obiectivul de investiții a fost început dar nu a fost realizat",
+      "lawQuote": "hotărârea prevăzută la alin. (3) conține în mod obligatoriu dispoziții privind întoarcerea bunului în domeniul public al statului în situația în care obiectivul nu a fost realizat.",
       "weight": 2
     },
     {
-      "text": "Cere doar indicarea „surselor de finanțare avute în vedere”, fără dovada asigurării banilor și fără un grafic de execuție care să prevină noi întârzieri.",
-      "article": "art. unic - art. 292 alin. (14)",
-      "quote": "motivele obiective care au condus la nerealizarea investiției până la împlinirea termenului, sursa/sursele de finanțare avute în vedere pentru finalizarea investiției, precum și justificarea temeinică a menținerii uzului",
-      "weight": 1
+      "text": "Circuitul cererii este neclar: inițial solicită autoritățile centrale, pe baza unei decizii locale, iar la repetare solicită autoritățile locale; această diferență poate produce blocaje și dispute de competență.",
+      "article": "art. unic, alin. (12), (13), (15) și (17) lit. c) propuse",
+      "quote": "autoritățile prevăzute la art.287 lit.a) solicită rămânerea bunului în domeniul public al unității administrativ-teritoriale.",
+      "weight": 2
     },
     {
-      "text": "Trimite incomplet la „lit. b)”, fără a preciza că este vorba de alin. (7) lit. b), deși alin. (12) nu are litere.",
-      "article": "art. unic - art. 292 alin. (12)",
-      "quote": "Prin excepție de la prevederile alin.(7), în situația în care obiectivul de investiții a fost început dar nu a fost realizat până la împlinirea termenului stabilit inițial, sau prelungit potrivit lit.b),",
+      "text": "Reutilizează numărul (12), care figurează abrogat în legea actuală, și trimite la «lit.b)» fără indicarea alineatului; numerotarea și trimiterea trebuie corectate pentru o aplicare clară.",
+      "article": "art. unic, formula de completare și alin. (12) propus",
+      "quote": "după alineatul (11) se introduc șapte noi alineate, alin.(12) - (18), cu următorul cuprins:",
+      "lawQuote": "(11) Pe baza documentului prevăzut la alin. (9), autoritățile prevăzute la art. 287 lit. a) inițiază demersurile pentru transmiterea bunului în proprietatea statului, potrivit prevederilor art. 293 alin. (1) și (3)-(5).\n(12) Abrogat.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea posibilității de prelungire repetată de la alin. (17) lit. c), plafonarea duratei de finalizare la alin. (13) și corectarea trimiterii la autoritățile locale în alin. (12).",
+    "text": "În alin. (12) și (18), limitați reluările și durata totală și cereți finanțare disponibilă și progres verificabil; rămân de corectat circuitul cererii, termenele și redactarea.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
+    "levelAfter": "yellow",
+    "scoreAfter": 3
   },
   "quotes": {
     "checked": 10,
-    "verified": 10
+    "verified": 10,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

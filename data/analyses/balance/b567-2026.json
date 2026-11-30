@@ -1,95 +1,104 @@
 {
   "slug": "b567-2026",
   "billId": "B567/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-26T11:29:07.039Z",
-  "inputHash": "b662bade0b00",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:21:53.167Z",
+  "inputHash": "16c8b0d4e1fe",
   "riskScore": 4,
-  "summary": "Un scop social legitim, slăbit de lipsa sursei de finanțare, a criteriilor medicale clare în lege și a diferențierii după gravitatea bolii.",
+  "input": {
+    "textChars": 2227,
+    "memoChars": 9988,
+    "baseline": {
+      "file": "data/baseline/b567-2026.json",
+      "key": "385d02ee76d00ca4",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O facilitate socială utilă, cu eligibilitate foarte largă, finanțare neclarificată și un calendar de aplicare contradictoriu, fără ca aceste probleme să facă întregul proiect inutil.",
   "good": [
     {
-      "text": "Permite persoanelor diagnosticate cu cancer să iasă la pensie la 60 de ani doar la cerere, fără a le obliga să părăsească munca dacă vor să continue.",
-      "article": "Art. I pct. 1 (art. 53¹ alin. (1))",
-      "quote": "Persoanele cărora li s-a stabilit diagnosticul de neoplasm malign și care nu au împlinit vârsta standard de pensionare prevăzută în anexa nr. 5 beneficiază, la cerere, de pensie pentru limită de vârstă, la împlinirea vârstei de 60 de ani",
+      "text": "Permite pensionarea la 60 de ani cu stagiul minim contributiv, fără a cere stagiu complet și fără a introduce o penalizare; accesul este posibil și pentru cariere întrerupte de boală.",
+      "article": "art. I pct. 1, art. 53¹ alin. (1)",
+      "quote": "beneficiază, la cerere, de pensie pentru limită de vârstă, la împlinirea vârstei de 60 de ani, dacă au realizat stagiul minim de cotizare contributiv",
       "weight": 3
     },
     {
-      "text": "Păstrează condiția stagiului minim de cotizare contributiv, menținând legătura cu contribuțiile plătite fără a cere stagiul complet, greu de atins din cauza bolii.",
-      "article": "Art. I pct. 1 (art. 53¹ alin. (1))",
-      "quote": "beneficiază, la cerere, de pensie pentru limită de vârstă, la împlinirea vârstei de 60 de ani, dacă au realizat stagiul minim de cotizare contributiv prevăzut la art. 47 alin. (2).",
+      "text": "Include persoanele în remisie și pe cele care și-au păstrat capacitatea de muncă; succesul tratamentului nu le exclude de la protecție, iar pensionarea rămâne o alegere.",
+      "article": "art. I pct. 1, art. 53¹ alin. (1)–(2)",
+      "quote": "se acordă indiferent de capacitatea de muncă a beneficiarului și stadiul evolutiv al afecțiunii, inclusiv în cazul în care, la data depunerii cererii, afecțiunea se află în remisie.",
       "weight": 2
     },
     {
-      "text": "Interzice cumularea pensionării la 60 de ani cu alte reduceri de vârstă din lege, evitând scăderea excesivă a vârstei de pensionare.",
-      "article": "Art. I pct. 2 (art. 57)",
-      "quote": "Reducerile vârstei standard de pensionare prevăzute la art. 53^1 și art. 56 nu pot fi cumulate cu nicio altă reducere reglementată de prezenta lege sau de alte acte normative.",
-      "weight": 2
-    },
-    {
-      "text": "Acordă dreptul pentru viitor și persoanelor diagnosticate înainte de intrarea în vigoare a legii, evitând discriminarea lor față de pacienții noi.",
-      "article": "Art. II",
+      "text": "Include și diagnosticele anterioare legii, evitând excluderea supraviețuitorilor mai vechi; această eligibilitate pentru viitor nu acordă, prin ea însăși, pensii pentru perioade trecute.",
+      "article": "art. II",
       "quote": "Dispozițiile art. I se aplică și persoanelor al căror diagnostic de neoplasm malign a fost stabilit înainte de data intrării în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Amână intrarea în vigoare cu 90 de zile de la publicare, oferind caselor de pensii un răgaz pentru a pregăti aplicarea legii.",
-      "article": "Art. IV",
-      "quote": "Prezenta lege intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+      "text": "Extinde interdicția de cumul la facilitatea oncologică, limitând pensionarea și mai devreme prin combinarea avantajelor. Păstrează interdicția existentă pentru art. 56 și celelalte reduceri ca drepturi distincte.",
+      "article": "art. I pct. 2, art. 57",
+      "quote": "Reducerile vârstei standard de pensionare prevăzute la art. 53^1 și art. 56 nu pot fi cumulate cu nicio altă reducere reglementată de prezenta lege sau de alte acte normative.",
+      "lawQuote": "Reducerea vârstei standard de pensionare prevăzute la art. 56 nu poate fi cumulată cu nicio altă reducere reglementată de prezenta lege sau de alte acte normative.",
+      "weight": 2
+    },
+    {
+      "text": "Cere o procedură pentru verificarea documentelor medicale și soluționarea cererilor, oferind un instrument concret pentru controlul eligibilității și aplicarea dreptului.",
+      "article": "art. III",
+      "quote": "în vederea stabilirii procedurii de depunere și verificare a documentelor medicale, precum și a procedurii de soluționare a cererilor formulate în temeiul art. I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu estimează costurile pentru bugetul de pensii și nu indică sursa de finanțare, deși extinde beneficiul și la diagnosticele anterioare, riscând blocaj constituțional.",
-      "article": "Art. I–II",
-      "quote": null,
+      "text": "Pensionările suplimentare, inclusiv pentru diagnostice vechi, măresc cheltuielile. Proiectul nu indică finanțarea, iar expunerea amână estimarea costului, astfel că sustenabilitatea măsurii nu este demonstrată.",
+      "article": "art. I pct. 1 și art. II",
+      "quote": "Dispozițiile art. I se aplică și persoanelor al căror diagnostic de neoplasm malign a fost stabilit înainte de data intrării în vigoare a prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Lasă în întregime Guvernului regulile de verificare a actelor medicale, fără a stabili în lege codurile de boală, confirmarea histopatologică sau autoritatea care certifică diagnosticul.",
-      "article": "Art. III",
-      "quote": "Guvernul modifică și completează Normele de aplicare a Legii nr. 360/2023 privind sistemul public de pensii, aprobate prin Hotărârea Guvernului nr. 181/2024, în vederea stabilirii procedurii de depunere și verificare a documentelor medicale",
-      "weight": 3
-    },
-    {
-      "text": "Acordă pensia la 60 de ani indiferent de gravitate, stadiu, remisie sau capacitatea de muncă, punând pe picior de egalitate forme ușoare vindecate cu cazuri grave cu sechele.",
-      "article": "Art. I pct. 1 (art. 53¹ alin. (2))",
-      "quote": "Dreptul prevăzut la alin. (1) se acordă indiferent de capacitatea de muncă a beneficiarului și stadiul evolutiv al afecțiunii, inclusiv în cazul în care, la data depunerii cererii, afecțiunea se află în remisie.",
-      "weight": 3
-    },
-    {
-      "text": "Oferă pensie nepenalizată cu doar 15 ani de cotizare, creând un tratament inegal față de pensia anticipată (care cere stagiu complet și penalizează) și față de alte boli grave.",
-      "article": "Art. I pct. 1 (art. 53¹ alin. (1))",
-      "quote": "beneficiază, la cerere, de pensie pentru limită de vârstă, la împlinirea vârstei de 60 de ani, dacă au realizat stagiul minim de cotizare contributiv prevăzut la art. 47 alin. (2).",
+      "text": "Acordă același avantaj pentru orice cancer, inclusiv unul vechi fără urmări funcționale. Lipsa diferențierii după consecințe slăbește justificarea avantajului față de persoane cu alte boli comparabil de grave.",
+      "article": "art. I pct. 1, art. 53¹ alin. (1)–(2)",
+      "quote": "se acordă indiferent de capacitatea de muncă a beneficiarului și stadiul evolutiv al afecțiunii, inclusiv în cazul în care, la data depunerii cererii, afecțiunea se află în remisie.",
       "weight": 2
     },
     {
-      "text": "Creează o contradicție de termene: Guvernul trebuie să schimbe normele în 60 de zile de la publicare, dar legea care îl obligă intră în vigoare abia după 90 de zile.",
-      "article": "Art. III–IV",
+      "text": "Guvernul trebuie să modifice normele în 60 de zile de la publicare, dar obligația intră în vigoare abia după 90 de zile. Termenul expiră înainte să devină obligatoriu, periclitând pregătirea aplicării.",
+      "article": "art. III–IV",
       "quote": "În termen de 60 de zile de la data publicării prezentei legi în Monitorul Oficial al României, Guvernul modifică și completează Normele de aplicare",
       "weight": 2
     },
     {
-      "text": "Numește impropriu vârsta fixă de 60 de ani drept «reducere» a vârstei standard, ceea ce produce până în 2035 beneficii inegale între bărbați și femei.",
-      "article": "Art. I pct. 2 (art. 57)",
-      "quote": "Reducerile vârstei standard de pensionare prevăzute la art. 53^1 și art. 56 nu pot fi cumulate cu nicio altă reducere reglementată de prezenta lege sau de alte acte normative.",
+      "text": "Nu precizează cine atestă diagnosticul și ce dovezi sunt suficiente, mai ales pentru diagnostice vechi. Normele trebuie să acopere aceste aspecte fără să introducă restricții suplimentare de eligibilitate.",
+      "article": "art. I pct. 1, art. 53¹ alin. (1), și art. III",
+      "quote": "Persoanele cărora li s-a stabilit diagnosticul de neoplasm malign",
+      "weight": 1
+    },
+    {
+      "text": "Art. 57 numește „reducere” un prag fix de pensionare, ceea ce necesită corelare terminologică. Formula introductivă de adoptare este, de asemenea, repetată.",
+      "article": "art. I pct. 2, art. 57; formula introductivă",
+      "quote": "Reducerile vârstei standard de pensionare prevăzute la art. 53^1 și art. 56",
+      "lawQuote": "Reducerea vârstei standard de pensionare prevăzute la art. 56",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Adăugarea estimării bugetare cu sursă de finanțare și stabilirea direct în lege a criteriilor medicale, a confirmării de specialitate și a gradului de afectare necesar.",
+    "text": "Reformulați art. 53¹ cu eligibilitate proporțională cu efectele bolii, păstrând accesul în remisie, dovezi medicale clare și costuri fundamentate cu finanțare identificată, și corectați calendarul art. III–IV; ar rămâne riscul bugetar al estimărilor și corelarea terminologică din art. 57.",
     "removes": [
       0,
       1,
-      2
+      2,
+      3
     ],
-    "levelAfter": "green",
+    "levelAfter": "yellow",
     "scoreAfter": 2
   },
   "quotes": {
     "checked": 10,
-    "verified": 10
+    "verified": 10,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

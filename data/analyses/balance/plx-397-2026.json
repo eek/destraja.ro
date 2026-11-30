@@ -1,169 +1,123 @@
 {
   "slug": "plx-397-2026",
   "billId": "PL-x 397/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:35:20.842Z",
-  "inputHash": "cd6120b40e48",
-  "riskScore": 4.3,
-  "summary": "Un scop economic rezonabil, dar redactat vag: aproape toate facilitățile fiscale sunt fără plafon, fără definiții clare și fără garanții, deci problemele nu vin dintr-o singură prevedere.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:45:25.370Z",
+  "inputHash": "11f1856f40f5",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 3203,
+    "memoChars": 6607,
+    "baseline": {
+      "file": "data/baseline/plx-397-2026.json",
+      "key": "a5146a26cb071c26",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "Un stimulent pentru investiții industriale cu avantaje concrete, dar cu mai multe lacune privind protejarea banilor publici și aplicarea facilităților.",
   "good": [
     {
-      "text": "Scutirea de impozit privește doar profitul care este investit, nu tot profitul firmei. Asta leagă avantajul fiscal de o investiție reală în țară.",
-      "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)",
-      "quote": "Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție",
+      "text": "Completează scutirea existentă pentru active productive cu un regim sectorial de cinci ani pentru profitul investit în chimie, reducând costul fiscal al investițiilor eligibile.",
+      "article": "Art. I pct. 1",
+      "quote": "Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție.",
+      "lawQuote": "Profitul investit în echipamente tehnologice, active utilizate în activitatea de producție și procesare, activele reprezentând retehnologizare",
       "weight": 2
     },
     {
-      "text": "Scutirile de impozit pe clădiri și teren durează cel mult 5 ani și trebuie să respecte regulile UE privind ajutorul de stat.",
-      "article": "art. I pct. 3 (art. 456 alin. (2) lit. t) Cod fiscal)",
-      "quote": "clădirile utilizate în industria chimică bazată pe gaze naturale, pe o perioadă de cel mult 5 ani, cu respectarea legislației în materia ajutorului de stat",
+      "text": "Amortizarea de până la 65% în primul an permite recuperarea fiscală mai rapidă a investiției, față de amortizarea accelerată obișnuită de 50%; nu mărește costul total deductibil.",
+      "article": "Art. I pct. 2",
+      "quote": "pentru primul an de utilizare, amortizarea nu poate depăși 65% din valoarea fiscală de la data investiției;",
+      "lawQuote": "pentru primul an de utilizare, amortizarea nu poate depăși 50% din valoarea fiscală de la data intrării în patrimoniul contribuabilului a mijlocului fix;",
       "weight": 2
     },
     {
-      "text": "Consiliile locale decid singure dacă acordă scutirile de impozite locale, deci fiecare localitate își poate proteja bugetul.",
-      "article": "art. I pct. 3–4 (art. 456 alin. (2) și art. 464 alin. (2) Cod fiscal)",
-      "quote": "terenurile aferente clădirilor utilizate în industria chimică bazată pe gaze naturale, o perioadă de cel mult 5 ani",
-      "weight": 1
+      "text": "Facilitățile locale sunt opționale, limitate la maximum cinci ani și condiționate expres de regulile privind ajutorul de stat; consiliile locale păstrează decizia asupra acordării lor.",
+      "article": "Art. I pct. 3–4",
+      "quote": "clădirile utilizate în industria chimică bazată pe gaze naturale, pe o perioadă de cel mult 5 ani, cu respectarea legislației în materia ajutorului de stat.",
+      "lawQuote": "Consiliile locale/Consiliul General al Municipiului București pot/poate hotărî să acorde scutirea sau reducerea impozitului/taxei pe clădiri datorat/datorate pentru:",
+      "weight": 2
     },
     {
-      "text": "Amortizarea accelerată doar mută mai devreme deducerea costului investiției. Statul nu pierde definitiv acești bani, ci îi încasează mai târziu.",
-      "article": "art. I pct. 2 (art. 28 alin. (8⁴) lit. b) Cod fiscal)",
-      "quote": "pentru următorii ani de utilizare, amortizarea se calculează prin raportarea valorii rămase de amortizare a activului la durata normală de utilizare rămasă a acestuia",
-      "weight": 1
+      "text": "Definiția cere folosirea gazului ca materie primă pentru producția chimică; simpla folosire a gazului drept combustibil nu este suficientă pentru eligibilitate.",
+      "article": "Art. III",
+      "quote": "producția de substanțe chimice de bază, aparținând petrochimiei și chimiei de sinteză, având ca materie primă gazul natural",
+      "weight": 2
     },
     {
-      "text": "Facilitățile se limitează la chimia care folosește gazul ca materie primă. Asta poate încuraja prelucrarea gazului în țară, în loc de vânzarea lui brută.",
-      "article": "art. III",
-      "quote": "investițiile în producția de substanțe chimice de bază, aparținând petrochimiei și chimiei de sinteză, având ca materie primă gazul natural",
-      "weight": 1
-    },
-    {
-      "text": "Proiectul nu conține nicio derogare de la regulile de mediu, autorizare sau control industrial. Combinatele noi rămân supuse acelorași standarde.",
-      "article": "întregul proiect",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea intră în vigoare la 1 ianuarie a anului următor publicării, ceea ce le dă firmelor și autorităților timp de pregătire.",
-      "article": "art. V",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial al României, Partea I",
+      "text": "Intrarea în vigoare la 1 ianuarie evită schimbarea regimului fiscal în mijlocul anului calendaristic și oferă o dată comună de aplicare.",
+      "article": "Art. V",
+      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Scutirea profitului investit nu are plafon. Legea nu spune în ce active trebuie investit și nu cere păstrarea investiției, deci firmele pot scăpa de impozit fără garanții.",
-      "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)",
-      "quote": "Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție",
+      "text": "Scutirea nu definește profitul eligibil, activele și „prima investiție”; regulile actuale de calcul, păstrare a activelor și recalculare a impozitului nu sunt corelate expres cu noul regim.",
+      "article": "Art. I pct. 1",
+      "quote": "Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție.",
+      "lawQuote": "Contribuabilii care beneficiază de prevederile alin. (1) au obligația de a păstra în patrimoniu activele respective",
       "weight": 3
     },
     {
-      "text": "Scutirea depinde de locul unde e investit profitul, nu de unde provine. O firmă mare poate scuti profit din extracția de gaze sau din alte afaceri dacă îl bagă într-o instalație chimică.",
-      "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)",
-      "quote": "Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție",
+      "text": "Facilitățile centrale nu au reguli proprii privind încadrarea, plafonarea și cumulul ajutoarelor de stat. Dreptul UE rămâne obligatoriu; acordarea incompatibilă poate duce la recuperarea sprijinului.",
+      "article": "Art. I pct. 1–2 și art. II",
+      "quote": "Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție.",
       "weight": 3
     },
     {
-      "text": "Scutirea de impozit pe profit și amortizarea de 65% nu cer respectarea regulilor UE de ajutor de stat. Dacă Comisia le consideră ajutor ilegal, firmele ar trebui să returneze banii.",
-      "article": "art. I pct. 1 și 2 (art. 22 alin. (1²), art. 28 alin. (8⁴) Cod fiscal)",
-      "quote": "Prin excepție de la prevederile alin.(5) și alin.(8), pentru investițiile noi în industria chimică bazată pe gaze naturale se poate aplica o metodă de amortizare superaccelerată",
+      "text": "Interdicția actuală de cumul nu este corelată cu noua scutire și noua amortizare de 65%; aceeași investiție poate beneficia de ambele avantaje, cu un cost bugetar suplimentar.",
+      "article": "Art. I pct. 1–2",
+      "quote": "pentru investițiile noi în industria chimică bazată pe gaze naturale se poate aplica o metodă de amortizare superaccelerată",
+      "lawQuote": "Contribuabilii care aplică prevederile alin. (1) nu pot opta pentru metoda de amortizare accelerată/superaccelerată, potrivit art. 28 alin. (5) lit. b) și alin. (8^1), pentru activele respective.",
       "weight": 3
     },
     {
-      "text": "Proprietarii care scot terenuri din agricultură pentru aceste investiții ar fi scutiți de taxe, fără limită de suprafață și fără protecție pentru solurile cele mai fertile.",
-      "article": "art. II (art. 92¹ alin. (2) lit. d) Legea nr. 18/1991)",
-      "quote": "amplasarea obiectivelor aferente investițiilor în domeniul industriei chimice bazată pe gaze naturale",
+      "text": "Derogarea poate permite amortizarea de 65% inclusiv pentru construcții, astăzi amortizate liniar. Regimul nu are termen final, spre deosebire de facilitatea temporară din 2026, și devansează deducerile fiscale.",
+      "article": "Art. I pct. 2",
+      "quote": "Prin excepție de la prevederile alin.(5) și alin.(8), pentru investițiile noi în industria chimică bazată pe gaze naturale",
+      "lawQuote": "în cazul construcțiilor, se aplică metoda de amortizare liniară;",
+      "weight": 3
+    },
+    {
+      "text": "Definiția nu delimitează suficient activitățile eligibile și ponderea gazului folosit ca materie primă; Guvernul poate ajunge să stabilească prin norme condiții esențiale pentru accesul la facilități.",
+      "article": "Art. III–IV",
+      "quote": "Guvernul va elabora și aproba prin hotărâre normele metodologice pentru aplicarea prevederilor acesteia.",
+      "weight": 3
+    },
+    {
+      "text": "Sprijinul nu are un plafon bugetar sau rezultate economice obligatorii, iar facilitățile locale pot acoperi și imobile existente fără investiții noi; veniturile publice pot scădea fără investiții suplimentare.",
+      "article": "Art. I pct. 1–4",
+      "quote": "clădirile utilizate în industria chimică bazată pe gaze naturale, pe o perioadă de cel mult 5 ani",
       "weight": 2
     },
     {
-      "text": "Legea nu definește „prima investiție”. Nu e clar când încep cei 5 ani și dacă perioada poate reporni la fiecare investiție nouă.",
-      "article": "art. I pct. 1 (art. 22 alin. (1²) Cod fiscal)",
-      "quote": "Profitul investit în industria chimică bazată pe gaze naturale este scutit de impozit pe o perioadă de 5 ani de la prima investiție",
+      "text": "Sprijinul pentru industria bazată pe gaz nu cere performanțe suplimentare de mediu, iar facilitatea funciară poate încuraja ocuparea terenurilor agricole; obligațiile generale de mediu rămân aplicabile.",
+      "article": "Art. I–III",
+      "quote": "amplasarea obiectivelor aferente investițiilor în domeniul industriei chimice bazată pe gaze naturale;",
       "weight": 2
     },
     {
-      "text": "Definiția investițiilor eligibile e vagă: „folosite la scară mare”, fără coduri CAEN. Orice firmă care are și activitate chimică s-ar putea califica.",
-      "article": "art. III",
-      "quote": "folosite la scară mare în industrie, inclusiv în producția de medicamente, îngrășăminte pentru agricultură, plastice, solvenți și materiale avansate de către contribuabilii care desfășoară activități în domeniul industriei chimice",
+      "text": "Dacă legea este publicată spre sfârșitul anului, poate intra în vigoare înainte de expirarea termenului pentru norme; contribuabilii și Fiscul pot începe aplicarea fără regulile necesare.",
+      "article": "Art. IV–V",
+      "quote": "În termen de 60 de zile de la publicarea prezentei legi, Guvernul va elabora și aproba prin hotărâre normele metodologice",
       "weight": 2
     },
     {
-      "text": "Elemente esențiale ale facilităților rămân să fie stabilite prin hotărâre de Guvern, deși regulile fiscale trebuie stabilite prin lege.",
-      "article": "art. IV",
-      "quote": "Guvernul va elabora și aproba prin hotărâre normele metodologice pentru aplicarea prevederilor acesteia",
-      "weight": 2
-    },
-    {
-      "text": "Amortizarea de 65% în primul an ar putea acoperi și clădirile, care altfel se amortizează doar uniform în timp. Asta lărgește mult avantajul fiscal.",
-      "article": "art. I pct. 2 (art. 28 alin. (8⁴) Cod fiscal)",
-      "quote": "Prin excepție de la prevederile alin.(5) și alin.(8), pentru investițiile noi în industria chimică bazată pe gaze naturale se poate aplica o metodă de amortizare superaccelerată",
-      "weight": 2
-    },
-    {
-      "text": "Legea nu spune dacă o firmă poate folosi în același timp scutirea de impozit pe profit și amortizarea de 65%. Cumulul ar putea da un avantaj dublu.",
-      "article": "art. I pct. 1 și 2",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Facilitățile nu au o dată de încetare: regimul rămâne valabil pe termen nelimitat, cu cost necunoscut pentru buget.",
-      "article": "art. I pct. 1 și 2",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Scutirile de impozit pe clădiri și teren nu se limitează la investiții noi. Combinatele existente le pot primi, fără nicio investiție în plus.",
-      "article": "art. I pct. 3–4 (art. 456 lit. t), art. 464 lit. n) Cod fiscal)",
-      "quote": "clădirile utilizate în industria chimică bazată pe gaze naturale, pe o perioadă de cel mult 5 ani, cu respectarea legislației în materia ajutorului de stat",
-      "weight": 2
-    },
-    {
-      "text": "Proiectul nu estimează cât costă bugetul și nu indică vreo sursă de compensare. Expunerea de motive descrie doar beneficii generale.",
-      "article": "întregul proiect / expunerea de motive",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Pentru scutirile de impozite locale, perioada „de cel mult 5 ani” nu are un punct de plecare clar.",
-      "article": "art. I pct. 3–4",
-      "quote": "terenurile aferente clădirilor utilizate în industria chimică bazată pe gaze naturale, o perioadă de cel mult 5 ani",
-      "weight": 1
-    },
-    {
-      "text": "Costul scutirilor locale îl suportă doar comunele și orașele unde se află combinatele, fără vreo compensare de la bugetul de stat.",
-      "article": "art. I pct. 3–4",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Termenul „investiții noi” nu e definit, iar „data investiției” nu se potrivește cu restul articolului, care folosește data intrării activului în patrimoniu.",
-      "article": "art. I pct. 2 (art. 28 alin. (8⁴) lit. a) Cod fiscal)",
-      "quote": "pentru primul an de utilizare, amortizarea nu poate depăși 65% din valoarea fiscală de la data investiției",
-      "weight": 1
-    },
-    {
-      "text": "Definiția investițiilor eligibile stă în legea nouă, nu în Codul fiscal. Cine citește doar Codul nu va găsi ce înseamnă termenii folosiți acolo.",
-      "article": "art. III",
-      "quote": "investițiile în producția de substanțe chimice de bază, aparținând petrochimiei și chimiei de sinteză, având ca materie primă gazul natural",
-      "weight": 1
-    },
-    {
-      "text": "Expunerea de motive descrie altceva decât textul: vorbește de profit „reinvestit” și de beneficiari „persoane juridice rezidente”, condiții care lipsesc din lege.",
-      "article": "expunerea de motive pct. 3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Dacă legea e publicată spre sfârșitul anului, schimbarea fiscală poate intra în vigoare cu mai puțin de 6 luni înainte, cum cere predictibilitatea Codului fiscal.",
-      "article": "art. V",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial al României, Partea I",
+      "text": "Trimiterea pentru terenurile monumentelor ajunge să indice clădirile chimice, deși condiția de monument rămâne; în plus, „data investiției” nu stabilește clar momentul evaluării pentru amortizare.",
+      "article": "Art. I pct. 2–3",
+      "quote": "pentru primul an de utilizare, amortizarea nu poate depăși 65% din valoarea fiscală de la data investiției;",
+      "lawQuote": "suprafețele construite ale terenurilor aferente clădirilor clasate ca monumente istorice, de arhitectură sau arheologice, prevăzute la art. 456 alin. (2) lit. t)",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 20,
-    "verified": 19
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 7,
+    "lawVerified": 7
   }
 }

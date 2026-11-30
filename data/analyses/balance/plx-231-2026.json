@@ -2,9 +2,9 @@
   "slug": "plx-231-2026",
   "billId": "Pl-x 231/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-30T09:04:21.628Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:48:18.489Z",
   "inputHash": "1a09fd038b48",
   "riskScore": 7.3,
   "input": {
@@ -17,75 +17,123 @@
       "truncated": false
     }
   },
-  "summary": "Un scop bun — protejarea copiilor — compromis de sancțiuni vagi, contradicții de acces la date și proceduri neclare în aproape tot articolul.",
+  "summary": "Un registru util pentru recuperarea întreținerii, dar cu restricții ample și garanții insuficiente în mai multe prevederi.",
   "good": [
     {
-      "text": "Interzice persoanelor cu restanțe la întreținerea propriului copil să adopte, să devină tutori, asistenți maternali sau să ia alți copii în plasament, protejând minorii vulnerabili.",
-      "article": "art. 48¹ alin. (12)",
-      "quote": "primi un copil în plasament familial, în încredințare sau în orice altă formă de protecție specială.",
+      "text": "Centralizarea restanțelor și veniturilor, actualizarea domiciliului și locului de muncă și notificarea angajatorului pot ajuta recuperarea întreținerii. Obligația de plată și executarea ei există deja.",
+      "article": "art. I pct. 1, art. 48¹ alin. (1)–(2), (6)–(8) și (11) lit. b)",
+      "quote": "ANAF transmite lunar către ANPDCA date privind veniturile declarate și eventualele neconcordanțe în activitatea economică a persoanelor înscrise în RNDIC.",
       "weight": 3
     },
     {
-      "text": "Centralizează evidența restanțierilor și obligă ANAF să trimită lunar date despre veniturile declarate și neconcordanțe, ceea ce ajută la depistarea veniturilor ascunse.",
-      "article": "art. 48¹ alin. (1)-(2), (6), (8)",
-      "quote": "ANAF transmite lunar către ANPDCA date privind veniturile declarate și eventualele neconcordanțe în activitatea economică a persoanelor înscrise în RNDIC.",
-      "weight": 2
-    },
-    {
-      "text": "Stabilește garanții pentru cel înscris: registru nepublic, notificare în 10 zile, contestare în instanță, supraveghere de protecție a datelor și radiere în 5 zile după plată sau imposibilitate obiectivă.",
-      "article": "art. 48¹ alin. (3), (15)-(18), (20)",
+      "text": "Persoana trebuie notificată cu motivele și datele înscrise și poate cere instanței verificarea înscrierii, rectificarea datelor sau radierea, ceea ce oferă mijloace de corectare a erorilor.",
+      "article": "art. I pct. 1, art. 48¹ alin. (15)–(16) și (18)",
       "quote": "Persoanele înscrise în RNDIC sunt notificate în termen de 10 zile de la înregistrare, cu indicarea motivelor, a datelor înscrise și a dreptului de contestare.",
+      "weight": 3
+    },
+    {
+      "text": "ANPDCA trebuie să radieze înscrierea în cinci zile după plata integrală sau constatarea judiciară a imposibilității obiective de plată, limitând menținerea nejustificată în registru.",
+      "article": "art. I pct. 1, art. 48¹ alin. (17) lit. a), c) și d)",
+      "quote": "Radierea persoanei din RNDIC se dispune de către ANPDCA în termen de 5 zile de la:",
       "weight": 2
     },
     {
-      "text": "Scutește părintele care crește copilul de taxe, onorarii și cheltuieli atunci când se cere în instanță interdicția de părăsire a țării pentru debitor.",
-      "article": "art. 48¹ alin. (10)",
+      "text": "Registrul este declarat nepublic, supus legislației de protecție a datelor și controlului autorității de supraveghere. Aceste garanții limitează expunerea publică și folosirea abuzivă a datelor.",
+      "article": "art. I pct. 1, art. 48¹ alin. (3), (19)–(20)",
+      "quote": "Prelucrarea datelor cuprinse în RNDIC se realizează cu respectarea legislației privind protecția datelor cu caracter personal, sub controlul Autorității Naționale de Supraveghere a Prelucrării Datelor cu Caracter Personal.",
+      "weight": 2
+    },
+    {
+      "text": "Înscrierea cere un titlu executoriu, minimum trei luni consecutive de neplată și lipsa unei justificări legale; simpla acuzație a celuilalt părinte nu este suficientă.",
+      "article": "art. I pct. 1, art. 48¹ alin. (4)",
+      "quote": "Sunt înscrise în RNDIC persoanele obligate la plata pensiei de întreținere în baza unui titlu executoriu care nu și-au îndeplinit obligațiile timp de minimum 3 luni consecutive, fără justificare legală.",
+      "weight": 2
+    },
+    {
+      "text": "Persoanele înscrise pentru neplata nejustificată a întreținerii nu pot prelua noi responsabilități asupra altor copii, ceea ce introduce un filtru de protecție pentru adopție, tutelă și plasament.",
+      "article": "art. I pct. 1, art. 48¹ alin. (12)",
+      "quote": "primi un copil în plasament familial, în încredințare sau în orice altă formă de protecție specială.",
+      "weight": 2
+    },
+    {
+      "text": "Cererea de interdicție de ieșire din țară este făcută de DGASPC sau executor fără costuri pentru părintele beneficiar, reducând povara financiară a acestui demers.",
+      "article": "art. I pct. 1, art. 48¹ alin. (10)",
       "quote": "fără perceperea vreunui onorariu, taxe ori cheltuieli în sarcina părintelui îndreptățit",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite suspendarea pașaportului și permisului, blocarea licențelor și oprirea accesului la «anumite servicii publice», fără a spune cine le dispune, după ce procedură, pe ce durată sau ce servicii sunt vizate.",
-      "article": "art. 48¹ alin. (11)",
-      "quote": "suspendarea permisului de conducere pentru restanțe mai mari de 12 luni, cu exceptarea motivelor profesionale;",
+      "text": "Restricțiile asupra pașaportului, permisului, licențelor și serviciilor publice nu au autoritate, procedură și durată clar precizate. Serviciile vizate și excepția profesională sunt vagi; poate fi afectată munca.",
+      "article": "art. I pct. 1, art. 48¹ alin. (11) lit. a), c)–e) și alin. (21)",
+      "quote": "interdicția temporară de a accesa anumite servicii publice.",
       "weight": 3
     },
     {
-      "text": "Obligă DGASPC sau executorul să ceară interdicția de a părăsi țara fără criterii de durată ori risc de fugă și pune costurile pe un «fond special» la Ministerul Justiției, neînființat și fără sursă de finanțare.",
-      "article": "art. 48¹ alin. (10)",
+      "text": "Executarea împotriva unui debitor înscris obligă la cererea de interdicție de ieșire din țară. Lipsesc criterii speciale de necesitate, durată maximă și reevaluare, deși instanța este cea care decide.",
+      "article": "art. I pct. 1, art. 48¹ alin. (10)",
       "quote": "are obligația de a sesiza instanța de executare cu cererea privind instituirea interdicției temporare de a părăși teritoriul României",
       "weight": 3
     },
     {
-      "text": "Se contrazice privind accesul la registru: îl declară nepublic și limitat la 6 instituții, dar permite băncilor să refuze credite și angajatorilor să refuze numiri în funcții publice sau cu minori pe baza lui.",
-      "article": "art. 48¹ alin. (3), (9), (13)-(14)",
-      "quote": "Instituțiile de credit pot refuza acordarea unui credit în situația în care verificarea RNDIC indică existența unor obligații de întreținere restante, având în vedere conduita financiară și riscul de neplată al solicitantului.",
+      "text": "Nu e clar cum verifică executorul justificarea neplății sau plățile parțiale. Înscrierea automată și notificarea ulterioară pot declanșa restricții înainte ca persoana să își poată explica situația.",
+      "article": "art. I pct. 1, art. 48¹ alin. (4)–(5) și (15)–(18)",
+      "quote": "Înscrierea se realizează automat de executorul judecătoresc, prin intermediul sistemului informatic pus la dispoziție de ANPDCA.",
       "weight": 3
     },
     {
-      "text": "Impune înscrierea «automată» de către executorul judecătoresc pentru neplată «fără justificare legală», deși executorul nu are rol de judecător să aprecieze motivele neplății și nu există o procedură prealabilă.",
-      "article": "art. 48¹ alin. (4)-(5)",
-      "quote": "Sunt înscrise în RNDIC persoanele obligate la plata pensiei de întreținere în baza unui titlu executoriu care nu și-au îndeplinit obligațiile timp de minimum 3 luni consecutive, fără justificare legală.",
+      "text": "Interdicția automată de a adopta, deveni tutore sau primi un copil în plasament nu ține cont de relația cu acel copil și de interesul lui concret; poate exclude rude potrivite din cauza unei datorii.",
+      "article": "art. I pct. 1, art. 48¹ alin. (12)",
+      "quote": "Pe durata înscrierii în RNDIC, persoana nu poate:",
       "weight": 3
     },
     {
-      "text": "Trimite la o hotărâre de Guvern reguli esențiale despre acces și schimbul de date și nu corelează restricțiile cu legile pașapoartelor, circulației rutiere sau funcției publice, creând blocaje la aplicare.",
-      "article": "art. 48¹ alin. (21)",
-      "quote": "Procedura privind organizarea RNDIC, schimbul de date, modul de acces, responsabilitățile instituțiilor și fluxul operațional se stabilesc prin hotărâre a Guvernului, emisă în termen de 90 de zile de la intrarea în vigoare a prezentei legi.",
+      "text": "Numirea în orice funcție publică poate fi refuzată din cauza înscrierii, fără cerința unei legături între datorie și atribuțiile postului. Pot fi afectate accesul la funcții publice și veniturile necesare plății.",
+      "article": "art. I pct. 1, art. 48¹ alin. (14)",
+      "quote": "instituția angajatoare poate consulta RNDIC și poate refuza numirea unei persoane înscrise în RNDIC.",
+      "weight": 3
+    },
+    {
+      "text": "Băncile și angajatorii sunt autorizați separat să consulte registrul, dar lipsesc din lista de acces. Nu se precizează ce date pot vedea, deși registrul include venituri și informații despre executare.",
+      "article": "art. I pct. 1, art. 48¹ alin. (3), (6), (9), (13)–(14) și (21)",
+      "quote": "Instituțiile de credit pot refuza acordarea unui credit în situația în care verificarea RNDIC indică existența unor obligații de întreținere restante",
       "weight": 2
     },
     {
-      "text": "Conține scăpări de redactare: obligația de a anunța schimbarea adresei nu indică destinatarul ori sancțiunea, nu precizează instanța competentă la contestație, iar alin. (18) scrie greșit «pentru radierea eronată».",
-      "article": "art. 48¹ alin. (7), (10), (16), (18)",
-      "quote": "Orice persoană înscrisă în RNDIC poate sesiza instanța competentă pentru verificarea legalității înscrierii, pentru rectificarea datelor sau pentru radierea eronată.",
+      "text": "Registrul cuprinde «informații relevante» și «neconcordanțe» insuficient delimitate și nu are termen propriu de păstrare a datelor după radiere. Există riscuri de colectare și stocare excesivă, chiar cu garanțiile generale.",
+      "article": "art. I pct. 1, art. 48¹ alin. (6)–(8), (17), (20)–(21)",
+      "quote": "ANAF transmite lunar către ANPDCA date privind veniturile declarate și eventualele neconcordanțe în activitatea economică a persoanelor înscrise în RNDIC.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul pune costuri pe buget pentru registru și cererile obligatorii, fără să indice sursa banilor. Fondul special de la Ministerul Justiției este invocat fără reguli de constituire și alimentare.",
+      "article": "art. I pct. 1, art. 48¹ alin. (1)–(2), (5), (10) și (21)",
+      "quote": "iar costurile aferente acestui demers se acoperă integral dintr-un fond special constituit la nivelul Ministerului Justiției",
+      "weight": 2
+    },
+    {
+      "text": "Radierea la încetarea obligației poate scoate debitorul din registru chiar dacă rămân restanțe. Datoria nu dispare, dar se pierd monitorizarea și măsurile legate de înscriere.",
+      "article": "art. I pct. 1, art. 48¹ alin. (17) lit. a)–b)",
+      "quote": "a) achitarea integrală a obligațiilor restante;\n\nb) încetarea obligației de întreținere potrivit legii;",
+      "weight": 2
+    },
+    {
+      "text": "Înscrierea depinde de executor, iar ajutorul financiar acoperă doar cererea de interdicție de ieșire din țară. Nu se creează o cale de înscriere pentru copiii al căror reprezentant nu a început executarea.",
+      "article": "art. I pct. 1, art. 48¹ alin. (5) și (10)",
+      "quote": "Înscrierea se realizează automat de executorul judecătoresc, prin intermediul sistemului informatic pus la dispoziție de ANPDCA.",
+      "weight": 2
+    },
+    {
+      "text": "Nu se precizează începutul termenului de contestare și relația cu sesizarea de la alin. (18). Nici intrarea în vigoare nu este corelată cu pornirea registrului și regulile pentru care se acordă 90 de zile.",
+      "article": "art. I pct. 1, art. 48¹ alin. (16), (18) și (21)",
+      "quote": "Contestarea înscrierii în RNDIC se poate face în termen de 30 de zile la instanța competentă, fără suspendarea executării obligațiilor.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10,
+    "checked": 18,
+    "verified": 18,
     "lawChecked": 0,
     "lawVerified": 0
   }

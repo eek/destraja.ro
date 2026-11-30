@@ -1,120 +1,125 @@
 {
   "slug": "plx-266-2022",
   "billId": "Pl-x 266/2022",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-12T10:28:55.350Z",
-  "inputHash": "95a52cbeea5c",
-  "riskScore": 5,
-  "summary": "O inițiativă utilă pentru eliminarea dublei taxări a stocării de energie, dar viciată de o portiță care pune racordarea parcurilor private pe factura tuturor consumatorilor și de excluderea bateriilor independente.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:17:08.527Z",
+  "inputHash": "a5104553430c",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 12090,
+    "memoChars": 9499,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege cu măsuri utile pentru stocare și siguranța rețelei, dar cu riscuri importante prin investițiile impuse operatorilor și accesul insuficient delimitat la facilități.",
   "good": [
     {
-      "text": "Scutește energia înmagazinată în baterii de certificate verzi și taxa de cogenerare, eliminând dubla taxare a aceleiași energii la stocare și apoi la consumul final.",
-      "article": "art. V alin. (1)-(3)",
-      "quote": "nu se include în cantitatea de energie electrică pentru care se stabilește obligația de achiziție de certificate verzi potrivit prevederilor art. 8 din Legea nr. 220/2008",
+      "text": "Scutirile de certificate verzi, contribuție de cogenerare și unele tarife reduc costurile stocării, încurajând păstrarea energiei pentru folosirea ulterioară.",
+      "article": "art. V alin. (1)-(3); art. VI alin. (1)-(2)",
+      "quote": "nu se include în cantitatea de energie electrică pentru care se stabilește obligația de plată a contribuției pentru cogenerarea de înaltă eficiență",
       "weight": 3
     },
     {
-      "text": "Scutește energia stocată de tariful de extragere din rețea (pe 5 ani) și de cel de reintroducere, evitând taxarea de două ori a transportului aceleiași energii.",
-      "article": "art. VI alin. (1) și (2)",
-      "quote": "operatorul centralelor eoliene și fotovoltaice nu dobândește calitatea de consumator final și se exceptează de la plata tarifului pentru serviciul de transport, respectiv componenta de extragere de energie electrică din rețea",
+      "text": "Serviciile pentru repornirea rețelei sunt limitate la necesarul avizat de ANRE. Calificarea definitivă cere centrale puse în funcțiune și licențiate, oferind un filtru înaintea contractării efective.",
+      "article": "art. II lit. g); art. VII alin. (1)-(5) și (7)",
+      "quote": "Calificarea definitivă drept furnizor de serviciu de consumator dispecerizabil pentru restaurarea SEN se realizează în urma punerii în funcțiune",
       "weight": 3
     },
     {
-      "text": "Permite adăugarea de baterii sau instalații de hidrogen fără a mări pe hârtie capacitatea nominală a centralei, facilitând integrarea stocării în parcurile regenerabile.",
-      "article": "art. II lit. c) și d)",
-      "quote": "Capacitatea de stocare nu se consideră a fi suplimentară capacității nominale de producere a energiei electrice a centralei din care face parte.",
+      "text": "Măsurile care constituie ajutor de stat se aplică numai după notificarea și aprobarea Comisiei Europene, introducând un control asupra avantajelor economice selective.",
+      "article": "art. I alin. (2); art. X",
+      "quote": "se pun în aplicare după notificarea acestora la Comisia Europeană și obținerea unei decizii de aprobare din partea acesteia.",
+      "weight": 3
+    },
+    {
+      "text": "Tarifele serviciilor de restaurare se stabilesc concurențial, prin proceduri ANRE. Și celelalte servicii de consum comandat sunt supuse concurenței, reducând riscul unor prețuri preferențiale.",
+      "article": "art. VII alin. (6)-(8)",
+      "quote": "se stabilesc concurențial, prin proceduri specifice elaborate și adoptate de către ANRE, cu respectarea prevederilor legale în vigoare.",
       "weight": 2
     },
     {
-      "text": "Plafonează cu avizul ANRE necesarul de servicii pentru repornirea rețelei după o pană majoră și impune stabilirea concurențială a tarifelor, limitând costurile abuzive.",
-      "article": "art. VII alin. (1), (6) și (8)",
-      "quote": "Tarifele pentru fiecare centrală de producție de energie electrică eoliană/fotovoltaică prevăzute cu capacități de stocare a energiei electrice calificată pentru furnizarea serviciilor de consumator dispecerizabil pentru restaurarea SEN se stabilesc concurențial",
+      "text": "Precontractele și corelarea lucrărilor de rețea cu finalizarea centralelor pot susține finanțarea proiectelor și pot evita întârzierile dintre construirea centralei și posibilitatea de racordare.",
+      "article": "art. VII alin. (3), (5) și (9)",
+      "quote": "cu termene de punere în funcțiune corelate cu termenul de punere în funcțiune al acestora.",
       "weight": 2
     },
     {
-      "text": "Condiționează aplicarea facilităților de notificarea și aprobarea prealabilă a Comisiei Europene, prevenind acordarea unor ajutoare de stat ilegale.",
-      "article": "art. I alin. (2) și art. X",
-      "quote": "Măsurile de încurajare a investițiilor prevăzute în prezenta lege, care conțin elemente de ajutor de stat pentru investiții, respectiv pentru operare, se pun în aplicare după notificarea acestora la Comisia Europeană",
+      "text": "Investitorii trebuie să obțină autorizațiile și licențele cerute de lege, iar folosirea terenurilor agricole rămâne supusă condițiilor legale, păstrând filtrele de autorizare.",
+      "article": "art. III; art. IV alin. (1); art. VII alin. (10)",
+      "quote": "investitorii interesați au obligația de a solicita și de a obține, în condițiile legii, autorizațiile și/sau licențele specifice.",
       "weight": 2
     },
     {
-      "text": "Permite explicit vânzarea energiei electrice produse în perioada de probe tehnice a centralelor, ajutând investitorii să își recupereze o parte din costuri în timpul testelor.",
+      "text": "Stocarea poate folosi baterii, alte instalații și hidrogen, permițând alegerea unor tehnologii diferite pentru păstrarea surplusului de energie.",
+      "article": "art. II lit. c)-d)",
+      "quote": "ansamblul de baterii sau/și alte tipuri de instalații care pot stoca energie electrică sub orice forma, respectiv o pot elibera la cerere.",
+      "weight": 2
+    },
+    {
+      "text": "Energia produsă în timpul probelor tehnice poate fi vândută legal, permițând valorificarea ei și recuperarea unei părți din costurile investiției.",
       "article": "art. IV alin. (2)",
       "quote": "În perioada de probe tehnice operatorii centralelor pot vinde energia produsă cu respectarea legislației în vigoare.",
+      "weight": 1
+    },
+    {
+      "text": "Ministerul și ANRE primesc un termen de 90 de zile pentru adaptarea reglementărilor, ceea ce oferă un reper concret pentru punerea legii în aplicare.",
+      "article": "art. IX",
+      "quote": "În termen de 90 de zile de la intrarea în vigoare a prezentei legi, ministerul de resort și ANRE vor proceda la adaptarea sau completarea",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Obligă operatorii de rețea să suporte costul liniilor de racordare ale parcurilor private până la prima stație electrică, transferând cheltuiala investitorilor în facturile tuturor consumatorilor.",
-      "article": "art. VII alin. (9)",
-      "quote": "Liniile de evacuare a puterii în SEN, până la primele stații electrice existente ale operatorului de transport și de sistem/operatorului de distribuție, precum și întărirea rețelei electrice din amonte",
+      "text": "Operatorii rețelelor trebuie să includă investiții pentru centrale doar calificate preliminar, fără garanții financiare pentru abandon sau priorități explicite; proiectele eșuate pot lăsa costuri în sarcina rețelei.",
+      "article": "art. VII alin. (3) și (9)",
+      "quote": "calificate preliminar drept furnizor de serviciu de consumator dispecerizabil pentru restaurarea SEN, se includ în programele de investiții",
       "weight": 3
     },
     {
-      "text": "Nu impune o capacitate minimă a bateriei față de puterea centralei și acordă calificarea preliminară doar pe baza actelor, permițând montarea unei baterii simbolice pentru racordare gratuită.",
-      "article": "art. II lit. c) și art. VII alin. (3)",
-      "quote": "Calificarea preliminară drept furnizor de serviciu de consumator dispecerizabil pentru restaurarea SEN se realizează pe baza informațiilor și datelor tehnice despre centralele de producție de energie electrica eoliene și fotovoltaice",
-      "weight": 3
-    },
-    {
-      "text": "Acordă scutirile de la dubla taxare doar bateriilor atașate parcurilor eoliene și solare, discriminând bateriile independente (stand-alone) sau atașate altor tipuri de centrale.",
-      "article": "art. V și art. VI",
-      "quote": "Energia electrică consumată de centralele eoliene și fotovoltaice prevăzute cu capacități de stocare a energiei electrice în procesul de funcționare, în scopul stocării energiei electrice constituie, în condițiile legii, un consum propriu tehnologic",
-      "weight": 3
-    },
-    {
-      "text": "Rezervă serviciile remunerate pentru repornirea rețelei după o pană majoră exclusiv parcurilor eoliene și solare cu baterii, excluzând nejustificat stocarea independentă sau alți furnizori capabili.",
-      "article": "art. II lit. g) și art. VII alin. (2)-(5)",
-      "quote": "Operatorul de transport și de sistem califică centralele de producție de energie electrică eoliene și fotovoltaice prevăzute cu capacități de stocare a energiei electrice în condițiile legii, drept furnizori de serviciu de consumator dispecerizabil",
-      "weight": 3
-    },
-    {
-      "text": "Nu impune contorizare separată între energia stocată, pierderi și consumul auxiliar și scutește fără limită de timp tariful de reintroducere în rețea, creând risc de eludare a tarifelor.",
-      "article": "art. V alin. (1) și art. VI alin. (2)",
-      "quote": "La reintroducerea energiei electrice în SEN ca efect al descărcării capacităților de stocare a energiei electrice operatorii unei unor centrale eoliene și/sau fotovoltaice se exceptează, în condițiile legii, de la plata tarifului",
+      "text": "Facilitățile și mecanismul special de restaurare favorizează eolianul și fotovoltaicul cu stocare atașată, excluzând stocarea independentă și alte tehnologii fără justificarea diferenței de tratament.",
+      "article": "art. I; art. II lit. a), d) și g); art. V-VII",
+      "quote": "Operatorul de transport și de sistem califică centralele de producție de energie electrică eoliene și fotovoltaice prevăzute cu capacități de stocare a energiei electrice",
       "weight": 2
     },
     {
-      "text": "Deși expunerea de motive promite debirocratizarea folosirii terenurilor agricole degradate, legea nu schimbă nimic efectiv, ci doar trimite la legea actuală, fără vreun studiu de impact.",
+      "text": "Facilitățile generale pot fi accesate cu o stocare foarte mică: lipsesc praguri de capacitate și durată ori cerințe minime de utilizare. Pentru serviciile de restaurare rămâne necesară calificarea separată.",
+      "article": "art. II lit. a) și c); art. V-VI; art. VII alin. (2)-(4)",
+      "quote": "capacitate de stocare a energiei electrice înseamnă ansamblul de baterii sau/și alte tipuri de instalații care pot stoca energie electrică sub orice forma",
+      "weight": 2
+    },
+    {
+      "text": "Scutirile pot muta costuri către ceilalți utilizatori, fără impact estimat. Limita de cinci ani privește doar extragerea și serviciul de sistem; celelalte scutiri nu au termen sau evaluare periodică.",
+      "article": "art. V alin. (2)-(3); art. VI alin. (1)-(2)",
+      "quote": "se exceptează, în condițiile legii, de la plata tarifului pentru serviciul de transport, respectiv a componentei de introducere de energie electrică în rețea",
+      "weight": 2
+    },
+    {
+      "text": "Scoaterea terenurilor din circuitul agricol este permisă în condițiile legii, fără procedură simplificată sau termene noi; debirocratizarea promisă nu este concretizată în acest articol.",
       "article": "art. IV alin. (1)",
-      "quote": "au dreptul să procedeze, în condițiile legii, la scoaterea definitivă din circuitul agricol a terenurilor agricole extravilane sau, după caz, la scoaterea temporară din circuitul agricol a terenurilor agricole extravilane și a pajiștilor permanente",
-      "weight": 2
-    },
-    {
-      "text": "Tratează repornirea sistemului după o pană totală de curent doar ca pe un serviciu de consum de energie, deși o pană cauzată de lipsa de putere cere în primul rând livrare de energie în rețea.",
-      "article": "art. II lit. e) și g)",
-      "quote": "țin la dispoziția operatorului de transport și de sistem, așa cum este acesta definit la art. 3 pct. 40 din Legea nr. 123/2012, cu modificările și completările ulterioare, întreaga capacitate de consum de energie electrică la comandă",
-      "weight": 2
-    },
-    {
-      "text": "Trimite în bloc la regulile din art. IV (inclusiv vânzarea energiei în probe și scoaterea pajiștilor din circuitul agricol) pentru lucrările de linii electrice, creând confuzii cu Legea energiei.",
-      "article": "art. VII alin. (10)",
-      "quote": "Lucrărilor de investiții prevăzute la alin. (9) li se aplică corespunzător prevederile art. IV.",
+      "quote": "au dreptul să procedeze, în condițiile legii, la scoaterea definitivă din circuitul agricol a terenurilor agricole extravilane",
       "weight": 1
     },
     {
-      "text": "Conține articole pur declarative care doar repetă obligația de a respecta legile existente și greșeli de redactare (precum sintagma „operatorii unei unor centrale”).",
-      "article": "art. III, art. VI alin. (2) și art. VIII",
-      "quote": "În vederea construirii centralelor eoliene și fotovoltaice prevăzute cu capacități de stocare a energiei electrice, investitorii interesați au obligația de a solicita și de a obține, în condițiile legii, autorizațiile și/sau licențele specifice.",
+      "text": "Stocarea nu se adaugă capacității nominale, fără precizarea limitei de livrare simultană cu producția; nici începutul celor cinci ani nu identifică expres instalația vizată, lăsând loc disputelor.",
+      "article": "art. II lit. c); art. VI alin. (1)",
+      "quote": "Capacitatea de stocare nu se consideră a fi suplimentară capacității nominale de producere a energiei electrice a centralei din care face parte.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea finanțării din tarife a liniilor private de racordare (art. VII alin. 9), impunerea unui prag minim de stocare și extinderea scutirilor la toate instalațiile de stocare contorizate separat.",
+    "text": "Rescrieți art. VII alin. (9) pentru a condiționa investițiile de necesitatea pentru rețea, priorități transparente, evaluarea costurilor și garanții pentru abandon, iar în art. II introduceți cerințe minime de stocare proporționale cu facilitățile acordate.",
     "removes": [
       0,
-      1,
-      2,
-      3,
-      4
+      2
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 3
   },
   "quotes": {
     "checked": 15,
-    "verified": 15
+    "verified": 15,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

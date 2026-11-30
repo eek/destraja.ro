@@ -2,9 +2,9 @@
   "slug": "plx-459-2026",
   "billId": "Pl-x 459/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-30T08:54:44.745Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:18:21.563Z",
   "inputHash": "89958fdafe62",
   "riskScore": 7.7,
   "input": {
@@ -12,93 +12,141 @@
     "memoChars": 8440,
     "baseline": "no-acts"
   },
-  "summary": "Un scop legitim de combatere a furturilor, compromis în ansamblu de confiscări fără vinovăție, pedepse extreme, răsturnarea sarcinii probei și reguli care lovesc proprietarii cinstiți.",
+  "summary": "Un instrument util împotriva furtului, dar cu probleme sistemice privind confiscarea, dovada proprietății, prezumția de nevinovăție și proporționalitatea sancțiunilor.",
   "good": [
     {
-      "text": "Obligă comercianții și intermediarii să verifice existența elementelor de identificare și a actelor de proveniență, ceea ce poate îngreuna vânzarea pe piața neagră a bărcilor și motoarelor furate.",
+      "text": "Incriminarea falsificării identificatorilor și a folosirii conștiente a documentelor false oferă autorităților instrumente pentru combaterea ascunderii și revânzării bunurilor furate.",
+      "article": "art. 14 și art. 17",
+      "quote": "Falsificarea, prin ștergere, modificare, distrugere, regravare, înlocuire sau disimulare, a elementelor de identificare",
+      "weight": 3
+    },
+    {
+      "text": "Documentele trebuie să identifice bunul, persoana de la care provine și modul dobândirii; această trasabilitate ajută verificarea tranzacțiilor și recuperarea bunurilor furate.",
+      "article": "art. 5 și art. 6 alin. (1)–(3)",
+      "quote": "să permită identificarea bunului și să indice în mod clar persoana de la care bunul a fost dobândit, precum și modalitatea de dobândire.",
+      "weight": 2
+    },
+    {
+      "text": "Cei care vând, intermediază sau pun bunurile la dispoziție trebuie să verifice existența identificatorilor și a actelor; obligația poate împiedica revânzarea facilă a bunurilor suspecte.",
       "article": "art. 11 alin. (1) lit. d)",
-      "quote": "comercializarea, intermedierea sau punerea la dispoziție a unei ambarcațiuni de agrement ori a unui motor de ambarcațiune fără verificarea existenței elementelor de identificare și a documentelor de proveniență prezentate de deținător;",
+      "quote": "fără verificarea existenței elementelor de identificare și a documentelor de proveniență prezentate de deținător;",
       "weight": 2
     },
     {
-      "text": "Împarte clar rolurile între Poliția Română, Poliția de Frontieră și Autoritatea Navală Română și desemnează Poliția de Frontieră pentru verificări tehnice de specialitate în caz de suspiciuni.",
-      "article": "art. 7–10 alin. (1)–(3)",
-      "quote": "În cazul existenței unor suspiciuni privind autenticitatea, integritatea sau conformitatea elementelor de identificare ale unei ambarcațiuni de agrement ori ale unui motor de ambarcațiune, Poliția de Frontieră Română este autoritatea competentă să efectueze verificarea tehnică de specialitate.",
+      "text": "Infracțiunile privind deținerea, trecerea frontierei și documentele cer cunoașterea neregulii; aceasta oferă un criteriu pentru delimitarea faptelor intenționate de eroare.",
+      "article": "art. 15 alin. (1), art. 16 și art. 17",
+      "quote": "care are elementele de identificare falsificate, alterate, înlocuite ori inexistente, cunoscând această împrejurare, constituie infracțiune",
       "weight": 2
     },
     {
-      "text": "Incriminează explicit falsificarea elementelor de identificare ale ambarcațiunilor și motoarelor, oferind autorităților un instrument direct împotriva rețelelor care șterg sau regravează seriile bunurilor furate.",
-      "article": "art. 14 alin. (1)",
-      "quote": "Falsificarea, prin ștergere, modificare, distrugere, regravare, înlocuire sau disimulare, a elementelor de identificare ale unei ambarcațiuni de agrement sau ale unui motor de ambarcațiune constituie infracțiune și se pedepsește cu închisoare de la 2 la 7 ani.",
+      "text": "Autoritățile primesc atribuții de verificare, constatările tehnice trebuie consemnate, iar Autoritatea Navală trebuie să sesizeze imediat poliția când constată infracțiuni.",
+      "article": "art. 7–10",
+      "quote": "Autoritatea Navală Română sesizează de îndată Poliția Română sau Poliția de Frontieră Română, punând la dispoziție datele și documentele relevante.",
       "weight": 2
     },
     {
-      "text": "Interzice aplicarea mai multor sancțiuni contravenționale aceleiași persoane pentru aceeași faptă, stabilind aplicarea sancțiunii celei mai grave în cazul încadrării multiple.",
-      "article": "art. 13",
-      "quote": "Pentru aceeași faptă săvârșită de aceeași persoană nu se pot aplica mai multe sancțiuni contravenționale. În cazul încadrării multiple se aplică sancțiunea cea mai gravă.",
-      "weight": 1
+      "text": "Proiectul interzice sancțiunile contravenționale multiple pentru aceeași faptă și exclude încadrarea contravențională când sunt îndeplinite condițiile unei infracțiuni.",
+      "article": "art. 11 alin. (1) și art. 13",
+      "quote": "Pentru aceeași faptă săvârșită de aceeași persoană nu se pot aplica mai multe sancțiuni contravenționale.",
+      "weight": 2
+    },
+    {
+      "text": "Pentru faptele deja săvârșite, proiectul trimite la legea existentă la comitere, exprimând protecția împotriva aplicării retroactive a noilor sancțiuni.",
+      "article": "art. 22",
+      "quote": "Faptele săvârșite anterior intrării în vigoare a prezentei legi se sancționează potrivit dispozițiilor legale în vigoare la data comiterii acestora.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite confiscarea bărcilor și motoarelor fără vinovăție, chiar și de la proprietarii de bună-credință, doar pentru lipsa actelor cerute, încălcând dreptul de proprietate și fără a reglementa restituirea bunurilor furate.",
-      "article": "art. 19 alin. (1)–(2), art. 20 alin. (1)–(2)",
+      "text": "Confiscarea poate lua bunuri licite pentru acte ori identificatori lipsă, independent de răspundere și fără protecția bunei-credințe; proiectul nu clarifică prioritatea restituirii bunurilor furate proprietarului.",
+      "article": "art. 16, art. 19 și art. 20 alin. (1)–(2)",
       "quote": "Confiscarea se dispune potrivit legii, independent de stabilirea răspunderii contravenționale sau penale.",
       "weight": 3
     },
     {
-      "text": "Anulează ca dovadă contractele de mână fără a oferi o procedură de regularizare; cum deținerea e o stare continuă, proprietarii actuali fără act notarial sau factură riscă amenzi și confiscare la 30 de zile de la publicare.",
-      "article": "art. 6 alin. (4), art. 22–23",
+      "text": "Proprietarii actuali cu simple contracte private riscă amendă și confiscare pentru deținerea continuată după intrarea în vigoare, fără regularizare; contractele sunt respinse ca dovadă, nu anulate civil.",
+      "article": "art. 6 alin. (4), art. 11 alin. (1) lit. a), art. 19 alin. (1) lit. b) și art. 2",
       "quote": "Înscrisurile sub semnătură privată neautentificate nu constituie documente de proveniență în sensul prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Încalcă prezumția de nevinovăție: seriile neconforme se prezumă neautentice până la proba contrară, iar pentru a evita închisoarea cetățeanul trebuie să își dovedească singur buna-credință și sesizarea imediată a autorităților.",
-      "article": "art. 10 alin. (4), art. 18, art. 20 alin. (3)",
+      "text": "Prezumția de neautenticitate și obligația de a dovedi buna-credință pot răsturna sarcina probei. Exonerarea condiționată de sesizarea imediată poate afecta și dreptul la tăcere.",
+      "article": "art. 10 alin. (4), art. 18 și art. 20 alin. (3)",
       "quote": "Elementele de identificare care nu corespund caracteristicilor tehnice ale producătorului se prezumă a fi neautentice, până la proba contrară.",
       "weight": 3
     },
     {
-      "text": "Pedepsește cu 1–5 ani închisoare deținerea și cu 4–12 ani trecerea frontierei cu bărci ori motoare fără elemente de identificare, chiar dacă nu provin din infracțiuni și sunt doar vechi, artizanale sau fără plăcuță.",
-      "article": "art. 15–16",
-      "quote": "Deținerea, utilizarea, transportul sau comercializarea unei ambarcațiuni de agrement ori a unui motor de ambarcațiune care are elementele de identificare falsificate, alterate, înlocuite ori inexistente, cunoscând această împrejurare, constituie infracțiune",
+      "text": "Lipsa cunoscută sau înlocuirea identificatorilor și folosirea unor acte doar inexacte pot deveni infracțiuni fără legătură dovedită cu furtul, inclusiv pentru bunuri legal dobândite.",
+      "article": "art. 15–17",
+      "quote": "Folosirea, prezentarea sau punerea în circulație, cu știință, a documentelor false ori inexacte privind identitatea, proveniența sau caracteristicile tehnice",
       "weight": 3
     },
     {
-      "text": "Include orice caiac sau barcă de peste 2,5 m, orice motor electric mic și chiar un simplu sticker ori etichetă; deteriorarea sau lipsa fără intenție a unui marcaj atrage amenzi uriașe, între 3.000 și 30.000 lei.",
-      "article": "art. 4 lit. a)–c), art. 11 alin. (1) lit. b) și e), art. 12",
+      "text": "Amenzile ajung la 30.000 lei pentru acte ori marcaje lipsă și la 40.000 lei pentru neverificare; închisoarea ajunge la 12 ani, fără prag de prejudiciu, iar statutul de operator economic agravează singur pedeapsa.",
+      "article": "art. 12 și art. 14–16",
+      "quote": "art. 11 lit. a) și e) se sancționează cu amendă de la 10.000 lei la 30.000 lei;",
+      "weight": 3
+    },
+    {
+      "text": "Orice etichetă a producătorului este tratată ca identificator, fără delimitarea marcajelor esențiale; lipsesc adaptări pentru bunuri vechi și o procedură de refacere legală a identificatorilor uzați.",
+      "article": "art. 4 lit. c)–e), art. 5, art. 10 și art. 11 alin. (1) lit. b) și e)",
       "quote": "element de identificare – orice serie, sticker, marcaj, plăcuță, etichetă, cod sau alt mijloc tehnic aplicat de producător;",
       "weight": 3
     },
     {
-      "text": "Impune contract autentificat la notar pentru orice vânzare între persoane fizice, inclusiv pentru bunuri cumpărate din alte state ale UE unde nu se cere notar, adăugând costuri forțate și bariere pe piața internă.",
-      "article": "art. 6 alin. (3) lit. a)",
-      "quote": "contract de vânzare-cumpărare autentificat de notar, atunci când dobândirea bunului se realizează în afara unei activități comerciale pentru care se emit documente fiscale",
+      "text": "Achizițiile necomerciale cer contract notarial, inclusiv cele din străinătate, ceea ce adaugă costuri și poate îngreuna circulația bunurilor în UE; recunoașterea actelor străine echivalente nu este clarificată.",
+      "article": "art. 6 alin. (3) lit. a) și alin. (4)",
+      "quote": "contract de vânzare-cumpărare autentificat de notar, atunci când dobândirea bunului se realizează în afara unei activități comerciale pentru care se emit documente fiscale,",
       "weight": 2
     },
     {
-      "text": "Permite polițiștilor să rețină bunuri și sancționează neprezentarea pe loc a actelor, fără reguli privind durata reținerii, termenul de prezentare ulterioară, costurile verificării tehnice sau modul de contestare.",
-      "article": "art. 6 alin. (1) și (5), art. 8 alin. (2), art. 10",
-      "quote": "În exercitarea atribuțiilor, poliții au dreptul să verifice identitatea și proveniența bunurilor, să efectueze controale tehnice și documentare, să rețină bunuri și să sesizeze organele judiciare competente.",
+      "text": "Poliția poate reține bunuri fără condiții, termene sau o cale de contestare precizate în proiect; trimiterea generală la coduri lasă neclar regimul măsurilor luate înaintea stabilirii unei fapte ilicite.",
+      "article": "art. 8 alin. (2), art. 19 alin. (2) și art. 21",
+      "quote": "să efectueze controale tehnice și documentare, să rețină bunuri și să sesizeze organele judiciare competente.",
       "weight": 2
     },
     {
-      "text": "Intră în conflict cu regulile Codului penal: face din instigare și complicitate o infracțiune separată cu pedeapsă mai mică decât autorul și pedepsește cu 1–5 ani chiar folosirea unui document „inexact”, nu doar fals.",
-      "article": "art. 14 alin. (2), art. 17, art. 21",
-      "quote": "Folosirea, prezentarea sau punerea în circulație, cu știință, a documentelor false ori inexacte privind identitatea, proveniența sau caracteristicile tehnice ale unei ambarcațiuni de agrement ori ale unui motor de ambarcațiune constituie infracțiune",
+      "text": "Inclusiv utilizatorii și transportatorii trebuie să dețină și să prezinte acte, fără termen pentru prezentare ulterioară sau completare; nu este clar dacă sunt suficiente copiile ori cum se înlocuiesc actele pierdute.",
+      "article": "art. 6 alin. (1), (2) și (5) și art. 11 alin. (1) lit. a)",
+      "quote": "are obligația de a deține și prezenta, la solicitarea autorităților competente, documente care să ateste proveniența legală a acestora.",
       "weight": 2
     },
     {
-      "text": "Conține erori de redactare care creează confuzie la aplicare: trimitere greșită la art. 15 în loc de art. 19 pentru confiscare, o virgulă lipsă în art. 19 și greșeli precum „poliții”, „obstruction area”, „câ” sau „territoriul”.",
-      "article": "art. 20 alin. (1), art. 19 alin. (1) lit. c), art. 8 alin. (2), art. 11 alin. (1",
+      "text": "Verificarea tehnică depinde inclusiv de practici industriale nedefinite, fără metodă precisă sau soluții când datele producătorului lipsesc; neconformitatea riscă să fie confundată cu falsul.",
+      "article": "art. 10 alin. (1)–(4)",
+      "quote": "Verificarea tehnică constă în examinarea elementelor de identificare în raport cu caracteristicile tehnice ale producătorului, standardele de fabricație și practicile industriale cunoscute.",
+      "weight": 2
+    },
+    {
+      "text": "Pedeapsa mai mică pentru orice altă formă de participare poate include coautoratul, iar agravarea pentru fapte repetate nu are prag sau interval; încadrarea și pedeapsa devin imprevizibile.",
+      "article": "art. 14 alin. (1)–(2) și art. 15 alin. (2) lit. d)",
+      "quote": "Instigarea, complicitatea sau orice altă formă de participare intenționată la săvârșirea faptei prevăzute la alin. (1)",
+      "weight": 2
+    },
+    {
+      "text": "Interdicția sancțiunilor contravenționale multiple nu este corelată cu confiscarea obligatorie; nici raportul dintre infracțiunile suprapuse și cele din Codul penal nu este precizat suficient.",
+      "article": "art. 13, art. 14–17, art. 19 și art. 21",
+      "quote": "În cazul încadrării multiple se aplică sancțiunea cea mai gravă.",
+      "weight": 2
+    },
+    {
+      "text": "Regula pentru faptele anterioare trimite exclusiv la legea de la data comiterii și omite aplicarea legii penale sau contravenționale mai favorabile; formularea trebuie corelată cu garanția constituțională.",
+      "article": "art. 22",
+      "quote": "se sancționează potrivit dispozițiilor legale în vigoare la data comiterii acestora.",
+      "weight": 2
+    },
+    {
+      "text": "Trimiterea art. 20 la art. 15 lasă neclară întinderea regulii despre buna-credință; formulările „eliminate neautentice” și „poliții”, precum și trimiterile incomplete la art. 11 necesită corectare.",
+      "article": "art. 8 alin. (2), art. 12 alin. (1), art. 19 alin. (1) lit. c) și art. 20 alin. ",
       "quote": "Buna-credință a deținătorului nu înlătură măsura confiscării bunurilor prevăzute la art. 15, atunci când nu sunt îndeplinite condițiile privind identificarea și proveniența legală.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 13,
-    "verified": 13,
+    "checked": 21,
+    "verified": 21,
     "lawChecked": 0,
     "lawVerified": 0
   }

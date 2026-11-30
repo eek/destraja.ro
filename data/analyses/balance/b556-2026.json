@@ -1,48 +1,62 @@
 {
   "slug": "b556-2026",
   "billId": "B556/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-26T11:33:30.453Z",
-  "inputHash": "ca8bd433dcf9",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:44:57.943Z",
+  "inputHash": "cee7390eece7",
   "riskScore": 2.3,
-  "summary": "O inițiativă utilă pentru protejarea specializărilor cu puțini studenți, dar scrisă vag și grăbită printr-o intrare în vigoare în 3 zile.",
+  "input": {
+    "textChars": 1284,
+    "memoChars": 5589,
+    "baseline": {
+      "file": "data/baseline/b556-2026.json",
+      "key": "535e06d25af8f4af",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un sprijin util pentru programe universitare vulnerabile, cu riscuri limitate legate de criteriile de finanțare, împărțirea fondului existent și aplicarea rapidă.",
   "good": [
     {
-      "text": "Creează o bază legală clară ca ministerul să salveze programele universitare de limbi rare atunci când numărul mic de studenți nu le acoperă costurile.",
-      "article": "art. I (art. 149 alin. (3¹))",
+      "text": "Autorizează expres sprijinirea programelor de limbi rare amenințate de finanțarea insuficientă per student, ceea ce poate păstra accesul la aceste studii și specialiștii care le predau.",
+      "article": "art. I — art. 149 alin. (3¹) nou",
       "quote": "Ministerul Educației și Cercetării poate asigura finanțarea programelor de studii universitare destinate formării de specialiști în domeniul limbilor rare",
-      "weight": 3
-    },
-    {
-      "text": "Folosește un fond deja existent și lasă finanțarea opțională („poate asigura”), deci nu obligă statul la cheltuieli bugetare noi.",
-      "article": "art. I (art. 149 alin. (3¹))",
-      "quote": "Din fondurile pentru situații speciale prevăzute la alin. (3) lit. e), Ministerul Educației și Cercetării poate asigura finanțarea",
+      "lawQuote": "Finanțarea de bază se realizează prin intermediul granturilor de studii, calculate pe baza costului mediu per student echivalent, per domeniu, per cicluri de studiu și per limbă de predare.",
       "weight": 2
     },
     {
-      "text": "Condiționează sprijinul de imposibilitatea autofinanțării din bugetul de bază, evitând acordarea banilor către programe care se descurcă singure.",
-      "article": "art. I (art. 149 alin. (3¹))",
-      "quote": "în situațiile în care numărul redus de studenți nu permite asigurarea sustenabilității programului prin mecanismele finanțării de bază",
+      "text": "Condiționează sprijinul de insuficiența finanțării de bază cauzată de numărul redus de studenți; simpla predare a unei limbi rare nu este suficientă pentru acordarea banilor.",
+      "article": "art. I — art. 149 alin. (3¹) nou",
+      "quote": "în situațiile în care numărul redus de studenți nu permite asigurarea sustenabilității programului prin mecanismele finanțării de bază.",
+      "weight": 2
+    },
+    {
+      "text": "Permite folosirea unui fond existent, fără să creeze un drept automat la finanțare sau o obligație nouă de cheltuire; ministerul poate adapta intervenția la resursele disponibile.",
+      "article": "art. I — art. 149 alin. (3¹) nou",
+      "quote": "Din fondurile pentru situații speciale prevăzute la alin. (3) lit. e), Ministerul Educației și Cercetării poate asigura finanțarea",
+      "lawQuote": "d) fonduri pentru granturile doctorale;\ne) fonduri pentru situații speciale;",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Nu definește ce sunt „limbi rare”, permițând interpretări arbitrare; expunerea de motive include inclusiv limbi precum maghiara sau rusa.",
-      "article": "art. I (art. 149 alin. (3¹))",
-      "quote": "finanțarea programelor de studii universitare destinate formării de specialiști în domeniul limbilor rare",
+      "text": "Legea nu fixează criterii pentru „limbi rare”, numărul redus de studenți, sustenabilitate sau durata sprijinului; deși cadrul metodologiilor rămâne aplicabil, selecția poate fi neuniformă, iar finanțarea imprevizibilă.",
+      "article": "art. I — art. 149 alin. (3¹) nou",
+      "quote": "în domeniul limbilor rare, în situațiile în care numărul redus de studenți nu permite asigurarea sustenabilității programului prin mecanismele finanțării de bază.",
+      "lawQuote": "Sumele alocate de la bugetul Ministerului Educației, pe bază de contract, conform metodologiilor aprobate prin ordin al ministrului educației, la propunerea CNFIS, după caz, cuprind:",
       "weight": 2
     },
     {
-      "text": "Nu stabilește pragul de studenți, ce înseamnă program nesustenabil, durata sprijinului sau criterii publice de selecție, creând risc de favoritism.",
-      "article": "art. I (art. 149 alin. (3¹))",
-      "quote": "în situațiile în care numărul redus de studenți nu permite asigurarea sustenabilității programului prin mecanismele finanțării de bază",
+      "text": "Adaugă o destinație expresă fondului existent fără suplimentare sau estimarea costurilor; finanțarea acestor programe poate reduce banii disponibili pentru alte situații speciale.",
+      "article": "art. I — art. 149 alin. (3¹) nou",
+      "quote": "Din fondurile pentru situații speciale prevăzute la alin. (3) lit. e), Ministerul Educației și Cercetării poate asigura finanțarea",
+      "lawQuote": "d) fonduri pentru granturile doctorale;\ne) fonduri pentru situații speciale;",
       "weight": 2
     },
     {
-      "text": "Ocolește termenul normal din legea educației și impune intrarea în vigoare în 3 zile de la publicare, fără a dovedi o urgență reală.",
+      "text": "Înlocuiește termenul special de intrare în vigoare cu aplicarea după trei zile; fără un termen pentru adaptarea metodologiei, primele alocări pot fi pregătite înainte de clarificarea criteriilor.",
       "article": "art. II",
       "quote": "Prin derogare de la prevederile art. 260 alin.(16) din Legea învățământului superior nr. 199/2023, cu modificările și completările ulterioare, dispozițiile Art. I intră în vigoare la 3 zile de la data publicării",
       "weight": 2
@@ -55,17 +69,18 @@
     }
   ],
   "fix": {
-    "text": "Definirea clară a „limbilor rare” și a criteriilor obiective de alocare în art. I, împreună cu eliminarea derogării de 3 zile din art. II, ar elimina riscurile de arbitrar.",
+    "text": "Completați art. I cu repere obiective de eligibilitate și obligația detalierii selecției, duratei și reînnoirii sprijinului prin metodologia prevăzută la alin. (3), iar art. II cu aplicarea finanțării după adaptarea acesteia.",
     "removes": [
       0,
-      1,
       2
     ],
-    "levelAfter": "green",
-    "scoreAfter": 0.8
+    "levelAfter": "yellow",
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

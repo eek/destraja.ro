@@ -1,79 +1,93 @@
 {
   "slug": "plx-705-2026",
   "billId": "Pl-x 705/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T11:21:26.816Z",
-  "inputHash": "88c76f65832c",
-  "riskScore": 7,
-  "summary": "O inițiativă cu scop de sprijin agricol, dar profund viciată de la un capăt la altul, care blochează executările și șterge dobânzile pe tot lanțul comercial fără criterii și fără reguli de rambursare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:37:48.616Z",
+  "inputHash": "21a7b68f035a",
+  "riskScore": 7.3,
+  "input": {
+    "textChars": 5373,
+    "memoChars": 4596,
+    "baseline": "no-acts"
+  },
+  "summary": "Un sprijin temporar cu beneficii reale pentru ferme, dar cu protecții prea largi și reguli esențiale lipsă, care transferă riscuri importante către creditori.",
   "good": [
     {
-      "text": "Sprijinul este limitat în timp până la 1 august 2027, după recolta de vară, evitând o suspendare pe termen nedeterminat a datoriilor.",
-      "article": "art. 3 și art. 4 alin. (1)",
-      "quote": "Până la data de 1 august 2027, se suspendă executările silite și orice acte de executare silită sau alte măsuri de recuperare a creanțelor",
-      "weight": 1
+      "text": "Amânarea plății ratelor, dobânzilor și comisioanelor până la 1 august 2027 poate lăsa fermelor bani pentru lucrările agricole și continuarea activității.",
+      "article": "art. 3",
+      "quote": "reprezentând rate de capital, dobânzi și comisioane datorate de debitori în anul 2026 către creditori până la data intrării în vigoare a prezentei legi se suspendă la cererea debitorului",
+      "weight": 3
     },
     {
-      "text": "Include în definiția producătorilor agricoli atât cultivarea plantelor, cât și zootehnia și piscicultura, plus formele asociative și stațiunile de cercetare.",
-      "article": "art. 2 lit. b) și c)",
-      "quote": "producători agricoli - persoane fizice sau juridice care desfășoară activitate de cultivare a plantelor, de creștere a animalelor sau de piscicultură.",
-      "weight": 1
+      "text": "Suspendarea temporară a executărilor poate împiedica vânzarea forțată a terenurilor și utilajelor și poate păstra în activitate fermele și partenerii lor din lanțul agricol.",
+      "article": "art. 4 alin. (1)-(3)",
+      "quote": "Până la data de 1 august 2027, se suspendă executările silite și orice acte de executare silită",
+      "weight": 3
+    },
+    {
+      "text": "Interdicția de a percepe dobânzi, penalități și majorări reduce povara financiară asupra beneficiarilor pe durata protecției și poate face mai ușoară reluarea plăților.",
+      "article": "art. 4 alin. (2)",
+      "quote": "fără a se percepe dobânzi, penalități și majorări de întârziere.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Suspendă datoriile la simpla cerere a debitorului, fără a cere dovezi de secetă, scăderea veniturilor, destinația agricolă a creditului sau lipsa restanțelor vechi.",
-      "article": "art. 3",
-      "quote": "reprezentând rate de capital, dobânzi și comisioane datorate de debitori în anul 2026 către creditori până la data intrării în vigoare a prezentei legi se suspendă la cererea debitorului până la data de 1 august 2027.",
+      "text": "Blocarea generală a recuperării și a cererilor de insolvență, fără excepții pentru fraudă sau lipsa șanselor de redresare, poate afecta disproporționat proprietatea creditorilor și accesul la justiție.",
+      "article": "art. 4 alin. (1)-(2)",
+      "quote": "se suspendă executările silite și orice acte de executare silită sau alte măsuri de recuperare a creanțelor, inclusiv cerere de deschidere a procedurii de insolvență",
       "weight": 3
     },
     {
-      "text": "Interzice executările silite și insolvențele pentru credite, leasing și furnizări de resurse agricole scadente în 2026, fără a limita măsura la fermierii afectați.",
-      "article": "art. 4 alin. (1)",
-      "quote": "Până la data de 1 august 2027, se suspendă executările silite și orice acte de executare silită sau alte măsuri de recuperare a creanțelor, inclusiv cerere de deschidere a procedurii de insolvență pentru datoriile scadente în anul 2026",
+      "text": "Nu se cer pierderi sau lipsă de lichidități și nu există plafoane; art. 4 nici nu condiționează protecția de cererea debitorului. Pot beneficia și cei care pot plăti, în detrimentul creditorilor.",
+      "article": "art. 3 și art. 4 alin. (1)-(2)",
+      "quote": "se suspendă la cererea debitorului până la data de 1 august 2027.",
       "weight": 3
     },
     {
-      "text": "Blochează executările pe tot lanțul comercial și șterge dobânzile și penalitățile pe un an, luând creditorilor și furnizorilor costul banilor fără nicio compensație.",
+      "text": "Definiția debitorilor poate include firme neagricole, dar privește doar credite și leasing; art. 4 protejează și un lanț de furnizare vag delimitat. Nu este clar cine beneficiază și pentru ce datorii.",
+      "article": "art. 2 lit. a)-c) și art. 4 alin. (1)-(3)",
+      "quote": "din contractele de credit, respectiv leasing, încheiate cu instituții de credit sau instituții financiare nebancare.",
+      "weight": 3
+    },
+    {
+      "text": "Interzicerea dobânzilor și penalităților costă creditorii, fără compensații. Nu e clar dacă include dobânda curentă și sumele deja acumulate; există și risc de conflict cu normele UE privind plățile comerciale.",
       "article": "art. 4 alin. (2)",
-      "quote": "Măsura de suspendare a executărilor silite se va aplica pe întreg lanțul valoric: fermieri-distribuitori-producători/furnizori, fără a se percepe dobânzi, penalități și majorări de întârziere.",
+      "quote": "fără a se percepe dobânzi, penalități și majorări de întârziere.",
       "weight": 3
     },
     {
-      "text": "Definiția debitorilor include literal orice IMM și orice firmă înființată pe Legea 31/1990, fără a cere ca acestea să aibă activitate agricolă, dar omite datoriile la furnizori.",
-      "article": "art. 2 lit. b)",
-      "quote": "întreprinderi mici și mijlocii constituite în baza Legii nr. 346/2004 privind stimularea înființării și dezvoltării întreprinderilor mici și mijlocii, cu modificările și completările ulterioare, societățile agricole organizate în conformitate cu Legea nr. 36/1991",
-      "weight": 3
-    },
-    {
-      "text": "Nu prevede cum se vor plăti sumele amânate după 1 august 2027 și dacă se prelungesc contractele, lăsând toată procedura la mâna Guvernului prin hotărâre.",
+      "text": "Lipsesc regulile pentru plata după moratoriu și dobânda bancară amânată. Debitorii riscă să aibă de plătit simultan restanțele și ratele noi; o HG de procedură nu poate decide singură aceste elemente esențiale.",
       "article": "art. 3 și art. 5",
-      "quote": "Procedura de aplicare a prezentei legi se aprobă prin hotărâre a Guvernului, la propunerea Ministerului Finanțelor în termen de 30 de zile de la intrarea în vigoare a prezentei legi.",
+      "quote": "Procedura de aplicare a prezentei legi se aprobă prin hotărâre a Guvernului",
       "weight": 3
     },
     {
-      "text": "Art. 3 amână doar ratele din 2026 scadente până la intrarea în vigoare a legii, în timp ce art. 4 blochează executările pentru toate datoriile scadente în 2026.",
+      "text": "Art. 3 pare să amâne doar sumele datorate în 2026 până la intrarea în vigoare, iar art. 4 blochează recuperarea pentru întregul an; unele datorii pot rămâne datorate imediat, dar imposibil de recuperat.",
       "article": "art. 3 și art. 4 alin. (1)",
-      "quote": "obligația datorată de plată a datoriilor restante acumulate, precum și a ratelor scadente aferente împrumuturilor, reprezentând rate de capital, dobânzi și comisioane datorate de debitori în anul 2026 către creditori până la data intrării în vigoare",
+      "quote": "datorate de debitori în anul 2026 către creditori până la data intrării în vigoare a prezentei legi",
       "weight": 2
     },
     {
-      "text": "Derogă de la un act normativ inexistent (OUG 50/2001 în loc de OUG 50/2010), care oricum reglementează doar creditele de consum ale persoanelor fizice, nu creditele agricole.",
+      "text": "Legea produce efecte înaintea procedurii promise în 30 de zile, fără reguli pentru intervalul inițial. Nu clarifică nici efectul suspendării asupra prescripției, ceea ce poate genera practici diferite și litigii.",
+      "article": "art. 3-5",
+      "quote": "la propunerea Ministerului Finanțelor în termen de 30 de zile de la intrarea în vigoare a prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Art. 3 indică greșit OUG nr. 50/2001 în locul OUG nr. 50/2010 privind creditele pentru consumatori și nu precizează dispozițiile de la care derogă, făcând neclară relația cu regulile existente.",
       "article": "art. 3",
-      "quote": "Prin derogare de la prevederile Ordonanței de urgență a Guvernului nr. 50/2001 privind contractele de credit pentru consumatori, aprobată cu modificări și completări prin Legea nr. 288/2010, cu modificările și completările ulterioare",
-      "weight": 2
-    },
-    {
-      "text": "Definiția creditorilor este redactată agramat, iar extinderea pe lanțul valoric nu lămurește cine este protejat față de cine între fermieri, distribuitori și producători.",
-      "article": "art. 2 lit. a) și art. 4 alin. (3)",
-      "quote": "precum și sucursalele instituțiilor de credit și de instituții financiare nebancare din străinătate care desfășoară activitate pe teritoriul României, precum și prin distribuitori, producători de resurse materiale agricole folosite la producția agricolă.",
-      "weight": 2
+      "quote": "Prin derogare de la prevederile Ordonanței de urgență a Guvernului nr. 50/2001 privind contractele de credit pentru consumatori",
+      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

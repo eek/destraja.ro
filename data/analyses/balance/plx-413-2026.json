@@ -1,144 +1,105 @@
 {
   "slug": "plx-413-2026",
   "billId": "PL-x 413/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:37:13.650Z",
-  "inputHash": "a762f6361071",
-  "riskScore": 4.3,
-  "summary": "Un scop bun, pensii suplimentare pentru angajați, dar textul principal de la art. I pct. 1 e redactat prost: șterge pe tăcute facilități existente, iar beneficiul promis ajunge integral doar la firmele foarte profitabile.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:48:19.493Z",
+  "inputHash": "323f72ef8d5f",
+  "riskScore": 4,
+  "input": {
+    "textChars": 4132,
+    "memoChars": 6163,
+    "baseline": {
+      "file": "data/baseline/plx-413-2026.json",
+      "key": "f0bc264bfa51cac2",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un sprijin concret pentru pensiile suplimentare, dar cu efecte bugetare necalculate și mai multe reguli fiscale care trebuie clarificate.",
   "good": [
     {
-      "text": "Firmele pot plăti până la 500 lei pe lună pentru fiecare angajat într-un fond de pensie ocupațională și scad suma direct din impozitul pe profit. Angajații pot strânge astfel o pensie suplimentară.",
-      "article": "art. I pct. 1 (art. 25 alin. (4) lit. i))",
-      "quote": "cheltuielile reprezentând contribuții la fonduri de pensii ocupaționale în numele angajaților proprii, în limita a 500 lei/angajat/lună",
+      "text": "Extinde la pensiile ocupaționale reducerea directă a impozitului, folosită acum pentru sponsorizări și mecenat, și cere virarea banilor în conturile individuale ale angajaților, sprijinind economisirea pentru pensie.",
+      "article": "art. I pct. 1 și art. II alin. (3)",
+      "quote": "scad sumele aferente din impozitul pe profit datorat la nivelul valorii minime dintre următoarele:",
+      "lawQuote": "i) cheltuielile de sponsorizare și/sau mecenat, acordate potrivit legii; contribuabilii care efectuează sponsorizări și/sau acte de mecenat,",
       "weight": 3
     },
     {
-      "text": "Banii puși de firmă în pensia angajatului nu se impozitează ca venit și nu intră în baza pentru contribuția la pensia publică (CAS). Angajatul primește suma întreagă în cont.",
-      "article": "art. I pct. 2 și 3 (art. 76 alin. (4) și art. 142 lit. s) pct. 6)",
+      "text": "Scutește contribuțiile eligibile de impozitul pe venit și de CAS, reducând taxele aferente beneficiului acordat angajaților.",
+      "article": "art. I pct. 2 și 3",
       "quote": "contribuțiile prevăzute la art.25 alin.(4) lit.i), efectuate de contribuabili în numele angajaților proprii, la fonduri de pensii ocupaționale",
+      "lawQuote": "Nu se cuprind în baza lunară de calcul al contribuțiilor de asigurări sociale următoarele:",
       "weight": 2
     },
     {
-      "text": "Pensiile pot folosi cel mult jumătate din plafon. Astfel rămâne loc și pentru sponsorizări către ONG-uri, spitale sau școli.",
-      "article": "art. I pct. 1 pct. 3",
-      "quote": "cheltuielile reprezentând contribuții la fonduri de pensii ocupaționale în numele angajaților proprii nu depășesc 50%",
+      "text": "Păstrează plafonul fiscal existent și limitează noul sprijin la 500 lei pe angajat lunar și la jumătate din plafonul comun, limitând reducerea impozitului pentru pensii.",
+      "article": "art. I pct. 1 — art. 25 alin. (4) lit. i)",
+      "quote": "din valoarea rezultată prin aplicarea limitelor prevăzute la punctele 1 și 2, cheltuielile reprezentând contribuții la fonduri de pensii ocupaționale în numele angajaților proprii nu depășesc 50%.",
+      "lawQuote": "valoarea calculată prin aplicarea a 0,75% la cifra de afaceri; pentru situațiile în care reglementările contabile aplicabile nu definesc indicatorul cifra de afaceri, această limită se determină potrivit normelor;",
       "weight": 2
     },
     {
-      "text": "Facilitatea are două limite: 500 lei de angajat și plafonul firmei (0,75% din cifra de afaceri, dar nu peste 20% din impozit). Asta ține sub control costul pentru buget.",
-      "article": "art. I pct. 1 pct. 1 și 2",
-      "quote": "scad sumele aferente din impozitul pe profit datorat la nivelul valorii minime dintre următoarele",
-      "weight": 2
-    },
-    {
-      "text": "Rămâne regula că sponsorizarea către ONG-uri și culte se scade din impozit doar dacă beneficiarul e în registrul oficial. Asta previne abuzurile.",
-      "article": "art. I pct. 1 pct. 2",
-      "quote": "doar dacă beneficiarul sponsorizării este înscris, la data încheierii contractului, în Registrul entităților/unităților de cult pentru care se acordă deduceri fiscale",
-      "weight": 1
-    },
-    {
-      "text": "Legea se aplică abia de la 1 ianuarie a anului următor. Firmele au timp să se pregătească, iar regulile nu se schimbă în mijlocul anului fiscal.",
+      "text": "Stabilește aplicarea de la 1 ianuarie al anului următor publicării, oferind angajatorilor și fondurilor de pensii o dată cunoscută pentru pregătirea aplicării.",
       "article": "art. II alin. (1)",
-      "quote": "Prezenta lege intră în vigoare începând cu data de 1 ianuarie a anului următor publicării sale în Monitorul Oficial al României",
-      "weight": 1
-    },
-    {
-      "text": "Banii trebuie virați lunar în conturi individuale, după reguli stabilite de ASF. Plățile pot fi urmărite, iar autoritatea le supraveghează.",
-      "article": "art. II alin. (3)",
-      "quote": "Autoritatea de Supraveghere Financiară aprobă, prin ordin, modalitățile prin care contribuabilii virează lunar sumele prevăzute la art.I, în conturile individuale de pensii ocupaționale ale angajaților",
+      "quote": "Prezenta lege intră în vigoare începând cu data de 1 ianuarie a anului următor publicării sale",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Litera i) e rescrisă complet și dispar din ea bursele private și reportarea pe 7 ani a sumelor nescăzute din impozit. Sunt abrogate pe tăcute, iar Expunerea de motive nu spune nimic despre asta.",
-      "article": "art. I pct. 1",
-      "quote": "La articolul 25, alineatul (4), litera i) se modifică și va avea următorul cuprins",
+      "text": "Extinderea facilității poate reduce încasările de la firmele care nu foloseau plafonul pentru sponsorizări. Scutirile salariale pot adăuga pierderi de venituri, fără ca proiectul să cuantifice costul bugetar.",
+      "article": "art. I pct. 1–3",
+      "quote": "scad sumele aferente din impozitul pe profit datorat la nivelul valorii minime dintre următoarele:",
+      "lawQuote": "i) cheltuielile de sponsorizare și/sau mecenat, acordate potrivit legii; contribuabilii care efectuează sponsorizări și/sau acte de mecenat,",
       "weight": 3
     },
     {
-      "text": "Ca să acopere 500 lei pe lună pentru un angajat, firma are nevoie de circa 1,6 mil. lei cifră de afaceri și 60.000 lei impozit pe profit pe angajat. Promisiunea de bani siguri ține doar la firme foarte profitabile.",
-      "article": "art. I pct. 1 pct. 1–3",
-      "quote": "valoarea calculată prin aplicarea a 0,75% la cifra de afaceri",
-      "weight": 3
-    },
-    {
-      "text": "Față de aceeași sumă dată ca salariu, statul pierde circa 207 lei pe lună de angajat (CAS 125, CASS 50, impozit ~32 lei). O parte vine chiar din fondul de pensii publice.",
-      "article": "art. I pct. 2 și 3",
-      "quote": "La articolul 142, litera s), după punctul 5, se introduce un nou punct, pct.6, cu următorul cuprins",
-      "weight": 2
-    },
-    {
-      "text": "Expunerea spune că măsura nu costă bugetul, dar nu dă nicio cifră. Firmele vor folosi plafoane pe care azi nu le folosesc, iar unele pot înlocui măririle de salariu cu acest beneficiu.",
-      "article": "Expunerea de motive (efect bugetar)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Contribuțiile sunt trecute în lista cheltuielilor nedeductibile. Ce depășește plafonul poate ajunge cheltuială nedeductibilă, deci mai scumpă pentru firmă decât un salariu.",
-      "article": "art. I pct. 1",
+      "text": "Contribuțiile introduse devin nedeductibile; dacă plafonul anual se epuizează ori firma are pierdere, reducerea impozitului poate lipsi. Nu se clarifică dacă trebuie recalculate și taxele salariale pentru plățile lunare.",
+      "article": "art. I pct. 1–3 și art. II alin. (3)",
       "quote": "cheltuielile reprezentând contribuții la fonduri de pensii ocupaționale în numele angajaților proprii, în limita a 500 lei/angajat/lună",
+      "lawQuote": "i) cheltuielile de sponsorizare și/sau mecenat, acordate potrivit legii; contribuabilii care efectuează sponsorizări și/sau acte de mecenat,",
       "weight": 2
     },
     {
-      "text": "Limita de 50% pentru pensii e scrisă ca al treilea termen într-un calcul de minim. Plafonul comun și subplafonul pentru pensii se pot citi în mai multe feluri.",
-      "article": "art. I pct. 1 pct. 3",
-      "quote": "din valoarea rezultată prin aplicarea limitelor prevăzute la punctele 1 și 2",
-      "weight": 2
-    },
-    {
-      "text": "Scutirile trimit doar la firmele care plătesc impozit pe profit. Angajații microîntreprinderilor și ai PFA-urilor par excluși. Nu se corelează cu regimul existent de 400 euro/an pentru pensii.",
+      "text": "Leagă facilitatea de impozitul pe profit, iar scutirile salariale trimit la același mecanism. Salariații microîntreprinderilor și ai altor angajatori riscă excluderea sau interpretări fiscale diferite.",
       "article": "art. I pct. 1–3",
-      "quote": "contribuabilii care contribuie la fondurile de pensii ocupaționale în numele angajaților proprii, potrivit Legii nr.1/2020 privind pensiile ocupaționale",
+      "quote": "contribuțiile prevăzute la art.25 alin.(4) lit.i), efectuate de contribuabili în numele angajaților proprii, la fonduri de pensii ocupaționale",
       "weight": 2
     },
     {
-      "text": "Pensiile și sponsorizările împart același plafon. Banii puși la pensii pot reduce sponsorizările pentru ONG-uri, spitale sau educație, chiar dacă legea nu obligă firma la nimic.",
-      "article": "art. I pct. 1",
-      "quote": "și/sau efectuează sponsorizări și/sau acte de mecenat, potrivit prevederilor Legii nr.32/1994 privind sponsorizarea",
+      "text": "Pensiile consumă din plafonul folosit acum pentru sponsorizări și mecenat, putând reduce sprijinul pentru ONG-uri și cultură. Limita de 50% lasă spațiu pentru sponsorizări, fără să oblige firmele să îl folosească.",
+      "article": "art. I pct. 1 — art. 25 alin. (4) lit. i)",
+      "quote": "cheltuielile reprezentând contribuții la fonduri de pensii ocupaționale în numele angajaților proprii, în limita a 500 lei/angajat/lună, precum și cheltuielile de sponsorizare și/sau mecenat, acordate potrivit legii;",
+      "lawQuote": "i) cheltuielile de sponsorizare și/sau mecenat, acordate potrivit legii; contribuabilii care efectuează sponsorizări și/sau acte de mecenat,",
       "weight": 2
     },
     {
-      "text": "Nu e clar dacă scutirea de impozit și CAS acoperă și sumele peste plafon sau doar cele scăzute efectiv din impozit. Firmele și ANAF pot interpreta diferit.",
+      "text": "Introduce limita de 50% ca al treilea termen al unui calcul al valorii minime, deși aceasta este o restricție suplimentară. Formula trebuie separată pentru a evita interpretări diferite ale plafonului.",
+      "article": "art. I pct. 1 — art. 25 alin. (4) lit. i) pct. 3",
+      "quote": "din valoarea rezultată prin aplicarea limitelor prevăzute la punctele 1 și 2, cheltuielile reprezentând contribuții la fonduri de pensii ocupaționale în numele angajaților proprii nu depășesc 50%.",
+      "weight": 2
+    },
+    {
+      "text": "Lasă mecanismul de repartizare și viramentele lunare pentru ordine ulterioare. Cele 90 de zile pot expira după intrarea în vigoare, astfel încât anul poate începe fără procedurile necesare aplicării.",
+      "article": "art. II alin. (1)–(3)",
+      "quote": "Ministerul Finanțelor aprobă, prin ordin, procedura și modul prin care contribuabili distribuie sumele prevăzute la art.I, precum și mecanismul de repartizare din impozitul pe profit",
+      "weight": 2
+    },
+    {
+      "text": "Introduce litera x) după y) și reutilizează numărul 6, deja marcat ca abrogat. Numerotarea trebuie corectată; la punctul 6 nu este înlocuită o scutire activă.",
       "article": "art. I pct. 2 și 3",
-      "quote": "contribuțiile prevăzute la art.25 alin.(4) lit.i), efectuate de contribuabili în numele angajaților proprii",
-      "weight": 1
-    },
-    {
-      "text": "Regula de repartizare a banilor din impozit e lăsată unui ordin de ministru, fără criterii în lege. Virarea e lunară, dar scăderea din impozit e anuală, iar textul nu le corelează.",
-      "article": "art. II alin. (2) și (3)",
-      "quote": "procedura și modul prin care contribuabili distribuie sumele prevăzute la art.I, precum și mecanismul de repartizare din impozitul pe profit",
-      "weight": 1
-    },
-    {
-      "text": "Proiectul pune litera x) după litera y), ceea ce e greșit alfabetic. Poate intra în conflict cu o literă x) deja existentă în articol.",
-      "article": "art. I pct. 2",
-      "quote": "La articolul 76, alineatul (4), după litera y), se introduce o nouă literă, lit.x), cu următorul cuprins",
-      "weight": 1
-    },
-    {
-      "text": "Pensiile ocupaționale primesc un avantaj fiscal mult mai mare decât pensiile facultative din Pilonul III. Proiectul nu explică de ce le tratează diferit.",
-      "article": "art. I pct. 1–3",
-      "quote": null,
+      "quote": "La articolul 76, alineatul (4), după litera y), se introduce o nouă literă, lit.x), cu următorul cuprins:",
+      "lawQuote": "5. permisele de călătorie pe orice mijloc de transport, acordate în interes de serviciu;\n6. Abrogat.",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Art. I pct. 1 trebuie rescris astfel: să păstreze bursele private și reportarea pe 7 ani, să separe clar plafonul comun de limita de 50% pentru pensii și să spună ce se întâmplă cu sumele peste plafon. La pct. 2 trebuie corectată litera.",
-    "removes": [
-      0,
-      4,
-      5,
-      8,
-      10
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 17,
-    "verified": 17
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 7,
+    "lawVerified": 7
   }
 }

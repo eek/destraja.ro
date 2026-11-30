@@ -1,59 +1,59 @@
 {
   "slug": "b550-2026",
   "billId": "B550/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-26T11:31:18.123Z",
-  "inputHash": "9c4791fd525c",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:41:47.812Z",
+  "inputHash": "0361bad91dad",
   "riskScore": 1,
-  "summary": "O lege simbolică, fără obligații sau riscuri majore, cu doar câteva neclarități minore de redactare și bugetare.",
+  "input": {
+    "textChars": 1786,
+    "memoChars": 9838,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege simbolică, cu beneficii educaționale posibile și riscuri mici privind cheltuielile facultative și claritatea redactării.",
   "good": [
     {
-      "text": "Permite instituțiilor publice, universităților și organizațiilor să organizeze evenimente educative despre eficiența energetică, dar fără să oblige pe nimeni să participe sau să cheltuie bani.",
-      "article": "art. 2",
-      "quote": "Autoritățile și instituțiile publice centrale și locale, instituțiile de învățământ superior, organizațiile profesionale, organizațiile patronale, operatorii economici și organizațiile neguvernamentale pot organiza sau sprijini manifestări științifice, tehnice, educaționale și de informare publică",
-      "weight": 1
+      "text": "Organizarea și sprijinirea evenimentelor sunt facultative: autoritățile, universitățile, firmele și ONG-urile nu sunt obligate să organizeze manifestări sau să aloce bani.",
+      "article": "art. 2 și art. 3",
+      "quote": "organizațiile profesionale, organizațiile patronale, operatorii economici și organizațiile neguvernamentale pot organiza sau sprijini manifestări",
+      "weight": 2
     },
     {
-      "text": "Oferă un reper anual pentru informarea publicului despre economisirea energiei și recunoașterea specialiștilor, fără a crea o zi liberă legală și fără a schimba regulile profesiilor.",
-      "article": "art. 1 alin. (1) și (2)",
-      "quote": "Se instituie ziua de 5 martie ca „Ziua națională a auditorului energetic”.",
+      "text": "Creează un reper anual pentru manifestări educaționale și informarea publicului despre eficiența energetică. Acestea pot ajuta la economisirea energiei, dar beneficiul depinde de organizarea și conținutul lor.",
+      "article": "art. 1 și art. 2",
+      "quote": "pot organiza sau sprijini manifestări științifice, tehnice, educaționale și de informare publică dedicate Zilei naționale a auditorului energetic.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Permite instituțiilor publice să plătească evenimente din bugetele proprii fără a preciza că o pot face doar în limita bugetelor deja aprobate, ceea ce slăbește controlul asupra banilor publici.",
-      "article": "art. 3",
+      "text": "Evenimentele pot consuma bani publici dacă autoritățile aleg să le susțină. Proiectul nu stabilește criterii speciale pentru acordarea sprijinului; regulile generale de cheltuire rămân aplicabile.",
+      "article": "art. 2 și art. 3",
       "quote": "Cheltuielile generate de aplicarea prezentei legi se suportă din bugetele proprii ale autorităților, instituțiilor sau entităților prevăzute la art. 2.",
       "weight": 1
     },
     {
-      "text": "Reglementează inutil din ce bani plătesc firmele și ONG-urile pentru evenimente voluntare; formula „bugetele proprii” este improprie și neclară în privința sponsorizărilor sau fondurilor atrase.",
-      "article": "art. 3",
-      "quote": "Cheltuielile generate de aplicarea prezentei legi se suportă din bugetele proprii ale autorităților, instituțiilor sau entităților prevăzute la art. 2.",
-      "weight": 1
-    },
-    {
-      "text": "Include și managerii energetici sub un titlu dedicat doar auditorilor, folosind formula imprecisă „managerilor energetici și de localități”, care nu corespunde exact termenilor din Legea 121/2014.",
-      "article": "art. 1 alin. (2)",
+      "text": "Formula „managerilor energetici și de localități” lasă neclară delimitarea categoriilor. Denumirea zilei omite managerii incluși între beneficiari, iar reglementarea cheltuielilor private este redundantă.",
+      "article": "art. 1 alin. (1)–(2) și art. 3",
       "quote": "precum și auditorilor energetici, managerilor energetici și de localități autorizați în condițiile Legii nr. 121/2014 privind eficiența energetică",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "La art. 3 trebuie precizat că instituțiile publice cheltuiesc doar în limita bugetelor aprobate și scoasă referirea la bugetele entităților private, iar la art. 1 alin. (2) trebuie aliniată terminologia cu Legea nr. 121/2014.",
+    "text": "Clarificați în art. 1 categoriile și denumirea zilei, iar în art. 3 precizați finanțarea publică în limita bugetelor aprobate și criteriile transparente de sprijin, eliminând regula pentru cheltuielile private; rămâne doar posibilitatea unor cheltuieli publice facultative.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 0
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 5,
-    "verified": 5
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

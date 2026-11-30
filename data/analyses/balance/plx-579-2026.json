@@ -2,9 +2,9 @@
   "slug": "plx-579-2026",
   "billId": "Pl-x 579/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-30T08:57:42.507Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:29:33.320Z",
   "inputHash": "4efbb66ab0f9",
   "riskScore": 7.7,
   "input": {
@@ -17,83 +17,110 @@
       "truncated": false
     }
   },
-  "summary": "Un scop legitim (reducerea numărului de parlamentari), compromis de rescrierea defectuoasă a sistemului electoral care blochează minoritățile, distorsionează proporționalitatea și șterge votul prin corespondență.",
+  "summary": "Proiectul permite reducerea cheltuielilor parlamentare, dar are probleme ample de reprezentare, atribuire a mandatelor și control electoral, care cer mai mult decât corectarea pragului minorităților.",
   "good": [
     {
-      "text": "Crește norma de reprezentare la 100.000 de locuitori pe deputat (de la 73.000) și 200.000 pe senator (de la 168.000), reducând numărul parlamentarilor și costurile cu Parlamentul, în sensul referendumului din 2009.",
-      "article": "art. unic pct. 1 (art. 5 alin. (2)-(3))",
+      "text": "Un deputat la 100.000, în loc de 73.000 de locuitori, și un senator la 200.000, în loc de 168.000, permit reducerea numărului de mandate și a cheltuielilor aferente acestora.",
+      "article": "art. unic pct. 1 — art. 5 alin. (2), (3) și (5)",
       "quote": "Norma de reprezentare pentru alegerea Camerei Deputaților este de un deputat la 100.000 de locuitori.",
       "lawQuote": "Norma de reprezentare pentru alegerea Camerei Deputaților este de un deputat la 73.000 de locuitori.",
       "weight": 2
     },
     {
-      "text": "Scade pragul electoral pentru alianțe de la 8% (2 membri) și maxim 10% (4+ membri) la 7% pentru 2 membri și 8% pentru cel puțin 3 membri, facilitând asocierea partidelor mai mici.",
-      "article": "art. unic pct. 2 (art. 94 alin. (3))",
+      "text": "Pragul local de 5% permite accesul partidelor regionale fără prag național. Alianțele au praguri locale de 7% și 8%, față de 8–10% național acum; astfel se poate lărgi accesul la reprezentare în circumscripții.",
+      "article": "art. unic pct. 2 — art. 94 alin. (2)–(5)",
       "quote": "În cazul alianțelor politice sau alianțelor electorale, la pragul de 5% se adaugă pentru al doilea membru al alianței 2%. Pentru alianțele cu cel puțin 3 membri, pragul electoral este de 8%.",
-      "lawQuote": "la pragul de 5% prevăzut la lit. a) se adaugă, pentru al doilea membru al alianței, 3% din voturile valabil exprimate pe întreaga țară și, pentru fiecare membru al alianței, începând cu al treilea, câte un singur procent",
-      "weight": 1
-    },
-    {
-      "text": "Clarifică ce se întâmplă dacă o listă câștigă mai multe mandate decât candidați înscriși: surplusul trece în etapa a doua, iar lista nu mai participă la redistribuire, prevenind blocarea locurilor.",
-      "article": "art. unic pct. 2 (art. 94 alin. (6) lit. b) și alin. (7))",
-      "quote": "mandatele suplimentare primite vor fi disponibilizate și vor fi repartizate în etapa a ll-a;",
-      "weight": 1
+      "lawQuote": "5% din totalul voturilor valabil exprimate la nivel național sau 20% din totalul voturilor valabil exprimate în cel puțin 4 circumscripții electorale pentru toți competitorii electorali;",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Cere minorităților minim 1% din voturile naționale (zeci de mii de voturi) pentru mandatul de deputat și șterge procedura BEC din art. 96 alin. (1) lit. j), blocând de facto reprezentarea constituțională a comunităților mici.",
-      "article": "art. unic pct. 2 (art. 94 alin. (9)) și pct. 4 (art. 96 alin. (1))",
-      "quote": "organizațiile cetățenilor aparținând minorităților naționale, care nu au întrunit pragul electoral prevăzut la alin. (3), au dreptul la câte un loc de deputat, în condițiile in care au obtinut minim 1% din totalul voturilor exprimate la nivel national.",
-      "lawQuote": "totalizarea voturilor valabil exprimate pentru listele fiecăreia dintre aceste organizații și constatarea organizațiilor cărora li se cuvine câte un mandat de deputat; numele și prenumele primului candidat de pe lista organizației îndreptățite la un mandat de deputat",
+      "text": "Pragul de 1% național poate exclude minoritățile mici, afectând garanția constituțională. Contrazice pragul păstrat la art. 56, de 5% din media voturilor pentru un deputat; dispare și procedura BEC de atribuire.",
+      "article": "art. unic pct. 2 — art. 94 alin. (9); pct. 4 — înlocuirea art. 96 alin. (1) lit.",
+      "quote": "au dreptul la câte un loc de deputat, în condițiile in care au obtinut minim 1% din totalul voturilor exprimate la nivel national.",
+      "lawQuote": "totalizarea voturilor valabil exprimate pentru listele fiecăreia dintre aceste organizații și constatarea organizațiilor cărora li se cuvine câte un mandat de deputat;",
       "weight": 3
     },
     {
-      "text": "Elimină pragul și redistribuirea națională a voturilor neutilizate și scade minimul la 1 senator și 2 deputați pe județ; în județele mici scrutinul devine majoritar («câștigătorul ia tot»), contrazicând reprezentarea proporțională.",
-      "article": "art. unic pct. 1 (art. 5 alin. (5)) și pct. 2 (art. 94 alin. (2)-(6))",
-      "quote": "fără ca numărul mandatelor de senator dintr-o circumscripție electorală să fie mai mic de 1, iar cel de deputat, mai mic de 2.",
+      "text": "Dispare redistribuirea națională, dezavantajând voturile dispersate. În circumscripțiile cu un senator, prima listă poate câștiga singurul mandat fără majoritatea voturilor, deși legea declară reprezentare proporțională.",
+      "article": "art. unic pct. 1 — art. 5 alin. (1) și (5); pct. 2 — art. 94 alin. (2)–(8)",
+      "quote": "Repartizarea și atribuirea mandatelor de deputat și de senator se fac la nivelul fiecărei circumscripții electorale.",
       "lawQuote": "Repartizarea și atribuirea mandatelor de deputat și de senator se fac în două etape: la nivelul fiecărei circumscripții electorale și la nivel național:",
       "weight": 3
     },
     {
-      "text": "Rescrie art. 95 și 96 și șterge din procesele-verbale toate rubricile pentru votul prin corespondență al diasporei și pentru urna specială, eliminând garanții de control la centralizarea voturilor.",
-      "article": "art. unic pct. 3 (art. 95) și pct. 4 (art. 96)",
-      "quote": "numărul total al alegătorilor prevăzuți în listele electorale din circumscripția electorală, cu respectarea formulei:",
-      "lawQuote": "Procesele-verbale întocmite de biroul electoral de circumscripție pentru cetățenii români cu domiciliul sau reședința în afara țării cuprind, pe lângă elementele prevăzute la alin. (2), următoarele date:",
+      "text": "Anexa nu indică mandatele pentru circumscripțiile 16–32 și numărul senatorilor Bucureștiului și diasporei. Distribuția nu poate fi stabilită integral, iar totalul declarat de 299 nu rezultă verificabil din lege.",
+      "article": "anexa nr. 1; art. unic pct. 1 — art. 5 alin. (6)",
+      "quote": "Denumirea, numerotarea și numărul de mandate aferent circumscripțiilor electorale",
       "weight": 3
     },
     {
-      "text": "Anexa 1 omite complet numărul de senatori și deputați pentru 17 județe (circumscripțiile 16–32) și numărul de senatori pentru București și diaspora, astfel că totalul de 299 de mandate nu este reglementat și anexa e inaplicabilă.",
-      "article": "Anexa 1",
-      "quote": null,
-      "weight": 3
+      "text": "Dispar rubricile distincte pentru votul prin corespondență, plicuri și urna specială din centralizări. Aceste voturi rămân reglementate în alte prevederi, dar verificarea participării și a rezultatelor devine mai dificilă.",
+      "article": "art. unic pct. 3 — art. 95 alin. (2) și eliminarea alin. (2^1); pct. 4 — art. 96",
+      "quote": "numărul total al alegătorilor înscriși în listele electorale permanente și în listele electorale suplimentare, din care:",
+      "lawQuote": "numărul total al alegătorilor care au votat prin corespondență, înscriși în listele electorale pentru votul prin corespondență;",
+      "weight": 2
     },
     {
-      "text": "Schimbă baza de calcul de la datele anuale INS la «populația după domiciliu» din ultimul recensământ; recensământul măsoară populația rezidentă, nu domiciliul, creând o normă ambiguă care îngheață datele până la 10 ani.",
-      "article": "art. unic pct. 1 (art. 5 alin. (4))",
+      "text": "Dispare regula expresă că mandatele se atribuie candidaților în ordinea listei. Proiectul calculează locurile fiecărei liste, dar nu precizează ordinea alegerii titularilor, lăsând loc unor interpretări discreționare.",
+      "article": "art. unic pct. 2 — art. 94 alin. (6) și (10), în locul actualului alin. (6) lit.",
+      "quote": "biroul electoral de circumscripție repartizează fiecărei liste atâtea mandate de câte ori coeficientul electoral se include în numărul total al voturilor valabil exprimate pentru lista respectivă;",
+      "lawQuote": "atribuirea mandatelor se face de biroul electoral de circumscripție, în ordinea înscrierii candidaților pe listă;",
+      "weight": 2
+    },
+    {
+      "text": "Baza de calcul combină populația după domiciliu cu recensământul, care măsoară populația rezidentă. În locul datelor anuale, folosește date care pot rămâne vechi aproape zece ani, afectând egalitatea reprezentării.",
+      "article": "art. unic pct. 1 — art. 5 alin. (4)",
       "quote": "Numărul locuitorilor care se iau în calcul este conform populației după domiciliu, raportat de Institutul Național de Statistică în ultimul Recensamant precedent anului în care au loc alegeri la termen.",
       "lawQuote": "Numărul locuitorilor care se iau în calcul este conform populației după domiciliu, raportat de Institutul Național de Statistică la data de 1 ianuarie a anului precedent anului în care au loc alegeri la termen.",
       "weight": 2
     },
     {
-      "text": "Șterge din art. 94 dreptul candidaților și observatorilor de a asista la atribuirea mandatelor și regula atribuirii în ordinea de pe listă, iar din art. 95 elimină termenul de 48 de ore pentru înaintarea dosarelor la BEC.",
-      "article": "art. unic pct. 2 (art. 94) și pct. 3 (art. 95 alin. (3))",
-      "quote": "se înaintează, sub paza personalului structurilor Ministerului Afacerilor Interne la Biroul Electoral Central.",
+      "text": "Regulile se contrazic pentru minoritățile care trec pragul local: apar în tabelul etapei a II-a, dar lipsesc dintre beneficiarii enumerați. Li se cere și coeficientul electoral, deși sunt recunoscute resturile sub acesta.",
+      "article": "art. unic pct. 2 — art. 94 alin. (6) lit. c), alin. (7) și (8)",
+      "quote": "una sau mai multe organizații ale cetățenilor aparținând minorităților naționale întrunesc atat pragul electoral, cat si coeficientul electoral",
+      "weight": 2
+    },
+    {
+      "text": "Etapa a II-a nu stabilește departajarea resturilor egale și nici eliminarea listelor care își epuizează candidații în această etapă. Repetarea repartizării poate produce locuri fără candidați ori decizii arbitrare.",
+      "article": "art. unic pct. 2 — art. 94 alin. (6) lit. b) și c), alin. (7)",
+      "quote": "Dacă nu se reușește repartizarea tuturor mandatelor, operațiunea se repetă până la epuizarea acestora.",
+      "weight": 2
+    },
+    {
+      "text": "Calculul coeficientului poate fi interpretat ca incluzând numai independenții care trec pragul de 5%, deși alegerea lor depinde de coeficient. Regula actuală include voturile tuturor independenților în calcul.",
+      "article": "art. unic pct. 2 — art. 94 alin. (5) și alin. (6) lit. a)",
+      "quote": "pentru toate listele de candidați și pentru candidații independenți care au întrunit pragul electoral la numărul de deputați",
+      "lawQuote": "și pentru candidații independenți la numărul de deputați, respectiv de senatori, ce urmează să fie aleși în acea circumscripție;",
+      "weight": 2
+    },
+    {
+      "text": "Este eliminată garanția expresă că persoanele acreditate și candidații pot asista la atribuirea mandatelor în circumscripție. Dispare astfel o regulă specifică de transparență pentru operațiunea care decide aleșii.",
+      "article": "art. unic pct. 2 — înlocuirea art. 94 alin. (4)",
+      "quote": null,
       "lawQuote": "La lucrările efectuate de biroul electoral de circumscripție au dreptul să asiste candidații și persoanele acreditate.",
       "weight": 2
     },
     {
-      "text": "Erori de corelare: art. 94 alin. (4) trimite la alin. (1) în loc de (3), alin. (6) lit. c) omite minoritățile la repartizare, art. 96 lit. i) păstrează repartizarea pe țară, iar formula finală citează art. 76 alin. (3).",
-      "article": "art. unic pct. 2 (art. 94 alin. (4), (6)), pct. 4 (art. 96 alin. (1) lit. i)) și",
+      "text": "Dispare termenul de cel mult 48 de ore pentru trimiterea dosarului final la BEC, fără un termen adaptat noii proceduri. Obligația de trimitere rămâne, dar întârzierea centralizării finale nu mai are această limită.",
+      "article": "art. unic pct. 3 — art. 95 alin. (3)",
+      "quote": "se înaintează, sub paza personalului structurilor Ministerului Afacerilor Interne la Biroul Electoral Central.",
+      "lawQuote": "în termen de cel mult 48 de ore de la primirea comunicării Biroului Electoral Central referitoare la desfășurarea, pe circumscripții electorale, a mandatelor repartizate centralizat la nivel național.",
+      "weight": 2
+    },
+    {
+      "text": "Pragul trimite greșit la alin. (1), iar atribuțiile naționale ale BEC nu sunt corelate cu repartizarea exclusiv locală. Formula adoptării citează art. 76 alin. (3), în locul majorității cerute pentru o lege organică.",
+      "article": "art. unic pct. 2 — art. 94 alin. (4); pct. 4 — art. 96 alin. (1) lit. i); formul",
       "quote": "rezultat din înmulțirea punctelor procentuale stabilite conform alin. (1) cu numărul total al voturilor valabil exprimate întro circumscripție electorală.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 9,
-    "verified": 9,
-    "lawChecked": 7,
-    "lawVerified": 7
+    "checked": 13,
+    "verified": 13,
+    "lawChecked": 10,
+    "lawVerified": 10
   }
 }

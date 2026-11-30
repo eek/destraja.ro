@@ -1,74 +1,109 @@
 {
   "slug": "b557-2026",
   "billId": "B557/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-26T11:33:42.128Z",
-  "inputHash": "4b7675949eba",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:24:57.815Z",
+  "inputHash": "1dcb60efb3e6",
   "riskScore": 6,
-  "summary": "Un scop justificat de tranziție pentru clădirile publice vechi, dar redactat slab: creează scutiri permanente, prea largi și necontrolate doar pentru stat.",
+  "input": {
+    "textChars": 1883,
+    "memoChars": 6236,
+    "baseline": {
+      "file": "data/baseline/b557-2026.json",
+      "key": "42024181a7ac360a",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Facilități utile pentru conformare, dar prea largi și fără garanții suficiente pentru siguranța la incendiu.",
   "good": [
     {
-      "text": "Permite inspectorilor să dea avertisment instituțiilor publice care dovedesc demersuri și finanțare pentru autorizația ISU, protejând bugetele școlilor și spitalelor.",
-      "article": "art. unic pct. 1 (alin. 8¹)",
-      "quote": "sancțiunea avertismentului poate fi aplicată în cazul în care persoana juridică responsabilă face dovada inițierii demersurilor necesare pentru obținerea autorizației de securitate la incendiu și prezintă un program de conformare aprobat, cu termene și surse de finanțare identificate.",
+      "text": "Extinde posibilitatea avertismentului pentru clădirile eligibile, astfel încât inspectorul poate adapta sancțiunea la situația concretă; aplicarea amenzii rămâne posibilă.",
+      "article": "art. unic pct. 1, alin. (8¹)",
+      "quote": "sancțiunea avertismentului poate fi aplicată în cazul în care persoana juridică responsabilă",
+      "lawQuote": "în situația în care se constată funcționarea construcțiilor fără autorizație de securitate la incendiu, iar măsurile de apărare împotriva incendiilor sunt pe deplin realizate și funcționale, poate fi aplicată sancțiunea avertisment.",
       "weight": 2
     },
     {
-      "text": "Limitează amânarea de 24 de luni doar la clădirile publice deja existente și o condiționează de un plan de conformare în 12 luni, fără a încuraja construcții noi ilegale.",
-      "article": "art. unic pct. 2 (alin. 14)",
-      "quote": "Pentru construcțiile existente la data intrării în vigoare a Ordonanței de urgență a Guvernului nr. 17/2026 privind modificarea și completarea unor acte normative",
-      "weight": 1
+      "text": "Condiționează noua excepție permanentă de dovada începerii autorizării și de un program aprobat, cu termene și surse de finanțare identificate, oferind inspectorului repere pentru verificare.",
+      "article": "art. unic pct. 1, alin. (8¹)",
+      "quote": "face dovada inițierii demersurilor necesare pentru obținerea autorizației de securitate la incendiu și prezintă un program de conformare aprobat, cu termene și surse de finanțare identificate.",
+      "weight": 2
+    },
+    {
+      "text": "Redeschide temporar plata a jumătate din minimul amenzii pentru faptele de la art. 45 pct. V–VI, reducând costul sancțiunilor pentru clădirile eligibile și putând păstra resurse pentru lucrări.",
+      "article": "art. unic pct. 2, alin. (14)",
+      "quote": "prevederile alin.(6) și alin.(7) se aplică după expirarea unui termen de 24 de luni",
+      "lawQuote": "sancțiunilor prevăzute la art. 45 pct. V și VI nu le sunt aplicabile prevederile art. 28 alin. (1) din Ordonanța Guvernului nr. 2/2001",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Creează o scutire permanentă de amenzi pentru clădirile statului doar pe baza unor acte, fără nicio cerință minimă de siguranță reală și fără limită la numărul avertismentelor.",
-      "article": "art. unic pct. 1 (alin. 8¹)",
-      "quote": "face dovada inițierii demersurilor necesare pentru obținerea autorizației de securitate la incendiu și prezintă un program de conformare aprobat, cu termene și surse de finanțare identificate.",
+      "text": "Noua excepție permite avertismentul fără măsurile de apărare realizate și funcționale cerute de excepția actuală, slăbind presiunea pentru remedierea deficiențelor care pun oamenii în pericol.",
+      "article": "art. unic pct. 1, alin. (8¹)",
+      "quote": "face dovada inițierii demersurilor necesare pentru obținerea autorizației de securitate la incendiu și prezintă un program de conformare aprobat",
+      "lawQuote": "iar măsurile de apărare împotriva incendiilor sunt pe deplin realizate și funcționale, poate fi aplicată sancțiunea avertisment.",
       "weight": 3
     },
     {
-      "text": "Extinde posibilitatea avertismentului la toate abaterile grave la incendiu (inclusiv căi de evacuare sau instalații defecte), nu doar la lipsa autorizației invocată de inițiatori.",
-      "article": "art. unic pct. 1 (alin. 8¹)",
-      "quote": "Prin excepție de la alin. (7), pentru construcțiile aparținând domeniului public sau privat al statului ori al unităților administrativ-teritoriale, precum și pentru construcțiile aflate în administrarea autorităților și instituțiilor publice, sancțiunea avertismentului poate fi aplicată",
+      "text": "Derogările acoperă toate contravențiile de la art. 45 pct. III–XII, nu doar lipsa autorizației; demersurile de autorizare pot permite avertismentul și pentru încălcări distincte ale regulilor de siguranță.",
+      "article": "art. unic pct. 1–2, alin. (8¹) și (14)",
+      "quote": "Prin excepție de la alin. (7), pentru construcțiile aparținând domeniului public sau privat al statului ori al unităților administrativ-teritoriale",
+      "lawQuote": "În condițiile prezentei legi, pentru contravențiile prevăzute la art. 45 pct. III-XII nu se aplică sancțiunea avertisment.",
       "weight": 3
     },
     {
-      "text": "Nu spune cine aprobă programul de conformare, nu cere avizul pompierilor, nu pune un termen maxim de finalizare și nu prevede sancțiuni dacă instituția nu își respectă propriul plan.",
-      "article": "art. unic pct. 1 și pct. 2",
-      "quote": "cu condiția aprobării, în termen de 12 luni, a unui program de conformare privind securitatea la incendiu.",
+      "text": "Excepția permanentă permite avertismente succesive. Programul nu are durată maximă, aprobator desemnat sau verificări impuse; finanțarea nu este garantată și neexecutarea nu duce expres la pierderea facilității.",
+      "article": "art. unic pct. 1, alin. (8¹)",
+      "quote": "prezintă un program de conformare aprobat, cu termene și surse de finanțare identificate.",
       "weight": 3
     },
     {
-      "text": "Favorizează statul, inclusiv clădirile din domeniul său privat, în timp ce școlile, clinicile private și firmele din clădiri vechi rămân fără avertisment și fără reducerea amenzii.",
-      "article": "art. unic pct. 1 și pct. 2",
+      "text": "Favorizează clădirile statului sau administrate public, inclusiv patrimoniul privat al statului, fără condiția furnizării unui serviciu public; clădirile private comparabile nu primesc aceleași facilități.",
+      "article": "art. unic pct. 1–2, alin. (8¹) și (14)",
       "quote": "pentru construcțiile aparținând domeniului public sau privat al statului ori al unităților administrativ-teritoriale, precum și pentru construcțiile aflate în administrarea autorităților și instituțiilor publice",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Suspendă timp de 24 de luni întreaga interdicție a avertismentului, făcând inutile condițiile din alin. (8¹), și reintroduce plata la jumătate a unor amenzi grave doar pentru stat.",
-      "article": "art. unic pct. 2 (alin. 14)",
+      "text": "În tranziția de 24 de luni, suspendarea interdicției avertismentului cere doar aprobarea unui program în 12 luni; ocolește condițiile privind începerea autorizării și identificarea finanțării din alin. (8¹).",
+      "article": "art. unic pct. 2, alin. (14), în raport cu pct. 1",
       "quote": "prevederile alin.(6) și alin.(7) se aplică după expirarea unui termen de 24 de luni, cu condiția aprobării, în termen de 12 luni, a unui program de conformare privind securitatea la incendiu.",
       "weight": 2
     },
     {
-      "text": "Nu clarifică de când curg termenele de 12 și 24 de luni (de la OUG 17/2026 sau de la noua lege) și nici dacă nerespectarea celor 12 luni anulează amânarea retroactiv sau imediat.",
-      "article": "art. unic pct. 2 (alin. 14)",
+      "text": "Nu precizează de când curg cele 12 și 24 de luni sau ce regim se aplică până la aprobarea programului ori dacă acesta nu este aprobat la termen; sancțiunile pot fi aplicate neuniform.",
+      "article": "art. unic pct. 2, alin. (14)",
       "quote": "se aplică după expirarea unui termen de 24 de luni, cu condiția aprobării, în termen de 12 luni",
       "weight": 2
     },
     {
-      "text": "Are erori grave de redactare: formula introductivă sugerează rescrierea întregului art. 47, iar noul alineat de la punctul 2 nu are numărul «(14)» în textul efectiv.",
-      "article": "art. unic și art. unic pct. 2",
-      "quote": "Articolul 47 din Legea nr.307/2006 privind apărarea împotriva incendiilor, republicată în Monitorul Oficial, Partea I nr. 297 din 17 aprilie 2019, cu modificările și completările ulterioare, se completează și va avea următorul cuprins:",
+      "text": "Formula introductivă sugerează înlocuirea întregului art. 47, deși urmează completări. Marcajul «(14)» lipsește din textul noului alineat, deși numerotarea este indicată în instrucțiunea de introducere.",
+      "article": "art. unic, partea introductivă și pct. 2",
+      "quote": "cu modificările și completările ulterioare, se completează și va avea următorul cuprins:",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Înlocuiți cele două derogări cu o facilitate temporară limitată la lipsa autorizației, accesibilă clădirilor comparabile indiferent de proprietar, condiționată de siguranță verificată de ISU și de un program cu finanțare asigurată, aprobator desemnat, verificări, termene calculate explicit și pierderea facilității la neexecutare; corectați formula introductivă și numerotarea.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

@@ -1,255 +1,205 @@
 {
   "slug": "plx-436-2026",
   "billId": "PL-x 436/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:46:14.965Z",
-  "inputHash": "4e5d738e14ca",
-  "riskScore": 3.3,
-  "summary": "O lege bună și bine construită pentru pacienți, cu câteva prevederi vagi și multe detalii importante lăsate pe seama ordinelor ministrului.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:58:59.643Z",
+  "inputHash": "6fe1916517c8",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 17243,
+    "memoChars": 24030,
+    "baseline": {
+      "file": "data/baseline/plx-436-2026.json",
+      "key": "72dbffa40c69d69e",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul aduce beneficii medicale reale, dar necesită corectarea numerotării și clarificări privind finanțarea, accesul la date și aplicarea noilor obligații.",
   "good": [
     {
-      "text": "Numărul 116117 e gratuit, merge fără înregistrare prealabilă și fără plată, iar în timpul apelului nu sunt permise reclame sau vânzări. Oricine poate cere sfat medical oricând.",
-      "article": "art. I pct. 4 (art. 30¹⁴ alin. (2))",
+      "text": "Instituie acces național la asistență medicală telefonică gratuită, permanentă, fără înregistrare prealabilă și fără publicitate sau vânzări în timpul apelului.",
+      "article": "art. I pct. 4, art. 30¹³–30¹⁴",
       "quote": "Apelurile la 116117 sunt gratuite pentru apelant, serviciul este accesibil fâră a fi necesară o înregistrare prealabilă și fâră condiționare de plată",
       "weight": 3
     },
     {
-      "text": "Consultul la distanță e permis doar când e sigur fără examinare fizică. Altfel medicul trebuie să trimită pacientul imediat la consult față în față sau la urgență.",
-      "article": "art. I pct. 1 (art. 30¹ alin. (2¹))",
-      "quote": "actul medical poate fi efectuat în siguranță fără examinare fizică directă; în caz contrar, profesionistul din domeniul sănătății are obligația de a îndruma pacientul, fără întârziere",
+      "text": "Întărește siguranța deja cerută de lege: impune îndrumarea imediată către examinare directă sau urgență, informarea despre agravare și transmiterea către 112 a datelor necesare intervenției.",
+      "article": "art. I pct. 1, art. 30¹ alin. (2¹), (2⁴), (2⁶); pct. 4, art. 30¹⁸–30¹⁹",
+      "quote": "profesionistul din domeniul sănătății are obligația de a îndruma pacientul, fără întârziere, către o evaluare față în față ori către serviciile de urgență, după caz.",
+      "lawQuote": "cu respectarea limitelor actului medical și a cerințelor de siguranță a pacientului",
       "weight": 3
     },
     {
-      "text": "Interzice ca deciziile medicale importante să fie luate doar de calculator sau AI, fără un medic care să le verifice. AI poate fi folosit doar ca ajutor.",
-      "article": "art. I pct. 1 (art. 30¹ alin. (2⁵))",
+      "text": "Interzice deciziile clinice cu impact semnificativ luate exclusiv automat: un profesionist trebuie să participe și să le valideze, inclusiv când sunt folosite sisteme de inteligență artificială.",
+      "article": "art. I pct. 1, art. 30¹ alin. (2⁵), redat „(25)”",
       "quote": "este interzisă luarea deciziilor clinice cu impact semnificativ asupra pacientului exclusiv prin mijloace automatizate, fără implicarea și validarea unui profesionist din domeniul sănătății",
       "weight": 3
     },
     {
-      "text": "Dacă se descoperă o urgență, cazul trebuie trimis imediat la 112 cu datele necesare. Serviciul 116117 nu înlocuiește 112.",
-      "article": "art. I pct. 4 (art. 30¹⁸ alin. (2), art. 30¹⁹ alin. (2))",
-      "quote": "În cazul identificării unei urgențe medicale, APS 116117 are obligația de a direcționa cazul către 112 fără întârziere",
+      "text": "Cere canale adaptate persoanelor cu dizabilități și comunicare într-o limbă înțeleasă de pacient, inclusiv prin interpretare confidențială; reduce barierele de acces și erorile de înțelegere.",
+      "article": "art. I pct. 4, art. 30¹⁴ alin. (1) și art. 30²⁴",
+      "quote": "APS 116117 asigură standarde de accesibilitate pentru persoane cu dizabilități, inclusiv opțiuni adaptate (de exemplu, text, interpretare, canale dedicate), potrivit normelor metodologice.",
       "weight": 3
     },
     {
-      "text": "Datele de sănătate trebuie protejate prin criptare, control al accesului, jurnalizare și gestionarea incidentelor de securitate.",
-      "article": "art. I pct. 2 (art. 30⁸)",
-      "quote": "inclusiv prin măsuri adecvate de securitate cibernetică, auditabilitate, control al accesului, criptare în tranzit și, după caz, criptare la stocare, jurnalizare și management al incidentelor",
+      "text": "Înregistrarea consultației necesită acord expres separat și scopuri limitate. Refuzul înregistrării nu justifică refuzarea serviciului dacă acesta poate fi prestat în siguranță.",
+      "article": "art. I pct. 4, art. 30²⁰ alin. (2)",
+      "quote": "cu informarea prealabilă a pacientului și cu consimțământul său expres distinct, potrivit normelor metodologice; refuzul pacientului nu poate conduce ia refuzul nejustificat al serviciului",
+      "weight": 3
+    },
+    {
+      "text": "Cere identificarea personalului și consemnarea consultațiilor, documentelor și incidentelor tehnice; devine mai ușor de stabilit cine a intervenit și ce recomandări a dat.",
+      "article": "art. I pct. 1, art. 30¹ alin. (2²)",
+      "quote": "identificarea și calitatea profesională a personalului medical; trasabilitatea actului medical (data, ora, canalul utilizat, documentele emise, incidente tehnice); consemnarea actului medical în evidențele medicale ale pacientului.",
       "weight": 2
     },
     {
-      "text": "Fiecare consult la distanță se consemnează: cine, când, pe ce canal, ce documente s-au emis. Se poate verifica ulterior ce s-a întâmplat.",
-      "article": "art. I pct. 1 (art. 30¹ alin. (2²))",
-      "quote": "trasabilitatea actului medical (data, ora, canalul utilizat, documentele emise, incidente tehnice); consemnarea actului medical în evidențele medicale ale pacientului",
+      "text": "Impune un rezumat structurat pentru consultațiile APS și prevede accesul pacientului la un rezumat cu recomandări și semne de alarmă; pentru acest drept trebuie corectată trimiterea la art. 309.",
+      "article": "art. I pct. 3, lit. h); pct. 4, art. 30²⁰ alin. (3)",
+      "quote": "Indiferent de existența unei înregistrări, furnizorul are obligația de a întocmi și introduce în evidențele medicale un rezumat structurat al actului medical.",
       "weight": 2
     },
     {
-      "text": "Înregistrarea convorbirii se face doar cu informarea pacientului și cu acordul său expres, dat separat.",
-      "article": "art. I pct. 4 (art. 30²⁰ alin. (2))",
-      "quote": "cu informarea prealabilă a pacientului și cu consimțământul său expres distinct, potrivit normelor metodologice",
+      "text": "Obligă APS să primească și să soluționeze plângeri și permite revizuirea medicală a cazului sau o a doua opinie; incidentele trebuie folosite pentru îmbunătățirea îngrijirii.",
+      "article": "art. I pct. 4, art. 30²⁹",
+      "quote": "APS 116117 instituie un mecanism de plângeri și soluționare a acestora, cu posibilitatea pacientului de a solicita revizuirea medicală a cazului și, după caz, a doua opinie",
       "weight": 2
     },
     {
-      "text": "Personalul 116117 vede dosarul electronic doar cu acordul pacientului, iar pacientul poate restricționa accesul la anumite date.",
-      "article": "art. I pct. 4 (art. 30²¹ alin. (1))",
-      "quote": "Accesul personalului APS 116117 la DES și la alte date medicale se realizează cu consimțământul pacientului,, exprimat potrivit normelor metodologice",
+      "text": "Noul serviciu public oferă triaj, autoîngrijire asistată și monitorizarea unor pacienți cronici; poate evita deplasări inutile și orienta cazurile necritice către îngrijirea potrivită.",
+      "article": "art. I pct. 4, art. 30¹⁸ alin. (1)",
+      "quote": "sfaturi și recomandări de autoîngrijire asistată, triaj și orientare către medic de familie, ambulatoriu sau spital, teleconsultații, telemonitorizare programată pentru pacienți cronici",
       "weight": 2
     },
     {
-      "text": "Pacientul poate cere un rezumat scris, pe înțeles, al consultului: diagnostic, rețete, ce are de făcut și semnele care cer mers la urgență.",
-      "article": "art. I pct. 3 (art. 30⁹ alin. (2) lit. h))",
-      "quote": "asigurarea, la cererea pacientului, a accesului la un rezumat al actului medical efectuat prin telemedicină, în format electronic, într-un limbaj dar",
+      "text": "Permite APS să emită documentele medicale autorizate de lege, inclusiv rețete și trimiteri, și păstrează alegerea farmaciei; pacientul poate continua îngrijirea fără o vizită doar pentru documente.",
+      "article": "art. I pct. 4, art. 30²²",
+      "quote": "Prescripțiile electronice se emit în sistemele CNAS, potrivit reglementărilor specifice, iar pacientul își poate alege farmacia pentru eliberare.",
       "weight": 2
     },
     {
-      "text": "Pacientul nemulțumit poate face plângere, poate cere reanalizarea cazului de alt medic și o a doua opinie.",
-      "article": "art. I pct. 3 și pct. 4 (art. 30⁹ alin. (2) lit. i), art. 30²⁹)",
-      "quote": "cu posibilitatea pacientului de a solicita revizuirea medicală a cazului și, după caz, a doua opinie",
+      "text": "Permite farmaciilor să faciliteze accesul confidențial la telemedicină, dar protejează independența medicului și nu extinde dreptul farmacistului de a diagnostica.",
+      "article": "art. I pct. 4, art. 30²³",
+      "quote": "Facilitarea accesului pacienților în farmacie nu poate afecta independența actului medical și nu poate implica diagnosticare de către farmacist în afara competențelor legale.",
       "weight": 2
     },
     {
-      "text": "Persoanele cu dizabilități trebuie să aibă canale adaptate: text, interpretare, canale dedicate.",
-      "article": "art. I pct. 4 (art. 30¹⁴ alin. (1) lit. d), art. 30²⁴ alin. (1))",
-      "quote": "APS 116117 asigură standarde de accesibilitate pentru persoane cu dizabilități, inclusiv opțiuni adaptate (de exemplu, text, interpretare, canale dedicate)",
-      "weight": 2
-    },
-    {
-      "text": "Ministerul publică periodic cifre despre funcționarea serviciului și raportează anual Parlamentului, deci serviciul poate fi urmărit public.",
-      "article": "art. I pct. 4 (art. 30²⁶, art. 30³²)",
-      "quote": "Ministerul Sănătății prezintă anual Parlamentului un raport privind funcționarea APS 116117, care include indicatori de performanță, impactul asupra UPU și 112",
-      "weight": 2
-    },
-    {
-      "text": "Serviciul e auditat periodic de minister, CNAS și alte autorități, inclusiv pentru rețete corecte și folosirea eficientă a banilor.",
-      "article": "art. I pct. 4 (art. 30²⁷)",
-      "quote": "Auditul vizează cei puțin: respectarea protocoalelor, siguranța pacientului, calitatea documentării, corectitudinea emiterii prescripțiilor, protecția datelor și eficiența utilizării fondurilor",
-      "weight": 2
-    },
-    {
-      "text": "Se fixează timpi minimi obligatorii: cât se așteaptă la telefon, cât până la medic, cât până primești documentele.",
-      "article": "art. I pct. 4 (art. 30²⁵ alin. (1))",
-      "quote": "care includ cel puțin: timpul de preluare a apelului, timpul de escaladare la medic, timpul de transmitere a documentelor medicale și disponibilitatea platformei",
-      "weight": 2
-    },
-    {
-      "text": "Serviciul merge non-stop în toată țara, iar dacă un centru regional cade, apelurile sunt preluate de altul.",
-      "article": "art. I pct. 4 (art. 30¹⁴ alin. (3), art. 30¹⁵ alin. (4))",
+      "text": "Cere acoperire națională, preluarea apelurilor între centre când unul nu funcționează și timpi minimi de serviciu; întârzierile repetate trebuie urmate de măsuri de remediere.",
+      "article": "art. I pct. 4, art. 30¹⁵ și art. 30²⁵",
       "quote": "Centrele regionale au obligația de a asigura continuitatea serviciului, inclusiv prin preluarea apelurilor în caz de indisponibilitate a altui centru",
       "weight": 2
     },
     {
-      "text": "Pacientul își alege liber farmacia unde ridică rețeta, iar farmaciile participă doar dacă vor.",
-      "article": "art. I pct. 4 (art. 30²² alin. (2), art. 30²³ alin. (1))",
-      "quote": "Prescripțiile electronice se emit în sistemele CNAS, potrivit reglementărilor specifice, iar pacientul își poate alege farmacia pentru eliberare",
-      "weight": 1
+      "text": "Cere competențe specifice personalului, triaj după protocoale actualizate și evaluare de către ANMCS în limitele legii; dezvoltă cadrul de control al calității deja existent.",
+      "article": "art. I pct. 4, art. 30¹⁶, art. 30¹⁹ alin. (1) și art. 30²⁸",
+      "quote": "Evaluarea și acreditarea serviciilor de telemedicină se realizează de către ANMCS, potrivit competențelor legale.",
+      "lawQuote": "responsabilitatea stabilirii calității serviciului de telemedicină și a verificării respectării acesteia, în condițiile Legii nr. 185/2017",
+      "weight": 2
     },
     {
-      "text": "Înainte de consult, pacientul e informat despre limitele telemedicinei și ce să facă dacă se agravează.",
-      "article": "art. I pct. 1 (art. 30¹ alin. (2⁶))",
-      "quote": "un set de informații standardizate privind limitele telemedicinei, situațiile de „semne de alarmă” și conduita recomandată în caz de agravare",
-      "weight": 1
+      "text": "Impune publicarea indicatorilor, auditarea siguranței și cheltuielilor și raport anual către Parlament; publicarea trebuie să protejeze identitatea pacienților.",
+      "article": "art. I pct. 4, art. 30²⁶–30²⁷ și art. 30³²",
+      "quote": "Auditul vizează cei puțin: respectarea protocoalelor, siguranța pacientului, calitatea documentării, corectitudinea emiterii prescripțiilor, protecția datelor și eficiența utilizării fondurilor.",
+      "weight": 2
     },
     {
-      "text": "Consultul se trece obligatoriu în fișa pacientului, chiar dacă nu e înregistrat audio-video.",
-      "article": "art. I pct. 4 (art. 30²⁰ alin. (3))",
-      "quote": "Indiferent de existența unei înregistrări, furnizorul are obligația de a întocmi și introduce în evidențele medicale un rezumat structurat al actului medical",
-      "weight": 1
+      "text": "Cere conectarea platformei cu sistemele naționale și permite integrarea soluțiilor private numai după certificarea securității și compatibilității; poate reduce fragmentarea sistemelor.",
+      "article": "art. I pct. 4, art. 30¹⁷",
+      "quote": "Integrarea unor soluții tehnologice private în Platformă este permisă numai dacă acestea sunt certificate din perspectiva interoperabilității și securității",
+      "weight": 2
     },
     {
-      "text": "Farmacistul care ajută pacientul la telemedicină nu are voie să pună diagnostice în afara competenței sale.",
-      "article": "art. I pct. 4 (art. 30²³ alin. (2))",
-      "quote": "Facilitarea accesului pacienților în farmacie nu poate afecta independența actului medical și nu poate implica diagnosticare de către farmacist",
-      "weight": 1
+      "text": "Detaliază securitatea deja cerută de lege prin controlul accesului, criptare și evidența incidentelor; măsurile devin mai ușor de verificat, dar trimiterea la art. 308 trebuie corectată.",
+      "article": "art. I pct. 2",
+      "quote": "inclusiv prin măsuri adecvate de securitate cibernetică, auditabilitate, control al accesului, criptare în tranzit și, după caz, criptare la stocare, jurnalizare și management al incidentelor.",
+      "lawQuote": "Telemedicina presupune transmiterea în siguranță a datelor și informațiilor medicale sub formă de text, sunet, imagine sau în alte formate",
+      "weight": 2
     },
     {
-      "text": "Se folosesc întâi echipamentele de telemedicină pe care statul le are deja, ceea ce economisește bani publici.",
-      "article": "art. I pct. 4 (art. 30¹⁵ alin. (3)); art. II alin. (3)",
+      "text": "Leagă decontarea de tarife și indicatori de calitate și limitează finanțarea din FNUASS la serviciile din pachetele de servicii și contractul-cadru; introduce repere pentru plata serviciilor.",
+      "article": "art. I pct. 4, art. 30³⁰ alin. (1)–(2)",
+      "quote": "condițiile de decontare a serviciilor de telemedicină, inclusiv a celor furnizate prin APS 116117, pe baza unor tarife și indicatori de calitate.",
+      "weight": 2
+    },
+    {
+      "text": "Cere folosirea prioritară a echipamentelor publice existente și permite utilizarea proiectelor de digitalizare deja finanțate; poate reduce achizițiile duplicate și costurile inițiale.",
+      "article": "art. I pct. 4, art. 30¹⁵ alin. (3); art. II alin. (3)",
       "quote": "În organizarea centrelor regionale se utilizează cu prioritate infrastructura și echipamentele de telemedicină existente în sistemul public",
-      "weight": 1
-    },
-    {
-      "text": "Costul convorbirilor la 116117 e plătit din bugetul public, deci apelul rămâne gratuit pentru om.",
-      "article": "art. I pct. 4 (art. 30³⁰ alin. (3))",
-      "quote": "Costurile de telecomunicații și interconectare necesare asigurării accesului gratuit al apelantului la 116117 se suportă din bugetul prevăzut la alin.(1)",
-      "weight": 1
-    },
-    {
-      "text": "Serviciile de telemedicină sunt evaluate și acreditate de autoritatea națională pentru calitate în sănătate.",
-      "article": "art. I pct. 4 (art. 30²⁸ alin. (2))",
-      "quote": "Evaluarea și acreditarea serviciilor de telemedicină se realizează de către ANMCS, potrivit competențelor legale",
-      "weight": 1
-    },
-    {
-      "text": "Legea stabilește termene clare: norme în 90 de zile și implementare completă în maximum 24 de luni.",
-      "article": "art. II alin. (1)-(3)",
-      "quote": "Implementarea APS 116117 se realizează etapizat, în termen de maximum 24 de luni de la intrarea în vigoare a prezentei legi",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Cere „autentificarea pacientului” la orice consult, deși 116117 promite acces fără înregistrare. Dacă normele cer login electronic, vârstnicii din rural pot fi blocați chiar la triaj.",
-      "article": "art. I pct. 1 (art. 30¹ alin. (2²)) raportat la art. 30¹⁴ alin. (2)",
-      "quote": "În toate interacțiunile de telemedicină, unitatea sanitară sau furnizorul are obligația de a asigura: identificarea și autentificarea pacientului",
+      "text": "Înlocuiește art. 308 despre regulile, indemnizațiile și finanțarea arbitrajului cu telemedicina; adaugă litere la art. 309, care nu are lista vizată. Afectează arbitrajul și plasează greșit noile drepturi.",
+      "article": "art. I pct. 2–3",
+      "quote": "Art.308.- Unitățile prevăzute la art.30 alin.(1) au obligația să garanteze confidențialitatea și securitatea informațiilor legate de starea de sănătate a pacienților",
+      "lawQuote": "Regulamentul de organizare și funcționare al Comisiei centrale de arbitraj se elaborează de către CNAS, cu consultarea CMR, CMSR și CFR. Regulamentul se aprobă prin hotărâre a Guvernului, la propunerea Ministerului Sănătății.",
       "weight": 3
     },
     {
-      "text": "Convorbirile pot fi înregistrate „pentru probe”, nu e stabilit cât timp se păstrează, iar refuzul de înregistrare permite totuși refuzuri ale serviciului socotite „justificate”.",
-      "article": "art. I pct. 4 (art. 30²⁰ alin. (2))",
-      "quote": "Înregistrarea audio sau audio-video se poate realiza numai pentru scopuri de siguranță a pacientului, calitate, audit și în scopul conservării probelor",
+      "text": "Indică surse de finanțare, dar nu costuri estimate sau alocări pentru platformă, centre, personal și telecomunicații. Obligația funcționării în maximum 24 de luni riscă să rămână fără resurse suficiente.",
+      "article": "art. I pct. 4, art. 30³⁰; art. II alin. (3)",
+      "quote": "Finanțarea serviciului public APS 116117 se asigură din bugetul Ministerului Sănătății și din Fondul național unic de asigurări sociale de sănătate",
+      "weight": 3
+    },
+    {
+      "text": "Condiționează restricționarea accesului la date de un „risc disproporționat”, fără să spună cine îl stabilește sau dacă poate trece peste refuzul unui pacient capabil să decidă; simpla informare nu clarifică acordul.",
+      "article": "art. I pct. 4, art. 30²¹ alin. (1)",
+      "quote": "pacientul poate restricționa accesul la anumite categorii de date, în măsura în care această restricție nu creează un risc disproporționat pentru siguranța sa",
+      "weight": 3
+    },
+    {
+      "text": "Nu fixează termenul actualizării normelor generale, de care depind deciziile automate, certificarea IT și drepturile pacienților. Termenele de 90 de zile privesc doar actele enumerate, deși cadrul cu HG există deja.",
+      "article": "art. I pct. 1 și 4, trimiterile la norme metodologice; art. II alin. (1)–(2)",
+      "quote": "potrivit normelor metodologice, fără afectarea guvernanței datelor și a continuității serviciului public.",
+      "lawQuote": "în condițiile stabilite prin normele de aplicare a dispozițiilor privind telemedicina, aprobate prin hotărâre a Guvernului.",
       "weight": 2
     },
     {
-      "text": "Pentru „utilizare abuzivă” se pot lua măsuri nedefinite, stabilite prin norme. Nu se spune ce e abuz și ce măsuri, deci accesul unor oameni poate fi limitat arbitrar.",
-      "article": "art. I pct. 4 (art. 30³¹)",
+      "text": "Cere autentificarea pacientului la orice interacțiune, fără excepție pentru triajul inițial și fără termen de adaptare pentru furnizori; poate întârzia ajutorul celor care nu se pot autentifica.",
+      "article": "art. I pct. 1, art. 30¹ alin. (2²); art. II alin. (3)",
+      "quote": "În toate interacțiunile de telemedicină, unitatea sanitară sau furnizorul are obligația de a asigura: identificarea și autentificarea pacientului;",
+      "weight": 2
+    },
+    {
+      "text": "Platforma centralizează date medicale, dar rolurile MS, spitalelor și furnizorilor IT, destinatarii și păstrarea înregistrărilor nu sunt clar delimitate; aplicarea obligațiilor GDPR poate deveni dificilă.",
+      "article": "art. I pct. 4, art. 30¹³, art. 30¹⁷ și art. 30²⁰–30²¹",
+      "quote": "Operatorul serviciului APS 116117 este Ministerul Sănătății, printr-o structură de specialitate sau printr-o unitate sanitară publică desemnată prin ordin al ministrului sănătății",
+      "weight": 2
+    },
+    {
+      "text": "Nu definește utilizarea abuzivă, măsurile permise sau contestarea lor; normele pot permite limitări arbitrare ale accesului, chiar dacă legea cere protejarea situațiilor reale de nevoie medicală.",
+      "article": "art. I pct. 4, art. 30³¹",
       "quote": "Utilizarea abuzivă a serviciului APS 116117 poate atrage măsuri proporționale de prevenție și management ai resurselor, stabilite prin norme metodologice",
       "weight": 2
     },
     {
-      "text": "„Impact semnificativ” nu e definit în lege. Normele pot restrânge garanția anti-AI, lăsând multe decizii automate în afara ei.",
-      "article": "art. I pct. 1 (art. 30¹ alin. (2⁵))",
-      "quote": "fără implicarea și validarea unui profesionist din domeniul sănătății, potrivit normelor metodologice",
+      "text": "Include rezidenții în echipă, dar cere personalului drept de liberă practică, fără să explice participarea sub supraveghere; statutul și atribuțiile rezidenților în APS rămân neclare.",
+      "article": "art. I pct. 4, art. 30¹⁶ alin. (1) și (3)",
+      "quote": "Personalul care furnizează servicii prin APS 116117 trebuie să dețină drept de liberă practică și să îndeplinească cerințe de competență în telemedicină",
       "weight": 2
     },
     {
-      "text": "Soluțiile IT private intră în platformă doar cu certificare, dar legea nu spune cine certifică, după ce criterii și în ce termen. Poate favoriza anumite firme.",
-      "article": "art. I pct. 4 (art. 30¹⁷ alin. (3))",
-      "quote": "Integrarea unor soluții tehnologice private în Platformă este permisă numai dacă acestea sunt certificate din perspectiva interoperabilității și securității, potrivit normelor metodologice",
-      "weight": 2
-    },
-    {
-      "text": "Aproape tot ce contează (protocoale, competențe, SLA, retenție, abuz, certificare) e lăsat ordinelor ministrului, fără criterii în lege. Calitatea legii depinde de aceste ordine.",
-      "article": "art. II alin. (1); art. I pct. 4 (passim)",
-      "quote": "În termen de 90 de zile de la intrarea în vigoare a prezentei legi, Ministerul Sănătății emite:",
-      "weight": 2
-    },
-    {
-      "text": "Un serviciu național non-stop e finanțat din buget și din fondul de sănătate, fără vreo estimare a costului în textul legii. Există risc de subfinanțare sau presiune pe fondul de sănătate.",
-      "article": "art. I pct. 4 (art. 30³⁰ alin. (1))",
-      "quote": "Finanțarea serviciului public APS 116117 se asigură din bugetul Ministerului Sănătății și din Fondul național unic de asigurări sociale de sănătate",
-      "weight": 2
-    },
-    {
-      "text": "Ministerul încheie contracte cu farmaciile fără criterii de selecție stabilite în lege. Există risc de tratament inegal între farmacii.",
-      "article": "art. I pct. 4 (art. 30²³ alin. (1))",
+      "text": "Prevede contracte ale farmaciilor cu MS, dar atribuie CNAS contractul-tip și decontarea; nu delimitează clar plata și controlul serviciilor de consiliere și facilitare a accesului.",
+      "article": "art. I pct. 4, art. 30²³ și art. 30³⁰; art. II alin. (2)",
       "quote": "Farmaciile comunitare cu circuit deschis pot participa la sistemul APS 116117 prin contracte încheiate cu Ministerul Sănătății",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Ministrul poate impune prin ordin cerințe de competență suplimentare medicilor. Fără limite în lege, acestea pot deveni un filtru birocratic.",
-      "article": "art. I pct. 4 (art. 30¹⁶ alin. (3))",
-      "quote": "să îndeplinească cerințe de competență în telemedicină, stabilite prin ordin al ministrului sănătății, cu consultarea organismelor profesionale",
-      "weight": 1
-    },
-    {
-      "text": "Dacă timpii de răspuns nu sunt respectați, urmează doar „măsuri de remediere”, fără răspundere clară pentru cineva sau compensare pentru pacienți.",
-      "article": "art. I pct. 4 (art. 30²⁵ alin. (2))",
-      "quote": "Nerespectarea repetată a SLA atrage măsuri de remediere, inclusiv reorganizare, suplimentare de resurse sau alte măsuri stabilite prin regulament",
-      "weight": 1
-    },
-    {
-      "text": "Accesul la date fără acordul pacientului, în situații grave, trimite la un „regim legal aplicabil” nenumit. Nu e clar cine decide și în ce limite.",
-      "article": "art. I pct. 4 (art. 30²¹ alin. (2))",
-      "quote": "accesul se realizează potrivit regimului legal aplicabil și se documentează distinct",
-      "weight": 1
-    },
-    {
-      "text": "Dreptul pacientului de a restricționa accesul la date are o limită vagă („risc disproporționat”), fără să se spună cine apreciază riscul.",
-      "article": "art. I pct. 4 (art. 30²¹ alin. (1))",
-      "quote": "în măsura în care această restricție nu creează un risc disproporționat pentru siguranța sa",
-      "weight": 1
-    },
-    {
-      "text": "Fără limbă comună, telemedicina nu se folosește, iar legea nu obligă la asigurarea unui interpret. Minoritățile sau străinii pot rămâne fără serviciu.",
-      "article": "art. I pct. 4 (art. 30²⁴ alin. (2))",
-      "quote": "Telemedicină nu se utilizează dacă profesionistul și pacientul nu pot comunica la un nivel suficient într-o limbă comună",
-      "weight": 1
-    },
-    {
-      "text": "Medicii rezidenți pot face parte din echipă, dar legea nu cere explicit supravegherea lor de un medic specialist.",
-      "article": "art. I pct. 4 (art. 30¹⁶ alin. (1))",
-      "quote": "Echipa APS 116117 poate include medici de familie, medici specialiști, medici rezidenți, asistenți medicali și farmaciști clinicieni",
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare (art. II amestecat, „ia” în loc de „la”, „dar” în loc de „clar”). Acestea pot crea confuzii la aplicare.",
-      "article": "art. II alin. (1); art. 30⁹ lit. h); art. 30²⁰ alin. (2)",
-      "quote": null,
+      "text": "Numerotarea „(25)” în loc de „(2⁵)”, expresia „într-un limbaj dar” și fragmentarea enumerării din art. II trebuie corectate pentru ca obligațiile și trimiterile să fie clare.",
+      "article": "art. I pct. 1 și 3; art. II alin. (1)",
+      "quote": "(25) În furnizarea serviciilor de telemedicină este interzisă luarea deciziilor clinice cu impact semnificativ asupra pacientului",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Să se precizeze că la 116117 identificarea se face prin datele declarate de pacient, fără autentificare electronică obligatorie, și să se elimine scopul „conservării probelor”, cu stabilirea în lege a duratei maxime de păstrare a înregistrărilor.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 2.2
-  },
+  "fix": null,
   "quotes": {
-    "checked": 37,
-    "verified": 37
+    "checked": 28,
+    "verified": 28,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

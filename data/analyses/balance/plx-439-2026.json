@@ -1,101 +1,90 @@
 {
   "slug": "plx-439-2026",
   "billId": "PL-x 439/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:21:20.349Z",
-  "inputHash": "1c0a12d3d1a1",
-  "riskScore": 3.7,
-  "summary": "O relaxare utilă pentru firmele mici, stricată de reguli contradictorii despre data de la care se plătește TVA, care pot răsplăti întârzierea.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:58:10.159Z",
+  "inputHash": "f3e2f2323545",
+  "riskScore": 5.7,
+  "input": {
+    "textChars": 3750,
+    "memoChars": 7007,
+    "baseline": {
+      "file": "data/baseline/plx-439-2026.json",
+      "key": "7cb26baf98fa5468",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O înlesnire utilă pentru declarare, compromisă de amânarea insuficient delimitată a TVA și de reguli contradictorii privind începutul taxării.",
   "good": [
     {
-      "text": "Firma care depășește plafonul de scutire are 3 zile lucrătoare pentru cererea de înregistrare în scopuri de TVA, nu aceeași zi. Termenul e realist și evită sancțiuni pentru întârzieri inevitabile.",
-      "article": "art. unic pct. 1 (art. 310 alin. (6))",
-      "quote": "trebuie să solicite înregistrarea în scopuri de TVA, conform art.316, în termen de cel mult 3 zile lucrătoare de la data depășirii plafonului",
-      "weight": 3
-    },
-    {
-      "text": "TVA se aplică după ce firma primește codul. Astfel nu emite facturi cu TVA fără cod și are timp să-și actualizeze casa de marcat.",
-      "article": "art. unic pct. 1 (art. 310 alin. (6) teza a II-a)",
-      "quote": "Regimul normal de taxare se aplică începând cu ziua următoare comunicării codului de înregistrare în scopuri de TVA.",
+      "text": "În locul cererii obligatorii chiar în ziua depășirii plafonului, acordă trei zile lucrătoare, reducând riscul sancționării firmelor care nu pot identifica și declara imediat depășirea.",
+      "article": "art. unic pct. 1 și 4",
+      "quote": "în termen de cel mult 3 zile lucrătoare de la data depășirii plafonului.",
+      "lawQuote": "trebuie să solicite înregistrarea în scopuri de TVA, conform art. 316, cel târziu la data depășirii plafonului.",
       "weight": 2
     },
     {
-      "text": "Același termen de 3 zile lucrătoare apare și în articolul despre procedura de înregistrare, deci regula e aceeași în ambele locuri.",
-      "article": "art. unic pct. 4 (art. 316 alin. (1) lit. b))",
-      "quote": "dacă în cursul unui an calendaristic depășește plafonul de scutire prevăzut la art.310 alin.(1), în termen de cel mult 3 zile lucrătoare de la data depășirii plafonului",
-      "weight": 1
+      "text": "Pentru firmele care solicită înregistrarea la timp, începutul taxării după comunicarea codului reduce dificultatea aplicării TVA înainte de primirea acestuia.",
+      "article": "art. unic pct. 1 și 5",
+      "quote": "Regimul normal de taxare se aplică începând cu ziua următoare comunicării codului de înregistrare în scopuri de TVA.",
+      "lawQuote": "Regimul normal de taxare se aplică din data depășirii plafonului prevăzut la alin. (1), începând cu tranzacția care conduce la depășirea plafonului.",
+      "weight": 2
     },
     {
-      "text": "Clienții care primesc facturi corectate cu TVA își păstrează dreptul de a deduce taxa, deci nu pierd bani din cauza corecției.",
-      "article": "art. unic pct. 6 (art. 330 alin. (3¹))",
+      "text": "Păstrează posibilitatea corectării facturilor după înregistrarea întârziată și deducerea TVA de către clienți, în condițiile legii; aceste drepturi există deja și ajută la remedierea erorilor.",
+      "article": "art. unic pct. 6",
       "quote": "Beneficiarii au drept de deducere a taxei înscrise în aceste facturi în limitele și în condițiile prevăzute la art.297-302.",
-      "weight": 1
-    },
-    {
-      "text": "Proiectul nu introduce taxe, amenzi sau infracțiuni noi. Schimbă doar termenele și momentul de la care se aplică TVA.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
+      "lawQuote": "Beneficiarii au drept de deducere a taxei înscrise în aceste facturi în limitele și în condițiile stabilite la art. 297-302.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Pentru cine întârzie, legea dă două date diferite. Art. 310 spune că firma e înregistrată de la expirarea celor 3 zile, iar art. 316 aplică TVA abia după comunicarea codului. Nu se știe ce TVA se datorează.",
-      "article": "art. unic pct. 3 și pct. 5 (art. 310 alin. (6²) lit. a) vs. art. 316 alin. (1¹) ",
-      "quote": "ziua următoare comunicării codului de înregistrare în scopuri de TVA, în cazurile prevăzute la alin.(1) lit.b), precum și în cazurile prevăzute la art.310 alin.(6) și alin.(6²) lit.a)",
-      "weight": 3
-    },
-    {
-      "text": "La înregistrarea din oficiu, TVA se aplică abia după ce ANAF comunică codul, poate după luni. Cine nu se conformează poate plăti TVA pe o perioadă mai scurtă decât cine respectă legea.",
-      "article": "art. unic pct. 2 și pct. 5 (art. 310 alin. (6¹) lit. a) vs. art. 316 alin. (1¹) ",
-      "quote": "ziua următoare comunicării codului de înregistrare în scopuri de TVA, în cazul înregistrării din oficiu de către organele fiscale competente",
-      "weight": 3
-    },
-    {
-      "text": "ANAF nu are niciun termen pentru comunicarea codului. Perioada fără TVA după depășire diferă de la o firmă la alta, ceea ce creează avantaje de preț inegale și venituri pierdute la buget.",
-      "article": "art. unic pct. 1 (art. 310 alin. (6) teza a II-a)",
+      "text": "Înlocuiește taxarea de la depășire cu taxarea după comunicarea codului, fără plafon pentru vânzările intermediare ori termen special pentru ANAF; apar riscuri de pierderi bugetare și avantaje inegale între firme.",
+      "article": "art. unic pct. 1 și 5",
       "quote": "Regimul normal de taxare se aplică începând cu ziua următoare comunicării codului de înregistrare în scopuri de TVA.",
+      "lawQuote": "Regimul normal de taxare se aplică din data depășirii plafonului prevăzut la alin. (1), începând cu tranzacția care conduce la depășirea plafonului.",
+      "weight": 3
+    },
+    {
+      "text": "Pentru întârzieri, înregistrarea este datată la expirarea celor trei zile, dar devine valabilă după comunicarea codului. Regularizarea TVA rămâne obligatorie, însă perioada de calcul devine contestabilă.",
+      "article": "art. unic pct. 1–3 și 5; art. 310 alin. (6¹) și (6²), în raport cu art. 316 alin",
+      "quote": "înregistrează în scopuri de TVA, din oficiu, persoana impozabilă, stabilind ca dată a înregistrării data expirării termenului prevăzut la alin.(6)",
+      "lawQuote": "înregistrează în scopuri de TVA, din oficiu, persoana impozabilă, de la data depășirii plafonului prevăzut la alin. (1)",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează taxarea opțională a unor operațiuni din ziua depășirii și permite corecții pentru acea zi, deși taxarea obligatorie începe ulterior; nu delimitează clar ce TVA poate fi facturată și dedusă.",
+      "article": "art. unic pct. 1, teza finală, și pct. 6",
+      "quote": "inclusiv pentru operațiunile realizate în data depășirii plafonului de scutire, potrivit art.310 alin.(6).",
+      "lawQuote": "după modificarea datei înregistrării la data depășirii plafonului, pentru operațiunile efectuate în perioada în care ar fi avut obligația să aplice regimul normal de taxare.",
       "weight": 2
     },
     {
-      "text": "Directiva UE privind scutirea firmelor mici cere, în principiu, încetarea scutirii la depășirea plafonului. O amânare legată de un act ANAF fără termen riscă să încalce dreptul UE.",
-      "article": "art. unic pct. 5 (art. 316 alin. (1¹) lit. b))",
-      "quote": "data de la care se aplică regimul normal de taxare, respectiv ziua următoare comunicării codului de înregistrare în scopuri de TVA",
-      "weight": 2
-    },
-    {
-      "text": "Firma poate alege să aplice TVA pe vânzările din ziua depășirii făcute înaintea tranzacției care a depășit plafonul. Nu poate face asta pentru tranzacția însăși sau pentru zilele următoare, deși nu are cod de TVA. Regula e incoerentă.",
-      "article": "art. unic pct. 1 (art. 310 alin. (6) teza a III-a)",
-      "quote": "Persoana impozabilă poate aplica regimul normal de taxare și pentru operațiunile anterioare tranzacției care a condus la depășirea plafonului de scutire, realizate în data în care plafonul de scutire este depășit.",
-      "weight": 2
-    },
-    {
-      "text": "Expunerea de motive invocă un impact bugetar pozitiv fără cifre. Prelungirea perioadei fără TVA poate reduce veniturile, iar efectul real nu este calculat.",
-      "article": "expunerea de motive (impact bugetar)",
+      "text": "Nu precizează tratamentul cererilor nesoluționate și al înregistrărilor întârziate pentru depășiri anterioare intrării în vigoare. Pot apărea litigii privind regula aplicabilă, fără anularea automată a TVA deja datorate.",
+      "article": "art. unic, în ansamblu",
       "quote": null,
       "weight": 2
-    },
-    {
-      "text": "Regula despre facturile de corecție vorbește de operațiuni din ziua depășirii, dar noul sistem mută obligația după comunicarea codului. Rămâne neclar pentru ce perioadă se corectează.",
-      "article": "art. unic pct. 6 (art. 330 alin. (3¹))",
-      "quote": "pentru operațiunile efectuate în perioada în care aveau obligația să aplice regimul normal de taxare, inclusiv pentru operațiunile realizate în data depășirii plafonului de scutire",
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "TVA ar trebui să se aplice de la o dată fixă, de exemplu expirarea celor 3 zile lucrătoare, și nu de la comunicarea codului de către ANAF. Art. 316 alin. (1¹) lit. b) și f) trebuie aliniat la aceeași dată.",
+    "text": "Păstrați cele trei zile lucrătoare pentru depunerea cererii, restabiliți coerent în toate articolele taxarea și înregistrarea de la tranzacția de depășire și precizați regulile pentru situațiile aflate în curs.",
     "removes": [
       0,
       1,
       2,
       3
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "levelAfter": "green",
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 11,
-    "verified": 10
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

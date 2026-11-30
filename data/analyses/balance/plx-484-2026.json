@@ -2,9 +2,9 @@
   "slug": "plx-484-2026",
   "billId": "Pl-x 484/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-30T09:09:21.731Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:18:58.742Z",
   "inputHash": "b8483d7a07cd",
   "riskScore": 7.3,
   "input": {
@@ -17,75 +17,114 @@
       "truncated": false
     }
   },
-  "summary": "Extinde util bursele sociale la preșcolari și alocația majorată până la 3 ani, dar taie două treimi din alocația universală și impune condiții punitive și neclare.",
+  "summary": "Proiectul combină ajutoare educaționale utile cu reducerea majoră a alocației și cu mai multe condiții restrictive sau neclare; problemele nu se rezumă la o singură prevedere.",
   "good": [
     {
-      "text": "Extinde bursa socială la preșcolarii din familii vulnerabile, orfani, în protecție specială sau cu boli grave, cu aceleași garanții de confidențialitate și neimpozitare ca pentru elevi.",
-      "article": "art. II pct. 1, 3–8, 10–14 (art. 108¹ alin. (1)–(5), (7)–(13))",
-      "quote": "Preșcolarii și elevii înscriși în «Școala din Spital» beneficiază de burse sociale necondiționate de venitul mediu net pe membru de familie, supus impozitării",
-      "lawQuote": "Elevii de la cursurile cu frecvență de zi din învățământul preuniversitar de stat obligatoriu beneficiază de burse.",
+      "text": "Noua bursă de minimum 250 lei, acordată și în privat și în vacanțe, poate ridica sprijinul cumulat cu alocația de 100 lei la cel puțin 350 lei lunar pentru beneficiarii eligibili.",
+      "article": "art. II pct. 2, 4 și 9 — art. 108¹ alin. (1¹), (3), (8⁴) și (8⁵)",
+      "quote": "Prin derogare de la prevederile alin. (1), cuantumul bursei de prezență este de minimum 250 lei lunar.",
       "weight": 3
     },
     {
-      "text": "Ridică de la 2 la 3 ani vârsta până la care toți copiii primesc alocația majorată de 719 lei (acum pragul de 3 ani e doar pentru copiii cu handicap) și păstrează 719 lei pentru handicap între 3 și 18 ani.",
-      "article": "art. I (art. 3 alin. (1) lit. a) și c))",
+      "text": "Copiii fără handicap între 2 și 3 ani trec de la alocația obișnuită la 719 lei. Pentru copiii cu handicap, nivelul majorat este păstrat, nu reprezintă un beneficiu nou.",
+      "article": "art. I — art. 3 alin. (1) lit. a) și c)",
       "quote": "719 lei pentru copiii cu vârsta de până la 3 ani;",
       "lawQuote": "600 lei pentru copiii cu vârsta de până la 2 ani sau de până la 3 ani, în cazul copilului cu handicap;",
       "weight": 3
     },
     {
-      "text": "Introduce o bursă de prezență de minim 250 lei/lună (350 lei cumulat cu alocația pentru cei eligibili), indexată anual cu inflația, rotunjită în favoarea copilului, protejată la scădere și plătită și în vacanțe.",
-      "article": "art. II pct. 2, 8 și 9 (art. 108¹ alin. (1¹), (1²), (8), (8⁴))",
-      "quote": "Prin derogare de la prevederile alin. (1), cuantumul bursei de prezență este de minimum 250 lei lunar. Acesta se indexează anual, din oficiu, cu rata medie anuală a inflației.",
+      "text": "Bursele sociale se extind la preșcolari, inclusiv fără condiție de venit pentru cazuri medicale speciale, orfani și copii în protecție specială, cu confidențialitate și acordare pe baza listelor agențiilor sociale.",
+      "article": "art. II pct. 1 și 3–8 — art. 108¹ alin. (1)–(5), (7) și (8)",
+      "quote": "al preșcolarilor și elevilor asupra cărora a fost instituită o măsură de protecție specială, precum și al preșcolarilor și elevilor orfani de unul sau de ambii părinți",
+      "lawQuote": "Bursele care se acordă elevilor din sistemul de învățământ preuniversitar de stat sunt:",
+      "weight": 3
+    },
+    {
+      "text": "Noua bursă se indexează anual cu inflația, se rotunjește în favoarea beneficiarului și nu scade dacă indexarea ar reduce suma. Aceste garanții protejează valoarea sprijinului.",
+      "article": "art. II pct. 2 — art. 108¹ alin. (1¹) și (1²)",
+      "quote": "În situația în care în urma indexării rezultă un cuantum mai mic decât cel acordat, atunci se menține cuantumul în plată.",
       "weight": 2
+    },
+    {
+      "text": "Bursa de prezență și bursele preșcolarilor sunt neimpozabile, nu reduc accesul la alte ajutoare sociale și se pot cumula cu burse locale sau private. Pentru bursele existente ale elevilor, protecțiile existau deja.",
+      "article": "art. II pct. 10 și 11 — art. 108¹ alin. (9) și (10)",
+      "quote": "Sumele alocate pentru bursele preșcolarilor și elevilor sunt neimpozabile și nu sunt luate în considerare la calculul venitului mediu net lunar pe membru de familie",
+      "lawQuote": "Sumele alocate pentru bursele elevilor sunt neimpozabile și nu sunt luate în considerare la calculul venitului mediu net lunar pe membru de familie",
+      "weight": 2
+    },
+    {
+      "text": "Absențele motivate sunt exceptate de la cerința prezenței zilnice, iar preșcolarii pot lipsi nemotivat până la cinci zile lunar fără pierderea bursei, ceea ce oferă flexibilitate familiilor.",
+      "article": "art. II pct. 9 — art. 108¹ alin. (8²) și (8³)",
+      "quote": "înregistrează absențe nemotivate în limita a maximum 5 zile pe lună, fără ca acestea să afecteze dreptul la acordarea bursei de prezență.",
+      "weight": 2
+    },
+    {
+      "text": "Preșcolarii străini sunt incluși expres în posibilitatea de a primi burse și finanțare pentru școlarizare. Până acum, aceste dispoziții menționau elevii și cursanții.",
+      "article": "art. II pct. 12–14 — art. 108¹ alin. (11)–(13)",
+      "quote": "Statul român poate aloca anual, prin hotărâre a Guvernului, un număr de burse pentru școlarizarea preșcolarilor, elevilor și cursanților străini",
+      "lawQuote": "Statul român poate aloca anual, prin hotărâre a Guvernului, un număr de burse pentru școlarizarea elevilor și cursanților străini",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Taie alocația universală necondiționată de la 292 lei (243 lei nominal în lege, indexat și înghețat) la 100 lei pentru copiii de 3–18 ani și tinerii 18+ din liceu/profesională, golind de conținut un drept constituțional.",
-      "article": "art. I (art. 3 alin. (1) lit. b))",
+      "text": "Copiii fără handicap de 3–18 ani și tinerii eligibili peste 18 ani trec de la 243 lei nominal, circa 292 lei în plată, la 100 lei. Bursa condiționată nu compensează pierderea tuturor beneficiarilor.",
+      "article": "art. I — art. 3 alin. (1) lit. b)",
       "quote": "100 lei pentru copiii cu vârsta cuprinsă între 3 ani și 18 ani, precum și pentru tinerii prevăzuți la art. 1 alin. (3);",
       "lawQuote": "243 lei pentru copiii cu vârsta cuprinsă între 2 ani și 18 ani, precum și pentru tinerii prevăzuți la art. 1 alin. (3);",
       "weight": 3
     },
     {
-      "text": "Cere media 10 la purtare din anul anterior și prezență zilnică fără nicio absență nemotivată pentru elevi; o singură abatere penalizează financiar familia un an întreg și descurajează revenirea copiilor la școală.",
-      "article": "art. II pct. 9 (art. 108¹ alin. (8¹)–(8³))",
+      "text": "Purtarea din anul anterior poate exclude copilul de la bursă un an întreg, chiar dacă acum participă regulat. Condiția nu este adaptată explicit preșcolarilor și copiilor aflați la prima înscriere.",
+      "article": "art. II pct. 9 — art. 108¹ alin. (8¹)",
       "quote": "Bursa de prezență se acordă tuturor preșcolarilor și elevilor care frecventează cursurile și care au obținut media 10 la purtare sau calificativul „foarte bine” la purtare la finalul anului școlar anterior.",
       "weight": 3
     },
     {
-      "text": "Limitează bursele la cursuri de zi din învățământul obligatoriu și cere notă la purtare din anul anterior, lăsând fără acces clar grupa mică (3–4 ani), elevii de la seral/frecvență redusă și copiii la prima înscriere.",
-      "article": "art. II pct. 1 și 9 (art. 108¹ alin. (1) și (8¹))",
+      "text": "Accesul grupei mici, seralului și frecvenței reduse rămâne neclar: regula generală cere învățământ obligatoriu de zi, dar bursa este promisă «tuturor». Reducerea alocației îi afectează și pe acești beneficiari.",
+      "article": "art. I; art. II pct. 1 și 9 — art. 108¹ alin. (1) și (8¹)",
       "quote": "Preșcolarii și elevii de la cursurile cu frecvență de zi din învățământul preuniversitar de stat obligatoriu beneficiază de burse.",
       "lawQuote": "Elevii de la cursurile cu frecvență de zi din învățământul preuniversitar de stat obligatoriu beneficiază de burse.",
       "weight": 3
     },
     {
-      "text": "Nu spune dacă o absență nemotivată a elevului taie bursa pe o lună sau pe tot anul, cum se redobândește dreptul și lasă regulile de acordare Guvernului; tăierea bursei de vară se leagă neclar de regulamentul școlar.",
-      "article": "art. II pct. 2 și 9 (art. 108¹ alin. (1¹), (8²), (8⁵))",
-      "quote": "În sensul prezentei legi, prin frecventarea cursurilor se înțelege prezența zilnică a preșcolarului și elevului în unitățile de învățământ preuniversitar, cu excepția absențelor motivate.",
+      "text": "La elevi, chiar o absență nemotivată poate opri bursa, fără ca legea să fixeze durata suspendării și redobândirea. Pentru vară, pragul invocat nu este identificat precis și nici corelat cu toleranța preșcolarilor.",
+      "article": "art. II pct. 9 — art. 108¹ alin. (8²), (8³) și (8⁵)",
+      "quote": "nu primesc bursa de prezență în perioada vacanței de vară preșcolarii și elevii care la sfârșitul cursurilor anului școlar au depășit limita absențelor prevăzute în Regulamentul de organizare și funcționare a învățământului preuniversitar.",
+      "weight": 3
+    },
+    {
+      "text": "Proiectul creează cheltuieli noi, inclusiv burse în școli cu taxe, fără să cuantifice costul net și acoperirea lui. Nu demonstrează că economiile din reducerea alocațiilor acoperă aceste cheltuieli.",
+      "article": "art. I; art. II pct. 2–4 și 9",
+      "quote": "preșcolarii și elevii din unitățile de învățământ preuniversitar particular și confesional beneficiază, de la bugetul de stat, din sume defalcate din unele venituri ale bugetului de stat",
       "weight": 2
     },
     {
-      "text": "Crește cheltuielile statului (350 lei cumulat față de 292 lei, alocație de 719 lei până la 3 ani, burse sociale la preșcolari și burse de prezență la privat chiar cu taxe), fără calcul de costuri și fără sursă de finanțare.",
-      "article": "art. I și art. II pct. 2, 4 (art. 108¹ alin. (3) lit. a))",
-      "quote": "Prin excepție de la prevederile alin. (2), preșcolarii și elevii din unitățile de învățământ preuniversitar particular și confesional beneficiază, de la bugetul de stat, din sume defalcate din unele venituri ale bugetului de stat, de:",
+      "text": "Cerința prezenței zilnice în unitatea de învățământ nu este adaptată școlarizării la domiciliu. Pentru copiii bolnavi, exceptarea absențelor motivate nu clarifică pe deplin accesul la noua bursă.",
+      "article": "art. II pct. 7–9 — art. 108¹ alin. (7), (8) și (8²)",
+      "quote": "prin frecventarea cursurilor se înțelege prezența zilnică a preșcolarului și elevului în unitățile de învățământ preuniversitar, cu excepția absențelor motivate.",
+      "lawQuote": "inclusiv al elevilor cu afecțiuni oncologice și/sau cronice școlarizați, pentru o perioadă mai mare de 4 săptămâni, în cadrul «Școlii din Spital» sau la domiciliu",
       "weight": 2
     },
     {
-      "text": "Legea intră în vigoare la 1 ianuarie, dar Art. I aplică noile alocații și indexarea abia din septembrie 2027 (risc de plată dublă sau amânare a indexării); nu dă termen Guvernului pentru norme și are scăpări de redactare.",
-      "article": "art. I (art. 3 alin. (2)), art. II pct. 2, 7, 9, art. III–V",
-      "quote": "Prevederile prezentei legi intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial al României, Partea I.",
+      "text": "Indexarea alocației există deja. Mutarea începutului ei în septembrie 2027 poate omite actualizarea din ianuarie 2027; nici aplicarea primei indexări asupra noilor sume nu este clarificată.",
+      "article": "art. I — art. 3 alin. (1) și (2)",
+      "quote": "Începând cu drepturile aferente lunii septembrie 2027, cuantumul alocației de stat pentru copii se indexează anual, din oficiu, cu rata medie anuală a inflației.",
       "lawQuote": "Începând cu drepturile aferente lunii ianuarie 2023, cuantumul alocației de stat pentru copii se indexează anual, din oficiu, cu rata medie anuală a inflației.",
+      "weight": 2
+    },
+    {
+      "text": "Bursele intră în vigoare în ianuarie după publicare, dar alocațiile noi sunt fixate pentru septembrie 2027. Lipsesc regulile de tranziție și termenele pentru adaptarea normelor, necesare unor plăți coerente.",
+      "article": "art. I și art. III–V",
+      "quote": "Prevederile prezentei legi intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial al României, Partea I.",
       "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 9,
-    "verified": 9,
-    "lawChecked": 5,
-    "lawVerified": 5
+    "checked": 15,
+    "verified": 15,
+    "lawChecked": 8,
+    "lawVerified": 8
   }
 }

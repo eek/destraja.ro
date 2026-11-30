@@ -2,9 +2,9 @@
   "slug": "plx-454-2026",
   "billId": "Pl-x 454/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-27T09:51:58.646Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:15:42.252Z",
   "inputHash": "7a7d611f304f",
   "riskScore": 8,
   "input": {
@@ -17,51 +17,70 @@
       "truncated": false
     }
   },
-  "summary": "Un proiect problematic de la un capăt la altul: impune plafoane discriminatorii contrare dreptului UE, fără reguli de aplicare sau sancțiuni.",
-  "good": [],
+  "summary": "Un proiect problematic în mecanismul său central: introduce plafoane discriminatorii, ușor de ocolit și insuficient clarificate, fără să garanteze terenuri mai accesibile fermierilor.",
+  "good": [
+    {
+      "text": "Termenul de 60 de zile până la intrarea în vigoare oferă cumpărătorilor, vânzătorilor și autorităților timp pentru adaptare.",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare la 60 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
   "bad": [
     {
-      "text": "Legea actuală le dă cetățenilor și firmelor UE aceleași drepturi la teren ca românilor. Proiectul pune plafoane de 10 sau 30 ha după cetățenie și originea capitalului, încălcând tratatele UE și riscând sancțiuni europene.",
-      "article": "art. I (art. 3¹ alin. (1)–(3))",
-      "quote": "persoana juridică constituită în conformitate cu legislația unui stat membru pot dobândi dreptul de proprietate asupra terenurilor agricole, în limita a maximum 10 ha.",
+      "text": "În locul egalității actuale, plafoanele diferențiază cumpărătorii după cetățenie și originea capitalului, fără justificări proporționale; există un risc major de încălcare a art. 49 și 63 TFUE.",
+      "article": "art. I — art. 3¹ alin. (1)–(3)",
+      "quote": "pot dobândi dreptul de proprietate asupra terenurilor agricole, în limita a maximum 10 ha.",
       "lawQuote": "pot dobândi dreptul de proprietate asupra terenurilor în aceleași condiții cu cele prevăzute de lege pentru cetățenii români și pentru persoanele juridice române.",
       "weight": 3
     },
     {
-      "text": "Nu se precizează dacă limita de 10 sau 30 ha e per act ori cumulată, dacă include terenul intravilan, cine verifică pragurile, ce sancțiuni se aplică sau cum se corelează cu Legea 17/2014. Neclaritatea blochează aplicarea.",
-      "article": "art. I (art. 3¹ alin. (1)–(3))",
-      "quote": null,
+      "text": "Formula finală indică adoptarea ca lege ordinară. Adoptarea astfel a condițiilor pentru dobândirea terenurilor de către străini riscă să încalce cerința legii organice din art. 44 alin. (2) al Constituției.",
+      "article": "formula finală de adoptare",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (2) din Constituția României, republicată.",
       "weight": 3
     },
     {
-      "text": "Plafonul de 30 ha lovește nejustificat firme românești cu cel puțin 50% capital străin, dar se ocolește banal: o firmă română cu 49% capital străin sau cu un singur beneficiar real român poate cumpăra nelimitat.",
-      "article": "art. I (art. 3¹ alin. (2) și (3))",
-      "quote": "cel puțin 50% din capital străin și care nu au beneficiari reali cetățeni români, pot dobândi dreptul de proprietate asupra terenurilor agricole, în limita a maximum 30 ha.",
+      "text": "Nu precizează dacă plafonul privește fiecare tranzacție sau totalul terenurilor deținute, inclusiv cele dobândite anterior, și nici calculul în coproprietate; aplicarea poate varia.",
+      "article": "art. I — art. 3¹ alin. (1)–(3)",
+      "quote": "pot dobândi dreptul de proprietate asupra terenurilor agricole, în limita a maximum 30 ha.",
       "weight": 3
     },
     {
-      "text": "Limita vizează orice dobândire a proprietății, nu doar cumpărarea, și nu exceptează moștenirea legală. Un cetățean UE care moștenește peste 10 ha de teren agricol ar putea fi blocat, contrar garanției din Constituție.",
-      "article": "art. I (art. 3¹ alin. (1)–(3))",
+      "text": "O firmă română cu 49% capital străin ori cu un beneficiar real român evită plafonul de la alin. (3). Lipsa cumulării între firme controlate de aceeași persoană permite fragmentarea achizițiilor.",
+      "article": "art. I — art. 3¹ alin. (2)–(3)",
+      "quote": "cu o participație la capitalul social formată în proporție de cel puțin 50% din capital străin și care nu au beneficiari reali cetățeni români",
+      "weight": 2
+    },
+    {
+      "text": "Nu delimitează expres firmele române de cele din alte state membre și nici prioritatea plafonului de 30 ha față de cel de 10 ha; aceeași firmă poate primi încadrări diferite.",
+      "article": "art. I — art. 3¹ alin. (1)–(3)",
+      "quote": "Persoanele juridice constituite în conformitate cu legislația unui stat membru",
+      "weight": 2
+    },
+    {
+      "text": "Nu clarifică originea directă sau indirectă a capitalului, verificarea plafonului și consecințele depășirii. Lipsesc reguli de aplicare corelate cu vânzarea terenurilor extravilane din Legea nr. 17/2014.",
+      "article": "art. I — art. 3¹ alin. (1)–(3)",
+      "quote": "cu o participație la capitalul social formată în proporție de cel puțin 50% din capital străin",
+      "weight": 2
+    },
+    {
+      "text": "Plafonul restrânge inclusiv donațiile și schimburile, pentru terenuri agricole intravilane sau extravilane, fără adaptare la aceste situații. Excepția existentă pentru moștenirea legală rămâne aplicabilă.",
+      "article": "art. I — art. 3¹ alin. (1)–(3)",
       "quote": "pot dobândi dreptul de proprietate asupra terenurilor agricole, în limita a maximum 10 ha.",
       "weight": 2
     },
     {
-      "text": "Formula finală prevede adoptarea ca lege ordinară, însă Constituția cere lege organică pentru regulile privind dobândirea terenurilor de către cetățenii străini și apatrizi, ceea ce face proiectul neconstituțional și procedural.",
-      "article": "formula de atestare finală",
-      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (2) din Constituția României, republicată.",
+      "text": "Nu stabilește reguli pentru antecontractele deja încheiate; cumpărătorii și vânzătorii pot pierde posibilitatea finalizării tranzacției după intrarea în vigoare, cu risc de litigii și pierderi.",
+      "article": "art. I — art. 3¹; art. II",
+      "quote": "Prezenta lege intră în vigoare la 60 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 2
-    },
-    {
-      "text": "Redactarea e incoerentă: alin. (2) nu precizează că derogă de la alin. (1), firmele românești sunt puse într-o lege pentru străini, iar „capitalul străin” rămâne nedefinit, creând suprapuneri și anomalii.",
-      "article": "art. I (art. 3¹ alin. (1)–(3))",
-      "quote": "Persoanele juridice constituite în conformitate cu legislația unui stat membru, cu o participație la capitalul social formată în proporție de cel puțin 50% din persoane fizice sau juridice române",
-      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 5,
-    "verified": 5,
+    "checked": 9,
+    "verified": 9,
     "lawChecked": 1,
     "lawVerified": 1
   }

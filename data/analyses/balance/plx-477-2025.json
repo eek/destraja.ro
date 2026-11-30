@@ -1,110 +1,111 @@
 {
   "slug": "plx-477-2025",
   "billId": "Pl-x 477/2025",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:30:14.484Z",
-  "inputHash": "acce7ceff702",
-  "riskScore": 6,
-  "summary": "Un scop util în teorie, dar problematic în ansamblu din cauza obligației fără excepții, a blocajelor abuzive și a regulilor neclare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:00:17.002Z",
+  "inputHash": "68075a262549",
+  "riskScore": 6.3,
+  "input": {
+    "textChars": 4195,
+    "memoChars": 8617,
+    "baseline": "no-acts"
+  },
+  "summary": "Un mecanism util de protejare a garanțiilor, impus prea larg și afectat de blocarea excesivă a banilor și de mai multe lacune importante.",
   "good": [
     {
-      "text": "Oprește retragerea, cesiunea sau executarea unilaterală a garanției pe durata contractului, protejând banii de folosirea abuzivă de către una dintre părți.",
-      "article": "art. 3 alin. (2)",
-      "quote": "Garanția astfel constituită nu poate fi retrasă, cesionată sau executată de nicio parte pe durata contractului, decât în condițiile prevăzute la art. 5 din prezenta lege.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă administratorul contului să păstreze banii blocați până apar documente justificative pentru eliberare, reducând riscul dispariției fondurilor.",
-      "article": "art. 4 alin. (2)",
+      "text": "Garanția este păstrată de un gestionar autorizat, care trebuie să justifice eliberarea banilor. Astfel, o parte nu poate folosi unilateral suma în afara condițiilor legale sau contractuale.",
+      "article": "art. 3 alin. (2) și art. 4 alin. (2)",
       "quote": "Gestionarul depozitului colateral are obligația de a menține suma blocată până la intervenirea unui eveniment de eliberare, în baza documentelor justificative.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Permite gestionarea garanției prin bănci, notari sau avocați deja existenți, evitând monopolul bancar și înființarea unor instituții publice noi.",
-      "article": "art. 4 alin. (1)",
-      "quote": "Depozitul colateral poate fi constituit la una dintre următoarele entități:",
-      "weight": 2
-    },
-    {
-      "text": "Clarifică faptul că garanția bancară poate produce dobândă și lasă părțile să decidă prin contract cine o încasează.",
-      "article": "art. 6 alin. (1) și (2)",
-      "quote": "Garanția constituită într-un cont bancar colateral generează dobândă, dacă instituția bancară oferă acest serviciu.",
-      "weight": 1
-    },
-    {
-      "text": "Permite eliberarea parțială a sumei și stabilirea prin contract a altor condiții de deblocare adaptate tranzacției.",
+      "text": "Permite eliberarea integrală sau parțială prin acord, hotărâre ori clauze contractuale, inclusiv înainte de finalizarea contractului. Aceste opțiuni oferă flexibilitate, sub rezerva regulii privind litigiile.",
       "article": "art. 5 alin. (1)",
       "quote": "Garanția poate fi eliberată, integral sau parțial, numai în următoarele cazuri:",
+      "weight": 2
+    },
+    {
+      "text": "Limitează gestionarea la bănci autorizate, notari, avocați și alte entități autorizate prin legi speciale. Oferă mai multe categorii de gestionari și exclude intermediarii fără autorizare.",
+      "article": "art. 4 alin. (1)",
+      "quote": "avocați, conform prevederilor Legii nr. 51/1995 privind organizarea și exercitarea profesiei de avocat;",
+      "weight": 2
+    },
+    {
+      "text": "Exceptarea cazurilor reglementate diferit prin lege permite păstrarea regimurilor speciale de garantare, reducând suprapunerile cu alte obligații legale.",
+      "article": "art. 3 alin. (1)",
+      "quote": "aceasta se depune obligatoriu într-un depozit colateral, cu excepția cazurilor în care legea prevede altfel.",
+      "weight": 2
+    },
+    {
+      "text": "Dacă banca oferă dobândă, banii blocați produc venit, iar părțile pot conveni cui îi revine. Textul permite astfel compensarea parțială a indisponibilizării banilor.",
+      "article": "art. 6",
+      "quote": "Garanția constituită într-un cont bancar colateral generează dobândă, dacă instituția bancară oferă acest serviciu.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Obligă orice persoană fizică sau firmă să deschidă cont escrow pentru orice garanție, fără prag valoric și fără excepții pentru chirii sau sume mici, impunând comisioane inutile.",
+      "text": "Impune escrow pentru orice contract cu garanție, fără prag valoric, exceptând regimurile legale diferite. Chiriile și contractele mici pot suporta comisioane și formalități disproporționate, fără reguli privind costurile.",
       "article": "art. 3 alin. (1) și art. 7",
       "quote": "În cazul în care contractul prevede constituirea unei garanții, aceasta se depune obligatoriu într-un depozit colateral, cu excepția cazurilor în care legea prevede altfel.",
       "weight": 3
     },
     {
-      "text": "Orice litigiu nerezolvat blochează toată garanția până la hotărâre definitivă, fără legătură cu suma contestată sau control al instanței, permițând blocarea abuzivă de către un datornic.",
-      "article": "art. 5 alin. (2)",
+      "text": "Orice litigiu nerezolvat poate bloca întreaga sumă până la soluționarea definitivă, fără legătură expresă cu garanția sau verificare prealabilă. Regula favorizează tergiversarea și poate împiedica eliberarea convenită.",
+      "article": "art. 5 alin. (2), raportat la alin. (1)",
       "quote": "Dacă există litigii nerezolvate, suma rămâne blocată până la soluționarea definitivă a acestora.",
       "weight": 3
     },
     {
-      "text": "Sancționează fapte nedefinite legal, precum „constituirea fictivă” sau „refuzul nejustificat al gestionării”, creând risc de abuz și obligând terții să accepte clienți fără criterii clare.",
+      "text": "Nu stabilește protecții proprii împotriva popririi sau insolvenței și nici separarea fondurilor de patrimoniul gestionarului. Siguranța banilor depinde de regimul existent al fiecărui tip de depozit.",
+      "article": "art. 2 lit. b), art. 3 și art. 4",
+      "quote": "un cont special (escrow), bancar sau gestionat de o terță parte autorizată (notar, instituție financiară, avocat)",
+      "weight": 2
+    },
+    {
+      "text": "Definiția include și „valoare echivalentă”, dar obligațiile presupun bani depuși într-un cont. Nu delimitează scrisorile de garanție, titlurile sau garanțiile asupra bunurilor, lăsând incert ce trebuie depus efectiv.",
+      "article": "art. 2 lit. a) și b), art. 3 alin. (1) și art. 7",
+      "quote": "orice sumă de bani sau valoare echivalentă, constituită de una dintre părți în vederea garantării îndeplinirii obligațiilor contractuale asumate;",
+      "weight": 2
+    },
+    {
+      "text": "Nu fixează termene de plată, documentele necesare ori procedura pentru refuzul confirmării finale. Chiar fără proces, o parte sau gestionarul poate întârzia restituirea, obligând persoana îndreptățită să se judece.",
+      "article": "art. 4 alin. (2) și art. 5 alin. (1)",
+      "quote": "la finalizarea contractului și confirmarea îndeplinirii obligațiilor de către ambele părți;",
+      "weight": 2
+    },
+    {
+      "text": "Sancțiunile trimit generic la coduri, fără să creeze infracțiuni distincte. „Refuzul nejustificat” nu este definit: rămâne neclar dacă privește acceptarea depozitului și cum se împacă cu verificările obligatorii ale clientelei.",
       "article": "art. 8",
-      "quote": "Constituirea fictivă a garanției, utilizarea neautorizată a fondurilor blocate, precum și refuzul nejustificat al gestionării depozitului colateral se sancționează conform prevederilor Codului civil și Codului penal, dacă faptele întrunesc elementele constitutive ale unei infracțiuni.",
-      "weight": 3
-    },
-    {
-      "text": "Eliberarea la finalul contractului cere confirmarea ambelor părți fără niciun termen limită, astfel că o parte poate bloca banii la nesfârșit prin simpla tăcere sau refuz.",
-      "article": "art. 5 alin. (1) lit. a)",
-      "quote": "a) la finalizarea contractului și confirmarea îndeplinirii obligațiilor de către ambele părți;",
+      "quote": "refuzul nejustificat al gestionării depozitului colateral se sancționează conform prevederilor Codului civil și Codului penal, dacă faptele întrunesc elementele constitutive ale unei infracțiuni.",
       "weight": 2
     },
     {
-      "text": "Include în definiția garanției orice „valoare echivalentă” banilor, lăsând neclar dacă se aplică și biletelor la ordin, scrisorilor de garanție ori bunurilor ce nu pot fi puse într-un cont.",
-      "article": "art. 2 lit. a)",
-      "quote": "a) garanție contractuală – orice sumă de bani sau valoare echivalentă, constituită de una dintre părți în vederea garantării îndeplinirii obligațiilor contractuale asumate;",
+      "text": "Fără reguli pentru contractele în curs, nu este clar dacă și când trebuie mutate în escrow garanțiile deja constituite. Lipsesc termenele și procedura de adaptare pentru părți și gestionari.",
+      "article": "art. 7 și art. 10",
+      "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
       "weight": 2
     },
     {
-      "text": "Legea intră în vigoare la 30 de zile, dar normele de aplicare apar abia după încă 60 de zile, lăsând un vid de reguli și fără prevederi tranzitorii pentru contractele aflate în derulare.",
+      "text": "Normele trebuie elaborate abia în 60 de zile după intrarea în vigoare, fără termen expres de adoptare și publicare. Obligațiile pot începe fără proceduri, iar forma normelor și atribuțiile de supraveghere rămân neclare.",
       "article": "art. 9 și art. 10",
-      "quote": "Ministerul Justiției și Banca Națională a României vor elabora, în termen de 60 de zile de la intrarea în vigoare a prezentei legi, normele metodologice privind aplicarea și supravegherea depozitelor colaterale.",
+      "quote": "vor elabora, în termen de 60 de zile de la intrarea în vigoare a prezentei legi, normele metodologice privind aplicarea și supravegherea depozitelor colaterale.",
       "weight": 2
     },
     {
-      "text": "Nu stabilește cine plătește comisioanele de administrare, dacă banii din cont pot fi popriți de alți creditori sau cum sunt protejați dacă notarul, avocatul ori banca intră în insolvență.",
-      "article": "art. 3, art. 4 și art. 6",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Obligă la folosirea contului escrow, dar nu prevede ce se întâmplă dacă părțile nu îl folosesc și nici în câte zile trebuie gestionarul să elibereze banii după îndeplinirea condițiilor.",
-      "article": "art. 3 alin. (1), art. 4 alin. (2) și art. 8",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Folosește termeni necorelați: art. 2 vorbește de „instituție financiară”, art. 4 doar de instituții de credit, iar art. 3 alin. (2) trimite la art. 5 pentru cesiune, deși art. 5 nu o reglementează.",
-      "article": "art. 2 lit. b), art. 3 alin. (2) și art. 4 alin. (1)",
-      "quote": "depozit colateral – un cont special (escrow), bancar sau gestionat de o terță parte autorizată (notar, instituție financiară, avocat), în care este constituită și blocată garanția pe durata derulării contractului;",
-      "weight": 1
-    },
-    {
-      "text": "Deși expunerea de motive invocă prevenirea spălării banilor, legea nu prevede obligații concrete de verificare a clienților sau de raportare pentru entitățile care administrează conturile.",
-      "article": "art. 4 și art. 9",
-      "quote": null,
+      "text": "Nu stabilește cui revine dobânda dacă părțile nu au convenit acest lucru și nici tratamentul veniturilor pentru depozitele gestionate în afara băncilor. Pot apărea dispute suplimentare asupra banilor acumulați.",
+      "article": "art. 6",
+      "quote": "Dobânda aferentă garanției revine, prin acord, fie deponentului, fie beneficiarului, conform prevederilor contractului.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

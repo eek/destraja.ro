@@ -1,111 +1,118 @@
 {
   "slug": "plx-4-2026",
   "billId": "Pl-x 4/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T11:18:03.270Z",
-  "inputHash": "673662bce1ca",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:30:03.541Z",
+  "inputHash": "8b9414886f15",
   "riskScore": 7,
-  "summary": "Garanții bune pentru înlocuirea centralelor vechi pe cărbune, dar stricate de excepții absurde și nelimitate pentru construirea de centrale noi la art. 2.",
+  "input": {
+    "textChars": 7911,
+    "memoChars": 60000,
+    "baseline": {
+      "file": "data/baseline/plx-4-2026.json",
+      "key": "2b02bbdd60981aa5",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul are garanții utile pentru continuitatea alimentării, dar problemele sale sunt multiple: permite centrale pe cărbune fără termen de închidere, slăbește calendarul decarbonizării și introduce un control insuficient reglementat al CS",
   "good": [
     {
-      "text": "Interzice închiderea centralelor pe cărbune existente până când nu sunt puse efectiv în funcțiune capacități mai puțin poluante care să preia curentul, termoficarea orașelor și aburul industrial.",
-      "article": "art. unic pct. 1, 3 și 4 (art. 1 alin. (1) lit. b) și art. 4 alin. (1) și (1²))",
-      "quote": "pentru capacitățile care produc energie termică în cogenerare, capacitățile energetice similare asigură puterea termică necesară continuității serviciului public de alimentare cu energie termică în sistem centralizat;",
+      "text": "Legea cere deja înlocuitori; proiectul cere ca aceștia să fie racordați, funcționali și cu emisii reduse înaintea retragerii, preluând electricitatea, căldura și aburul industrial, cu dovezi și avize.",
+      "article": "art. unic pct. 1 și 4: art. 1 alin. (1) lit. b) și art. 4 alin. (1²)",
+      "quote": "Îndeplinirea condițiilor prevăzute la lit. a)-d), inclusiv funcționarea racordurilor și a infrastructurii asociate, se dovedește anterior retragerii prin documentele de punere în funcțiune și avizele emise potrivit legii.",
+      "lawQuote": "pentru a nu fi pusă în pericol siguranța Sistemului energetic național vor fi realizate noi capacitați de producție potrivit alin. (9).",
       "weight": 3
     },
     {
-      "text": "Cere ca existența și funcționarea noilor capacități înlocuitoare și a racordurilor lor să fie dovedite cu acte oficiale înainte de oprirea centralelor vechi pe cărbune.",
-      "article": "art. unic pct. 4 (art. 4 alin. (1²) lit. d))",
-      "quote": "Îndeplinirea condițiilor prevăzute la lit. a)-d), inclusiv funcționarea racordurilor și a infrastructurii asociate, se dovedește anterior retragerii prin documentele de punere în funcțiune și avizele emise potrivit legii.",
-      "weight": 2
-    },
-    {
-      "text": "Păstrează neschimbat termenul-limită final până la care trebuie scoase din uz centralele existente pe cărbune, evitând prelungirea lor la nesfârșit.",
-      "article": "art. unic pct. 4 (art. 4 alin. (1³))",
+      "text": "Precizează că noile condiții de înlocuire din alin. (1²) nu modifică termenul final de decarbonizare din 2032, deja existent. Această garanție nu acoperă centralele noi exceptate prin art. 2 alin. (7).",
+      "article": "art. unic pct. 4: art. 4 alin. (1³)",
       "quote": "Prevederile alin. (1²) nu aduc atingere datei-limită prevăzute la art. 3 alin. (1).",
+      "lawQuote": "Toate capacitățile energetice pe bază de huilă și lignit prevăzute la alin. (1) se scot din exploatare/serviciu etapizat până la data de 31 decembrie 2032.",
       "weight": 2
     },
     {
-      "text": "Obligă ca eventualele centrale noi pe cărbune aprobate prin excepție să folosească cele mai bune tehnici disponibile (BAT) pentru limitarea poluării industriale.",
-      "article": "art. unic pct. 2 (art. 2 alin. (4))",
-      "quote": "se realizează doar cu respectarea obligatorie a celor mai bune tehnici disponibile, denumite în continuare BAT, astfel cum sunt definite potrivit art. 3 pct. 10 din Directiva 2010/75/UE",
+      "text": "Cere expres folosirea celor mai bune tehnici disponibile la punerea în funcțiune a centralelor autorizate prin excepție, introducând o condiție concretă pentru limitarea poluării industriale.",
+      "article": "art. unic pct. 2: art. 2 alin. (4)",
+      "quote": "se realizează doar cu respectarea obligatorie a celor mai bune tehnici disponibile, denumite în continuare BAT",
       "weight": 2
     },
     {
-      "text": "Extinde interdicția de bază privind centralele noi și la antracit și turbă, dar permite folosirea cărbunelui ca materie primă în domenii neenergetice, precum medicina sau chimia.",
-      "article": "art. unic pct. 2 (art. 2 alin. (1) și (2))",
+      "text": "Extinde interdicția de principiu a centralelor noi de la lignit și huilă la antracit și turbă, reducând posibilitatea ocolirii decarbonizării prin schimbarea combustibilului.",
+      "article": "art. unic pct. 2: art. 2 alin. (1)",
       "quote": "Se interzice punerea în funcțiune de noi capacități de producere a energiei electrice pe bază de lignit, antracit, turbă sau huilă.",
+      "lawQuote": "Se interzice punerea în funcțiune de noi capacități de producere a energiei electrice pe bază de lignit sau huilă,",
+      "weight": 2
+    },
+    {
+      "text": "Permite autorizarea unor centrale suplimentare pentru apărare și urgențe, oferind o opțiune de alimentare dacă alte capacități sunt indisponibile. Textul creează posibilitatea, fără să garanteze realizarea lor.",
+      "article": "art. unic pct. 2: art. 2 alin. (3) lit. a)-e)",
+      "quote": "în scopul constituirii și asigurării resurselor energetice, a serviciilor necesare susținerii efortului de apărare",
+      "lawQuote": "Se interzice punerea în funcțiune de noi capacități de producere a energiei electrice pe bază de lignit sau huilă,",
+      "weight": 2
+    },
+    {
+      "text": "Avizul trebuie să includă o analiză detaliată a încadrării în excepții și să fie emis în maximum 30 de zile. Aceste obligații oferă un control documentat și un termen pentru soluționarea cererii.",
+      "article": "art. unic pct. 2: art. 2 alin. (5)-(6)",
+      "quote": "Avizul prevăzut la alin. (5) conține o analiză detaliată pentru a determina încadrarea în cadrul situațiilor prevăzute la alin. (3).",
+      "weight": 1
+    },
+    {
+      "text": "Clarifică expres posibilitatea explorării și exploatării pentru industrii neenergetice. Nu ridică însă o interdicție din art. 2 actual: acesta privește centralele electrice noi, contrar premisei expunerii de motive.",
+      "article": "art. unic pct. 2: art. 2 alin. (2)",
+      "quote": "Se permite explorarea și exploatarea de lignit, antracit, turbă sau huilă în scop neenergetic,",
+      "lawQuote": "Se interzice punerea în funcțiune de noi capacități de producere a energiei electrice pe bază de lignit sau huilă,",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Scutește total centralele noi pe cărbune deschise prin excepție de restul ordonanței, deci acestea nu mai au niciun termen de închidere și pot funcționa pe termen nelimitat.",
-      "article": "art. unic pct. 2 (art. 2 alin. (7))",
-      "quote": "Capacităților de producere a energiei electrice pe bază de lignit, antracit, turbă sau huilă puse în funcțiune în temeiul alin. (3) nu le sunt aplicabile celelalte dispoziții din prezenta ordonanță de urgență.",
+      "text": "Centralele noi sunt exceptate de la restul OUG, fără termen de închidere, plafon sau regim de rezervă; pot vinde energie după 2032. Rămân aplicabile dreptul UE, legislația de mediu și obligațiile distincte ale minelor.",
+      "article": "art. unic pct. 2 și 4: art. 2 alin. (3), (7) și art. 4 alin. (1³)",
+      "quote": "puse în funcțiune în temeiul alin. (3) nu le sunt aplicabile celelalte dispoziții din prezenta ordonanță de urgență.",
+      "lawQuote": "Toate capacitățile energetice pe bază de huilă și lignit prevăzute la alin. (1) se scot din exploatare/serviciu etapizat până la data de 31 decembrie 2032.",
       "weight": 3
     },
     {
-      "text": "Permite construirea de centrale noi pe cărbune sub pretextul vag al prevenirii oricărei amenințări la securitatea națională sau situații de urgență, fără a dovedi o lipsă de curent.",
-      "article": "art. unic pct. 2 (art. 2 alin. (3) lit. c) și e))",
-      "quote": "în scopul prevenirii și combaterii amenințărilor la adresa securității naționale a României, astfel cum sunt prevăzute de art. 3 din Legea nr. 51/1991 privind securitatea națională a României, republicată, cu modificările și completările ulterioare;",
+      "text": "Centralele noi pot fi justificate prin pregătirea crizelor, stocuri ori investiții legate de securitate, inclusiv electromobilitate. Nu se cer o criză declarată, demonstrarea necesității cărbunelui sau analiza alternativelor.",
+      "article": "art. unic pct. 2: art. 2 alin. (3) lit. a)-h) și alin. (6)",
+      "quote": "pentru asigurarea investițiilor în special în producerea de energie variabilă și flexibilă, în stocarea energiei sau în implementarea electromobilității",
       "weight": 3
     },
     {
-      "text": "Conține justificări ilogice: permite deschiderea de centrale care ard cărbune ca să constituie rezerve de cărbune sau ca să susțină electromobilitatea și energia verde variabilă.",
-      "article": "art. unic pct. 2 (art. 2 alin. (3) lit. a), f), g) și h))",
-      "quote": "pentru asigurarea investițiilor în special în producerea de energie variabilă și flexibilă, în stocarea energiei sau în implementarea electromobilității sau în crearea de noi interconexiuni între statele membre ale Uniunii Europene",
+      "text": "Înlocuitorii, deja prevăzuți în lege, devin condiție pentru închidere. Etapele pot întârzia; raportul dintre investițiile CE Oltenia, derogarea de la calendar și păstrarea limitei din 2032 nu este clar rezolvat.",
+      "article": "art. unic pct. 1, 3 și 4: art. 1 alin. (1) lit. b) și art. 4 alin. (1), (1²)-(1³",
+      "quote": "numai după construirea și punerea în funcțiune de noi capacități energetice similare prevăzute la alin. (9), după cum urmează:",
+      "lawQuote": "până cel târziu la sfârșitul anului 2030, capacități operaționale de producție de energie electrică pe bază de lignit și huilă de 1.140 MW.",
       "weight": 3
     },
     {
-      "text": "Transformă CSAT în ghișeu de avizare obligat să răspundă în 30 de zile oricărui solicitant de licență, fără criterii clare de evaluare, transparență publică sau cale de atac.",
-      "article": "art. unic pct. 2 (art. 2 alin. (5) și (6))",
-      "quote": "Avizul prevăzut la alin. (5) conține o analiză detaliată pentru a determina încadrarea în cadrul situațiilor prevăzute la alin. (3). Emiterea avizului se realizează în maximum 30 de zile calendaristice de la solicitare.",
-      "weight": 3
-    },
-    {
-      "text": "Creează un cerc vicios juridic: litera f) trimite la scopurile de la literele c)-g) (deci și la ea însăși), iar litera g) trimite înapoi la literele c)-f), făcând norma neclară.",
-      "article": "art. unic pct. 2 (art. 2 alin. (3) lit. f) și g))",
-      "quote": "pentru asigurarea dezvoltării serviciilor publice care folosesc resurse de energie descentralizate, precum consumul dispecerizabil și stocarea energiei pe bază de huilă și lignit, în unul dintre scopurile prevăzute la lit. c)-f);",
+      "text": "Avizul conform al CSAT poate bloca licențele fără criterii clare de necesitate, procedură detaliată sau efect stabilit pentru depășirea termenului. Crește riscul de arbitrar; căile generale de contestare nu sunt eliminate.",
+      "article": "art. unic pct. 2: art. 2 alin. (5)-(6)",
+      "quote": "este condiționată de obținerea, de către solicitant, a unui aviz conform emis de Consiliul Suprem de Apărare a Țării.",
       "weight": 2
     },
     {
-      "text": "Se contrazice cu privire la combustibilii permiși: începutul art. 2 alin. (3) permite excepții doar pentru lignit și huilă, dar literele a), e) și alin. (4)-(7) adaugă antracitul și turba.",
-      "article": "art. unic pct. 2 (art. 2 alin. (3)-(7))",
-      "quote": "Prin excepție de la prevederile alin. (1), se permite punerea în funcțiune de noi capacități de producere a energiei electrice pe bază de lignit sau huilă în următoarele cazuri:",
+      "text": "Proiectele cu licențe sau permise anterioare OUG, dar încă nepornite, pierd excepția actuală și intră sub noua interdicție, dacă nu obțin derogarea. Lipsesc reguli de tranziție pentru investițiile bazate pe acele acte.",
+      "article": "art. unic pct. 2: înlocuirea art. 2, în special alin. (1)",
+      "quote": "Se interzice punerea în funcțiune de noi capacități de producere a energiei electrice pe bază de lignit, antracit, turbă sau huilă.",
+      "lawQuote": "cu excepția capacităților pentru care s-au emis licențe/permise anterior intrării în vigoare a prezentei ordonanțe de urgență.",
       "weight": 2
     },
     {
-      "text": "Amestecă confuz prospectarea geologică a zăcămintelor miniere cu autorizarea centralelor electrice, cerând aviz CSAT pentru „prospectarea și punerea în funcțiune de noi capacități”.",
-      "article": "art. unic pct. 2 (art. 2 alin. (5))",
-      "quote": "Emiterea licențelor și a permiselor pentru prospectarea și punerea în funcțiune de noi capacități de producere a energiei electrice pe bază de lignit, antracit, turbă sau huilă",
-      "weight": 1
-    },
-    {
-      "text": "Conține greșeli gramaticale și cuvinte omise („comercializarea care deserves industriiei farmaceutice”), semn de redactare neglijentă a textului de lege.",
-      "article": "art. unic pct. 2 (art. 2 alin. (2))",
-      "quote": "Se permite explorarea și exploatarea de lignit, antracit, turbă sau huilă în scop neenergetic, pentru producerea, furnizarea și comercializarea care deserves industriiei farmaceutice, medicale, alimentare, textile, de construcții, chimice și altor asemenea.",
+      "text": "Trimiterile circulare de la lit. f)-g), listele contradictorii de combustibili și termenii energetici neclari fac autorizarea imprevizibilă. Nici sfera utilizărilor neenergetice nu este delimitată suficient.",
+      "article": "art. unic pct. 2: art. 2 alin. (2), (3) lit. a), e)-h), (4), (5) și (7)",
+      "quote": "în unul dintre scopurile prevăzute la lit. c)-g);",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Eliminarea alineatelor (3)-(7) ale art. 2 (excepțiile pentru construirea de centrale noi pe cărbune, avizul CSAT și scutirea de la ordonanță) și corectarea redactării de la art. 2 alin. (2).",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 2
-  },
+  "fix": null,
   "quotes": {
     "checked": 13,
-    "verified": 13
+    "verified": 13,
+    "lawChecked": 8,
+    "lawVerified": 8
   }
 }

@@ -1,82 +1,88 @@
 {
   "slug": "b651-2026",
   "billId": "B651/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:40:05.371Z",
-  "inputHash": "2313b1feb3fa",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:33:59.459Z",
+  "inputHash": "d55336ba41dd",
   "riskScore": 2.3,
-  "summary": "O lege în mare parte declarativă, cu intenție bună, dar cu efecte neclare asupra bunurilor și câteva stângăcii tehnice care pot genera confuzii în instanțe.",
+  "input": {
+    "textChars": 5034,
+    "memoChars": 11654,
+    "baseline": {
+      "file": "data/baseline/b651-2026.json",
+      "key": "4194db7ab4643f45",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O completare cu risc redus, care recunoaște expres abuzul economic, dar oferă puțină protecție suplimentară și lasă o ambiguitate privind efectele hotărârilor judecătorești.",
   "good": [
     {
-      "text": "Clarifică expres că abuzul financiar dovedit poate fi luat în calcul la stabilirea vinovăției la divorț, ajutând victimele fără să creeze prezumții automate.",
-      "article": "art. I pct. 3 (art. 379 alin. (3) C.civ.)",
-      "quote": "La stabilirea culpei în desfacerea căsătoriei, instanța poate avea în vedere existența unor fapte de violență economică, astfel cum sunt definite de Legea nr. 217/2003",
+      "text": "Păstrează regulile privind proprietatea și contribuția soților și cere dovedirea prejudiciului. Constatarea abuzului economic nu produce automat pierderea bunurilor sau dreptul la despăgubiri.",
+      "article": "art. I pct. 1, art. 320¹ alin. (3); art. II pct. 1, art. 249¹ alin. (5)",
+      "quote": "nu aduc atingere regimului matrimonial, regulilor privind dovada drepturilor patrimoniale și nici criteriilor prevăzute de prezentul cod pentru stabilirea contribuției soților la dobândirea bunurilor comune.",
       "weight": 2
     },
     {
-      "text": "Cere ca paguba și valoarea ei să fie dovedite clar în instanță, ceea ce previne cererile de despăgubiri abuzive și protejează dreptul la apărare.",
-      "article": "art. II pct. 1 (art. 249¹ alin. (5) C.proc.civ.)",
-      "quote": "Existența și întinderea prejudiciului se dovedesc de către reclamant, potrivit dreptului comun.",
+      "text": "Recunoaște expres abuzul economic în litigiile patrimoniale dintre soți și foști soți, folosind definiția legală existentă. Cere ca faptele să fie dovedite și relevante pentru drepturile discutate.",
+      "article": "art. I pct. 1–2, art. 320¹ alin. (1), (2), (4) și art. 320²",
+      "quote": "atunci când acestea au influențat exercitarea drepturilor patrimoniale ale uneia dintre părți ori executarea obligațiilor ce decurg din căsătorie.",
       "weight": 2
     },
     {
-      "text": "Oferă exemple concrete de dovezi utile, precum extrase bancare sau rapoarte sociale, ghidând părțile și judecătorii fără a interzice alte probe.",
-      "article": "art. II pct. 1 (art. 249¹ alin. (2)-(3) C.proc.civ.)",
-      "quote": "În dovedirea existenței violenței economice, instanța poate avea în vedere, fără ca enumerarea să fie limitativă, împrejurări precum:",
-      "weight": 1
+      "text": "Identifică expres abuzul economic ca fapt relevant pentru culpa la divorț. Legea permite deja evaluarea conduitei soților; completarea cere dovadă și legătură cu deteriorarea gravă a căsniciei.",
+      "article": "art. I pct. 3, art. 379 alin. (3)",
+      "quote": "în măsura în care acestea sunt dovedite și au contribuit la vătămarea gravă a raporturilor dintre soți.",
+      "lawQuote": "În cazul prevăzut la art. 373 lit. b), divorțul se poate pronunța dacă instanța stabilește culpa unuia dintre soți în destrămarea căsătoriei.",
+      "weight": 2
     },
     {
-      "text": "Preia definiția violenței economice din legea violenței domestice, evitând apariția unor definiții diferite care ar crea confuzie între legi.",
-      "article": "art. I pct. 1 (art. 320¹ alin. (1) C.civ.)",
-      "quote": "În aplicarea prezentului cod, prin violență economică se înțelege forma de violență definită la art. 4 alin. (1) lit. e) din Legea nr. 217/2003",
-      "weight": 1
+      "text": "Indică documente utile pentru dovedirea abuzului, păstrând regulile generale și accesul la alte probe admisibile. Un ordin de protecție nu dovedește singur existența violenței economice în noul litigiu.",
+      "article": "art. II pct. 1, art. 249¹ alin. (1)–(4) și (6)",
+      "quote": "Existența unui ordin de protecție sau a unui ordin de protecție provizoriu nu creează\n\nprin ea însăși o prezumție privind existența violenței economice în litigiul dedus judecății.",
+      "weight": 2
     },
     {
-      "text": "Se aplică doar proceselor noi și intră în vigoare după 30 de zile, respectând previzibilitatea și evitând blocarea dosarelor aflate deja pe rol.",
-      "article": "art. III alin. (1)-(2) și art. IV",
+      "text": "Menține regulile aplicabile proceselor deja începute și acordă 30 de zile până la intrarea în vigoare, oferind părților și instanțelor un cadru previzibil.",
+      "article": "art. III–IV",
       "quote": "Cauzele aflate pe rolul instanțelor la data intrării în vigoare a prezentei legi rămân supuse legii în vigoare la data introducerii cererii.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Spune că instanța poate lua în calcul violența economică la bunuri, dar blochează schimbarea cotelor de contribuție fără a preciza vreun efect concret, lăsând legea goală și neclară.",
-      "article": "art. I pct. 1 (art. 320¹ alin. (2)-(3) C.civ.)",
-      "quote": "Dispozițiile prezentului articol nu aduc atingere regimului matrimonial, regulilor privind dovada drepturilor patrimoniale și nici criteriilor prevăzute de prezentul cod pentru stabilirea contribuției soților la dobândirea bunurilor comune.",
+      "text": "Enumerarea hotărârilor definitive ca probe facultative poate crea confuzie când acestea au stabilit deja obligatoriu aceleași chestiuni. Nu există însă o derogare expresă de la autoritatea de lucru judecat.",
+      "article": "art. II pct. 1, art. 249¹ alin. (3) lit. a)–b), alin. (4) și (6)",
+      "quote": "La aprecierea probelor, instanța poate avea în vedere, după caz:\n\na) ordine de protecție și ordine de protecție provizorii emise potrivit legii;\n\nb) hotărâri judecătorești definitive;",
       "weight": 2
     },
     {
-      "text": "Tratează hotărârile definitive ca simple dovezi opționale și golește de efect ordinele de protecție, intrând în conflict cu forța obligatorie a deciziilor definitive.",
-      "article": "art. II pct. 1 (art. 249¹ alin. (3) lit. b) și alin. (4) C.proc.civ.)",
-      "quote": "La aprecierea probelor, instanța poate avea în vedere, după caz:",
+      "text": "Permite examinarea abuzului, dar nu precizează ce remediu concret rezultă din noile articole. Victima depinde în continuare de regulile existente pentru despăgubiri și celelalte pretenții patrimoniale.",
+      "article": "art. I pct. 1–2, art. 320¹ alin. (2)–(4) și art. 320²",
+      "quote": "Existența violenței economice poate fi avută în vedere de instanță, în condițiile legii, la soluționarea raporturilor patrimoniale dintre soți sau foști soți",
       "weight": 2
     },
     {
-      "text": "Enumeră faptele de violență economică în două liste diferite, una în Codul civil și alta în Codul de procedură civilă, ceea ce poate duce la interpretări neunitare în instanțe.",
-      "article": "art. I pct. 2 (art. 320² alin. (2)) și art. II pct. 1 (art. 249¹ alin. (2))",
-      "quote": "La aprecierea efectelor violenței economice asupra raporturilor patrimoniale dintre soți sau foști soți, instanța poate ține seama, după caz, de:",
-      "weight": 2
-    },
-    {
-      "text": "Repetă aproape identic aceeași regulă în două alineate ale aceluiași articol și copiază reguli generale de probă deja în vigoare, încărcând inutil codurile.",
-      "article": "art. I pct. 1 (art. 320¹ alin. (2), (4)) și art. II pct. 1 (art. 249¹ alin. (1),",
-      "quote": "În soluționarea litigiilor privind raporturile patrimoniale dintre soți sau foști soți, instanța poate avea în vedere existența unor fapte de violență economică, dovedite potrivit legii",
+      "text": "Repetă posibilitatea examinării acelorași fapte și regulile generale de probă, iar exemplele sunt împărțite în două liste. Îngreunează lectura fără să adauge garanții sau remedii distincte.",
+      "article": "art. I pct. 1–2, art. 320¹ alin. (2), (4) și art. 320²; art. II pct. 1, art. 249",
+      "quote": "În aplicarea art. 320¹, instanța poate valorifica orice fapte care constituie violență economică potrivit Legii nr. 217/2003 și care sunt dovedite potrivit legii.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Ar trebui precizate clar efectele concrete în art. 320¹ (cum ar fi legătura cu despăgubirile sau obligația de întreținere) și eliminată tratarea facultativă a hotărârilor judecătorești definitive din art. 249¹.",
+    "text": "Precizați în art. 249¹ alin. (3)–(4) că hotărârile și ordinele de protecție își păstrează efectele obligatorii prevăzute de lege, inclusiv autoritatea de lucru judecat, în limitele acesteia.",
     "removes": [
-      0,
-      1
+      0
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

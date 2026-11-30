@@ -1,125 +1,142 @@
 {
   "slug": "b600-2026",
   "billId": "B600/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:30:45.025Z",
-  "inputHash": "8a928b409990",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:27:44.227Z",
+  "inputHash": "5da775cc6142",
   "riskScore": 3.3,
-  "summary": "O lege utilă care protejează consumatorii de riscul valutar și scumpirile prin tăcere, dar depusă cu finalul trunchiat și cu neclarități importante în sectorul telecom.",
+  "input": {
+    "textChars": 11120,
+    "memoChars": 24276,
+    "baseline": {
+      "file": "data/baseline/b600-2026.json",
+      "key": "56de796cc311215c",
+      "articlesShown": 5,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu protecții utile pentru consumatori, dar cu un regim tranzitoriu neterminat și necorelări care trebuie reparate înainte de adoptare.",
   "good": [
     {
-      "text": "Obligă firmele să fixeze și să afișeze prețul în lei înainte de semnare sau plata unui avans nerestituibil, eliminând surprizele la plată.",
-      "article": "art. I pct. 1 (art. 10^1 alin. (1)-(2))",
-      "quote": "prețul contractual, tariful ori, după caz, componenta fixă a prețului se stabilește și se exprimă în lei cel târziu înainte ca respectivul contract sau oferta corespunzătoare să devină obligatorie pentru consumator.",
+      "text": "Fixează prețul sau tariful unitar în lei înainte de angajament ori de un avans nerestituibil. Conversia BNR intervine doar dacă oferta era exclusiv în valută, reducând surprizele la plată.",
+      "article": "art. I pct. 1 — art. 10^1 alin. (1)-(4)",
+      "quote": "valoarea contractuală în lei se determină o singură dată, utilizând ultimul curs de schimb de referință comunicat de Banca Națională a României",
       "weight": 3
     },
     {
-      "text": "Interzice recalcularea prețului în lei după cursul valutar, inclusiv prin cursuri bancare proprii, comisioane mascate sau credite și puncte legate de valută.",
-      "article": "art. I pct. 1 (art. 10^1 alin. (5)-(6), (12))",
-      "quote": "Prețul, tariful, componenta fixă ori tariful unitar stabilit în lei potrivit alin. (1)-(4) nu poate fi recalculat, actualizat ori ajustat, direct sau indirect, exclusiv ca urmare a variației cursului de schimb al unei monede străine.",
+      "text": "În telecom, unde acceptarea modificărilor nu cere acum o manifestare de voință, scumpirea va necesita acord expres pe suport durabil, exceptând indexările permise și modificările impuse legal.",
+      "article": "art. I pct. 1 — art. 10^1 alin. (7)-(8); art. II pct. 1 și 3",
+      "quote": "Neexercitarea dreptului de denunțare prevăzut la alin. (4), lipsa unui răspuns la notificare, continuarea utilizării serviciului ori simpla achitare a facturii nu constituie acord expres pentru majorarea costurilor.",
+      "lawQuote": "În cazul în care utilizatorul final este de acord cu modificările propuse în conformitate cu alin. (2), nu este necesară o manifestare de voință în acest sens.",
       "weight": 3
     },
     {
-      "text": "Oprește scumpirile automate din telecom: furnizorii nu mai pot crește tarifele doar notificând clientul, ci au nevoie de acordul lui expres, salvat pe suport durabil.",
-      "article": "art. II pct. 3 (art. 59^11 alin. (5^1))",
-      "quote": "o modificare propusă de furnizor care majorează prețul, tariful, componenta fixă, tariful unitar, taxele, comisioanele sau alte costuri suportate de consumator produce efecte numai după exprimarea acordului expres al consumatorului pe un suport durabil",
+      "text": "Interzice transferarea variației valutare prin comisioane, cursuri proprii, puncte sau credite comerciale. Contează efectul economic real, astfel încât simpla redenumire a costului nu permite ocolirea protecției.",
+      "article": "art. I pct. 1 — art. 10^1 alin. (5)-(6) și (12)",
+      "quote": "Este interzisă stipularea sau aplicarea unei clauze, practici contractuale ori modalități de ofertare sau facturare care, prin denumire, structură ori efect economic, eludează dispozițiile alin. (1)-(11).",
       "weight": 3
     },
     {
-      "text": "Clarifică în toate contractele cu consumatorii că tăcerea, folosirea serviciului sau plata facturii nu înseamnă acceptarea unei scumpiri, permițând doar indexări pe indici oficiali.",
-      "article": "art. I pct. 1 (art. 10^1 alin. (7)-(8))",
-      "quote": "Tăcerea consumatorului, neexercitarea unui drept de denunțare sau de încetare a contractului, continuarea utilizării bunului ori serviciului sau simpla efectuare a unei plăți nu constituie, prin ele însele, acceptarea expresă a unei majorări de preț",
+      "text": "Pentru achizițiile prin telecom, impune direct comunicarea prețului în lei înainte de autorizare și interzice recalcularea valutară la facturare. Articolul actual doar permite ANCOM să impună informarea tarifară.",
+      "article": "art. I pct. 1 — art. 10^1 alin. (9) și (11), teza finală; art. II pct. 2",
+      "quote": "Suma în lei comunicată înainte de autorizare este suma care poate fi facturată pentru operațiunea respectivă, fără o recalculare valutară ulterioară.",
+      "lawQuote": "ANCOM poate stabili, prin decizie, obligații generale pentru furnizarea acestora, inclusiv obligația ca informațiile privind tarifele să fie furnizate imediat înaintea conectării apelului",
       "weight": 2
     },
     {
-      "text": "Impune conversia unică la cursul oficial BNR când oferta a fost dată doar în valută și păstrează obligatoriu prețul în lei dacă acesta a fost comunicat alături de valută.",
-      "article": "art. I pct. 1 (art. 10^1 alin. (3)-(4))",
-      "quote": "valoarea contractuală în lei se determină o singură dată, utilizând ultimul curs de schimb de referință comunicat de Banca Națională a României și disponibil public anterior acelui moment.",
+      "text": "Păstrează adaptarea justificată a facturii: consumul poate varia, indexarea trebuie convenită clar și bazată pe un indice oficial independent, iar serviciile suplimentare trebuie cerute expres.",
+      "article": "art. I pct. 1 — art. 10^1 alin. (2), (7) și (10)",
+      "quote": "formula de calcul, indicele și periodicitatea ajustării sunt prevăzute clar și inteligibil",
       "weight": 2
     },
     {
-      "text": "Asigură informarea în lei înainte de autorizarea microplăților, conținutului digital sau serviciilor prin factura de telefon, interzicând recalcularea sumei la facturare.",
-      "article": "art. I pct. 1 (art. 10^1 alin. (9)) și art. II pct. 2",
-      "quote": "Suma în lei comunicată înainte de autorizare este suma datorată pentru operațiunea respectivă și nu poate fi recalculată la data facturării.",
+      "text": "Extinde amenda existentă de 2.000–20.000 lei la încălcarea noilor reguli și introduce sancționarea nerespectării acordului expres în telecom. Obligațiile primesc mecanisme concrete de aplicare.",
+      "article": "art. I pct. 2; art. II pct. 4 și 5",
+      "quote": "art. 10^1, art. 11 și 14, cu amendă contravențională de la 2.000 lei la 20.000 lei;",
+      "lawQuote": "art. 11 și 14, cu amendă contravențională de la 2.000 lei la 20.000 lei;",
       "weight": 2
     },
     {
-      "text": "Exclude proporțional serviciile financiare, schimbul valutar și regimurile speciale UE, dar precizează că excepția serviciilor de plată nu scutește prețul bunurilor cumpărate.",
-      "article": "art. I pct. 1 (art. 10^1 alin. (11))",
-      "quote": "Excluderea serviciilor de plată prevăzută la lit. a) privește serviciul de plată ca atare și nu prețul bunului, conținutului digital ori serviciului achiziționat și achitat prin intermediul acelui serviciu de plată",
-      "weight": 1
+      "text": "Păstrează mecanismele valutare prevăzute expres de legislația specială sau de dreptul UE și regimurile de preț reglementat, evitând înlocuirea lor printr-o regulă generală contradictorie.",
+      "article": "art. I pct. 1 — art. 10^1 alin. (11) lit. b), c) și e)",
+      "quote": "contractelor ori componentelor de preț pentru care un act normativ special sau un act juridic obligatoriu al Uniunii Europene prevede în mod expres un mecanism de stabilire ori de ajustare",
+      "weight": 2
     },
     {
-      "text": "Introduce amenzi concrete aplicate de ANPC și ANCOM pentru nerespectarea stabilității prețului și a regulilor privind majorările unilaterale.",
-      "article": "art. I pct. 2 și art. II pct. 4-5",
-      "quote": "modificarea unilaterală a contractului de către furnizor cu nerespectarea prevederilor art. 59^11 alin. (2)-(5^1) și (8);",
-      "weight": 1
+      "text": "Aplică expres noile reguli de stabilire a prețului contractelor încheiate după intrarea în vigoare, fără să impună recalcularea sumelor deja plătite.",
+      "article": "art. III alin. (1)",
+      "quote": "Dispozițiile art. 10^1 din Ordonanța Guvernului nr. 21/1992, astfel cum a fost introdus prin prezenta lege, se aplică contractelor încheiate după intrarea în vigoare a prezentei legi.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Textul legii este tăiat brusc la mijlocul unei propoziții, lăsând neterminate regulile pentru contractele în curs și omițând termenul de intrare în vigoare.",
-      "article": "art. III alin. (2) lit. a)",
-      "quote": "În cazul contractelor aflate în curs la data intrării în vigoare a prezentei legi, dispozițiile art. 10^1 se aplică începând cu: a) data primei prelungiri, reînnoiri sau recontractări intervenite",
+      "text": "Art. III se oprește în mijlocul frazei, nu corelează art. II cu contractele în curs și omite cele 90 de zile pentru adaptare. Ar opera termenul general de intrare în vigoare, fără tranziția completă promisă.",
+      "article": "art. III alin. (2) lit. a); art. II",
+      "quote": "dispozițiile art. 10^1 se aplică începând cu: a) data primei prelungiri, reînnoiri sau recontractări intervenite",
       "weight": 3
     },
     {
-      "text": "Nu spune ce se întâmplă dacă un client telecom refuză sau ignoră o scumpire: nu e clar dacă rămâne vechiul preț pe termen nelimitat sau dacă operatorul poate închide contractul.",
-      "article": "art. II pct. 3 (art. 59^11 alin. (5^1))",
-      "quote": "Neexercitarea dreptului de denunțare prevăzut la alin. (4), lipsa unui răspuns la notificare, continuarea utilizării serviciului ori simpla achitare a facturii nu constituie acord expres pentru majorarea costurilor.",
-      "weight": 3
-    },
-    {
-      "text": "Riscă un conflict cu normele europene din telecom, care armonizează strict modificarea contractelor și prevăd dreptul de reziliere, nu blocarea scumpirilor prin acord expres.",
-      "article": "art. II pct. 3 (art. 59^11 alin. (5^1))",
-      "quote": "Prin derogare de la alin. (5), în cazul utilizatorului final care are calitatea de consumator, o modificare propusă de furnizor care majorează prețul",
-      "weight": 2
-    },
-    {
-      "text": "Creează o suprapunere între ANPC și ANCOM în sectorul telecom pentru aceleași abateri, fără a delimita clar cine aplică sancțiunile, cu risc de duble amenzi sau blocaje.",
-      "article": "art. I pct. 2 și art. II pct. 1, 4-5",
-      "quote": "Dispozițiile art. 10^1 din Ordonanța Guvernului nr. 21/1992 privind protecția consumatorilor se aplică în mod corespunzător contractelor încheiate cu consumatori reglementate de prezenta secțiune.",
-      "weight": 2
-    },
-    {
-      "text": "Lasă o portiță de ocolire: acolo unde legea permite plata direct în valută, vânzătorii pot cere plata efectivă în euro, mutând costul schimbului valutar pe cumpărător.",
-      "article": "art. I pct. 1 (art. 10^1 alin. (11) lit. d))",
-      "quote": "d) obligațiilor de plată convenite și executate efectiv în valută, în cazurile în care regimul valutar permite plata în valuta respectivă;",
-      "weight": 2
-    },
-    {
-      "text": "Se contrazice în privința serviciilor premium prin telefon: cere comunicarea sumei totale înainte de apel, lucru imposibil când costul depinde de durată, deși alt articol acceptă tariful unitar.",
-      "article": "art. II pct. 2 (art. 50^11 alin. (2))",
+      "text": "Pentru servicii premium cu durată sau consum necunoscut, cere suma totală înainte de utilizare, deși regula generală permite tariful unitar. Necorelarea poate bloca servicii și genera sancțiuni contestabile.",
+      "article": "art. II pct. 2 — art. 50^11 alin. (2); art. I pct. 1 — art. 10^1 alin. (2) și (9",
       "quote": "suma totală datorată de consumator se comunică în lei înainte de inițierea ori autorizarea operațiunii.",
       "weight": 2
     },
     {
-      "text": "Amenda maximă de 20.000 de lei de la ANPC este prea mică pentru marii dezvoltatori imobiliari sau dealeri auto și poate să nu descurajeze încălcarea legii.",
-      "article": "art. I pct. 2 (art. 50 alin. (1) lit. c))",
-      "quote": "art. 10 lit. a)-f), h) și i), art. 10^1, art. 11 și 14, cu amendă contravențională de la 2.000 lei la 20.000 lei;",
+      "text": "Obligația nouă acoperă și achizițiile obișnuite facturate prin telecom, dar sancțiunea ANCOM rămâne limitată la servicii premium ori cu tarife speciale. Acoperirea sancționatorie sectorială este incompletă.",
+      "article": "art. II pct. 2 și 4 — art. 50^11 alin. (2) și art. 142 pct. 17^17",
+      "quote": "nerespectarea obligațiilor prevăzute la art. 50^11 sau impuse de ANCOM în temeiul acestuia, cu privire la serviciile premium ori la alte servicii care fac obiectul unor condiții tarifare speciale;",
+      "lawQuote": "nerespectarea obligațiilor impuse de ANCOM în temeiul art. 50^11 cu privire la serviciile premium sau la alte servicii care fac obiectul unor condiții tarifare speciale;",
+      "weight": 2
+    },
+    {
+      "text": "Aceeași scumpire telecom poate încălca două regimuri de sancționare, fără coordonarea expresă a aplicării ANPC–ANCOM. Crește riscul de controale paralele și interpretări diferite.",
+      "article": "art. I pct. 2; art. II pct. 1, 3-5",
+      "quote": "Dispozițiile art. 10^1 din Ordonanța Guvernului nr. 21/1992 privind protecția consumatorilor se aplică în mod corespunzător contractelor încheiate cu consumatori reglementate de prezenta secțiune.",
+      "lawQuote": "li se aplică în mod corespunzător prevederile legislației din domeniul protecției consumatorilor, cu excepția dispozițiilor art. 10 lit. f) și i)",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează plafonul existent de 20.000 lei și pentru noile încălcări, fără un plafon raportat la veniturile operatorului sau la câștigul obținut. Pentru abateri cu mulți clienți, descurajarea poate fi insuficientă.",
+      "article": "art. I pct. 2 — art. 50 alin. (1) lit. c)",
+      "quote": "art. 10^1, art. 11 și 14, cu amendă contravențională de la 2.000 lei la 20.000 lei;",
+      "lawQuote": "art. 11 și 14, cu amendă contravențională de la 2.000 lei la 20.000 lei;",
+      "weight": 2
+    },
+    {
+      "text": "Interdicția ajustării valutare mută riscul la comerciant, care îl poate include în prețul inițial sau poate cere avansuri mai mari. Predictibilitatea poate veni cu oferte mai scumpe, mai ales la contractele lungi.",
+      "article": "art. I pct. 1 — art. 10^1 alin. (1)-(5)",
+      "quote": "Prețul, tariful, componenta fixă ori tariful unitar stabilit în lei potrivit alin. (1)-(4) nu poate fi recalculat, actualizat ori ajustat, direct sau indirect, exclusiv ca urmare a variației cursului de schimb al unei monede străine.",
+      "weight": 2
+    },
+    {
+      "text": "Indexarea nu cere expres și scăderea prețului când indicele se reduce. Pot apărea formule care transmit doar scumpirile, deși acestea rămân supuse regulilor generale privind clauzele abuzive.",
+      "article": "art. I pct. 1 — art. 10^1 alin. (7) lit. a)",
+      "quote": "rezultă dintr-un mecanism de ajustare convenit expres la încheierea contractului, care utilizează un indice oficial, public, independent de voința operatorului economic și verificabil",
       "weight": 1
     },
     {
-      "text": "Nu prevede nulitatea automată a clauzelor de recalculare valutară și restituirea banilor luați în plus, lăsând consumatorul să își caute dreptatea în instanță.",
-      "article": "art. I pct. 1 (art. 10^1 alin. (12))",
-      "quote": "Este interzisă stipularea sau aplicarea unei clauze, practici contractuale ori modalități de ofertare sau facturare care, prin denumire, structură ori efect economic, eludează dispozițiile alin. (1)-(11).",
+      "text": "Plata convenită și executată efectiv în valută, când este legal permisă, exclude noile garanții. Comerciantul poate prefera această variantă, iar consumatorul rămâne expus costului procurării valutei.",
+      "article": "art. I pct. 1 — art. 10^1 alin. (11) lit. d)",
+      "quote": "obligațiilor de plată convenite și executate efectiv în valută, în cazurile în care regimul valutar permite plata în valuta respectivă;",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Completarea articolului III cu normele tranzitorii și termenul de intrare în vigoare, precum și clarificarea efectelor refuzului clientului la art. II pct. 3 în acord cu legislația UE ar face legea solidă și aplicabilă.",
+    "text": "Completați art. III cu tranziția pentru ambele ordonanțe și termenul de 90 de zile, iar la art. 50^11 alin. (2) permiteți comunicarea tarifului unitar când totalul nu poate fi cunoscut anticipat; rămân riscurile de aplicare neuniformă și de cost.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
   },
   "quotes": {
     "checked": 16,
-    "verified": 16
+    "verified": 16,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

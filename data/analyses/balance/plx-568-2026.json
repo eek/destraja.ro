@@ -1,89 +1,75 @@
 {
   "slug": "plx-568-2026",
   "billId": "PL-x 568/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:57:29.917Z",
-  "inputHash": "be1640324db0",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:44:48.094Z",
+  "inputHash": "791b91478196",
   "riskScore": 4.3,
-  "summary": "O lege cu un scop util, mutarea proceselor de cetățenie din București în tot țara, dar scrisă neglijent: o eroare gravă la retragerea cetățeniei și un gol pentru diaspora.",
+  "input": {
+    "textChars": 2830,
+    "memoChars": 6910,
+    "baseline": {
+      "file": "data/baseline/plx-568-2026.json",
+      "key": "ce0647bcc2ef7860",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "O descentralizare utilă a justiției, afectată de o trimitere greșită la instanță și de reguli de competență insuficient delimitate.",
   "good": [
     {
-      "text": "Oamenii pot da în judecată ANC la tribunalul de lângă casă, nu doar la București. Asta scade drumurile, costurile și aglomerarea de la Tribunalul București.",
-      "article": "art. unic pct. 1, 2 și 4",
-      "quote": "tribunalului în a cărui circumscripție reclamantul are domiciliul sau reședința ori în a cărui circumscripție se află biroul teritorial din subordinea Autorității Naționale pentru Cetățenie",
-      "weight": 3
-    },
-    {
-      "text": "Regula nouă acoperă și procesele pentru dosare nesoluționate la timp. Acestea sunt cele mai multe (mii pe an la București), deci descongestionarea poate avea efect real.",
-      "article": "art. unic pct. 4 (art. 37¹)",
-      "quote": "respectiv litigiile privind nesoluționarea cererilor în termenul prevăzut de lege sunt de competența secției de contencios administrativ și fiscal a tribunalului",
-      "weight": 3
-    },
-    {
-      "text": "Se păstrează două trepte de judecată: tribunal, apoi recurs la curtea de apel din aceeași zonă. Și calea de atac se judecă local, nu tot la București.",
-      "article": "art. unic pct. 1, 2 și 4",
-      "quote": "Hotărârea tribunalului poate fi atacată cu recurs la secția de contencios administrativ și fiscal a curții de apel în a cărei circumscripție se află tribunalul sesizat.",
-      "weight": 2
-    },
-    {
-      "text": "Termenul de 15 zile pentru contestarea respingerii rămâne același, deci nu se scurtează drepturile solicitanților.",
+      "text": "În locul competenței exclusive a Tribunalului București, respingerile cererilor de acordare, redobândire sau renunțare pot fi contestate la tribunalul domiciliului ori reședinței, cu recurs local, reducând costurile accesului la justiție.",
       "article": "art. unic pct. 1 și 2",
-      "quote": "Ordinul de respingere a cererii de acordare sau redobândire a cetățeniei române poate fi atacat, în termen de 15 zile de la data comunicării",
-      "weight": 1
+      "quote": "a tribunalului în a cărui circumscripție reclamantul are domiciliul sau reședința",
+      "lawQuote": "la Secția de contencios administrativ și fiscal a Tribunalului București. Hotărârea tribunalului poate fi atacată cu recurs",
+      "weight": 3
+    },
+    {
+      "text": "Distribuirea contestațiilor și a recursurilor între mai multe instanțe poate reduce încărcarea Tribunalului București și a Curții de Apel București, deși nu garantează soluționarea mai rapidă.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "Hotărârea tribunalului poate fi atacată cu recurs la secția de contencios administrativ și fiscal a curții de apel în a cărei circumscripție se află tribunalul sesizat.",
+      "lawQuote": "Hotărârea tribunalului poate fi atacată cu recurs la Secția de contencios administrativ și fiscal a Curții de Apel București.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "La retragerea cetățeniei, ordinul se atacă la curtea de apel „a tribunalului sesizat”, dar în acest caz nu e sesizat niciun tribunal. Nu se știe la ce instanță mergi, deci e greu să te aperi.",
-      "article": "art. unic pct. 3 (art. 32 alin. (7))",
-      "quote": "Ordinul poate fi atacat, în termen de 15 zile de la data comunicării, la secția de contencios administrativ și fiscal a curții de apel în a cărei circumscripție se află tribunalul sesizat.",
+      "text": "Curtea de Apel București este înlocuită cu o curte determinată printr-un tribunal care nu este sesizat în această procedură; instanța competentă devine incertă, iar termenul existent de contestare rămâne de 15 zile.",
+      "article": "art. unic pct. 3 — art. 32 alin. (7)",
+      "quote": "la secția de contencios administrativ și fiscal a curții de apel în a cărei circumscripție se află tribunalul sesizat.",
+      "lawQuote": "la Secția de contencios administrativ și fiscal a Curții de Apel București. Hotărârea pronunțată este definitivă.",
       "weight": 3
     },
     {
-      "text": "Cine nu are domiciliu sau reședință în România (diaspora, dosare depuse la consulat sau la sediul ANC din București) nu are o instanță clar stabilită, pentru că Bucureștiul nu mai apare în text.",
-      "article": "art. unic pct. 1, 2 și 4",
-      "quote": "a tribunalului în a cărui circumscripție reclamantul are domiciliul sau reședința ori în a cărui circumscripție se află biroul teritorial",
-      "weight": 3
-    },
-    {
-      "text": "Textul spune „biroul teritorial” fără să zică care: cel unde ai depus dosarul sau oricare. Pot apărea dispute între instanțe și alegerea unei instanțe fără nicio legătură cu cazul.",
-      "article": "art. unic pct. 1, 2 și 4",
-      "quote": "ori în a cărui circumscripție se află biroul teritorial din subordinea Autorității Naționale pentru Cetățenie",
-      "weight": 2
-    },
-    {
-      "text": "Art. 37¹ cuprinde orice act dat în baza legii, deci se suprapune cu regulile speciale din art. 19, 31 și 32. Lipsește precizarea „dacă legea nu prevede altfel”, ceea ce creează confuzie.",
-      "article": "art. unic pct. 4 (art. 37¹)",
+      "text": "Eliminarea excepțiilor suprapune regula tribunalului cu recurs peste judecata directă și definitivă la curtea de apel pentru retragere; regula specială poate prevala, dar delimitarea devine neclară.",
+      "article": "art. unic pct. 4, în raport cu pct. 3 — art. 37¹ și art. 32 alin. (7)",
       "quote": "precum și litigiile privind actele emise sau adoptate în aplicarea dispozițiilor prezentei legi",
+      "lawQuote": "altele decât cele prevăzute de art. 19 alin. (4), art. 31 alin. (6) și art. 32 alin. (7)",
+      "weight": 3
+    },
+    {
+      "text": "Nu se precizează care birou ANC determină instanța și dispare referirea expresă la Tribunalul București pentru contestațiile speciale; cei din străinătate care depun la sediul central ori consulate pot întâmpina dispute de competență.",
+      "article": "art. unic pct. 1, 2 și 4 — art. 19 alin. (4), art. 31 alin. (6) și art. 37¹",
+      "quote": "ori în a cărui circumscripție se află biroul teritorial din subordinea Autorității Naționale pentru Cetățenie.",
+      "lawQuote": "la Tribunalul București. Hotărârea tribunalului poate fi atacată cu recurs la Secția de contencios administrativ și fiscal a Curții de Apel București.",
       "weight": 2
-    },
-    {
-      "text": "Dacă mulți aleg tribunalele unde ANC are birouri, aglomerarea se poate muta din București pe câteva tribunale mici, fără să se rezolve problema duratei proceselor.",
-      "article": "art. unic pct. 1, 2 și 4",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "ANC va trebui să se apere în procese la tribunale din toată țara, ceea ce poate crește cheltuielile cu reprezentarea și deplasările.",
-      "article": "art. unic pct. 1, 2 și 4",
-      "quote": null,
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Rescrieți art. 32 alin. (7) cu o curte de apel clar numită. Adăugați Bucureștiul ca instanță pentru cei fără domiciliu în țară, precizați că biroul ANC e cel unde s-a depus dosarul și introduceți în art. 37¹ „dacă prezenta lege nu prevede altfel”.",
+    "text": "Eliminați pct. 3 și reintroduceți la pct. 4 excepțiile actuale din art. 37¹; rămân neclaritățile privind biroul teritorial care determină instanța și competența pentru solicitanții din străinătate.",
     "removes": [
       0,
-      1,
-      2,
-      3
+      1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

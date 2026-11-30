@@ -1,127 +1,100 @@
 {
   "slug": "plx-546-2026",
   "billId": "PL-x 546/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:54:12.091Z",
-  "inputHash": "84bd07118382",
-  "riskScore": 5,
-  "summary": "O amnistie funciară cu un scop practic, dar redactată prea larg și neclar chiar în singurul ei articol, ceea ce o face riscantă în ansamblu.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:37:09.503Z",
+  "inputHash": "41c8f6a9dac9",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 1240,
+    "memoChars": 6483,
+    "baseline": "no-acts"
+  },
+  "summary": "O regularizare cu beneficii reale pentru proprietari și încasări publice, dar cu eligibilitate prea largă și neclarități care pot împiedica rezolvarea situațiilor vizate.",
   "good": [
     {
-      "text": "Proprietarii unor clădiri deja ridicate pe teren agricol pot cere scoaterea terenului din circuitul agricol. Asta deblochează intabularea, moștenirile, creditele și racordarea la utilități.",
+      "text": "Permite solicitarea aprobării sau avizului lipsă pentru terenuri deja construite, oferind proprietarilor o cale de rezolvare a situației agricole, sub rezerva obținerii actului administrativ.",
       "article": "art. unic alin. (1)",
-      "quote": "se poate solicita aprobarea scoaterii din circuitul agricol sau emiterea avizului cu achitarea prin multiplicarea de 5 ori a tarifului",
-      "weight": 2
+      "quote": "se poate solicita aprobarea scoaterii din circuitul agricol sau emiterea avizului",
+      "weight": 3
     },
     {
-      "text": "Intrarea în legalitate nu e gratuită. Se plătește de 5 ori tariful normal, deci e mai scumpă decât calea legală, iar banii merg spre fondul pentru ameliorarea terenurilor agricole.",
+      "text": "Condiționează regularizarea de plata unui tarif de cinci ori mai mare decât cel din anexa legală, ceea ce poate aduce încasări suplimentare și pune un cost asupra nerespectării procedurii.",
       "article": "art. unic alin. (1)",
       "quote": "cu achitarea prin multiplicarea de 5 ori a tarifului, prevăzut în anexa nr.1 la Legea fondului funciar nr.18/1991",
       "weight": 2
     },
     {
-      "text": "Măsura e limitată în timp la 5 ani, nu e permanentă.",
+      "text": "Limitează facilitatea la cinci ani, evitând instituirea prin acest proiect a unei posibilități permanente de regularizare.",
       "article": "art. unic alin. (2)",
       "quote": "Dispozițiile alin.(1) se aplică pe o perioadă de 5 ani de la data intrării în vigoare a prezentei legi.",
-      "weight": 1
-    },
-    {
-      "text": "Folosește grila de tarife deja existentă în Legea fondului funciar. Nu creează instituții sau proceduri noi.",
-      "article": "art. unic alin. (1)",
-      "quote": "prevăzut în anexa nr.1 la Legea fondului funciar nr.18/1991, republicată, cu modificările și completările ulterioare",
-      "weight": 1
-    },
-    {
-      "text": "Regularizarea are în vedere doar clădiri deja construite, nu permite scoaterea pe viitor a terenurilor fără procedura normală.",
-      "article": "art. unic alin. (1)",
-      "quote": null,
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Data de referință e intrarea în vigoare a legii, nu o dată trecută. Oricine construiește ilegal până atunci intră în amnistie, deci anunțarea legii poate grăbi construcțiile ilegale.",
+      "text": "Cere ca terenul să fie în extravilan, dar permite obținerea avizului pentru introducerea în intravilan; terenurile deja introduse fără aviz pot rămâne excluse, deși sunt vizate de scopul declarat.",
+      "article": "art. unic alin. (1)",
+      "quote": "fără avizul privind clasa de calitate necesar introducerii în intravilan a terenurilor agricole prin studiile urbanistice PUZ și PUG",
+      "weight": 3
+    },
+    {
+      "text": "Include orice construcție, inclusiv comercială sau industrială, fără plafon de suprafață ori filtre proprii pentru soluri fertile și zone sensibile; nu înlătură însă expres protecțiile din alte legi.",
       "article": "art. unic alin. (1)",
       "quote": "pe care sunt amplasate construcții de orice fel edificate înainte de intrarea în vigoare a prezentei legi",
       "weight": 3
     },
     {
-      "text": "„Construcții de orice fel” înseamnă și hale, depozite sau clădiri comerciale, nu doar casele și anexele gospodărești invocate în expunerea de motive.",
+      "text": "Acceptă construcții ridicate până la intrarea legii în vigoare, inclusiv în timpul dezbaterii și după publicare, înainte de această dată; perspectiva regularizării poate încuraja încălcări noi.",
       "article": "art. unic alin. (1)",
-      "quote": "administrativ-teritoriale, pe care sunt amplasate construcții de orice fel edificate înainte",
+      "quote": "construcții de orice fel edificate înainte de intrarea în vigoare a prezentei legi",
       "weight": 3
     },
     {
-      "text": "Nu sunt excluse zonele protejate, terenurile de calitate foarte bună sau cele cu lucrări de irigații. Nu se spune nici dacă restricțiile obișnuite ale legii fondului funciar mai rămân valabile.",
+      "text": "Nu precizează efectul avizului tardiv asupra PUZ/PUG și nici raportul concret cu art. II alin. (1) din Legea nr. 186/2017; plata poate lăsa blocajul urbanistic nerezolvat.",
       "article": "art. unic alin. (1)",
-      "quote": null,
+      "quote": "se poate solicita aprobarea scoaterii din circuitul agricol sau emiterea avizului",
       "weight": 3
     },
     {
-      "text": "Legea vorbește doar de terenuri din extravilan, dar vrea să rezolve și terenuri deja trecute în intravilan prin PUZ/PUG fără aviz. Funcționarii pot aplica textul diferit.",
+      "text": "Nu stabilește cum se dovedește data edificării și ce înseamnă o construcție deja edificată; eligibilitatea poate fi verificată diferit, mai ales pentru lucrări neterminate.",
       "article": "art. unic alin. (1)",
-      "quote": "fără avizul privind clasa de calitate necesar introducerii în intravilan a terenurilor agricole prin studiile urbanistice PUZ și PUG",
+      "quote": "construcții de orice fel edificate înainte de intrarea în vigoare a prezentei legi",
       "weight": 2
     },
     {
-      "text": "Pentru avizul la PUZ/PUG nu e clar ce tarif se înmulțește, pentru ce suprafață, cine plătește (primăria sau proprietarul) și dacă avizul dat târziu repară hotărârea care a aprobat planul.",
+      "text": "Pentru avizul aferent PUZ/PUG, nu identifică plătitorul și suprafața taxată; pot apărea dispute între proprietari și primărie, inclusiv asupra suportării costului din bani publici.",
       "article": "art. unic alin. (1)",
-      "quote": "sau emiterea avizului cu achitarea prin multiplicarea de 5 ori a tarifului",
+      "quote": "emiterea avizului cu achitarea prin multiplicarea de 5 ori a tarifului",
       "weight": 2
     },
     {
-      "text": "Nu se spune cum se dovedește data construirii, de exemplu prin ortofotoplan sau acte cu dată certă. Asta deschide calea regularizării unor clădiri ridicate după termen.",
+      "text": "Multiplicatorul de cinci se aplică fără diferențiere după venituri sau responsabilitatea pentru lipsa avizului; costul poate bloca regularizarea locuințelor și împovăra proprietari de bună-credință.",
       "article": "art. unic alin. (1)",
-      "quote": null,
+      "quote": "cu achitarea prin multiplicarea de 5 ori a tarifului, prevăzut în anexa nr.1",
       "weight": 2
-    },
-    {
-      "text": "Nu e clar dacă se plătește doar pentru suprafața de sub clădire sau pentru toată parcela. Asta duce la practici diferite de la un județ la altul.",
-      "article": "art. unic alin. (1)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Încă o amnistie după cele din 2017 și 2020 transmite că legea se poate încălca, iar regularizarea vine oricum. Asta slăbește previzibilitatea și disciplina în fondul funciar.",
-      "article": "art. unic alin. (2)",
-      "quote": "Dispozițiile alin.(1) se aplică pe o perioadă de 5 ani de la data intrării în vigoare a prezentei legi.",
-      "weight": 2
-    },
-    {
-      "text": "„Se poate solicita” nu spune dacă autoritatea e obligată să aprobe sau poate refuza și pe ce criterii. Asta lasă loc de decizii arbitrare.",
-      "article": "art. unic alin. (1)",
-      "quote": "se poate solicita aprobarea scoaterii din circuitul agricol sau emiterea avizului cu achitarea",
-      "weight": 1
-    },
-    {
-      "text": "Titlul o prezintă ca aplicare a art. II din Legea 186/2017, dar textul creează un regim nou, cu alt tarif și altă dată. Raportul cu vechea regulă rămâne neclar.",
-      "article": "titlu; art. unic",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea rezolvă doar statutul terenului, nu și autorizarea clădirii sau amenzile. Proprietarii pot plăti și tot rămâne blocată intabularea promisă în expunere.",
-      "article": "art. unic alin. (1)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Aceeași regulă se aplică unei gospodării modeste și unui depozit industrial. Nu există eșalonare la plată și nicio diferențiere după scop sau mărime.",
-      "article": "art. unic alin. (1)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Expunerea promite venituri „semnificative”, dar nu dă nicio cifră și nicio evaluare a câte clădiri sau hectare sunt vizate.",
-      "article": "expunerea de motive",
-      "quote": null,
-      "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Rescrieți alin. (1) pentru a include explicit terenurile deja introduse în intravilan, a limita facilitatea la locuințe și anexe cu plafon explicit de suprafață și protecții agricole și de mediu, a fixa o dată anterioară depunerii proiectului și probe obiective, a clarifica efectele asupra PUZ/PUG și raportul cu Legea nr. 186/2017, precum și plătitorul, suprafața taxată și diferențierea tarifului ",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
   "quotes": {
     "checked": 10,
-    "verified": 10
+    "verified": 10,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

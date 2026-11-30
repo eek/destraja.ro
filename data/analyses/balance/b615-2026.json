@@ -1,70 +1,74 @@
 {
   "slug": "b615-2026",
   "billId": "B615/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-09T09:31:56.273Z",
-  "inputHash": "5ed1ecbcb0f8",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:28:27.084Z",
+  "inputHash": "2191e14726e0",
   "riskScore": 2.3,
-  "summary": "O măsură fiscală justificată și bine țintită pentru protejarea sportului cu motor, cu mici lacune de redactare și de procedură ușor de corectat.",
+  "input": {
+    "textChars": 1367,
+    "memoChars": 3583,
+    "baseline": {
+      "file": "data/baseline/b615-2026.json",
+      "key": "c98dcd3a08af129b",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O scutire fiscală limitată pentru vehiculele de competiție, cu condiții verificabile, dar cu aplicarea în timp insuficient clarificată și un cost bugetar necuantificat.",
   "good": [
     {
-      "text": "Scutește de impozitul special mașinile de competiții, al căror preț ridicat provine din dotările obligatorii de siguranță, nu din caracterul de lux.",
-      "article": "art. unic",
+      "text": "Reduce sarcina fiscală pentru proprietarii autoturismelor de competiție eligibile. Pragul de 375.000 lei și perioada de cinci ani există deja; singura noutate este scutirea.",
+      "article": "art. I – art. 500¹ alin. (1) lit. b)",
       "quote": "Fac excepție de la plata acestui impozit autovehiculele destinate exclusiv competițiilor sportive",
-      "weight": 3
+      "lawQuote": "autoturisme înmatriculate/înregistrate în România a căror valoare de achiziție individuală depășește 375.000 lei. Impozitul se datorează pe o perioadă de 5 ani",
+      "weight": 2
     },
     {
-      "text": "Impune trei condiții cumulative stricte, inclusiv mențiunea în cartea de identitate care restricționează circulația pe drumurile publice, blocând deghizarea mașinilor de lux în mașini de raliu.",
-      "article": "art. unic",
-      "quote": "omologate în acest scop de federația sportivă de specialitate și care au înscrisă această destinație în cartea de identitate a vehiculului.",
-      "weight": 3
-    },
-    {
-      "text": "Aplică scutirea nediscriminatoriu atât persoanelor fizice, cât și persoanelor juridice, fără a favoriza anumite cluburi sau structuri sportive.",
-      "article": "art. unic",
-      "quote": "persoanele fizice și persoanele juridice care au în proprietate autoturisme înmatriculate/înregistrate în România a căror valoare de achiziție individuală depășește 375.000 lei.",
+      "text": "Limitează scutirea prin trei condiții cumulative: destinație exclusiv competițională, omologare sportivă și înscriere în CIV. Simpla participare ocazională la curse nu este suficientă.",
+      "article": "art. I – art. 500¹ alin. (1) lit. b), fraza finală",
+      "quote": "autovehiculele destinate exclusiv competițiilor sportive, omologate în acest scop de federația sportivă de specialitate și care au înscrisă această destinație în cartea de identitate a vehiculului.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Condiția omologării de către „federația sportivă de specialitate” este vagă, neprecizând instituția exactă sau recunoașterea omologărilor internaționale FIA, ceea ce poate crea blocaje la ANAF.",
-      "article": "art. unic",
-      "quote": "Fac excepție de la plata acestui impozit autovehiculele destinate exclusiv competițiilor sportive, omologate în acest scop de federația sportivă de specialitate",
+      "text": "Nu clarifică aplicarea în anul intrării în vigoare sau al schimbării destinației, inclusiv pentru vehiculele aflate deja în perioada de cinci ani; pot apărea dispute privind impozitul anual.",
+      "article": "art. I – art. 500¹ alin. (1) lit. b); lipsa dispozițiilor tranzitorii",
+      "quote": "Impozitul se datorează pe o perioadă de 5 ani începând cu anul fiscal în care are loc predarea-primirea autoturismului",
+      "lawQuote": "Impozitul se datorează pe o perioadă de 5 ani începând cu anul fiscal în care are loc predarea-primirea autoturismului",
       "weight": 2
     },
     {
-      "text": "Nu prevede recalcularea sau plata impozitului dacă proprietarul schimbă destinația mașinii din cartea de identitate în mașină obișnuită de stradă în interiorul perioadei de 5 ani.",
-      "article": "art. unic",
-      "quote": "Impozitul se datorează pe o perioadă de 5 ani începând cu anul fiscal în care are loc predarea-primirea autoturismului sau pentru fracțiunea de ani rămasă până la împlinirea perioadei de 5 ani",
+      "text": "Scutirea reduce veniturile din acest impozit pentru vehiculele eligibile. Pierderea nu este cuantificată, iar câștigul bugetar net invocat în justificare nu este demonstrat.",
+      "article": "art. I – art. 500¹ alin. (1) lit. b), fraza finală",
+      "quote": "Fac excepție de la plata acestui impozit autovehiculele destinate exclusiv competițiilor sportive",
+      "lawQuote": "persoanele fizice și persoanele juridice care au în proprietate autoturisme înmatriculate/înregistrate în România a căror valoare de achiziție individuală depășește 375.000 lei.",
       "weight": 2
     },
     {
-      "text": "Reducerea veniturilor bugetare nu este calculată concret, expunerea de motive bazându-se doar pe o estimare nedovedită de 50-60 de vehicule, fără calcule financiare.",
-      "article": "Expunerea de motive",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Conține erori de redactare („Articol unic Art.I.-”, confuzie între modificare și completare) și rescrie integral articolul existent, riscând conflicte cu alte modificări ale Codului fiscal.",
-      "article": "art. unic",
-      "quote": "Articol unic Art.I.- Legea nr.227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr. 688 din 10 septembrie 2015, cu modificările și completările ulterioare, se completează după cum urmează:",
+      "text": "Formula indică greșit majoritatea legilor organice pentru o modificare fiscală ordinară. Dubla numerotare și termenii neuniformi „completează/modifică” și „autovehicule/autoturisme” cer corectare.",
+      "article": "art. I, partea introductivă și lit. b); formula finală de atestare",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
+      "lawQuote": "persoanele fizice și persoanele juridice care au în proprietate autoturisme înmatriculate/înregistrate în România",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Clarificarea documentelor și a autorităților de omologare acceptate (inclusiv FIA), impozitarea proporțională dacă destinația din CIV se schimbă în primii 5 ani și corectarea tehnicii legislative.",
+    "text": "Stabiliți aplicarea în timp și efectele schimbării destinației, cu respectarea art. 4 din Codul fiscal, și corectați formula de adoptare, numerotarea și terminologia.",
     "removes": [
       0,
-      1,
-      3
+      2
     ],
-    "levelAfter": "green",
-    "scoreAfter": 0.5
+    "levelAfter": "yellow",
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 7,
-    "verified": 6
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

@@ -2,9 +2,9 @@
   "slug": "b578-2026",
   "billId": "B578/2026",
   "schema": 2,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-27T09:51:59.720Z",
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:26:24.212Z",
   "inputHash": "3f92691c8a52",
   "riskScore": 7.7,
   "input": {
@@ -12,81 +12,111 @@
     "memoChars": 4117,
     "baseline": "no-acts"
   },
-  "summary": "Un scop declarat de integritate, dar transpus într-un proiect neconstituțional și redactat haotic de la un capăt la altul.",
+  "summary": "Un proiect cu unele garanții medicale utile, dar cu probleme majore în întregul mecanism de testare și sancționare, care nu se rezolvă eliminând o singură prevedere.",
   "good": [
     {
-      "text": "Orice test inițial pozitiv trebuie confirmat printr-o analiză biologică la o unitate spitalicească autorizată, reducând riscul ca o persoană să fie acuzată pe baza unui rezultat fals pozitiv.",
-      "article": "art. 10",
-      "quote": "pentru recoltarea probelor biologice în vederea confirmării rezultatului și stabilirii substanței identificate.",
+      "text": "Testarea este rezervată personalului medical specializat și acreditat, iar rezultatul inițial pozitiv trebuie confirmat într-un spital autorizat, reducând riscul de eroare.",
+      "article": "art. 3, dispozițiile după definiții; art. 10",
+      "quote": "În situația unui test inițial pozitiv, persoana vizată este condusă la o unitate spitalicească autorizată, pentru recoltarea probelor biologice în vederea confirmării rezultatului și stabilirii substanței identificate.",
       "weight": 2
     },
     {
-      "text": "Testarea se face gratuit, în spații special amenajate în Palatul Parlamentului, exclusiv de personal medical acreditat, ceea ce oferă condiții medicale și de igienă adecvate.",
-      "article": "art. 3",
-      "quote": "Testarea se efectuează exclusiv de către personal medical specializat și acreditat, desemnat prin ordin comun al Ministerului Sănătății și Ministerului Afacerilor Interne.",
+      "text": "Organizarea gratuită a spațiilor de testare în Parlament facilitează prezentarea la control și reduce deplasările persoanelor vizate.",
+      "article": "art. 3, dispozițiile după definiții",
+      "quote": "are obligația de a organiza, în mod gratuit, spații special amenajate în incinta Palatului Parlamentului, dotate și autorizate pentru desfășurarea testării antidrog.",
       "weight": 1
     },
     {
-      "text": "Legea prevede un termen de 6 luni până la intrarea în vigoare și 90 de zile pentru elaborarea normelor metodologice, lăsând teoretic timp de pregătire instituțională.",
-      "article": "art. 11–12",
+      "text": "Guvernul are un termen de 90 de zile pentru aprobarea normelor, ceea ce impune un calendar pentru pregătirea procedurilor de aplicare.",
+      "article": "art. 12",
       "quote": "În termen de 90 de zile de la publicarea prezentei legi, Guvernul, prin Ministerul Sănătății și Ministerul Afacerilor Interne, va elabora și aproba normele metodologice de aplicare.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Dacă testarea nu e organizată la timp, lucrările Parlamentului se suspendă automat, inclusiv în sesiuni extraordinare; o simplă blocare administrativă poate paraliza puterea legislativă, fără termen sau remediere.",
-      "article": "art. 5",
+      "text": "Neorganizarea testării suspendă automat lucrările Parlamentului, inclusiv în sesiuni extraordinare, fără termen maxim. O omisiune administrativă poate bloca puterea legislativă, afectând rolul său constituțional.",
+      "article": "art. 5, ultimul alineat",
       "quote": "În situația în care testarea nu este organizată conform prezentei legi, lucrările sesiunii parlamentare se suspendă de drept până la îndeplinirea acestei obligații procedurale.",
       "weight": 3
     },
     {
-      "text": "Suspendarea dreptului la cuvânt și la inițiativă legislativă timp de 3 luni pentru neprezentare sau refuz lovește direct în mandatul constituțional al parlamentarilor și îi privează pe alegători de reprezentare.",
+      "text": "Refuzul sau neprezentarea suspendă cuvântul și inițiativa parlamentară pentru trei luni. Sancțiunea afectează reprezentarea alegătorilor și drepturile protejate de art. 69 și 74 din Constituție.",
       "article": "art. 8 lit. a)",
-      "quote": "suspendarea dreptului la cuvânt și la inițiativă parlamentară pentru o perioadă de 3 luni",
+      "quote": "suspendarea dreptului la cuvânt și la inițiativă parlamentară pentru o perioadă de 3 luni;",
       "weight": 3
     },
     {
-      "text": "Testarea vizează inclusiv substanțe psihoactive legale, fără excepții pentru tratamente medicale prescrise sau praguri, iar principiul transparenței invocă publicarea rezultatelor, afectând grav viața privată și datele medicale.",
-      "article": "art. 3 lit. e) și art. 1",
-      "quote": "procedura de recoltare și analiză a probelor biologice (urina, salivă, sânge sau păr), în scopul depistării consumului de substanțe psihoactive, legale sau ilegale.",
+      "text": "Testarea obligatorie include substanțe psihoactive legale, fără excepții pentru tratamente prescrise sau praguri. Un consum fără efect asupra muncii poate declanșa sancțiuni, afectând viața privată și accesul la tratament.",
+      "article": "art. 3 lit. e); art. 5; art. 8–9",
+      "quote": "în scopul depistării consumului de substanțe psihoactive, legale sau ilegale.",
       "weight": 3
     },
     {
-      "text": "La un test inițial pozitiv, persoana este „condusă” la spital fără a se stabili cine aplică măsura, ce se întâmplă în caz de refuz, cum se respectă integritatea fizică și imunitatea și fără drept la contraexpertiză.",
-      "article": "art. 10",
-      "quote": "În situația unui test inițial pozitiv, persoana vizată este condusă la o unitate spitalicească autorizată",
+      "text": "Publicarea rezultatelor nu este limitată la date anonime, iar accesul, păstrarea și transmiterea datelor medicale nu au reguli concrete. Apar riscuri serioase pentru viața privată și respectarea GDPR.",
+      "article": "art. 1, principiul transparenței; art. 8; art. 10",
+      "quote": "Testarea antidrog periodică și publicarea rezultatelor vor contribui la consolidarea încrederii în activitatea Parlamentului.",
       "weight": 3
     },
     {
-      "text": "Lipsesc organul sancționator, procedura de apărare, calea de atac și durata suspendării contractului angajaților; pentru parlamentari, la rezultat pozitiv se sesizează Ministerul Justiției, care nu are atribuții legale.",
-      "article": "art. 7–9",
+      "text": "Contractul de muncă se suspendă automat la rezultat pozitiv confirmat, fără durată sau condiții de reluare. Angajatul riscă să rămână fără salariu pe termen nedefinit, fără constatarea incapacității de a munci.",
+      "article": "art. 9",
       "quote": "În cazul personalului angajat, sancțiunile includ suspendarea contractului de muncă, iar în caz de rezultate pozitive confirmate, contractul va fi suspendat de drept.",
       "weight": 3
     },
     {
-      "text": "Guvernul primește puterea de a stabili prin norme și ordine comune regulile esențiale ale testării Parlamentului, iar proiectul se adoptă ca lege ordinară, deși afectează statutul parlamentarilor și raporturile de muncă.",
-      "article": "art. 3, art. 12 și formula de adoptare",
+      "text": "Conducerea la spital și recoltarea, inclusiv de sânge, nu au reguli privind acordul, refuzul sau eventuala constrângere. Lipsesc garanții procedurale pentru libertate, integritate fizică și imunitatea parlamentară.",
+      "article": "art. 3 lit. e); art. 10",
+      "quote": "În situația unui test inițial pozitiv, persoana vizată este condusă la o unitate spitalicească autorizată, pentru recoltarea probelor biologice",
+      "weight": 3
+    },
+    {
+      "text": "Nu se stabilește cine aplică sancțiunile, procedura de apărare sau criteriile reducerii indemnizației până la 50% pentru șase luni. Lipsesc excepții pentru absențe justificate și o cale specifică de contestare.",
+      "article": "art. 7–9",
+      "quote": "reducerea indemnizației lunare cu până la 50% pentru o perioadă de 6 luni.",
+      "weight": 3
+    },
+    {
+      "text": "Proiectul modifică statutul parlamentarilor, domeniu de lege organică potrivit art. 73 alin. (3) lit. c) din Constituție, dar invocă adoptarea cu majoritatea pentru legi ordinare. Există un risc de neconstituționalitate procedurală.",
+      "article": "art. 8; formula finală de adoptare",
       "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 alin. (1) și ale art. 76 alin. (2) din Constituția României, republicată.",
+      "weight": 3
+    },
+    {
+      "text": "Confirmarea rezultatului nu este însoțită de drept la contraexpertiză, reguli de păstrare a probelor sau corectare a erorilor. Legea nu garantează o verificare independentă înaintea consecințelor grave.",
+      "article": "art. 3 lit. e); art. 9–10; art. 12",
+      "quote": "pentru recoltarea probelor biologice în vederea confirmării rezultatului și stabilirii substanței identificate.",
       "weight": 2
     },
     {
-      "text": "Impune amenajarea de spații și testări periodice și prin sondaj din bugetul Parlamentului, plus obligația Guvernului de a face rectificări bugetare la nevoie, fără estimare de costuri și fără plafon de cheltuieli.",
-      "article": "art. 6",
+      "text": "Testarea prin sondaj a angajaților nu are criterii de selecție, frecvență maximă sau autoritate de selecție desemnată. Poate permite controale repetate asupra unor persoane alese arbitrar și presiuni la locul de muncă.",
+      "article": "art. 5",
+      "quote": "Angajații, consilierii și personalul auxiliar se testează anual, precum și prin sondaj, în perioada sesiunilor parlamentare.",
+      "weight": 2
+    },
+    {
+      "text": "Ministerul Justiției este sesizat la orice rezultat pozitiv confirmat, deși nu efectuează urmărirea penală. Celelalte organe și procedurile rămân nedefinite, iar consumul depistat nu dovedește singur o infracțiune.",
+      "article": "art. 8, ultimul alineat; art. 10",
+      "quote": "Președintele Camerei din care face parte parlamentarul sesizează de îndată Ministerul Justiției și organele competente, în vederea demarării procedurilor legale.",
+      "weight": 2
+    },
+    {
+      "text": "Testările și infrastructura sunt plătite din bugetul Parlamentului, cu posibile suplimentări, dar fără estimarea costului sau a numărului de testări prin sondaj. Impactul asupra banilor publici rămâne neclar.",
+      "article": "art. 3, dispozițiile după definiții; art. 5–6",
       "quote": "Dacă este necesar, Guvernul va aloca fonduri suplimentare prin rectificare bugetară, pentru asigurarea funcționării programului.",
       "weight": 2
     },
     {
-      "text": "Textul inserează pasaje din expunerea de motive în articole (inclusiv art. 9), sare peste art. 2, art. 4 și capitolul II și face trimiteri în gol (art. 10 trimite la instituții inexistente în art. 9), generând haos juridic.",
-      "article": "art. 1–11",
-      "quote": "Legea prevede sancțiuni clare și proporționale pentru neprezentarea la testare sau pentru rezultatele pozitive.",
+      "text": "Art. 9 amestecă sancțiunile angajaților cu cele ale parlamentarilor, iar consilierii fără contract de muncă au un regim neclar. Numerotarea este incompletă, iar formularea intrării în vigoare este fragmentată.",
+      "article": "art. 3 lit. b)–d); art. 9; art. 11; structura proiectului",
+      "quote": "Parlamentarii care refuză testarea sau care sunt testați pozitiv vor suporta sancțiuni severe, inclusiv suspendarea dreptului de a vorbi în Parlament și reducerea indemnizației.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 11,
-    "verified": 11,
+    "checked": 16,
+    "verified": 16,
     "lawChecked": 0,
     "lawVerified": 0
   }

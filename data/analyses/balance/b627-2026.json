@@ -1,86 +1,96 @@
 {
   "slug": "b627-2026",
   "billId": "B627/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:34:52.875Z",
-  "inputHash": "1ac4cb4eeead",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:03:32.769Z",
+  "inputHash": "92e5e47b1cb8",
   "riskScore": 5.7,
-  "summary": "Scopul de a reduce dubla taxare la sănătate e stricat de erori grave de redactare: modifică un articol abrogat, încurcă formula de calcul și creează o portiță facilă de evitare a CASS.",
+  "input": {
+    "textChars": 3413,
+    "memoChars": 13769,
+    "baseline": {
+      "file": "data/baseline/b627-2026.json",
+      "key": "a43d4724c977f429",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O reducere de CASS în beneficiul salariaților, compromisă de calculul neclar, accesul ușor de exploatat și lipsa evaluării costului pentru sănătate.",
   "good": [
     {
-      "text": "Scutește angajații care plătesc deja CASS de contribuție suplimentară pentru venituri secundare sub 120.000 lei, reducând dubla taxare pentru venituri modeste.",
-      "article": "art. I pct. 1",
-      "quote": "persoanele fizice care, în anul fiscal, realizează venituri din salarii sau asimilate salariilor pentru care contribuția de asigurări sociale de sănătate se reține la sursă potrivit art. 168 nu datorează contribuția de asigurări sociale de sănătate",
-      "weight": 2
+      "text": "Pentru salariați, proiectul scutește primii 120.000 lei din baza cumulată a veniturilor nesalariale vizate și cere CASS doar pentru depășire, reducând sarcina fiscală suplimentară.",
+      "article": "art. I pct. 1–2",
+      "quote": "nu datorează contribuția de asigurări sociale de sănătate pentru veniturile prevăzute la alin. (1) lit. b)-h), cu excepția părții din baza anuală cumulată aferentă acestor venituri care depășește suma de 120.000 lei.",
+      "lawQuote": "datorează contribuția de asigurări sociale de sănătate la o bază anuală de calcul egală cu suma rezultată prin cumularea venitului net anual realizat/brut sau normei anuale de venit",
+      "weight": 3
     },
     {
-      "text": "Aplică noile reguli abia de la 1 ianuarie al anului următor, oferind predictibilitate și evitând schimbarea taxelor în mijlocul anului fiscal.",
-      "article": "art. IV",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului fiscal următor celui în care a fost publicată în Monitorul Oficial al României, Partea I.",
-      "weight": 2
-    },
-    {
-      "text": "Stabilește clar că legea nu se aplică retroactiv, astfel încât veniturile câștigate înainte de intrarea în vigoare rămân taxate după vechile reguli.",
-      "article": "art. V",
+      "text": "Aplicarea începe la 1 ianuarie următor publicării, iar veniturile anterioare rămân sub regulile vechi; contribuabilii sunt protejați de recalcularea retroactivă a obligațiilor.",
+      "article": "art. IV–V",
       "quote": "Pentru veniturile realizate anterior intrării în vigoare a prezentei legi rămân aplicabile dispozițiile legale în vigoare la data realizării acestora.",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Obligă Guvernul și ANAF să actualizeze normele și formularul Declarației unice în 60 de zile, pentru ca noile reguli să poată fi aplicate practic.",
-      "article": "art. II și art. III",
-      "quote": "În termen de 60 de zile de la data publicării în Monitorul Oficial al României, Partea I, Agenția Națională de Administrare Fiscală adaptează formularul",
-      "weight": 1
+      "text": "Guvernul și ANAF au obligația să adapteze normele, declarația unică și instrucțiunile în 60 de zile, oferind un termen concret pentru pregătirea aplicării.",
+      "article": "art. II–III",
+      "quote": "Agenția Națională de Administrare Fiscală adaptează formularul „Declarație unică privind impozitul pe venit și contribuțiile sociale datorate de persoanele fizice”, precum și instrucțiunile de completare a acestuia, potrivit dispozițiilor art. I.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Modifică articolul 175 din Codul fiscal, dar acesta este abrogat din 2018; regula privind declararea taxei nu poate produce niciun efect juridic.",
-      "article": "art. I pct. 3",
-      "quote": "La articolul 175, după alineatul (5) se introduce un nou alineat, alin. (5^1), cu următorul cuprins:",
+      "text": "Acum PFA are plafon de 72 salarii minime, iar celelalte venituri baze de 6/12/24. Cumulul propus și derogarea doar pentru PFA pot scuti chirii/dividende oricât de mari sau crește CASS dacă plafoanele sunt ignorate.",
+      "article": "art. I pct. 1–2, în special art. 170 alin. (1^1)–(1^2) propuse",
+      "quote": "Baza anuală cumulată prevăzută la alin. (1^1) se determină prin însumarea bazelor de calcul stabilite, potrivit legii,",
+      "lawQuote": "care nu poate fi mai mare decât cea corespunzătoare unei baze anuale de calcul egale cu nivelul de 72 de salarii minime brute pe țară.",
       "weight": 3
     },
     {
-      "text": "Nu cere un salariu sau o durată minimă de muncă; chiar și o zi de salariu simbolic scutește de CASS până la 120.000 lei din PFA, chirii sau dividende.",
-      "article": "art. I pct. 1",
+      "text": "Un salariu mic, chiar pentru o singură zi, cu CASS reținută poate deschide scutirea anuală. Lipsesc o durată și o contribuție minimă, ceea ce permite obținerea avantajului fiscal cu un cost salarial redus.",
+      "article": "art. I pct. 1, art. 155 alin. (3) propus",
       "quote": "persoanele fizice care, în anul fiscal, realizează venituri din salarii sau asimilate salariilor pentru care contribuția de asigurări sociale de sănătate se reține la sursă potrivit art. 168",
       "weight": 3
     },
     {
-      "text": "Amestecă regulile de calcul actuale: dividendele și chiriile plafonate sub 120.000 lei pot ajunge scutite complet, indiferent de cât de mari sunt veniturile reale.",
-      "article": "art. I pct. 2",
-      "quote": "Baza anuală cumulată prevăzută la alin. (1^1) se determină prin însumarea bazelor de calcul stabilite, potrivit legii, pentru veniturile prevăzute la art. 155 alin. (1) lit. b)-h)",
-      "weight": 3
-    },
-    {
-      "text": "Face excepție doar de la regula pentru PFA, ignorând chiriile și dividendele; nu clarifică dacă plafoanele maxime mai există, putând crește taxa peste 120.000 lei.",
-      "article": "art. I pct. 2",
-      "quote": "Prin excepție de la alin. (1), pentru persoanele fizice prevăzute la art. 155 alin. (3), baza anuală de calcul al contribuției de asigurări sociale de sănătate o reprezintă numai partea",
-      "weight": 3
-    },
-    {
-      "text": "Reduce încasările fondului de sănătate fără a calcula pierderea bugetară și fără a indica sursa de finanțare, riscând un deficit și probleme de constituționalitate.",
-      "article": "întregul proiect",
+      "text": "Scutirea diminuează încasările CASS de la beneficiari, fără estimarea pierderii sau măsuri de compensare. Riscul pentru finanțarea sănătății nu este evaluat, iar câștigurile din conformare sunt necuantificate.",
+      "article": "art. I pct. 1–2; expunerea de motive, secțiunea VII",
       "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Regula de declarare este introdusă în art. 175, abrogat din 2018, care nu mai are alin. (5). Completarea nu are suport normativ, iar procedura actuală nu este corelată prin modificarea articolului aplicabil.",
+      "article": "art. I pct. 3",
+      "quote": "La articolul 175, după alineatul (5) se introduce un nou alineat, alin. (5^1), cu următorul cuprins:",
+      "lawQuote": "Articolul 175 din Sectiunea a 6-a, Capitolul III, Titlul V a fost abrogat de Punctul 84, Articolul I din ORDONANȚA DE URGENȚĂ nr. 79 din 8 noiembrie 2017",
+      "weight": 3
+    },
+    {
+      "text": "Cei care plătesc deja CASS din pensie sau alte surse, dar nu au salariu, nu primesc scutirea pentru aceleași venituri suplimentare; avantajul depinde de tipul venitului, nu de contribuția deja plătită.",
+      "article": "art. I pct. 1, art. 155 alin. (3) propus",
+      "quote": "persoanele fizice care, în anul fiscal, realizează venituri din salarii sau asimilate salariilor",
+      "lawQuote": "a^2) venituri din pensii, definite conform art. 99;",
       "weight": 2
     },
     {
-      "text": "Creează o inechitate majoră: cineva cu salariu minim și venituri secundare de 120.000 lei plătește mai puțin CASS decât un PFA fără salariu cu venituri mai mici.",
-      "article": "art. I pct. 1",
-      "quote": "nu datorează contribuția de asigurări sociale de sănătate pentru veniturile prevăzute la alin. (1) lit. b)-h), cu excepția părții din baza anuală cumulată aferentă acestor venituri care depășește suma de 120.000 lei.",
-      "weight": 2
+      "text": "La publicarea spre sfârșitul anului, legea poate intra în vigoare înainte să expire termenul de adaptare a normelor și formularului; aplicarea poate începe fără instrumentele administrative actualizate.",
+      "article": "art. II–IV",
+      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului fiscal următor celui în care a fost publicată",
+      "weight": 1
     },
     {
-      "text": "Folosește un prag fix în lei, nelegat de salariul minim ca restul Codului fiscal; valoarea lui scade cu inflația și creează nepotriviri cu plafoanele actuale.",
-      "article": "art. I pct. 1 și pct. 2",
-      "quote": "baza anuală cumulată aferentă veniturilor prevăzute la art. 155 alin. (1) lit. b)-h) care depășește suma de 120.000 lei.",
+      "text": "Pragul de 120.000 lei nu are mecanism de actualizare; inflația îi poate reduce valoarea reală, restrângând treptat avantajul fiscal fără schimbarea legii.",
+      "article": "art. I pct. 1–2",
+      "quote": "cu excepția părții din baza anuală cumulată aferentă acestor venituri care depășește suma de 120.000 lei.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

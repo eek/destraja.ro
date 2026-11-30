@@ -1,0 +1,77 @@
+{
+  "slug": "plx-185-2025",
+  "billId": "Pl-x 185/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:44:00.945Z",
+  "inputHash": "a4b3a8a28f0e",
+  "riskScore": 6,
+  "input": {
+    "textChars": 1639,
+    "memoChars": 11061,
+    "baseline": {
+      "file": "data/baseline/plx-185-2025.json",
+      "key": "247c80825647d35c",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O simplificare administrativă cu beneficii limitate, însoțită de două modificări care slăbesc verificarea investițiilor sensibile.",
+  "good": [
+    {
+      "text": "Criteriul de 10% și eliminarea examinării excepționale sub 5 milioane pot reduce cererile, timpul și costurile pentru investiții fără schimbarea controlului, inclusiv pentru cele din UE.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "dar nu mai puțin de 10% din drepturile de vot ale unei companii.",
+      "lawQuote": "și investițiile străine directe, investițiile noi și investițiile din Uniunea Europeană care nu depășesc pragul de 5.000.000 euro",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Dispare examinarea excepțională a investițiilor de cel mult 5 milioane cu riscuri pentru securitate, ordine publică ori programe UE. Autorizarea rămasă pentru schimbarea controlului acoperă doar o parte dintre cazuri.",
+      "article": "art. I pct. 2 (abrogarea art. 3 alin. (2))",
+      "quote": null,
+      "lawQuote": "pot avea impact asupra securității naționale sau ordinii publice sau prezintă riscuri la adresa acestora ori sunt de natură să afecteze proiecte sau programe de interes pentru Uniunea Europeană.",
+      "weight": 3
+    },
+    {
+      "text": "Pragul de 10% poate excepta investiții de peste 5 milioane care oferă acces la tehnologii sensibile sau influență prin drepturi speciale. Pachetele sub 10% rămân însă supuse autorizării dacă schimbă controlul efectiv.",
+      "article": "art. I pct. 1 (art. 3 alin. (1) lit. b)), în raport cu art. 3 alin. (3)",
+      "quote": "dar nu mai puțin de 10% din drepturile de vot ale unei companii.",
+      "lawQuote": "are ca rezultat modificarea controlului efectiv al unei/unor întreprinderi, în sensul prevederilor art. 9 alin. (1) din Legea nr. 21/1996",
+      "weight": 3
+    },
+    {
+      "text": "Criteriul de 10% nu explică aplicarea la investiții noi sau active, fără voturi. Nu precizează dacă privește pachetul cumpărat ori deținerea totală, cum se numără voturile indirecte și cum se cumulează tranzacțiile.",
+      "article": "art. I pct. 1, în raport cu art. 3 alin. (1) și (2^2)",
+      "quote": "dar nu mai puțin de 10% din drepturile de vot ale unei companii.",
+      "lawQuote": "ele sunt considerate ca reprezentând o singură investiție, dacă valoarea fiecărei operațiuni în parte este situată sub pragul de 5 milioane de euro prevăzut la alin. (1) lit. b).",
+      "weight": 2
+    },
+    {
+      "text": "Pragul de 5 milioane este deja în vigoare din 13 martie 2026. Proiectul nu îl mai majorează, iar justificarea bazată pe pragul anterior de 2 milioane nu explică necesitatea restrângerii suplimentare a examinării.",
+      "article": "art. I pct. 1 și expunerea de motive",
+      "quote": "a căror valoare depășește pragul de 5.000.000 de euro, calculat la cursul de schimb",
+      "lawQuote": "a căror valoare depășește pragul de 5.000.000 de euro, calculat la cursul de schimb",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Păstrați alin. (2), rescrieți criteriul de 10% cu reguli pentru active, investiții noi și cumularea deținerilor, permiteți examinarea participațiilor riscante sub 10% și actualizați motivarea; rămâne riscul aplicării neuniforme a criteriilor de securitate.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

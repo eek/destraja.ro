@@ -1,237 +1,239 @@
 {
   "slug": "plx-534-2026",
   "billId": "PL-x 534/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:49:25.675Z",
-  "inputHash": "5abcbd15b420",
-  "riskScore": 3.3,
-  "summary": "O lege utilă, care deblochează plăți restante și dă reguli clare de acordare, dar o definiție îngustă și art. VI pot lăsa pe dinafară tocmai persoanele pe care ar trebui să le ajute.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:31:51.094Z",
+  "inputHash": "2ab184d2548e",
+  "riskScore": 4,
+  "input": {
+    "textChars": 37093,
+    "memoChars": 4760,
+    "baseline": {
+      "file": "data/baseline/plx-534-2026.json",
+      "key": "ed592a62fbe2d569",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "O lege de sprijin pentru viața în comunitate, cu multe reguli deja existente, dar afectată de rambursarea după plată, acces contradictoriu și proceduri care pot întrerupe ajutorul.",
   "good": [
     {
-      "text": "Persoanele ieșite din centre după 30 iunie 2026 primesc banii restanți pentru toată perioada, deci nu pierd sprijinul din cauza întârzierii legii.",
-      "article": "art. V",
-      "quote": "pentru persoanele care au părăsit centrele rezidențiale pentru persoane adulte cu dizabilități după data de 30 iunie 2026, se efectuează după intrarea în vigoare a prezentei legi și acoperă inclusiv perioada după data de 30 iunie 2026",
+      "text": "Păstrează ajutorul lunar de până la un salariu minim brut pentru chirie, utilități, asigurare și reparații; acest sprijin exista deja în lege.",
+      "article": "Anexa nr. 1, art. 10",
+      "quote": "Beneficiul pentru locuire reprezintă indemnizația lunară în valoare de un salariu minim brut pe țară",
+      "lawQuote": "include plata chiriei pentru locuințele închiriate din mediul privat sau din fondul de locuințe sociale, plata asigurării împotriva dezastrelor naturale, a serviciilor de utilități publice și a reparațiilor curente",
       "weight": 3
     },
     {
-      "text": "Cine se mută din centru într-o locuință asistată primește 24 de luni aceiași bani ca în centru, chiar dacă furnizorul e privat sau ONG.",
-      "article": "art. IV (art. III alin. (1) din OUG 90/2025)",
-      "quote": "indiferent de categoria furnizorului de servicii sociale, se acordă standardul de cost aferent centrului rezidențial din care provin, pe o perioadă de 24 de luni",
-      "weight": 3
-    },
-    {
-      "text": "Și cine se mută în comunitate fără locuință asistată și fără beneficii primește 24 de luni finanțare, deci nimeni nu rămâne descoperit la ieșire.",
-      "article": "art. IV (art. III alin. (2) din OUG 90/2025)",
-      "quote": "fără accesarea serviciului de locuire asistată în comunitate pentru viață independentă, beneficiază de standardul de cost aferent centrului rezidențial din care provin",
-      "weight": 2
-    },
-    {
-      "text": "Termene scurte și clare: evaluare în 10 zile, decizie în 20 de zile, plată în 5 zile lucrătoare. Autoritățile nu pot tergiversa la nesfârșit.",
-      "article": "anexa 1 art. 9 alin. (5), art. 12 alin. (4)-(5)",
-      "quote": "Dispoziția menționată la alin. (1) se emite în termen de maximum 20 de zile de la data înregistrării cererii de acordare a beneficiului pentru locuire",
-      "weight": 2
-    },
-    {
-      "text": "Cine nu poate avea contract propriu de utilități, de exemplu într-o locuință comună, primește banii pe cota sa, deci nu e exclus.",
-      "article": "anexa 1 art. 10 alin. (3)",
-      "quote": "În situația în care persoana adultă cu handicap nu poate încheia în mod individual un contract de furnizare de servicii sau utilități",
-      "weight": 2
-    },
-    {
-      "text": "Cine are o criză în primul an după ieșirea din centru poate cere ulterior beneficiul de tranziție, chiar dacă nu l-a cerut la plecare.",
-      "article": "anexa 1 art. 11 alin. (3)",
-      "quote": "În situații de urgență/criză survenite în primele 12 luni de la integrarea în comunitate",
-      "weight": 2
-    },
-    {
-      "text": "Sumele sunt fixate concret: un salariu minim lunar pentru locuire și până la două salarii minime pentru instalare. Oamenii știu la ce să se aștepte.",
-      "article": "anexa 1 art. 10 alin. (1), art. 11 alin. (1)",
+      "text": "Păstrează ajutorul de instalare de cel mult două salarii minime și permite solicitarea cu 60 de zile înaintea plecării, pentru pregătirea mutării.",
+      "article": "Anexa nr. 1, art. 11 alin. (1)-(2)",
       "quote": "Beneficiul de tranziție este în valoare maximă de două salarii de bază minime brute pe țară garantate în plată",
+      "lawQuote": "pot primi un beneficiu de tranziție, în valoare maximă a două salarii de bază minime brute pe țară garantate în plată",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează finanțarea de la stat pentru 24 de luni după ieșire, inclusiv în locuire asistată, și pentru 6 luni la transferul persoanelor vârstnice într-un cămin.",
+      "article": "Art. IV, noul art. III alin. (1)-(4) din OUG nr. 90/2025",
+      "quote": "se acordă standardul de cost aferent centrului rezidențial din care provin, pe o perioadă de 24 de luni",
+      "lawQuote": "se acordă standardul de cost aferent centrului rezidențial din care provin, pe o perioadă de 24 de luni",
+      "weight": 3
+    },
+    {
+      "text": "Anexa include sprijinul pentru locuire al persoanelor în risc, inclusiv din locuire asistată; detaliază astfel prevenirea instituționalizării, pentru care legea conține deja o regulă procedurală.",
+      "article": "Anexa nr. 1, art. 2 alin. (2) și art. 9 alin. (2)",
+      "quote": "aflate în risc de instituționalizare, inclusiv cele care beneficiază de servicii de locuire asistată în comunitate pentru viață independentă",
+      "lawQuote": "Pentru persoana cu handicap aflată în risc de instituționalizare, procedura de acordare a plăților",
+      "weight": 3
+    },
+    {
+      "text": "Reia acoperirea perioadelor de după 30 iunie 2026 pentru persoanele plecate după această dată, evitând pierderea sumelor doar pentru că plata începe mai târziu.",
+      "article": "Art. V",
+      "quote": "se efectuează după intrarea în vigoare a prezentei legi și acoperă inclusiv perioada după data de 30 iunie 2026",
+      "lawQuote": "se efectuează după intrarea în vigoare a prezentei legi și acoperă inclusiv perioada după data de 30 iunie 2026",
       "weight": 2
     },
     {
-      "text": "Decizia de acordare, suspendare sau încetare se poate contesta în instanță în 30 de zile, iar dreptul la apărare e scris direct în formular.",
-      "article": "anexa 3 art. 4",
-      "quote": "Dispoziția poate fi atacată în termen de 30 de zile de la comunicare, potrivit prevederilor Legii contenciosului administrativ nr. 554/2004",
+      "text": "Păstrează obligația DGASPC de a organiza pregătirea pentru viață independentă pe baza unui plan individual, oferind sprijin practic înaintea ieșirii din centru.",
+      "article": "Art. I pct. 2",
+      "quote": "persoana adultă cu dizabilități participă la un program de pregătire pentru viață independentă",
+      "lawQuote": "persoana adultă cu dizabilități participă la un program de pregătire pentru viață independentă",
       "weight": 2
     },
     {
-      "text": "Cererea se poate depune personal, prin poștă, fax, e-mail sau online, ceea ce e important pentru persoanele cu mobilitate redusă.",
-      "article": "anexa 1 art. 12 alin. (2)",
+      "text": "Evaluarea se face împreună cu persoana și pe baza unui plan individual, astfel încât sprijinul să țină seama de nevoile sale.",
+      "article": "Anexa nr. 1, art. 7-9",
+      "quote": "se realizează la propunerea managerului de caz împreună cu persoana adultă cu handicap, pe baza planului individual de viață independentă și integrare în comunitate",
+      "weight": 2
+    },
+    {
+      "text": "Permite depunerea cererii prin mai multe canale, inclusiv electronic, și o singură cerere pentru ambele ajutoare, reducând deplasările și formalitățile.",
+      "article": "Anexa nr. 1, art. 12 alin. (2)-(3)",
       "quote": "personal, prin scrisoare recomandată cu confirmare de primire, prin fax, prin e-mail sau online",
       "weight": 2
     },
     {
-      "text": "Problemele administrative, ca un certificat expirat sau o factură lipsă, duc doar la suspendare, iar plata se reia automat după rezolvare.",
-      "article": "anexa 1 art. 15 alin. (2)",
-      "quote": "drepturile persoanei adulte cu handicap se acordă acesteia începând cu data de întâi a lunii următoare încetării motivului care a determinat suspendarea",
-      "weight": 1
+      "text": "Cere decizii scrise și comunicarea lor în termene stabilite, iar modelul indică posibilitatea contestării; beneficiarul poate verifica acordarea sau oprirea sprijinului.",
+      "article": "Anexa nr. 1, art. 12-18; Anexa nr. 3, art. 4",
+      "quote": "se comunică persoanei cu handicap îndreptățite în termen de 5 zile de la data emiterii acesteia",
+      "weight": 2
     },
     {
-      "text": "Pentru ambele beneficii se completează o singură cerere, deci mai puțină birocrație.",
-      "article": "anexa 1 art. 12 alin. (3)",
-      "quote": "În situația solicitării concomitente a beneficiului pentru locuire și a beneficiului de tranziție, se completează o singură cerere de acordare.",
-      "weight": 1
+      "text": "Cere documente justificative, verificări și respectarea plafoanelor, stabilește răspunderea instituțiilor și impune regulile finanțărilor europene, protejând banii publici.",
+      "article": "Anexa nr. 1, art. 3-4 și art. 10-13",
+      "quote": "răspund de utilizarea fondurilor repartizate de către ordonatorul principal de credite pentru asigurarea beneficiilor",
+      "weight": 2
     },
     {
-      "text": "Banii se virează în contul persoanei cu handicap, ceea ce reduce riscul ca alții să îi folosească.",
-      "article": "anexa 1 art. 13 alin. (4)",
-      "quote": "în contul bancar deschis pe numele persoanei adulte cu handicap îndreptățită",
-      "weight": 1
+      "text": "Permite calcularea cotei individuale de cheltuieli când persoana nu poate încheia separat contracte de utilități, făcând posibil sprijinul și în locuințe împărțite.",
+      "article": "Anexa nr. 1, art. 10 alin. (3)",
+      "quote": "cheltuielile individuale vor fi determinate proporțional cu cota-parte indiviză",
+      "weight": 2
     },
     {
-      "text": "Persoana dezinstituționalizată primește o definiție legală, iar metodologia de evaluare a riscului trebuie aprobată într-un termen fix de 45 de zile.",
-      "article": "art. I pct. 1 (art. 4 lit. p) și q))",
-      "quote": "se aprobă prin ordin al președintelui Autorității Naționale pentru Protecția Drepturilor Persoanelor cu Dizabilități în termen de 45 de zile",
-      "weight": 1
-    },
-    {
-      "text": "Persoanele care urmează să iasă din centru trebuie pregătite din timp pentru viața independentă, pe baza unui plan individual.",
-      "article": "art. I pct. 2 (art. 4 alin. (2))",
-      "quote": "organizat de către direcțiile generale de asistență socială și protecția copilului județene, respectiv ale sectoarelor municipiului București în baza planului individual de viață independentă",
-      "weight": 1
-    },
-    {
-      "text": "Vârstnicii mutați din centrul pentru dizabilități într-un cămin pentru vârstnici primesc 6 luni de finanțare de tranziție.",
-      "article": "art. IV (art. III alin. (3) din OUG 90/2025)",
-      "quote": "beneficiază de standardul de cost aferent centrului rezidențial din care provin, pentru o perioadă de 6 luni",
-      "weight": 1
-    },
-    {
-      "text": "La mutarea în alt județ, dosarul se transferă între direcții, iar plata continuă de la data încetării, fără pauză.",
-      "article": "anexa 1 art. 17 alin. (3)-(4)",
+      "text": "La mutarea în alt județ sau sector, prevede transferul dosarului și plata de la data încetării vechiului drept, astfel încât schimbarea domiciliului să nu elimine lunile de sprijin.",
+      "article": "Anexa nr. 1, art. 17 alin. (2)-(4)",
       "quote": "Plata beneficiului se efectuează începând cu data încetării prevăzută la alin. (2).",
+      "weight": 2
+    },
+    {
+      "text": "Obligă actualizarea ajutoarelor când se schimbă valoarea de referință, cu plata noului cuantum din luna următoare, fără o nouă cerere prevăzută expres.",
+      "article": "Anexa nr. 1, art. 16",
+      "quote": "aceasta determină modificarea cuantumului beneficiului pentru locuire și/sau a beneficiului de tranziție",
+      "weight": 2
+    },
+    {
+      "text": "Permite folosirea drepturilor aferente lunii decesului pentru cheltuielile locuinței, pe baza documentelor justificative, evitând lăsarea acestor facturi neacoperite.",
+      "article": "Anexa nr. 1, art. 19",
+      "quote": "drepturile cuvenite pentru luna în care s-a produs decesul pot fi utilizate pentru acoperirea cheltuielilor prevăzute la art. 10",
       "weight": 1
     },
     {
-      "text": "Procedura e adunată într-un singur loc, în legea de bază, deci e mai previzibilă și mai greu de schimbat peste noapte.",
-      "article": "art. II pct. 1-2",
-      "quote": "situațiile de suspendare, modificare și încetare a dreptului la beneficiul pentru locuire prevăzut la alin. (1) este reglementată în Anexa nr. 1",
-      "weight": 1
-    },
-    {
-      "text": "Banii din luna decesului pot acoperi cheltuielile rămase de plătit, deci familia nu rămâne cu datoriile.",
-      "article": "anexa 1 art. 19",
-      "quote": "drepturile cuvenite pentru luna în care s-a produs decesul pot fi utilizate pentru acoperirea cheltuielilor",
-      "weight": 1
-    },
-    {
-      "text": "Datele personale ale beneficiarilor se prelucrează după regulile europene de protecție a datelor (GDPR).",
-      "article": "anexa 1 art. 5",
-      "quote": "cu respectarea prevederilor Regulamentului (UE) nr. 679/2016 al Parlamentului European și al Consiliului din 27 aprilie 2016",
+      "text": "Reafirmă obligația respectării regulilor europene și naționale privind datele personale ale beneficiarilor, inclusiv în administrarea dosarelor pentru aceste ajutoare.",
+      "article": "Anexa nr. 1, art. 5",
+      "quote": "Prelucrarea datelor cu caracter personal ale persoanelor adulte cu handicap cărora li se acordă beneficiile",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "„Persoana în risc” e definită ca persoană deja ieșită dintr-un centru. Adulții din familie, care n-au fost niciodată instituționalizați, pot rămâne fără sprijin preventiv.",
-      "article": "art. I pct. 1 (art. 4 lit. q))",
-      "quote": "persoana aflată în risc de instituționalizare – persoana dezinstituționalizată care, din cauza condițiilor sociale, medicale și psihologice, se află în situația de a solicita admiterea",
+      "text": "Ajutorul vine după plata cheltuielii, fără avans sau plată directă furnizorului. Lipsa banilor poate duce la suspendare, iar trei luni fără facturi la încetarea dreptului, crescând riscul pierderii locuinței.",
+      "article": "Anexa nr. 1, art. 12 alin. (6), art. 13 alin. (2) lit. c)-d), art. 15 alin. (1) ",
+      "quote": "facturi emise în luna anterioară solicitării care atestă plata furnizării unui serviciu de utilitate publică",
       "weight": 3
     },
     {
-      "text": "Art. VI exclude de la beneficii persoanele cu locuire asistată, iar anexa le include. Textul se contrazice, iar autoritățile pot alege varianta care le convine.",
-      "article": "art. VI și anexa 1 art. 2 alin. (2)",
-      "quote": "cu excepția măsurilor de protecție de tip servicii de locuire asistată în comunitate pentru viață independentă și nu beneficiază de sumele prevăzute la art. III",
+      "text": "Art. VI contrazice accesul persoanelor în risc și al celor ieșite din locuirea asistată; anexa exclude handicapul ușor și de la tranziție, deși legea nu îl exclude.",
+      "article": "Art. VI; Anexa nr. 1, art. 2 alin. (1)-(2) și art. 8",
+      "quote": "pentru persoanele încadrate în grad de handicap grav, accentuat sau mediu care părăsesc centrele rezidențiale publice",
+      "lawQuote": "Persoanele încadrate în grad de handicap grav, accentuat sau mediu care părăsesc serviciile de locuire asistată în comunitate pentru viață independentă pot primi beneficiul pentru locuire",
       "weight": 3
     },
     {
-      "text": "Finanțarea de tranziție durează până când bugetul acoperă beneficiile, fără niciun termen. Dreptul la beneficii poate rămâne pe hârtie ani de zile.",
-      "article": "art. IV (art. III alin. (5) din OUG 90/2025)",
-      "quote": "până la asigurarea surselor de finanțare, prin legea bugetară anuală, pentru beneficiul de tranziție și de locuire prevăzute de Legea nr. 7/2023",
+      "text": "Păstrează definiția riscului pornind de la persoana deja dezinstituționalizată. O interpretare restrictivă poate exclude persoanele care au nevoie de ajutor pentru a evita prima instituționalizare.",
+      "article": "Art. I pct. 1, art. 4 lit. q)",
+      "quote": "persoana dezinstituționalizată care, din cauza condițiilor sociale, medicale și psihologice, se află în situația de a solicita admiterea într-un serviciu social rezidențial",
+      "lawQuote": "persoana dezinstituționalizată care, din cauza condițiilor sociale, medicale și psihologice, se află în situația de a solicita admiterea într-un serviciu social rezidențial",
       "weight": 3
     },
     {
-      "text": "Banii se decontează după ce omul plătește facturile, iar neplata duce la suspendare. Cine n-are bani să avanseze rămâne fără sprijin exact când are nevoie.",
-      "article": "anexa 1 art. 12 alin. (6), art. 15 alin. (1) lit. e)",
-      "quote": "persoana adultă cu handicap sau reprezentantul legal al acesteia nu plătește lunar facturile necesare pentru decontarea cheltuielilor privind utilitățile sau achizițiile de bunuri și servicii",
+      "text": "Ajutorul de tranziție pentru crize este rezervat celor care nu l-au primit deja și trebuie cerut în 30 de zile; definiția legală existentă permite acordarea ori de câte ori situația o impune.",
+      "article": "Anexa nr. 1, art. 11 alin. (3)",
+      "quote": "persoanele cu handicap care nu au primit beneficiul prevăzut la alin. (1) pot solicita acordarea acestuia, dar nu mai târziu de 30 de zile de la producerea situației",
+      "lawQuote": "sumă de bani acordată ori de câte ori situația o impune",
+      "weight": 3
+    },
+    {
+      "text": "Expirarea certificatului ori a unui singur contract sau lipsa reprezentantului poate opri întregul ajutor. Reluarea începe luna următoare remedierii, iar plata restanțelor este reglementată neclar.",
+      "article": "Anexa nr. 1, art. 15 alin. (1) lit. a)-c) și alin. (2)-(3)",
+      "quote": "drepturile persoanei adulte cu handicap se acordă acesteia începând cu data de întâi a lunii următoare încetării motivului care a determinat suspendarea",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează oprirea finanțării de rezervă când bugetul alocă bani pentru beneficii, fără a cere ca noul ajutor să fie efectiv plătit. Trecerea între mecanisme poate lăsa persoana fără sprijin.",
+      "article": "Art. IV, noul art. III alin. (1)-(5) din OUG nr. 90/2025; art. VI",
+      "quote": "până la asigurarea surselor de finanțare, prin legea bugetară anuală, pentru beneficiul de tranziție și de locuire",
+      "lawQuote": "până la asigurarea surselor de finanțare, prin legea bugetară anuală, pentru beneficiul de tranziție și de locuire",
+      "weight": 3
+    },
+    {
+      "text": "Plata trebuie făcută în 5 zile lucrătoare, dar dispoziția necesară plății poate fi emisă în 10 zile. Pentru plățile lunare ulterioare nu există o scadență legală clară.",
+      "article": "Anexa nr. 1, art. 12 alin. (5)-(6) și art. 13 alin. (3); Anexa nr. 3, art. 2 ali",
+      "quote": "în termen de 10 zile de la data emiterii dispoziției de acordare a dreptului la beneficiul pentru locuire și/sau la beneficiul de tranziție",
       "weight": 2
     },
     {
-      "text": "Standardul de cost se dă celor fără beneficii, iar beneficiile celor fără standard de cost. Nu se spune cine alege și cum, deci omul poate rămâne fără niciuna.",
-      "article": "art. IV (art. III alin. (2) din OUG 90/2025) și art. VI",
-      "quote": "și care nu beneficiază de prevederile art. 20² alin. (1) și art. 20³ alin. (1) din Legea nr. 448/2006",
+      "text": "Raportul de evaluare trebuie depus odată cu cererea, dar se întocmește după înregistrarea aceleiași cereri. Circuitul circular poate bloca dosarele sau produce practici diferite.",
+      "article": "Anexa nr. 1, art. 9 alin. (5) și art. 12 alin. (1) lit. b) și alin. (2)",
+      "quote": "Raportul de evaluare se elaborează în termen de maximum 10 zile de la data înregistrării cererii",
       "weight": 2
     },
     {
-      "text": "Programul de pregătire de 12 luni e scris ca obligație și nu are bani alocați. Poate deveni un motiv de amânare a ieșirii din centru.",
-      "article": "art. I pct. 2 (art. 4 alin. (2))",
-      "quote": "Cu cel puțin 12 luni înainte de data estimată a dezinstituționalizării, persoana adultă cu dizabilități participă la un program de pregătire pentru viață independentă",
-      "weight": 2
-    },
-    {
-      "text": "Beneficiile se dau doar celor care ies din centre publice. Cei din centre private nu le primesc, deși finanțarea de tranziție nu face această distincție.",
-      "article": "art. VI, anexa 1 art. 2 alin. (1)",
-      "quote": "Beneficiul de tranziție și de locuire se acordă persoanelor încadrate în grad de handicap care părăsesc centrele rezidențiale publice",
-      "weight": 2
-    },
-    {
-      "text": "Plata depinde de sumele alocate. Dacă banii se termină în cursul anului, nu există nicio regulă despre cine mai primește.",
-      "article": "anexa 1 art. 3 alin. (1), art. 4",
-      "quote": "în limita sumelor alocate și cu respectarea prevederilor și regulilor de eligibilitate stabilite prin decizii ale Comisiei Europene",
-      "weight": 2
-    },
-    {
-      "text": "Se abrogă o hotărâre de guvern recentă, iar procedura și formularele devin lege. Orice corectură la un formular va cere vot în Parlament sau ordonanță de urgență.",
-      "article": "art. I pct. 3-4, art. III",
-      "quote": "La data intrării în vigoare a prezentei legi se abrogă Hotărârea Guvernului nr. 569/2026 privind aprobarea procedurii de acordare a plăților",
-      "weight": 2
-    },
-    {
-      "text": "Lista de utilități decontate cuprinde doar apa, curentul, gazul și salubrizarea. Încălzirea centralizată lipsește, deși e esențială în multe orașe.",
-      "article": "anexa 1 art. 10 alin. (2)",
+      "text": "Lista utilităților decontabile omite încălzirea prin termoficare, deși legea existentă include generic utilitățile publice. Persoanele racordate la sistemul centralizat riscă să suporte singure încălzirea.",
+      "article": "Anexa nr. 1, art. 10 alin. (2)",
       "quote": "Cheltuielile determinate de plata serviciilor de utilități publice sunt dintre cele prevăzute la art. 1 alin. (2) din Legea nr. 51/2006",
-      "weight": 1
+      "lawQuote": "plata asigurării împotriva dezastrelor naturale, a serviciilor de utilități publice și a reparațiilor curente",
+      "weight": 2
     },
     {
-      "text": "Beneficiul pentru locuire e numit „indemnizație de un salariu minim”, dar se plătește la cheltuiala reală. Nu e clar dacă e o sumă fixă sau un plafon.",
-      "article": "anexa 1 art. 10 alin. (1)",
-      "quote": "Beneficiul pentru locuire reprezintă indemnizația lunară în valoare de un salariu minim brut pe țară",
-      "weight": 1
+      "text": "Cere actul de proprietate sau folosință și cont bancar pentru orice solicitare, inclusiv sprijinul de mutare. Persoanele încă fără locuință sau cont pot rămâne blocate.",
+      "article": "Anexa nr. 1, art. 12 alin. (1) lit. h) și j), alin. (2) și art. 13 alin. (4)",
+      "quote": "documentul care atestă dreptul de proprietate sau de folosință, după caz, în copie",
+      "weight": 2
     },
     {
-      "text": "Anexele au greșeli care devin lege: „Legea nr. 7/2025” în loc de 7/2023, formular cu text stricat și amestec între „prezenta lege” și „prezenta procedură”.",
-      "article": "anexele nr. 1-3",
-      "quote": "Modelul cereri de acodare a beneficiului pentru locuire și/sau a beneficiului de tranziție",
-      "weight": 1
+      "text": "Cere facturi de utilități și de bunuri sau servicii fără să precizeze când sunt necesare ori ce le poate înlocui. Chiria către persoane fizice și lunile fără facturi pot bloca decontarea.",
+      "article": "Anexa nr. 1, art. 13 alin. (2) și art. 17 alin. (1) lit. d)",
+      "quote": "facturi care atestă plata bunurilor și/sau a serviciilor achiziționate",
+      "lawQuote": "include plata chiriei pentru locuințele închiriate din mediul privat sau din fondul de locuințe sociale",
+      "weight": 2
     },
     {
-      "text": "Dreptul încetează definitiv după 3 luni fără facturi, peste suspendare. E o sancțiune dură pentru persoane care pot avea greutăți să țină hârtiile în ordine.",
-      "article": "anexa 1 art. 17 alin. (1) lit. d)",
-      "quote": "nu prezintă timp de 3 luni consecutiv factura/facturile pentru serviciile de utilități publice",
-      "weight": 1
+      "text": "Abrogă procedura guvernamentală fără reguli exprese pentru cererile, plățile și suspendările deja în curs. Trecerea la noua procedură poate produce blocaje și tratamente diferite.",
+      "article": "Art. III",
+      "quote": "La data intrării în vigoare a prezentei legi se abrogă Hotărârea Guvernului nr. 569/2026",
+      "weight": 2
     },
     {
-      "text": "La mutarea în alt județ, dreptul încetează și trebuie făcută o cerere nouă, o povară în plus pentru persoana cu dizabilități.",
-      "article": "anexa 1 art. 17 alin. (2)",
-      "quote": "Dreptul la beneficiul pentru locuire și/sau beneficiul de tranziție încetează în situația în care persoana adultă cu handicap își schimbă domiciliul sau reședința",
-      "weight": 1
+      "text": "Păstrează calcularea finanțării după costul fostului centru, fără o ajustare expresă la nevoile din comunitate. Formula poate produce sume diferite pentru persoane cu nevoi similare.",
+      "article": "Art. IV, noul art. III alin. (1)-(3) din OUG nr. 90/2025",
+      "quote": "se acordă standardul de cost aferent centrului rezidențial din care provin",
+      "lawQuote": "se acordă standardul de cost aferent centrului rezidențial din care provin",
+      "weight": 2
     },
     {
-      "text": "La vârstnicii mutați în cămin, banii de tranziție intră în calculul contribuției la cămin, deci ajung de fapt la cămin, și doar pentru 6 luni, nu 24.",
-      "article": "art. IV (art. III alin. (3) din OUG 90/2025)",
-      "quote": "Suma acordată se ia în calcul la stabilirea veniturilor persoanelor vârstnice îngrijite în cămin",
-      "weight": 1
+      "text": "Păstrează pregătirea obligatorie începută cu cel puțin 12 luni înainte, fără excepții pentru plecări rapide. Aplicarea rigidă poate întârzia ieșirea din centru.",
+      "article": "Art. I pct. 2",
+      "quote": "Cu cel puțin 12 luni înainte de data estimată a dezinstituționalizării",
+      "lawQuote": "Cu cel puțin 12 luni înainte de data estimată a dezinstituționalizării",
+      "weight": 2
     },
     {
-      "text": "Plata restanțelor nu are un termen-limită după intrarea legii în vigoare, așa că poate întârzia din nou.",
-      "article": "art. V",
-      "quote": "se efectuează după intrarea în vigoare a prezentei legi și acoperă inclusiv perioada după data de 30 iunie 2026",
+      "text": "Procedura cere plata în contul persoanei, dar modelul dispune plata către reprezentantul legal. Contradicția lasă neclar cine primește și controlează efectiv banii.",
+      "article": "Anexa nr. 1, art. 13 alin. (4); Anexa nr. 3, art. 1 alin. (2)",
+      "quote": "în contul bancar deschis pe numele persoanei adulte cu handicap îndreptățită",
+      "weight": 2
+    },
+    {
+      "text": "Modelul anunță contestarea în 30 de zile fără să distingă plângerea administrativă de acțiunea în instanță. Beneficiarul poate înțelege greșit procedura și termenele legale aplicabile.",
+      "article": "Anexa nr. 3, art. 4",
+      "quote": "Dispoziția poate fi atacată în termen de 30 de zile de la comunicare",
+      "weight": 2
+    },
+    {
+      "text": "Reintroduce definiții și alineate deja în vigoare, formularul indică greșit Legea nr. 7/2025, iar termenul inițial de plată omite sectoarele Bucureștiului. Sunt necesare corelări pentru aplicare unitară.",
+      "article": "Art. I pct. 1-2; Anexa nr. 1, art. 12 alin. (5); Anexa nr. 2",
+      "quote": "La articolul 4, după litera o) se introduc două noi litere",
+      "lawQuote": "persoană dezinstituționalizată - persoana cu handicap care a părăsit un serviciu social rezidențial",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Definiția persoanei în risc ar trebui să includă orice adult cu dizabilități în risc, nu doar pe cei deja ieșiți din centre, iar art. VI ar trebui aliniat cu anexa 1 art. 2 alin. (2).",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 35,
-    "verified": 35
+    "checked": 32,
+    "verified": 32,
+    "lawChecked": 15,
+    "lawVerified": 15
   }
 }

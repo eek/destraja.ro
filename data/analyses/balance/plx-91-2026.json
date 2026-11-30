@@ -1,153 +1,98 @@
 {
   "slug": "plx-91-2026",
   "billId": "Pl-x 91/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:51:36.098Z",
-  "inputHash": "402c17d01ba7",
-  "riskScore": 5.7,
-  "summary": "Un nucleu bun (preaviz pe două canale și 30 de zile), stricat de mecanismul de sesizare a DIICOT cu nulitate de drept și de o garanție de minim de trai prost scrisă.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:00:38.276Z",
+  "inputHash": "e6c226550d95",
+  "riskScore": 6,
+  "input": {
+    "textChars": 2399,
+    "memoChars": 4839,
+    "baseline": {
+      "file": "data/baseline/plx-91-2026.json",
+      "key": "996f54ee707ab320",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Protecții utile pentru clienți, dar probleme în mai multe reguli centrale privind blocarea banilor, raportarea suspiciunilor și aplicarea sancțiunilor.",
   "good": [
     {
-      "text": "Banca nu mai poate suspenda contul pentru date neactualizate fără să anunțe clientul în scris, pe cel puțin două canale, ca omul să afle sigur la timp.",
-      "article": "art. unic, art. 11¹ alin. (1)",
-      "quote": "numai după notificarea scrisă prealabilă a acestuia, transmisă prin cel puțin două mijloace distincte de comunicare (poștă, e-mail, SMS, notificare în aplicație)",
+      "text": "Notificarea prin două mijloace, termenul de minimum 30 de zile și explicațiile despre documentele necesare ajută clientul să își actualizeze datele înainte de suspendare.",
+      "article": "art. 11¹ alin. (1)–(2)",
+      "quote": "Notificarea trebuie să includă termenul de conformare, care nu poate fi mai mic de 30 de zile de la data comunicării, precum și informații clare privind documentele necesare și procedura de actualizare.",
       "weight": 3
     },
     {
-      "text": "Clientul primește cel puțin 30 de zile ca să-și actualizeze datele înainte de suspendare, util pentru cei aflați în străinătate. Costă puțin, băncile au deja canalele.",
-      "article": "art. unic, art. 11¹ alin. (2)",
-      "quote": "Notificarea trebuie să includă termenul de conformare, care nu poate fi mai mic de 30 de zile de la data comunicării",
+      "text": "Accesul lunar la bani pentru cheltuielile de bază protejează persoanele fizice chiar din prima zi a suspendării. Suma provine din soldul clientului, fără obligația băncii sau statului de a-l completa.",
+      "article": "art. 11¹ alin. (3)",
+      "quote": "la o sumă minimă necesară traiului zilnic echivalentă cu salariul minim net pe economie, din fondurile proprii existente în cont",
       "weight": 3
     },
     {
-      "text": "Pe durata suspendării, omul își poate scoate lunar din banii proprii o sumă pentru traiul zilnic, ca să nu rămână fără bani de mâncare sau chirie.",
-      "article": "art. unic, art. 11¹ alin. (3)",
-      "quote": "accesul lunar al clientului la o sumă minimă necesară traiului zilnic",
+      "text": "Cerința unor indicii de infracțiuni pentru blocarea totală protejează clientul împotriva pierderii automate a întregului acces la bani pentru simpla neactualizare a datelor.",
+      "article": "art. 11¹ alin. (4)",
+      "quote": "Blocarea totală a conturilor și interzicerea oricărui acces la fondurile proprii pot fi dispuse numai în baza unor indicii temeinice",
       "weight": 2
     },
     {
-      "text": "Notificarea trebuie să spună clar ce documente trebuie aduse și cum se face actualizarea, ca omul să nu ghicească ce i se cere.",
-      "article": "art. unic, art. 11¹ alin. (2)",
-      "quote": "precum și informații clare privind documentele necesare și procedura de actualizare",
+      "text": "Amenzile de 50.000–500.000 lei oferă un instrument concret pentru impunerea noilor obligații de notificare și protejare a accesului la bani.",
+      "article": "art. 11¹ alin. (7)",
+      "quote": "Nerespectarea obligațiilor prevăzute la alin. (1)-(6) constituie contravenție și se sancționează cu amendă de la 50.000 lei la 500.000 lei",
       "weight": 2
-    },
-    {
-      "text": "Se face diferența între o simplă suspendare pentru acte lipsă și blocarea totală a contului, care nu mai poate fi folosită pentru o simplă neconformitate administrativă.",
-      "article": "art. unic, art. 11¹ alin. (4)",
-      "quote": "Blocarea totală a conturilor și interzicerea oricărui acces la fondurile proprii pot fi dispuse numai",
-      "weight": 2
-    },
-    {
-      "text": "Clientul blocat abuziv poate cere despăgubiri de la bancă pentru paguba suferită.",
-      "article": "art. unic, art. 11¹ alin. (6)",
-      "quote": "instituția de credit răspunde contravențional și civil pentru prejudiciile cauzate clientului",
-      "weight": 1
-    },
-    {
-      "text": "Regulile au sancțiuni concrete, deci băncile au un motiv real să le respecte.",
-      "article": "art. unic, art. 11¹ alin. (7)",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Banca trebuie să trimită direct la DIICOT orice blocare totală, ocolind ONPCSB, unde legea și directiva UE cer raportarea suspiciunilor. DIICOT nici nu e competent în toate cazurile.",
-      "article": "art. unic, art. 11¹ alin. (5)",
-      "quote": "instituția de credit are obligația de a sesiza de îndată, dar nu mai târziu de 24 de ore, Direcția de Investigare a Infracțiunilor de Criminalitate Organizată și Terorism (DIICOT)",
+      "text": "Art. 11 alin. (9) existent cere refuzarea operațiunilor și necontinuarea relației când identificarea obligatorie este imposibilă. Termenul de 30 de zile, accesul lunar și pragul penal nu sunt corelate cu această obligație.",
+      "article": "art. 11¹ alin. (1)–(4)",
+      "quote": "Pe durata suspendării, instituția de credit este obligată să asigure accesul lunar al clientului la o sumă minimă necesară traiului zilnic",
       "weight": 3
     },
     {
-      "text": "Blocarea totală e permisă „numai” pentru spălare de bani sau terorism. Nu e clar dacă băncile mai pot îngheța conturi pentru sancțiuni internaționale sau fraude.",
-      "article": "art. unic, art. 11¹ alin. (4)",
-      "quote": "Blocarea totală a conturilor și interzicerea oricărui acces la fondurile proprii pot fi dispuse numai în baza unor indicii temeinice de săvârșire a unor infracțiuni",
+      "text": "Limitarea blocării totale la indicii privind spălarea banilor sau terorismul creează conflicte de interpretare cu înghețările UE/ONU, popririle și sechestrele; poate împiedica și protecția urgentă împotriva fraudelor.",
+      "article": "art. 11¹ alin. (4)",
+      "quote": "pot fi dispuse numai în baza unor indicii temeinice de săvârșire a unor infracțiuni prevăzute de Legea nr. 129/2019",
       "weight": 3
     },
     {
-      "text": "Banca trebuie să plătească lunar, fără limită de timp, unui client care nu poate fi identificat. Directiva UE și art. 11 din Legea 129/2019 cer oprirea operațiunilor în astfel de cazuri.",
-      "article": "art. unic, art. 11¹ alin. (3)-(4)",
-      "quote": "Pe durata suspendării, instituția de credit este obligată să asigure accesul lunar al clientului",
-      "weight": 3
-    },
-    {
-      "text": "Sub amenințarea nulității, băncile vor raporta la DIICOT orice blocare, chiar fără suspiciuni reale. Asta aglomerează parchetul, iar „nulitatea” unei blocări nu e explicată.",
-      "article": "art. unic, art. 11¹ alin. (6)",
+      "text": "Sesizarea DIICOT nu înlocuiește raportarea obligatorie la ONPCSB, iar DIICOT nu are competență pentru orice spălare de bani. Nulitatea pentru simpla nesesizare poate desființa o blocare justificată.",
+      "article": "art. 11¹ alin. (5)–(6)",
       "quote": "Blocarea totală a conturilor fără sesizarea DIICOT în termenul. prevăzut la alin. (5) este nulă de drept",
+      "weight": 3
+    },
+    {
+      "text": "Banca trebuie să aprecieze «indicii temeinice», fără criterii specifice. Articolul nu stabilește durata ori reevaluarea blocării și raportul cu suspendările legale existente; sesizarea DIICOT nu validează singură măsura.",
+      "article": "art. 11¹ alin. (4)–(6)",
+      "quote": "comunicând toate datele și documentele care au determinat măsura blocării",
       "weight": 2
     },
     {
-      "text": "„Indicii temeinice” e un prag din procesul penal, mai greu decât „suspiciunea” cu care lucrează băncile. Banca nu e anchetator, deci nu poate aplica corect acest prag.",
-      "article": "art. unic, art. 11¹ alin. (4)",
-      "quote": "în baza unor indicii temeinice de săvârșire a unor infracțiuni prevăzute de Legea nr. 129/2019",
+      "text": "Instituțiile financiare sunt incluse inițial, dar accesul minim și unele obligații privesc doar băncile. Sancționarea revine exclusiv BNR, fără corelare cu competențele ASF asupra unor instituții financiare.",
+      "article": "art. 11¹ alin. (1), (3), (5)–(7)",
+      "quote": "se sancționează cu amendă de la 50.000 lei la 500.000 lei, aplicată de Banca Națională a României",
       "weight": 2
     },
     {
-      "text": "„Salariul minim net pe economie” nu există în lege, unde e stabilit doar salariul minim brut. Suma garantată poate fi calculată diferit de fiecare bancă.",
-      "article": "art. unic, art. 11¹ alin. (3)",
-      "quote": "echivalentă cu salariul minim net pe economie, din fondurile proprii existente în cont",
+      "text": "Minimul lunar se acordă și firmelor, iar «salariul minim net» nu are o formulă unică precizată. Lipsesc regulile pentru prima lună, conturi comune și cumulul la mai multe bănci, permițând aplicări inegale.",
+      "article": "art. 11¹ alin. (3)",
+      "quote": "accesul lunar al clientului la o sumă minimă necesară traiului zilnic echivalentă cu salariul minim net pe economie",
       "weight": 2
     },
     {
-      "text": "Nu se spune dacă suma se dă pe client, pe cont sau la fiecare bancă, dacă se aplică și firmelor, nici ce se întâmplă când contul e poprit.",
-      "article": "art. unic, art. 11¹ alin. (3)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Textul amestecă „suspendare” și „blocare”, așa că nu e clar când se aplică dreptul la suma de trai: doar la suspendarea pentru acte sau și la blocarea totală.",
-      "article": "art. unic, art. 11¹ alin. (3)",
-      "quote": "din fondurile proprii existente în cont, începând cu prima zi a aplicării blocării contului",
-      "weight": 2
-    },
-    {
-      "text": "Alin. (1) privește băncile și instituțiile financiare, dar obligațiile următoare vizează doar băncile. Clienții altor instituții financiare nu primesc aceleași garanții.",
-      "article": "art. unic, art. 11¹ alin. (1) și (3)-(6)",
-      "quote": "Instituțiile de credit și cele financiare pot suspenda temporar derularea operațiunilor unui client pentru neactualizarea datelor de identificare",
-      "weight": 2
-    },
-    {
-      "text": "Doar BNR poate da amenzi, deși multe instituții financiare sunt supravegheate de ASF sau ONPCSB. Pentru ele, legea poate rămâne fără sancțiune.",
-      "article": "art. unic, art. 11¹ alin. (7)",
-      "quote": "constituie contravenție și se sancționează cu amendă de la 50.000 lei la 500.000 lei, aplicată de Banca Națională a României",
-      "weight": 2
-    },
-    {
-      "text": "Nu se spune cum dovedește banca trimiterea notificării, nici de când curg cele 30 de zile dacă mesajele ajung la date diferite. Asta duce la dispute.",
-      "article": "art. unic, art. 11¹ alin. (1)-(2)",
-      "quote": "care nu poate fi mai mic de 30 de zile de la data comunicării",
-      "weight": 1
-    },
-    {
-      "text": "Preavizul de 30 de zile nu are excepții pentru situațiile în care legea cere restricții imediate, ceea ce creează nesiguranță pentru bănci.",
-      "article": "art. unic, art. 11¹ alin. (1)-(2)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Aceeași amendă mare se aplică pentru orice greșeală, de la un SMS netrimis la o blocare abuzivă. Regimul nu e corelat cu sancțiunile deja existente în Legea 129/2019.",
-      "article": "art. unic, art. 11¹ alin. (7)",
-      "quote": "Nerespectarea obligațiilor prevăzute la alin. (1)-(6) constituie contravenție și se sancționează cu amendă de la 50.000 lei la 500.000 lei",
+      "text": "Nu se precizează când începe termenul de 30 de zile dacă notificările ajung la date diferite și cum se dovedește comunicarea; clientul și banca pot calcula diferit momentul suspendării.",
+      "article": "art. 11¹ alin. (1)–(2)",
+      "quote": "termenul de conformare, care nu poate fi mai mic de 30 de zile de la data comunicării",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Eliminarea alin. (4)-(6), cu păstrarea raportării către ONPCSB, și rescrierea alin. (3): sumă definită clar, doar pentru persoane fizice, pe client, cu limită de timp și corelată cu obligațiile KYC.",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 17,
-    "verified": 17
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

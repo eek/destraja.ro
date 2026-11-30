@@ -1,111 +1,122 @@
 {
   "slug": "plx-365-2026",
   "billId": "Pl-x 365/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:30:16.721Z",
-  "inputHash": "25c68e8ec718",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:31:30.394Z",
+  "inputHash": "7aca2e0f6187",
   "riskScore": 4.7,
-  "summary": "O lege cu un nucleu util pentru lucrătorii din energie, slăbită de un termen vag și de un plafon de pensionare ridicat pentru toți, fără calcul de cost.",
+  "input": {
+    "textChars": 3059,
+    "memoChars": 5975,
+    "baseline": {
+      "file": "data/baseline/plx-365-2026.json",
+      "key": "bf94ce49e7dace6b",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul aduce beneficii reale lucrătorilor din sectorul cărbunelui, dar necesită corecții în mai multe prevederi privind eligibilitatea, costurile și aplicarea drepturilor.",
   "good": [
     {
-      "text": "Angajatorul care recunoaște doar o parte din munca în condiții speciale trebuie să explice în adeverință de ce. Lucrătorul poate astfel contesta mai ușor.",
-      "article": "art. I pct. 2 (art. 28 alin. (1¹))",
-      "quote": "adeverința trebuie să conțină argumentele pentru care restul activității desfășurate de angajat nu se încadrează ca loc de muncă desfășurat în condiții speciale",
+      "text": "Include expres mentenanța în condițiile speciale, extinzând protecția pentru pensionare dincolo de personalul direct implicat în producție și extracție, deja acoperit de lege.",
+      "article": "Art. I pct. 1",
+      "quote": "precum și pentru personalul implicat în mentenanță și activități asimilate",
+      "lawQuote": "pentru personalul implicat direct și nemijlocit în utilizarea procedeelor și utilajelor specifice producției energiei electrice și extracției cărbunelui",
       "weight": 3
     },
     {
-      "text": "Perioadele lucrate înainte de 2001 în grupa II în termocentrale pe cărbune revin la statutul de muncă în condiții speciale. Repară o pierdere de drepturi pentru acești lucrători.",
-      "article": "art. I pct. 5 (art. 133 alin. (4))",
-      "quote": "precum și perioada anterioară datei de 1 aprilie 2001 în care aceștia au desfășurat activități dintre cele prevăzute la art. 28 alin. (1) lit. h) în locurile de muncă încadrate conform legislației anterioare în grupa II de muncă",
-      "weight": 2
+      "text": "Crește suplimentul de punctaj pentru categoria cărbunelui și termocentralelor de la 0,50 la un punct pentru fiecare lună eligibilă, îmbunătățind pensia; nu dublează întreaga pensie.",
+      "article": "Art. I pct. 4",
+      "quote": "persoanele prevăzute la art. 28 lit. a), b) și h) beneficiază de un punct suplimentar pentru fiecare lună de stagiu de cotizare contributiv realizat în aceste condiții.",
+      "lawQuote": "0,50 puncte pentru fiecare lună în care au desfășurat activități în locuri încadrate în grupa I de muncă",
+      "weight": 3
     },
     {
-      "text": "Spune clar că intră și extracția cărbunelui și mentenanța. Reduce o parte din tratamentul diferit aplicat de angajatori pentru aceeași muncă.",
-      "article": "art. I pct. 1 (art. 28 alin. (1) lit. h))",
-      "quote": "incluzând și unitățile de extracție a cărbunelui, pentru personalul implicat direct și nemijlocit în utilizarea procedeelor și utilajelor specifice producției energiei electrice și extracției cărbunelui",
-      "weight": 2
+      "text": "Recunoaște drept condiții speciale perioadele din grupa II anterioare lui aprilie 2001 din activitățile de la lit. h), astăzi tratate drept condiții deosebite, permițând reduceri mai favorabile ale vârstei de pensionare.",
+      "article": "Art. I pct. 5",
+      "quote": "activități dintre cele prevăzute la art. 28 alin. (1) lit. h) în locurile de muncă încadrate conform legislației anterioare în grupa II de muncă.",
+      "lawQuote": "Perioadele de vechime în muncă realizate în grupa a II-a de muncă până la data de 1 aprilie 2001 constituie stagiu de cotizare în condiții deosebite",
+      "weight": 3
     },
     {
-      "text": "Dacă adeverința nu are explicații, lucrătorul poate cere angajatorului s-o refacă. Este o cale simplă de reparare, fără proces.",
-      "article": "art. I pct. 2 (art. 28 alin. (1¹))",
+      "text": "Obligă angajatorul să motiveze recunoașterea parțială a condițiilor speciale și permite cererea de revizuire când motivarea lipsește, ajutând lucrătorul să identifice și să conteste excluderea unor perioade.",
+      "article": "Art. I pct. 2",
       "quote": "În cazul în care adeverința nu conține argumentele menționate, persoana interesată poate cere angajatorului revizuirea acesteia.",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Legea intră în vigoare după 30 de zile, deci casele de pensii și angajatorii au timp să se pregătească.",
-      "article": "art. II",
-      "quote": "Prezenta lege intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial",
-      "weight": 1
+      "text": "Ridică plafonul reducerilor cumulate de la 11 la 13 ani pentru toate categoriile vizate, oferind pensionare mai devreme celor care se încadrează și în vârstele minime legale de 52/54 de ani.",
+      "article": "Art. I pct. 3",
+      "quote": "pot fi cumulate fără ca reducerea totală să fie mai mare de 13 ani.",
+      "lawQuote": "pot fi cumulate fără ca reducerea totală să fie mai mare de 11 ani.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "„Activități asimilate” nu e definit. Fiecare angajator poate decide singur cine intră, adică exact practica neunitară pe care legea spune că vrea s-o oprească.",
-      "article": "art. I pct. 1 (art. 28 alin. (1) lit. h))",
+      "text": "Nu definește „activități asimilate” și nu cere noilor beneficiari implicare directă ori un nivel de expunere; formularea permite extinderi nejustificate și încadrări diferite pentru aceeași muncă.",
+      "article": "Art. I pct. 1",
       "quote": "precum și pentru personalul implicat în mentenanță și activități asimilate",
+      "lawQuote": "pentru personalul implicat direct și nemijlocit în utilizarea procedeelor și utilajelor specifice producției energiei electrice și extracției cărbunelui",
       "weight": 3
     },
     {
-      "text": "Plafonul total de reducere a vârstei de pensionare crește la 13 ani pentru toți beneficiarii de reduceri, nu doar pentru energeticieni. Costul e mare și depășește scopul declarat.",
-      "article": "art. I pct. 3 (art. 54 alin. (2))",
-      "quote": "pot fi cumulate fără ca reducerea totală să fie mai mare de 13 ani",
+      "text": "Extinde beneficiarii, majorează punctajele și permite pensionări mai devreme, inclusiv în afara energiei, fără să indice costul și sursa de finanțare; sustenabilitatea cheltuielilor suplimentare nu este demonstrată.",
+      "article": "Art. I pct. 1 și pct. 3–5",
+      "quote": "beneficiază de un punct suplimentar pentru fiecare lună de stagiu de cotizare contributiv realizat în aceste condiții.",
+      "lawQuote": "0,50 puncte pentru fiecare lună în care au desfășurat activități în locuri încadrate în grupa I de muncă",
       "weight": 3
     },
     {
-      "text": "Cheltuielile cu pensiile cresc, dar partea disponibilă a expunerii de motive nu estimează costul și nu arată sursa de finanțare. Există risc de neconstituționalitate (art. 138 alin. (5)).",
-      "article": "art. I pct. 3-5",
-      "quote": null,
+      "text": "Acordă sectorului cărbunelui suplimentul mineritului subteran și activităților nucleare, în timp ce explozivii, turnătoriile și construcția de nave rămân la 0,50; diferența nu este legată de criterii de expunere.",
+      "article": "Art. I pct. 4",
+      "quote": "persoanele prevăzute la art. 28 lit. a), b) și h) beneficiază de un punct suplimentar",
+      "lawQuote": "persoanele prevăzute la art. 28 lit. a) și b) beneficiază de un punct suplimentar",
       "weight": 2
     },
     {
-      "text": "Bonusul pentru această categorie crește de la 0,5 la 1 punct pe lună, la fel ca pentru minerii din subteran. Alte categorii în condiții speciale rămân la 0,5, deci apare un risc de tratament inegal și costuri.",
-      "article": "art. I pct. 4 (art. 88 alin. (4))",
-      "quote": "persoanele prevăzute la art. 28 lit. a), b) și h) beneficiază de un punct suplimentar pentru fiecare lună de stagiu de cotizare contributiv",
+      "text": "Obligația nouă de motivare nu acoperă expres refuzul total sau emitenții din arhive și nu are termen de revizuire ori sancțiune proprie; protecția rămâne incompletă, deși căile generale de contestare se păstrează.",
+      "article": "Art. I pct. 2",
+      "quote": "În situația în care, prin adeverința emisă, angajatorul recunoaște doar parțial activitatea realizată la locul de muncă",
+      "lawQuote": "Dovada stagiului de cotizare asimilat în condiții speciale conform alin. (4) se face prin adeverință eliberată de angajator, deținătorul legal de arhivă",
       "weight": 2
     },
     {
-      "text": "Pentru grupa I se cere muncă pe tot programul, dar pentru grupa II cerința lipsește. Împreună cu termenul vag „asimilate”, recunoașterea retroactivă se poate extinde mult.",
-      "article": "art. I pct. 5 (art. 133 alin. (4))",
-      "quote": "pe toată durata programului normal de lucru în fiecare lună, dintre cele prevăzute la art. 28 alin. (1) lit. d) și f)-j)",
+      "text": "Pentru grupa II anterioară lui aprilie 2001 nu precizează dacă se cere lucrul pe întregul program, ca pentru grupa I; aceeași durată de expunere poate fi evaluată diferit de emitenți și casele de pensii.",
+      "article": "Art. I pct. 5",
+      "quote": "precum și perioada anterioară datei de 1 aprilie 2001 în care aceștia au desfășurat activități dintre cele prevăzute la art. 28 alin. (1) lit. h) în locurile de muncă încadrate conform legislației anterioare în grupa II de muncă.",
+      "lawQuote": "salariații au desfășurat activități, pe toată durata programului normal de lucru în fiecare lună",
       "weight": 2
     },
     {
-      "text": "Cererea de revizuire nu are termen de răspuns, nu are sancțiune pentru angajator și nu dă niciun rol casei de pensii. Nu spune nimic despre firmele desființate și arhivele lor.",
-      "article": "art. I pct. 2 (art. 28 alin. (1¹))",
-      "quote": "nu conține argumentele menționate, persoana interesată poate cere angajatorului revizuirea acesteia",
+      "text": "Extinderea la grupa II nu adaptează regula pentru respingerea asimilării: art. 133 alin. (12) prevede grupa I sau condiții normale, fără grupa II, creând riscul unei încadrări greșite la verificare.",
+      "article": "Art. I pct. 5, în raport cu art. 133 alin. (12)",
+      "quote": "în locurile de muncă încadrate conform legislației anterioare în grupa II de muncă.",
+      "lawQuote": "perioadele respective sunt valorificate ca vechime în muncă în grupa I sau, după caz, în condiții normale de muncă.",
       "weight": 2
     },
     {
-      "text": "Obligația de motivare acoperă doar recunoașterea parțială. Refuzul total și motivele existente, dar greșite, rămân fără o procedură specială.",
-      "article": "art. I pct. 2 (art. 28 alin. (1¹))",
-      "quote": "angajatorul recunoaște doar parțial activitatea realizată la locul de muncă ca fiind desfășurată în condițiile speciale",
+      "text": "Plafonul de 13 ani rămâne limitat de vârstele minime neschimbate: bărbații cu vârsta standard de 65 de ani pot obține tot maximum 11 ani de reducere, astfel că majorarea nu le aduce un avantaj.",
+      "article": "Art. I pct. 3, în raport cu art. 54 alin. (3)",
+      "quote": "pot fi cumulate fără ca reducerea totală să fie mai mare de 13 ani.",
+      "lawQuote": "Vârstele de pensionare reduse în condițiile prevăzute la alin. (2) nu pot fi mai mici de 52 de ani pentru femei și de 54 de ani pentru bărbați.",
       "weight": 2
     },
     {
-      "text": "Protecția privind motivarea adeverinței se aplică doar energeticienilor de la lit. h), nu și altor lucrători în condiții speciale care au aceeași problemă.",
-      "article": "art. I pct. 2 (art. 28 alin. (1¹))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare: la „1¹)” lipsește paranteza de deschidere, iar trimiterea „art. 28 lit.” nu conține „alin. (1)”.",
-      "article": "art. I pct. 2 și pct. 4",
-      "quote": "1¹) În situația în care, prin adeverința emisă, angajatorul recunoaște",
+      "text": "Păstrează trimiterea incompletă la literele articolului 28, fără indicarea alineatului (1); este o imprecizie de redactare deja existentă, care ar trebui corectată la modificare.",
+      "article": "Art. I pct. 4",
+      "quote": "persoanele prevăzute la art. 28 lit. a), b) și h)",
+      "lawQuote": "persoanele prevăzute la art. 28 lit. a) și b)",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Trebuie definit concret ce înseamnă „activități asimilate” și limitată creșterea plafonului la 13 ani doar la categoria de la art. 28 alin. (1) lit. h), sau scos pct. 3.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 13,
+    "verified": 13,
+    "lawChecked": 12,
+    "lawVerified": 12
   }
 }

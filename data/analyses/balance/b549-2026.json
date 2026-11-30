@@ -1,96 +1,98 @@
 {
   "slug": "b549-2026",
   "billId": "B549/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-26T11:31:08.284Z",
-  "inputHash": "2867d2a56a15",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:42:18.756Z",
+  "inputHash": "c2de65378a3f",
   "riskScore": 2.3,
-  "summary": "O lege utilă pentru românii care au muncit în străinătate, dar cu câteva scăpări tehnice și termene necorelate ușor de corectat.",
+  "input": {
+    "textChars": 3685,
+    "memoChars": 16799,
+    "baseline": {
+      "file": "data/baseline/b549-2026.json",
+      "key": "557150e2e99cd2c7",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util pentru plata pensiilor internaționale, ale cărui beneficii sunt slăbite de posibilitatea unor așteptări îndelungate și de reguli insuficient corelate.",
   "good": [
     {
-      "text": "Obligă casele de pensii să emită decizii provizorii și să plătească pensia calculabilă din actele existente, ca românii care au muncit în străinătate să nu aștepte ani fără bani.",
-      "article": "art. I pct. 1 (art. 93 alin. (1²))",
+      "text": "Obligă casele de pensii să acorde și să plătească provizoriu pensia deja dovedită, fără a aștepta toate actele străine, apoi să o recalculeze; regula expresă favorizează aplicarea unitară.",
+      "article": "Art. I pct. 1 — art. 93 alin. (1²)",
       "quote": "casa teritorială de pensii competentă emite o decizie provizorie de admitere și dispune plata drepturilor la pensie astfel stabilite, ce va avea caracter provizoriu, fără a aștepta primirea tuturor documentelor solicitate instituțiilor competente.",
       "weight": 3
     },
     {
-      "text": "Fixează un termen clar de 45 de zile de la primirea tuturor actelor din străinătate, astfel încât dosarele complete să nu mai fie ținute pe loc la casele de pensii.",
-      "article": "art. I pct. 1 (art. 93 alin. (1¹))",
-      "quote": "decizia de admitere sau de respingere a cererii se emite în termen de 45 de zile de la data primirii de către casa teritorială de pensii competentă a tuturor informațiilor și documentelor necesare",
-      "weight": 2
-    },
-    {
-      "text": "Obligă CNPP să facă reguli unitare și casele de pensii să revină periodic cu cereri către instituțiile străine, până când primesc actele necesare stabilirii pensiei.",
-      "article": "art. I pct. 3–4 (art. 123 lit. k¹ și art. 124 lit. e¹)",
+      "text": "Completează cooperarea deja prevăzută de lege cu obligația revenirilor periodice până la primirea actelor, după reguli comune pe care CNPP trebuie să le stabilească prin ordin în 30 de zile.",
+      "article": "Art. I pct. 3–4 — art. 123 lit. k¹) și art. 124 lit. e¹); Art. II",
       "quote": "asigură, cu respectarea termenelor și periodicității stabilite prin acestea, reiterarea solicitărilor adresate instituțiilor competente din alte state, până la primirea informațiilor și documentelor necesare stabilirii drepturilor de pensie;",
+      "lawQuote": "organizează cooperarea cu instituții similare din alte țări, în vederea coordonării prestațiilor de asigurări sociale din domeniul propriu de competență, pentru lucrătorii migranți;",
       "weight": 2
     },
     {
-      "text": "Stabilește un termen scurt de 30 de zile pentru ca șeful CNPP să emită procedura unitară, prevenind amânarea aplicării legii după intrarea în vigoare.",
-      "article": "art. II",
-      "quote": "în termen de 30 zile de la intrarea în vigoare a prezentei legi, președintele Casei Naționale de Pensii Publice emite ordinul privind procedura pentru aplicarea unitară",
-      "weight": 1
+      "text": "Stabilește explicit 45 de zile pentru soluționare după primirea actelor străine, un reper comun pentru casele de pensii; acum termenul general curge de la înregistrarea cererii.",
+      "article": "Art. I pct. 1 — art. 93 alin. (1¹)",
+      "quote": "decizia de admitere sau de respingere a cererii se emite în termen de 45 de zile de la data primirii de către casa teritorială de pensii competentă a tuturor informațiilor și documentelor necesare stabilirii dreptului",
+      "lawQuote": "Admiterea sau respingerea cererii de pensionare se face prin decizie emisă de casa teritorială de pensii, în termen de 45 de zile de la data înregistrării cererii.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Obligă casele de pensii să emită decizia provizorie și să plătească pensia, dar nu pune niciun termen maxim pentru asta, lăsând loc întârzierilor.",
-      "article": "art. I pct. 1 (art. 93 alin. (1²))",
-      "quote": "casa teritorială de pensii competentă emite o decizie provizorie de admitere și dispune plata drepturilor la pensie astfel stabilite, ce va avea caracter provizoriu, fără a aștepta primirea tuturor documentelor solicitate instituțiilor competente.",
+      "text": "În loc de 45 de zile de la cerere, termenul începe după primirea tuturor actelor străine, fără plafon total; solicitantul poate aștepta nedefinit, mai ales dacă pensia nu poate fi stabilită provizoriu.",
+      "article": "Art. I pct. 1 — art. 93 alin. (1¹)",
+      "quote": "a tuturor informațiilor și documentelor necesare stabilirii dreptului și solicitate instituțiilor competente ale statului/statelor indicat/indicate de solicitant în cererea de pensionare.",
+      "lawQuote": "Admiterea sau respingerea cererii de pensionare se face prin decizie emisă de casa teritorială de pensii, în termen de 45 de zile de la data înregistrării cererii.",
+      "weight": 3
+    },
+    {
+      "text": "Obligă la plata provizorie, dar nu precizează termenul pentru emiterea deciziei și dispunerea plății; raportul cu termenul general de 45 de zile rămâne neclar, ceea ce poate permite amânări.",
+      "article": "Art. I pct. 1 — art. 93 alin. (1²)",
+      "quote": "casa teritorială de pensii competentă emite o decizie provizorie de admitere și dispune plata drepturilor la pensie astfel stabilite",
+      "lawQuote": "Admiterea sau respingerea cererii de pensionare se face prin decizie emisă de casa teritorială de pensii, în termen de 45 de zile de la data înregistrării cererii.",
       "weight": 2
     },
     {
-      "text": "Trimite decizia finală la termenul din alin. (1), deja expirat când sosesc actele străine, în loc de alin. (1¹), și folosește formularea neclară «acestea se recalculează».",
-      "article": "art. I pct. 1 (art. 93 alin. (1²))",
+      "text": "Extinde prelungirea existentă de 30 de zile și asupra termenului pornit după primirea tuturor actelor; soluționarea poate dura 75 de zile, inclusiv doar pentru că solicitantul este încă asigurat.",
+      "article": "Art. I pct. 2 — art. 93 alin. (3)",
+      "quote": "Termenul prevăzut la alin. (1) și alin. (1¹) poate fi prelungit cu 30 de zile în cazul persoanelor care au calitatea de asigurat în luna solicitării",
+      "lawQuote": "Termenul prevăzut la alin. (1) poate fi prelungit cu 30 de zile în cazul persoanelor care au calitatea de asigurat în luna solicitării",
+      "weight": 2
+    },
+    {
+      "text": "Nu corelează noua regulă cu respingerea după șase luni, păstrată pentru cererile de la art. 89 alin. (4) necompletate de solicitant; pot apărea interpretări diferite privind continuarea așteptării sau respingerea.",
+      "article": "Art. I pct. 1 — art. 93 alin. (1¹) și (1²), în raport cu alin. (2) nemodificat",
+      "quote": "În aplicarea instrumentelor juridice cu caracter internațional la care România este parte, în cazul cererilor de pensionare",
+      "lawQuote": "în termen de 6 luni de la data înregistrării, cererea de pensionare se soluționează prin decizie de respingere.",
+      "weight": 2
+    },
+    {
+      "text": "Trimiterea deciziei finale la alin. (1), fără corelare explicită cu noul alin. (1¹), lasă termenul neclar; formularea „acestea se recalculează” poate trimite la documente, în loc să identifice limpede drepturile.",
+      "article": "Art. I pct. 1 — art. 93 alin. (1²), teza finală",
       "quote": "La primirea tuturor documentelor justificative necesare, acestea se recalculează și se emite decizia potrivit alin. (1).",
+      "lawQuote": "Admiterea sau respingerea cererii de pensionare se face prin decizie emisă de casa teritorială de pensii, în termen de 45 de zile de la data înregistrării cererii.",
       "weight": 2
-    },
-    {
-      "text": "Permite prelungirea cu 30 de zile și după primirea tuturor actelor din străinătate, invocând documente suplimentare, ceea ce poate duce așteptarea la 75 de zile.",
-      "article": "art. I pct. 2 (art. 93 alin. (3))",
-      "quote": "Termenul prevăzut la alin. (1) și alin. (1¹) poate fi prelungit cu 30 de zile",
-      "weight": 2
-    },
-    {
-      "text": "Formularea generală nu exclude expres cererile depuse din străinătate prevăzute la alin. (2), creând neclaritate despre care dintre cele două reguli se aplică.",
-      "article": "art. I pct. 1 (art. 93 alin. (1¹))",
-      "quote": "În aplicarea instrumentelor juridice cu caracter internațional la care România este parte, în cazul cererilor de pensionare pentru a căror soluționare este necesară valorificarea perioadelor de asigurare realizate în alte state",
-      "weight": 2
-    },
-    {
-      "text": "Termenul de 45 de zile curge abia după primirea tuturor actelor străine, fără un plafon maxim de așteptare, deci dosarul poate rămâne blocat pe termen nedefinit.",
-      "article": "art. I pct. 1 (art. 93 alin. (1¹))",
-      "quote": "decizia de admitere sau de respingere a cererii se emite în termen de 45 de zile de la data primirii de către casa teritorială de pensii competentă a tuturor informațiilor și documentelor necesare",
-      "weight": 1
-    },
-    {
-      "text": "Nu prevede expres publicarea în Monitorul Oficial a ordinului CNPP cu termenele de revenire către instituțiile străine, reducând transparența față de solicitanți.",
-      "article": "art. II",
-      "quote": "președintele Casei Naționale de Pensii Publice emite ordinul privind procedura pentru aplicarea unitară de către casele territoriale de pensii a prevederilor instrumentelor juridice cu caracter internațional la care România este parte.",
-      "weight": 1
-    },
-    {
-      "text": "Conține greșeli de scriere («elaborază», «casele territoriale») care trebuie corectate înainte de adoptare pentru rigoarea textului de lege.",
-      "article": "art. I pct. 3 și art. II",
-      "quote": "elaborază proceduri pentru aplicarea unitară de către casele territoriale de pensii a prevederilor instrumentelor juridice cu caracter internațional la care România este parte",
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Fixarea unui termen pentru decizia provizorie, corectarea trimiterii și formulării din alin. (1²), delimitarea față de alin. (2) și eliminarea prelungirii de 30 de zile pentru dosarele deja complete ar rezolva principalele probleme ale proiectului.",
+    "text": "Rescrieți art. I pct. 1–2 pentru a limita așteptarea prin termene obligatorii pentru demersuri și escaladarea întârzierilor, a fixa termenul deciziei provizorii și al dispunerii plății, a corela recalcularea și decizia finală cu alin. (1¹) și cu respingerea specială după șase luni și a permite prelungirea după completarea dosarului numai pentru operațiuni suplimentare motivate, rămânând riscul înt",
     "removes": [
       0,
       1,
       2,
-      3
+      3,
+      4
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.8
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 7,
+    "lawVerified": 7
   }
 }

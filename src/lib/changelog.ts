@@ -28,6 +28,21 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-11-27',
+    items: [
+      {
+        kind: 'schimbat',
+        title: 'Prima pagină arată ce e nou azi, la Senat și la Cameră',
+        text: 'Lângă căutare, „Ce e nou azi” arată ce s-a schimbat la proiectele din ambele camere: proiecte noi, voturi, trimiteri la cealaltă cameră, promulgări, publicări în Monitorul Oficial, analize noi și termenele care se închid. Fiecare rând are titlul pe înțeles, numărul, camera, riscul, ce s-a schimbat și data. Ordinea nu mai e doar după termen: întâi proiectele cu risc ridicat apărute sau schimbate de la ultima actualizare și cele cu risc ridicat sau moderat al căror termen se închide în cel mult 3 zile, cât încă poți trimite o opinie; apoi proiectele despre care se scrie și se vorbește (articole de presă verificate, poziții ale organizațiilor, opinii depuse pe senat.ro), apoi restul. Tot așa sunt ordonate și termenele de la „Unde poți interveni acum”, așa că un proiect nou și riscant nu mai stă la coada listei doar pentru că termenul lui e departe. Abonarea la rezumatul pe e-mail e acum chiar pe prima pagină, cu cele trei niveluri, și la sfârșitul analizei fiecărui proiect. Satul cu avizierul Senatului s-a mutat mai jos, lângă cifrele celor două camere.',
+        link: { href: '/#noutati', label: 'Ce s-a schimbat în ultima săptămână' },
+        shot: {
+          id: '2026-11-27-acasa',
+          alt: 'Prima pagină pe calculator: în stânga titlul „Stăm de strajă. Să știi ce se pregătește.”, căutarea și caseta „Primește pe e-mail ce apare nou la proiectele de lege” cu adresa, butonul „Abonează-mă” și nivelurile Toate, Moderat și ridicat, Doar ridicat; în dreapta „Ce e nou azi”: întâi B660/2026, cu risc ridicat, intrat în consultare la Senat, apoi B597/2026, cu risc ridicat, a cărui consultare se închide azi, apoi trei proiecte cu risc moderat ale căror consultări se închid în cel mult două zile.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-11-26',
     items: [
       {

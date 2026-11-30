@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import FollowLine from '@/components/alerts/FollowLine';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowLeft, ExternalLink, FileText, Megaphone } from 'lucide-react';
@@ -432,6 +433,7 @@ export default async function CameraBillPage({ params }: PageProps) {
               </div>
             </section>
             <ShareBill share={share} billId={bill.numar} builtOn={builtOn} className="mt-10" />
+            <FollowLine billId={bill.numar} className="mt-6" />
           </>
         )}
 

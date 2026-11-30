@@ -17,7 +17,9 @@
 // position_more (toate pozițiile unui proiect), news_filter (filtrul de poziție din presa unui proiect: bill_id, stance),
 // tech_details_open (un detaliu pentru programatori deschis pe /metodologie: topic), source_open (un link spre
 // codul de pe GitHub: link = repo, ai_cli, contributing, security, license_data), bill_share (butonul „Trimite” al unui
-// proiect: bill_id, channel = native, menu, whatsapp, copy; place = header, end; niciodată mesajul sau destinatarul).
+// proiect: bill_id, channel = native, menu, whatsapp, copy; place = header, end; niciodată mesajul sau destinatarul),
+// home_azi_open (un rând din „Ce e nou azi” de pe prima pagină: bill_id, from = strip, lista sau termene, tier = treapta
+// din ordine), subscribe_sent are și from (abonare, acasa).
 // Niciodată adresa de e-mail.
 
 export const GA_ID = 'G-237KQ8L2FE';

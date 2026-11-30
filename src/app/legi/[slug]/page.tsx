@@ -34,6 +34,7 @@ import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
 import RiskInfo from '@/components/bills/RiskInfo';
 import { Flags } from '@/components/bills/Flags';
 import CiteBill from '@/components/bills/CiteBill';
+import FollowLine from '@/components/alerts/FollowLine';
 import DocumentText from '@/components/bills/DocumentText';
 import { citation } from '@/lib/export';
 import BillAvize from '@/components/bills/BillAvize';
@@ -392,6 +393,7 @@ export default async function BillDetailPage({ params }: PageProps) {
         )}
 
         <ShareBill share={share} billId={bill.id} builtOn={builtOn} />
+        <FollowLine billId={bill.id} className="mt-6" />
 
         <RelatedActs acts={related} className="mt-14" />
 

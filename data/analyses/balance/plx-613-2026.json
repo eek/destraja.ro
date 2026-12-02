@@ -2,38 +2,38 @@
   "slug": "plx-613-2026",
   "billId": "Pl-x 613/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T17:57:30.533Z",
-  "inputHash": "d4b4a977c02d",
-  "riskScore": 4.7,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:07:26.502Z",
+  "inputHash": "3dea34711765",
+  "riskScore": 5.3,
   "input": {
     "textChars": 2845,
     "memoChars": 4892,
     "baseline": {
       "file": "data/baseline/plx-613-2026.json",
-      "key": "49b3f915db116ed9",
+      "key": "b1ae87a9ac3f20bd",
       "articlesShown": 2,
       "truncated": false
     }
   },
-  "summary": "Un stimulent util pentru concedii și turismul intern, dar cu impact bugetar neestimat, avantaje distribuite inegal și reguli fiscale care trebuie clarificate.",
+  "summary": "Un obiectiv util de sprijinire a turismului, dar construit cu defecte majore: impact bugetar masiv neevaluat, penalizarea firmelor fără profit și delegarea plafonului legal către Guvern.",
   "good": [
     {
-      "text": "În locul deducerii din profit, firmele pot recupera din impozit valoarea voucherelor, în limita de 20%; avantajul mai mare poate încuraja acordarea concediilor și sprijini turismul intern.",
-      "article": "art. I pct. 1–2",
-      "quote": "contribuabilii care efectuează cheltuieli cu acordarea voucherelor de vacanță, potrivit prevederilor Legii nr. 165/2018 privind acordarea biletelor de valoare, cu modificările și completările ulterioare, scad sumele aferente din impozitul pe profit datorat",
-      "lawQuote": "c) cheltuielile reprezentând tichetele de masă și vouchere de vacanță acordate de angajatori, potrivit legii;",
-      "weight": 3
-    },
-    {
-      "text": "Reducerea nu poate depăși nici valoarea voucherelor acordate, nici 20% din impozitul datorat; aceste limite restrâng costul bugetar pentru fiecare firmă.",
-      "article": "art. I pct. 2",
-      "quote": "1. valoarea totală a voucherelor de vacanță acordate angajaților în anul fiscal respectiv;\n\n2. 20% din impozitul pe profit datorat.",
+      "text": "Firmele profitabile pot scădea direct din impozitul pe profit contravaloarea voucherelor de vacanță (până la 20% din impozit), încurajând acordarea lor în mediul privat și turismul intern.",
+      "article": "art. I pct. 2, art. II (art. 24¹ alin. 1)",
+      "quote": "Angajatorii pot acorda vouchere de vacanță angajaților proprii din impozitul pe profit redus potrivit prevederilor Legii nr. 227/2015, cu modificările și completările ulterioare.",
       "weight": 2
     },
     {
-      "text": "Aplicarea începe la 1 ianuarie din anul următor publicării, evitând schimbarea tratamentului voucherelor în mijlocul anului calendaristic.",
+      "text": "Evită cumularea dublei facilități fiscale prin mutarea voucherelor din cheltuieli deductibile în nedeductibile, păstrând totodată regimul deductibil actual al tichetelor de masă.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "c) cheltuielile reprezentând tichetele de masă acordate de angajatori, potrivit legii;",
+      "lawQuote": "c) cheltuielile reprezentând tichetele de masă și vouchere de vacanță acordate de angajatori, potrivit legii;",
+      "weight": 2
+    },
+    {
+      "text": "Intrarea în vigoare de la 1 ianuarie a anului fiscal următor oferă predictibilitate firmelor și evită schimbarea regulilor fiscale în mijlocul anului.",
       "article": "art. IV",
       "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului fiscal următor publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
@@ -41,52 +41,48 @@
   ],
   "bad": [
     {
-      "text": "Reducerea poate acoperi integral valoarea voucherelor prin impozit neîncasat, inclusiv pentru beneficii acordate deja; proiectul nu estimează pierderea bugetară și nu prevede compensarea ei.",
+      "text": "Redirecționarea a până la 20% din impozitul pe profit al firmelor poate costa bugetul miliarde de lei anual, fără plafon legat de cifra de afaceri, fără fișă financiară și fără indicarea sursei de acoperire.",
       "article": "art. I pct. 2",
-      "quote": "scad sumele aferente din impozitul pe profit datorat la nivelul valorii minime dintre următoarele:",
+      "quote": "contribuabilii care efectuează cheltuieli cu acordarea voucherelor de vacanță, potrivit prevederilor Legii nr. 165/2018 privind acordarea biletelor de valoare, cu modificările și completările ulterioare, scad sumele aferente din impozitul pe profit datorat",
       "weight": 3
     },
     {
-      "text": "Voucherele devin integral nedeductibile, fără report prevăzut pentru partea necreditată: firmele cu pierderi ori impozit mic pot pierde avantajul actual; microîntreprinderile nu primesc noul credit.",
-      "article": "art. I pct. 1–2",
-      "quote": "h¹) cheltuielile reprezentând voucherele de vacanță, acordate de angajatori, potrivit legii;",
+      "text": "Scoate voucherele din cheltuielile deductibile și le face nedeductibile fără reportare: firmele pe pierdere rămân fără avantaj, cele cu profit mic plătesc impozit mai mare, iar microîntreprinderile sunt excluse.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "cheltuielile reprezentând voucherele de vacanță, acordate de angajatori, potrivit legii;",
       "lawQuote": "c) cheltuielile reprezentând tichetele de masă și vouchere de vacanță acordate de angajatori, potrivit legii;",
       "weight": 3
     },
     {
-      "text": "Plafonul și condițiile sunt lăsate Guvernului fără delimitare față de plafonul legal de șase salarii minime; delegarea face neclară întinderea facilității și riscă să mute reguli esențiale din lege în norme.",
-      "article": "art. II, art. 24¹ alin. (3)",
-      "quote": "Condițiile, plafonul anual și procedura de aplicare se stabilesc prin Normele metodologice de aplicare a Legii nr. 227/2015 privind Codul fiscal",
+      "text": "Lasă Guvernului, prin hotărâre (HG 1/2016), să fixeze condițiile și plafonul anual, deși art. 24 alin. (3) stabilește deja 6 salarii minime; normele vin în 60 de zile după intrarea în vigoare, blocând aplicarea inițială.",
+      "article": "art. II (art. 24¹ alin. 3), art. III",
+      "quote": "Condițiile, plafonul anual și procedura de aplicare se stabilesc prin Normele metodologice de aplicare a Legii nr. 227/2015 privind Codul fiscal, aprobate prin Hotărârea Guvernului nr. 1/2016",
       "lawQuote": "Nivelul maxim al sumei care poate fi acordată unui angajat în decursul unui an fiscal sub forma voucherelor de vacanță este de 6 salarii de bază minime brute pe țară garantate în plată.",
       "weight": 3
     },
     {
-      "text": "Baza plafonului și ordinea față de alte reduceri fiscale sunt insuficient precizate; formula „din impozitul pe profit redus” confundă plata voucherelor cu recuperarea ulterioară a costului prin impozit.",
-      "article": "art. I pct. 2; art. II, art. 24¹ alin. (1)",
-      "quote": "Angajatorii pot acorda vouchere de vacanță angajaților proprii din impozitul pe profit redus",
+      "text": "Nu clarifică dacă limita de 20% se calculează din impozitul pe profit înainte de scădere și nici ordinea sau cumulul cu alte credite fiscale (precum sponsorizările, care au tot pragul de 20%).",
+      "article": "art. I pct. 2",
+      "quote": "scad sumele aferente din impozitul pe profit datorat la nivelul valorii minime dintre următoarele",
       "weight": 2
     },
     {
-      "text": "Intrarea în vigoare la următorul 1 ianuarie poate lăsa puțin timp de pregătire, iar termenul pentru norme expiră abia după încă 60 de zile; noul regim poate începe fără clarificările necesare.",
-      "article": "art. III–IV",
-      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi Guvernul, la propunerea Ministerului Finanțelor, va modifica în mod corespunzător Normele metodologice",
+      "text": "Trimiterea generică la regimul fiscal al „veniturilor salariale”, fără a menționa regulile specifice biletelor de valoare, riscă să creeze dispute privind scutirile actuale de contribuții (CAS și CAM) ale angajaților.",
+      "article": "art. II (art. 24¹ alin. 2)",
+      "quote": "Voucherele de vacanță acordate potrivit alin. (1) se supun regimului fiscal prevăzut de legislația fiscală în vigoare pentru veniturile salariale.",
       "weight": 2
+    },
+    {
+      "text": "Redactare imprecisă: art. 24¹ alin. (1) vorbește impropriu despre acordarea voucherelor „din impozitul pe profit redus”, iar art. I repetă formula „cu modificările și completările ulterioare” în aceeași frază.",
+      "article": "art. I, art. II (art. 24¹ alin. 1)",
+      "quote": "Articolul 25 din Legea nr.227/2015 privind Codul fiscal, cu modificările și completările ulterioare, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare",
+      "weight": 1
     }
   ],
-  "fix": {
-    "text": "Păstrați deducerea părții necreditate și extindeți creditul la microîntreprinderi, cu impact bugetar compensat, report și calcul clar; în art. II fixați plafonul și condițiile esențiale prin lege.",
-    "removes": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2
-  },
+  "fix": null,
   "quotes": {
-    "checked": 8,
-    "verified": 8,
+    "checked": 9,
+    "verified": 9,
     "lawChecked": 3,
     "lawVerified": 3
   }

@@ -1,0 +1,181 @@
+{
+  "slug": "plx-737-2026",
+  "billId": "PL-x 737/2026",
+  "updatedAt": "2026-12-02T08:17:03.049Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L514FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Interzicerea rețelelor sociale pentru copiii sub 15 ani și verificarea obligatorie a vârstei",
+      "summaryTlDr": "Scopul, protejarea copiilor, este legitim și susținut de date solide, iar copiii și părinții nu pot fi sancționați. Totuși, textul are definiții deschise, amenzi minime de 0,5% din cifra de afaceri globală pentru obligații vagi și un conflict serios cu dreptul UE. Din acest motiv, riscă să lovească mai ales platformele mici, în timp ce marile platforme scapă de sancțiunile naționale.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/30/7/se833.pdf",
+      "source": "cdep.ro",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Fără rețele sociale sub 15 ani: verificarea vârstei devine obligatorie pentru toți utilizatorii",
+      "summaryTlDr": "Scopul e legitim și răspunderea cade corect doar pe platforme, nu pe copii sau părinți. Textul intră însă în coliziune cu dreptul UE (DSA, principiul țării de origine, TRIS), are trimiteri greșite și amenzi minime rigide, iar asta îl expune la inaplicabilitate și la contestații.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără modificări de fond",
+      "summary": "Proiectul a trecut de Senat prin adoptare tacită, în forma inițială. Textul diferă doar prin antet și greșeli de scanare, deci riscurile și garanțiile pentru cetățeni și firme au rămas aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Amendă 0,5%-2% din cifra de afaceri globală, fără plafon și fără regim pentru IMM-uri",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Pentru platformele foarte mari, interdicția sub 15 ani nu are sancțiune națională",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Verificare de vârstă obligatorie pentru toți utilizatorii, inclusiv adulți, afectând anonimatul",
+            "major": true,
+            "article": "art. 2, art. 4, art. 6"
+          },
+          {
+            "text": "Obligații vagi privind accesul progresiv, sancționate cu amenzi foarte mari",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Încălcarea obligațiilor privind conturile existente și notificările nu este contravenție",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Conținutul cu risc grav, eliminabil prin ordin, e definit prin instrumente UE neobligatorii",
+            "major": true,
+            "article": "art. 1, art. 8"
+          },
+          {
+            "text": "Condiția privind algoritmii se aplică „după caz”, deși condițiile sunt numite cumulative",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Lista conținutului cu risc pentru minori este deschisă, fără limite clare",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Trimitere greșită la art. 52-54 DSA pentru amenzile Comisiei",
+            "major": false,
+            "article": "art. 9"
+          },
+          {
+            "text": "Alineatul (6) apare de două ori în articolul privind sancțiunile",
+            "major": false,
+            "article": "art. 9"
+          }
+        ],
+        "good": [
+          {
+            "text": "Minorii și părinții nu pot fi sancționați; răspund doar furnizorii",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Suspendarea serviciului poate fi dispusă și ridicată doar de instanță",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Pentru minori: conturi private implicit, fără publicitate țintită și mesaje de la necunoscuți",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Excluse: mesageria privată, serviciile educaționale, medicale și platformele enciclopedice nonprofit",
+            "major": true,
+            "article": "art. 11"
+          },
+          {
+            "text": "Termen de conformare de până la 30 de zile înainte de sancțiuni",
+            "major": false,
+            "article": "art. 8"
+          },
+          {
+            "text": "Ordinele de eliminare se limitează la conținut cu risc grav, proporțional",
+            "major": false,
+            "article": "art. 8"
+          },
+          {
+            "text": "Mecanisme gratuite de notificare, termen de 48 de ore și contestare internă",
+            "major": false,
+            "article": "art. 7"
+          },
+          {
+            "text": "Verificarea vârstei trebuie să respecte minimizarea datelor și GDPR",
+            "major": false,
+            "article": "art. 4, art. 6"
+          },
+          {
+            "text": "Criterii clare pentru individualizarea amenzii: gravitate, durată, cooperare",
+            "major": false,
+            "article": "art. 9"
+          },
+          {
+            "text": "Raport anual și evaluare a impactului după 2 ani",
+            "major": false,
+            "article": "art. 12, art. 13"
+          },
+          {
+            "text": "Intrare în vigoare la 6 luni de la publicare",
+            "major": false,
+            "article": "art. 15"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 6,
+        "removed": 5,
+        "same": 0.95
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "98d0443260cf8225",
+        "b": "02af02a5b52aa62f",
+        "findings": "efb4a3f2cf6c7ab8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T08:17:03.049Z"
+    }
+  ]
+}

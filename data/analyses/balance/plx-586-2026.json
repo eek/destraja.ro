@@ -2,104 +2,83 @@
   "slug": "plx-586-2026",
   "billId": "Pl-x 586/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T17:50:00.418Z",
-  "inputHash": "855ef86aa247",
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:06:50.807Z",
+  "inputHash": "9c86a4f51fe1",
   "riskScore": 5.3,
   "input": {
     "textChars": 2757,
     "memoChars": 3839,
     "baseline": {
       "file": "data/baseline/plx-586-2026.json",
-      "key": "36f9a8a41513bf34",
+      "key": "dfca5d67e996c01a",
       "articlesShown": 4,
       "truncated": false
     }
   },
-  "summary": "Un ajutor facultativ pentru carburant, cu beneficii reale pentru salariați, dar cu scutiri fiscale prea largi și reguli care trebuie corectate.",
+  "summary": "O idee de sprijin pentru mobilitate, dar redactată haotic de la titlu până la ultimul articol, cu coliziuni în Codul fiscal și risc mare de salarii mascate.",
   "good": [
     {
-      "text": "Angajatorii pot acorda până la 1.500 lei lunar pentru carburant, cu scutiri fiscale, reducând cheltuielile beneficiarilor inclusiv cu naveta. Este un beneficiu facultativ, nu un drept automat.",
-      "article": "art. I, noul art. 14¹ alin. (1)–(2); art. II",
+      "text": "Acordarea tichetelor este opțională și plafonată la 1.500 lei/lună, oferind angajatorilor un instrument suplimentar de sprijin pentru costurile cu carburantul, fără a impune firmelor o cheltuială sau o taxă obligatorie.",
+      "article": "Art. I, art. 14¹ alin. (1)-(2)",
       "quote": "Angajatorii pot acorda salariaților tichete de combustibil, lunar, în condițiile prezentei legi.",
-      "weight": 3
-    },
-    {
-      "text": "Folosirea exclusiv pentru carburant și interdicția preschimbării în numerar limitează deturnarea tichetelor către alte cumpărături.",
-      "article": "art. I, noul art. 14¹ alin. (4)–(5)",
-      "quote": "Este interzisă preschimbarea tichetelor de combustibil în numerar sau utilizarea acestora pentru alte scopuri.",
       "weight": 2
     },
     {
-      "text": "Noua categorie trebuie emisă electronic de unități autorizate, ceea ce facilitează urmărirea plăților și controlul emiterii.",
-      "article": "art. I pct. 3, noul art. 26 alin. (2)",
-      "quote": "Tichetele de combustibil sunt emise de unități autorizate, în format electronic în condițiile legii.",
+      "text": "Tichetele pot fi emise doar în format electronic de unități autorizate și folosite exclusiv pentru carburant auto, fiind interzisă transformarea lor în numerar sau utilizarea în alte scopuri, ceea ce limitează abuzurile.",
+      "article": "Art. I, art. 14¹ alin. (4)-(5) și pct. 3",
+      "quote": "Este interzisă preschimbarea tichetelor de combustibil în numerar sau utilizarea acestora pentru alte scopuri.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Scutirea poate acoperi 18.000 lei anual inclusiv pentru consum personal, fără condiția suplimentării salariului. Poate încuraja înlocuirea majorărilor salariale și reduce încasările publice, fără estimarea costului.",
-      "article": "art. I, noul art. 2 alin. (1) lit. f) și art. 14¹ alin. (2); art. II",
-      "quote": "bilete de valoare acordate salariaților pentru acoperirea cheltuielilor cu carburantul auto utilizat în scop personal sau profesional.",
-      "weight": 3
-    },
-    {
-      "text": "Introduce încă o literă g), deși aceasta scutește deja anumite cheltuieli de navetă între localități. Rezultă două norme cu aceeași adresă; scutirea existentă nu este abrogată expres.",
-      "article": "art. II pct. 1",
+      "text": "Introduce lit. g) la art. 76 alin. (4) din Codul fiscal, dar lit. g) există deja și scutește de impozit naveta între localități. Coliziunea de numerotare creează blocaj juridic și riscă să afecteze o scutire existentă.",
+      "article": "Art. II pct. 1",
       "quote": "La art.76 alin.(4), după litera f) se introduce lit.g):",
-      "lawQuote": "g) contravaloarea cheltuielilor de deplasare pentru transportul între localitatea în care angajații își au reședința și localitatea unde se află locul de muncă al acestora,",
+      "lawQuote": "g) contravaloarea cheltuielilor de deplasare pentru transportul între localitatea în care angajații își au reședința și localitatea unde se află locul de muncă al acestora",
       "weight": 3
     },
     {
-      "text": "Emiterea tichetelor de combustibil este introdusă în articolul despre voucherele de vacanță. Trimiterea generică la celelalte bilete lasă neclar ce reguli specifice se aplică noii categorii.",
-      "article": "art. I pct. 3 și noul art. 14¹ alin. (3)",
-      "quote": "Tichetele de combustibil se acordă în aceleași condiții generale aplicabile celorlalte categorii de bilete de valoare.",
+      "text": "Scutirea de impozit și contribuții până la 1.500 lei/lună, inclusiv pentru uz personal (deși naveta e deja scutită), încurajează mascarea salariilor în tichete, lovește bugetul fără finanțare și scade pensiile angajaților.",
+      "article": "Art. I pct. 2 și art. 14¹, Art. II pct. 1-2",
+      "quote": "tichete de combustibil - bilete de valoare acordate salariaților pentru acoperirea cheltuielilor cu carburantul auto utilizat în scop personal sau profesional.",
+      "lawQuote": "contravaloarea transportului la și de la locul de muncă al salariatului, acordate de angajator pentru salariații proprii",
+      "weight": 3
+    },
+    {
+      "text": "Modifică doar art. 142 (pensii), dar scrie generic „contribuții sociale” cu o dublă negație, fără să clarifice sănătatea (CASS), contribuția de muncă, deductibilitatea sau plafonul exact. Va genera litigii cu ANAF.",
+      "article": "Art. II pct. 2",
+      "quote": "„(x¹) contravaloarea tichetelor de combustibil acordate în condițiile legii nu se cuprinde în baza de calcul al contribuțiilor sociale obligatorii, în limita plafonului prevăzut.”",
+      "lawQuote": "Nu se cuprind în baza lunară de calcul al contribuțiilor de asigurări sociale următoarele:",
+      "weight": 3
+    },
+    {
+      "text": "Emiterea tichetelor e lipită ca alin. (2) la art. 26, care privește strict mențiunile obligatorii ale voucherelor de vacanță. Lipsesc regulile pentru benzinării afiliate, perioada de valabilitate, mențiunile pe card și sancțiunile.",
+      "article": "Art. I pct. 3, art. 14¹",
+      "quote": "(2) Tichetele de combustibil sunt emise de unități autorizate, în format electronic în condițiile legii.",
       "lawQuote": "Fiecare voucher de vacanță este valabil numai dacă are înscrise pe suportul electronic sau stocate într-un alt mod în acesta, următoarele mențiuni:",
       "weight": 2
     },
     {
-      "text": "Sumele exceptate de la CAS nu generează puncte de pensie. Dacă tichetele înlocuiesc salariu sau majorări, pensia viitoare poate fi mai mică decât pentru plata salarială; vechimea nu dispare automat.",
-      "article": "art. II pct. 2",
-      "quote": "contravaloarea tichetelor de combustibil acordate în condițiile legii nu se cuprinde în baza de calcul al contribuțiilor sociale obligatorii, în limita plafonului prevăzut.",
-      "lawQuote": "Nu se cuprind în baza lunară de calcul al contribuțiilor de asigurări sociale următoarele:",
+      "text": "Legea intră în vigoare în 30 de zile, fără derogare de la regula de 6 luni a Codului fiscal (art. 4). Termenul este prea scurt pentru norme de aplicare, autorizarea emitenților și adaptarea contabilității firmelor.",
+      "article": "Art. III",
+      "quote": "Prezenta lege intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 2
     },
     {
-      "text": "Favorizează fiscal alimentarea automobilelor inclusiv pentru deplasări personale, fără condiții de mediu. Poate încuraja consumul de carburant, traficul și poluarea.",
-      "article": "art. I, noul art. 2 alin. (1) lit. f) și art. 14¹ alin. (4); art. II",
-      "quote": "bilete de valoare acordate salariaților pentru acoperirea cheltuielilor cu carburantul auto utilizat în scop personal sau profesional.",
-      "weight": 2
-    },
-    {
-      "text": "Facilitatea fiscală nu este condiționată de venitul salariatului sau de nevoia de navetă. Avantajează și consumul personal, iar salariații care nu folosesc carburant nu pot utiliza acest sprijin.",
-      "article": "art. I, noul art. 2 alin. (1) lit. f); art. II",
-      "quote": "bilete de valoare acordate salariaților pentru acoperirea cheltuielilor cu carburantul auto utilizat în scop personal sau profesional.",
-      "weight": 2
-    },
-    {
-      "text": "Titlul indică greșit Codul fiscal ca Legea nr. 227/2025, deși art. II indică anul corect, 2015. Art. I repetă numărul 2, îngreunând identificarea modificărilor.",
-      "article": "titlu; art. I, cele două puncte numerotate 2",
+      "text": "Titlul modifică inexistenta „Lege nr. 227/2025” (Codul fiscal e 227/2015), Art. I are două puncte numerotate „2.”, iar modificarea art. 2 alin. (1) e spartă inutil în două puncte, cu scăpări de redactare.",
+      "article": "Titlu, Art. I pct. 1-2",
       "quote": "pentru modificarea și completarea Legii nr.165/2018 privind acordarea biletelor de valoare și modificarea Legii nr.227/2025 – Codul fiscal",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Eliminați cele două scutiri din art. II: rămâne un beneficiu facultativ cu taxare obișnuită, dar persistă neclaritățile de aplicare, erorile de redactare și încurajarea consumului auto.",
-    "removes": [
-      0,
-      1,
-      3,
-      5
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10,
-    "lawChecked": 3,
-    "lawVerified": 3
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

@@ -2,73 +2,76 @@
   "slug": "plx-417-2026",
   "billId": "Pl-x 417/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T16:49:06.457Z",
-  "inputHash": "fe5e0c20f2bf",
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:09:32.682Z",
+  "inputHash": "0b8a8eef68e9",
   "riskScore": 5,
   "input": {
     "textChars": 8917,
     "memoChars": 2923,
     "baseline": {
       "file": "data/baseline/plx-417-2026.json",
-      "key": "ada5c7f06e18a6fd",
+      "key": "d5e101ba17f01281",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O măsură utilă de lichiditate pentru unele ferme, afectată de lipsa condiționării europene și de reguli de aplicare insuficient de clare.",
+  "summary": "O măsură cu scop util pentru fermierii plătitori de TVA, dar neaplicabilă legal fără acordul UE și redactată vag.",
   "good": [
     {
-      "text": "Pentru cumpărătorii cu drept integral de deducere, elimină avansarea TVA la echipamentele eligibile, eliberând bani pentru investiții și reducând dezavantajul achizițiilor interne față de cele intracomunitare.",
-      "article": "art. unic – art. 331 alin. (2) lit. m)",
-      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
-      "weight": 3
+      "text": "Fermierii plătitori de TVA care cumpără din țară tractoare și utilaje agricole noi nu mai blochează bani în TVA, evitând așteptarea rambursărilor de la stat.",
+      "article": "art. unic",
+      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
+      "weight": 2
+    },
+    {
+      "text": "Elimină avantajul de lichiditate al facturării din străinătate față de cumpărarea din România, ceea ce poate ajuta distribuitorii locali să vândă direct în țară.",
+      "article": "art. unic",
+      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Fără o derogare UE aplicabilă, taxarea inversă pentru aceste utilaje contravine Directivei TVA: bunurile nu intră în listele generale permise, iar proiectul nu condiționează aplicarea de autorizarea Consiliului UE.",
-      "article": "art. unic – art. 331 alin. (2) lit. m)",
-      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
+      "text": "Încalcă Directiva TVA (2006/112/CE): tractoarele și utilajele agricole nu sunt pe lista bunurilor cu taxare inversă și necesită derogare prealabilă de la Consiliul UE.",
+      "article": "art. unic",
+      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
       "weight": 3
     },
     {
-      "text": "Nu delimitează «utilaje agricole» și «noi» prin definiții sau clasificări precise. Bunurile demonstrative, recondiționate ori multifuncționale pot genera încadrări diferite și corecții fiscale pentru ambele părți.",
-      "article": "art. unic – art. 331 alin. (2) lit. m), raportat la alin. (4) existent",
-      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
+      "text": "Nu definește «utilaje agricole» ori «noi» și nu trimite la coduri NC, spre deosebire de cereale (lit. c); cum legea trage la răspundere ambele părți, greșelile aduc penalități.",
+      "article": "art. unic",
+      "quote": "Alin (2) – m) livrările interne de tractoare și utilaje agricole noi.",
       "lawQuote": "De aplicarea prevederilor prezentului articol sunt responsabili atât furnizorii, cât și beneficiarii.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Nu stabilește o dată amânată de aplicare care să respecte intervalul de șase luni prevăzut de art. 4 din Codul fiscal; intrarea în vigoare după regula generală poate obliga firmele să adapteze rapid facturarea.",
-      "article": "art. unic – lipsa unei dispoziții privind intrarea în vigoare",
+      "text": "Nu prevede termen de intrare în vigoare, aplicându-se în 3 zile contra regulii de 6 luni din Codul fiscal, și nu reglementează avansurile cu TVA ori contractele de leasing.",
+      "article": "art. unic",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Blocajele de numerar și rambursările TVA se pot muta către furnizori. Impactul net asupra fluxurilor bugetare nu este cuantificat; cele 2 milioane EUR invocate provin din ipoteze despre impozitarea profitului.",
-      "article": "art. unic – art. 331 alin. (2) lit. m)",
-      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
+      "text": "Lipsește evaluarea impactului asupra încasărilor de TVA, iar producătorii locali care cumpără materiale cu TVA și vând fără TVA ar prelua ei povara cererilor de rambursare.",
+      "article": "art. unic",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "Păstrează condiția existentă ca ambele părți să fie înregistrate în scopuri de TVA. Fermierii neînregistrați continuă să plătească TVA furnizorului și nu primesc avantajul de numerar promis fermierilor în general.",
-      "article": "art. unic – art. 331 alin. (2) lit. m), raportat la alin. (1) existent",
-      "quote": "m) livrările interne de tractoare și utilaje agricole noi.",
-      "weight": 2
+      "text": "Taxarea inversă se aplică doar între firme plătitoare de TVA, astfel că micii agricultori neînregistrați în scopuri de TVA plătesc taxa normal și nu primesc sprijin.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Erori de tehnică legislativă: anunță că «modifică și completează» legea, deși face doar o completare, omite trimiterea la modificările ulterioare ale Codului fiscal și are greșeli de redactare.",
+      "article": "art. unic",
+      "quote": "se modifică si se completeaza cu o nouă literă, litera m), care va avea următorul cuprins:",
+      "weight": 1
     }
   ],
-  "fix": {
-    "text": "Condiționați aplicarea de o derogare UE valabilă, delimitați bunurile și caracterul «nou» și stabiliți un termen conform art. 4 din Codul fiscal; rămân accesul limitat la persoanele înregistrate în scopuri de TVA și posibila mutare a blocajelor către furnizori.",
-    "removes": [
-      0,
-      1,
-      2
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
     "checked": 5,
     "verified": 5,

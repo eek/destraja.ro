@@ -1,0 +1,156 @@
+{
+  "slug": "plx-738-2026",
+  "billId": "PL-x 738/2026",
+  "updatedAt": "2026-12-02T08:19:55.856Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L522FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Sume fixe pentru revoluționari și sedii ieftine sau gratuite pentru asociațiile lor",
+      "summaryTlDr": "Este prezentat ca o majorare reparatorie, dar textul e mai degrabă dezordonat: suprapune sume fixe peste indemnizațiile calculate acum prin coeficienți și poate chiar să le scadă. În plus, deschide calea vânzării de imobile publice sub prețul pieței, cu scutiri de taxe locale și fără fișă financiară.",
+      "scores": {
+        "agy": 8,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/30/8/se836.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Sume fixe pentru revoluționari și sedii gratuite, cumpărabile ieftin, pentru asociațiile lor",
+      "summaryTlDr": "Proiectul e prezentat ca o majorare, dar înlocuiește formula legată de câștigul salarial mediu cu sume fixe indexate doar cu inflația și intră în conflict cu alineatele care rămân în vigoare. La sedii, permite vânzarea de bunuri publice la o valoare fiscală inaplicabilă, impune obligații nefinanțate autorităților locale și nu are fișă financiară. Intenția e legitimă, dar redactarea e defectuoasă și costurile nu sunt asumate.",
+      "scores": {
+        "agy": 8,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul, fără modificări de fond față de forma inițiatorului",
+      "summary": "Forma adoptată de Senat, tacit, prin depășirea termenului, are același conținut ca forma inițiatorului. Diferențele sunt doar de redactare: antet, greșeli de scriere corectate sau introduse, paragrafe unite. Riscurile și beneficiile rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Sumele fixe se suprapun cu coeficienții pentru răniți și reținuți; cumulul e neclar",
+            "major": true,
+            "article": "art. I pct. 1 (art. 4 alin. (4))"
+          },
+          {
+            "text": "Suma fixă de 5000 lei poate fi sub indemnizația actuală pentru pct. 3",
+            "major": true,
+            "article": "art. I pct. 1 (art. 4 alin. (4))"
+          },
+          {
+            "text": "Dispare condiția noilor certificate; beneficiul poate ajunge la titluri nereconfirmate",
+            "major": true,
+            "article": "art. I pct. 1 (art. 4 alin. (4))"
+          },
+          {
+            "text": "Trimiterea la pct. 4 de la lit. b) poate fi goală dacă punctul nu există",
+            "major": true,
+            "article": "art. I pct. 1 (art. 4 alin. (4))"
+          },
+          {
+            "text": "Indexarea poate prinde și indemnizațiile pe coeficienți, deci dublă actualizare",
+            "major": true,
+            "article": "art. I pct. 2 (art. 4 alin. (4¹))"
+          },
+          {
+            "text": "Indexarea cu inflația poate crește mai lent decât formula legată de salariul mediu",
+            "major": true,
+            "article": "art. I pct. 2 (art. 4 alin. (4¹))"
+          },
+          {
+            "text": "Sedii publice date gratuit pe termen nelimitat, fără distincție domeniu public/privat",
+            "major": true,
+            "article": "art. I pct. 3 (art. 13 alin. (4))"
+          },
+          {
+            "text": "Sediile pot fi cumpărate la valoarea impozabilă, de regulă sub prețul pieței",
+            "major": true,
+            "article": "art. I pct. 3 (art. 13 alin. (4))"
+          },
+          {
+            "text": "Autoritățile sunt obligate să ofere imediat alt sediu pentru cel pierdut",
+            "major": true,
+            "article": "art. I pct. 3 (art. 13 alin. (5))"
+          },
+          {
+            "text": "Scutire de impozite locale pentru sedii, fără evaluarea impactului asupra bugetelor locale",
+            "major": true,
+            "article": "art. I pct. 4 (art. 13 alin. (7))"
+          },
+          {
+            "text": "Nu se datorează chirie până la soluționarea cererii de atribuire a sediului",
+            "major": true,
+            "article": "art. I pct. 4 (art. 13 alin. (8))"
+          },
+          {
+            "text": "Majorarea invocată în expunerea de motive nu este cuantificată",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Sume lunare clare și ușor de verificat, aplicabile din 1 ianuarie 2027",
+            "major": true,
+            "article": "art. I pct. 1 (art. 4 alin. (4))"
+          },
+          {
+            "text": "Indexare anuală din oficiu cu inflația, care protejează puterea de cumpărare",
+            "major": true,
+            "article": "art. I pct. 2 (art. 4 alin. (4¹))"
+          },
+          {
+            "text": "Termen de 60 de zile pentru atribuirea sediilor după depunerea cererii",
+            "major": false,
+            "article": "art. I pct. 4 (art. 13 alin. (8))"
+          },
+          {
+            "text": "Normele metodologice trebuie actualizate în 30 de zile de la intrarea în vigoare",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 7,
+        "removed": 5,
+        "same": 0.67
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "ae85d1aa791d7b4c",
+        "b": "7066c5fc8e5e49b0",
+        "findings": "853fc516622c47e3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T08:19:55.856Z"
+    }
+  ]
+}

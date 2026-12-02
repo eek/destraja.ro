@@ -2,173 +2,119 @@
   "slug": "plx-307-2026",
   "billId": "PL-x 307/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T16:14:06.402Z",
-  "inputHash": "996f44e0058a",
-  "riskScore": 5.3,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T08:59:52.519Z",
+  "inputHash": "1f99f87cd9f0",
+  "riskScore": 5.7,
   "input": {
     "textChars": 19693,
     "memoChars": 30626,
     "baseline": {
       "file": "data/baseline/plx-307-2026.json",
-      "key": "d01333afdfd60968",
+      "key": "6ffac7254fc4bdef",
       "articlesShown": 8,
       "truncated": false
     }
   },
-  "summary": "O lege de aprobare a unor măsuri deja aplicabile, cu simplificări fiscale utile, dar și cu mai multe restrângeri importante pentru contribuabili și firme.",
+  "summary": "O ordonanță cu multe corecții fiscale utile, dar viciată de restricții excesive la cesiunea părților sociale, suspendarea transparenței riscului fiscal și reguli dure de comunicare și garantare.",
   "good": [
     {
-      "text": "Pentru GPL și păcură, reduce garanția de la 2,5 milioane la 250.000 lei și elimină pragul de active proprii. Operatorii supuși garanției mari nu mai constituie și garanția mică.",
-      "article": "art. II pct. 16, art. 435 alin. (3¹⁴), (3¹⁵) și (3¹⁷) Cod fiscal",
-      "quote": "Fac excepție de la alin. (3¹⁵), operatorii economici cărora le revin obligațiile prevăzute la alin. (3¹⁴).",
-      "lawQuote": "Fac excepție de la alin. (3^15) operatorii economici cărora le revin obligațiile prevăzute la alin. (3^14).",
-      "weight": 2
-    },
-    {
-      "text": "Elimină încadrarea automată la risc fiscal pentru autorizarea recentă. Întârzierea relevantă crește de la 5 la 15 zile și privește numai declarațiile de impunere, reducând clasificările excesive.",
-      "article": "art. II pct. 7–8, art. 367 alin. (1³) Cod fiscal",
+      "text": "Elimină încadrarea automată la risc fiscal ridicat pentru firmele autorizate în ultimele 12 luni și crește pragul de întârziere de la 5 la 15 zile, aplicându-l doar declarațiilor de impunere, protejând operatorii corecți la reautorizare.",
+      "article": "art. II pct. 7 și 8 (art. 367 alin. (1^3) Cod fiscal)",
       "quote": "care în ultimele 12 luni au depuis declarațiile de impunere cu o întârziere mai mare de 15 zile de la termenul legal",
+      "weight": 3
+    },
+    {
+      "text": "Reduce garanția angro pentru GPL și păcură de la 2,5 milioane la 250.000 lei, elimină obligația de active fixe pentru acestea și scutește de dubla garantare operatorii care vând și carburanți.",
+      "article": "art. II pct. 16 (art. 435 alin. (3^15) și (3^17) Cod fiscal)",
+      "quote": "care doresc să distribuie și să comercializeze angro produse energetice - gaz petrolier lichefiat, păcură, băuturi alcoolice și tutun prelucrat au obligația să constituie o garanție de 250.000 lei",
       "weight": 2
     },
     {
-      "text": "Leagă cele 36 de luni de plată anticipată a accizelor de prima autorizare. Reautorizarea obligatorie nu repornește termenul și nu prelungește această presiune asupra banilor firmei.",
-      "article": "art. III pct. 1, art. 345 alin. (3⁵) Cod fiscal",
-      "quote": "în primele 36 de luni de la obținerea pentru prima dată a autorizației",
-      "lawQuote": "în primele 36 de luni de la obținerea pentru prima dată a autorizației",
+      "text": "Scutește micii producători de vinuri liniștite de atestatul angro pentru vânzarea producției proprii și clarifică faptul că plata anticipată a accizelor pe 36 de luni se aplică doar la prima autorizare, nu și la reautorizare.",
+      "article": "art. III pct. 1–3 (art. 345 alin. (3^5) și art. 435 alin. (5)–(5^1) Cod fiscal)",
+      "quote": "au obligația de a obține atestatul de distribuție și comercializare angro numai în cazul în care comercializează produse accizabile altele decât cele din producția proprie.",
       "weight": 2
     },
     {
-      "text": "Limitează autorizarea importatorilor la produsele enumerate. Antrepozitarii sunt scutiți de înregistrarea la export, iar antrepozitarii și expeditorii înregistrați, de autorizarea și garanția de import.",
-      "article": "art. II pct. 4–5 și 11–13",
+      "text": "Restrânge autorizarea de importator și exportator doar la produsele accizabile vizate expres, scutește antrepozitarii și expeditorii de duble garanții și introduce o perioadă tranzitorie care previne blocarea firmelor.",
+      "article": "art. II pct. 4, 5, 11–13 și 17",
       "quote": "Operatorii economici care dețin calitatea de antrepozitari autorizați și/sau expeditori înregistrați nu intră sub incidența alin. (1) și nu au obligația depunerii garanției prevăzute la art. 391 alin. (1).",
       "weight": 2
     },
     {
-      "text": "Permite noilor categorii obligate la autorizare să continue activitatea până la soluționarea cererii, dacă o depun până la 30 aprilie. Întârzierea administrației nu le oprește automat activitatea.",
-      "article": "art. II pct. 17, art. V¹ alin. (1)–(2) din OUG nr. 89/2025",
-      "quote": "Operatorii economici pot desfășura în continuare activitățile economice cu produse accizabile prevăzute la alin. (1) până la data autorizării/înregistrării sau respingerii solicitării de autorizare/înregistrare",
+      "text": "Abrogă notificarea de conformare RO e-TVA și dubla reglementare a selecției pentru inspecția fiscală, reducând birocrația redundantă pentru firmele plătitoare de TVA.",
+      "article": "art. IV pct. 1 și 2 (OUG nr. 70/2024)",
+      "quote": "Ordonanța de urgență a Guvernului nr. 70/2024 privind unele măsuri de implementare și utilizare a decontului precompletat RO e-TVA",
       "weight": 2
     },
     {
-      "text": "Confirmă scutirea micilor producători de vin liniștit de atestatul angro pentru producția proprie, inclusiv când au mai multe puncte de lucru. Atestatul rămâne necesar pentru revânzarea altor produse accizabile.",
-      "article": "art. III pct. 2–3, art. 435 alin. (5) și (5¹) Cod fiscal",
-      "quote": "au obligația de a obține atestatul de distribuție și comercializare angro numai în cazul în care comercializează produse accizabile altele decât cele din producția proprie.",
-      "lawQuote": "au obligația de a obține atestatul de distribuție și comercializare angro numai în cazul în care comercializează produse accizabile, altele decât cele din producția proprie.",
-      "weight": 2
-    },
-    {
-      "text": "Păstrează garanții pentru recuperarea datoriilor la cesiuni și în comerțul angro cu accizabile. Limitarea revânzărilor între intermediari fără depozitare poate reduce lanțurile folosite pentru neplata taxelor.",
-      "article": "art. I; art. II pct. 16",
-      "quote": "Este interzisă comercializarea de către angrosistul de produse energetice fără depozitare către alți cumpărători decât consumatori finali sau stații de distribuție carburanți.",
-      "lawQuote": "aceasta sau cesionarul constituie garanții potrivit art. 211 lit. a) și/sau b) din Legea nr. 207/2015, cu modificările și completările ulterioare",
-      "weight": 2
-    },
-    {
-      "text": "Confirmă eliminarea notificării separate RO e-TVA și a regulilor speciale de selectare la control. Reduce suprapunerea procedurilor, fără să desființeze decontul precompletat sau controlul fiscal general.",
-      "article": "art. IV",
-      "quote": "Articolele 5, 8 și 16 se abrogă.\n\n2. La articolul 14 alineatul (2), litera h) se abrogă.",
-      "weight": 2
-    },
-    {
-      "text": "Include destinatarii certificați între furnizorii de la care angrosiștii de produse energetice pot cumpăra legal. Lărgește sursele permise de aprovizionare față de regimul inițial.",
-      "article": "art. II pct. 1–2, art. 336 pct. 1¹–1² și 3¹–3² Cod fiscal",
-      "quote": "de la un antrepozit fiscal, destinatar înregistrat, importator autorizat, destinatar certificat, distribuitor",
-      "lawQuote": "de la un antrepozit fiscal, destinatar înregistrat, importator autorizat, destinatar certificat, distribuitor",
-      "weight": 2
-    },
-    {
-      "text": "Menține obținerea certificatului fiscal direct între ONRC și ANAF. Pentru această verificare, părțile nu trebuie să transporte certificatul între instituții.",
-      "article": "art. I, art. V alin. (3) din Legea nr. 239/2025",
-      "quote": "Oficiul Național al Registrului Comerțului solicită certificatul de atestare fiscală de la Agenția Națională de Administrare Fiscală în condițiile art. 70^1 din Legea nr. 207/2015",
-      "lawQuote": "Oficiul Național al Registrului Comerțului solicită certificatul de atestare fiscală de la Agenția Națională de Administrare Fiscală în condițiile art. 70^1 din Legea nr. 207/2015",
-      "weight": 1
-    },
-    {
-      "text": "Clarifică atribuțiile vămii teritoriale și controlul Ministerului Finanțelor asupra autorizărilor. Cere ordine comune ANAF–Vamă și publicarea procedurilor în 15 zile, sprijinind aplicarea regulilor.",
-      "article": "art. II pct. 6, 9, 14–15; art. VI",
-      "quote": "se efectuează de către Ministerul Finanțelor, potrivit procedurii aprobate prin ordin al ministrului finanțelor.",
+      "text": "Permite angrosiștilor de produse energetice să se aprovizioneze și de la destinatari certificați și corectează competența de emitere a condițiilor de atestare printr-un ordin comun al ANAF și Autorității Vamale Române.",
+      "article": "art. II pct. 1, 2 și 15 (art. 336 și art. 435 alin. (3) Cod fiscal)",
+      "quote": "se stabilesc prin ordin comun al președintelui Agenției Naționale de Administrare Fiscală și al președintelui Autorității Vamale Române.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Confirmă condiționarea inclusiv a cesiunilor minoritare de garantarea tuturor restanțelor și acordul ANAF; poate bloca ieșirea unui asociat fără control. Garantează firma ori cumpărătorul, nu automat vânzătorul.",
-      "article": "art. I, art. V alin. (1), (3) și (4) din Legea nr. 239/2025",
-      "quote": "Cesiunea părților sociale ale asociatului unei societăți cu răspundere limitată\n\neste opozabilă organului fiscal central în următoarele condiții:",
-      "lawQuote": "care să acopere valoarea obligațiilor restante cuprinse în certificatul de atestare fiscală emis potrivit alin. (2)",
+      "text": "Extinde blocajul de la Registrul Comerțului și obligația de a garanta integral datoriile firmei la orice cesiune de părți sociale, chiar și pentru un asociat minoritar fără control, depășind scopul declarat în preambul.",
+      "article": "art. I (art. V alin. (1) și (3) din Legea nr. 239/2025)",
+      "quote": "Cesiunea părților sociale ale asociatului unei societăți cu răspundere limitată",
+      "lawQuote": "aceasta sau cesionarul constituie garanții potrivit art. 211 lit. a) și/sau b) din Legea nr. 207/2015, cu modificările și completările ulterioare, care să acopere valoarea obligațiilor restante",
       "weight": 3
     },
     {
-      "text": "Suspendă până la sfârșitul lui 2026 dreptul de a cere comunicarea clasei de risc fiscal și regula analizei periodice din același alineat. Nu instituie accesul alternativ prin SPV invocat în motivare.",
-      "article": "art. V",
+      "text": "Suspendă până la 31 decembrie 2026 stabilirea periodică și dreptul contribuabililor de a-și afla clasa de risc fiscal, deși încadrarea la risc ridicat atrage sancțiuni și garanții severe fără transparență față de firme.",
+      "article": "art. V (suspendarea art. 7 alin. (10) din Codul de procedură fiscală)",
       "quote": "Aplicarea dispozițiilor art. 7 alin. (10) din Legea nr. 207/2015 privind Codul de procedură fiscală, cu modificările și completările ulterioare, se suspendă până la data de 31 decembrie 2026.",
       "weight": 3
     },
     {
-      "text": "Extinde la deciziile vămii teritoriale comunicarea în ziua afișării pe ușă, chiar dacă titularul doar lipsește. Poate afecta activitatea și porni termenul de contestare înainte ca titularul să afle.",
-      "article": "art. II pct. 10, art. 369 alin. (4¹) Cod fiscal",
-      "quote": "În situația în care antrepozitarul autorizat refuză primirea sau nu este găsit la domiciliul fiscal se afișează pe ușa acestuia o înștiințare",
+      "text": "Consideră comunicată instantaneu decizia vamală de suspendare sau revocare a antrepozitului fiscal chiar la afișarea pe ușă dacă titularul nu este găsit, pornind efectele și termenele de contestare înainte de a afla efectiv.",
+      "article": "art. II pct. 10 (art. 369 alin. (4^1) Cod fiscal)",
+      "quote": "nu este găsit la domiciliul fiscal se afișează pe ușa acestuia o înștiințare potrivit art. 47 alin. (9) din Legea nr. 207/2015, cu modificările și completările ulterioare, și decizia se consideră comunicată la data afișării înștiințării.",
       "weight": 3
     },
     {
-      "text": "Păstrează pentru angrosiștii de carburanți vizați garanția de 2,5 milioane lei plus active proprii de aceeași valoare, inclusiv fără depozitare. Pragurile fixe pot exclude firme mici, indiferent de rulaj.",
-      "article": "art. II pct. 16, art. 435 alin. (3¹⁴) Cod fiscal",
-      "quote": "să dețină în proprietate active corporale fixe în valoare de minimum 2.500.000 lei, stabilite printr-un raport de expertiză/evaluare.",
+      "text": "Obligă toți angrosiștii de produse accizabile să reîntregească garanția până la valoarea unui prejudiciu estimat de organe la simple „indicii” de infracțiune, fără decizie a unei instanțe, creând un risc major de blocaj arbitrar.",
+      "article": "art. II pct. 16 (art. 435 alin. (3^14) lit. a) și alin. (3^15) Cod fiscal)",
+      "quote": "În situația în care organele competente constată indiciile săvârșirii unei infracțiuni și evaluează prejudiciul, operatorul economic are obligația de a reîntregi garanția la nivelul prejudiciului, cu excepția situației în care garanția este îndestulătoare",
       "weight": 2
     },
     {
-      "text": "Păstrează majorarea garanției până la prejudiciul estimat pe baza indiciilor de infracțiune, fără să aștepte o condamnare. O estimare excesivă poate bloca activitatea, chiar dacă măsura poate fi contestată.",
-      "article": "art. II pct. 16, art. 435 alin. (3¹⁴) lit. a) și (3¹⁵) Cod fiscal",
-      "quote": "În situația în care organele competente constată indiciile săvârșirii unei infracțiuni și evaluează prejudiciul, operatorul economic are obligația de a reîntregi garanția la nivelul prejudiciului",
-      "lawQuote": "În situația în care organele competente constată indiciile săvârșirii unei infracțiuni și evaluează prejudiciul, operatorul economic are obligația de a reîntregi garanția la nivelul prejudiciului",
+      "text": "Menține praguri uriașe pentru angrosiștii de carburanți fără depozitare (2,5 mil. lei garanție și 2,5 mil. lei active fixe în proprietate) și rezervă calitatea de distribuitor firmelor afiliate antrepozitelor, lovind IMM-urile.",
+      "article": "art. II pct. 3 și pct. 16 (art. 336 pct. 6^1 și art. 435 alin. (3^14), (3^16) Co",
+      "quote": "distribuitor de produse energetice este operatorul economic afiliat, în sensul art. 7 pct. 26, unui antrepozitar autorizat, care achiziționează produse prevăzute la art. 435 alin. (3)",
       "weight": 2
     },
     {
-      "text": "Păstrează stabilirea condițiilor suplimentare pentru atestatul angro prin ordin ANAF–Vamă și exclude aprobarea tacită. Accesul pe piață depinde astfel și de reguli administrative modificabile mai ușor.",
-      "article": "art. II pct. 15, art. 435 alin. (3) Cod fiscal",
-      "quote": "Procedura de înregistrare nu intră sub incidenta prevederilor legale privind procedura aprobării tacite.",
-      "lawQuote": "Procedura de înregistrare nu intră sub incidența prevederilor legale privind procedura aprobării tacite.",
+      "text": "Derogă de la predictibilitatea Codului fiscal și dă firmelor doar 30 de zile (31 martie–30 aprilie 2026) să ceară autorizarea, sub sancțiunea opririi activității, cu condiții stabilite ulterior prin ordine și fără aprobare tacită.",
+      "article": "art. II pct. 15, 17, art. VI și art. VII",
+      "quote": "Prin derogare de la prevederile art. 4 din Legea nr. 227/2015 privind Codul fiscal, cu modificările și completările ulterioare, prevederile art. II pct. 1-16 și art. III intră în vigoare la data de 31 martie",
       "weight": 2
     },
     {
-      "text": "Păstrează interdicția ca un angrosist fără depozitare să vândă altui intermediar. Restrânge și tranzacțiile legitime, fără diferențiere după riscul fiscal al operatorilor.",
-      "article": "art. II pct. 1–3 și 16, art. 435 alin. (3¹⁶) Cod fiscal",
-      "quote": "Este interzisă comercializarea de către angrosistul de produse energetice fără depozitare către alți cumpărători decât consumatori finali sau stații de distribuție carburanți.",
-      "lawQuote": "Este interzisă comercializarea de către angrosistul de produse energetice fără depozitare către alți cumpărători decât consumatori finali sau stații de distribuție carburanți.",
-      "weight": 2
-    },
-    {
-      "text": "Aplicarea la 31 martie lasă puțin timp de adaptare, prin derogare de la regulile fiscale obișnuite. Ordinele pot apărea cu doar o săptămână înainte, iar nedepunerea cererii până la 30 aprilie oprește activitatea.",
-      "article": "art. II pct. 17; art. VI–VII",
-      "quote": "Operatorii economici care nu au solicitat autorizarea sau înregistrarea în perioada 31 martie 2026 – 30 aprilie 2026, inclusiv, nu mai pot desfășura activitățile economice",
-      "weight": 2
-    },
-    {
-      "text": "Preambulul nu explică distinct urgența suspendării accesului la clasa de risc fiscal. Justificarea generală a continuității comerțului cu accizabile lasă un risc de neconstituționalitate pentru această măsură.",
-      "article": "preambulul OUG; art. V; articolul unic al legii de aprobare",
-      "quote": "În considerarea faptului că aspectele sus-menționate vizează interesul general public și constituie situații extraordinare a căror reglementare nu poate fi amânată",
-      "weight": 2
-    },
-    {
-      "text": "Deși decontul precompletat rămâne disponibil, eliminarea notificării de diferențe RO e-TVA înlătură o atenționare separată care putea ajuta contribuabilul să corecteze erorile înaintea unui control.",
-      "article": "art. IV pct. 1, abrogarea art. 5 din OUG nr. 70/2024",
-      "quote": "Articolele 5, 8 și 16 se abrogă.\n\n2. La articolul 14 alineatul (2), litera h) se abrogă.",
-      "weight": 1
-    },
-    {
-      "text": "Erorile precum „depuis” și „depositare”, precum și enumerarea alcoolului și tutunului după „produse energetice”, trebuie corectate pentru exprimarea clară a regulilor de risc și garanție.",
-      "article": "art. II pct. 1–2, 8 și 16",
-      "quote": "produse energetice - gaz petrolier lichefiat, păcură, băuturi alcoolice și tutun prelucrat au obligația să constituie o garanție de 250.000 lei",
+      "text": "Expunerea de motive omite analiza impactului bugetar, concurențial și asupra drepturilor, iar aprobarea fără amendamente păstrează în text multiple greșeli de redactare („depositare”, „depuis”, „fâră”, „territoriale”).",
+      "article": "art. unic; art. II pct. 1, 2, 8 și 14",
+      "quote": "Se aprobă Ordonanța de urgență a Guvernului nr.13 din 5 martie 2026 privind modificarea și completarea unor acte normative în materie fiscal-bugetară",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "La aprobarea în Parlament ar trebui restrâns art. I la asociatul care deține controlul, eliminată suspendarea informării privind clasa de risc (art. V) și aplicată procedura generală de comunicare când antrepozitarul nu este găsit (art. II pct. 10).",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3.2
+  },
   "quotes": {
-    "checked": 22,
-    "verified": 22,
-    "lawChecked": 10,
-    "lawVerified": 10
+    "checked": 13,
+    "verified": 13,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

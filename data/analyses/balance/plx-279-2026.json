@@ -2,92 +2,68 @@
   "slug": "plx-279-2026",
   "billId": "Pl-x 279/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T16:05:45.616Z",
-  "inputHash": "a0aab42c8166",
-  "riskScore": 4.3,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:12:58.459Z",
+  "inputHash": "e691821ab2b9",
+  "riskScore": 4.7,
   "input": {
     "textChars": 1739,
     "memoChars": 7295,
     "baseline": {
       "file": "data/baseline/plx-279-2026.json",
-      "key": "45ea463cf9311de5",
+      "key": "09dc95b6673850f7",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O modificare cu beneficii pentru consumatori și timp de adaptare, dar cu o regulă centrală contradictorie și incompletă, care necesită rescriere.",
+  "summary": "Intenția de a lega TVA-ul de consumul real e legitimă, dar proiectul șterge reguli utile, se contrazice singur și lasă goluri mari de aplicare.",
   "good": [
     {
-      "text": "Pentru consumul anterior unei majorări de TVA, prevede cota veche chiar dacă scadența contractuală vine ulterior; protecția este însă slăbită de regula contradictorie pentru contractele în derulare.",
-      "article": "art. I",
-      "quote": "iar cota de taxă pe valoarea adăugată aplicabilă este cea în vigoare la momentul prestării/consumului efectiv.",
-      "weight": 2
-    },
-    {
-      "text": "Exclude recalculările retroactive pentru perioadele anterioare, protejând contribuabilii de redeschiderea facturilor vechi doar din cauza noii reguli.",
-      "article": "art. II alin. (2)",
-      "quote": "Pentru contractele în derulare, cota de TVA se determină potrivit regulii faptului generator, fără recalculări retroactive pentru perioade anterioare.",
-      "weight": 2
-    },
-    {
-      "text": "Acordă șase luni pentru adaptarea facturării, a contractelor și a practicilor administrației fiscale înainte ca modificarea să producă efecte.",
+      "text": "Legea intră în vigoare abia la 6 luni de la publicare, oferind firmelor și instituțiilor timp să își adapteze contractele și sistemele de facturare.",
       "article": "art. II alin. (1)",
       "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 2
     },
     {
-      "text": "Menține limita existentă de un an pentru decontare, împiedicând stabilirea unor perioade nelimitate care ar amâna evidențierea operațiunilor și TVA.",
-      "article": "art. I",
-      "quote": "Perioada de decontare nu poate depăși un an.",
-      "lawQuote": "dar perioada de decontare nu poate depăși un an.",
+      "text": "Modificarea se aplică doar operațiunilor viitoare și interzice expres recalculările retroactive pentru perioadele anterioare, protejând firmele și clienții de ajustări din urmă.",
+      "article": "art. II alin. (2)",
+      "quote": "Dispozițiile art. I se aplică operațiunilor pentru care faptul generator intervine după data intrării în vigoare a prezentei legi.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Păstrează faptul generator la scadența contractuală, dar leagă cota de consum, fără corelarea regulilor privind cota, avansurile și regularizările; furnizorii și fiscul pot calcula diferit TVA pentru aceeași operațiune.",
-      "article": "art. I",
-      "quote": "iar cota de taxă pe valoarea adăugată aplicabilă este cea în vigoare la momentul prestării/consumului efectiv.",
-      "lawQuote": "se consideră că livrarea de bunuri/prestarea de servicii este efectuată la fiecare dată prevăzută în contract pentru plata bunurilor livrate/serviciilor prestate",
-      "weight": 3
-    },
-    {
-      "text": "Elimină regula actuală a datei facturii pentru contractele fără scadențe. Limita de un an nu stabilește singură o dată alternativă clară, creând incertitudine asupra momentului datorării TVA.",
+      "text": "Șterge regula actuală prin care, dacă un contract nu are dată fixă de plată, TVA-ul se raportează la data facturii; multe contracte de utilități sau chirii rămân fără un moment clar de taxare.",
       "article": "art. I",
       "quote": "se consideră că livrarea de bunuri/prestarea de servicii este efectuată la fiecare dată prevăzută în contract pentru plata bunurilor livrate/serviciilor prestate",
-      "lawQuote": "sau, în lipsa unei astfel de prevederi contractuale, la data emiterii unei facturi",
+      "lawQuote": "sau, în lipsa unei astfel de prevederi contractuale, la data emiterii unei facturi, dar perioada de decontare nu poate depăși un an.",
       "weight": 3
     },
     {
-      "text": "Nu definește momentul consumului pentru utilități estimate, abonamente, chirii sau leasing și nici împărțirea sumelor când cota se schimbă în cursul perioadei; permite facturi diferite pentru situații identice.",
+      "text": "Leagă obligația de TVA de data plății din contract, dar cota de TVA de consumul efectiv, intrând în conflict cu regula generală din Codul fiscal (art. 291) și cu logica directivei europene privind TVA.",
       "article": "art. I",
       "quote": "iar cota de taxă pe valoarea adăugată aplicabilă este cea în vigoare la momentul prestării/consumului efectiv.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Pentru contractele în derulare cere cota de la faptul generator, contrar art. I. Nu clarifică tratamentul consumului anterior intrării în vigoare cu scadență ulterioară și nici al operațiunilor din ziua intrării în vigoare.",
-      "article": "art. II alin. (2), în raport cu art. I",
+      "text": "Nu spune cum se împarte factura când cota de TVA se schimbă în mijlocul perioadei, la citiri ulterioare de contor, estimări, avansuri sau chirii și leasing, generând blocaje și risc de litigii cu ANAF.",
+      "article": "art. I",
+      "quote": "cum sunt livrările de gaze naturale, de apă, de energie electrică, serviciile de telefonie, de închiriere, de leasing, de concesionare, de arendare de bunuri",
+      "weight": 3
+    },
+    {
+      "text": "Se contrazice în regula de tranziție: deși leagă cota de TVA de consum, prevede că pentru contractele în derulare cota rămâne legată de faptul generator (data de plată), lăsând neclar ce regulă se aplică.",
+      "article": "art. II alin. (2)",
       "quote": "Pentru contractele în derulare, cota de TVA se determină potrivit regulii faptului generator, fără recalculări retroactive pentru perioade anterioare.",
       "weight": 2
     }
   ],
-  "fix": {
-    "text": "Rescrieți art. I și art. II alin. (2) cu o regulă coerentă pentru cotă și faptul generator, compatibilă cu dreptul UE, restabilind alternativa datei facturii și precizând tratamentul avansurilor, perioadelor mixte și tranziției.",
-    "removes": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 8,
-    "verified": 8,
-    "lawChecked": 3,
-    "lawVerified": 3
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

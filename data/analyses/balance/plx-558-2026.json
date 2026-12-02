@@ -2,108 +2,76 @@
   "slug": "plx-558-2026",
   "billId": "PL-x 558/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T17:40:53.295Z",
-  "inputHash": "7872b61df1cf",
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:05:30.663Z",
+  "inputHash": "d9373e31caa2",
   "riskScore": 5.3,
   "input": {
     "textChars": 978,
-    "memoChars": 4865,
+    "memoChars": 4895,
     "baseline": {
       "file": "data/baseline/plx-558-2026.json",
-      "key": "49aed5a3dd01bbeb",
+      "key": "0378a666410dd82d",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O scutire cu beneficii reale pentru proprietari, dar prea largă și neclară, cu pierderi bugetare neevaluate și o numerotare greșită.",
+  "summary": "Un scop social ușor de înțeles, dar redactat atât de larg și neatent încât intră în coliziune cu Codul fiscal în vigoare și riscă să golească bugetele locale.",
   "good": [
     {
-      "text": "Persoanele fizice care îndeplinesc condiția lipsei accesului la utilități beneficiază de scutirea integrală de impozitul pe clădiri, ceea ce le reduce cheltuielile.",
-      "article": "art. 1",
-      "quote": "clădirile aflate în proprietatea persoanelor fizice care nu au acces",
-      "lawQuote": "(1) Nu se datorează impozit/taxă pe clădiri pentru:",
-      "weight": 3
-    },
-    {
-      "text": "Simpla existență a unei infrastructuri nefuncționale nu împiedică scutirea: proiectul cere ca rețeaua luată în calcul să fie în funcțiune.",
-      "article": "art. 1",
-      "quote": "nu au acces la o infrastructură aflată în funcțiune pentru rețele publice",
+      "text": "Scutește de impozit pe clădiri persoanele fizice ale căror imobile nu au acces la rețele publice de apă, canalizare sau gaze, reducând povara fiscală pentru gospodăriile lipsite de utilități de bază.",
+      "article": "Art. 1",
+      "quote": "clădirile aflate în proprietatea persoanelor fizice care nu au acces la o infrastructură aflată în funcțiune pentru rețele publice de alimentare cu apă",
       "weight": 2
     },
     {
-      "text": "Scutirea începe la 1 ianuarie, ceea ce permite aplicarea ei pentru un an fiscal întreg și evită schimbarea regulii în cursul anului.",
-      "article": "art. 2",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial al României, Partea I.",
+      "text": "Amână intrarea în vigoare la 1 ianuarie a anului următor publicării, păstrând predictibilitatea anului fiscal și evitând recalcularea impozitelor locale în cursul anului.",
+      "article": "Art. 2",
+      "quote": "Art.2.- Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Scutirea obligatorie reduce veniturile locale, fără estimarea pierderilor sau compensare prevăzută în proiect; pot scădea banii pentru servicii publice și extinderea rețelelor.",
-      "article": "art. 1",
-      "quote": "clădirile aflate în proprietatea persoanelor fizice care nu au acces",
-      "lawQuote": "(1) Nu se datorează impozit/taxă pe clădiri pentru:",
+      "text": "Cuvântul „ori” permite scutirea obligatorie a oricărei clădiri fără măcar o rețea (de pildă gazul, lipsă în sate și în cartiere încălzite electric), tăind brusc veniturile locale fără ca primăriile să poată decide.",
+      "article": "Art. 1",
+      "quote": "clădirile aflate în proprietatea persoanelor fizice care nu au acces la o infrastructură aflată în funcțiune pentru rețele publice de alimentare cu apă, de canalizare ori de distribuire a gazelor naturale.",
       "weight": 3
     },
     {
-      "text": "Enumerarea cu „ori” lasă loc interpretării că lipsa unei singure rețele este suficientă pentru scutirea integrală, inclusiv pentru case cu apă și canalizare, dar fără gaze.",
-      "article": "art. 1",
-      "quote": "rețele publice de alimentare cu apă, de canalizare ori de distribuire a gazelor naturale.",
-      "weight": 3
-    },
-    {
-      "text": "Scutirea nu este limitată la domiciliu, venit, valoare sau numărul clădirilor: poate acoperi case de vacanță, imobile închiriate și spații economice, inclusiv ale proprietarilor înstăriți.",
-      "article": "art. 1",
-      "quote": "clădirile aflate în proprietatea persoanelor fizice care nu au acces",
-      "lawQuote": "p) clădirea folosită ca domiciliu aflată în proprietatea sau coproprietatea veteranilor de război, a văduvelor de război și a văduvelor nerecăsătorite ale veteranilor de război.",
-      "weight": 3
-    },
-    {
-      "text": "Articolul 456 are deja lit. q), pentru servicii sociale, urmată de lit. r). Introducerea altei lit. q) creează o numerotare contradictorie, fără să abroge expres scutirea existentă.",
-      "article": "art. 1",
+      "text": "Introduce o nouă „lit. q)” după lit. p), ignorând că art. 456 alin. (1) are deja lit. q) (scutirea ONG-urilor pentru servicii sociale) și lit. r) (organizațiile minorităților), creând o coliziune directă în lege.",
+      "article": "Art. 1",
       "quote": "după litera p) se introduce o nouă literă, lit.q), cu următorul cuprins:",
       "lawQuote": "q) clădirile utilizate pentru furnizarea de servicii sociale de către organizații neguvernamentale și întreprinderi sociale ca furnizori de servicii sociale, primite în folosință gratuită;",
       "weight": 3
     },
     {
-      "text": "Nu este clar când există „acces”: o rețea pe stradă, racordarea posibilă sau serviciul efectiv. Lipsesc criterii și dovezi specifice, ceea ce permite aplicări diferite și cereri nejustificate.",
-      "article": "art. 1",
-      "quote": "nu au acces la o infrastructură aflată în funcțiune pentru rețele publice",
+      "text": "Spre deosebire de alte scutiri din art. 456, nu limitează facilitatea la o singură locuință de domiciliu și nu exclude spațiile comerciale, scutind nelimitat case de vacanță, vile sau clădiri folosite pentru afaceri.",
+      "article": "Art. 1",
+      "quote": "clădirile aflate în proprietatea persoanelor fizice care nu au acces la o infrastructură aflată în funcțiune",
+      "lawQuote": "p) clădirea folosită ca domiciliu aflată în proprietatea sau coproprietatea veteranilor de război, a văduvelor de război și a văduvelor nerecăsătorite ale veteranilor de război.",
+      "weight": 3
+    },
+    {
+      "text": "Nu definește ce înseamnă „nu au acces” (lipsă conductă, distanță ori refuz de racordare) sau „infrastructură în funcțiune”, nici ce acte cer primăriile, cum se aplică la coproprietate sau când încetează scutirea.",
+      "article": "Art. 1",
+      "quote": "nu au acces la o infrastructură aflată în funcțiune pentru rețele publice de alimentare cu apă",
+      "lawQuote": "(2^8) Reducerea de la plata impozitului pe clădiri, stabilită conform alin. (2^5) și (2^6), se aplică pe baza documentelor justificative valabile la data de 31 decembrie a anului fiscal anterior",
       "weight": 2
     },
     {
-      "text": "Condiția lipsei accesului este legată de proprietar, fără verificare explicită pentru fiecare clădire. Pentru proprietari cu mai multe imobile sau coproprietari, întinderea scutirii rămâne neclară.",
-      "article": "art. 1",
-      "quote": "clădirile aflate în proprietatea persoanelor fizice care nu au acces",
-      "weight": 2
-    },
-    {
-      "text": "Dacă legea este publicată la sfârșitul lui decembrie, aplicarea de la 1 ianuarie poate lăsa autorităților doar câteva zile sau o zi pentru adaptarea evidențelor fiscale și a bugetelor.",
-      "article": "art. 2",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial al României, Partea I.",
+      "text": "Conține scăpări de redactare: numerotarea neuniformă „(q)” în loc de „q)”, scrierea „Codul Fiscal” cu majusculă, termenul „distribuire” în loc de „distribuție” și referirea ambiguă „care nu au acces”.",
+      "article": "Art. 1",
+      "quote": "Art.1.- La articolul 456, alineatul (1) din Legea nr.227/2015 privind Codul Fiscal publicată în Monitorul Oficial al României",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Rescrieți art. 1 cu o literă disponibilă, limitând scutirea la o singură locuință de domiciliu și plafonând beneficiul, definind lipsa accesului și verificarea pe clădire și cotă, eliminând lipsa gazelor ca motiv suficient și prevăzând compensarea finanțată a pierderilor locale pe baza unei estimări, iar în art. 2 asigurați un termen minim de pregătire înaintea aplicării la 1 ianuarie.",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2
-  },
+  "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10,
-    "lawChecked": 4,
-    "lawVerified": 4
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

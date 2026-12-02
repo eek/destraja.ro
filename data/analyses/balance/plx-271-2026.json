@@ -2,106 +2,78 @@
   "slug": "plx-271-2026",
   "billId": "Pl-x 271/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T16:03:52.528Z",
-  "inputHash": "5c18cfa7ed9d",
-  "riskScore": 5,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:03:42.098Z",
+  "inputHash": "48c603a57f51",
+  "riskScore": 5.3,
   "input": {
     "textChars": 984,
     "memoChars": 11047,
     "baseline": {
       "file": "data/baseline/plx-271-2026.json",
-      "key": "02048ec2d1e12642",
+      "key": "7870cb3316f9aa23",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O măsură care poate încuraja reducerea zahărului, dar are reguli de aplicare necorelate și riscuri de scumpire insuficient evaluate.",
+  "summary": "O măsură cu scop de sănătate publică, dar prost corelată: scumpește alimente curente și se contrazice la modul de calcul al zahărului.",
   "good": [
     {
-      "text": "Coborârea pragului de la 10 la 5 g poate încuraja producătorii să elimine zahărul adăugat sau să reducă zahărul total, pentru a păstra TVA de 11%; beneficiul depinde de schimbarea efectivă a rețetelor.",
-      "article": "Articolul unic",
-      "quote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 5 g/100 g produs",
-      "lawQuote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 10 g/100 g produs",
-      "weight": 2
-    },
-    {
-      "text": "Păstrează protecțiile existente: laptele praf pentru nou-născuți și copii mici rămâne exceptat, iar alimentele fără zahăr adăugat nu pierd cota redusă numai pentru că au multe zaharuri naturale.",
-      "article": "Articolul unic",
-      "quote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 5 g/100 g produs, altele decât laptele praf pentru nou-născuți, sugari și copii de vârstă mică",
-      "lawQuote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 10 g/100 g produs, altele decât laptele praf pentru nou-născuți, sugari și copii de vârstă mică",
-      "weight": 2
-    },
-    {
-      "text": "Extinderea cotei standard poate crește încasările din TVA pentru produsele care continuă să fie vândute, la aceeași bază de impozitare; câștigul bugetar total depinde de consum și de reformularea rețetelor.",
-      "article": "Articolul unic",
-      "quote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 5 g/100 g produs",
-      "lawQuote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
+      "text": "Coborârea pragului de la 10 g la 5 g zahăr/100 g pentru TVA de 21% poate determina producătorii să scoată zahărul adăugat din alimentele de bază sau poate aduce venituri în plus la buget.",
+      "article": "Articol unic",
+      "quote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 5 g/100 g produs, altele decât laptele praf",
+      "lawQuote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 10 g/100 g produs, altele decât laptele praf",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Alimentele pentru oameni și animale cu zahăr adăugat și cel puțin 5, dar sub 10 g zahăr total/100 g trec de la TVA 11% la 21%, dacă nu au alt regim redus; pot crește prețurile și costurile.",
-      "article": "Articolul unic",
-      "quote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 5 g/100 g produs",
-      "lawQuote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 10 g/100 g produs",
+      "text": "Scumpește cu TVA 21% (de la 11%) multe alimente obișnuite — pâine, sosuri, iaurturi sau conserve — chiar dacă au puțin zahăr adăugat, deoarece pragul scade de la 10 g la 5 g măsurat pe zahărul total.",
+      "article": "Articol unic",
+      "quote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 5 g/100 g produs, altele decât laptele praf",
+      "lawQuote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 10 g/100 g produs, altele decât laptele praf",
       "weight": 3
     },
     {
-      "text": "Normele sunt cerute pentru procentul de zaharuri adăugate, deși pragul privește zahărul total, și pot apărea după aplicare; cresc riscurile de încadrări diferite și litigii, fără a exista automat un vid normativ.",
-      "article": "Art. 2; articolul unic",
-      "quote": "30 de zile de la intrarea în vigoare a prezentei legi, Guvernul va modifica și completa normele metodologice de aplicare a Titlului VII al Codului fiscal, în vederea stabilirii procedurilor detaliate de determinare a procentului de zaharuri adăugate",
-      "lawQuote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 10 g/100 g produs",
+      "text": "Legea se contrazice: taxează după conținutul total de zahăr, dar cere Guvernului reguli pentru procentul de zaharuri adăugate, indicator absent de pe etichete, creând confuzie și risc de litigii cu ANAF.",
+      "article": "Articol unic, Art. 2",
+      "quote": "în vederea stabilirii procedurilor detaliate de determinare a procentului de zaharuri adăugate și a oricăror alte prevederi necesare aplicării prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Aplicarea după 60 de zile nu este corelată cu regulile fiscale privind minimum șase luni și data de 1 ianuarie; proiectul nu indică o derogare sau o excepție aplicabilă, iar firmele au puțin timp pentru adaptare.",
-      "article": "Art. 3",
-      "quote": "Prezenta lege intră în vigoare la 60 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
-      "weight": 3
-    },
-    {
-      "text": "Prin noul prag, un produs cu 1 g zahăr adăugat și 6 g zahăr total/100 g pierde cota redusă; taxa poate crește mai ales din cauza zaharurilor naturale. Calculul pe zahărul total exista deja.",
-      "article": "Articolul unic",
-      "quote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 5 g/100 g produs",
-      "lawQuote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 10 g/100 g produs",
+      "text": "Timp de până la 30 de zile legea s-ar aplica fără norme, deoarece intră în vigoare în 60 de zile de la publicare, dar Guvernul primește încă 30 de zile după aceea pentru metodologie, fără preavizul fiscal obișnuit.",
+      "article": "Art. 2, Art. 3",
+      "quote": "În termen de 30 de zile de la intrarea în vigoare a prezentei legi, Guvernul va modifica și completa normele metodologice",
       "weight": 2
     },
     {
-      "text": "Hrana pentru albine cu zahăr adăugat și cel puțin 5, dar sub 10 g zahăr total/100 g trece la 21%; turtele, siropurile și amestecurile pentru albine cu peste 10 g păstrează 11%, deși sunt mai dulci.",
-      "article": "Articolul unic, în raport cu art. 291 alin. (2) lit. o) din Codul fiscal",
+      "text": "Creează o taxare absurdă pentru apicultori: hrana pentru albine cu 5–10 g zahăr/100 g trece la TVA 21%, în timp ce aceeași hrană cu peste 10 g zahăr/100 g rămâne expres la TVA 11% în Codul fiscal.",
+      "article": "Articol unic",
       "quote": "alimentelor cu zahăr adăugat, al căror conținut total de zahăr este de minimum 5 g/100 g produs",
       "lawQuote": "livrarea de turte proteice, siropuri pe bază de zahăr sau amestecuri al căror conținut total de zahăr este mai mare de 10 g/100 g, destinate consumului albinelor.",
       "weight": 2
     },
     {
-      "text": "Lipsesc estimări numerice privind bugetul și scumpirile, iar justificarea compară procente din produs, substanța uscată și energia zilnică. Alegerea pragului și raportul dintre beneficii și costuri sunt insuficient fundamentate.",
-      "article": "Articolul unic; fundamentarea din expunerea de motive",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Denumirea „Articol unic” este urmată de art. 2 și art. 3; numerotarea este incoerentă și trebuie corectată pentru trimiteri clare.",
-      "article": "Articolul unic; art. 2–3",
+      "text": "Textul are o greșeală vizibilă de redactare: primul articol este intitulat „Articol unic”, deși legea continuă imediat cu „Art. 2” și „Art. 3”.",
+      "article": "Articol unic, Art. 2, Art. 3",
       "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Corectați art. 2 pentru verificarea existenței zahărului adăugat și măsurarea zahărului total, cu norme adoptate înainte de aplicare, iar art. 3 pentru respectarea celor șase luni și a datei de 1 ianuarie; rămân riscurile de scumpire, tratamentul fiscal inegal și fundamentarea insuficientă.",
+    "text": "Art. 2 și Art. 3 trebuie rescrise astfel încât normele să vizeze același criteriu al zahărului total și să fie publicate înainte de intrarea în vigoare a legii, la un termen predictibil.",
     "removes": [
       1,
       2
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 4
+    "scoreAfter": 3.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8,
-    "lawChecked": 7,
-    "lawVerified": 7
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

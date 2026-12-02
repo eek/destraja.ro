@@ -2,114 +2,93 @@
   "slug": "plx-324-2026",
   "billId": "Pl-x 324/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T16:23:14.638Z",
-  "inputHash": "5421302d0ea1",
-  "riskScore": 4.3,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:14:22.105Z",
+  "inputHash": "4542081e3492",
+  "riskScore": 4.7,
   "input": {
     "textChars": 3511,
     "memoChars": 6031,
     "baseline": {
       "file": "data/baseline/plx-324-2026.json",
-      "key": "f376ca1eb24872d7",
+      "key": "7c0126af40ce8122",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "Un proiect cu măsuri utile de transparență și control, dar cu mai multe probleme distincte: intrare în vigoare neconstituțională, restricții prea rigide și proceduri neclare.",
+  "summary": "Un scop bun de transparență și control parlamentar asupra banilor de rezervă, compromis de o prevedere neconstituțională și de blocaje riscante în situații de urgență.",
   "good": [
     {
-      "text": "Obligă publicarea tuturor alocărilor din ambele fonduri, cu sume, destinații, beneficiari și temeiuri legale, într-o secțiune dedicată; cetățenii pot verifica mai ușor folosirea banilor.",
-      "article": "art. I, art. 30 alin. (5²) propus",
+      "text": "Obligă Ministerul Finanțelor să publice într-o secțiune dedicată pe site toate alocările din Fondul de rezervă și Fondul de intervenție, cu suma, destinația, beneficiarul și temeiul legal, regulă care lipsește din legea actuală.",
+      "article": "art. I, alin. (5²)",
       "quote": "Toate alocările efectuate potrivit prezentului articol se publică pe site-ul Ministerului Finanțelor, într-o secțiune dedicată, cu indicarea sumei, destinației, beneficiarului și temeiului legal.",
       "weight": 3
     },
     {
-      "text": "Introduce informarea obligatorie despre alocările din rezervă și raportarea detaliată pentru urgențele cu risc pentru vieți, cu dezbatere parlamentară; face mai concret controlul parlamentar existent.",
-      "article": "art. I, art. 30 alin. (2²)–(2⁴) propuse",
-      "quote": "Raportul prevăzut la alin. (2³) se transmite Parlamentului și este supus dezbaterii acestuia, în vederea exercitării controlului parlamentar ulterior, potrivit Constituției și regulamentelor parlamentare.",
+      "text": "Introduce control parlamentar ulterior asupra alocărilor din Fondul de rezervă și obligă Guvernul ca, în urgențe majore, să trimită în 3 zile lucrătoare un raport detaliat supus dezbaterii Parlamentului, mecanism absent acum din lege.",
+      "article": "art. I, alin. (2²)–(2⁴)",
+      "quote": "Guvernul transmite Parlamentului, prin intermediul Ministerului Finanțelor, un raport detaliat privind sumele alocate, destinația acestora, beneficiarii și justificarea caracterului urgent, în vederea informării Parlamentului și a exercitării controlului parlamentar ulterior.",
       "weight": 2
     },
     {
-      "text": "Restrânge finanțarea din rezervă, permisă acum pentru cheltuieli urgente sau neprevăzute: exclude cheltuielile permanente și programele deja bugetate, reducând posibilitatea suplimentărilor discreționare.",
-      "article": "art. I, art. 30 alin. (2⁵) propus",
+      "text": "Interzice folosirea Fondului de rezervă pentru cheltuieli permanente și cere o justificare motivată și informarea Parlamentului la transferurile dintre fonduri, urmărind să reducă cheltuielile discreționare.",
+      "article": "art. I, alin. (25) și (5¹)",
       "quote": "Fondul de rezervă bugetară la dispoziția Guvernului nu poate fi utilizat pentru finanțarea cheltuielilor permanente, a programelor sau proiectelor incluse în bugetul anual aprobat de Parlament.",
-      "lawQuote": "pentru finanțarea unor cheltuieli urgente sau neprevăzute apărute în timpul exercițiului bugetar",
-      "weight": 2
-    },
-    {
-      "text": "Condiționează ajutoarele externe din cele două fonduri de o lege adoptată de Parlament, adăugând un filtru parlamentar înaintea folosirii banilor în acest scop.",
-      "article": "art. I, art. 30 alin. (2⁶) propus",
-      "quote": "cu titlu de ajutor financiar, umanitar sau de orice altă natură acordat altor state sau entități externe, se face numai în baza unei legi adoptate de Parlament.",
-      "weight": 2
-    },
-    {
-      "text": "Pentru transferurile dintre fonduri adaugă justificarea motivată și informarea Parlamentului; în prezent, legea permite majorarea Fondului de intervenție din rezervă în funcție de necesitățile generate de calamități.",
-      "article": "art. I, art. 30 alin. (5¹) propus, raportat la alin. (5) nemodificat",
-      "quote": "pe baza unei justificări motivate, cu informarea Parlamentului, în vederea exercitării controlului parlamentar ulterior.",
-      "lawQuote": "În cursul exercițiului bugetar Fondul de intervenție la dispoziția Guvernului poate fi majorat de Guvern din Fondul de rezerva bugetară la dispoziția Guvernului, în funcție de necesitățile privind asigurarea sumelor pentru înlăturarea efectelor calamităților naturale.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Intrarea în vigoare chiar la publicare încalcă art. 78 din Constituție, care prevede intrarea în vigoare la trei zile de la publicare sau la o dată ulterioară.",
-      "article": "art. III",
+      "text": "Intrarea în vigoare la data publicării încalcă direct art. 78 din Constituție, care impune cel puțin 3 zile de la publicare; în plus, se contrazice cu art. II, care amână aplicarea pentru fondurile existente până luna următoare.",
+      "article": "art. III și art. II",
       "quote": "Prezenta lege intră în vigoare la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 3
     },
     {
-      "text": "Ajutoarele externe din ambele fonduri cer o lege, fără excepție pentru dezastre; aceasta poate întârzia intervenția urgentă. Nu se precizează dacă trebuie autorizată fiecare alocare sau ce înseamnă «entități externe».",
-      "article": "art. I, art. 30 alin. (2⁶) propus",
+      "text": "Impune o lege a Parlamentului pentru orice ajutor extern din ambele fonduri, blocând reacția rapidă a Guvernului la catastrofe din țări vecine; termenul «entități externe» nu e definit și poate include agenții ONU.",
+      "article": "art. I, alin. (26)",
       "quote": "cu titlu de ajutor financiar, umanitar sau de orice altă natură acordat altor state sau entități externe, se face numai în baza unei legi adoptate de Parlament.",
       "weight": 3
     },
     {
-      "text": "Legea permite acum cheltuieli urgente sau neprevăzute; interdicția nouă poate bloca urgențe în programe deja bugetate. «Cheltuieli permanente» este nedefinit, iar corelarea cu alin. (2¹) lipsește.",
-      "article": "art. I, art. 30 alin. (2⁵) propus, raportat la alin. (2) și (2¹) nemodificate",
+      "text": "Acum legea permite finanțarea oricăror cheltuieli urgente sau neprevăzute; interdicția absolută pentru programele deja bugetate poate bloca suplimentări vitale, de pildă pentru sănătate într-o epidemie sau investiții avariate.",
+      "article": "art. I, alin. (25)",
       "quote": "Fondul de rezervă bugetară la dispoziția Guvernului nu poate fi utilizat pentru finanțarea cheltuielilor permanente, a programelor sau proiectelor incluse în bugetul anual aprobat de Parlament.",
-      "lawQuote": "pentru finanțarea unor cheltuieli urgente sau neprevăzute apărute în timpul exercițiului bugetar",
+      "lawQuote": "pe baza de hotărâri ale Guvernului, pentru finanțarea unor cheltuieli urgente sau neprevăzute apărute în timpul exercițiului bugetar",
       "weight": 3
     },
     {
-      "text": "Informările obișnuite și despre transferuri nu au termen sau conținut minim, iar dezbaterea nu are termen. «Derogarea» este neclară și permite amânarea raportului urgent până la reluarea activității Parlamentului.",
-      "article": "art. I, art. 30 alin. (2²)–(2⁴) și (5¹) propuse",
-      "quote": "În aceste cazuri, în termen de maximum 3 zile lucrătoare de la data alocării sau, după caz, de la reluarea activității parlamentare, Guvernul transmite Parlamentului",
+      "text": "Acum alin. (5) lasă Guvernul să majoreze Fondul de intervenție în caz de calamități; noul alin. (5¹) cere «condițiile stabilite prin lege» fără să arate care lege și fără a modifica alin. (5), creând un blocaj juridic.",
+      "article": "art. I, alin. (5¹)",
+      "quote": "Transferul de sume între Fondul de rezervă bugetară la dispoziția Guvernului și Fondul de intervenție la dispoziția Guvernului se poate realiza numai în condițiile stabilite prin lege, pe baza unei justificări motivate, cu informarea Parlamentului",
+      "lawQuote": "În cursul exercițiului bugetar Fondul de intervenție la dispoziția Guvernului poate fi majorat de Guvern din Fondul de rezerva bugetară la dispoziția Guvernului, în funcție de necesitățile privind asigurarea sumelor pentru înlăturarea efectelor calamităților naturale.",
       "weight": 2
     },
     {
-      "text": "Publicarea alocărilor nu are termen; informațiile pot apărea prea târziu pentru verificarea rapidă a cheltuielilor și semnalarea abuzurilor.",
-      "article": "art. I, art. 30 alin. (5²) propus",
+      "text": "Alin. (2³) derogă de la (2²), deși (2²) prevede deja control ulterior, nu aprobare prealabilă; paradoxal, alocările obișnuite rămân fără termen de raportare sau raport detaliat, iar «reluarea activității parlamentare» e neclară.",
+      "article": "art. I, alin. (2²) și (2³)",
+      "quote": "Prin derogare de la alin. (2²), în situații de urgență majoră care presupun un risc iminent de pierdere de vieți omenești, Guvernul poate dispune alocări imediate din Fondul de rezervă bugetară la dispoziția sa.",
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește un termen-limită pentru publicarea alocărilor pe site-ul Ministerului Finanțelor, lăsând loc întârzierilor; totodată, alin. (2) rămâne nemodificat («urgente sau neprevăzute»), deci nu impune condiția cumulativă promisă.",
+      "article": "art. I, alin. (5²)",
       "quote": "Toate alocările efectuate potrivit prezentului articol se publică pe site-ul Ministerului Finanțelor, într-o secțiune dedicată, cu indicarea sumei, destinației, beneficiarului și temeiului legal.",
-      "weight": 2
-    },
-    {
-      "text": "Pentru banii existenți în rezervă, noile reguli sunt amânate până luna următoare; «în prezent» nu are dată de referință și lipsesc regulile pentru separarea acestor sume de alimentările ulterioare.",
-      "article": "art. II",
-      "quote": "Fondurile aflate în prezent în Fondul de rezervă bugetară se supun dispozițiilor prezentei legi începând cu luna următoare publicării în Monitorul Oficial al României, Partea I.",
-      "weight": 2
-    },
-    {
-      "text": "Criteriul actual «urgente sau neprevăzute» rămâne în vigoare; fondul poate finanța în continuare cheltuieli neurgente doar pentru că sunt neprevăzute, dacă nu intră în interdicția nouă.",
-      "article": "art. I, art. 30 alin. (2⁵) propus, raportat la alin. (2) nemodificat",
-      "quote": null,
-      "lawQuote": "pentru finanțarea unor cheltuieli urgente sau neprevăzute apărute în timpul exercițiului bugetar",
       "weight": 1
     },
     {
-      "text": "Numerotarea «(25)»/«(26)» și trimiterile «(22)-(24)» creează confuzii; transferurile «între» fonduri trebuie corelate cu regula păstrată, care permite alimentarea intervenției din rezervă pentru calamități.",
-      "article": "art. I, art. 30 alin. (2⁵), (2⁶) și (5¹) propuse",
-      "quote": "Transferul de sume între Fondul de rezervă bugetară la dispoziția Guvernului și Fondul de intervenție la dispoziția Guvernului se poate realiza numai în condițiile stabilite prin lege",
-      "lawQuote": "În cursul exercițiului bugetar Fondul de intervenție la dispoziția Guvernului poate fi majorat de Guvern din Fondul de rezerva bugetară la dispoziția Guvernului, în funcție de necesitățile privind asigurarea sumelor pentru înlăturarea efectelor calamităților naturale.",
+      "text": "Conține erori tehnice: citează Legea 500/2002 ca «republicată», scrie alin. (22)–(26) fără indici superiori, leagă ilogic (25) de (22)–(24) și invocă art. 76 alin. (1) pentru lege organică la modificarea unei legi ordinare.",
+      "article": "art. I, alin. (25)–(26) și formula de atestare",
+      "quote": "In conformitate cu prevederile alin. (22)-(24), Fondul de rezervă bugetară la dispoziția Guvernului nu poate fi utilizat pentru finanțarea cheltuielilor permanente",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 12,
-    "verified": 12,
-    "lawChecked": 5,
-    "lawVerified": 5
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

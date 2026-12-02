@@ -2,149 +2,93 @@
   "slug": "plx-118-2026",
   "billId": "PL-x 118/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T15:08:36.070Z",
-  "inputHash": "12c97c918eb3",
-  "riskScore": 5.7,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:04:02.417Z",
+  "inputHash": "80928da1b5d3",
+  "riskScore": 5.3,
   "input": {
     "textChars": 7703,
     "memoChars": 21392,
     "baseline": {
       "file": "data/baseline/plx-118-2026.json",
-      "key": "762d4eae3806583b",
+      "key": "676ea30808990271",
       "articlesShown": 9,
       "truncated": false
     }
   },
-  "summary": "O facilitate cu beneficii concrete pentru angajați, dar cu riscuri bugetare și mai multe contradicții care necesită corectări de fond.",
+  "summary": "Scop bun de motivare a angajaților, dar proiectul creează un arbitraj fiscal masiv, un vid legislativ prin abrogări prea largi și contradicții de aplicare.",
   "good": [
     {
-      "text": "Participarea eligibilă trece de la taxarea ca salariu la impozitul de 10%, fără contribuții: angajatul poate păstra 90% din sumă, iar angajatorul poate deduce plata în limitele legii.",
-      "article": "art. I pct. 1–10",
-      "quote": "a) 10% pentru veniturile prevăzute la art. 114 alin. (2) lit. a) – g), j) – k¹), m²) și m³);",
-      "lawQuote": "sume reprezentând participarea salariaților la profit, potrivit legii;",
-      "weight": 3
+      "text": "Permite firmelor plătitoare de impozit pe profit să împartă cu angajații până la 15% din profitul brut, deductibil pentru firmă și impozitat cu doar 10% la angajat, putând crește veniturile și loialitatea acestora.",
+      "article": "art. I pct. 1–2, 4–5 (art. 25² alin. (1), (6), art. 114, 115)",
+      "quote": "Contribuabilii obligați la plata impozitului pe profit potrivit prevederilor art. 13 pot acorda angajaților cu contract individual de muncă venituri din participarea la profit, în limita a 15% din profitul brut al exercițiului financiar precedent.",
+      "weight": 2
     },
     {
-      "text": "Facilitatea are două plafoane cumulative: 15% din profit pentru toți beneficiarii împreună și, individual, salariile nete eligibile din ultimele 12 luni. Bonusurile ocazionale nu măresc plafonul individual.",
-      "article": "art. I pct. 1 și 2, art. 25² alin. (1), (4), (10) și (11)",
-      "quote": "Suma totală acordată în cadrul unui exercițiu financiar tuturor angajaților cu titlu de participare la profit nu poate depăși 15% din profitul brut al exercițiului financiar precedent.",
-      "weight": 3
+      "text": "Interzice scăderea salariului de bază pentru a acorda participare la profit, exclude acționarii, asociații și administratorii din ultimii 5 ani și păstrează vechimea angajaților la transferuri, fuziuni sau divizări.",
+      "article": "art. I pct. 2 (art. 25² alin. (3) lit. c) și alin. (9))",
+      "quote": "de aceste venituri nu pot beneficia, chiar dacă au calitatea de salariat al angajatorului, acționarii, asociații și administratorii societății, sumele corespunzătoare se reîncadrează fiscal și se supun regimului fiscal aplicabil veniturilor din salarii și asimilate salariilor.",
+      "weight": 2
     },
     {
-      "text": "Profitul confirmat prin audit, îndeplinirea obligațiilor fiscale scadente și documentarea separată a plăților permit verificarea facilității și limitează acordările fictive.",
-      "article": "art. I pct. 2, art. 25² alin. (2), (3) lit. a)–b) și (7)",
+      "text": "Condiționează facilitatea de plata la zi a taxelor datorate statului și interzice companiilor de stat, regiilor autonome și autorităților publice să folosească această scutire fiscală.",
+      "article": "art. I pct. 2 (art. 25² alin. (3) lit. b)) și art. III",
+      "quote": "Companiile cu capital majoritar de stat, precum și regiile autonome, agențiile și autoritățile statului nu vor folosi facilitatea prevăzută la art. 25² din Legea nr. 227/2015 privind Codul fiscal, cu modificările și completările ulterioare, privind participarea angajaților la profit.",
+      "weight": 2
+    },
+    {
+      "text": "Obligă angajatorii să stabilească criterii obiective de diferențiere, să țină o evidență separată a sumelor plătite și să emită documente justificative, ușurând verificarea fiscală.",
+      "article": "art. I pct. 2 (art. 25² alin. (5) și (7))",
       "quote": "Contribuabilul are obligația să țină evidența distinctă a veniturilor acordate din participarea la profit și să emită documentele justificative corespunzătoare.",
-      "weight": 2
-    },
-    {
-      "text": "Excluderea proprietarilor și administratorilor limitează folosirea facilității pentru retrageri de profit în folosul lor; interdicția pentru entitățile de stat protejează și patrimoniul public.",
-      "article": "art. I pct. 2, art. 25² alin. (3) lit. c) și (9); art. III",
-      "quote": "de aceste venituri nu pot beneficia, chiar dacă au calitatea de salariat al angajatorului, acționarii, asociații și administratorii societății",
-      "weight": 2
-    },
-    {
-      "text": "Participarea la profit nu poate justifica reducerea ulterioară a salariului de bază; această protecție limitează transferarea riscului afacerii asupra venitului salarial stabil.",
-      "article": "art. I pct. 2, art. 25² alin. (9)",
-      "quote": "nu poate constitui motiv pentru diminuarea ulterioară a acestuia ca urmare a acordării sumelor reprezentând participarea la profit",
-      "weight": 2
-    },
-    {
-      "text": "Diferențierea sumelor trebuie să urmeze criterii obiective consemnate în regulamentul intern sau într-o decizie a conducerii; cerința oferă un reper pentru contestarea favorizărilor arbitrare.",
-      "article": "art. I pct. 2, art. 25² alin. (5)",
-      "quote": "Angajatorul poate diferenția sumele acordate angajaților în funcție de criterii obiective stabilite prin regulament intern sau prin decizia organului de conducere.",
-      "weight": 2
-    },
-    {
-      "text": "Vechimea necesară se păstrează la transferul întreprinderii și la reorganizările cu continuarea legală a contractului; angajatul nu trebuie să aștepte din nou doi ani pentru eligibilitate.",
-      "article": "art. I pct. 2, art. 25² alin. (3) lit. c)",
-      "quote": "În calculul vechimii se includ perioadele lucrate la angajatorul anterior în situațiile de transfer al întreprinderii",
-      "weight": 2
-    },
-    {
-      "text": "Sumele care depășesc plafoanele sunt taxate ca salarii; depășirea nu poate beneficia legal de impozitarea redusă rezervată sumelor eligibile.",
-      "article": "art. I pct. 2, art. 25² alin. (8) și (12)",
-      "quote": "sumele acordate în plus față de aceste limite se consideră venituri din salarii și se supun regimului fiscal aplicabil acestora.",
-      "weight": 2
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Protecția privește salariul de bază, dar permite înlocuirea primelor și a viitoarelor creșteri salariale cu participare taxată doar cu 10%; pot scădea contribuțiile publice și veniturile luate în calcul la pensie.",
-      "article": "art. I pct. 2, art. 25² alin. (9)–(11); art. I pct. 3–10",
+      "text": "Scutește de CAS, CASS și CAM sume deductibile până la dublarea salariului net (acum taxate ca salarii); bonusurile pot fi reetichetate, văduvind bugetul fără estimări de cost și scăzând contribuția angajaților la pensie.",
+      "article": "art. I pct. 1–2, 4–5, 7–8 (art. 25² alin. (6), (9)–(10), art. 115, 142, 155)",
       "quote": "Cuantumul venitului din participarea la profit acordat unui angajat beneficiar nu poate depăși, pe an financiar, totalul veniturilor salariale nete încasate de acesta de la același angajator în ultimele 12 luni anterioare lunii în care se efectuează plata.",
-      "lawQuote": "sume reprezentând participarea salariaților la profit, potrivit legii;",
+      "lawQuote": "h) venituri din alte surse, definite conform art. 114.",
       "weight": 3
     },
     {
-      "text": "Eliminarea contribuțiilor pentru plăți astăzi incluse în bazele salariale reduce încasările publice. Fundamentarea nu cuantifică pierderea, iar compensarea prin creștere economică rămâne o presupunere.",
-      "article": "art. I pct. 1–10",
-      "quote": "h) venituri din alte surse definite potrivit art.114, cu excepția celor prevăzute la alin. (2) lit. m³).",
-      "lawQuote": "sumele reprezentând participarea salariaților la profit, potrivit legii;",
+      "text": "Abrogă integral regulile actuale care taxează ca salarii (cu CAS, CASS, CAM) orice participare la profit, lăsând într-un vid fiscal sumele acordate în afara noii facilități, inclusiv la companiile de stat excluse de art. III.",
+      "article": "art. I pct. 3, 6, 9, 10 și art. III",
+      "quote": "La articolul 76 alineatul (2), litera e) se abrogă.",
+      "lawQuote": "e) sume reprezentând participarea salariaților la profit, potrivit legii;",
       "weight": 3
     },
     {
-      "text": "Azi participarea la profit este expres taxată ca salariu și inclusă în contribuții. Abrogările elimină aceste reguli pentru toți, dar noul regim acoperă doar eligibilii; pentru ceilalți, încadrarea devine neclară.",
-      "article": "art. I pct. 3, 6, 9 și 10, coroborate cu art. 25² și art. III",
-      "quote": "La articolul 139 alineatul (1), litera h) se abrogă.",
-      "lawQuote": "sumele reprezentând participarea salariaților la profit, potrivit legii;",
-      "weight": 3
-    },
-    {
-      "text": "Codul propus cere profitul anului precedent, stabilit prin situații anuale auditate, dar art. II permite plăți din profitul anului în curs pe situații interimare; baza plafonului și momentul acordării se contrazic.",
-      "article": "art. I pct. 1 și 2, art. 25² alin. (1)–(4); art. II alin. (2)",
-      "quote": "Veniturile prevăzute la alin. (1) pot fi acordate și în cursul exercițiului financiar, în baza situațiilor financiare interimare",
-      "weight": 3
-    },
-    {
-      "text": "Pentru avansurile peste plafon, legea lasă normelor alegerea între recuperare și taxare ca salariu, fără să stabilească cine restituie, când și cum; salariatul riscă o cerere de restituire imprevizibilă.",
-      "article": "art. II alin. (2)",
+      "text": "Art. 25² cere situații anuale auditate din anul precedent, dar art. II permite plăți în cursul anului pe bilanțuri interimare și lasă recuperarea sau reîncadrarea fiscală a sumelor în plus la norme metodologice, nu la lege.",
+      "article": "art. II alin. (2) și art. I pct. 2 (art. 25² alin. (1)–(2))",
       "quote": "În situația în care valoarea sumelor acordate depășește plafonul determinat pe baza situațiilor financiare anuale, diferența se recuperează sau se reîncadrează fiscal, după caz, potrivit normelor metodologice.",
       "weight": 3
     },
     {
-      "text": "Salariul existent la data plății trebuie să fi fost menținut pe întregul an al profitului; o majorare salarială legitimă intervenită între timp poate face angajatul neeligibil pentru facilitate.",
-      "article": "art. I pct. 2, art. 25² alin. (9)",
-      "quote": "a salariului de bază brut lunar prevăzut în contractul individual de muncă aflat în plată la data acordării, pe durata întregului an financiar care face obiectul realizării profitului brut",
-      "weight": 2
-    },
-    {
-      "text": "Microîntreprinderile și entitățile de stat sunt excluse, iar firmele mici fără audit obligatoriu trebuie să suporte unul pentru acces; avantajul salariatului depinde astfel de regimul și proprietatea angajatorului.",
-      "article": "art. I pct. 2, art. 25² alin. (1)–(2); art. III",
+      "text": "Exclude microîntreprinderile și cere situații financiare anuale auditate tuturor firmelor plătitoare de impozit pe profit, obligând IMM-urile neobligate la audit să plătească costuri suplimentare mari sau să renunțe.",
+      "article": "art. I pct. 2 (art. 25² alin. (1)–(2))",
       "quote": "Pentru aplicarea prevederilor alin.(1), profitul brut se determină din situațiile financiare anuale auditate și depuse la organele competente.",
       "weight": 2
     },
     {
-      "text": "Cei cu sub 24 de luni la angajator nu pot beneficia, chiar dacă au contribuit la profit; sunt excluși și foștii asociați din intervalul de cinci ani, indiferent de mărimea participației sau puterea de control.",
-      "article": "art. I pct. 2, art. 25² alin. (3) lit. c)",
-      "quote": "angajatul beneficiar a avut un raport de muncă cu același angajator și o vechime neîntreruptă de minimum 24 de luni, calculată la data efectuării plății",
-      "weight": 2
-    },
-    {
-      "text": "Pentru încălcarea condițiilor privind auditul, taxele scadente sau vechimea, alin. (8) taxează ca salarii doar sumele peste limite, fără să spună clar că întreaga plată neeligibilă pierde facilitatea.",
-      "article": "art. I pct. 2, art. 25² alin. (8)",
-      "quote": "În cazul în care contribuabilul nu respectă limitele și condițiile prevăzute de prezentul articol, sumele acordate în plus față de aceste limite se consideră venituri din salarii",
-      "weight": 2
-    },
-    {
-      "text": "Plafonul individual include doar salariile de la același angajator, fără continuitatea prevăzută pentru vechime; după transferul întreprinderii, angajatul poate avea un plafon redus deși munca a continuat.",
-      "article": "art. I pct. 2, art. 25² alin. (3) lit. c) și (10)",
-      "quote": "totalul veniturilor salariale nete încasate de acesta de la același angajator în ultimele 12 luni anterioare lunii în care se efectuează plata.",
-      "weight": 2
-    },
-    {
-      "text": "Regula de taxare a depășirilor trimite la alin. (11), care definește salariile eligibile, în loc de alin. (10), care stabilește plafonul; trimiterea greșită poate genera dispute la aplicare.",
-      "article": "art. I pct. 2, art. 25² alin. (12)",
+      "text": "Alin. (12) trimite greșit la alin. (11) în loc de (10), anul de referință al profitului diferă între alin. (1) și (3), sancțiunea din alin. (8) vizează doar depășirea limitelor, iar scutirea de CAS e pusă într-un articol de salarii.",
+      "article": "art. I pct. 2 (art. 25² alin. (1), (3), (8), (12)) și pct. 7",
       "quote": "Sumele care exced plafonul prevăzut la alin. (11) se reîncadrează fiscal și se supun regimului fiscal aplicabil veniturilor din salarii și asimilate salariilor.",
+      "weight": 2
+    },
+    {
+      "text": "Plafonul de 15% este total pe firmă și nu dă un drept fiecărui angajat; conducerea poate alege cine primește, iar limita legată de salariul net avantajează managerii bine plătiți față de angajații cu salarii mici.",
+      "article": "art. I pct. 2 (art. 25² alin. (4)–(5), (10))",
+      "quote": "Angajatorul poate diferenția sumele acordate angajaților în funcție de criterii obiective stabilite prin regulament intern sau prin decizia organului de conducere.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 19,
-    "lawChecked": 4,
-    "lawVerified": 4
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

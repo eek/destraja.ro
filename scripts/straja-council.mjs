@@ -255,6 +255,11 @@ async function runSingleAi(modelKey, prompt, label, retry = true, marker = null)
   const reachedEnd = marker ? String(res.data?.sourceEndMarker ?? '').includes(marker) : undefined;
   if (scored && reachedEnd === false) console.log(`   ⚠️ ${modelKey} ${label}: n-a copiat codul de la finalul textului (${marker}); poate n-a primit tot textul`);
   // modelId: ce versiune de Gemini a răspuns, ca site-ul să o numească (analizele de dinainte de 13 noiembrie 2026 n-o au: Argon).
+  // Uneori un model întoarce culoarea sub alt nume (riskColor, Pl-x 585/2026 pe 1 decembrie) sau deloc: nivelul vine
+  // din culoarea dată, altfel din scor, ca pagina să aibă mereu un nivel valid.
+  if (scored && !['green', 'yellow', 'red'].includes(res.data.riskLevel)) {
+    res.data.riskLevel = ['green', 'yellow', 'red'].includes(res.data.riskColor) ? res.data.riskColor : res.data.riskScore >= 6.8 ? 'red' : res.data.riskScore >= 3.8 ? 'yellow' : 'green';
+  }
   if (scored) return { model: modelKey, ...(modelKey === 'agy' && { modelId: AGY_MODEL }), durationMs: res.durationMs, ...res.data, ...(marker && { reachedEnd }), status: 'ok' };
   const error = res.status === 'ok' ? `răspuns fără analiză: „${JSON.stringify(res.data).slice(0, 120)}”` : res.error;
   if (retry && !/timeout|timp depășit/i.test(error) && !QUOTA.test(error)) {

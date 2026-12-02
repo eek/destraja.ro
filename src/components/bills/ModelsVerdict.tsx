@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { AiVerdict, RiskLevel } from '@/lib/types';
 import { MODELS, type ModelKey } from '@/lib/site';
-import { RISK } from '@/lib/risk';
+import { RISK, levelFromScore } from '@/lib/risk';
 import { fmt } from '@/lib/format';
 import { Glyph } from '@/components/ui';
 import RiskInfo from './RiskInfo';
@@ -127,7 +127,7 @@ export default function ModelsVerdict({
 }) {
   const rows = MODELS.flatMap((m) => {
     const v = council[m.key];
-    return v?.status === 'ok' ? [{ key: m.key, name: m.name, role: m.role, level: v.riskLevel, score: v.riskScore, verdict: v.verdictShort }] : [];
+    return v?.status === 'ok' ? [{ key: m.key, name: m.name, role: m.role, level: v.riskLevel ?? levelFromScore(v.riskScore), score: v.riskScore, verdict: v.verdictShort }] : [];
   });
   const spread = rows.length ? Math.max(...rows.map((r) => r.score)) - Math.min(...rows.map((r) => r.score)) : 0;
   const agree = rows.length === 1 ? 'Un singur model' : spread <= 1.5 ? 'Modelele sunt de acord' : spread <= 3 ? 'Acord parțial' : 'Modelele nu sunt de acord';

@@ -2,188 +2,112 @@
   "slug": "plx-545-2026",
   "billId": "PL-x 545/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T17:39:33.717Z",
-  "inputHash": "08cb15f09af2",
-  "riskScore": 5.7,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-01T09:15:15.846Z",
+  "inputHash": "55004da367d2",
+  "riskScore": 6,
   "input": {
     "textChars": 24354,
-    "memoChars": 21142,
+    "memoChars": 21308,
     "baseline": {
       "file": "data/baseline/plx-545-2026.json",
-      "key": "9842db8bd82d18cf",
+      "key": "03fa8f79032e26a0",
       "articlesShown": 11,
       "truncated": false
     }
   },
-  "summary": "Un instrument util de economisire, cu protecții concrete pentru investitori, dar cu mai multe probleme majore de fiscalitate, acces la bani și protejare excesivă față de creditori.",
+  "summary": "O idee utilă de economisire pe termen lung, dar compromisă de defecte majore: lipsa plafoanelor fiscale, blocarea totală a banilor, imunitatea absolută la executare silită și discriminarea brokerilor din UE.",
   "good": [
     {
-      "text": "Permite reinvestirea veniturilor fără impozit românesc și deducerea contribuțiilor CEI-D, cu impozitare la retragere; păstrează scutirea retragerilor CEI-S deja înscrisă în Codul fiscal.",
-      "article": "art. 3; art. 19 pct. 1, 2, 7, 11 și 13",
-      "quote": "veniturile realizate în conturile de economii și de investiții CEI, pe perioada deținerii acestora, potrivit legii.",
-      "lawQuote": "persoanele fizice, titulari și/sau moștenitori ai conturilor de economii și de investiții CEI-S, pentru veniturile reprezentând sumele retrase din aceste conturi, potrivit legii.",
+      "text": "Creează conturi voluntare de economisire (CEI-S și CEI-D) unde câștigurile nu se impozitează pe durata acumulării, iar retragerile sunt scutite de CASS, încurajând investițiile pe termen lung.",
+      "article": "art. 1 alin. (1), art. 3 alin. (1), art. 19 pct. 1, 11 și 17",
+      "quote": "Prezenta lege instituie conturile de economii și de investiții, denumite în continuare CEI, drept instrument voluntar de economisire individuală pentru asigurarea unui venit suplimentar distinct de pensie.",
       "weight": 3
     },
     {
-      "text": "Cere evidența separată a activelor CEI și confirmă proprietatea titularului; păstrează protecțiile generale și compensarea investitorilor în condițiile legii, fără să garanteze randamentul.",
-      "article": "art. 7 alin. (1) lit. a); art. 10; art. 13 alin. (1)–(2)",
-      "quote": "să asigure evidența separată a activelor deținute în conturile CEI față de celelalte active administrate;",
-      "weight": 3
-    },
-    {
-      "text": "Permite mutarea integrală sau parțială la alt administrator, fără comision de transfer și fără impozitare, în maximum 15 zile lucrătoare; titularul poate schimba furnizorul fără pierderea regimului fiscal.",
-      "article": "art. 9; art. 19 pct. 12",
+      "text": "Permite transferul gratuit al economiilor la alt administrator în cel mult 15 zile lucrătoare, fără consecințe fiscale, stimulând concurența și evitând captivitatea clienților.",
+      "article": "art. 9, art. 19 pct. 12",
       "quote": "Transferul prevăzut la alin. (1) se efectuează în termen de cel mult 15 zile lucrătoare de la data solicitării, fără perceperea de comisioane de transfer.",
-      "weight": 3
-    },
-    {
-      "text": "Participarea și contribuțiile sunt voluntare. Permite mai multe conturi, ambele regimuri fiscale și administratori diferiți, oferind titularului libertate de alegere.",
-      "article": "art. 1 alin. (1); art. 3 alin. (2); art. 4; art. 5 alin. (1)",
-      "quote": "Un titular poate deține simultan conturi CEI-S și conturi CEI-D, la același administrator de conturi CEI sau la administratori de conturi CEI diferiți.",
       "weight": 2
     },
     {
-      "text": "Permite contribuții ale angajatorului pentru economiile salariatului, cu facilități fiscale în plafonul comun existent de 33% din salariul de bază, împărțit cu celelalte beneficii eligibile.",
-      "article": "art. 5 alin. (1); art. 8 alin. (1) lit. c); art. 19 pct. 3–6, 15–16",
-      "quote": "contribuțiile în conturile de economii și de investiții CEI-D, potrivit legii, suportate de angajator pentru angajații proprii",
-      "lawQuote": "Următoarele venituri cumulate lunar nu reprezintă venit impozabil în înțelesul impozitului pe venit, în limita plafonului lunar de cel mult 33% din salariul de bază",
-      "weight": 2
-    },
-    {
-      "text": "Moștenitorii pot continua economisirea într-un cont de același tip sau pot vinde activele și încasa banii; decesul titularului nu obligă familia să aștepte pensionarea.",
-      "article": "art. 11; art. 13 alin. (5); art. 19 pct. 12–13",
-      "quote": "vânzarea activelor și retragerea fondurilor printr-o plată unică, cu aplicarea regimului fiscal conform prevederilor Legii nr. 227/2015",
-      "weight": 2
-    },
-    {
-      "text": "Impune informarea prealabilă despre costuri, riscuri și regimul fiscal, extrase anuale și preaviz de 30 de zile la schimbarea comisioanelor; extrasul pe hârtie este gratuit la cerere.",
-      "article": "art. 7 alin. (1) lit. b), alin. (2)–(3); art. 12",
-      "quote": "se redactează în limba română, în termeni clari și accesibili, conform cerințelor Regulamentului (UE) nr. 1286/2014",
-      "weight": 2
-    },
-    {
-      "text": "Permite investiții pe numeroase piețe și în fonduri, facilitând diversificarea; interzice investițiile directe în derivate, cu excepția fondurilor care le folosesc pentru indici sau acoperirea riscurilor.",
+      "text": "Oferă acces la acțiuni, obligațiuni și fonduri de pe piețe reglementate din UE și OCDE, dar interzice derivatele speculative, protejând micii investitori de riscuri excesive.",
       "article": "art. 6",
-      "quote": "din conturile CEI nu se pot investi fonduri în instrumente financiare derivate cu excepția OPCVM-urilor",
+      "quote": "din conturile CEI nu se pot investi fonduri în instrumente financiare derivate cu excepția OPCVM-urilor care folosesc instrumente financiare derivate pentru a replica randamentul unui indice sau pentru a acoperi riscuri (hedging).",
       "weight": 2
     },
     {
-      "text": "După îndeplinirea condițiilor, titularul alege cât retrage. Accesul este permis și la pensie anticipată sau de invaliditate, iar împlinirea a 65 de ani permite retragerea chiar fără pensie.",
-      "article": "art. 5 alin. (3)",
-      "quote": "Fondurile pot fi retrase, la solicitarea titularului de cont CEI și în cuantumul solicitat de acesta",
+      "text": "Impune evidența separată a banilor, compensarea prin Fondul de Compensare a Investitorilor la faliment, informare standardizată în română, extras anual gratuit și preaviz de 30 de zile pentru comisioane.",
+      "article": "art. 7, art. 10, art. 12, art. 13 alin. (1)–(2)",
+      "quote": "Activele deținute în conturile CEI beneficiază de protecția oferită de Fondul de Compensare a Investitorilor, în conformitate cu prevederile Legii nr. 88/2021, cu modificările și completările ulterioare.",
       "weight": 2
     },
     {
-      "text": "Stabilește supravegherea ASF, raportarea administratorilor și un raport public anual; avertismentele și amenzile de până la 100.000 lei susțin respectarea obligațiilor enumerate.",
-      "article": "art. 7 alin. (1) lit. e); art. 14–15",
+      "text": "Stabilește reguli clare de moștenire, permițând transferul activelor în contul CEI al moștenitorilor fără impozit, și obligă ASF să supravegheze piața și să publice anual datele.",
+      "article": "art. 11, art. 14, art. 19 pct. 12",
       "quote": "ASF monitorizează și publică anual un raport privind evoluția conturilor CEI, incluzând numărul conturilor, valoarea totală a activelor administrate și structura investițiilor.",
-      "weight": 2
-    },
-    {
-      "text": "Deducerea salarială cere documente și dovada deducerilor acordate la schimbarea angajatorului; impozitul la retragerea CEI-D se reține la sursă, simplificând plata și controlul fiscal.",
-      "article": "art. 7 alin. (1) lit. c); art. 19 pct. 5–7 și 13",
-      "quote": "Calculul și reținerea impozitului se efectuează de plătitorul de venit la data la care acestea sunt plătite.",
-      "weight": 2
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Insesizabilitatea fără plafon și fără excepții explicite pentru întreținere sau creanțe fiscale poate adăposti averi de creditori. Textul nu înlătură expres remediile contra fraudei, sechestrul penal ori confiscarea.",
-      "article": "art. 4–5; art. 13 alin. (3)–(5)",
-      "quote": "Activele deținute în conturile CEI sunt insesizabile și nu pot face obiectul niciunei măsuri de executare silită sau unor tranzacții",
+      "text": "Nu există niciun plafon de contribuție și nicio durată minimă de păstrare: salariile, PFA în sistem real și CEI-S primesc facilități nelimitate, față de pragul actual de 400 euro/an, creând o portiță majoră de evitare a taxelor.",
+      "article": "art. 5, art. 19 pct. 1, 2, 7, 11 și 17",
+      "quote": "Sunt cheltuieli deductibile cheltuielile reprezentând contribuții efectuate în conturile de economii și de investiții CEI-D, potrivit legii, plătite de către contribuabil, indiferent dacă activitatea se desfășoară individual sau într-o formă de asociere.",
+      "lawQuote": "astfel încât la nivelul anului să nu se depășească echivalentul în lei al sumei de 400 euro, fără a include costurile aferente tranzacției.",
       "weight": 3
     },
     {
-      "text": "Deducerile CEI-D nu au plafon anual propriu, doar limitele bazei fiscale, față de 400 euro la pensiile facultative; nici scutirea CEI-S nu este plafonată. Costul bugetar nu este cuantificat.",
-      "article": "art. 3; art. 19 pct. 2, 7 și 11",
-      "quote": "Sunt cheltuieli deductibile cheltuielile reprezentând contribuții efectuate în conturile de economii și de investiții CEI-D, potrivit legii, plătite de către contribuabil",
-      "lawQuote": "suportate de angajați, astfel încât la nivelul anului să nu se depășească echivalentul în lei al sumei de 400 euro;",
+      "text": "Activele din CEI nu pot fi executate silit deloc (nici pentru pensii alimentare, taxe sau confiscări penale) și nici obiect al „unor tranzacții”, devenind un paravan nelimitat pentru datornici sub 65 de ani.",
+      "article": "art. 13 alin. (3)–(4)",
+      "quote": "Activele deținute în conturile CEI sunt insesizabile și nu pot face obiectul niciunei măsuri de executare silită sau unor tranzacții, sub sancțiunea nulității actelor și măsurilor dispuse cu încălcarea prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Pentru administratorii fără sediu permanent român, taxează veniturile în timpul deținerii, dar scutește retragerile fără distincție S/D sau criterii de echivalență. Apar riscuri de restricționare a pieței UE și evitare fiscală.",
-      "article": "art. 19 pct. 10–11 și 14",
-      "quote": "se aplică prevederile alin. (2), în situația în care administratorul de conturi este nerezident fiscal român și nu are sediu permanent în România.",
+      "text": "Angajatorul poate vira până la 33% din salariu în CEI-D fără impozit, CAS și CASS, fără sub-plafon propriu; asta golește bugetele de pensii și sănătate și reduce punctajul de pensie publică al angajatului.",
+      "article": "art. 19 pct. 3–6, 15 și 16",
+      "quote": "contribuțiile în conturile de economii și de investiții CEI-D suportate de angajator pentru angajații proprii, la locul unde se află funcția de bază, astfel cum este prevăzut în contractul de muncă sau în regulamentul intern;",
+      "lawQuote": "Următoarele venituri cumulate lunar nu reprezintă venit impozabil în înțelesul impozitului pe venit, în limita plafonului lunar de cel mult 33% din salariul de bază corespunzător locului de muncă ocupat",
+      "weight": 3
+    },
+    {
+      "text": "Banii sunt blocați complet până la pensionare sau 65 de ani, fără nicio opțiune de retragere anticipată în caz de urgență gravă, nici măcar cu penalitate sau pentru banii deja impozitați din CEI-S.",
+      "article": "art. 5 alin. (3)",
+      "quote": "Fondurile pot fi retrase, la solicitarea titularului de cont CEI și în cuantumul solicitat de acesta, de la momentul deschiderii drepturilor de pensie pentru limită de vârstă, pensie anticipată sau pensie de invaliditate",
+      "weight": 3
+    },
+    {
+      "text": "Încalcă principiul egalității fiscale din legea actuală și riscă conflict cu dreptul UE: câștigurile din conturi administrate din străinătate fără sediu în România sunt impozitate anual, spre deosebire de cele locale.",
+      "article": "art. 19 pct. 14",
+      "quote": "În cazul veniturilor realizate în conturi de economii și investiții, pe perioada deținerii acestora, se aplică prevederile alin. (2), în situația în care administratorul de conturi este nerezident fiscal român și nu are sediu permanent în România.",
       "lawQuote": "Pentru veniturile obținute din străinătate de natura celor obținute din România și neimpozabile/scutite în conformitate cu prevederile prezentului titlu se aplică același tratament fiscal ca și pentru cele obținute din România.",
       "weight": 3
     },
     {
-      "text": "Interdicția oricăror „tranzacții” cu activele, sancționată cu nulitatea, poate fi citită ca interzicând chiar investițiile și transferurile permise de lege; numai succesiunea este exceptată expres.",
-      "article": "art. 6; art. 9; art. 13 alin. (3)–(5)",
-      "quote": "nu pot face obiectul niciunei măsuri de executare silită sau unor tranzacții, sub sancțiunea nulității actelor și măsurilor dispuse cu încălcarea prezentei legi.",
-      "weight": 3
+      "text": "Restrânge piața doar la bănci și SSIF-uri autorizate pentru administrare de portofolii, excluzând administratorii de fonduri (SAI) și brokerii simpli, ceea ce reduce concurența și scumpește serviciile.",
+      "article": "art. 1 alin. (3), art. 16",
+      "quote": "Administratorii de conturi CEI sunt următoarele societăți autorizate să presteze serviciul de administrare de portofolii, potrivit Legii nr. 126/2018 privind piețele de instrumente financiare, cu modificările și completările ulterioare:",
+      "weight": 2
     },
     {
-      "text": "La PFA, deducerea poate reduce CASS, în funcție de limitele legale, fără recuperare la retragere. Contribuțiile angajatorului scutite în plafonul comun de 33% nu generează drepturi de pensie publică.",
-      "article": "art. 19 pct. 2 și 15–17",
-      "quote": "g) venituri din investiții, definite conform art. 91 lit. a) – e);",
-      "lawQuote": "g) venituri din investiții, definite conform art. 91;",
-      "weight": 3
-    },
-    {
-      "text": "Nu permite retrageri pentru șomaj ori boală gravă fără pensie de invaliditate, nici cu restituirea facilităților fiscale. Accesul înainte de 65 de ani pentru pensii străine sau speciale nu este clar reglementat.",
-      "article": "art. 5 alin. (2)–(3)",
-      "quote": "de la momentul deschiderii drepturilor de pensie pentru limită de vârstă, pensie anticipată sau pensie de invaliditate, în conformitate cu prevederile Legii nr. 360/2023",
-      "weight": 3
-    },
-    {
-      "text": "La CEI-D, impozitul de 10% se aplică întregii retrageri, inclusiv contribuțiilor pentru care deducerea nu a fost folosită. Fără separarea acestui capital, bani deja impozitați pot fi taxați din nou.",
+      "text": "Impozitul de 10% la retragerea din CEI-D se aplică pe toată suma, fără să separe contribuțiile care nu au beneficiat efectiv de deducere, ceea ce poate duce la dubla impozitare a banilor depuși.",
       "article": "art. 19 pct. 13",
-      "quote": "se impun cu o cotă de 10% din suma acestora, impozitul fiind final.",
-      "weight": 3
-    },
-    {
-      "text": "Păstrează deducerea de 400 euro pentru achiziții de acțiuni, obligațiuni și ETF și adaugă deducerea CEI-D fără regulă expresă de necumulare; aceeași investiție ar putea beneficia de două deduceri.",
-      "article": "art. 19 pct. 7 — art. 78 alin. (2) lit. a) pct. (vi)–(vii) din Codul fiscal",
-      "quote": "contribuțiile în conturile de economii și de investiții CEI-D suportate de angajați, potrivit legii.",
-      "lawQuote": "sumele suportate de angajați pentru dobândirea de acțiuni, obligațiuni și/sau titluri de participare emise de organisme de plasament colectiv în valori mobiliare tranzacționabile",
+      "quote": "Veniturile obținute de titularul contului sau, după caz, de moștenitorii acestuia, din retragerea sumelor din conturile de economii și de investiții CEI-D, potrivit legii, se impun cu o cotă de 10% din suma acestora, impozitul fiind final.",
       "weight": 2
     },
     {
-      "text": "Rezervă administrarea băncilor și SSIF autorizate pentru administrare de portofolii; brokerii fără acest serviciu și SAI-urile nu au acces direct. Restrângerea furnizorilor poate reduce concurența și crește costurile.",
-      "article": "art. 1 alin. (3); art. 2 lit. a)",
-      "quote": "Administratorii de conturi CEI sunt următoarele societăți autorizate să presteze serviciul de administrare de portofolii",
-      "weight": 2
-    },
-    {
-      "text": "Nu adaugă limite de concentrare sau protecții înainte de retragere: întregul cont poate depinde de o singură companie. O pierdere bursieră aproape de pensie poate compromite economiile.",
-      "article": "art. 6; art. 13 alin. (1)",
-      "quote": "Fondurile acumulate în conturi CEI pot fi investite în obligațiuni, acțiuni, OPCVM-uri sau alte instrumente financiare admise la tranzacționare pe o piață reglementată",
-      "weight": 2
-    },
-    {
-      "text": "Regimul special nu sancționează expres comisioanele de transfer interzise, refuzul documentului pentru deducere, lipsa notificării plătitorilor sau refuzul extrasului gratuit; obligațiile au aplicare contravențională incompletă.",
-      "article": "art. 7 alin. (1) lit. c)–d) și alin. (3); art. 9 alin. (2); art. 15",
-      "quote": "nerespectarea de către administratorul de conturi CEI a termenului de transfer prevăzut la art. 9 alin. (2).",
-      "weight": 2
-    },
-    {
-      "text": "Stabilește termen pentru transferuri, dar nu și pentru plata retragerilor eligibile ori lichidarea contului în beneficiul moștenitorilor. Lipsa unui termen specific poate provoca întârzieri și litigii.",
-      "article": "art. 5 alin. (3); art. 9 alin. (2); art. 11 alin. (2) lit. b)",
-      "quote": "Fondurile pot fi retrase, la solicitarea titularului de cont CEI și în cuantumul solicitat de acesta",
-      "weight": 2
-    },
-    {
-      "text": "Aplicarea la 1 ianuarie poate începe înaintea normelor ASF și adaptării administratorilor, dacă publicarea este târzie. Derogarea fiscală nu asigură un termen minim de pregătire.",
-      "article": "art. 16 alin. (1); art. 17–18; art. 20",
-      "quote": "În termen de 90 de zile de la publicarea prezentei legi în Monitorul Oficial al României, Partea I, ASF emite reglementări",
-      "weight": 2
-    },
-    {
-      "text": "Art. 19 pct. 1 reintroduce pct. 6¹ deja existent în art. 60, necesitând corelare. Art. 16 alin. (2) menționează numai SSIF, deși administratorii includ și bănci; redactarea trebuie uniformizată.",
-      "article": "art. 16 alin. (2); art. 19 pct. 1",
-      "quote": "La articolul 60, după punctul 6 se introduce un nou punct, pct. 6¹, cu următorul cuprins:",
-      "lawQuote": "6^1. persoanele fizice, titulari și/sau moștenitori ai conturilor de economii și de investiții CEI-S, pentru veniturile reprezentând sumele retrase din aceste conturi, potrivit legii.",
+      "text": "Scăpări tehnice: lipsesc sancțiuni pentru comisioane ilegale de transfer, adeverințe CEI-D și extrase pe hârtie, art. 16 alin. (2) uită băncile, iar art. 20 încalcă termenul de 6 luni de predictibilitate fiscală.",
+      "article": "art. 15 alin. (1), art. 16 alin. (2), art. 20",
+      "quote": "Prin derogare de la prevederile art. 4 din Legea nr. 227/2015, cu modificările și completările ulterioare, prevederile art. 19 din prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării acesteia",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 25,
-    "verified": 25,
-    "lawChecked": 7,
-    "lawVerified": 7
+    "checked": 13,
+    "verified": 13,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

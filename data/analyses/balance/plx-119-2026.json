@@ -2,107 +2,99 @@
   "slug": "plx-119-2026",
   "billId": "PL-x 119/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T15:09:47.938Z",
-  "inputHash": "232737151a6a",
-  "riskScore": 5.7,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-01T09:12:20.961Z",
+  "inputHash": "710016a6e771",
+  "riskScore": 6,
   "input": {
     "textChars": 3504,
     "memoChars": 20762,
     "baseline": {
       "file": "data/baseline/plx-119-2026.json",
-      "key": "0a68d42c726b5c77",
+      "key": "b43da3cf4704be87",
       "articlesShown": 4,
       "truncated": false
     }
   },
-  "summary": "Facilități utile pentru microîntreprinderi și angajarea part-time, afectate de probleme răspândite de coerență fiscală, claritate și fundamentare bugetară.",
+  "summary": "Intenții de relaxare fiscală stricate de ignorarea legii în vigoare, necorelări majore și efecte inverse celor declarate.",
   "good": [
     {
-      "text": "Eliminarea pragului minim de CAS înlătură diferența suportată de angajator pentru salariile mici, inclusiv la part-time; reduce costul angajărilor legale.",
-      "article": "art. I pct. 6–7 (art. 146)",
-      "quote": null,
-      "lawQuote": "diferența se suportă de către angajator/plătitorul de venit în numele angajatului/beneficiarului de venit.",
-      "weight": 3
-    },
-    {
-      "text": "Firmele deja încadrate ca microîntreprinderi pot depăși 100.000 euro fără trecere imediată la impozit pe profit, până la plafonul de 250.000 euro, înainte de 2028.",
-      "article": "art. I pct. 4–5 (art. 52 alin. (1) și (5¹))",
-      "quote": "Dacă în cursul unui an fiscal o microîntreprindere realizează venituri mai mari de 250.000 euro, respectiv 100.000 euro începând cu 1 ianuarie 2028",
-      "lawQuote": "Dacă în cursul unui an fiscal o microîntreprindere realizează venituri mai mari de 100.000 euro, aceasta datorează impozit pe profit începând cu trimestrul în care s-a depășit această limită.",
-      "weight": 2
-    },
-    {
-      "text": "Un student eligibil sau un pensionar pentru limită de vârstă din sistemul public poate îndeplini singur condiția de salariat printr-un contract part-time; sunt încurajate angajările acestor categorii.",
-      "article": "art. I pct. 3 (art. 51 alin. (4) lit. a¹))",
-      "quote": "au cel puțin o persoană angajată cu contract individual de muncă cu timp parțial de minim 4 ore",
+      "text": "Permite firmelor mici să îndeplinească condiția de salariat cu un singur contract part-time de minimum 4 ore pentru un student sau pensionar pentru limită de vârstă, scăzând costurile și facilitând angajarea acestora.",
+      "article": "Art. I pct. 3 (art. 51 alin. (4) lit. a¹))",
+      "quote": "au cel puțin o persoană angajată cu contract individual de muncă cu timp parțial de minim 4 ore, în situația în care acel angajat are în același timp calitatea de student",
       "lawQuote": "au persoane angajate cu contract individual de muncă cu timp parțial dacă fracțiunile de normă prevăzute în acestea, însumate, reprezintă echivalentul unei norme întregi;",
       "weight": 2
+    },
+    {
+      "text": "Elimină obligația angajatorilor de a plăti contribuția la pensii (CAS) la nivelul salariului minim întreg pentru contractele part-time, reducând povara fiscală pe munca cu timp parțial.",
+      "article": "Art. I pct. 6 și pct. 7 (art. 146 alin. (5⁶)-(5⁹) și (8))",
+      "quote": null,
+      "lawQuote": "În cazul în care contribuția de asigurări sociale calculată potrivit alin. (5) este mai mică decât contribuția de asigurări sociale stabilită potrivit alin. (5^6), diferența se suportă de către angajator/plătitorul de venit în numele angajatului/beneficiarului de venit.",
+      "weight": 2
+    },
+    {
+      "text": "Ridică plafonul de ieșire din regimul microîntreprinderilor în cursul anului de la 100.000 la 250.000 de euro până în 2028, evitând trecerea bruscă la impozit pe profit în cursul anului (deși efectul e limitat de necorelări).",
+      "article": "Art. I pct. 4 (art. 52 alin. (1))",
+      "quote": "Dacă în cursul unui an fiscal o microîntreprindere realizează venituri mai mari de 250.000 euro, respectiv 100.000 euro începând cu 1 ianuarie 2028, aceasta datorează impozit pe profit",
+      "lawQuote": "Dacă în cursul unui an fiscal o microîntreprindere realizează venituri mai mari de 100.000 euro, aceasta datorează impozit pe profit începând cu trimestrul în care s-a depășit această limită.",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Calculul contribuțiilor part-time devine proporțional cu norma, fără precizarea bazei. Regula poate fi interpretată ca o reducere suplimentară față de contribuțiile deja calculate la salariul efectiv.",
-      "article": "art. I pct. 8 (art. 146 alin. (8¹))",
+      "text": "Reintroduce interdicția permanentă ca o firmă care depășește plafonul să mai revină vreodată la regimul micro, deși legea actuală a eliminat această interdicție și chiar art. 48 alin. (2) din proiect permite revenirea.",
+      "article": "Art. I pct. 4 (art. 52 alin. (1))",
+      "quote": "aceasta datorează impozit pe profit începând cu trimestrul în care s-a depășit această limită, jară posibilitatea de a mai opta pentru perioada următoare să aplice prevederile prezentului titlu.",
+      "lawQuote": "Dacă în cursul unui an fiscal o microîntreprindere realizează venituri mai mari de 100.000 euro, aceasta datorează impozit pe profit începând cu trimestrul în care s-a depășit această limită.",
+      "weight": 3
+    },
+    {
+      "text": "Creează un plafon rupt în două: ridică limita de ieșire la 250.000 euro în art. 52, dar nu modifică plafonul de încadrare din art. 47 (rămas 100.000 euro) și șterge regulile clare privind calculul veniturilor firmelor legate.",
+      "article": "Art. I pct. 4 și pct. 5 (art. 52 alin. (1) și (5¹))",
+      "quote": "limita fiscală privitoare la plafonul de 250.000 euro, respectiv 100.000 euro începând cu 1 ianuarie 2028, prevăzută la alin.(1), se verifică luând în calcul veniturile acesteia cumulate cu veniturile întreprinderilor legate.",
+      "lawQuote": "însumate cu veniturile care constituie cifra de afaceri definită potrivit reglementărilor contabile aplicabile/veniturile menționate la art. 47 alin. (1^1) lit. d), după caz, ale persoanelor cu care microîntreprinderea este legată.",
+      "weight": 3
+    },
+    {
+      "text": "Eliminarea suprataxării part-time e incompletă și confuză: scoate baza minimă doar la CAS (nu și la sănătate, CASS), iar noul alin. (8¹) cere vag calculul tuturor contribuțiilor proporțional cu norma, nu la venitul efectiv.",
+      "article": "Art. I pct. 6 și pct. 8 (art. 146 alin. (5⁶)-(5⁹) și (8¹))",
       "quote": "Pentru contractele individuale de muncă cu timp parțial, contribuțiile sociale obligatorii se calculează proporțional cu fracțiunea de normă.",
-      "lawQuote": "se realizează prin aplicarea cotei prevăzute la art. 138 lit. a) asupra bazelor lunare de calcul prevăzute la art. 139, art. 143-145, după caz",
+      "lawQuote": "calculată potrivit alin. (5), nu poate fi mai mică decât nivelul contribuției de asigurări sociale calculate prin aplicarea cotei prevăzute la art. 138 lit. a) asupra salariului de bază minim brut pe țară în vigoare",
       "weight": 3
     },
     {
-      "text": "CAS minim este eliminat, dar art. 168 privind CASS păstrează trimiteri la alineatele abrogate. Funcționarea pragului minim pentru contribuția de sănătate devine incertă.",
-      "article": "art. I pct. 6–8 (art. 146); corelare cu art. 168",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "La depășirea plafonului reapare interdicția de revenire la micro, absentă azi. „Perioada următoare” nu are durată clară și restrânge opțiunea generală de revenire din art. 48 alin. (2).",
-      "article": "art. I pct. 1 și 4 (art. 48 alin. (2) și art. 52 alin. (1))",
-      "quote": "jară posibilitatea de a mai opta pentru perioada următoare să aplice prevederile prezentului titlu.",
-      "lawQuote": "Persoanele juridice române pot opta să aplice impozitul reglementat de prezentul titlu începând cu anul fiscal următor celui în care îndeplinesc condițiile de microîntreprindere prevăzute la art. 47 alin. (1).",
-      "weight": 3
-    },
-    {
-      "text": "Pragul de ieșire urcă la 250.000 euro, dar cel de încadrare rămâne 100.000 euro: firmele între praguri pierd regimul anul următor. Cele deja trecute la profit nu primesc drept de revenire în anul curent.",
-      "article": "art. I pct. 1 și 4–5; corelare cu art. 47 alin. (1) lit. c)",
-      "quote": "limita fiscală privitoare la plafonul de 250.000 euro, respectiv 100.000 euro începând cu 1 ianuarie 2028",
-      "lawQuote": "începând cu anul fiscal următor celui în care îndeplinesc condițiile de microîntreprindere prevăzute la art. 47 alin. (1).",
-      "weight": 3
-    },
-    {
-      "text": "Eliminarea CAS minim nu se limitează la studenți și pensionari. Scad încasările la contractele supuse azi pragului și poate crește declararea fictivă a normelor mici; câștigul bugetar net nu este demonstrat.",
-      "article": "art. I pct. 6 (art. 146 alin. (5⁶)–(5⁹))",
-      "quote": null,
-      "lawQuote": "nu poate fi mai mică decât nivelul contribuției de asigurări sociale calculate prin aplicarea cotei prevăzute la art. 138 lit. a) asupra salariului de bază minim brut pe țară",
-      "weight": 2
-    },
-    {
-      "text": "Cele 90 de zile există deja; dispare regula expresă privind trimestrul trecerii la profit dacă firma nu angajează. Angajarea după reluarea activității și înlocuirea unicului salariat rămân la 30 de zile.",
-      "article": "art. I pct. 2 (art. 48 alin. (3)); corelare cu art. 48 alin. (3²) și art. 52 ali",
+      "text": "Ignoră modificările deja în vigoare: termenul de 90 de zile pentru firme noi și revenirea la micro există deja; nu extinde termenele de 30 de zile pentru înlocuirea salariaților și șterge sancțiunea expresă pentru neangajare.",
+      "article": "Art. I pct. 1 și pct. 2 (art. 48 alin. (2) și (3))",
       "quote": "iar cea de la lit. g) în termen de 90 de zile inclusiv de la data înregistrării persoanei juridice respective.",
       "lawQuote": "În cazul în care, în acest termen, nu se îndeplinește condiția de la art. 47 alin. (1) lit. g), microîntreprinderea datorează impozit pe profit începând cu trimestrul următor celui în care expiră perioada de 90 de zile.",
       "weight": 2
     },
     {
-      "text": "Trimiterile precise la baza fiscală proprie și cifra de afaceri a persoanelor legate sunt înlocuite cu simplul „venituri”. Calculul plafonului devine ambiguu, inclusiv pentru activități independente; alin. (5²) rămâne aplicabil.",
-      "article": "art. I pct. 5 (art. 52 alin. (5¹)); corelare cu alin. (5²)",
-      "quote": "se verifică luând în calcul veniturile acesteia cumulate cu veniturile întreprinderilor legate.",
-      "lawQuote": "veniturile realizate de microîntreprindere, potrivit prevederilor art. 54 alin. (1), însumate cu veniturile care constituie cifra de afaceri definită potrivit reglementărilor contabile aplicabile/veniturile menționate la art. 47 alin. (1^1) lit. d)",
+      "text": "Facilitatea pentru angajarea studenților și pensionarilor cere „minim 4 ore” fără a preciza dacă sunt pe zi sau pe săptămână, deschizând ușa abuzurilor, și exclude studenții la distanță sau pensionarii anticipați și de invaliditate.",
+      "article": "Art. I pct. 3 (art. 51 alin. (4) lit. a¹))",
+      "quote": "au cel puțin o persoană angajată cu contract individual de muncă cu timp parțial de minim 4 ore, în situația în care acel angajat are în același timp calitatea de student",
       "weight": 2
     },
     {
-      "text": "„Minim 4 ore” nu precizează perioada de referință. Nici momentul ieșirii din regim când salariatul pierde calitatea eligibilă, dar contractul continuă, nu este clar corelat cu regulile existente.",
-      "article": "art. I pct. 3 (art. 51 alin. (4) lit. a¹)); corelare cu art. 52 alin. (3)",
-      "quote": "au cel puțin o persoană angajată cu contract individual de muncă cu timp parțial de minim 4 ore",
-      "lawQuote": "microîntreprinderea datorează impozit pe profit începând cu trimestrul următor celui în care a încetat raportul de muncă.",
+      "text": "Relaxările fiscale și eliminarea CAS minim scad veniturile la buget și la fondul de pensii (reducând și pensiile viitoare ale angajaților part-time), fără niciun calcul al impactului financiar în expunerea de motive.",
+      "article": "Art. I pct. 3, 4 și 6-8 (art. 51, art. 52, art. 146)",
+      "quote": null,
+      "lawQuote": "În cazul în care contribuția de asigurări sociale calculată potrivit alin. (5) este mai mică decât contribuția de asigurări sociale stabilită potrivit alin. (5^6), diferența se suportă de către angajator/plătitorul de venit în numele angajatului/beneficiarului de venit.",
       "weight": 2
+    },
+    {
+      "text": "Erori grave de redactare și tehnică legislativă: partea introductivă anunță doar completarea legii (deși modifică și abrogă texte), iar textul conține greșeli precum „jară” (în loc de „fără”), „nou-înfîințată” și „microintreprinderilor”.",
+      "article": "Art. I, partea introductivă și pct. 1, 2, 4",
+      "quote": "Legea nr. 227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr. 688 din 10 septembrie 2015, cu modificările și completările ulterioare, se completează după cum urmează:",
+      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
     "checked": 8,
     "verified": 8,
-    "lawChecked": 10,
-    "lawVerified": 10
+    "lawChecked": 8,
+    "lawVerified": 8
   }
 }

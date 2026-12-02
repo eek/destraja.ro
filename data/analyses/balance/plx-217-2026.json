@@ -2,100 +2,85 @@
   "slug": "plx-217-2026",
   "billId": "PL-x 217/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T15:36:50.542Z",
-  "inputHash": "e2077bb95bb8",
-  "riskScore": 6.3,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-01T09:15:48.106Z",
+  "inputHash": "b755960ebf24",
+  "riskScore": 5.7,
   "input": {
     "textChars": 3021,
     "memoChars": 5385,
     "baseline": {
       "file": "data/baseline/plx-217-2026.json",
-      "key": "0cb1396889b1be05",
+      "key": "b3a4acad094f7158",
       "articlesShown": 2,
       "truncated": false
     }
   },
-  "summary": "Clarifică responsabilitatea pentru plângerile privind mirosurile, dar introduce condiții care pot bloca protecția efectivă a populației.",
+  "summary": "O mutare utilă a plângerilor de miros la autoritatea de mediu, dar blocată practic de o definiție prea restrictivă și de condiții aproape imposibile pentru actualizarea autorizațiilor.",
   "good": [
     {
-      "text": "Autoritatea de mediu primește obligația expresă de a investiga și soluționa plângerile. Legea actuală cere autorității de sănătate să formuleze răspunsuri; proiectul stabilește o responsabilitate mai clară pentru rezolvarea problemei.",
-      "article": "art. unic pct. 2, art. 64⁶ alin. (1)",
-      "quote": "autoritatea publică centrală pentru protecția mediului, prin structurile subordonate, are responsabilitatea de a investiga și soluționa plângerea.",
-      "lawQuote": "autoritatea publică centrală pentru sănătate, prin structurile subordonate, formulează răspunsurile la respectivele plângeri.",
-      "weight": 3
-    },
-    {
-      "text": "Precizează că protejarea populației și a mediului nu înlocuiește evaluarea riscurilor profesionale și supravegherea sănătății lucrătorilor. Clarifică aplicarea obligațiilor existente pentru angajații expuși.",
-      "article": "art. unic pct. 2, art. 64⁶ alin. (5)",
-      "quote": "măsurile dispuse pentru protecția populației și a mediului nu substituie obligațiile privind evaluarea riscurilor profesionale și supravegherea sănătății lucrătorilor",
+      "text": "Investigarea și soluționarea plângerilor de miros trec de la Sănătate (care acum doar formulează răspunsuri) la autoritatea de mediu, instituția care emite și controlează autorizațiile operatorilor.",
+      "article": "art. unic pct. 2 (art. 64⁶ alin. (1)-(2))",
+      "quote": "În cazul unei plângeri din partea publicului care reclamă existența unui discomfort olfactiv, autoritatea publică centrală pentru protecția mediului, prin structurile subordonate, are responsabilitatea de a investiga și soluționa plângerea.",
+      "lawQuote": "În cazul existenței unor plângeri din partea publicului care reclamă existența unui disconfort olfactiv, autoritatea publică centrală pentru sănătate, prin structurile subordonate, formulează răspunsurile la respectivele plângeri.",
       "weight": 2
     },
     {
-      "text": "Cerința fundamentării științifice și a expertizei oferă o bază verificabilă pentru decizii și poate proteja operatorii de măsuri arbitrare. Acest avantaj nu justifică însă restricțiile excesive asupra probelor.",
-      "article": "art. unic pct. 2, art. 64⁶ alin. (4)",
-      "quote": "legătura de cauzalitate este confirmată prin expertiză tehnică și/sau medicală fundamentată științific.",
+      "text": "Măsurile luate pentru populație și mediu nu înlocuiesc obligațiile angajatorilor de protecție și supraveghere medicală a lucrătorilor, iar mediul poate colabora cu instituțiile de protecția muncii.",
+      "article": "art. unic pct. 2 (art. 64⁶ alin. (5)-(6))",
+      "quote": "măsurile dispuse pentru protecția populației și a mediului nu substituie obligațiile privind evaluarea riscurilor profesionale și supravegherea sănătății lucrătorilor, potrivit legislației în vigoare privind securitatea și sănătatea în muncă și medicina muncii.",
       "weight": 2
-    },
-    {
-      "text": "Permite autorității de mediu să solicite evaluări specializate de la instituțiile de securitate în muncă și sănătate publică atunci când sunt expuși lucrători, cu respectarea competențelor fiecărei instituții.",
-      "article": "art. unic pct. 2, art. 64⁶ alin. (6)",
-      "quote": "sprijinul instituțiilor competente în domeniul securității și sănătății în muncă și/sau al autorității de sănătate publică, în vederea realizării evaluărilor specifice, în limitele competențelor legale.",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Acum, sănătatea notifică pentru revizuire la constatarea cauzalității. Proiectul face măsura facultativă și pare să ceară și încălcarea autorizației; lipsa limitelor sau condițiilor relevante poate bloca actualizarea.",
-      "article": "art. unic pct. 2, art. 64⁶ alin. (3)-(4)",
+      "text": "Noua definiție recunoaște mirosul doar dacă se depășesc limite din standarde măsurate tehnic; unde nu există valori-limită sau aparatură, plângerile pot fi respinse, contrar promisiunii din expunerea de motive.",
+      "article": "art. unic pct. 1 (art. 2 pct. 23¹)",
+      "quote": "disconfortul olfactiv - efectul generat de prezența în aer a unor substanțe cu miros, determinat și evaluat prin metode de măsurare standardizate, atunci când sunt depășite nivelurile sau valorile-limită stabilite conform standardelor naționale, europene și internaționale în vigoare.",
+      "weight": 3
+    },
+    {
+      "text": "Față de legea actuală, actualizarea autorizației va fi permisă doar dacă se depășesc condițiile din act și există expertiză (fără a clarifica dacă sunt cumulative), blocând revizuirea autorizațiilor fără limite de miros.",
+      "article": "art. unic pct. 2 (art. 64⁶ alin. (4))",
       "quote": "Reexaminarea sau actualizarea actelor de reglementare poate fi dispusă doar dacă:\n\na) sunt depășite valorile-limită sau condițiile stabilite în actele de reglementare;\n\nb) legătura de cauzalitate este confirmată prin expertiză tehnică și/sau medicală fundamentată științific.",
-      "lawQuote": "notifică autoritatea competentă pentru protecția mediului responsabilă cu emiterea actelor de reglementare în domeniul protecției mediului pentru reexaminarea și actualizarea respectivelor acte.",
+      "lawQuote": "constată existența unei legături de cauzalitate între disconfortul olfactiv și starea de sănătate a populației, notifică autoritatea competentă pentru protecția mediului responsabilă cu emiterea actelor de reglementare în domeniul protecției mediului pentru reexaminarea și actualizarea respectivelor acte.",
       "weight": 3
     },
     {
-      "text": "Disconfortul este recunoscut numai prin măsurare și depășirea unor praguri neidentificate în proiect. Trimiterea la standarde nu clarifică limitele aplicabile; fără ele, mirosurile persistente pot rămâne fără măsuri eficiente.",
-      "article": "art. unic pct. 1, art. 2 pct. 23¹",
-      "quote": "determinat și evaluat prin metode de măsurare standardizate, atunci când sunt depășite nivelurile sau valorile-limită stabilite conform standardelor naționale, europene și internaționale în vigoare.",
+      "text": "Proiectul ridică excesiv ștacheta dovezilor față de legea actuală: cere cauzalitate directă de la un singur operator, exclusiv prin dovezi științifice măsurabile, fără a spune cine plătește expertizele și ce efect are notificarea.",
+      "article": "art. unic pct. 2 (art. 64⁶ alin. (3)-(4))",
+      "quote": "În situația în care investigațiile relevă existența unei legături de cauzalitate directă între disconfortul olfactiv generat de operatorul investigat și starea de sănătate a populației, autoritatea centrală în domeniul sănătății publice notifică autoritatea publică centrală pentru protecția mediului.",
+      "lawQuote": "În situația în care în urma investigațiilor autoritatea publică centrală pentru sănătate, prin structurile subordonate, constată existența unei legături de cauzalitate între disconfortul olfactiv și starea de sănătate a populației",
       "weight": 3
     },
     {
-      "text": "Față de cauzalitatea cerută acum, proiectul cere o legătură directă cu operatorul, probe exclusiv măsurabile și expertiză. Îngreunează cazurile cu surse multiple; nu precizează cine organizează și plătește studiile și expertizele.",
-      "article": "art. unic pct. 2, art. 64⁶ alin. (3)-(4)",
-      "quote": "Stabilirea legăturii de cauzalitate se face exclusiv pe baza studiilor, evaluărilor și dovezilor științifice măsurabile.",
-      "lawQuote": "constată existența unei legături de cauzalitate între disconfortul olfactiv și starea de sănătate a populației",
-      "weight": 3
-    },
-    {
-      "text": "Sănătatea, care acum constată cauzalitatea, devine sprijin facultativ, fără criterii de implicare. Notificarea ajunge la autoritatea centrală de mediu, nu expres la emitentul autorizației; evaluarea și intervenția pot întârzia.",
-      "article": "art. unic pct. 2, art. 64⁶ alin. (2)-(3)",
+      "text": "Legea nu precizează ce structură de mediu intervine (agențiile sau Garda de Mediu), lasă la alegerea mediului dacă cere evaluare medicală, nu stabilește termene de soluționare și nici reguli pentru plângerile aflate deja la DSP.",
+      "article": "art. unic pct. 2 (art. 64⁶ alin. (1)-(2))",
       "quote": "Autoritatea publică centrală pentru protecția mediului poate solicita sprijinul autorității centrale în domeniul sănătății publice, prin structurile subordonate, pentru evaluarea impactului disconfortului olfactiv asupra stării de sănătate a populației.",
-      "lawQuote": "autoritatea publică centrală pentru sănătate, prin structurile subordonate, constată existența unei legături de cauzalitate între disconfortul olfactiv și starea de sănătate a populației",
       "weight": 2
     },
     {
-      "text": "Nu precizează dacă restricțiile asupra revizuirii autorizațiilor se aplică numai acestui mecanism sau și celorlalte temeiuri legale. Formularea generală poate fi invocată pentru a împiedica intervenții permise de alte dispoziții.",
-      "article": "art. unic pct. 2, art. 64⁶ alin. (4)",
-      "quote": "Reexaminarea sau actualizarea actelor de reglementare poate fi dispusă doar dacă:",
-      "weight": 2
+      "text": "Textul conține scăpări de redactare, folosind forma incorectă «discomfort olfactiv» în textul legii și denumiri neuniforme pentru autoritatea de mediu între alineate.",
+      "article": "art. unic pct. 2 (art. 64⁶ alin. (1) și (6))",
+      "quote": "În cazul unei plângeri din partea publicului care reclamă existența unui discomfort olfactiv, autoritatea publică centrală pentru protecția mediului",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Rescrieți definiția pentru a permite constatarea disconfortului și fără praguri prestabilite, iar art. 64⁶ alin. (2)-(4) pentru implicarea obligatorie a sănătății la indicii de risc, probe proporționale cu responsabilități și finanțare clare și examinarea obligatorie a necesității revizuirii, fără condiția încălcării autorizației și fără afectarea celorlalte temeiuri legale de intervenție.",
+    "text": "Eliminarea condiționării definiției de existența unor valori-limită (art. 2 pct. 23¹) și a condițiilor restrictive de probă și reexaminare de la art. 64⁶ alin. (3)-(4), păstrând declanșarea reexaminării la notificarea sănătății.",
     "removes": [
       0,
       1,
-      2,
-      3,
-      4
+      2
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9,
-    "lawChecked": 4,
-    "lawVerified": 4
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

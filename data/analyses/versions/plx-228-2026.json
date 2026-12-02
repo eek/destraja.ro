@@ -1,7 +1,7 @@
 {
   "slug": "plx-228-2026",
   "billId": "PL-x 228/2026",
-  "updatedAt": "2026-11-10T09:31:49.068Z",
+  "updatedAt": "2026-11-30T17:21:19.054Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L620FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Procese penale mai rapide și mai puțină traumă pentru victime, mai ales pentru copii",
-      "summaryTlDr": "Lege în mare parte utilă, susținută de toate partidele: întărește drepturile victimelor (traduceri, audieri înregistrate, protecție după proces) și reduce reluarea inutilă a unor etape. Trebuie corectate trei puncte: citarea prin rețele sociale, păstrarea probelor strânse de organe care nu erau competente și lipsa unei sancțiuni când înregistrarea obligatorie lipsește.",
+      "plainTitle": "Procese penale mai rapide și victime mai protejate, dar apărarea pierde câteva garanții",
+      "summaryTlDr": "Este o reformă amplă și în mare parte utilă. Scurtează camera preliminară, dă victimelor drepturi reale și mută abuzul sexual asupra copiilor la tribunale, unde judecătorii se pot specializa. La pachet vin însă tăieri de garanții pentru apărare: percheziția informatică se face fără suspect, excepțiile se pierd strict după un termen, iar nulitatea absolută e restrânsă. În plus, competența se mută fără nicio regulă pentru dosarele aflate deja pe rol.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 5
-      }
+        "agy": 6,
+        "claude": 5,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/20/8/se235.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Procese penale mai rapide și victime mai bine protejate",
-      "summaryTlDr": "Este o lege tehnică, susținută de toate partidele, și în cea mai mare parte utilă. Victimele primesc mai multă informare, traducere și protecție, iar abuzurile sexuale asupra minorilor ajung la tribunal. Problemele vizibile țin de redactare și de resurse, nu de capcane ascunse.",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Procese penale mai rapide și mai multă protecție pentru victime și copii",
+      "summaryTlDr": "Pachetul e în mare parte bun și e susținut de toate partidele: victimele află din timp când agresorul iese, primesc rechizitoriul și pot depune plângere pe e-mail, iar camera preliminară capătă termene ferme. Riscul real stă în câteva texte noi prea largi, cum sunt autoritatea de lucru judecat din camera preliminară și citarea pe mesagerie, plus erori de redactare pe care Camera trebuie să le corecteze.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 5
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl228_cd228_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Procese penale mai rapide și mai multă protecție pentru victime, inclusiv pentru copiii abuzați sexual",
-      "summaryTlDr": "Este o lege tehnică, în mare parte pozitivă, care transpune mai fidel standardele UE privind victimele și reduce blocajele procedurale. Are însă câteva puncte sensibile: reprezentarea victimelor de un avocat din oficiu, cu termen de refuz de doar 3 zile și prezumție de cunoaștere a actelor, plus eliminarea plângerii împotriva ordonanței procurorului privind competența.",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Procese penale mai rapide și mai multă protecție pentru victime, cu câteva garanții ale apărării tăiate",
+      "summaryTlDr": "Este o reformă procedurală în mare parte utilă: victimele primesc rechizitoriul, traduceri, informare la eliberarea agresorului și protecție și după proces, iar abuzurile sexuale asupra minorilor trec la tribunale. Prețul este plătit de apărare: termene-limită rigide în camera preliminară, autoritate de lucru judecat pentru încheierile ei, citare pe orice canal electronic «recunoscut» și cereri de liberare restrânse.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 3
-      }
+        "agy": 6,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,396 +65,483 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Senatul a scos regula care păstra probele strânse de un organ de anchetă „superior” celui competent",
-      "summary": "Senatul a scos păstrarea probelor strânse de un anchetator „superior” și întrebarea despre rețelele sociale. A adăugat anunțarea victimei înainte de eliberarea agresorului. În schimb, victimele și inculpații pot cere mai puține traduceri.",
+      "headline": "Senatul păstrează nulitățile absolute de azi și prezența suspectului la percheziția informatică",
+      "summary": "Acum nu mai sunt salvate actele unui parchet necompetent sau luate fără avocatul obligatoriu, suspectul poate asista la copierea datelor, iar dosarele pe rol nu se mută. Dispar însă traducerea la cerere a altor acte și sesizarea din oficiu pentru copii.",
       "changes": [
         {
-          "title": "Dispare regula probelor strânse de un anchetator „superior”",
-          "text": "Inițial, art. 58 și art. 63 mențineau obligatoriu probele unui organ de urmărire penală „superior” celui competent, un termen nedefinit și cu risc la CCR. Acum regula lipsește.",
+          "title": "Actele parchetului necompetent nu mai sunt salvate automat",
+          "text": "Inițial, art. 281 limita nulitatea absolută la cazul unui parchet inferior celui competent, iar art. 58 alin. (4) salva actele unui parchet superior. Forma Senatului renunță la ambele.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 58 alin. (4), art. 63 alin. (1)",
-          "before": "se mențin probele administrate sau actele efectuate de organul judiciar care își declină competența, dacă acesta era competent la momentul efectuării lor în raport de încadrarea juridică și persoanele cercetate, precum și dacă era organ de urmărire penală superior celui competent.",
+          "article": "art. 281 alin. (1) lit. b¹), art. 58 alin. (4)",
+          "before": "b1) competența materială și competența după calitatea persoanei a organului de urmărire penală atunci când urmărirea penală a fost efectuată sau supravegheată de un parchet inferior celui legal competent;",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Victima e anunțată înainte ca agresorul să fie eliberat",
-          "text": "Nou art. 81¹: victima și familia aflate în pericol sunt anunțate cu cel puțin 5 zile înainte de eliberare sau de ieșirea din internarea medicală. La evadare, poliția le anunță imediat.",
+          "title": "Suspectul poate asista la copierea datelor din dispozitive",
+          "text": "Abrogarea art. 168 alin. (11), care cere prezența suspectului la percheziția informatică, a fost scoasă. Suspectul are acum dreptul să asiste la desigilare și copiere, iar dacă e arestat, e adus.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 81¹",
+          "article": "art. 168 alin. (9) și (11)",
+          "before": "La art.168, alineatul (11) se abrogă.",
+          "after": "Suspectul sau inculpatul are dreptul să participe la desigilarea sistemului informatic sau a suportului de stocare care îi aparține și la efectuarea copiilor, iar când acesta este reținut ori arestat, va fi adus în acest scop",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Actele făcute fără avocatul obligatoriu al victimei rămân nule",
+          "text": "Inițial, art. 281 lit. f) păstra nulitatea absolută doar pentru avocatul suspectului sau inculpatului, iar art. 111 permitea audierea victimei fără avocat. Acum ambele reguli, și amenda de la art. 283, au dispărut.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 281 alin. (1) lit. f), art. 111 alin. (11)-(12), art. 283",
+          "before": "f) asistarea de către avocat a suspectului, respectiv a inculpatului, atunci când asistența este obligatorie.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Dosarele aflate pe rol rămân unde sunt acum",
+          "text": "Art. II, nou, lasă dosarele aflate în urmărire penală la organele sesizate, iar pe cele din camera preliminară sau de la judecată la instanța competentă la sesizare. Se evită declinările în masă.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. II",
           "before": null,
-          "after": "Dacă data eliberării este cunoscută, informarea victimei infracțiunii și a membrilor de familie ai acesteia se realizează cu cel puțin 5 zile înainte de momentul eliberării",
+          "after": "(3) Cauzele aflate în camera preliminară sau în curs de judecată la intrarea în vigoare a prezentei legi rămân în competența aceleiași instanțe, dacă aceasta era competentă la data sesizării.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Mai puține traduceri la cerere pentru victime și inculpați",
-          "text": "La art. 81 lit. g²) și art. 83 lit. f) dispare dreptul de a cere motivat traducerea altor acte esențiale. Inculpatul primește doar motivele privării de libertate, oral în cauzele urgente.",
+          "title": "Dispare traducerea la cerere a altor acte esențiale",
+          "text": "Inițial, victima (art. 81) și inculpatul (art. 83) puteau cere motivat traducerea altor acte esențiale. Acum nu mai pot; inculpatului i se traduc motivele privării de libertate, nu decizia, oral în urgențe.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 81 alin. (1) lit. g²), art. 83 lit. f)",
           "before": "iar, la cererea motivată a inculpatului sau a apărătorului acestuia, și de traducerea altor acte de procedură esențiale, stabilite de organul judiciar",
-          "after": "precum și de traducerea motivelor de privare de libertate a acestuia, în scris sau oral în cauzele urgente, a rechizitoriului și a oricărei hotărâri judecătorești care soluționează fondul cauzei",
+          "after": "precum și de traducerea motivelor de privare de libertate a acestuia, în scris sau oral în cauzele urgente",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Suspectul nu mai e întrebat de rețelele sociale",
-          "text": "La art. 107, suspectul nu mai trebuie să-și dea conturile din rețelele sociale și alte coordonate de mesagerie. Rămân telefonul și adresa poștală sau electronică aleasă pentru citare.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 107 alin. (1)",
-          "before": "precum și orice alte date de contact la care pot fi trimise citațiile prin mijloace ce asigură transmiterea textului, inclusiv conturile din rețelele sociale",
-          "after": "precum și orice alte date de contact la care acestea pot fi trimise prin mijloace ce asigură transmiterea textului",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Avocat din oficiu pentru grupurile mari de victime",
-          "text": "Nou la art. 80: dacă victimele numeroase nu-și aleg reprezentant, procurorul sau instanța le poate numi un avocat din oficiu. Au 3 zile să refuze, iar actele comunicate lui se prezumă cunoscute.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 80 alin. (1), (1¹)",
-          "before": null,
-          "after": "procurorul, judecătorul de cameră preliminară sau, după caz, instanța de judecată poate desemna, prin ordonanță, respectiv prin încheiere motivată, un avocat din oficiu pentru a le reprezenta interesele.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Victima poate fi chemată și când nu e audiată",
-          "text": "La art. 111 alin. (2) lit. e), obligația victimei de a se prezenta nu mai e limitată la audieri. Se aplică ori de câte ori organul judiciar consideră necesară prezența ei.",
+          "title": "Nu mai e prevăzută sesizarea din oficiu pentru copii",
+          "text": "Inițial, art. 289 alin. (8¹) obliga organul de urmărire penală să se sesizeze din oficiu în interesul copilului, inclusiv când minorul face plângere fără reprezentant legal. Acum prevederea lipsește.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 111 alin. (2) lit. e)",
-          "before": "e) obligația de a se prezenta la chemările organelor judiciare, atunci când este citată în vederea ascultării sale;",
-          "after": "e) obligația de a se prezenta la chemările organelor judiciare, atunci când este citată în vederea ascultării sale sau în alte cazuri în care organul judiciar consideră că prezența sa este necesară;",
+          "article": "art. 289 alin. (8¹)",
+          "before": "Organul de urmărire penală se sezisează din oficiu atunci când este în interesul superior al copilului, inclusiv dacă minorul formulează plângere în lipsa reprezentantului legal",
+          "after": null,
           "beforeAbsent": false,
-          "afterAbsent": false
+          "afterAbsent": true
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Victimele și inculpații nu pot cere traducerea altor acte esențiale decât cele enumerate",
+            "text": "Camera preliminară: după termenul de dezbatere nu mai pot fi ridicate excepții noi",
             "major": true,
-            "article": "art. 81 alin. (1) lit. g²), art. 83 lit. f)"
+            "article": "art. 344 alin. (5)"
           },
           {
-            "text": "Avocat din oficiu pentru victime numeroase: doar 3 zile să refuze, actele prezumate cunoscute",
-            "major": true,
-            "article": "art. 80 alin. (1)"
-          },
-          {
-            "text": "Victima trebuie să vină ori de câte ori organul judiciar consideră necesar",
-            "major": true,
-            "article": "art. 111 alin. (2) lit. e)"
-          },
-          {
-            "text": "Arestatul poate cere din nou revocarea măsurii doar cu temeiuri noi",
+            "text": "O nouă cerere de revocare a măsurii preventive cere temeiuri noi",
             "major": true,
             "article": "art. 242 alin. (3¹)"
           },
           {
-            "text": "Competența depinde de încadrare: violul și agresiunea sexuală asupra minorilor rămân la judecătorie",
-            "major": false,
-            "article": "art. 36 alin. (1) lit. a)"
+            "text": "Victima și inculpatul nu pot cere traducerea altor acte esențiale",
+            "major": true,
+            "article": "art. 81 alin. (1) lit. g²), art. 83 lit. f)"
           },
           {
-            "text": "Tribunalele, deja aglomerate și lente, primesc mai multe dosare",
-            "major": false,
-            "article": "art. 36 alin. (1) lit. a)"
+            "text": "Lipsește regula de sesizare din oficiu în interesul copilului",
+            "major": true,
+            "article": "art. 289"
           },
           {
-            "text": "Nu se spune ce se întâmplă cu declarația dacă înregistrarea lipsește",
-            "major": false,
-            "article": "art. 111 alin. (8), art. 130 alin. (4)"
+            "text": "Victimele numeroase pot primi avocat din oficiu și sunt prezumate informate",
+            "major": true,
+            "article": "art. 80 alin. (1)"
           },
           {
-            "text": "Trimitere greșită la „alin.331¹” în loc de art. 331¹",
+            "text": "Termene succesive fără citare nouă: părțile trebuie să urmărească singure dosarul",
             "major": false,
-            "article": "art. 344 alin. (12)"
+            "article": "art. 343 alin. (3)-(4)"
+          },
+          {
+            "text": "Un singur termen, de cel mult 7 zile, pentru prezentarea înscrisurilor",
+            "major": false,
+            "article": "art. 344 alin. (8)"
+          },
+          {
+            "text": "Contestația privind durata camerei preliminare se poate face abia după 6 luni",
+            "major": false,
+            "article": "art. 488¹ alin. (3) lit. b)"
+          },
+          {
+            "text": "Pericolul de după condamnare nu poate fi semnalat de orice persoană",
+            "major": false,
+            "article": "art. 128¹ alin. (3)"
+          },
+          {
+            "text": "Copierea datelor informatice continuă și dacă persoanele citate lipsesc",
+            "major": false,
+            "article": "art. 168 alin. (9)"
+          },
+          {
+            "text": "Intră în vigoare la 3 zile, fără timp de pregătire",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Note de subsol și trimiterea greșită la „alin.331¹” au rămas în text",
+            "major": false,
+            "article": "art. 81¹, art. 344 alin. (8) și (12)"
           }
         ],
         "good": [
           {
-            "text": "Victima și familia sunt anunțate cu 5 zile înainte de eliberare; la evadare, imediat",
+            "text": "Nulitatea absolută pentru necompetență și lipsa avocatului obligatoriu rămâne ca azi",
+            "major": true,
+            "article": "art. 281"
+          },
+          {
+            "text": "Suspectul poate asista la desigilarea și copierea datelor; arestatul e adus",
+            "major": true,
+            "article": "art. 168 alin. (9)"
+          },
+          {
+            "text": "Dosarele pe rol rămân la organele și instanțele deja sesizate",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Victima e anunțată cu 5 zile înainte de eliberare și imediat la evadare",
             "major": true,
             "article": "art. 81¹"
           },
           {
-            "text": "Audierea minorilor, victimelor vulnerabile și martorilor vulnerabili se înregistrează obligatoriu audio-video",
-            "major": true,
-            "article": "art. 111 alin. (8), art. 130 alin. (4)"
-          },
-          {
-            "text": "Martorii și victimele pot primi protecție și după hotărârea definitivă",
+            "text": "Martorii și victimele pot fi protejați și după condamnare sau netrimitere în judecată",
             "major": true,
             "article": "art. 128¹"
           },
           {
-            "text": "Adresa victimelor vulnerabile poate rămâne confidențială față de inculpat",
+            "text": "Victimele vulnerabile își pot ține adresa și datele de contact confidențiale",
             "major": true,
-            "article": "art. 289¹, art. 328 alin. (2)"
+            "article": "art. 289¹"
           },
           {
-            "text": "Autoritățile sunt anunțate să ocrotească dependenții victimei decedate sau ai arestatului",
+            "text": "Persoanele aflate în grija victimei decedate sunt semnalate autorității de ocrotire",
             "major": true,
-            "article": "art. 229 alin. (1), art. 294²"
+            "article": "art. 294²"
           },
           {
-            "text": "Faptele sexuale cu victime minore de la art. 218¹ și 219¹–222¹ trec la tribunal",
+            "text": "Statul suportă cheltuielile dacă durata legală a procesului a fost depășită",
+            "major": true,
+            "article": "art. 488⁶ alin. (10)"
+          },
+          {
+            "text": "Infracțiunile sexuale cu victime minore se judecă la tribunal",
             "major": false,
             "article": "art. 36 alin. (1) lit. a)"
           },
           {
-            "text": "Actele făcute de o instanță superioară rămân valabile, deci procesul nu se reia",
+            "text": "Plângere pe e-mail fără semnătură electronică pentru infracțiuni contra persoanei și familiei",
             "major": false,
-            "article": "art. 50 alin. (2)"
+            "article": "art. 289 alin. (5¹)"
           },
           {
-            "text": "Dosarele se pot reuni sau despărți în camera preliminară, fără blocarea întregii cauze",
+            "text": "Orice petent primește dovada scrisă a înregistrării plângerii",
             "major": false,
-            "article": "art. 43 alin. (4), art. 46 alin. (3)"
+            "article": "art. 289 alin. (12)"
           },
           {
-            "text": "Plângerile pentru infracțiuni contra persoanei pot fi trimise prin e-mail, cu dovadă de înregistrare",
+            "text": "Judecătorul ține cont și de întârzierile organului judiciar la contestația privind durata",
             "major": false,
-            "article": "art. 289 alin. (5¹), (12)"
+            "article": "art. 488⁵ alin. (3)"
           },
           {
-            "text": "Camera preliminară durează cel mult 60 de zile, cu termene în zile succesive",
+            "text": "Circuit separat în instanță pentru victime, martori și alți participanți",
+            "major": false,
+            "article": "art. 344 alin. (12), art. 361 alin. (9)"
+          },
+          {
+            "text": "Instanța decide prin hotărâre dacă măsurile de protecție continuă",
+            "major": false,
+            "article": "art. 399¹"
+          },
+          {
+            "text": "Citarea electronică doar la adrese indicate sau recunoscute de persoana citată",
+            "major": false,
+            "article": "art. 257 alin. (6¹), art. 259 alin. (13)"
+          },
+          {
+            "text": "Nulitățile relative din camera preliminară pot fi invocate până la închiderea ei",
+            "major": false,
+            "article": "art. 282 alin. (4) lit. a¹)"
+          },
+          {
+            "text": "Audierea martorilor vulnerabili se înregistrează audio-video",
+            "major": false,
+            "article": "art. 130 alin. (4)"
+          },
+          {
+            "text": "Camera preliminară durează cel mult 60 de zile, cu termene apropiate",
             "major": false,
             "article": "art. 343"
           },
           {
-            "text": "Procurorul răspunde la cererile de probe în cel mult 30 de zile",
+            "text": "Cererile de probe din urmărirea penală primesc răspuns în cel mult 30 de zile",
             "major": false,
             "article": "art. 306 alin. (4)"
           },
           {
-            "text": "Victimele pot avea un traseu separat în instanță, ferite de inculpați",
+            "text": "Victimele vulnerabile află din citație când prezența lor nu e obligatorie",
             "major": false,
-            "article": "art. 344 alin. (12), art. 361 alin. (9)"
+            "article": "art. 258 alin. (2¹)"
           }
         ],
         "partial": true
       },
       "diff": {
-        "added": 204,
-        "removed": 218,
-        "same": 0.12
+        "added": 197,
+        "removed": 152,
+        "same": 0.33
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:54:52.983Z"
+      "schema": 4,
+      "basis": {
+        "a": "5a0238faa232e710",
+        "b": "740dba4c46f7a5e5",
+        "findings": "d068cbf8f8439378",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:06:36.287Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Avocat obligatoriu pentru victimele unor infracțiuni grave; nu mai poți contesta competența procurorului",
-      "summary": "Acum victimele violenței și ale infracțiunilor sexuale au avocat obligatoriu și sunt audiate de o persoană de același sex. În schimb, nu se mai poate face plângere împotriva ordonanței prin care procurorul se declară competent, iar victima nu mai poate întreba suspectul.",
+      "headline": "Victimele unor infracțiuni grave, inclusiv sexuale, primesc avocat obligatoriu după începerea urmăririi",
+      "summary": "Acum victimele unor infracțiuni grave au avocat obligatoriu și sunt audiate de o persoană de același sex, iar dosarele în curs au reguli de tranziție. Dispare însă obligația de a ocroti persoanele aflate în grija unei victime decedate.",
       "changes": [
         {
           "title": "Avocat obligatoriu pentru victimele unor infracțiuni grave",
-          "text": "Art. 93 alin. (4), nou acum: după începerea urmăririi penale, victimele omorului, vătămării, traficului și infracțiunilor sexuale (inclusiv art. 218 și 219) au obligatoriu avocat.",
+          "text": "Camera adaugă la art. 93 alin. (4): după începerea urmăririi, asistența juridică e obligatorie pentru victimele infracțiunilor enumerate, între art. 197 și 223 C.pen., și pentru cele fără capacitate deplină.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 93 alin. (4)",
           "before": null,
-          "after": "când persoana vătămată sau partea civilă este victima uneia dintre infracțiunile prevăzute de art. 197, 199, 209 – 216¹, 218, 218¹, 219, 219¹, 219², 221, 222 și 223 din Codul penal.",
+          "after": "asistența juridică este obligatorie când persoana vătămată sau partea civilă este o persoană lipsită de capacitate de exercițiu ori cu capacitate de exercițiu restrânsă sau când persoana vătămată sau partea civilă este victima uneia dintre infracțiunile prevăzute de art. 197, 199",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Nu mai poți contesta competența asumată de procuror",
-          "text": "Art. 58 alin. (4), nou acum: împotriva ordonanței prin care procurorul constată că este competent nu se mai poate face plângere. Verificarea rămâne doar în camera preliminară.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 58 alin. (4)",
-          "before": null,
-          "after": "(4) Împotriva ordonanței prevăzute la alin. (2) nu poate fi formulată plângere.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Victimele sunt audiate de o persoană de același sex",
-          "text": "Art. 111 alin. (7), adăugat acum: victimele infracțiunilor violente, sexuale și ale traficului sunt audiate de o persoană de același sex. Altfel, audierea se face doar cu acordul victimei.",
+          "title": "Victimele, audiate de anchetatori de același sex",
+          "text": "Camera modifică și art. 111 alin. (7): victimele infracțiunilor enumerate, inclusiv art. 374 C.pen., sunt audiate doar de o persoană de același sex; altfel, numai cu acordul lor.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 111 alin. (7)",
           "before": null,
-          "after": "precum și în alte cazuri în care, din cauza împrejurărilor comiterii faptei, acest lucru se apreciază ca fiind necesar, se efectuează numai de către o persoană de același sex cu persoana vătămată.",
+          "after": "Dacă acest lucru nu este posibil, audierea și, după caz, reaudierea poate fi realizată de o persoană care nu este de același sex cu persoana vătămată, numai cu acordul acesteia, după consultarea avocatului său și, după caz, a psihologului sau a specialistului în consilierea victimelor.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Victima nu mai poate adresa întrebări suspectului",
-          "text": "Art. 111 alin. (2) lit. c): inițial victima putea pune întrebări suspectului și inculpatului. Acum poate pune întrebări doar inculpatului, deci dreptul se restrânge în faza de început a anchetei.",
+          "title": "Dispare ajutorul pentru dependenții unei victime decedate",
+          "text": "Camera scoate art. 294²: anchetatorii nu mai trebuie să anunțe autoritatea când victima decedată avea în ocrotire un minor sau o persoană care are nevoie de ajutor.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 111 alin. (2) lit. c)",
-          "before": "c) dreptul de a propune administrarea de probe, dreptul de a adresa întrebări suspectului, inculpatului, martorilor și experților",
-          "after": "c) dreptul de a propune administrarea de probe, dreptul de a adresa întrebări inculpatului, martorilor și experților",
+          "article": "art. 294²",
+          "before": "Art.294².- (1) Când sesizarea are ca obiect o infracțiune urmare căreia victima a decedat, organul de urmărire penală verifică dacă în ocrotirea acesteia se află un minor",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Tranziție clară pentru dosarele aflate deja în lucru",
+          "text": "Art. II, rescris: legea nouă se aplică și dosarelor în curs, dar în cele aflate deja în camera preliminară nulitățile relative din urmărire pot fi invocate până la închiderea ei; actele vechi rămân valabile.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. II",
+          "before": "(3) Cauzele aflate în camera preliminară sau în curs de judecată la intrarea în vigoare a prezentei legi rămân în competența aceleiași instanțe, dacă aceasta era competentă la data sesizării.",
+          "after": "În cauzele aflate în procedura camerei preliminare la data intrării în vigoare a prezentei legi, nulitatea relativă întemeiată pe încălcarea dispozițiilor legale intervenită în cursul urmăririi penale poate fi invocată până la închiderea procedurii de cameră preliminară.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Altă poliție anunță victima la evadare",
-          "text": "Art. 81¹ alin. (2): victima nu mai e anunțată de poliția cea mai apropiată, ci de cea din circumscripția ei, „de urgență” în loc de „de îndată”. Măsura educativă trece la alin. (4).",
-          "effect": "neutru",
+          "title": "Avocat la desigilarea datelor când inculpatul lipsește",
+          "text": "Art. 168 alin. (11): suspectul participă și la desigilarea suporturilor legate de cauză, nu doar a celor proprii; dacă nu poate fi adus, desigilarea se face în prezența avocatului.",
+          "effect": "mai_bine",
           "major": false,
-          "article": "art. 81¹ alin. (2)",
-          "before": "organul de poliție cel mai apropiat de locuința victimei, care, de îndată, informează victima infracțiunii și membrii de familie ai acesteia care ar putea fi în pericol.",
-          "after": "organul de poliție în a cărui circumscripție locuiește victima, care, de urgență, informează victima infracțiunii și membrii de familie ai acesteia care ar putea fi în pericol.",
+          "article": "art. 168 alin. (11)",
+          "before": "Suspectul sau inculpatul are dreptul să participe la desigilarea sistemului informatic sau a suportului de stocare care îi aparține și la efectuarea copiilor",
+          "after": "În cazul în care suspectul sau inculpatul nu poate fi adus, desigilarea și efectuarea copiilor se fac în prezența avocatului ales ori numit din oficiu.",
           "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Fără plângere contra unei ordonanțe de competență",
+          "text": "Camera adaugă art. 58 alin. (4): împotriva ordonanței de la alin. (2), privind competența organelor de urmărire penală, nu se poate face plângere.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. 58 alin. (4)",
+          "before": null,
+          "after": "Împotriva ordonanței prevăzute la alin. (2) nu poate fi formulată plângere.",
+          "beforeAbsent": true,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Avocat din oficiu impus grupurilor de victime; doar 3 zile pentru refuz",
+            "text": "Nulitățile relative din urmărire pot fi invocate doar până la termenul de dezbatere",
             "major": true,
-            "article": "art. 80 alin. (1)"
+            "article": "art. 282 alin. (4) lit. a), art. 344 alin. (5)"
           },
           {
-            "text": "Actele și rechizitoriul comunicate avocatului sunt prezumate cunoscute de toate victimele",
+            "text": "Neclar dacă lucrul judecat din camera preliminară îi leagă pe inculpații care n-au participat",
             "major": true,
-            "article": "art. 80 alin. (1¹)"
+            "article": "art. 346¹"
           },
           {
-            "text": "Ordonanța procurorului privind propria competență nu mai poate fi atacată cu plângere",
+            "text": "Lipsește obligația de a anunța autoritățile când victima decedată avea persoane în grijă",
             "major": true,
+            "article": null
+          },
+          {
+            "text": "Fără citații noi, părțile trebuie să urmărească singure dosarul în camera preliminară",
+            "major": false,
+            "article": "art. 343 alin. (4)"
+          },
+          {
+            "text": "Termenul de 60 de zile al camerei preliminare nu are nicio sancțiune",
+            "major": false,
+            "article": "art. 343 alin. (1)"
+          },
+          {
+            "text": "Competența trece la tribunal fără amânarea intrării în vigoare pentru adaptare",
+            "major": false,
+            "article": "art. 36 alin. (1) lit. a)"
+          },
+          {
+            "text": "Nu se poate face plângere contra ordonanței de la art. 58 alin. (2)",
+            "major": false,
             "article": "art. 58 alin. (4)"
           },
           {
-            "text": "Victima nu mai are dreptul să pună întrebări suspectului",
-            "major": true,
+            "text": "Victima poate adresa întrebări doar inculpatului, nu și suspectului",
+            "major": false,
             "article": "art. 111 alin. (2) lit. c)"
           },
           {
-            "text": "Nouă cerere de revocare a arestului doar pe temeiuri noi",
-            "major": true,
-            "article": "art. 242 alin. (3¹)"
-          },
-          {
-            "text": "Competența depinde de încadrare: viol sau agresiune pe minori rămân la judecătorie",
+            "text": "Nulitatea absolută privește doar lipsa avocatului obligatoriu al suspectului sau inculpatului",
             "major": false,
-            "article": "art. 36 alin. (1) lit. a)"
+            "article": "art. 281 alin. (1) lit. f)"
           },
           {
-            "text": "Lipsesc dispoziții tranzitorii pentru dosarele aflate deja la judecătorii",
-            "major": false,
-            "article": "art. 36 alin. (1) lit. a)"
-          },
-          {
-            "text": "După primul termen nu mai pot fi ridicate excepții, cu excepția nulității absolute",
-            "major": false,
-            "article": "art. 344 alin. (5)"
-          },
-          {
-            "text": "Termene în continuare fără citare; părțile trebuie să urmărească singure dosarul",
-            "major": false,
-            "article": "art. 343"
-          },
-          {
-            "text": "Citare prin orice mijloc electronic „recunoscut”, cu risc de comunicare nesigură",
-            "major": false,
-            "article": "art. 257 alin. (6¹)"
-          },
-          {
-            "text": "Procurorul poate amâna până la 60 de zile cererile de probe",
+            "text": "Soluționarea cererilor de probe poate fi amânată încă până la 60 de zile",
             "major": false,
             "article": "art. 306 alin. (4¹)"
           },
           {
-            "text": "Încheierile din camera preliminară au autoritate de lucru judecat și după restituire",
+            "text": "O nouă cerere de revocare a măsurii preventive cere temeiuri noi",
             "major": false,
-            "article": "art. 346¹"
+            "article": "art. 242 alin. (3¹)"
           }
         ],
         "good": [
           {
-            "text": "Victima și familia sunt anunțate cu 5 zile înainte de eliberarea agresorului",
-            "major": true,
-            "article": "art. 81¹"
-          },
-          {
-            "text": "Măsuri de protecție și după hotărârea definitivă sau după clasare",
-            "major": true,
-            "article": "art. 128¹"
-          },
-          {
-            "text": "Avocat obligatoriu pentru victimele infracțiunilor violente și sexuale",
+            "text": "Avocat obligatoriu pentru victimele infracțiunilor grave enumerate, după începerea urmăririi",
             "major": true,
             "article": "art. 93 alin. (4)"
           },
           {
-            "text": "Audiere de către o persoană de același sex și înregistrare video obligatorie pentru minori",
+            "text": "Victima și familia află cu 5 zile înainte de eliberare și imediat la evadare",
             "major": true,
-            "article": "art. 111 alin. (7), (8)"
+            "article": "art. 81¹"
           },
           {
-            "text": "Martorii care sunt victime vulnerabile, protejați și înregistrați audio-video",
+            "text": "Martorii și victimele pot fi protejați și după condamnare sau netrimitere în judecată",
             "major": true,
-            "article": "art. 130"
+            "article": "art. 128¹"
           },
           {
-            "text": "Adresa victimelor vulnerabile poate rămâne confidențială față de inculpat",
+            "text": "Victimele audiate de anchetatori de același sex, altfel doar cu acordul lor",
             "major": true,
-            "article": "art. 289¹, art. 328 alin. (2)"
+            "article": "art. 111 alin. (7)"
           },
           {
-            "text": "Citare protejată prin poliție sau instituții pentru victimele din adăposturi",
+            "text": "Plângere pe e-mail, fără semnătură electronică, pentru infracțiuni contra persoanei și familiei",
             "major": true,
-            "article": "art. 260 alin. (5¹), art. 257 alin. (9)"
+            "article": "art. 289 alin. (5¹)"
           },
           {
-            "text": "Plângere online pentru infracțiuni violente și sexuale, cu dovadă de înregistrare",
+            "text": "Victimele vulnerabile își pot ține confidențiale adresa și datele de contact",
             "major": true,
-            "article": "art. 289 alin. (5¹), (12)"
+            "article": "art. 289¹"
           },
           {
-            "text": "Victimele sunt informate despre asistență juridică gratuită și compensații",
+            "text": "Dosarele aflate deja în camera preliminară păstrează vechiul regim al nulităților relative",
             "major": true,
-            "article": "art. 81 lit. h¹), art. 111 alin. (2²)"
+            "article": "art. II alin. (6)"
           },
           {
-            "text": "Suspectul are dreptul să participe la desigilarea datelor informatice",
-            "major": true,
-            "article": "art. 168 alin. (11)"
+            "text": "Dovadă scrisă a înregistrării pentru orice plângere, inclusiv trimisă electronic",
+            "major": false,
+            "article": "art. 289 alin. (12)"
           },
           {
-            "text": "Abuzurile sexuale asupra minorilor trec la tribunal, cu instanțe mai specializate",
+            "text": "Adresa victimelor protejate nu apare în rechizitoriu; citarea se face prin instituții",
+            "major": false,
+            "article": "art. 328 alin. (2), art. 260 alin. (5¹)"
+          },
+          {
+            "text": "Audierea victimelor și martorilor vulnerabili se înregistrează audio-video",
+            "major": false,
+            "article": "art. 111 alin. (8), art. 130 alin. (4)"
+          },
+          {
+            "text": "Infracțiunile sexuale asupra minorilor se judecă în primă instanță la tribunal",
             "major": false,
             "article": "art. 36 alin. (1) lit. a)"
           },
           {
-            "text": "Reunire și disjungere în camera preliminară; se restituie doar partea cu probleme",
+            "text": "Camera preliminară mai rapidă: termene în zile succesive sau la cel mult 7 zile",
             "major": false,
-            "article": "art. 43 alin. (4), art. 46 alin. (3)"
+            "article": "art. 343"
           },
           {
-            "text": "Probele dispuse de o instanță superioară rămân valabile după declinare",
+            "text": "Avocatul asistă la desigilarea datelor când suspectul sau inculpatul nu poate fi adus",
             "major": false,
-            "article": "art. 50 alin. (2)"
+            "article": "art. 168 alin. (11)"
           },
           {
-            "text": "Traseu separat în instanță pentru victime și martori protejați",
+            "text": "Cererile de probe din urmărire primesc răspuns motivat în cel mult 30 de zile",
             "major": false,
-            "article": "art. 344 alin. (12), art. 361 alin. (9)"
+            "article": "art. 306 alin. (4)"
           },
           {
-            "text": "Citația arată victimei vulnerabile când prezența ei nu este obligatorie",
+            "text": "Victimele sunt informate despre asistența juridică gratuită și compensația financiară",
+            "major": false,
+            "article": "art. 81 alin. (1) lit. h¹), art. 111 alin. (2²)"
+          },
+          {
+            "text": "Citația îi spune victimei vulnerabile când prezența ei nu e obligatorie",
             "major": false,
             "article": "art. 258 alin. (2¹)"
           },
           {
-            "text": "Autoritățile sunt anunțate pentru ocrotirea persoanelor dependente de cel arestat",
+            "text": "Circuit separat în instanță, ca victimele să nu se întâlnească cu inculpații",
+            "major": false,
+            "article": "art. 344 alin. (12)"
+          },
+          {
+            "text": "Instanța decide prin hotărâre dacă măsurile de protecție se mențin",
+            "major": false,
+            "article": "art. 399¹"
+          },
+          {
+            "text": "Autoritățile sunt anunțate când un arestat avea în ocrotire persoane dependente",
             "major": false,
             "article": "art. 229 alin. (1)"
           }
@@ -456,13 +549,19 @@
         "partial": true
       },
       "diff": {
-        "added": 165,
-        "removed": 159,
-        "same": 0.31
+        "added": 105,
+        "removed": 95,
+        "same": 0.65
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-11-10T09:31:49.068Z"
+      "schema": 4,
+      "basis": {
+        "a": "740dba4c46f7a5e5",
+        "b": "09ddd32eb960096b",
+        "findings": "256f6f3aad076ab6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:10:37.603Z"
     }
   ]
 }

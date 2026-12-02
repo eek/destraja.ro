@@ -1,37 +1,45 @@
 {
   "slug": "plx-703-2026",
   "billId": "PL-x 703/2026",
-  "updatedAt": "2026-10-29T13:19:24.024Z",
+  "updatedAt": "2026-11-30T16:18:07.297Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L498FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "2 lei pe litru pentru fermierii care produc lapte ecologic",
-      "summaryTlDr": "Scopul e legitim și sprijinul e plafonat, dar formula aleasă, 2 lei pe fiecare litru valorificat, intră exact în excepția pe care regulamentul european de minimis o exclude, așa că fermierii ar putea fi obligați să dea banii înapoi. Textul mai are trimiteri greșite și cerințe de acte care se contrazic, ușor de reparat în comisii.",
+      "plainTitle": "2 lei pe litru pentru laptele ecologic, timp de 3 ani",
+      "summaryTlDr": "Un sprijin legitim și util pentru fermierii mici cu lapte ecologic, dar calculat pe litrul vândut. Tocmai această bază de calcul e exclusă de regulamentul european de minimis pe care proiectul îl invocă. Așa cum e scris, ajutorul riscă să fie declarat ajutor de stat ilegal și cerut înapoi fermierilor, cu dobânzi.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/700/00/3/se798.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "2 lei pe litru pentru laptele ecologic, timp de 3 ani",
-      "summaryTlDr": "Sprijinul e util și bine țintit pentru un sector aflat în declin. Problema e mecanismul ales, plata pe litru valorificat, pe care chiar regulamentul european invocat îl exclude de la regimul de minimis. Dacă art. 6 nu se corectează, fermierii riscă să încaseze bani pe care să fie obligați apoi să-i returneze cu dobânzi.",
+      "plainTitle": "Subvenție de 2 lei pe litru pentru laptele ecologic, timp de 3 ani",
+      "summaryTlDr": "Scopul e legitim și util pentru un sector ecologic în declin. Totuși, plata se calculează pe litrul de lapte valorificat, iar Regulamentul (UE) 1408/2013 exclude expres acest tip de ajutor din regimul de minimis. Asta îi poate expune pe fermieri la recuperarea banilor, cu dobânzi.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 5,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,17 +47,28 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a corectat doar o trimitere greșită; plata pe litru, contrară regulilor UE, rămâne",
-      "summary": "Senatul a făcut doar corecturi de formulare și a reparat o trimitere greșită la documentele cererii. Problemele de fond rămân: ajutorul pe litru vândut e exclus de regulile UE de minimis, iar bugetul anual și sursa banilor nu sunt stabilite.",
+      "headline": "Senatul n-a schimbat fondul: ajutorul de 2 lei/litru și riscul de recuperare rămân",
+      "summary": "Senatul a făcut doar corecturi de redactare: o trimitere greșită din art. 9 și felul în care e citat regulamentul UE. Ajutorul de 2 lei/litru, plafoanele și riscul ca banii să fie ceruți înapoi de la fermieri au rămas la fel.",
       "changes": [
         {
-          "title": "Trimiterea la documentele cererii a fost corectată",
-          "text": "Art. 9 alin. (2) trimitea inițial la documentele „de la alin. (2)”, adică la el însuși; acum trimite corect la lista din alin. (1).",
+          "title": "Trimiterea greșită la documentele cererii a fost corectată",
+          "text": "Art. 9 alin. (2) trimitea inițial la el însuși (alin. 2). Acum trimite corect la lista de documente din alin. (1), care însoțește cererea trimisă electronic sau prin poștă.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 9 alin. (2)",
-          "before": "Cererea de înscriere în Program, însoțită de documentele prevăzute la alin.(2), poate fi transmisă la APIA și prin mijloace electronice și/sau poștă/curierat.",
-          "after": "Cererea de înscriere în Program, însoțită de documentele prevăzute la alin.(1), poate fi transmisă la APIA și prin mijloace electronice și/sau poștă/curierat.",
+          "before": "(2) Cererea de înscriere în Program, însoțită de documentele prevăzute la alin.(2), poate fi transmisă la APIA și prin mijloace electronice și/sau poștă/curierat.",
+          "after": "(2) Cererea de înscriere în Program, însoțită de documentele prevăzute la alin.(1), poate fi transmisă la APIA și prin mijloace electronice și/sau poștă/curierat.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Regulamentul UE citat cu toate modificările ulterioare",
+          "text": "Art. 1 alin. (1) nu mai numește doar modificarea din 2024 a Regulamentului 1408/2013, ci trimite la toate modificările lui. Plafonul de 50.000 de euro și celelalte reguli rămân aceleași.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 1 alin. (1)",
+          "before": "ajutoarelor de minimis în sectorul agricol, modificat prin Regulamentul (UE) nr. 2024/3118 al Comisiei din 10 decembrie 2024, denumit în continuare Regulament",
+          "after": "ajutoarelor de minimis în sectorul agricol, cu modificările și completările ulterioare, denumit în continuare Regulament",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -57,61 +76,51 @@
       "remaining": {
         "problems": [
           {
-            "text": "Plata pe litru vândut e exclusă din regimul de minimis; risc de recuperare",
+            "text": "Ajutorul pe litru vândut e exclus din regimul de minimis; risc de recuperare",
             "major": true,
-            "article": "art. 6 alin. (2)"
+            "article": "art. 6 alin. (2), art. 1 alin. (3)"
           },
           {
-            "text": "Fără plafon bugetar în lege, cei 2 lei/litru pot scădea imprevizibil",
+            "text": "Restituire integrală cu dobânzi pentru orice abatere, fără a deosebi frauda de eroare",
             "major": true,
-            "article": "art. 6 alin. (4)"
+            "article": "art. 12"
           },
           {
-            "text": "Cheltuiala de circa 99 mil. lei/an nu are o sursă de finanțare precisă",
+            "text": "Plafonul bugetar anual nu e stabilit de nimeni; suma pe litru e incertă",
             "major": true,
-            "article": "art. 7"
+            "article": "art. 6 alin. (4), art. 7"
           },
           {
-            "text": "Atestatul de producător e cerut tuturor, deși firmele nu au așa ceva",
+            "text": "Plafonul de 50.000 euro în 3 ani se atinge la circa 12 vaci",
+            "major": true,
+            "article": "art. 6 alin. (3), art. 11"
+          },
+          {
+            "text": "Cumulul cu alte sprijinuri nu pomenește limitele din art. 5 al Regulamentului",
+            "major": false,
+            "article": "art. 10"
+          },
+          {
+            "text": "Atestatul de producător e cerut tuturor solicitanților, nu doar persoanelor fizice",
             "major": false,
             "article": "art. 9 alin. (1) lit. b)"
-          },
-          {
-            "text": "Plafonul de 50.000 euro e scris „pe beneficiar”, deși contează tot grupul de firme",
-            "major": false,
-            "article": "art. 6 alin. (3)"
-          },
-          {
-            "text": "Estimarea costului numără doar vacile, deși ajutorul acoperă și bivolițele, oile și caprele",
-            "major": false,
-            "article": "art. 5"
-          },
-          {
-            "text": "Termenul de verificare curge de la o perioadă de depunere nedefinită",
-            "major": false,
-            "article": "art. 9 alin. (3)"
           }
         ],
         "good": [
           {
-            "text": "Pot primi ajutorul fermierii cu atestat, PFA-urile, întreprinderile familiale și firmele",
+            "text": "Sprijin de 2 lei pe litru de lapte ecologic, plătit în două tranșe anual",
             "major": true,
-            "article": "art. 3 lit. e)"
+            "article": "art. 6 alin. (2), (5)"
           },
           {
-            "text": "Ajutorul acoperă laptele ecologic de vacă, bivoliță, oaie și capră",
+            "text": "Eligibili: fermieri persoane fizice, PFA și firme, cu bovine, bubaline, ovine, caprine",
             "major": true,
-            "article": "art. 5"
+            "article": "art. 3 lit. e), art. 5"
           },
           {
-            "text": "Ajutorul se poate cumula cu alte forme de sprijin pentru agricultură",
-            "major": true,
-            "article": "art. 10"
-          },
-          {
-            "text": "Banii se plătesc în două tranșe pe an",
+            "text": "Laptele din conversie e eligibil dacă poate fi vândut ca ecologic",
             "major": false,
-            "article": "art. 6 alin. (5)"
+            "article": "art. 4 alin. (2)"
           },
           {
             "text": "APIA ajută solicitanții să verifice ajutoarele de minimis primite în ultimii 3 ani",
@@ -119,7 +128,7 @@
             "article": "art. 8 alin. (2)"
           },
           {
-            "text": "Cererea se poate depune electronic sau prin poștă ori curier",
+            "text": "Cererea se poate trimite electronic sau prin poștă și curier",
             "major": false,
             "article": "art. 9 alin. (2)"
           },
@@ -132,13 +141,19 @@
         "partial": false
       },
       "diff": {
-        "added": 23,
-        "removed": 29,
-        "same": 0.51
+        "added": 17,
+        "removed": 22,
+        "same": 0.65
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:18:50.971Z"
+      "schema": 4,
+      "basis": {
+        "a": "5297f18e1ba3c583",
+        "b": "b865b15890d7e442",
+        "findings": "fe2fd54e9292526e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:06:26.770Z"
     }
   ]
 }

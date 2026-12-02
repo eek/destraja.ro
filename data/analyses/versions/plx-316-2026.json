@@ -1,37 +1,45 @@
 {
   "slug": "plx-316-2026",
   "billId": "PL-x 316/2026",
-  "updatedAt": "2026-10-29T13:05:24.076Z",
+  "updatedAt": "2026-11-30T18:10:16.577Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L014FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Salariații și funcționarii își pot scădea din impozit asigurarea de răspundere profesională",
-      "summaryTlDr": "Ideea e utilă și are risc mic pentru cetățeni: cine își plătește singur asigurarea pentru greșelile profesionale ar plăti ceva mai puțin impozit. Textul e însă scris neglijent. Aceeași primă e scutită de trei ori, plafonul e lăsat la decizia ministrului, iar afirmația că nu există impact bugetar nu e adevărată.",
+      "plainTitle": "Mai puțin impozit pentru salariații care își plătesc singuri asigurarea de răspundere profesională",
+      "summaryTlDr": "Ideea e utilă pentru contribuabil. Salariații, funcționarii și demnitarii care își plătesc din buzunar asigurarea de răspundere profesională ar plăti mai puțin impozit. Textul e însă scris neglijent: aceeași primă apare în trei articole, subpunctul nou ocupă un număr deja folosit, iar plafonul îl decide ministrul prin ordin.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 3,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/10/6/se336.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Impozit mai mic pentru salariații care își plătesc singuri asigurarea de răspundere profesională",
-      "summaryTlDr": "Ideea e rezonabilă și îi avantajează pe salariați, dar textul e scris neglijent. Aceeași primă e scutită în trei locuri din Codul fiscal, plafonul e lăsat în întregime pe seama unui ordin de ministru, iar afirmația că măsura nu afectează bugetul e falsă. Proiectul merită reparat, nu respins.",
+      "plainTitle": "Salariații și funcționarii ar putea scădea din impozit asigurarea de răspundere profesională plătită din buzunar",
+      "summaryTlDr": "Ideea e rezonabilă și ar ajuta în special medicii angajați și funcționarii care își plătesc singuri polița. Redactarea însă acordă aceeași sumă de trei ori, lasă plafonul la latitudinea unui ordin de ministru, ignoră impactul bugetar și intră în conflict cu termenul de 6 luni din Codul fiscal.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,50 +47,55 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițială, fără nicio modificare de fond",
-      "summary": "Textul nu s-a schimbat: Senatul l-a adoptat tacit, în forma inițiatorului. Rămân aceleași probleme. Aceeași primă poate fi scăzută de trei ori, plafonul e lăsat unui ordin de ministru, iar costul pentru bugete nu a fost estimat.",
+      "headline": "Senatul l-a adoptat tacit, în forma inițiatorului; textul de fond a rămas identic",
+      "summary": "Proiectul a trecut tacit prin Senat, fără nicio modificare de fond. Rămân aceleași deduceri pentru primele de asigurare de răspundere profesională și aceleași probleme: prima e tratată de trei ori, numerotarea se suprapune, iar plafonul e lăsat ministerului.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Aceeași primă poate fi scăzută de două sau trei ori, fără regulă anticumul",
+            "text": "Aceeași primă e scutită și dedusă de trei ori, fără regulă anti-cumul",
             "major": true,
-            "article": "art. I pct. 1–3"
+            "article": "art. I pct. 1, 2 și 3"
           },
           {
-            "text": "Scutirea ca venit neimpozabil nu are obiect clar: prima e plătită, nu primită",
+            "text": "Plafonul anual nu e în lege, ci lăsat integral unui ordin de ministru",
             "major": true,
-            "article": "art. I pct. 1 (art. 76 alin. (4) lit. j¹)"
+            "article": "art. III"
           },
           {
-            "text": "Plafonul lipsește din lege; până la ordinul ministrului, facilitatea e blocată sau nelimitată",
-            "major": true,
-            "article": "art. I pct. 1–3, art. III"
-          },
-          {
-            "text": "Fără fișă financiară, deși scade impozitul pe venit cuvenit și bugetelor locale",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Deducerea la art. 77 poate fi legată de pragurile de venit ale deducerii personale",
+            "text": "Prima plătită de salariat e pusă greșit printre veniturile neimpozabile",
             "major": false,
-            "article": "art. I pct. 2 (art. 77 alin. (13¹))"
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Subpunctul (vi) de la art. 78 există deja (ETF); numerotare dublă",
+            "major": false,
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "Normele se aprobă prin ordin, nu prin hotărâre de Guvern ca restul Codului",
+            "major": false,
+            "article": "art. III"
           }
         ],
         "good": [
           {
-            "text": "Salariații, inclusiv funcționarii publici, își pot reduce impozitul cu primele de răspundere profesională",
+            "text": "Salariații își pot deduce primele de asigurare profesională plătite din banii lor",
             "major": true,
-            "article": "art. I pct. 1–3"
+            "article": "art. I"
           },
           {
-            "text": "Intră în vigoare la 1 ianuarie 2027, la început de an fiscal",
+            "text": "Se aplică explicit și funcționarilor publici, personalului contractual și veniturilor asimilate",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Intră în vigoare la 1 ianuarie 2027, cu timp de pregătire",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Normele de aplicare trebuie emise în 60 de zile de la publicare",
+            "text": "Termen clar de 60 de zile pentru normele de aplicare",
             "major": false,
             "article": "art. III"
           }
@@ -90,13 +103,19 @@
         "partial": false
       },
       "diff": {
-        "added": 10,
-        "removed": 10,
-        "same": 0.09
+        "added": 3,
+        "removed": 3,
+        "same": 0.8
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:04:31.948Z"
+      "schema": 4,
+      "basis": {
+        "a": "e73dcafaff456783",
+        "b": "1bac13a632055797",
+        "findings": "01b376ce8fb6842b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:38:15.485Z"
     }
   ]
 }

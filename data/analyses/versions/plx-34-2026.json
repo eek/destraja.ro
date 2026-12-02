@@ -1,7 +1,12 @@
 {
   "slug": "plx-34-2026",
   "billId": "PL-x 34/2026",
-  "updatedAt": "2026-10-29T13:54:49.831Z",
+  "updatedAt": "2026-11-30T19:53:59.186Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +15,15 @@
       "source": "senat.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Pensionarii și veteranii folosesc tichetele de călătorie pe hârtie tot anul 2026",
-      "summaryTlDr": "Lege benignă și necesară: fără ea, pensionarii, veteranii și văduvele de război ar fi pierdut de la 1 ianuarie 2026 gratuitățile și reducerile la transport. Problema reală e alta: statul amână din 2011 un card de transport care nu a funcționat niciodată, iar noul termen expiră peste două luni.",
+      "plainTitle": "Pensionarii și veteranii își păstrează tichetele de călătorie încă un an",
+      "summaryTlDr": "Lege tehnică și utilă. Fără ea, de la 1 ianuarie 2026 pensionarii, veteranii și văduvele de război ar fi rămas fără călătoriile gratuite sau reduse. Problema reală e alta: statul amână de aproape 15 ani un sistem cu card care nu a funcționat niciodată.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Pensionarii și veteranii de război își păstrează tichetele de călătorie pe hârtie în 2026",
-      "summaryTlDr": "Lege tehnică și benefică. Amână cu încă un an trecerea la un card de transport care nu există, ca pensionarii și veteranii să nu rămână fără gratuități și reduceri din 1 ianuarie 2026. Problema reală e alta: la 15 ani după OG 8/2011, statul tot nu are soluția promisă.",
+      "plainTitle": "Tichetele și taloanele de călătorie pentru pensionari și veterani rămân valabile tot anul 2026",
+      "summaryTlDr": "Lege tehnică și utilă: păstrează un drept existent și nu creează taxe, sancțiuni sau obligații noi. Singura problemă reală este că amână încă un an un sistem pe card care, practic, nu mai poate funcționa.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl034_cd034_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Biletele de tren gratuite sau reduse pentru pensionari și veterani mai țin un an, iar în lege s-au strecurat și amânări la taxarea rutieră",
-      "summaryTlDr": "Partea despre pensionari este utilă și inofensivă: menține tichetele și taloanele de călătorie în 2026. Camera decizională a lipit însă de ea, fără nicio motivare, amânări în Legea tarifelor rutiere și încetarea rovinietelor clasice. Acesta este un călăreț legislativ vulnerabil la CCR pe bicameralism.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Tichetele gratuite de tren pentru pensionari și veterani rămân valabile în 2026. În aceeași lege, Camera a amânat și noul sistem de rovinietă și taxe de drum până la 1 octombrie 2026",
+      "summaryTlDr": "Partea Guvernului este benignă și necesară: fără ea, pensionarii, veteranii și văduvele de război ar fi rămas din 1 ianuarie 2026 fără facilitățile la transport. Problema este „călărețul” adăugat în Camera decizională: amânări în materia tarifelor rutiere (Legea 226/2023), fără legătură cu ordonanța, pe care Senatul nu le-a dezbătut niciodată.",
       "scores": {
-        "agy": 3,
-        "claude": 5,
+        "agy": 5,
+        "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,60 +65,66 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Nicio schimbare de fond: Senatul aprobă ordonanța fără modificări, ca în forma inițiatorului",
-      "summary": "Acum legea de aprobare precizează doar data ordonanței și numărul Monitorului Oficial; conținutul e același ca inițial. Tichetele și taloanele de transport rămân valabile până la 31 decembrie 2026, iar costul lor tot nu e cuantificat.",
+      "headline": "Senatul a aprobat ordonanța fără modificări: facilitățile la transport rămân până la finalul lui 2026",
+      "summary": "Acum textul diferă doar formal: antetul Senatului, data ordonanței și numărul Monitorului Oficial, formula de adoptare. Ordonanța e aprobată fără modificări, deci tichetele gratuite și reducerile de 50% continuă în 2026, tot fără o soluție de durată.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Expunerea spune că impactul bugetar nu se aplică; costul gratuităților nu e cuantificat",
-            "major": false,
+            "text": "Cardul de sănătate nu are partiție de transport și devine caduc: sistemul inaplicabil",
+            "major": true,
             "article": null
           },
           {
-            "text": "Sistemul pe card nu funcționează; ordonanța doar amână termenul, fără alternativă",
+            "text": "Nicio soluție de durată, niciun calendar, nicio obligație de raportare pentru Guvern",
             "major": false,
-            "article": "art. I din OUG 74/2025"
+            "article": "articol unic"
+          },
+          {
+            "text": "Consultările și modificarea anunțate pentru 2026 apar doar în expunerea de motive",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Tichetele gratuite și taloanele cu reducere de 50% rămân valabile până la 31.12.2026",
+            "text": "Pensionarii, veteranii și văduvele de război păstrează facilitățile la transport în 2026",
             "major": true,
             "article": "art. I din OUG 74/2025"
           },
           {
-            "text": "Termenele se leagă fără gol: 31 decembrie 2026, apoi 1 ianuarie 2027",
+            "text": "Termenele din art. I și II se leagă: nicio zi fără bază legală",
             "major": false,
             "article": "art. II din OUG 74/2025"
-          },
-          {
-            "text": "Ordonanța e aprobată fără modificări, fără taxe, sancțiuni sau obligații noi",
-            "major": false,
-            "article": "art. unic"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:52:57.683Z"
+      "schema": 4,
+      "basis": {
+        "a": "2c345ac13aea9ff3",
+        "b": "ab9123b6f64486f8",
+        "findings": "de1c6687181f00a7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:14:47.910Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Camera a adăugat măsuri rutiere: rovinietele din OG 15/2002 își pierd valabilitatea la 1.10.2026",
-      "summary": "Inițial legea doar aproba prelungirea gratuităților la transport. Acum include și reguli rutiere, fără legătură și fără motivare: rovinietele din OG 15/2002 își pierd valabilitatea de la 1.10.2026, fără regulă pentru perioada deja plătită, iar mai multe termene din Legea 226/2023 se amână.",
+      "headline": "Camera a adăugat măsuri rutiere: rovinietele vechi expiră la 1 octombrie 2026",
+      "summary": "Facilitățile la transport pentru pensionari, veterani și văduve de război rămân neschimbate până la 31 decembrie 2026. Camera a adăugat însă reguli rutiere: rovinietele vechi își pierd valabilitatea la 1 octombrie 2026, iar noul sistem de tarife e amânat la aceeași dată.",
       "changes": [
         {
-          "title": "Rovinietele din OG 15/2002 își pierd valabilitatea",
-          "text": "Art. II: de la 1.10.2026 rovinietele emise după OG 15/2002 nu mai sunt valabile, cu excepția celor pentru vehiculele de la art. 4 alin. (1). Nu se spune ce se întâmplă cu perioada deja plătită.",
+          "title": "Rovinietele vechi expiră la 1 octombrie 2026",
+          "text": "Art. II, nou: rovinietele emise în baza OG 15/2002 își pierd valabilitatea de la 1 octombrie 2026. Doar cele pentru vehiculele de la art. 4 alin. (1) rămân valabile până expiră.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. II",
@@ -117,24 +134,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Șapte termene din legea tarifelor rutiere, amânate",
-          "text": "Art. III alin. (1) amână până la 1.10.2026 termenele din șapte alineate ale Legii 226/2023, fără să le reproducă. Cititorul trebuie să combine trei acte ca să afle regula aplicabilă.",
+          "title": "Noul sistem de tarife rutiere, amânat la 1 octombrie",
+          "text": "Art. III alin. (1), nou: termenele din Legea 226/2023 se amână la 1 octombrie 2026. Printre ele sunt cele din art. 24 alin. (1) și (3), adică abrogarea OG 15/2002 și încetarea peajelor neutilizate.",
           "effect": "neutru",
           "major": false,
           "article": "art. III alin. (1)",
           "before": null,
-          "after": "Termenele prevăzute la art. 4 alin. (1), art. 11 alin. (1), art. 12 alin. (1), art. 24 alin. (1) și (3) și art. 29 alin. (1) și (2) din Legea nr. 226/2023",
+          "after": "cu modificările și completările ulterioare, se prorogă până la data de 1 octombrie 2026.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "O prevedere rutieră se aplică abia din 2027",
-          "text": "Art. III alin. (2) amână separat aplicarea art. 11 alin. (2) din Legea 226/2023 până la 15.01.2027, fără nicio explicație.",
+          "title": "O regulă din legea tarifelor rutiere se aplică din 2027",
+          "text": "Art. III alin. (2), nou: art. 11 alin. (2) din Legea 226/2023 se aplică abia de la 15 ianuarie 2027. Textul nu spune ce prevede acel alineat.",
           "effect": "neutru",
           "major": false,
           "article": "art. III alin. (2)",
           "before": null,
-          "after": "Prevederile art. 11 alin. (2) din Legea nr. 226/2023",
+          "after": "se aplică începând cu data de 15 ianuarie 2027",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -142,63 +159,64 @@
       "remaining": {
         "problems": [
           {
-            "text": "Rovinietele din OG 15/2002 își pierd valabilitatea la 1.10.2026, fără regulă pentru perioada plătită",
+            "text": "Facilități doar până la 31.12.2026; sistemul pe cardul de sănătate rămâne inaplicabil",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Rovinietele vechi își pierd valabilitatea la 1 octombrie 2026, cu o singură excepție",
             "major": true,
             "article": "art. II"
           },
           {
-            "text": "Măsuri rutiere fără legătură cu ordonanța, adăugate în legea de aprobare",
+            "text": "Guvernul nu primește calendar sau obligație de raportare pentru o soluție durabilă",
             "major": false,
-            "article": "art. II-III"
+            "article": "art. I"
           },
           {
-            "text": "Expunerea de motive nu spune nimic despre prevederile rutiere",
+            "text": "Măsurile rutiere au fost adăugate doar de Cameră, fără dezbatere în Senat",
             "major": false,
-            "article": "art. II-III"
-          },
-          {
-            "text": "Șapte termene amânate în bloc, nereproduse; trebuie combinate trei acte",
-            "major": false,
-            "article": "art. III alin. (1)"
-          },
-          {
-            "text": "Art. 11 alin. (2) amânat separat la 15.01.2027, fără explicație",
-            "major": false,
-            "article": "art. III alin. (2)"
-          },
-          {
-            "text": "Impactul bugetar al gratuităților nu e cuantificat în expunerea de motive",
-            "major": false,
-            "article": null
+            "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Tichetele gratuite și taloanele cu reducere de 50% rămân în uz până la 31.12.2026",
+            "text": "Tichetele gratuite și taloanele cu reducere de 50% rămân valabile tot anul 2026",
             "major": true,
-            "article": "art. I (art. I din OUG 74/2025)"
+            "article": "art. I"
           },
           {
-            "text": "Vehiculele de la art. 4 alin. (1) își păstrează rovinietele până la expirare",
+            "text": "Rovinietele vehiculelor de la art. 4 alin. (1) rămân valabile până la expirare",
             "major": true,
             "article": "art. II"
           },
           {
-            "text": "Termenul din OG 4/2013 trece la 1.01.2027, fără gol față de gratuități",
+            "text": "Termenul din OG 4/2013, 1 ianuarie 2027, e coerent cu cel din OG 8/2011",
             "major": false,
-            "article": "art. I (art. II din OUG 74/2025)"
+            "article": "art. I"
+          },
+          {
+            "text": "Amânările rutiere nu sunt retroactive: legea a apărut înainte de 1 iulie 2026",
+            "major": false,
+            "article": "art. III"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 8,
-        "removed": 3,
+        "added": 9,
+        "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:54:49.831Z"
+      "schema": 4,
+      "basis": {
+        "a": "ab9123b6f64486f8",
+        "b": "7b971bcc0d769dd2",
+        "findings": "4ec8964ea05a7dfa",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:16:09.640Z"
     }
   ]
 }

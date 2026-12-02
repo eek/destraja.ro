@@ -1,37 +1,45 @@
 {
   "slug": "plx-288-2026",
   "billId": "PL-x 288/2026",
-  "updatedAt": "2026-10-29T12:57:53.294Z",
+  "updatedAt": "2026-11-30T16:47:05.600Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L137FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Autostrada Sibiu–Pitești are voie să treacă prin Parcul Național Cozia și prin rezervația Pădurea Călinești–Brezoi",
-      "summaryTlDr": "Este o derogare țintită pentru un proiect strategic aproape terminat, motivată de riscul pierderii a 17 mld. lei, și nu scoate lucrările de sub evaluarea de mediu. Problema e redactarea: permisiunea de a scoate terenuri din circuitul silvic și agricol nu e limitată la cele două arii protejate și nici la o suprafață, deși Guvernul promite tocmai o derogare punctuală.",
+      "plainTitle": "Excepție de la legea ariilor protejate ca autostrada Sibiu–Pitești să poată trece prin zona Cozia",
+      "summaryTlDr": "Derogarea are o țintă clară și o miză reală: tronsonul lipsă din coridorul Constanța–Nădlac și 17 mld. lei din fonduri europene. Evaluarea de mediu rămâne obligatorie. Problema e redactarea: scoaterea terenurilor din fondul forestier nu e limitată la cele două arii numite și nici la o suprafață, așa că „excepția punctuală” promisă în motivare nu apare în textul legii.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
+        "agy": 6,
+        "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/80/8/se309.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Voie specială pentru autostrada Sibiu–Pitești să construiască și să defrișeze în Parcul Național Cozia",
-      "summaryTlDr": "Scopul e legitim, iar procedura de evaluare a impactului asupra mediului rămâne obligatorie. Problema e finalul art. 1 alin. (1), scris atât de larg încât poate fi citit ca permisiune generală de a scoate din circuit terenuri din orice arie protejată națională. Merită aprobată doar cu derogarea limitată la cele două arii, la acest obiectiv și la suprafețe precise.",
+      "plainTitle": "Excepție de la legea ariilor protejate ca să se termine autostrada Sibiu–Pitești prin Cozia",
+      "summaryTlDr": "Este o derogare punctuală, cu o justificare serioasă: proiectul TEN-T rămâne altfel cu un tronson lipsă, iar finanțarea de 17 mld. lei e în risc. Problema e redactarea: a doua parte a art. 1 alin. (1) permite scoaterea terenurilor din „ariile naturale protejate de interes național” în general, fără nume, fără limită de suprafață și fără măsuri compensatorii, deși Guvernul pretinde că derogarea nu se poate generaliza.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța nemodificată; derogarea pentru ariile protejate rămâne la fel de largă",
-      "summary": "Senatul a aprobat ordonanța fără modificări de fond: acum sunt menționate doar data ordonanței și Monitorul Oficial în care a apărut. Riscurile rămân aceleași, inclusiv derogarea largă pentru ariile protejate de interes național, fără limită de suprafață.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; derogările pentru lucrări la Cozia rămân la fel",
+      "summary": "Senatul a aprobat ordonanța așa cum a venit de la Guvern. S-au adăugat doar data ordonanței și Monitorul Oficial în care a fost publicată. Derogările pentru lucrări în Parcul Național Cozia rămân la fel, cu aceleași probleme și aceleași garanții de mediu.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Textul permite scoaterea terenurilor din arii protejate de interes național nenumite, nu doar Cozia",
+            "text": "Terenurile scoase din fondul forestier sunt în arii protejate nenumite, la plural",
             "major": true,
             "article": "art. 1 alin. (1) din OUG nr. 10/2026"
           },
           {
-            "text": "Nicio limită de suprafață, coordonate sau durată; cele 13 ha apar doar în expunere",
+            "text": "Nicio limită de suprafață, durată sau lucrări; cele 13 ha apar doar în expunere",
             "major": true,
             "article": "art. 1 alin. (1) din OUG nr. 10/2026"
           },
           {
-            "text": "Derogarea nu e limitată la lucrările noi de stabilizare a versanților care o justifică",
+            "text": "Derogă și de la regimul rezervațiilor, fără suprafață sau lucrări descrise",
             "major": true,
             "article": "art. 1 alin. (1) din OUG nr. 10/2026"
           },
           {
-            "text": "Derogarea pentru rezervații vizează probabil RONPA0815, al cărei impact nu este descris",
+            "text": "Nicio împădurire compensatorie sau măsuri compensatorii pentru habitatele afectate",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Derogarea nu are termen sau condiție de încetare",
             "major": false,
-            "article": "art. 1 alin. (1) din OUG nr. 10/2026"
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Evaluarea de mediu după Legea 292/2018 și actele de reglementare rămân obligatorii",
+            "text": "Evaluarea impactului asupra mediului după Legea 292/2018 rămâne obligatorie",
             "major": true,
-            "article": "art. 1 alin. (2) și art. 2 din OUG nr. 10/2026"
+            "article": "art. 1 alin. (2) din OUG nr. 10/2026"
           },
           {
-            "text": "Codul silvic rămâne aplicabil, cu compensări și taxe pentru scoaterea din fondul forestier",
+            "text": "Lucrările trebuie să respecte condițiile din acordul de mediu",
             "major": true,
-            "article": null
+            "article": "art. 2 din OUG nr. 10/2026"
           },
           {
-            "text": "Evită pierderea a 17 mld. lei și despăgubiri către antreprenori",
+            "text": "Construirea este permisă doar în Parcul Național Cozia și Pădurea Călinești–Brezoi",
             "major": true,
-            "article": null
-          },
-          {
-            "text": "Cetățenii și IMM-urile nu primesc obligații noi",
-            "major": false,
-            "article": null
+            "article": "art. 1 alin. (1) din OUG nr. 10/2026"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 4,
+        "added": 5,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:57:53.294Z"
+      "schema": 4,
+      "basis": {
+        "a": "1e9ee3db1bec3df2",
+        "b": "e6a8bcc8c8921354",
+        "findings": "fa4ff0286d3b514c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:24:36.471Z"
     }
   ]
 }

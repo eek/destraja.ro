@@ -1,52 +1,63 @@
 {
   "slug": "plx-127-2026",
   "billId": "PL-x 127/2026",
-  "updatedAt": "2026-10-29T14:09:28.540Z",
+  "updatedAt": "2026-12-01T00:15:31.438Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L636FG.PDF",
       "source": "senat.ro",
-      "riskScore": 1.3,
+      "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "2026 devine Anul Grigore Moisil, părintele informaticii românești",
-      "summaryTlDr": "Lege simbolică și inofensivă: nu obligă pe nimeni, nu introduce taxe și nu prevede sancțiuni. Permite doar, opțional, evenimente și sprijin din bugetele deja aprobate pentru a-l celebra pe Moisil.",
+      "plainTitle": "2026 devine oficial Anul Grigore Moisil, părintele informaticii românești",
+      "summaryTlDr": "Lege omagială și inofensivă: cinstește un mare om de știință și nu obligă pe nimeni la nimic. Riscul e aproape zero. Neajunsul este că, fără coordonator, program sau buget dedicat, ce se întâmplă efectiv în 2026 depinde doar de bunăvoința instituțiilor.",
       "scores": {
         "agy": 1,
         "claude": 1,
-        "codex": 2
-      }
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/20/7/se137.pdf",
       "source": "cdep.ro",
-      "riskScore": 1,
+      "riskScore": 1.3,
       "riskLevel": "green",
       "plainTitle": "2026 devine oficial Anul Grigore Moisil, părintele informaticii românești",
-      "summaryTlDr": "Lege simbolică și inofensivă: nu impune nimic nimănui și nu creează taxe, sancțiuni sau cheltuieli obligatorii. Singurul minus este că expunerea de motive promite mult mai mult decât prevede textul.",
+      "summaryTlDr": "Lege simbolică și inofensivă: nu impune obligații, taxe sau sancțiuni. Doar permite instituțiilor să organizeze evenimente și să le finanțeze din bugetele pe care le au deja.",
       "scores": {
         "agy": 1,
         "claude": 1,
-        "codex": 1
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl127_cd127_26_(7).pdf",
       "source": "cdep.ro",
-      "riskScore": 1,
+      "riskScore": 1.3,
       "riskLevel": "green",
-      "plainTitle": "2026 devine oficial Anul Grigore Moisil, părintele informaticii românești",
-      "summaryTlDr": "Lege pur simbolică și inofensivă: nu obligă pe nimeni la nimic, nu creează taxe, sancțiuni sau cheltuieli noi și doar permite autorităților să finanțeze evenimente din bugetele deja aprobate. Singurul minus real este calendarul, fiindcă legea a trecut de Camera decizională abia în septembrie 2026, cu anul omagial aproape încheiat.",
+      "plainTitle": "2026 devine oficial «Anul Grigore Moisil», părintele informaticii românești",
+      "summaryTlDr": "Lege simbolică și inofensivă: nu impune obligații, taxe sau sancțiuni nimănui. Instituțiile pot organiza evenimente dedicate lui Moisil, dar nu sunt obligate.",
       "scores": {
         "agy": 1,
         "claude": 1,
-        "codex": 1
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,70 +65,76 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului: doar corecturi de formă, nicio schimbare de fond",
-      "summary": "Senatul a adoptat textul inițiatorului fără schimbări de fond, doar cu ghilimele scoase, o virgulă și formula de adoptare. Legea rămâne declarativă și nu creează obligații sau costuri noi. Nici acum nu desemnează un coordonator sau un program.",
+      "headline": "Senatul a adoptat textul fără schimbări de fond; s-au modificat doar antetul și formula de adoptare",
+      "summary": "Senatul a adoptat proiectul pe 25 februarie 2026 cu același text ca inițial. S-au schimbat doar antetul, data adoptării și semnăturile. Legea rămâne declarativă, iar manifestările și finanțarea lor din bugetele existente sunt facultative.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nicio instituție nu e desemnată să coordoneze Anul Moisil",
-            "major": false,
-            "article": "art. 2 alin. (1)"
+            "text": "Banii pentru evenimente, luați din bugetele existente, nu sunt plafonați sau publicați",
+            "major": true,
+            "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Nu există program național, calendar sau termene pentru manifestări",
+            "text": "Nu există instituție coordonatoare, program național sau raport final",
             "major": false,
             "article": "art. 2"
           },
           {
-            "text": "Finanțarea nu e garantată; depinde de bugetele aprobate ale fiecărei autorități",
+            "text": "Promisiunile din expunerea de motive nu au corespondent obligatoriu în text",
             "major": false,
-            "article": "art. 2 alin. (2)"
+            "article": "art. 2"
           },
           {
-            "text": "Conferințele, programele școlare și digitalizarea operei, promise în expunere, lipsesc din lege",
+            "text": "Aplicată târziu, legea acoperă practic doar restul anului 2026",
             "major": false,
-            "article": null
+            "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Lege declarativă: nu creează obligații, taxe sau sancțiuni pentru cetățeni și firme",
+            "text": "Nu creează drepturi, obligații, sancțiuni sau zile libere pentru nimeni",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Nu cere bani noi: sprijinul vine doar din bugetele deja aprobate",
+            "text": "Oricine poate organiza manifestări, fără aviz, licență sau exclusivitate asupra numelui",
             "major": true,
-            "article": "art. 2 alin. (2)"
+            "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Participarea e voluntară, fără autorizări, avize sau monopol de organizare",
-            "major": false,
-            "article": "art. 2 alin. (1)"
+            "text": "Nicio cheltuială obligatorie: fonduri doar în limita alocațiilor bugetare aprobate",
+            "major": true,
+            "article": "art. 2 alin. (2)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 5,
-        "removed": 7,
-        "same": 0
+        "added": 3,
+        "removed": 4,
+        "same": 0.5
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T14:04:41.070Z"
+      "schema": 4,
+      "basis": {
+        "a": "8a6898c23e3cd245",
+        "b": "dff7891d0ccc2ffd",
+        "findings": "30eba43ba3ab0427",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:53:52.995Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: anul Moisil rămâne declarativ, iar finanțarea rămâne opțională",
-      "summary": "Camera a schimbat doar formulări: anul „poate fi marcat”, nu „organizat”, iar ONG-urile sunt numite explicit în locul „societății civile”. Legea rămâne declarativă, fără obligații pentru nimeni și fără bani noi peste bugetele aprobate.",
+      "headline": "Doar precizări de formulare: ONG-urile sunt numite explicit, iar anul poate fi „marcat”, nu „organizat”",
+      "summary": "Forma adoptată de cameră schimbă doar cuvinte: anul poate fi „marcat”, ONG-urile sunt numite explicit în locul „societății civile”, iar numele lui Moisil e scris complet. Legea rămâne declarativă, fără obligații sau cheltuieli noi.",
       "changes": [
         {
-          "title": "ONG-urile sunt numite explicit în locul „societății civile”",
-          "text": "Art. 2 alin. (1): „societatea civilă” e înlocuită cu „organizații neguvernamentale”, trecute la persoane juridice. Practic, pot participa aceiași ca înainte.",
+          "title": "ONG-urile, numite explicit printre organizatori",
+          "text": "La art. 2 alin. (1), „societatea civilă” e înlocuită cu persoane fizice și juridice, „inclusiv organizații neguvernamentale”. Cercul celor care pot participa rămâne practic același.",
           "effect": "neutru",
           "major": false,
           "article": "art. 2 alin. (1)",
@@ -127,8 +144,8 @@
           "afterAbsent": false
         },
         {
-          "title": "Anul „poate fi marcat”, nu „organizat”",
-          "text": "Art. 2 alin. (1): „organizată” devine „marcată”. Rămâne o simplă posibilitate, iar nicio autoritate nu e obligată să facă ceva.",
+          "title": "Anul poate fi „marcat”, nu doar „organizat”",
+          "text": "La art. 2 alin. (1), „poate fi organizată” devine „poate fi marcată”. Formularea rămâne facultativă: nimeni nu e obligat să facă ceva.",
           "effect": "neutru",
           "major": false,
           "article": "art. 2 alin. (1)",
@@ -136,63 +153,75 @@
           "after": "Sărbătorirea Anului Grigore Constantin Moisil poate fi marcată de către autoritățile administrației publice centrale și locale",
           "beforeAbsent": false,
           "afterAbsent": false
+        },
+        {
+          "title": "Numele complet al academicianului, scris corect",
+          "text": "La art. 1 se adaugă „Constantin” în numele academicianului, ca să fie la fel ca în titlu.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 1",
+          "before": "aduse de academicianul Grigore Moisil în domeniul matematicii",
+          "after": "aduse de academicianul Grigore Constantin Moisil în domeniul matematicii",
+          "beforeAbsent": false,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Nicio instituție coordonatoare, de pildă Ministerul Educației sau Academia Română",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Niciun program național sau calendar; conferințele și programele din școli rămân intenții",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Nicio obligație de raportare sau transparență a sumelor cheltuite",
-            "major": false,
+            "text": "Sumele cheltuite pe manifestări nu sunt plafonate și nici raportate public",
+            "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Mențiunea persoanelor fizice și juridice e redundantă; nu au nevoie de lege",
+            "text": "Nicio instituție coordonatoare și niciun program național pentru marcarea anului",
             "major": false,
             "article": "art. 2 alin. (1)"
+          },
+          {
+            "text": "Adoptată de Cameră în septembrie 2026, aproape la finalul anului omagial",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Efect strict declarativ: fără obligații, sancțiuni, zi liberă sau sărbătoare legală",
+            "text": "Pur declarativă: nicio obligație, zi liberă sau sancțiune pentru cetățeni ori firme",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Cheltuielile rămân în limita bugetelor aprobate; legea nu cere bani noi",
+            "text": "Nicio cheltuială nouă obligatorie: fonduri doar în limita alocațiilor bugetare aprobate",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Dă autorităților, inclusiv celor locale, temei legal să finanțeze manifestări",
-            "major": true,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Nu cere autorizații sau avize și nu dă nimănui monopol pe manifestări",
+            "text": "Participarea e facultativă și deschisă autorităților, persoanelor, firmelor și ONG-urilor",
             "major": false,
             "article": "art. 2 alin. (1)"
+          },
+          {
+            "text": "Recunoaște contribuția lui Moisil la matematică, informatică și știința românească",
+            "major": false,
+            "article": "art. 1"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 6,
+        "added": 5,
         "removed": 5,
-        "same": 0
+        "same": 0.17
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T14:05:26.864Z"
+      "schema": 4,
+      "basis": {
+        "a": "dff7891d0ccc2ffd",
+        "b": "69fee775813311f1",
+        "findings": "9fa8579b14b856d9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:54:17.274Z"
     }
   ]
 }

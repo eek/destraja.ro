@@ -1,7 +1,7 @@
 {
   "slug": "plx-503-2026",
   "billId": "PL-x 503/2026",
-  "updatedAt": "2026-11-11T14:12:29.191Z",
+  "updatedAt": "2026-11-30T20:59:09.428Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,15 +13,17 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L417FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "68 de euro pe vacă sau bivoliță pentru crescătorii cu cel puțin 10 animale (5 la munte)",
-      "summaryTlDr": "Este un ajutor de criză benign și util pentru fermieri, construit pe cadrul temporar al Comisiei Europene. Problemele sunt de redactare și de birocrație, nu capcane: suma pe cap poate scădea dacă se cer mai multe animale decât acoperă bugetul, iar micii crescători, sub 10 capete, rămân pe dinafară.",
+      "plainTitle": "68 de euro pe vacă sau bivoliță pentru crescătorii loviți de scumpirile din 2026",
+      "summaryTlDr": "O schemă de sprijin utilă, construită pe șablonul obișnuit al APIA, fără capcane grave. Totuși, îi lasă pe dinafară pe cei mai mici crescători (sub 10 capete, sub 5 la munte), le cere fermierilor hârtii pe care statul le are deja și nu leagă explicit plata de autorizarea Comisiei Europene.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -30,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "68 de euro pe vacă sau bivol pentru fermierii loviți de scumpirea motorinei și a îngrășămintelor în 2026",
-      "summaryTlDr": "Este o lege de sprijin tehnică și benignă: un ajutor de stat temporar și plafonat, cu sursă bugetară identificată, notificat Comisiei Europene. Riscurile nu țin de abuzuri. Țin de redactarea neglijentă (bubaline omise la verificare, formulări confuze, citări greșite ale regulamentelor UE) și de un calendar foarte strâns, care poate lăsa fermieri fără bani dacă aprobarea UE sau plata întârzie după 31.12.2026.",
+      "plainTitle": "Ajutor de criză de 68 de euro pe cap pentru crescătorii de vaci și bivoli, în 2026",
+      "summaryTlDr": "Este o schemă de ajutor utilă și obișnuită: 68 €/cap pentru fermele cu cel puțin 10 bovine (5 la munte), cu plafon de 50.000 € pe fermă. Riscurile țin de aplicare: pragul tot-sau-nimic de 75% la 5 octombrie, lipsa unei clauze care să aștepte autorizarea Comisiei Europene și banii acordați doar «în limita bugetului».",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd503_26_(rev).pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "68 de euro pe cap de vită sau bivol pentru fermierii loviți de scumpirea motorinei și a îngrășămintelor",
-      "summaryTlDr": "E o lege de sprijin real pentru crescătorii de bovine și bubaline, plătită din bugetul de stat și încadrată în regulile UE privind ajutorul de stat. Nu are capcane ascunse. Riscurile vin din redactarea grăbită și din calendarul foarte strâns, care pot face ca banii să ajungă greu sau deloc la o parte dintre fermieri.",
+      "plainTitle": "68 de euro pe cap de vită pentru crescătorii de bovine afectați de scumpirile din 2026",
+      "summaryTlDr": "Este o schemă de sprijin utilă și bine țintită pentru fermierii din zootehnie, finanțată din Fondul de rezervă și plafonată corect la 50.000 euro de beneficiar. Riscurile țin de redactare: legea se lasă modificată automat de decizia Comisiei Europene, are câteva formulări confuze și exclude fermele foarte mici.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,26 +65,26 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul n-a schimbat nimic de fond: 68 euro pe cap, prag de 10 capete și 20 de zile pentru cereri",
-      "summary": "Senatul a făcut aproape numai corecturi de redactare și a adăugat în cerere o listă a documentelor. Suma de 68 de euro pe cap, pragul de 10 capete (5 la munte), actele cerute și cele 20 de zile pentru cereri au rămas la fel.",
+      "headline": "Senatul a păstrat ajutorul de 68 €/cap și condițiile; schimbările sunt de redactare și în formular",
+      "summary": "Senatul a păstrat suma de 68 €/cap, pragul de 10 capete (5 la munte), condiția tot-sau-nimic de 75% la 5 octombrie și plata fără să aștepte avizul Comisiei. S-au corectat greșeli de scriere, iar în cerere apare acum lista documentelor.",
       "changes": [
         {
-          "title": "Cererea are acum lista documentelor de atașat",
-          "text": "Formularul de cerere din anexa nr. 1 are acum o secțiune IV cu documentele de atașat, de bifat. Sunt aceleași acte cerute deja la art. 6 alin. (1), deci nu apar obligații noi.",
+          "title": "Lista documentelor de atașat apare acum în cerere",
+          "text": "Formularul de cerere (anexa nr. 1) are acum o listă a documentelor de atașat, inclusiv documentul SNIIA cu efectivul. Obligația exista deja la art. 6 alin. (1), deci nu se cere nimic în plus.",
           "effect": "neutru",
           "major": false,
-          "article": "anexa nr. 1, pct. IV",
+          "article": "anexa nr. 1",
           "before": null,
-          "after": "Lista documentelor atașate cererii de solicitare a ajutorului de stat",
+          "after": "Document emis de utilizatorul Sistemului național de identificare din care rezultă efectivul de bovine sau bubaline deținut la data de 1 martie 2026 în exploatația/iile cu cod ANSVSA înscrisă/e în cerere și la data solicitării",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Lipsește modelul centralizatorului APIA din anexa nr. 3",
-          "text": "În textul adoptat de Senat nu mai apare modelul anexei nr. 3 (situația pe județe întocmită de APIA), deși art. 8 alin. (2) trimite tot la ea. Afectează procedura internă, nu drepturile fermierilor.",
-          "effect": "neutru",
+          "title": "Modelul anexei nr. 3 lipsește din text",
+          "text": "Centralizatorul pe județe trimis de APIA ministerului (anexa nr. 3) nu mai apare în text, deși art. 8 alin. (2) îl cere. E un formular intern, iar drepturile fermierilor nu se schimbă.",
+          "effect": "mai_rau",
           "major": false,
-          "article": "art. 8 alin. (2), anexa nr. 3",
+          "article": "art. 8 alin. (2)",
           "before": "Nr. crt. | Judet | Nr. beneficiari | Efectiv (capete) | Ajutor de stat solicitat (lei) Director General al Agenției de Plăți și Intervenție pentru Agricultură",
           "after": null,
           "beforeAbsent": false,
@@ -88,106 +94,86 @@
       "remaining": {
         "problems": [
           {
-            "text": "Cei 68 de euro pe cap se pot reduce proporțional dacă bugetul nu ajunge",
-            "major": true,
-            "article": "art. 5 alin. (3), art. 8 alin. (3)"
-          },
-          {
-            "text": "Pragul de 10 capete (5 la munte) exclude gospodăriile mici, fără motivare",
+            "text": "Gospodăriile cu sub 10 bovine (5 la munte) nu primesc nimic, deși suportă scumpirile",
             "major": true,
             "article": "art. 4 alin. (1) lit. a)"
           },
           {
-            "text": "Contează doar animalele de minimum 22 de luni; tineretul la îngrășat e exclus",
+            "text": "Vițeii și tineretul sub 22 de luni nu se iau în calcul",
             "major": true,
-            "article": "art. 2 lit. c) și d)"
+            "article": "art. 2 lit. c)–d)"
           },
           {
-            "text": "Plata nu e condiționată explicit de autorizarea schemei de Comisia Europeană",
-            "major": false,
+            "text": "Sub 75% din efectiv la 5 octombrie înseamnă pierderea întregului ajutor",
+            "major": true,
+            "article": "art. 4 alin. (1) lit. c)"
+          },
+          {
+            "text": "Cu 75% din efectiv se poate plăti pentru toate capetele cerute",
+            "major": true,
+            "article": "art. 7 alin. (2)"
+          },
+          {
+            "text": "Plata nu așteaptă autorizarea Comisiei; ajutorul poate fi recuperat cu dobânzi",
+            "major": true,
             "article": "art. 1 alin. (5)"
           },
           {
-            "text": "Verificarea din octombrie și definiția crescătorului pomenesc doar bovinele, nu și bubalinele",
-            "major": false,
-            "article": "art. 7 alin. (1), art. 2 lit. f)"
+            "text": "Dacă cererile depășesc bugetul, suma pe cap scade pentru toți",
+            "major": true,
+            "article": "art. 8 alin. (3)"
           },
           {
-            "text": "Fermierul aduce extras SNIIA și copii certificate, deși APIA poate verifica singură",
-            "major": false,
-            "article": "art. 6 alin. (1) lit. c) și alin. (5)"
-          },
-          {
-            "text": "Doar 20 de zile lucrătoare pentru depunerea cererilor",
+            "text": "Cererile se depun în 20 de zile lucrătoare, posibil înainte de avizul Comisiei",
             "major": false,
             "article": "art. 6 alin. (3)"
           },
           {
-            "text": "Formulare contradictorie: „mai mic sau cel puțin egal” la numărul de animale",
+            "text": "Fermierul trebuie să aducă documentul SNIIA, deși APIA poate interoga singură sistemul",
             "major": false,
-            "article": "art. 4 alin. (3)"
+            "article": "art. 6 alin. (1) lit. c)"
           },
           {
-            "text": "Regulamente de minimis citate greșit; cumulul cu plafonul de 50.000 euro e confuz",
+            "text": "Modelul anexei nr. 3, cerut de art. 8, lipsește din text",
             "major": false,
-            "article": "art. 1 alin. (3)"
-          },
-          {
-            "text": "Modelul anexei nr. 3, la care trimite art. 8, lipsește din text",
-            "major": false,
-            "article": "art. 8 alin. (2), anexa nr. 3"
-          },
-          {
-            "text": "Adresa site-ului APIA e scrisă greșit: www.apia.ors.ro",
-            "major": false,
-            "article": "art. 11 alin. (3)"
+            "article": "art. 8 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Ajutor de 68 de euro pe cap, la curs fix de 5,0953 lei/euro",
+            "text": "Sumă clară: 68 €/cap, la curs fix de 5,0953 lei/euro",
             "major": true,
-            "article": "art. 5 alin. (2) și (4)"
+            "article": "art. 5 alin. (2), (4)"
           },
           {
-            "text": "Banii primiți nu pot fi popriți dacă fermierul e executat silit",
+            "text": "Ajutorul nu poate fi poprit în caz de executare silită",
             "major": true,
             "article": "art. 1 alin. (8)"
           },
           {
-            "text": "Prag redus la 5 capete pentru crescătorii din zona montană",
+            "text": "Prag redus la 5 capete în zona montană",
             "major": true,
             "article": "art. 4 alin. (1) lit. a)"
           },
           {
-            "text": "Condiția de 75% nu se aplică la faliment, forță majoră sau restricții sanitare",
+            "text": "Excepții de la pragul de 75% pentru forță majoră și restricții sanitare",
             "major": true,
-            "article": "art. 4 alin. (1) lit. c), art. 2 lit. g)"
+            "article": "art. 4 alin. (1) lit. c)"
           },
           {
-            "text": "Trecerea de la persoană fizică la PFA/II/IF sau invers păstrează dreptul la ajutor",
+            "text": "Trecerea între PFA/II/IF și persoană fizică nu face pierdut ajutorul",
             "major": true,
             "article": "art. 4 alin. (1) lit. b)"
           },
           {
-            "text": "Animalele mutate între exploatații proprii sau la pășunat rămân eligibile",
+            "text": "Animalele mutate între exploatațiile proprii sau la pășunat rămân eligibile",
             "major": false,
             "article": "art. 4 alin. (2)"
           },
           {
-            "text": "O singură cerere pentru toate exploatațiile, la centrul APIA de domiciliu",
+            "text": "O singură cerere pentru exploatații din mai multe județe",
             "major": false,
             "article": "art. 6 alin. (2)"
-          },
-          {
-            "text": "Cererea se poate depune și prin poștă, fax sau electronic",
-            "major": false,
-            "article": "anexa nr. 1"
-          },
-          {
-            "text": "Cererea include o listă de bifat a documentelor de atașat",
-            "major": false,
-            "article": "anexa nr. 1, pct. IV"
           },
           {
             "text": "Plata trebuie făcută până la 31 decembrie 2026",
@@ -195,12 +181,12 @@
             "article": "art. 6 alin. (4)"
           },
           {
-            "text": "Beneficiarii de peste 10.000 euro sunt publicați pe site-ul APIA",
+            "text": "Beneficiarii cu peste 10.000 € sunt publicați pe site-ul APIA",
             "major": false,
             "article": "art. 11 alin. (3)"
           },
           {
-            "text": "Actele APIA pot fi contestate, întâi la APIA, apoi în contencios",
+            "text": "Deciziile APIA pot fi contestate la emitent, apoi în instanță",
             "major": false,
             "article": "art. 13 alin. (4)"
           }
@@ -214,78 +200,73 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:09:38.455Z"
+      "basis": {
+        "a": "a13e1637b5257ea3",
+        "b": "41afaff33d7c9ea0",
+        "findings": "eedf0b4c066e8b12",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:22:43.655Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Banii vin acum din Fondul de rezervă al Guvernului, dar schema așteaptă aprobarea Comisiei Europene",
-      "summary": "Camera a stabilit de unde vin banii: din Fondul de rezervă al Guvernului, nu doar din bugetul deja aprobat. În schimb, schema se aplică abia după aprobarea Comisiei Europene, iar decizia acesteia poate modifica automat condițiile.",
+      "headline": "Plata depinde acum de aprobarea Comisiei Europene, iar banii vin din Fondul de rezervă al Guvernului",
+      "summary": "Acum ajutorul se plătește doar după autorizarea Comisiei Europene, ceea ce evită restituiri ulterioare, dar poate întârzia plata, iar banii vin din Fondul de rezervă al Guvernului. Nou și discutabil: schema se modifică automat după decizia Comisiei, fără o lege nouă.",
       "changes": [
         {
-          "title": "Banii vin din Fondul de rezervă al Guvernului",
-          "text": "Inițial, banii se dădeau doar în limita bugetului deja aprobat ministerului pe 2026. Acum bugetul se suplimentează din Fondul de rezervă, printr-o hotărâre de Guvern inițiată în 10 zile lucrătoare.",
+          "title": "Plata se face doar după aprobarea Comisiei Europene",
+          "text": "Art. 1 alin. (6) și art. 14 alin. (1): schema se aplică, iar plata devine datorată, abia după decizia Comisiei. Inițial plata nu depindea de autorizare. Evită restituiri, dar banii pot întârzia.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 5 alin. (3)",
-          "before": "se asigură de la bugetul de stat, în limita prevederilor bugetare aprobate Ministerului Agriculturii și Dezvoltării Rurale pe anul 2026",
-          "after": "din Fondul de rezervă la dispoziția Guvernului prevăzut în Legea bugetului de stat pe anul 2026 nr. 43/2026, în baza unei hotărâri a Guvernului inițiată de Ministerul Agriculturii și Dezvoltării Rurale în termen de 10 zile lucrătoare",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Decizia Comisiei Europene poate schimba regulile schemei",
-          "text": "Articol nou: eligibilitatea și obligația de plată apar abia la primirea deciziei Comisiei Europene, iar dacă decizia cere altceva, schema se modifică automat, fără o nouă lege (art. 14).",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 14",
-          "before": null,
-          "after": "(2) În situația în care decizia Comisiei Europene de acordare a ajutorului de stat conține prevederi noi sau diferite față de Schema notificată, prevederile Schemei se completează și/sau se modifică în mod corespunzător.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Schema se aplică abia după aprobarea Comisiei Europene",
-          "text": "Acum scrie explicit că schema se aplică doar după autorizarea Comisiei Europene. Notificarea la Comisie exista și inițial; nu e fixat niciun termen pentru acord (art. 1 alin. 6).",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 1 alin. (6)",
+          "article": "art. 1 alin. (6), art. 14 alin. (1)",
           "before": "(6) Schema se aplică pe întreg teritoriul României.",
           "after": "(6) Schema se aplică pe întreg territoriul României, după autorizarea de către Comisia Europeană a ajutorului de stat.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Cumul cu orice altă schemă finanțată de la buget",
-          "text": "Inițial, cumulul era permis cu schemele din aceeași secțiune 2.1 a Cadrului temporar; acum, cu orice altă schemă de la bugetul de stat, tot în plafonul de 50.000 euro (art. 1 alin. 3).",
+          "title": "Schema se modifică automat după decizia Comisiei",
+          "text": "Art. 14 alin. (2), nou: dacă decizia Comisiei diferă de schema notificată, legea se consideră completată sau modificată automat, fără un text nou publicat în Monitorul Oficial.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 14 alin. (2)",
+          "before": null,
+          "after": "(2) În situația în care decizia Comisiei Europene de acordare a ajutorului de stat conține prevederi noi sau diferite față de Schema notificată, prevederile Schemei se completează și/sau se modifică în mod corespunzător.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Banii vin din Fondul de rezervă al Guvernului",
+          "text": "Art. 5 alin. (3): inițial banii se luau din bugetul deja aprobat al Ministerului Agriculturii; acum bugetul se suplimentează din Fondul de rezervă, prin hotărâre de Guvern în 10 zile lucrătoare.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 5 alin. (3)",
+          "before": "și se asigură de la bugetul de stat, în limita prevederilor bugetare aprobate Ministerului Agriculturii și Dezvoltării Rurale pe anul 2026",
+          "after": "din Fondul de rezervă la dispoziția Guvernului prevăzut în Legea bugetului de stat pe anul 2026 nr. 43/2026, în baza unei hotărâri a Guvernului inițiată de Ministerul Agriculturii și Dezvoltării Rurale în termen de 10 zile lucrătoare",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Cumul permis cu orice altă schemă de la buget",
+          "text": "Art. 1 alin. (3): inițial cumulul era permis cu schemele pe secțiunea 2.1 și cu ajutoarele de minimis; acum cu orice schemă finanțată de la bugetul de stat, tot în plafonul de 50.000 euro.",
           "effect": "neutru",
           "major": false,
           "article": "art. 1 alin. (3)",
-          "before": "Schema se cumulează cu orice alte scheme de sprijin finanțate de la bugetul de stat pe secțiunea 2.1",
-          "after": "Schema se cumulează cu orice alte scheme de sprijin finanțate de la bugetul de stat precum și cu ajutoarele acordate în temeiul",
+          "before": "(3) Schema se cumulează cu orice alte scheme de sprijin finanțate de la bugetul de stat pe secțiunea 2.1 - Sprijinirea temporară a prețurilor",
+          "after": "(3) Schema se cumulează cu orice alte scheme de sprijin finanțate de la bugetul de stat precum și cu ajutoarele acordate în temeiul",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Formularul de cerere menționează acum și bivolii",
-          "text": "În cererea din anexa nr. 1, capetele solicitate sunt acum „bovine/bubaline”, nu doar bovine, deci crescătorii de bivoli își pot trece explicit animalele.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "anexa nr. 1",
-          "before": "capete bovine în valoare totală de",
-          "after": "capete bovine/bubaline în valoare totală de",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "APIA trimite datoriile la ANAF în 90 de zile",
-          "text": "Titlurile executorii pentru ajutoarele de recuperat se transmit organelor fiscale în 90 de zile de la scadență; inițial nu exista termen. S-a adăugat și regula de virare a sumelor recuperate.",
+          "title": "Termen de 90 de zile pentru recuperarea prin ANAF",
+          "text": "Art. 13 alin. (6) și (11): titlurile executorii ajung la ANAF în 90 de zile de la scadență, iar sumele recuperate silit se virează în conturile APIA indicate în titlu.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 13 alin. (6), (11)",
-          "before": "se transmit organelor fiscale competente subordonate Agenției Naționale de Administrare Fiscală",
-          "after": "se transmit în termen de 90 de zile de la data expirării termenului de scadență organelor fiscale competente",
+          "article": "art. 13 alin. (6)",
+          "before": "(6) Titlurile executorii, împreună cu dovada comunicării acestora către debitor, se transmit organelor fiscale competente subordonate Agenției Naționale de Administrare Fiscală",
+          "after": "(6) Titlurile executorii, împreună cu dovada comunicării acestora către debitor, se transmit în termen de 90 de zile de la data expirării termenului de scadență organelor fiscale competente",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -293,91 +274,111 @@
       "remaining": {
         "problems": [
           {
-            "text": "Definiția crescătorului și verificarea din octombrie pomenesc doar bovine, nu și bivoli",
-            "major": true,
-            "article": "art. 2 lit. d), art. 7 alin. (1)"
-          },
-          {
-            "text": "Pragul de 10 capete (5 la munte) exclude gospodăriile mici, fără motivare",
-            "major": true,
-            "article": "art. 4 alin. (1) lit. a)"
-          },
-          {
-            "text": "Doar animalele de cel puțin 22 de luni contează; tineretul la îngrășat e exclus",
-            "major": true,
-            "article": "art. 2 lit. b)-c)"
-          },
-          {
-            "text": "Decizia Comisiei Europene poate schimba condițiile schemei fără o nouă lege",
+            "text": "Schema se modifică automat după decizia Comisiei, fără text publicat în Monitorul Oficial",
             "major": true,
             "article": "art. 14 alin. (2)"
           },
           {
-            "text": "Plata până la 31 decembrie depinde de o autorizare europeană fără termen fixat",
+            "text": "Plata depinde de decizia Comisiei, fără soluție dacă aceasta vine după 31 decembrie",
             "major": true,
-            "article": "art. 1 alin. (6), art. 6 alin. (4)"
+            "article": "art. 14 alin. (1), art. 6 alin. (4)"
           },
           {
-            "text": "Formulare contradictorie: «mai mic sau cel puțin egal» la numărul de animale",
-            "major": false,
-            "article": "art. 4 alin. (3)"
-          },
-          {
-            "text": "Cumulul cu alte ajutoare e formulat confuz; regulamentele de minimis, citate cu numere inversate",
-            "major": false,
-            "article": "art. 1 alin. (3)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Banii vin din Fondul de rezervă, printr-o hotărâre a Guvernului inițiată în 10 zile",
+            "text": "Sub 75% din efectiv la 5 octombrie, crescătorul pierde tot ajutorul",
             "major": true,
-            "article": "art. 5 alin. (3)"
+            "article": "art. 4 alin. (1) lit. c), art. 7 alin. (2)"
           },
           {
-            "text": "Ajutor fix de 68 euro/cap, la curs stabilit de 5,0953 lei/euro",
-            "major": true,
-            "article": "art. 5 alin. (2), (4)"
-          },
-          {
-            "text": "Dacă cererile depășesc bugetul, ajutorul se reduce proporțional pentru toți",
-            "major": true,
-            "article": "art. 8 alin. (3)"
-          },
-          {
-            "text": "Ajutorul nu poate fi poprit, nici când crescătorul e executat silit",
-            "major": true,
-            "article": "art. 1 alin. (8)"
-          },
-          {
-            "text": "Condiția de 75% are excepții pentru forță majoră, faliment și restricții sanitare",
+            "text": "Cine păstrează 75% din animale poate fi plătit și pentru capetele pierdute",
             "major": true,
             "article": "art. 4 alin. (1) lit. c)"
           },
           {
-            "text": "Crescătorii de bivoli sunt incluși explicit, inclusiv în formularul de cerere",
+            "text": "Pragul de 10 capete (5 la munte) exclude gospodăriile cu foarte puține animale",
             "major": true,
-            "article": "art. 3, anexa nr. 1"
+            "article": "art. 4 alin. (1) lit. a)"
           },
           {
-            "text": "Animalele mutate între fermele proprii sau la pășunat rămân eligibile",
+            "text": "Contează doar animalele de minimum 22 de luni; vițeii și tineretul sunt excluși",
+            "major": true,
+            "article": "art. 2 lit. b)-c)"
+          },
+          {
+            "text": "Ajutorul de 68 euro/cap se reduce proporțional dacă cererile depășesc bugetul",
+            "major": true,
+            "article": "art. 8 alin. (3)"
+          },
+          {
+            "text": "Zona montană se stabilește printr-un link spre un fișier Excel, scris greșit",
             "major": false,
+            "article": "art. 4 alin. (1) lit. a)"
+          },
+          {
+            "text": "Doar 20 de zile lucrătoare pentru cereri, neclar corelate cu aprobarea Comisiei",
+            "major": false,
+            "article": "art. 6 alin. (3)"
+          },
+          {
+            "text": "Finanțarea depinde de o hotărâre de Guvern, fără consecință dacă întârzie",
+            "major": false,
+            "article": "art. 5 alin. (3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Plata abia după autorizarea Comisiei evită restituirea unui ajutor declarat ilegal",
+            "major": true,
+            "article": "art. 1 alin. (6)"
+          },
+          {
+            "text": "Bani dedicați din Fondul de rezervă, nu din bugetul deja aprobat al ministerului",
+            "major": true,
+            "article": "art. 5 alin. (3)"
+          },
+          {
+            "text": "Sumă fixă de 68 euro/cap, la cursul fix de 5,0953 lei/euro",
+            "major": true,
+            "article": "art. 5 alin. (2), (4)"
+          },
+          {
+            "text": "Ajutorul nu poate fi poprit, deci ajunge efectiv la crescători",
+            "major": true,
+            "article": "art. 1 alin. (8)"
+          },
+          {
+            "text": "Excepții de la pragul de 75% pentru forță majoră și restricții sanitare",
+            "major": true,
+            "article": "art. 4 alin. (1) lit. c)"
+          },
+          {
+            "text": "Animalele mutate între exploatații proprii sau la pășunat comun rămân eligibile",
+            "major": true,
             "article": "art. 4 alin. (2)"
           },
           {
-            "text": "Schimbarea formei de organizare (PF, PFA, II, IF) după 1 martie nu pierde ajutorul",
-            "major": false,
+            "text": "Trecerea de la persoană fizică la PFA/II/IF sau invers nu pierde ajutorul",
+            "major": true,
             "article": "art. 4 alin. (1) lit. b)"
           },
           {
-            "text": "O singură cerere, la centrul APIA de la domiciliu sau sediu",
+            "text": "Cererea nu poate depăși cel mai mic efectiv, la 1 martie sau la depunere",
+            "major": true,
+            "article": "art. 4 alin. (3)"
+          },
+          {
+            "text": "O singură cerere la APIA de la sediu sau domiciliu, pentru toate exploatațiile",
             "major": false,
             "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Beneficiarii cu peste 10.000 euro sunt publicați pe site-ul APIA",
+            "text": "Beneficiarii de peste 10.000 euro sunt publicați pe site-ul APIA",
             "major": false,
             "article": "art. 11 alin. (3)"
+          },
+          {
+            "text": "Actele APIA pot fi contestate administrativ în 30 de zile, apoi în instanță",
+            "major": false,
+            "article": "art. 13 alin. (4)"
           }
         ],
         "partial": false
@@ -389,7 +390,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:12:29.191Z"
+      "basis": {
+        "a": "41afaff33d7c9ea0",
+        "b": "2c1c0c9034a6881c",
+        "findings": "5a3ceaa99c964ae6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:24:57.664Z"
     }
   ]
 }

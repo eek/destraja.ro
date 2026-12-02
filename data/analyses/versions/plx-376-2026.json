@@ -1,7 +1,7 @@
 {
   "slug": "plx-376-2026",
   "billId": "PL-x 376/2026",
-  "updatedAt": "2026-11-17T09:18:28.941Z",
+  "updatedAt": "2026-11-27T10:45:34.289Z",
   "plan": [
     "initiator",
     "senat",
@@ -15,57 +15,63 @@
       "source": "senat.ro",
       "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Statul nu are voie să-și vândă acțiunile la nicio firmă până la finalul lui 2027",
-      "summaryTlDr": "Moratoriul e o alegere politică permisă: nici Constituția, nici dreptul UE nu obligă statul să vândă. Textul e însă scris în grabă: blochează orice participație a statului, nu doar pe cele strategice, oprește și tranzacțiile deja începute și dă excepții pe care propriile articole le fac aproape inaplicabile; cetățenii nu primesc obligații noi, dar apar riscuri de securitate juridică, procese cu cumpărătorii și finanțare a datoriei.",
+      "plainTitle": "Statul nu are voie să-și vândă acțiunile la nicio companie până la sfârșitul lui 2027",
+      "summaryTlDr": "Este un moratoriu politic legitim pe vânzarea acțiunilor statului, dar scris în grabă. Prinde mult mai mult decât «companiile strategice» invocate, lasă deschisă o portiță prin majorările de capital și pune în pericol contractele deja semnate.",
       "scores": {
         "agy": 6,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/70/6/se411.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.7,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Statul nu are voie să-și vândă acțiunile la companii până la sfârșitul lui 2027",
-      "summaryTlDr": "Pauza la vânzarea acțiunilor statului este o alegere politică legitimă, dar textul e prea larg și prea vag. Blochează orice participație, nu doar pe cele strategice, și îngheață tranzacțiile deja începute. Introduce și permanent o cotă de 30% rezervată fondurilor cu active în România, greu de apărat în fața dreptului UE.",
+      "plainTitle": "Statul nu-și mai poate vinde acțiunile la companii până la finalul lui 2027",
+      "summaryTlDr": "În principiu, moratoriul e o alegere politică legitimă: statul poate decide să nu-și vândă acțiunile. Textul e însă scris larg și grăbit. Prinde orice participație a statului, de la Hidroelectrica la o cotă minoritară dintr-o fabrică, suspendă și tranzacții deja începute, iar cotele permanente de alocare, cu criteriul „90% investit în România”, intră în conflict cu dreptul UE.",
       "scores": {
-        "agy": 6,
+        "agy": 7,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl376_cd376_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
+      "riskScore": 6.7,
       "riskLevel": "yellow",
-      "plainTitle": "Statul nu mai poate vinde acțiuni la companiile sale până la finalul lui 2027",
-      "summaryTlDr": "Înghețarea temporară a privatizărilor este o opțiune politică legitimă și compatibilă în principiu cu Constituția și cu dreptul UE. Textul are însă formulări vagi și o cotă permanentă de alocare (art. 46² lit. b) care discriminează fondurile din alte state UE după locul unde investesc.",
+      "plainTitle": "Statul nu mai are voie să-și vândă acțiunile la companii până la sfârșitul lui 2027",
+      "summaryTlDr": "Parlamentul are dreptul să-i interzică temporar statului să-și vândă acțiunile, iar ideea nu lovește direct în cetățeni. Textul e însă redactat neclar: suspendă și vânzările deja începute, folosește termeni nedefiniți, are excepții aproape imposibil de aplicat și adaugă o regulă permanentă care favorizează fondurile cu active în România, probabil contrară dreptului UE.",
       "scores": {
-        "agy": 6,
+        "agy": 7,
         "claude": 6,
-        "codex": 6
-      }
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_putin_riscant",
-      "headline": "Senatul permite majorări de capital la firmele cu stat acționar, deși vânzarea acțiunilor rămâne interzisă",
-      "summary": "Interdicția de a vinde acțiunile statului până la sfârșitul lui 2027 rămâne la fel, dar acum firmele pot strânge bani emițând acțiuni noi sau obligațiuni convertibile. La întreprinderile publice, cel puțin jumătate din acțiunile oferite merg la micii investitori, dacă cererea ajunge.",
+      "direction": "mai_riscant",
+      "headline": "Senatul permite majorări de capital la firmele de stat, dar cu reguli contradictorii și cote fără termen",
+      "summary": "Interdicția de a vinde acțiunile statului până la sfârșitul lui 2027 rămâne neschimbată. Acum sunt permise majorări de capital, care pot dilua statul; o regulă cere păstrarea controlului, alta nu, iar cotele de 50% retail și 30% fonduri nu au termen.",
       "changes": [
         {
-          "title": "Firmele cu stat acționar pot emite acțiuni noi",
-          "text": "Art. 3 alin. (2) permite acum majorarea capitalului și emiterea de obligațiuni convertibile, dacă statul nu își vinde acțiunile. Aici nu se cere ca statul să păstreze controlul.",
-          "effect": "mai_bine",
+          "title": "Majorări de capital permise, statul poate fi diluat",
+          "text": "Art. 3 alin. (2) spune acum că interdicția nu oprește emisiunea de acțiuni noi sau de obligațiuni convertibile. Banii merg la companie, nu la buget, iar participația statului poate scădea.",
+          "effect": "neutru",
           "major": true,
           "article": "art. 3 alin. (2)",
           "before": null,
@@ -74,35 +80,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Excepție permanentă la întreprinderile publice, fără pierderea controlului",
-          "text": "Art. 4 introduce art. 46² în OUG 109/2011: la întreprinderile publice sunt permise acțiuni noi și obligațiuni convertibile, prin excepție de la orice interdicție, dacă statul nu pierde controlul.",
-          "effect": "mai_bine",
+          "title": "Regulă nouă, fără termen, contrazice art. 3 privind controlul",
+          "text": "Art. 4 introduce în OUG 109/2011 art. 46², fără termen, care cere ca statul să nu piardă controlul. Art. 3 permite aceleași operațiuni fără această condiție, deci textele se contrazic.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 4, art. 46² alin. (1) din OUG 109/2011",
+          "article": "art. 4 (art. 46² alin. (1) din OUG 109/2011)",
           "before": null,
-          "after": "majorarea capitalului social prin emisiunea de acțiuni noi sau părți sociale noi, subscrise de investitori, sunt permise dacă aceste operațiuni nu au ca obiect înstrăinarea acțiunilor ori părților sociale deținute de stat și nu conduc la pierderea controlului de către stat",
+          "after": "sunt permise dacă aceste operațiuni nu au ca obiect înstrăinarea acțiunilor ori părților sociale deținute de stat și nu conduc la pierderea controlului de către stat",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Cel puțin jumătate din acțiunile noi, pentru micii investitori",
-          "text": "Art. 46² alin. (2) lit. a) rezervă cel puțin 50% din acțiunile oferite investitorilor de retail, dar doar „în măsura în care există cerere suficientă”, termen pe care textul nu îl definește.",
-          "effect": "mai_bine",
+          "title": "Cote obligatorii: 50% retail, 30% fonduri investite în România",
+          "text": "Art. 46² alin. (2): cel puțin 50% din acțiunile noi merg la investitori de retail și 30% la fonduri cu 90% din active în România. Altor investitori le rămân cel mult 20%; termenii nu sunt definiți.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 4, art. 46² alin. (2) lit. a)",
+          "article": "art. 4 (art. 46² alin. (2) din OUG 109/2011)",
           "before": null,
           "after": "a) cel puțin 50% din numărul total de acțiuni sau părți sociale oferite spre subscriere se alocă investitorilor de retail;",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "30% din acțiuni, pentru fonduri investite în România",
-          "text": "Art. 46² alin. (2) lit. b) dă cel puțin 30% fondurilor cu minimum 90% din active în România sau la entități românești. Textul nu spune cum se verifică acest prag.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 4, art. 46² alin. (2) lit. b)",
-          "before": null,
-          "after": "se alocă fondurilor de investiții sau altor vehicule de investiții reglementate care, la data operațiunii, au investit minimum 90% din valoarea activelor în instrumente financiare, proiecte sau active situate pe territoriul României ori emise de entități românești",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -110,106 +105,86 @@
       "remaining": {
         "problems": [
           {
-            "text": "Interdicția acoperă orice participație a statului, fără listă de companii strategice",
+            "text": "Interdicția prinde orice participație a statului, oricât de mică, inclusiv resturi din privatizări",
             "major": true,
             "article": "art. 1 alin. (1)"
           },
           {
-            "text": "Nu se precizează dacă pragul de 5 milioane lei e valoare nominală, contabilă sau de piață",
+            "text": "Nu e clar ce înseamnă „valoarea totală” pentru pragul de 5 milioane lei",
             "major": true,
             "article": "art. 1 alin. (2)"
           },
           {
-            "text": "Excepțiile cer vânzare pe bursă, greu de folosit pentru firme nelistate sau insolvente",
+            "text": "Termenul „stat” nu e definit: nu reiese dacă include autoritățile locale sau deținerile indirecte",
             "major": true,
-            "article": "art. 3 alin. (2) și (3)"
+            "article": "art. 1"
           },
           {
-            "text": "Nu se spune din ce moment o operațiune e „în curs de realizare”",
+            "text": "Acțiunile exceptate se vând doar pe piețe de tranzacționare; firmele nelistate rămân blocate",
             "major": true,
-            "article": "art. 2 alin. (1)"
+            "article": "art. 3 alin. (2)-(3)"
           },
           {
-            "text": "Contractele semnate rămân blocate până în 2027, fără reguli pentru prețuri plătite sau despăgubiri",
-            "major": true,
-            "article": "art. 2"
-          },
-          {
-            "text": "Suspendarea nu preia excepțiile de la art. 1 și omite instituțiile de credit",
+            "text": "Contractele semnate, cu transferul neefectuat, blocate până la sfârșitul lui 2027: risc de despăgubiri",
             "major": true,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Majorările de capital din art. 3 nu cer ca statul să păstreze controlul",
+            "text": "Art. 3 nu cere păstrarea controlului statului, art. 46² îl cere: texte contradictorii",
             "major": true,
-            "article": "art. 3 alin. (2)"
+            "article": "art. 3 alin. (2), art. 4"
           },
           {
-            "text": "Cotele pentru retail și fonduri cad dacă nu e „cerere suficientă”, nedefinită",
+            "text": "Art. 46² nu are termen: cotele de alocare rămân și după 2027",
             "major": true,
-            "article": "art. 4, art. 46² alin. (2)"
+            "article": "art. 4"
           },
           {
-            "text": "Nu se spune pentru ce interval se numără cei 5 ani de pierderi",
-            "major": false,
-            "article": "art. 1 alin. (2)"
+            "text": "Investitorilor instituționali obișnuiți le rămân cel mult circa 20% din acțiunile oferite",
+            "major": true,
+            "article": "art. 4 (art. 46² alin. (2))"
           },
           {
-            "text": "Legile privatizării sunt suspendate „în mod corespunzător”, fără articole indicate",
-            "major": false,
-            "article": "art. 3 alin. (1)"
-          },
-          {
-            "text": "Trimitere circulară la „dispozițiile legale incidente”, adică tocmai legile suspendate",
+            "text": "Termen depășit „sisteme alternative de tranzacționare” în loc de „sisteme multilaterale”",
             "major": false,
             "article": "art. 3 alin. (2)"
           },
           {
-            "text": "Nu se definește când statul „pierde controlul” la întreprinderile publice",
+            "text": "„Investitori de retail” și „cerere suficientă” nu sunt definite",
             "major": false,
-            "article": "art. 4, art. 46² alin. (1)"
-          },
-          {
-            "text": "Art. 3 și art. 46² reglementează diferit aceleași majorări de capital",
-            "major": false,
-            "article": "art. 3 alin. (2) și art. 4"
+            "article": "art. 4 (art. 46² alin. (2))"
           }
         ],
         "good": [
           {
-            "text": "Firmele cu stat acționar pot strânge bani prin acțiuni noi sau obligațiuni convertibile",
+            "text": "Firmele de stat pot atrage capital prin acțiuni noi sau obligațiuni convertibile",
             "major": true,
-            "article": "art. 3 alin. (2)"
+            "article": "art. 3 alin. (2), art. 4"
           },
           {
-            "text": "La întreprinderile publice, majorările de capital nu pot duce la pierderea controlului statului",
+            "text": "Investitorii de retail primesc cel puțin jumătate din acțiunile noi, dacă există cerere",
             "major": true,
-            "article": "art. 4, art. 46² alin. (1)"
+            "article": "art. 4 (art. 46² alin. (2))"
           },
           {
-            "text": "Cel puțin 50% din acțiunile oferite sunt rezervate micilor investitori",
-            "major": true,
-            "article": "art. 4, art. 46² alin. (2) lit. a)"
-          },
-          {
-            "text": "Se respectă dreptul de preferință al acționarilor existenți la acțiunile noi",
-            "major": true,
-            "article": "art. 3 alin. (2) și art. 4"
-          },
-          {
-            "text": "Excepții pentru firme cu pierderi, în insolvență sau participații sub 5 milioane lei",
+            "text": "Excepții pentru firmele în pierdere 5 ani, în insolvență sau sub 5 milioane lei",
             "major": true,
             "article": "art. 1 alin. (2)"
           },
           {
-            "text": "Vânzările în care proprietatea s-a transferat deja nu sunt afectate",
+            "text": "Operațiunile cu proprietatea deja transferată nu sunt afectate de suspendare",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Interdicția și suspendarea sunt temporare, până la 31 decembrie 2027",
+            "text": "Majorările de capital respectă dreptul de preferință al acționarilor existenți",
             "major": false,
-            "article": "art. 1 și art. 2"
+            "article": "art. 3 alin. (2), art. 4"
+          },
+          {
+            "text": "Interdicția e temporară, până la 31 decembrie 2027",
+            "major": false,
+            "article": "art. 1 alin. (1)"
           }
         ],
         "partial": false
@@ -221,29 +196,35 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-10T20:52:11.594Z"
+      "basis": {
+        "a": "6bb33a2eda99ff23",
+        "b": "fc4fa22c830daca4",
+        "findings": "436309f1f26d3aa8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:28:52.150Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Doar precizări de redactare: interdicția de vânzare a acțiunilor statului până în 2027 rămâne aceeași",
-      "summary": "Camera a păstrat interdicția de a vinde acțiunile statului până la finalul lui 2027 și aceleași excepții. A schimbat doar formulări: insolvența trebuie „deschisă”, nu „declanșată”, și s-a precizat la ce societăți se aplică vânzarea pe bursă.",
+      "headline": "Camera a păstrat interdicția de vânzare a acțiunilor statului până în 2027; doar precizări de text",
+      "summary": "Acum textul spune „deschisă” în loc de „declanșată” la insolvență și precizează că vânzarea pe bursă privește societățile la care statul e acționar. Interdicția, excepțiile, blocarea vânzărilor în curs și cotele pentru investitori au rămas la fel.",
       "changes": [
         {
-          "title": "Insolvența trebuie să fie deschisă, nu doar declanșată",
-          "text": "La art. 1 alin. (2), excepția pentru firmele în insolvență folosește acum termenul „deschisă”, cel din legea insolvenței. Inițial scria „declanșată”, termen mai vag.",
-          "effect": "mai_bine",
+          "title": "Insolvența: „deschisă” în loc de „declanșată”",
+          "text": "La art. 1 alin. (2), excepția pentru firmele în insolvență folosește acum termenul legal „deschisă”. Sensul rămâne același: e nevoie de o hotărâre judecătorească definitivă.",
+          "effect": "neutru",
           "major": false,
           "article": "art. 1 alin. (2)",
-          "before": "sau pentru care a fost declanșată, prin hotărâre judecătorească definitivă, procedura de insolvență",
-          "after": "sau pentru care a fost deschisă, prin hotărâre judecătorească definitivă, procedura de insolvență",
+          "before": "pentru care a fost declanșată, prin hotărâre judecătorească definitivă, procedura de insolvență",
+          "after": "pentru care a fost deschisă, prin hotărâre judecătorească definitivă, procedura de insolvență",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Precizat la ce societăți se aplică vânzarea pe bursă",
-          "text": "La art. 3 alin. (2), „alte societăți” devine „alte societăți la care statul are calitatea de acționar”. Textul se aliniază astfel cu art. 1, fără să schimbe cine e vizat.",
+          "title": "Vânzarea pe bursă, doar unde statul e acționar",
+          "text": "La art. 3 alin. (2) s-a precizat că „alte societăți” sunt cele la care statul are calitatea de acționar, ca la art. 1. Regula de vânzare doar pe bursă nu s-a schimbat.",
           "effect": "neutru",
           "major": false,
           "article": "art. 3 alin. (2)",
@@ -251,76 +232,112 @@
           "after": "precum și la alte societăți la care statul are calitatea de acționar pot fi înstrăinate pe piețe reglementate sau sisteme alternative de tranzacționare autorizate conform legii.",
           "beforeAbsent": false,
           "afterAbsent": false
+        },
+        {
+          "title": "Pierderile pe 5 ani, formulate altfel",
+          "text": "Art. 1 alin. (2) spune acum „pe o perioadă de 5 ani consecutiv”. Textul tot nu precizează ce fel de pierdere contează sau care sunt cei 5 ani.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 1 alin. (2)",
+          "before": "care înregistrează pierderi pentru 5 ani consecutiv",
+          "after": "care înregistrează pierderi pe o perioadă de 5 ani consecutiv",
+          "beforeAbsent": false,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Interdicția vizează orice societate cu acțiuni de stat, fără listă de companii strategice",
+            "text": "Interdicția prinde și participații minoritare fără caracter strategic, indiferent de cota statului",
             "major": true,
             "article": "art. 1 alin. (1)"
           },
           {
-            "text": "Nu se precizează dacă pragul de 5 milioane lei e valoare nominală, contabilă sau bursieră",
-            "major": true,
-            "article": "art. 1 alin. (2)"
-          },
-          {
-            "text": "Pierderile pe 5 ani: neclar ce interval și ce situații financiare contează",
-            "major": true,
-            "article": "art. 1 alin. (2)"
-          },
-          {
-            "text": "Contractele semnate dar nefinalizate rămân blocate, cu risc de despăgubiri și arbitraje",
+            "text": "Vânzările în curs cu contract semnat rămân blocate până la final de 2027",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Excepțiile permit vânzarea doar pe bursă, greu de aplicat la firme nelistate",
+            "text": "Suspendarea vânzărilor în curs nu preia excepțiile pentru firme cu pierderi sau insolvență",
             "major": true,
-            "article": "art. 3 alin. (2)"
+            "article": "art. 2"
           },
           {
-            "text": "Nulitatea absolută sancționează doar art. 3 alin. (2), nu și vânzarea interzisă de art. 1",
+            "text": "Excepțiile permit vânzarea doar pe bursă, altfel nulitate; firmele nelistate rămân practic blocate",
             "major": true,
-            "article": "art. 3 alin. (3)"
+            "article": "art. 3 alin. (2)–(3)"
           },
           {
-            "text": "Suspendarea legilor privatizării „în mod corespunzător” nu indică articolele vizate",
+            "text": "Art. 3 nu cere păstrarea controlului la majorări, art. 46² îl cere",
+            "major": true,
+            "article": "art. 3 alin. (2), art. 4"
+          },
+          {
+            "text": "Cotele de 50% retail și 30% fonduri românești sunt permanente, fără termen",
+            "major": true,
+            "article": "art. 4 (art. 46² din OUG 109/2011)"
+          },
+          {
+            "text": "Investitorii instituționali obișnuiți rămân cu circa 20% din ofertele de acțiuni noi",
+            "major": true,
+            "article": "art. 4 (art. 46² alin. (2))"
+          },
+          {
+            "text": "Nu se știe dacă „stat” include deținerile indirecte sau ale autorităților locale",
+            "major": true,
+            "article": "art. 1 alin. (1)"
+          },
+          {
+            "text": "Interdicția vizează doar acțiuni, nu și părțile sociale ale statului la SRL-uri",
+            "major": true,
+            "article": "art. 1 alin. (1)"
+          },
+          {
+            "text": "Neclar ce pierderi, care 5 ani și ce valoare contează la excepții",
             "major": false,
-            "article": "art. 3 alin. (1)"
+            "article": "art. 1 alin. (2)"
+          },
+          {
+            "text": "„Investitori de retail” și „cerere suficientă” nu sunt definite",
+            "major": false,
+            "article": "art. 4 (art. 46² alin. (2))"
           }
         ],
         "good": [
           {
-            "text": "Excepții pentru firme cu pierderi, în insolvență sau cu participații mici",
+            "text": "Excepții pentru firme cu pierderi, în insolvență sau pachete sub 5 mil. lei",
             "major": true,
             "article": "art. 1 alin. (2)"
           },
           {
-            "text": "Sunt permise majorări de capital și obligațiuni convertibile fără vânzarea acțiunilor statului",
+            "text": "Firmele pot face în continuare majorări de capital și emite obligațiuni convertibile",
             "major": true,
-            "article": "art. 3 alin. (2)"
+            "article": "art. 3 alin. (2), art. 4"
           },
           {
-            "text": "La emisiunile noi, cel puțin 50% din acțiuni merg la investitorii de retail",
+            "text": "Majorările respectă dreptul de preferință al acționarilor existenți și regulile ajutorului de stat",
             "major": true,
-            "article": "art. 4"
+            "article": "art. 3 alin. (2), art. 4"
           },
           {
-            "text": "Interdicția e temporară, doar până la 31 decembrie 2027",
+            "text": "La majorările din OUG 109/2011, statul trebuie să păstreze controlul",
+            "major": true,
+            "article": "art. 4 (art. 46² alin. (1))"
+          },
+          {
+            "text": "Vânzările încheiate, cu proprietatea deja transferată, nu sunt afectate",
+            "major": true,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Interdicția e temporară: expiră la 31 decembrie 2027",
             "major": false,
             "article": "art. 1 alin. (1)"
           },
           {
-            "text": "Vânzările permise se fac doar pe piețe reglementate, transparent",
+            "text": "Excepția de insolvență folosește acum termenul legal „deschisă”",
             "major": false,
-            "article": "art. 3 alin. (2)"
-          },
-          {
-            "text": "Majorările de capital nu pot duce la pierderea controlului statului",
-            "major": false,
-            "article": "art. 4"
+            "article": "art. 1 alin. (2)"
           }
         ],
         "partial": false
@@ -332,7 +349,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-17T09:18:28.941Z"
+      "basis": {
+        "a": "fc4fa22c830daca4",
+        "b": "71916533de0e81bd",
+        "findings": "bf7318f999fe0a76",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:30:08.602Z"
     }
   ]
 }

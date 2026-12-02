@@ -1,7 +1,11 @@
 {
   "slug": "plx-255-2026",
   "billId": "PL-x 255/2026",
-  "updatedAt": "2026-10-29T12:56:23.952Z",
+  "updatedAt": "2026-11-30T19:59:01.849Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Apă gratuită la dozator în instituții, școli, spitale și gări",
-      "summaryTlDr": "Scopul e bun și chiar util: cei care stau la cozi în spitale, la ghișee sau în gări ar avea apă gratuită. Textul impune însă pahare de unică folosință și contracte obligatorii cu firme „autorizate” de nimeni, fără bani, fără termen și fără control. Riscă astfel să creeze o piață captivă pentru water-coolere și să crească tocmai plasticul pe care spune că îl reduce.",
+      "plainTitle": "Dozatoare cu apă gratuită obligatorii în instituții, școli, spitale, gări și aeroporturi",
+      "summaryTlDr": "Ideea e bună: apă de băut gratuită acolo unde oamenii așteaptă ore întregi. Textul o leagă însă obligatoriu de dozatoare, de abonamente la firme „autorizate” și de pahare de unică folosință, fără bani, fără termen de pregătire și fără sancțiuni, așa că trebuie rescris ca să nu devină o cheltuială captivă plătită din bugetele școlilor și primăriilor.",
       "scores": {
         "agy": 5,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/50/5/se267.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Apă gratuită la dozator în instituții, școli, spitale publice, gări, metrou și aeroporturi",
-      "summaryTlDr": "Ideea e bună și utilă: apă de băut gratuită acolo unde stai la coadă sau în tranzit. Textul e însă scris stângaci. Impune pahare de unică folosință și contracte cu firme de dozatoare chiar și acolo unde există apă de la rețea, nu dă termen de conformare și nu prevede bani pentru instituțiile obligate.",
+      "plainTitle": "Apă gratuită la dozator în instituții, școli, spitale, gări și aeroporturi",
+      "summaryTlDr": "Scopul e bun și popular, dar textul e scris ca un caiet de sarcini pentru firmele de water coolere. Impune pahare de unică folosință și contract cu o firmă externă chiar și pentru dozatoarele legate la rețea, fără termen, fără bani alocați și fără sancțiune.",
       "scores": {
         "agy": 5,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,94 +47,105 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio modificare de fond",
-      "summary": "Senatul nu a votat proiectul, care s-a considerat adoptat tacit în forma inițiatorului. Textul e identic ca fond: rămân dozatoarele obligatorii, paharele de unică folosință și contractul cu o firmă autorizată, cu aceleași probleme.",
+      "headline": "Senatul a adoptat tacit forma inițiatorului; textul nu s-a schimbat pe fond",
+      "summary": "Senatul a adoptat proiectul tacit, în forma inițiatorului, fără modificări de fond. Diferă doar antetul, formula de adoptare, semnătura și câteva greșeli de tipar, ca „imitate” în loc de „unitate”. Obligațiile și riscurile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Clinicile private sunt scutite, dar școlile și grădinițele private sunt obligate",
+            "text": "Obligația vizează orice instituție publică, fără prag de mărime sau flux de public",
             "major": true,
             "article": "art. 16 alin. (2¹)"
           },
           {
-            "text": "Transportatorii propriu-ziși nu sunt vizați, doar administratorii de stații, gări și aeroporturi",
+            "text": "Școlile private sunt obligate, spitalele private nu, fără o justificare în text",
             "major": true,
             "article": "art. 16 alin. (2¹)"
           },
           {
-            "text": "Operatorii privați de autogări, adesea firme mici, primesc obligații și costuri noi",
-            "major": true,
-            "article": "art. 16 alin. (2¹)"
-          },
-          {
-            "text": "Niciun prag: sunt obligate și instituțiile fără program cu publicul",
-            "major": true,
-            "article": "art. 16 alin. (2¹)"
-          },
-          {
-            "text": "Doar dozatoarele sunt acceptate explicit; cișmelele racordate la rețea nu sunt menționate",
+            "text": "Obligația se îndeplinește doar cu dozatoare; cișmelele existente nu sunt suficiente",
             "major": true,
             "article": "art. 16 alin. (2²)"
           },
           {
-            "text": "Pahare de unică folosință obligatorii la orice dozator, contrar Directivei (UE) 2019/904",
+            "text": "Paharele de unică folosință sunt obligatorii; plasticul reciclabil rămâne permis",
             "major": true,
             "article": "art. 16 alin. (2³) lit. a)"
           },
           {
-            "text": "Contract obligatoriu cu firmă autorizată, chiar la dozatoare racordate; igienizare proprie exclusă",
+            "text": "Contract obligatoriu cu firmă autorizată, inclusiv la rețea; personalul propriu nu poate întreține",
             "major": true,
             "article": "art. 16 alin. (2³) lit. b)"
           },
           {
-            "text": "Neclar dacă haltele CFR nesupravegheate intră la „gări feroviare”",
-            "major": false,
-            "article": "art. 16 alin. (2¹)"
-          },
-          {
-            "text": "Niciun număr minim de dozatoare și niciun termen de conformare",
+            "text": "Numărul și locul exact al dozatoarelor nu sunt precizate",
             "major": false,
             "article": "art. 16 alin. (2²)"
           },
           {
-            "text": "„Reciclabile” permite pahare de plastic, contrar obiectivului declarat de reducere a deșeurilor",
+            "text": "Nu se acordă prioritate dozatoarelor racordate la rețea, contrar art. 16 alin. (4)",
+            "major": false,
+            "article": "art. 16 alin. (2²)"
+          },
+          {
+            "text": "Stațiile de umplere a sticlelor proprii sunt practic excluse",
             "major": false,
             "article": "art. 16 alin. (2³) lit. a)"
           },
           {
-            "text": "Legea nu spune cine autorizează firmele de profil și pe ce temei",
+            "text": "Nu se spune cine autorizează firmele de profil și după ce criterii",
+            "major": false,
+            "article": "art. 16 alin. (2³) lit. b)"
+          },
+          {
+            "text": "Fără pahare sau contract valabil, dozatorul trebuie oprit, deși obligația rămâne",
+            "major": false,
+            "article": "art. 16 alin. (2³)"
+          },
+          {
+            "text": "Greșeală de redactare: „imitate” în loc de „unitate” la lit. b)",
             "major": false,
             "article": "art. 16 alin. (2³) lit. b)"
           }
         ],
         "good": [
           {
-            "text": "Acces gratuit la apă potabilă în instituții publice, școli, spitale, gări și aeroporturi",
+            "text": "Acces gratuit la apă potabilă pentru vizitatori, călători, pacienți și beneficiari",
             "major": true,
             "article": "art. 16 alin. (2¹)"
           },
           {
-            "text": "Mentenanța și igienizarea periodică a dozatoarelor devin obligatorii",
-            "major": false,
-            "article": "art. 16 alin. (2³) lit. b)"
+            "text": "Furnizorul de apă îmbuteliată dă buletinul de analiză la fiecare aprovizionare",
+            "major": true,
+            "article": "art. 16 alin. (2⁴)"
           },
           {
-            "text": "Buletin de analiză la fiecare lot de apă îmbuteliată, consultabil de oricine",
+            "text": "Buletinul de analiză poate fi consultat de orice persoană interesată",
             "major": false,
             "article": "art. 16 alin. (2⁴)"
+          },
+          {
+            "text": "Mentenanța și igienizarea periodică a dozatoarelor sunt obligatorii, pentru protecția sănătății",
+            "major": false,
+            "article": "art. 16 alin. (2³) lit. b)"
           }
         ],
         "partial": false
       },
       "diff": {
         "added": 4,
-        "removed": 5,
-        "same": 0.33
+        "removed": 4,
+        "same": 0.43
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:55:58.044Z"
+      "schema": 4,
+      "basis": {
+        "a": "fcb10afbe5198489",
+        "b": "987b8fb1a48509ea",
+        "findings": "005a695d0cc0edab",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:23:06.748Z"
     }
   ]
 }

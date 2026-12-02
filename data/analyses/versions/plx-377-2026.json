@@ -1,7 +1,7 @@
 {
   "slug": "plx-377-2026",
   "billId": "PL-x 377/2026",
-  "updatedAt": "2026-11-11T13:37:58.415Z",
+  "updatedAt": "2026-11-30T23:16:50.961Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L242FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Cine administrează vânătoarea în zonă trebuie să anunțe primăria în 30 de zile",
-      "summaryTlDr": "Lege mică și utilă: primăriile află cine răspunde de fondul de vânătoare din comună, ceea ce le ușurează procedura de despăgubire pentru pagubele produse de animalele sălbatice. Textul e însă vag la detalii: nu spune de când curge termenul și ce se comunică, iar contractele deja în vigoare rămân neacoperite.",
+      "plainTitle": "Gestionarul fondului de vânătoare trebuie să anunțe primăriile în 30 de zile",
+      "summaryTlDr": "Lege mică și utilă: primăriile află oficial cine răspunde de vânatul din zona lor, iar gestionarii au doar o obligație ieftină de informare. Lipsește însă o regulă pentru contractele deja în derulare, care pot rămâne nenotificate ani la rând.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 2
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/70/7/se427.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Cine administrează vânătoarea din zona ta trebuie să anunțe primăria",
-      "summaryTlDr": "Este o lege tehnică, benignă și utilă, care obligă gestionarul fondului de vânătoare să anunțe primăriile. Redactarea are mici imprecizii: termenul nu are un punct de plecare explicit, iar conținutul înștiințării nu este definit. Amenda este modestă și proporțională.",
+      "plainTitle": "Primăriile trebuie anunțate cine administrează vânătoarea pe teritoriul lor",
+      "summaryTlDr": "O măsură mică și utilă de transparență: gestionarul fondului de vânătoare trebuie să anunțe primăriile în cel mult 30 de zile de la semnarea contractului, altfel primește amendă de 500–1.500 lei. Problema nu e excesul, ci timiditatea legii: nu acoperă contractele deja în derulare și nu spune ce trebuie să conțină anunțul.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
-        "codex": 2
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -45,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Primăriile trebuie anunțate cine administrează vânătoarea din comună",
-      "summaryTlDr": "Lege mică și de bun-simț: cine gestionează un fond de vânătoare trebuie să anunțe primăriile de pe raza lui. Riscul e minim. Singurele scăpări sunt că textul nu spune ce anume se comunică și că lasă deoparte contractele deja semnate.",
+      "plainTitle": "Cel care administrează vânătoarea trebuie să anunțe primăria în 30 de zile",
+      "summaryTlDr": "Lege mică, utilă și în esență benignă: obligă gestionarul fondului cinegetic să anunțe primăriile, cu amendă moderată dacă nu o face. Problemele sunt de redactare: nu spune ce trebuie să conțină notificarea, nu acoperă contractele deja în derulare și se leagă de o regulă rigidă de reținere a permisului de vânătoare.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,60 +65,50 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; s-a corectat doar o greșeală de punctuație",
-      "summary": "Senatul a adoptat același conținut: gestionarul fondului de vânătoare anunță primăriile în cel mult 30 de zile despre contract și actele adiționale, altfel primește amendă de 500–1.500 lei. Diferențele sunt doar de redactare.",
+      "headline": "Senatul a păstrat textul inițiatorului; s-au schimbat doar formulări de tehnică legislativă",
+      "summary": "Senatul a adoptat proiectul cu aceleași reguli ca inițial: gestionarul anunță primăriile în 30 de zile despre contractul de gestionare și actele adiționale, altfel primește amendă de 500–1.500 lei. Diferențele sunt doar de formulare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Fără dispoziții tranzitorii, contractele deja semnate pot rămâne necomunicate primăriilor",
+            "text": "Nicio normă tranzitorie: contractele în derulare nu trebuie anunțate până la un act adițional",
             "major": true,
-            "article": null
+            "article": "art. I pct. 1 (art. 9 alin. (1²))"
           },
           {
-            "text": "Termenul de 30 de zile nu spune de la ce dată curge",
+            "text": "Se cere doar înștiințare despre contract, nu transmiterea lui sau a datelor de contact",
+            "major": true,
+            "article": "art. I pct. 1 (art. 9 alin. (1²))"
+          },
+          {
+            "text": "„Orice mijloc de comunicare” face greu de dovedit dacă notificarea s-a făcut",
             "major": false,
             "article": "art. I pct. 1 (art. 9 alin. (1²))"
           },
           {
-            "text": "„Orice mijloc de comunicare” face greu de dovedit înștiințarea sau lipsa ei",
-            "major": false,
-            "article": "art. I pct. 1 (art. 9 alin. (1²))"
-          },
-          {
-            "text": "Se cere anunțarea contractului, nu datele de contact ale gestionarului",
-            "major": false,
-            "article": "art. I pct. 1 (art. 9 alin. (1²))"
-          },
-          {
-            "text": "Încetarea sau rezilierea contractului nu trebuie comunicată primăriilor",
+            "text": "Nu se spune explicit de la ce dată curg cele 30 de zile",
             "major": false,
             "article": "art. I pct. 1 (art. 9 alin. (1²))"
           }
         ],
         "good": [
           {
-            "text": "Gestionarul trebuie să anunțe primăriile despre contract și actele adiționale",
+            "text": "Primăriile vor afla de contractele de gestionare și de actele lor adiționale",
             "major": true,
             "article": "art. I pct. 1 (art. 9 alin. (1²))"
           },
           {
-            "text": "Nerespectarea se amendează cu 500–1.500 lei, sancțiune proporțională",
+            "text": "Neanunțarea primăriilor se amendează cu 500–1.500 lei, sumă proporțională pentru gestionari",
             "major": true,
             "article": "art. I pct. 2 (art. 48 alin. (1) lit. b))"
           },
           {
-            "text": "Comunicarea prin orice mijloc e ieftină și simplă pentru gestionar",
+            "text": "Primăriile nu primesc atribuții noi, iar legea nu are cost bugetar",
             "major": false,
-            "article": "art. I pct. 1 (art. 9 alin. (1²))"
+            "article": null
           },
           {
-            "text": "Lista de contravenții are acum punctuația corectă între trimiteri",
-            "major": false,
-            "article": "art. I pct. 2 (art. 48 alin. (1) lit. b))"
-          },
-          {
-            "text": "Legea intră în vigoare la 30 de zile de la publicare",
+            "text": "Gestionarii au 30 de zile după publicare ca să se pregătească",
             "major": false,
             "article": "art. II"
           }
@@ -126,29 +122,35 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:37:10.183Z"
+      "basis": {
+        "a": "2780eb137dbbeff7",
+        "b": "1c6abd15ceceb8dc",
+        "findings": "469c4125f3524c06",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:03:29.383Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Termenul de 30 de zile pentru anunțarea primăriilor curge acum clar de la încheierea contractului",
-      "summary": "Acum legea spune de când curg cele 30 de zile în care gestionarul fondului de vânătoare anunță primăriile: de la încheierea contractului și de la fiecare act adițional. Anunțul se face prin recomandată, e-mail sau registratură. Amenda rămâne 500–1.500 lei.",
+      "headline": "Termenul de 30 de zile pentru anunțarea primăriilor curge acum clar de la contract și fiecare act adițional",
+      "summary": "Acum legea spune de când curg cele 30 de zile: de la contract și de la fiecare act adițional. Spune și cum se trimite anunțul: recomandată, e-mail sau registratură. Gestionarul poate dovedi ușor că a anunțat primăria. Amenda rămâne 500–1.500 lei.",
       "changes": [
         {
-          "title": "Termenul de 30 de zile curge de la contract",
-          "text": "Inițial nu se spunea de când curg cele 30 de zile. Acum curg de la încheierea contractului de gestionare și de la fiecare act adițional, deci gestionarul știe exact când riscă amenda.",
+          "title": "Termen clar pentru anunțarea primăriilor",
+          "text": "Inițial nu se spunea de când curg cele 30 de zile. Acum termenul curge de la încheierea contractului de gestionare și de la fiecare act adițional, deci e clar când gestionarul riscă amenda.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. I pct. 1 (art. 9 alin. (1²))",
-          "before": "Gestionarul este obligat ca, în termen de cel mult 30 de zile, să înștiințeze unitățile administrativ-teritoriale",
-          "after": "în termen de cel mult 30 de zile de la data încheierii contractului de gestionare, prevăzut la alin. (1), precum și de la data fiecărui act adițional la acesta",
+          "before": "în termen de cel mult 30 de zile, să înștiințeze unitățile administrativ-teritoriale",
+          "after": "de la data încheierii contractului de gestionare, prevăzut la alin. (1), precum și de la data fiecărui act adițional la acesta, să notifice",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Primăriile se anunță prin recomandată, e-mail sau registratură",
-          "text": "Inițial era permis orice mijloc de comunicare. Acum notificarea merge doar prin recomandată cu aviz, e-mail sau registratură: tot ieftin, dar rămâne dovada că primăria a fost anunțată.",
+          "title": "Anunțul se trimite doar pe căi cu dovadă",
+          "text": "Inițial anunțul putea fi făcut prin orice mijloc. Acum se trimite prin scrisoare recomandată cu aviz, prin e-mail sau la registratura primăriei. Rămâne o dovadă clară, iar costul e mic.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. I pct. 1 (art. 9 alin. (1²))",
@@ -158,13 +160,13 @@
           "afterAbsent": false
         },
         {
-          "title": "Nu se mai spune explicit despre ce e notificarea",
-          "text": "Inițial înștiințarea era despre încheierea contractului și actele adiționale. Acum textul cere doar notificarea primăriilor, tot fără să spună ce date trebuie să conțină.",
+          "title": "Obiectul anunțului nu mai e scris explicit",
+          "text": "Acum norma nu mai spune explicit că anunțul privește contractul și actele adiționale; asta reiese doar din termen. Nici una dintre forme nu spune ce trebuie să cuprindă notificarea.",
           "effect": "neutru",
           "major": false,
           "article": "art. I pct. 1 (art. 9 alin. (1²))",
-          "before": "despre încheierea contractului prevăzut la alin.(1), precum și despre actele adiționale ale acestuia",
-          "after": "să notifice unitățile administrativ-teritoriale pe raza cărora este situat fondul cinegetic",
+          "before": "despre încheierea contractului prevăzut la alin.(1), precum și despre actele adiționale ale acestuia.",
+          "after": "să notifice unitățile administrativ-teritoriale pe raza cărora este situat fondul cinegetic.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -172,29 +174,29 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nu se stabilește ce conține notificarea: date de contact, durata contractului",
+            "text": "Nu se spune ce conține notificarea: copie a contractului, date de contact?",
             "major": true,
             "article": "art. I pct. 1 (art. 9 alin. (1²))"
           },
           {
-            "text": "Fără normă tranzitorie: contractele în derulare scapă până la un act adițional",
+            "text": "Fără normă tranzitorie: contractele în derulare nu intră sub obligație până la act adițional",
             "major": true,
-            "article": "art. II"
+            "article": "art. I pct. 1 (art. 9 alin. (1²))"
           },
           {
-            "text": "Legea nu cere trimiterea unei copii a contractului către primării",
+            "text": "Expunerea de motive promite comunicarea contractului, dar legea cere doar o notificare",
             "major": false,
             "article": "art. I pct. 1 (art. 9 alin. (1²))"
           }
         ],
         "good": [
           {
-            "text": "Primăriile află cine gestionează fondul cinegetic de pe raza lor",
+            "text": "Primăriile află de contractul de gestionare și de fiecare act adițional",
             "major": true,
             "article": "art. I pct. 1 (art. 9 alin. (1²))"
           },
           {
-            "text": "Amendă moderată, 500–1.500 lei, proporțională cu o obligație de informare",
+            "text": "Amendă moderată de 500–1.500 lei, ca la alte abateri mici",
             "major": true,
             "article": "art. I pct. 2 (art. 48 alin. (1) lit. b))"
           },
@@ -204,7 +206,7 @@
             "article": "art. I pct. 1 (art. 9 alin. (1²))"
           },
           {
-            "text": "Căi de notificare ieftine și cu dovadă: recomandată, e-mail sau registratură",
+            "text": "Mijloace de transmitere precizate și ieftine: recomandată, e-mail sau registratură",
             "major": false,
             "article": "art. I pct. 1 (art. 9 alin. (1²))"
           }
@@ -218,7 +220,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:37:58.415Z"
+      "basis": {
+        "a": "1c6abd15ceceb8dc",
+        "b": "4b4803898e51938a",
+        "findings": "ea6130eeed87ba66",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:04:26.300Z"
     }
   ]
 }

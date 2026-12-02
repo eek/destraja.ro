@@ -1,22 +1,29 @@
 {
   "slug": "plx-109-2026",
   "billId": "PL-x 109/2026",
-  "updatedAt": "2026-10-29T14:09:28.537Z",
+  "updatedAt": "2026-12-01T00:24:55.906Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L637FG.PDF",
       "source": "senat.ro",
-      "riskScore": 1.3,
+      "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "2026 devine oficial Anul Traian Vuia",
-      "summaryTlDr": "Lege simbolică și inofensivă: declară 2026 Anul Traian Vuia și doar permite instituțiilor să organizeze evenimente din bugetele pe care le au deja. Singura scăpare e o formulă istorică prea categorică în art. 1.",
+      "plainTitle": "2026 devine Anul Traian Vuia, la 120 de ani de la primul său zbor",
+      "summaryTlDr": "Lege simbolică și inofensivă: declară 2026 Anul Traian Vuia și permite instituțiilor publice, fără să le oblige, să organizeze evenimente din bugetele pe care le au deja. Nu creează taxe, obligații sau sancțiuni pentru nimeni.",
       "scores": {
         "agy": 1,
         "claude": 1,
-        "codex": 2
-      }
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 1.3,
       "riskLevel": "green",
-      "plainTitle": "2026 devine oficial Anul Traian Vuia",
-      "summaryTlDr": "Lege simbolică și inofensivă: nu obligă pe nimeni la nimic, nu creează taxe și nu impune cheltuieli noi. Minusurile sunt minore: a fost finalizată după aniversarea din 18 martie 2026 și preia în textul de lege o afirmație istorică disputată internațional.",
+      "plainTitle": "2026 este Anul Traian Vuia: autoritățile pot organiza evenimente din bugetele lor",
+      "summaryTlDr": "Lege simbolică și inofensivă: nu obligă pe nimeni, nu aduce taxe sau sancțiuni și permite cheltuieli doar din bugetele deja aprobate. Valoarea juridică e mică, iar anul pe care îl celebrează e aproape încheiat.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 1,
-        "codex": 2
-      }
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl109_cd109_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.3,
+      "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "2026 devine oficial Anul Traian Vuia, la 120 de ani de la primul său zbor",
-      "summaryTlDr": "Lege simbolică și inofensivă: nu impune nimic nimănui, nu creează taxe și nu cere bani noi de la buget. Singura ironie e calendarul: deși a avut procedură de urgență, a fost votată definitiv pe 10 iunie 2026, la aproape trei luni după aniversarea din 18 martie.",
+      "plainTitle": "2026 devine oficial «Anul Traian Vuia», la 120 de ani de la primul său zbor",
+      "summaryTlDr": "Este o lege simbolică și benignă. Nu creează obligații, taxe, sancțiuni sau noi instituții, ci doar permite instituțiilor publice să organizeze și să finanțeze, din bugetele existente, evenimente despre Traian Vuia.",
       "scores": {
         "agy": 1,
         "claude": 1,
-        "codex": 2
-      }
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,47 +65,52 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond; diferă doar antetul și formula finală",
-      "summary": "Forma adoptată de Senat preia cuvânt cu cuvânt cele două articole inițiale; s-au schimbat doar antetul și formula de adoptare. Legea rămâne declarativă: instituțiile pot, fără să fie obligate, organiza evenimente, plătite din bugetele deja aprobate.",
+      "headline": "Senatul a păstrat textul neschimbat; diferă doar antetul și formula de adoptare",
+      "summary": "Cele două articole au rămas cuvânt cu cuvânt la fel. S-au schimbat doar antetul și formula de adoptare, fiindcă acum e un proiect votat de Senat ca primă cameră. Legea rămâne declarativă și nu impune nimic cetățenilor sau firmelor.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Legea consfințește o afirmație istorică disputată: «primul zbor din istoria omenirii»",
+            "text": "Nu există coordonator, program național sau calendar pentru Anul Traian Vuia",
             "major": false,
-            "article": "art. 1"
+            "article": "art. 2"
           },
           {
-            "text": "Nicio instituție nu e obligată; rezultatul depinde doar de inițiativa fiecăreia",
+            "text": "Sumele cheltuite nu se raportează, deci nu pot fi urmărite centralizat",
+            "major": false,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Valoare juridică adăugată minimă: autoritățile puteau deja organiza astfel de evenimente",
             "major": false,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Lipsesc un coordonator, un program, o raportare și ziua de 18 martie",
+            "text": "Legea privește doar anul 2026, care se încheie peste o lună",
             "major": false,
-            "article": null
+            "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Nu creează obligații, drepturi sau sancțiuni pentru cetățeni ori firme",
-            "major": true,
-            "article": "art. 1, art. 2"
-          },
-          {
-            "text": "Finanțare doar din bugetele proprii aprobate; fără cheltuieli, taxe sau fonduri noi",
-            "major": true,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Precizarea «prin mijloace proprii» îngustează corect afirmația despre primul zbor",
+            "text": "Nu creează obligații, taxe, avize sau sancțiuni pentru cetățeni ori firme",
             "major": false,
             "article": "art. 1"
           },
           {
-            "text": "Instituțiile pot sprijini evenimente culturale, educaționale și științifice despre Traian Vuia",
+            "text": "Instituțiile pot organiza evenimente, dar niciuna nu e obligată",
             "major": false,
             "article": "art. 2 alin. (1)"
+          },
+          {
+            "text": "Cheltuieli doar din bugetele proprii, în limita alocărilor aprobate, fără bani noi",
+            "major": false,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Nu derogă de la regulile de achiziții publice sau de finanțare nerambursabilă",
+            "major": false,
+            "article": "art. 2 alin. (2)"
           }
         ],
         "partial": false
@@ -102,45 +118,84 @@
       "diff": {
         "added": 5,
         "removed": 7,
-        "same": 0
+        "same": 0.17
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T14:02:19.939Z"
+      "schema": 4,
+      "basis": {
+        "a": "cfadf0dc01600273",
+        "b": "e53bee5014cfeea3",
+        "findings": "6755e77ea172f3c1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T21:01:37.861Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a păstrat textul Senatului neschimbat; doar titlul legii a fost scurtat",
-      "summary": "Camera a adoptat aceleași două articole ca Senatul. S-a scurtat doar titlul și s-au corectat detalii de redactare. Legea rămâne declarativă: nu impune obligații sau taxe, iar instituțiile pot cheltui doar din bugetele deja aprobate.",
-      "changes": [],
+      "headline": "Titlul legii a fost scurtat; conținutul Anului Traian Vuia rămâne același",
+      "summary": "Camera a scurtat doar titlul legii, scoțând precizarea „inventator român, pionier al aviației la nivel internațional”. Articolele rămân identice: autoritățile pot organiza evenimente și cheltui din bugetele aprobate, fără obligații noi pentru cetățeni sau firme.",
+      "changes": [
+        {
+          "title": "Titlul legii a fost scurtat",
+          "text": "Inițial titlul includea „inventator român, pionier al aviației la nivel internațional”; acum se oprește la „Anul Traian Vuia”. Articolele 1 și 2 rămân la fel.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "pentru instituirea anului 2026 ca Anul Traian Vuia - inventator român, pionier al aviației la nivel internațional",
+          "after": "pentru instituirea anului 2026 ca Anul Traian Vuia",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Adoptată de Camera Deputaților pe 10 iunie 2026",
+          "text": "Mențiunea finală arată acum adoptarea de Camera Deputaților pe 10 iunie 2026. Inițial arăta adoptarea de Senat pe 25 februarie 2026. Este doar o mențiune procedurală.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "Acest proiect de lege a fost adoptat de Senat, în ședința din 25 februarie 2026, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.",
+          "after": "Acest proiect de lege a fost adoptat de Camera Deputaților în ședința din 10 iunie 2026, cu respectarea prevederilor art. 76 alin. (2) din Constituția României, republicată.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
       "remaining": {
         "problems": [
           {
-            "text": "Adoptată pe 10 iunie, după aniversarea din 18 martie: acoperă doar jumătate de an",
-            "major": false,
-            "article": "art. 1"
-          },
-          {
-            "text": "Nicio instituție obligată și niciun coordonator: efectul depinde de inițiative separate",
+            "text": "Nicio autoritate coordonatoare, niciun program de manifestări, nicio raportare a cheltuielilor",
             "major": false,
             "article": "art. 2"
           },
           {
-            "text": "Nu cere publicarea sumelor cheltuite pentru manifestări",
+            "text": "Totul e opțional („pot”): celebrarea poate lipsi complet sau fi fragmentată",
             "major": false,
-            "article": "art. 2 alin. (2)"
+            "article": "art. 2"
+          },
+          {
+            "text": "Valoare juridică minimă: autoritățile puteau deja organiza asemenea evenimente",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Legea consacră ca fapt „primul zbor din istoria omenirii”, afirmație disputată internațional",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Adoptată abia în iunie, legea acoperă doar anul 2026, aproape încheiat",
+            "major": false,
+            "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Nu creează drepturi, obligații, sancțiuni sau taxe pentru cetățeni și firme",
+            "text": "Nu creează obligații, taxe, avize sau sancțiuni pentru cetățeni ori firme",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Fără cheltuieli noi: doar din bugetele proprii, în limita alocărilor aprobate",
+            "text": "Cheltuielile rămân în limita bugetelor aprobate, fără costuri publice noi obligatorii",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
@@ -148,23 +203,24 @@
             "text": "Permite evenimente culturale, educaționale și științifice despre Traian Vuia",
             "major": false,
             "article": "art. 2 alin. (1)"
-          },
-          {
-            "text": "Contractele cu organizatori privați rămân supuse Legii 98/2016 a achizițiilor publice",
-            "major": false,
-            "article": null
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 5,
-        "same": 0
+        "added": 3,
+        "removed": 3,
+        "same": 0.5
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T14:02:57.246Z"
+      "schema": 4,
+      "basis": {
+        "a": "e53bee5014cfeea3",
+        "b": "09b911c4cea6dc9a",
+        "findings": "116e85381bac13a2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T21:02:10.310Z"
     }
   ]
 }

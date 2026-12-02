@@ -1,37 +1,45 @@
 {
   "slug": "plx-18-2026",
   "billId": "PL-x 18/2026",
-  "updatedAt": "2026-10-29T12:25:44.364Z",
+  "updatedAt": "2026-11-30T21:11:27.184Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L515FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Fără reclame stradale la pariuri, cazinouri și păcănele",
-      "summaryTlDr": "Este o măsură de sănătate publică legitimă și proporțională, dar textul e scris în grabă: interzice fără să sancționeze și fără să definească „publicitatea stradală”. În forma inițiatorului riscă să rămână o interdicție doar pe hârtie.",
+      "plainTitle": "Fără reclame la jocuri de noroc pe stradă",
+      "summaryTlDr": "O măsură de sănătate publică rezonabilă, scrisă însă într-o singură frază. Interdicția nu spune ce înseamnă «publicitate stradală», cine o controlează sau ce amendă se dă. Riscul pentru cetățeni e mic, dar riscul ca legea să rămână neaplicată sau să fie aplicată arbitrar e real.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/10/8/se777.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Fără reclame la pariuri, cazinouri și loterii pe panourile de pe stradă",
-      "summaryTlDr": "Este o măsură de sănătate publică rezonabilă și ușor de apărat constituțional. Textul are însă o singură frază: nu definește „publicitatea stradală”, nu prevede o sancțiune explicită și nu dă un termen de adaptare. Riscul principal este ca legea să nu poată fi aplicată, nu ca ea să facă rău.",
+      "plainTitle": "Fără reclame la jocuri de noroc pe stradă",
+      "summaryTlDr": "Este o măsură de sănătate publică legitimă și proporțională, cu risc juridic redus. Textul are însă o singură frază, fără definiție, fără sancțiune explicită și fără perioadă de tranziție, așa că poate rămâne greu de aplicat.",
       "scores": {
         "agy": 4,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,54 +47,55 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat neschimbată interdicția reclamelor stradale la jocuri de noroc, tot fără sancțiune",
-      "summary": "Față de forma inițiatorului, Senatul a corectat doar redactarea. Interdicția reclamelor stradale la jocuri de noroc are același conținut. Rămân problemele: „publicitate stradală” nu e definită, iar încălcarea nu are sancțiune.",
+      "headline": "Interdicția publicității stradale pentru jocuri de noroc a rămas neschimbată la Senat",
+      "summary": "Senatul a păstrat cuvânt cu cuvânt interdicția publicității stradale pentru jocurile de noroc. S-au schimbat doar formulări de tehnică legislativă („completarea” în loc de „modificarea”, numerotarea), deci riscurile sunt aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Termenul „publicitate stradală” nu e definit, deci nu e clar ce reclame interzice",
+            "text": "„Publicitatea stradală” nu e definită: neclar dacă include firme, vitrine, ecrane, vehicule",
             "major": true,
             "article": "art. 13²"
           },
           {
-            "text": "Interdicția nu are sancțiune: lista contravențiilor din Legea nr. 148/2000 nu e completată",
+            "text": "Nicio sancțiune și nicio autoritate de control pentru încălcarea interdicției",
             "major": true,
             "article": "art. 13²"
           },
           {
-            "text": "Interdicție parțială: online, TV, radio, presa și sponsorizările sportive rămân permise",
-            "major": false,
-            "article": "art. 13²"
-          },
-          {
-            "text": "Intră în vigoare în 3 zile, inclusiv pentru contractele de afișaj deja plătite",
-            "major": false,
-            "article": null
+            "text": "Fără perioadă de tranziție: contractele de afișaj în curs cad la 3 zile",
+            "major": true,
+            "article": "Articol unic"
           }
         ],
         "good": [
           {
-            "text": "Interdicția acoperă toate jocurile de noroc, inclusiv loteria de stat: măsură nediscriminatorie",
+            "text": "Interdicția se aplică la fel tuturor operatorilor, inclusiv Loteriei Române",
             "major": true,
             "article": "art. 13²"
           },
           {
-            "text": "Interdicție generală a reclamelor stradale pentru jocuri de noroc, fără excepții",
-            "major": true,
+            "text": "Trimite clar la categoriile de jocuri din art. 10 alin. (1) OUG 77/2009",
+            "major": false,
             "article": "art. 13²"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 10,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:24:14.701Z"
+      "schema": 4,
+      "basis": {
+        "a": "150c0fafbb868272",
+        "b": "8e66519292bb2c2a",
+        "findings": "4bed599fec66a5a2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:26:34.388Z"
     }
   ]
 }

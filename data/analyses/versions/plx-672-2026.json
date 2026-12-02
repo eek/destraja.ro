@@ -1,7 +1,11 @@
 {
   "slug": "plx-672-2026",
   "billId": "PL-x 672/2026",
-  "updatedAt": "2026-10-29T13:13:50.434Z",
+  "updatedAt": "2026-11-30T19:05:31.375Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Curs obligatoriu la școala de șoferi pentru cine merge cu trotineta electrică fără permis",
-      "summaryTlDr": "Scopul, siguranța rutieră, este legitim, dar soluția e prost croită: un curs plătit, obligatoriu doar la școlile de șoferi, fără conținut, durată, preț sau normă de aplicare. Riscă să devină o taxă de fapt pe trotinetă și o piață captivă, fără dovezi că reduce accidentele.",
+      "plainTitle": "Fără permis, trotineta electrică doar cu curs plătit la școala de șoferi",
+      "summaryTlDr": "Scopul e bun, dar soluția e prost construită. Oricine nu are permis, inclusiv copiii de 14 ani, ar trebui să plătească un curs la școala de șoferi ca să meargă cu trotineta, iar legea nu spune cât durează cursul, ce conține, dacă are examen sau cât costă. Bicicletele electrice, invocate în motivare, rămân în afara regulii.",
       "scores": {
         "agy": 6,
         "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/70/2/se767.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Curs obligatoriu de legislație rutieră pentru cine merge cu trotineta electrică fără permis",
-      "summaryTlDr": "Un minim de cunoștințe rutiere pentru trotinetiști e o idee rezonabilă, dar legea lasă în seama unui ordin de ministru tot ce contează: cine ține cursul, cât durează și cât costă. În plus, obligația intră în vigoare chiar în ziua în care expiră termenul pentru norme, fără nicio perioadă în care oamenii să poată face efectiv cursul.",
+      "plainTitle": "Curs obligatoriu de legislație rutieră pentru cine conduce trotineta electrică fără permis",
+      "summaryTlDr": "Scopul de siguranță rutieră e legitim, dar legea impune peste noapte o obligație nouă tuturor utilizatorilor de trotinete fără permis. Nu are perioadă de tranziție, nu plafonează costul cursului și nu spune clar dacă permisele străine sunt recunoscute.",
       "scores": {
-        "agy": 6,
+        "agy": 5,
         "claude": 5,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,131 +47,147 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Legea nu mai rezervă cursul pentru trotinete școlilor de șoferi; detaliile vin prin ordin",
-      "summary": "Legea nu mai cere ca cursul să fie făcut la o școală de șoferi și lasă unui ordin de ministru programa, evaluarea și organizarea. Minorii de la 14 ani se pot înscrie cu acordul părinților. Prețul cursului, tranziția și sancțiunea rămân însă nereglementate.",
+      "headline": "Școlile de șoferi nu mai sunt singurele care pot ține cursul obligatoriu pentru trotinete",
+      "summary": "Cursul pentru trotinete nu mai e rezervat școlilor de șoferi, iar ministerul trebuie să fixeze programa, examenul și dovada. Rămân riscuri: utilizatorii actuali nu au timp de tranziție și prețul cursului nu e plafonat.",
       "changes": [
         {
-          "title": "Cursul nu mai e rezervat școlilor de șoferi",
-          "text": "Inițial, cursul se putea face numai la o școală de șoferi. Acum legea nu mai cere asta, iar ordinul ministrului stabilește în ce condiții îl pot organiza școlile (art. II alin. (2) lit. c)).",
+          "title": "Școlile de șoferi nu mai au monopol pe curs",
+          "text": "Inițial cursul se făcea doar la o școală de șoferi. Acum art. 70 alin. (2¹) nu mai numește furnizorul, iar art. II alin. (2) lit. c) spune doar că școlile „pot” organiza cursul.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 70 alin. (2¹); art. II alin. (2) lit. c)",
-          "before": "conducerea acesteia pe drumurile publice este permisă numai persoanelor care au absolvit un curs de legislație rutieră în cadrul unei unități autorizate de pregătire a conducătorilor de vehicule",
+          "article": "art. I (art. 70 alin. (2¹)), art. II alin. (2) lit. c)",
+          "before": "În cazul trotinetei electrice, conducerea acesteia pe drumurile publice este permisă numai persoanelor care au absolvit un curs de legislație rutieră în cadrul unei unități autorizate de pregătire a conducătorilor de vehicule.",
           "after": "Conducerea unei trotinete electrice pe drumurile publice este permisă persoanelor care au promovat un curs de legislație rutieră privind regulile de circulație și conduită preventivă aplicabile bicicletelor și trotinetelor electrice.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Minorii de la 14 ani se pot înscrie",
-          "text": "Nou: de la 14 ani se poate urma cursul, iar sub 18 ani înscrierea se face cu acordul părintelui. Legea tot nu spune cine plătește cursul.",
-          "effect": "mai_bine",
+          "title": "Doar permisul valabil mai scutește de curs",
+          "text": "Inițial scutea orice permis de conducere. Acum scutește doar un permis valabil, deci cine are permisul expirat sau suspendat poate fi obligat să facă cursul.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. I (art. 70 alin. (2¹))",
+          "before": "Se exceptează de la obligația promovării cursului persoanele care dețin permis de conducere pentru orice categorie de vehicule.",
+          "after": "Persoanele care dețin un permis de conducere valabil pentru cel puțin una dintre categoriile prevăzute de lege sunt exceptate de la obligația prevăzută în teza întâi.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Cursul se poate urma de la 14 ani",
+          "text": "Art. II alin. (3), nou: cursul poate fi urmat de la 14 ani. Până la 18 ani, înscrierea cere acordul părintelui sau al reprezentantului legal.",
+          "effect": "neutru",
           "major": true,
           "article": "art. II alin. (3)",
           "before": null,
-          "after": "Persoanele care au împlinit vârsta de 14 ani pot urma cursul prevăzut la art.70 alin.(2¹). În cazul persoanelor care nu au împlinit vârsta de 18 ani, înscrierea la curs se realizează cu acordul părintelui sau, după caz, al reprezentantului legal.",
+          "after": "(3) Persoanele care au împlinit vârsta de 14 ani pot urma cursul prevăzut la art.70 alin.(2¹). În cazul persoanelor care nu au împlinit vârsta de 18 ani, înscrierea la curs se realizează cu acordul părintelui sau, după caz, al reprezentantului legal.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Programa și organizarea cursului, stabilite prin ordin de ministru",
-          "text": "Nou: ministrul emite în 90 de zile normele cu programa, durata, evaluarea și verificarea electronică. Termenul coincide cu intrarea în vigoare, deci nu există perioadă de tranziție.",
+          "title": "Ministerul trebuie să fixeze programa, examenul și dovada",
+          "text": "Art. II, nou: în 90 de zile ministrul transporturilor emite norme cu programa, durata, examenul, documentul eliberat și înscrierea în registru. Inițial nimic din acestea nu era stabilit.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II alin. (1)-(2)",
           "before": null,
-          "after": "În termen de 90 de zile de la data publicării prezentei legi în Monitorul Oficial al României, Partea I, ministrul transporturilor și infrastructurii emite ordinul pentru aprobarea normelor metodologice",
+          "after": "ministrul transporturilor și infrastructurii emite ordinul pentru aprobarea normelor metodologice privind organizarea și desfășurarea cursului de legislație rutieră",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Cursul trebuie promovat, nu doar urmat",
-          "text": "Inițial, textul vorbea când de «absolvirea», când de «promovarea» cursului. Acum cere peste tot promovarea, iar modul de evaluare se stabilește prin norme.",
-          "effect": "mai_bine",
+          "title": "Cursul trebuie promovat, nu doar absolvit",
+          "text": "Inițial textul amesteca „absolvit” și „promovare”. Acum peste tot scrie „promovat”, iar normele trebuie să stabilească modul de evaluare (art. II alin. (2) lit. b).",
+          "effect": "neutru",
           "major": false,
-          "article": "art. 70 alin. (2¹); art. II alin. (2) lit. b)",
-          "before": "Informația privind absolvirea cursului se înscrie în Registrul național al cursanților gestionat de către Autoritatea Rutieră Română, iar verificarea promovării cursului se poate face prin interogarea acestei evidențe electronice.",
-          "after": "b) modalitatea de evaluare și condițiile de promovare;",
+          "article": "art. I (art. 70 alin. (2¹))",
+          "before": "Informația privind absolvirea cursului se înscrie în Registrul național al cursanților gestionat de către Autoritatea Rutieră Română",
+          "after": "Informația privind promovarea cursului se înscrie în Registrul național al cursanților gestionat de către Autoritatea Rutieră Română",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Scutire doar pentru cei cu permis valabil",
-          "text": "Inițial era scutit oricine avea permis pentru orice categorie. Acum permisul trebuie să fie valabil. Tot nu se spune dacă scutirea acoperă și permisele străine.",
-          "effect": "neutru",
+          "title": "Verificarea electronică respectă protecția datelor personale",
+          "text": "Art. II alin. (2) lit. f), nou: verificarea electronică a cursului trebuie făcută cu respectarea legislației privind protecția datelor personale.",
+          "effect": "mai_bine",
           "major": false,
-          "article": "art. 70 alin. (2¹)",
-          "before": "Se exceptează de la obligația promovării cursului persoanele care dețin permis de conducere pentru orice categorie de vehicule.",
-          "after": "Persoanele care dețin un permis de conducere valabil pentru cel puțin una dintre categoriile prevăzute de lege sunt exceptate de la obligația prevăzută în teza întâi.",
-          "beforeAbsent": false,
+          "article": "art. II alin. (2) lit. f)",
+          "before": null,
+          "after": "f) condițiile tehnice și procedurale de verificare electronică a îndeplinirii obligației prevăzute la art.70 alin.(2¹), cu respectarea legislației privind protecția datelor cu caracter personal.",
+          "beforeAbsent": true,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Prețul cursului nu e plafonat și nu se spune cine plătește pentru minori",
+            "text": "Cursul e obligatoriu și pentru adulții fără permis, nu doar pentru minori",
             "major": true,
-            "article": "art. II alin. (2)"
+            "article": "art. I (art. 70 alin. (2¹))"
           },
           {
-            "text": "Ordinul poate întârzia; obligația intră în vigoare fără tranziție și fără curs disponibil",
+            "text": "Nicio perioadă de tranziție: normele și obligația vin în aceleași 90 de zile",
             "major": true,
-            "article": "art. II alin. (1); art. III"
+            "article": "art. II alin. (1), art. III"
           },
           {
-            "text": "Ordinul decide cine organizează cursul, durata, varianta online și valabilitatea",
+            "text": "Fără plafon de preț și fără garanția unei variante gratuite sau online",
             "major": true,
-            "article": "art. II alin. (2)"
+            "article": "art. II alin. (2) lit. c)"
           },
           {
-            "text": "Nu e clar dacă permisele străine scutesc de curs",
+            "text": "Neclar dacă permisele din alte state UE sau terțe scutesc de curs",
             "major": true,
-            "article": "art. 70 alin. (2¹)"
+            "article": "art. I (art. 70 alin. (2¹))"
           },
           {
-            "text": "Turiștii fără permis, inclusiv minorii, nu pot folosi legal trotinetele partajate",
+            "text": "Turiștii fără permis practic nu pot folosi trotinetele închiriate",
             "major": true,
-            "article": "art. 70 alin. (2¹)"
+            "article": "art. I (art. 70 alin. (2¹))"
           },
           {
-            "text": "Sancțiunea lipsește din lege; amenda bazată pe art. 100 e discutabilă",
-            "major": true,
-            "article": "art. 100 alin. (1) pct. 14 din OUG 195/2002"
+            "text": "Nu se spune cine, în afară de școlile de șoferi, poate ține cursul",
+            "major": false,
+            "article": "art. II alin. (2) lit. c)"
           }
         ],
         "good": [
           {
-            "text": "Legea nu mai rezervă cursul exclusiv școlilor de șoferi",
+            "text": "Școlile de șoferi nu mai sunt singurii furnizori ai cursului",
             "major": true,
-            "article": "art. 70 alin. (2¹)"
+            "article": "art. I (art. 70 alin. (2¹)), art. II alin. (2) lit. c)"
           },
           {
-            "text": "Minorii de la 14 ani pot urma cursul cu acordul părintelui",
+            "text": "Șoferii cu permis valabil sunt scutiți de curs",
+            "major": true,
+            "article": "art. I (art. 70 alin. (2¹))"
+          },
+          {
+            "text": "Cursul se poate urma de la 14 ani, cu acordul părinților",
             "major": true,
             "article": "art. II alin. (3)"
           },
           {
-            "text": "Scutire de curs pentru titularii unui permis de conducere valabil",
-            "major": true,
-            "article": "art. 70 alin. (2¹)"
-          },
-          {
-            "text": "Cursul trebuie promovat; evaluarea și condițiile de promovare sunt stabilite prin norme",
-            "major": false,
-            "article": "art. II alin. (2) lit. b)"
-          },
-          {
-            "text": "Normele trebuie să fixeze programa, durata, documentul și verificarea electronică",
+            "text": "Normele trebuie să fixeze programa, durata, examenul și documentul eliberat",
             "major": false,
             "article": "art. II alin. (2)"
           },
           {
-            "text": "Promovarea se înscrie în Registrul național al cursanților și se verifică electronic",
+            "text": "Ministrul are termen de 90 de zile pentru normele metodologice",
             "major": false,
-            "article": "art. 70 alin. (2¹)"
+            "article": "art. II alin. (1)"
           },
           {
-            "text": "Verificarea electronică trebuie să respecte protecția datelor cu caracter personal",
+            "text": "Conținutul cursului e precizat: reguli pentru biciclete și trotinete electrice",
+            "major": false,
+            "article": "art. I (art. 70 alin. (2¹))"
+          },
+          {
+            "text": "Promovarea se înscrie într-un registru național verificabil electronic",
+            "major": false,
+            "article": "art. I (art. 70 alin. (2¹))"
+          },
+          {
+            "text": "Verificarea electronică trebuie să respecte protecția datelor personale",
             "major": false,
             "article": "art. II alin. (2) lit. f)"
           }
@@ -171,13 +195,19 @@
         "partial": false
       },
       "diff": {
-        "added": 15,
-        "removed": 8,
+        "added": 17,
+        "removed": 9,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:13:50.434Z"
+      "schema": 4,
+      "basis": {
+        "a": "54a2205ded0fe347",
+        "b": "960f261d1fe30c99",
+        "findings": "26f5b64b807f6391",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:40:33.951Z"
     }
   ]
 }

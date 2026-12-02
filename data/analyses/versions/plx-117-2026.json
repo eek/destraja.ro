@@ -1,22 +1,28 @@
 {
   "slug": "plx-117-2026",
   "billId": "PL-x 117/2026",
-  "updatedAt": "2026-10-29T12:37:13.705Z",
+  "updatedAt": "2026-11-30T17:14:30.985Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L563FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
       "plainTitle": "Fără impozit pe salariu pentru părinții cu cel puțin doi copii",
-      "summaryTlDr": "Ajutorul pentru familii e real, dar textul e scris în grabă. Articolele se contrazic, data de intrare în vigoare e deja trecută, iar costul de 7-8 miliarde lei pe an nu are nicio sursă de acoperire. În forma actuală, legea riscă să cadă la CCR sau să nu poată fi aplicată.",
+      "summaryTlDr": "Scopul este generos, dar textul se contrazice: citit literal, îi exclude chiar pe părinții de copii mici. Data de intrare în vigoare a trecut deja, iar costul de 7–8 miliarde lei pe an nu are nicio sursă de acoperire. Beneficiul crește odată cu salariul, deci ajută cel mai puțin familiile sărace pe care spune că le vizează.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -26,12 +32,14 @@
       "riskScore": 5.3,
       "riskLevel": "yellow",
       "plainTitle": "Fără impozit pe salariu pentru părinții cu cel puțin doi copii",
-      "summaryTlDr": "Ideea e generoasă pentru familii, dar textul e scris în grabă. Definiția copilului contrazice condiția de bază, plafonul e neclar, data intrării în vigoare a trecut deja, iar costul de 7-8 miliarde lei pe an nu are nicio sursă de acoperire. În forma actuală, legea riscă să fie inaplicabilă sau declarată neconstituțională.",
+      "summaryTlDr": "Măsura e favorabilă familiilor, dar textul e scris atât de defectuos încât, citit literal, aproape nimeni nu se califică. În plus, data de intrare în vigoare e deja trecută, iar costul de 7–8 miliarde lei pe an nu are nicio sursă de finanțare.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
-        "codex": 6
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,55 +47,62 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit forma inițiatorului, fără nicio modificare de fond",
-      "summary": "Senatul nu a schimbat nimic de fond: proiectul a fost adoptat tacit, în forma inițiatorului. Rămân toate problemele: definiția copilului care exclude copiii mici, plafonul neclar, intrarea în vigoare retroactivă și costul de 7-8 miliarde lei fără sursă de finanțare.",
-      "changes": [],
+      "headline": "Senatul a adoptat tacit proiectul, fără nicio schimbare de conținut față de forma inițiatorului",
+      "summary": "Senatul nu a votat proiectul: l-a adoptat tacit, cu textul identic cu al inițiatorului. Rămân aceleași probleme: definiția copilului cere studii superioare, data de intrare în vigoare a trecut și lipsește sursa celor 7–8 mld. lei pe an.",
+      "changes": [
+        {
+          "title": "Senatul a adoptat proiectul tacit, fără vot",
+          "text": "Formula finală arată că Senatul nu a votat: proiectul se consideră adoptat tacit, în forma inițială, după expirarea termenului (art. 75 alin. 2 din Constituție). Scutirea și condițiile ei nu se schimbă.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
+          "after": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2) teza a III-a din Constituția României, republicată.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
       "remaining": {
         "problems": [
           {
-            "text": "Definiția copilului cere studii superioare: exclude copiii mici și liceenii majori",
+            "text": "Copilul în întreținere trebuie să fie student, deși se cer copii minori",
             "major": true,
             "article": "art. 60¹ alin. (1) lit. a) și alin. (3)"
           },
           {
-            "text": "Neclar dacă depășirea plafonului de 150.000 lei anulează toată scutirea sau doar surplusul",
+            "text": "Cost estimat de 7–8 mld. lei pe an, fără fișă financiară și sursă",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Scutirea crește cu salariul; părinții fără salariu (PFA, agricultori, șomeri) nu primesc nimic",
+            "major": true,
+            "article": "art. 60¹ alin. (1)"
+          },
+          {
+            "text": "Neclar dacă depășirea plafonului de 150.000 lei anulează scutirea sau doar o limitează",
             "major": true,
             "article": "art. 60¹ alin. (1) lit. b) și alin. (2)"
           },
           {
-            "text": "Cumularea plafonului între soți e neclară când lucrează la angajatori diferiți",
-            "major": true,
-            "article": "art. 60¹ alin. (2)"
+            "text": "Intrare în vigoare la 1 ianuarie 2026, dată trecută: retroactivitate sau normă imposibilă",
+            "major": false,
+            "article": "art. II"
           },
           {
-            "text": "Intrare în vigoare la 1 ianuarie 2026, dată trecută: efect retroactiv, recalculări de impozite",
-            "major": true,
-            "article": "art. unic pct. II"
+            "text": "Termenul ordinului MF curge diferit: de la intrarea în vigoare sau de la publicare",
+            "major": false,
+            "article": "art. 60¹ alin. (6) și art. II"
           },
           {
-            "text": "Cost estimat 7-8 miliarde lei anual, fără fișă financiară sau sursă de finanțare",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Primăriile și consiliile județene pierd venituri din cotele defalcate din impozitul pe venit",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Plafon anual, dar impozitul se reține lunar: risc de recalculări la angajator",
+            "text": "„Plafonul se cumulează” pentru soți nu are sens când scutirea e pe salariu",
             "major": false,
             "article": "art. 60¹ alin. (2)"
-          },
-          {
-            "text": "Termenul de 60 de zile pentru ordinul MF curge diferit în două locuri",
-            "major": false,
-            "article": "art. 60¹ alin. (6) și art. unic pct. II"
           }
         ],
         "good": [
           {
-            "text": "Scutire de impozit pe salariu pentru părinți cu cel puțin doi copii",
+            "text": "Scutire de impozit pe salariu pentru părinții cu cel puțin doi copii",
             "major": true,
             "article": "art. 60¹ alin. (1)"
           },
@@ -97,17 +112,17 @@
             "article": "art. 60¹ alin. (7)"
           },
           {
-            "text": "Acoperă și părinții adoptatori, tutorii și persoanele cu copii în plasament familial",
+            "text": "Include părinții adoptatori, tutorii și persoanele cu copii în plasament familial",
             "major": true,
             "article": "art. 60¹ alin. (3)"
           },
           {
-            "text": "Documente justificative clare și puține, depuse direct la angajator",
+            "text": "Acte puține și simple: certificat de naștere și declarație pe propria răspundere",
             "major": false,
             "article": "art. 60¹ alin. (5)"
           },
           {
-            "text": "Momentul începerii și încetării scutirii e stabilit clar",
+            "text": "Scutirea începe luna următoare depunerii actelor și încetează când condițiile nu mai sunt îndeplinite",
             "major": false,
             "article": "art. 60¹ alin. (4)"
           }
@@ -115,13 +130,19 @@
         "partial": false
       },
       "diff": {
-        "added": 10,
-        "removed": 12,
-        "same": 0.55
+        "added": 5,
+        "removed": 6,
+        "same": 0.78
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:37:13.705Z"
+      "schema": 4,
+      "basis": {
+        "a": "4f7002c7614f9d5c",
+        "b": "75c4abdd1638e711",
+        "findings": "73768794fb17242a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:52:46.397Z"
     }
   ]
 }

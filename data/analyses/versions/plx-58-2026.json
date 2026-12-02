@@ -1,7 +1,12 @@
 {
   "slug": "plx-58-2026",
   "billId": "PL-x 58/2026",
-  "updatedAt": "2026-10-29T14:01:10.182Z",
+  "updatedAt": "2026-11-30T21:08:03.550Z",
+  "plan": [
+    "initiator",
+    "camera",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +15,32 @@
       "source": "cdep.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Scut împotriva proceselor intentate ca să-i reducă la tăcere pe jurnaliști, activiști și cetățeni",
-      "summaryTlDr": "Lege bună și necesară. Transpune Directiva anti-SLAPP și o extinde, corect, și la procesele pur românești, așa că cine e dat în judecată pentru că a vorbit public primește unelte reale de apărare. Punctele slabe sunt tehnice: cauțiunea se poate cere fără criterii, iar amenda are praguri fixe, aceleași pentru un om obișnuit și pentru o corporație.",
+      "plainTitle": "Scut pentru jurnaliști, ONG-uri și activiști împotriva proceselor de intimidare (SLAPP)",
+      "summaryTlDr": "Lege bună și necesară. Cine e dat în judecată pentru că a vorbit sau a protestat pe o temă publică primește unelte reale: respingere rapidă, cauțiune, despăgubiri fără taxă și amenzi de până la 100.000 lei pentru reclamantul abuziv. Punctul slab e cauțiunea fără criterii din art. 7, care poate lovi și omul obișnuit care se apără de o calomnie reală.",
       "scores": {
         "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl058_cd058_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Scut legal pentru jurnaliști, activiști și cetățeni împotriva proceselor de intimidare (SLAPP)",
-      "summaryTlDr": "Lege utilă și în mare parte fidelă Directivei anti-SLAPP, extinsă corect și la procesele pur interne, unde apar aproape toate cazurile din România. Are câteva probleme de execuție: pârâtul nu poate ataca refuzul respingerii rapide, iar amenda de până la 100.000 lei nu are criterii de calcul. Nu conține însă capcane ascunse.",
+      "plainTitle": "Scut legal pentru jurnaliști, activiști și cetățeni dați în judecată ca să tacă (legea anti-SLAPP)",
+      "summaryTlDr": "Este o lege utilă, care transpune corect, în linii mari, Directiva anti-SLAPP și o extinde și la procesele pur interne. Problemele sunt de redactare și de calibrare: cauțiunea poate fi cerută fără un criteriu legal, iar decontarea integrală a onorariilor nu e garantată. Nu am găsit capcane, monopoluri sau poveri pentru cetățeni.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -40,13 +49,15 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Scut legal pentru jurnaliști, ONG-uri și activiști împotriva proceselor de intimidare (anti-SLAPP)",
-      "summaryTlDr": "Lege bună și necesară: transpune corect directiva anti-SLAPP și o extinde și la procesele pur românești. Punctul slab este cauțiunea din art.7, pe care instanța o poate impune fără niciun criteriu, așa că poate bloca și procese legitime.",
+      "plainTitle": "Scut pentru jurnaliști, activiști și ONG-uri împotriva proceselor făcute ca să le închidă gura (SLAPP)",
+      "summaryTlDr": "Lege utilă: dă presei, activiștilor și oricui vorbește despre subiecte de interes public unelte reale contra proceselor de intimidare, adică cauțiune, respingere rapidă, amenzi și despăgubiri. Problemele sunt de calibrare, nu capcane: cauțiunea nu are criterii, termenul pentru despăgubiri e prea scurt, iar amenda e plafonată la 100.000 lei.",
       "scores": {
         "agy": 2,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,268 +65,120 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat tacit proiectul în forma inițiatorului; textul nu s-a schimbat pe fond",
-      "summary": "Camera Deputaților nu a modificat proiectul: l-a adoptat tacit, în forma inițiatorului. Diferențele sunt doar de redactare (două definiții despărțite corect, diacritice, greșeli de tipar), deci protecțiile și riscurile au rămas aceleași.",
+      "headline": "Camera a adoptat tacit forma inițiatorului, fără nicio schimbare de fond",
+      "summary": "Proiectul a trecut tacit de Cameră, în forma inițială. Diferențele sunt doar de redactare (antet, separarea a două definiții, greșeli de scriere), deci protecțiile și riscurile rămân aceleași, inclusiv cauțiunea fără condiția abuzului și amenda fără criterii.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Cauțiunea cerută reclamantului nu are criterii de calcul și nici plafon",
+            "text": "Cauțiunea poate fi cerută fără indicii de abuz și fără criterii de cuantum",
             "major": true,
             "article": "art. 7 alin. (1)"
           },
           {
-            "text": "Amendă fixă 10.000–100.000 lei: grea pentru particulari, mică pentru corporații, merge la stat",
+            "text": "Cauțiunea poate acoperi și despăgubiri pentru un prejudiciu doar potențial",
+            "major": true,
+            "article": "art. 7 alin. (1)"
+          },
+          {
+            "text": "Nedepunerea cauțiunii suspendă procesul, care se poate perima după 6 luni",
+            "major": true,
+            "article": "art. 7 alin. (3)"
+          },
+          {
+            "text": "Amenda de 10.000–100.000 lei, fără criterii de individualizare după situația reclamantului",
             "major": true,
             "article": "art. 12"
           },
           {
-            "text": "Nu protejează în procesul penal, nici la acțiunea civilă din procesul penal",
+            "text": "Amenda merge la buget, nu la pârât, iar maximul e mic pentru grupuri mari",
             "major": true,
-            "article": "art. 1 alin. (3)"
+            "article": "art. 12"
           },
           {
-            "text": "Respingerea cererii de respingere rapidă e definitivă; pârâtul nu are cale de atac",
-            "major": false,
-            "article": "art. 9 alin. (5)"
+            "text": "Instanța poate reduce onorariul avocatului pârâtului, deci transpunerea directivei riscă să fie incompletă",
+            "major": true,
+            "article": "art. 13"
           },
           {
-            "text": "Despăgubirile pot fi cerute doar până la începerea dezbaterilor pe fond",
-            "major": false,
-            "article": "art. 11 alin. (1)"
-          },
-          {
-            "text": "Nu spune explicit că despăgubirea cere constatarea caracterului abuziv al procedurii",
-            "major": false,
-            "article": "art. 11"
-          },
-          {
-            "text": "Încheierea privind cauțiunea se atacă doar în 5 zile; „termen scurt” de citare nedefinit",
+            "text": "Apelul contra cauțiunii curge de la pronunțare, nu de la comunicare",
             "major": false,
             "article": "art. 7 alin. (2)"
           },
           {
-            "text": "CSM raportează datele către Comisia Europeană doar „dacă sunt disponibile”",
+            "text": "Nu e clar dacă amenda se poate da din oficiu, cum spune expunerea",
             "major": false,
-            "article": "art. 19 alin. (1)"
+            "article": "art. 12"
           }
         ],
         "good": [
           {
-            "text": "Se aplică și proceselor pur interne, nu doar celor transfrontaliere",
+            "text": "Legea se aplică și proceselor interne, nu doar celor transfrontaliere",
             "major": true,
             "article": "art. 1 alin. (4)–(5)"
           },
           {
-            "text": "La respingerea rapidă, reclamantul trebuie să dovedească că cererea nu e vădit neîntemeiată",
+            "text": "Respingere rapidă: reclamantul trebuie să dovedească că acțiunea nu e vădit neîntemeiată",
             "major": true,
             "article": "art. 9 alin. (2)"
           },
           {
-            "text": "Pârâtul poate cere reclamantului cauțiune pentru cheltuieli și despăgubiri",
+            "text": "Pârâtul poate cere cauțiune pentru cheltuielile de avocat estimate",
             "major": true,
-            "article": "art. 7"
+            "article": "art. 7 alin. (1)"
           },
           {
-            "text": "Cererea de despăgubiri a pârâtului e scutită de taxa de timbru",
+            "text": "Despăgubiri pentru prejudiciul material sau moral, cerere scutită de taxa de timbru",
             "major": true,
-            "article": "art. 11 alin. (2)"
+            "article": "art. 11"
           },
           {
-            "text": "Reclamantul abuziv plătește, la cerere, cheltuielile de judecată ale pârâtului",
+            "text": "Reclamantul abuziv plătește cheltuielile de judecată ale pârâtului",
             "major": true,
             "article": "art. 13"
           },
           {
-            "text": "Instanța poate obliga reclamantul abuziv să publice hotărârea pe cheltuiala sa",
+            "text": "Hotărârile abuzive din țări terțe nu sunt recunoscute; despăgubiri în România",
             "major": true,
-            "article": "art. 10 alin. (1)"
+            "article": "art. 14–15"
           },
           {
-            "text": "Hotărârile abuzive din țări terțe contra celor din UE nu vor fi recunoscute",
-            "major": true,
-            "article": "art. 14"
-          },
-          {
-            "text": "Despăgubiri în România pentru procese abuzive intentate în țări terțe",
-            "major": true,
-            "article": "art. 15"
-          },
-          {
-            "text": "Definiție largă: presă, artă, știință, întruniri, asociere și activitățile de sprijin",
-            "major": true,
-            "article": "art. 2 pct. 1–2"
-          },
-          {
-            "text": "Organizațiile și sindicatele pot sprijini pârâtul sau depune înscrisuri",
+            "text": "Pragul „vădit” și căile de atac îi protejează pe reclamanții de bună-credință",
             "major": false,
-            "article": "art. 6"
-          },
-          {
-            "text": "Cauțiunea și respingerea rapidă se judecă de urgență",
-            "major": false,
-            "article": "art. 4, art. 9 alin. (3)"
-          },
-          {
-            "text": "Renunțarea la judecată nu îl scapă pe reclamant de cererea de despăgubiri",
-            "major": false,
-            "article": "art. 5"
-          },
-          {
-            "text": "Indicii concrete de abuz: valoare excesivă, procese multiple, intimidare, tergiversare",
-            "major": false,
-            "article": "art. 2 pct. 3"
-          },
-          {
-            "text": "Hotărârile se publică pe portal.just.ro și rejust.ro",
-            "major": false,
-            "article": "art. 18"
-          },
-          {
-            "text": "Avocatul Poporului informează victimele și publică anual un raport special",
-            "major": false,
-            "article": "art. 16"
-          },
-          {
-            "text": "Ajutorul public judiciar se acordă și în aceste procese",
-            "major": false,
-            "article": "art. 17"
-          }
-        ],
-        "partial": false
-      },
-      "diff": {
-        "added": 10,
-        "removed": 7,
-        "same": 0.85
-      },
-      "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:59:52.413Z"
-    },
-    {
-      "from": "camera",
-      "to": "senat",
-      "direction": "la_fel",
-      "headline": "Senatul a păstrat textul Camerei; s-au corectat doar greșeli de scriere și formatarea",
-      "summary": "Forma adoptată de Senat are același conținut ca forma adoptată de Cameră: aceeași cauțiune, aceeași respingere rapidă, aceeași amendă de 10.000–100.000 lei. Diferențele sunt corecturi de scriere, numerotare și titlul complet al unui regulament UE, deci riscurile rămân aceleași.",
-      "changes": [],
-      "remaining": {
-        "problems": [
-          {
-            "text": "Cauțiunea poate fi cerută fără indicii de abuz, fără plafon sau criterii de calcul",
-            "major": true,
-            "article": "art. 7 alin. (1)"
-          },
-          {
-            "text": "Amendă de 10.000–100.000 lei, cu același minim pentru persoane și corporații",
-            "major": true,
-            "article": "art. 12"
-          },
-          {
-            "text": "Nu spune explicit că despăgubirea cere constatarea caracterului abuziv al procedurii",
-            "major": true,
-            "article": "art. 11 alin. (1)"
-          },
-          {
-            "text": "Despăgubirile pot fi cerute doar până la începerea dezbaterilor asupra fondului",
-            "major": false,
-            "article": "art. 11 alin. (1)"
-          },
-          {
-            "text": "Pârâtul nu poate ataca respingerea cererii sale de respingere rapidă",
-            "major": false,
-            "article": "art. 9 alin. (5)"
-          },
-          {
-            "text": "Citarea pentru cauțiune se face «în termen scurt», fără un număr de zile",
-            "major": false,
-            "article": "art. 7 alin. (2)"
-          },
-          {
-            "text": "Greșeli de scriere rămase: «territoriul», «expresile», «pârăți»",
-            "major": false,
-            "article": "art. 1 alin. (5), art. 2, art. 19 alin. (1)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Protecția se aplică și proceselor din țară, nu doar celor transfrontaliere",
-            "major": true,
-            "article": "art. 1 alin. (4)"
-          },
-          {
-            "text": "Acoperă și cererile reconvenționale și măsurile provizorii sau asiguratorii",
-            "major": true,
-            "article": "art. 1 alin. (2)"
-          },
-          {
-            "text": "Definiții largi ale mobilizării publice și indicii concrete pentru procesele abuzive",
-            "major": true,
-            "article": "art. 2"
-          },
-          {
-            "text": "Pârâtul poate cere o cauțiune pentru cheltuieli și eventuale despăgubiri",
-            "major": true,
-            "article": "art. 7 alin. (1)"
-          },
-          {
-            "text": "Pârâtul poate cere respingerea rapidă, judecată de urgență, a procesului vădit neîntemeiat",
-            "major": true,
-            "article": "art. 8–9"
-          },
-          {
-            "text": "Reclamantul trebuie să dovedească că acțiunea lui nu e vădit neîntemeiată",
-            "major": true,
-            "article": "art. 9 alin. (2)"
-          },
-          {
-            "text": "Retragerea sau modificarea acțiunii nu scapă reclamantul de sancțiuni și despăgubiri",
-            "major": true,
-            "article": "art. 5"
+            "article": "art. 9 alin. (4)–(5)"
           },
           {
             "text": "Reclamantul abuziv poate fi obligat să publice hotărârea pe cheltuiala sa",
-            "major": true,
-            "article": "art. 10 alin. (1)"
+            "major": false,
+            "article": "art. 10"
           },
           {
-            "text": "Cererea de despăgubiri e scutită de taxa judiciară de timbru",
-            "major": true,
-            "article": "art. 11 alin. (2)"
+            "text": "Retragerea sau modificarea acțiunii nu împiedică cererea de remedii",
+            "major": false,
+            "article": "art. 5"
           },
           {
-            "text": "Reclamantul abuziv e obligat, la cerere, la cheltuielile de judecată ale pârâtului",
-            "major": true,
-            "article": "art. 13"
+            "text": "Cererile de cauțiune și respingere rapidă se judecă de urgență",
+            "major": false,
+            "article": "art. 4"
           },
           {
-            "text": "Hotărârile abuzive din țări terțe nu sunt recunoscute și nici executate",
-            "major": true,
-            "article": "art. 14"
-          },
-          {
-            "text": "Despăgubiri în România pentru procese abuzive deschise în țări din afara UE",
-            "major": true,
-            "article": "art. 15"
-          },
-          {
-            "text": "Organizațiile pot sprijini apărarea pârâtului, cu acordul lui, și depune înscrisuri",
+            "text": "Asociațiile și sindicatele pot sprijini apărarea pârâtului, cu acordul lui",
             "major": false,
             "article": "art. 6"
           },
           {
-            "text": "Avocatul Poporului oferă informații despre sprijin, garanții și remedii",
-            "major": false,
-            "article": "art. 16"
-          },
-          {
-            "text": "Ajutorul public judiciar rămâne disponibil, după regulile generale existente",
+            "text": "Ajutor public judiciar disponibil în aceste procese",
             "major": false,
             "article": "art. 17"
           },
           {
-            "text": "Hotărârile se publică, iar CSM raportează anual date despre aceste procese",
+            "text": "Avocatul Poporului informează, sprijină campanii și raportează anual",
+            "major": false,
+            "article": "art. 16"
+          },
+          {
+            "text": "Hotărârile se publică online, iar CSM publică statistici anuale",
             "major": false,
             "article": "art. 18–19"
           }
@@ -323,13 +186,168 @@
         "partial": false
       },
       "diff": {
-        "added": 34,
-        "removed": 34,
-        "same": 0.5
+        "added": 8,
+        "removed": 5,
+        "same": 0.89
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T14:01:10.182Z"
+      "schema": 4,
+      "basis": {
+        "a": "0bee4055ebe84749",
+        "b": "17230e3da4a27fba",
+        "findings": "b5ada8f582784085",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:37:22.139Z"
+    },
+    {
+      "from": "camera",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat textul neschimbat în fond: doar corecturi de redactare și formula de adoptare",
+      "summary": "Forma adoptată de senat are același conținut ca forma adoptată de cameră. S-au corectat greșeli de scriere, s-au completat trimiterile la regulamentul UE și la Jurnalul Oficial și s-a schimbat formula de adoptare. Riscurile și protecțiile rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Cauțiunea nu cere indicii de abuz și nu are criterii de calcul",
+            "major": true,
+            "article": "art. 7"
+          },
+          {
+            "text": "Neplata cauțiunii suspendă procesul, care se poate perima după 6 luni",
+            "major": true,
+            "article": "art. 7"
+          },
+          {
+            "text": "Amenda fixă 10.000–100.000 lei nu are criterii și e grea pentru persoane fizice",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Plafonul de 100.000 lei descurajează puțin reclamanții care cer milioane",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Trimiterea la CPC permite reducerea onorariului avocatului, deși directiva cere toate cheltuielile",
+            "major": true,
+            "article": "art. 13"
+          },
+          {
+            "text": "Despăgubirile se cer doar până la dezbaterea fondului, iar renunțarea târzie scapă",
+            "major": true,
+            "article": "art. 11"
+          },
+          {
+            "text": "Neclar dacă amenda se poate da din oficiu; textul spune «în condițiile legii»",
+            "major": false,
+            "article": "art. 12"
+          }
+        ],
+        "good": [
+          {
+            "text": "Legea se aplică și cauzelor interne, nu doar celor transfrontaliere",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Renunțarea la judecată nu împiedică cererea de remedii pentru abuz",
+            "major": true,
+            "article": "art. 5"
+          },
+          {
+            "text": "Asociațiile și sindicatele pot sprijini pârâtul sau depune înscrisuri",
+            "major": true,
+            "article": "art. 6"
+          },
+          {
+            "text": "Pârâtul poate cere cauțiune care acoperă inclusiv cheltuielile de avocat",
+            "major": true,
+            "article": "art. 7"
+          },
+          {
+            "text": "Respingerea rapidă se poate cere oricând până la soluția în primă instanță",
+            "major": true,
+            "article": "art. 8"
+          },
+          {
+            "text": "Reclamantul trebuie să dovedească că acțiunea nu e vădit neîntemeiată",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Instanța poate obliga reclamantul abuziv să publice hotărârea pe cheltuiala sa",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Cererea de despăgubiri a pârâtului e scutită de taxa de timbru",
+            "major": true,
+            "article": "art. 11"
+          },
+          {
+            "text": "Reclamantul abuziv e obligat la cheltuielile de judecată, la cererea pârâtului",
+            "major": true,
+            "article": "art. 13"
+          },
+          {
+            "text": "Hotărârile abuzive din țări terțe nu sunt recunoscute și nu se execută",
+            "major": true,
+            "article": "art. 14"
+          },
+          {
+            "text": "Victimele proceselor abuzive din țări terțe pot cere despăgubiri în România",
+            "major": true,
+            "article": "art. 15"
+          },
+          {
+            "text": "Cererile de cauțiune și de respingere rapidă se judecă de urgență",
+            "major": false,
+            "article": "art. 4"
+          },
+          {
+            "text": "Respingerea cererii pârâtului e definitivă, iar admiterea se atacă pe căile obișnuite",
+            "major": false,
+            "article": "art. 9"
+          },
+          {
+            "text": "Avocatul Poporului informează, sprijină campanii și raportează anual",
+            "major": false,
+            "article": "art. 16"
+          },
+          {
+            "text": "Ajutorul public judiciar se aplică și acestor procese",
+            "major": false,
+            "article": "art. 17"
+          },
+          {
+            "text": "Hotărârile se publică pe portal.just.ro și pe Rejust",
+            "major": false,
+            "article": "art. 18"
+          },
+          {
+            "text": "CSM publică anual date despre aceste procese",
+            "major": false,
+            "article": "art. 19"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 12,
+        "removed": 12,
+        "same": 0.84
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "17230e3da4a27fba",
+        "b": "3aef10b715fc856d",
+        "findings": "b484690349eadf14",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:38:09.162Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-248-2026",
   "billId": "PL-x 248/2026",
-  "updatedAt": "2026-10-29T12:55:11.654Z",
+  "updatedAt": "2026-11-30T19:20:16.594Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L086FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Copiii cu CES primesc masă la școală în loc de bani pentru hrană",
-      "summaryTlDr": "Intenție bună, execuție subțire: alocația de hrană a copiilor cu cerințe educaționale speciale devine masă caldă sau pachet, dar legea nu prevede nicio excepție și nu spune ce se întâmplă cu banii rămași. În școlile mici, fără cantină, pachetul alimentar riscă să devină regula, nu excepția.",
+      "plainTitle": "Copiii cu cerințe educaționale speciale primesc masă la școală în loc de bani pentru hrană",
+      "summaryTlDr": "Intenția e bună: banii pentru hrana copiilor cu CES devin mâncare la școală. Textul e însă scris în grabă și nu spune ce se întâmplă cu restul alocației zilnice, cu copiii din internat sau cu cei care au regim alimentar medical. Riscul real e o tăiere neintenționată a sprijinului pentru familii vulnerabile.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/40/8/se272.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Copiii cu CES primesc masă caldă la școală, plătită din propria alocație de hrană",
-      "summaryTlDr": "Scopul e bun: o masă caldă garantată pe zi pentru copiii cu cerințe educaționale speciale. Textul are și garanții reale: se reține doar pentru zilele de prezență, iar restul banilor ajunge la părinte. Problema este că textul se contrazice. Alin.(7²) obligă școala să dea masa, iar alin.(7³) permite reținerea banilor doar «în cazuri bine documentate», fără să definească ce înseamnă asta. «Costul real» rămâne în seama unui ordin de ministru.",
+      "plainTitle": "Copiii cu CES primesc la școală o masă caldă sau un pachet în locul unei părți din banii de hrană",
+      "summaryTlDr": "Intenția e bună: banii de hrană să ajungă în farfuria copilului. Mecanismul e însă scris neclar. Nu spune cine plătește, cine reține și când. Aplicarea la alin.(6) prinde și copii care nu au ce căuta în schemă, iar asta poate produce blocaje sau dublă finanțare pentru copii vulnerabili.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,61 +47,61 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Familia primește acum diferența dintre alocația de hrană și costul mesei luate la școală",
-      "summary": "Inițial, alocația de hrană devenea în întregime masă sau pachet, fără reguli pentru bani. Acum școala poate reține doar costul real al mesei, pe zilele de prezență, iar restul merge la părinte. Rămâne neclar când se reține.",
+      "headline": "Restul alocației de hrană, după costul mesei de la școală, se virează acum familiei copilului",
+      "summary": "Acum școala poate reține din alocația de hrană doar costul real al mesei, pe zilele de prezență, iar restul se virează familiei. Se adaugă și garanția că dreptul la hrană nu scade. Rămân neclare pachetul alimentar și cine sunt beneficiarii.",
       "changes": [
         {
-          "title": "Restul alocației de hrană merge la părinte",
-          "text": "Nou la art. I, alin. (7⁵): diferența dintre alocația de hrană și suma reținută de școală se virează reprezentantului legal. Inițial, textul nu spunea ce se întâmplă cu acești bani.",
+          "title": "Restul alocației de hrană se virează familiei",
+          "text": "Nou la art. I alin. (7⁵): diferența dintre alocația de hrană și suma reținută pentru masă se virează reprezentantului legal. Inițial nu se spunea ce se întâmplă cu restul banilor.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. I, alin. (7⁵)",
+          "article": "art. I alin. (7⁵)",
           "before": null,
           "after": "Diferența dintre cuantumul alocației de hrană și suma reținută potrivit alin.(73) se virează reprezentantului legal al copilului.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Școala poate reține doar costul real al mesei",
-          "text": "Alin. (7³) nou: școala poate reține din alocație contravaloarea mesei efectiv furnizate, cel mult costul real. Reținerea e însă facultativă, „în cazuri bine documentate”, fără să se spună ce se documentează.",
+          "title": "Școala reține doar costul real al mesei",
+          "text": "Nou la alin. (7³): școala poate reține din alocație contravaloarea mesei efectiv furnizate, în limita costului real. Reținerea e permisă doar „în cazuri bine documentate”, sintagmă nedefinită.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. I, alin. (7³)",
+          "article": "art. I alin. (7³)",
           "before": null,
           "after": "din cuantumul alocației de hrană se poate reține de către unitatea de învățământ în cazuri bine documentate contravaloarea mesei efectiv furnizate, în limita costului real al acesteia.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Se reține doar pentru zilele de prezență",
-          "text": "Alin. (7⁴) nou: reținerea se face proporțional cu zilele de prezență efectivă, pe baza situației trimise lunar de școală la DGASPC. Inițial, zilele de absență nu erau reglementate.",
+          "title": "Banii se rețin doar pentru zilele de școală",
+          "text": "Nou la alin. (7⁴): reținerea e proporțională cu zilele de prezență efectivă la cursuri, pe baza situației trimise lunar la DGASPC. Pentru vacanțe, weekenduri și absențe nu se mai reține nimic.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. I, alin. (7⁴)",
+          "article": "art. I alin. (7⁴)",
           "before": null,
           "after": "Reținerea prevăzută la alin.(7³) se realizează proporțional cu numărul de zile de prezență efectivă la cursuri, pe baza situației comunicate lunar de unitatea de învățământ către direcția generală de asistență socială și protecția copilului.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Dreptul copilului la hrană nu poate scădea",
-          "text": "Alin. (7⁵) adaugă garanția că aplicarea noilor reguli nu poate diminua dreptul copilului la hrană stabilit prin lege.",
+          "title": "Garanție: dreptul copilului la hrană nu poate scădea",
+          "text": "Nou la finalul alin. (7⁵): aplicarea noilor reguli nu poate duce la diminuarea dreptului la hrană stabilit prin lege. Garanția reduce riscul ca unii copii să primească mai puțin decât azi.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. I, alin. (7⁵)",
+          "article": "art. I alin. (7⁵)",
           "before": null,
           "after": "Aplicarea prezentelor dispoziții nu poate conduce la diminuarea dreptului copilului la hrană stabilit prin lege.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Ordinul de aplicare trebuie să acopere și banii",
-          "text": "Art. II: ordinul comun al miniștrilor trebuie să stabilească acum și procedura de calcul, reținere și virare a sumelor, plus monitorizarea. Inițial privea doar implementarea și standardele nutriționale.",
+          "title": "Ordinul de aplicare va stabili calculul și monitorizarea",
+          "text": "Art. II: ordinul comun al miniștrilor trebuie să cuprindă acum procedura de calcul, reținere și virare a sumelor, standarde nutriționale minime și un mecanism de monitorizare.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II",
-          "before": "se va reglementa modalitatea concretă de implementare și standardele nutriționale.",
-          "after": "normele metodologice de aplicare, inclusiv procedura de calcul, reținere și virare a sumelor, standardelor nutriționale minime și mecanismul de monitorizare.",
+          "before": "prin ordin comun al ministrului educației, al ministrului sănătății și al ministrului muncii și solidarității sociale se va reglementa modalitatea concretă de implementare și standardele nutriționale.",
+          "after": "normele metodologice de aplicare, inclusiv procedura de calcul, reținere și virare a sumelor, standardelor nutriționale minime și mecanismul de monitorizare",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -101,64 +109,74 @@
       "remaining": {
         "problems": [
           {
-            "text": "Reținere facultativă „în cazuri bine documentate”, contradictorie cu masa obligatorie; neclar cine plătește",
+            "text": "Trimiterea la alin. (6) include copii din servicii rezidențiale și centre maternale",
             "major": true,
-            "article": "art. I, alin. (7³)"
+            "article": "art. I alin. (7²)"
           },
           {
-            "text": "„Costul real” nedefinit; poate include transport, ambalare sau adaosul de catering",
+            "text": "Pentru pachetul alimentar nu există mecanism de reținere și decontare",
             "major": true,
-            "article": "art. I, alin. (7³)"
+            "article": "art. I alin. (7³)-(7⁵)"
           },
           {
-            "text": "Dietele medicale ale copiilor (diabet, celiachie, alergii, autism, disfagie) nu sunt prevăzute",
+            "text": "Reținerea e facultativă; nu se știe din ce bani se plătește altfel masa",
             "major": true,
-            "article": "art. I, alin. (7²)"
+            "article": "art. I alin. (7³)"
           },
           {
-            "text": "Nu e definit când „masa caldă nu poate fi asigurată”; pachetul poate deveni regula",
+            "text": "Nicio prevedere pentru copiii cu regim alimentar prescris medical",
             "major": true,
-            "article": "art. I, alin. (7²) lit. c)"
+            "article": "art. I alin. (7²)"
           },
           {
-            "text": "Copiii școlarizați la domiciliu sau în spital nu sunt tratați explicit",
+            "text": "Părintele nu e consultat și nu poate contesta trecerea la pachet",
+            "major": true,
+            "article": "art. I alin. (7²) lit. c)"
+          },
+          {
+            "text": "Lipsesc criteriile pentru a constata că masa caldă nu poate fi asigurată",
             "major": false,
-            "article": "art. I, alin. (7²)"
+            "article": "art. I alin. (7²) lit. c)"
           },
           {
-            "text": "Legea se aplică fără să aștepte ordinul cu standardele și procedura de calcul",
+            "text": "Sintagma „cazuri bine documentate” nu este definită",
             "major": false,
-            "article": "art. II"
+            "article": "art. I alin. (7³)"
           }
         ],
         "good": [
           {
-            "text": "Diferența dintre alocație și suma reținută se virează reprezentantului legal",
+            "text": "Diferența dintre alocație și costul mesei se virează reprezentantului legal",
             "major": true,
-            "article": "art. I, alin. (7⁵)"
+            "article": "art. I alin. (7⁵)"
           },
           {
-            "text": "Reținerea se face doar proporțional cu zilele de prezență efectivă, comunicate lunar",
+            "text": "Reținerea e limitată la costul real al mesei efectiv furnizate",
             "major": true,
-            "article": "art. I, alin. (7⁴)"
+            "article": "art. I alin. (7³)"
           },
           {
-            "text": "Școala poate reține cel mult costul real al mesei efectiv furnizate",
+            "text": "Se reține doar pentru zilele de prezență efectivă la cursuri",
             "major": true,
-            "article": "art. I, alin. (7³)"
+            "article": "art. I alin. (7⁴)"
           },
           {
-            "text": "Dreptul copilului la hrană nu poate fi diminuat prin aplicarea legii",
+            "text": "Garanție explicită că dreptul copilului la hrană nu poate fi diminuat",
             "major": true,
-            "article": "art. I, alin. (7⁵)"
+            "article": "art. I alin. (7⁵)"
           },
           {
-            "text": "Ordine clară: cantină proprie, apoi catering, pachetul doar când niciuna nu e posibilă",
+            "text": "Copiii primesc la școală o masă caldă sau un pachet alimentar pe zi",
             "major": true,
-            "article": "art. I, alin. (7²)"
+            "article": "art. I alin. (7²)"
           },
           {
-            "text": "Ordinul trebuie să stabilească calculul, reținerea, virarea, standardele nutriționale și monitorizarea",
+            "text": "Ordine clară: cantină proprie, apoi catering, apoi pachet alimentar",
+            "major": false,
+            "article": "art. I alin. (7²)"
+          },
+          {
+            "text": "Ordinul comun fixează calculul sumelor, standarde nutriționale minime și monitorizarea",
             "major": false,
             "article": "art. II"
           }
@@ -166,13 +184,19 @@
         "partial": false
       },
       "diff": {
-        "added": 7,
-        "removed": 7,
-        "same": 0.3
+        "added": 8,
+        "removed": 6,
+        "same": 0.33
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:55:11.654Z"
+      "schema": 4,
+      "basis": {
+        "a": "324ec983149ab850",
+        "b": "c713548409f1eae5",
+        "findings": "54407326481287df",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:49:33.119Z"
     }
   ]
 }

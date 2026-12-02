@@ -1,22 +1,29 @@
 {
   "slug": "plx-28-2026",
   "billId": "PL-x 28/2026",
-  "updatedAt": "2026-10-29T13:51:06.697Z",
+  "updatedAt": "2026-11-30T21:05:14.114Z",
+  "plan": [
+    "initiator",
+    "camera",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/20/8/pl10.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Educație: autorizări automate pentru licee, masterat didactic prelungit cu un an și voucherele culturale de 250 lei amânate",
-      "summaryTlDr": "Ordonanță în mare parte tehnică și utilă. Ține deschise înscrierile din 2026-2027 la liceele tehnologice și pedagogice și la masteratul didactic. Totodată amână fără zgomot voucherele culturale de 250 lei pentru elevi, măsură pe care fișa oficială a Camerei nici nu o pomenește.",
+      "plainTitle": "Școli tehnologice mici păstrate, masteratul didactic prelungit, voucherele culturale amânate",
+      "summaryTlDr": "În mare, sunt măsuri tehnice de tranziție care evită blocarea înscrierilor din 2026-2027 și asigură continuitatea formării profesorilor. Amânarea voucherelor culturale de 250 lei lipsește din rezumatul oficial, iar autorizările «din oficiu» și criteriul vag «preponderent agricol și silvic» slăbesc controlul calității și previzibilitatea legii.",
       "scores": {
         "agy": 4,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -25,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Autorizări din oficiu pentru licee și facultăți, masterat didactic prelungit, vouchere culturale amânate",
-      "summaryTlDr": "Ordonanță tehnică, de reparat calendarul școlar, cu un efect util: înscrierile din 2026-2027 nu se blochează. Problemele sunt mici, dar reale: autorizări acordate prin efectul legii, fără evaluare, și amânarea voucherelor culturale, justificată diferit în preambul și în Expunere.",
+      "plainTitle": "Ajustări tehnice în educație: masteratul didactic mai durează un an, voucherele culturale de 250 lei se amână",
+      "summaryTlDr": "Este o lege de aprobare a unei ordonanțe în mare parte tehnice și de continuitate, care evită blocarea înscrierilor la licee tehnologice, pedagogice și la masteratul didactic. Prețul este că elevii pierd pe moment voucherele culturale promise, iar câteva școli primesc autorizare prin efectul legii, fără evaluare.",
       "scores": {
-        "agy": 4,
+        "agy": 3,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.senat.ro/legis/PDF/2026/26L130FS.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Școlile și facultățile de pedagogie își păstrează autorizările, iar voucherele culturale pentru elevi se amână până în 2027",
-      "summaryTlDr": "Lege tehnică și utilă. Fără ea, înscrierile din 2026-2027 la unele licee tehnologice și pedagogice s-ar fi blocat. Are două rezerve: autorizările se dau prin lege, fără verificare și fără termen de evaluare, iar amânarea voucherelor culturale de 250 lei nici nu apare în fișa Camerei.",
+      "plainTitle": "Educație: licee agricole și duale mici păstrate, autorizări din oficiu și voucherele culturale amânate",
+      "summaryTlDr": "Ordonanța repară calendarul școlar și salvează înscrierile din 2026-2027, deci e în mare parte utilă și tehnică. Are însă două puncte slabe: dă autorizări prin efectul legii, fără verificare ARACIP, și amână discret voucherele culturale pentru elevi, măsură pe care fișa Camerei nici nu o pomenește.",
       "scores": {
         "agy": 4,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,47 +65,82 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a aprobat ordonanța fără modificări; voucherele culturale rămân suspendate până în 2027-2028",
-      "summary": "Camera a aprobat ordonanța exact cum a venit de la Guvern; s-au completat doar numărul și data ordonanței. Rămân suspendarea voucherelor culturale de 250 lei, autorizarea automată a școlilor tehnologice pentru nivelul 4 fără verificare și echivalarea doar a două specializări.",
+      "headline": "Camera a aprobat ordonanța fără modificări; voucherele culturale de 250 lei rămân suspendate",
+      "summary": "Față de forma inițiatorului, acum legea de aprobare doar completează numărul ordonanței (1/2026) și datele publicării în Monitorul Oficial. Ordonanța e aprobată fără modificări, deci riscurile rămân aceleași, inclusiv suspendarea voucherelor culturale.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Voucherele culturale de 250 lei, suspendate până în 2027-2028, cu efect imediat",
+            "text": "Voucherele culturale de 250 lei/elev, suspendate imediat până în anul școlar 2027-2028",
             "major": true,
             "article": "art. IV"
           },
           {
-            "text": "Școlile cu nivel 3 primesc automat nivelul 4, fără verificarea dotărilor și personalului",
+            "text": "Autorizare provizorie automată pentru nivelul 3 sau 4, fără verificarea dotărilor și profesorilor",
             "major": true,
             "article": "art. III alin. (1)-(2)"
           },
           {
-            "text": "Doar două specializări sunt echivalate, deși expunerea de motive promite toate",
+            "text": "«Preponderent agricol și silvic» nedefinit, fără număr minim de elevi pentru excepție",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Doar două specializări transferate, deși expunerea promite toate specializările pedagogice",
             "major": true,
             "article": "art. III alin. (3)"
           },
           {
-            "text": "Nu se spune de când curge termenul pentru acreditarea noului nivel",
+            "text": "Expunerea neagă impactul financiar, deși preambulul invocă economii la buget",
             "major": false,
-            "article": "art. III alin. (1)-(2)"
+            "article": "art. IV"
           },
           {
-            "text": "Excepția de la pragul de efective e vagă; aplicare diferită între județe",
+            "text": "Nu se spune cine cere și cine aprobă excepția de la pragul de 500",
             "major": false,
-            "article": "art. II (art. 16 alin. (4¹) din Legea 198/2023)"
+            "article": "art. II"
+          },
+          {
+            "text": "Nu există termen explicit pentru evaluarea ulterioară a școlilor autorizate provizoriu",
+            "major": false,
+            "article": "art. III"
+          },
+          {
+            "text": "PIP fără evaluare ARACIS nouă; reevaluarea curge de la vechiul PIPP",
+            "major": false,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Lichidarea masteratelor didactice vechi amânată la 2027-2028, legată și de finanțarea unui proiect",
+            "major": false,
+            "article": "art. I pct. 2"
           }
         ],
         "good": [
           {
-            "text": "Programul PIPP devine PIP fără reautorizare, dar evaluarea periodică rămâne",
-            "major": false,
-            "article": "art. I pct. 1 (art. 102¹ din Legea 199/2023)"
+            "text": "Liceele agricole, silvice sau duale pot avea personalitate juridică sub 500 de elevi",
+            "major": true,
+            "article": "art. II"
           },
           {
-            "text": "Masteratele didactice vechi intră în lichidare abia din 2027-2028, păstrând accesul în profesie",
+            "text": "Școlile tehnologice pot școlariza și celălalt nivel, 3 sau 4, în același domeniu",
+            "major": true,
+            "article": "art. III alin. (1)-(2)"
+          },
+          {
+            "text": "Autorizarea pentru învățător-educator și educator-puericultor trece la noile specializări",
             "major": false,
-            "article": "art. I pct. 2 (art. 264 din Legea 199/2023)"
+            "article": "art. III alin. (3)"
+          },
+          {
+            "text": "Controlul calității pentru PIP e amânat, nu eliminat: termenele de reevaluare rămân",
+            "major": false,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Masteratele didactice organizate după Legea 1/2011 continuă până în 2027-2028",
+            "major": false,
+            "article": "art. I pct. 2"
           }
         ],
         "partial": false
@@ -105,71 +151,98 @@
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:38:17.928Z"
+      "schema": 4,
+      "basis": {
+        "a": "ed50c5a2664d7abf",
+        "b": "83d44fa88eec68e1",
+        "findings": "67c6e1877da9d150",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:31:29.400Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat OUG 1/2026 fără modificări, la fel ca forma adoptată de Cameră",
-      "summary": "Ambele forme aprobă ordonanța fără nicio modificare. Diferă doar camera care a votat, data ședinței și semnătura. Riscurile ordonanței rămân aceleași: excepții nedefinite pentru liceele mici și autorizări provizorii fără verificare.",
+      "headline": "Senatul a aprobat aceeași ordonanță ca și Camera, fără nicio modificare de fond",
+      "summary": "Senatul a adoptat același text ca forma adoptată de Cameră: aprobă ordonanța de urgență nr. 1/2026 fără modificări. Diferă doar camera, data ședinței și semnătura, așa că riscurile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Excepția de la pragul de elevi nu are minim; „preponderent” nu e definit",
+            "text": "Voucherele culturale de 250 lei pe elev, suspendate până în 2027-2028",
             "major": true,
-            "article": "art. II"
+            "article": "art. IV alin. (1)-(2) din OUG 1/2026"
           },
           {
-            "text": "Școli autorizate pentru nivelul 3 sau 4 primesc provizoriu și celălalt nivel, fără verificare",
+            "text": "Școlile primesc autorizare pentru alt nivel fără verificarea dotărilor și profesorilor",
             "major": true,
-            "article": "art. III alin. (1)-(2)"
+            "article": "art. III alin. (1)-(2) din OUG 1/2026"
           },
           {
-            "text": "Nu spune cine aprobă funcționarea și față de ce se calculează 75%",
-            "major": false,
-            "article": "art. II"
+            "text": "Liceele scutite de pragul de elevi sunt definite neclar, fără efectiv minim",
+            "major": true,
+            "article": "art. II din OUG 1/2026 (art. 16 alin. (4^1) din Legea 198/2023)"
           },
           {
-            "text": "Nu are termen expres pentru verificare sau acreditare după autorizarea provizorie",
-            "major": false,
-            "article": "art. III alin. (1)-(2)"
+            "text": "Pedagogie generală, educație nonformală și mediere școlară rămân fără echivalare",
+            "major": true,
+            "article": "art. III alin. (3) din OUG 1/2026"
           },
           {
-            "text": "Nu spune nimic despre componenta preșcolară, Educație timpurie, rezultată din divizare",
+            "text": "Invocă lipsa banilor, dar spune că nu are impact financiar",
             "major": false,
-            "article": "art. I pct. 1"
+            "article": "art. IV din OUG 1/2026"
           },
           {
-            "text": "Motivul proiectului „Start în carieră” apare în expunere, nu și în preambul",
+            "text": "Suspendarea voucherelor nu apare în titlul ordonanței",
             "major": false,
-            "article": "art. I pct. 2"
+            "article": "art. IV din OUG 1/2026"
+          },
+          {
+            "text": "Nu se spune de când curge termenul pentru acreditarea noului nivel",
+            "major": false,
+            "article": "art. III alin. (1)-(2) din OUG 1/2026"
+          },
+          {
+            "text": "Programele PIPP devin PIP fără o nouă evaluare ARACIS",
+            "major": false,
+            "article": "art. I pct. 1 din OUG 1/2026 (art. 102^1 din Legea 199/2023)"
+          },
+          {
+            "text": "Lichidarea vechilor masterate didactice amânată până în 2027-2028",
+            "major": false,
+            "article": "art. I pct. 2 din OUG 1/2026 (art. 264 din Legea 199/2023)"
           }
         ],
         "good": [
           {
-            "text": "Programul PIPP continuă fără reautorizare, dar termenele de evaluare nu se resetează",
-            "major": false,
-            "article": "art. I pct. 1"
+            "text": "Absolvenții învățător-educator și educator-puericultor primesc echivalarea specializării",
+            "major": true,
+            "article": "art. III alin. (3) din OUG 1/2026"
           },
           {
-            "text": "Masteratul didactic vechi mai funcționează un an, păstrând o cale în profesie",
+            "text": "Reevaluarea fostelor PIPP rămâne obligatorie, cu termene calculate de la autorizarea inițială",
             "major": false,
-            "article": "art. I pct. 2"
+            "article": "art. I pct. 1 din OUG 1/2026 (art. 102^1 din Legea 199/2023)"
           }
         ],
         "partial": false
       },
       "diff": {
         "added": 3,
-        "removed": 4,
-        "same": 0
+        "removed": 3,
+        "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:38:47.008Z"
+      "schema": 4,
+      "basis": {
+        "a": "83d44fa88eec68e1",
+        "b": "b801d55c04cec1f5",
+        "findings": "c02d023b00820de3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:31:56.239Z"
     }
   ]
 }

@@ -1,22 +1,28 @@
 {
   "slug": "plx-558-2026",
   "billId": "PL-x 558/2026",
-  "updatedAt": "2026-10-29T13:06:52.141Z",
+  "updatedAt": "2026-11-30T17:48:46.176Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L342FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Fără impozit pe casă dacă nu ai apă, canalizare sau gaze",
-      "summaryTlDr": "O scutire ușor de vândut, dar scrisă atât de vag încât fiecare primărie o poate aplica altfel. E plătită din bugetele exact ale comunelor care n-au bani de rețele. Se poate apăra doar dacă e limitată la casa de domiciliu și are o dovadă simplă, o dată de încetare și compensare de la stat.",
+      "plainTitle": "Fără impozit pe casă dacă nu ai apă, canalizare sau gaze la rețea",
+      "summaryTlDr": "Scutirea sună bine, dar e scrisă în grabă. Nu spune dacă ajunge lipsa unei singure rețele, se aplică oricărei clădiri a unei persoane fizice, nu doar locuinței, și scade încasările tocmai ale comunelor care n-au rețele. În plus, litera q) pe care o introduce există deja în lege.",
       "scores": {
         "agy": 6,
-        "claude": 4,
+        "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Fără impozit pe clădiri dacă nu ai apă, canalizare sau gaze",
-      "summaryTlDr": "Ideea are logică socială, dar textul e atât de vag încât poate scuti de impozit și vile sau case de vacanță din zone fără gaze. Nota de plată o achită comunele sărace, care ar trebui tocmai să construiască rețelele. Merită salvată doar dacă e țintită pe locuința de domiciliu și compensată de la bugetul de stat.",
+      "plainTitle": "Fără impozit pe casă dacă nu ai apă, canalizare sau gaze la rețea",
+      "summaryTlDr": "Ideea de a nu taxa la fel pe cine nu are utilități publice e legitimă și populară. Textul e însă redactat neglijent: dublează o literă deja existentă, scutește aproape tot mediul rural, inclusiv case de vacanță și clădiri comerciale, și lasă primăriile fără bani, fără nicio compensare.",
       "scores": {
         "agy": 6,
         "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,50 +47,45 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit textul inițial, fără nicio modificare de fond",
-      "summary": "Senatul nu a votat proiectul, care s-a considerat adoptat tacit în forma inițiatorului, cu text identic. Problemele rămân: scutirea e neclară, nu se limitează la locuința de domiciliu și lasă primăriile fără bani, fără compensare.",
+      "headline": "Textul a rămas neschimbat: Senatul l-a adoptat tacit, în forma inițiatorului",
+      "summary": "Senatul nu a modificat nimic de fond: proiectul a fost adoptat tacit, în forma inițiatorului. Scutirea de impozit pe clădiri pentru cei fără acces la apă, canalizare ori gaze rămâne cu aceleași probleme: litera q) dublată, formulare ambiguă și aplicare la orice clădire.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu e clar dacă scutirea cere lipsa unei singure rețele sau a tuturor trei",
+            "text": "Litera q) există deja: scutirea nouă o dublează sau o înlocuiește pe cea existentă",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "„Acces la infrastructură” nedefinit; ar putea scuti și pe cine refuză racordarea",
+            "text": "«Ori» poate scuti pe cine nu are oricare rețea, lărgind mult aria scutirii",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Scutirea nu se limitează la domiciliu: scapă și case de vacanță, vile, spații închiriate",
+            "text": "Scutirea acoperă orice clădire, inclusiv case de vacanță, închiriate sau comerciale",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Scutire obligatorie; consiliul local nu poate refuza, deși pierde venit propriu",
+            "text": "Nu se definește «acces» la infrastructură; neclar cine dovedește lipsa și cum",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Fără estimare de cost și fără compensare; comunele rurale sărace pierd cel mai mult",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Nu se spune cine eliberează dovada lipsei rețelelor",
+            "text": "Lipsesc trimiterea la norme metodologice și o dată de referință pentru verificare",
             "major": false,
             "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Scutește de impozit clădirile persoanelor fizice fără apă, canalizare sau gaze",
+            "text": "Scutire de impozit pe clădiri pentru gospodării fără utilități publice de bază",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Se aplică de la 1 ianuarie a anului următor, la început de an fiscal",
+            "text": "Intră în vigoare la 1 ianuarie, la început de an fiscal",
             "major": false,
             "article": "art. 2"
           }
@@ -90,13 +93,19 @@
         "partial": false
       },
       "diff": {
-        "added": 4,
-        "removed": 4,
-        "same": 0
+        "added": 5,
+        "removed": 5,
+        "same": 0.17
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:05:10.788Z"
+      "schema": 4,
+      "basis": {
+        "a": "816fda8ea8938a68",
+        "b": "0dfa71cc6c068d23",
+        "findings": "1509295779741bc3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:18:27.206Z"
     }
   ]
 }

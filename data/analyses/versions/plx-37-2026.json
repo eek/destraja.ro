@@ -1,22 +1,28 @@
 {
   "slug": "plx-37-2026",
   "billId": "PL-x 37/2026",
-  "updatedAt": "2026-10-29T12:26:32.604Z",
+  "updatedAt": "2026-11-30T22:56:00.346Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L589FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Ministerul IMM-urilor trebuie să avizeze actele Guvernului care afectează firmele",
-      "summaryTlDr": "Lege tehnică și utilă. Obligă Guvernul să ceară părerea ministerului care se ocupă de IMM-uri înainte să adopte acte care afectează firmele. Nu taxează și nu sancționează pe nimeni. Textul e însă vag: nu are termen, nu are sancțiune și nu definește «impactul», așa că riscă să rămână o formalitate.",
+      "plainTitle": "Guvernul trebuie să ceară avizul Ministerului Economiei pentru actele care afectează firmele",
+      "summaryTlDr": "O corecție procedurală utilă, fără costuri și deja în vigoare din 12.12.2025. Efectul e însă mic: inițiatorul decide tot singur dacă actul are „impact”, iar ordinele ministerelor și ale ANAF rămân în afara regulii. Scopul real e bifarea țintei PNRR 245.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Guvernul trebuie să ceară părerea Ministerului Economiei înainte de a adopta reguli care afectează firmele",
-      "summaryTlDr": "Lege tehnică și utilă, dar fără putere reală: obligă inițiatorul doar să ceară un aviz de la ministerul IMM-urilor, fără termen, fără sancțiune și fără ca avizul să fie obligatoriu. Nu conține taxe, monopoluri sau sancțiuni; riscul principal e să rămână o simplă formalitate.",
+      "plainTitle": "Ministerul Economiei trebuie să avizeze proiectele Guvernului care afectează IMM-urile",
+      "summaryTlDr": "Este o lege procedurală, benignă și utilă: adaugă un singur aviz interministerial obligatoriu pentru proiectele guvernamentale cu impact asupra firmelor. Nu creează taxe, sancțiuni sau sarcini pentru cetățeni ori IMM-uri. Slăbiciunea ei e alta: textul e minimal și s-ar putea dovedi mai degrabă formal decât eficient.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,55 +47,45 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța despre avizul pentru IMM fără nicio modificare de fond",
-      "summary": "Senatul a aprobat ordonanța neschimbată. Acum legea citează doar data ordonanței și Monitorul Oficial în care a apărut. Avizul pentru IMM rămâne consultativ, fără termen și fără sancțiune, la fel ca inițial.",
+      "headline": "Senatul a aprobat OUG 75/2025 fără modificări de fond; avizul IMM rămâne doar pentru actele Guvernului",
+      "summary": "Față de forma inițiatorului, Senatul a schimbat doar formulele de început și a adăugat data ordonanței și numărul Monitorului Oficial. Obligația de a cere avizul autorității pentru IMM rămâne aceeași, cu aceleași portițe.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Guvernul doar cere avizul; poate adopta actul și cu aviz negativ",
+            "text": "Inițiatorul decide singur dacă actul are impact, deci poate ocoli avizul",
             "major": true,
             "article": "art. 9 alin. (4²) din Legea 346/2004"
           },
           {
-            "text": "Nicio consecință juridică dacă inițiatorul omite să ceară avizul",
+            "text": "Ordinele miniștrilor și propunerile parlamentarilor nu trebuie avizate de autoritatea pentru IMM",
             "major": true,
             "article": "art. 9 alin. (4²) din Legea 346/2004"
           },
           {
-            "text": "Ordinele miniștrilor și ale ANAF, propunerile parlamentarilor și actele locale rămân neacoperite",
-            "major": true,
-            "article": "art. 9 alin. (4²) din Legea 346/2004"
-          },
-          {
-            "text": "Nu există termen în care autoritatea pentru IMM să emită avizul",
+            "text": "Avizul nu are termen, natură clară sau consecință dacă nu e cerut",
             "major": false,
             "article": "art. 9 alin. (4²) din Legea 346/2004"
           },
           {
-            "text": "«Impact asupra mediului de afaceri» e vag; lipsesc criteriile din Metodologia Testului IMM",
+            "text": "Legătura cu Testul IMM apare doar în expunerea de motive, nu în lege",
             "major": false,
             "article": "art. 9 alin. (4²) din Legea 346/2004"
           },
           {
-            "text": "Nu spune dacă avizul verifică efectuarea Testului IMM, problema reală din Expunerea de motive",
+            "text": "Se suprapune parțial cu avizul GEIEAN și procedura din HG 561/2009",
             "major": false,
-            "article": "art. 9 alin. (4²) din Legea 346/2004"
-          },
-          {
-            "text": "Neclar dacă avizul e distinct de avizul GEIEAN din metodologia Testului IMM",
-            "major": false,
-            "article": "art. 9 alin. (4²) din Legea 346/2004"
+            "article": "art. 9 alin. (2) și (4²) din Legea 346/2004"
           }
         ],
         "good": [
           {
-            "text": "Inițiatorii actelor Guvernului trebuie să ceară avizul autorității pentru IMM înainte de adoptare",
+            "text": "Actele Guvernului cu impact asupra IMM au nevoie de avizul autorității pentru IMM",
             "major": true,
             "article": "art. 9 alin. (4²) din Legea 346/2004"
           },
           {
-            "text": "Fără costuri, taxe sau sancțiuni noi pentru cetățeni și firme",
+            "text": "Nu adaugă obligații sau costuri pentru firme; obligația revine doar inițiatorului",
             "major": false,
             "article": "art. 9 alin. (4²) din Legea 346/2004"
           }
@@ -95,13 +93,19 @@
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:26:32.604Z"
+      "schema": 4,
+      "basis": {
+        "a": "45ef7d95862501b8",
+        "b": "229c82a681c72966",
+        "findings": "c019d2a3fe4b29f6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:46:53.987Z"
     }
   ]
 }

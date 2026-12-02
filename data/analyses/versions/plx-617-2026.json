@@ -1,22 +1,28 @@
 {
   "slug": "plx-617-2026",
   "billId": "PL-x 617/2026",
-  "updatedAt": "2026-10-29T13:22:14.919Z",
+  "updatedAt": "2026-11-30T22:19:34.047Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L352FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Acciză redusă la motorină și pentru trenurile de marfă, ca la camioane",
-      "summaryTlDr": "Ideea e bună și permisă de dreptul UE: trenurile de marfă ar primi același tratament fiscal ca TIR-urile cu care concurează. Textul are însă un singur rând. Nu spune clar ce e un „tren destinat exclusiv mărfurilor”, nu are nicio cifră de cost și nu dă nicio regulă de aplicare.",
+      "plainTitle": "Acciză mai mică la motorina trenurilor de marfă",
+      "summaryTlDr": "Direcția e bună: trenurile de marfă pot primi aceeași reducere de acciză la motorină pe care o au deja camioanele, iar dreptul UE permite explicit asta. Textul are însă un singur rând: nu fixează niciun nivel, nu spune clar ce se numără ca «tren de marfă» și nu estimează cât costă.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Acciză mai mică la motorina pentru trenurile de marfă",
-      "summaryTlDr": "Măsură utilă, cu temei explicit în dreptul UE: pune trenul de marfă pe picior de egalitate fiscală cu camionul. Problemele sunt de redactare. Criteriul „trenuri destinate exclusiv” e vag, pierderea la buget nu e cifrată, iar fără norme adaptate facilitatea poate rămâne pe hârtie.",
+      "plainTitle": "Acciză mai mică la motorina folosită de trenurile de marfă",
+      "summaryTlDr": "E o măsură fiscală scurtă, cu temei clar în dreptul UE, care pune transportul feroviar de marfă pe picior de egalitate cu cel rutier. Riscurile țin de execuție: textul e vag și nu spune nici cât costă bugetul, nici cum se aplică concret.",
       "scores": {
         "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,42 +47,52 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul nu a schimbat nimic: proiectul se consideră adoptat în forma inițiatorului",
-      "summary": "Textul de acum e identic cu cel inițial. Transportul feroviar de mărfuri ar primi acciza redusă la motorină, ca autocamioanele. Proiectul se consideră adoptat de Senat în forma inițială, așa că rămân problemele: criteriul vag, nicio cifră a costului și nicio normă de aplicare.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului; textul de fond nu s-a schimbat",
+      "summary": "Senatul nu a votat proiectul. L-a adoptat tacit, la expirarea termenului, în forma inițială. Diferențele sunt doar de formulare și un punct la final. Acciza redusă pentru motorina din transportul feroviar de marfă rămâne doar posibilă, cu aceleași neclarități.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Criteriul „trenuri destinate exclusiv” e vag: locomotive mixte, manevră, trenuri de lucru neclarificate",
+            "text": "Criteriul «trenuri destinate exclusiv» e neclar: manevră, locomotive izolate, operatori mixți",
             "major": true,
-            "article": "art. 342 alin. (9) lit. c)"
+            "article": "art. unic"
           },
           {
-            "text": "Nu spune dacă transportul feroviar în cont propriu primește acciza redusă",
+            "text": "Reducerea doar «se poate aplica»; nivelul și procedura nu sunt stabilite",
             "major": true,
-            "article": "art. 342 alin. (9) lit. c)"
+            "article": "art. unic"
           },
           {
-            "text": "Nicio cifră a pierderii la buget și nicio fișă financiară (art. 15, Legea 500/2002)",
+            "text": "Normele de aplicare sunt rutiere; nu se cere adaptarea lor, nici termen",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu spune cum se dovedește consumul de motorină pe fiecare tren",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Lipsește estimarea pierderii de venituri la buget și fișa financiară",
             "major": false,
             "article": null
           },
           {
-            "text": "Fără dată de aplicare și termen pentru normele de restituire, gândite pentru camioane",
+            "text": "Alin. (9) transpune regula europeană pentru vehicule rutiere, nu pentru trenuri",
             "major": false,
-            "article": null
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Transportul feroviar de mărfuri primește acciza redusă la motorină, ca transportul rutier",
+            "text": "Motorina pentru trenurile de marfă poate primi acciza redusă, ca pentru camioane",
             "major": true,
-            "article": "art. 342 alin. (9) lit. c)"
+            "article": "art. unic"
           },
           {
-            "text": "Nu creează un nivel nou: preia acciza redusă aplicată deja camioanelor și autocarelor",
+            "text": "Directiva 2003/96/CE permite reduceri de acciză pentru transportul feroviar de mărfuri",
             "major": false,
-            "article": "art. 342 alin. (9)"
+            "article": "art. unic"
           }
         ],
         "partial": false
@@ -82,11 +100,17 @@
       "diff": {
         "added": 3,
         "removed": 3,
-        "same": 0
+        "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:20:07.829Z"
+      "schema": 4,
+      "basis": {
+        "a": "f6c18d5bc24504e4",
+        "b": "82424a573db98686",
+        "findings": "d379b0e52b3d0586",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:20:21.499Z"
     }
   ]
 }

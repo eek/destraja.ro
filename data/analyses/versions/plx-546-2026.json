@@ -1,7 +1,11 @@
 {
   "slug": "plx-546-2026",
   "billId": "PL-x 546/2026",
-  "updatedAt": "2026-10-29T13:06:45.272Z",
+  "updatedAt": "2026-11-30T17:47:38.492Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Construcțiile ridicate fără acte pe teren agricol pot fi legalizate, cu taxă de 5 ori mai mare",
-      "summaryTlDr": "O amnistie contra cost, utilă pentru casele rămase fără acte. Textul e însă scris prea larg: acoperă orice construcție ridicată până la intrarea în vigoare a legii, nu cere dovada datei și nu are excepții pentru arii protejate sau zone inundabile. Merită votată doar cu o dată-limită fixă și cu aceste excepții.",
+      "plainTitle": "Construcții fără acte pe teren agricol: regularizare la un tarif de 5 ori mai mare",
+      "summaryTlDr": "Amnistia ajută casele ridicate de ani buni fără acte, dar e scrisă prea larg. Data-limită este ziua intrării în vigoare, așa că premiază și ce se construiește ilegal chiar acum, iar legea nu cere nicio dovadă și nu are niciun filtru de mediu.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/40/6/se592.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Clădiri ridicate pe teren agricol fără acte: regularizare cu tarif de 5 ori mai mare",
-      "summaryTlDr": "Este o amnistie cu penalitate, utilă pentru gospodăriile blocate juridic, dar scrisă prea sumar. Nu spune cum se dovedește vechimea construcției, cum se calculează taxa pentru aviz și nici că plata nu înlocuiește autorizația de construire. Pe lângă asta, a doua amnistie de acest fel în 9 ani transmite că protecția terenului agricol se poate ocoli și plăti mai târziu.",
+      "plainTitle": "Încă o amnistie pentru casele și construcțiile ridicate pe teren agricol fără acte, cu tarif de 5 ori mai mare",
+      "summaryTlDr": "Este o regularizare de 5 ani, utilă social pentru cei blocați la intabulare. Textul are însă un singur articol și lasă deschise trei lucruri: cum se dovedește data construirii, ce construcții sunt excluse din motive de mediu și cum se aplică tariful pentru avizele PUG/PUZ. Amnistiile repetate slăbesc disciplina în fondul funciar.",
       "scores": {
         "agy": 6,
-        "claude": 4,
+        "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,94 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; s-au schimbat doar detalii de redactare",
-      "summary": "Senatul a adoptat textul inițiatorului aproape neschimbat: „cinci” e scris cu cifre, iar trimiterea la Legea 18/1991 vizează acum forma ei actuală. Problemele de fond rămân: data-limită mobilă, lipsa regulilor de probă și „construcții de orice fel”.",
+      "headline": "Senatul a păstrat textul inițiatorului: doar corecturi de redactare, fără schimbări de fond",
+      "summary": "Senatul a adoptat practic textul inițial. S-au schimbat doar scrierea cifrei „5” și forma trimiterii la Legea fondului funciar. Rămân problemele de fond: regularizare pentru orice construcție, fără excepții și fără dovezi pentru data construirii.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Data-limită e intrarea în vigoare a legii, ceea ce încurajează construcții grăbite",
+            "text": "Regularizare pentru construcții de orice fel, inclusiv hale, depozite și ferme",
             "major": true,
             "article": "art. unic alin. (1)"
           },
           {
-            "text": "Lipsesc regulile de probă a datei construirii; clădiri noi pot trece drept vechi",
+            "text": "Nicio excludere pentru arii protejate, Natura 2000, zone inundabile sau terenuri fertile",
             "major": true,
             "article": "art. unic alin. (1)"
           },
           {
-            "text": "„Construcții de orice fel” acoperă și hale, depozite, spații comerciale, nu doar locuințe",
+            "text": "Termenul mobil permite construcții ilegale ridicate în grabă până la intrarea în vigoare",
             "major": true,
             "article": "art. unic alin. (1)"
           },
           {
-            "text": "Redactare contradictorie: cere teren în extravilan, dar vizează și terenuri trecute în intravilan",
+            "text": "Neclar cine plătește tariful pentru avizul PUZ/PUG: primăria sau proprietarul",
             "major": true,
             "article": "art. unic alin. (1)"
           },
           {
-            "text": "Nu spune ce tarif se multiplică pentru emiterea avizului privind clasa de calitate",
-            "major": true,
-            "article": "art. unic alin. (1)"
-          },
-          {
-            "text": "Nu precizează suprafața vizată: doar amprenta construcției sau întreaga parcelă",
-            "major": true,
-            "article": "art. unic alin. (1)"
-          },
-          {
-            "text": "Nu exclude zonele cu interdicție de construire, ariile protejate sau zonele inundabile",
-            "major": true,
-            "article": "art. unic alin. (1)"
-          },
-          {
-            "text": "Neclar dacă rămân aplicabile restricțiile Legii 18/1991: clasa de calitate, îmbunătățiri funciare",
-            "major": true,
-            "article": "art. unic alin. (1)"
-          },
-          {
-            "text": "Neclar dacă avizul emis ulterior acoperă viciul hotărârii de aprobare a PUZ/PUG",
+            "text": "Nu se cere nicio dovadă a datei construirii, precum ortofotoplan sau registru agricol",
             "major": false,
             "article": "art. unic alin. (1)"
           },
           {
-            "text": "Nu stabilește criteriile după care administrația aprobă sau respinge cererea",
+            "text": "Neclar dacă PUG/PUZ-urile aprobate fără aviz devin valabile retroactiv",
             "major": false,
             "article": "art. unic alin. (1)"
+          },
+          {
+            "text": "Avizul privește doar terenuri din extravilan, deși motivarea vizează terenuri deja intravilane",
+            "major": false,
+            "article": "art. unic alin. (1)"
+          },
+          {
+            "text": "Încă o regularizare din șir, care întărește așteptarea iertării contra cost",
+            "major": false,
+            "article": "art. unic alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Proprietarii pot regulariza construcții ridicate pe teren agricol fără aprobarea scoaterii din circuit",
+            "text": "Regularizarea costă de cinci ori tariful obișnuit pentru scoaterea din circuitul agricol",
             "major": true,
             "article": "art. unic alin. (1)"
           },
           {
-            "text": "Legalizarea nu e gratuită: tariful din anexa 1 se plătește de cinci ori",
+            "text": "Proprietarii construcțiilor existente își pot reglementa situația terenului",
             "major": true,
             "article": "art. unic alin. (1)"
           },
           {
-            "text": "Măsura e temporară: se aplică doar 5 ani de la intrarea în vigoare",
+            "text": "Măsura e temporară, limitată la 5 ani de la intrarea în vigoare",
             "major": false,
             "article": "art. unic alin. (2)"
-          },
-          {
-            "text": "Trimiterea la Legea 18/1991 vizează forma actuală, cu modificările și completările ulterioare",
-            "major": false,
-            "article": "art. unic alin. (1)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 5,
+        "added": 6,
         "removed": 3,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:54:44.308Z"
+      "schema": 4,
+      "basis": {
+        "a": "15f44ac2bafa95a4",
+        "b": "d35710b140ede326",
+        "findings": "833de287b3876856",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:16:36.158Z"
     }
   ]
 }

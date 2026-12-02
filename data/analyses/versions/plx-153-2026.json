@@ -1,22 +1,29 @@
 {
   "slug": "plx-153-2026",
   "billId": "PL-x 153/2026",
-  "updatedAt": "2026-10-30T09:10:48.734Z",
+  "updatedAt": "2026-11-30T23:00:08.528Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L078FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Recuperarea medicală la distanță (telerecuperarea) intră oficial în telemedicină",
-      "summaryTlDr": "Lege scurtă și benignă: adaugă telerecuperarea pe lista formelor de telemedicină și o definește, fără taxe, sancțiuni sau monopoluri. Problemele sunt de redactare. Articolele conțin mult mai puțin decât promite expunerea de motive, iar decontarea CNAS depinde în întregime de norme și de contractul-cadru.",
+      "plainTitle": "Recuperarea medicală la distanță intră oficial în lista serviciilor de telemedicină",
+      "summaryTlDr": "Lege benignă și utilă: numește explicit recuperarea medicală la distanță printre serviciile de telemedicină și o definește. Promite însă mai mult decât face. Consimțământul, dosarul electronic și decontarea CNAS nu apar în text și rămân pe seama normelor Guvernului.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Recuperarea medicală la distanță (telerecuperare) devine oficial parte din telemedicină",
-      "summaryTlDr": "Lege tehnică, benignă și utilă: recunoaște explicit kinetoterapia și recuperarea medicală prin mijloace digitale. Textul final este însă mult mai sărac decât promite Expunerea de motive și lasă aproape totul pe seama normelor Guvernului.",
+      "plainTitle": "Recuperarea medicală la distanță intră oficial în telemedicină",
+      "summaryTlDr": "Lege scurtă și utilă: dă bază legală recuperării medicale prin video și aplicații, fără taxe, sancțiuni sau obligații noi. Promite însă mult mai mult decât conține: consimțământul, dosarul electronic și decontarea prin CNAS lipsesc din text și rămân pe seama Guvernului.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -40,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Recuperarea medicală la distanță (video, aplicații) intră oficial în telemedicină",
-      "summaryTlDr": "Lege benignă și utilă: dă bază legală explicită kinetoterapiei și recuperării prin mijloace digitale, fără taxe, sancțiuni sau monopoluri. Textul adoptat e însă mult mai sărac decât promite expunerea de motive, are o incoerență între lit. b)–d) și lit. e) și lasă aproape totul pe seama unor norme fără termen real de aprobare.",
+      "plainTitle": "Recuperarea medicală la distanță (telereabilitarea) intră oficial în telemedicină",
+      "summaryTlDr": "Este o lege scurtă, utilă și benignă. Adaugă telereabilitarea pe lista serviciilor de telemedicină și spune cine o poate face. Problemele sunt de redactare și de coerență, nu de abuz: lit. e) e prea larg formulată, iar garanțiile promise în expunerea de motive (consimțământ, dosar electronic, decontare CNAS) nu apar în text și sunt lăsate pe seama normelor.",
       "scores": {
         "agy": 2,
-        "claude": 2,
-        "codex": 3
-      }
+        "claude": 3,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,45 +65,34 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Dispare obligația de a lucra cu cinci profesii; fizioterapeuții pot furniza telerecuperare, la prescripția medicului",
-      "summary": "Acum telerecuperarea poate fi făcută de medicii de recuperare și de fizioterapeuți, la prescripția medicului, fără echipa obligatorie de cinci profesii. În schimb, textul spune doar că serviciul «poate» face parte din telemedicină, deci nu garantează un drept.",
+      "headline": "Fizioterapeuții devin furnizori de telerecuperare, nu doar colaboratori ai medicului de recuperare",
+      "summary": "Acum fizioterapeuții sunt numiți ca furnizori de telerecuperare, iar serviciile conexe urmează prescripția medicului curant, nu doar a medicului de recuperare. Accesul pacienților se lărgește, dar nu e clar dacă lista furnizorilor e închisă.",
       "changes": [
         {
-          "title": "Nu mai e nevoie de echipă din cinci profesii",
-          "text": "Inițial, planul de recuperare se realiza cu cinci profesii, lucru greu de aplicat pentru cabinetele mici. Acum furnizorii sunt medicii de recuperare și fizioterapeuții (art. 30¹³ alin. (1)).",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 30¹³ alin. (1)",
-          "before": "monitorizarea și implementarea planului individual de recuperare fiind realizat în colaborare cu fizioterapeuți, dieteticieni, psihologi, logopezi și specialiști în terapie ocupațională.",
-          "after": "precum și de fizioterapeuți, în limitele competențelor profesionale stabilite prin lege",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Telerecuperarea devine doar o posibilitate",
-          "text": "Formularea «pot face parte» este facultativă. Nu creează un drept al pacientului și nici o obligație de decontare (art. 30¹³ alin. (1)).",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 30¹³ alin. (1)",
-          "before": "Serviciile sunt furnizate la indicația medicului specialist în medicină fizică și de recuperare respectiv a medicului specialist în medicină fizică și balneologie",
-          "after": "Din categoria serviciilor de telemedicină pot face parte și serviciile de telerecuperare furnizate de medicii specialiști în medicină fizică și de reabilitare, respectiv medicină fizică și balneologie",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Fizioterapeutul lucrează strict după prescripția medicului",
-          "text": "Prevedere nouă: serviciile conexe se furnizează strict conform prescripției medicului curant, o garanție de siguranță pentru pacient (art. 30¹³ alin. (3)).",
+          "title": "Nu mai e obligatorie indicația medicului de recuperare",
+          "text": "Inițial, serviciile se dădeau doar la indicația medicului de medicină fizică și recuperare. Acum serviciile conexe urmează prescripția medicului curant, deci pot recomanda și alți medici.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 30¹³ alin. (3)",
-          "before": null,
+          "before": "Serviciile sunt furnizate la indicația medicului specialist în medicină fizică și de recuperare respectiv a medicului specialist în medicină fizică și balneologie",
           "after": "În cadrul telerecuperării, serviciile conexe actului medical se furnizează în strictă concordanță cu prescripția și recomandările cu caracter medical ale medicului curant",
-          "beforeAbsent": true,
+          "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Definiția include și serviciile conexe actului medical",
-          "text": "Definiția telerecuperării cuprinde acum și serviciile conexe actului medical, pe lângă cele de medicină fizică și de reabilitare (art. 30¹³ alin. (2)).",
+          "title": "Fizioterapeuții devin furnizori de telerecuperare",
+          "text": "Inițial, fizioterapeuții doar colaborau la planul de recuperare. Acum sunt numiți alături de medicii de reabilitare ca furnizori, în limitele competențelor stabilite prin lege.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 30¹³ alin. (1)",
+          "before": "monitorizarea și implementarea planului individual de recuperare fiind realizat în colaborare cu fizioterapeuți",
+          "after": "serviciile de telerecuperare furnizate de medicii specialiști în medicină fizică și de reabilitare, respectiv medicină fizică și balneologie, precum și de fizioterapeuți, în limitele competențelor profesionale stabilite prin lege.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Și serviciile conexe actului medical intră în telerecuperare",
+          "text": "Definiția cuprinde acum și serviciile conexe actului medical. Dieteticienii, psihologii, logopezii și terapeuții ocupaționali, numiți inițial, nu mai apar pe nume.",
           "effect": "neutru",
           "major": false,
           "article": "art. 30¹³ alin. (2)",
@@ -100,76 +100,118 @@
           "after": "Telerecuperarea reprezintă furnizarea la distanță a serviciilor de medicină fizică și de reabilitare și a serviciilor conexe actului medical, utilizând mijloace digitale",
           "beforeAbsent": false,
           "afterAbsent": false
+        },
+        {
+          "title": "Formulare vagă: serviciile „pot face parte” din telemedicină",
+          "text": "Noul text spune că serviciile de telerecuperare „pot face parte” din telemedicină, iar art. 30¹ alin. (6) spune că telemedicina le cuprinde. Nu e clar dacă lista furnizorilor e închisă.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. 30¹³ alin. (1)",
+          "before": null,
+          "after": "Din categoria serviciilor de telemedicină pot face parte și serviciile de telerecuperare",
+          "beforeAbsent": true,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Formularea «pot face parte» nu creează drept al pacientului sau obligație de decontare",
+            "text": "Nu e clar dacă doar medicii de reabilitare și fizioterapeuții pot furniza telerecuperare",
             "major": true,
             "article": "art. 30¹³ alin. (1)"
           },
           {
-            "text": "Logopezii, ergoterapeuții și psihologii nu sunt menționați, deci pot apărea dispute de competență",
+            "text": "Decontarea de către CNAS nu e prevăzută, depinde de contractul-cadru",
             "major": true,
+            "article": null
+          },
+          {
+            "text": "„Cuprinde” la art. 30¹ și „pot face parte” la art. 30¹³ se contrazic",
+            "major": false,
             "article": "art. 30¹³ alin. (1)"
           },
           {
-            "text": "Termenul de 30 de zile pentru norme e nerealist; până atunci dreptul rămâne declarativ",
+            "text": "Lipsesc condițiile de furnizare și integrarea în dosarul electronic promise în motivare",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Normele în 30 de zile: termen scurt, risc de suprapunere cu normele existente",
             "major": false,
             "article": "art. II"
+          },
+          {
+            "text": "Termenul „telerecuperarea” diferă de „telereabilitarea” din legea adoptată",
+            "major": false,
+            "article": "art. I pct. 1"
           }
         ],
         "good": [
           {
-            "text": "Telerecuperarea intră în telemedicină și preia regimul ei general existent",
+            "text": "Telerecuperarea devine explicit un serviciu de telemedicină",
             "major": true,
-            "article": "art. I pct. 1"
+            "article": "art. 30¹ alin. (6) lit. g)"
           },
           {
-            "text": "Serviciile conexe se furnizează strict conform prescripției medicului curant",
+            "text": "Fizioterapeuții sunt numiți explicit printre furnizorii de telerecuperare",
+            "major": true,
+            "article": "art. 30¹³ alin. (1)"
+          },
+          {
+            "text": "Serviciile conexe urmează prescripția medicului curant, nu doar a medicului de recuperare",
             "major": true,
             "article": "art. 30¹³ alin. (3)"
           },
           {
-            "text": "Fizioterapeuții pot furniza telerecuperare, în limitele competențelor stabilite prin lege",
-            "major": true,
-            "article": "art. 30¹³ alin. (1)"
+            "text": "Definiție clară: consult, evaluare, terapie, educare și monitorizare la distanță",
+            "major": false,
+            "article": "art. 30¹³ alin. (2)"
+          },
+          {
+            "text": "Furnizarea respectă competențele profesionale și regulile legale ale profesiei",
+            "major": false,
+            "article": "art. 30¹³ alin. (1) și (3)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 11,
-        "removed": 6,
+        "added": 13,
+        "removed": 8,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:14:22.841Z"
+      "schema": 4,
+      "basis": {
+        "a": "9c4a431b55d82e29",
+        "b": "ec0a855686a85c35",
+        "findings": "6f8a6d8757f58ca2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:54:37.931Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Telereabilitarea poate fi făcută și de medici din orice specialitate clinică, fără limită de timp",
-      "summary": "Inițial, telerecuperarea era rezervată medicilor de recuperare și fizioterapeuților. Acum o pot presta și cardiologi, neurologi, ortopezi, alte specialități clinice și toți terapeuții autorizați, dar cu reguli neclare.",
+      "headline": "Telereabilitarea poate fi făcută de mult mai mulți medici, cu limite ușor de ocolit",
+      "summary": "Inițial erau numiți doar medicii de recuperare și fizioterapeuții. Acum pot face telereabilitare și cardiologii, neurologii, ortopezii (primele 3 luni), orice alt clinician și toți furnizorii de servicii conexe. Accesul crește, dar limita de 3 luni e ușor de ocolit.",
       "changes": [
         {
-          "title": "Medici din orice specialitate clinică pot presta telereabilitare",
-          "text": "Art. 30¹³ alin. (1) lit. e) admite acum „medici de alte specialități clinice”, fără limită de timp și fără să spună față de ce sunt „alte”, deci restricțiile de 3 luni pot fi ocolite.",
+          "title": "Orice medic clinician poate face telereabilitare",
+          "text": "Art. 30¹³ alin. (1) lit. e) adaugă medicii de alte specialități clinice, fără limită de timp. Inițial erau numiți doar medicii de recuperare și fizioterapeuții.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 30¹³ alin. (1) lit. e)",
-          "before": null,
+          "before": "serviciile de telerecuperare furnizate de medicii specialiști în medicină fizică și de reabilitare, respectiv medicină fizică și balneologie",
           "after": "e) medici de alte specialități clinice, în limitele competențelor profesionale stabilite prin lege;",
-          "beforeAbsent": true,
+          "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Cardiologi, neurologi și ortopezi, doar primele 3 luni",
-          "text": "Art. 30¹³ alin. (1) lit. b)-d) adaugă cardiologii, neurologii/neurochirurgii și ortopezii, limitați la primele 3 luni de la eveniment sau intervenție. Plafonul contrazice parțial faza subacută.",
-          "effect": "neutru",
+          "title": "Cardiologii, neurologii și ortopezii, doar primele 3 luni",
+          "text": "Lit. b)-d) permit telereabilitarea și acestor specialiști, pentru pacienții aflați în primele 3 luni după evenimentul acut, operație sau traumatism. Limita poate fi însă ocolită prin lit. e).",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. 30¹³ alin. (1) lit. b)-d)",
           "before": null,
@@ -178,9 +220,9 @@
           "afterAbsent": false
         },
         {
-          "title": "Toți terapeuții autorizați, nu doar fizioterapeuții",
-          "text": "Art. 30¹³ alin. (1) lit. f): în locul fizioterapeuților, pot presta toți furnizorii autorizați de servicii conexe actului medical, ceea ce poate include logopezi, ergoterapeuți sau psihologi.",
-          "effect": "mai_bine",
+          "title": "Toți furnizorii autorizați de servicii conexe, nu doar fizioterapeuții",
+          "text": "Lit. f) înlocuiește fizioterapeuții cu toți furnizorii autorizați de servicii conexe actului medical. Aceștia lucrează doar pe prescripția medicului curant, conform alin. (3).",
+          "effect": "neutru",
           "major": true,
           "article": "art. 30¹³ alin. (1) lit. f)",
           "before": "precum și de fizioterapeuți, în limitele competențelor profesionale stabilite prin lege.",
@@ -189,11 +231,11 @@
           "afterAbsent": false
         },
         {
-          "title": "Telerecuperarea se numește acum telereabilitare",
-          "text": "La art. 30¹ alin. (6) lit. g) și în art. 30¹³, termenul „telerecuperare” e înlocuit cu „telereabilitare”, cu aceeași definiție.",
-          "effect": "neutru",
+          "title": "„Telerecuperare” devine „telereabilitare”, ca în legea în vigoare",
+          "text": "Art. I pct. 1 și art. 30¹³ folosesc acum termenul introdus deja prin Legea 138/2026, în vigoare din 16.07.2026. Astfel nu mai există două denumiri pentru același serviciu.",
+          "effect": "mai_bine",
           "major": false,
-          "article": "art. 30¹ alin. (6) lit. g)",
+          "article": "art. I pct. 1",
           "before": "g) telerecuperarea.",
           "after": "g) telereabilitarea.",
           "beforeAbsent": false,
@@ -203,53 +245,69 @@
       "remaining": {
         "problems": [
           {
-            "text": "Medicii de „alte specialități clinice” pot presta fără limită de timp sau precizări",
+            "text": "Orice clinician poate face telereabilitare fără limită, deci limita de 3 luni se poate ocoli",
             "major": true,
-            "article": "art. 30¹³ alin. (1) lit. e)"
+            "article": "art. 30¹³ alin. (1) lit. b)-e)"
           },
           {
-            "text": "Formularea „pot face parte” nu dă pacientului drept la telereabilitare decontată",
-            "major": true,
+            "text": "Definiția acoperă doar serviciile de medicină fizică, deși pot furniza și alte specialități",
+            "major": false,
+            "article": "art. 30¹³ alin. (2)"
+          },
+          {
+            "text": "Telemedicina „cuprinde” telereabilitarea, dar alt articol spune că „pot face parte”",
+            "major": false,
             "article": "art. 30¹³ alin. (1)"
           },
           {
-            "text": "Fără prescripție medicală prealabilă nu există telereabilitare cu terapeutul",
-            "major": true,
-            "article": "art. 30¹³ alin. (3)"
+            "text": "Litera g) adăugată există deja, introdusă prin Legea 138/2026",
+            "major": false,
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Plafonul de 3 luni contrazice faza subacută, care poate dura până la 6 luni",
+            "text": "Condițiile de furnizare, dosarul electronic și decontarea lipsesc; rămân pentru norme și CNAS",
             "major": false,
-            "article": "art. 30¹³ alin. (1) lit. c)-d)"
+            "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Telereabilitarea primește temei legal explicit, deschizând drumul spre contractare și decontare",
-            "major": true,
-            "article": "art. 30¹ alin. (6) lit. g)"
-          },
-          {
-            "text": "Terapeuții autorizați de servicii conexe sunt incluși explicit printre furnizori",
-            "major": true,
-            "article": "art. 30¹³ alin. (1) lit. f)"
-          },
-          {
-            "text": "Serviciile conexe se prestează strict conform prescripției medicului curant, pentru siguranța pacientului",
+            "text": "Serviciile conexe se fac strict pe prescripția medicului curant",
             "major": true,
             "article": "art. 30¹³ alin. (3)"
+          },
+          {
+            "text": "Pacienții după infarct, AVC sau operații pot fi urmăriți la distanță de specialistul lor",
+            "major": true,
+            "article": "art. 30¹³ alin. (1) lit. b)-d)"
+          },
+          {
+            "text": "Definiția spune clar ce include: consult, evaluare, terapie, educare și monitorizare",
+            "major": false,
+            "article": "art. 30¹³ alin. (2)"
+          },
+          {
+            "text": "Termenul folosit este același cu cel din legea deja în vigoare",
+            "major": false,
+            "article": "art. I pct. 1"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 17,
-        "removed": 10,
-        "same": 0.06
+        "added": 14,
+        "removed": 8,
+        "same": 0.26
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:14:55.896Z"
+      "schema": 4,
+      "basis": {
+        "a": "ec0a855686a85c35",
+        "b": "291fd15b2b27ca1c",
+        "findings": "045dc0b13bcbc1ac",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:55:53.904Z"
     }
   ]
 }

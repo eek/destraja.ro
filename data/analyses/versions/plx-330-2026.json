@@ -1,37 +1,45 @@
 {
   "slug": "plx-330-2026",
   "billId": "PL-x 330/2026",
-  "updatedAt": "2026-10-29T13:06:45.110Z",
+  "updatedAt": "2026-11-30T16:50:04.054Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L196FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Închiderea termocentralelor pe cărbune devine ireversibilă, ca România să nu piardă banii din PNRR",
-      "summaryTlDr": "O ordonanță în mare necesară: potrivit Expunerii de motive, închide portița de «de-rating» criticată de Comisie și pune Govora 3–4 în calendar, ca să deblocheze plățile PNRR. Problemele sunt de redactare și de proporționalitate: amendă de până la 7% din cifra de afaceri fără criterii, retragerea licenței la cererea ministerului în 15 zile fără garanții pentru căldura populației și o interdicție de reînnoire a licențelor mai strictă decât calendarul PNRR.",
+      "plainTitle": "Închiderea termocentralelor pe cărbune devine ireversibilă, ca să vină banii din PNRR",
+      "summaryTlDr": "Scopul e legitim și presiunea e reală: România riscă penalități de până la 1,8 miliarde de euro în PNRR. Dar ordonanța transformă ANRE într-un executant al cererilor ministerului și interzice orice reînnoire de licență pe cărbune, fără nicio plasă de siguranță pentru căldura orașelor încălzite din cogenerare.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/30/0/se360.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Termocentralele pe cărbune se închid definitiv, ca România să nu piardă banii din PNRR",
-      "summaryTlDr": "Scopul e legitim și miza e reală: penalități PNRR de până la 1,8 miliarde euro. Textul e însă scris în grabă: amenda de până la 7% din cifra de afaceri n-are criterii, reînnoirea licențelor pe cărbune e interzisă fără nicio excepție, iar ANRE ajunge să execute cererile Ministerului Energiei. Problema nu e decarbonizarea, ci lipsa unei plase de siguranță explicite pentru termoficare și pentru sistemul energetic.",
+      "plainTitle": "Închiderea centralelor pe cărbune: dispare portița de reducere a licențelor, iar ministerul poate cere ANRE să retragă licențele",
+      "summaryTlDr": "Scopul e legitim și urgent: deblochează banii din PNRR și elimină portița din OUG 88/2025, care permitea închiderea pe hârtie a capacităților. Prețul este un mecanism prin care ministerul poate cere retragerea licențelor, iar ANRE trebuie să decidă în 15 zile, fără audierea operatorului și fără verificarea siguranței sistemului energetic. Se adaugă o interdicție generală de reînnoire a licențelor pe cărbune, necorelată cu grupurile care au voie să funcționeze până în 2030.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,68 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; problemele din forma inițială rămân",
-      "summary": "Senatul a aprobat ordonanța fără să-i schimbe conținutul. A adăugat doar data ei și numărul Monitorului Oficial. Rămân amenda de până la 7% din cifra de afaceri, retragerea licențelor la cererea ministerului și interdicția licențelor pe cărbune fără excepții.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; s-au schimbat doar formulele din legea de aprobare",
+      "summary": "Forma adoptată de Senat aprobă ordonanța la fel ca forma inițiatorului; s-au adăugat doar data ordonanței și Monitorul Oficial. Rămân neschimbate retragerea licențelor la cererea ministerului, amenzile de până la 7% și interdicția de reînnoire a licențelor pe cărbune.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Amendă de până la 7% din cifra de afaceri totală, fără minim sau criterii",
+            "text": "Ministerul cere retragerea licenței; ANRE decide în 15 zile, fără audiere sau aviz Transelectrica",
             "major": true,
-            "article": "art. I pct. 7 (art. 20 alin. 2)"
+            "article": "art. I pct. 8 (art. 21 din OUG 108/2022)"
           },
           {
-            "text": "Amenzile operatorilor publici ajung plătite din bugete publice sau din tarifele consumatorilor",
+            "text": "Nu e clar căror unități le-au expirat termenele; ministerul alege ce se închide",
             "major": true,
-            "article": "art. I pct. 7 (art. 20 alin. 2)"
+            "article": "art. I pct. 8 (art. 21 și art. 4 din OUG 108/2022)"
           },
           {
-            "text": "Cererea ministerului obligă practic ANRE să retragă licența în 15 zile, fără audiere",
+            "text": "Licențe termice din cogenerare retrase fără verificarea alternativei de încălzire",
             "major": true,
-            "article": "art. I pct. 8 (art. 21)"
+            "article": "art. I pct. 8 (art. 21 din OUG 108/2022)"
           },
           {
-            "text": "Retragerea licenței poate afecta și termoficarea, fără garanții pentru alimentarea cu căldură",
+            "text": "Licențele pe cărbune nu se reînnoiesc, deși unele unități pot funcționa până în 2030",
             "major": true,
-            "article": "art. I pct. 8 (art. 21)"
+            "article": "art. II din OUG 20/2026"
           },
           {
-            "text": "Interdicția licențelor pe lignit și huilă nu exceptează siguranța sistemului sau termenele PNRR 2030",
+            "text": "Amendă până la 7% din afacerile întregului operator, fără minim sau an de referință",
             "major": true,
-            "article": "art. II"
+            "article": "art. I pct. 7 (art. 20 alin. (2) din OUG 108/2022)"
           },
           {
-            "text": "Din tranșa de 710 MW, doar grupurile Govora 3 și 4 sunt identificate",
-            "major": true,
-            "article": "art. I pct. 2 (art. 4 alin. 1 lit. c)"
-          },
-          {
-            "text": "Nu se spune ce înlocuiește căldura de la Govora pentru Râmnicu Vâlcea",
-            "major": true,
-            "article": "art. I pct. 2 (art. 4 alin. 1 lit. c)"
-          },
-          {
-            "text": "Nu se precizează ce „autorizație valabilă” permite excepția de la interdicție",
+            "text": "Interdicția din art. II rămâne în ordonanță, fără sancțiune și în afara legii decarbonizării",
             "major": false,
-            "article": "art. II"
+            "article": "art. II din OUG 20/2026"
           },
           {
-            "text": "Interdicția e normă separată, neintegrată în OUG 108/2022, și fragmentează reglementarea",
+            "text": "Cererea de retragere se bazează pe monitorizarea PNRR, un document extern legii",
             "major": false,
-            "article": "art. II"
+            "article": "art. I pct. 8 (art. 21 din OUG 108/2022)"
+          },
+          {
+            "text": "Amenzile circulă mai ales între companii de stat și bugetul statului",
+            "major": false,
+            "article": "art. I pct. 7 (art. 20 alin. (2) din OUG 108/2022)"
           }
         ],
-        "good": [],
+        "good": [
+          {
+            "text": "Se abrogă reducerea capacității licențiate, considerată de Comisia Europeană eludarea legii",
+            "major": true,
+            "article": "art. I pct. 1, 3 și 6"
+          }
+        ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:06:32.408Z"
+      "schema": 4,
+      "basis": {
+        "a": "57f6dd1c2d811bcb",
+        "b": "df6df7dafa40ac25",
+        "findings": "9352bcbec47f171c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:30:23.460Z"
     }
   ]
 }

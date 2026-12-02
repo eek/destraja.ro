@@ -1,37 +1,45 @@
 {
   "slug": "plx-63-2026",
   "billId": "PL-x 63/2026",
-  "updatedAt": "2026-10-29T12:30:09.270Z",
+  "updatedAt": "2026-11-30T17:56:02.733Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L615FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Statul poate opri plățile din fondurile agricole UE când auditorii găsesc probleme",
-      "summaryTlDr": "Este o măsură tehnică cerută de Bruxelles. Scopul ei este evitarea corecțiilor financiare, care se plătesc din bugetul național, deci e utilă în principiu. Riscul însă trece pe fermieri: plățile lor pot fi oprite pe baza unor constatări pe care nu le-au putut discuta, iar din textul disponibil nu reies garanții de termen sau de notificare.",
+      "plainTitle": "Plățile din fonduri agricole UE pot fi oprite și tăiate după audituri",
+      "summaryTlDr": "Scopul e legitim: România trebuie să corecteze ce găsesc auditorii, ca să nu piardă bani europeni. Mecanismul e însă scris prea larg: permite sistare fără termen și reduceri fără procedură individuală, fără ca fermierul să fie ascultat, iar costul ajunge la beneficiar chiar când greșeala ține de regulile scrise de autorități.",
       "scores": {
         "agy": 5,
-        "claude": 4,
-        "codex": 4
-      }
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/60/3/se56.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Fonduri agricole UE: plăți oprite și bani ceruți înapoi după audituri",
-      "summaryTlDr": "Lege tehnică, cerută de auditorii Comisiei Europene. Dă statului un temei clar ca să oprească plăți și să recupereze bani dați greșit din fondurile agricole europene. E utilă pentru a evita corecții plătite din buget, dar fermierii pot rămâne cu plăți blocate fără garanții procedurale explicite.",
+      "plainTitle": "Statul poate opri și tăia plățile din fonduri agricole UE când un audit găsește probleme",
+      "summaryTlDr": "Scopul este legitim și cerut de dreptul UE: evitarea corecțiilor financiare. Textul dă însă agențiilor de plăți puterea de a sista și diminua sprijinul fermierilor pe baza unor constatări negociate cu auditorii. Nu are termen, nu cere act motivat, nu prevede o cale clară de contestare și nu impune publicarea constatărilor.",
       "scores": {
-        "agy": 5,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat OUG 79/2025 fără modificări; diferențele față de forma inițială sunt doar de formă",
-      "summary": "Senatul a aprobat ordonanța exact cum a propus-o Guvernul. Acum textul precizează doar data OUG și Monitorul Oficial în care a apărut. Riscurile rămân: plăți oprite pe baza unor constatări de audit nepublice, fără un termen-limită vizibil.",
+      "headline": "Nicio schimbare de fond: Senatul aprobă ordonanța așa cum a venit de la Guvern",
+      "summary": "Senatul a schimbat doar formula de adoptare și a adăugat data și Monitorul Oficial al ordonanței. Regulile despre sistarea și diminuarea plăților către fermieri după audit rămân aceleași, cu aceleași riscuri.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Plăți oprite pe baza unor constatări de audit acceptate intern, fără participarea fermierului",
+            "text": "Plățile pot fi sistate fără termen maxim și fără act motivat comunicat",
             "major": true,
-            "article": "art. unic"
+            "article": "art. 35¹ alin. (2)"
           },
           {
-            "text": "Nu reies durata maximă a suspendării, notificarea motivată și reluarea plății",
+            "text": "Sprijinul se diminuează și pentru cereri depuse înainte de audit, încă neplătite",
             "major": true,
-            "article": "art. unic"
+            "article": "art. 35¹ alin. (3)"
           },
           {
-            "text": "Se aplică tuturor intervențiilor PS 2023-2027 și auditurilor Curții de Conturi, nu doar IS-V-01",
+            "text": "Diminuarea nu trimite la procedura cu proces-verbal și contestație din OUG 66/2011",
             "major": true,
-            "article": "art. unic"
+            "article": "art. 35¹ alin. (3)"
           },
           {
-            "text": "Ordonanța e în vigoare din 19.12.2025, deci mecanismul se aplică deja",
+            "text": "Declanșatorul e acceptarea internă, nepublicată, a constatărilor, fără participarea fermierului",
+            "major": true,
+            "article": "art. 35¹"
+          },
+          {
+            "text": "Autoritatea are interes să accepte constatările; costul corecției trece la beneficiari",
+            "major": true,
+            "article": "art. 35¹"
+          },
+          {
+            "text": "„Data implementării constatărilor” nu este definită",
             "major": false,
-            "article": "art. unic"
+            "article": "art. 35¹ alin. (3)"
           }
         ],
         "good": [
           {
-            "text": "Recuperarea urmează OUG 66/2011, cu constatare, titlu de creanță și drept de contestare",
+            "text": "Recuperarea sumelor plătite necuvenit urmează procedura din OUG 66/2011, cu contestație",
             "major": true,
-            "article": "art. unic"
+            "article": "art. 35¹ alin. (2)"
           },
           {
-            "text": "Nu introduce taxe sau sancțiuni noi",
+            "text": "Reduce riscul ca bugetul de stat să suporte corecții financiare la fondurile UE",
             "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Temei legal explicit pentru oprirea plăților și recuperarea sumelor plătite necuvenit",
-            "major": false,
-            "article": "art. unic"
+            "article": "art. 35¹"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:29:34.134Z"
+      "schema": 4,
+      "basis": {
+        "a": "d89f9f098c0f6833",
+        "b": "09545165abd1efc0",
+        "findings": "77847f091e1d91c8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:26:54.032Z"
     }
   ]
 }

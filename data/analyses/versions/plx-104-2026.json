@@ -1,37 +1,45 @@
 {
   "slug": "plx-104-2026",
   "billId": "PL-x 104/2026",
-  "updatedAt": "2026-10-29T12:35:03.196Z",
+  "updatedAt": "2026-11-30T20:30:24.863Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L579FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Comunele mici pot gestiona câinii fără stăpân împreună sau prin firme specializate",
-      "summaryTlDr": "Lege utilă și practic benignă: permite explicit adăposturile comune și contractarea serviciului pentru comunele fără bani. Problemele țin de redactare: condiția „lipsei de fonduri” e vagă, iar formula „de pe teritoriul național” poate intra în conflict cu piața unică.",
+      "plainTitle": "Comunele mici pot gestiona câinii fără stăpân împreună sau printr-un operator",
+      "summaryTlDr": "Lege benignă și în mare parte declarativă: asocierea primăriilor și delegarea serviciului erau deja posibile. Problemele țin de redactare: condiția vagă „lipsă de fonduri”, un „operator” nedefinit și un termen de 24 de luni care amână chiar facilitatea promisă.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/00/4/se108.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Primăriile mici pot gestiona câinii fără stăpân împreună sau prin firme specializate",
-      "summaryTlDr": "Lege utilă și practic benignă: spune explicit că obligația de a avea un serviciu pentru câinii fără stăpân se poate îndeplini printr-o asociație intercomunitară sau prin contractarea unui operator. Textul e însă scris neglijent: condiții vagi, greșeli de tipar și un termen de 24 de luni greu de explicat.",
+      "plainTitle": "Primăriile mici pot face adăposturi de câini împreună sau pot contracta firme și ONG-uri",
+      "summaryTlDr": "Lege utilă, care spune explicit că o comună fără bani poate gestiona câinii fără stăpân prin asociere sau printr-un operator. Este însă scrisă neglijent: un «va fi» în loc de «poate fi», condiții nedefinite și un termen de 24 de luni care amână chiar ajutorul promis.",
       "scores": {
-        "agy": 3,
+        "agy": 5,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,84 +47,65 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit forma inițiatorului, fără nicio schimbare de fond",
-      "summary": "Senatul a adoptat proiectul tacit, în forma inițială. Textul e identic, cu mici diferențe de scriere. Rămân aceleași probleme: nu se spune cine constată lipsa banilor, formulările se contrazic, operatorii nu au obligații clare, iar aplicarea e amânată 24 de luni.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
+      "summary": "Textul a rămas același. Senatul nu l-a votat, iar proiectul se consideră adoptat tacit în forma inițiatorului. Diferențele sunt doar de redactare (antet, ghilimele, greșeli de tipar), așa că problemele găsite inițial rămân toate.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Lipsa fondurilor sau capacității nu are criterii; nu se spune cine o constată",
-            "major": true,
-            "article": "art. I pct. 1 și 2"
-          },
-          {
-            "text": "„Va fi îndeplinită” prin asociere pare obligatoriu, dar externalizarea „poate fi”: text contradictoriu",
+            "text": "Asocierea pare obligatorie pentru consiliile fără fonduri, contrar formulării permisive din art. 1",
             "major": true,
             "article": "art. I pct. 2 (art. 2 alin. (1¹))"
           },
           {
-            "text": "Operator „de pe teritoriul național” poate exclude firme din alte state UE",
+            "text": "„Operator al serviciilor specializate” nedefinit: pot intra firme fără profil de protecție animală",
             "major": true,
             "article": "art. I pct. 1 și 2"
           },
           {
-            "text": "Nu se spune cine răspunde și cine e sancționat dacă operatorul încalcă legea",
-            "major": true,
-            "article": "art. I pct. 1 și 2"
-          },
-          {
-            "text": "Operatorul nu e obligat să aibă adăpost autorizat sanitar-veterinar",
-            "major": true,
-            "article": "art. I pct. 1 și 2"
-          },
-          {
-            "text": "La art. 2 contează doar lipsa banilor, la art. 1 și lipsa capacității",
-            "major": false,
-            "article": "art. I pct. 2 (art. 2 alin. (1¹))"
-          },
-          {
-            "text": "Textul ar putea sugera că UAT-urile cu bani nu se pot asocia în ADI",
-            "major": false,
-            "article": "art. I pct. 1 și 2"
-          },
-          {
-            "text": "Amânarea cu 24 de luni n-are logică și poate părea păsuire de la obligații",
-            "major": false,
-            "article": "art. II"
-          },
-          {
-            "text": "Erori de redactare: lipsește cuvântul „legi” la art. II; „territoriul”, „fară”, „fâră”",
-            "major": false,
-            "article": "art. I și art. II"
-          }
-        ],
-        "good": [
-          {
-            "text": "UAT-urile fără bani sau capacitate pot îndeplini obligația asociindu-se într-o ADI",
+            "text": "Nu se spune cine constată lipsa fondurilor sau capacității, nici după ce criterii",
             "major": true,
             "article": "art. I pct. 1 (art. 1 alin. (1²))"
           },
           {
-            "text": "Serviciul de gestionare a câinilor poate fi externalizat către un operator specializat",
-            "major": true,
+            "text": "Condițiile de adăpost din anexa nr. 1 nu sunt reluate expres pentru operatori",
+            "major": false,
             "article": "art. I pct. 1 și 2"
           },
           {
-            "text": "Mecanismul acoperă și consiliile județene, locale și Consiliul General al Municipiului București",
-            "major": true,
-            "article": "art. I pct. 2 (art. 2 alin. (1¹))"
+            "text": "Termenul de 24 de luni amână facilitatea; poate părea păsuire pentru obligațiile actuale",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Text incomplet: lipsește cuvântul „legi” din „prevederile prezentei”",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "good": [
+          {
+            "text": "Asocierea în ADI sau externalizarea devin explicit permise pentru UAT-urile fără resurse",
+            "major": false,
+            "article": "art. I pct. 1 (art. 1 alin. (1²))"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 7,
+        "added": 8,
         "removed": 7,
-        "same": 0.13
+        "same": 0.27
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:34:43.927Z"
+      "schema": 4,
+      "basis": {
+        "a": "e5dc0efb237b24f2",
+        "b": "d6f3858508c0caa0",
+        "findings": "22c4825012686783",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:52:15.161Z"
     }
   ]
 }

@@ -1,7 +1,11 @@
 {
   "slug": "plx-103-2026",
   "billId": "PL-x 103/2026",
-  "updatedAt": "2026-10-29T12:35:03.195Z",
+  "updatedAt": "2026-11-30T21:21:00.022Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Jandarmi la Urgențe, dacă spitalul îi cere și îi plătește",
-      "summaryTlDr": "Intenția e bună, dar efectul juridic e slab. Legea nu trimite jandarmi în UPU, ci doar permite spitalelor să îi ceară și să îi plătească, după reguli pe care le va scrie Guvernul, fără niciun termen. Riscul e mic, însă textul are o contradicție internă și lasă totul pe seama unei hotărâri de Guvern.",
+      "plainTitle": "Jandarmi la Urgențe, la cererea spitalului și pe banii lui",
+      "summaryTlDr": "Scopul e legitim și util: siguranța medicilor și a pacienților din UPU. Textul nu obligă însă pe nimeni: spitalul cere și plătește, iar totul depinde de o hotărâre de Guvern fără termen. Riscul e scăzut, dar redactarea trebuie corectată.",
       "scores": {
         "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/00/3/se107.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Jandarmi la Urgențe, la cererea spitalului și pe banii lui",
-      "summaryTlDr": "Lege bine intenționată și practic inofensivă: nu trimite automat jandarmi în UPU, ci doar permite spitalelor să-i ceară și să-i plătească. Slăbiciunea ei este că lasă totul pe seama unei hotărâri de Guvern și nu spune cât costă, din ce buget se plătește și ce se întâmplă dacă Jandarmeria nu are oameni.",
+      "plainTitle": "Spitalele pot cere jandarmi la Urgențe, dar plătesc din bugetul lor",
+      "summaryTlDr": "Este o lege benignă, cu scop legitim: protejarea medicilor din UPU și CPU. Redactarea e însă vagă. Paza cu jandarmi devine o opțiune plătită de spital, nu o protecție garantată, iar textul nu spune clar cine plătește, cât și când se adoptă hotărârea de Guvern.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițială, fără nicio modificare de fond",
-      "summary": "Textul adoptat de Senat este identic cu cel inițial, fiind adoptat tacit. Rămân problemele: paza cu jandarmi la urgențe este opțională și plătită de spital, iar alin. (1) pare să o facă obligatorie.",
+      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio schimbare de fond",
+      "summary": "Textul adoptat de Senat este identic cu cel al inițiatorului. Sănătatea se adaugă la domeniile cu obiective păzite de jandarmi, iar UPU/CPU din spitalele de urgență pot cere pază plătită. Problemele rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Contradicție: alin. (1) face paza obligatorie, alin. (3¹) o face opțională pentru urgențe",
+            "text": "Paza la UPU/CPU e facultativă și plătită, nu obligatorie",
             "major": true,
-            "article": "art. unic pct. 1-2 (art. 6 alin. (1) și (3¹))"
+            "article": "art. 6 alin. (3¹)"
           },
           {
-            "text": "Paza UPU/CPU e plătită de spital, fără sursă de finanțare prevăzută",
+            "text": "Spitalele publice plătesc paza din bugetul propriu, dacă Guvernul nu le scutește",
             "major": true,
-            "article": "art. unic pct. 2 (art. 6 alin. (3¹))"
+            "article": "art. 6 alin. (3¹)"
           },
           {
-            "text": "Domeniul „sănătate” adăugat generic; obiectivele concrete vor fi stabilite ulterior prin HG",
+            "text": "CPU din spitale municipale sau orășenești fără statut de urgență par excluse",
             "major": true,
-            "article": "art. unic pct. 1 (art. 6 alin. (1))"
+            "article": "art. 6 alin. (3¹)"
           },
           {
-            "text": "CPU din spitale fără statut de spital de urgență pot rămâne neacoperite",
+            "text": "Psihiatria și alte zone cu violență frecventă rămân neacoperite",
             "major": true,
-            "article": "art. unic pct. 2 (art. 6 alin. (3¹))"
+            "article": "art. 6 alin. (3¹)"
           },
           {
-            "text": "Tarifele și procedura lăsate integral pe seama unei HG, fără termen de adoptare",
+            "text": "Nu reiese ce stabilește HG: paza, lista unităților sau costul",
             "major": false,
-            "article": "art. unic pct. 2 (art. 6 alin. (3¹))"
+            "article": "art. 6 alin. (3¹)"
           },
           {
-            "text": "UPU/CPU nu au personalitate juridică; nu e clar cine face cererea",
+            "text": "Fără termen pentru HG, legea poate rămâne neaplicată",
             "major": false,
-            "article": "art. unic pct. 2 (art. 6 alin. (3¹))"
+            "article": "art. 6 alin. (3¹)"
           },
           {
-            "text": "Nicio estimare a costurilor pentru spitale și a numărului de jandarmi necesari",
+            "text": "Adăugarea sănătății nu schimbă nimic în spitale fără o HG nouă",
             "major": false,
-            "article": null
+            "article": "art. 6 alin. (1)"
+          },
+          {
+            "text": "Două regimuri paralele, necorelate: pază obligatorie și pază la cerere, plătită",
+            "major": false,
+            "article": "art. 6 alin. (1) și (3¹)"
+          },
+          {
+            "text": "Dacă e nevoie de HG pentru fiecare cerere, procedura devine mai lentă",
+            "major": false,
+            "article": "art. 6 alin. (3¹)"
           }
         ],
         "good": [
           {
-            "text": "Spitalele pot cere pază cu jandarmi pentru unitățile de primiri urgențe",
+            "text": "Sănătatea intră între domeniile cu obiective păzite obligatoriu de jandarmi",
             "major": true,
-            "article": "art. unic pct. 2 (art. 6 alin. (3¹))"
+            "article": "art. 6 alin. (1)"
+          },
+          {
+            "text": "UPU și CPU din spitalele de urgență pot cere pază cu jandarmi",
+            "major": true,
+            "article": "art. 6 alin. (3¹)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 5,
-        "same": 0.14
+        "added": 4,
+        "removed": 3,
+        "same": 0.56
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:34:00.680Z"
+      "schema": 4,
+      "basis": {
+        "a": "c2b2117f5a03bcf4",
+        "b": "9312705664e4b6a4",
+        "findings": "8e3d1d6029e59835",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:34:27.617Z"
     }
   ]
 }

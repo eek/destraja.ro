@@ -1,7 +1,7 @@
 {
   "slug": "plx-483-2026",
   "billId": "Pl-x 483/2026",
-  "updatedAt": "2026-11-11T13:55:50.960Z",
+  "updatedAt": "2026-11-30T22:09:55.934Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/400/80/3/pl540.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Directorii și inspectorii școlari predau din nou mai puține ore",
-      "summaryTlDr": "Este o lege tehnică, în mare parte benignă. Anulează o măsură de austeritate din 2025 și readuce regula din legea educației, cu mai multă claritate. Punctele slabe sunt costul bugetar nedeclarat, lipsa unei dispoziții tranzitorii și câteva noțiuni vagi.",
+      "plainTitle": "Directorii de școli și inspectorii predau din nou mai puține ore, ca să aibă timp de conducere",
+      "summaryTlDr": "Lege deja în vigoare, în esență tehnică și rezonabilă. Anulează tăierea de degrevare din pachetul fiscal din 2025 și trece în legea educației un plafon clar al orelor de predare pentru directori și inspectori. Minusurile sunt un cost bugetar necalculat și o excepție ambiguă pentru școlile izolate.",
       "scores": {
-        "agy": 4,
+        "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl483_cd483_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Directorii și inspectorii școlari revin la mai puține ore de predare",
-      "summaryTlDr": "Legea este în mare parte o corecție tehnică. Anulează măsura de austeritate din 2025 care îi obliga pe directori să predea mult mai mult și mută în legea educației interdicția plății cu ora. Punctul slab este Art. II: amână cu un an o prevedere indicată doar prin număr, fără nicio justificare.",
+      "plainTitle": "Directorii și inspectorii școlari predau din nou mai puține ore",
+      "summaryTlDr": "Legea anulează măsura de austeritate din 2025 care îi obliga pe directori să predea mai mult. Revine regimul de degrevare din legea educației, cu un plafon de 40% pentru orele predate. Este o lege sectorială, în mare parte benignă. Problemele sunt o formulare ambiguă a plafonului, impactul bugetar nefinanțat explicit și o prorogare de termen adăugată pe parcurs, al cărei conținut nu reiese din text.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -45,13 +49,15 @@
       "source": "senat.ro",
       "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Directorii și inspectorii școlari predau iar mai puține ore (plus o amânare strecurată în text)",
-      "summaryTlDr": "Scopul e rezonabil: directorii și inspectorii scapă de norma de predare mărită în 2025 ca măsură de economie, ceea ce le lasă timp pentru conducerea școlilor. Problemele țin de forma legii: un cost bugetar fără sursă de finanțare în text, o amânare de termen (art. II) care nu spune ce amână și intrarea în vigoare în 3 zile, prin derogare de la regula de stabilitate din chiar legea educației.",
+      "plainTitle": "Directorii și inspectorii școlari predau din nou mai puține ore",
+      "summaryTlDr": "Este o lege de organizare a școlii, fără capcane pentru cetățeni: anulează tăierea din 2025 a degrevării directorilor și inspectorilor și mută în legea educației interdicția de a lua ore plătite în plus. Rămân trei neclarități: costul, care nu e finanțat explicit, excepția vagă pentru „zone izolate” și un articol adăugat pe parcurs, care amână un termen fără să spună care.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
+        "agy": 5,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,12 +65,12 @@
       "from": "initiator",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Camera a adăugat amânarea până în 2027 a unui termen din legea învățământului, fără să spună care",
-      "summary": "Acum legea amână până la 1 septembrie 2027 o prevedere din legea învățământului, fără să spună care, și intră în vigoare în 3 zile în loc de 5, prin derogare. Excepția de la interdicția plății cu ora se restrânge la zone izolate geografic și lingvistic.",
+      "headline": "Camera a adăugat amânarea până în 2027 a unui termen din legea învățământului, fără să spună ce amână",
+      "summary": "Camera a adăugat un articol care amână până la 1 septembrie 2027 un termen din legea învățământului, fără să spună ce anume. A restrâns plata cu ora a degrevaților la zone „izolate geografic și lingvistic”, încă nedefinite, și a scurtat intrarea în vigoare la 3 zile.",
       "changes": [
         {
-          "title": "Amânare până în 2027 a unui termen nenumit",
-          "text": "Art. II nou prorogă până la 1 septembrie 2027 termenul din art. 248 alin. (23) din Legea 198/2023. Textul nu spune ce prevedere se amână, iar Expunerea de motive nu explică măsura.",
+          "title": "Camera a adăugat amânarea unui termen până în 2027",
+          "text": "Art. II, nou, amână până la 1 septembrie 2027 termenul din art. 248 alin. (23) al Legii 198/2023. Nu era în forma inițiatorului, iar textul nu spune ce obligație sau drept se amână.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. II",
@@ -74,24 +80,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Legea intră în vigoare în 3 zile, nu 5",
-          "text": "Art. IV scurtează intrarea în vigoare de la 5 la 3 zile și derogă expres de la art. 10 alin. (2) din Legea 198/2023. Rămâne și mai puțin timp pentru refacerea încadrărilor în timpul anului școlar.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. IV",
-          "before": "Art. III.- Prevederile prezentei legi intră în vigoare la 5 zile de la data publicării în Monitorul Oficial al României, Partea I.",
-          "after": "Art. IV. – Prin derogare de la prevederile art. 10 alin. (2) din Legea învățământului preuniversitar nr. 198/2023, cu modificările și completările ulterioare, prezenta lege intră în vigoare la 3 zile de la data publicării în Monitorul Oficial al României, Partea I.",
+          "title": "Excepția pentru plata cu ora se restrânge",
+          "text": "Art. 208 alin. (11²): inițial, plata cu ora era permisă în școli din „zone izolate”; acum doar în zone „izolate geografic și lingvistic”, se pare cumulativ. Art. 208 nu definește aceste zone.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. I pct. 2",
+          "before": "(11²) Prin excepție de la prevederile alin. (11¹), se poate aproba efectuarea de activități în regim de plata cu ora, în unități de învățământ preuniversitar din zone izolate, cu aprobarea consiliului de administrație al inspectoratului școlar județean.",
+          "after": "(11²) Prin excepție de la prevederile alin. (11¹), se poate aproba efectuarea de activități în regim de plată cu ora, în unități de învățământ preuniversitar din zone izolate geografic și lingvistic, cu aprobarea consiliului de administrație al inspectoratului școlar județean.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Excepția pentru zone izolate devine mai restrânsă",
-          "text": "Art. I pct. 2 (alin. 11²) permite plata cu ora pentru personalul degrevat doar în zone izolate „geografic și lingvistic”, nu în orice zonă izolată. Noțiunea rămâne însă fără definiție sau criterii.",
-          "effect": "mai_bine",
+          "title": "Legea intră în vigoare mai repede, în 3 zile",
+          "text": "Art. IV: intrarea în vigoare scade de la 5 la 3 zile după publicare și se face explicit prin derogare de la art. 10 alin. (2) din Legea 198/2023, care nu era menționat inițial.",
+          "effect": "neutru",
           "major": false,
-          "article": "art. I pct. 2 (art. 208 alin. 11²)",
-          "before": "în unități de învățământ preuniversitar din zone izolate, cu aprobarea consiliului de administrație al inspectoratului școlar județean.",
-          "after": "în unități de învățământ preuniversitar din zone izolate geografic și lingvistic, cu aprobarea consiliului de administrație al inspectoratului școlar județean.",
+          "article": "art. IV",
+          "before": "Art. III.- Prevederile prezentei legi intră în vigoare la 5 zile de la data publicării în Monitorul Oficial al României, Partea I.",
+          "after": "Art. IV. – Prin derogare de la prevederile art. 10 alin. (2) din Legea învățământului preuniversitar nr. 198/2023, cu modificările și completările ulterioare, prezenta lege intră în vigoare la 3 zile de la data publicării în Monitorul Oficial al României, Partea I.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -99,56 +105,66 @@
       "remaining": {
         "problems": [
           {
-            "text": "Predarea personalului degrevat plafonată la 40%: degrevare mult peste limitele din art. LIX",
+            "text": "Plafonul de 40% pare să vizeze partea degrevată, nu orele de predare",
             "major": true,
-            "article": "art. I pct. 1 (art. 208 alin. 11)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Abrogarea art. LIX elimină plafoanele de 30% și 50% pentru directori și inspectori",
+            "text": "Costul orelor preluate de alți profesori nu este cuantificat",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Procentele efective de degrevare nu sunt în lege, le stabilește ordinul ministrului",
+            "text": "Zonele „izolate geografic și lingvistic” nu sunt definite; ISJ-urile pot aplica diferit",
             "major": true,
-            "article": "art. I pct. 1 (art. 208 alin. 11)"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "Degrevare plătită public pentru desemnați sindicali, fără număr maxim sau plafon clar",
-            "major": true,
-            "article": "art. I pct. 1 (art. 208 alin. 11)"
-          },
-          {
-            "text": "Zonele izolate geografic și lingvistic nu au definiție, criterii sau plafon de ore",
+            "text": "Alin. (11) diferă de forma în vigoare după Legea 182/2026, mai clară",
             "major": false,
-            "article": "art. I pct. 2 (art. 208 alin. 11²)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Se amână un termen din legea învățământului fără a spune ce prevedere",
+            "text": "Amânarea din art. II nu spune ce obligație sau drept se amână",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Intrare în vigoare în 3 zile, fără dispoziții tranzitorii, în timpul anului școlar",
+            "text": "Nu există criterii pentru aprobarea excepției de consiliul de administrație al ISJ",
             "major": false,
-            "article": "art. IV"
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Cât predă concret un degrevat decide ordinul ministrului, nu legea",
+            "major": false,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Nu reiese dacă există fișă financiară și punctul de vedere al Guvernului",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Personalul degrevat nu mai poate fi plătit cu ora sau prin cumul",
+            "text": "Se abrogă limitele din 2025 la degrevarea directorilor și inspectorilor generali",
             "major": true,
-            "article": "art. I pct. 2 (art. 208 alin. 11¹)"
+            "article": "art. III"
           },
           {
-            "text": "Excepția de la interdicție cere aprobarea consiliului de administrație al ISJ",
-            "major": false,
-            "article": "art. I pct. 2 (art. 208 alin. 11²)"
+            "text": "Degrevații nu pot fi plătiți suplimentar cu ora sau prin cumul",
+            "major": true,
+            "article": "art. I pct. 2"
           },
           {
-            "text": "Atribuțiile desemnaților sindicali degrevați trebuie stabilite prin ordinul ministrului",
+            "text": "Normele de degrevare se elaborează prin consultarea federațiilor sindicale reprezentative",
             "major": false,
-            "article": "art. I pct. 1 (art. 208 alin. 11)"
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Intrarea în vigoare derogă explicit de la art. 10 alin. (2) din Legea 198/2023",
+            "major": false,
+            "article": "art. IV"
           }
         ],
         "partial": false
@@ -160,31 +176,26 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:54:46.353Z"
+      "basis": {
+        "a": "10fc5507e3066cc4",
+        "b": "70e32c41e759bf37",
+        "findings": "dc149a8fa5143ce8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:21:53.458Z"
     },
     {
       "from": "camera",
       "to": "senat",
-      "direction": "la_fel",
-      "headline": "Conducerea inspectoratelor școlare poate preda cel mult 30% din normă, iar limita de 40% e formulată clar",
-      "summary": "Acum limita de 40% privește clar orele de predare ale celor degrevați parțial. Pentru conducerea inspectoratelor scade la 30%, cu rotunjire în minus. Rămân problemele: zone izolate nedefinite, degrevări sindicale fără plafon, termen prorogat neexplicat.",
+      "direction": "mai_putin_riscant",
+      "headline": "Plafonul de predare pentru degrevați devine clar: 40% din normă, 30% la conducerea inspectoratelor",
+      "summary": "Acum legea spune clar că cei din conducere, îndrumare și control degrevați parțial predau cel mult 40% din normă (30% la conducerea inspectoratelor), cu rotunjire în jos. Inițial textul era ambiguu. Restul proiectului a rămas neschimbat.",
       "changes": [
         {
-          "title": "Conducerea inspectoratelor poate preda cel mult 30%",
-          "text": "Art. 208 alin. (11): pentru conducerea inspectoratelor școlare, plafonul de predare scade de la 40% la 30% din normă. Degrevarea lor poate fi deci mai mare decât a directorilor de școli.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. I pct. 1 (art. 208 alin. 11)",
-          "before": "Obligațiile de predare-învățare-evaluare și de practică pedagogică aferente normei didactice degrevate nu pot depăși 40% din norma didactică.",
-          "after": "nu poate depăși 40% din norma didactică prevăzută de art.207 alin.(4), respectiv 30% în cazul personalului didactic de conducere din inspectoratele școlare.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Limita de 40% se aplică clar celor degrevați parțial",
-          "text": "Art. 208 alin. (11): inițial, limita de 40% privea neclar obligațiile „aferente normei degrevate”. Acum privește norma de predare a celor degrevați parțial, raportată la art. 207 alin. (4).",
+          "title": "Plafonul de predare vizează clar norma celui degrevat",
+          "text": "Art. I pct. 1: inițial, plafonul de 40% părea să vizeze partea degrevată; acum limitează clar predarea celor din conducere, îndrumare și control degrevați parțial la 40% din norma de bază.",
           "effect": "mai_bine",
-          "major": false,
+          "major": true,
           "article": "art. I pct. 1 (art. 208 alin. 11)",
           "before": "Obligațiile de predare-învățare-evaluare și de practică pedagogică aferente normei didactice degrevate nu pot depăși 40% din norma didactică.",
           "after": "pentru personalul didactic de conducere, de îndrumare și control degrevat parțial nu poate depăși 40% din norma didactică prevăzută de art.207 alin.(4)",
@@ -192,9 +203,20 @@
           "afterAbsent": false
         },
         {
-          "title": "Orele fracționare se rotunjesc în jos",
-          "text": "Art. 208 alin. (11): fracțiunile de oră rezultate din procente se rotunjesc în minus. La o normă de 18 ore, înseamnă cel mult 7 ore de predare (40%) sau 5 ore (30%).",
+          "title": "Conducerea inspectoratelor poate preda cel mult 30% din normă",
+          "text": "Art. I pct. 1 introduce un plafon separat, mai strict: conducerea inspectoratelor școlare poate preda cel mult 30% din normă, față de 40% pentru ceilalți degrevați parțial.",
           "effect": "neutru",
+          "major": true,
+          "article": "art. I pct. 1 (art. 208 alin. 11)",
+          "before": null,
+          "after": "respectiv 30% în cazul personalului didactic de conducere din inspectoratele școlare.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Orele fracționare se rotunjesc în jos",
+          "text": "Art. I pct. 1: fracțiunile de oră rezultate din procente se rotunjesc în minus; la o normă de 18 ore, un director predă cel mult 7 ore, nu 7,2. Calculul devine unitar.",
+          "effect": "mai_bine",
           "major": false,
           "article": "art. I pct. 1 (art. 208 alin. 11)",
           "before": null,
@@ -206,51 +228,46 @@
       "remaining": {
         "problems": [
           {
-            "text": "„Zone izolate geografic și lingvistic” nedefinite, fără criterii sau plafon de ore",
+            "text": "„Zone izolate geografic și lingvistic” nedefinite; neclar dacă ambele condiții sunt obligatorii",
             "major": true,
             "article": "art. I pct. 2 (art. 208 alin. 11²)"
           },
           {
-            "text": "Degrevare pentru delegați sindicali fără plafon numeric, stabilită doar prin ordin",
-            "major": true,
-            "article": "art. I pct. 1 (art. 208 alin. 11)"
-          },
-          {
-            "text": "Sindicatele sunt consultate la normele care îi privesc pe propriii delegați",
+            "text": "Consiliul inspectoratului aprobă excepția fără criterii, inclusiv pentru propria conducere",
             "major": false,
-            "article": "art. I pct. 1 (art. 208 alin. 11)"
+            "article": "art. I pct. 2 (art. 208 alin. 11²)"
           },
           {
-            "text": "Fără minim de predare: ordinul ministrului poate acorda și degrevare totală",
+            "text": "Prorogarea din art. II nu spune ce obligație se amână",
             "major": false,
-            "article": "art. I pct. 1 (art. 208 alin. 11)"
+            "article": "art. II"
           },
           {
-            "text": "Prorogare neexplicată: nu spune ce amână, lipsește din expunerea de motive",
+            "text": "Prorogarea a fost adăugată pe parcurs, în afara obiectului inițial al propunerii",
             "major": false,
             "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Interdicția plății cu ora și a cumulului pentru degrevați trece în legea educației",
+            "text": "Plafon clar de predare pentru degrevați parțial, cu rotunjire în jos",
+            "major": true,
+            "article": "art. I pct. 1 (art. 208 alin. 11)"
+          },
+          {
+            "text": "Abrogă plafonul temporar de degrevare din legea fiscal-bugetară 141/2025",
+            "major": true,
+            "article": "art. III"
+          },
+          {
+            "text": "Interdicția plății cu ora pentru degrevați devine regulă stabilă în legea educației",
             "major": true,
             "article": "art. I pct. 2 (art. 208 alin. 11¹)"
           },
           {
-            "text": "Plafon de predare clar: 40% pentru degrevați parțial, 30% la inspectorate",
-            "major": true,
-            "article": "art. I pct. 1 (art. 208 alin. 11)"
-          },
-          {
-            "text": "Excepția privește doar plata cu ora, nu cumulul, și cere aprobarea CA",
+            "text": "Intră în vigoare la începutul anului școlar, prin derogare justificată de calendar",
             "major": false,
-            "article": "art. I pct. 2 (art. 208 alin. 11²)"
-          },
-          {
-            "text": "Rotunjirea în minus a fracțiunilor de oră evită interpretări diferite",
-            "major": false,
-            "article": "art. I pct. 1 (art. 208 alin. 11)"
+            "article": "art. IV"
           }
         ],
         "partial": false
@@ -262,7 +279,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:55:50.960Z"
+      "basis": {
+        "a": "70e32c41e759bf37",
+        "b": "f4f13b370560c020",
+        "findings": "a30fd134f5d6d8f2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:23:00.797Z"
     }
   ]
 }

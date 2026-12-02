@@ -1,22 +1,28 @@
 {
   "slug": "plx-609-2026",
   "billId": "PL-x 609/2026",
-  "updatedAt": "2026-10-29T13:19:16.634Z",
+  "updatedAt": "2026-12-01T00:20:46.204Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L513FG.PDF",
       "source": "senat.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
       "plainTitle": "2029 devine „Anul Doina Cornea”, la 100 de ani de la nașterea disidentei",
-      "summaryTlDr": "Lege simbolică și inofensivă. Declară 2029 „Anul Doina Cornea” și permite instituțiilor să organizeze evenimente, fără să oblige pe nimeni, fără taxe și fără sancțiuni. Singurul defect real e tehnic: art. 5 o pune în vigoare „la data publicării”, ceea ce contrazice art. 78 din Constituție.",
+      "summaryTlDr": "Lege comemorativă benignă, fără obligații, taxe sau sancțiuni, care onorează o figură centrală a disidenței anticomuniste. Riscul e aproape nul. Singura îmbunătățire utilă este precizarea regulilor de finanțare din art. 3.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 1,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 1.3,
       "riskLevel": "green",
-      "plainTitle": "2029 devine „Anul Doina Cornea”, la 100 de ani de la nașterea disidentei",
-      "summaryTlDr": "Lege simbolică și inofensivă: nu impune nimănui obligații, taxe sau sancțiuni, doar permite instituțiilor să organizeze evenimente. Singura lipsă reală este că nu spune de unde vin banii dacă statul alege să finanțeze ceva.",
+      "plainTitle": "2029 devine „Anul Doina Cornea”, la 100 de ani de la nașterea disidentei anticomuniste",
+      "summaryTlDr": "Este o lege simbolică și benignă: nu impune nicio obligație, taxă sau sancțiune și nu alocă direct bani. Riscul este practic nul. Singura slăbiciune este caracterul aproape exclusiv declarativ, deoarece toate articolele permit, dar nu cer nimic.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 1,
-        "codex": 2
-      }
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,12 +47,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat neschimbat conținutul; a dispărut doar articolul despre intrarea în vigoare",
-      "summary": "Acum legea are aceleași prevederi ca inițial: declară 2029 „Anul Doina Cornea” și doar permite instituțiilor să organizeze sau să sprijine evenimente. A dispărut doar articolul despre intrarea în vigoare la publicare. Pentru cetățeni și firme nu se schimbă nimic.",
+      "headline": "Doar modificări de formă: Senatul a scos articolul despre intrarea în vigoare, fondul legii e același",
+      "summary": "Senatul a păstrat neschimbate articolele despre „Anul Doina Cornea” 2029. A scos doar articolul care spunea că legea intră în vigoare la publicare și a ajustat formula de adoptare. Pentru cetățeni și firme nu apare nicio obligație nouă și nu dispare niciuna.",
       "changes": [
         {
-          "title": "A dispărut articolul despre intrarea în vigoare",
-          "text": "Art. 5 din forma inițiatorului, care punea legea în vigoare la data publicării în Monitorul Oficial, nu mai apare în forma adoptată de Senat. Art. 1–4 sunt identice, cu diferențe doar de redactare.",
+          "title": "Dispare articolul despre data intrării în vigoare",
+          "text": "Senatul a eliminat art. 5 din forma inițiatorului. Fără el se aplică regula generală: legea intră în vigoare la 3 zile de la publicarea în Monitorul Oficial.",
           "effect": "neutru",
           "major": false,
           "article": "art. 5",
@@ -52,39 +60,50 @@
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
+        },
+        {
+          "title": "Formula de adoptare arată votul Senatului",
+          "text": "Mențiunea finală arată acum adoptarea de către Senat, la 21 septembrie 2026, cu trimitere doar la art. 76 alin. (2) din Constituție (lege ordinară). Este o schimbare procedurală.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 alin. (1) și art. 76 alin. (2) din Constituția României, republicată.",
+          "after": "Acest proiect de lege a fost adoptat de Senat în ședința din 21 septembrie 2026, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.",
+          "beforeAbsent": false,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Sprijinul financiar public nu are sursă de finanțare, plafon sau limita fondurilor aprobate",
+            "text": "Sprijin financiar permis fără limită bugetară și fără procedură de finanțare nerambursabilă",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "„Alte instituții publice” pot finanța, fără ca legea să spună care",
             "major": false,
             "article": "art. 3"
           },
           {
-            "text": "Nu există procedură de acordare, deci banii pot fi alocați discreționar, inclusiv ONG-urilor",
+            "text": "Nicio autoritate coordonatoare și niciun calendar; comemorarea poate rămâne declarativă",
             "major": false,
-            "article": "art. 3"
-          },
-          {
-            "text": "Niciun minister coordonator sau program național; anul poate rămâne doar pe hârtie",
-            "major": false,
-            "article": null
+            "article": "art. 2"
           }
         ],
         "good": [
           {
-            "text": "Legea nu impune obligații, taxe, avize sau sancțiuni cetățenilor, firmelor ori instituțiilor",
+            "text": "Nicio obligație, taxă sau sancțiune pentru cetățeni ori firme; totul e permisiv",
             "major": true,
-            "article": "art. 2–4"
+            "article": "art. 2"
           },
           {
-            "text": "Art. 1 doar denumește anul 2029, fără drepturi sau obligații noi",
+            "text": "Anul comemorativ e strict simbolic, fără zi liberă sau efecte juridice",
             "major": false,
             "article": "art. 1"
           },
           {
-            "text": "SRTV și SRR decid singure dacă difuzează emisiuni, cu autonomia respectată",
+            "text": "SRTV și SRR decid liber emisiunile, cu respectarea independenței editoriale",
             "major": false,
             "article": "art. 4"
           }
@@ -92,13 +111,19 @@
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 7,
-        "same": 0
+        "added": 3,
+        "removed": 4,
+        "same": 0.57
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:14:24.886Z"
+      "schema": 4,
+      "basis": {
+        "a": "01d984f854617f65",
+        "b": "8ba77e02560137f1",
+        "findings": "5fdd6115691866e0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:57:29.308Z"
     }
   ]
 }

@@ -1,22 +1,28 @@
 {
   "slug": "plx-82-2026",
   "billId": "PL-x 82/2026",
-  "updatedAt": "2026-10-29T12:32:55.262Z",
+  "updatedAt": "2026-11-30T19:15:11.452Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L611FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Hărțuirea la muncă: definiție nouă, obligații pentru toți angajatorii și amenzi de până la 50.000 lei",
-      "summaryTlDr": "Lege necesară, care aliniază Codul muncii la Convenția OIM 190 și dă victimelor hărțuirii instrumente pe care acum nu le au. Problemele apar la punerea în practică: definiții vagi, amenzi de minimum 30.000 lei pentru „toate măsurile necesare”, aceleași pentru 2 sau 2.000 de salariați, și autocontrol în armată, poliție și servicii.",
+      "plainTitle": "Reguli noi contra hărțuirii și violenței la locul de muncă, cu amenzi mari pentru angajatori",
+      "summaryTlDr": "Lege utilă, care aduce în Codul muncii Convenția OIM nr. 190: prevenție, protecția celor care reclamă și zile libere plătite pentru victime. Redactarea e problema: definiția nu conține cuvântul „inacceptabile”, iar o obligație vagă se amendează fix cu 30.000–50.000 lei, ceea ce lovește imprevizibil mai ales firmele mici.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Hărțuirea la muncă, interzisă explicit: obligații noi pentru toți angajatorii și amenzi de până la 50.000 lei",
-      "summaryTlDr": "Lege necesară, care aduce în Codul muncii Convenția OIM 190 ratificată de România și umple un gol real de protecție pentru victime. Execuția e slabă: obligații vagi («toate măsurile necesare») sancționate cu 30.000–50.000 lei, aceeași amendă pentru o microfirmă și pentru o corporație.",
+      "plainTitle": "Codul muncii: hărțuirea și violența la serviciu, interzise oriunde ai legătură cu munca, inclusiv online și pe drumul spre job",
+      "summaryTlDr": "Este o lege necesară și în mare parte bună, care aplică Convenția OIM nr. 190, ratificată prin Legea nr. 69/2024. Are însă definiții foarte largi, obligații vagi sancționate cu amenzi fixe de 30.000-50.000 lei, egale pentru o firmă cu un angajat și pentru o multinațională, și o abrogare care încurcă regimul hărțuirii discriminatorii.",
       "scores": {
         "agy": 5,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,72 +47,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Definiția hărțuirii cere acum comportamente „inacceptabile”, ca în Convenția OIM 190",
-      "summary": "Acum hărțuirea cere comportamente „inacceptabile”, iar lista locurilor și a autorilor acoperiți (inclusiv conducerea firmei) e mai largă. Rămân: amenda de 30.000–50.000 lei fără măsuri clare, zilele libere decise de angajator, responsabilul anti-hărțuire și la firme cu un salariat.",
+      "headline": "Hărțuirea la muncă se limitează la comportamente „inacceptabile” și acoperă și conducerea angajatorului",
+      "summary": "Senatul a limitat definiția violenței și hărțuirii la comportamente „inacceptabile”, a inclus conducerea angajatorului și a păstrat regimul hărțuirii discriminatorii. Au rămas amenzile de 30.000–50.000 lei, obligațiile vagi și zilele libere fără minim.",
       "changes": [
         {
-          "title": "Hărțuire înseamnă acum doar comportament „inacceptabil”",
-          "text": "Art. 5 alin. (5¹) cere acum comportamente „inacceptabile”, ca în Convenția OIM 190, și precizează că interdicția se aplică și fără legătură cu un criteriu de discriminare.",
+          "title": "Hărțuirea, limitată la comportamente „inacceptabile”",
+          "text": "Art. 5 alin. (5¹) adaugă calificativul „inacceptabile” din Convenția OIM nr. 190, deci nu orice comportament neplăcut mai e hărțuire. Faptele izolate și prejudiciul doar posibil rămân acoperite.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 5 alin. (5¹)",
-          "before": "Violența și hărțuirea în domeniul raporturilor de muncă sunt interzise și se referă la comportamente și practici sau amenințări cu comportamente și practici, indiferent dacă au loc în mod izolat sau repetat",
-          "after": "Violența și hărțuirea în domeniul raporturilor de muncă sunt interzise, indiferent dacă au sau nu legătură cu un criteriu de discriminare, și se referă la comportamente și practici inacceptabile sau amenințări cu comportamente și practici inacceptabile",
+          "before": "se referă la comportamente și practici sau amenințări cu comportamente și practici, indiferent dacă au loc în mod izolat sau repetat",
+          "after": "se referă la comportamente și practici inacceptabile sau amenințări cu comportamente și practici inacceptabile, indiferent dacă au loc în mod izolat sau repetat",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Și membrii conducerii firmei pot fi autori",
-          "text": "Art. 5 alin. (5³) numește explicit membrii organelor de conducere sau de control ale angajatorului, indiferent de relația ierarhică, alături de colegi și terți.",
+          "title": "Acoperă și membrii organelor de conducere și control",
+          "text": "Art. 5 alin. (5³) interzice explicit violența și hărțuirea venite de la membrii organelor de conducere sau de control ale angajatorului, indiferent dacă există o relație ierarhică sau de colaborare.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 5 alin. (5³)",
           "before": "include orice comportament exercitat cu privire la un salariat de către un alt salariat care este superiorul său ierarhic, de către un subaltern și/sau de către un salariat comparabil din punct de vedere ierarhic",
-          "after": "exercitate asupra unui salariat de către un alt salariat, de un membru al organelor de conducere sau de control ale angajatorului, indiferent de existența unei relații ierarhice sau de colaborare",
+          "after": "sunt interzise în toate situațiile în care astfel de fapte sunt exercitate asupra unui salariat de către un alt salariat, de un membru al organelor de conducere sau de control ale angajatorului, indiferent de existența unei relații ierarhice sau de colaborare",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Lista locurilor unde poate apărea hărțuirea devine deschisă",
-          "text": "Art. 5 alin. (5²) adaugă „fără a se limita la” și nu mai cere ca vestiarele și grupurile sanitare să fie puse la dispoziție de angajator. Protecție mai largă, limite mai vagi pentru firme.",
-          "effect": "mai_bine",
-          "major": false,
+          "title": "Lista locurilor unde poate avea loc hărțuirea devine deschisă",
+          "text": "Art. 5 alin. (5²) adaugă „inclusiv, dar fără a se limita la”, iar la lit. b) dispare condiția ca spațiile să fie puse la dispoziție de angajator. Protecția e mai largă, dar norma e mai puțin previzibilă.",
+          "effect": "mai_rau",
+          "major": true,
           "article": "art. 5 alin. (5²)",
-          "before": "Violența și hărțuirea în domeniul raporturilor de muncă sau care apar pe parcursul, în legătură sau care rezultă din muncă pot avea loc:",
-          "after": "Violența și hărțuirea în domeniul raporturilor de muncă sau care apar pe parcursul muncii, în legătură cu sau care rezultă din muncă pot avea loc, inclusiv, dar fără a se limita la:",
+          "before": "(5²) Violența și hărțuirea în domeniul raporturilor de muncă sau care apar pe parcursul, în legătură sau care rezultă din muncă pot avea loc:",
+          "after": "(5²) Violența și hărțuirea în domeniul raporturilor de muncă sau care apar pe parcursul muncii, în legătură cu sau care rezultă din muncă pot avea loc, inclusiv, dar fără a se limita la:",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Regulile despre hărțuirea discriminatorie nu sunt afectate",
-          "text": "Nou art. 5 alin. (5⁴): noile reguli nu afectează regimul hărțuirii ca formă de discriminare, dar legea nu spune în ce acte se află acesta.",
+          "title": "Regimul hărțuirii discriminatorii, păstrat prin trimitere",
+          "text": "Noul art. 5 alin. (5⁴) spune că regulile noi nu afectează hărțuirea ca formă de discriminare. Alin. (5¹) precizează că violența și hărțuirea sunt interzise și fără legătură cu discriminarea.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 5 alin. (5⁴)",
           "before": null,
-          "after": "Dispozițiile alin.(5¹) - (5³) se aplică fără a aduce atingere regimului juridic al hărțuirii ca formă de discriminare.",
+          "after": "(5⁴) Dispozițiile alin.(5¹) - (5³) se aplică fără a aduce atingere regimului juridic al hărțuirii ca formă de discriminare.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Confidențialitate pe tot parcursul unui caz",
-          "text": "Art. 40¹ alin. (2) protejează acum confidențialitatea la prevenirea, sesizarea, investigarea și soluționarea cazurilor, nu doar în proceduri vagi de respectare a legislației.",
-          "effect": "mai_bine",
+          "title": "Riscurile de violență trebuie identificate și evaluate",
+          "text": "Art. 175 alin. (1) arată cum se face prevenirea: angajatorul identifică, evaluează și previne riscurile de violență și hărțuire și ia măsuri de combatere. Inițial scria doar „în scopul prevenirii”.",
+          "effect": "neutru",
           "major": false,
-          "article": "art. 40¹ alin. (2)",
-          "before": "confidențialitatea derulării procedurilor privind respectarea legislației referitoare la violența și hărțuirea în domeniul raporturilor de muncă",
-          "after": "confidențialitatea derulării procedurilor privind prevenirea, sesizarea, investigarea și soluționarea cazurilor de violență și hărțuire în domeniul raporturilor de muncă",
+          "article": "art. 175 alin. (1)",
+          "before": "inclusiv în scopul prevenirii și combaterii violenței și hărțuirii în domeniul relațiilor de muncă.",
+          "after": "inclusiv prin identificarea, evaluarea și prevenirea riscurilor de violență și hărțuire în domeniul raporturilor de muncă, precum și prin adoptarea măsurilor necesare pentru combaterea acestora.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Prevenirea riscurilor de hărțuire, descrisă mai concret",
-          "text": "Art. 175 alin. (1) spune acum că angajatorul identifică, evaluează și previne riscurile de violență și hărțuire și adoptă măsuri pentru combaterea lor.",
+          "title": "Confidențialitatea acoperă sesizarea, investigarea și soluționarea cazurilor",
+          "text": "Art. 40¹ alin. (2) leagă confidențialitatea de procedurile concrete: prevenire, sesizare, investigare și soluționare a cazurilor. Inițial era o formulare vagă despre „respectarea legislației”.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 175 alin. (1)",
-          "before": "inclusiv în scopul prevenirii și combaterii violenței și hărțuirii în domeniul relațiilor de muncă",
-          "after": "inclusiv prin identificarea, evaluarea și prevenirea riscurilor de violență și hărțuire în domeniul raporturilor de muncă, precum și prin adoptarea măsurilor necesare pentru combaterea acestora",
+          "article": "art. 40¹ alin. (2)",
+          "before": "confidențialitatea derulării procedurilor privind respectarea legislației referitoare la violența și hărțuirea în domeniul raporturilor de muncă.",
+          "after": "confidențialitatea derulării procedurilor privind prevenirea, sesizarea, investigarea și soluționarea cazurilor de violență și hărțuire în domeniul raporturilor de muncă.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -112,114 +120,139 @@
       "remaining": {
         "problems": [
           {
-            "text": "Amendă de 30.000–50.000 lei pentru „toate măsurile necesare”, fără nicio listă de măsuri",
-            "major": true,
-            "article": "art. 260 alin. (1) lit. v)"
-          },
-          {
-            "text": "Măsurile nu sunt limitate la ce poate controla rezonabil angajatorul (Convenția OIM 190)",
-            "major": true,
-            "article": "art. 40¹ alin. (1)"
-          },
-          {
-            "text": "Același minim de 30.000 lei pentru microîntreprinderi și multinaționale",
-            "major": true,
-            "article": "art. 260 alin. (1) lit. v)"
-          },
-          {
-            "text": "Încălcarea confidențialității cazurilor nu este sancționată",
-            "major": true,
-            "article": "art. 40¹ alin. (2)"
-          },
-          {
-            "text": "Numărul zilelor libere pentru victime îl stabilește angajatorul, fără minim legal",
-            "major": true,
-            "article": "art. 40¹ alin. (5)"
-          },
-          {
-            "text": "Se mută victima, nu presupusul agresor, iar mutarea la cerere nu e obligatorie",
-            "major": true,
-            "article": "art. 40¹ alin. (3)-(4)"
-          },
-          {
-            "text": "Și firmele cu un singur salariat trebuie să desemneze un responsabil anti-hărțuire intern",
-            "major": true,
-            "article": "art. 177 alin. (1¹)"
-          },
-          {
-            "text": "Responsabilul nu poate fi extern și nu are pregătire sau protecție prevăzută",
-            "major": false,
-            "article": "art. 177 alin. (1¹)"
-          },
-          {
-            "text": "Nu se spune cine constată pericolul iminent și grav sau calitatea de victimă",
-            "major": false,
-            "article": "art. 40¹ alin. (3), (5)"
-          },
-          {
-            "text": "Un singur incident sau un posibil prejudiciu economic pot fi deja hărțuire",
-            "major": false,
-            "article": "art. 5 alin. (5¹)"
-          },
-          {
-            "text": "Hărțuirea discriminatorie iese din Cod; alin. (5⁴) nu numește legile care o reglementează",
-            "major": false,
-            "article": "art. 5 alin. (2), (5), (5⁴)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Hărțuirea cere comportamente inacceptabile, ca în Convenția OIM 190",
+            "text": "Fapte izolate care doar „pot genera” un prejudiciu, inclusiv economic, intră în definiție",
             "major": true,
             "article": "art. 5 alin. (5¹)"
           },
           {
-            "text": "Hărțuirea e interzisă și fără legătură cu un criteriu de discriminare",
+            "text": "Nicio excepție pentru evaluarea performanței, sancțiunile disciplinare sau concedierea legală",
             "major": true,
             "article": "art. 5 alin. (5¹)"
           },
           {
-            "text": "Sunt acoperite deplasările, comunicările online, cazarea și drumul spre și de la muncă",
+            "text": "Lista locurilor e deschisă și include spații pe care angajatorul nu le controlează",
             "major": true,
             "article": "art. 5 alin. (5²)"
           },
           {
-            "text": "Autori pot fi colegi, șefi, membri ai conducerii și terți",
+            "text": "Neclar dacă amenda de la art. 260 lit. r) acoperă noile alin. (5¹)-(5⁴)",
             "major": true,
-            "article": "art. 5 alin. (5³)"
+            "article": "art. 260 alin. (1) lit. r)"
           },
           {
-            "text": "Salariații primesc informare și instruire despre riscuri și drepturi, în formate accesibile",
+            "text": "Criteriul „gen” e adăugat, dar nu e definit în Codul muncii",
             "major": true,
-            "article": "art. 40 alin. (2) lit. k)"
+            "article": "art. 5 alin. (2)"
           },
           {
-            "text": "Viața privată și confidențialitatea sunt protejate în toate etapele unui caz",
+            "text": "„Toate măsurile necesare” pentru protecția victimelor nu au conținut definit",
             "major": true,
-            "article": "art. 40¹ alin. (2)"
+            "article": "art. 40¹ alin. (1)"
           },
           {
-            "text": "Victimele primesc zile libere plătite când mutarea sau telemunca nu sunt posibile",
+            "text": "Amenda de 30.000–50.000 lei, de 6–12 ori cea pentru discriminare, ignoră mărimea firmei",
+            "major": true,
+            "article": "art. 260 alin. (1) lit. v)-w)"
+          },
+          {
+            "text": "Zilele libere n-au minim legal; dacă regulamentul nu prevede nimic, dreptul e gol",
             "major": true,
             "article": "art. 40¹ alin. (5), art. 260 alin. (1) lit. w)"
           },
           {
-            "text": "Riscurile de violență și hărțuire intră în evaluarea și prevenirea SSM",
+            "text": "Mutarea temporară e facultativă și privește victima, nu agresorul",
             "major": true,
+            "article": "art. 40¹ alin. (3)-(4)"
+          },
+          {
+            "text": "Hărțuirea discriminatorie nu mai e definită în Codul muncii, doar prin trimitere",
+            "major": false,
+            "article": "art. 5 alin. (2), (5) și (5⁴)"
+          },
+          {
+            "text": "Încălcarea confidențialității procedurilor nu are nicio sancțiune",
+            "major": false,
+            "article": "art. 40¹ alin. (2)"
+          },
+          {
+            "text": "Costul zilelor libere plătite cade integral pe angajator",
+            "major": false,
+            "article": "art. 40¹ alin. (5)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Definiția cere comportamente „inacceptabile”, ca în Convenția OIM nr. 190",
+            "major": true,
+            "article": "art. 5 alin. (5¹)"
+          },
+          {
+            "text": "Hărțuirea e interzisă și când nu are legătură cu un criteriu de discriminare",
+            "major": true,
+            "article": "art. 5 alin. (5¹)"
+          },
+          {
+            "text": "Acoperă colegii, conducerea, organele de control și terții, indiferent de ierarhie",
+            "major": true,
+            "article": "art. 5 alin. (5³)"
+          },
+          {
+            "text": "Acoperă deplasările, comunicările online, cazarea și drumul spre și dinspre serviciu",
+            "major": true,
+            "article": "art. 5 alin. (5²)"
+          },
+          {
+            "text": "Angajatorul trebuie să protejeze victimele și reclamanții de abuzuri și presiuni",
+            "major": true,
+            "article": "art. 40¹ alin. (1)"
+          },
+          {
+            "text": "Victima poate cere schimbarea temporară a locului sau felului muncii",
+            "major": true,
+            "article": "art. 40¹ alin. (4)"
+          },
+          {
+            "text": "Zile libere plătite obligatorii când mutarea sau telemunca nu sunt posibile",
+            "major": true,
+            "article": "art. 40¹ alin. (5)"
+          },
+          {
+            "text": "Salariații primesc informare și instruire despre riscuri, în formate accesibile",
+            "major": true,
+            "article": "art. 40 alin. (2) lit. k)"
+          },
+          {
+            "text": "Fiecare angajator desemnează cel puțin un angajat pentru prevenire și combatere",
+            "major": true,
+            "article": "art. 177 alin. (1¹)"
+          },
+          {
+            "text": "Regimul hărțuirii ca formă de discriminare rămâne aplicabil, prin trimitere expresă",
+            "major": false,
+            "article": "art. 5 alin. (5⁴)"
+          },
+          {
+            "text": "Confidențialitatea sesizării, investigării și soluționării cazurilor devine obligatorie",
+            "major": false,
+            "article": "art. 40¹ alin. (2)"
+          },
+          {
+            "text": "Riscurile de violență și hărțuire intră în evaluarea și prevenirea din securitatea muncii",
+            "major": false,
             "article": "art. 175 alin. (1), art. 177"
           },
           {
-            "text": "Inspecția Muncii controlează, iar în apărare și ordine publică organe proprii",
+            "text": "Inspecția Muncii controlează; în apărare și ordine publică, organe proprii",
             "major": false,
             "article": "art. 237¹-237²"
           },
           {
-            "text": "Regulamentul intern trebuie să conțină reguli contra violenței și hărțuirii",
+            "text": "Regulamentul intern trebuie să cuprindă reguli contra violenței și hărțuirii",
             "major": false,
             "article": "art. 242 lit. b)"
           },
           {
-            "text": "Legea intră în vigoare după 60 de zile, timp de adaptare pentru firme",
+            "text": "Legea intră în vigoare la 60 de zile, timp de adaptare",
             "major": false,
             "article": "art. II"
           }
@@ -227,13 +260,19 @@
         "partial": false
       },
       "diff": {
-        "added": 37,
-        "removed": 36,
-        "same": 0.2
+        "added": 33,
+        "removed": 29,
+        "same": 0.43
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:32:55.262Z"
+      "schema": 4,
+      "basis": {
+        "a": "1f4ffeec2ca46704",
+        "b": "ceb790c2576593ec",
+        "findings": "1ea8cfc9813b40b1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:46:47.976Z"
     }
   ]
 }

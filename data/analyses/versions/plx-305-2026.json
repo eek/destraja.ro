@@ -1,7 +1,7 @@
 {
   "slug": "plx-305-2026",
   "billId": "Pl-x 305/2026",
-  "updatedAt": "2026-11-13T08:56:54.726Z",
+  "updatedAt": "2026-11-27T10:18:17.188Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,15 +13,17 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/00/5/pl330.pdf",
       "source": "cdep.ro",
-      "riskScore": 7,
+      "riskScore": 7.3,
       "riskLevel": "red",
-      "plainTitle": "Lege prin care Parlamentul României „decide” singur unirea cu Republica Moldova",
-      "summaryTlDr": "Este o lege declarativă cu efect juridic practic nul, deoarece un stat nu poate decide prin lege internă unirea cu alt stat suveran. Nu introduce taxe și nu are capcane economice, dar are vicii constituționale serioase de formă și de competență și poate produce costuri diplomatice reale.",
+      "plainTitle": "Parlamentul să declare singur unirea cu Republica Moldova",
+      "summaryTlDr": "E o declarație politică în formă de lege: Parlamentul român ar «decide» unirea cu un stat suveran fără acordul acestuia și fără tratat, referendum sau revizuirea Constituției. Efectul juridic practic e nul, dar problemele constituționale și riscurile diplomatice sunt reale. Proiectul a fost respins.",
       "scores": {
         "agy": 8,
-        "claude": 5,
+        "claude": 6,
         "codex": 8
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -30,13 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 7.3,
       "riskLevel": "red",
-      "plainTitle": "O lege de patru articole care «decide» singură unirea cu Republica Moldova",
-      "summaryTlDr": "Nu evaluăm idealul unirii, ci instrumentul. O lege de patru articole care «decide» unilateral unirea cu un stat suveran, fără acordul lui, fără revizuirea Constituției și fără referendum, nu se poate aplica juridic și e riscantă diplomatic. Nu atinge buzunarul nimănui, dar ar fi avut șanse mari să fie declarată neconstituțională; Senatul a respins-o definitiv.",
+      "plainTitle": "Lege prin care Parlamentul României „decide” singur unirea cu Republica Moldova",
+      "summaryTlDr": "Este un text declarativ care se prezintă drept lege. Pretinde să decidă unilateral o schimbare de frontieră și de suveranitate pe care nici Constituția României, nici dreptul internațional nu o permit pe această cale. Nu are efecte juridice reale, dar riscul diplomatic și de neconstituționalitate este serios.",
       "scores": {
-        "agy": 8,
+        "agy": 9,
         "claude": 6,
-        "codex": 8
-      }
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -44,70 +48,65 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Textul nu s-a schimbat: Camera l-a adoptat tacit, în forma inițiatorului",
-      "summary": "Articolele au rămas identice. S-a schimbat doar formula de adoptare: proiectul se consideră adoptat tacit de Camera Deputaților, în forma inițială. Pentru cetățeni și firme riscurile sunt aceleași ca la început.",
+      "headline": "Textul articolelor a rămas identic: Camera îl consideră adoptat în forma inițială",
+      "summary": "Camera Deputaților nu a schimbat nimic de fond. Proiectul se consideră adoptat în forma inițiatorului, în condițiile art. 75 alin. (2) din Constituție (adoptare tacită). S-au schimbat doar formula de început și cea de final, deci riscurile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Decide unilateral unirea, fără acordul Republicii Moldova, care nu e parte la act",
+            "text": "Unirea e decisă unilateral, fără acordul Republicii Moldova sau al cetățenilor ei",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "O lege română nu poate produce juridic unirea; Moldova cere referendum",
+            "text": "Lipsesc tratatul ratificat, revizuirea Constituției și legea organică privind frontierele",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Invocă Helsinki, dar omite condiția modificării frontierelor prin acord",
+            "text": "Nu se știe dacă unirea s-a produs; fără dată, procedură sau efecte",
+            "major": true,
+            "article": "art. 2–3"
+          },
+          {
+            "text": "„Abilitează” e folosit impropriu; Guvernul are deja rolul de politică externă",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Președintele, care negociază și încheie tratatele, lipsește din text",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Negocierile nu au termen, mandat definit sau obligație de raportare",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Nu se spune cine notifică; lista amestecă autorități nedefinite, SUA, NATO, ONU, UE",
+            "major": false,
+            "article": "art. 4"
+          },
+          {
+            "text": "Cere organismelor străine să „aducă la îndeplinire” o lege română, imposibil juridic",
+            "major": false,
+            "article": "art. 4"
+          },
+          {
+            "text": "Declarație politică reiterată, fără conținut normativ",
             "major": false,
             "article": "art. 1"
-          },
-          {
-            "text": "Poate fi citită ca imixtiune în afacerile interne ale altui stat",
-            "major": false,
-            "article": "art. 2"
-          },
-          {
-            "text": "Unirea e «decisă», dar abia urmează negocieri pentru «definitivarea» ei",
-            "major": false,
-            "article": "art. 3"
-          },
-          {
-            "text": "«Abilitează» Guvernul fără să adauge vreo competență; negocierea ține deja de Guvern",
-            "major": false,
-            "article": "art. 3"
-          },
-          {
-            "text": "Formula «de urgență, imediat» nu are conținut verificabil",
-            "major": false,
-            "article": "art. 3"
-          },
-          {
-            "text": "«Autoritățile internaționale competente» nu sunt identificate",
-            "major": false,
-            "article": "art. 4"
-          },
-          {
-            "text": "Dă sarcini SUA, NATO, ONU și UE; norma nu poate fi executată",
-            "major": false,
-            "article": "art. 4"
-          },
-          {
-            "text": "Frontierele cer lege organică, nu ordinară, conform art. 3 alin. (2) din Constituție",
-            "major": false,
-            "article": null
           }
         ],
         "good": [
           {
-            "text": "Afirmă că frontierele se pot modifica doar pe căi pașnice, diplomatice",
+            "text": "Modificarea frontierelor e legată de căi pașnice, diplomatice (Actul final Helsinki)",
             "major": false,
             "article": "art. 1"
           },
           {
-            "text": "Prevede negocieri cu autoritățile de la Chișinău, nu acțiuni unilaterale de forță",
+            "text": "Prevede negocieri cu autoritățile de la Chișinău pentru definitivarea unirii",
             "major": false,
             "article": "art. 3"
           }
@@ -121,7 +120,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-13T08:56:54.726Z"
+      "basis": {
+        "a": "1cad9520a209db79",
+        "b": "1c60cc3df27dde73",
+        "findings": "8533c37c66bdbbcd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:38:06.082Z"
     }
   ]
 }

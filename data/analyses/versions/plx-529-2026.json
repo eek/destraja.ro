@@ -1,7 +1,7 @@
 {
   "slug": "plx-529-2026",
   "billId": "PL-x 529/2026",
-  "updatedAt": "2026-11-20T08:32:15.182Z",
+  "updatedAt": "2026-11-30T19:41:08.898Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,34 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L458FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
-      "riskLevel": "yellow",
-      "plainTitle": "Cine aprobă înțelegerile amiabile ale statului: Guvernul peste 500.000 lei, ministrul sub prag",
-      "summaryTlDr": "Idee bună, scriere grăbită. Legea umple un gol real și obligă Guvernul să aprobe tranzacțiile mari, dar lasă un prag ușor de ocolit, o regulă de evaluare care nu acoperă toate cazurile și nicio obligație de publicare. Nu e periculoasă pentru cetățeni, dar păzește prost patrimoniul statului.",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Cine aprobă înțelegerile prin care statul încheie sau evită un proces",
+      "summaryTlDr": "Lege tehnică și în principiu utilă: spune cine aprobă tranzacțiile statului și cere memorandum, evaluare și motivare pentru cele mari. Riscul vine din ce lipsește: transparență pentru ordinele sub 500.000 lei și o regulă împotriva împărțirii tranzacțiilor ca să rămână sub prag.",
       "scores": {
-        "agy": 6,
-        "claude": 4,
-        "codex": 4
+        "agy": 5,
+        "claude": 3,
+        "codex": 3
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/20/9/se529.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Cine aprobă înțelegerile la amiabil prin care statul închide procese și dispute de avere",
-      "summaryTlDr": "Lege tehnică și în mare utilă. Stabilește cine aprobă tranzacțiile statului și cere memorandum, evaluare și justificare pentru cele mari. Punctul slab sunt tranzacțiile de până la 500.000 lei: textul nu spune cum se calculează valoarea lor, nu interzice împărțirea și nu cere publicarea.",
+      "plainTitle": "Cine aprobă înțelegerile prin care statul închide procese sau cedează drepturi",
+      "summaryTlDr": "Lege tehnică și în mare utilă. Spune clar cine aprobă tranzacțiile statului și cere evaluare de piață pentru imobile. Lasă însă o portiță sub pragul de 500.000 lei: acolo nu există metodă de calcul a valorii, memorandum sau publicare obligatorie.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 3,
         "codex": 4
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -65,17 +65,17 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a lăsat regulile neschimbate; a corectat doar un termen despre cine calculează valoarea",
-      "summary": "Tranzacțiile statului se aprobă la fel ca inițial: prin hotărâre de Guvern pentru imobile și peste 500.000 lei, prin ordin de ministru în rest. Acum textul spune corect că valoarea o calculează inițiatorul hotărârii de Guvern, nu al unei „propuneri legislative”; riscurile rămân.",
+      "headline": "Doar corecturi de formă: textul spune acum corect „proiect de hotărâre”, nu „propunere legislativă”",
+      "summary": "Senatul a lăsat aproape neschimbate regulile despre tranzacțiile statului. A corectat doar un termen greșit la stabilirea valorii. Pragul de 500.000 lei, lipsa transparenței sub prag și riscul împărțirii unei înțelegeri în tranzacții mici au rămas la fel.",
       "changes": [
         {
-          "title": "Clar cine calculează valoarea tranzacțiilor aprobate de Guvern",
-          "text": "La art. 364² alin. (4), obligația de a calcula valoarea tranzacției revine acum inițiatorului proiectului de hotărâre de Guvern, nu „inițiatorului propunerii legislative”, termen nepotrivit pentru o hotărâre.",
+          "title": "Corectat termenul greșit la stabilirea valorii tranzacției",
+          "text": "Inițial, art. 364² alin. (4) vorbea greșit de „propunerea legislativă”. Acum spune corect „proiectul de hotărâre”. Regula de evaluare se aplică tot doar tranzacțiilor aprobate prin hotărâre de Guvern.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 364² alin. (4)",
-          "before": "În toate cazurile, inițiatorul propunerii legislative prevăzute la alin. (1) lit. a) și b) determină valoarea tranzacției",
-          "after": "În toate cazurile, inițiatorul proiectului de hotărâre prevăzut la alin.(1) lit. a) și b) determină valoarea tranzacției",
+          "before": "inițiatorul propunerii legislative prevăzute la alin. (1) lit. a) și b) determină valoarea tranzacției",
+          "after": "inițiatorul proiectului de hotărâre prevăzut la alin.(1) lit. a) și b) determină valoarea tranzacției",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -83,56 +83,46 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nicio interdicție de a împărți o tranzacție mare în mai multe sub prag",
+            "text": "Nimic nu interzice împărțirea unei înțelegeri în tranzacții sub prag, aprobate prin ordin",
             "major": true,
             "article": "art. 364² alin. (1)"
           },
           {
-            "text": "Deși scrie «în toate cazurile», regula de evaluare nu acoperă tranzacțiile aprobate prin ordin",
+            "text": "Nu se definește clar valoarea tranzacției, deși ea decide între Guvern și ministru",
             "major": true,
             "article": "art. 364² alin. (4)"
           },
           {
-            "text": "Pragul de 500.000 lei e fix în lei și nu se actualizează cu inflația",
+            "text": "Pentru un imobil sub 500.000 lei textul indică și hotărâre de Guvern, și ordin",
             "major": false,
             "article": "art. 364² alin. (1)"
           },
           {
-            "text": "Imobilele statului sub 500.000 lei intră și la HG, și la ordin de ministru",
-            "major": false,
-            "article": "art. 364² alin. (1)"
-          },
-          {
-            "text": "Nu e clar ce valoare contează: ce dă statul, ce primește sau diferența",
+            "text": "Regula de evaluare la valoarea de piață vizează doar tranzacțiile aprobate prin hotărâre",
             "major": false,
             "article": "art. 364² alin. (4)"
           },
           {
-            "text": "Nicio metodă de evaluare pentru creanțe sau alte drepturi decât imobilele",
+            "text": "Sub 500.000 lei lipsesc memorandumul, mandatul de negociere și regula de intrare în vigoare",
             "major": false,
-            "article": "art. 364² alin. (4)"
+            "article": "art. 364² alin. (2)-(3)"
           },
           {
-            "text": "Memorandumul, raportul de evaluare și textul tranzacției nu trebuie publicate",
+            "text": "Memorandumul și ordinele de ministru nu trebuie făcute publice",
             "major": false,
             "article": "art. 364² alin. (2)"
+          },
+          {
+            "text": "Pragul de 500.000 lei e fix, fără actualizare cu inflația",
+            "major": false,
+            "article": "art. 364² alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Tranzacțiile cu imobilele private ale statului se aprobă prin hotărâre de Guvern",
+            "text": "Tranzacțiile mari și cele cu imobile ale statului se aprobă prin hotărâre de Guvern",
             "major": true,
             "article": "art. 364² alin. (1)"
-          },
-          {
-            "text": "Tranzacțiile de peste 500.000 lei cer hotărâre de Guvern, nu doar ordin de ministru",
-            "major": true,
-            "article": "art. 364² alin. (1)"
-          },
-          {
-            "text": "Imobilele se evaluează la valoarea de piață, de un evaluator plătit de stat",
-            "major": true,
-            "article": "art. 364² alin. (4)"
           },
           {
             "text": "Guvernul aprobă dinainte, prin memorandum, oportunitatea, negociatorii și mandatul lor",
@@ -140,43 +130,49 @@
             "article": "art. 364² alin. (2)"
           },
           {
-            "text": "Tranzacțiile aprobate prin hotărâre de Guvern intră în vigoare doar odată cu aceasta",
+            "text": "Tranzacțiile aprobate de Guvern intră în vigoare abia odată cu hotărârea",
             "major": false,
             "article": "art. 364² alin. (3)"
           },
           {
-            "text": "Fiecare act de aprobare trebuie să justifice tranzacția prin interesul public național",
-            "major": false,
-            "article": "art. 364² alin. (5)"
-          },
-          {
-            "text": "Textul spune corect că valoarea o calculează inițiatorul hotărârii de Guvern",
+            "text": "Imobilele se evaluează la valoarea de piață de un evaluator plătit de minister",
             "major": false,
             "article": "art. 364² alin. (4)"
+          },
+          {
+            "text": "Fiecare act de aprobare trebuie să justifice temeinic interesul public național",
+            "major": false,
+            "article": "art. 364² alin. (5)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 7,
-        "removed": 8,
-        "same": 0.42
+        "added": 4,
+        "removed": 4,
+        "same": 0.69
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:52:05.298Z"
+      "schema": 4,
+      "basis": {
+        "a": "c44e46e97f42b85c",
+        "b": "09fc0055248bbada",
+        "findings": "30778df17cfebdfc",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:02:56.967Z"
     },
     {
       "from": "senat",
       "to": "camera",
-      "direction": "mai_riscant",
-      "headline": "Toate tranzacțiile statului cu bunuri private cer acum HG; dispare pragul de 500.000 lei și ordinul",
-      "summary": "Acum orice tranzacție a statului privind bunuri private, chiar mică sau cu bunuri mobile, cere hotărâre de Guvern. Tranzacțiile doar în bani pierd calea de aprobare. Apar în schimb o definiție a tranzacției și controlul Curții de Conturi.",
+      "direction": "mai_putin_riscant",
+      "headline": "Toate tranzacțiile cu bunurile statului trec prin Guvern, iar Curtea de Conturi le verifică",
+      "summary": "Pragul de 500.000 lei și aprobarea prin ordin de ministru au dispărut: orice tranzacție cu bunuri private ale statului cere memorandum și hotărâre de Guvern, iar Curtea de Conturi o controlează. Tranzacțiile doar pe bani rămân însă fără regulă.",
       "changes": [
         {
-          "title": "Dispare aprobarea prin ordin pentru tranzacții mici",
-          "text": "La art. 364² alin. (1), tranzacțiile de până la 500.000 lei nu se mai aprobă prin ordin de ministru. Toate cer acum HG și memorandum, ceea ce poate întârzia rezolvarea litigiilor mărunte.",
-          "effect": "mai_rau",
+          "title": "Nu mai există aprobare prin ordin de ministru",
+          "text": "Inițial, sub 500.000 lei aprobarea se dădea prin ordin de ministru, fără memorandum sau publicare. Acum orice tranzacție cu bunuri private ale statului, inclusiv mobile, cere hotărâre de Guvern.",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. 364² alin. (1)",
           "before": "c) ordin al ministrului sau al conducătorului organului ori instituției administrației publice centrale competente, după obiectul sau scopul tranzacției, pentru tranzacțiile a căror valoare este mai mică sau egală cu 500.000 lei.",
@@ -185,32 +181,21 @@
           "afterAbsent": false
         },
         {
-          "title": "Tranzacțiile doar în bani rămân fără aprobare clară",
-          "text": "Inițial, orice tranzacție peste 500.000 lei se aproba prin HG, indiferent de obiect. Acum alin. (1) acoperă doar tranzacțiile cu bunuri, așa că despăgubirile și creanțele nu mai au o autoritate de aprobare expresă.",
+          "title": "Tranzacțiile doar pe bani rămân fără regulă de aprobare",
+          "text": "Inițial, orice tranzacție avea o autoritate de aprobare stabilită după valoare. Acum alin. (1) acoperă doar tranzacțiile cu bunuri; despăgubirile sau creanțele fără un bun anume rămân neacoperite.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 364² alin. (1)",
           "before": "b) hotărâre a Guvernului, pentru tranzacțiile a căror valoare este mai mare de 500.000 lei;",
-          "after": "asupra unor bunuri proprietate privată a statului",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Regula se extinde de la imobile la orice bunuri",
-          "text": "La alin. (1) a fost scos cuvântul „imobile”. Aprobarea prin HG se aplică acum și tranzacțiilor cu bunuri mobile ale statului.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 364² alin. (1)",
-          "before": "a) hotărâre a Guvernului, pentru tranzacțiile care au ca obiect drepturi și obligații asupra unor bunuri imobile proprietate privată a statului;",
-          "after": "(1) Tranzacțiile încheiate de către stat se aprobă prin hotărâre a Guvernului, pentru tranzacțiile care au ca obiect drepturi și obligații asupra unor bunuri proprietate privată a statului.",
+          "after": "pentru tranzacțiile care au ca obiect drepturi și obligații asupra unor bunuri proprietate privată a statului.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
           "title": "Curtea de Conturi controlează tranzacțiile cu bunuri ale statului",
-          "text": "Noul alin. (7) dă Curții de Conturi rolul de a verifica competența, procedura, evaluarea, prețul și eventualul prejudiciu adus statului.",
+          "text": "Alin. (7) nou: Curtea de Conturi verifică competența, procedura, evaluarea bunului, prețul și dacă statul a fost prejudiciat. Textul vorbește însă de vânzare sau concesionare, nu de tranzacție.",
           "effect": "mai_bine",
-          "major": false,
+          "major": true,
           "article": "art. 364² alin. (7)",
           "before": null,
           "after": "(7) Curtea de Conturi a României controlează modul în care s-a realizat tranzacția, aprobată potrivit prevederilor prezentului articol, a unui bun aflat în proprietatea privată a statului, având rol de audit și control",
@@ -218,24 +203,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Se definește ce înseamnă tranzacție",
-          "text": "Noul alin. (6) trimite la contractul de tranzacție din Codul civil și include în mod expres și faza executării silite.",
+          "title": "Legea definește ce este o tranzacție a statului",
+          "text": "Alin. (6) nou: tranzacțiile sunt contractele din Codul civil prin care se previn sau se sting litigii, inclusiv în faza executării silite. Se clarifică la ce se aplică legea.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 364² alin. (6)",
           "before": null,
-          "after": "prin care se previn sau se sting litigii, inclusiv în faza executării silite, prin concesii sau renunțări reciproce la drepturi ori prin transferul unor drepturi de la una la cealaltă dintre părți.",
+          "after": "(6) În sensul alin. (1), prin tranzacții se înțeleg contractele de tranzacție reglementate de Legea nr. 287/2009 privind Codul civil, republicată, cu modificările și completările ulterioare, prin care se previn sau se sting litigii, inclusiv în faza executării silite",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Memorandum și evaluare pentru toate tranzacțiile",
-          "text": "La alin. (2) și (4) a fost scoasă trimiterea la lit. a) și b). Memorandumul prealabil și calculul valorii se aplică acum oricărei tranzacții, deci nu mai există tranzacții mici fără regulă de calcul.",
-          "effect": "mai_bine",
+          "title": "Memorandum pentru toate, dar doar pentru negociere",
+          "text": "Alin. (2)-(3): memorandumul prealabil și intrarea în vigoare odată cu hotărârea se aplică acum tuturor tranzacțiilor. Textul nu mai vorbește însă de încheierea tranzacției, doar de negociere.",
+          "effect": "neutru",
           "major": false,
-          "article": "art. 364² alin. (2), (4)",
-          "before": "Oportunitatea și necesitatea negocierii și încheierii unei tranzacții care îndeplinește condițiile prevăzute la alin.(1) lit.a) și b)",
-          "after": "Oportunitatea și necesitatea negocierii care îndeplinește condițiile prevăzute la alin. (1)",
+          "article": "art. 364² alin. (2)",
+          "before": "(2) Oportunitatea și necesitatea negocierii și încheierii unei tranzacții care îndeplinește condițiile prevăzute la alin.(1) lit.a) și b), instituțiile publice care îndeplinesc formalitățile pentru negocierea și încheierea tranzacțiilor în numele statului",
+          "after": "(2) Oportunitatea și necesitatea negocierii care îndeplinește condițiile prevăzute la alin. (1), instituțiile publice care îndeplinesc formalitățile pentru negocierea în numele statului",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -243,71 +228,71 @@
       "remaining": {
         "problems": [
           {
-            "text": "Orice tranzacție, chiar foarte mică, cere hotărâre de Guvern, deci blocaj administrativ",
+            "text": "Tranzacțiile doar pe bani, fără un bun anume, nu au autoritate de aprobare",
             "major": true,
+            "article": "art. 364² alin. (1) și (6)"
+          },
+          {
+            "text": "Orice tranzacție măruntă cere hotărâre de Guvern, ceea ce poate bloca litigiile mici",
+            "major": false,
             "article": "art. 364² alin. (1)"
           },
           {
-            "text": "Tranzacțiile pur pecuniare nu au autoritate de aprobare stabilită expres",
-            "major": true,
-            "article": "art. 364² alin. (1), (6)"
+            "text": "Propunerea vine de la cine are drept asupra imobilului; la bunuri mobile e neclar",
+            "major": false,
+            "article": "art. 364² alin. (2)"
+          },
+          {
+            "text": "Memorandumul aprobă negocierea, dar textul nu mai menționează încheierea tranzacției",
+            "major": false,
+            "article": "art. 364² alin. (2)"
           },
           {
             "text": "Nu există standard de evaluare pentru bunuri mobile și renunțări la creanțe",
-            "major": true,
+            "major": false,
             "article": "art. 364² alin. (4)"
-          },
-          {
-            "text": "Propunerea vine de la cine are drept asupra „imobilului”; neclar pentru bunuri mobile",
-            "major": false,
-            "article": "art. 364² alin. (2)"
-          },
-          {
-            "text": "Memorandumurile de aprobare a mandatului nu se publică în Monitorul Oficial",
-            "major": false,
-            "article": "art. 364² alin. (2)"
           },
           {
             "text": "Controlul Curții de Conturi vorbește de vânzare sau concesionare, nu de tranzacție",
             "major": false,
             "article": "art. 364² alin. (7)"
-          },
-          {
-            "text": "Formularea „negocierii care îndeplinește condițiile” e neclară",
-            "major": false,
-            "article": "art. 364² alin. (2)"
           }
         ],
         "good": [
+          {
+            "text": "Orice tranzacție cu bunuri private ale statului se aprobă prin hotărâre de Guvern",
+            "major": true,
+            "article": "art. 364² alin. (1)"
+          },
           {
             "text": "Imobilele se evaluează la valoarea de piață de un evaluator",
             "major": true,
             "article": "art. 364² alin. (4)"
           },
           {
-            "text": "Oportunitatea, negociatorii și mandatul se aprobă în prealabil de Guvern prin memorandum",
+            "text": "Curtea de Conturi verifică evaluarea, prețul și eventualul prejudiciu pentru stat",
+            "major": true,
+            "article": "art. 364² alin. (7)"
+          },
+          {
+            "text": "Memorandum prealabil pentru oportunitate, negociatori și mandatul lor",
             "major": false,
             "article": "art. 364² alin. (2)"
           },
           {
-            "text": "Justificarea interesului public național este obligatorie în nota de fundamentare",
+            "text": "Tranzacția intră în vigoare abia odată cu hotărârea Guvernului",
+            "major": false,
+            "article": "art. 364² alin. (3)"
+          },
+          {
+            "text": "Justificarea temeinică a interesului public național e obligatorie la fiecare tranzacție",
             "major": false,
             "article": "art. 364² alin. (5)"
           },
           {
-            "text": "Curtea de Conturi verifică evaluarea, prețul și eventualul prejudiciu",
-            "major": false,
-            "article": "art. 364² alin. (7)"
-          },
-          {
-            "text": "Tranzacția e definită prin Codul civil, inclusiv în executarea silită",
+            "text": "Definiție clară a tranzacției, inclusiv în faza executării silite",
             "major": false,
             "article": "art. 364² alin. (6)"
-          },
-          {
-            "text": "Tranzacția intră în vigoare odată cu hotărârea de Guvern care o aprobă",
-            "major": false,
-            "article": "art. 364² alin. (3)"
           }
         ],
         "partial": false
@@ -319,7 +304,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-20T08:32:15.182Z"
+      "basis": {
+        "a": "09fc0055248bbada",
+        "b": "176ff15d0ce32271",
+        "findings": "fcd97ed458ebcde1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:04:29.674Z"
     }
   ]
 }

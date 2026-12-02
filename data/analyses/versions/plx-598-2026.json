@@ -1,7 +1,7 @@
 {
   "slug": "plx-598-2026",
   "billId": "PL-x 598/2026",
-  "updatedAt": "2026-11-26T10:29:36.392Z",
+  "updatedAt": "2026-11-30T21:44:50.532Z",
   "plan": [
     "initiator",
     "senat",
@@ -32,32 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Indemnizație de merit prin lege pentru campionii Steaua '86 și șefii comisiilor de sport intrați în comisia care o acordă",
-      "summaryTlDr": "Gestul simbolic este legitim, iar costul bugetar e mic. Problema e tehnica legislativă: art. 4² acordă un beneficiu unui grup închis de persoane, prin lege, fără procedură, fără o delimitare clară a beneficiarilor și fără sursă de finanțare indicată, ceea ce ridică probleme de egalitate și de previzibilitate.",
+      "plainTitle": "Indemnizație de merit, direct prin lege, pentru echipa Steaua din 1986",
+      "summaryTlDr": "Lege mică și ieftină, dar cu un precedent discutabil: Parlamentul acordă direct, prin lege, o indemnizație lunară unui grup închis de persoane și ocolește evaluarea Comisiei. Partea cu comisiile de sport e deja în vigoare, iar partea cu Steaua nu spune clar cine anume primește banii.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
+        "agy": 5,
+        "claude": 3,
         "codex": 4
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl598_cd598_26_(1).pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Indemnizație de merit pentru sportivii români care au câștigat Cupa Campionilor cu un club din România (Steaua ’86 și alții)",
-      "summaryTlDr": "Este o lege de recunoaștere onorifică, cu impact bugetar mic și fără efecte asupra firmelor sau a cetățenilor obișnuiți. Forma finală e mai bună decât intenția inițială, pentru că nu mai numește Steaua. Rămâne însă neclar dacă indemnizația se primește automat și cine anume se socotește „component” al echipei.",
+      "plainTitle": "Indemnizație de merit pentru sportivii români care au câștigat cele mai mari trofee europene intercluburi, plus comisiile de sport în comisia care o acordă",
+      "summaryTlDr": "Este o lege onorifică, cu risc redus. Textul adoptat este mai larg decât spune expunerea de motive: nu acoperă doar Steaua 1986, ci toți sportivii români din echipe de club românești care au câștigat principalele trofee europene în orice sport de echipă. Principalele probleme sunt redactarea vagă și lipsa unei estimări de cost.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -127,35 +127,35 @@
     {
       "from": "senat",
       "to": "camera",
-      "direction": "mai_putin_riscant",
-      "headline": "Indemnizația de merit: de la echipa Steaua 1986 la orice club românesc câștigător de trofeu european",
-      "summary": "Inițial, indemnizația mergea automat la membrii echipei Steaua din 1986. Acum o pot primi sportivii oricărui club românesc care a câștigat un trofeu european, în orice sport de echipă, după atestarea federației. Comisia folosește denumiri actualizate.",
+      "direction": "mai_riscant",
+      "headline": "Indemnizația de merit, extinsă de la Steaua 1986 la sportivii oricărei echipe române campioane europene",
+      "summary": "Inițial, indemnizația de merit mergea direct la echipa Steaua din 1986. Acum pot beneficia sportivii români din orice echipă de club care a câștigat Cupa/Liga Campionilor sau Supercupa Europei, în orice sport de echipă și an. Cercul se lărgește mult, iar criteriile rămân neclare.",
       "changes": [
         {
-          "title": "Indemnizația extinsă la toate cluburile câștigătoare europene",
-          "text": "Art. 4² nu mai numește doar Steaua 1986. Acoperă sportivii oricărui club din România câștigător al CCE, Ligii Campionilor sau Supercupei, în orice sport de echipă și an. Antrenorii și staff-ul rămân pe dinafară.",
-          "effect": "neutru",
+          "title": "Indemnizația, extinsă la toate echipele campioane europene",
+          "text": "Art. 4²: inițial doar Steaua 1986; acum orice echipă de club din România câștigătoare a Cupei/Ligii Campionilor sau Supercupei Europei, în orice sport de echipă și an. Mai mulți beneficiari, plătiți din buget.",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. 4²",
-          "before": "Indemnizația de merit se acordă personalităților care au făcut parte din echipa de fotbal Steaua București, câștigătoare a Cupei Campionilor Europeni în anul 1986.",
-          "after": "Beneficiază de indemnizația de merit, în condițiile prezentei legi, sportivii cetățeni români care, în calitate de componenți ai unor echipe de club din România, au contribuit la câștigarea Cupei Campionilor Europeni, a Ligii Campionilor Europeni sau a Supercupei Europei",
+          "before": "Art.4².- Indemnizația de merit se acordă personalităților care au făcut parte din echipa de fotbal Steaua București, câștigătoare a Cupei Campionilor Europeni în anul 1986.",
+          "after": "au contribuit la câștigarea Cupei Campionilor Europeni, a Ligii Campionilor Europeni sau a Supercupei Europei, în cadrul competițiilor oficiale intercluburi organize la nivel european pentru sporturile de echipă, indiferent de anul obținerii performanței.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Indemnizația nu mai e acordată automat",
-          "text": "Formula „se acordă” e înlocuită cu „beneficiază… în condițiile prezentei legi”. Dreptul e legat de regulile generale ale legii, dar rămâne neclar dacă e automat, la cerere sau doar o eligibilitate.",
-          "effect": "mai_bine",
+          "title": "Doar sportivii cetățeni români, nu toți membrii echipei",
+          "text": "Art. 4²: inițial personalitățile care au făcut parte din echipă; acum doar sportivii cetățeni români componenți ai echipei. Antrenorii, personalul tehnic și sportivii străini par să rămână în afară.",
+          "effect": "neutru",
           "major": true,
           "article": "art. 4²",
-          "before": "Indemnizația de merit se acordă personalităților",
-          "after": "Beneficiază de indemnizația de merit, în condițiile prezentei legi",
+          "before": "personalităților care au făcut parte din echipa de fotbal Steaua București",
+          "after": "sportivii cetățeni români care, în calitate de componenți ai unor echipe de club din România",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
           "title": "Federația atestă cine a făcut parte din echipă",
-          "text": "Noul text din art. 4² cere ca federația de specialitate să ateste calitatea de component și performanța, pe baza documentelor oficiale ale competiției sau ale clubului.",
+          "text": "Art. 4²: federația de specialitate atestă calitatea de component și performanța, pe documentele competiției sau clubului; inițial nu se spunea cine verifică.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 4²",
@@ -165,35 +165,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Comisia națională, cu denumiri actualizate",
-          "text": "Art. 4 alin. (1) enumeră membrii comisiei pe litere, cu numele exacte ale comisiilor parlamentare și ale ministerelor actuale. Înainte apăreau titulaturi depășite, precum „ministrul culturii și cultelor”.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 4 alin. (1)",
-          "before": "ministrul culturii și cultelor, ministrul educației și cercetării",
-          "after": "h) ministrul culturii;",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Cine face propunerile anuale de indemnizație",
-          "text": "Art. 3 este rescris. Propunerile se fac anual și se trimit comisiei de Academia Română, Ministerul Culturii, Ministerul Educației și Cercetării și Agenția Națională pentru Sport.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 3",
-          "before": null,
-          "after": "„Art. 3. - Propunerile pentru acordarea indemnizației de merit se întocmesc anual și se înaintează pentru nominalizare Comisiei naționale pentru acordarea indemnizației de merit, de către:",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Termen de 45 de zile pentru normele de aplicare",
-          "text": "Art. II nou obligă la actualizarea, în 45 de zile, a normelor de aplicare și a regulamentului comisiei aprobate prin HG nr. 859/2003.",
+          "title": "Normele de aplicare se actualizează în 45 de zile",
+          "text": "Art. II nou: în 45 de zile de la intrarea în vigoare se actualizează normele de aplicare a Legii nr. 118/2002 și Regulamentul Comisiei (HG nr. 859/2003).",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II",
           "before": null,
-          "after": "Art. II. - În termen de 45 zile de la data intrării în vigoare a prezentei legi se actualizează în mod corespunzător normele de aplicare a Legii nr. 118/2002 pentru instituirea indemnizației de merit",
+          "after": "În termen de 45 zile de la data intrării în vigoare a prezentei legi se actualizează în mod corespunzător normele de aplicare a Legii nr. 118/2002 pentru instituirea indemnizației de merit",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Precizat cine trimite anual propunerile către Comisie",
+          "text": "Art. 3 rescris: propunerile se întocmesc anual și le înaintează Comisiei Academia Română, Ministerul Culturii, Ministerul Educației și Cercetării și Agenția Națională pentru Sport.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 3",
+          "before": null,
+          "after": "Propunerile pentru acordarea indemnizației de merit se întocmesc anual și se înaintează pentru nominalizare Comisiei naționale pentru acordarea indemnizației de merit, de către:",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -201,61 +190,66 @@
       "remaining": {
         "problems": [
           {
-            "text": "Beneficiarii sunt mult mai mulți decât cei din expunerea de motive (doar Steaua 1986)",
+            "text": "Cerc de beneficiari mult mai larg decât expunerea de motive; plăți lunare pe viață",
             "major": true,
             "article": "art. 4²"
           },
           {
-            "text": "Neclar dacă dreptul e automat, la cerere sau supus propunerii și nominalizării",
+            "text": "Nedefinit cine e „component” care „a contribuit”: rezerve, tururi preliminare, antrenori",
             "major": true,
             "article": "art. 4²"
           },
           {
-            "text": "Termenul „componenți” e nedefinit și poate include rezerve care n-au jucat",
+            "text": "Neclar dacă e drept direct sau doar eligibilitate prin propunere și Comisie",
             "major": true,
             "article": "art. 4²"
           },
           {
-            "text": "Antrenorii și staff-ul tehnic sunt excluși, legea vizând doar sportivii",
+            "text": "Denumirile competițiilor vin din fotbal; alte sporturi le numesc diferit, deci dispute",
             "major": true,
             "article": "art. 4²"
           },
           {
-            "text": "Șase parlamentari în comisia care decide drepturi individuale plătite de la buget",
+            "text": "Fără sursă de finanțare sau estimare de cost, deși beneficiarii se înmulțesc",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Federațiile atestă fără criterii unitare, doar pe baza documentelor competiției sau clubului",
+            "major": false,
+            "article": "art. 4²"
+          },
+          {
+            "text": "Reia o componență a Comisiei deja în vigoare prin Legea nr. 212/2026",
             "major": false,
             "article": "art. 4 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Criteriu general, nu nominal: tratament egal pentru toate cluburile câștigătoare",
+            "text": "Criterii generale în locul unei legi făcute pentru o singură echipă",
             "major": true,
             "article": "art. 4²"
           },
           {
-            "text": "Dreptul e acordat „în condițiile prezentei legi”, nu necondiționat",
-            "major": true,
-            "article": "art. 4²"
-          },
-          {
-            "text": "Performanța și calitatea de component se atestă oficial de federație",
+            "text": "Federația de specialitate atestă calitatea de component, pe baza documentelor oficiale",
             "major": false,
             "article": "art. 4²"
           },
           {
-            "text": "Denumirile ministerelor și comisiilor sunt corelate cu structura actuală",
+            "text": "Termen de 45 de zile pentru actualizarea normelor și regulamentului Comisiei",
             "major": false,
-            "article": "art. 4 alin. (1)"
+            "article": "art. II"
           },
           {
-            "text": "Propunerile anuale vin de la instituții clar enumerate",
+            "text": "Propunerile anuale vin de la instituții precizate: Academie, ministere, Agenția pentru Sport",
             "major": false,
             "article": "art. 3"
           },
           {
-            "text": "Termen clar de 45 de zile pentru actualizarea normelor de aplicare",
+            "text": "Componența Comisiei listată pe litere, cu denumirile actuale ale comisiilor parlamentare",
             "major": false,
-            "article": "art. II"
+            "article": "art. 4 alin. (1)"
           }
         ],
         "partial": false
@@ -267,7 +261,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-26T10:29:36.391Z"
+      "basis": {
+        "a": "990aa484bac84b3f",
+        "b": "a390c050dcadc984",
+        "findings": "78bf3825b3bb6c92",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:56:51.845Z"
     }
   ]
 }

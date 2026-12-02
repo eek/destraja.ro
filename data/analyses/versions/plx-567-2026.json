@@ -1,37 +1,45 @@
 {
   "slug": "plx-567-2026",
   "billId": "PL-x 567/2026",
-  "updatedAt": "2026-10-29T13:13:55.148Z",
+  "updatedAt": "2026-11-30T17:05:39.151Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L333FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Bodycam pentru echipele de capturare, camere live în adăposturi și controale inopinate ale ONG-urilor",
-      "summaryTlDr": "Scopul e legitim și util: mai multă transparență în adăposturile de câini. Textul are însă trei probleme serioase: transmisie live publică a oamenilor din adăpost, amenzi la plafonul maxim legal pentru orice abatere și nicio perioadă de tranziție. Merită susținut, dar numai cu amendamente serioase.",
+      "plainTitle": "Bodycam la prinderea câinilor, camere live în adăposturi și vizite-surpriză ale ONG-urilor",
+      "summaryTlDr": "Scopul e legitim, iar mai multă transparență în adăposturi e utilă. Textul vine însă cu amenzi de 50.000–100.000 lei care pot lovi și un angajat sau un mic adăpost de ONG, cu transmisie publică non-stop inclusiv din sălile medicale și cu aplicare la 3 zile de la publicare, fără bani și fără perioadă de tranziție.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
+        "agy": 6,
+        "claude": 6,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/60/7/se646.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Bodycam pentru echipele care prind câini fără stăpân, camere live în adăposturi și controale-surpriză ale ONG-urilor",
-      "summaryTlDr": "Scopul e legitim: mai multă transparență într-un domeniu cu suspiciuni repetate de abuz. Textul însă a fost adoptat tacit de Senat și impune transmisie live din adăposturi, amenzi fixe de 50.000–100.000 lei fără să spună cine le plătește și nicio perioadă de conformare, așa că trebuie reparat serios în comisiile Camerei.",
+      "plainTitle": "Camere pe hingheri, transmisie live din adăposturi și vizite-surpriză ale ONG-urilor",
+      "summaryTlDr": "Scopul, transparența în adăposturi, e legitim și răspunde unor abuzuri reale. Textul e însă scris grosier: transmite live pe internet imagini din căile de acces și din sălile medicale, ridică amenzile de zece ori și nu dă niciun termen de adaptare, ceea ce îl face disproporționat și greu de aplicat.",
       "scores": {
         "agy": 6,
-        "claude": 6,
+        "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,104 +47,110 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițială; textul nu s-a schimbat în fond",
-      "summary": "Senatul a adoptat proiectul tacit, după depășirea termenului, în forma inițială. Diferențele sunt doar de redactare, așa că rămân transmisia live din adăposturi, bodycam-ul cu sunet și amenzile de 50.000–100.000 lei.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițială, fără nicio schimbare de fond",
+      "summary": "Senatul nu a schimbat nimic de fond: proiectul se consideră adoptat tacit, în forma inițiatorului. Rămân transmisia live din adăposturi, bodycam-urile obligatorii și amenzile de 50.000–100.000 lei, fără să se spună cine le plătește.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Adăposturile transmit live pe internet imagini cu angajați, voluntari și adoptatori",
+            "text": "Transmisie live publică din adăpost, inclusiv acces și săli medicale, expune angajații și vizitatorii",
             "major": true,
             "article": "art. 13⁸ alin. (2)"
           },
           {
-            "text": "Amendă de 50.000–100.000 lei, la plafonul legal, pentru orice abatere, oricât de mică",
+            "text": "Înregistrările din adăpost se dau și ONG-urilor, nu doar autorităților",
+            "major": true,
+            "article": "art. 13⁸ alin. (3)"
+          },
+          {
+            "text": "Bodycam obligatoriu cu înregistrare audio continuă, practic pe toată tura angajaților",
+            "major": true,
+            "article": "art. 13⁷ alin. (1)-(2)"
+          },
+          {
+            "text": "Amendă unică de 50.000–100.000 lei pentru orice abatere, fără gradare după gravitate",
             "major": true,
             "article": "art. 14 alin. (1) lit. b¹)"
           },
           {
-            "text": "Adăposturile mici ale ONG-urilor suportă costuri de streaming și riscă amenzi care le închid",
-            "major": true,
-            "article": "art. 13⁸ alin. (1)"
-          },
-          {
-            "text": "Nu se precizează dacă amenda o plătește angajatul cu camera sau operatorul",
+            "text": "Nu se spune cine e amendat, operatorul sau angajatul care nu pornește camera",
             "major": true,
             "article": "art. 13⁷ alin. (4)"
           },
           {
-            "text": "Bodycam-ul înregistrează continuu, cu sunet, inclusiv cetățenii veniți la adopție sau revendicare",
+            "text": "La adăposturile publice, amenzile mari se plătesc din bugetul local",
             "major": true,
-            "article": "art. 13⁷ alin. (1)"
+            "article": "art. 14 alin. (1) lit. b¹)"
           },
           {
-            "text": "Înregistrările: minimum 120 de zile, fără limită maximă sau reguli de acces și ștergere",
+            "text": "Amenda pentru împiedicarea ONG-urilor crește de cinci ori; „restricționarea nejustificată” e vagă",
             "major": true,
-            "article": "art. 13⁷ alin. (3)"
+            "article": "art. 14 alin. (1) lit. d)"
           },
           {
-            "text": "Monitorizarea vizează toate adăposturile private, participarea doar pe cele în parteneriat",
+            "text": "Vizitele inopinate se aplică oricărui adăpost privat, nu doar celor în parteneriat",
             "major": true,
-            "article": "art. 11 alin. (2)–(3)"
+            "article": "art. 11 alin. (2)"
           },
           {
-            "text": "Înregistrările bodycam doar „pot fi puse” la dispoziția autorităților, nu obligatoriu",
-            "major": false,
-            "article": "art. 13⁷ alin. (3)"
-          },
-          {
-            "text": "Criteriile de acreditare a ONG-urilor vin printr-un ordin ANSVSA fără termen",
+            "text": "Vizite inopinate fără reguli: frecvență, ore, număr de persoane, drepturi, urmări",
             "major": false,
             "article": "art. 11 alin. (2)"
           },
           {
-            "text": "Termenul de 30 de zile nu spune cine îl are și ce urmează",
+            "text": "Ordinul ANSVSA pentru acreditarea ONG-urilor nu are termen de emitere",
             "major": false,
             "article": "art. 11 alin. (2)"
           },
           {
-            "text": "Lipsesc reguli pentru vizite, rapoarte, retragerea acreditării și urmarea constatărilor",
+            "text": "Termenul de 30 de zile neclar: al cui e și ce urmează la depășire",
             "major": false,
             "article": "art. 11 alin. (2)"
+          },
+          {
+            "text": "Păstrare minimă 120 de zile, fără maxim, ștergere sau acces al persoanelor filmate",
+            "major": false,
+            "article": "art. 13⁷ alin. (3), art. 13⁸ alin. (3)"
           }
         ],
         "good": [
           {
-            "text": "ONG-urile acreditate pot face vizite inopinate în adăposturile publice și private",
+            "text": "Camere și bodycam-uri permit verificarea modului în care sunt tratați câinii",
+            "major": true,
+            "article": "art. 13⁷ și art. 13⁸"
+          },
+          {
+            "text": "ONG-uri acreditate pot face vizite inopinate de monitorizare în adăposturi",
             "major": true,
             "article": "art. 11 alin. (2)"
           },
           {
-            "text": "Refuzul accesului ONG-urilor e permis doar pe motive sanitare și se comunică în scris",
+            "text": "ONG-urile participă și în adăposturile private aflate în parteneriat cu consiliile locale",
             "major": true,
+            "article": "art. 11 alin. (3)"
+          },
+          {
+            "text": "Refuzul accesului doar pentru biosecuritate, comunicat în scris, cu copie la ANSVSA",
+            "major": false,
             "article": "art. 11 alin. (4)"
-          },
-          {
-            "text": "Capturarea, manipularea și transportul câinilor se filmează, pentru verificarea tratamentului animalelor",
-            "major": true,
-            "article": "art. 13⁷"
-          },
-          {
-            "text": "Adăposturile au camere în spațiile-cheie; înregistrările ajung la autorități și ONG-uri",
-            "major": true,
-            "article": "art. 13⁸ alin. (1), (3)"
-          },
-          {
-            "text": "Blocarea nejustificată a ONG-urilor în adăposturi se sancționează cu amendă",
-            "major": true,
-            "article": "art. 14 alin. (1) lit. d)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 16,
-        "removed": 20,
-        "same": 0.36
+        "added": 6,
+        "removed": 8,
+        "same": 0.8
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:09:13.982Z"
+      "schema": 4,
+      "basis": {
+        "a": "0dc2bfc9428ec984",
+        "b": "5361173d6abf9c93",
+        "findings": "772861deb73794e2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:48:41.872Z"
     }
   ]
 }

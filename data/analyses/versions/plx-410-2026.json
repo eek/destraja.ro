@@ -1,7 +1,7 @@
 {
   "slug": "plx-410-2026",
   "billId": "PL-x 410/2026",
-  "updatedAt": "2026-11-11T13:44:41.182Z",
+  "updatedAt": "2026-11-30T19:28:20.938Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L193FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Statul poate amâna 6 luni poprirea conturilor doar declarând că n-are bani",
-      "summaryTlDr": "Problema e reală: conturi de spitale, universități sau primării ajung blocate la bancă. Soluția aleasă transformă însă termenul de grație de 6 luni într-un scut automat, fiindcă instituția datoare oprește poprirea printr-o simplă notificare, fără dovezi, fără destinatar clar și fără o sancțiune reală pentru declarații false.",
+      "plainTitle": "Instituțiile publice datoare primesc 6 luni în care nu le pot fi poprite conturile",
+      "summaryTlDr": "Legea transformă termenul de 6 luni din OG 22/2002 într-un scut automat. O simplă notificare a debitorului, pe care nimeni nu o verifică, oprește orice poprire, iar sumele nu rămân nici măcar blocate. Scopul e legitim (salarii plătite, servicii publice care funcționează) și durata e limitată, dar redactarea contradictorie și lipsa dovezilor îi dezavantajează pe furnizori și pe angajații care au câștigat în instanță.",
       "scores": {
         "agy": 6,
-        "claude": 6,
-        "codex": 6
-      }
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/10/0/se446.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Statul obține încă 6 luni de protecție contra popririi conturilor sale din bănci",
-      "summaryTlDr": "Legea extinde un termen de grație deja existent pentru instituțiile publice datoare și asupra conturilor din bănci. Scopul de a nu bloca salariile și serviciile publice este legitim, dar textul votat de Senat are un singur rând vag („se aplică în mod corespunzător”), care lasă băncile, executorii și creditorii fără reguli clare.",
+      "plainTitle": "Instituțiile publice datoare primesc 6 luni de răgaz și pentru conturile din bănci",
+      "summaryTlDr": "Legea extinde la conturile bancare termenul de 6 luni pe care instituțiile publice îl au deja pentru a plăti datoriile stabilite de instanță. Uniformizarea e rezonabilă. Formula vagă „se aplică în mod corespunzător” mută însă disputa la bănci, executori și instanțe și poate întârzia creditorii chiar când banii există în cont.",
       "scores": {
-        "agy": 6,
-        "claude": 5,
+        "agy": 5,
+        "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -45,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Instituțiile publice, protejate 6 luni de popriri și pe conturile din bănci",
-      "summaryTlDr": "Lege scurtă și în mare parte tehnică. Extinde și la conturile din bănci perioada de grație de 6 luni de care instituțiile publice beneficiază deja la Trezorerie. Nu costă nimic cetățeanul, dar lungește așteptarea celor cărora statul le datorează bani. Este scrisă printr-o trimitere vagă („în mod corespunzător”), care nu dă băncilor și executorilor nicio procedură.",
+      "plainTitle": "Statul primește 6 luni de răgaz și pentru banii din bănci, nu doar pentru cei din Trezorerie",
+      "summaryTlDr": "Scopul e rezonabil: același răgaz de 6 luni pentru toate conturile instituțiilor publice. Textul votat e însă o singură frază vagă („se aplică în mod corespunzător”), care nu spune clar dacă poprirea bancară se suspendă, de când și pe baza căror documente, așa că litigiile pe care pretinde că le elimină vor continua.",
       "scores": {
         "agy": 6,
         "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,35 +65,35 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Suspendarea automată a popririlor a dispărut, dar textul nou poate fi citit tot ca blocare pe 6 luni",
-      "summary": "Inițial, orice poprire pe conturile instituțiilor publice era suspendată de drept 6 luni, pe o simplă notificare. Acum art. 2 se aplică doar „în mod corespunzător” conturilor din bănci, fără termenul de 15 zile; e mai puțin dur pentru creditori, dar neclar.",
+      "headline": "Nu mai e suspendată automat orice poprire pe conturile instituțiilor; rămâne un răgaz vag de 6 luni",
+      "summary": "Inițial, orice poprire pe conturile instituțiilor publice era suspendată de drept 6 luni, prin derogare de la Codul de procedură civilă. Acum, răgazul de 6 luni doar se extinde „în mod corespunzător” la conturile bancare, fără să spună clar dacă poprirea se oprește.",
       "changes": [
         {
-          "title": "Nu mai e suspendare automată a popririlor 6 luni",
-          "text": "Art. 2¹: inițial orice poprire pe conturile instituțiilor publice era suspendată de drept 6 luni. Acum art. 2 se aplică „în mod corespunzător”, formulare care poate fi citită tot ca suspendare.",
+          "title": "Popririle nu mai sunt suspendate automat 6 luni",
+          "text": "Art. 2¹: inițial orice poprire pe conturi la Trezorerie sau bănci era suspendată de drept 6 luni; acum regula de 6 luni din art. 2 se aplică „în mod corespunzător” conturilor bancare.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 2¹",
-          "before": "Pe durata termenului de 6 luni prevăzut la art. 2, se suspendă de drept orice măsură de executare silită prin poprire asupra conturilor instituțiilor și autorităților publice",
+          "before": "Pe durata termenului de 6 luni prevăzut la art. 2, se suspendă de drept orice măsură de executare silită prin poprire asupra conturilor instituțiilor și autorităților publice, indiferent dacă acestea sunt deschise la Trezoreria Statului sau la instituții de credit.",
           "after": "Prevederile art.2 se aplică în mod corespunzător și sumelor aflate în conturile instituțiilor și autorităților publice deschise la instituțiile de credit, inclusiv în ceea ce privește măsurile de executare silită prin poprire.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Regula nouă privește doar conturile din bănci, nu Trezoreria",
-          "text": "Art. 2¹: inițial regula acoperea conturile de la Trezoreria Statului și de la bănci; acum vizează doar conturile deschise la instituțiile de credit.",
+          "title": "Scoasă derogarea de la Codul de procedură civilă",
+          "text": "Art. 2¹ alin. (4), care făcea din aceste reguli norme speciale față de Codul de procedură civilă la poprire, a dispărut; unde legea tace, creditorii rămân sub regulile obișnuite.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 2¹",
-          "before": "indiferent dacă acestea sunt deschise la Trezoreria Statului sau la instituții de credit",
-          "after": "sumelor aflate în conturile instituțiilor și autorităților publice deschise la instituțiile de credit",
+          "article": "art. 2¹ alin. (4)",
+          "before": "Dispozițiile prezentului articol sunt norme speciale și se aplică prin derogare de la dispozițiile Legii nr. 134/2010 privind Codul de procedură civilă, republicat, cu modificările și completările ulterioare, în materia popririi.",
+          "after": null,
           "beforeAbsent": false,
-          "afterAbsent": false
+          "afterAbsent": true
         },
         {
-          "title": "Dispare termenul de 15 zile pentru notificarea lipsei fondurilor",
-          "text": "Art. 2¹ alin. (2): a fost scos termenul de 15 zile de la somație. Acum nu se spune nici când, nici cum se invocă lipsa de fonduri, deci simpla invocare poate bloca poprirea.",
-          "effect": "mai_rau",
+          "title": "Dispare notificarea lipsei de fonduri în 15 zile",
+          "text": "Inițial, alin. (2) lăsa poprirea să opereze doar dacă instituția nu notifica în 15 zile lipsa fondurilor, declarație pe care nimeni nu o putea verifica. Acum mecanismul nu mai există.",
+          "effect": "neutru",
           "major": false,
           "article": "art. 2¹ alin. (2)",
           "before": "va opera în termen de 15 zile de la data comunicării somației, dacă în acel interval instituția sau autoritatea publică debitoare nu a notificat lipsa fondurilor în bugetul aprobat.",
@@ -96,23 +102,12 @@
           "afterAbsent": true
         },
         {
-          "title": "Nu mai răspunde nimeni pentru declararea lipsei de fonduri",
-          "text": "Art. 2¹ alin. (3): a fost scoasă răspunderea ordonatorului de credite pentru exactitatea notificării. Inițial era vagă, fără sancțiune; acum nu mai există deloc.",
+          "title": "Ordonatorul de credite nu mai răspunde pentru notificare",
+          "text": "Alin. (3), care îl făcea pe ordonatorul de credite răspunzător pentru exactitatea notificării lipsei de fonduri, a fost scos odată cu notificarea; oricum nu prevedea o sancțiune anume.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. 2¹ alin. (3)",
           "before": "Ordonatorul de credite al instituției și autorității publice debitoare răspunde pentru exactitatea și veridicitatea datelor comunicate prin notificarea lipsei fondurilor în bugetul aprobat.",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
-        },
-        {
-          "title": "Fără derogare de la Codul de procedură civilă",
-          "text": "Art. 2¹ alin. (4): a fost scoasă derogarea de la Codul de procedură civilă în materia popririi. Băncile rămân ținute de regimul general, dar raportul cu regula nouă e neclar.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 2¹ alin. (4)",
-          "before": "Dispozițiile prezentului articol sunt norme speciale și se aplică prin derogare de la dispozițiile Legii nr. 134/2010 privind Codul de procedură civilă, republicat, cu modificările și completările ulterioare, în materia popririi.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
@@ -121,46 +116,51 @@
       "remaining": {
         "problems": [
           {
-            "text": "Trimiterea la art. 2 e ambiguă: suspendare a popririi sau doar reafirmarea termenului",
+            "text": "Creditorii statului pot aștepta încă 6 luni și pentru banii din conturile bancare",
             "major": true,
             "article": "art. 2¹"
           },
           {
-            "text": "Lipsa de fonduri nu se dovedește: nu se spune cine o constată, când, cum",
+            "text": "„În mod corespunzător” nu spune dacă poprirea bancară se suspendă automat",
             "major": true,
             "article": "art. 2¹"
           },
           {
-            "text": "Simpla invocare a lipsei de fonduri poate bloca poprirea, fără termen de notificare",
+            "text": "Neclar ce e „lipsa de fonduri” la un cont cu sold; amânare greu de contestat",
             "major": true,
             "article": "art. 2¹"
           },
           {
-            "text": "Creditorii, inclusiv angajați și IMM-uri, pot aștepta încă 6 luni pentru fiecare titlu",
-            "major": true,
+            "text": "Nu spune cine dovedește lipsa fondurilor și ce document primește banca",
+            "major": false,
             "article": "art. 2¹"
           },
           {
-            "text": "Costul întârzierii: finanțare pe seama creditorului, penalități plătite tot din bugetul public",
-            "major": true,
+            "text": "Nicio răspundere pentru instituția care invocă nejustificat lipsa de fonduri",
+            "major": false,
             "article": "art. 2¹"
           },
           {
-            "text": "Băncile rămân sub Codul de procedură civilă, fără regula promisă în expunere",
+            "text": "Fără normă tranzitorie pentru popririle începute și sumele deja blocate",
             "major": false,
             "article": "art. 2¹"
           }
         ],
         "good": [
           {
-            "text": "Nu mai există suspendare de drept a oricărei popriri pe simplă notificare",
+            "text": "Răgazul rămâne limitat la 6 luni, apoi creditorul trece la executarea obișnuită",
             "major": true,
             "article": "art. 2¹"
           },
           {
-            "text": "Domeniul e mai restrâns: doar conturile deschise la instituțiile de credit",
+            "text": "Nicio suspendare automată a popririlor și nicio derogare de la Codul de procedură civilă",
             "major": true,
             "article": "art. 2¹"
+          },
+          {
+            "text": "Termenul de 6 luni curge de la primirea somației",
+            "major": false,
+            "article": "art. 2"
           }
         ],
         "partial": false
@@ -172,66 +172,57 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:44:05.256Z"
+      "basis": {
+        "a": "fc9f7838455e09d8",
+        "b": "40a223b6330eae0a",
+        "findings": "5499e3391ffe45e0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:56:10.537Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a votat același text ca Senatul; diferă doar antetul, data votului și semnătura",
-      "summary": "Camera a adoptat textul Senatului cuvânt cu cuvânt. S-au schimbat doar numele camerei, data votului și semnătura. Riscul rămâne același: plata datoriilor instituțiilor publice din conturile bancare poate fi amânată până la 6 luni, fără o procedură clară.",
+      "headline": "Camera a votat textul Senatului fără schimbări de fond; neclaritățile despre poprire rămân",
+      "summary": "Camera Deputaților a adoptat același text ca Senatul. S-au schimbat doar numele camerei, data votului și semnătura. Rămân aceleași probleme: nu e clar dacă poprirea pe conturile instituțiilor se suspendă și ce înseamnă „lipsa de fonduri”.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Angajații și furnizorii pot aștepta încă 6 luni plata din conturile instituțiilor",
+            "text": "Nu e clar dacă poprirea pe conturile bancare se suspendă în cele 6 luni",
             "major": true,
             "article": "art. 2¹"
           },
           {
-            "text": "Lipsa de fonduri se poate invoca fără dovadă, act sau termen de notificare",
+            "text": "Creditorii pot aștepta până la 6 luni pentru banii din conturile instituțiilor",
             "major": true,
             "article": "art. 2¹"
           },
           {
-            "text": "„În mod corespunzător” e neclar: suspendă poprirea sau doar repetă termenul de 6 luni?",
+            "text": "„Lipsa de fonduri” neclară; instituții cu bani în cont ar putea amâna plata",
             "major": true,
             "article": "art. 2¹"
           },
           {
-            "text": "Dobânzile și penalitățile pentru întârziere ajung, în final, tot în sarcina bugetului public",
-            "major": true,
-            "article": "art. 2¹"
-          },
-          {
-            "text": "Banca nu are o regulă clară: refuză poprirea din oficiu sau la cerere?",
+            "text": "Mecanismul promis (notificare, cine dovedește lipsa fondurilor) lipsește din textul adoptat",
             "major": false,
             "article": "art. 2¹"
           },
           {
-            "text": "Lipsesc suspendarea de drept și derogarea de la Codul de procedură civilă promise",
-            "major": false,
-            "article": "art. 2¹"
-          },
-          {
-            "text": "Nu se spune ce se întâmplă cu sumele care intră ulterior în conturi",
-            "major": false,
-            "article": "art. 2¹"
-          },
-          {
-            "text": "Fără dispoziții tranzitorii; neclar dacă privește popririle deja înființate",
+            "text": "Fără normă tranzitorie pentru popririle bancare deja înființate și sumele blocate",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Creditorul păstrează dreptul la executare silită după expirarea celor 6 luni",
+            "text": "Amânarea e limitată la 6 luni, apoi creditorul poate executa obișnuit",
             "major": true,
             "article": "art. 2¹"
           },
           {
-            "text": "Termenul acordat instituțiilor are o limită clară: 6 luni de la somație",
+            "text": "Termenul curge de la primirea somației, deci are un început clar",
             "major": false,
             "article": "art. 2¹"
           }
@@ -245,7 +236,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:44:41.182Z"
+      "basis": {
+        "a": "40a223b6330eae0a",
+        "b": "c9b6145ffaa500e8",
+        "findings": "367bb8b95159cb39",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:56:40.948Z"
     }
   ]
 }

@@ -1,22 +1,28 @@
 {
   "slug": "plx-307-2026",
   "billId": "PL-x 307/2026",
-  "updatedAt": "2026-10-29T13:03:31.512Z",
+  "updatedAt": "2026-11-30T17:26:56.041Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L150FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Vânzarea părților dintr-un SRL cu datorii devine condiționată pentru orice asociat; regulile pentru comercianții de carburanți se corectează",
-      "summaryTlDr": "OUG-ul repară corect câteva excese ale OUG 89/2025 la accize: import autorizat doar pentru produsele de la art. 435 alin. (3), fără penalizarea firmelor nou-autorizate și cu un prag de întârziere de 15 zile în loc de 5. În schimb, extinde la orice asociat de SRL condiționarea cesiunii de părți sociale când firma are datorii și păstrează barierele de câte 2,5 milioane lei, care favorizează marii jucători din carburanți.",
+      "plainTitle": "Reguli mai blânde pentru comercianții de carburanți, mai stricte la vânzarea părților din SRL-urile cu datorii",
+      "summaryTlDr": "O ordonanță în mare parte reparatorie: îndulcește regulile dure din OUG 89/2025 pentru comerțul cu carburanți, alcool și tutun și dă firmelor timp să se autorizeze. Problemele vin din două articole scurte. Primul face ca orice cesiune de părți dintr-un SRL cu restanțe, chiar de 1%, să ceară garanții pentru toate datoriile firmei. Al doilea suspendă dreptul de a-ți afla clasa de risc fiscal.",
       "scores": {
-        "agy": 7,
+        "agy": 6,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Vânzarea părților dintr-un SRL trece prin filtrul ANAF; regulile pentru comerțul cu carburanți se mai relaxează",
-      "summaryTlDr": "Ordonanța este în mare parte corectivă: îndulcește câteva excese ale OUG 89/2025 din comerțul cu produse accizabile. În schimb, extinde filtrul fiscal la vânzarea părților sociale de la asociatul care deține controlul la orice asociat de SRL, chiar minoritar, și păstrează bariere mari de intrare pe piața angro de carburanți.",
+      "plainTitle": "Corecturi la regulile pentru accize și carburanți, plus condiții fiscale pentru vânzarea părților sociale de către orice asociat SRL",
+      "summaryTlDr": "Cea mai mare parte e o reparație tehnică a OUG 89/2025, iar pentru operatorii cu produse accizabile multe schimbări sunt relaxări. Problema reală e la cesiunea părților sociale: condițiile fiscale, gândite pentru asociatul care controla firma, se aplică acum oricărui asociat SRL, inclusiv unuia cu 1%.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
+        "agy": 6,
+        "claude": 4,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fiscal-bugetară fără modificări; regulile au rămas aceleași",
-      "summary": "Senatul a aprobat OUG 13/2026 așa cum a propus-o inițiatorul, fără amendamente. Diferențele dintre texte sunt doar de redactare: formula de adoptare și datele de publicare. Regulile pentru asociați și pentru firmele din domeniul accizelor rămân aceleași.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; s-au schimbat doar antetul și formula de adoptare",
+      "summary": "Senatul a aprobat ordonanța fiscală exact cum a propus-o Guvernul. S-au schimbat doar antetul, formula de adoptare și datele de publicare ale ordonanței. Obligațiile noi și relaxările din ordonanță rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Condițiile de opozabilitate a cesiunii se aplică oricărui asociat, nu doar celui cu control",
+            "text": "Orice cesiune de părți dintr-un SRL cu restanțe cere garanții pentru toate datoriile",
             "major": true,
-            "article": "art. I"
+            "article": "art. I (art. V alin. (1) din Legea 239/2025)"
           },
           {
-            "text": "Distribuitorul de produse energetice trebuie să fie afiliat unui antrepozitar autorizat",
+            "text": "Garanția cade pe firmă sau cumpărător; asociatul minoritar nu poate ieși singur",
             "major": true,
-            "article": "art. II pct. 3"
+            "article": "art. I (art. V alin. (1) lit. b) din Legea 239/2025)"
           },
           {
-            "text": "Angrosistul fără depozitare poate vinde doar consumatorilor finali și stațiilor de carburanți",
+            "text": "Garanțiile se execută dacă datoriile nu se sting în 60 de zile",
             "major": true,
-            "article": "art. II pct. 1"
+            "article": "art. I (art. V alin. (4) din Legea 239/2025)"
+          },
+          {
+            "text": "Micii angrosiști de carburanți: garanție și active fixe de câte 2,5 milioane lei",
+            "major": true,
+            "article": "art. II pct. 15-16 (art. 435 alin. (3^14)-(3^17) C. fisc.)"
+          },
+          {
+            "text": "ONRC cere dovada acordului fiscului la înregistrarea cesiunii",
+            "major": false,
+            "article": "art. I (art. V alin. (3) din Legea 239/2025)"
           }
         ],
         "good": [
           {
-            "text": "Se abrogă criteriul de risc fiscal ridicat pentru operatorii autorizați recent",
+            "text": "Garanția pentru GPL, păcură, alcool și tutun scade la 250.000 lei",
             "major": true,
-            "article": "art. II pct. 7"
+            "article": "art. II pct. 15-16 (art. 435 alin. (3^14)-(3^17) C. fisc.)"
           },
           {
-            "text": "Autorizarea ca importator devine obligatorie doar pentru anumite produse energetice",
+            "text": "Cine vinde mai multe categorii de produse depune o singură garanție",
             "major": true,
-            "article": "art. II pct. 4, 12, 13"
+            "article": "art. II pct. 15-16 (art. 435 alin. (3^14)-(3^17) C. fisc.)"
           },
           {
-            "text": "Antrepozitarii autorizați și expeditorii înregistrați scapă de autorizare și de garanție",
+            "text": "Dispare criteriul de risc fiscal pentru firmele autorizate în ultimele 12 luni",
             "major": true,
-            "article": "art. II pct. 4, 12, 13"
+            "article": "art. II pct. 7-8 (art. 367 alin. (1^3) C. fisc.)"
           },
           {
-            "text": "ONRC cere direct de la ANAF certificatul de atestare fiscală la cesiune",
+            "text": "Plata anticipată a accizelor doar 36 de luni de la prima autorizare",
+            "major": true,
+            "article": "art. III pct. 1 (art. 345 alin. (3^5) C. fisc.)"
+          },
+          {
+            "text": "Micii producători de vin liniștit nu mai au nevoie de atestat angro",
+            "major": true,
+            "article": "art. III pct. 2-3"
+          },
+          {
+            "text": "Pragul de întârziere crește la 15 zile, doar pentru declarațiile de impunere",
             "major": false,
-            "article": "art. I"
-          },
-          {
-            "text": "Pragul de întârziere la declarații crește de la 5 la 15 zile",
-            "major": false,
-            "article": "art. II pct. 8"
+            "article": "art. II pct. 7-8 (art. 367 alin. (1^3) C. fisc.)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:02:04.452Z"
+      "schema": 4,
+      "basis": {
+        "a": "3182dcc9f316af6c",
+        "b": "d66329b58c769180",
+        "findings": "15925825cdae1c9d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:59:31.526Z"
     }
   ]
 }

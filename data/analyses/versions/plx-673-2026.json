@@ -1,37 +1,45 @@
 {
   "slug": "plx-673-2026",
   "billId": "PL-x 673/2026",
-  "updatedAt": "2026-10-29T13:13:50.436Z",
+  "updatedAt": "2026-11-30T20:23:06.653Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L550FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "CT, RMN și scintigrafii decontate cât e nevoie, nu o dată pe an, pentru bolnavii de inimă, AVC, boli neurologice și rare",
-      "summaryTlDr": "Lege utilă: repară plafonul de o singură investigație pe an, care, după datele Ministerului Sănătății, a tăiat cu circa 47% CT-urile și RMN-urile de monitorizare în ianuarie 2026. Punctul slab este art. II, o „interpretare” retroactivă care transformă „o singură” în „toate” și riscă să fie declarată neconstituțională, ceea ce ar întârzia toată legea. Un al doilea neajuns: diabeticii și bolnavii renali rămân la o investigație pe an.",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "CT, RMN și scintigrafii decontate cât cere medicul pentru bolile de inimă, neurologice și rare",
+      "summaryTlDr": "Proiectul corectează o limită reală și dăunătoare: pacienții cu boli cardiovasculare, cerebrovasculare, neurologice sau rare ar primi toate investigațiile de monitorizare cerute de medic, nu doar una pe an. Problema e art. II, care rescrie retroactiv legea sub formă de „interpretare”, riscă să fie declarat neconstituțional și vine fără nicio cifră de cost.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 4,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/70/3/se770.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Bolnavii cronici scapă de limita de un singur RMN/CT decontat pe an",
-      "summaryTlDr": "O corectură necesară și favorabilă pacienților cronici: dispare plafonul de o singură investigație de înaltă performanță pe an, care a blocat accesul la monitorizare. Plata retroactivă (Art. II) e însă scrisă în grabă. Nu spune cine primește banii, la ce tarif și din ce bani.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Pacienții cronici primesc decontate toate RMN-urile, CT-urile și investigațiile nucleare recomandate de medic, inclusiv retroactiv din ianuarie 2026",
+      "summaryTlDr": "Este o corecție necesară a plafonului de o investigație pe an, care a blocat monitorizarea bolilor cronice. Varianta Senatului are însă trei probleme: extinde decontarea nelimitată la toate cele șase categorii de boli fără vreo cifră de cost, introduce o plată retroactivă cu beneficiar neclar și impune un termen de 20 de zile, greu de respectat de casele de asigurări.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 3
-      }
+        "agy": 4,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,12 +47,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Diabeticii și bolnavii renali primesc și ei investigații decontate fără plafonul de una pe an",
-      "summary": "Acum și diabeticii și bolnavii renali au toate investigațiile necesare decontate, nu doar una pe an, iar plata retroactivă din 1 ianuarie 2026 vizează aceleași boli și are termen de 20 de zile. Rămân neclare cine primește banii, la ce tarif și dacă rezistă la Curtea Constituțională.",
+      "headline": "Diabetul și boala renală cronică au acum toate investigațiile decontate, nu doar una pe an",
+      "summary": "Acum toate cele șase categorii de bolnavi, inclusiv diabet și boală renală cronică, au decontate toate investigațiile necesare, iar „interpretarea” retroactivă devine decontare în 20 de zile pentru cele făcute din ianuarie 2026. Costul crește, fără cifre.",
       "changes": [
         {
-          "title": "Diabet și boală renală: fără limita de o investigație",
-          "text": "Art. I: inițial, diabeticii și bolnavii cronici renali rămâneau la o singură investigație de înaltă performanță pe an. Acum li se decontează toate cele necesare monitorizării, ca celorlalte patru categorii.",
+          "title": "Diabeticii și bolnavii renali nu mai au limita anuală",
+          "text": "Art. I scoate limita de o investigație pe an pentru diabet și boala cronică renală: acum toate cele șase categorii primesc toate investigațiile necesare, cu cost mai mare decât în expunerea de motive.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. I",
@@ -54,105 +62,75 @@
           "afterAbsent": false
         },
         {
-          "title": "Plata pentru trecut acoperă aceleași boli ca pe viitor",
-          "text": "Art. II: o „interpretare” care contrazicea art. I a fost înlocuită. Acum casele de asigurări decontează investigațiile din 1 ianuarie 2026 până la intrarea în vigoare, pentru aceleași șase categorii de boli.",
+          "title": "Investigațiile făcute din ianuarie 2026 se decontează explicit",
+          "text": "Art. II nu mai „interpretează” retroactiv legea, ci acordă decontarea investigațiilor făcute din 1 ianuarie 2026, cu dreptul „născut” la intrarea în vigoare; nu spune însă cine încasează banii.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. II alin. (1)",
-          "before": "se va interpreta în sensul că se decontează toate investigațiile de înaltă performanță sau de medicină nucleară necesare monitorizării prevăzute la alin.",
+          "article": "art. II alin. (1)-(2)",
+          "before": "se va interpreta în sensul că se decontează toate investigațiile de înaltă performanță sau de medicină nucleară necesare monitorizării prevăzute la alin. (4)",
           "after": "casele de asigurări de sănătate acordă, în condițiile prezentei legi, decontarea aferentă investigațiilor de înaltă performanță sau de medicină nucleară efectuate în perioada din 1 ianuarie 2026 și până la data intrării în vigoare a prezentei legi",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Dreptul la plată apare la intrarea în vigoare",
-          "text": "Art. II alin. (2), prevedere nouă: dreptul la decontare se naște la intrarea în vigoare, iar investigația trecută e doar condiție de eligibilitate. Construcția poate fi contestată ca retroactivitate ascunsă.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. II alin. (2)",
-          "before": null,
-          "after": "Dreptul la decontarea prevăzută la alin.(1) se naște la data intrării în vigoare a prezentei legi. Efectuarea investigației în perioada prevăzută la alin.(1) constituie condiție de eligibilitate pentru exercitarea acestui drept.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Termen de 20 de zile pentru decontările retroactive",
-          "text": "Art. II alin. (3), prevedere nouă: casele de asigurări trebuie să deconteze investigațiile trecute în 20 de zile de la intrarea în vigoare. Inițial nu exista niciun termen și nicio procedură.",
+          "title": "Plata pentru investigațiile trecute, în 20 de zile",
+          "text": "Art. II alin. (3) obligă casele de asigurări să deconteze investigațiile din perioada trecută în 20 de zile de la intrarea în vigoare, pe baza documentelor justificative.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II alin. (3)",
           "before": null,
-          "after": "Decontarea prevăzută la alin.(1) se efectuează de casele de asigurări de sănătate în termen de 20 de zile de la data intrării în vigoare a prezentei legi, pe baza documentelor justificative prevăzute de legislația aplicabilă.",
+          "after": "(3) Decontarea prevăzută la alin.(1) se efectuează de casele de asigurări de sănătate în termen de 20 de zile de la data intrării în vigoare a prezentei legi, pe baza documentelor justificative prevăzute de legislația aplicabilă.",
           "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Precizare pentru alte investigații din pachetul de bază",
+          "text": "Art. I: ultima frază se referă acum la „persoanele prevăzute la prezentul alineat” în loc de „aceste persoane” și trimite expres la pachetul de servicii medicale de bază.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. I",
+          "before": "Aceste persoane pot beneficia, pentru afecțiunea de bază sau pentru alte afecțiuni intercurente, de investigații de înaltă performanță sau de medicină nucleară, în condițiile prevăzute în același pachet de servicii.",
+          "after": "Persoanele prevăzute la prezentul alineat pot beneficia, pentru afecțiunea de bază sau pentru alte afecțiuni intercurente, de investigații de înaltă performanță sau de medicină nucleară, în condițiile prevăzute în pachetul de servicii medicale de bază.",
+          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Nu spune cui se plătește decontarea retroactivă: furnizorului sau pacientului care a plătit",
+            "text": "Fără cifre și fără sursă de finanțare pentru decontarea nelimitată, pe categorii foarte largi",
             "major": true,
-            "article": "art. II alin. (1)"
-          },
-          {
-            "text": "Nu precizează tariful (CNAS sau privat) și nici dacă intră clinicile fără contract CAS",
-            "major": true,
-            "article": "art. II alin. (1)"
-          },
-          {
-            "text": "Nu exclude investigațiile deja decontate în limita veche, deci există risc de plată dublă",
-            "major": true,
-            "article": "art. II alin. (1)"
-          },
-          {
-            "text": "Dreptul „născut” la intrarea în vigoare poate fi atacat ca retroactivitate la CCR",
-            "major": true,
-            "article": "art. II alin. (2)"
-          },
-          {
-            "text": "Nicio trimitere la ghiduri sau protocoale care să ancoreze frecvența investigațiilor",
-            "major": false,
             "article": "art. I"
           },
           {
-            "text": "Documentele justificative pentru plata către pacienți nu sunt identificate",
-            "major": false,
-            "article": "art. II alin. (3)"
+            "text": "Textul contrazice expunerea de motive, care păstra limita pentru diabet și boala renală",
+            "major": true,
+            "article": "art. I"
           },
           {
-            "text": "CNAS nu este obligată să emită norme metodologice pentru decontarea retroactivă",
-            "major": false,
-            "article": "art. II alin. (3)"
+            "text": "Nu spune cine primește banii: furnizorul sau pacientul care a plătit la privat",
+            "major": true,
+            "article": "art. II alin. (1)"
           },
           {
-            "text": "Nu indică sursa de finanțare din FNUASS pentru plățile retroactive",
-            "major": false,
-            "article": "art. II"
+            "text": "Decontarea pentru perioada trecută rămâne expusă interdicției retroactivității din Constituție",
+            "major": true,
+            "article": "art. II alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Toate investigațiile necesare monitorizării se decontează, fără plafonul de una pe an",
+            "text": "Diabet, boală renală și celelalte categorii primesc toate investigațiile necesare, la indicația specialistului",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Diabeticii și bolnavii renali sunt tratați la fel ca celelalte categorii de bolnavi cronici",
+            "text": "Investigațiile făcute din 1 ianuarie 2026 se decontează, cu termen de 20 de zile",
             "major": true,
-            "article": "art. I"
+            "article": "art. II"
           },
           {
-            "text": "Se decontează și investigațiile făcute din 1 ianuarie 2026 până la intrarea în vigoare",
-            "major": true,
-            "article": "art. II alin. (1)"
-          },
-          {
-            "text": "Termen clar de 20 de zile pentru decontarea investigațiilor trecute",
-            "major": false,
-            "article": "art. II alin. (3)"
-          },
-          {
-            "text": "Rămân posibile investigații și pentru afecțiuni intercurente, în condițiile pachetului de bază",
+            "text": "Rămân posibile și alte investigații din pachet pentru afecțiuni intercurente",
             "major": false,
             "article": "art. I"
           }
@@ -160,13 +138,19 @@
         "partial": false
       },
       "diff": {
-        "added": 9,
-        "removed": 7,
+        "added": 10,
+        "removed": 8,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:13:29.289Z"
+      "schema": 4,
+      "basis": {
+        "a": "10a002327d7df388",
+        "b": "9ac724788d8bb29d",
+        "findings": "3125d180e3a8ae92",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:48:22.963Z"
     }
   ]
 }

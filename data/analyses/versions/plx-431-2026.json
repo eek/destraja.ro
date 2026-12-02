@@ -1,37 +1,45 @@
 {
   "slug": "plx-431-2026",
   "billId": "PL-x 431/2026",
-  "updatedAt": "2026-10-29T13:09:43.890Z",
+  "updatedAt": "2026-11-30T20:54:30.515Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L305FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Finanțele împrumută primăriile, fără dobândă, ca să termine la timp proiectele PNRR",
-      "summaryTlDr": "Măsură tehnică și utilă: o punte de lichiditate opțională și fără dobândă, ca primăriile să-și plătească constructorii până la termenul PNRR. Capcana este scadența fixă de 15 noiembrie 2026. UAT-urilor care nu rambursează la timp li se blochează banii de la buget, chiar dacă întârzierea vine de la ministerele coordonatoare.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Împrumuturi fără dobândă de la stat pentru primăriile cu proiecte PNRR",
+      "summaryTlDr": "O punte de lichiditate utilă și ieftină pentru primăriile care trebuie să termine proiectele PNRR până la 31 august 2026. Problema e că tot riscul rămâne la primării. Dacă banii PNRR întârzie peste 15 noiembrie, comunele, care nu au plafon de împrumut, pot rămâne fără cotele din impozitul pe venit.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 4,
+        "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/30/1/se484.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Statul împrumută primăriile fără dobândă ca să termine la timp proiectele PNRR",
-      "summaryTlDr": "Măsură tehnică și, în fond, utilă: bani publici mutați temporar dintr-un buzunar al statului în altul, ca primăriile să-și plătească constructorii și România să nu piardă fonduri PNRR. Riscul real e calendarul: dacă ministerele decontează târziu, primăria e cea sancționată la 15 noiembrie.",
+      "plainTitle": "Împrumuturi fără dobândă de la Ministerul Finanțelor pentru primăriile cu proiecte PNRR",
+      "summaryTlDr": "Este o măsură tehnică, temporară și în general utilă. Primăriile primesc lichiditate fără dobândă ca să termine proiectele PNRR la timp, cu bani pe care statul îi are deja în cont. Riscul real e în altă parte: dacă ministerele coordonatoare decontează cu întârziere, primăria plătește dobânda penalizatoare și i se pot sista cotele defalcate.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,95 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; împrumuturile PNRR pentru primării și județe rămân la fel",
-      "summary": "Senatul a aprobat ordonanța de urgență fără modificări. S-au schimbat doar formulările din legea de aprobare: data ordonanței și Monitorul Oficial. Împrumuturile cu dobândă 0 pentru primării și județe, plafoanele și sancțiunile rămân ca inițial.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; s-au schimbat doar titlul și formula legii",
+      "summary": "Senatul a aprobat ordonanța așa cum a dat-o Guvernul: s-au schimbat doar titlul legii de aprobare și trimiterea la Monitorul Oficial. Rămân aceleași reguli: împrumuturi fără dobândă pentru autoritățile locale, exceptate de la limita de îndatorare, cu sancțiuni dure la întârziere.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Comunele și orașele nu au plafon, municipiile și județele au; logica e inversată",
+            "text": "Fără plafon individual pentru comune și orașe, deși au bugetele cele mai mici",
             "major": true,
-            "article": "art. unic alin. (6) lit. e)"
+            "article": "alin. (6) lit. e) din OUG 36/2026"
           },
           {
-            "text": "Împrumuturile ocolesc limita de îndatorare; singurul filtru rămâne avizul Comisiei de autorizare",
+            "text": "Împrumuturile scapă de limita de îndatorare și de plafoanele de contractare și tragere",
             "major": true,
-            "article": "art. unic alin. (5), (6) lit. c)–d)"
+            "article": "alin. (5) și alin. (6) lit. c)-d) din OUG 36/2026"
           },
           {
-            "text": "Legea nu spune cum se împart banii dacă cererile depășesc 10 mld. lei",
+            "text": "Întârzierea costă 0,02% pe zi și sistează cotele din impozitul pe venit",
             "major": true,
-            "article": "art. unic alin. (16), (17), (19)"
+            "article": "alin. (11) și (14) din OUG 36/2026"
           },
           {
-            "text": "Mecanismul, documentele și depunerea cererilor sunt lăsate unui ordin de ministru",
+            "text": "Excepțiile de la sistare nu acoperă alte cheltuieli curente și investițiile locale",
+            "major": true,
+            "article": "alin. (14) din OUG 36/2026"
+          },
+          {
+            "text": "Rambursarea nu se amână când plata întârzie din vina coordonatorului PNRR",
+            "major": true,
+            "article": "alin. (6) lit. b) din OUG 36/2026"
+          },
+          {
+            "text": "Toate riscurile, inclusiv nefinalizarea la timp, cad pe autoritățile locale",
+            "major": true,
+            "article": "alin. (18) din OUG 36/2026"
+          },
+          {
+            "text": "Fișa financiară goală: nicio estimare a efectului asupra deficitului sau nerambursării",
             "major": false,
-            "article": "art. unic alin. (16), (17), (19)"
-          },
-          {
-            "text": "„Sesizări sau nereguli grave” e vag: nu spune cine sesizează",
-            "major": false,
-            "article": "art. unic alin. (6) lit. f)"
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Autoritățile locale pot lua împrumuturi cu dobândă 0, până la 10 mld. lei total",
+            "text": "Împrumuturi fără dobândă pentru autoritățile locale cu proiecte PNRR",
             "major": true,
-            "article": "art. unic alin. (1), (5), (6)"
+            "article": "alin. (6) din OUG 36/2026"
           },
           {
-            "text": "Pot beneficia și instituțiile finanțate integral din bugetul local",
+            "text": "Plafon global de 10 mld. lei pentru toate împrumuturile",
             "major": true,
-            "article": "art. unic alin. (1), (5), (6)"
+            "article": "alin. (6) din OUG 36/2026"
           },
           {
-            "text": "Bani doar pentru proiecte cu progres tehnic de minimum 60% și fără nereguli grave",
+            "text": "Acces doar cu progres tehnic de minim 60% și fără nereguli grave",
             "major": true,
-            "article": "art. unic alin. (6) lit. f)"
+            "article": "alin. (6) din OUG 36/2026"
           },
           {
-            "text": "La nerambursare, salariile, handicapul grav și protecția copilului nu sunt sistate",
+            "text": "Suma limitată la valoarea rămasă de executat din contractul PNRR",
             "major": true,
-            "article": "art. unic alin. (11), (14)"
+            "article": "alin. (6) lit. f) pct. iii) din OUG 36/2026"
           },
           {
-            "text": "Credit-punte scurt: rambursare integrală până la 15 noiembrie 2026",
+            "text": "Salariile, persoanele cu handicap și protecția copilului exceptate de la sistarea sumelor",
+            "major": true,
+            "article": "alin. (14) din OUG 36/2026"
+          },
+          {
+            "text": "După 15.11.2026 banii revin la destinația legală din OUG 124/2021",
             "major": false,
-            "article": "art. unic alin. (1), (5), (6)"
+            "article": "alin. (10) din OUG 36/2026"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:09:09.275Z"
+      "schema": 4,
+      "basis": {
+        "a": "66fa31828d8ffa57",
+        "b": "75d2b8e125a749b4",
+        "findings": "6aaed10afb158c75",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:14:55.802Z"
     }
   ]
 }

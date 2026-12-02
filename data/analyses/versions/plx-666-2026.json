@@ -1,37 +1,45 @@
 {
   "slug": "plx-666-2026",
   "billId": "PL-x 666/2026",
-  "updatedAt": "2026-10-29T13:12:21.092Z",
+  "updatedAt": "2026-11-30T20:21:43.843Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L392FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Bugetarii care ies la pensie și pensionarii își primesc mai repede banii câștigați în instanță",
-      "summaryTlDr": "Lege în favoarea oamenilor: bugetarii care ies la pensie și pensionarii nu mai așteaptă ani de zile banii câștigați definitiv în instanță. Scopul e legitim, dar textul e scris în grabă. Termenele sunt ambigue, lipsește sursa de finanțare și nu există nicio consecință dacă statul nu plătește la timp.",
+      "plainTitle": "Fără eșalonare pe 5 ani a banilor câștigați în instanță, pentru pensionari și cei care ies la pensie",
+      "summaryTlDr": "Direcția e corectă și umană: cine iese la pensie nu ar mai aștepta 5 ani banii câștigați în instanță. Dar alineatul e scris atât de vag încât poate fi citit și împotriva celor pe care vrea să-i ajute, iar termenul de 6 luni ar fi deja expirat pentru multe hotărâri din 2026.",
       "scores": {
         "agy": 4,
-        "claude": 3,
+        "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/60/6/se757.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Pensionarii care au câștigat procese salariale cu statul să-și primească banii mai repede",
-      "summaryTlDr": "Ideea e corectă și îi ajută pe oamenii care au câștigat în instanță, dar textul e scris neglijent. Un termen depinde de data aleasă de salariat, iar celălalt poate fi deja expirat când intră legea în vigoare. Lipsa unei estimări de cost o expune respingerii sau unei contestații la CCR.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Pensionarii și cei care se pensionează își primesc integral, mai repede, banii câștigați în instanță",
+      "summaryTlDr": "Scopul e legitim și favorabil unei categorii vulnerabile, dar textul e redactat neglijent. Lit. a) leagă plata de un moment ales de salariat, lit. b) curge de la pronunțare, nu de la data executării, iar costul bugetar nu e estimat deloc.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 5,
+        "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,84 +47,90 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio schimbare de fond",
-      "summary": "Textul adoptat de Senat e identic cu cel inițial: proiectul a trecut tacit, fără vot și fără amendamente. Rămân toate problemele: termene de plată neclare sau deja expirate, pensionarii caselor sectoriale lăsați deoparte, nicio sursă de finanțare.",
+      "headline": "Senatul a adoptat tacit proiectul, cu textul inițiatorului neschimbat",
+      "summary": "Textul nu s-a schimbat: Senatul nu a votat proiectul, ci l-a adoptat tacit, în forma inițială. Problemele rămân. Plata depinde de data depunerii dosarului de pensionare, iar cele 6 luni curg de la pronunțarea hotărârii, fără o normă tranzitorie.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "6 luni de la pronunțare: termene deja expirate, datorii scadente imediat, fără buget",
+            "text": "„Drepturile restante” poate însemna doar tranșele scadente, nu toată suma eșalonată",
             "major": true,
-            "article": "art. XXIII alin. (1¹) lit. b)"
+            "article": "art. unic, alin. (1¹) lit. a)"
           },
           {
-            "text": "Trimiterea la casa teritorială exclude pensionarii caselor sectoriale (MApN, MAI, SRI)",
+            "text": "Nu se precizează ce condiții de pensionare dau dreptul la excepție",
             "major": true,
-            "article": "art. XXIII alin. (1¹) lit. a)"
+            "article": "art. unic, alin. (1¹)"
           },
           {
-            "text": "„Condițiile de pensionare” nedefinite: nu se spune ce tip de pensie, nici cine atestă",
+            "text": "Neclar dacă excepția acoperă diurnele militarilor și dobânzile din alin. (2)-(3)",
             "major": true,
-            "article": "art. XXIII alin. (1¹)"
+            "article": "art. unic, alin. (1¹)"
           },
           {
-            "text": "Lipsesc fișa financiară și sursa de finanțare; impactul bugetar nu e cuantificat",
+            "text": "Neclar dacă suspendarea executării silite mai operează după noile termene",
             "major": true,
-            "article": null
+            "article": "art. unic, alin. (1¹)"
           },
           {
-            "text": "Acoperă doar hotărârile devenite executorii în 2026, ca alin. (1)",
+            "text": "Neclar dacă sumele plătite după noile reguli primesc dobânda din alin. (5)",
             "major": true,
-            "article": "art. XXIII alin. (1¹)"
+            "article": "art. unic, alin. (1¹)"
           },
           {
-            "text": "Nu reglementează plata către moștenitorii unui beneficiar decedat",
+            "text": "Neclar dacă întârzierea plății atrage răspunderea disciplinară din alin. (7)",
             "major": true,
-            "article": "art. XXIII alin. (1¹)"
+            "article": "art. unic, alin. (1¹)"
           },
           {
-            "text": "Plata înainte de dosarul de pensionare: termen ales de salariat, uneori deja depășit",
+            "text": "Plata e legată de depunerea dosarului de pensionare, dată necunoscută instituției",
             "major": false,
-            "article": "art. XXIII alin. (1¹) lit. a)"
+            "article": "art. unic, alin. (1¹) lit. a)"
           },
           {
-            "text": "Punctul de vedere al Guvernului nu apare în datele disponibile",
+            "text": "Poate încuraja pensionări grăbite doar pentru a primi banii",
             "major": false,
-            "article": null
+            "article": "art. unic, alin. (1¹) lit. a)"
           },
           {
-            "text": "Adoptat tacit de Senat, fără vot și fără corectarea problemelor",
+            "text": "Cele 6 luni curg de la pronunțare, nu de la data executorie",
             "major": false,
-            "article": null
+            "article": "art. unic, alin. (1¹) lit. b)"
+          },
+          {
+            "text": "Fără normă tranzitorie, termenul poate fi expirat la intrarea în vigoare",
+            "major": false,
+            "article": "art. unic, alin. (1¹) lit. b)"
           }
         ],
         "good": [
           {
-            "text": "Cei care îndeplinesc condițiile de pensionare primesc restanțele înainte de dosarul de pensie",
+            "text": "Cei care îndeplinesc condițiile de pensionare primesc restanțele înainte de pensionare",
             "major": true,
-            "article": "art. XXIII alin. (1¹) lit. a)"
+            "article": "art. unic, alin. (1¹) lit. a)"
           },
           {
-            "text": "Pensionarii primesc integral drepturile din hotărâri în cel mult 6 luni",
+            "text": "Pensionarii primesc toată suma în cel mult 6 luni, nu eșalonat",
             "major": true,
-            "article": "art. XXIII alin. (1¹) lit. b)"
-          },
-          {
-            "text": "Sume deja datorate, grup restrâns: impact bugetar probabil moderat",
-            "major": false,
-            "article": null
+            "article": "art. unic, alin. (1¹) lit. b)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 4,
-        "removed": 4,
-        "same": 0.2
+        "added": 3,
+        "removed": 3,
+        "same": 0.5
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:12:08.007Z"
+      "schema": 4,
+      "basis": {
+        "a": "4447ca89e1068b3b",
+        "b": "6c06c0a838c74ec5",
+        "findings": "40e464b3d13baad4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:47:11.856Z"
     }
   ]
 }

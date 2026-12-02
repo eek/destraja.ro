@@ -1,7 +1,11 @@
 {
   "slug": "plx-38-2026",
   "billId": "PL-x 38/2026",
-  "updatedAt": "2026-10-29T12:27:04.839Z",
+  "updatedAt": "2026-11-30T21:13:39.633Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Bani de la buget pentru aeroporturile statului fără buget aprobat și împrumuturi mai mari pentru termoficare (2025)",
-      "summaryTlDr": "E o ordonanță tehnică de final de an, ale cărei efecte s-au consumat deja. Ține în funcțiune aeroporturile statului și le dă primăriilor mai mult acces la împrumuturi pentru căldură. Problema reală e transparența: fișa financiară e goală, o categorie de împrumuturi scapă de plafon, iar creditele neutilizate pot ajunge în Fondul de rezervă al Guvernului.",
+      "plainTitle": "Bani pentru aeroporturile statului fără buget aprobat și mai multe împrumuturi pentru căldură (2025)",
+      "summaryTlDr": "Ordonanță tehnică de final de an, deja aplicată și în mare parte expirată. A ținut finanțate aeroporturile statului și a lărgit împrumuturile primăriilor pentru căldură. Problemele țin de transparență: sume nespecificate, disciplina financiară suspendată fără condiții și o fișă financiară care declară „zero impact”.",
       "scores": {
         "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/30/8/se31.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Bani de la stat pentru aeroporturile fără buget aprobat și împrumuturi pentru termoficare",
-      "summaryTlDr": "Este o ordonanță tehnică de final de an, ale cărei termene au expirat deja, și nu lovește direct cetățenii. Totuși, invocă NATO pentru a permite finanțarea fără plafon a tuturor aeroporturilor de stat care au încălcat disciplina financiară. În plus, lasă orașele să se îndatoreze pentru pierderile de la termoficare, iar Guvernul declară impact bugetar zero.",
+      "plainTitle": "Bani de la buget pentru aeroporturile de stat fără buget aprobat și împrumuturi mai mari pentru termoficare (măsuri pentru finalul lui 2025)",
+      "summaryTlDr": "Este o ordonanță tehnică de închidere a anului bugetar 2025, iar efectele ei s-au consumat deja la 31 decembrie 2025. Riscul e mic. Problemele reale sunt două: OUG suspendă regula de disciplină financiară pentru operatorii aeroportuari, iar fișa financiară susține fără argumente că nu are impact bugetar.",
       "scores": {
         "agy": 4,
-        "claude": 4,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,78 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat OUG 77/2025 fără modificări; unele împrumuturi ale primăriilor rămân fără plafon",
-      "summary": "Senatul a aprobat ordonanța fără nicio modificare de fond: s-au adăugat doar data ordonanței și Monitorul Oficial. Rămân aceleași riscuri: bani pentru aeroporturile statului fără limite, datorii pentru pierderile termoficării și împrumuturi scoase de sub plafon.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; s-au schimbat doar formulele de redactare",
+      "summary": "Senatul a aprobat ordonanța fiscal-bugetară exact cum a propus-o Guvernul. Acum textul precizează doar data și Monitorul Oficial în care a apărut ordonanța și formula de adoptare, așa că efectele și riscurile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Aeroporturile statului primesc derogare fără sumă maximă, destinație sau legătură cu activitatea militară",
+            "text": "Operatorii aeroportuari primesc bani de la stat fără BVC aprobat, fără plafon",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Aeroporturile scapă de sancțiunea pentru bugete neaprobate, fără obligația de a le aproba ulterior",
+            "text": "Derogarea nu numește beneficiarii, deși motivarea invocă doar rolul militar și NATO",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Plafonul împrumuturilor din venituri din privatizare crește cu 250 mil. lei, la 1,75 mld.",
+            "text": "Împrumuturile din privatizare cresc datoria locală și pot acoperi cheltuieli curente",
             "major": true,
-            "article": "art. II pct. 1"
+            "article": "art. II"
           },
           {
-            "text": "Primăriile se pot împrumuta 400 mil. lei pentru facturi restante și pierderi la termoficare",
+            "text": "Refinanțările rămân în afara plafonului total și a plafoanelor pe UAT",
             "major": true,
-            "article": "art. II pct. 1 lit. f)"
+            "article": "art. II"
           },
           {
-            "text": "Împrumuturile pentru termoficare nu cer nicio eficientizare a operatorului",
-            "major": true,
-            "article": "art. II pct. 1 lit. f)"
-          },
-          {
-            "text": "Grație de 12 luni la principal mută rambursarea pe bugetele următoare",
-            "major": true,
-            "article": "art. II pct. 2"
-          },
-          {
-            "text": "Plafon de 150 mil. lei pe UAT, care vizează doar câteva orașe mari",
-            "major": true,
-            "article": "art. II pct. 2"
-          },
-          {
-            "text": "O categorie de împrumuturi iese de sub orice plafon, deci expunerea nu are limită",
-            "major": true,
-            "article": "art. II pct. 2 lit. g)"
-          },
-          {
-            "text": "Creditele anulate ajung în Fondul de rezervă, împărțit prin HG fără vot parlamentar",
-            "major": true,
-            "article": "art. III–IV"
-          },
-          {
-            "text": "Ordonatorii pot muta credite între capitole la cheltuieli de personal",
+            "text": "Perioada de grație de 12 luni extinsă și la împrumuturile pentru termoficare",
             "major": false,
-            "article": "art. III–IV"
+            "article": "art. II"
           },
           {
-            "text": "Fișa financiară neagă impactul bugetar, deși împrumuturile pot crește deficitul public",
+            "text": "Mutarea creditelor de personal între capitole slăbește structura votată de Parlament",
             "major": false,
-            "article": null
+            "article": "art. III"
           }
         ],
-        "good": [],
+        "good": [
+          {
+            "text": "Bani pentru termoficare în sezonul 2025–2026, plafonați la 400 de milioane lei",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Plafon individual de 150 de milioane lei pentru UAT-urile cele mai mari",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Derogarea pentru aeroporturi e limitată în timp, până la 31.12.2025",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Mutarea creditelor de personal se face doar în limita totalului aprobat, în 2025",
+            "major": false,
+            "article": "art. III"
+          },
+          {
+            "text": "Termen tehnic clar pentru anularea creditelor: 19.12.2025 inclusiv",
+            "major": false,
+            "article": "art. IV"
+          }
+        ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:27:04.839Z"
+      "schema": 4,
+      "basis": {
+        "a": "fc17d276b7f1c580",
+        "b": "1d78794981963a49",
+        "findings": "261471a5fb7bf31e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:28:49.608Z"
     }
   ]
 }

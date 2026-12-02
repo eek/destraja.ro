@@ -1,52 +1,63 @@
 {
   "slug": "plx-128-2026",
   "billId": "PL-x 128/2026",
-  "updatedAt": "2026-10-30T09:51:49.483Z",
+  "updatedAt": "2026-11-30T18:50:06.258Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L651FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Statul își face inventarul: toate site-urile, aplicațiile, licențele și calculatoarele instituțiilor într-un singur registru",
-      "summaryTlDr": "Este o lege utilă de igienă digitală. Statul află, în sfârșit, ce site-uri, aplicații și licențe deține, iar cetățenii pot verifica dacă un site este oficial. Problema principală este art. 7 alin. (3): orice resursă neînregistrată în 6 luni nu mai poate fi folosită, deși platforma se construiește treptat.",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Registru național pentru toate site-urile, aplicațiile, licențele și calculatoarele statului",
+      "summaryTlDr": "Ideea e bună și necesară: statul ar ști ce domenii, aplicații și licențe are, iar oamenii ar putea verifica dacă un site e oficial. Mecanica e însă rigidă: un termen fix după care resursele nedeclarate nu mai pot fi folosite, amenzi personale pentru funcționari și standarde tehnice bătute în cuie în lege, fără bani prevăzuți.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/20/8/se139.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Inventarul digital al statului: toate site-urile, aplicațiile, licențele și calculatoarele instituțiilor, într-un singur registru",
-      "summaryTlDr": "Este o lege tehnică și în esență utilă: obligă statul să știe ce resurse digitale are, cine răspunde de ele și cât costă. Riscurile reale sunt de redactare și de securitate, nu de abuz: delegă mult normelor metodologice, nu definește „cazurile urgente” și ar putea face publice detalii tehnice exploatabile de atacatori.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Statul își face inventarul digital: site-uri, aplicații, licențe și calculatoare într-un singur registru",
+      "summaryTlDr": "Ideea e bună și necesară: statul află, în sfârșit, ce site-uri, aplicații și licențe are, iar cetățenii pot verifica dacă un site e oficial. Problema e execuția: calendarul e nerealist, amenzile de 5.000–10.000 lei cad personal pe funcționari, iar blocarea finanțării pentru resursele neînregistrate poate transforma reforma într-o capcană pentru instituțiile mici.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl128_cd128_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Statul își face inventarul digital: site-uri, telefoane, aplicații și licențe într-un registru unic",
-      "summaryTlDr": "Lege utilă, de bun-simț administrativ: statul află în sfârșit ce site-uri, aplicații, licențe și servere are, iar oricine poate verifica dacă un site sau un număr de telefon e cu adevărat oficial. Problemele țin de o redactare grăbită (definiții contradictorii, termene rigide), nu de capcane pentru cetățeni sau firme.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Inventarul digital al statului: toate site-urile, domeniile, aplicațiile și licențele instituțiilor intră într-un registru unic la ADR",
+      "summaryTlDr": "Ideea e utilă și cerută de mult: statul află ce domenii, aplicații și licențe are, iar cetățeanul poate verifica dacă un site e oficial. Execuția are însă probleme: amenzi personale pentru funcționari pe baza unor obligații vag formulate, termene care nu se potrivesc cu implementarea graduală și o sancțiune care blochează tocmai conformarea.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 4,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,151 +65,182 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Resursele neînregistrate nu mai sunt blocate automat: instituțiile primesc 30 de zile să se conformeze",
-      "summary": "Inițial, sistemele neînregistrate la termen nu mai puteau fi folosite. Acum ADR notifică instituția și îi dă 30 de zile, deci scade riscul de întreruperi ale serviciilor publice. Rămân interdicția de finanțare fără excepții și riscurile de securitate.",
+      "headline": "Site-urile și aplicațiile nedeclarate nu mai sunt oprite automat: ADR dă 30 de zile de conformare",
+      "summary": "Inițial, orice site sau aplicație publică nedeclarată în platformă trebuia oprită după termen; acum ADR notifică și dă 30 de zile. În schimb, interdicția de cumpărare și finanțare trece de la proiecte la orice resursă nedeclarată, iar amenzile personale cuprind și reutilizarea.",
       "changes": [
         {
-          "title": "Fără blocarea automată a sistemelor neînregistrate",
-          "text": "Inițial, resursele neînregistrate la termen nu mai puteau fi utilizate. Acum ADR notifică entitatea și acordă 30 de zile pentru conformare (art. 6 alin. 3).",
+          "title": "Resursele nedeclarate nu mai sunt oprite automat",
+          "text": "Art. 6 alin. (3): inițial, după termen, resursele nedeclarate nu mai puteau fi folosite, deci site-uri și aplicații se opreau. Acum ADR notifică instituția și îi dă 30 de zile să se conformeze.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 6 alin. (3)",
-          "before": "La expirarea termenului prevăzut la alin. (1), resursele digitale publice neînregistrate în PNIDP nu mai po",
-          "after": "La expirarea termenului prevăzut la alin.(1), ADR notifică entitățile publice care nu și-au îndeplinit obligația de înregistrare și stabilește un termen de conformare de 30 de zile.",
+          "before": "(3) La expirarea termenului prevăzut la alin. (1), resursele digitale publice neînregistrate în PNIDP nu mai pot fi utilizate de entitățile publice.",
+          "after": "(3) La expirarea termenului prevăzut la alin.(1), ADR notifică entitățile publice care nu și-au îndeplinit obligația de înregistrare și stabilește un termen de conformare de 30 de zile.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Cerc mai restrâns de entități obligate",
-          "text": "Art. 1 alin. (2) nu mai menționează entitățile aflate în administrarea sau controlul autorităților. Definiția de la art. 2 lit. k) le include însă în continuare, deci textul e neclar.",
+          "title": "Interdicția de cumpărare cuprinde acum orice resursă nedeclarată",
+          "text": "Art. 6 alin. (4): inițial erau blocate doar proiectele nedeclarate. Acum nu poate fi finanțată sau cumpărată nicio resursă nedeclarată, deci, citit literal, niciun echipament sau program nou.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 6 alin. (4)",
+          "before": "(4) Nu pot fi finanțate, achiziționate și nu pot face obiectul modernizării proiecte digitale publice neînregistrate în PNIDP.",
+          "after": "(4) Nu pot fi finanțate, achiziționate și nu pot face obiectul modernizării resurse digitale publice neînregistrate în PNIDP.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amenzi personale și pentru reutilizarea programelor",
+          "text": "Art. 24 alin. (1): amenda personală de 5.000–10.000 lei pentru responsabilul digital sau conducător se aplică acum și obligației vagi de a oferi altor instituții resursele „susceptibile de reutilizare”.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 24 alin. (1)",
+          "before": "nerespectarea de către responsabilii digitali sau de conducătorii entităților publice a dispozițiilor art. 7 alin. (1)-(3), art. 13 alin. (2), art. 17 alin. (4).",
+          "after": "nerespectarea de către responsabilii digitali sau de conducătorii entităților publice a obligațiilor art.6 alin.(1)-(3), art.12 alin.(2), art.16 alin.(4), art.19 alin.(1) și se sancționează cu amendă de la 5.000 lei la 10.000 lei.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Standardele de securitate și accesibilitate ies din lege",
+          "text": "Anexele cu standarde concrete (autentificare în doi pași, DNSSEC, WCAG 2.1 AA, copii de siguranță) și cu schema registrelor sunt scoase; totul va fi stabilit prin normele Guvernului.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 2 lit. f), art. 11; anexele nr. 1 și 2",
+          "before": "f) standard tehnic minim – cerințe obligatorii prevăzute în anexa nr. 1 privind securitatea, interoperabilitatea și accesibilitatea infrastructurii digitale publice;",
+          "after": "f) standard tehnic minim - cerințe obligatorii privind securitatea, interoperabilitatea și accesibilitatea resurselor digitale publice, aprobate prin normele metodologice de aplicare a legii;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Mai puține entități obligate explicit de lege",
+          "text": "Art. 1 alin. (2): legea nu mai numește entitățile aflate în administrarea sau controlul instituțiilor publice, deși definiția de la art. 2 lit. k) le cuprinde în continuare.",
           "effect": "neutru",
           "major": true,
           "article": "art. 1 alin. (2)",
-          "before": "Prezenta lege se aplică autorităților și instituțiilor publice centrale și locale, precum și entităților aflate în subordinea, în administrarea, sub autoritatea, coordonarea sau controlul acestora, dacă legea nu prevede altfel.",
-          "after": "Prezenta lege se aplică autorităților și instituțiilor publice centrale și locale, precum și entităților aflate în subordonarea, coordonarea sau sub autoritatea acestora.",
+          "before": "(5) Prezenta lege se aplică autorităților și instituțiilor publice centrale și locale, precum și entităților aflate în subordinea, în administrarea, sub autoritatea, coordonarea sau controlul acestora, dacă legea nu prevede altfel.",
+          "after": "(2) Prezenta lege se aplică autorităților și instituțiilor publice centrale și locale, precum și entităților aflate în subordonarea, coordonarea sau sub autoritatea acestora.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Standardele tehnice obligatorii trec din lege în norme",
-          "text": "Inițial, standardele tehnice minime erau într-o anexă a legii. Acum le aprobă Guvernul prin norme metodologice, deci pot fi schimbate fără Parlament.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. 2 lit. f)",
-          "before": "standard tehnic minim – cerințe obligatorii prevăzute în anexa nr. 1 privind securitatea, interoperabilitatea și accesibilitatea infrastructurii digitale publice",
-          "after": "standard tehnic minim - cerințe obligatorii privind securitatea, interoperabilitatea și accesibilitatea resurselor digitale publice, aprobate prin normele metodologice de aplicare a legii",
+          "title": "Dispare amenda plătită de instituție pentru domenii nedeclarate",
+          "text": "Inițial, instituția care folosea domenii nedeclarate plătea 5.000–15.000 lei, bani publici mutați dintr-un buget în altul. Acum amenzile vizează doar responsabilul digital și conducătorul.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 24",
+          "before": "(3) Constituie contravenție utilizarea de către entitățile publice de domenii sau subdomenii instituționale neintegrate în registrul domeniilor și subdomeniilor instituționale și se sancționează cu amenda de la 5.000 lei la 15.000 lei.",
+          "after": null,
           "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Dispare limitarea datelor la metadate tehnice",
-          "text": "Inițial, datele erau doar metadate, fără conținutul operațional al resurselor. Acum „date informatice” înseamnă orice informație prelucrabilă, deci limita a dispărut.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. 2 lit. j)",
-          "before": "date informatice publice – metadata și/sau informații tehnice despre resursele digitale publice, fără a include conținutul operațional al acestora",
-          "after": "date informatice - orice reprezentare de fapte, informații ori concepte într-o formă aptă pentru prelucrare într-un sistem informatic",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Termenul de urgență, precizat în zile calendaristice",
-          "text": "Termenul de 5 zile pentru modificări urgente se calculează acum explicit în zile calendaristice, de la data producerii modificării (art. 6 alin. 2).",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 6 alin. (2)",
-          "before": "În cazuri urgente, modificarea se realizează cu celeritate fără ca termenul să poată depăși 5 zile.",
-          "after": "În cazuri urgente, modificarea se realizează cu celeritate fără ca termenul să poată depăși 5 zile calendaristice de la data producerii modificării.",
-          "beforeAbsent": false,
-          "afterAbsent": false
+          "afterAbsent": true
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Interdicție de finanțare pentru resurse neînregistrate, fără excepție pentru remedieri urgente de securitate",
+            "text": "Toate resursele trebuie înregistrate în 6 luni, deși normele și registrele vin mai târziu",
             "major": true,
-            "article": "art. 6 alin. (4)"
+            "article": "art. 6 alin. (1), art. 5, art. 25"
           },
           {
-            "text": "Configurațiile și versiunile sistemelor adunate într-un loc pot deveni hartă de atac",
+            "text": "Amenzi personale de 5.000–10.000 lei pentru responsabilul digital, adesea un simplu angajat",
             "major": true,
-            "article": "art. 9 alin. (1) lit. d)"
+            "article": "art. 24 alin. (1)"
           },
           {
-            "text": "Regimul de acces la datele interne și sensibile este lăsat normelor metodologice",
+            "text": "Se amendează obligații vagi: „duplicare funcțională” și resurse „susceptibile de reutilizare”",
             "major": true,
-            "article": "art. 7 alin. (3)"
+            "article": "art. 12 alin. (2), art. 19 alin. (1)"
           },
           {
-            "text": "Domeniul de aplicare diferă între art. 1 alin. (2) și definiția entităților publice",
-            "major": true,
-            "article": "art. 1 alin. (2)"
-          },
-          {
-            "text": "Datele din PNIDP prevalează asupra altor evidențe publice până la proba contrară",
-            "major": true,
-            "article": "art. 17 alin. (2)"
-          },
-          {
-            "text": "Suspendarea accesului la PNIDP poate împiedica tocmai conformarea cerută",
+            "text": "Suspendarea accesului la PNIDP blochează chiar conformarea cerută",
             "major": true,
             "article": "art. 24 alin. (3)"
           },
           {
-            "text": "Cere date de contact ale responsabilului, dar interzice datele personale",
-            "major": false,
-            "article": "art. 9 alin. (1) lit. c)"
+            "text": "Nicio resursă nouă nu poate fi cumpărată neînregistrată, nici în urgențe",
+            "major": true,
+            "article": "art. 6 alin. (4)"
           },
           {
-            "text": "Termenul unic de 6 luni ignoră calendarul gradual al registrelor",
-            "major": false,
-            "article": "art. 6 alin. (1)"
+            "text": "Inventar al fiecărui echipament și al fiecărei licențe, cu configurații și versiuni",
+            "major": true,
+            "article": "art. 2 lit. h), art. 9 alin. (1)"
           },
           {
-            "text": "Noțiunea de „cazuri urgente” nu este definită",
+            "text": "Standardele de securitate și accesibilitate nu mai sunt fixate în lege",
+            "major": true,
+            "article": "art. 2 lit. f), art. 20"
+          },
+          {
+            "text": "Niciun termen pentru ADR de punere în funcțiune a platformei",
+            "major": false,
+            "article": "art. 5"
+          },
+          {
+            "text": "„Cazurile urgente” cu termen de 5 zile nu sunt definite",
             "major": false,
             "article": "art. 6 alin. (2)"
+          },
+          {
+            "text": "Art. 1 exclude entitățile controlate, dar definiția entităților publice le include",
+            "major": false,
+            "article": "art. 1 alin. (2), art. 2 lit. k)"
+          },
+          {
+            "text": "Neclar ce se amendează la art. 6 alin. (3), care privește acum ADR",
+            "major": false,
+            "article": "art. 24 alin. (1)"
+          },
+          {
+            "text": "Raportul anual nu mai are indicatori obligatorii, de pildă accesibilitatea site-urilor",
+            "major": false,
+            "article": "art. 22"
           }
         ],
         "good": [
           {
-            "text": "Notificare și 30 de zile de conformare înainte de consecințe",
+            "text": "Resursele nedeclarate nu mai sunt oprite automat; ADR dă 30 de zile",
             "major": true,
             "article": "art. 6 alin. (3)"
           },
           {
-            "text": "Interdicție explicită de a înscrie date personale în registre",
+            "text": "Registrele exclud datele personale; datele publice respectă secretul comercial",
             "major": true,
-            "article": "art. 9 alin. (3)"
+            "article": "art. 9 alin. (3), art. 7 alin. (1) lit. a)"
           },
           {
-            "text": "Obligația de accesibilitate digitală pentru persoanele cu dizabilități",
+            "text": "Licențele nefolosite se redistribuie între instituții, ca să nu se irosească bani",
+            "major": true,
+            "article": "art. 11 alin. (3)"
+          },
+          {
+            "text": "Platformele publice trebuie să fie accesibile persoanelor cu dizabilități",
             "major": true,
             "article": "art. 23"
           },
           {
-            "text": "Cetățenii pot verifica pe data.gov.ro autenticitatea site-urilor publice",
+            "text": "Coduri publice prin care oricine verifică dacă un site e oficial",
             "major": false,
-            "article": "art. 21 alin. (1)"
+            "article": "art. 6 alin. (5)-(7), art. 21"
           },
           {
-            "text": "Reutilizarea software-ului finanțat public între instituții",
+            "text": "Programele plătite din bani publici pot fi reutilizate de alte instituții",
             "major": false,
             "article": "art. 19"
           },
           {
-            "text": "Redistribuirea licențelor software neutilizate pentru a evita risipa",
-            "major": false,
-            "article": "art. 11 alin. (3)"
-          },
-          {
-            "text": "Fără raportări suplimentare pentru date deja disponibile prin interoperabilitate",
+            "text": "Fără raportări în plus pentru datele deja disponibile prin interoperabilitate",
             "major": false,
             "article": "art. 17 alin. (3)"
           },
           {
-            "text": "Raport anual de conformare comunicat Parlamentului",
+            "text": "Instituțiile mici pot avea responsabil digital comun; ADR asigură instruirea",
+            "major": false,
+            "article": "art. 13 alin. (3)-(4)"
+          },
+          {
+            "text": "Raport anual de conformare trimis comisiilor Parlamentului până la 15 martie",
             "major": false,
             "article": "art. 22"
           }
@@ -206,46 +248,41 @@
         "partial": false
       },
       "diff": {
-        "added": 93,
-        "removed": 187,
-        "same": 0.2
+        "added": 98,
+        "removed": 193,
+        "same": 0.22
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:13:01.504Z"
+      "schema": 4,
+      "basis": {
+        "a": "f26e2cbc7bb3814d",
+        "b": "0f523bb7e12220b8",
+        "findings": "afeb49d609d42a6a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:34:45.615Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Interdicția de finanțare se limitează la modernizare, iar SRI preia securitatea cibernetică a platformei",
-      "summary": "Acum, blocarea banilor pentru resursele neînregistrate vizează doar soluțiile de modernizare, nu orice finanțare. Apare un registru al numerelor de telefon oficiale. Securitatea platformei trece la SRI, deși SRI nu apare în listele de acces la date.",
+      "headline": "Interdicția de finanțare lovește doar modernizarea resurselor neînregistrate, nu și achizițiile noi",
+      "summary": "Acum se blochează doar modernizarea resurselor neînregistrate, nu și cumpărarea celor noi. Apar registrul numerelor de telefon oficiale și rolul SRI în securitatea platformei. Amenzile personale, suspendarea accesului și termenul de 6 luni rămân.",
       "changes": [
         {
-          "title": "Blocarea contractelor vizează doar modernizarea resurselor neînregistrate",
-          "text": "La art. 6 alin. (4), interdicția nu mai privește orice finanțare, achiziție sau modernizare. Acum se referă la finanțarea sau achiziția de soluții de modernizare pentru resursele neînregistrate.",
+          "title": "Interdicția de finanțare se limitează la modernizare",
+          "text": "Inițial nu puteau fi finanțate, cumpărate sau modernizate resursele neînregistrate, deci, literal, nici cele noi. Acum se blochează doar soluțiile de modernizare pentru resurse neînregistrate (art. 6 alin. 4).",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 6 alin. (4)",
-          "before": "(4) Nu pot fi finanțate, achiziționate și nu pot face obiectul modernizării resurse digitale publice neînregistrate în PNIDP.",
-          "after": "(4) Nu pot fi finanțate, respectiv achiziționate soluții de modernizare a resurselor digitale publice neînregistrate în PNIDP.",
+          "before": "Nu pot fi finanțate, achiziționate și nu pot face obiectul modernizării resurse digitale publice neînregistrate în PNIDP.",
+          "after": "Nu pot fi finanțate, respectiv achiziționate soluții de modernizare a resurselor digitale publice neînregistrate în PNIDP.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "SRI asigură securitatea cibernetică a platformei naționale",
-          "text": "Prevedere nouă la art. 3 alin. (3): SRI asigură securitatea cibernetică a PNIDP. Totuși, art. 7 nu îi dă acces la datele interne sau sensibile, deci rolul nu e corelat cu restul textului.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 3 alin. (3)",
-          "before": null,
-          "after": "(3) Autoritatea competentă, conform Legii nr. 14/1992, privind organizarea și funcționarea Serviciului Român de Informații, cu modificările și completările ulterioare, asigură securitatea cibernetică a PNIDP",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Registru public al numerelor de telefon oficiale",
-          "text": "Numerele de telefon oficiale devin resurse digitale publice (art. 2 lit. h) și primesc un registru propriu (art. 8 alin. (2) lit. c). Oamenii vor putea verifica dacă un apel vine cu adevărat de la o instituție.",
+          "title": "Registru nou pentru numerele de telefon oficiale",
+          "text": "Numerele de telefon oficiale devin resurse digitale publice (art. 2 lit. h) și primesc registru propriu. Instituțiile trebuie să le înregistreze, iar oricine le poate verifica autenticitatea (art. 21).",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 8 alin. (2) lit. c)",
@@ -255,8 +292,19 @@
           "afterAbsent": false
         },
         {
-          "title": "Instituțiile care colaborează nu mai sunt numite explicit",
-          "text": "Ordinul de cooperare (art. 3 alin. (5)) și cooperarea DNSC (art. 3 alin. (4)) nu mai numesc ADR, STS și DNSC. Textul trimite acum vag la „autoritățile competente”.",
+          "title": "SRI asigură securitatea cibernetică a platformei",
+          "text": "Acum SRI (prin trimitere la Legea nr. 14/1992) asigură securitatea cibernetică a platformei. Inițial, STS făcea măsuri operaționale și testări tehnice (art. 3 alin. 3, art. 16 alin. 3).",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 16 alin. (3)",
+          "before": "STS asigură, potrivit competențelor legale, măsuri operaționale de securitate cibernetică și testări tehnice asupra serviciilor furnizate pentru PNIDP.",
+          "after": "Autoritatea competentă, conform Legii nr. 14/1992, cu modificările și completările ulterioare, asigură securitatea cibernetică a PNIDP",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Instituțiile care semnează ordinul comun nu mai sunt numite",
+          "text": "Inițial, ordinul de cooperare din 90 de zile era semnat de ADR, STS și DNSC. Acum îl semnează conducătorii „autorităților și instituțiilor publice competente”, fără să se spună care (art. 3 alin. 5).",
           "effect": "mai_rau",
           "major": false,
           "article": "art. 3 alin. (5)",
@@ -269,118 +317,124 @@
       "remaining": {
         "problems": [
           {
-            "text": "Interdicția de finanțare nu are excepții pentru urgențe de securitate sau registre neoperaționale",
+            "text": "Amenzi de 5.000–10.000 lei pentru obligații vagi: duplicare funcțională, resurse „susceptibile de reutilizare”",
+            "major": true,
+            "article": "art. 24 alin. (1)"
+          },
+          {
+            "text": "Amenda cade personal pe funcționarul desemnat responsabil digital, fără putere asupra bugetului",
+            "major": true,
+            "article": "art. 24 alin. (1)"
+          },
+          {
+            "text": "Suspendarea accesului la PNIDP până la conformare face conformarea imposibilă",
+            "major": true,
+            "article": "art. 24 alin. (3)"
+          },
+          {
+            "text": "Modernizarea resurselor neînregistrate rămâne blocată, fără excepție pentru urgențe",
             "major": true,
             "article": "art. 6 alin. (4)"
           },
           {
-            "text": "Configurațiile și versiunile înscrise pot deveni hartă de atac, încadrarea fiind lăsată normelor",
-            "major": true,
-            "article": "art. 9 alin. (1) lit. d)"
-          },
-          {
-            "text": "Datele tehnice interne sunt accesibile tuturor responsabililor digitali, nu doar celor ai entității proprii",
-            "major": true,
-            "article": "art. 7 alin. (1) lit. b)"
-          },
-          {
-            "text": "Proiectele IT finanțate doar din bugete locale scapă de registrul proiectelor",
-            "major": true,
-            "article": "art. 2 lit. e)"
-          },
-          {
-            "text": "SRI asigură securitatea platformei, dar lipsește din listele de acces la date",
+            "text": "Toate resursele se înregistrează în 6 luni, deși registrele apar gradual, după norme",
             "major": false,
-            "article": "art. 3 alin. (3), art. 7"
+            "article": "art. 6 alin. (1)"
           },
           {
-            "text": "Contactul responsabilului digital și e-mailurile nominale contrazic interdicția datelor personale",
+            "text": "Niciun termen pentru ADR de punere în funcțiune a platformei",
             "major": false,
-            "article": "art. 9 alin. (1) lit. c), alin. (3)"
+            "article": "art. 5 alin. (1)"
           },
           {
-            "text": "Noțiunea de „cazuri urgente” nu este definită, termenul de 5 zile e imprevizibil",
+            "text": "„Cazurile urgente”, cu termen de 5 zile și amendă, nu sunt definite",
             "major": false,
             "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Autoritățile care semnează ordinul de cooperare nu sunt numite explicit",
+            "text": "Ordinul comun de cooperare nu spune ce instituții îl semnează",
             "major": false,
             "article": "art. 3 alin. (5)"
           },
           {
-            "text": "Noua formulare a interdicției de finanțare este ambiguă",
+            "text": "SRI răspunde de securitatea platformei, dar nu apare printre cei cu acces la date",
             "major": false,
-            "article": "art. 6 alin. (4)"
+            "article": "art. 7 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Evidență unică a resurselor digitale publice, prin registre specializate",
-            "major": true,
-            "article": "art. 8"
-          },
-          {
-            "text": "Coduri unice publice permit verificarea autenticității site-urilor și documentelor oficiale",
-            "major": true,
-            "article": "art. 6 alin. (5)-(7), art. 21"
-          },
-          {
-            "text": "Registru al numerelor de telefon oficiale, util împotriva apelurilor frauduloase",
-            "major": true,
-            "article": "art. 8 alin. (2) lit. c)"
-          },
-          {
-            "text": "Blocarea finanțării vizează doar soluțiile de modernizare, nu orice contract",
+            "text": "Cumpărarea de resurse noi nu mai e blocată de lipsa înregistrării",
             "major": true,
             "article": "art. 6 alin. (4)"
           },
           {
-            "text": "Datele cu caracter personal nu se înscriu în registre",
+            "text": "Oricine poate verifica pe data.gov.ro dacă un site sau telefon e oficial",
+            "major": true,
+            "article": "art. 21 alin. (1)"
+          },
+          {
+            "text": "Registrele nu conțin date cu caracter personal",
             "major": true,
             "article": "art. 9 alin. (3)"
           },
           {
-            "text": "Platformele publice trebuie să respecte standardele de accesibilitate pentru persoanele cu dizabilități",
+            "text": "Platformele publice trebuie să fie accesibile persoanelor cu dizabilități",
             "major": true,
-            "article": "art. 23"
+            "article": "art. 23 alin. (1)"
           },
           {
-            "text": "Amenzi de 5.000-10.000 lei pentru neînregistrarea resurselor",
-            "major": true,
-            "article": "art. 24"
+            "text": "Cod unic afișat pe site-uri, care confirmă că sunt oficiale",
+            "major": false,
+            "article": "art. 6 alin. (5)"
           },
           {
-            "text": "Aplicațiile plătite din bani publici pot fi reutilizate de alte instituții",
+            "text": "Termen de conformare de 30 de zile după notificarea ADR",
+            "major": false,
+            "article": "art. 6 alin. (3)"
+          },
+          {
+            "text": "Aplicațiile finanțate public pot fi reutilizate de alte instituții, cu aviz ADR",
             "major": false,
             "article": "art. 19"
           },
           {
-            "text": "Licențele software neutilizate sunt redistribuite între instituții, evitând risipa",
+            "text": "Licențele software neutilizate se redistribuie între instituții",
             "major": false,
             "article": "art. 11 alin. (3)"
           },
           {
-            "text": "Raport anual de conformare publicat și comunicat Parlamentului",
+            "text": "Fără raportări în plus pentru date deja disponibile prin interoperabilitate",
+            "major": false,
+            "article": "art. 17 alin. (3)"
+          },
+          {
+            "text": "Raport anual de conformare publicat și trimis comisiilor Parlamentului",
             "major": false,
             "article": "art. 22"
           },
           {
-            "text": "Incidentele de securitate se notifică de îndată către DNSC",
+            "text": "ADR instruiește periodic responsabilii digitali",
             "major": false,
-            "article": "art. 15 alin. (3)"
+            "article": "art. 13 alin. (4)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 73,
-        "removed": 68,
-        "same": 0.4
+        "added": 27,
+        "removed": 22,
+        "same": 0.79
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:13:53.787Z"
+      "schema": 4,
+      "basis": {
+        "a": "0f523bb7e12220b8",
+        "b": "a94f7a8f8b144396",
+        "findings": "3afe1aa149e6df4b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:36:54.359Z"
     }
   ]
 }

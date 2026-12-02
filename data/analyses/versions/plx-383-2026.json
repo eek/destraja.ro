@@ -1,7 +1,7 @@
 {
   "slug": "plx-383-2026",
   "billId": "PL-x 383/2026",
-  "updatedAt": "2026-11-11T13:40:31.442Z",
+  "updatedAt": "2026-12-01T00:16:51.651Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L241FG.PDF",
       "source": "senat.ro",
-      "riskScore": 1.7,
+      "riskScore": 1,
       "riskLevel": "green",
       "plainTitle": "19 noiembrie devine Ziua Națională a Antreprenoriatului Feminin",
-      "summaryTlDr": "Lege simbolică și inofensivă: instituie o zi de marcare, nu o zi liberă, nu obligă pe nimeni și nu aduce taxe sau sancțiuni. Singurul punct de urmărit este sprijinul public pentru evenimente, care ar trebui acordat transparent, nu direct unei organizații anume.",
+      "summaryTlDr": "Lege simbolică și inofensivă: adaugă o zi în calendar fără să impună cuiva obligații, taxe sau sancțiuni. Problemele sunt doar de redactare, plus o formulare stângace despre sprijinul material din bani publici pentru evenimente.",
       "scores": {
         "agy": 1,
-        "claude": 2,
-        "codex": 2
-      }
+        "claude": 1,
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/80/3/se412.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 1.3,
       "riskLevel": "green",
-      "plainTitle": "19 noiembrie devine Ziua Națională a Antreprenoriatului Feminin",
-      "summaryTlDr": "Este o lege simbolică și benignă. Nu creează obligații, taxe sau sancțiuni, ci doar permite instituțiilor să organizeze evenimente. Există câteva imperfecțiuni de redactare, fără miză juridică reală.",
+      "plainTitle": "O zi națională pentru femeile antreprenor, fără obligații și fără zi liberă",
+      "summaryTlDr": "Lege simbolică și inofensivă. Adaugă o zi în calendar, nu obligă pe nimeni și nu cere bani noi. Singurele probleme sunt câteva scăpări de redactare, fără efecte practice.",
       "scores": {
-        "agy": 1,
-        "claude": 2,
-        "codex": 2
-      }
+        "agy": 2,
+        "claude": 1,
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl383_cd383_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 1.3,
       "riskLevel": "green",
-      "plainTitle": "19 noiembrie devine oficial Ziua femeilor antreprenor",
-      "summaryTlDr": "Lege simbolică și inofensivă. Nu dă zi liberă, nu impune obligații și nu cere bani în plus. Are doar câteva scăpări de redactare, iar sprijinul public pentru evenimente rămâne opțional și se acordă prin procedurile legale existente.",
+      "plainTitle": "19 noiembrie devine Ziua Națională a Antreprenoriatului Feminin",
+      "summaryTlDr": "Este o lege simbolică și inofensivă. Nu impune obligații, taxe sau sancțiuni nimănui. Toate prevederile sunt facultative („poate”, „pot”), iar eventualele cheltuieli se fac doar din bugetele deja aprobate.",
       "scores": {
         "agy": 2,
-        "claude": 2,
-        "codex": 2
-      }
+        "claude": 1,
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,57 +65,62 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; s-au corectat doar greșeli de scriere și redactare",
-      "summary": "Senatul a păstrat neschimbat fondul textului inițial. Ziua de 19 noiembrie rămâne o zi de marcare, nu o zi liberă, și nimic nu devine obligatoriu. Acum diferă doar câteva greșeli de scriere corectate și formula de adoptare, deci pentru cetățeni și firme nu se schimbă nimic.",
+      "headline": "Senatul a corectat doar greșeli de scriere și formatare; conținutul legii a rămas același",
+      "summary": "Senatul a adoptat textul inițiatorului aproape neschimbat: a corectat câteva greșeli de scriere și formatare. Ziua de 19 noiembrie rămâne doar de marcare, nu liberă. Toate activitățile sunt opționale și se fac fără bani noi.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Greșeala de scriere „associative” a rămas, deși a fost corectată la art. 2",
+            "text": "Patronatele, entități private, apar sub condiția alocărilor bugetare, formulare gândită pentru instituții publice",
+            "major": false,
+            "article": "art. 2 alin. (1)"
+          },
+          {
+            "text": "Serviciile publice deconcentrate pot sprijini evenimentele, dar nu apar printre organizatori",
+            "major": false,
+            "article": "art. 1 alin. (2), art. 2 alin. (1)"
+          },
+          {
+            "text": "Școlile sunt numite o dată „unități”, altă dată „instituții” de învățământ",
+            "major": false,
+            "article": "art. 1 alin. (2), art. 2 alin. (1)"
+          },
+          {
+            "text": "Greșeala de scriere „associative” a rămas în text",
             "major": false,
             "article": "art. 1 alin. (2)"
           },
           {
-            "text": "„Limita alocărilor bugetare” se aplică impropriu și patronatelor, care sunt entități private",
-            "major": false,
-            "article": "art. 2 alin. (1)"
-          },
-          {
-            "text": "Nu se precizează cum se aleg beneficiarii sprijinului material public",
-            "major": false,
-            "article": "art. 2 alin. (1)"
-          },
-          {
-            "text": "Temele cerute radioului, televiziunii și AGERPRES au o tentă programatică",
+            "text": "Prevederea despre SRR, SRTV și AGERPRES e permisivă și practic redundantă",
             "major": false,
             "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Enumerarea celor care pot marca ziua omite ONG-urile și firmele",
-            "major": false,
-            "article": "art. 1 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Ziua nu devine nelucrătoare, deci angajatorii nu au niciun cost",
-            "major": false,
+            "text": "Ziua nu e liberă: Codul muncii și programul de lucru rămân neschimbate",
+            "major": true,
             "article": "art. 1 alin. (1)"
           },
           {
-            "text": "Toate prevederile sunt facultative: fără obligații, sancțiuni sau proceduri noi",
-            "major": false,
+            "text": "Toate activitățile sunt opționale: nicio obligație, nicio sancțiune pentru autorități sau firme",
+            "major": true,
             "article": "art. 1 alin. (2), art. 2"
           },
           {
-            "text": "Eventualele cheltuieli publice rămân în limita bugetelor deja aprobate",
-            "major": false,
+            "text": "Orice sprijin se dă doar în limita bugetelor aprobate, fără bani noi",
+            "major": true,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Radioul, televiziunea publică și AGERPRES „pot” difuza, deci independența editorială e respectată",
+            "text": "SRR, SRTV și AGERPRES nu sunt obligate la nimic; independența editorială rămâne neatinsă",
             "major": false,
             "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Greșelile de scriere de la art. 2 au fost corectate",
+            "major": false,
+            "article": "art. 2"
           }
         ],
         "partial": false
@@ -121,51 +132,62 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:40:13.725Z"
+      "basis": {
+        "a": "7858865daa75be26",
+        "b": "3391b674644c3cbe",
+        "findings": "f69cd29a02e4830a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T21:10:30.962Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a păstrat textul Senatului; diferă doar antetul și o greșeală de scriere la art. 2",
-      "summary": "Camera Deputaților a adoptat aceeași lege ca Senatul: o zi simbolică, fără obligații, sancțiuni sau zi liberă. S-au schimbat doar antetul, data adoptării și o greșeală de scriere („associative”), care acum apare și la art. 2.",
+      "headline": "Camera a păstrat textul Senatului, fără schimbări de fond",
+      "summary": "Camera Deputaților a votat aceeași lege ca Senatul. Diferă doar antetul, formula de adoptare și o greșeală de scriere la art. 2. Ziua rămâne facultativă, nu e zi liberă și nu aduce bani publici noi.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Sprijinul patronatelor, entități private, e condiționat de alocări bugetare care nu li se aplică",
+            "text": "Patronatele, organizații private, sunt legate de alocări bugetare: scăpare de redactare",
             "major": false,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Greșeală de scriere „associative” în loc de „asociative”, în două articole",
+            "text": "Dintre actorii privați apar doar patronatele; textul pare croit pentru o organizație",
             "major": false,
             "article": "art. 1 alin. (2)"
           },
           {
-            "text": "Lista celor care pot marca ziua omite ONG-urile și firmele",
+            "text": "Liste diferite între articole: serviciile deconcentrate doar la art. 2, unități vs. instituții",
             "major": false,
-            "article": "art. 1 alin. (2)"
+            "article": "art. 1 alin. (2); art. 2 alin. (1)"
+          },
+          {
+            "text": "Greșeala de scriere „associative” apare acum în ambele articole",
+            "major": false,
+            "article": "art. 1 alin. (2); art. 2 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Nu e zi liberă legală, deci angajatorii nu au niciun cost",
-            "major": true,
+            "text": "Ziua nu e liberă; Codul muncii și programul de lucru rămân neschimbate",
+            "major": false,
             "article": "art. 1 alin. (1)"
           },
           {
-            "text": "Toate prevederile sunt facultative: nicio obligație și nicio sancțiune pentru cetățeni sau firme",
-            "major": true,
-            "article": "art. 1 alin. (2)"
+            "text": "Marcarea și sprijinul sunt facultative; nicio instituție nu primește obligații noi",
+            "major": false,
+            "article": "art. 1 alin. (2); art. 2 alin. (1)"
           },
           {
-            "text": "Sprijinul se dă doar în limita alocărilor bugetare aprobate, fără cheltuieli noi",
-            "major": true,
+            "text": "Cheltuielile se fac doar din bugetele aprobate, fără bani publici noi",
+            "major": false,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Radioul, televiziunea publică și AGERPRES „pot” difuza, deci independența editorială e respectată",
+            "text": "SRR, SRTv și AGERPRES pot difuza conținut, fără obligații; independența editorială rămâne",
             "major": false,
             "article": "art. 2 alin. (2)"
           }
@@ -179,7 +201,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:40:31.442Z"
+      "basis": {
+        "a": "3391b674644c3cbe",
+        "b": "84422d7ebbcb608e",
+        "findings": "af951f7c3a35ff57",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T21:10:57.311Z"
     }
   ]
 }

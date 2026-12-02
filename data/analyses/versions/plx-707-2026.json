@@ -1,37 +1,45 @@
 {
   "slug": "plx-707-2026",
   "billId": "PL-x 707/2026",
-  "updatedAt": "2026-10-29T13:31:58.804Z",
+  "updatedAt": "2026-11-30T22:26:05.856Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L529FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Avans de 5% în „Noua casă” pentru tinerii sub 35 de ani și la creditele de peste 70.000 EUR",
-      "summaryTlDr": "Măsură socială țintită, scurtă și în esență benefică: tinerii sub 35 de ani ar putea lua și credite între 70.001 și 140.000 EUR cu doar 5% avans, în loc de 15%. Riscurile nu sunt capcane juridice, ci efecte economice nemăsurate de inițiatori: credite mai mari pe garanția statului, un plafon anual consumat mai repede și presiune pe prețuri.",
+      "plainTitle": "Avans de 5% în Noua casă pentru tinerii sub 35 de ani, și la creditele de peste 70.000 de euro",
+      "summaryTlDr": "O măsură țintită și în general utilă: tinerii sub 35 de ani ar putea cumpăra prin Noua casă cu 5% avans și la creditele de 70.001–140.000 EUR. Riscul real nu e juridic, ci financiar: credite cu 95% finanțare, același plafon de garanții împărțit la mai puțini oameni și nicio estimare de la BNR sau de la Guvern.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/700/00/7/se800.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Avans de 5% la „Noua casă” pentru tinerii sub 35 de ani, și la creditele mai mari",
-      "summaryTlDr": "Lege scurtă și utilă: tinerii sub 35 de ani ar putea da avans de 5% în loc de 15% și pentru finanțările „Noua casă” între 70.001 și 140.000 EUR. Riscurile sunt mici, dar reale: credite mai mari pe același plafon de garanții consumă plafonul mai repede, iar textul nu spune ce se întâmplă cu cuplurile în care doar un soț are sub 35 de ani.",
+      "plainTitle": "Tinerii sub 35 de ani pot da avans de doar 5% și la creditele „Noua casă” între 70.000 și 140.000 euro",
+      "summaryTlDr": "Măsura este scurtă, țintită și favorabilă tinerilor. Riscurile sunt două: textul nu reia limitarea la categoriile de locuințe din lit.b), ceea ce lasă loc de interpretare, iar afirmația că nu are niciun impact bugetar este prea optimistă, fiindcă un avans mai mic pe credite mari mărește riscul pe care îl preia garanția statului.",
       "scores": {
         "agy": 3,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Textul de fond nu s-a schimbat: tinerii sub 35 de ani pot plăti avans de 5% la Noua casă",
-      "summary": "Senatul a păstrat neschimbată prevederea de fond: tinerii sub 35 de ani pot opta pentru un avans de 5% la creditele Noua casă de 70.001–140.000 EUR. S-au schimbat doar titlul și formulele de introducere și de adoptare, deci riscul rămâne același.",
+      "headline": "Senatul a adoptat textul neschimbat: avans minim de 5% pentru tinerii sub 35 de ani",
+      "summary": "Senatul a păstrat prevederea inițiatorului: tinerii sub 35 de ani pot da un avans de doar 5% la creditele Noua casă de 70.001–140.000 EUR. S-au schimbat doar formula de adoptare și trimiterile tehnice.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Neclar ce se întâmplă la cumpărarea cu soțul/soția sau codebitori peste 35 de ani",
+            "text": "Credite mai mari din același plafon de garantare înseamnă mai puțini beneficiari",
             "major": true,
-            "article": "art. unic, lit. c)"
+            "article": "art. unic"
           },
           {
-            "text": "Plafonul de 500 mil. lei se poate epuiza mai repede, în dauna altor solicitanți",
+            "text": "Finanțare de 95% riscă datorii mai mari decât valoarea casei la scăderea prețurilor",
             "major": true,
-            "article": "art. unic, lit. c)"
+            "article": "art. unic"
           },
           {
-            "text": "Fără dispoziții tranzitorii și termen pentru normele HG 717/2009; aplicarea depinde de Guvern",
+            "text": "Impact bugetar declarat nul fără fișă financiară, deși cresc riscurile pe garanția statului",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Cerere mai mare pe ofertă în scădere poate urca prețurile, beneficiul ajungând la vânzători",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Lipsesc punctul de vedere al BNR și estimarea ratei de neplată",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Neclar dacă se aplică doar locuințelor de la art. 1 alin. (3) și (4)",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Băncile nu sunt obligate să acorde creditul cu avans de 5%",
+            "text": "Neclar ce se întâmplă când doar unul dintre codebitori are sub 35 de ani",
             "major": false,
-            "article": "art. unic, lit. c)"
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Avans minim de 5% în loc de 15% pentru tinerii sub 35 de ani",
+            "text": "Tinerii sub 35 de ani pot da avans de 5% în loc de 15%",
             "major": true,
-            "article": "art. unic, lit. c)"
+            "article": "art. unic"
           },
           {
-            "text": "Doar palierul 70.001–140.000 EUR se schimbă; restul condițiilor programului rămân neschimbate",
+            "text": "Măsura e opțională, iar celelalte condiții ale programului rămân",
             "major": false,
-            "article": "art. unic, lit. c)"
+            "article": "art. unic"
           },
           {
-            "text": "Vârsta se verifică la promisiunea de vânzare, criteriu clar, aliniat Legii 350/2006",
+            "text": "Vârsta se raportează clar la data promisiunii bilaterale de vânzare",
             "major": false,
-            "article": "art. unic, lit. c)"
+            "article": "art. unic"
           },
           {
-            "text": "Avansul redus e opțiunea beneficiarului, nu o obligație",
+            "text": "Plafonul anual de garantare de 500 mil. lei nu crește",
             "major": false,
-            "article": "art. unic, lit. c)"
+            "article": null
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 5,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:28:11.440Z"
+      "schema": 4,
+      "basis": {
+        "a": "7b6eb0c50f47c06c",
+        "b": "defbec1f753d1433",
+        "findings": "256da7a4bc8ae21b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:24:26.847Z"
     }
   ]
 }

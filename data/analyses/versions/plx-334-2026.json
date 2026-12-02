@@ -1,7 +1,7 @@
 {
   "slug": "plx-334-2026",
   "billId": "Pl-x 334/2026",
-  "updatedAt": "2026-11-13T08:58:17.366Z",
+  "updatedAt": "2026-11-30T23:13:41.783Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,70 +13,63 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/30/4/pl364.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Tinerii săraci care locuiesc în case degradate sau înghesuite intră oficial în categoria „grup vulnerabil”",
-      "summaryTlDr": "Lege socială benignă, mai mult declarativă decât operațională: nu creează taxe, sancțiuni sau monopoluri. Are însă scăpări de redactare (cine e „tânăr”, ce e „locuire precară”, venit personal în loc de venit pe familie) care pot face aplicarea neunitară.",
+      "plainTitle": "Tinerii săraci care locuiesc înghesuit sau în locuințe degradate intră oficial printre grupurile vulnerabile",
+      "summaryTlDr": "Lege socială bine intenționată și în mare parte declarativă, cu risc real mic. Slăbiciunile ei sunt două: definiții vagi pentru „tineri” și „locuire precară” și accesul fără niciun criteriu la „alte locuințe” publice.",
       "scores": {
-        "agy": 4,
+        "agy": 3,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl334_cd334_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Tinerii săraci care trăiesc în locuințe proaste sau supraaglomerate intră oficial în categoria persoanelor vulnerabile",
-      "summaryTlDr": "Lege socială benignă, în mare parte declarativă. Recunoaște locuirea precară ca factor de excluziune și îi include explicit pe tinerii săraci printre beneficiarii asistenței sociale. Nu creează taxe, sancțiuni sau sarcini pentru cetățeni ori firme; problemele sunt de redactare, nu de fond.",
+      "plainTitle": "Tinerii săraci care locuiesc în condiții proaste sau înghesuiți intră oficial în grupul vulnerabil",
+      "summaryTlDr": "Lege scurtă și în mare parte declarativă, cu efect social pozitiv: recunoaște locuirea precară ca factor de excluziune și le permite autorităților să ofere și alte locuințe decât cele sociale. Riscul ține doar de termeni nedefiniți („tineri”, „supraaglomerat”), care lasă loc unei aplicări neuniforme de la o primărie la alta.",
       "scores": {
         "agy": 3,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "camera",
-      "direction": "la_fel",
-      "headline": "Doar corecturi tehnice: trimiterea la pragul de venit pentru tineri indică acum articolul corect",
-      "summary": "Fondul proiectului a rămas același. Tinerii în risc de marginalizare și cu locuire precară intră tot în grupul vulnerabil. Acum s-au corectat o trimitere greșită și câteva formulări, iar lacunele inițiale (definiții, criterii, finanțare) au rămas.",
+      "direction": "mai_putin_riscant",
+      "headline": "Pragul de venit pentru tinerii vulnerabili trimite acum la articolul corect; restul e neschimbat",
+      "summary": "Camera a corectat trimiterea greșită la pragul de venit pentru tinerii incluși în grupul vulnerabil și a îndreptat câteva formulări. Problemele de fond rămân: alte locuințe publice fără criterii de atribuire, criteriu de venit personal și nicio sursă de finanțare.",
       "changes": [
         {
           "title": "Pragul de venit trimite acum la articolul corect",
-          "text": "La art. 6 lit. p), nivelul minim de trai pentru tineri era trimis greșit la art. 53 alin. (3). Acum trimiterea e la art. 54 alin. (3).",
+          "text": "La art. 6 lit. p), nivelul minim de trai cerut tinerilor e definit prin trimitere la art. 54 alin. (3). Inițial trimiterea era greșită, la art. 53 alin. (3), ceea ce făcea condiția greu de aplicat.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 6 lit. p)",
-          "before": "cu condiția unui venit personal, conform sferei de cuprindere de la litera pp) a articolului 6 din prezenta lege, sub nivelul minim de trai, definit la alin. (3) de la art. 53 din Legea asistenței sociale",
-          "after": "cu condiția unui venit personal, conform sferei de cuprindere de la lit. pp), sub nivelul minim de trai, definit la art. 54 alin. (3);",
+          "before": "sub nivelul minim de trai, definit la alin. (3) de la art. 53 din Legea asistenței sociale",
+          "after": "sub nivelul minim de trai, definit la art. 54 alin. (3)",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Precizare: locuințe ale autorităților administrației publice",
-          "text": "La art. 53 alin. (2) lit. d), „autorităților publice” devine „autorităților administrației publice”. Criteriile de repartizare tot lipsesc.",
+          "title": "Precizat ce autorități dețin celelalte locuințe",
+          "text": "La art. 53 alin. (2) lit. d), „autoritățile publice” devin „autoritățile administrației publice” centrale sau locale. Este o precizare de formulare; criteriile de atribuire lipsesc în continuare.",
           "effect": "neutru",
           "major": false,
           "article": "art. 53 alin. (2) lit. d)",
           "before": "precum și la alte locuințe aflate în proprietatea autorităților publice centrale sau locale",
-          "after": "precum și la alte locuințe aflate în proprietatea autorităților administrației publice centrale sau locale.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Proiectul a fost adoptat ca lege organică",
-          "text": "Formula de adoptare trimite acum la art. 76 alin. (1) din Constituție, nu la art. 76 alin. (2). Schimbarea ține de procedura de vot, nu de drepturi.",
-          "effect": "neutru",
-          "major": false,
-          "article": null,
-          "before": "cu respectarea prevederilor art. 75 si ale art. 76 alin. (2) din Constituția României, republicată.",
-          "after": "cu respectarea prevederilor art. 76 alin. (1) din Constituția României, republicată.",
+          "after": "precum și la alte locuințe aflate în proprietatea autorităților administrației publice centrale sau locale",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -84,96 +77,46 @@
       "remaining": {
         "problems": [
           {
-            "text": "Termenul „tineri” nu este definit, deci nu există o limită de vârstă",
-            "major": true,
-            "article": "art. 6 lit. p)"
-          },
-          {
-            "text": "Condițiile de locuire „precare” sau „supraaglomerate” nu sunt definite",
-            "major": true,
-            "article": "art. 6 lit. p)"
-          },
-          {
-            "text": "Venitul se verifică individual, nu pe familie; tinerii din familii bogate pot intra",
-            "major": true,
-            "article": "art. 6 lit. p)"
-          },
-          {
-            "text": "Nu există criterii de repartizare pentru celelalte locuințe ale autorităților",
+            "text": "Alte locuințe publice se pot repartiza fără criterii, riscând decizii discreționare",
             "major": true,
             "article": "art. 53 alin. (2) lit. d)"
           },
           {
-            "text": "Primăriile primesc sarcini noi fără o sursă de finanțare dedicată",
+            "text": "Venitul se socotește personal: tineri din familii înstărite pot intra în grupul vulnerabil",
+            "major": true,
+            "article": "art. 6 lit. p)"
+          },
+          {
+            "text": "Pachetul minim se extinde la tineri, fără sursă de finanțare pentru bugetele locale",
             "major": true,
             "article": "art. 54 alin. (1)"
-          },
-          {
-            "text": "Condiția de venit se aplică doar tinerilor, nu și celorlalte categorii vulnerabile",
-            "major": false,
-            "article": "art. 6 lit. p)"
-          },
-          {
-            "text": "Aplicarea depinde de existența unui prag cuantificat al nivelului minim de trai",
-            "major": false,
-            "article": "art. 6 lit. p)"
-          },
-          {
-            "text": "Nu se face distincție între domeniul public și cel privat al autorităților",
-            "major": false,
-            "article": "art. 53 alin. (2) lit. d)"
-          },
-          {
-            "text": "Textul nu e corelat cu regimul ANL sau cu Legea 114/1996",
-            "major": false,
-            "article": "art. 53 alin. (2) lit. d)"
-          },
-          {
-            "text": "Lipsește condiția ca autoritățile să dispună efectiv de astfel de locuințe",
-            "major": false,
-            "article": "art. 53 alin. (2) lit. d)"
-          },
-          {
-            "text": "Definiția pachetului minim de asistență socială nu a fost actualizată",
-            "major": false,
-            "article": "art. 6 lit. ss)"
           }
         ],
         "good": [
           {
-            "text": "Tinerii în risc de marginalizare intră explicit în grupul vulnerabil",
+            "text": "Tinerii cu locuință precară și venit mic intră explicit în grupul vulnerabil",
             "major": true,
             "article": "art. 6 lit. p)"
           },
           {
-            "text": "Persoanele vulnerabile pot primi și alte locuințe ale autorităților publice",
+            "text": "Autoritățile pot oferi și alte locuințe publice, fără procedura de declarare ca sociale",
             "major": true,
             "article": "art. 53 alin. (2) lit. d)"
           },
           {
-            "text": "Dreptul la o locuință decentă apare printre drepturile fundamentale protejate",
+            "text": "Dreptul la o locuință decentă apare printre scopurile pachetului minim de asistență",
             "major": true,
             "article": "art. 54 alin. (1)"
           },
           {
-            "text": "Tinerii devin beneficiari explicit ai pachetului minim de asistență socială",
-            "major": true,
-            "article": "art. 54 alin. (1)"
-          },
-          {
-            "text": "Cele trei condiții cumulative limitează categoria la tinerii cu adevărat defavorizați",
+            "text": "Trimiterea la pragul minim de trai este acum corectă",
             "major": false,
             "article": "art. 6 lit. p)"
           },
           {
-            "text": "Condițiile de locuire sunt incluse în măsurile împotriva sărăciei",
+            "text": "Condițiile de locuire, recunoscute explicit ca factor de excluziune socială",
             "major": false,
             "article": "art. 53 alin. (1)"
-          },
-          {
-            "text": "A fost corectată trimiterea la pragul nivelului minim de trai",
-            "major": false,
-            "article": "art. 6 lit. p)"
           }
         ],
         "partial": false
@@ -185,7 +128,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-13T08:58:17.366Z"
+      "basis": {
+        "a": "71ae87b8fc6e525a",
+        "b": "003b2667569e3df6",
+        "findings": "6996b539c95b93e7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:00:42.502Z"
     }
   ]
 }

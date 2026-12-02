@@ -1,7 +1,7 @@
 {
   "slug": "plx-497-2026",
   "billId": "PL-x 497/2026",
-  "updatedAt": "2026-11-11T14:00:45.155Z",
+  "updatedAt": "2026-11-30T18:22:43.714Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L419FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Clădiri publice recepționate și plătite cu până la 5% din lucrări încă neterminate",
-      "summaryTlDr": "Lege tehnică, utilă pentru finalul PNRR: rezolvă un blocaj real la recepția școlilor, spitalelor și clădirilor renovate. Însă scoate Inspectoratul de Stat în Construcții din recepția care contează și lasă decizia unei comisii în care investitorul poate avea singur majoritatea, iar redactarea neglijentă slăbește limitele de 5% și 120 de zile.",
+      "plainTitle": "Clădirile publice pot fi recepționate și plătite înainte de ultimele 5% din lucrări",
+      "summaryTlDr": "Este o soluție practică pentru școlile și spitalele blocate de un gard, o alee sau un branșament electric întârziat. Are plafon de 5% și un termen de 120 de zile. Totuși, permite plata unor clădiri care încă nu pot fi folosite, ține ISC departe de recepția care dă drept de folosire și are un regim de amenzi scris prost.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/90/7/se559.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Clădirile publice aproape gata pot fi recepționate și decontate înainte de terminarea lucrărilor mărunte",
-      "summaryTlDr": "Scopul este legitim și util: deblochează plata unor investiții publice practic finalizate, mai ales în PNRR. Textul are însă erori de redactare, un prag de 5% calculat la două baze diferite și scoate ISC tocmai din recepția excepțională în care se decide ce rămâne neterminat.",
+      "plainTitle": "Clădiri publice recepționate și plătite cu lucrări mărunte încă neterminate",
+      "summaryTlDr": "Ideea e utilă: banii PNRR nu mai rămân blocați din cauza unor finisaje sau a unui branșament întârziat. Legea are plafon de 5%, termen de 120 de zile și interdicție de intabulare până la final. Dar textul permite și plata unei clădiri care încă nu poate fi folosită, scoate ISC din prima recepție și scrie contradictoriu pragurile, termenele și sancțiunile.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd497_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Clădiri publice recepționate cu până la 5% din lucrări neterminate, restul în 120 de zile",
-      "summaryTlDr": "Rezolvă un blocaj real al investițiilor PNRR, dar slăbește controlul: ISC intră abia la recepția finală, iar comisia, în care investitorul numește majoritatea membrilor, decide cu majoritate. Nu e periculoasă, însă îi permite beneficiarului public să-și recepționeze practic singur lucrarea.",
+      "plainTitle": "Clădirile publice pot fi recepționate și plătite înainte să fie gata ultimele 5% din lucrări",
+      "summaryTlDr": "Legea rezolvă o problemă reală: investiții PNRR terminate în proporție de 95% care nu pot fi decontate. Prețul este un control mai slab al statului. ISC lipsește de la recepția care dă clădirea în folosință, iar comisia e dominată de oamenii investitorului. Sancțiunile sunt redactate vag și pot fi contestate.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,62 +65,92 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul n-a schimbat fondul: ISC rămâne absent de la recepția lucrărilor esențiale",
-      "summary": "Senatul a corectat doar trimiteri, numerotări și formulări; regulile au rămas aceleași ca inițial. Riscurile persistă: ISC nu participă la recepția lucrărilor esențiale, iar investitorul poate controla comisia.",
+      "headline": "Senatul a păstrat textul inițiatorului: doar corecturi de redactare, aceleași riscuri",
+      "summary": "Senatul a corectat doar trimiteri, numerotări și greșeli de redactare; conținutul a rămas același. Rămân riscurile: plata lucrărilor pentru clădiri care nu pot fi folosite, pragul de 5% scris în două feluri și lipsa inspecției de stat la recepția care contează.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "ISC lipsește de la recepția lucrărilor esențiale; participă doar la recepția finală",
+            "text": "Lucrările se plătesc și garanția curge deși clădirea nu poate fi folosită",
+            "major": true,
+            "article": "art. 8 alin. (2) lit. c), art. 9 alin. (2)-(4)"
+          },
+          {
+            "text": "Pragul de 5% diferă: din contract sau din investiție; amenda vizează doar contractul",
+            "major": true,
+            "article": "art. 4 alin. (3) lit. d), art. 8 alin. (2) lit. d), art. 15 alin. (3) lit. a)"
+          },
+          {
+            "text": "Inspectoratul de Stat în Construcții lipsește de la recepția care permite folosirea și plata",
             "major": true,
             "article": "art. 7 alin. (6) lit. a)"
           },
           {
-            "text": "Investitorul numește președintele și specialiștii, deci poate avea singur majoritatea în comisie",
+            "text": "Investitorul își poate asigura singur majoritatea în comisia de recepție",
             "major": true,
             "article": "art. 7 alin. (7) și (9)"
           },
           {
-            "text": "Pragul de 5% e raportat o dată la contract, altă dată la investiție",
+            "text": "Cota de retenție din garanție nu e cuantificată și poate fi insuficientă",
             "major": true,
-            "article": "art. 4 alin. (3) lit. d), art. 8 alin. (2) lit. d)"
+            "article": "art. 14 alin. (2)-(4)"
           },
           {
-            "text": "Instrucțiunile sunt opționale, dar fără ele legea se aplică doar proiectelor PNRR",
+            "text": "Fără instrucțiuni, care sunt opționale, legea se aplică doar investițiilor din PNRR",
             "major": true,
             "article": "art. 18 alin. (1)"
           },
           {
-            "text": "Termenul de 120 de zile se poate prelungi fără limită, pentru „alte cauze”",
-            "major": false,
-            "article": "art. 8 alin. (3)"
+            "text": "Contravențiile nu spun cine răspunde: beneficiarul, executantul sau proiectantul",
+            "major": true,
+            "article": "art. 15 alin. (3)"
           },
           {
-            "text": "Lucrările auxiliare sunt definite vag, fără lista din expunerea de motive",
+            "text": "Termenul de 120 de zile se prelungește fără plafon; nu se spune cine aprobă",
             "major": false,
-            "article": "art. 3 lit. b)"
+            "article": "art. 8 alin. (3), art. 11 alin. (5)"
           },
           {
-            "text": "Adeverința de plată a cotelor către ISC se eliberează abia la final",
+            "text": "Pompierii (ISU) fac parte din comisie doar pentru anumite categorii de construcții",
             "major": false,
-            "article": "art. 7 alin. (6) lit. b)"
+            "article": "art. 7 alin. (7) lit. d)"
+          },
+          {
+            "text": "Răspunderea e declarată solidară, dar limitată la atribuțiile fiecăruia",
+            "major": false,
+            "article": "art. 15 alin. (2)"
+          },
+          {
+            "text": "Recepția feroviară pe faze: comisie dominată de investitor, fără ISC sau pompieri",
+            "major": false,
+            "article": "art. 17 alin. (3)"
+          },
+          {
+            "text": "Legile contrare se „interpretează corelat”, fără să se spună care prevalează",
+            "major": false,
+            "article": "art. 18 alin. (6)"
+          },
+          {
+            "text": "Măsurile sunt numite temporare, dar legea nu are dată de expirare",
+            "major": false,
+            "article": "art. 1 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Lucrările amânate nu pot afecta calitatea, siguranța sau securitatea la incendiu",
+            "text": "Lucrările rămase nu pot afecta calitatea, siguranța sau securitatea la incendiu",
             "major": true,
             "article": "art. 7 alin. (4)-(5)"
           },
           {
-            "text": "Clădirile supuse avizului de incendiu se folosesc doar cu instalațiile de incendiu funcționale",
+            "text": "Clădirea recepționată doar pentru plată nu poate fi pusă în funcțiune",
             "major": true,
-            "article": "art. 10 alin. (3)"
+            "article": "art. 9 alin. (3)"
           },
           {
-            "text": "Recepția doar pentru plată nu permite folosirea clădirii până la final",
+            "text": "Dreptul de folosire cere instalații de incendiu realizate și funcționale",
             "major": true,
-            "article": "art. 9 alin. (2)-(3)"
+            "article": "art. 10 alin. (3)"
           },
           {
             "text": "Fără certificat de edificare sau intabulare până la finalizarea tuturor lucrărilor",
@@ -122,44 +158,54 @@
             "article": "art. 11 alin. (6)"
           },
           {
-            "text": "Amenzi pentru încadrare nelegală, lucrări nefinalizate la termen și neregularizare",
+            "text": "Garanția de bună execuție acoperă și lucrările auxiliare; retenția e obligatorie",
             "major": true,
-            "article": "art. 15 alin. (3)-(4)"
+            "article": "art. 14 alin. (1), (3)"
           },
           {
-            "text": "O parte din garanția de bună execuție rămâne reținută până la final",
-            "major": true,
-            "article": "art. 14 alin. (3)"
-          },
-          {
-            "text": "Regularizarea completă a taxelor și cotelor, cu dobânzi și penalități la întârziere",
+            "text": "Regularizare financiară și fiscală obligatorie în 30 de zile, cu dobânzi și penalități",
             "major": true,
             "article": "art. 13"
           },
           {
-            "text": "Fiecare participant răspunde distinct pentru încadrarea lucrărilor",
+            "text": "Amenzi pentru încadrare nelegală, întârzieri și regularizări neefectuate",
             "major": true,
-            "article": "art. 6 alin. (1)"
+            "article": "art. 15 alin. (3)-(4)"
           },
           {
-            "text": "Lipsa racordului electric definitiv nu blochează recepția, dacă nu e vina părților",
+            "text": "Fiecare participant răspunde pentru partea sa din încadrarea lucrărilor",
             "major": true,
-            "article": "art. 10 alin. (1)-(2)"
+            "article": "art. 6"
           },
           {
-            "text": "Mecanismul e opțional și excepțional; regula rămâne recepția unitară",
+            "text": "Recepția unitară rămâne regula; mecanismul e opțional și excepțional",
             "major": false,
-            "article": "art. 2 alin. (3)"
+            "article": "art. 2 alin. (3), art. 7 alin. (2)"
           },
           {
-            "text": "Specialiștii din comisie nu pot fi cei care au proiectat sau executat lucrarea",
+            "text": "Lucrările auxiliare nefinalizate se evidențiază distinct, fizic și valoric",
             "major": false,
-            "article": "art. 7 alin. (7) lit. c)"
+            "article": "art. 4 alin. (3), art. 11 alin. (4)"
+          },
+          {
+            "text": "Specialiștii din comisie nu pot fi implicați în proiectare sau execuție",
+            "major": false,
+            "article": "art. 7 alin. (7) lit. c), alin. (8)"
+          },
+          {
+            "text": "Folosirea mecanismului cere justificare obiectivă și termen determinat de finalizare",
+            "major": false,
+            "article": "art. 5"
           },
           {
             "text": "Legea nu poate crea prin interpretare noi atribuții de control sau sancționare",
             "major": false,
             "article": "art. 1 alin. (4)"
+          },
+          {
+            "text": "Recepția feroviară pe faze nu ține loc de recepția finală",
+            "major": false,
+            "article": "art. 17 alin. (5)"
           }
         ],
         "partial": false
@@ -171,108 +217,119 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:59:49.148Z"
+      "basis": {
+        "a": "87d60d32c19c5a5b",
+        "b": "80be173f99e27b3d",
+        "findings": "d84a8a3b50bfc656",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:57:11.939Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a votat același text ca Senatul, doar cu corecturi de redactare",
-      "summary": "Camera Deputaților a păstrat fondul textului votat de Senat. S-au corectat doar greșeli de scriere și de scanare, diacritice și numerotarea alineatelor din art. 7. Regulile, pragul de 5%, termenele și amenzile au rămas aceleași.",
+      "headline": "Camera a adoptat același text ca Senatul, cu corecturi doar de formă",
+      "summary": "Forma adoptată de cameră păstrează fondul celei adoptate de senat. S-au corectat doar diacritice, numerotări, greșeli de scanare și trimiteri. Riscurile rămân aceleași: ISC lipsește de la recepția care permite folosirea clădirii, iar investitorul poate controla comisia.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "ISC verifică doar la final; în cele 120 de zile nu e control specific",
+            "text": "ISC lipsește de la recepția care permite punerea în funcțiune a clădirii",
             "major": true,
-            "article": "art. 7 alin. (6)"
+            "article": "art. 7 alin. (6) lit. a), art. 9 alin. (1)"
           },
           {
-            "text": "Investitorul numește președintele și specialiștii, putând controla majoritatea comisiei de recepție",
+            "text": "Investitorul numește președintele și specialiștii, deci poate controla majoritatea comisiei",
             "major": true,
             "article": "art. 7 alin. (7) și (10)"
           },
           {
-            "text": "Pragul de 5% se raportează la contract, apoi la investiție: limite neclare",
+            "text": "Recepție admisă doar pentru plată și garanție, deși clădirea nu poate fi folosită",
             "major": true,
-            "article": "art. 4 alin. (3) lit. d), art. 8 alin. (2) lit. d)"
+            "article": "art. 9 alin. (2)–(4)"
           },
           {
-            "text": "Fără instrucțiuni ministeriale, opționale, legea nu se aplică surselor din afara PNRR",
+            "text": "Plafon 5% calculat din contract sau din investiție; amenda vizează doar art. 4",
+            "major": true,
+            "article": "art. 4 alin. (3) lit. d), art. 8 alin. (2) lit. d), art. 15 alin. (3) lit. a)"
+          },
+          {
+            "text": "Garanția se eliberează progresiv, iar cota de retenție nu e cuantificată",
+            "major": true,
+            "article": "art. 14 alin. (2)–(4)"
+          },
+          {
+            "text": "Fără instrucțiuni facultative ale ministerelor, legea se aplică practic doar proiectelor PNRR",
             "major": true,
             "article": "art. 18 alin. (1)"
           },
           {
-            "text": "Neafectarea funcționalității se cere doar la punerea în funcțiune, contrar definiției",
-            "major": false,
-            "article": "art. 8 alin. (2) lit. c)"
+            "text": "Răspundere solidară, inclusiv contravențională și penală, deși fiecare răspunde în limita atribuțiilor",
+            "major": true,
+            "article": "art. 15 alin. (1)–(2)"
           },
           {
-            "text": "Lucrările auxiliare au o definiție generală, fără listă de lucrări permise",
-            "major": false,
-            "article": "art. 3 lit. b)"
-          },
-          {
-            "text": "Termenul de 120 de zile poate fi depășit fără o limită maximă",
+            "text": "Excepția de la termenul de 120 de zile nu are plafon, procedură sau decident",
             "major": false,
             "article": "art. 8 alin. (3), art. 11 alin. (5)"
           }
         ],
         "good": [
           {
-            "text": "Clădirea se folosește doar dacă instalațiile de securitate la incendiu funcționează integral",
+            "text": "Lucrările amânate nu pot afecta siguranța, securitatea la incendiu sau calitatea construcției",
+            "major": true,
+            "article": "art. 7 alin. (4)–(5)"
+          },
+          {
+            "text": "Folosirea clădirilor cu aviz PSI cere toate instalațiile de incendiu funcționale",
             "major": true,
             "article": "art. 10 alin. (3)"
           },
           {
-            "text": "Fără certificat de edificare sau intabulare până la terminarea tuturor lucrărilor",
+            "text": "Recepția doar pentru decontare interzice punerea în funcțiune până la final",
+            "major": true,
+            "article": "art. 9 alin. (3)"
+          },
+          {
+            "text": "Fără certificat de edificare și intabulare până la finalizarea tuturor lucrărilor",
             "major": true,
             "article": "art. 11 alin. (6)"
           },
           {
-            "text": "O parte din garanția de bună execuție rămâne reținută până la final",
+            "text": "Garanția de bună execuție acoperă și lucrările auxiliare; retenția e obligatorie",
             "major": true,
-            "article": "art. 14 alin. (3)"
+            "article": "art. 14 alin. (1), (3)–(4)"
           },
           {
-            "text": "Amenzi pentru încadrare greșită și pentru nefinalizarea lucrărilor auxiliare la termen",
+            "text": "Amenzi pentru încadrare nelegală, întârzieri și neplata regularizărilor",
             "major": true,
-            "article": "art. 15 alin. (3) și (4)"
+            "article": "art. 15 alin. (3)–(4)"
           },
           {
-            "text": "Regularizarea taxelor și cotelor în 30 de zile, cu dobânzi și penalități",
+            "text": "Fiecare participant răspunde distinct pentru încadrarea lucrărilor esențiale și auxiliare",
             "major": true,
-            "article": "art. 13 alin. (3) și (4)"
+            "article": "art. 6"
           },
           {
-            "text": "Mecanismul e opțional și excepțional; regula rămâne recepția unică după finalizare",
+            "text": "Regularizare financiară și fiscală completă în 30 de zile, cu penalități",
+            "major": true,
+            "article": "art. 13 alin. (1)–(4)"
+          },
+          {
+            "text": "Mecanismul e facultativ și excepțional; regula rămâne recepția după finalizarea tuturor lucrărilor",
             "major": false,
             "article": "art. 2 alin. (3), art. 7 alin. (2)"
           },
           {
-            "text": "Specialiștii din comisie nu pot fi implicați în proiectare sau execuție",
+            "text": "Lucrările auxiliare evidențiate separat, fizic și valoric, în acte și plăți",
             "major": false,
-            "article": "art. 7 alin. (7) lit. c)"
+            "article": "art. 4 alin. (3), art. 8 alin. (4), art. 11 alin. (4)"
           },
           {
-            "text": "Răspunderea pentru încadrarea lucrărilor e împărțită clar între proiectanți, executant și beneficiar",
+            "text": "Recepția pe faze la calea ferată nu ține loc de recepție finală",
             "major": false,
-            "article": "art. 6"
-          },
-          {
-            "text": "Lucrările nefinalizate se consemnează separat, tehnic și valoric, în procesul-verbal",
-            "major": false,
-            "article": "art. 8 alin. (4), art. 11 alin. (4)"
-          },
-          {
-            "text": "Lucrările auxiliare trebuie terminate, ca regulă, în cel mult 120 de zile",
-            "major": false,
-            "article": "art. 8 alin. (3)"
-          },
-          {
-            "text": "Dacă clădirea nu poate fi pusă în funcțiune, recepția servește doar plăților",
-            "major": false,
-            "article": "art. 9 alin. (2)–(4)"
+            "article": "art. 17 alin. (5)"
           }
         ],
         "partial": false
@@ -284,7 +341,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:00:45.154Z"
+      "basis": {
+        "a": "80be173f99e27b3d",
+        "b": "a54b24df1574c915",
+        "findings": "02f98b084e5d4340",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:58:20.158Z"
     }
   ]
 }

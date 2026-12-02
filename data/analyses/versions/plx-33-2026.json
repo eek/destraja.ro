@@ -1,52 +1,63 @@
 {
   "slug": "plx-33-2026",
   "billId": "PL-x 33/2026",
-  "updatedAt": "2026-10-29T13:53:40.946Z",
+  "updatedAt": "2026-11-30T16:23:57.118Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L586FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Cum sunt salvate proiectele tăiate din PNRR: mutate pe alte fonduri europene și pe bugetul de stat",
-      "summaryTlDr": "Lege tehnică, cu scop legitim: evită blocarea unor drumuri, linii de metrou, spitale și lucrări de mediu deja contractate, după revizuirea PNRR. Riscul real nu e direct pentru cetățean, ci de transparență: miniștrii aleg, prin ordine și memorandumuri nepublicate, ce proiecte primesc banii economisiți.",
+      "plainTitle": "Ce se întâmplă cu proiectele scoase din PNRR: unele trec pe alți bani, altele se închid",
+      "summaryTlDr": "E o ordonanță de triaj bugetar, necesară după tăierea PNRR. Protejează banii deja cheltuiți și salvează drumuri, spitale și rețele de apă. Riscul vine din discreția lăsată prin memorandum, din termenele strânse pentru beneficiarii publici, din partenerul CNI ales fără selecție și din garanția fără plafon de la buget pentru cogenerare.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 3
-      }
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/30/3/se17.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Cum continuă, din alți bani, proiectele scoase din PNRR",
-      "summaryTlDr": "Lege tehnică și în mare parte utilă. Aprobă fără modificări ordonanța care mută pe alte surse de finanțare proiectele tăiate la revizuirea PNRR, ca să nu rămână șantiere și spitale neterminate. Punctele slabe sunt denunțarea unilaterală a unor contracte de finanțare și listele de rezervă aprobate printr-un simplu ordin de ministru.",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Proiectele căzute din PNRR: unele salvate pe alți bani, multe contracte anulate",
+      "summaryTlDr": "E o ordonanță de avarie pentru proiectele scoase din PNRR. Mută drumuri, metrou, spitale și apă-canal pe alți bani și anulează în masă finanțările nepornite, fără să ceară înapoi banii deja plătiți. Mecanismul e necesar, dar lasă la discreția ministerelor ce se salvează, scutește CNI de selecție contra unui comision de 4% și deschide cheltuieli de la buget fără plafon.",
       "scores": {
         "agy": 5,
-        "claude": 3,
-        "codex": 3
-      }
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl033_cd033_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Bani pentru proiectele scoase din PNRR și mutarea creșelor „Sfânta Ana” pe împrumutul PNRR",
-      "summaryTlDr": "Este o lege tehnică de salvare a proiectelor rămase fără finanțare după revizuirea PNRR și e utilă în principiu. Parlamentul a adăugat însă două excepții care slăbesc controlul asupra banilor: sumele suplimentare se pot cheltui înainte ca devizele să fie aprobate, iar creșele se pot muta între PNRR și bugetul de stat fără să spună cine decide și după ce criterii.",
+      "plainTitle": "Proiectele tăiate din PNRR: unele reziliate automat, altele mutate pe alți bani, plus creșe «Sfânta Ana» trecute în PNRR",
+      "summaryTlDr": "Ordonanța e în mare parte o curățenie contabilă, necesară după tăierea PNRR la 21,4 mld. euro. Riscurile reale vin din trei surse: rezilierile automate, care lasă primăriile cu contractele de lucrări în brațe, și cele două articole adăugate de Parlament, ambele fără cost estimat. Unul aduce bani naționali în plus pentru scumpiri, cu indicatori aprobați abia la recepție, celălalt un schimb de creșe «Sfânta Ana» în PNRR fără criterii și fără autoritate care să decidă.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 4
-      }
+        "agy": 6,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,134 +65,164 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța PNRR fără modificări; diferențele sunt doar de formă",
-      "summary": "Forma adoptată de Senat aprobă OUG 72/2025 la fel ca forma inițiatorului, fără amendamente. S-au schimbat doar antetul, formula de adoptare și trimiterea la Monitorul Oficial, deci riscurile și beneficiile rămân aceleași.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; s-au schimbat doar formulările legii de aprobare",
+      "summary": "Senatul a adoptat legea de aprobare fără să schimbe ordonanța: diferențele țin doar de titlu și de datele de publicare. Rămân denunțarea contractelor PNRR, lipsa publicării listelor și cheltuielile neacoperite pentru beneficiari.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Contracte de finanțare denunțabile unilateral; neclar cine plătește furnizorii după denunțare",
+            "text": "Contractele suspendate care nu intră pe listele din memorandum se denunță în 5 zile",
             "major": true,
-            "article": null
+            "article": "art. I–II"
           },
           {
-            "text": "Realocare din Programul Educație și Ocupare pentru spitale, nemenționată în titlul legii",
+            "text": "Listele de proiecte salvate pot acoperi cel mult 10% din valoarea țintelor",
             "major": true,
-            "article": null
+            "article": "art. I–II"
           },
           {
-            "text": "Listele de rezervă, aprobate prin ordin de ministru, fără obligația publicării punctajelor",
-            "major": false,
-            "article": null
+            "text": "Nicio cale de contestare prevăzută pentru contractele denunțate",
+            "major": true,
+            "article": "art. I–II"
           },
           {
-            "text": "Ordonanța aprobată fără amendamente, problemele ei nu au fost corectate în Parlament",
+            "text": "Finanțările instituțiilor publice cad dacă achiziția nu avansează în 60 de zile",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "Lucrările fără ordin de începere pierd finanțarea chiar dacă s-au plătit transferuri",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "Beneficiarii pot continua doar din alte surse, în practică bugete locale",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "Facturile de avans nu se decontează",
+            "major": true,
+            "article": "art. II alin. (2), art. IV alin. (3)"
+          },
+          {
+            "text": "Termenul de 10 zile pentru cereri poate expira înaintea denunțării",
+            "major": true,
+            "article": "art. IV alin. (3)-(4)"
+          },
+          {
+            "text": "CNI devine partener la spitale fără selecție și primește 4% din deviz",
+            "major": true,
+            "article": "art. XVII–XVIII"
+          },
+          {
+            "text": "Text contradictoriu: costurile CNI din bugetul liderului sau de la bugetul de stat",
+            "major": true,
+            "article": "art. XVII–XVIII"
+          },
+          {
+            "text": "Avizele CAIL pentru împrumuturile UAT-urilor cu proiecte suspendate se revocă de îndată",
+            "major": true,
+            "article": "art. XX"
+          },
+          {
+            "text": "Criteriile, listele și memorandumul nu trebuie publicate",
             "major": false,
-            "article": "art. unic"
+            "article": "art. I–II"
+          },
+          {
+            "text": "Proiectele mutate pot intra în buget fără indicatori tehnico-economici actualizați",
+            "major": false,
+            "article": "art. V alin. (10)"
           }
         ],
         "good": [
           {
-            "text": "Finanțarea UE pierdută poate fi compensată din economiile altor investiții PNRR",
+            "text": "Banii plătiți înainte de denunțare nu se mai recuperează de la beneficiari",
             "major": true,
-            "article": null
+            "article": "art. II alin. (2), art. IV alin. (3)-(4)"
           },
           {
-            "text": "Cele nouă contracte de spitale continuă prin Programul Sănătate 2021-2027",
+            "text": "Proiectele de pe listele aprobate prin memorandum își continuă finanțarea PNRR",
             "major": true,
-            "article": null
+            "article": "art. I–II"
           },
           {
-            "text": "Proiectele suspendate prin OUG 41/2025 pot intra în listele de rezervă",
+            "text": "Drumurile și metroul scoase din PNRR trec în Programul Transport 2021-2027",
             "major": true,
-            "article": null
+            "article": "art. V–VI"
           },
           {
-            "text": "Plățile făcute până la denunțarea contractului nu se mai recuperează",
+            "text": "Nouă proiecte de spitale trec în Programul Sănătate",
             "major": true,
-            "article": null
-          },
-          {
-            "text": "Compensarea cere avizul MIPE și al Finanțelor și respectarea limitelor țintelor",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Criteriile listelor de rezervă sunt în ordonanță, iar listele vin în 60 de zile",
-            "major": false,
-            "article": null
+            "article": "art. V–VI"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:52:08.673Z"
+      "schema": 4,
+      "basis": {
+        "a": "9200adf064c3e40f",
+        "b": "d21dd7f16e246823",
+        "findings": "47f4b4cc7656e630",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:13:29.926Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Coordonatorii PNRR pot depăși finanțarea națională fără documentații tehnico-economice aprobate înainte",
-      "summary": "Inițial, Senatul aproba ordonanța fără modificări. Acum, Camera permite cheltuieli peste procentul de finanțare națională din PNRR, cu documentații aprobate abia la recepție și avizate de același coordonator, și mută creșe între PNRR și bugetul de stat fără criterii clare.",
+      "headline": "Acum ministerele pot pune bani peste cota națională la PNRR, fără plafon și documentații reaprobate",
+      "summary": "Pe lângă aprobarea ordonanței, Camera a adăugat două articole: ministerele pot pune bani în plus în proiectele PNRR scumpite fără plafon și fără documentații reaprobate, iar creșele „Sfânta Ana” pot trece în PNRR sau înapoi la bugetul de stat, fără criterii și fără sursă de bani indicată.",
       "changes": [
         {
-          "title": "Cheltuieli peste procentul național, fără documentații aprobate",
-          "text": "Art. III alin. (1)–(2): coordonatorii pot depăși procentul de finanțare națională pentru ajustări de preț și „activități necesare”, o formulă vagă, fără aprobarea prealabilă a documentațiilor tehnico-economice.",
+          "title": "Bani în plus pentru PNRR, fără plafon și documentații",
+          "text": "Nou la art. III: ministerele coordonatoare pot depăși cota de finanțare națională pentru prețuri și „activități necesare”, fără documentații reaprobate, fără plafon și fără să se spună cine autorizează.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. III alin. (1)–(2)",
+          "article": "art. III alin. (1)-(2)",
           "before": null,
           "after": "cu sumele necesare pentru ajustarea/majorarea prețurilor contractelor de achiziție publică, precum și cu sumele aferente unor activități necesare implementării proiectelor, se face fără a fi necesară aprobarea/reaprobarea documentațiilor tehnico-economice",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Creșele „Sfânta Ana” pot trece în împrumutul PNRR",
-          "text": "Art. II alin. (1): creșele „Sfânta Ana” pot fi preluate în împrumutul PNRR indiferent de stadiul lucrărilor. Ajută la finalizare, dar cele abia începute greu se termină până la 31 august 2026.",
-          "effect": "neutru",
+          "title": "Creșele scoase din PNRR trec la bugetul de stat",
+          "text": "Nou la art. II alin. (2) și (4): creșele scoase din PNRR se preiau obligatoriu în programul „Sfânta Ana”, iar cele sub 50% scapă de măsura bugetară din OUG 87/2025. Nu se arată sursa banilor.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. II alin. (1)",
+          "article": "art. II alin. (2) și (4)",
+          "before": null,
+          "after": "Creșele eliminate din Planul național de redresare și reziliență al României potrivit prezentei legi se preiau în Programul guvernamental construire creșe „Sfânta Ana”, finanțat de la bugetul de stat prin Programul național de construcții de interes public sau social.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Creșele „Sfânta Ana” pot intra în PNRR fără criterii",
+          "text": "Nou la art. II alin. (1) și (3): creșele de la bugetul de stat pot trece în împrumutul PNRR în locul celor neterminate, indiferent de stadiu. Nu se spune cine decide și nu există regulă contra dublei finanțări.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. II alin. (1) și (3)",
           "before": null,
           "after": "indiferent de stadiul fizic de execuție, pot fi preluate în Planul național de redresare și reziliență al României – componenta de împrumut, în vederea finalizării.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Creșe înlocuite în PNRR fără criterii sau autoritate",
-          "text": "Art. II alin. (3)–(4): creșele PNRR care nu pot fi terminate la timp se înlocuiesc, iar cele scoase trec pe bugetul de stat. Textul nu spune cine decide, după ce criterii și în ce termen.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. II alin. (3)–(4)",
-          "before": null,
-          "after": "creșele preluate potrivit alin. (1) se introduc în Planul național de redresare și reziliență al României în locul celor pentru care beneficiarii nu pot asigura finalizarea în termenul asumat pentru atingerea țintelor și jaloanelor.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Creșe sub 50% exceptate de la OUG 87/2025",
-          "text": "Art. II alin. (2): creșele „Sfânta Ana” cu execuție sub 50% sunt exceptate de la art. IV alin. (2) din OUG 87/2025. Textul nu arată ce prevede acea regulă, deci efectul nu reiese de aici.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. II alin. (2)",
-          "before": null,
-          "after": "al căror stadiu fizic de execuție este mai mic de 50%, sunt exceptate de la aplicarea prevederilor art. IV alin. (2) din Ordonanța de urgență a Guvernului nr. 87/2025",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Documentațiile se aprobă abia la recepție",
-          "text": "Art. III alin. (3): prin derogare de la legile finanțelor publice, documentațiile se aprobă oricând până la recepție, cu avizul coordonatorului care a obținut depășirea: practic autocontrol.",
+          "title": "Documentațiile reaprobate abia la recepția lucrărilor",
+          "text": "Nou la art. III alin. (3): documentațiile pot fi reaprobate de ordonatorii principali până la recepție, adică după cheltuirea banilor. Competența poate trece de la consiliul local la primar sau ministru.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. III alin. (3)",
           "before": null,
-          "after": "se face de către ordonatorii principali de credite cel târziu până la efectuarea recepției la terminarea lucrărilor, cu avizul coordonatorului de reformă și/sau investiții.",
+          "after": "aprobarea/reaprobarea documentațiilor tehnico-economice aferente investițiilor care fac obiectul autorizărilor prevăzute la alin. (1) se face de către ordonatorii principali de credite cel târziu până la efectuarea recepției la terminarea lucrărilor",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -189,78 +230,139 @@
       "remaining": {
         "problems": [
           {
-            "text": "Depășirea finanțării naționale pentru „activități necesare”, formulă vagă, fără documentații aprobate",
+            "text": "Bani peste cota națională, fără documentații reaprobate, plafon sau termen",
             "major": true,
-            "article": "art. III alin. (1)"
+            "article": "art. III din lege"
           },
           {
-            "text": "Înlocuirea creșelor în PNRR fără autoritate, criterii, procedură sau termen stabilite",
+            "text": "Contractele PNRR suspendate continuă doar dacă intră pe liste aprobate prin memorandum",
             "major": true,
-            "article": "art. II alin. (3)–(4)"
+            "article": "art. I–II din OUG 72/2025"
           },
           {
-            "text": "Creșe preluate indiferent de stadiu, greu de terminat până la 31 august 2026",
+            "text": "Celelalte contracte suspendate se denunță sau încetează în 5 zile lucrătoare",
             "major": true,
-            "article": "art. II alin. (1)"
+            "article": "art. I–II din OUG 72/2025"
           },
           {
-            "text": "Contracte de finanțare denunțabile unilateral; neclar cine acoperă obligațiile rămase față de furnizori",
+            "text": "Finanțările PNRR ale instituțiilor publice cad dacă achiziția nu avansează în 60 zile",
             "major": true,
-            "article": "art. I (OUG 72/2025)"
+            "article": "art. IV din OUG 72/2025"
           },
           {
-            "text": "Documentațiile se aprobă până la recepție, cu avizul aceluiași coordonator: autocontrol",
+            "text": "După retragerea finanțării, beneficiarii continuă din bugete locale sau proprii",
+            "major": true,
+            "article": "art. IV din OUG 72/2025"
+          },
+          {
+            "text": "Doar 10 zile pentru cererea cheltuielilor, fără facturile de avans",
+            "major": true,
+            "article": "art. II alin. (2) și art. IV din OUG 72/2025"
+          },
+          {
+            "text": "CNI devine partener la spitale fără selecție, cu cotă de 4%",
+            "major": true,
+            "article": "art. XVII–XVIII din OUG 72/2025"
+          },
+          {
+            "text": "Creșele „Sfânta Ana” pot intra în PNRR fără criterii, decident sau termen",
+            "major": true,
+            "article": "art. II alin. (1) și (3) din lege"
+          },
+          {
+            "text": "Nicio regulă contra dublei finanțări pentru creșele mutate în PNRR",
+            "major": true,
+            "article": "art. II din lege"
+          },
+          {
+            "text": "Creșele scoase din PNRR trec obligatoriu la bugetul de stat, fără sursă indicată",
+            "major": true,
+            "article": "art. II alin. (4) din lege"
+          },
+          {
+            "text": "Creșele „Sfânta Ana” sub 50% scapă de măsura bugetară din OUG 87/2025",
+            "major": true,
+            "article": "art. II alin. (2) din lege"
+          },
+          {
+            "text": "Criteriile, listele și memorandumul nu trebuie publicate",
             "major": false,
-            "article": "art. III alin. (3)"
+            "article": "art. I–II din OUG 72/2025"
           },
           {
-            "text": "Liste de rezervă aprobate prin ordin de ministru, cu control public redus",
+            "text": "Termenul de 10 zile curge de la intrarea în vigoare, nu de la denunțare",
             "major": false,
-            "article": "art. I (OUG 72/2025)"
+            "article": "art. IV din OUG 72/2025"
+          },
+          {
+            "text": "Text contradictoriu: cheltuielile CNI din bugetul liderului sau din bugetul de stat",
+            "major": false,
+            "article": "art. XVII–XVIII din OUG 72/2025"
+          },
+          {
+            "text": "Nu se spune cine dă autorizarea pentru banii în plus",
+            "major": false,
+            "article": "art. III alin. (1) din lege"
+          },
+          {
+            "text": "Documentațiile pot fi reaprobate abia la recepție, după cheltuirea banilor",
+            "major": false,
+            "article": "art. III alin. (3) din lege"
+          },
+          {
+            "text": "Aprobarea poate trece de la consiliul local sau Guvern la primar ori ministru",
+            "major": false,
+            "article": "art. III alin. (3) din lege"
+          },
+          {
+            "text": "Nu se spune cine preia contractele creșelor: primăria sau CNI",
+            "major": false,
+            "article": "art. II alin. (4) din lege"
           }
         ],
         "good": [
           {
-            "text": "Finanțarea UE pierdută poate fi compensată din economii PNRR, cu aviz MIPE și MF",
+            "text": "Banii plătiți înainte de denunțare nu se recuperează de la beneficiari",
             "major": true,
-            "article": "art. I (OUG 72/2025)"
+            "article": "art. II alin. (2) și art. IV alin. (3)-(4) din OUG 72/2025"
           },
           {
-            "text": "Proiectele suspendate prin OUG 41/2025 pot intra în liste de rezervă",
+            "text": "Contractele scumpite pot primi bani pentru ajustarea prețurilor",
             "major": true,
-            "article": "art. I (OUG 72/2025)"
+            "article": "art. III din lege"
           },
           {
-            "text": "Plățile făcute înainte de denunțarea contractelor nu se mai recuperează",
+            "text": "Creșele scoase din PNRR pot fi terminate prin programul „Sfânta Ana”",
             "major": true,
-            "article": "art. I (OUG 72/2025)"
+            "article": "art. II alin. (4) din lege"
           },
           {
-            "text": "Creșele începute pot primi bani din împrumutul PNRR pentru finalizare",
-            "major": true,
-            "article": "art. II alin. (1)"
+            "text": "Beneficiarii pot continua proiectele din alte surse legal constituite",
+            "major": false,
+            "article": "art. IV din OUG 72/2025"
           },
           {
-            "text": "Creșele scoase din PNRR continuă cu finanțare de la bugetul de stat",
-            "major": true,
-            "article": "art. II alin. (4)"
-          },
-          {
-            "text": "Bani în buget pentru ajustarea prețurilor contractelor de achiziție publică",
-            "major": true,
-            "article": "art. III alin. (1)–(2)"
+            "text": "Criteriile pentru listele de continuare au nevoie de avizul MIPE",
+            "major": false,
+            "article": "art. I–II din OUG 72/2025"
           }
         ],
         "partial": false
       },
       "diff": {
         "added": 11,
-        "removed": 3,
+        "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:53:40.946Z"
+      "schema": 4,
+      "basis": {
+        "a": "d21dd7f16e246823",
+        "b": "9ad587d05bbd0356",
+        "findings": "0129cc7085ca3135",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:15:01.632Z"
     }
   ]
 }

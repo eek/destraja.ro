@@ -1,7 +1,7 @@
 {
   "slug": "plx-612-2026",
   "billId": "PL-x 612/2026",
-  "updatedAt": "2026-11-26T10:31:19.417Z",
+  "updatedAt": "2026-11-30T23:24:45.775Z",
   "plan": [
     "initiator",
     "senat",
@@ -32,32 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Primăriile primesc un an în plus, până la finalul lui 2027, ca să semneze contractele «Anghel Saligny»",
-      "summaryTlDr": "Lege tehnică, utilă și fără capcane: un singur articol mută termenul de contractare din 31.12.2026 în 31.12.2027. Riscul real nu este în text, ci în documentația de fundamentare (cifre inconsecvente, fișă financiară cu titlu greșit) și în tentația unor prorogări repetate.",
+      "plainTitle": "Primăriile mai primesc un an ca să semneze contractele «Anghel Saligny»",
+      "summaryTlDr": "Lege tehnică și utilă. Mută cu un an, până la 31 decembrie 2027, termenul de semnare a contractelor pentru 1.159 de proiecte locale de apă, canalizare, drumuri și gaze, care altfel ar fi pierdut finanțarea. Riscul nu e în ce scrie textul, ci în ce lipsește: nicio condiție pentru beneficiarii întârziați și o fișă financiară făcută neglijent.",
       "scores": {
         "agy": 3,
         "claude": 2,
         "codex": 2
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl612_cd612_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Încă un an pentru semnarea contractelor „Anghel Saligny”",
-      "summaryTlDr": "Lege tehnică și utilă: mută cu un an, la 31 decembrie 2027, termenul de semnare a contractelor de finanțare pentru 1.159 de proiecte locale de drumuri, apă-canal și gaze. Nu aduce taxe, sancțiuni sau obligații noi. Problemele sunt două: prorogarea nu are nicio condiție, iar fișa financiară e scrisă neglijent.",
+      "plainTitle": "Primăriile primesc încă un an, până la 31 decembrie 2027, să semneze contractele de finanțare din programul „Anghel Saligny”",
+      "summaryTlDr": "Este o lege tehnică și benignă: un singur articol mută termenul de semnare a contractelor din 2026 în 2027, fără taxe, sancțiuni sau obligații noi pentru cetățeni. Slăbiciunile sunt de fundamentare: fișa financiară are un titlu greșit, iar textul nu cere nicio disciplină beneficiarilor care nu au depus nici măcar documentația.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
         "codex": 2
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -128,65 +128,55 @@
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Camera a adoptat același text, cu termenul Anghel Saligny prorogat la 31.12.2027",
-      "summary": "Inițial și acum, textul este identic pe fond. Contractele din programul Anghel Saligny pot fi semnate până la 31 decembrie 2027. Diferă doar camera care l-a adoptat, data ședinței și semnatarul.",
+      "headline": "Camera a păstrat textul Senatului: termenul Anghel Saligny e prorogat tot până la 31 decembrie 2027",
+      "summary": "Camera Deputaților a adoptat același articol unic ca Senatul: termenul de încheiere a contractelor din programul Anghel Saligny se prorogă până la 31 decembrie 2027. Diferă doar camera, data ședinței și semnătura, așa că riscul rămâne același.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Fișa trece zero credite bugetare 2027–2030, deși contractele vor genera plăți",
+            "text": "518 obiective fără documentații: niciun termen intermediar, nicio excludere sau realocare",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Fișa financiară: plăți 0 în 2027–2030, deși 5,26 mld. lei angajamente generează plăți",
             "major": true,
             "article": null
           },
           {
-            "text": "Prorogarea e necondiționată, inclusiv pentru 518 obiective fără documentație încărcată",
+            "text": "Prorogare prin text separat: OUG 95/2021 arată în continuare 31 decembrie 2026",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Nu există termene intermediare și nici obligații de raportare pentru beneficiari",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Fișa financiară poartă titlul altui proiect de lege",
+            "text": "Fișa financiară se contrazice: angajamente de -5,26 mld. lei, dar „fără impact negativ”",
             "major": false,
             "article": null
           },
           {
-            "text": "Fișa înscrie 5,26 mld. lei credite de angajament și contradictoriu impact negativ",
+            "text": "Fișa financiară poartă titlul altui proiect, Programul național de dezvoltare locală",
             "major": false,
             "article": null
           },
           {
-            "text": "Expunerea de motive are cifre care nu se leagă: 4.599 contracte, nu 4.597",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Necesarul de 11,25 mld. lei nu e reconciliat cu cele 5,26 mld. din fișă",
+            "text": "Tabelul din expunerea de motive: totaluri diferite de valorile contractelor, fără explicație",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Nu introduce obligații, sancțiuni sau taxe noi pentru cetățeni ori firme",
-            "major": true,
-            "article": "art. unic"
-          },
-          {
-            "text": "Nu modifică valoarea programului, obiectivele incluse sau criteriile de finanțare",
-            "major": true,
-            "article": "art. unic"
-          },
-          {
-            "text": "Termenul inițial e încă în curs, deci prorogarea nu ridică probleme de retroactivitate",
+            "text": "Beneficiarii pot încheia contracte de finanțare până la 31 decembrie 2027 inclusiv",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Text scurt și clar, cu dată limită precisă: 31 decembrie 2027 inclusiv",
+            "text": "Adoptată înainte de expirarea termenului, deci prorogarea e valabilă",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu schimbă valoarea programului, lista obiectivelor sau criteriile de finanțare",
             "major": false,
             "article": "art. unic"
           }
@@ -200,7 +190,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-26T10:31:19.417Z"
+      "basis": {
+        "a": "c38b94bef4607640",
+        "b": "f7db36aabc11eeb0",
+        "findings": "a9487ef11e79c9fb",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:12:08.504Z"
     }
   ]
 }

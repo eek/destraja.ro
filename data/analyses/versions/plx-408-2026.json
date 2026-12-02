@@ -1,7 +1,11 @@
 {
   "slug": "plx-408-2026",
   "billId": "PL-x 408/2026",
-  "updatedAt": "2026-10-29T12:32:02.874Z",
+  "updatedAt": "2026-11-27T10:56:03.736Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +14,15 @@
       "source": "senat.ro",
       "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Datoriile la stat ale unor firme „strategice” aflate în insolvență trec la AAAS, la alegerea Guvernului",
-      "summaryTlDr": "OUG-ul se prezintă drept „măsură administrativă”, dar dă Guvernului puterea de a scoate de la ANAF, firmă cu firmă, datoriile la stat ale unor companii private declarate strategice. Le mută la AAAS, unde pot fi negociate, cesionate sau transformate în acțiuni. Scopul declarat, salvarea unor capacități strategice, poate fi legitim, dar lipsa criteriilor, a plafoanelor și a oricărei verificări procedurale privind ajutorul de stat face din mecanism un cec în alb.",
+      "plainTitle": "Datoriile la stat ale firmelor „strategice”, inclusiv private, pot trece la AAAS",
+      "summaryTlDr": "Mecanismul poate ține în viață firme importante, dar Guvernul alege singur, prin HG și firmă cu firmă, ce companii, inclusiv private, primesc un creditor de stat mai flexibil. Nu există criterii, analiză de ajutor de stat sau raportare. OUG se aplică deja din aprilie, iar votul Camerei o face definitivă.",
       "scores": {
         "agy": 7,
         "claude": 6,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Guvernul poate muta la AAAS datoriile către stat ale firmelor „strategice” în insolvență, inclusiv ale celor private",
-      "summaryTlDr": "Sub eticheta de „măsură administrativă”, OUG îi permite Guvernului să aleagă prin simplă hotărâre firmele de stat sau private „strategice” aflate în insolvență ale căror datorii către stat trec la AAAS. Legea nu stabilește criterii, plafon sau o analiză de ajutor de stat. Nu creează taxe noi pentru cetățeni, dar deschide un instrument discreționar de salvare cu bani publici.",
+      "plainTitle": "AAAS poate prelua datoriile firmelor strategice private și creanțele băncilor de stat, prin simplă hotărâre de Guvern",
+      "summaryTlDr": "Un instrument vechi și îngust (datorii la ANAF ale firmelor de stat în insolvență) devine o pârghie largă: Guvernul poate muta, firmă cu firmă, la AAAS creanțe ale ANAF, ale altor instituții și ale băncilor de stat asupra unor companii private. Criteriile lipsesc, iar riscul de ajutor de stat e real și neanalizat.",
       "scores": {
         "agy": 7,
         "claude": 6,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,84 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; problemele din forma inițiatorului rămân",
-      "summary": "Senatul a aprobat ordonanța exact cum a venit de la Guvern; s-au schimbat doar detalii de redactare. Rămân problemele: Guvernul poate muta prin HG la AAAS datoriile unor firme, inclusiv private declarate strategice, fără criterii sau plafon.",
+      "headline": "Senatul a aprobat OUG 31/2026 fără modificări; diferă doar antetul și datele de publicare",
+      "summary": "Senatul a aprobat ordonanța exact în forma Guvernului; s-au schimbat doar antetul și mențiunea publicării în Monitorul Oficial. Riscurile rămân: Guvernul poate muta la AAAS datoriile unor firme, inclusiv private, fără criterii clare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Firme private pot beneficia dacă sunt declarate „strategice”, termen nedefinit, chiar prin HG",
+            "text": "AAAS poate prelua datoriile unor firme private declarate strategice prin orice act normativ",
             "major": true,
-            "article": "art. 1-2"
+            "article": "art. 1, art. 2"
           },
           {
-            "text": "Pot fi preluate și datorii către alte instituții centrale și bănci de stat",
-            "major": true,
-            "article": "art. 1-2"
-          },
-          {
-            "text": "Preluarea se decide prin HG fără criterii de eligibilitate, plafon valoric sau termen",
+            "text": "Guvernul decide prin HG, firmă cu firmă, fără criterii, plafon sau termen",
             "major": true,
             "article": "art. 5"
           },
           {
-            "text": "Nicio evaluare obligatorie a ajutorului de stat și niciun aviz al Consiliului Concurenței",
+            "text": "Fără aviz al Consiliului Concurenței, motivare sau publicarea valorii creanțelor preluate",
             "major": true,
             "article": "art. 5"
           },
           {
-            "text": "Datoriile „se sting” la preluare, formulare pe care debitorii o pot invoca în instanță",
+            "text": "Creanțele băncilor de stat pot fi preluate fără preț, compensație sau acordul lor",
+            "major": true,
+            "article": "art. 2, art. 3 alin. (1)"
+          },
+          {
+            "text": "Datoria dispare din evidența ANAF, deși firma o datorează în continuare AAAS",
             "major": true,
             "article": "art. 3 alin. (2), art. 8"
           },
           {
-            "text": "Comasarea creanțelor la AAAS îi dă mai multă putere de vot în insolvențe",
-            "major": true,
-            "article": "art. 4 alin. (1), art. 6"
-          },
-          {
-            "text": "AAAS își reține cheltuielile de recuperare din sumele încasate, fără niciun plafon",
+            "text": "Din banii recuperați se scad întâi cheltuielile; băncile lipsesc din lista beneficiarilor",
             "major": true,
             "article": "art. 9"
-          },
-          {
-            "text": "Nu e clar ce primesc băncile de stat din sumele recuperate",
-            "major": true,
-            "article": "art. 9"
-          },
-          {
-            "text": "Decizia de preluare nu trebuie motivată public",
-            "major": false,
-            "article": "art. 5"
-          },
-          {
-            "text": "Avizul BNR e cerut doar „după caz”, fără să se spună când",
-            "major": false,
-            "article": "art. 5"
           }
         ],
         "good": [
           {
-            "text": "Datoriile preluate își păstrează regimul juridic, iar AAAS preia drepturile creditorului inițial",
-            "major": false,
-            "article": "art. 4 alin. (1)"
+            "text": "Banii recuperați merg la bugetul de stat sau la instituțiile care au cedat creanțele",
+            "major": true,
+            "article": "art. 9"
           },
           {
-            "text": "AAAS trebuie să vireze restul sumelor recuperate în 30 de zile",
+            "text": "Pentru creanțele băncilor de stat este cerut, după caz, avizul BNR",
             "major": false,
-            "article": "art. 9"
+            "article": "art. 5"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:30:25.913Z"
+      "schema": 4,
+      "basis": {
+        "a": "a0abf39fb9d0da34",
+        "b": "15f4f1e83efeb0d3",
+        "findings": "23e5d6ab90f21b7b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:48:49.500Z"
     }
   ]
 }

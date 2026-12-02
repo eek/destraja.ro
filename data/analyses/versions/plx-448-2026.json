@@ -1,7 +1,7 @@
 {
   "slug": "plx-448-2026",
   "billId": "PL-x 448/2026",
-  "updatedAt": "2026-11-11T13:51:22.969Z",
+  "updatedAt": "2026-11-30T19:33:36.203Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L263FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Pedepse mai mari pentru cine agresează medici, asistente și infirmieri, și în clinicile private",
-      "summaryTlDr": "Scopul e bun și susținut de toate partidele: protecția penală ajunge și la personalul din privat și la cel auxiliar. Pedepsele sunt însă fixate separat, cu un termen din vechiul Cod penal, iar la câteva fapte grave textul special iese egal, mai blând sau ambiguu față de Codul penal.",
+      "plainTitle": "Pedepse speciale pentru cine amenință sau lovește personalul din spitale și clinici",
+      "summaryTlDr": "Scopul e legitim și a fost susținut de toate partidele, dar pedepsele sunt așezate lângă Codul penal fără să fie corelate cu el. O amenințare sau o îmbrânceală se pedepsește mai aspru decât contra unui polițist, iar o vătămare gravă intenționată sau o lovire cauzatoare de moarte poate ajunge să fie pedepsită mai blând decât contra oricui.",
       "scores": {
         "agy": 5,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/40/8/se491.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Pedepse mai mari pentru cei care agresează medici, asistente și personalul din spitale și clinici, publice sau private",
-      "summaryTlDr": "Scopul e legitim și util: același regim penal pentru personalul din sănătate, indiferent dacă lucrează la stat sau la privat. Pedepsele sunt însă fixate fără o logică unitară. Unele depășesc ultrajul contra polițiștilor, altele nu agravează deloc infracțiunea de bază, iar noțiunile-cheie rămân vagi.",
+      "plainTitle": "Agresarea personalului medical, pedepsită mai aspru și în clinicile private",
+      "summaryTlDr": "Lege utilă și deja în vigoare (Legea nr. 166/2026). Extinde protecția penală specială la medicii, asistentele și restul personalului din clinicile private și din cabinete. Pedepsele sunt însă prost calibrate: mai aspre decât ultrajul contra unui polițist pentru o îmbrâncire, mai blânde decât Codul penal pentru vătămarea intenționată sau omorul calificat.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl448_cd448_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Pedepse mai mari pentru agresiunile asupra personalului medical, plus deblocarea angajărilor în spitalele publice",
-      "summaryTlDr": "Protecția pentru medici, asistente, infirmieri și restul personalului din clinicile publice și private e binevenită și are susținere din toate partidele. Pedepsele sunt însă scrise cu limite fixe, fără legătură cu Codul penal: o îmbrâncire costă minimum 1 an, în timp ce unele agresiuni grave pot ajunge sub dreptul comun. În plus, în lege a apărut un articol fără legătură cu restul, despre angajările din spitale.",
+      "plainTitle": "Pedepse mai mari pentru agresarea personalului medical, inclusiv în clinicile private, plus deblocarea angajărilor în spitale",
+      "summaryTlDr": "Scopul e legitim, iar egalizarea protecției între public și privat e un câștig real. Problema e că textul penal e slab corelat cu Codul penal, iar pe ultima sută de metri s-a lipit o deblocare de posturi bugetare (Art. II) care nu are legătură cu obiectul inițial.",
       "scores": {
         "agy": 6,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,12 +65,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Pedepsele mai aspre pentru agresiuni în unitățile medicale se aplică acum și la personalul nemedical",
-      "summary": "Acum legea acoperă explicit și personalul nemedical din unitățile medicale, așa că pedepsele mari (de pildă minimum 1 an pentru o lovire) se aplică la mai multe fapte. În schimb, a dispărut termenul vechi «vătămare corporală gravă», care făcea textul neclar.",
+      "headline": "Pedepsele aspre pentru agresiuni acoperă acum și personalul nemedical, categorie nedefinită",
+      "summary": "Acum, agresiunile contra «personalului nemedical» din spitale și clinici se pedepsesc la fel de aspru ca cele contra medicilor (lovirea: 1-5 ani, fără amendă), deși termenul nu e definit. Vătămarea gravă nu mai are pragul separat de 5-15 ani.",
       "changes": [
         {
-          "title": "Pedepsele se extind și la personalul nemedical",
-          "text": "Art. 652 alin. (1) acoperă acum și personalul nemedical din unitățile medicale. Prin trimiterile din alin. (2)–(6), toate pedepsele agravate și protecția familiei se aplică și acestuia.",
+          "title": "Pedepse aspre și pentru agresiuni contra personalului nemedical",
+          "text": "Inițial, art. 652 alin. (1) proteja doar personalul medical și auxiliar; acum include și «personalul nemedical», nedefinit. Lovirea lui: 1-5 ani, fără amendă. Legea în vigoare îl include deja.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 652 alin. (1)",
@@ -74,19 +80,19 @@
           "afterAbsent": false
         },
         {
-          "title": "Dispare termenul vechi «vătămare corporală gravă»",
-          "text": "Alin. (4) nu mai folosește «vătămarea corporală gravă», noțiune absentă din Codul penal actual. Rămân loviturile sau vătămările cauzatoare de moarte (5–15 ani), iar granița cu alin. (3) e mai clară.",
-          "effect": "mai_bine",
+          "title": "Vătămarea gravă nu mai are pedeapsă de 5-15 ani",
+          "text": "Alin. (4) nu mai cuprinde «vătămarea corporală gravă», termen pe care Codul penal actual nu îl folosește. Acum vizează doar faptele urmate de moarte; vătămările grave cad la alin. (3), cu 2-7 ani.",
+          "effect": "neutru",
           "major": true,
           "article": "art. 652 alin. (4)",
-          "before": "(4) Vătămarea corporală gravă sau lovirile cauzatoare de moarte săvârșită împotriva persoanelor prevăzute la alin. (1), aflate în exercițiul funcțiunii ori pentru fapte îndeplinite în exercițiul funcțiunii, se pedepsește cu închisoare de la 5 la 15 ani.",
-          "after": "(4) Lovirile sau vătămările cauzatoare de moarte săvârșite împotriva persoanelor prevăzute la alin.(1), aflate în exercițiul funcțiunii ori pentru fapte îndeplinite în exercițiul funcțiunii, se pedepsesc cu închisoare de la 5 la 15 ani.",
+          "before": "(4) Vătămarea corporală gravă sau lovirile cauzatoare de moarte săvârșită împotriva persoanelor prevăzute la alin. (1)",
+          "after": "(4) Lovirile sau vătămările cauzatoare de moarte săvârșite împotriva persoanelor prevăzute la alin.(1)",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "«Orice acte de violență» devine «alte violențe»",
-          "text": "Art. 652 alin. (2) descrie altfel faptele de violență. Pedeapsa rămâne 1–5 ani, fără amendă, iar diferența de sens pare minimă.",
+          "title": "Reformulare la lovire și alte violențe",
+          "text": "La alin. (2), «orice acte de violență» devine «alte violențe». Pedeapsa rămâne 1-5 ani închisoare; reformularea nu schimbă clar ce fapte intră.",
           "effect": "neutru",
           "major": false,
           "article": "art. 652 alin. (2)",
@@ -99,66 +105,61 @@
       "remaining": {
         "problems": [
           {
-            "text": "Amenințarea: 6 luni–2 ani, mai aspru decât ultrajul contra unui polițist",
+            "text": "«Personal nemedical» nedefinit: nu se știe dacă intră recepția, paza, curățenia sau IT-ul",
             "major": true,
             "article": "art. 652 alin. (1)"
           },
           {
-            "text": "Amenințarea nu mai pare condiționată de plângerea prealabilă a victimei",
-            "major": true,
-            "article": "art. 652 alin. (1)"
-          },
-          {
-            "text": "Pedepsele disproporționate se aplică acum și pentru agresiuni contra personalului nemedical",
-            "major": true,
-            "article": "art. 652 alin. (1)"
-          },
-          {
-            "text": "Lovirea: minimum 1 an închisoare, fără amendă, chiar pentru o îmbrâncire",
+            "text": "Lovirea simplă: 1-5 ani, fără amendă, mai aspru decât contra unui polițist",
             "major": true,
             "article": "art. 652 alin. (2)"
           },
           {
-            "text": "Vătămarea corporală are aceeași pedeapsă ca pentru orice victimă, deci nu e agravată",
+            "text": "Amenințarea: 6 luni-2 ani, peste art. 206 C.pen. și ultrajul contra polițistului",
+            "major": true,
+            "article": "art. 652 alin. (1)"
+          },
+          {
+            "text": "Fără plângere prealabilă: certurile minore se urmăresc din oficiu, plângerea nu se poate retrage",
+            "major": true,
+            "article": "art. 652"
+          },
+          {
+            "text": "Vătămarea intenționată: 2-7 ani, sub cei 3-10 ani din art. 194 alin. (2) C.pen.",
             "major": true,
             "article": "art. 652 alin. (3)"
           },
           {
-            "text": "Loviturile cauzatoare de moarte: minim 5 ani, sub cei 6 din Codul penal",
+            "text": "Lovirile cauzatoare de moarte: minim 5 ani, față de 6 în Codul penal",
             "major": true,
             "article": "art. 652 alin. (4)"
           },
           {
-            "text": "Ca lege specială, poate reduce protecția medicilor din spitalele publice față de ultraj",
-            "major": true,
-            "article": "art. 652 alin. (3)–(4)"
-          },
-          {
-            "text": "Omorul: 15–25 ani fără detențiune pe viață; neclar față de omorul calificat",
+            "text": "Omorul: maximum 25 de ani, fără detențiunea pe viață de la omorul calificat",
             "major": true,
             "article": "art. 652 alin. (5)"
           }
         ],
         "good": [
           {
-            "text": "Protejează și personalul din unitățile private, nu doar din cele publice",
+            "text": "Protecția nu depinde de tipul unității: stat, privat sau cabinet individual",
             "major": true,
             "article": "art. 652 alin. (1)"
           },
           {
-            "text": "Amenințarea poate fi pedepsită și doar cu amendă",
-            "major": true,
-            "article": "art. 652 alin. (1)"
-          },
-          {
-            "text": "Fără termenul vechi «vătămare corporală gravă», alin. (4) e mai clar",
-            "major": true,
-            "article": "art. 652 alin. (4)"
-          },
-          {
-            "text": "Faptele contra membrilor de familie ai personalului sunt pedepsite la fel",
+            "text": "Protejează și familia personalului, pentru fapte legate de profesie, ca la ultraj",
             "major": true,
             "article": "art. 652 alin. (6)"
+          },
+          {
+            "text": "Amenințarea păstrează alternativa amenzii, nu doar închisoarea",
+            "major": true,
+            "article": "art. 652 alin. (1)"
+          },
+          {
+            "text": "Alin. (4) folosește denumirea din Codul penal: lovirile sau vătămările cauzatoare de moarte",
+            "major": false,
+            "article": "art. 652 alin. (4)"
           }
         ],
         "partial": false
@@ -170,18 +171,24 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:49:51.593Z"
+      "basis": {
+        "a": "38f2e3c7f24eda2c",
+        "b": "9e5f0afd74c99f1c",
+        "findings": "13ea52773ebfec6b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:02:54.278Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Nou: unitățile sanitare publice pot ocupa posturi, ca excepție de la Legea 141/2025; pedepsele rămân",
-      "summary": "Pedepsele pentru agresarea personalului medical au rămas exact cum le-a votat Senatul. Camera a adăugat un articol care scoate unitățile sanitare publice de sub o prevedere din Legea 141/2025, astfel că își pot ocupa posturile, în limita bugetului aprobat.",
+      "headline": "Unitățile sanitare publice pot ocupa posturi, ca excepție de la Legea 141/2025; pedepsele rămân aceleași",
+      "summary": "Pedepsele pentru agresiunile asupra personalului medical au rămas identice. Nou: unitățile sanitare publice sunt exceptate de la art. XXII din Legea 141/2025 și pot ocupa posturi în limita bugetului. Măsura nu are legătură cu tema legii.",
       "changes": [
         {
           "title": "Unitățile sanitare publice pot ocupa posturi",
-          "text": "Art. II nou: unitățile Ministerului Sănătății și unitățile sanitare ale altor ministere și autorităților locale sunt exceptate de la art. XXII alin. (1) din Legea 141/2025 și pot ocupa posturi în bugetul aprobat.",
+          "text": "Art. II, nou, scoate de sub art. XXII alin. (1) din Legea 141/2025 unitățile din subordinea Ministerului Sănătății, altor ministere cu rețea sanitară și autorităților locale: pot ocupa posturi în limita bugetului.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. II",
@@ -191,90 +198,65 @@
           "afterAbsent": false
         },
         {
-          "title": "Excepția nu are termen și acoperă tot ministerul",
-          "text": "Art. II se aplică de la intrarea în vigoare, fără dată de încetare, și cuprinde toate unitățile și instituțiile din subordinea Ministerului Sănătății, nu doar spitalele; singura limită e bugetul aprobat.",
-          "effect": "neutru",
+          "title": "Măsură de personal lipită de o lege penală",
+          "text": "Titlul anunță acum și exceptarea de la Legea 141/2025. Prevederea, fără legătură cu protecția personalului medical, a apărut doar la Cameră și riscă o contestare pentru bicameralism.",
+          "effect": "mai_rau",
           "major": false,
-          "article": "art. II",
-          "before": null,
-          "after": "Art. II. - Începând cu data intrării în vigoare a prezentei legi fac excepție de la prevederile alin. (1) al articolului XXII din Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
-          "beforeAbsent": true,
+          "article": null,
+          "before": "LEGE pentru modificarea art.652 din Legea nr.95/2006 privind reforma în domeniul sănătății",
+          "after": "pentru modificarea art. 652 din Legea nr. 95/2006 privind reforma în domeniul sănătății, precum și pentru exceptarea de la prevederile alin. (1) al Art. XXII din Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
+          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Amenințarea: 6 luni–2 ani, mai sever decât Codul penal și chiar decât ultrajul",
-            "major": true,
-            "article": "art. 652 alin. (1)"
-          },
-          {
-            "text": "Plângerea prealabilă și împăcarea par să nu mai existe pentru amenințare și lovire",
-            "major": true,
-            "article": "art. 652 alin. (1)-(2)"
-          },
-          {
-            "text": "Lovire sau îmbrâncire: minimum 1 an, fără amendă, peste ultrajul contra polițiștilor",
+            "text": "Lovirea: 1–5 ani, fără amendă, mai aspru decât ultrajul contra unui polițist",
             "major": true,
             "article": "art. 652 alin. (2)"
           },
           {
-            "text": "Vătămarea corporală, 2–7 ani: nicio agravare față de Codul penal",
+            "text": "Vătămarea corporală: 2–7 ani, fără agravare, sub varianta intenționată din Codul penal",
             "major": true,
             "article": "art. 652 alin. (3)"
           },
           {
-            "text": "Lovirile cauzatoare de moarte: minimum 5 ani, sub cei 6 din Codul penal",
+            "text": "Lovirile cauzatoare de moarte: minim 5 ani, sub cei 6 din Codul penal",
             "major": true,
             "article": "art. 652 alin. (4)"
           },
           {
-            "text": "Ca lege specială, poate scădea pedepsele față de ultraj pentru personalul de la stat",
-            "major": true,
-            "article": "art. 652 alin. (3)-(4)"
-          },
-          {
-            "text": "Omorul: 15–25 ani, fără detențiune pe viață; neclar la omorul calificat",
+            "text": "Omorul: maximum 25 ani, fără detențiunea pe viață posibilă la omorul calificat",
             "major": true,
             "article": "art. 652 alin. (5)"
           },
           {
-            "text": "Pentru membrii de familie nu e clar ce legătură cu profesia trebuie",
+            "text": "Familia personalului: formula vagă „dacă privesc”, fără legătură clară cu serviciul",
             "major": true,
             "article": "art. 652 alin. (6)"
           },
           {
-            "text": "Excepția de la Legea 141/2025 nu are termen; limita e doar bugetul aprobat",
+            "text": "Excepția de la Legea 141/2025, fără legătură cu tema, adăugată doar la Cameră",
             "major": false,
             "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Protejează personalul medical, auxiliar și nemedical, din unitățile publice și private",
+            "text": "Protecție pentru tot personalul, în unități publice și private, indiferent de formă",
             "major": true,
             "article": "art. 652 alin. (1)"
           },
           {
-            "text": "Pedepsele se aplică și pentru agresiunile asupra familiei personalului medical",
+            "text": "Amenințarea și omorul simplu, pedepsite mai aspru decât în Codul penal",
             "major": true,
-            "article": "art. 652 alin. (6)"
+            "article": "art. 652 alin. (1), (5)"
           },
           {
             "text": "Unitățile sanitare publice pot ocupa posturi, în limita bugetului aprobat",
             "major": true,
             "article": "art. II"
-          },
-          {
-            "text": "Acoperă și faptele comise ulterior, ca răzbunare pentru activitatea profesională",
-            "major": false,
-            "article": "art. 652 alin. (1)"
-          },
-          {
-            "text": "Pentru amenințare, instanța poate alege amenda în loc de închisoare",
-            "major": false,
-            "article": "art. 652 alin. (1)"
           }
         ],
         "partial": false
@@ -286,7 +268,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:51:22.969Z"
+      "basis": {
+        "a": "9e5f0afd74c99f1c",
+        "b": "af7f1c64c7ebb83c",
+        "findings": "bf7acb06dd374135",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:04:40.181Z"
     }
   ]
 }

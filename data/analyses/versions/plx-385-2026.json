@@ -1,22 +1,28 @@
 {
   "slug": "plx-385-2026",
   "billId": "PL-x 385/2026",
-  "updatedAt": "2026-10-29T12:30:04.661Z",
+  "updatedAt": "2026-11-30T23:18:56.104Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L189FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
       "plainTitle": "Societățile agricole vor putea deveni cooperative agricole",
-      "summaryTlDr": "Lege scurtă și benignă: adaugă o opțiune, nu impune nimic nimănui. Problema este că nu spune cum se face concret transformarea și ce se întâmplă cu asociații care nu vor să intre în cooperativă.",
+      "summaryTlDr": "O lege scurtă și utilă: societățile agricole vor putea deveni cooperative fără să se desființeze. Problema e că restul articolului rămâne scris doar pentru transformarea în firmă, așa că procedura pentru cooperative va fi neclară până la o corelare.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,42 +31,44 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Societățile agricole vor putea deveni cooperative agricole",
-      "summaryTlDr": "Lege scurtă, tehnică și benignă: adaugă o opțiune în plus pentru societățile agricole, fără taxe, obligații sau sancțiuni noi. Slăbiciunea ei este că nu spune cum se face concret transformarea și ce se întâmplă cu asociații care nu o vor.",
+      "plainTitle": "Societățile agricole vor putea deveni și cooperative agricole",
+      "summaryTlDr": "Este o lege scurtă, benignă și utilă, care adaugă o opțiune voluntară de transformare. Problema reală este de redactare: procedura din alin. (2)-(5) ale art. 4¹ rămâne gândită doar pentru societățile din Legea 31/1990 și nu a fost corelată cu noua variantă, cea a cooperativei.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "la_fel",
-      "headline": "Transformarea în cooperativă agricolă trimite acum la Legea 36/1991, nu vag „la lege”",
-      "summary": "Inițial, societățile agricole se puteau transforma în cooperative „în condițiile legii”, fără să se spună care lege. Acum textul trimite la Legea 36/1991. E mai clar, dar această lege nu are reguli pentru cooperative. Fondul rămâne același: o opțiune voluntară.",
+      "direction": "mai_putin_riscant",
+      "headline": "Transformarea societăților agricole urmează clar procedura Legii 36/1991; cooperativa rămâne opțiune",
+      "summary": "Ca și inițial, societățile agricole se pot transforma și în cooperative agricole. Acum textul spune că transformarea se face „în condițiile prezentei legi”, deci după procedura din Legea 36/1991, iar trimiterea la Monitorul Oficial e corectată.",
       "changes": [
         {
-          "title": "Se precizează ce lege guvernează transformarea",
-          "text": "La art. 4¹ alin. (1), trimiterea vagă „în condițiile legii” devine „în condițiile prezentei legi”, adică Legea 36/1991. E mai clar, deși regulile acestei legi nu sunt gândite pentru cooperative.",
+          "title": "Transformarea urmează clar procedura din Legea 36/1991",
+          "text": "La art. 4¹ alin. (1), „în condițiile legii” devine „în condițiile prezentei legi”. Acum e clar că se aplică procedura din Legea 36/1991, nu o trimitere vagă la „lege”.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 4¹ alin. (1)",
-          "before": "Societățile agricole se pot transforma, în condițiile legii, în societăți",
-          "after": "Societățile agricole se pot transforma, în condițiile prezentei legi, în societăți",
+          "before": "Art. 4¹ (1) Societățile agricole se pot transforma, în condițiile legii, în societăți cu respectarea dispozițiilor Legii societăților nr. 31/1990",
+          "after": "(1) Societățile agricole se pot transforma, în condițiile prezentei legi, în societăți cu respectarea dispozițiilor Legii nr.31/1990",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Se modifică doar alineatul (1), restul rămâne",
-          "text": "Inițial se anunța că art. 4¹ „se modifică și se completează”. Acum e clar că se schimbă doar alin. (1), iar celelalte alineate ale articolului rămân neschimbate.",
+          "title": "Trimitere corectată; se modifică doar alineatul (1)",
+          "text": "Articolul unic citează acum corect Monitorul Oficial din 6 mai 1991 și spune că se modifică doar alin. (1). Inițial apăreau o dată greșită și formula „se modifică și se completează”.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 4¹",
-          "before": "se modifică și se completează după cum urmează",
-          "after": "alineatul (1) se modifică și va avea următorul cuprins",
+          "article": "Articol unic",
+          "before": "Partea I nr. 97 din 22 decembrie 2004, se modifică și se completează după cum urmează:",
+          "after": "Partea I, nr.97 din 6 mai 1991, cu modificările și completările ulterioare, alineatul (1) se modifică și va avea următorul cuprins:",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -68,64 +76,44 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nu se stabilește ce majoritate de vot decide transformarea în cooperativă",
+            "text": "Dreptul de preferință pe 5 ani nu e adaptat părților sociale din cooperative",
             "major": true,
-            "article": "art. 4¹ alin. (1)"
+            "article": "art. 4¹ alin. (2)"
           },
           {
-            "text": "Asociații care se opun transformării nu au reguli de retragere",
+            "text": "Nu sunt reguli pentru asociații care nu vor să intre în cooperativă",
             "major": true,
-            "article": "art. 4¹ alin. (1)"
-          },
-          {
-            "text": "Nu se spune cum se evaluează părțile sociale la transformare",
-            "major": true,
-            "article": "art. 4¹ alin. (1)"
-          },
-          {
-            "text": "Terenul adus în folosință nu are un regim clar după transformare",
-            "major": true,
-            "article": "art. 4¹ alin. (1)"
-          },
-          {
-            "text": "Lipsesc reguli pentru contractele de arendă și angajamentele APIA aflate în derulare",
-            "major": true,
-            "article": "art. 4¹ alin. (1)"
-          },
-          {
-            "text": "Celelalte alineate ale art. 4¹ sunt gândite doar pentru transformarea în societăți",
-            "major": false,
             "article": "art. 4¹"
           },
           {
-            "text": "Nu se spune cine verifică dacă societatea respectă regulile cooperativei",
+            "text": "Cererea la judecătorie vizează doar transformarea în societate, nu în cooperativă",
+            "major": false,
+            "article": "art. 4¹ alin. (3)"
+          },
+          {
+            "text": "Nu se spune cum se verifică condițiile Legii 566/2004 la transformare",
             "major": false,
             "article": "art. 4¹ alin. (1)"
           },
           {
-            "text": "Fără studiu de impact și fără cifre despre câte societăți ar fi interesate",
+            "text": "Nu se precizează soarta terenurilor aduse în folosință și a contractelor existente",
             "major": false,
-            "article": null
+            "article": "art. 4¹"
           }
         ],
         "good": [
           {
-            "text": "Societățile agricole pot alege să se transforme în cooperative agricole",
+            "text": "Transformare directă în cooperativă agricolă, fără dizolvare și reînființare",
             "major": true,
             "article": "art. 4¹ alin. (1)"
           },
           {
-            "text": "Transformarea e strict opțională: nicio societate nu e obligată",
+            "text": "Este o opțiune, nu o obligație; transformarea în societate rămâne posibilă",
             "major": false,
             "article": "art. 4¹ alin. (1)"
           },
           {
-            "text": "Nu introduce taxe, sancțiuni sau cheltuieli bugetare noi",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Trimiterea la Legea 36/1991 e mai precisă decât formula vagă inițială",
+            "text": "Trimitere clară la procedura de transformare din Legea 36/1991",
             "major": false,
             "article": "art. 4¹ alin. (1)"
           }
@@ -133,13 +121,19 @@
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 7,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:24:01.829Z"
+      "schema": 4,
+      "basis": {
+        "a": "f1a0f0e0b93b545f",
+        "b": "20d5cbb88f5137d7",
+        "findings": "32f576cc58c4b94d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:04:35.828Z"
     }
   ]
 }

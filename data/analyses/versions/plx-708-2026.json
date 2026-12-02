@@ -1,37 +1,45 @@
 {
   "slug": "plx-708-2026",
   "billId": "PL-x 708/2026",
-  "updatedAt": "2026-10-29T13:35:40.046Z",
+  "updatedAt": "2026-11-30T19:07:22.890Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L542FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Căldura din adâncuri pentru termoficare: licențe geotermale direct pentru primării, avize mai rapide, redevențe mai mici",
-      "summaryTlDr": "Lege utilă. Deblochează energia geotermală pentru termoficare, grăbește autorizarea în spiritul regulilor UE pentru regenerabile și nu impune nimic nou pompelor de căldură ale caselor. Are însă o greșeală serioasă de redactare: noua definiție a «titularului» lasă pe dinafară firmele private. Termenele de avizare sunt greu de respectat, iar scutirile de redevență trebuie verificate ca ajutor de stat.",
+      "plainTitle": "Căldura din subsol: licențe mai rapide, redevențe mai mici și acces direct pentru primării",
+      "summaryTlDr": "Este o lege utilă pentru geotermie și pentru o termoficare mai ieftină, dar e scrisă în grabă. Noua definiție a «titularului» scoate, pe hârtie, companiile din Legea minelor, iar termenele de 30 de zile pentru avize nu au nicio consecință dacă sunt depășite. Trebuie corectată în comisii, nu respinsă.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/700/00/8/se801.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Căldură din subsol pentru termoficare: reguli, termene și redevențe clare pentru geotermal",
-      "summaryTlDr": "Lege utilă și susținută de aproape toate partidele: dă primăriilor acces la căldura din subsol pentru termoficare, introduce termene maxime de autorizare și redevențe reduse. Textul are însă trimiteri greșite și reformulări care pot lăsa goluri în regulile generale ale Legii minelor, iar acestea trebuie corectate în comisii.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Geotermie în Legea minelor: termene scurte la autorizare, primării care pot explora și foraj, redevențe reduse",
+      "summaryTlDr": "Este o lege utilă pentru termoficarea din surse regenerabile, dar forma Senatului are greșeli de redactare cu efect real. Trimiteri greșite la calculul redevenței, un articol care trimite la alineate inexistente și o înlocuire integrală a art.15 alin.(3) care desființează din greșeală dreptul general de inițiativă la explorare. Scutirile de redevență ridică probleme de ajutor de stat și de impact bugetar nedeclarat.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 5,
+        "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,72 +47,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Definiția titularului include acum și firmele private, nu doar UAT-urile și instituțiile publice",
-      "summary": "Forma adoptată de Senat repară definiția titularului, care inițial lăsa pe dinafară firmele private, și renunță la licența de exploatare dată direct UAT-urilor. Acum însă și instituțiile publice pot primi licența de explorare fără concurs, iar avizele au 60 de zile în loc de 30.",
+      "headline": "Firmele redevin titulari de licențe, iar licența de exploatare geotermală fără concurs dispare",
+      "summary": "Acum companiile sunt din nou incluse în definiția titularului, iar UAT-urile nu mai pot primi licența de exploatare fără concurs. În schimb, inițiativa de explorare e limitată la geotermie, iar trimiterea pentru baza redevenței e greșită.",
       "changes": [
         {
-          "title": "Firmele private pot fi titulari de licențe miniere",
-          "text": "Inițial, art. 3 pct. 34 definea titularul doar ca instituție publică sau UAT, deși art. 13 concesiona activități și firmelor. Acum definiția include persoanele juridice și fizice, române ori străine.",
+          "title": "Companiile redevin titulari de licențe miniere",
+          "text": "Art. 3 pct. 34: inițial, titular era doar o instituție publică sau un UAT. Acum include iar orice persoană juridică sau fizică, română ori străină, deci obligațiile și redevența se aplică și firmelor.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 3 pct. 34",
-          "before": "titular – instituție publică sau unitate administrativ-teritorială, care poate efectua activități miniere, de explorare sau exploatare a energiei geotermale, în baza unei licențe ori a unui permis.",
-          "after": "titular - orice persoană juridică sau fizică, română ori străină, instituție publică sau unitate administrativ, care poate efectua activități miniere în baza unei licențe sau a unui permis;",
+          "before": "34. titular – instituție publică sau unitate administrativ-teritorială, care poate efectua activități miniere, de explorare sau exploatare a energiei geotermale, în baza unei licențe ori a unui permis.",
+          "after": "34. titular - orice persoană juridică sau fizică, română ori străină, instituție publică sau unitate administrativ, care poate efectua activități miniere în baza unei licențe sau a unui permis;",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Fără licență de exploatare dată direct UAT-urilor",
-          "text": "Excepția care permitea acordarea licenței de exploatare geotermală prin negociere directă UAT-urilor (art. 18 alin. 2¹, art. 19 alin. 1¹) nu mai apare. Art. 20¹ însă trimite încă la ea.",
+          "title": "Dispare licența de exploatare dată fără concurs",
+          "text": "Forma adoptată de senat scoate art. 18 alin. (2¹) și art. 60 alin. (3¹), deci UAT-urile nu mai primesc licența de exploatare prin negociere directă. Art. 20¹ trimite însă tot la ele și rămâne inaplicabil.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 18 alin. (2¹), art. 19 alin. (1¹)",
-          "before": "licența de exploatare geotermală se poate acorda direct, prin negociere, unităților administrativ-teritoriale, la solicitarea acestora, destinată exclusiv serviciului public de alimentare cu energie termică.",
+          "article": "art. 18 alin. (2¹), art. 60 alin. (3¹)",
+          "before": "licența de exploatare geotermală se poate acorda direct, prin negociere, unităților administrativ-teritoriale, la solicitarea acestora",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Licență de explorare fără concurs și pentru instituții publice",
-          "text": "Negocierea directă a licenței de explorare geotermală, rezervată inițial UAT-urilor, se extinde și la instituțiile publice. Tot nu există reguli pentru firmele care au cerut deja perimetrul.",
+          "title": "Inițiativa de explorare limitată doar la geotermie",
+          "text": "Art. 15 alin. (3): inițial, firmele puteau iniția concesiunea explorării oricărei resurse. Acum textul vorbește doar de explorare geotermală, iar temeiul pentru metale, cărbune sau săruri dispare.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 15 alin. (2¹)",
-          "before": "licența de explorare geotermală se poate acorda direct, prin negociere, unităților administrativ-teritoriale, la solicitarea acestora, destinată exclusiv serviciului public de alimentare cu energie termică.",
-          "after": "licența de explorare geotermală se poate acorda direct, prin negociere, instituțiilor publice și unităților administrativ-teritoriale, la solicitarea acestora, pentru proiecte destinate exclusiv serviciului public de alimentare cu energie termică.",
+          "article": "art. 15 alin. (3)",
+          "before": "(3) Inițiativa concesiunii activităților miniere de explorare poate aparține autorității competente și de reglementare sau persoanelor juridice române ori străine interesate",
+          "after": "(3) Inițiativa concesiunii activităților miniere de explorare geotermală poate aparține autorității competente și de reglementare sau persoanelor juridice române ori străine interesate",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Redevența la circuit închis, doar pe energia valorificată",
-          "text": "Baza redevenței la circuit închis era căldura extrasă din subsol; acum este energia preluată din subsol și valorificată, deci energia nefolosită nu mai intră în calcul.",
+          "title": "Redevența trimite la o definiție greșită",
+          "text": "Art. 45 alin. (1¹) lit. a): după renumerotare, redevența de 5% trimite la pct. 3⁵, care acum definește explorarea geotermală. Producția netă e la pct. 3⁸, așa că baza de calcul a plății devine incertă.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 45 alin. (1¹) lit. a)",
+          "before": "(i) o cotă procentuală de 5% aplicată valorii producției miniere nete, definită potrivit art. 3 pct. 3⁵",
+          "after": "a) cota procentuală de 5% aplicată valorii producției miniere nete, astfel cum este definită la art.3 pct.3⁵;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Redevență în circuit închis doar pe energia valorificată",
+          "text": "Art. 3 pct. 27¹: redevența de 2% în circuit închis se calculează pe energia preluată și valorificată, nu pe toată căldura extrasă. Scutirea de 5 ani curge pentru fiecare exploatare pusă în funcțiune.",
           "effect": "neutru",
           "major": true,
-          "article": "art. 3 pct. 27¹",
+          "article": "art. 3 pct. 27¹, art. 45 alin. (1⁴)",
           "before": "cantitatea de căldură extrasă din subsol prin intermediul sistemului geotermal în circuit închis, exprimată în MWh",
           "after": "cantitatea de energie geotermală preluată din subsol și valorificată, exprimată în MWh",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Avizele se emit în 60 de zile, nu 30",
-          "text": "Termenul maxim pentru avize, acorduri și autorizații la explorarea și exploatarea geotermală se dublează. Proiectele așteaptă mai mult, dar autoritățile au mai mult timp pentru verificări.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 15¹ alin. (2), art. 19¹ alin. (2)",
-          "before": "Autoritățile și instituțiile publice competente emit avizele, acordurile și autorizațiile prevăzute de legislația în vigoare în termen de maximum 30 de zile de la data depunerii documentației complete.",
-          "after": "Autoritățile și instituțiile publice competente emit avizele, acordurile și autorizațiile prevăzute de lege în termen de maximum 60 de zile de la data depunerii documentației complete.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Procedura rapidă nu mai cere reinjecția fluidului",
-          "text": "Inițial, procedura specială de la art. 19¹ era doar pentru exploatarea cu reinjecție și circuitul închis. Acum acoperă orice exploatare geotermală pentru valorificarea energiei.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 19¹ alin. (1)",
-          "before": "Pentru activitățile miniere care au ca obiect exclusiv exploatarea geotermală cu reinjecție și exploatarea geotermală în circuit închis se aplică procedura specială prevăzută de prezentul articol.",
-          "after": "Pentru activitățile de exploatare a resurselor geotermale în vederea valorificării energiei geotermale și pentru exploatarea geotermală în circuit închis se aplică procedura specială prevăzută de prezentul articol.",
+          "title": "Și instituțiile publice primesc licențe fără concurs",
+          "text": "Art. 15 alin. (2¹): licența de explorare fără concurs poate fi dată acum și instituțiilor publice, nu doar UAT-urilor. Art. 13 le deschide și concesiunea pentru orice resursă minerală.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 15 alin. (2¹), art. 13",
+          "before": "licența de explorare geotermală se poate acorda direct, prin negociere, unităților administrativ-teritoriale, la solicitarea acestora",
+          "after": "licența de explorare geotermală se poate acorda direct, prin negociere, instituțiilor publice și unităților administrativ-teritoriale, la solicitarea acestora, pentru proiecte destinate exclusiv serviciului public de alimentare cu energie termică",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -112,113 +120,99 @@
       "remaining": {
         "problems": [
           {
-            "text": "Redevența la circuit închis se calculează la un preț influențabil de titular",
-            "major": true,
-            "article": "art. 45 alin. (1²)"
-          },
-          {
-            "text": "Redevența trimite la pct. 3⁵, care acum definește explorarea, nu producția netă",
+            "text": "Baza redevenței de 5% trimite la definiția explorării geotermale, nu la producția netă",
             "major": true,
             "article": "art. 45 alin. (1¹) lit. a)"
           },
           {
-            "text": "Explorare fără concurs: fără limită de suprafață, termen sau protecție pentru cererile firmelor",
+            "text": "Inițiativa de explorare acoperă doar geotermia; dispare temeiul pentru celelalte resurse minerale",
+            "major": true,
+            "article": "art. 15 alin. (3)"
+          },
+          {
+            "text": "Licență de explorare fără concurs pentru UAT-uri și instituții, fără limite de suprafață",
             "major": true,
             "article": "art. 15 alin. (2¹)"
           },
           {
-            "text": "Art. 20¹ trimite la alineate din art. 18 și 19 absente din proiect",
+            "text": "Art. 13 extinde concesiunea UAT-urilor la toate mineralele, art. 4 doar la geotermie",
+            "major": true,
+            "article": "art. 13, art. 4 alin. (2¹)"
+          },
+          {
+            "text": "Art. 20¹ trimite la alineate inexistente, deci procedura accelerată e inaplicabilă",
             "major": false,
             "article": "art. 20¹"
           },
           {
-            "text": "Depășirea termenelor nu are consecințe: nici aprobare tacită, nici sancțiune",
+            "text": "Autoritatea decide «oportunitatea» cererilor fără criterii prevăzute în lege",
+            "major": false,
+            "article": "art. 15², art. 20¹"
+          },
+          {
+            "text": "Termenele de avizare și de 12 luni nu au nicio consecință la depășire",
             "major": false,
             "article": "art. 15¹, art. 19¹"
           },
           {
-            "text": "Pragul de 400 m lipsește din definițiile circuitului închis",
-            "major": false,
-            "article": "art. 3 pct. 3⁴, 3⁹"
-          },
-          {
-            "text": "Definiția titularului scrie „unitate administrativ”, nu „unitate administrativ-teritorială”",
+            "text": "Definiția titularului spune «unitate administrativ», fără «-teritorială»",
             "major": false,
             "article": "art. 3 pct. 34"
           }
         ],
         "good": [
           {
-            "text": "Firmele private și persoanele fizice pot fi titulari de licențe",
+            "text": "Definiția titularului include din nou firmele și persoanele fizice",
             "major": true,
             "article": "art. 3 pct. 34"
           },
           {
-            "text": "Pompele de căldură ale caselor rămân în afara Legii minelor",
+            "text": "Licența de exploatare geotermală nu se mai acordă direct, fără concurs",
+            "major": true,
+            "article": "art. 18"
+          },
+          {
+            "text": "Energia geotermală din circuit închis peste 400 m intră clar sub legea minelor",
             "major": true,
             "article": "art. 2 alin. (3)"
           },
           {
-            "text": "Redevență mai mică pentru fluidul reinjectat (2,5% față de 5%)",
+            "text": "Scutire de redevență 5 ani pentru termoficarea geotermală, cu condiții de preț pentru firme",
             "major": true,
-            "article": "art. 45 alin. (1¹)"
+            "article": "art. 45 alin. (1³), (1⁴)"
           },
           {
-            "text": "Scutire de redevență 5 ani pentru UAT-uri și instituții care livrează termoficare publică",
-            "major": true,
-            "article": "art. 45 alin. (1³)"
-          },
-          {
-            "text": "Privați la circuit închis: scutire 5 ani doar cu preț 20% sub media națională",
-            "major": true,
-            "article": "art. 45 alin. (1⁴)"
-          },
-          {
-            "text": "Renunțare fără penalități dacă lipsesc contractele de termoficare; obligațiile de mediu rămân",
+            "text": "Renunțare la licență fără penalități dacă lipsesc contractele de termoficare, cu obligații de mediu",
             "major": true,
             "article": "art. 21²"
           },
           {
-            "text": "Licențele existente și procedurile în curs rămân pe regulile vechi",
-            "major": true,
-            "article": "art. III"
-          },
-          {
-            "text": "Autoritatea răspunde în 30 de zile; respingerea trebuie motivată",
-            "major": false,
-            "article": "art. 15²"
-          },
-          {
-            "text": "Termene maxime: avize 60 de zile, concurs 6 luni, total 12 luni",
+            "text": "Termene de avizare de 60 de zile, mai realiste decât 30",
             "major": false,
             "article": "art. 15¹, art. 19¹"
           },
           {
-            "text": "Concurs redus la jumătate pentru termoficare de până la 20 MW termici",
+            "text": "Licențele și procedurile în curs își păstrează regimul de la acordare",
             "major": false,
-            "article": "art. 19¹ alin. (5)"
-          },
-          {
-            "text": "Completarea documentației se cere o singură dată, negocierea durează maximum 90 de zile",
-            "major": false,
-            "article": "art. 20¹"
-          },
-          {
-            "text": "Termenele scurte nu scutesc de regulile de mediu, ape și biodiversitate",
-            "major": false,
-            "article": "art. 15¹ alin. (6), art. 19¹ alin. (7)"
+            "article": "art. III"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 57,
-        "removed": 71,
-        "same": 0.1
+        "added": 55,
+        "removed": 54,
+        "same": 0.29
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:35:40.046Z"
+      "schema": 4,
+      "basis": {
+        "a": "703917818049dfdf",
+        "b": "8aa90e8fe0bd5b80",
+        "findings": "d9d3de03758f559f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:43:01.837Z"
     }
   ]
 }

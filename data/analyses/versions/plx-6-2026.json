@@ -1,7 +1,12 @@
 {
   "slug": "plx-6-2026",
   "billId": "PL-x 6/2026",
-  "updatedAt": "2026-10-29T13:46:56.678Z",
+  "updatedAt": "2026-11-30T23:30:28.788Z",
+  "plan": [
+    "initiator",
+    "camera",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +15,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Procese civile între state UE: părțile aflate în străinătate pot participa prin video",
-      "summaryTlDr": "Lege tehnică și utilă. Pune în aplicare, cu circa un an întârziere, un regulament UE deja obligatoriu și permite părților aflate în alt stat UE să participe la procese civile prin videoconferință. Nu introduce taxe, sancțiuni sau obligații noi; slăbiciunea ei este că nu spune ce se întâmplă când cade conexiunea și nu garantează discuția confidențială dintre parte și avocat.",
+      "plainTitle": "Procese civile cu o parte aflată în alt stat UE: participare prin video, dacă instanța aprobă",
+      "summaryTlDr": "Lege tehnică și utilă. Aplică, cu aproape un an întârziere, regula UE prin care o parte aflată în alt stat membru își poate urmări procesul civil din România prin video, dacă instanța aprobă. Riscurile sunt mici și țin de ce lipsește din text, nu de ce impune.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -25,13 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Proces civil prin video pentru părțile aflate în alt stat UE",
-      "summaryTlDr": "Lege tehnică și utilă. Aliniază România la regulamentul UE privind justiția digitală și permite părților aflate în alt stat UE să participe prin video la procesul civil din România. Riscurile țin doar de redactare: lipsesc reguli pentru cererea de participare și pentru căderea conexiunii.",
+      "plainTitle": "Procese civile cu părți din alt stat UE: participare prin video, cu acordul instanței",
+      "summaryTlDr": "Lege tehnică și utilă, care aplică un regulament UE deja în vigoare din 1 mai 2025. Nu creează taxe, sancțiuni sau obligații pentru cetățeni. Lasă însă neclar ce se întâmplă la o pană tehnică și cum vorbește partea confidențial cu avocatul.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -40,13 +49,15 @@
       "source": "senat.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Părțile aflate în alt stat UE pot participa online la procesele civile din România",
-      "summaryTlDr": "Lege tehnică și utilă. Aplică un regulament UE care se aplică de la 1 mai 2025 și scutește de drumuri și cheltuieli părțile aflate în alt stat membru. Riscul real ține de ce lipsește din text: cine cere videoconferința, dacă partea poate veni totuși în sală și ce se întâmplă când legătura cade.",
+      "plainTitle": "Procese civile cu o parte în alt stat UE: participare la ședințe prin video",
+      "summaryTlDr": "Lege tehnică și utilă: într-un proces civil sau comercial cu o parte ori un avocat aflat în alt stat UE, instanța poate permite participarea la ședințe prin video. Riscul real e mic, dar lipsesc reguli pentru conexiunea căzută și pentru discuția confidențială dintre parte și avocat.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,152 +65,159 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat textul inițiatorului fără nicio schimbare de fond",
-      "summary": "Acum textul e același ca inițial: instanța poate decide ca o parte aflată în alt stat UE să participe la proces prin video. Diferențele sunt doar de redactare: formula de adoptare, punctuația și două greșeli de diacritice.",
+      "headline": "Doar modificări de formă: regulile pentru ședințele prin video au rămas neschimbate",
+      "summary": "Camera a adoptat textul inițiatorului cu aceleași reguli. S-au schimbat doar antetul, formula de adoptare și semnătura. Ședințele prin video rămân posibile doar dacă o parte e în alt stat UE și doar dacă instanța hotărăște asta.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Video la proces rămâne decizia instanței („pot hotărî”), nu un drept al părții",
+            "text": "Se aplică doar dacă o parte e în alt stat UE; exclude state terțe",
             "major": true,
-            "article": "art. I¹³ art. 1"
+            "article": "art. I¹³, art. 1"
           },
           {
-            "text": "Doar pentru părți din alt stat UE; cele din România sau Moldova, excluse",
+            "text": "Video rămâne la aprecierea instanței, fără un drept al părții de a-l obține",
             "major": true,
-            "article": "art. I¹³ art. 1"
+            "article": "art. I¹³, art. 1"
           },
           {
-            "text": "Nu se garantează un canal confidențial între parte și avocat în ședință",
+            "text": "Instanța poate impune video peste obiecția unei părți: contează opinia, nu acordul",
             "major": true,
-            "article": "art. I¹³ art. 4"
+            "article": "art. I¹³, art. 2"
           },
           {
-            "text": "Legea nu spune că partea poate cere video și că refuzul se motivează",
-            "major": false,
-            "article": "art. I¹³ art. 2"
+            "text": "Nu garantează un canal confidențial avocat–client înainte și în timpul ședinței",
+            "major": true,
+            "article": "art. I¹³, art. 4"
           },
           {
-            "text": "Înștiințarea prin telefon sau e-mail se face doar „când este cazul”",
+            "text": "Lipsa echipamentului permite refuzul; efectul depinde de dotarea fiecărei instanțe",
             "major": false,
-            "article": "art. I¹³ art. 3"
-          },
-          {
-            "text": "Fără buget alocat; aplicarea depinde de dotarea fiecărei instanțe",
-            "major": false,
-            "article": "art. I¹³ art. 2"
+            "article": "art. I¹³, art. 2"
           }
         ],
         "good": [
           {
-            "text": "Părțile aflate în alt stat UE pot participa prin video, fără deplasare",
+            "text": "Avocatul, traducătorul sau interpretul pot participa fără a sta lângă parte",
             "major": true,
-            "article": "art. I¹³ art. 1"
+            "article": "art. I¹³, art. 4"
           },
           {
-            "text": "Conexiunea trebuie să verifice identitatea și să fie sigură și confidențială",
+            "text": "Citația indică video, intervalul orar orientativ și modul de acces și autentificare",
             "major": false,
-            "article": "art. I¹³ art. 1"
+            "article": "art. I¹³, art. 3"
           },
           {
-            "text": "Instanța ține cont de tehnologie, opinia părților și potrivirea cu cauza",
+            "text": "Înștiințare suplimentară telefonic sau pe e-mail, cu confirmare de primire",
             "major": false,
-            "article": "art. I¹³ art. 2"
+            "article": "art. I¹³, art. 3"
           },
           {
-            "text": "Citația arată ora orientativă a strigării și modul de conectare",
+            "text": "Transmisiunea trebuie să verifice identitatea și să protejeze confidențialitatea și datele personale",
             "major": false,
-            "article": "art. I¹³ art. 3"
+            "article": "art. I¹³, art. 1"
           },
           {
-            "text": "Avocatul, traducătorul sau interpretul se pot conecta din alt loc decât partea",
+            "text": "Criteriile preiau fidel art. 5 din Regulamentul (UE) 2023/2844",
             "major": false,
-            "article": "art. I¹³ art. 4"
+            "article": "art. I¹³, art. 2"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 7,
-        "removed": 6,
-        "same": 0.22
+        "added": 4,
+        "removed": 3,
+        "same": 0.56
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:46:27.426Z"
+      "schema": 4,
+      "basis": {
+        "a": "70c954f5353a02ad",
+        "b": "f71c4977eb499823",
+        "findings": "2862e3da25ed41e7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:18:26.178Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul Camerei fără schimbări de fond, doar cu corecturi de redactare",
-      "summary": "Forma adoptată de Senat preia aproape identic regulile Camerei despre participarea prin video la procesele civile transfrontaliere din UE. Diferențele sunt doar de redactare și diacritice, deci riscurile și garanțiile rămân aceleași.",
+      "headline": "Senatul a păstrat neschimbat textul despre ședințele prin video; doar corecturi de formă",
+      "summary": "Între forma adoptată de cameră și cea adoptată de senat diferă doar antetul, data adoptării, semnătura și câteva corecturi de redactare. Regulile pentru ședințele prin video în procesele civile transfrontaliere au rămas aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Participarea video depinde de instanță, nu este un drept al părții",
+            "text": "Video doar în cauze civile cu o parte în alt stat UE; restul excluse",
             "major": true,
             "article": "art. I¹³, art. 1"
           },
           {
-            "text": "Instanța poate impune video peste obiecția părții; prezența fizică nu e garantată expres",
+            "text": "Instanța poate impune ședința video și peste obiecția unei părți",
             "major": true,
             "article": "art. I¹³, art. 2"
           },
           {
-            "text": "Lipsește un canal confidențial între parte și avocat în timpul ședinței",
+            "text": "Legea nu garantează un canal confidențial avocat–client în timpul ședinței video",
             "major": true,
             "article": "art. I¹³, art. 4"
           },
           {
-            "text": "Aplicarea depinde de tehnologia pe care o are fiecare instanță",
+            "text": "Ședința video rămâne la aprecierea instanței; partea nu are dreptul să o obțină",
             "major": false,
-            "article": "art. I¹³, art. 2"
+            "article": "art. I¹³, art. 1"
+          },
+          {
+            "text": "„Când este cazul” nu spune cine decide anunțarea suplimentară și după ce criteriu",
+            "major": false,
+            "article": "art. I¹³, art. 3"
           }
         ],
         "good": [
           {
-            "text": "Părțile aflate în alt stat UE pot participa online la procese civile",
+            "text": "Mijloacele video: identitate verificată, transmisiune sigură, confidențială, date personale protejate",
             "major": true,
             "article": "art. I¹³, art. 1"
           },
           {
-            "text": "Transmisiunea trebuie să verifice identitatea și să garanteze securitatea și confidențialitatea",
-            "major": false,
-            "article": "art. I¹³, art. 1"
-          },
-          {
-            "text": "Instanța ține cont de tehnologie, opinia părților și caracterul adecvat",
-            "major": false,
-            "article": "art. I¹³, art. 2"
-          },
-          {
-            "text": "Citația arată intervalul orar orientativ și modul de acces și autentificare",
+            "text": "Citația arată că ședința e video, ora orientativă și modul de acces",
             "major": false,
             "article": "art. I¹³, art. 3"
           },
           {
-            "text": "Înștiințare suplimentară prin telefon sau e-mail, cu confirmare de primire",
+            "text": "Părțile pot fi anunțate și telefonic sau prin e-mail, cu confirmare de primire",
             "major": false,
             "article": "art. I¹³, art. 3"
           },
           {
-            "text": "Avocatul, traducătorul sau interpretul se pot conecta din alt loc",
+            "text": "Avocatul, reprezentantul sau interpretul pot participa fără a sta lângă parte",
             "major": false,
             "article": "art. I¹³, art. 4"
+          },
+          {
+            "text": "Criteriile de decizie preiau fidel art. 5 din Regulamentul (UE) 2023/2844",
+            "major": false,
+            "article": "art. I¹³, art. 2"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 7,
-        "removed": 8,
-        "same": 0.13
+        "added": 4,
+        "removed": 4,
+        "same": 0.56
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:46:56.678Z"
+      "schema": 4,
+      "basis": {
+        "a": "f71c4977eb499823",
+        "b": "999607586279db26",
+        "findings": "b318248e0e4370dc",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:18:51.991Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "slug": "plx-105-2026",
   "billId": "PL-x 105/2026",
-  "updatedAt": "2026-11-10T20:37:58.460Z",
+  "updatedAt": "2026-11-30T18:42:13.765Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L561FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Șoferii de marfă nu mai pot fi obligați să încarce sau să descarce",
-      "summaryTlDr": "Protecție utilă și cerută de mult pentru șoferi, dar scrisă în grabă. Excepțiile sunt o listă deschisă care uită încărcarea și nu există prag de tonaj. Amenda de 10.000–30.000 lei cade «după caz» pe oricine din lanț, fără ca fapta să fie descrisă.",
+      "plainTitle": "Șoferii de camion nu mai pot fi obligați să încarce sau să descarce marfa",
+      "summaryTlDr": "Problema e reală și scopul e corect. Legea însă interzice la grămadă, pentru orice vehicul și orice transport, are o listă de excepții deschisă și amenzi de 10.000–30.000 lei care pot cădea pe oricine din lanț. Riscul vine din imprecizie, nu din intenție.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/00/5/se101.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Șoferii de camion nu mai pot fi obligați să încarce sau să descarce marfa",
-      "summaryTlDr": "Scopul e bun și cerut de șoferi, dar textul e scris în grabă. Excepțiile acoperă doar descărcarea, lista lor e deschisă, iar amenda minimă de 10.000 lei se aplică unei fapte nedescrise, oricui «după caz». Riscul cade mai puțin pe șoferi și mai mult pe firmele mici, care nu pot ști sigur ce e permis.",
+      "plainTitle": "Șoferii de marfă nu mai pot fi obligați să încarce sau să descarce camionul",
+      "summaryTlDr": "Scopul e legitim: șoferii sunt protejați de munca de hamal impusă. Redactarea e însă grăbită. Excepțiile rămân deschise („fără a se limita la acestea”), legea nu are prag de tonaj, iar amenda minimă de 10.000 lei poate ajunge, după text, și la un client care cere ajutor la o livrare.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
-        "codex": 5
-      }
+        "agy": 6,
+        "claude": 6,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -45,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Șoferii de camioane mari nu mai pot fi forțați să încarce sau să descarce marfa",
-      "summaryTlDr": "Legea e utilă pentru șoferii de camion, dar art. 3 alin. (2) o slăbește: dacă șoferul semnează un acord scris, fapta nu mai este contravenție. Redactarea are contradicții și termeni nedefiniți, iar firmele riscă amenzi de până la 20.000 lei.",
+      "plainTitle": "Șoferii de TIR nu mai pot fi obligați să încarce sau să descarce marfa",
+      "summaryTlDr": "Scopul este legitim și protejează șoferii, dar textul se contrazice singur. Art. 3 alin. (2) permite ca un simplu «consimțământ scris» al șoferului să anuleze protecția, iar regimul sancțiunilor este redactat incoerent.",
       "scores": {
         "agy": 5,
         "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,105 +65,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
-      "summary": "Proiectul a trecut tacit de Senat în forma inițiatorului: s-au schimbat doar antetul și mențiunea adoptării. Problemele rămân: excepții vagi, fără prag de tonaj, amenzi mari egale pentru toți și șoferii PFA neprotejați.",
+      "headline": "Fără schimbări de fond: Senatul l-a adoptat tacit, în forma inițiatorului",
+      "summary": "Senatul nu a schimbat nimic de fond. Proiectul a fost adoptat tacit, în forma inițială, iar diferențele sunt doar în antet și în formula finală. Rămân problemele de la început: excepții vagi, o amendă unică de minimum 10.000 lei și șoferii PFA neprotejați.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Excepții deschise și vagi, fără cine decide; greșeala costă minimum 10.000 lei",
+            "text": "Lista excepțiilor e deschisă și vagă; inspectorul decide ce e transport specializat",
             "major": true,
             "article": "art. 3"
           },
           {
-            "text": "Excepția acoperă doar descărcarea; încărcarea la cisterne sau animale vii rămâne interzisă",
+            "text": "Excepția acoperă doar descărcarea, nu și încărcarea, deși art. 4 le menționează pe ambele",
             "major": true,
             "article": "art. 3"
           },
           {
-            "text": "Fără prag de tonaj: intră dubițele, curierii și distribuția urbană",
+            "text": "Neclar dacă în transporturile specializate șoferul poate fi obligat sau doar are voie",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "O singură amendă de 10.000–30.000 lei, fapta nedescrisă, răspunzătorul ales „după caz”",
+            "major": true,
+            "article": "art. 5"
+          },
+          {
+            "text": "Beneficiarul, chiar persoană fizică, poate fi amendat pentru o simplă cerere către șofer",
+            "major": true,
+            "article": "art. 2 alin. (1), art. 5"
+          },
+          {
+            "text": "Fără prag de tonaj sau excepții pentru distribuție, curierat și mutări; costuri pentru IMM-uri",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Nu definește operațiunile de descărcare/încărcare: neclar la fixarea mărfii sau macara proprie",
-            "major": true,
-            "article": "art. 2"
-          },
-          {
-            "text": "Protejează doar șoferii angajați; PFA-urile și transportul în cont propriu rămân descoperite",
+            "text": "Protejează doar șoferii angajați ai transportatorilor; PFA și transportul în cont propriu rămân afară",
             "major": true,
             "article": "art. 2 alin. (1)"
-          },
-          {
-            "text": "Amenda sancționează generic încălcarea legii, fără să descrie fapta",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Nu spune clar cine plătește: operator, beneficiar, furnizor sau intermediar, «după caz»",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Aceeași amendă de 10.000–30.000 lei pentru hipermarketuri și microîntreprinderi",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Neclar dacă simpla solicitare a beneficiarului e deja contravenție",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Neclar dacă amenda se aplică per transport sau per șofer",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Destinatarul persoană fizică nu e exclus explicit de la amendă",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Terminologie inconsecventă: «conducători auto angajați» la art. 2, «șoferi» la art. 4",
-            "major": false,
-            "article": "art. 4"
           }
         ],
         "good": [
           {
-            "text": "Șoferii angajați nu mai pot fi obligați să descarce sau să încarce marfa",
+            "text": "Șoferii angajați nu mai pot fi obligați să încarce sau să descarce marfa",
             "major": true,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Descărcarea revine beneficiarului, furnizorului sau intermediarului, cu respectarea normelor de securitate",
+            "text": "Încărcarea/descărcarea revine beneficiarului, furnizorului sau intermediarului, cu respectarea normelor de securitate în muncă",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Clauzele care obligă șoferii la descărcare sau încărcare sunt nule de drept",
+            "text": "Clauzele care obligă șoferii la încărcare sau descărcare sunt nule de drept",
             "major": true,
             "article": "art. 4"
           },
           {
-            "text": "Excepții explicite pentru vrac, combustibili, autobetoniere și animale vii",
-            "major": true,
-            "article": "art. 3"
-          },
-          {
-            "text": "Controlul îl face Inspecția Muncii, inclusiv la locurile de încărcare și descărcare",
+            "text": "Inspecția Muncii poate verifica și la locurile de încărcare/descărcare, la beneficiari",
             "major": false,
             "article": "art. 6"
           },
           {
-            "text": "Ministerul trebuie să emită normele de aplicare în 90 de zile",
-            "major": false,
-            "article": "art. 7"
-          },
-          {
-            "text": "Legea intră în vigoare la 30 de zile după publicare",
+            "text": "Intră în vigoare la 30 de zile, timp de adaptare pentru firme",
             "major": false,
             "article": "art. 8"
           }
@@ -171,18 +142,35 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-10T20:37:58.460Z"
+      "basis": {
+        "a": "7bd887ad5c49ded8",
+        "b": "cb9772d48b4a1f72",
+        "findings": "149c28cf22e8f454",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:11:14.217Z"
     },
     {
       "from": "senat",
       "to": "camera",
-      "direction": "mai_riscant",
-      "headline": "Interdicția poate fi ocolită: nu mai e contravenție dacă șoferul semnează un acord scris",
-      "summary": "Protecția șoferilor slăbește: un acord scris semnat de ei scoate fapta din contravenție, iar transportatorul e amendat doar pentru clauze cu clientul. Legea vizează doar camioanele de peste 12,5 t, cu amenzi mai mici și mai clare.",
+      "direction": "mai_putin_riscant",
+      "headline": "Protecția șoferilor se limitează la camioanele de peste 12,5 t din transportul contra cost",
+      "summary": "Acum legea acoperă doar transportul contra cost cu vehicule de peste 12,5 t, amenzile scad, iar simpla cerere nu mai e sancționată. Firmele mici și persoanele fizice riscă mai puțin, dar șoferii pot renunța în scris la protecție, iar angajatorul nu mai e vizat.",
       "changes": [
         {
-          "title": "Un acord scris al șoferului anulează interdicția",
-          "text": "Nou la art. 3 alin. (2): dacă șoferul semnează un acord scris, încărcarea sau descărcarea nu mai e contravenție, la orice transport. Un formular semnat la rampă poate goli legea de conținut.",
+          "title": "Legea acoperă doar camioanele de peste 12,5 tone",
+          "text": "Art. 1 și 2 limitează legea la transportul contra cost cu vehicule de peste 12,5 t. Firmele cu vehicule mai mici sau în cont propriu scapă de amenzi, dar șoferii lor pierd protecția.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 1, art. 2",
+          "before": "Art.1.- Prezenta lege are ca obiect reglementarea obligațiilor privind activitățile de descărcare/încărcare a mărfurilor transportate în cadrul transportului rutier de mărfuri.",
+          "after": "deplasate în transportul rutier contra cost de mărfuri cu vehicule ce au o masă maximă autorizată mai mare de 12,5 tone",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Acordul scris al șoferului înlătură contravenția",
+          "text": "Art. 3 alin. (2) e nou: dacă șoferul consimte în scris, nu mai e contravenție. Un angajat subordonat poate fi presat să semneze, iar textul nu spune ce amendă dispare.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 3 alin. (2)",
@@ -192,57 +180,46 @@
           "afterAbsent": false
         },
         {
-          "title": "Angajatorul nu mai e vizat direct de interdicție",
-          "text": "Inițial, interdicția acoperea și contractul de muncă și ordinele angajatorului. Acum art. 2 alin. (1) vizează doar beneficiarul, furnizorul și intermediarii; transportatorul răspunde doar pentru clauze cu clientul.",
+          "title": "Angajatorul nu mai e oprit să-l oblige pe șofer",
+          "text": "Inițial era interzisă obligarea prin contract de muncă sau dispoziție internă. Acum art. 2 alin. (1) vizează doar beneficiarul, furnizorul și intermediarii, nu și angajatorul.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 2 alin. (1)",
-          "before": "prin contract individual de muncă, contract de transport, dispoziție internă a angajatorului sau solicitare din partea beneficiarului transportului",
+          "before": "nu pot fi obligați, prin contract individual de muncă, contract de transport, dispoziție internă a angajatorului",
           "after": "nu pot fi constrânși de către beneficiarul transportului, furnizorul mărfurilor, intermediari sau reprezentanți ai acestora",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Legea se aplică doar camioanelor de peste 12,5 tone",
-          "text": "Acum art. 1 și 2 acoperă doar transportul contra cost cu vehicule peste 12,5 t, dar orice șofer, nu doar angajații. Dubițele și curieratul ies din lege; pragul e peste cel spaniol de 7,5 t.",
+          "title": "Simpla cerere a clientului nu mai e sancționată",
+          "text": "Inițial și o simplă „solicitare” a beneficiarului era interzisă. Acum art. 2 alin. (1) cere constrângere, așa că un client care doar cere ajutor nu mai riscă amendă.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 1, art. 2 alin. (1)",
-          "before": "Conducătorii auto angajați ai operatorilor de transport rutier nu pot fi obligați",
-          "after": "Conducătorii auto ai vehiculelor de transport rutier contra cost de mărfuri cu vehicule ce au o masă maximă autorizată mai mare de 12,5 tone, nu pot fi constrânși",
+          "article": "art. 2 alin. (1)",
+          "before": "sau solicitare din partea beneficiarului transportului, furnizorului mărfurilor sau intermediarilor",
+          "after": "nu pot fi constrânși de către beneficiarul transportului",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Amenzi mai mici și legate de fapte precise",
-          "text": "Inițial, 10.000–30.000 lei pentru orice încălcare a legii. Acum art. 4 prevede 5.000–20.000 lei pentru beneficiar și 10.000–20.000 lei pentru transportator, pe fapte anume, tot fără gradare după mărime.",
+          "title": "Amenzile scad și diferă după cine încalcă legea",
+          "text": "Inițial 10.000–30.000 lei pentru orice încălcare. Acum art. 4 dă 5.000–20.000 lei beneficiarului, furnizorului sau intermediarului și 10.000–20.000 lei transportatorului.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 4",
-          "before": "Încălcarea prevederilor prezentei legi constituie contravenție și se sancționează cu amendă de la 10.000 lei la 30.000 lei",
-          "after": "Încălcarea prevederilor art. 2, alin. (1) constituie contravenție și se sancționează cu amendă de la 5.000 lei la 20.000 lei aplicată beneficiarului transportului, furnizorului mărfurilor sau intermediarilor, după caz.",
+          "before": "se sancționează cu amendă de la 10.000 lei la 30.000 lei aplicată operatorului de transport, beneficiarului transportului, furnizorului mărfurilor sau intermediarilor, după caz",
+          "after": "se sancționează cu amendă de la 5.000 lei la 20.000 lei aplicată beneficiarului transportului, furnizorului mărfurilor sau intermediarilor, după caz",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Excepția la descărcare cere clauză în contractul de muncă",
-          "text": "Art. 2 alin. (2) păstrează excepția doar pentru descărcare, acum «exclusiv» la transporturi specializate și dacă e prevăzută în contractul de muncă. Lista de exemple a dispărut, termenul rămâne nedefinit.",
-          "effect": "neutru",
+          "title": "Excepția: doar transporturi specializate, prevăzute în contractul de muncă",
+          "text": "Lista deschisă de excepții dispare: art. 2 alin. (2) permite descărcarea „exclusiv” la transporturi specializate și doar dacă o prevede contractul de muncă. Termenul rămâne nedefinit.",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. 2 alin. (2)",
-          "before": "conducătorii auto pot efectua operațiuni de descărcare a mărfurilor în cazul transporturilor specializate, atunci când natura transportului impune în mod obiectiv acest lucru",
-          "after": "pot efectua operațiuni de descărcare a mărfurilor, exclusiv în cazul transporturilor specializate, atunci când natura transportului impune acest lucru, iar contractele de muncă sau actele adiționale la acestea încheiate cu propriul angajator, prevăd această posibilitate",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "ISCTR poate controla, alături de Inspecția Muncii",
-          "text": "Art. 5 adaugă personalul ISCTR la control, nu doar inspectorii de muncă. Normele de aplicare vin în 60 de zile în loc de 90, elaborate și cu Ministerul Transporturilor.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 5",
-          "before": "se realizează de către personalul împuternicit al Inspecției Muncii, prin inspectoratele territoriale de muncă.",
-          "after": "se realizează de către personalul împuternicit al Inspecției Muncii, prin inspectoratele teritoriale de muncă și de către personalul ISCTR.",
+          "before": "transporturilor de animale vii, însă fără ca excepția să se limiteze numai la acestea",
+          "after": "exclusiv în cazul transporturilor specializate, atunci când natura transportului impune acest lucru, iar contractele de muncă sau actele adiționale la acestea încheiate cu propriul angajator, prevăd această posibilitate",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -250,89 +227,74 @@
       "remaining": {
         "problems": [
           {
-            "text": "Un acord scris semnat de șofer scoate orice încărcare sau descărcare din contravenție",
+            "text": "Acordul scris înlătură contravenția, dar nu e clar care amendă sau nulitate",
             "major": true,
             "article": "art. 3 alin. (2)"
           },
           {
-            "text": "Transportatorul care își obligă direct șoferul e amendat doar dacă are clauză cu clientul",
+            "text": "Consimțământul unui angajat subordonat, fără garanții, poate face din excepție regula",
             "major": true,
-            "article": "art. 2 alin. (1), art. 4 alin. (2)"
+            "article": "art. 3 alin. (2)"
           },
           {
-            "text": "Excepția acoperă doar descărcarea, nu și încărcarea la cisterne sau autobetoniere",
+            "text": "Angajatorul care obligă șoferul prin contract sau dispoziție internă nu e sancționat",
             "major": true,
-            "article": "art. 2 alin. (2)"
+            "article": "art. 2 alin. (1)"
           },
           {
-            "text": "«Transporturile specializate» nu sunt definite și nu există o listă de excepții",
-            "major": true,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Amenzi fără gradare după mărimea firmei; transportatorul mic are minim dublu față de client",
-            "major": true,
-            "article": "art. 4"
-          },
-          {
-            "text": "Șoferii camioanelor sub 12,5 t și din cont propriu rămân neprotejați",
+            "text": "Legea exclude vehiculele sub 12,5 t și transportul în cont propriu",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Legea nu mai spune cine trebuie să încarce și să descarce marfa",
-            "major": false,
-            "article": "art. 2"
+            "text": "„Transporturi specializate” nu e definit; ITM și ISCTR pot interpreta diferit",
+            "major": true,
+            "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Nu se precizează dacă amenda se aplică per transport sau per șofer",
+            "text": "Excepția pentru transporturi specializate acoperă doar descărcarea, nu și încărcarea",
+            "major": true,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "„Constrângerea” nu e definită, deci încălcarea e greu de dovedit",
             "major": false,
-            "article": "art. 4"
+            "article": "art. 2 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Prag clar de 12,5 t: dubițele, curieratul și distribuția urbană nu mai intră",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Protejează toți șoferii acestor camioane, nu doar angajații",
+            "text": "Clienții nu pot constrânge șoferii de camioane mari să încarce sau descarce",
             "major": true,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Interdicția acoperă și suporturile și ambalajele, nu doar marfa",
-            "major": true,
-            "article": "art. 2 alin. (1)"
-          },
-          {
-            "text": "Excepția pentru descărcare cere și clauză în contractul de muncă al șoferului",
-            "major": true,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Clauzele cu clientul care obligă șoferul la încărcare sunt nule de drept",
+            "text": "Clauzele transportatorului care obligă șoferii la încărcare sunt nule de drept",
             "major": true,
             "article": "art. 3 alin. (1)"
           },
           {
-            "text": "Faptele sancționate sunt descrise, cu amenzi separate pentru client și transportator",
+            "text": "Excepția e limitată „exclusiv” la transporturi specializate prevăzute în contractul de muncă",
+            "major": true,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Amenzi mai mici și diferențiate: clienți 5.000–20.000 lei, transportator 10.000–20.000 lei",
             "major": true,
             "article": "art. 4"
           },
           {
-            "text": "Amenzi mai mici; jumătate din minim se poate plăti în 15 zile",
+            "text": "Simpla cerere a clientului nu mai e sancționată, doar constrângerea",
             "major": true,
-            "article": "art. 4"
+            "article": "art. 2 alin. (1)"
           },
           {
-            "text": "ISCTR poate controla pe teren, alături de Inspecția Muncii",
+            "text": "ISCTR poate controla alături de inspectorii de muncă",
             "major": false,
             "article": "art. 5"
           },
           {
-            "text": "Normele de aplicare în 60 de zile, împreună cu Ministerul Transporturilor",
+            "text": "Normele de aplicare le fac ministerele Muncii și Transporturilor, în 60 de zile",
             "major": false,
             "article": "art. 6"
           }
@@ -341,12 +303,18 @@
       },
       "diff": {
         "added": 14,
-        "removed": 12,
+        "removed": 13,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T14:09:28.533Z"
+      "schema": 4,
+      "basis": {
+        "a": "cb9772d48b4a1f72",
+        "b": "1be448d9c7bde5a7",
+        "findings": "bf2c9589df10f19d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:13:34.687Z"
     }
   ]
 }

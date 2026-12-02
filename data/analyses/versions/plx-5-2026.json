@@ -1,22 +1,29 @@
 {
   "slug": "plx-5-2026",
   "billId": "PL-x 5/2026",
-  "updatedAt": "2026-10-29T13:45:01.255Z",
+  "updatedAt": "2026-11-30T22:51:01.219Z",
+  "plan": [
+    "initiator",
+    "camera",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/00/5/pl6.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "România ratifică regula OCDE: impozit minim de 9% pe plățile între firme afiliate din state cu impozite mici",
-      "summaryTlDr": "Lege tehnică și, în esență, benefică. Îi dă României dreptul de a impozita suplimentar plățile multinaționalelor către firme afiliate din state cu impozite sub 9%, fără să atingă cetățenii sau firmele mici. Problema reală: fără modificarea Codului fiscal, acest drept rămâne pe hârtie.",
+      "plainTitle": "România aderă la regula OCDE care îi permite să taxeze suplimentar plățile intragrup trimise în paradisuri fiscale",
+      "summaryTlDr": "Lege tehnică și în general favorabilă României. Ca stat considerat „în curs de dezvoltare”, România capătă dreptul de a impozita suplimentar dobânzile, redevențele și serviciile plătite companiilor afiliate din state care le taxează cu mai puțin de 9%. Riscul pentru firmele mici românești este practic teoretic.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
-        "codex": 2
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -25,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "România ratifică regula OCDE care permite taxarea suplimentară a plăților intra-grup către firme taxate sub 9%",
-      "summaryTlDr": "Lege tehnică și, pe fond, benefică. România obține un instrument prin care poate recupera impozit pe dobânzi, redevențe și anumite servicii plătite către firme conexe taxate sub 9% în străinătate. Riscul pentru cetățeni și IMM-uri e minim; slăbiciunile țin de transparență (lista acordurilor nu apare în text) și de implementarea internă.",
+      "plainTitle": "România ratifică tratatul OCDE care permite impozitarea suplimentară a plăților intragrup trimise spre jurisdicții cu taxe sub 9%",
+      "summaryTlDr": "Lege tehnică de ratificare, aliniată angajamentelor OCDE/G20, cu efect bugetar probabil pozitiv pentru România. Riscurile reale sunt mici: lista acordurilor vizate lipsește din textul votat, iar plățile de dobânzi și redevențe către parteneri UE ridică o întrebare de compatibilitate cu Directiva 2003/49/CE.",
       "scores": {
         "agy": 3,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.senat.ro/legis/PDF/2026/26L155FS.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "România poate taxa suplimentar plățile intra-grup către state cu impozit sub 9%",
-      "summaryTlDr": "Este o lege tehnică de ratificare, fără capcane pentru cetățeni sau IMM-uri. Îi dă României dreptul să taxeze suplimentar, până la nivelul de 9%, anumite plăți între firme din același grup care pleacă spre parteneri cu impozitare redusă. Problemele țin de transparență și de aplicare, nu de fond.",
+      "plainTitle": "Impozit minim de 9% pe unele plăți între firmele aceluiași grup, prin tratatele fiscale existente",
+      "summaryTlDr": "Lege de ratificare tehnică și, în ansamblu, utilă: România capătă dreptul să impoziteze suplimentar dobânzi, redevențe, servicii și alte plăți către firme afiliate care în străinătate sunt taxate sub 9%. Problemele sunt de aplicare: lipsește procedura internă de colectare și există o posibilă coliziune cu directiva UE privind dobânzile și redevențele.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,152 +65,129 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat textul inițiatorului fără modificări de fond; diferă doar antetul și ghilimelele",
-      "summary": "Camera Deputaților a adoptat proiectul exact în forma inițiatorului. Diferențele sunt doar de redactare: antetul, formula de adoptare, semnătura și ghilimelele. Ratificarea și cele cinci notificări ale României au rămas aceleași.",
+      "headline": "Fără schimbări de fond: Camera a votat textul inițiatorului, doar antetul și formula finală diferă",
+      "summary": "Camera Deputaților a votat textul inițiatorului neschimbat. Diferă doar antetul, formula de adoptare și semnătura președintelui. Regulile despre impozitarea suplimentară a plăților între firme legate rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Lista tratatelor fiscale acoperite nu apare în lege, deci firmele nu o pot verifica",
+            "text": "Microîntreprinderile din grupuri pot fi taxate suplimentar în statele sursă, risc mic",
             "major": true,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Lista acordurilor fiscale acoperite nu apare în textul votat al legii",
+            "major": false,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Plățile intra-grup către beneficiari afiliați taxați sub 9% pot primi impozit suplimentar",
-            "major": true,
-            "article": "art. 1"
+            "text": "Cererile celor 31 de state care pot taxa firmele românești rămân nedecise",
+            "major": false,
+            "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Impozitul notificat ca fiind calculat altfel decât pe venitul net nu este numit",
+            "text": "Data efectelor depinde de notificarea fiecărui stat partener",
             "major": false,
-            "article": "art. 2 alin. (2)"
+            "article": "art. 2 alin. (5)"
           }
         ],
         "good": [
           {
-            "text": "Ratificarea nu introduce direct taxe, amenzi sau obligații pentru cetățeni",
+            "text": "Conform expunerii, România listează doar cele 38 de state cu cote sub 9%",
             "major": true,
-            "article": "art. 1"
+            "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Regula vizează doar plăți între persoane afiliate, peste 1 mil. EUR pe an",
+            "text": "Se aplică doar între firme legate, peste praguri mari; cetățenii nu sunt afectați",
             "major": true,
-            "article": "art. 1"
+            "article": null
           },
           {
-            "text": "Persoanele fizice și fondurile de pensii recunoscute sunt excluse din regulă",
+            "text": "Fondurile de pensii recunoscute sunt incluse în excepțiile de la impozitarea suplimentară",
             "major": true,
             "article": "art. 2 alin. (3)"
           },
           {
-            "text": "Notificarea impozitului pe cifra de afaceri ferește firmele românești de impozit străin",
-            "major": true,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Clauza de întrerupere din Anexa V este inclusă în tratatele vizate",
+            "text": "Impozitarea suplimentară se poate suspenda dacă România pierde statutul de țară în dezvoltare",
             "major": false,
             "article": "art. 2 alin. (4)"
-          },
-          {
-            "text": "Efectele încep la 30 de zile după ultima notificare, cu timp pentru norme",
-            "major": false,
-            "article": "art. 2 alin. (5)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 8,
-        "removed": 6,
-        "same": 0.33
+        "added": 3,
+        "removed": 1,
+        "same": 0.75
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:36:09.747Z"
+      "schema": 4,
+      "basis": {
+        "a": "230bb2ee59bd8e1b",
+        "b": "3e6688c92cf27369",
+        "findings": "0ad1e8c0aeda4424",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:26:25.616Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat neschimbat fondul textului adoptat de Cameră; diferențele sunt doar de redactare",
-      "summary": "Forma adoptată de Senat are același conținut ca forma adoptată de Cameră. Se schimbă doar antetul, semnătura, data adoptării și spațierea unor trimiteri. Riscurile și protecțiile rămân aceleași, iar legea tot nu arată ce tratate și ce impozit a notificat România.",
+      "headline": "Doar schimbări de formă: Senatul a votat același text ca deputații",
+      "summary": "Senatul a adoptat același text ca forma votată de Cameră. S-au schimbat doar numele camerei, data votului și semnătura președintelui, așa că riscurile și protecțiile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Legea nu cuprinde lista tratatelor fiscale acoperite; contribuabilul nu știe cine e afectat",
+            "text": "Lista acordurilor fiscale acoperite nu apare în textul legii",
             "major": true,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Grupurile multinaționale pot datora impozit suplimentar pe plăți intra-grup taxate sub 9%",
+            "text": "Microîntreprinderile din grupuri pot fi impozitate suplimentar în statele-sursă, efect practic limitat",
             "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Impozitul calculat altfel decât pe venitul net, notificat de România, nu e numit",
-            "major": false,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Nu sunt listați partenerii pentru definiția „fondului de pensii recunoscut”",
-            "major": false,
-            "article": "art. 2 alin. (3)"
-          },
-          {
-            "text": "Data aplicării depinde de notificări ulterioare, greu de urmărit din lege",
+            "text": "Efectele se amână; legea nu spune care sunt procedurile interne cerute",
             "major": false,
             "article": "art. 2 alin. (5)"
           }
         ],
         "good": [
           {
-            "text": "Nu introduce direct taxe, amenzi sau obligații pentru cetățeni",
+            "text": "Doar plăți între firme legate, peste praguri; persoanele fizice nu sunt afectate",
             "major": true,
-            "article": "art. 1"
+            "article": null
           },
           {
-            "text": "Se aplică doar plăților între persoane conectate, peste pragul de 1 milion EUR anual",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Impozitul suplimentar e limitat la diferența până la cota de 9%",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Notificarea impozitului pe altă bază poate evita tratarea firmelor românești ca taxate sub 9%",
-            "major": true,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Fondurile de pensii recunoscute sunt excluse din regula de impozitare",
+            "text": "Fondurile de pensii recunoscute sunt protejate prin definiția inclusă în acorduri",
             "major": true,
             "article": "art. 2 alin. (3)"
           },
           {
-            "text": "Tratatele nu se rescriu; acordurile nelistate de parteneri rămân neschimbate",
-            "major": false,
-            "article": "art. 1"
-          },
-          {
-            "text": "Include clauza de întrerupere din Anexa V, o opțiune de limitare",
-            "major": false,
+            "text": "Regula se suspendă dacă România nu mai e țară în curs de dezvoltare",
+            "major": true,
             "article": "art. 2 alin. (4)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 7,
-        "same": 0.45
+        "added": 3,
+        "removed": 3,
+        "same": 0.75
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:36:49.774Z"
+      "schema": 4,
+      "basis": {
+        "a": "3e6688c92cf27369",
+        "b": "fab209d28c9a9128",
+        "findings": "d9661f53db075374",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:26:55.614Z"
     }
   ]
 }

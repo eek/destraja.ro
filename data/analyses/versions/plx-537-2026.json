@@ -1,7 +1,7 @@
 {
   "slug": "plx-537-2026",
   "billId": "Pl-x 537/2026",
-  "updatedAt": "2026-11-23T09:05:26.127Z",
+  "updatedAt": "2026-11-30T23:22:01.927Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,17 +13,17 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/500/30/7/pl537.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Noul mod de admitere la liceu și de Evaluare Națională se amână din 2027 în 2030",
-      "summaryTlDr": "Este o lege tehnică de amânare, fără taxe, sancțiuni sau beneficiari privați. Riscul real e mic. Problema ei este că nu spune ce reguli se aplică în anii de tranziție și nu obligă pe nimeni să pregătească noul model la timp.",
+      "plainTitle": "Noua admitere la liceu și noua Evaluare Națională, amânate până în 2030",
+      "summaryTlDr": "Proiectul amână cu trei ani reforma admiterii la liceu. Nu aduce costuri, taxe sau sancțiuni, dar nici vreun plan: nu spune ce reguli se aplică până atunci și nu obligă pe nimeni la vreun termen. Riscul real ține de calendar: votat în anul școlar 2026-2027, ar fi schimbat regulile pentru elevii deja în clasa a VIII-a.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
+        "agy": 3,
+        "claude": 3,
         "codex": 2
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -32,15 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Noul sistem de Evaluare Națională și admitere la liceu se amână din 2027 în 2030",
-      "summaryTlDr": "Este o amânare tehnică, onestă față de realitate: noul model de admitere nu e gata pentru 2027. Problema nu este amânarea în sine, ci ce lipsește din text: regulile pentru generațiile intermediare și un termen ferm pentru noile metodologii.",
+      "plainTitle": "Noile reguli pentru Evaluarea Națională și admiterea la liceu se amână cu trei ani, până în 2030",
+      "summaryTlDr": "Este o simplă amânare de calendar, fără taxe, sancțiuni sau beneficiari ascunși. Problema reală e alta: textul nu spune ce reguli se aplică între timp și nu fixează un termen pentru noile metodologii, așa că amânarea se poate repeta.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
+        "agy": 3,
+        "claude": 2,
         "codex": 2
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -48,50 +48,45 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără modificări de fond: Camera a adoptat tacit textul inițiatorului, cu amânarea noii admiteri la 2030",
-      "summary": "Textul articolului unic a rămas identic. Diferă doar formula de adoptare: proiectul se consideră adoptat tacit de Camera Deputaților, iar semnătura aparține altui președinte. Noua admitere la liceu rămâne amânată pentru generația din clasa a V-a în 2026-2027.",
+      "headline": "Adoptat tacit de Cameră în forma inițiatorului: noile reguli de admitere la liceu, amânate la 2030",
+      "summary": "Camera Deputaților nu a schimbat nimic de fond. Proiectul s-a considerat adoptat în forma inițială, după expirarea termenului. Rămân amânarea noilor reguli de admitere la liceu și Evaluare Națională până în 2030 și lipsa regulilor clare pentru examenele din 2027–2029.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu se precizează ce reguli au generațiile intrate în clasa a V-a în 2023-2026",
+            "text": "Noile reguli de admitere și Evaluare Națională, amânate trei ani, până în 2030",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Elevii repetenți pot ajunge în aceeași sesiune cu colegi evaluați după alt sistem",
+            "text": "Nicio normă tranzitorie: legea nu spune după ce reguli se dau examenele 2027–2029",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Niciun termen pentru Minister de aprobare a metodologiilor noului model de examen",
+            "text": "Necorelat cu alin. (10): examene digitale din 2027-2028, reguli schimbate în două etape",
+            "major": true,
+            "article": "art. 248 alin. (10)"
+          },
+          {
+            "text": "Adoptarea în timpul anului școlar schimbă regulile cu luni înainte de examen",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Niciun termen pentru noile metodologii; amânarea poate fi reluată în 2029",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Nicio procedură de consultare în lege; dezbaterea apare doar în expunerea de motive",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Risc de nouă cerere de amânare în 2029-2030, invocând lipsa consultărilor",
+            "text": "Nicio obligație de consultare publică, deși expunerea de motive invocă dezbateri",
             "major": false,
             "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Elevii actuali nu trec brusc la un model de examen încă nedefinit",
-            "major": true,
-            "article": "art. unic"
-          },
-          {
-            "text": "Fără impact bugetar direct și fără obligații pentru cetățeni sau firme",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Evită costurile unei implementări făcute în grabă a noului model",
+            "text": "Fixează clar generația de start: elevii din clasa a V-a în 2026-2027",
             "major": false,
             "article": "art. unic"
           }
@@ -105,7 +100,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-23T09:05:26.127Z"
+      "basis": {
+        "a": "8746293e6ad65230",
+        "b": "131fb0071ca9e339",
+        "findings": "e260e25aaf16f771",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:07:13.021Z"
     }
   ]
 }

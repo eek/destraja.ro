@@ -1,7 +1,7 @@
 {
   "slug": "plx-405-2026",
   "billId": "PL-x 405/2026",
-  "updatedAt": "2026-11-10T20:55:12.659Z",
+  "updatedAt": "2026-11-30T21:31:42.291Z",
   "plan": [
     "initiator",
     "senat"
@@ -12,30 +12,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L252FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Excepție pentru SPP: poate cumpăra mașini în 2026, deși instituțiile statului au interdicție",
-      "summaryTlDr": "Este o derogare îngustă și temporară, pentru o singură instituție, plătită din bugetul deja aprobat, așa că riscul pentru cetățeni e mic. Problema reală e opacitatea: nu se spune câte mașini se cumpără și cât costă, iar urgența invocată descrie o problemă veche.",
+      "plainTitle": "SPP poate cumpăra mașini noi în 2026, deși restul instituțiilor statului au interdicție",
+      "summaryTlDr": "Excepție mică, temporară și clar delimitată de la interdicția de a cumpăra mașini de stat, pentru serviciul care păzește demnitarii. Risc scăzut. Minusurile sunt două: legea nu fixează un plafon propriu, iar urgența e argumentată generic.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 3
-      }
+        "agy": 4,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/00/5/se440.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "SPP poate cumpăra mașini noi în 2026, deși restul instituțiilor statului nu au voie",
-      "summaryTlDr": "E o excepție tehnică și temporară. SPP poate cumpăra autoturisme până la 31.12.2026, din bugetul deja aprobat, iar textul nu creează taxe, sancțiuni sau monopoluri. Problema reală e alta: Parlamentul aprobă un cec în alb, fără număr de mașini, plafon de valoare sau raportare, cu o urgență argumentată slab.",
+      "plainTitle": "SPP primește voie să cumpere mașini noi în 2026, deși instituțiile publice nu au voie",
+      "summaryTlDr": "Este o derogare punctuală, temporară și finanțată din bugetul deja aprobat, cu impact zero asupra cetățenilor și firmelor. Problema reală este că legea nu plafonează nici suma, nici numărul mașinilor: cele 8,67 milioane lei apar doar în expunerea de motive, nu în text.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -43,70 +47,55 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Adoptat tacit de Senat, fără modificări de fond: SPP poate cumpăra autoturisme până la 31.12.2026",
-      "summary": "Senatul nu a schimbat nimic de fond. Proiectul a fost adoptat tacit, în forma inițială, cu precizări doar de formă: data OUG-ului și Monitorul Oficial. SPP poate cumpăra mașini până la 31.12.2026, fără plafon de număr sau de preț.",
+      "headline": "Fără schimbări de fond: Senatul a adoptat tacit, în forma inițială, OUG pentru mașinile SPP",
+      "summary": "Nimic de fond nu s-a schimbat: Senatul a adoptat tacit proiectul în forma inițială (art. 115 alin. (5) din Constituție). S-au corectat doar numărul OUG și trimiterea la Monitorul Oficial. SPP poate cumpăra autoturisme până la 31.12.2026.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Fără număr maxim de mașini, tip sau preț pe bucată",
+            "text": "Nicio limită la numărul, categoria sau valoarea mașinilor pe care le poate cumpăra SPP",
             "major": true,
             "article": "art. unic din OUG 27/2026"
           },
           {
-            "text": "Plafonul din Legea 43/2026 se poate mări prin orice rectificare bugetară",
+            "text": "Nicio sumă în lege; 8.670 mii lei apar doar în expunerea de motive",
             "major": true,
             "article": "art. unic din OUG 27/2026"
           },
           {
-            "text": "Se pot cumpăra și mașini de serviciu pentru conducere, nu doar operative",
-            "major": true,
-            "article": "art. unic din OUG 27/2026"
-          },
-          {
-            "text": "Nicio obligație de raportare a achizițiilor făcute",
-            "major": false,
-            "article": "art. unic din OUG 27/2026"
-          },
-          {
-            "text": "Nu se spune din ce capitol al bugetului SPP vin banii",
-            "major": false,
-            "article": "art. unic din OUG 27/2026"
-          },
-          {
-            "text": "Nota de fundamentare declară lipsă de impact financiar pentru o cheltuială",
+            "text": "Expunerea de motive se contrazice la impactul bugetar și nu are fișă financiară",
             "major": false,
             "article": null
           },
           {
-            "text": "Invocă emisiile Euro 4, dar nu impune niciun standard de emisii",
+            "text": "Expunerea neagă impactul asupra achizițiilor publice și mediului, deși înlocuiește mașini Euro 4",
             "major": false,
             "article": null
           },
           {
-            "text": "Adoptat tacit de Senat, fără dezbatere și vot",
+            "text": "Adoptat tacit de Senat, după expirarea termenului constituțional, fără vot",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Derogarea expiră la 31.12.2026, apoi interdicția revine automat",
+            "text": "Derogarea acoperă doar cumpărarea; leasingul și închirierea de autoturisme rămân interzise",
             "major": true,
             "article": "art. unic din OUG 27/2026"
           },
           {
-            "text": "Derogarea e nominală, doar pentru SPP, nu și pentru alte instituții",
+            "text": "Nu cere fonduri suplimentare; cheltuiala rămâne în bugetul aprobat prin Legea nr. 43/2026",
             "major": true,
             "article": "art. unic din OUG 27/2026"
           },
           {
-            "text": "Bugetul total aprobat nu crește",
-            "major": true,
+            "text": "Măsura e temporară: cumpărările sunt permise doar până la 31 decembrie 2026",
+            "major": false,
             "article": "art. unic din OUG 27/2026"
           },
           {
-            "text": "Permite doar cumpărarea; leasingul și închirierea rămân interzise",
+            "text": "Achizițiile se fac după procedurile obișnuite de atribuire a contractelor publice",
             "major": false,
             "article": "art. unic din OUG 27/2026"
           }
@@ -120,7 +109,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-10T20:55:12.659Z"
+      "basis": {
+        "a": "001228c998cfc2f3",
+        "b": "15b9245c7ff21be0",
+        "findings": "6011fd6dd49c75d0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:45:25.274Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "slug": "plx-595-2026",
   "billId": "PL-x 595/2026",
-  "updatedAt": "2026-11-26T10:27:11.256Z",
+  "updatedAt": "2026-11-30T23:23:09.778Z",
   "plan": [
     "initiator",
     "senat",
@@ -30,34 +30,34 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/90/5/se681.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Ajutorul de criză pentru porci ajunge și la firme (SRL/SA), iar cel pentru vaci se calculează după efectivul din 1 martie",
-      "summaryTlDr": "Lege reparatorie și utilă: corectează o omisiune care excludea 98% din fermele de suine de la propria schemă de ajutor și simplifică dosarul la bovine. Riscurile sunt tehnice: ferestre de depunere posibil prea scurte, efect bugetar neevaluat și câteva stângăcii de redactare.",
+      "plainTitle": "Ajutorul pentru porci ajunge și la firme, iar crescătorii de vaci depun mai puține acte",
+      "summaryTlDr": "Corectură utilă: forma în vigoare lăsa pe dinafară firmele, adică, după inițiator, 98% din fermele de porci, iar la bovine se cer mai puține acte. Defectul e calendarul: termenul nou de 15 octombrie expirase deja când legea a intrat în vigoare, pe 18 octombrie, așa că extinderea riscă să nu ajungă la nimeni.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
-        "codex": 3
+        "codex": 4
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl595_cd595_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Ajutorul pentru crescătorii de porci ajunge și la firme (SRL/SA), iar regulile pentru bovine se clarifică",
-      "summaryTlDr": "Este o lege-reparație utilă. Corectează o scăpare care lăsa fără ajutor aproape toate fermele de porci organizate ca societăți. Riscurile țin de tehnica legislativă și de faptul că bugetul și temeiul de ajutor de stat al extinderii nu sunt precizate, nu de capcane ascunse.",
+      "plainTitle": "Și firmele (SRL, SA) crescătoare de porci primesc ajutorul de stat din 2026; clarificări pentru schema la bovine",
+      "summaryTlDr": "Este o corecție tehnică și utilă: repară o scăpare prin care tocmai majoritatea fermelor de porci rămâneau fără ajutor. Riscurile sunt mici și țin de redactare, de termenul foarte scurt de 10 zile și de plafonul bugetar, care rămâne neschimbat.",
       "scores": {
         "agy": 2,
-        "claude": 3,
+        "claude": 2,
         "codex": 3
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -199,72 +199,72 @@
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Firmele (SRL, SA) primesc ajutor pentru porci, dar au doar 10 zile lucrătoare să depună cererea",
-      "summary": "Acum firmele sunt incluse la porci printr-un articol separat, cu un termen scurt de 10 zile lucrătoare. Prelungirile de termen și modificările condițiilor la bovine au dispărut. Au apărut în schimb interpretări ale legii care pot schimba cine primește bani și cât.",
+      "headline": "Crescătorii de bovine nu mai pot cere ajutor pentru tot efectivul avut la 1 martie 2026",
+      "summary": "Acum, crescătorii de bovine nu mai pot cere ajutor pentru tot efectivul de la 1 martie, iar perioada de depunere nu se redeschide pentru ei. Firmele crescătoare de porci rămân în schemă, dar printr-un articol separat și cu doar 10 zile lucrătoare pentru cereri.",
       "changes": [
         {
-          "title": "Firmele primesc ajutor la porci, prin articol separat",
-          "text": "Inițial, firmele erau trecute direct în art. 3 din Legea 175/2026. Acum art. II le dă ajutorul la cerere, în condițiile art. 4, dar art. 3 rămâne neschimbat.",
-          "effect": "neutru",
+          "title": "Bovine: ajutor doar pentru efectivul cel mai mic",
+          "text": "Inițial, crescătorii de bovine puteau cere ajutor pentru tot efectivul de la 1 martie 2026. Acum rămâne regula veche: cel mai mic dintre efectivul de la 1 martie și cel din ziua cererii.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. II",
-          "before": "sau persoane juridice constituite potrivit Legii societăților nr.31/1990, republicată, cu modificările și completările ulterioare, care desfășoară activitate de îngrâșare și/sau reproducție a suinelor",
-          "after": "beneficiază, la cerere și persoanele juridice constituite potrivit Legii societăților nr. 31/1990, republicată, cu modificările și completările ulterioare, în condițiile prevăzute la art. 4 din Legea nr. 175/2026, cu modificările aduse prin prezenta lege.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Firmele în faliment nu mai sunt scutite la bovine",
-          "text": "Inițial, beneficiarii aflați în faliment sau lichidare erau scutiți de condiția de a păstra 75% din efectiv. Prevederea a fost scoasă, iar asta reduce riscul de a plăti firme în dificultate.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": null,
-          "before": "cu excepția celor care s-au aflat în una dintre următoarele situații: faliment, lichidare, forță majoră sau dețin exploatații supuse restricțiilor sanitare veterinare privind mișcarea animalelor",
+          "article": "art. 4 alin. (3) din Legea 176/2026",
+          "before": "(3) Beneficiarul poate solicita ajutor de stat pentru un număr maxim de animale echivalent cu efectivul de animale deținut la 1 martie 2026.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Toate fermele unui crescător de vaci contează ca una",
-          "text": "Art. III nou spune cum se interpretează art. 2 lit. e) din Legea 176/2026: toate amenajările cu coduri ANSVSA ale aceleiași persoane formează o singură exploatație. Asta poate schimba eligibilitatea sau sumele.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. III",
-          "before": null,
-          "after": "a unei persoane fizice/juridice cuprinde toate amenajările, toate construcțiile sau, în cazul creșterii în aer liber, orice mediu în care animalele sunt deținute",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Nu se mai prelungește termenul la porci",
-          "text": "Inițial, toți crescătorii de porci puteau depune cereri până la 15 octombrie 2026. Acum termenul de 10 zile lucrătoare (art. II) se aplică doar firmelor nou incluse.",
-          "effect": "mai_rau",
+          "title": "Firmele crescătoare de porci au 10 zile pentru cereri",
+          "text": "Inițial, toți crescătorii de porci puteau depune până la 15 octombrie 2026, dată care putea trece înainte de intrarea în vigoare. Acum firmele au 10 zile lucrătoare de la intrarea în vigoare: sigur, dar scurt.",
+          "effect": "mai_bine",
           "major": false,
           "article": "art. II",
-          "before": "este cuprinsă între data intrării în vigoare a prezentei legi și data de 15 octombrie 2026, inclusiv.",
+          "before": "Art.7.- (1) Perioada de depunere a cererilor de solicitare a ajutorului de stat pentru sectorul suin și a documentelor justificative prevăzute la art.6 alin.(1) este cuprinsă între data intrării în vigoare a prezentei legi și data de 15 octombrie 2026, inclusiv.",
           "after": "Cererile pentru solicitarea ajutorului de stat se depun în termen de 10 zile lucrătoare de la data intrării în vigoare a prezentei legi.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Dispar termenul nou și condițiile noi la bovine",
-          "text": "Au fost scoase prelungirea termenului până la 15 octombrie 2026 și modificările la art. 4 alin. (1) lit. a), art. 4 alin. (3) și art. 6 din Legea 176/2026, care priveau efectivul deținut la 1 martie 2026.",
+          "title": "Crescătorii de bovine nu primesc un termen nou",
+          "text": "Inițial, crescătorii de bovine puteau depune cereri până la 15 octombrie 2026. Acum perioada nu se mai redeschide; nici pentru crescătorii de porci care nu sunt firme.",
           "effect": "mai_rau",
           "major": false,
-          "article": null,
+          "article": "art. 6 alin. (3) din Legea 176/2026",
           "before": "(3) Perioada de depunere a cererilor de solicitare a ajutorului de stat și a documentelor justificative prevăzute la alin.(1) este cuprinsă între ziua următoare intrării în vigoare a prezentei legi și 15 octombrie 2026, inclusiv.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "APIA verifică SNIIA în baza unui protocol",
-          "text": "Inițial, anexa spunea direct că APIA interoghează SNIIA. Acum art. IV o consideră pe APIA utilizator SNIIA în baza unui protocol cu operatorul sistemului.",
+          "title": "Firmele intră în schemă printr-un articol separat",
+          "text": "Inițial, firmele pe Legea 31/1990 erau trecute direct în art. 3 din Legea 175/2026. Acum intră printr-un articol separat, iar lista beneficiarilor rămâne împărțită în două legi.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II",
+          "before": "sau persoane juridice constituite potrivit Legii societăților nr.31/1990, republicată, cu modificările și completările ulterioare, care desfășoară activitate de îngrâșare și/sau reproducție a suinelor",
+          "after": "beneficiază, la cerere și persoanele juridice constituite potrivit Legii societăților nr. 31/1990, republicată, cu modificările și completările ulterioare, în condițiile prevăzute la art. 4 din Legea nr. 175/2026",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Exploatația cuprinde toate spațiile cu coduri ANSVSA",
+          "text": "Acum art. III precizează, printr-o normă de interpretare, că exploatația unui crescător de bovine cuprinde toate spațiile unde ține animale, cu unul sau mai multe coduri ANSVSA.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. III",
+          "before": null,
+          "after": "noțiunea de „exploatație în sectorul zootehnic” a unei persoane fizice/juridice cuprinde toate amenajările, toate construcțiile sau, în cazul creșterii în aer liber, orice mediu în care animalele sunt deținute, crescute ori manipulate",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "APIA poate lua singură datele din registrul animalelor",
+          "text": "Inițial, APIA interoga SNIIA când crescătorul nu avea extrasul. Acum art. IV spune că APIA e și ea utilizator al sistemului, pe baza protocolului cu operatorul SNIIA. Efect practic similar.",
           "effect": "neutru",
           "major": false,
           "article": "art. IV",
-          "before": "reprezentanții centrelor județene/locale APIA, respectiv al municipiului București, bifează căsuța în sensul că aceștia au interogat SNIIA",
-          "after": "se înțelege și Agenția de Plăți și Intervenție pentru Agricultură în baza protocolului încheiat cu operatorul SNIIA.",
+          "before": "sau în lipsa acestuia, reprezentanții centrelor județene/locale APIA, respectiv al municipiului București, interoghează SNIIA, la data depunerii cererii de solicitare a ajutorului",
+          "after": "se interpretează în sensul că prin noțiunea „utilizatorii Sistemului național de identificare și înregistrare a animalelor” se înțelege și Agenția de Plăți și Intervenție pentru Agricultură în baza protocolului încheiat cu operatorul SNIIA.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -272,44 +272,49 @@
       "remaining": {
         "problems": [
           {
-            "text": "Comasarea codurilor ANSVSA poate schimba retroactiv eligibilitatea sau sumele la bovine",
+            "text": "Bovine: ajutor doar pentru cel mai mic efectiv, 1 martie sau ziua cererii",
             "major": true,
-            "article": "art. III"
+            "article": "art. 4 alin. (3) din Legea 176/2026"
           },
           {
-            "text": "Firmele au doar 10 zile lucrătoare, jumătate față de beneficiarii inițiali",
+            "text": "Plafonul de 11.540.120 euro nu crește și lipsește regula de reducere proporțională",
+            "major": true,
+            "article": "art. 5 alin. (3) din Legea 175/2026"
+          },
+          {
+            "text": "Firmele au doar 10 zile lucrătoare, termen probabil expirat la începutul lui noiembrie",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Art. 3 din Legea 175/2026 rămâne neschimbat, deci firmele lipsesc din textul de bază",
+            "text": "Lista beneficiarilor rămâne împărțită între Legea 175/2026 și această lege",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Nu se spune ce se întâmplă cu dosarele respinse pe motivul facturii către abator",
+            "text": "Termenele expirate nu se redeschid pentru crescătorii de porci inițiali și de bovine",
             "major": false,
-            "article": "art. I"
-          },
-          {
-            "text": "Rolul APIA depinde de un protocol nepublicat în Monitorul Oficial",
-            "major": false,
-            "article": "art. IV"
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Firmele constituite după Legea 31/1990 pot primi ajutorul pentru porci",
+            "text": "Firmele pe Legea 31/1990, majoritatea fermelor de porci, pot primi ajutorul",
             "major": true,
             "article": "art. II"
           },
           {
-            "text": "Factura de livrare către abator nu mai este necesară la decontare",
+            "text": "Nu mai e cerută factura de livrare a porcilor la abator",
             "major": false,
             "article": "art. I"
           },
           {
-            "text": "APIA poate verifica direct datele din SNIIA, cu mai puține acte pentru fermieri",
+            "text": "Exploatația cuprinde toate spațiile crescătorului, cu unul sau mai multe coduri ANSVSA",
+            "major": false,
+            "article": "art. III"
+          },
+          {
+            "text": "APIA poate obține singură datele din SNIIA, pe baza protocolului",
             "major": false,
             "article": "art. IV"
           }
@@ -323,7 +328,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-26T10:27:11.256Z"
+      "basis": {
+        "a": "81802db8e10feb8d",
+        "b": "63f64a4d64deb46a",
+        "findings": "cbff3845fd2eaa15",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:10:59.236Z"
     }
   ]
 }

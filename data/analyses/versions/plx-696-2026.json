@@ -1,7 +1,11 @@
 {
   "slug": "plx-696-2026",
   "billId": "PL-x 696/2026",
-  "updatedAt": "2026-10-29T13:19:24.020Z",
+  "updatedAt": "2026-11-30T23:27:34.313Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Instituțiile nu mai cer firmelor certificat constatator: iau singure datele din Registrul Comerțului",
-      "summaryTlDr": "Lege utilă, care aplică principiul „o singură dată” pentru datele din registrul comerțului. Riscul nu e abuzul, ci ineficiența: excepția „când legea prevede” și lipsa oricărei sancțiuni pot lăsa practica neschimbată.",
+      "plainTitle": "Instituțiile nu mai cer firmelor certificatul constatator, ci verifică singure datele la Registrul Comerțului",
+      "summaryTlDr": "Lege utilă, cu risc mic: statul nu mai trimite firma după certificatul constatator pe care îl poate verifica singur. Excepțiile largi și lipsa oricărei sancțiuni pot lăsa însă practica de la ghișeu neschimbată.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/90/6/se788.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Instituțiile primesc acces gratuit la registrul comerțului, iar copia de buletin nu mai e cerută când identitatea se poate verifica electronic",
-      "summaryTlDr": "Legea e utilă și fără riscuri, dar face mult mai puțin decât promite. Le dă instituțiilor acces gratuit la datele ONRC, însă nu le interzice să le mai ceară firmelor certificate constatatoare, așa că efectul anti-birocrație depinde de un amendament la Cameră.",
+      "plainTitle": "Instituțiile statului primesc acces gratuit și direct la datele din Registrul Comerțului",
+      "summaryTlDr": "Lege tehnică, benignă și utilă pentru digitalizare. Forma votată de Senat e însă mai slabă decât promite: ONRC trebuie să ofere acces, dar instituțiile nu sunt obligate să îl folosească și nici nu li se interzice să le mai ceară firmelor certificate constatatoare.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 2
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,72 +47,61 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Senatul a scos interdicția ca instituțiile să mai ceară firmelor certificate constatatoare",
-      "summary": "Inițial, instituțiile erau obligate să ia datele direct din registrul comerțului și nu mai puteau cere firmelor certificate constatatoare. Acum doar ONRC trebuie să le ofere acces gratuit, iar instituțiile pot cere în continuare acte; au fost adăugate garanții pentru date.",
+      "headline": "Senatul a scos interdicția ca instituțiile să ceară firmelor certificate constatatoare",
+      "summary": "Inițial, instituțiile erau obligate să ia datele direct din registru și nu mai puteau cere firmelor certificate constatatoare. Acum ONRC doar le oferă acces electronic gratuit, fără nicio obligație, deci firmele pot fi puse în continuare să aducă hârtii.",
       "changes": [
         {
-          "title": "Instituțiile pot cere în continuare certificate constatatoare",
-          "text": "Inițial, art. 11¹ alin. (2) interzicea cererea de certificate, extrase sau copii ale actului constitutiv când datele pot fi verificate în registru. Acum interdicția, excepțiile și consemnarea motivului dispar.",
+          "title": "Instituțiile pot cere în continuare certificate de la firme",
+          "text": "Art. 11¹: au dispărut obligația instituțiilor de a lua datele direct din registru și interdicția de a cere firmelor certificate, extrase sau actul constitutiv. ONRC doar le oferă acces gratuit.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 11¹ alin. (2)-(4)",
+          "article": "art. 11¹ alin. (1)-(2)",
           "before": "Autoritățile și instituțiile publice prevăzute la alin. (1) nu solicită profesioniștilor sau altor persoane certificate constatatoare, extrase ori copii certificate ale documentelor aflate în dosarul profesionistului la registrul comerțului, inclusiv ale actului constitutiv",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
-        },
-        {
-          "title": "Obligația trece de la instituții la ONRC",
-          "text": "Inițial, instituțiile care verifică date despre firme erau obligate să le ia direct din registru. Acum art. 11¹ alin. (1) obligă doar ONRC să le ofere acces electronic gratuit; folosirea lui rămâne opțională.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 11¹ alin. (1)",
-          "before": "Autoritățile și instituțiile publice care, potrivit legii, verifică date sau informații privind profesioniștii supuși obligației de înregistrare în registrul comerțului, au obligația de a le obține direct din registrul comerțului",
           "after": "ONRC asigură, cu titlu gratuit, autorităților și instituțiilor publice acces electronic la datele, informațiile și documentele din registrul comerțului necesare îndeplinirii atribuțiilor lor legale",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Reguli mai clare pentru protecția datelor accesate",
-          "text": "Art. 11¹ alin. (2)-(3) adaugă acces diferențiat după atribuții, doar la datele strict necesare, cu autentificare și jurnalizare, și precizează că accesul tehnic nu e temei distinct pentru prelucrare.",
+          "title": "Acces la date limitat, autentificat și jurnalizat",
+          "text": "Art. 11¹ alin. (2)-(3): accesul instituțiilor se acordă după atribuții, cu autentificare și jurnalizarea accesărilor; accesul tehnic nu devine temei pentru prelucrarea datelor.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 11¹ alin. (2)-(3)",
           "before": "Accesul la acestea se realizează numai în măsura necesară îndeplinirii atribuțiilor legale ale autorității sau instituției publice solicitante, cu respectarea dispozițiilor legale privind protecția datelor cu caracter personal.",
-          "after": "Accesul tehnic la date, informații și documente nu constituie, prin el însuși, un temei juridic distinct pentru prelucrarea datelor.",
+          "after": "(2) Accesul prevăzut la alin. (1) se acordă diferențiat, în funcție de atribuțiile legale ale instituției solicitante și de categoriile de date strict necesare exercitării acestora, pe baza unor mecanisme de autentificare și autorizare și cu jurnalizarea și trasabilitatea accesărilor.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "ONRC publică documentația tehnică și asigură o rezervă",
-          "text": "Acum ONRC dă acces gratuit prin Platforma națională de interoperabilitate, publică specificațiile tehnice și asigură un mecanism alternativ când serviciile cad (art. 11¹ alin. (1), (4)-(5)).",
+          "title": "Mecanism de rezervă și documentație tehnică publică",
+          "text": "Art. 11¹ alin. (4)-(5): ONRC publică documentația tehnică pentru integrare și asigură o cale electronică alternativă când serviciile de interoperabilitate nu funcționează.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 11¹ alin. (1), (4)-(5)",
-          "before": "ONRC asigură mecanismele tehnice necesare accesului autorităților și instituțiilor publice la datele și informațiile din registrul comerțului",
-          "after": "ONRC publică documentația tehnică necesară integrării, inclusiv specificațiile interfețelor, formatele de date, condițiile de autentificare și autorizare și nivelurile de serviciu aplicabile.",
+          "article": "art. 11¹ alin. (4)-(5)",
+          "before": "(5) ONRC asigură mecanismele tehnice necesare accesului autorităților și instituțiilor publice la datele și informațiile din registrul comerțului, în condiții de securitate, trasabilitate și interoperabilitate, potrivit normelor metodologice de aplicare a legii.",
+          "after": "(5) În cazul indisponibilității temporare a serviciilor de interoperabilitate, ONRC asigură un mecanism electronic alternativ de furnizare a datelor, informațiilor și documentelor necesare autorităților și instituțiilor publice, cu păstrarea cerințelor de securitate și trasabilitate.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Legea intră în vigoare după 30 de zile",
-          "text": "Termenul de intrare în vigoare scade de la 180 la 30 de zile (art. II): scutirea de copia actului de identitate se aplică mai repede, dar ONRC are mai puțin timp de pregătire.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. II",
-          "before": "Prezenta lege intră în vigoare la 180 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
-          "after": "Prezenta lege intră în vigoare la 30 zile de la data publicării în Monitorul Oficial al României, Partea I.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Raportul anual ONRC are termen: 31 martie",
-          "text": "Art. 11² fixează acum termenul raportului anual: 31 martie, pentru anul anterior. Conținutul rămâne nedefinit, iar instituțiile nu sunt obligate să raporteze.",
+          "title": "Raportul anual are termen: 31 martie",
+          "text": "Art. 11²: raportul ONRC despre verificarea directă a datelor de către instituții trebuie publicat până la 31 martie, pentru anul anterior.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 11²",
-          "before": "ONRC publică anual, pe pagina proprie de internet, un raport",
-          "after": "ONRC publică anual, până la data de 31 martie, pentru anul calendaristic anterior, pe pagina proprie de internet, un raport",
+          "before": "ONRC publică anual, pe pagina proprie de internet, un raport privind stadiul implementării mecanismelor de verificare directă a datelor din registrul comerțului",
+          "after": "ONRC publică anual, până la data de 31 martie, pentru anul calendaristic anterior, pe pagina proprie de internet, un raport privind stadiul implementării mecanismelor de verificare directă",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Intră în vigoare după 30 de zile, nu 180",
+          "text": "Art. II: termenul de intrare în vigoare scade de la 180 la 30 de zile de la publicarea în Monitorul Oficial.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II",
+          "before": "Art. II - Prezenta lege intră în vigoare la 180 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+          "after": "Art. II.- Prezenta lege intră în vigoare la 30 zile de la data publicării în Monitorul Oficial al României, Partea I.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -112,73 +109,84 @@
       "remaining": {
         "problems": [
           {
-            "text": "Instituțiile nu sunt obligate să folosească accesul și pot cere certificate constatatoare",
+            "text": "Nicio obligație pentru instituții să ia datele direct; pot cere certificate în continuare",
             "major": true,
             "article": "art. 11¹"
           },
           {
-            "text": "Scutirea de copia actului de identitate vizează doar reprezentantul legal, nu orice solicitant",
-            "major": true,
-            "article": "art. 11 alin. (2)"
-          },
-          {
-            "text": "Nu se spune cine stabilește și cum află solicitantul dacă verificarea electronică e posibilă",
+            "text": "Scutirea de copia actului de identitate privește doar reprezentantul legal",
             "major": false,
             "article": "art. 11 alin. (2)"
           },
           {
-            "text": "Raportul anual descrie un comportament voluntar și nu are conținut minim",
+            "text": "Nu se precizează cine verifică identitatea în RNEP",
             "major": false,
-            "article": "art. 11²"
-          },
-          {
-            "text": "Greșeală de redactare: «actul de identitatea»",
-            "major": false,
-            "article": "art. 11 alin. (2)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Scutire de copia actului de identitate când identificarea se face electronic prin RNEP",
-            "major": true,
             "article": "art. 11 alin. (2)"
           },
           {
-            "text": "ONRC oferă instituțiilor acces electronic gratuit, prin Platforma națională de interoperabilitate",
+            "text": "Potrivirea datelor cu RNEP nu dovedește cine a trimis cererea prin poștă",
+            "major": false,
+            "article": "art. 11 alin. (2)"
+          },
+          {
+            "text": "Niciun termen pentru operaționalizarea fluxurilor prin Platforma națională de interoperabilitate",
             "major": false,
             "article": "art. 11¹ alin. (1)"
           },
           {
-            "text": "Acces diferențiat, doar la date strict necesare, cu autentificare și jurnalizare",
+            "text": "Raportul anual nu are conținut minim, iar instituțiile nu raportează către ONRC",
+            "major": false,
+            "article": "art. 11²"
+          }
+        ],
+        "good": [
+          {
+            "text": "Instituțiile primesc acces electronic direct și gratuit la registrul comerțului",
+            "major": false,
+            "article": "art. 11¹ alin. (1)"
+          },
+          {
+            "text": "Acces diferențiat după atribuții, cu autentificare și jurnalizarea accesărilor",
             "major": false,
             "article": "art. 11¹ alin. (2)"
           },
           {
-            "text": "Accesul tehnic nu e temei juridic distinct pentru prelucrarea datelor, conform GDPR",
+            "text": "Accesul tehnic nu devine temei juridic pentru prelucrarea datelor personale",
             "major": false,
             "article": "art. 11¹ alin. (3)"
           },
           {
-            "text": "Documentație tehnică publică și mecanism alternativ când serviciile sunt indisponibile",
+            "text": "Documentație tehnică publică și mecanism electronic alternativ la indisponibilitate",
             "major": false,
             "article": "art. 11¹ alin. (4)-(5)"
           },
           {
-            "text": "Raport anual ONRC cu termen fix: 31 martie",
+            "text": "Raport anual public cu termen fix, 31 martie",
             "major": false,
             "article": "art. 11²"
+          },
+          {
+            "text": "Copia actului de identitate nu mai e cerută dacă identificarea se face prin RNEP",
+            "major": false,
+            "article": "art. 11 alin. (2)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 15,
-        "removed": 18,
-        "same": 0.17
+        "added": 14,
+        "removed": 16,
+        "same": 0.36
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:19:24.020Z"
+      "schema": 4,
+      "basis": {
+        "a": "63db65015bbd7471",
+        "b": "af1551bb19d35a88",
+        "findings": "c3dfa968c057dd08",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:16:09.298Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-580-2026",
   "billId": "PL-x 580/2026",
-  "updatedAt": "2026-10-29T13:13:55.151Z",
+  "updatedAt": "2026-11-30T18:29:15.037Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L371FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Registrul agricol al primăriilor trece doar online, într-o platformă unică ANCPI, cu amenzi mai mari",
-      "summaryTlDr": "Ideea e bună: un singur registru agricol digital, conectat cu cadastrul, APIA, ANSVSA și INS, în locul aplicațiilor locale incompatibile. Textul are însă defecte reale: o contravenție care nu e definită nicăieri, un regim tranzitoriu contradictoriu și accesul la datele gospodăriilor stabilit prin hotărâre de Guvern, nu prin lege.",
+      "plainTitle": "Registrul agricol al tuturor primăriilor trece pe o singură platformă națională, cu amenzi mult mai mari",
+      "summaryTlDr": "Reforma e utilă: pune capăt registrelor agricole ținute de fiecare primărie pe alt program și raportărilor dublate. Are însă trei probleme: amenzi de până la 40 de ori mai mari pentru funcționarii primăriilor, o contravenție nedefinită pe care o poate sancționa ANCPI și accesul la datele personale lăsat pe seama unei hotărâri de Guvern.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/80/0/se661.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Registrul agricol trece pe o singură platformă națională, cu amenzi mai mari",
-      "summaryTlDr": "Este o digitalizare utilă, așteptată de mult: un singur registru agricol electronic, administrat de ANCPI, în locul sutelor de aplicații locale incompatibile. Textul a trecut însă tacit de Senat. Mărește amenzile pentru gospodării, dă ANCPI dreptul să sancționeze fapte pe care nu le definește și are un calendar care se contrazice.",
+      "plainTitle": "Registrul agricol trece obligatoriu pe o singură platformă națională (ANCPI), iar amenzile cresc puternic",
+      "summaryTlDr": "Digitalizarea unică a registrului agricol e utilă și pune capăt haosului celor peste 3.000 de aplicații locale. Partea de sancțiuni e însă scrisă neglijent: amenzile pentru funcționari cresc de până la 40 de ori, iar ANCPI primește dreptul să sancționeze fapte pe care legea nu le definește.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,105 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul, fără modificări: amenzile și lacunele rămân",
-      "summary": "Proiectul s-a considerat adoptat tacit de Senat, în forma inițiatorului. Diferențele sunt doar greșeli de tipar și formatare, deci riscurile rămân: amenzi de la 500 lei pentru gospodării, amenzi personale pentru funcționari și fapte sancționabile nedefinite.",
+      "headline": "Senatul a adoptat tacit proiectul, fără nicio modificare de fond; amenzile majorate rămân",
+      "summary": "Senatul nu a schimbat nimic de fond: proiectul s-a considerat adoptat tacit, în forma inițiatorului. Diferențele sunt doar greșeli de scanare și formula de adoptare. Rămân amenzile mult mai mari și interdicția sistemelor informatice locale din 2028.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "ANCPI poate sancționa „neutilizarea” RAN, deși fapta nu e definită și nu are amendă",
+            "text": "ANCPI poate amenda «neutilizarea» RAN, faptă nedefinită nicăieri drept contravenție",
             "major": true,
             "article": "art. 20 alin. (3) lit. c)"
           },
           {
-            "text": "Gospodăriile riscă 500–2.000 lei amendă doar pentru declararea întârziată a datelor",
+            "text": "Amenda funcționarilor și secretarului UAT crește de până la 40 de ori, fără gradare",
             "major": true,
-            "article": "art. 20 alin. (1) lit. c)"
+            "article": "art. 20 alin. (2)"
           },
           {
-            "text": "Legea nu cere avertisment la prima abatere, nici excepții pentru gospodării mici sau vârstnici",
+            "text": "Amenzi de 500–2.000 lei pentru gospodari și 2.000–10.000 lei pentru firme",
             "major": true,
             "article": "art. 20 alin. (1)"
           },
           {
-            "text": "Firmele riscă 2.000–10.000 lei amendă pentru aceleași fapte, inclusiv declararea întârziată",
+            "text": "Nu se mai precizează cine răspunde pentru obligația de informare de la art. 15",
             "major": true,
-            "article": "art. 20 alin. (1)"
+            "article": "art. 20 alin. (2) lit. c)"
           },
           {
-            "text": "Funcționarii și secretarul primăriei, amendați personal cu 2.000–10.000 lei, inclusiv pentru „neurmărirea” colegilor",
+            "text": "Primarul, prefectul și ANCPI pot sancționa aceeași faptă; primarul își amendează secretarul",
             "major": true,
-            "article": "art. 20 alin. (2)"
+            "article": "art. 20 alin. (3)"
           },
           {
-            "text": "Nicio scutire de amendă când întârzierea vine din căderea platformei centrale",
-            "major": true,
-            "article": "art. 20 alin. (2)"
-          },
-          {
-            "text": "Amenda funcționarilor se poate suprapune cu răspunderea disciplinară din Codul administrativ",
-            "major": true,
-            "article": "art. 20 alin. (2)"
-          },
-          {
-            "text": "Cine vede în timp real datele gospodăriilor și în ce scop decide Guvernul",
-            "major": true,
-            "article": "art. 16 alin. (3)"
-          },
-          {
-            "text": "Date personale interconectate obligatoriu și cu sistemele Ministerului Finanțelor",
-            "major": true,
-            "article": "art. 1 alin. (1³)"
-          },
-          {
-            "text": "Primăriilor li se interzic aplicațiile locale proprii; dreptul de a le contracta se abrogă",
+            "text": "Sistemele locale interzise din 2028, fără reguli pentru contractele în curs și migrarea datelor",
             "major": true,
             "article": "art. 1 alin. (7); art. 6 alin. (3)"
           },
           {
-            "text": "Termenul fix 1 ianuarie 2028 contrazice regula „până la operaționalizarea completă” a RAN",
+            "text": "Expunerea de motive anunță 1 ianuarie 2027, textul votat spune 2028",
             "major": false,
-            "article": "art. 1 alin. (7); art. II alin. (1), (4)"
-          },
-          {
-            "text": "Expunerea de motive anunță alt termen: 1 ianuarie 2027",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Neclar dacă registrul pe hârtie mai trebuie ținut în paralel",
-            "major": false,
-            "article": "art. 1 alin. (6)"
+            "article": "art. 1 alin. (7)"
           }
         ],
         "good": [
           {
-            "text": "Registru agricol electronic unic, aceleași date pentru toate primăriile și instituțiile",
+            "text": "Un singur registru electronic național, legat de cadastru, APIA, ANSVSA, INS și Finanțe",
             "major": false,
-            "article": "art. 1 alin. (1¹), (5)"
+            "article": "art. 1 alin. (1³)"
           },
           {
-            "text": "Primăriile nu mai trimit situații centralizate; instituțiile accesează direct și securizat datele",
+            "text": "Primăriile nu mai trimit situații centralizate; instituțiile iau datele direct din RAN",
             "major": false,
-            "article": "art. 16 alin. (2)"
+            "article": "art. 16"
           },
           {
-            "text": "Până la funcționarea completă a RAN, hârtia și aplicațiile locale rămân legale",
+            "text": "Până la operaționalizarea RAN se pot folosi în continuare hârtia și aplicațiile locale",
             "major": false,
-            "article": "art. II alin. (1), (2)"
+            "article": "art. II alin. (1)-(2)"
           },
           {
-            "text": "Registrele vechi pe hârtie și din aplicații locale se păstrează ca arhivă",
+            "text": "Registrele vechi, pe hârtie sau în aplicații locale, se păstrează ca arhivă",
             "major": false,
             "article": "art. II alin. (4)"
           },
           {
-            "text": "Neconcordanțele găsite de statistică trebuie corectate de primării în termen stabilit",
-            "major": false,
-            "article": "art. 17"
-          },
-          {
-            "text": "Guvernul trebuie să actualizeze normele tehnice în cel mult 6 luni",
+            "text": "Guvernul trebuie să actualizeze normele tehnice în 6 luni",
             "major": false,
             "article": "art. II alin. (3)"
           }
@@ -145,13 +118,19 @@
         "partial": false
       },
       "diff": {
-        "added": 15,
-        "removed": 14,
-        "same": 0.7
+        "added": 10,
+        "removed": 8,
+        "same": 0.8
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:11:15.336Z"
+      "schema": 4,
+      "basis": {
+        "a": "e7740a27ad71758e",
+        "b": "935a88b171eeb978",
+        "findings": "83586bd44318be2e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:54:47.345Z"
     }
   ]
 }

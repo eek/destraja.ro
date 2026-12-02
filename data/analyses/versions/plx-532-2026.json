@@ -1,7 +1,7 @@
 {
   "slug": "plx-532-2026",
   "billId": "PL-x 532/2026",
-  "updatedAt": "2026-11-20T08:53:48.462Z",
+  "updatedAt": "2026-11-30T16:15:13.179Z",
   "plan": [
     "initiator",
     "senat",
@@ -30,34 +30,34 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/30/2/se532bun.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Strategia României pentru protejarea naturii 2026-2030, cu frâne adăugate de Senat",
-      "summaryTlDr": "Strategia este utilă și necesară, fiind legată de un jalon PNRR și de Convenția CBD. Senatul a adăugat însă clauze redactate defectuos, în special Art. 3 și Art. 5, care creează ambiguități și pot întârzia implementarea, deși nu impun poveri directe cetățenilor.",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Strategia pentru protejarea naturii 2026-2030, cu frâne puse de Senat",
+      "summaryTlDr": "Strategia în sine e utilă și cerută de ONU și de UE. Senatul i-a adăugat însă clauze care pot suspenda protecția Natura 2000 pe terenurile agricole și pot condiționa noile arii protejate de avizul primăriilor și de criterii economice, în conflict cu dreptul UE. Cetățenii nu plătesc nimic direct, dar crește riscul de infringement și de bani pierduți din PNRR.",
       "scores": {
-        "agy": 2,
-        "claude": 4,
-        "codex": 3
+        "agy": 5,
+        "claude": 6,
+        "codex": 7
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl532_cd532_26_(complet).pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
-      "riskLevel": "green",
-      "plainTitle": "Planul României pentru protejarea naturii 2026-2030, cu frâne pentru restricțiile pe proprietăți",
-      "summaryTlDr": "Lege-cadru benignă: aprobă strategia de biodiversitate cerută prin PNRR și nu pune nicio obligație directă pe cetățeni sau firme. Problemele țin de redactare: un aviz local „normativ” confuz (art. 3) și un plafon la „minimul UE” (art. 5), care trimite chiar țintele principale ale strategiei către legi viitoare.",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Planul României pentru protejarea naturii până în 2030, cu multe frâne și excepții",
+      "summaryTlDr": "Strategia e necesară și aduce transparență reală, dar forma adoptată o frânează. Un paragraf din anexă face neopozabile restricțiile Natura 2000 pentru fermieri până se plătesc compensații, iar desemnarea de situri primește condiții economice și aviz local pe care dreptul UE nu le permite. Pentru cetățeni și firme nu apar poveri noi; riscul real este infringementul și o protecție a naturii mai slabă.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
-        "codex": 3
+        "agy": 5,
+        "claude": 5,
+        "codex": 8
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -65,12 +65,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Strategia nu mai poate impune direct obligații sau restricții; proprietarilor li se promit compensații",
-      "summary": "Acum legea spune că strategia și planul sunt doar programatice. Restricțiile asupra proprietății sau afacerilor cer o lege separată, analiză de impact și, după caz, compensații. Asta reduce riscul pentru cetățeni și firme, dar aduce texte neclare și proceduri mai lungi.",
+      "headline": "Strategia nu mai poate impune obligații fără lege separată; restricțiile agricole cer compensare integrală",
+      "summary": "Senatul a adăugat garanții: strategia nu poate impune singură obligații, restricțiile agricole cer compensare integrală, iar peste minimul UE trebuie lege. Obligațiile devin mai greu de impus, dar protecția naturii slăbește și unele reguli se contrazic.",
       "changes": [
         {
-          "title": "Strategia nu mai poate crea direct obligații",
-          "text": "Noul art. 1 alin. (2) declară strategia și planul programatice. Obligațiile, interdicțiile sau restrângerile de drepturi cer măsuri legislative distincte.",
+          "title": "Strategia nu mai poate impune singură obligații",
+          "text": "Art. 1 alin. (2) nou: strategia și planul au caracter programatic și nu pot fi temei pentru obligații, interdicții sau restrângeri de drepturi fără măsuri legislative distincte.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 1 alin. (2)",
@@ -80,57 +80,57 @@
           "afterAbsent": false
         },
         {
-          "title": "Proprietatea privată, protejată de restricții fără lege expresă",
-          "text": "Art. 2 nou: nu se pot impune restricții suplimentare asupra proprietății, terenurilor sau afacerilor legale fără bază legală expresă, proporționalitate și compensații, după caz.",
+          "title": "Restricțiile pe terenuri agricole, doar cu compensare integrală",
+          "text": "Principiu nou în anexă: orice limitare a folosirii terenurilor agricole se aplică doar cu compensare financiară integrală, după pierderea reală de venit; reducerea pesticidelor, doar dacă există alternative.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 2",
-          "before": null,
-          "after": "Implementarea Strategiei naționale nu poate determina instituirea unor restricții suplimentare asupra proprietății private, utilizării terenurilor sau desfășurării activităților economice legale fără existența unei baze legale exprese",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Fără obligații peste cerințele obligatorii ale UE",
-          "text": "Art. 5 nou: anexele nu pot impune sarcini peste actele obligatorii ale UE. Orice măsură în plus cere o lege și o analiză de impact.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 5",
-          "before": null,
-          "after": "Măsurile prevăzute în anexe nu pot institui în sarcina persoanelor fizice și juridice obligații, restricții sau sarcini financiare care depășesc cerințele rezultate din actele obligatorii ale Uniunii Europene în materie.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Fermierii primesc compensare integrală pentru restricții",
-          "text": "În strategie s-au introdus principii pentru agricultură. Orice limitare a terenurilor agricole vine cu compensare integrală, calculată pe pierderea reală de venit.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "anexa nr. I",
+          "article": "anexa nr. I, pct. 2 și 7",
           "before": null,
           "after": "2. Principiul „restricție = compensare” – Orice măsură care limitează utilizarea terenurilor agricole sau reduce potențialul productiv al exploatațiilor se aplică numai cu instituirea unor mecanisme de compensare financiară integrală, calculată pe baza pierderii reale de venit.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Analiză de impact și consultare înaintea măsurilor",
-          "text": "Art. 1 alin. (3): măsurile care afectează afaceri sau proprietăți se aplică doar după analiză de impact economic și social și consultare publică.",
+          "title": "Obligații peste minimul UE doar prin lege",
+          "text": "Art. 5 nou: anexele nu pot impune persoanelor obligații, restricții sau costuri peste actele UE obligatorii; peste acestea e nevoie de lege și analiză de impact. Nu spune cine decide ce depășește.",
           "effect": "mai_bine",
-          "major": false,
-          "article": "art. 1 alin. (3)",
+          "major": true,
+          "article": "art. 5",
           "before": null,
-          "after": "(3) Măsurile prevăzute în Planul național de acțiune care afectează activități economice sau dreptul de proprietate se aplică numai după realizarea unei analize de impact economic și social și organizarea consultării publice.",
+          "after": "Art.5.- Măsurile prevăzute în anexe nu pot institui în sarcina persoanelor fizice și juridice obligații, restricții sau sarcini financiare care depășesc cerințele rezultate din actele obligatorii ale Uniunii Europene în materie.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Avizul consiliilor locale, cu aprobare tacită după 60 de zile",
-          "text": "Art. 3 nou cere avizul consultativ al consiliilor locale sau județene înainte de măsurile cu efect local. Tăcerea timp de 60 de zile valorează aviz favorabil.",
+          "title": "Proprietatea privată, restrânsă doar cu temei legal expres",
+          "text": "Art. 2 nou: strategia nu poate aduce restricții suplimentare asupra proprietății, terenurilor sau activităților economice fără lege expresă, proporționalitate și, după caz, compensații.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 2",
+          "before": null,
+          "after": "Art.2.- Implementarea Strategiei naționale nu poate determina instituirea unor restricții suplimentare asupra proprietății private, utilizării terenurilor sau desfășurării activităților economice legale fără existența unei baze legale exprese",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Consiliile locale dau aviz înaintea măsurilor din plan",
+          "text": "Art. 3 nou: autoritățile cer avizul consiliului local sau județean înainte de măsurile cu efect local; după 60 de zile tăcerea valorează aviz favorabil. Avizul e „consultativ”, dar dat prin hotărâre „normativă”.",
           "effect": "neutru",
           "major": false,
           "article": "art. 3",
           "before": null,
-          "after": "Consiliul are obligația de a se pronunța prin hotărâre în maximum 60 de zile de la data solicitării transmise de autoritatea publică competentă. Neadoptarea hotărârii de consiliu în termenul stabilit echivalează cu un aviz favorabil.",
+          "after": "Art.3.- Autoritățile publice competente au obligația solicitării unui aviz consultativ, prin hotărâre de consiliu comunal/orășenesc/municipal/județean, după caz, cu caracter normativ, anterior adoptării măsurilor prevăzute în Planul național de acțiune",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Raport anual și registru public al proiectelor finanțate",
+          "text": "Art. 1 alin. (5)-(7) noi: ministerul raportează anual Parlamentului, proiectele finanțate apar într-un registru electronic cu beneficiari și sume, iar strategia se evaluează la 2 ani.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 1 alin. (5)-(7)",
+          "before": null,
+          "after": "(6) Toate proiectele finanțate pentru implementarea Strategiei naționale se publică într-un registru electronic care cuprinde beneficiarii, valoarea finanțării, indicatorii și stadiul implementării.",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -138,106 +138,86 @@
       "remaining": {
         "problems": [
           {
-            "text": "Limita UE intră în conflict cu CBD și Kunming-Montreal; măsuri incerte",
+            "text": "Restricțiile Natura 2000 pe terenuri agricole, fără efect până vin compensațiile, fără termen",
+            "major": true,
+            "article": "anexa nr. I, secț. B1.4"
+          },
+          {
+            "text": "Neclar cine stabilește ce depășește cerințele UE; țintele naționale ar cere câte o lege",
             "major": true,
             "article": "art. 5"
           },
           {
-            "text": "Ministerul Apărării are exceptare generală, fără criterii, prin prioritatea securității naționale",
+            "text": "Securitatea națională la MApN, prioritară față de orice obiectiv, fără criterii",
             "major": true,
             "article": "anexa nr. I, cap. 3"
           },
           {
-            "text": "Aviz consultativ dat prin hotărâre „cu caracter normativ”: contradicție juridică",
+            "text": "Avizul consiliilor locale: „consultativ” în art. 3, dar condiție pentru noi arii în plan",
             "major": false,
-            "article": "art. 3"
+            "article": "art. 3; anexa nr. II, A.1.1.1"
           },
           {
-            "text": "„Consiliu comunal/orășenesc” nu există în Codul administrativ",
+            "text": "Criterii socio-economice și operatorii de infrastructură consultați la desemnarea ariilor protejate",
             "major": false,
-            "article": "art. 3"
+            "article": "anexa nr. I, secț. B1.6"
           },
           {
-            "text": "Termenul de 60 de zile pentru fiecare UAT poate produce întârzieri în lanț",
+            "text": "Plafonul la pesticide și nutrienți permite României o creștere de câteva ori",
             "major": false,
-            "article": "art. 3"
+            "article": "anexă, indicatorul pentru Ținta 7"
           },
           {
-            "text": "„Proiecte de interes strategic” nedefinite și fără listă de referință",
+            "text": "Reducerea pesticidelor, aplicată doar când există alternative viabile economic pentru fermieri",
             "major": false,
-            "article": "art. 1 alin. (4)"
-          },
-          {
-            "text": "Date contradictorii în anexă: rezervații, SAC, ciclu de raportare, anul aderării la CBD",
-            "major": false,
-            "article": "anexa nr. I"
-          },
-          {
-            "text": "Planul din anexa II conține text scanat greșit, greu de citit",
-            "major": false,
-            "article": "anexa nr. II"
+            "article": "anexa nr. I, pct. 7"
           }
         ],
         "good": [
           {
-            "text": "Strategia și planul nu pot crea direct obligații sau restrângeri de drepturi",
+            "text": "Strategia nu poate impune singură obligații sau restrângeri de drepturi",
             "major": true,
             "article": "art. 1 alin. (2)"
           },
           {
-            "text": "Restricțiile asupra proprietății cer bază legală expresă și compensații",
+            "text": "Restricții asupra proprietății doar cu temei legal expres, proporționalitate și compensații",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Obligațiile peste minimul UE cer lege și analiză de impact",
+            "text": "Limitările pe terenuri agricole, doar cu compensare integrală după pierderea reală de venit",
             "major": true,
-            "article": "art. 5"
+            "article": "anexa nr. I, pct. 2"
           },
           {
-            "text": "Compensare integrală pentru limitarea terenurilor agricole",
+            "text": "Metodologia compensațiilor Natura 2000, făcută înainte de desemnarea de noi arii protejate",
             "major": true,
-            "article": "anexa nr. I"
+            "article": "anexa nr. I, obiectivul A1"
           },
           {
-            "text": "Analiză de impact și consultare publică înaintea măsurilor care afectează afaceri",
+            "text": "Analiză de impact și consultare publică înainte de măsuri care ating proprietatea",
             "major": false,
             "article": "art. 1 alin. (3)"
           },
           {
-            "text": "Proiectele strategice se blochează doar după evaluare individuală și motivată",
+            "text": "Proiectele strategice de energie și transport, oprite doar după evaluare individuală motivată",
             "major": false,
             "article": "art. 1 alin. (4)"
           },
           {
-            "text": "Raport anual către Parlament privind implementarea și impactul",
+            "text": "Raport anual în Parlament, registru public al finanțărilor, evaluare la doi ani",
             "major": false,
-            "article": "art. 1 alin. (5)"
+            "article": "art. 1 alin. (5)-(7)"
           },
           {
-            "text": "Registru electronic public al proiectelor finanțate și beneficiarilor",
+            "text": "Organizațiile de fermieri consultate; fără dublarea cerințelor PAC prin strategie",
             "major": false,
-            "article": "art. 1 alin. (6)"
+            "article": "anexa nr. I, pct. 3 și 8"
           },
           {
-            "text": "Strategia se evaluează la fiecare doi ani, cu propuneri de actualizare",
+            "text": "Strategia și planul aprobate separat; anexa curățată de antetul contractului de consultanță",
             "major": false,
-            "article": "art. 1 alin. (7)"
-          },
-          {
-            "text": "Consiliile locale sunt consultate înaintea măsurilor cu efect local",
-            "major": false,
-            "article": "art. 3"
-          },
-          {
-            "text": "Organizațiile agricole sunt consultate obligatoriu la măsurile sectoriale",
-            "major": false,
-            "article": "anexa nr. I"
-          },
-          {
-            "text": "Structură clarificată: strategia, planul și anexele sunt aprobate separat",
-            "major": false,
-            "article": "art. 1, art. 4, art. 6"
+            "article": "art. 1, 4 și 6"
           }
         ],
         "partial": true
@@ -251,98 +231,144 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-20T08:53:18.021Z"
+      "basis": {
+        "a": "111f17cc6aa0a46c",
+        "b": "a81310edfce6f361",
+        "findings": "5173578aa9c81bd4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:02:43.265Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a păstrat neschimbat fondul legii: schimbări doar de redactare, diacritice și scanare",
-      "summary": "Articolele legii au rămas identice ca fond. Diferențele sunt de formă: emitentul, data adoptării, „2” scris „doi”, renumerotări în cuprins și corecturi sau greșeli de scanare în anexe. Riscul pentru cetățeni și firme este același.",
+      "headline": "Camera a păstrat textul Senatului: doar corecturi de scriere, diacritice și numerotare",
+      "summary": "Forma adoptată de Cameră diferă de cea a Senatului doar prin corecturi de scriere și numerotare, în textul care a putut fi comparat. Rămân aceleași probleme: restricțiile Natura 2000 pe terenuri agricole suspendate și plafonul de pesticide care permite creșterea consumului.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Plafonul la cerințele UE intră în conflict cu măsuri din CBD și Kunming-Montreal",
+            "text": "Restricțiile Natura 2000 pe terenuri agricole suspendate până la plăți compensatorii, fără termen ferm",
+            "major": true,
+            "article": "anexa nr. I, secț. B1.4"
+          },
+          {
+            "text": "Orice obligație peste minimul UE cere lege separată, inclusiv pentru ținta 25%/5%",
             "major": true,
             "article": "art. 5"
           },
           {
-            "text": "Aviz consultativ cerut prin hotărâre „cu caracter normativ”: contradicție juridică",
-            "major": false,
-            "article": "art. 3"
+            "text": "Noi arii protejate numai cu avizul UAT-urilor, ceea ce poate deveni drept de veto",
+            "major": true,
+            "article": "anexa nr. II, acț. A.1.1.1"
           },
           {
-            "text": "Folosește „consiliu comunal/orășenesc”, noțiuni inexistente în Codul administrativ",
-            "major": false,
-            "article": "art. 3"
+            "text": "Criterii socio-economice la desemnarea siturilor Natura 2000, contrar jurisprudenței CJUE",
+            "major": true,
+            "article": "anexa nr. I, secț. B1.6"
           },
           {
-            "text": "Nu definește ce măsuri „produc efecte” și câte consilii se consultă",
-            "major": false,
-            "article": "art. 3"
+            "text": "Plafonul la pesticide și nutrienți permite creșterea consumului, deși ținta cere reducere",
+            "major": true,
+            "article": "anexa nr. I, Tabelul 3 (Ținta 7)"
           },
           {
-            "text": "Nu prevede consecința situației în care avizul consiliului nu este cerut",
+            "text": "Anexa are forță de lege, deși art. 1 alin. (2) declară strategia programatică",
             "major": false,
-            "article": "art. 3"
+            "article": "art. 6"
           },
           {
-            "text": "Termen de 60 de zile pentru fiecare consiliu poate produce întârzieri în lanț",
-            "major": false,
-            "article": "art. 3"
-          },
-          {
-            "text": "Țintele de 30% și 10% arii protejate depind de legi viitoare",
+            "text": "Nu se precizează cine stabilește ce depășește cerințele obligatorii ale UE",
             "major": false,
             "article": "art. 5"
           },
           {
-            "text": "„Interes strategic” nedefinit, mai ales în agricultură; textul e în mare parte declarativ",
+            "text": "Aviz „consultativ” dat prin hotărâre „cu caracter normativ”, aprobat tacit după 60 de zile",
             "major": false,
-            "article": "art. 1 alin. (4)"
+            "article": "art. 3"
           },
           {
-            "text": "Anexele conțin numeroase greșeli de scriere și fragmente deformate la scanare",
+            "text": "Metodologia de compensare trebuie adoptată înaintea oricărei desemnări de noi situri",
             "major": false,
-            "article": "art. 6"
+            "article": "anexa nr. I, obiectivul A1"
+          },
+          {
+            "text": "Nota compară consumul la hectar cu limitele de reziduuri din alimente",
+            "major": false,
+            "article": "anexa nr. I, Tabelul 3 (Ținta 7)"
+          },
+          {
+            "text": "Ținte de 25%/5%, sub 30%/10% din expunerea de motive și Strategia UE",
+            "major": false,
+            "article": "anexa nr. I"
+          },
+          {
+            "text": "Anexa II redă greșit Ținta 3 KM-GBF ca 25%, în loc de 30%",
+            "major": false,
+            "article": "anexa nr. II, acț. A.1.1.1"
           }
         ],
         "good": [
           {
-            "text": "Strategia și Planul sunt programatice și nu pot crea direct obligații sau interdicții",
-            "major": true,
-            "article": "art. 1 alin. (2)"
-          },
-          {
-            "text": "Restricțiile noi asupra proprietății cer lege expresă, proporționalitate și, după caz, compensații",
+            "text": "Fără restricții noi asupra proprietății fără bază legală expresă și compensații",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Măsurile peste cerințele UE se pot institui numai prin lege, cu analiză de impact",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Analiză de impact și consultare publică înainte de măsuri care afectează proprietatea",
+            "text": "Măsurile care afectează proprietatea sau afacerile cer analiză de impact și consultare publică",
             "major": true,
             "article": "art. 1 alin. (3)"
           },
           {
-            "text": "Proiectele strategice pot fi blocate doar după o evaluare individuală și motivată",
+            "text": "Autorizațiile de construire și planurile deja aprobate nu sunt afectate de actualizarea Legii 5/2000",
+            "major": true,
+            "article": "anexa nr. I, Tabelul 6"
+          },
+          {
+            "text": "Fără reglementare dublă pentru fermieri față de cerințele PAC deja aplicabile",
+            "major": true,
+            "article": "anexa nr. I, cap. 6"
+          },
+          {
+            "text": "GAEC înăsprit doar prin PAC, cu studiu de impact și derogări pentru ferme mici",
+            "major": false,
+            "article": "anexa nr. I, secț. B1.4"
+          },
+          {
+            "text": "Registru electronic public cu beneficiarii și valoarea proiectelor finanțate",
+            "major": false,
+            "article": "art. 1 alin. (6)"
+          },
+          {
+            "text": "Raport anual al Ministerului Mediului către Parlament despre implementare și bani cheltuiți",
+            "major": false,
+            "article": "art. 1 alin. (5)"
+          },
+          {
+            "text": "Strategia se evaluează la doi ani, cu propuneri de actualizare",
+            "major": false,
+            "article": "art. 1 alin. (7)"
+          },
+          {
+            "text": "Proiectele strategice blocate doar după evaluare individuală și motivată",
             "major": false,
             "article": "art. 1 alin. (4)"
           },
           {
-            "text": "Raport anual către Parlament și registru public al proiectelor finanțate",
+            "text": "Coridoarele ecologice nu aduc restricții noi asupra terenurilor fără reglementare expresă",
             "major": false,
-            "article": "art. 1 alin. (5)-(6)"
+            "article": "anexa nr. II, acț. A.1.1.5"
           },
           {
-            "text": "Strategia se evaluează la fiecare doi ani, cu propuneri de actualizare",
+            "text": "Declararea siturilor SAC pentru închiderea procedurii de infringement INFR(2020)2238",
             "major": false,
-            "article": "art. 1 alin. (7)"
+            "article": "anexa nr. II, acț. A.1.4.1"
+          },
+          {
+            "text": "Plan pentru eliminarea exploatării comerciale a lemnului din parcurile naționale",
+            "major": false,
+            "article": "anexa nr. II, acț. A.1.1.3"
           }
         ],
         "partial": true
@@ -356,7 +382,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-20T08:53:48.462Z"
+      "basis": {
+        "a": "a81310edfce6f361",
+        "b": "da5e141244383259",
+        "findings": "c2d6ef5caecbb34e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:04:23.708Z"
     }
   ]
 }

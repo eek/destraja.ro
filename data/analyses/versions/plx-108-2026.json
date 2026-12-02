@@ -1,37 +1,46 @@
 {
   "slug": "plx-108-2026",
   "billId": "PL-x 108/2026",
-  "updatedAt": "2026-10-29T14:09:28.535Z",
+  "updatedAt": "2026-12-01T00:23:36.607Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L635FG.PDF",
       "source": "senat.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "15 iunie devine zi de comemorare a victimelor Mineriadei din 1990",
-      "summaryTlDr": "Lege simbolică și utilă, fără costuri pentru cetățeni sau firme: nu creează zi liberă, nu are sancțiuni, iar cheltuielile rămân opționale. Problemele țin de redactare și de obligația ca TVR și radioul public să difuzeze emisiuni, care atinge puțin autonomia lor editorială.",
+      "plainTitle": "15 iunie devine zi de comemorare a victimelor mineriadei din 1990",
+      "summaryTlDr": "Este o lege simbolică și utilă, fără taxe, fără sancțiuni și fără zi liberă. Singurul punct discutabil este că obligă prin lege TVR și radioul public să difuzeze anumite emisiuni, deși Constituția le garantează autonomia.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/00/8/se136.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "15 iunie devine zi națională de comemorare a victimelor Mineriadei din 1990",
-      "summaryTlDr": "Lege comemorativă benignă: nu creează taxe, sancțiuni sau obligații pentru cetățeni ori firme. Are doar scăpări de tehnică legislativă. Cea mai importantă este obligația impusă televiziunii și radioului public de a difuza emisiuni, care atinge autonomia lor editorială. Se adaugă denumiri instituționale și bugetare imprecise.",
+      "plainTitle": "15 iunie devine zi de comemorare a victimelor mineriadei din 1990",
+      "summaryTlDr": "Lege simbolică și utilă, care nu aduce costuri, obligații sau sancțiuni pentru cetățeni și firme. Problemele sunt doar de redactare. Obligația pentru radio-TV public e formulată imperativ și imprecis, iar arborarea drapelului în bernă nu are o zi precizată în alineatul respectiv.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -40,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "15 iunie devine zi oficială de comemorare a victimelor Mineriadei din 1990",
-      "summaryTlDr": "Lege simbolică și benignă. Instituie o zi de memorie fără zi liberă, fără obligații și fără sancțiuni. Singurul reproș este că scopul educativ declarat nu are niciun mecanism care să-l pună în practică.",
+      "plainTitle": "15 iunie devine zi națională de comemorare a victimelor Mineriadei din 1990",
+      "summaryTlDr": "Lege comemorativă, pur declarativă și benignă: nu impune obligații, taxe sau sancțiuni nimănui. Singurele scăpări sunt o literă greșită în denumirea zilei la art. 1 și cuvântul „atrocități”, care are o încărcătură juridică puternică.",
       "scores": {
         "agy": 1,
         "claude": 1,
         "codex": 1
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,75 +65,81 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat textul inițiatorului fără nicio schimbare de fond",
-      "summary": "Senatul a păstrat textul inițial; s-au schimbat doar ghilimele, diacritice și formula de adoptare. Ziua rămâne doar comemorativă, fără zi liberă, dar televiziunea și radioul public rămân obligate la emisiuni gratuite, iar drapelul în bernă rămâne obligatoriu.",
+      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond",
+      "summary": "Senatul a păstrat textul inițiatorului. S-au schimbat doar antetul, formula de adoptare și redactarea. Ziua de 15 iunie rămâne comemorativă, nu liberă, cu aceleași obligații pentru TVR, radioul public și instituțiile publice.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Televiziunea și radioul public sunt obligate să difuzeze gratuit emisiuni tematice",
+            "text": "Obligă TVR și radioul public la emisiuni, în tensiune cu autonomia lor constituțională",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Drapel în bernă obligatoriu anual la toate instituțiile publice, necorelat cu Legea nr. 75/1994",
+            "text": "Bernă obligatorie fără zi precisă, interval orar sau legătură cu Legea 75/1994",
             "major": true,
             "article": "art. 2 alin. (3)"
           },
           {
-            "text": "Denumirile „Televiziunea Română” și „Radioul Public” nu corespund entităților din Legea nr. 41/1994",
+            "text": "Denumirile „Televiziunea Română” și „Radioul Public” nu sunt cele din Legea 41/1994",
             "major": false,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Nu se precizează față de cine este gratuită difuzarea",
+            "text": "Cuvântul „gratuit” nu spune cine ar fi plătit și cui",
             "major": false,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Nu se precizează orele sau procedura arborării drapelului în bernă",
+            "text": "Califică evenimentele drept represiune orchestrată de stat, fără hotărâre penală definitivă",
             "major": false,
-            "article": "art. 2 alin. (3)"
+            "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Zi doar comemorativă, nu zi liberă; angajatorii nu au obligații sau costuri noi",
+            "text": "15 iunie e zi comemorativă, nu liberă: niciun cost pentru angajatori",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Autoritățile, școlile, presa și ONG-urile sunt doar invitate, fără obligații sau sancțiuni",
-            "major": true,
+            "text": "Manifestările sunt doar facultative, fără obligații sau sancțiuni",
+            "major": false,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Cheltuielile se fac doar în limita fondurilor aprobate anual",
+            "text": "Calificarea vizează statul, nu persoane, deci prezumția de nevinovăție nu e afectată direct",
             "major": false,
-            "article": "art. 3"
+            "article": "art. 1"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 9,
-        "same": 0.14
+        "added": 5,
+        "removed": 7,
+        "same": 0.38
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T14:01:04.046Z"
+      "schema": 4,
+      "basis": {
+        "a": "1683296b0c47895f",
+        "b": "e305fffb14e70e8c",
+        "findings": "aaa272ef9dd93ddc",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T21:02:01.212Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Ziua devine facultativă: TVR și radioul nu mai trebuie să difuzeze emisiuni, iar drapelul în bernă dispare",
-      "summary": "Inițial, radioul și televiziunea publică erau obligate să difuzeze gratuit emisiuni, iar instituțiile publice să arboreze drapelul în bernă; acum totul, inclusiv finanțarea, e facultativ. Pentru cetățeni și firme legea rămâne fără costuri.",
+      "headline": "Televiziunea și radioul public nu mai sunt obligate să difuzeze emisiuni; drapelul în bernă a fost scos",
+      "summary": "Acum totul e facultativ: televiziunea și radioul public, numite corect, doar „pot” difuza emisiuni, obligația drapelului în bernă a dispărut, iar finanțarea „se poate” asigura. Pentru cetățeni și firme nu apar obligații sau costuri.",
       "changes": [
         {
-          "title": "Emisiunile la TVR și radio public devin facultative",
-          "text": "La art. 2 alin. (2), obligația de a difuza gratuit emisiuni tematice devine o posibilitate („pot difuza”). Televiziunea și radioul public sunt acum numite corect, ca în Legea nr. 41/1994.",
+          "title": "Emisiunile tematice la TVR și SRR devin facultative",
+          "text": "La art. 2 alin. (2), obligația de a difuza gratuit emisiuni devine posibilitate. Instituțiile sunt numite corect: Societatea Română de Televiziune și Societatea Română de Radiodifuziune.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 2 alin. (2)",
@@ -132,19 +149,19 @@
           "afterAbsent": false
         },
         {
-          "title": "Nu mai e obligatoriu drapelul în bernă",
-          "text": "A fost eliminat alin. (3) al art. 2. El obliga instituțiile publice să arboreze anual drapelul în bernă, fără corelare cu Legea nr. 75/1994 și fără să precizeze intervalul.",
-          "effect": "mai_bine",
+          "title": "Dispare obligația drapelului în bernă",
+          "text": "Alin. (3) al art. 2, care obliga instituțiile publice centrale și locale să arboreze drapelul în bernă, a fost scos. Nu mai rămâne nicio obligație în lege.",
+          "effect": "neutru",
           "major": true,
           "article": "art. 2 alin. (3)",
-          "before": "Drapelul național va fi arborat în bernă la instituțiile publice centrale și locale.",
+          "before": "(3) Drapelul național va fi arborat în bernă la instituțiile publice centrale și locale.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Finanțarea din bugete publice devine opțională",
-          "text": "La art. 3, finanțarea din bugetele centrale și locale nu se mai „asigură”, ci „se poate asigura”, doar din fonduri aprobate anual cu această destinație.",
+          "title": "Finanțarea din bugete devine opțională",
+          "text": "La art. 3, finanțarea manifestărilor „se poate asigura”, nu „se asigură”, din bugetele autorităților centrale și locale, doar din fondurile aprobate anual cu această destinație.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 3",
@@ -154,19 +171,8 @@
           "afterAbsent": false
         },
         {
-          "title": "Dispare mențiunea că statul a orchestrat represiunea",
-          "text": "La art. 1, scopul zilei nu mai spune că represiunea a fost „orchestrată de stat”. Schimbarea ține doar de formularea declarativă și nu atinge drepturi sau obligații.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 1",
-          "before": "cu scopul de a cinsti memoria victimelor represiunii violente orchestrate de stat în iunie 1990",
-          "after": "cu scopul de a cinsti memoria victimelor represiunii violente din iunie 1990",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Manifestările rămân facultative, cu formulare mai clară",
-          "text": "La art. 2 alin. (1), „sunt invitate să organizeze” devine „pot organiza”. Lista numește explicit instituțiile publice și unitățile de învățământ. Nu apare nicio obligație nouă.",
+          "title": "Manifestările rămân voluntare, cu o listă precizată",
+          "text": "La art. 2 alin. (1), „sunt invitate să organizeze” devine „pot organiza”. Lista include acum explicit instituțiile publice și unitățile de învățământ. Efectul rămâne același: nimic obligatoriu.",
           "effect": "neutru",
           "major": false,
           "article": "art. 2 alin. (1)",
@@ -174,38 +180,55 @@
           "after": "autoritățile și instituțiile publice, unitățile și instituțiile de învățământ, mass-media și organizațiile neguvernamentale pot organiza manifestări culturale, educative și comemorative",
           "beforeAbsent": false,
           "afterAbsent": false
+        },
+        {
+          "title": "Scos „orchestrate de stat” din scopul legii",
+          "text": "La art. 1, represiunea din iunie 1990 nu mai este descrisă ca orchestrată de stat. Este o schimbare de formulare politică, fără efecte juridice pentru cetățeni sau firme.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 1",
+          "before": "cu scopul de a cinsti memoria victimelor represiunii violente orchestrate de stat în iunie 1990",
+          "after": "cu scopul de a cinsti memoria victimelor represiunii violente din iunie 1990",
+          "beforeAbsent": false,
+          "afterAbsent": false
         }
       ],
       "remaining": {
-        "problems": [],
+        "problems": [
+          {
+            "text": "Eroare materială „Mineriađei”: denumirea zilei diferă de titlu și de art. 2",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Legea nu impune nicio măsură concretă; marcarea zilei depinde de voința fiecăruia",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Finanțarea nu e garantată, deci manifestările pot rămâne fără fonduri",
+            "major": false,
+            "article": "art. 3"
+          }
+        ],
         "good": [
           {
-            "text": "Ziua e doar comemorativă, nu zi liberă; angajatorii nu au costuri",
+            "text": "Zi de comemorare, nu zi liberă: fără costuri pentru angajatori, Codul muncii neschimbat",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Toate manifestările sunt facultative, fără obligații pentru instituții sau școli",
+            "text": "Nicio obligație sau sancțiune pentru cetățeni, firme ori instituții",
             "major": true,
-            "article": "art. 2 alin. (1)"
+            "article": "art. 2"
           },
           {
-            "text": "TVR și radioul public pot difuza emisiuni; independența editorială rămâne neatinsă",
-            "major": true,
-            "article": "art. 2 alin. (2)"
-          },
-          {
-            "text": "Cheltuielile publice sunt opționale, în limita fondurilor aprobate anual; nu cer surse noi",
+            "text": "Cheltuieli doar din fonduri aprobate anual cu destinație, impact bugetar neglijabil",
             "major": true,
             "article": "art. 3"
           },
           {
-            "text": "Nu incriminează negarea evenimentelor și nu numește vinovați; efect strict memorial",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Societățile publice de radio și televiziune sunt numite corect, ca în Legea 41/1994",
+            "text": "TVR și SRR numite corect; independența editorială a serviciului public e respectată",
             "major": false,
             "article": "art. 2 alin. (2)"
           }
@@ -214,12 +237,18 @@
       },
       "diff": {
         "added": 7,
-        "removed": 7,
+        "removed": 8,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T14:02:15.490Z"
+      "schema": 4,
+      "basis": {
+        "a": "e305fffb14e70e8c",
+        "b": "2dbfb645867a451c",
+        "findings": "0d7b615fb8f0fcc4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T21:02:42.592Z"
     }
   ]
 }

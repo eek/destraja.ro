@@ -1,22 +1,28 @@
 {
   "slug": "plx-30-2026",
   "billId": "Pl-x 30/2026",
-  "updatedAt": "2026-10-29T13:51:06.702Z",
+  "updatedAt": "2026-11-30T22:54:45.096Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/30/0/pl28.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Militarii și polițiștii nu mai returnează salariul primit la cursuri; cadrele SRI „apt limitat” nu mai sunt trecute în rezervă din acest motiv",
-      "summaryTlDr": "Lege benignă și favorabilă personalului din MAI, SRI, SPP și Poliție. Problemele sunt de redactare: excluderea salariilor de la restituire nu e scrisă expres, iar titlul indică alt alineat decât cel modificat.",
+      "plainTitle": "Polițiștii și militarii nu mai returnează salariul primit la cursuri; SRI își păstrează cadrele «apt limitat»",
+      "summaryTlDr": "Lege favorabilă polițiștilor și cadrelor militare din MAI, SRI și SPP, cu efect bugetar mic. Scoate salariul din sumele de restituit la plecarea înainte de termen și protejează cadrele SRI «apt limitat». Problemele sunt de redactare: titlul indică alt alineat decât cel modificat, iar excluderea salariului nu e scrisă expres.",
       "scores": {
         "agy": 2,
-        "claude": 3,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Militarii și polițiștii nu mai returnează salariul din timpul cursurilor; cadrele SRI „apt limitat” nu mai sunt trecute în rezervă pe acest motiv",
-      "summaryTlDr": "Lege benignă și favorabilă personalului: renunță la restituirea soldei sau a salariului încasat pe durata cursurilor și protejează cadrele SRI cu restricții medicale. Problemele țin de redactare: excluderea salariului rezultă doar din eliminarea unei sintagme, nu există normă tranzitorie, iar SPP rămâne în afara excepției pentru „apt limitat”.",
+      "plainTitle": "Militarii din MAI, SRI și SPP și polițiștii care pleacă înainte de termen nu mai returnează salariul primit la cursuri; cadrele SRI «apt limitat» pot rămâne în activitate",
+      "summaryTlDr": "Este o lege mică, favorabilă personalului: renunță la recuperarea salariilor plătite pe durata cursurilor și aliniază SRI cu MAI la regimul cadrelor «apt limitat». Riscurile sunt reduse și țin de redactare: lipsesc o excludere expresă a salariilor și normele tranzitorii.",
       "scores": {
         "agy": 2,
-        "claude": 3,
-        "codex": 2
-      }
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,55 +47,45 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a votat textul inițiatorului neschimbat; doar titlul indică acum corect art. 70 alin. (5)",
-      "summary": "Camera a votat textul inițiatorului fără schimbări de fond; doar titlul indică acum corect art. 70 alin. (5) din Statutul polițistului. Regulile despre restituirea cheltuielilor de școlarizare și despre cadrele SRI „apt limitat” rămân aceleași.",
+      "headline": "Camera a păstrat textul inițial; a corectat doar titlul, care trimitea greșit la alin. (3) în loc de (5)",
+      "summary": "Camera a adoptat proiectul fără schimbări de fond: cine rupe angajamentul ar restitui doar cheltuielile din timpul pregătirii, nu toate cheltuielile. S-a corectat doar trimiterea greșită din titlu (alin. 3 în loc de 5).",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Legea nu exclude expres solda; ordinele interne o pot include în continuare la restituire",
+            "text": "Excluderea salariului nu e scrisă expres; depinde de ordinele miniștrilor",
             "major": true,
             "article": "art. I pct. 1, art. II"
           },
           {
-            "text": "Nu se spune ce se întâmplă cu cadrul SRI dacă nu există post",
+            "text": "Lipsesc reguli tranzitorii pentru angajamente încălcate, recuperări și procese în curs",
             "major": true,
-            "article": "art. I pct. 2"
+            "article": null
           },
           {
-            "text": "Cadrele „apt limitat” din SPP și MApN pot fi trecute în continuare în rezervă",
+            "text": "Excepția privind clasarea «apt limitat» nu acoperă SPP, SIE, STS și MApN",
             "major": true,
-            "article": "art. I pct. 2"
-          },
-          {
-            "text": "Lipsește din lege procedura SRI de căutare a unui post compatibil",
-            "major": false,
             "article": "art. I pct. 2"
           }
         ],
         "good": [
           {
-            "text": "Dispare mențiunea expresă a drepturilor salariale din sumele de restituit",
+            "text": "Cine rupe angajamentul restituie doar cheltuielile din timpul pregătirii, nu toate",
             "major": true,
             "article": "art. I pct. 1, art. II"
           },
           {
-            "text": "Restituirea rămâne proporțională cu perioada rămasă de executat din angajament",
-            "major": true,
-            "article": "art. I pct. 1, art. II"
-          },
-          {
-            "text": "Efectul ajunge și la cadrele SRI și SPP, prin trimiterea legală existentă",
-            "major": true,
-            "article": "art. I pct. 1"
-          },
-          {
-            "text": "Cadrele SRI „apt limitat” nu mai pot fi trecute în rezervă pe acest motiv",
+            "text": "Cadrele SRI clasate «apt limitat» nu mai pot fi trecute în rezervă pe acest motiv",
             "major": true,
             "article": "art. I pct. 2"
           },
           {
-            "text": "Titlul indică acum corect art. 70 alin. (5) din Statutul polițistului",
+            "text": "Recuperarea sumelor rămâne prin acord sau prin instanța de contencios administrativ",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Titlul corectat: trimite acum la alin. (5) din Statutul polițistului",
             "major": false,
             "article": null
           }
@@ -95,13 +93,19 @@
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 6,
-        "same": 0.33
+        "added": 3,
+        "removed": 3,
+        "same": 0.73
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:50:50.233Z"
+      "schema": 4,
+      "basis": {
+        "a": "a853a6a671761b52",
+        "b": "171250a58f110c68",
+        "findings": "a4901d5b60e52393",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:46:47.276Z"
     }
   ]
 }

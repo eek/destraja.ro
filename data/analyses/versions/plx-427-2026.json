@@ -1,110 +1,118 @@
 {
   "slug": "plx-427-2026",
   "billId": "PL-x 427/2026",
-  "updatedAt": "2026-10-29T12:36:33.852Z",
+  "updatedAt": "2026-11-27T10:32:21.023Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L289FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
-      "riskLevel": "yellow",
-      "plainTitle": "Reguli noi și autorizare obligatorie pentru cine aduce muncitori străini în România",
-      "summaryTlDr": "Scopul e legitim și susținut de date: agențiile-fantomă și vizele de muncă folosite ca trambulină spre alte state există. Problema e forma: Guvernul a construit prin ordonanță de urgență un regim de licențiere cu putere discreționară largă, care va costa IMM-urile și poate lovi lucrătorii pentru faptele intermediarilor. Merită aprobată, dar cu amendamente.",
+      "riskScore": 7.7,
+      "riskLevel": "red",
+      "plainTitle": "Lucrătorii străini doar prin agenții autorizate: garanții mari, angajați legați 2 ani de agenție, viză de 300 €",
+      "summaryTlDr": "Abuzul pe care îl țintește e real: agenții fantomă, comisioane luate de la lucrători, vize folosite ca bilet spre Vest. Remediul mută însă povara pe firmele mici și pe lucrători: IMM-urile sunt obligate să plătească agenții care blochează 75.000 €, lucrătorul rămâne legat 2 ani de agenție, iar respingerea dosarului nu poate fi atacată în instanță.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
-        "codex": 4
-      }
+        "agy": 8,
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/20/7/se466.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Reguli noi pentru angajarea muncitorilor străini și pentru agențiile care îi aduc în România",
-      "summaryTlDr": "Scopul este legitim și bine documentat: doar 39% dintre străinii cu viză de muncă din 2025 aveau drept de ședere la final de an. Forma Senatului adaugă însă câteva capcane: discriminarea lucrătorilor din UE prin criteriul „50% cetățeni români”, un prag de 500.000 euro inaccesibil IMM-urilor și condiții de garanție contrare Directivei serviciilor.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Noile reguli pentru angajarea muncitorilor străini: agenții autorizate, garanții de zeci de mii de euro și o platformă unică",
+      "summaryTlDr": "Legea pune ordine reală într-o piață plină de abuzuri, dar construiește o barieră scumpă și restrictivă pentru agenții și angajatori. Modificările Senatului repară dreptul la instanță, însă adaugă o condiție de cetățenie care discriminează lucrătorii din UE și introduc sancțiuni care se suprapun.",
       "scores": {
-        "agy": 6,
-        "claude": 5,
-        "codex": 7
-      }
+        "agy": 7,
+        "claude": 6,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_riscant",
-      "headline": "Senatul lasă doar firmele mari, cu jumătate din angajați români, să depășească plafonul de străini",
-      "summary": "Senatul permite depășirea plafonului de străini doar firmelor cu 500.000 euro și cu jumătate din angajați români, ceea ce discriminează cetățenii UE. Orice amendă de securitate a muncii blochează autorizarea 24 de luni, mai mult decât o condamnare penală.",
+      "direction": "mai_putin_riscant",
+      "headline": "Respingerea cererii de angajare a străinilor poate fi acum contestată în instanță, în 30 de zile",
+      "summary": "Acum respingerea cererii poate fi atacată în instanță, iar firmele mari pot depăși plafonul de străini. Apar însă pierderea autorizării la semnalări secrete și amenzi suprapuse. Restricțiile de bază de la început rămân.",
       "changes": [
         {
-          "title": "Excepția de la plafon cere jumătate angajați români",
-          "text": "Art. 6 alin. (8) lit. b), nou: plafonul de străini poate fi depășit doar dacă cel puțin 50% din salariații cu normă întreagă sunt români; un angajat din alt stat UE contează împotrivă (discriminare).",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 6 alin. (8) lit. b)",
-          "before": null,
-          "after": "cel puțin 50% dintre angajații cu care are încheiate contracte individuale de muncă cu normă întreagă înregistrate în REGES-ON LINE la momentul depunerii ofertei ferme de locuri de muncă sunt cetățeni români.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Orice amendă de protecția muncii blochează autorizarea 24 luni",
-          "text": "Art. 12 alin. (1) lit. f) și g): o singură amendă pentru securitatea muncii blochează autorizarea 24 de luni, iar o condamnare definitivă, chiar pentru angajarea victimelor traficului, doar 12 luni.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 12 alin. (1) lit. f) și g)",
-          "before": null,
-          "after": "în ultimele 24 de luni, anterioare datei formulării cererii de autorizare, să nu fi fost sancționat cu amendă pentru încălcări ale normelor privind sănătatea și securitatea în muncă",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Firmele mari pot depăși plafonul de străini",
-          "text": "Art. 6 alin. (8) lit. a) și alin. (9), noi: plafonul poate fi depășit cu minimum 500.000 euro „certe, lichide, exigibile”, oricâți străini s-ar angaja; IMM-urile rămân practic la plafon.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 6 alin. (8) lit. a) și alin. (9)",
-          "before": null,
-          "after": "demonstrează viabilitate financiară prin încărcarea în platforma electronică a dovezii deținerii unei linii de credit, a scrisorii de bonitate bancară sau a unei disponibilități de fonduri neangajate în valoare de minimum 500.000 euro",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Agenția e scutită de costul întoarcerii în două cazuri",
-          "text": "Art. 39 alin. (1) lit. j) pct. (iii): agenția nu plătește întoarcerea străinului dacă acesta a refuzat nejustificat două oferte în 90 de zile sau dacă i-a expirat contractul pe durată determinată.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 39 alin. (1) lit. j) pct. (iii)",
-          "before": null,
-          "after": "contractul individual de muncă al străinului a încetat de drept ca urmare a expirării duratei determinate",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Respingerea cererii poate fi atacată în instanță",
-          "text": "Art. 45 pct. 25: respingerea cererii unice se comunică în scris, cu condițiile neîndeplinite, și poate fi atacată în contencios în 30 de zile; contestația nu suspendă respingerea.",
+          "title": "Respingerea cererii poate fi contestată în instanță",
+          "text": "Respingerea cererii unice se comunică în scris, cu condițiile neîndeplinite, și poate fi atacată în contencios administrativ în 30 de zile. Inițial nu exista nicio cale de contestare.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 45 pct. 25",
+          "article": "art. 44 alin. (13) din OUG 194/2002 (art. unic pct. 16)",
           "before": null,
           "after": "Decizia poate fi contestată la instanța de contencios administrativ competentă, în condițiile Legii nr.554/2004, cu modificările și completările ulterioare, în termen de 30 de zile de la comunicare.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Amenzi pentru agenții, pe fiecare străin plasat",
-          "text": "Art. 42 alin. (3): amenzile pentru agenții se aplică pentru fiecare lucrător străin plasat, iar noile lit. c) și d) prevăd amenzi de 5.000-10.000 lei.",
+          "title": "Plafonul de străini poate fi depășit, cu condiții",
+          "text": "Firmele pot angaja mai mulți străini decât media salariaților de anul trecut doar cu 500.000 € liberi de sarcini și minimum 50% salariați români. Ajută doar firmele mari, iar cetățenii UE nu contează.",
           "effect": "mai_bine",
+          "major": true,
+          "article": "art. 6 alin. (8)-(9)",
+          "before": null,
+          "after": "(8) Prin excepție de la prevederile alin.(6), angajatorul poate încheia contracte individuale de muncă cu un număr de străini care poate depăși numărul mediu de salariați înregistrat în anul anterior, dacă:",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Interdicție pe termen nedeterminat pentru angajatori semnalați",
+          "text": "Angajatorul pierde pe termen nedeterminat dreptul la autorizare și când e incidentă art. 12 alin. (1) lit. j): asociați sau administratori semnalați de serviciile de informații, fără motive comunicate.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 19 alin. (1) lit. d)",
+          "before": null,
+          "after": "d) pe o perioadă nedeterminată, atunci când străinii angajați s-au aflat în situații de exploatare sau când este incidentă situația prevăzută la art.12 alin.(1) lit.j);",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amenzi rescrise, aceeași faptă sancționată de două ori",
+          "text": "Acum apar amenzi de 5.000-10.000 lei, unele pentru fiecare lucrător. Refuzul accesului controlului (art. 39 alin. 1 lit. i) apare și la lit. c), și la lit. d), așa că nu e clar ce amendă se aplică.",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. 42 alin. (3)",
           "before": null,
-          "after": "c) de la 5.000 lei la 10.000 lei, pentru fiecare lucrător străin plasat:",
+          "after": "(ii) încălcarea prevederilor art. 18 lit. f) și art. 39 alin. (1) lit. i).",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Agenția scapă de costul întoarcerii în două cazuri",
+          "text": "Agenția nu mai plătește întoarcerea străinului dacă el refuză nejustificat două oferte în 90 de zile sau dacă contractul pe durată determinată a expirat. Nu e clar cine decide că refuzul e nejustificat.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 39 alin. (1) lit. j) pct. (iii)",
+          "before": null,
+          "after": "1. agenția a prezentat străinului cel puțin două oferte conforme în termen de 90 de zile și străinul a refuzat ofertele în mod nejustificat, refuzul fiind consemnat în scris",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Vechile reguli pentru unele vize, până la 7 august",
+          "text": "Cererile de viză de muncă depuse până la 7 august 2026 de profesori, artiști, șefi de filiale, angajați ceruți de stat sau sezonieri din Moldova, Ucraina și Serbia urmează legislația veche.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 49 alin. (4¹)",
+          "before": null,
+          "after": "până la data de 7 august 2026, vor fi primite, procesate și examinate potrivit legislației aplicabile anterior intrării în vigoare a prezentei ordonanțe de urgență, în cazul următoarelor categorii de străini:",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -112,94 +120,104 @@
       "remaining": {
         "problems": [
           {
-            "text": "Excepția de la plafon cere 50% salariați români; cetățenii UE contează împotrivă",
+            "text": "Fără agenție angajează doar firmele cu 50 salariați, 24 luni și străini anteriori",
             "major": true,
-            "article": "art. 6 alin. (8) lit. b)"
+            "article": "art. 10, art. 12 alin. (1) lit. c)-e)"
           },
           {
-            "text": "Prag fix de 500.000 euro: IMM-urile rămân blocate la plafonul de străini",
+            "text": "Numărul de străini plafonat la media salariaților de anul trecut; firmele noi practic blocate",
             "major": true,
-            "article": "art. 6 alin. (8) lit. a)"
+            "article": "art. 6 alin. (6)"
           },
           {
-            "text": "Cerința „certă, lichidă, exigibilă” face greu de folosit linia de credit și scrisoarea bancară",
+            "text": "Peste plafon: 500.000 € liberi și jumătate salariați români; cetățenii UE nu contează",
             "major": true,
-            "article": "art. 6 alin. (9)"
+            "article": "art. 6 alin. (8)-(9)"
           },
           {
-            "text": "Orice amendă de securitate a muncii blochează 24 luni, condamnarea penală doar 12",
+            "text": "Garanții blocate: 75.000 € pentru agenții, 1.000 € pe lucrător pentru angajatori",
             "major": true,
-            "article": "art. 12 alin. (1) lit. f) și g)"
+            "article": "art. 13, art. 25"
           },
           {
-            "text": "Agenția nu plătește întoarcerea străinului la expirarea contractului pe durată determinată",
+            "text": "2.000 € pentru fiecare străin îndepărtat, fără termen și fără vreo vină",
+            "major": true,
+            "article": "art. 14, art. 26"
+          },
+          {
+            "text": "Asociații și administratorii agențiilor trebuie să fie cetățeni UE, SEE sau elvețieni",
+            "major": true,
+            "article": "art. 24 alin. (1) lit. e)"
+          },
+          {
+            "text": "Excludere pe viață pentru orice fost acționar al unei agenții cu autorizația retrasă",
+            "major": true,
+            "article": "art. 24 alin. (1) lit. j)"
+          },
+          {
+            "text": "Lucrătorul nu poate schimba angajatorul 6 luni, apoi, până la 2 ani, doar prin agenție",
+            "major": true,
+            "article": "art. 40 alin. (2)-(4)"
+          },
+          {
+            "text": "Dacă pleacă înainte de 6 luni, lucrătorul poate datora cursul, cazarea, transportul",
+            "major": true,
+            "article": "art. 40 alin. (9)"
+          },
+          {
+            "text": "Autorizarea se pierde pe termen nedeterminat la semnalări secrete, fără motive comunicate",
+            "major": true,
+            "article": "art. 19 alin. (1) lit. d), art. 12 alin. (1) lit. j)"
+          },
+          {
+            "text": "Aceeași faptă, blocarea controlului, sancționată în mai multe locuri; amenda e incertă",
+            "major": true,
+            "article": "art. 42 alin. (2)-(3)"
+          },
+          {
+            "text": "Agenția scapă de costul întoarcerii la refuz «nejustificat» al ofertelor, criteriu neclar",
             "major": true,
             "article": "art. 39 alin. (1) lit. j) pct. (iii)"
           },
           {
-            "text": "Autorizare obligatorie nouă pentru agențiile de plasare, barieră de intrare pe piață",
-            "major": true,
-            "article": "art. 24-27"
-          },
-          {
-            "text": "Angajatorii de străini au nevoie de autorizare, pe lângă avizul de muncă",
-            "major": true,
-            "article": "art. 12-15"
-          },
-          {
-            "text": "Legea nu rezolvă blocajul principal: așteptarea de 9-12 luni pentru vize",
+            "text": "Contradicție cu OUG 194/2002, care permite schimbarea angajatorului prin demisie după 6 luni",
             "major": false,
-            "article": null
+            "article": "art. 40, art. 56 alin. (13) din OUG 194/2002"
           },
           {
-            "text": "Contestația în instanță nu suspendă respingerea cererii unice",
+            "text": "Toți asociații și acționarii trebuie să semneze declarații cu semnătură electronică calificată",
             "major": false,
-            "article": "art. 45 pct. 25"
-          },
-          {
-            "text": "Motivarea folosește cifra de 39%, care poate supraestima migrația secundară",
-            "major": false,
-            "article": null
+            "article": "art. 15 alin. (2), art. 27 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Respingerea cererii unice se comunică motivat și poate fi atacată în instanță",
+            "text": "Respingerea cererii unice e motivată în scris și poate fi contestată în instanță",
             "major": true,
-            "article": "art. 45 pct. 25"
+            "article": "art. 44 alin. (13) din OUG 194/2002"
           },
           {
-            "text": "Angajatorul care exploatează străini e blocat pe perioadă nedeterminată",
+            "text": "Plafonul de străini poate fi depășit, prin excepție, de firmele solide financiar",
             "major": true,
-            "article": "art. 19 alin. (1) lit. d)"
+            "article": "art. 6 alin. (8)"
           },
           {
-            "text": "Amenzile pentru agenții cresc cu numărul de străini plasați",
+            "text": "Unele vize de muncă cerute până la 7 august 2026 urmează vechile reguli",
             "major": true,
-            "article": "art. 42 alin. (3)"
+            "article": "art. 49 alin. (4¹)"
           },
           {
-            "text": "Garanția poate fi depusă și prin scrisoare de garanție bancară",
-            "major": true,
-            "article": "art. 15 alin. (2) și art. 27 alin. (2)"
-          },
-          {
-            "text": "Agenția suportă, ca regulă, costul întoarcerii străinului în țara de origine",
+            "text": "Agenția nu plătește întoarcerea străinului când contractul pe durată determinată expiră",
             "major": true,
             "article": "art. 39 alin. (1) lit. j) pct. (iii)"
           },
           {
-            "text": "Lista ocupațiilor deficitare se actualizează semestrial, cu avizul CES",
+            "text": "Lista ocupațiilor deficitare se actualizează semestrial, cu avizul Consiliului Economic și Social",
             "major": false,
             "article": "art. 1 alin. (4)"
           },
           {
-            "text": "Unele categorii de străini păstrează regulile vechi la vize depuse până la 7 august",
-            "major": false,
-            "article": "art. 49 alin. (4¹)"
-          },
-          {
-            "text": "Agențiile au 60 de zile să refacă garanția, altfel riscă suspendarea",
+            "text": "Garanția executată a agenției poate fi reîntregită în 60 de zile",
             "major": false,
             "article": "art. 26 alin. (9)"
           }
@@ -207,13 +225,19 @@
         "partial": false
       },
       "diff": {
-        "added": 58,
+        "added": 75,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:36:33.852Z"
+      "schema": 4,
+      "basis": {
+        "a": "11ed9079a77a753b",
+        "b": "c1b6f200e669f753",
+        "findings": "7fd3118bf5d85df9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:04:45.311Z"
     }
   ]
 }

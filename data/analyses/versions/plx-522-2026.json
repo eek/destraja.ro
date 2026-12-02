@@ -1,7 +1,7 @@
 {
   "slug": "plx-522-2026",
   "billId": "Pl-x 522/2026",
-  "updatedAt": "2026-11-17T09:29:24.067Z",
+  "updatedAt": "2026-11-30T18:25:53.861Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/500/20/2/pl603.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Legea care vrea să reducă lemnele și cărbunele din încălzire: programe voluntare de înlocuire a sobelor și reguli stricte pentru lemnul de foc",
-      "summaryTlDr": "Obiectivul este legitim și programele de înlocuire sunt voluntare, deci nimeni nu e obligat să-și schimbe soba. Problema reală este art. 3 alin. (3): orice vânzător de lemn pentru energie, fără prag și fără perioadă de tranziție, trebuie să livreze doar biomasă „sustenabilă”, definită vag. Asta poate scumpi lemnul de foc pentru gospodării.",
+      "plainTitle": "Încălzirea verde: reguli pentru lemne, programe de schimbat sobe și termoficare",
+      "summaryTlDr": "Lege-cadru cerută de PNRR, în mare utilă și fără obligația de a-ți schimba soba. Problemele sunt la margini: oricine vinde lemne de foc trebuie să vândă doar biomasă „sustenabilă”, fără prag și fără să se spună cum se dovedește, iar amenzile pentru rapoarte netrimise sunt mai mari decât cele pentru fapta propriu-zisă.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 5,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl522_cd522_26_form_compl.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Mai puțin lemn și cărbune la încălzire: biomasă certificată pentru centralele mari și programe voluntare de schimbat sobele",
-      "summaryTlDr": "Este o lege de mediu în mare parte utilă, cerută de jalonul 128 din PNRR, și nu obligă pe nimeni să-și schimbe soba. Problemele sunt la art. 3. Obligațiile pe biomasă se aplică din prima zi, fără tranziție. În plus, alin. (3) îi prinde și pe micii vânzători de lemne de foc, fiindcă nu are niciun prag.",
+      "plainTitle": "Încălzire mai curată: biomasă doar certificată, programe voluntare de schimbare a sobelor și noi reguli pentru termoficare",
+      "summaryTlDr": "Este un cadru util, cerut de jalonul 128 din PNRR, iar înlocuirea sobelor rămâne explicit voluntară. Totuși, legea impune pe loc, fără perioadă de tranziție, obligații de sustenabilitate tuturor vânzătorilor de lemn de foc, amendează primăriile din bani publici și facilitează trecerea integrală a creșterilor de cost în facturile la căldură.",
       "scores": {
         "agy": 5,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.senat.ro/legis/PDF/2026/26L462FS.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Lege pentru încălzire mai curată: lemn doar din surse verificate și bani pentru schimbarea sobelor vechi",
-      "summaryTlDr": "Legea e în mare parte utilă și necesară (jalonul 128 din PNRR și RED III), iar înlocuirea sobelor este voluntară. Riscurile vin din obligațiile privind biomasa, care se aplică imediat și fără perioadă de tranziție, din definiții vagi și din trimiteri interne incoerente.",
+      "plainTitle": "Încălzire mai curată: biomasă doar «sustenabilă», sobe înlocuite voluntar, termoficarea mai protejată",
+      "summaryTlDr": "Lege-cadru PNRR utilă în intenție, care nu obligă nicio gospodărie să-și schimbe soba. Problemele sunt altele: impune imediat, fără perioadă de tranziție, reguli vagi și amenzi tuturor comercianților de lemn energetic, are o contravenție scrisă pe jumătate și protejează termoficarea prin recuperarea integrală a pierderilor și prin «zone unitare» nedefinite. Risc mediu, nu catastrofal.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
-        "codex": 4
-      }
+        "agy": 5,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,12 +65,12 @@
       "from": "initiator",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Amenzile pentru biomasă și rapoarte s-au redus la jumătate, dar a dispărut garanția încălzirii individuale",
-      "summary": "Amenzile pentru firme s-au redus la jumătate, iar termenul pentru contoare în blocuri s-a amânat până în 2030. Nu mai apare însă precizarea că zonele unitare de încălzire nu afectează dreptul oamenilor de a folosi soluții individuale.",
+      "headline": "Amenzile scad la jumătate, dar dispare garanția încălzirii individuale în zonele unitare",
+      "summary": "Acum toate amenzile sunt la jumătate, inclusiv pentru micii vânzători de lemne și pentru primării, iar contoarele din blocuri au termen până în 2030. A dispărut însă precizarea că zonele unitare de termoficare nu afectează dreptul la încălzire individuală.",
       "changes": [
         {
-          "title": "Amenzile pentru biomasă și rapoarte, reduse la jumătate",
-          "text": "Toate amenzile de la art. 5 alin. (2) au fost înjumătățite. De exemplu, pentru furnizarea de biomasă nesustenabilă, amenda era inițial 15.000–30.000 lei și acum este 7.500–15.000 lei.",
+          "title": "Toate amenzile scad la jumătate",
+          "text": "Art. 5 alin. (2): amenzile se înjumătățesc. Vânzătorii de lemne riscă acum 7.500–15.000 lei, nu 15.000–30.000, iar primăriile 20.000–40.000 lei. Raportul netrimis rămâne mai scump decât fapta de fond.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 5 alin. (2)",
@@ -74,32 +80,21 @@
           "afterAbsent": false
         },
         {
-          "title": "Dispare garanția dreptului la încălzire individuală",
-          "text": "Inițial, art. 8 modifica definiția zonei unitare de încălzire din Legea 325/2006 și preciza că aceasta nu afectează soluțiile individuale ale consumatorilor. Modificarea a fost scoasă.",
+          "title": "Dispare garanția încălzirii individuale în zonele unitare",
+          "text": "Inițial, noua definiție a zonei unitare de încălzire din Legea 325/2006 spunea că zona nu afectează dreptul consumatorului la soluții individuale și nici concesiunile de gaze. Modificarea a fost scoasă.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 8 (Legea nr. 325/2006, art. 5 pct. 37)",
+          "article": "art. 8 (art. 5 pct. 37 din Legea nr. 325/2006)",
           "before": "Stabilirea zonei unitare nu aduce atingere dreptului consumatorului final de a utiliza soluții individuale de încălzire.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Contoarele în blocuri devin obligatorii abia din 2030",
-          "text": "Termenul pentru montarea contoarelor în condominiile racordate la termoficare se amână de la 31 decembrie 2027 la 31 decembrie 2030.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 7 pct. 2",
-          "before": "este obligatorie montarea contoarelor până la data de 31 decembrie 2027 pentru individualizarea consumurilor de energie pentru încălzire/răcire și apă caldă la nivelul fiecărui apartament sau spațiu cu altă destinație.",
-          "after": "este obligatorie montarea contoarelor până la data de 31 decembrie 2030 pentru individualizarea consumurilor de energie pentru încălzire/răcire și apă caldă la nivelul fiecărui apartament sau spațiu cu altă destinație.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "O prevedere din legea termoficării, suspendată până în 2030",
-          "text": "Art. 11 alin. (4) este nou și suspendă art. 47 alin. (3) din Legea 325/2006 până la 31 decembrie 2030. Textul nu spune ce prevede articolul suspendat.",
+          "title": "Regulă din legea termoficării suspendată până în 2030",
+          "text": "Art. 11 alin. (4) este nou: aplicarea art. 47 alin. (3) din Legea 325/2006 se suspendă până la 31 decembrie 2030. Proiectul nu spune ce prevede acea dispoziție, deci efectul nu reiese din text.",
           "effect": "neutru",
-          "major": false,
+          "major": true,
           "article": "art. 11 alin. (4)",
           "before": null,
           "after": "(4) Se suspendă aplicarea prevederilor art. 47 alin. (3) din Legea serviciului public de alimentare cu energie termică nr. 325/2006, republicată în Monitorul Oficial al României, Partea I, nr. 217 din 16 martie 2023, cu completările ulterioare, până la data de 31 decembrie 2030.",
@@ -107,19 +102,30 @@
           "afterAbsent": false
         },
         {
-          "title": "Pierderile din rețele nu mai depind de audit energetic",
-          "text": "A fost scoasă modificarea art. 43 alin. (6) din Legea 325/2006. Aceasta lega pierderile recunoscute în tarifele de termoficare de un audit energetic autorizat.",
-          "effect": "neutru",
+          "title": "Contoarele din blocuri, amânate până în 2030",
+          "text": "Art. 7 pct. 2: termenul de montare a contoarelor individuale în blocurile racordate la termoficare se mută de la 31 decembrie 2027 la 31 decembrie 2030.",
+          "effect": "mai_bine",
           "major": false,
-          "article": "art. 8 (Legea nr. 325/2006, art. 43 alin. (6))",
-          "before": "(6) Pierderile reale de energie termică în rețele termice luate în calcul la aprobarea tarifelor pentru serviciul de transport și distribuție a energiei termice se determină pe baza auditului energetic realizat de o persoană fizică sau juridică autorizată în conformitate cu prevederile legii;",
+          "article": "art. 7 pct. 2",
+          "before": "este obligatorie montarea contoarelor până la data de 31 decembrie 2027 pentru individualizarea consumurilor de energie",
+          "after": "este obligatorie montarea contoarelor până la data de 31 decembrie 2030 pentru individualizarea consumurilor de energie",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispare auditul pentru pierderile din rețea incluse în tarif",
+          "text": "Inițial, pierderile reale din rețelele termice luate în calcul la tarifele de transport și distribuție urmau să fie stabilite prin audit energetic autorizat (art. 43 alin. 6). Prevederea a fost scoasă.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. 8 (art. 43 alin. (6) din Legea nr. 325/2006)",
+          "before": "(6) Pierderile reale de energie termică în rețele termice luate în calcul la aprobarea tarifelor pentru serviciul de transport și distribuție a energiei termice se determină pe baza auditului energetic realizat de o persoană fizică sau juridică autorizată",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Regulile programelor de sprijin, aprobate de patru ministere",
-          "text": "Cadrul metodologic pentru programele de sprijin se aprobă acum prin ordin comun al patru miniștri. Inițial îl aproba doar ministrul investițiilor.",
+          "title": "Metodologia programelor, aprobată de patru miniștri împreună",
+          "text": "Art. 10 alin. (1): cadrul metodologic al programelor de sprijin se aprobă acum prin ordin comun al patru miniștri, nu doar de ministrul investițiilor. Termenul rămâne 31 august 2026.",
           "effect": "neutru",
           "major": false,
           "article": "art. 10 alin. (1)",
@@ -132,101 +138,101 @@
       "remaining": {
         "problems": [
           {
-            "text": "Orice vânzător de biomasă, inclusiv micile depozite de lemne, poate furniza doar biomasă sustenabilă",
+            "text": "Micii vânzători de lemne de foc trebuie să respecte criterii gândite pentru instalații mari",
             "major": true,
-            "article": "art. 3 alin. (3)"
+            "article": "art. 3 alin. (3), art. 2 lit. b)"
           },
           {
-            "text": "Definiția biomasei sustenabile amestecă criterii vagi cu trimiteri legale, deci e imprevizibilă",
+            "text": "Obligațiile privind biomasa se aplică imediat, fără perioadă de tranziție pentru contracte",
             "major": true,
-            "article": "art. 2 lit. b)"
+            "article": "art. 3 alin. (1) și (3), art. 11"
           },
           {
-            "text": "Instalațiile trebuie să folosească biomasă certificabilă, furnizorii livrează doar biomasă sustenabilă",
+            "text": "Raport anual la patru autorități, cu verificare de terț acreditat, inclusiv pentru autoconsum",
             "major": true,
-            "article": "art. 3 alin. (1), (3)"
+            "article": "art. 3 alin. (2), (4)–(6)"
           },
           {
-            "text": "Obligațiile privind biomasa se aplică imediat, fără perioadă de tranziție",
+            "text": "Raportul netrimis se amendează mai aspru decât folosirea biomasei necertificabile",
             "major": true,
-            "article": "art. 3 alin. (1), (3)"
+            "article": "art. 5 alin. (2)"
           },
           {
-            "text": "Zonele unitare cu o singură soluție de încălzire nu mai garantează explicit opțiunea individuală",
+            "text": "Primăriile pot fi amendate cu 20.000–40.000 lei, plătiți din bani publici locali",
+            "major": true,
+            "article": "art. 5 alin. (1) lit. d), alin. (7)"
+          },
+          {
+            "text": "Zone unitare cu o singură soluție centralizată, fără garanția încălzirii individuale",
             "major": true,
             "article": "art. 7 pct. 4 (art. 14¹ alin. (3) lit. b))"
           },
           {
-            "text": "Finanțarea programelor nu are o sumă garantată, depinde de limitele bugetare",
-            "major": true,
+            "text": "Țintele de înlocuire nu au o sumă alocată, doar fonduri în limitele aprobate",
+            "major": false,
             "article": "art. 4 alin. (12)"
           },
           {
-            "text": "Primul raport anual poate acoperi o perioadă anterioară intrării în vigoare",
+            "text": "În programe, centrala nouă pe lemne e permisă doar dacă primăria constată lipsa alternativelor",
             "major": false,
-            "article": "art. 3 alin. (4)"
+            "article": "art. 4 alin. (3)"
           },
           {
-            "text": "Același raport trebuie trimis la patru instituții, cu verificare obligatorie de la terț",
-            "major": false,
-            "article": "art. 3 alin. (4)-(6)"
-          },
-          {
-            "text": "Termenul pentru metodologie, 31 august 2026, a trecut deja",
+            "text": "Termenul de 31 august 2026 pentru metodologia programelor a trecut deja",
             "major": false,
             "article": "art. 10 alin. (1)"
-          },
-          {
-            "text": "Suspendarea art. 47 alin. (3) din Legea 325/2006 nu este explicată în text",
-            "major": false,
-            "article": "art. 11 alin. (4)"
           }
         ],
         "good": [
           {
-            "text": "Înlocuirea sobelor și centralelor este voluntară, iar folosirea lor nu este interzisă",
+            "text": "Participarea la programele de înlocuire e voluntară, doar la cererea deținătorului",
             "major": true,
-            "article": "art. 4 alin. (6), (13)"
+            "article": "art. 4 alin. (6)"
           },
           {
-            "text": "Obligația de biomasă certificabilă vizează doar instalațiile de peste 7,5 MW, respectiv 2 MW",
+            "text": "Legea nu interzice instalațiile existente, nici pe cele pe lemne",
             "major": true,
-            "article": "art. 3 alin. (1)"
+            "article": "art. 4 alin. (13)"
           },
           {
-            "text": "Amenzi mai mici, individualizate după gravitate și proporționalitate",
+            "text": "Amenzile sunt la jumătate față de forma inițiatorului",
             "major": true,
-            "article": "art. 5 alin. (2), (8)"
+            "article": "art. 5 alin. (2)"
           },
           {
-            "text": "Operatorii de termoficare își recuperează integral pierderile din creșterea costurilor variabile",
-            "major": true,
-            "article": "art. 8 pct. 11 (art. 43 alin. (11))"
-          },
-          {
-            "text": "Contoarele individuale în blocuri devin obligatorii abia din 2030",
+            "text": "Contoare în blocuri până în 2030, repartitoare unde contoarele nu sunt fezabile",
             "major": false,
             "article": "art. 7 pct. 2"
           },
           {
-            "text": "Deșeurile municipale și industriale sunt excluse din obligațiile privind biomasa",
+            "text": "Plata a jumătate din minimul amenzii în 15 zile și individualizarea sancțiunii",
+            "major": false,
+            "article": "art. 5 alin. (3), (8)"
+          },
+          {
+            "text": "Deșeurile municipale și industriale sunt excluse de la obligațiile privind biomasa",
             "major": false,
             "article": "art. 3 alin. (8)"
           },
           {
-            "text": "Raportările se fac pe platformele existente, fără dublarea obligațiilor",
+            "text": "Raportările folosesc platformele existente, fără dublarea obligațiilor",
             "major": false,
             "article": "art. 4 alin. (14)"
           },
           {
-            "text": "Contractele și planurile existente rămân valabile până la expirare",
+            "text": "Ținte clare: 50.000, 100.000 și 250.000 de unități înlocuite până în 2040",
             "major": false,
-            "article": "art. 11 alin. (1)"
+            "article": "art. 4 alin. (5)"
           },
           {
-            "text": "Amenda se poate plăti la jumătate din minim în 15 zile",
+            "text": "Planuri corective obligatorii când autoritățile rămân în urmă cu țintele",
             "major": false,
-            "article": "art. 5 alin. (3)"
+            "article": "art. 4 alin. (10)–(11)"
+          },
+          {
+            "text": "Contractele și planurile în vigoare rămân aplicabile până la expirare",
+            "major": false,
+            "article": "art. 11 alin. (1)"
           }
         ],
         "partial": false
@@ -238,31 +244,26 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-17T09:28:30.624Z"
+      "basis": {
+        "a": "36abbc973f9daeee",
+        "b": "9a6611b3c698a1d9",
+        "findings": "199400534d5337a5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:33:29.875Z"
     },
     {
       "from": "camera",
       "to": "senat",
-      "direction": "la_fel",
-      "headline": "Fondul legii rămâne același; acum lipsește doar mențiunea explicită a plății a jumătate din amendă",
-      "summary": "Forma adoptată de Senat păstrează aceleași obligații pentru biomasă, rapoarte și amenzi. Schimbările sunt mai ales de redactare. Plata a jumătate din minimul amenzii nu mai e scrisă în lege, dar rămâne posibilă prin OG 2/2001, care se aplică în continuare.",
+      "direction": "mai_riscant",
+      "headline": "Amenda de 25.000–40.000 lei pentru rapoarte nu mai precizează ce rapoarte; restul regulilor rămân",
+      "summary": "Obligațiile și amenzile pentru biomasă rămân aceleași, dar acum amenda de 25.000–40.000 lei pentru rapoarte nu mai spune ce rapoarte vizează, deci firmele nu știu exact pentru ce pot fi amendate. Restul schimbărilor nu modifică regulile de fond.",
       "changes": [
         {
-          "title": "Plata a jumătate din amendă nu mai e scrisă",
-          "text": "Art. 5 nu mai spune explicit că amenda se poate plăti la jumătate din minim în 15 zile. Rămâne trimiterea generală la OG 2/2001, care prevede același drept.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 5 alin. (3)",
-          "before": "(3) Contravenientul poate achita, în termen de cel mult 15 zile de la data înmânării sau comunicării procesului-verbal, jumătate din minimul amenzii prevăzute de actul normativ, agentul constatator făcând mențiune despre această posibilitate în procesul-verbal.",
-          "after": "(3) Contravențiilor prevăzute la alin. (1) le sunt aplicabile dispozițiile Ordonanței Guvernului nr. 2/2001 privind regimul juridic al contravențiilor, aprobată cu modificări și completări prin Legea nr. 180/2002, cu modificările și completările ulterioare.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Contravenția pentru rapoarte a pierdut trimiterea la articol",
-          "text": "La art. 5 alin. (1) lit. c) textul se oprește la „prevăzute”, fără trimitere la art. 3 alin. (4). Pare o eroare de redactare, dar face neclară fapta sancționată.",
+          "title": "Amenda pentru rapoarte nu mai spune ce rapoarte",
+          "text": "Fapta amendată cu 25.000–40.000 lei își pierde trimiterea la art. 3 alin. (4): textul se oprește la „prevăzute”, deci nu reiese ce rapoarte sunt vizate și cine răspunde. Pare o scăpare de redactare.",
           "effect": "mai_rau",
-          "major": false,
+          "major": true,
           "article": "art. 5 alin. (1) lit. c)",
           "before": "c) netransmiterea rapoartelor privind durabilitatea biomasei forestiere prevăzute la art. 3 alin. (4);",
           "after": "c) netransmiterea rapoartelor privind durabilitatea biomasei forestiere prevăzute",
@@ -270,22 +271,44 @@
           "afterAbsent": false
         },
         {
-          "title": "Biomasa nu mai e dată ca exemplu de tehnologie emergentă",
-          "text": "În definiția tehnologiilor emergente din Legea 325/2006 au dispărut exemplele „solar, geotermal, biomasă”. Lista rămâne deschisă („fără a se limita la”).",
+          "title": "Dispare mențiunea despre plata a jumătate din minim",
+          "text": "Alineatul care permitea plata a jumătate din minimul amenzii în 15 zile e scos. Rămâne trimiterea la OG 2/2001, regula generală a contravențiilor, care prevede aceeași posibilitate.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 8 pct. 3",
+          "article": "art. 5 alin. (3)",
+          "before": "(3) Contravenientul poate achita, în termen de cel mult 15 zile de la data înmânării sau comunicării procesului-verbal, jumătate din minimul amenzii prevăzute de actul normativ, agentul constatator făcând mențiune despre această posibilitate în procesul-verbal.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Planul local de încălzire: precizat pragul de 20.000 locuitori",
+          "text": "Textul precizează că pragul de 20.000 de locuitori privește unitatea administrativ-teritorială, nu autoritatea; atribuțiile (plan local de încălzire, zone unitare) rămân aceleași.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 7 pct. 4 (art. 14¹ alin. (3) din Legea nr. 121/2014)",
+          "before": "(3) În vederea decarbonizării sectorului de încălzire și răcire, autoritățile administrației publice locale cu cel puțin 20.000 de locuitori au următoarele atribuții:",
+          "after": "(3) În vederea decarbonizării sectorului de încălzire și răcire, autoritățile administrației publice locale ale unităților administrativ-teritoriale cu cel puțin 20.000 de locuitori au următoarele atribuții:",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Biomasa nu mai e numită între tehnologiile emergente",
+          "text": "În definiția tehnologiilor emergente din Legea nr. 325/2006, exemplele „solar, geotermal, biomasă” devin „surse regenerabile de energie”; lista rămâne deschisă.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 8 pct. 3 (pct. 50 lit. e))",
           "before": "e) integrarea surselor regenerabile (solar, geotermal, biomasă);",
           "after": "e) integrarea surselor regenerabile de energie;",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Spitalele și școlile nu mai sunt numite explicit",
-          "text": "Obligația primăriilor de a racorda clădirile publice la termoficare nu mai dă exemple. Spitalele și școlile rămân incluse, fiind instituții publice.",
+          "title": "Scoase exemplele de clădiri publice de racordat",
+          "text": "Obligația de a racorda la termoficare clădirile instituțiilor și serviciilor publice deconcentrate rămâne; dispare doar enumerarea de exemple (spitale, instituții de învățământ).",
           "effect": "neutru",
           "major": false,
-          "article": "art. 7 pct. 4 (art. 14¹ alin. (3) lit. d))",
+          "article": "art. 7 pct. 4 (art. 14¹ alin. (3) lit. d) din Legea nr. 121/2014)",
           "before": "d) racordează la sistemele centralizate de încălzire și răcire clădirile aparținând instituțiilor publice si a serviciilor publice deconcentrate (spitale, instituții de învățământ, etc.);",
           "after": "d) racordează la sistemele centralizate de încălzire și răcire clădirile aparținând instituțiilor publice și serviciilor publice deconcentrate;",
           "beforeAbsent": false,
@@ -295,101 +318,111 @@
       "remaining": {
         "problems": [
           {
-            "text": "Obligațiile pentru biomasă se aplică imediat, fără perioadă de tranziție",
-            "major": true,
-            "article": "art. 3 alin. (1) și (3)"
-          },
-          {
-            "text": "Fără prag de mărime: pot fi vizați și micii vânzători de lemne de foc",
+            "text": "Orice comerciant de lemne de foc, fără prag, poate vinde doar biomasă sustenabilă",
             "major": true,
             "article": "art. 3 alin. (3)"
           },
           {
-            "text": "Definiția biomasei sustenabile e parțial declarativă și greu de verificat",
+            "text": "Instalațiile mari, inclusiv industriale, trec imediat la biomasă certificabilă, fără perioadă de adaptare",
+            "major": true,
+            "article": "art. 3 alin. (1)–(2)"
+          },
+          {
+            "text": "Definiția biomasei sustenabile e vagă; comerciantul nu află ce documente îi dovedesc conformarea",
             "major": true,
             "article": "art. 2 lit. b)"
           },
           {
-            "text": "Același raport anual trimis la patru instituții, cu verificare obligatorie de terț acreditat",
-            "major": true,
-            "article": "art. 3 alin. (4)–(6)"
-          },
-          {
-            "text": "Contravenția de la lit. c) nu indică ce rapoarte sunt sancționate",
+            "text": "Amenda de 25.000–40.000 lei pentru rapoarte nu spune ce rapoarte și cine răspunde",
             "major": true,
             "article": "art. 5 alin. (1) lit. c)"
           },
           {
-            "text": "Finanțarea programelor depinde de bugete existente, fără sumă garantată",
+            "text": "Neraportarea se amendează mai aspru decât folosirea efectivă a biomasei necertificabile",
             "major": true,
-            "article": "art. 4 alin. (12)"
+            "article": "art. 5 alin. (2)"
           },
           {
-            "text": "Pierderile operatorilor se recuperează integral în prețuri, ceea ce poate scumpi căldura",
+            "text": "Autoritățile locale, inclusiv comunele mici, plătesc 20.000–40.000 lei din bugetul local dacă nu raportează",
             "major": true,
-            "article": "art. 8 pct. 11"
+            "article": "art. 4 alin. (8), art. 5 alin. (2) lit. d)"
           },
           {
-            "text": "Contoare sau repartitoare obligatorii în blocuri până în 2030, cu costuri pentru proprietari",
+            "text": "Contoare individuale obligatorii în blocurile la termoficare până în 2030; nu spune cine plătește",
             "major": true,
             "article": "art. 7 pct. 2"
           },
           {
-            "text": "Alin. (11) trimite la o „traiectorie” din alin. (7), care conține doar ținte",
-            "major": false,
-            "article": "art. 4 alin. (7) și (11)"
+            "text": "Pierderile operatorilor din costuri variabile se recuperează integral prin prețurile de la termoficare",
+            "major": true,
+            "article": "art. 8 pct. 11"
           },
           {
-            "text": "Termenul pentru metodologie (31 august 2026) a trecut înainte de adoptare",
+            "text": "Raport anual către patru instituții, cu verificare independentă obligatorie pentru instalațiile mari",
+            "major": false,
+            "article": "art. 3 alin. (4)–(6)"
+          },
+          {
+            "text": "În programe, centrala nouă pe lemne e permisă doar dacă primăria exclude alternativele",
+            "major": false,
+            "article": "art. 4 alin. (3)"
+          },
+          {
+            "text": "Metodologia programelor trebuia aprobată până la 31 august 2026, termen deja trecut",
             "major": false,
             "article": "art. 10 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Înlocuirea sobelor și centralelor e voluntară, doar la cererea deținătorului",
+            "text": "Participarea la programele de înlocuire e voluntară, doar la cererea deținătorului",
             "major": true,
             "article": "art. 4 alin. (6)"
           },
           {
-            "text": "Legea nu interzice și nu obligă la înlocuirea instalațiilor existente",
+            "text": "Sobele și centralele existente, inclusiv pe lemne, nu trebuie înlocuite și nu sunt interzise",
             "major": true,
             "article": "art. 4 alin. (13)"
           },
           {
-            "text": "Deșeurile municipale și industriale sunt exceptate de la regulile pentru biomasă",
+            "text": "Înlocuiri sprijinite din fonduri publice: cel puțin 250.000 de unități până în 2040",
             "major": true,
+            "article": "art. 4 alin. (5), (12)"
+          },
+          {
+            "text": "Deșeurile municipale și industriale sunt exceptate de la regulile pentru biomasă",
+            "major": false,
             "article": "art. 3 alin. (8)"
           },
           {
-            "text": "Contractele și procedurile aflate în curs rămân valabile până la expirare",
-            "major": true,
-            "article": "art. 11 alin. (1) și (3)"
+            "text": "Trasabilitatea folosește sistemul existent de urmărire a lemnului și platformele existente de raportare",
+            "major": false,
+            "article": "art. 3 alin. (7), art. 4 alin. (14)"
           },
           {
-            "text": "Sancțiunile se individualizează după gravitate, cu respectarea proporționalității",
+            "text": "Ministerul Energiei publică anual un raport despre progresul diversificării surselor de energie",
+            "major": false,
+            "article": "art. 4 alin. (9)"
+          },
+          {
+            "text": "Dacă țintele nu sunt atinse, autoritățile trebuie să prezinte un plan corectiv cu termene",
+            "major": false,
+            "article": "art. 4 alin. (11)"
+          },
+          {
+            "text": "Amenzile se individualizează după gravitate, proporționalitate și circumstanțe atenuante",
             "major": false,
             "article": "art. 5 alin. (7)"
           },
           {
-            "text": "Raportările se fac pe cât posibil prin platformele existente",
+            "text": "Contractele și planurile în vigoare rămân aplicabile până la expirarea lor",
             "major": false,
-            "article": "art. 4 alin. (14)"
+            "article": "art. 11 alin. (1)"
           },
           {
-            "text": "Ținte cantitative clare pentru numărul de unități de încălzire înlocuite",
+            "text": "Codul silvic va prioritiza folosirea industrială a lemnului, cu valoare adăugată mare",
             "major": false,
-            "article": "art. 4 alin. (5)"
-          },
-          {
-            "text": "Soluțiile regenerabile au prioritate; biomasa doar dacă alternativele nu sunt fezabile",
-            "major": false,
-            "article": "art. 4 alin. (3)–(4)"
-          },
-          {
-            "text": "ANRE trebuie să avizeze modificarea prețurilor în cinci zile lucrătoare",
-            "major": false,
-            "article": "art. 8 pct. 11"
+            "article": "art. 9"
           }
         ],
         "partial": false
@@ -401,7 +434,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-17T09:29:24.066Z"
+      "basis": {
+        "a": "9a6611b3c698a1d9",
+        "b": "bebea83f61ae4209",
+        "findings": "5c35274f57695be7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:36:37.919Z"
     }
   ]
 }

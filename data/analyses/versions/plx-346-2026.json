@@ -1,22 +1,28 @@
 {
   "slug": "plx-346-2026",
   "billId": "Pl-x 346/2026",
-  "updatedAt": "2026-10-30T09:22:57.509Z",
+  "updatedAt": "2026-11-30T23:48:36.264Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/40/6/pl378.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Toți aleșii locali, inclusiv primarii, trebuie să publice anual un raport de activitate până la 31 martie",
-      "summaryTlDr": "Este o lege benignă și utilă pentru transparență. Nu impune taxe, sancțiuni sau costuri pentru cetățeni. Are însă câteva scăpări de redactare: nu spune ce raport prezintă primarul, nici unde și cum se publică, și nu prevede vreo consecință dacă raportul nu este depus.",
+      "plainTitle": "Primarii, consilierii și șefii de CJ dau socoteală anual, până la 31 martie",
+      "summaryTlDr": "Lege mică și utilă. Pune termen, 31 martie, unor rapoarte care azi n-au dată. Îi obligă și pe primari și pe președinții de CJ să-și prezinte activitatea într-o ședință. Riscul e redus, iar problemele sunt de redactare: Art. II e ambiguu, publicarea nu are termen și loc, iar întârzierea nu are nicio consecință.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 2
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Aleșii locali trebuie să-și prezinte raportul anual până la 31 martie",
-      "summaryTlDr": "Lege mică și utilă: pune un termen (31 martie) pe un raport care exista deja în Codul administrativ și îi obligă pe primari și pe președinții de CJ să-și prezinte activitatea în ședința consiliului. Nu stabilește însă ce conține raportul, unde se publică sau ce se întâmplă dacă lipsește, așa că efectul depinde de bunăvoința aleșilor.",
+      "plainTitle": "Primarii și consilierii trebuie să-și prezinte raportul anual de activitate până la 31 martie",
+      "summaryTlDr": "Este o modificare benignă și utilă de transparență. Extinde raportul individual de activitate și la primari și președinții de CJ și fixează un termen clar. Scapă însă câteva detalii: nu spune unde și când se publică raportul și nu prevede nicio consecință dacă nu e depus.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,67 +47,47 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: textul adoptat tacit de Cameră e identic cu forma inițiatorului",
-      "summary": "Camera Deputaților a adoptat tacit proiectul în forma inițială. Diferențele țin doar de antet, formula de adoptare și punctuație. Obligațiile pentru aleșii locali rămân aceleași ca inițial.",
+      "headline": "Nicio schimbare de fond: Camera a adoptat tacit proiectul în forma inițiatorului",
+      "summary": "Textul legii e același: Camera Deputaților a adoptat tacit proiectul în forma inițiatorului, fără amendamente. Primarii și președinții de CJ rămân obligați la un raport anual, cu termen 31 martie, tot fără sancțiuni.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nicio sancțiune pentru nedepunerea sau întârzierea raportului de activitate",
+            "text": "Nicio sancțiune pentru raportul nedepus sau depus după 31 martie",
             "major": true,
-            "article": "art. I pct. 1"
+            "article": "art. 225"
           },
           {
-            "text": "Primarul și președintele CJ pot avea două rapoarte anuale suprapuse",
+            "text": "Primarul prezintă două rapoarte anuale; la președintele CJ ele se suprapun aproape integral",
             "major": false,
-            "article": "art. I pct. 2"
+            "article": "art. I pct. 2 (art. 225 alin. (2¹))"
           },
           {
-            "text": "Nu se precizează canalul și termenul de publicare a raportului",
+            "text": "Art. II neclar: raportul pe anul trecut poate avea termenul deja expirat",
             "major": false,
-            "article": "art. I pct. 1"
+            "article": "art. II"
           },
           {
-            "text": "Legea nu stabilește un conținut minim al raportului de activitate",
+            "text": "Termenul privește doar prezentarea; publicarea nu are termen sau canal precizat",
             "major": false,
-            "article": "art. I pct. 1"
-          },
-          {
-            "text": "Nu se precizează în care ședință ordinară se prezintă raportul",
-            "major": false,
-            "article": "art. I pct. 2"
-          },
-          {
-            "text": "Proiect adoptat tacit de Cameră, fără dezbatere și vot efectiv",
-            "major": false,
-            "article": null
+            "article": "art. I pct. 3 (art. 225 alin. (3¹))"
           }
         ],
         "good": [
           {
-            "text": "Toți aleșii locali, inclusiv primarul și președintele CJ, prezintă raport anual",
+            "text": "Primarii și președinții de CJ sunt obligați la raport anual de activitate public",
             "major": true,
-            "article": "art. I pct. 1"
+            "article": "art. I pct. 1 (art. 225 alin. (2))"
           },
           {
-            "text": "Primarul și președintele CJ își prezintă raportul în ședința consiliului",
+            "text": "Raportul primarului și președintelui CJ se prezintă în ședință ordinară a consiliului",
             "major": false,
-            "article": "art. I pct. 2"
+            "article": "art. I pct. 2 (art. 225 alin. (2¹))"
           },
           {
-            "text": "Termen clar: rapoartele se prezintă până la 31 martie",
+            "text": "Termen-limită 31 martie pentru rapoartele anuale, inclusiv cel despre starea economică",
             "major": false,
-            "article": "art. I pct. 3"
-          },
-          {
-            "text": "Raportul se face public prin grija secretarului general",
-            "major": false,
-            "article": "art. I pct. 1"
-          },
-          {
-            "text": "Obligația se aplică și aleșilor deja în mandat, din anul curent",
-            "major": false,
-            "article": "art. II"
+            "article": "art. I pct. 3 (art. 225 alin. (3¹))"
           }
         ],
         "partial": false
@@ -107,11 +95,17 @@
       "diff": {
         "added": 5,
         "removed": 4,
-        "same": 0.58
+        "same": 0.67
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:24:19.403Z"
+      "schema": 4,
+      "basis": {
+        "a": "f614606ab2144218",
+        "b": "9d95b59df51173bf",
+        "findings": "20a93a7e0f309f6f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:30:56.993Z"
     }
   ]
 }

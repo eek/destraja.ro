@@ -1,37 +1,45 @@
 {
   "slug": "plx-318-2026",
   "billId": "PL-x 318/2026",
-  "updatedAt": "2026-10-29T12:27:15.184Z",
+  "updatedAt": "2026-11-27T10:11:42.198Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L036FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Protecția animalelor: cruzimea postată online devine faptă, iar poliția cere să intre fără mandat",
-      "summaryTlDr": "Scopul e legitim și are sprijinul tuturor partidelor, dar textul e scris neglijent. Amestecă declarații fără efect juridic cu interdicții largi care ating fermierii, cercetarea, competițiile și vânzătorii ocazionali. Intrarea polițiștilor fără mandat, anunțată în Expunere, e cel mai fragil punct constituțional.",
+      "riskScore": 7.7,
+      "riskLevel": "red",
+      "plainTitle": "Animalele, ființe simțitoare: pedepse mai mari, dar și poliție în casă fără judecător",
+      "summaryTlDr": "Scopurile sunt legitime și câteva soluții sunt bune: suferința psihică, cruzimea filmată și regulile pentru centrele de animale sălbatice. Dar proiectul lasă poliția să intre în locuință fără judecător, îl lasă pe proprietar fără animal fără o hotărâre de confiscare și face din orice «stres» provocat cu intenție o infracțiune cu închisoare de 1–5 ani. Fără corecturi, părțile cele mai importante riscă să cadă la CCR, iar altele lovesc fermieri, crescători, dresori și cercetători.",
       "scores": {
-        "agy": 6,
-        "claude": 6,
-        "codex": 6
-      }
+        "agy": 8,
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/10/8/se338.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Protecția animalelor, rescrisă: cruzimea filmată devine faptă, puii se vând doar prin crescătorii, circurile rămân fără animale",
-      "summaryTlDr": "Obiectivul e legitim și susținut de toate partidele, dar textul e scris în grabă: dă animalelor „drepturi și libertăți” fără conținut juridic, are reguli contradictorii la animalele sălbatice și o interdicție în cercetare care contravine Directivei 2010/63/UE. „Pedepsele mai aspre” pentru cruzimea online, anunțate de inițiatori, nu apar în textul disponibil: există doar o nouă definiție.",
+      "riskScore": 7.7,
+      "riskLevel": "red",
+      "plainTitle": "Legea protecției animalelor, rescrisă: poliția intră fără mandat, „rănire” înseamnă și stres, interdicții noi pentru fermieri, crescători și cercetare",
+      "summaryTlDr": "Scopul e legitim, iar câteva măsuri sunt utile (hrănirea animalelor fără stăpân, agravanta pentru cruzimea filmată). Totuși, textul adoptat tacit de Senat combină intrarea poliției în locuințe fără acord sau judecător, pierderea definitivă a animalului fără hotărâre judecătorească și infracțiuni definite atât de larg încât oricine poate fi vinovat. Proiectul e expus la CCR și la conflicte cu dreptul UE.",
       "scores": {
-        "agy": 7,
-        "claude": 5,
-        "codex": 6
-      }
+        "agy": 8,
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,199 +47,160 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului, cu doar corecturi de scriere și punctuație",
-      "summary": "În partea comparată, Senatul a păstrat neschimbat conținutul inițiatorului. A corectat doar diacritice, punctuație și formula de adoptare. Riscurile rămân aceleași, inclusiv intrarea poliției în spații private și interdicția de a vinde puii propriului animal.",
+      "headline": "Senatul a adoptat tacit forma inițiatorului: textul e același, cu intrarea în locuință fără judecător",
+      "summary": "Termenul Senatului a expirat, iar proiectul s-a considerat adoptat în forma inițiatorului. Diferențele sunt doar de scriere și scanare, deci rămân aceleași riscuri: intrare în locuință fără judecător, «rănire» definită ca stres sau frică, animale reținute fără restituire.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Animalele primesc „drepturi și libertăți” nedefinite; nu se spune cine le apără în instanță",
-            "major": true,
-            "article": "art. 1 alin. (1¹)"
-          },
-          {
-            "text": "Protecția include crustaceele decapode, invocând legislația UE, care nu le acoperă",
-            "major": true,
-            "article": "art. 1 alin. (1¹)"
-          },
-          {
-            "text": "Poliția intră fără acord în orice spațiu privat, contrar art. 27 din Constituție",
+            "text": "Polițistul poate intra în orice spațiu privat, chiar locuință, fără judecător sau proces-verbal",
             "major": true,
             "article": "art. 24¹ alin. (5)"
           },
           {
-            "text": "Deținătorul trebuie să lase poliția să intre unde ține animalele, fără alte condiții",
+            "text": "Dispare acordul deținătorului pentru control în locuință; refuzul se amendează cu 2.000–20.000 lei",
             "major": true,
-            "article": "art. 30 alin. (3)"
+            "article": "art. 30 alin. (3), art. 26 alin. (1) lit. d)"
           },
           {
-            "text": "Animalul poate fi ridicat pentru „suferință” fără leziuni vizibile, criteriu vag",
+            "text": "„Rănirea” include stres sau frică fără leziuni; o sperietură poate aduce 1–5 ani",
             "major": true,
-            "article": "art. 24¹ alin. (2) lit. h)"
+            "article": "art. 25¹, art. 25 alin. (2) lit. d)"
           },
           {
-            "text": "Deținătorul poate cere animalul înapoi doar în trei situații, în 15 zile",
+            "text": "Animalele ridicate pentru rănire, lupte sau suferință se pierd fără hotărâre de confiscare",
             "major": true,
-            "article": "art. 24⁵ alin. (1)"
+            "article": "art. 24⁵ alin. (1) și (5)"
           },
           {
-            "text": "Vânzarea fără crescătorie înregistrată e interzisă, inclusiv puii propriei pisici și anunțurile online",
-            "major": true,
-            "article": "art. 15¹ alin. (2)"
-          },
-          {
-            "text": "Amenzi de 2.000–20.000 lei, inclusiv pentru vânzarea ocazională a puilor proprii",
-            "major": true,
-            "article": "art. 26"
-          },
-          {
-            "text": "Deținerea oricărui animal sălbatic e interzisă, cu excepția centrelor și sanctuarelor autorizate",
-            "major": true,
-            "article": "art. 11 alin. (6)"
-          },
-          {
-            "text": "Definiția animalului sălbatic e contradictorie și circulară, deci nu e clar cine încalcă",
-            "major": true,
-            "article": "art. 11 alin. (2)"
-          },
-          {
-            "text": "Cercetarea pe animale e interzisă dacă există experimente „similare”, blocând studiile de replicare",
-            "major": true,
-            "article": "art. 24 alin. (1)"
-          },
-          {
-            "text": "Orice folosire didactică ce rănește sau ucide animalul e interzisă, fără nicio excepție",
-            "major": true,
-            "article": "art. 24 alin. (2)"
-          },
-          {
-            "text": "„Rănirea” include stresul sau frica, iar rănirea intenționată se pedepsește cu închisoare",
-            "major": true,
-            "article": "art. 25¹"
-          },
-          {
-            "text": "Simpla tentativă de filmare a cruzimii e infracțiune, chiar fără niciun efect",
-            "major": true,
-            "article": "art. 25³ alin. (3)"
-          },
-          {
-            "text": "Pedeapsa crește dacă alții imită fapta după ce văd imaginile publicate",
-            "major": true,
-            "article": "art. 25³ alin. (1) lit. c)"
-          },
-          {
-            "text": "Excepția pentru jurnaliști cere ca lipsa intenției de promovare să rezulte „clar”",
-            "major": false,
-            "article": "art. 25³ alin. (4)"
-          },
-          {
-            "text": "Excepția de la despărțirea puilor de mamă e formulată contradictoriu, în lege penală",
-            "major": false,
-            "article": "art. 25 alin. (1) lit. b)"
-          },
-          {
-            "text": "Animalele sălbatice care nu pot fi eliberate sau ținute etic sunt eutanasiate obligatoriu",
-            "major": false,
-            "article": "art. 11 alin. (9)"
-          },
-          {
-            "text": "Normele metodologice nu au termen și nici autoritate care să le emită",
-            "major": false,
-            "article": "art. 11 alin. (8)"
-          },
-          {
-            "text": "Nu e clar cine înființează Consiliul național al specialiștilor (CNSRAS) și cu ce statut",
-            "major": false,
-            "article": "Anexa nr. 1 pct. 2.9"
-          }
-        ],
-        "good": [
-          {
-            "text": "Hrănirea și adăparea animalelor fără stăpân pe domeniul public devin explicit permise",
-            "major": true,
-            "article": "art. 5 alin. (3)"
-          },
-          {
-            "text": "Filmarea cruzimii pentru distracție sau câștig e sancționată, cu excepții pentru presă",
-            "major": true,
-            "article": "art. 6 alin. (2) lit. o)"
-          },
-          {
-            "text": "Pedepse cu jumătate mai mari când cruzimea e filmată și publicată online",
-            "major": true,
-            "article": "art. 25³ alin. (2)"
-          },
-          {
-            "text": "Interzisă dresarea animalelor pentru atac; câinii ciobănești românești sunt protejați explicit",
-            "major": true,
-            "article": "art. 14¹"
-          },
-          {
-            "text": "Animalele vertebrate interzise în circuri și spectacole ambulante, cu puține excepții",
-            "major": true,
-            "article": "art. 17 alin. (2)"
-          },
-          {
-            "text": "Poliția poate scoate rapid animalul din pericol și îl duce în adăpost",
-            "major": true,
-            "article": "art. 24¹ alin. (1)"
-          },
-          {
-            "text": "Deținătorul suportă costurile veterinare și de adăpost ale animalului ridicat",
+            "text": "Deținătorul plătește cheltuielile adăpostului chiar dacă nu primește animalul înapoi",
             "major": true,
             "article": "art. 24⁵ alin. (2)"
           },
           {
-            "text": "Interdicție obligatorie de a deține animale după condamnare pentru faptele grave",
+            "text": "Ordinul de plasare se prelungește de drept până la finalul anchetei, fără judecător",
+            "major": true,
+            "article": "art. 24¹ alin. (6)"
+          },
+          {
+            "text": "Concursurile de tracțiune cu animale de rentă, legale acum, pedepsite cu 1–5 ani",
+            "major": true,
+            "article": "art. 25 alin. (2) lit. a), art. 17 alin. (3)"
+          },
+          {
+            "text": "Dresajul pentru atac, 2–7 ani; câinii poliției, sportul canin, vânătoarea rămân în zona gri",
+            "major": true,
+            "article": "art. 25 alin. (3) lit. e), art. 14¹"
+          },
+          {
+            "text": "Pedeapsa agravată după imitările altora, fapte ale terților neprevizibile la momentul faptei",
+            "major": true,
+            "article": "art. 25³ alin. (1) lit. c)"
+          },
+          {
+            "text": "„Tentativa de filmare” e infracțiune, dar trimite la un alineat fără pedeapsă",
+            "major": true,
+            "article": "art. 25³ alin. (3)"
+          },
+          {
+            "text": "Materialele jurnaliștilor sunt exceptate doar dacă arată „clar” lipsa intenției",
+            "major": true,
+            "article": "art. 25³ alin. (4)"
+          },
+          {
+            "text": "Trei definiții diferite ale rănirii; granița cu contravenția de la art. 6 neclară",
+            "major": false,
+            "article": "art. 25¹, art. 6 alin. (2) lit. j)"
+          },
+          {
+            "text": "Termenul pentru cererea de restituire scade de la 30 la 15 zile",
+            "major": false,
+            "article": "art. 24⁵ alin. (1)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Hrănirea animalelor fără stăpân și căsuțele pe domeniul public sunt permise explicit",
+            "major": true,
+            "article": "art. 5 alin. (3)"
+          },
+          {
+            "text": "Faptele de cruzime filmate sau postate online se pedepsesc mai aspru",
+            "major": true,
+            "article": "art. 25³ alin. (1)-(2)"
+          },
+          {
+            "text": "Filmările jurnalistice, educative sau de denunțare a cruzimii sunt exceptate",
+            "major": true,
+            "article": "art. 6 alin. (2) lit. o), art. 25³ alin. (4)"
+          },
+          {
+            "text": "Cuparea urechilor, codotomia și alte mutilări estetice se pedepsesc cu închisoare",
+            "major": true,
+            "article": "art. 25 alin. (1) lit. a)"
+          },
+          {
+            "text": "Interzise animalele sălbatice în circuri și spectacole ambulante",
+            "major": true,
+            "article": "art. 17 alin. (2), art. 25 alin. (2) lit. a)"
+          },
+          {
+            "text": "Instanța poate interzice condamnaților deținerea de animale",
             "major": true,
             "article": "art. 25 alin. (4)"
           },
           {
-            "text": "Căsuțe pentru câini și pisici pe domeniul public, cu avizul primăriei",
-            "major": false,
-            "article": "art. 5 alin. (3) lit. b)"
+            "text": "Comerțul cu animale de companie limitat la crescătorii înregistrate sanitar-veterinar",
+            "major": true,
+            "article": "art. 15¹ alin. (2)"
           },
           {
-            "text": "Animalul rămâne la deținătorul care nu a cauzat pericolul și se angajează în scris",
+            "text": "Animalele recunoscute ca ființe simțitoare, inclusiv cefalopodele și crustaceele decapode",
+            "major": false,
+            "article": "art. 1 alin. (1¹)"
+          },
+          {
+            "text": "Fără ordin de plasare dacă deținătorul n-a cauzat pericolul și se angajează în scris",
             "major": false,
             "article": "art. 24¹ alin. (4)"
           },
           {
-            "text": "Poliția poate folosi filmări, declarații și fișe veterinare ca dovezi ale pericolului",
+            "text": "Ordinul de plasare poate fi suspendat sau anulat de instanța de contencios",
             "major": false,
-            "article": "art. 24¹ alin. (3)"
+            "article": "art. 24⁵ alin. (4)"
           },
           {
-            "text": "Eliberarea speciilor invazive în natură este strict interzisă",
+            "text": "Restituirea animalelor mari de pe drum se poate cere chiar în timpul măsurii",
             "major": false,
-            "article": "art. 11 alin. (7)"
+            "article": "art. 24⁵ alin. (1)"
           },
           {
-            "text": "Standarde detaliate pentru sanctuare și specialiști independenți, cu reguli de conflict de interese",
+            "text": "Ciobăneștii românești nu pot fi dresați pentru atac",
             "major": false,
-            "article": "Anexa nr. 1"
+            "article": "art. 14¹ alin. (2)"
           },
           {
-            "text": "Medic veterinar și reprezentant al protecției animalelor obligatorii în comisiile competițiilor",
+            "text": "Reguli clare pentru centrele de reabilitare și sanctuarele faunei sălbatice",
             "major": false,
-            "article": "art. 18 alin. (2)"
-          },
-          {
-            "text": "Transportul animalelor trebuie să respecte normele UE privind transportul și uciderea",
-            "major": false,
-            "article": "art. 16 alin. (3)"
+            "article": "art. 11, Anexa nr. 1"
           }
         ],
         "partial": true
       },
       "diff": {
-        "added": 186,
-        "removed": 189,
-        "same": 0.56
+        "added": 105,
+        "removed": 106,
+        "same": 0.76
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:27:15.184Z"
+      "schema": 4,
+      "basis": {
+        "a": "6151145034b45bd2",
+        "b": "52dc39c99f58983f",
+        "findings": "39045ac215a34c8c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:25:37.195Z"
     }
   ]
 }

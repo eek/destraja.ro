@@ -1,7 +1,7 @@
 {
   "slug": "plx-56-2026",
   "billId": "Pl-x 56/2026",
-  "updatedAt": "2026-11-09T08:31:13.836Z",
+  "updatedAt": "2026-11-30T22:27:10.738Z",
   "plan": [
     "initiator",
     "camera",
@@ -15,13 +15,15 @@
       "source": "cdep.ro",
       "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Statul poate finanța ONG-urile pe până la 4 ani, nu doar pe câte un an",
-      "summaryTlDr": "Lege utilă, cerută de mult de societatea civilă: autoritățile pot semna finanțări pe până la 4 ani în loc să reia concursul în fiecare an. Riscurile țin de redactare și de lipsa unui plafon și a unor criterii care să împiedice blocarea banilor cu aceiași beneficiari.",
+      "plainTitle": "ONG-urile pot primi finanțare publică pe până la 4 ani, nu doar pe un an",
+      "summaryTlDr": "Lege utilă și cu risc mic. Permite autorităților să finanțeze proiecte nonprofit pe până la 4 ani printr-o singură selecție, fără să creeze cheltuieli obligatorii. Punctul slab: continuarea depinde în fiecare an de bugetul autorității și de aprobarea rapoartelor, iar pentru aceasta nu există termene, așa că predictibilitatea promisă rămâne parțială.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
+        "agy": 3,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -30,13 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "ONG-urile pot primi bani publici pe până la 4 ani, nu doar pe câte un an",
-      "summaryTlDr": "Lege utilă și tehnică: ONG-urile nu mai trebuie să o ia de la zero în fiecare ianuarie, iar banii rămân condiționați anual de rapoarte și de buget. Problema e ce lipsește: niciun plafon nu împiedică o autoritate să blocheze 4 ani tot bugetul unui program la aceiași beneficiari, după o singură selecție.",
+      "plainTitle": "ONG-urile pot primi bani publici pe până la 4 ani, nu doar pe un an",
+      "summaryTlDr": "Este o lege tehnică și utilă, care introduce finanțarea multianuală prin acord-cadru de maximum 4 ani și contracte anuale. Rămân câteva neclarități de redactare și un risc real pentru ONG-uri: finanțarea poate fi oprită de la un an la altul fără termene și fără motive stabilite de lege.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
+        "agy": 3,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -44,89 +48,80 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat proiectul fără schimbări de fond, doar cu corecturi de redactare",
-      "summary": "Camera a păstrat conținutul formei inițiatorului: finanțare multianuală de până la 4 ani, cu o singură selecție publică. S-au corectat doar redactarea, ghilimelele și formula de adoptare, așa că riscurile semnalate inițial rămân aceleași.",
+      "headline": "Camera a păstrat conținutul neschimbat; s-au modificat doar formulări și numerotări",
+      "summary": "Camera a păstrat neschimbat conținutul propunerii: finanțări multianuale pentru ONG-uri pe cel mult 4 ani, cu o singură selecție. Diferențele sunt doar de redactare (numerotare, cifre, formula de adoptare), deci riscurile și avantajele au rămas aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "O singură selecție publică pentru până la 4 ani reduce accesul organizațiilor noi",
+            "text": "Fără termen, motive de refuz sau contestație la aprobarea rapoartelor anuale",
+            "major": true,
+            "article": "art. 13¹ alin. (5)"
+          },
+          {
+            "text": "Finanțarea promisă pe toată perioada se poate opri anual, dacă lipsesc banii",
+            "major": true,
+            "article": "art. 13¹ alin. (4)-(6)"
+          },
+          {
+            "text": "Fără nouă competiție timp de până la 4 ani; banii rămân blocați pentru alții",
             "major": true,
             "article": "art. 13¹ alin. (3)"
           },
           {
-            "text": "Legea nu limitează ce parte din fondurile programului se angajează multianual",
-            "major": true,
-            "article": "art. 13¹"
-          },
-          {
-            "text": "Edițiile anuale ale proiectelor de același tip, definite vag, scapă de concursul anual",
-            "major": true,
-            "article": "art. 2 lit. k) pct. (ii)"
-          },
-          {
-            "text": "Aprobarea rapoartelor nu are criterii, termen de răspuns sau obligație de motivare",
-            "major": true,
-            "article": "art. 13¹ alin. (5)"
-          },
-          {
-            "text": "Lipsa creditelor bugetare poate opri finanțarea fără preaviz; riscul rămâne la beneficiar",
-            "major": true,
-            "article": "art. 13¹ alin. (5)"
-          },
-          {
-            "text": "Declarația pe propria răspundere se dă o dată, fără obligație de actualizare",
+            "text": "Plafoanele anuale din art. 12 nu sunt corelate cu contractele multianuale",
             "major": false,
-            "article": "art. 12 alin. (4)"
-          },
-          {
-            "text": "Cheltuielile pot fi contractate oricând în acord, estompând separarea anilor bugetari",
-            "major": false,
-            "article": "art. 13"
+            "article": "art. 12 alin. (1)-(2), (4)"
           }
         ],
         "good": [
           {
-            "text": "Finanțare multianuală de până la 4 ani, cu suma totală aprobată de la început",
+            "text": "ONG-urile pot primi finanțare nerambursabilă multianuală, pe cel mult 4 ani",
             "major": true,
-            "article": "art. 13¹ alin. (2) și (4)"
+            "article": "art. 13¹ alin. (1)-(2), art. 2 lit. i)-k)"
           },
           {
-            "text": "Plăți în tranșe și în avans posibile și în acordurile multianuale",
+            "text": "Cheltuielile pot fi contractate pe toată durata acordului-cadru, nu doar într-un an",
+            "major": true,
+            "article": "art. 13"
+          },
+          {
+            "text": "Plăți în avans, pe tranșe, se pot stabili și în acordul-cadru multianual",
             "major": true,
             "article": "art. 37 alin. (1)"
           },
           {
-            "text": "Banii se alocă anual, în limita creditelor de angajament, conform Legilor 500/2002 și 273/2006",
-            "major": false,
-            "article": "art. 13¹ alin. (4) și (6)"
-          },
-          {
-            "text": "Selecția rămâne publică, după procedura prevăzută deja de lege",
+            "text": "O singură selecție pentru tot proiectul: mai puțină birocrație anuală",
             "major": false,
             "article": "art. 13¹ alin. (3)"
           },
           {
-            "text": "Rapoarte anuale de progres și financiare obligatorii, până la 31 ianuarie",
+            "text": "Declarația pe proprie răspundere se depune o singură dată, pentru tot acordul",
             "major": false,
-            "article": "art. 13¹ alin. (5)"
+            "article": "art. 12 alin. (4)"
           },
           {
-            "text": "Noile reguli se aplică doar procedurilor inițiate după intrarea în vigoare",
+            "text": "Finanțarea respectă legile finanțelor publice și creditele de angajament",
             "major": false,
-            "article": "art. II alin. (2)"
+            "article": "art. 13¹ alin. (6), art. 2 lit. i)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 13,
-        "removed": 12,
-        "same": 0.46
+        "added": 10,
+        "removed": 7,
+        "same": 0.66
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:48:48.577Z"
+      "schema": 4,
+      "basis": {
+        "a": "a2b572544f89d9ab",
+        "b": "f4af6c1a16ba78f9",
+        "findings": "48cd67160ce50407",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:26:43.500Z"
     }
   ]
 }

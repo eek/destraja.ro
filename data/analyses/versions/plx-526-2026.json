@@ -1,7 +1,7 @@
 {
   "slug": "plx-526-2026",
   "billId": "PL-x 526/2026",
-  "updatedAt": "2026-11-18T10:31:56.693Z",
+  "updatedAt": "2026-11-27T10:15:54.902Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,240 +13,286 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L452FG.PDF",
       "source": "senat.ro",
-      "riskScore": 7,
+      "riskScore": 7.7,
       "riskLevel": "red",
-      "plainTitle": "Criză la carburanți: acciză mai mică la motorină, plafon la adaos, aviz pentru export și taxă pe profiturile din țițeiul românesc",
-      "summaryTlDr": "Pachetul anticriză are un scop legitim: ieftinirea motorinei și impozitarea câștigurilor neașteptate. Totuși, textul are erori de redactare, delegări vagi și contradicții cu propria Expunere de motive. Avizul pentru livrări intra-UE și scăderea conținutului de biocarburant ridică riscuri reale de încălcare a dreptului UE.",
+      "plainTitle": "Criza carburanților: plafon la adaos, acciză și TVA mai mici, taxă pe petroliști și export doar cu aprobare",
+      "summaryTlDr": "Ieftinirea e modestă: ≈0,36 lei/l la motorină din acciză și ≈1,7% din preț din TVA, fără garanția că ajunge la pompă. Prețul plătit e mare: o TVA redusă pe care Directiva TVA nu o permite, un regim de export arbitrar pedepsit cu până la 10% din cifra de afaceri și o taxă de solidaritate mult mai blândă cu grupul integrat decât cu cei care doar extrag țiței.",
       "scores": {
         "agy": 8,
-        "claude": 6,
-        "codex": 7
-      }
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/20/6/se607.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.7,
-      "riskLevel": "yellow",
-      "plainTitle": "Criză la carburanți: plafon la adaos, acciză mai mică la motorină și export doar cu aprobarea ministerelor",
-      "summaryTlDr": "Măsurile ajută șoferii pe termen scurt, mai ales prin reducerea accizei la motorină. Problema este că legea dă Guvernului o putere practic nelimitată în timp, prin hotărâri de guvern succesive, și introduce un regim de aprobare a exporturilor fără termene, criterii sau cale de atac.",
+      "riskScore": 7.3,
+      "riskLevel": "red",
+      "plainTitle": "Criză la carburanți: acciză mai mică la motorină, adaos plafonat, export cu aviz și taxă pe țițeiul românesc",
+      "summaryTlDr": "Pentru șoferi, legea e mai degrabă bună: acciza la motorină scade automat după o formulă clară, iar plafonul de adaos face ca reducerea să ajungă la pompă. Riscul stă în rest. Guvernul poate prelungi sau redeclara criza la nesfârșit prin hotărâre și pornește astfel o taxă de până la 60%, avize de export și amenzi calculate din cifra de afaceri, scrise cu trimiteri greșite.",
       "scores": {
-        "agy": 7,
-        "claude": 6,
+        "agy": 8,
+        "claude": 7,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl526_cd526_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.7,
-      "riskLevel": "yellow",
-      "plainTitle": "Criza carburanților: adaos plafonat, acciză mai mică la motorină și export doar cu aprobare",
-      "summaryTlDr": "Legea vrea să protejeze consumatorii, iar o parte din mecanisme sunt cifrate și verificabile. Are însă trei probleme mari: rafinarea și prima vânzare sunt scoase din plafon, exportul de motorină și țiței depinde de un acord fără criterii și fără termen, iar criza poate fi prelungită prin HG fără nicio limită totală.",
+      "riskScore": 7.7,
+      "riskLevel": "red",
+      "plainTitle": "Criza la carburanți: plafon la adaos, acciză mai mică la motorină, taxă pe veniturile din țiței și aviz de stat pentru export",
+      "summaryTlDr": "Scopul, prețuri mai mici la pompă, e legitim, dar legea lasă Guvernului, prin hotărâre, puterea de a prelungi la nesfârșit sau de a redeclara criza. Odată cu criza se reactivează și o contribuție calculată pe venituri. Exporturile de motorină depind de un aviz ministerial fără criterii, iar amenzile se calculează din cifra de afaceri totală.",
       "scores": {
         "agy": 8,
-        "claude": 5,
-        "codex": 7
-      }
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_riscant",
-      "headline": "Reducerea TVA la 19% a dispărut, iar acciza la motorină scade doar condiționat, între 0% și 25%",
-      "summary": "Acum TVA nu mai scade, iar acciza la motorină nu mai are o reducere fixă: ministerul o stabilește la fiecare jumătate de lună și poate fi zero. Guvernul poate redeclara criza prin hotărâre fără limită totală. Firmele au în schimb un plafon de adaos mai flexibil și o amendă la export mai mică.",
+      "direction": "mai_putin_riscant",
+      "headline": "Acciza la motorină scade doar dacă prețurile urcă (0–25%); amenzile pentru export, de zece ori mai mici",
+      "summary": "Acum acciza la motorină scade doar dacă prețurile cresc (5–25%), TVA de 19% a dispărut, amenzile pentru export sunt de zece ori mai mici, iar plafonul de adaos se verifică pe media crizei. În schimb, Guvernul poate prelungi sau redeclara criza fără votul Parlamentului.",
       "changes": [
         {
-          "title": "Reducerea TVA la carburanți a fost eliminată",
-          "text": "Inițial, art. 10 reducea TVA la 19% pentru benzină și motorină pe durata crizei. Acum prevederea lipsește, deci prețul la pompă nu mai beneficiază de această reducere.",
+          "title": "Reducerea accizei la motorină devine condiționată și variabilă",
+          "text": "Inițial acciza scădea fix cu 300 lei/1.000 l. Acum scade cu 5–25% (≈0,14–0,70 lei/l) doar dacă Platts și prețul la pompă au crescut ambele cu cel puțin 5% față de feb.–mar. 2026; altfel 0%.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 5–8 și anexa",
+          "before": "aplicabil motorinei comercializate pe piața internă se reduce temporar de la 2804,29 lei/1000 litri la 2504,29 lei/1000 litri",
+          "after": "nivelul accizei aplicabil motorinei standard comercializate pe piața internă se diminuează temporar numai dacă sunt îndeplinite cumulativ condițiile minime prevăzute la art.7 alin.(1) din anexă",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Guvernul poate prelungi și redeclara criza, fără Parlament",
+          "text": "Criza ține până la 31 octombrie 2026. Guvernul o poate prelungi cu câte 3 luni și o poate declara din nou la creșteri de 20% sau la risc de întrerupere a aprovizionării. Parlamentul e doar informat (art. 1).",
           "effect": "mai_rau",
+          "major": true,
+          "article": "art. 1",
+          "before": "Durata situației de criză prevăzută la alin. (1) poate fi prelungită succesiv pentru durate de câte cel mult 3 luni, cât timp persistă împrejurările care au determinat situația de criză.",
+          "after": "Ulterior încetării situației de criză prevăzute la alin.(1), în cazul în care constată îndeplinirea a cel puțin uneia dintre condițiile prevăzute la alin.(3), Guvernul poate declara situația de criză pe piața țițeiului și/sau a produselor petroliere, prin hotărâre",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amenda pentru export fără acord scade de zece ori",
+          "text": "Exportul de motorină sau țiței fără acordul celor două ministere se amenda cu 5–10% din cifra de afaceri. Acum amenda e 0,5–1%, plus confiscare. Plângerea se poate face în 30 de zile (art. 19).",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 19",
+          "before": "Contravențiile prevăzute la alin. (11) se sancționează cu amendă între 5% și 10% din cifra de afaceri",
+          "after": "Contravenția prevăzută la alin. (1) se sancționează cu amendă cuprinsă între 0,5% și 1% din cifra de afaceri anuală realizată în anul anterior sancționării",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Plafonul de adaos: verificat pe media crizei, amenzi graduale",
+          "text": "Plafonul se verifică doar ca medie pe toată criza (art. 2 alin. 12). Sub 5% depășire, amenda e dublul câștigului. Peste 5%, e 1–2% din cifra de afaceri, față de 0,5–1% inițial (art. 18).",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 2 și art. 18",
+          "before": "Contravenția prevăzută la alin. (1) se sancționează cu amenda cuprinsa între 0,5% și 1% din cifra de afaceri realizată în anul anterior sancționării",
+          "after": "nu depășește 5% din valoarea limitei maxime stabilite potrivit art. 2 alin. (5) și (6), operatorul economic se sancționează cu amendă în cuantum egal cu dublul valorii totale a depășirii",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Contribuția petrolierilor: declanșată și de prețul motorinei",
+          "text": "Contribuția se datorează și când doar motorina Platts trece de 630 USD/t. Grupul care extrage și rafinează plătește cota mai mare dintre două grile, până la 11,9% din venituri, nu 9,9% (art. 9).",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 9",
+          "before": "Contribuția de solidaritate prevăzută la alin. (1) se datorează exclusiv pentru lunile în care prețul mediu lunar al țițeiului sortiment/clasă Brent depășește nivelul de 70 USD/baril",
+          "after": "și/sau prețul mediu lunar Platts pentru motorină depășește 630 USD/tonă metrică",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispare cota de TVA de 19% la carburanți",
+          "text": "Inițial carburanții aveau TVA de 19% în loc de 21%, deși Directiva TVA nu permite asta. Acum prevederea lipsește: dispare riscul de încălcare a dreptului UE, dar și ieftinirea de ≈1,7% la pompă.",
+          "effect": "neutru",
           "major": true,
           "article": "art. 10 (forma inițiatorului)",
           "before": "Pe durata situației de criză prevăzută la art. 1 alin. (1), se aplică o cotă redusă de TVA de 19% pentru benzină și motorină în segmentul rafinare și vânzare en-gros și cu amănuntul.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
-        },
-        {
-          "title": "Acciza la motorină nu mai scade sigur",
-          "text": "Inițial acciza scădea fix cu 300 lei/1000 litri. Acum reducerea e de 0-25%, stabilită bilunar de Ministerul Finanțelor după cotații și prețuri, și poate fi zero (art. 5-8 și anexa).",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 5-8 și anexa",
-          "before": "aplicabil motorinei comercializate pe piața internă se reduce temporar de la 2804,29 lei/1000 litri la 2504,29 lei/1000 litri, respectiv de la 3318,74 lei/tonă la 2963,70 lei/tonă.",
-          "after": "Nivelul diminuării accizei se stabilește gradual, între 5% și 25% din nivelul accizei în vigoare",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Guvernul poate redeclara criza prin hotărâre",
-          "text": "Criza durează acum până la 31 octombrie 2026. După încetare, Guvernul o poate redeclara prin HG pe baza unor criterii (+20% cotații sau prețuri), cu prelungiri succesive fără limită totală (art. 1).",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 1 alin. (1)-(3)",
-          "before": "(3) Durata situației de criză prevăzută la alin. (1) poate fi prelungită succesiv pentru durate de câte cel mult 3 luni, cât timp persistă împrejurările care au determinat situația de criză.",
-          "after": "Guvernul poate declara situația de criză pe piața țițeiului și/sau a produselor petroliere, prin hotărâre, la propunerea comună a Ministerului Finanțelor și a Ministerului Energiei, pentru o perioadă de cel mult 3 luni.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Contribuția pentru producătorii de țiței se extinde",
-          "text": "Contribuția se datorează acum și când motorina Platts trece de 630 USD/t, nu doar când Brent depășește 70 USD/baril. Cotele urcă până la 11,9%, iar se aplică maximul dintre cele două grile (art. 9).",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 9 alin. (2), (5)-(7)",
-          "before": "(2) Contribuția de solidaritate prevăzută la alin. (1) se datorează exclusiv pentru lunile în care prețul mediu lunar al țițeiului sortiment/clasă Brent depășește nivelul de 70 USD/baril, calculat ca medie aritmetică a cotațiilor zilnice de închidere din luna pentru care se datorează contribuția de solidaritate.",
-          "after": "și/sau prețul mediu lunar Platts pentru motorină depășește 630 USD/tonă metrică.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Plafonul de adaos e mai flexibil, amenda mai mare",
-          "text": "Plafonul se verifică acum ca medie pe toată criza și se poate majora cu inflația. Depășirile de sub 5% se amendează cu dublul depășirii. Amenda generală crește însă de la 0,5-1% la 1-2% din cifra de afaceri (art. 2, 18).",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 2 alin. (6), (12); art. 18",
-          "before": "(1)Constituie contravenție aplicarea unor adaosuri comerciale peste limita prevăzută la art. 2 alin. (1).",
-          "after": "Depășirea limitei într-o lună calendaristică nu constituie contravenție dacă media adaosului comercial calculată cumulat de la începutul perioadei de aplicare a prezentei legi până la sfârșitul perioadei de criză se încadrează în limita prevăzută la alin. (5) și (6).",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Amenda pentru export fără aviz scade mult",
-          "text": "Amenda pentru export sau livrare intra-UE fără acordul ministerelor scade de la 5-10% la 0,5-1% din cifra de afaceri. Termenul de plângere contra procesului-verbal devine 30 de zile (art. 19).",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 19",
-          "before": "(12) Contravențiile prevăzute la alin. (11) se sancționează cu amendă între 5% și 10% din cifra de afaceri, precum și cu măsura complementară de confiscare a bunurilor destinate, folosite sau rezultate din contravenții.",
-          "after": "(2) Contravenția prevăzută la alin. (1) se sancționează cu amendă cuprinsă între 0,5% și 1% din cifra de afaceri anuală realizată în anul anterior sancționării, precum și cu sancțiunea contravențională de confiscare a bunurilor destinate, folosite sau rezultate din contravenție.",
-          "beforeAbsent": false,
-          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Guvernul poate redeclara și prelungi criza prin hotărâre, fără limită totală",
+            "text": "Guvernul poate prelungi sau redeclara criza nelimitat; Parlamentul e doar informat",
             "major": true,
-            "article": "art. 1 alin. (1)-(2)"
+            "article": "art. 1"
           },
           {
-            "text": "Hotărârea Guvernului înlocuiește anul 2025 și perioada de referință stabilite prin lege",
+            "text": "Rafinarea e și inclusă, și exclusă din plafonul de adaos",
             "major": true,
-            "article": "art. 1 alin. (5)"
+            "article": "art. 2 alin. (1), (3), (4), (11)"
           },
           {
-            "text": "Exportul, inclusiv contractele deja încheiate, depinde de acord fără termen, criterii sau contestație",
+            "text": "Amendă de 1–2% din toată cifra de afaceri, cu salt brusc peste 5%",
+            "major": true,
+            "article": "art. 18 alin. (2), (3), (12)"
+          },
+          {
+            "text": "Export cu acord ministerial fără criterii sau termen, inclusiv pentru contracte semnate",
             "major": true,
             "article": "art. 3"
           },
           {
-            "text": "Rafinarea e inclusă în plafonare la alin. (1), dar exclusă la alin. (11)",
+            "text": "La export fără acord se confiscă și bunurile «folosite», pe lângă amendă",
             "major": true,
-            "article": "art. 2 alin. (1), (11)"
+            "article": "art. 19 alin. (2)"
           },
           {
-            "text": "Adaosul ignoră costurile operaționale, deci plafonul poate ajunge sub cost",
+            "text": "Reducerea accizei poate fi zero și nimic nu garantează că ajunge la pompă",
             "major": true,
-            "article": "art. 2 alin. (3)-(4)"
+            "article": "art. 5–8 și anexa"
           },
           {
-            "text": "Reducerea accizei e incertă, stabilită bilunar de minister și poate fi 0%",
+            "text": "Grupul integrat plătește din venituri brute, și în lunile cu pierderi",
             "major": true,
-            "article": "art. 5-8 și anexa"
+            "article": "art. 9 alin. (4) lit. b), art. 10"
           },
           {
-            "text": "Amenda pentru depășirea adaosului crește la 1-2% din cifra de afaceri anuală",
+            "text": "Extractorii simpli plătesc mult mai mult pe baril decât grupul integrat",
             "major": true,
-            "article": "art. 18 alin. (2)"
+            "article": "art. 9 alin. (4)"
           },
           {
-            "text": "Unitatea de calcul „litri, tone” rămâne ambiguă",
+            "text": "Țițeiul din marea teritorială e scutit de contribuție, fără nicio explicație",
+            "major": true,
+            "article": "art. 9 alin. (10)"
+          },
+          {
+            "text": "Amenzi de 0,1–0,5% din cifra de afaceri pentru date incomplete sau netransmise",
+            "major": true,
+            "article": "art. 20"
+          },
+          {
+            "text": "Nu se spune cine decide majorarea plafonului cu inflația",
             "major": false,
-            "article": "art. 2 alin. (4)"
+            "article": "art. 2 alin. (6)"
           },
           {
-            "text": "Art. 18 trimite la art. 2 alin. (11) pentru medie, deși regula e la alin. (12)",
+            "text": "Trimiteri greșite la art. 2 alin. (11); firmele noi sunt omise",
             "major": false,
             "article": "art. 18 alin. (1), (3)"
           },
           {
-            "text": "Textul despre încetarea mecanismului accizei este trunchiat",
+            "text": "Acciza se schimbă la două săptămâni, anunțată doar pe site-ul ministerului",
+            "major": false,
+            "article": "art. 7 alin. (3)"
+          },
+          {
+            "text": "Text trunchiat: «mecanismul încetează de», fără continuare",
             "major": false,
             "article": "art. 8 alin. (2)"
           },
           {
-            "text": "Doar 5 zile pentru comunicarea adaosului din 2025 către ANAF",
+            "text": "Declanșarea prin prețul motorinei nu se potrivește cu formula pe 70 USD",
             "major": false,
-            "article": "art. 2 alin. (8)"
+            "article": "art. 9 alin. (2), (4) lit. a)"
+          },
+          {
+            "text": "Contribuția are două nume: «de solidaritate» și «pe venituri excepționale»",
+            "major": false,
+            "article": "art. 9–12"
           }
         ],
         "good": [
           {
-            "text": "Criterii obiective (creșteri de 20% ale cotațiilor sau prețurilor) pentru redeclararea crizei",
+            "text": "Plafonul de adaos e propriu fiecărei firme, după media ei din 2025",
             "major": true,
-            "article": "art. 1 alin. (3)"
+            "article": "art. 2 alin. (1)–(5)"
           },
           {
-            "text": "Plafonul de adaos se verifică ca medie pe toată perioada crizei",
-            "major": true,
-            "article": "art. 2 alin. (12)"
-          },
-          {
-            "text": "Plafonul de adaos se poate majora o dată cu inflația din 2025",
+            "text": "Plafonul poate crește o singură dată cu inflația din 2025",
             "major": true,
             "article": "art. 2 alin. (6)"
           },
           {
-            "text": "Pentru depășiri sub 5% amenda e proporțională cu depășirea",
+            "text": "O lună peste plafon nu e amendată dacă media crizei se încadrează",
+            "major": true,
+            "article": "art. 2 alin. (12)"
+          },
+          {
+            "text": "Depășirile mici ale plafonului se amendează cu dublul câștigului, nu din cifra de afaceri",
             "major": true,
             "article": "art. 18 alin. (3)"
           },
           {
-            "text": "Amendă redusă pentru export fără aviz și plângere posibilă în 30 de zile",
-            "major": true,
-            "article": "art. 19"
-          },
-          {
-            "text": "Prețul la pompă poate crește cel mult o dată pe zi, până la 12:00",
+            "text": "Prețul la pompă poate crește cel mult o dată pe zi; scăderile, oricând",
             "major": true,
             "article": "art. 2 alin. (10)"
           },
           {
-            "text": "Contribuție pe câștigurile excepționale ale producătorilor de țiței",
+            "text": "Acciza la motorină poate scădea cu până la 25% când prețurile urcă mult",
             "major": true,
-            "article": "art. 9"
+            "article": "art. 6"
           },
           {
-            "text": "Încetarea anticipată a crizei se face clar, prin hotărâre a Guvernului",
+            "text": "Nu mai conține cota de TVA contrară dreptului UE",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Contribuția e deductibilă și nu se suprapune cu impozitul din OG 6/2013",
+            "major": true,
+            "article": "art. 11"
+          },
+          {
+            "text": "Calculul elimină efectul propriei reduceri de acciză asupra prețului la pompă",
             "major": false,
-            "article": "art. 1 alin. (4)"
+            "article": "anexa, art. 4 alin. (3)"
           },
           {
-            "text": "Guvernul informează Parlamentul în 5 zile despre hotărârile privind criza",
+            "text": "Criterii clare pentru redeclararea crizei: creșteri de 20% sau risc de aprovizionare",
             "major": false,
-            "article": "art. 1 alin. (6)"
+            "article": "art. 1 alin. (3)"
           },
           {
-            "text": "Metodologia de raportare trebuie emisă în 15 zile",
+            "text": "Tranzacțiile cu firmele afiliate se evaluează la valoarea de piață",
             "major": false,
-            "article": "art. 15 alin. (2)"
+            "article": "art. 13"
           },
           {
-            "text": "Deciziile Consiliului Concurenței pot fi atacate la Curtea de Apel București",
+            "text": "Rezultatul fiecărei analize a accizei se publică",
             "major": false,
-            "article": "art. 18 alin. (8)"
+            "article": "art. 8 alin. (3)"
           },
           {
-            "text": "Măsurile sunt evaluate lunar pentru a evita impactul negativ",
+            "text": "Plângere în 30 de zile împotriva amenzii pentru export",
+            "major": false,
+            "article": "art. 19 alin. (6)"
+          },
+          {
+            "text": "Efectele măsurilor sunt evaluate lunar de două ministere",
             "major": false,
             "article": "art. 16"
+          },
+          {
+            "text": "Consiliul Concurenței dă firmelor cel puțin 10 zile pentru observații",
+            "major": false,
+            "article": "art. 18 alin. (9)"
           }
         ],
         "partial": true
@@ -258,18 +304,24 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-18T10:31:02.938Z"
+      "basis": {
+        "a": "53ca90b87e089e96",
+        "b": "c9f4341dafe4a676",
+        "findings": "86fa58c834755081",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:41:22.511Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Importatorii de carburanți scapă acum, ca și rafinăriile, de plafonarea adaosului comercial",
-      "summary": "Excepția de la plafonarea adaosului acoperă acum și importul și prima vânzare a produselor importate, deci plafonul cade mai mult pe stațiile mici. Raportările merg la Ministerul Finanțelor, dar sancțiunea rămâne la ANAF.",
+      "headline": "Importatorii de carburanți ies de sub plafonul de adaos, deși alte articole îi includ",
+      "summary": "Acum, importul și prima vânzare a carburanților importați nu mai sunt plafonate, deși alte articole îi includ pe importatori. Plafonul prinde mai puțini operatori, iar firmele știu mai greu dacă riscă amenzi de 1–2% din cifra de afaceri.",
       "changes": [
         {
-          "title": "Importatorii ies și ei din plafonarea adaosului",
-          "text": "Art. 2 alin. (11) exclude acum din plafon și importul și prima vânzare a produselor importate, deși alin. (1) și (7) includ importatorii.",
+          "title": "Importatorii de carburanți ies de sub plafonul de adaos",
+          "text": "Art. 2 alin. (11) scoate acum din plafon și importul și prima vânzare a produselor importate, deși alin. (1) și (7) și art. 18 alin. (6) vizează importatorii.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 2 alin. (11)",
@@ -279,41 +331,30 @@
           "afterAbsent": false
         },
         {
-          "title": "Sancțiunea pentru adaos trimite acum la regula corectă",
-          "text": "Art. 18 alin. (1) și (3) trimiteau la art. 2 alin. (11), adică la excepția pentru rafinare. Acum trimit la alin. (12), care descrie verificarea prin medie.",
+          "title": "Amenda pentru adaos trimite acum la regula corectă",
+          "text": "Art. 18 alin. (1) și (3) trimiteau la art. 2 alin. (11), care exclude rafinarea; acum trimit la alin. (12), regula mediei pe toată criza. Temeiul amenzii e mai clar.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 18 alin. (1), (3)",
-          "before": "(1) Constituie contravenție aplicarea unor adaosuri comerciale peste limita prevăzută la art. 2 alin. (1) și (6), constatată la nivelul mediei pe întreaga perioadă de aplicare a prezentei legi, potrivit art.2 alin. (11).",
-          "after": "(1) Constituie contravenție aplicarea unor adaosuri comerciale peste limita prevăzută la art. 2 alin. (1) și (6), constatată la nivelul mediei pe întreaga perioadă de aplicare a prezentei legi, potrivit art. 2 alin. (12).",
+          "before": "constatată la nivelul mediei pe întreaga perioadă de aplicare a prezentei legi, potrivit art.2 alin. (11).",
+          "after": "constatată la nivelul mediei pe întreaga perioadă de aplicare a prezentei legi, potrivit art. 2 alin. (12).",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Adaosul din 2025 se comunică Ministerului Finanțelor, nu ANAF",
-          "text": "Art. 2 alin. (8) mută la Ministerul Finanțelor comunicarea adaosului mediu din 2025 și ordinul care stabilește modalitatea de comunicare.",
+          "title": "Rapoartele firmelor merg la Ministerul Finanțelor, nu la ANAF",
+          "text": "Adaosul mediu din 2025 (art. 2 alin. 8) și rapoartele lunare (art. 15) se trimit acum Ministerului Finanțelor, nu ANAF. Obligațiile firmelor rămân aceleași.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 2 alin. (8)",
+          "article": "art. 2 alin. (8), art. 15, art. 20",
           "before": "(8) Valoarea medie anuală a adaosului comercial prevăzut la alin. (1) și (2) pentru anul 2025, precum și calculul care a determinat valoarea se comunică Agenției Naționale de Administrare Fiscală, denumită în continuare ANAF.",
           "after": "(8) Valoarea medie anuală a adaosului comercial, prevăzut la alin. (1) și (2) pentru anul 2025, precum și calculul care a determinat valoarea se comunică Ministerului Finanțelor.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Ministerul cere datele, dar ANAF amendează",
-          "text": "Art. 15 și art. 20 alin. (1) lit. a) trec la Ministerul Finanțelor. Art. 20 alin. (3) lit. a) lasă însă ANAF să constate fapta, ceea ce creează o necorelare.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. 15, art. 20",
-          "before": "nefurnizarea informațiilor și documentelor solicitate de către Agenția Națională de Administrare Fiscală;",
-          "after": "nefurnizarea informațiilor și documentelor solicitate de către Ministerul Finanțelor;",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Temei mai vag pentru deciziile Consiliului Concurenței",
-          "text": "Art. 20 alin. (3) lit. c) nu mai trimite la art. 31 alin. (10) din Legea nr. 11/1991, ci la legea în ansamblu, deci procedura e mai puțin precisă.",
+          "title": "Trimiterea pentru amenzile Consiliului Concurenței devine mai vagă",
+          "text": "Art. 20 alin. (3) lit. c) nu mai indică art. 31 alin. (10) din Legea nr. 11/1991, ci toată legea; procedura acestor amenzi e mai greu de identificat.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. 20 alin. (3) lit. c)",
@@ -326,121 +367,126 @@
       "remaining": {
         "problems": [
           {
-            "text": "Guvernul poate prelungi criza prin HG la nesfârșit, fără vot în Parlament",
+            "text": "Guvernul poate prelungi criza prin hotărâre, de oricâte ori, cu câte 3 luni",
             "major": true,
-            "article": "art. 1 alin. (1), (2), (6)"
+            "article": "art. 1 alin. (1)–(2)"
           },
           {
-            "text": "Prin HG se pot schimba anul de referință și perioada pentru acciză",
+            "text": "Guvernul poate redeclara criza la praguri de 20%; Parlamentul e doar informat",
+            "major": true,
+            "article": "art. 1 alin. (2), (3), (6)"
+          },
+          {
+            "text": "La redeclarare, Guvernul schimbă anul de referință pentru plafon și contribuție",
             "major": true,
             "article": "art. 1 alin. (5)"
           },
           {
-            "text": "Rafinorii și importatorii sunt plafonați la alin. (1), dar exceptați la alin. (11)",
+            "text": "Neclar cine intră sub plafon: rafinarea și importul sunt incluse și excluse",
             "major": true,
             "article": "art. 2 alin. (1), (7), (11)"
           },
           {
-            "text": "Vânzarea la pompă prin rețea proprie poate fi pretinsă drept „primă vânzare”, deci neplafonată",
+            "text": "Peste 5% depășire, amenda sare la 1–2% din toată cifra de afaceri",
             "major": true,
-            "article": "art. 2 alin. (11)"
+            "article": "art. 18 alin. (2), (3), (12)"
           },
           {
-            "text": "Adaosul ignoră costurile de operare, deci plafonul poate fi sub cost pentru stații mici",
+            "text": "Două scumpiri pe zi sau după ora 12: amendă 100.000–500.000 lei, fără avertisment",
             "major": true,
-            "article": "art. 2 alin. (3)-(6)"
+            "article": "art. 2 alin. (10), art. 18 alin. (5)"
           },
           {
-            "text": "Acordul pentru export nu are criterii, termen de răspuns sau aprobare tacită",
+            "text": "Exportul de motorină și țiței cere acord ministerial, fără criterii, termen sau aprobare tacită",
             "major": true,
             "article": "art. 3"
           },
           {
-            "text": "Acordul acoperă și țițeiul și contractele în curs, contrar expunerii de motive",
+            "text": "Acordul la export se cere și pentru contractele deja semnate",
             "major": true,
             "article": "art. 3 alin. (1)"
           },
           {
-            "text": "Exportul fără acord: amendă până la 1% din cifra de afaceri și confiscare",
+            "text": "Exportul fără acord: amendă 0,5–1% din cifra de afaceri și confiscare",
             "major": true,
             "article": "art. 19 alin. (2)"
           },
           {
-            "text": "Pragurile de 20% se aplică doar la redeclarare, nu și la prelungiri",
+            "text": "Legea nu spune cine decide majorarea plafonului cu inflația",
             "major": false,
-            "article": "art. 1 alin. (3)"
+            "article": "art. 2 alin. (6)"
           },
           {
-            "text": "Unitatea de măsură a adaosului este ambiguă: „litri, tone”",
+            "text": "Abaterea se constată doar la finalul crizei; prescripția de 3 ani e incertă",
             "major": false,
-            "article": "art. 2 alin. (4)"
+            "article": "art. 2 alin. (12), art. 18 alin. (14)"
           },
           {
-            "text": "Respectarea plafonului se știe abia la finalul unei crize fără dată sigură",
+            "text": "Amenzile Consiliului Concurenței pentru date trimit vag la toată Legea 11/1991",
             "major": false,
-            "article": "art. 2 alin. (12)"
-          },
-          {
-            "text": "Datele sunt cerute de Ministerul Finanțelor, dar sancțiunea o aplică ANAF",
-            "major": false,
-            "article": "art. 20 alin. (1), (3)"
+            "article": "art. 20 alin. (3) lit. c)"
           }
         ],
         "good": [
           {
-            "text": "Acciza la motorină scade temporar cu 5–25%, după indicatori de piață",
+            "text": "Plafonul pornește de la adaosul propriu din 2025 al fiecărei firme",
             "major": true,
-            "article": "art. 5-6"
+            "article": "art. 2 alin. (1), (4), (5)"
           },
           {
-            "text": "Contribuție de solidaritate pe veniturile excepționale ale producătorilor de țiței",
-            "major": true,
-            "article": "art. 9"
-          },
-          {
-            "text": "Depășirea plafonului într-o lună nu e contravenție dacă media se încadrează",
-            "major": true,
-            "article": "art. 2 alin. (12)"
-          },
-          {
-            "text": "Plafonul adaosului poate fi majorat o dată cu inflația din 2025",
+            "text": "Plafonul crește o singură dată cu inflația din 2025",
             "major": true,
             "article": "art. 2 alin. (6)"
           },
           {
-            "text": "Depășirile sub 5% se amendează doar cu dublul depășirii",
+            "text": "Plafonul se verifică ca medie pe toată criza, nu lună de lună",
+            "major": true,
+            "article": "art. 2 alin. (12)"
+          },
+          {
+            "text": "Sub 5% depășire, amenda este dublul depășirii, nu procent din cifra de afaceri",
             "major": true,
             "article": "art. 18 alin. (3)"
           },
           {
-            "text": "Prima perioadă de criză are prin lege termen fix: 31 octombrie 2026",
-            "major": false,
-            "article": "art. 1 alin. (1)"
+            "text": "Acciza la motorină scade cu 5–25%, după formulă și date publicate",
+            "major": true,
+            "article": "art. 5–8"
           },
           {
-            "text": "Guvernul poate înceta criza și măsurile înainte de termen",
+            "text": "Contribuția se datorează doar peste 70 USD/baril sau 630 USD/tonă, cu cote progresive",
+            "major": true,
+            "article": "art. 9 alin. (2), (5)–(6)"
+          },
+          {
+            "text": "Contribuția este deductibilă la impozitul pe profit",
+            "major": true,
+            "article": "art. 11 alin. (1)"
+          },
+          {
+            "text": "Prețurile la pompă pot fi reduse oricând, de oricâte ori",
+            "major": false,
+            "article": "art. 2 alin. (10)"
+          },
+          {
+            "text": "Guvernul poate încheia criza și măsurile înainte de termen",
             "major": false,
             "article": "art. 1 alin. (4)"
           },
           {
-            "text": "Ministerul Finanțelor publică fiecare analiză și nivelul reducerii accizei",
+            "text": "Firmele pot face observații și contesta deciziile Consiliului Concurenței în instanță",
             "major": false,
-            "article": "art. 8 alin. (3)"
+            "article": "art. 18 alin. (8)–(9)"
           },
           {
-            "text": "Firmele pot depune observații scrise, cu termen de cel puțin 10 zile",
+            "text": "Amenzile se individualizează după gravitate, durată și circumstanțe atenuante",
             "major": false,
-            "article": "art. 18 alin. (9)"
+            "article": "art. 18 alin. (13)"
           },
           {
-            "text": "Deciziile Consiliului Concurenței pot fi atacate la Curtea de Apel București",
+            "text": "Tranzacțiile cu firme afiliate se evaluează la preț de piață, contra eludării",
             "major": false,
-            "article": "art. 18 alin. (8)"
-          },
-          {
-            "text": "Plângere în 30 de zile contra amenzilor vamale pentru export",
-            "major": false,
-            "article": "art. 19 alin. (6)"
+            "article": "art. 13"
           }
         ],
         "partial": true
@@ -452,7 +498,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-18T10:31:56.693Z"
+      "basis": {
+        "a": "c9f4341dafe4a676",
+        "b": "7c9d7cab969e0d28",
+        "findings": "2c8e5e3e8a25a2eb",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:43:24.012Z"
     }
   ]
 }

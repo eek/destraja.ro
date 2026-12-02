@@ -1,37 +1,46 @@
 {
   "slug": "plx-4-2026",
   "billId": "Pl-x 4/2026",
-  "updatedAt": "2026-10-29T12:25:44.352Z",
+  "updatedAt": "2026-11-27T10:25:53.664Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L324FG.PDF",
       "source": "senat.ro",
-      "riskScore": 7.3,
+      "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "Centrale noi pe cărbune, permise din nou cu avizul CSAT",
-      "summaryTlDr": "Interdicția centralelor noi pe cărbune rămâne doar pe hârtie: opt excepții largi, unele trimițând circular una la alta, permit aproape orice proiect avizat de CSAT, iar centralele aprobate scapă de calendarul de ieșire din cărbune. Partea despre cărbunele pentru industrie e rezonabilă, dar restul e prost scris, se lovește de regulile UE și poate costa bani din PNRR.",
+      "plainTitle": "Centrale noi pe cărbune, permise „pentru securitate națională” cu avizul CSAT",
+      "summaryTlDr": "Sub eticheta securității naționale, proiectul deschide o portiță largă pentru centrale noi pe lignit și huilă. Ele ar fi aprobate de CSAT fără criterii și scoase de sub toate regulile de decarbonizare. Textul e redactat haotic și intră în conflict cu dreptul UE și cu angajamentele din PNRR.",
       "scores": {
         "agy": 8,
-        "claude": 7,
+        "claude": 6,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/00/4/se4_4august.pdf",
       "source": "cdep.ro",
-      "riskScore": 7,
+      "riskScore": 7.3,
       "riskLevel": "red",
-      "plainTitle": "Centrale noi pe cărbune „din motive de securitate” și închideri amânate până apar înlocuitori",
-      "summaryTlDr": "Sub umbrela securității naționale, legea deschide drumul unor centrale noi pe cărbune, prin excepții largi și prost scrise, scutite de termenul din 2032. Totodată, condiționează închiderea celor vechi de înlocuitori deja funcționali. Grija pentru termoficare e legitimă, dar textul e imprevizibil și pune în joc un jalon PNRR.",
+      "plainTitle": "Termocentralele pe cărbune se închid doar după ce sunt gata înlocuitorii, iar centrale noi pe cărbune redevin posibile",
+      "summaryTlDr": "Grija pentru siguranța alimentării la închiderea grupurilor pe lignit e legitimă. Proiectul o amestecă însă cu o ușă larg deschisă pentru centrale noi pe cărbune, fără termen de închidere și cu excepții redactate circular, ceea ce intră în conflict cu angajamentele din PNRR și cu ajutorul de stat pentru CE Oltenia.",
       "scores": {
         "agy": 7,
         "claude": 7,
-        "codex": 7
-      }
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -40,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "Centrale noi pe cărbune permise prin excepții „de securitate”, iar cele vechi se închid doar după ce sunt înlocuite",
-      "summaryTlDr": "Sub umbrela securității energetice, legea păstrează formal interdicția de centrale noi pe cărbune, dar o golește prin excepții largi, circulare și prost scrise. Centralele aprobate prin excepție scapă complet de regimul de decarbonizare, singurul filtru fiind un aviz CSAT netransparent. Închiderea celor vechi devine condiționată, iar asta pune în pericol angajamente cu fonduri UE.",
+      "plainTitle": "Noi centrale pe cărbune permise „pentru securitate”, iar închiderea celor vechi condiționată de înlocuirea lor",
+      "summaryTlDr": "Ideea unei rezerve energetice pentru crize e legitimă, dar textul deschide o portiță foarte largă: centralele noi pe cărbune ies complet de sub regulile OUG 108/2022, pe baza unor excepții vagi, circulare și contradictorii. Totodată, închiderea centralelor existente devine condiționată, ceea ce pune în pericol jaloanele PNRR și angajamentele de ajutor de stat.",
       "scores": {
         "agy": 7,
         "claude": 7,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,23 +65,45 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Centralele pe cărbune existente se pot închide doar după ce intră în funcțiune surse care le înlocuiesc",
-      "summary": "Excepțiile pentru centrale noi pe cărbune au rămas neschimbate. Nou: centralele existente se închid doar după ce surse noi le preiau curentul și căldura. Asta protejează încălzirea, dar poate amâna ieșirea din cărbune și se poate ciocni de termenul din 2032.",
+      "headline": "Centralele pe cărbune se închid doar după ce sunt gata noile capacități care le înlocuiesc",
+      "summary": "Excepțiile largi pentru centrale noi pe cărbune au rămas la fel. Acum, în plus, centralele existente se închid numai după ce intră în funcțiune capacitățile care le înlocuiesc. Închiderile nu mai au un termen sigur și pot fi amânate mult.",
       "changes": [
         {
-          "title": "Centralele pe cărbune se închid doar după înlocuire",
-          "text": "Inițial, proiectul nu atingea centralele existente. Acum, art. 1 și art. 4 permit închiderea lor numai după punerea în funcțiune a unor capacități noi; dacă acestea întârzie, închiderea se amână.",
+          "title": "Centralele pe cărbune se închid doar după noile capacități",
+          "text": "Acum, la art. 4 alin. (1), centralele existente pe huilă și lignit se scot din exploatare numai după ce intră în funcțiune noile capacități de la alin. (9). Termenele fixe devin condiționate.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 1 alin. (1) lit. b), art. 4 alin. (1)",
+          "article": "art. 4 alin. (1)",
           "before": null,
           "after": "Capacitățile energetice pe bază de huilă și lignit rămase disponibile la data de 31 decembrie 2021 se scot din exploatare potrivit prevederilor prezentei ordonanțe de urgență, numai după construirea și punerea în funcțiune de noi capacități energetice similare prevăzute la alin.(9)",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Încălzirea centralizată și aburul industrial, garantate la închidere",
-          "text": "Nou la art. 4 alin. (1²): o centrală pe cărbune se poate retrage doar dacă sursele care o înlocuiesc asigură căldura pentru încălzirea centralizată și aburul pentru consumatorii industriali.",
+          "title": "Retragerea cere întâi înlocuitori cu emisii reduse, fără termen",
+          "text": "Noul alin. (1²) de la art. 4: retragerea e permisă numai după ce sursele alternative sunt în funcțiune comercială și le înlocuiesc puterea. Pentru construirea acestora nu există niciun termen.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 4 alin. (1²)",
+          "before": null,
+          "after": "Prin derogare de la prevederile alin.(1), seoaterea din exploatare a capacităților de producere a energiei electrice pe bază de lignit și huilă poate avea loc numai după indeplinirea următoarelor condiții aplicabile:",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Scopul ordonanței: ieșirea din cărbune depinde de înlocuitori",
+          "text": "Acum, la art. 1 alin. (1) lit. b), scoaterea treptată din exploatare a centralelor pe lignit și huilă se face numai după ce sursele cu emisii reduse le pot prelua funcțiile electrice și termice.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 1 alin. (1) lit. b)",
+          "before": null,
+          "after": "scoaterea treptată din exploatare a capacităților de producție de energie electrică pe bază de lignit și huilă se realizează numai după instalarea, racordarea și punerea în funcțiune comercială a uneia sau mai multor capacități ori surse alternative",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Termoficarea și aburul industrial, asigurate înainte de închidere",
+          "text": "Art. 4 alin. (1²) lit. c)-d) cer ca, înainte de închidere, sursele noi să asigure căldura pentru termoficare și aburul sau căldura pentru consumatorii industriali.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 4 alin. (1²) lit. c)-d)",
@@ -80,24 +113,13 @@
           "afterAbsent": false
         },
         {
-          "title": "Termenul de ieșire din cărbune, în conflict cu condițiile",
-          "text": "Art. 4 alin. (1²) spune că nu atinge data-limită din art. 3 alin. (1). Art. 1 și art. 4 alin. (1) cer însă închiderea „numai după” înlocuire. Nu e clar ce primează dacă sursele noi nu sunt gata la timp.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. 4 alin. (1²)",
-          "before": null,
-          "after": "Prevederile prezentului alineat nu aduc atingere datei-limită prevăzute la art.3 alin.(1).",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Înlocuirea trebuie dovedită cu acte înainte de închidere",
-          "text": "Nou la art. 4 alin. (1²): înainte ca o centrală pe cărbune să fie retrasă, îndeplinirea condițiilor trebuie dovedită prin documentele de punere în funcțiune și avizele emise potrivit legii.",
+          "title": "Data-limită din art. 3 rămâne, legătura e neclară",
+          "text": "Alin. (1²) spune că nu atinge data-limită de la art. 3 alin. (1). Condițiile de închidere nu au însă termen, iar alin. (1) nu conține această precizare.",
           "effect": "neutru",
           "major": false,
           "article": "art. 4 alin. (1²)",
           "before": null,
-          "after": "Îndeplinirea condițiilor prevăzute la lit.a)-d), inclusiv funcționarea racordurilor și a infrastructurii asociate, se dovedește anterior retragerii prin documentele de punere în funcțiune și avizele emise potrivit legii.",
+          "after": "Prevederile prezentului alineat nu aduc atingere datei-limită prevăzute la art.3 alin.(1).",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -105,67 +127,52 @@
       "remaining": {
         "problems": [
           {
-            "text": "Excepția pentru centrale noi pe cărbune e atât de largă încât golește interdicția",
+            "text": "Excepția de securitate națională acoperă și lezarea intereselor economice strategice",
             "major": true,
             "article": "art. 2 alin. (3) lit. c)"
           },
           {
-            "text": "Investițiile în stocare, electromobilitate sau interconexiuni justifică centrale noi pe cărbune",
+            "text": "„Prevenirea” oricărei situații de urgență permite încadrarea aproape oricărui proiect",
             "major": true,
-            "article": "art. 2 alin. (3) lit. h)"
+            "article": "art. 2 alin. (3) lit. e)"
           },
           {
-            "text": "Centralele aprobate pe excepție scapă de restul ordonanței, inclusiv de termenul de închidere",
+            "text": "Lit. f)-h) trimit circular una la alta și au formule fără sens pentru cărbune",
             "major": true,
-            "article": "art. 2 alin. (7)"
+            "article": "art. 2 alin. (3) lit. f)-h)"
           },
           {
-            "text": "Avizul CSAT decide fără criterii publice, fără publicare și fără cale de contestare",
+            "text": "Avizul CSAT nu are criterii, iar controlul în instanță e limitat",
             "major": true,
             "article": "art. 2 alin. (5)-(6)"
           },
           {
-            "text": "Închiderea centralelor existente se poate amâna cât timp lipsesc sursele de înlocuire",
+            "text": "Centralele aprobate scapă de termenul din 2032 și pot vinde zilnic energie",
+            "major": true,
+            "article": "art. 2 alin. (7)"
+          },
+          {
+            "text": "Închiderea grupurilor pe cărbune depinde de alte investiții, fără termen-limită",
             "major": true,
             "article": "art. 4 alin. (1)"
           },
           {
-            "text": "Trimiteri circulare la lit. f)-h): nu se poate stabili când se aplică excepția",
-            "major": false,
-            "article": "art. 2 alin. (3) lit. f)-h)"
+            "text": "Guvernul poate muta prin hotărâre termenele înlocuitorilor, deci și închiderile",
+            "major": true,
+            "article": "art. 4 alin. (1), (9¹)"
           },
           {
-            "text": "„Stocarea energiei pe bază de huilă și lignit” nu are sens tehnic",
-            "major": false,
-            "article": "art. 2 alin. (3) lit. g)"
-          },
-          {
-            "text": "Lit. a) justifică centrale noi prin rezerve de combustibil, care nu le cer",
-            "major": false,
-            "article": "art. 2 alin. (3) lit. a)"
-          },
-          {
-            "text": "Nu se spune ce se întâmplă dacă CSAT nu răspunde în 30 de zile",
+            "text": "Nu se spune ce se întâmplă dacă avizul CSAT întârzie",
             "major": false,
             "article": "art. 2 alin. (6)"
           },
           {
-            "text": "Același aviz amestecă prospectarea minieră cu punerea în funcțiune a centralelor",
+            "text": "Alin. (1) și (1²) pun condiții diferite pentru aceeași închidere",
             "major": false,
-            "article": "art. 2 alin. (5)"
+            "article": "art. 4 alin. (1), (1²)"
           },
           {
-            "text": "Condițiile de închidere se pot ciocni de data-limită din art. 3 alin. (1)",
-            "major": false,
-            "article": "art. 4 alin. (1²)"
-          },
-          {
-            "text": "Neclar ce înseamnă „capacități similare” și cum se leagă de sursele cu emisii reduse",
-            "major": false,
-            "article": "art. 4 alin. (1)"
-          },
-          {
-            "text": "Nu se spune cine verifică dovezile înainte de închiderea unei centrale",
+            "text": "Neclar cum se împacă închiderile fără termen cu data-limită din art. 3",
             "major": false,
             "article": "art. 4 alin. (1²)"
           }
@@ -177,68 +184,90 @@
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Cărbunele poate fi exploatat în scop neenergetic, pentru industrie și construcții",
+            "text": "Excepțiile pentru război, mobilizare și asediu sunt înguste și precise",
+            "major": true,
+            "article": "art. 2 alin. (3) lit. a), b), d)"
+          },
+          {
+            "text": "Exploatarea cărbunelui pentru industrie, în scop neenergetic, e permisă explicit",
             "major": true,
             "article": "art. 2 alin. (2)"
           },
           {
-            "text": "Centralele noi trebuie să respecte BAT; scutirea nu atinge legislația de mediu",
+            "text": "Centralele noi trebuie să folosească cele mai bune tehnici disponibile (BAT)",
             "major": true,
             "article": "art. 2 alin. (4)"
           },
           {
-            "text": "Încălzirea centralizată trebuie asigurată înainte de închiderea unei centrale pe cărbune",
+            "text": "Înlocuitorii trebuie să acopere puterea, termoficarea și aburul industrial",
             "major": true,
-            "article": "art. 4 alin. (1²) lit. c)"
+            "article": "art. 4 alin. (1²) lit. b)-d)"
           },
           {
-            "text": "Aburul pentru consumatorii industriali trebuie asigurat înainte de închidere",
-            "major": true,
-            "article": "art. 4 alin. (1²) lit. d)"
-          },
-          {
-            "text": "Centralele retrase trebuie înlocuite cu surse cu emisii reduse, fără a slăbi rețeaua",
+            "text": "Orice centrală nouă pe excepție cere aviz CSAT cu analiză detaliată",
             "major": false,
-            "article": "art. 4 alin. (1²) lit. a)-b)"
+            "article": "art. 2 alin. (5)-(6)"
+          },
+          {
+            "text": "Înlocuirea se dovedește cu documente de punere în funcțiune și avize",
+            "major": false,
+            "article": "art. 4 alin. (1²)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 31,
-        "removed": 18,
-        "same": 0.03
+        "added": 29,
+        "removed": 12,
+        "same": 0.19
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:23:32.462Z"
+      "schema": 4,
+      "basis": {
+        "a": "036658b16f7266ae",
+        "b": "023fbc594542f4fd",
+        "findings": "11655cdb086d7365",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:53:09.426Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Închiderea centralelor pe cărbune cere acum capacități „similare”, nu orice sursă alternativă",
-      "summary": "Excepțiile pentru centrale noi pe cărbune și avizul CSAT au rămas neschimbate. Acum, centralele vechi pot fi închise doar după punerea în funcțiune a unor capacități „similare”, nu a oricăror surse alternative cu emisii reduse, termen vag care poate amâna închiderea.",
+      "headline": "Închiderea grupurilor pe cărbune cere acum „capacități energetice similare”, nu orice sursă curată",
+      "summary": "Acum, grupurile pe cărbune se pot închide doar după ce intră în funcțiune „capacități energetice similare”, nu orice surse alternative cu emisii reduse. Termenul nu e definit și poate amâna închiderile. Excepțiile largi pentru centrale noi rămân neschimbate.",
       "changes": [
         {
-          "title": "Condițiile de închidere, restrânse la capacități energetice similare",
-          "text": "Art. 4 alin. (1²) lit. a)-d): înlocuirea puterii electrice și termice trebuie asigurată acum de „capacități energetice similare”, nu de „surse alternative”. Termenul e vag și poate amâna retragerea cărbunelui.",
+          "title": "Cărbunele se închide doar după capacități „similare”",
+          "text": "Art. 1 alin. (1) lit. b): înainte de închidere nu mai ajung orice „surse alternative” cu emisii reduse. Trebuie „capacități energetice similare”, un termen nedefinit care poate amâna închiderea.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 4 alin. (1²)",
-          "before": "b) sursele alternative prevăzute la lit.a) asigură, individual sau cumulat, înlocuirea puterii electrice disponibile a capacităților retrase",
-          "after": "b) capacitățile energetice similare prevăzute la lit. a) asigură, individual sau cumulat, înlocuirea puterii electrice disponibile a capacităților retrase",
+          "article": "art. 1 alin. (1) lit. b)",
+          "before": "numai după instalarea, racordarea și punerea în funcțiune comercială a uneia sau mai multor capacități ori surse alternative de producere a energiei cu emisii reduse de carbon",
+          "after": "numai după instalarea, racordarea și punerea în funcțiune comercială a uneia sau mai multor capacități energetice similare de producere a energiei cu emisii reduse de carbon",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Principiul închiderii: doar capacități „similare”, nu surse alternative",
-          "text": "Art. 1 alin. (1) lit. b): inițial, centralele pe cărbune puteau fi retrase după intrarea în funcțiune a unor „capacități ori surse alternative” cu emisii reduse; acum doar după „capacități energetice similare”.",
+          "title": "Condițiile de închidere cer tot capacități „similare”",
+          "text": "Art. 4 alin. (1²) lit. a)-d): curentul, căldura centralizată și aburul industrial trebuie înlocuite de „capacități energetice similare”, nu de „surse alternative”.",
           "effect": "mai_rau",
+          "major": true,
+          "article": "art. 4 alin. (1²)",
+          "before": "b) sursele alternative prevăzute la lit.a) asigură, individual sau cumulat, înlocuirea puterii electrice disponibile a capacităților retrase, fără afectarea adecvanței și a funcționării sigure a Sistemului electroenergetic național;",
+          "after": "b) capacitățile energetice similare prevăzute la lit. a) asigură, individual sau cumulat, înlocuirea puterii electrice disponibile a capacităților retrase, fără afectarea adecvanței și a funcționării sigure a Sistemului electroenergetic național;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Clauza despre data-limită devine alineat separat",
+          "text": "Art. 4 alin. (1³): fraza care păstra data-limită din art. 3 alin. (1) devine alineat separat și trimite la alin. (1²). Conținutul rămâne același.",
+          "effect": "neutru",
           "major": false,
-          "article": "art. 1 alin. (1) lit. b)",
-          "before": "numai după instalarea, racordarea și punerea în funcțiune comercială a uneia sau mai multor capacități ori surse alternative de producere a energiei cu emisii reduse de carbon",
-          "after": "numai după instalarea, racordarea și punerea în funcțiune comercială a uneia sau mai multor capacități energetice similare de producere a energiei cu emisii reduse de carbon",
+          "article": "art. 4 alin. (1³)",
+          "before": "Prevederile prezentului alineat nu aduc atingere datei-limită prevăzute la art.3 alin.(1).",
+          "after": "(1³) Prevederile alin. (1²) nu aduc atingere datei-limită prevăzute la art. 3 alin. (1).",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -246,93 +275,104 @@
       "remaining": {
         "problems": [
           {
-            "text": "Lit. h) permite centrale noi pe cărbune invocând investiții în stocare sau interconexiuni",
+            "text": "Excepția pentru amenințări la securitatea națională acoperă și interese economice; aproape orice proiect intră",
             "major": true,
-            "article": "art. 2 alin. (3) lit. h)"
+            "article": "art. 2 alin. (3) lit. c)"
           },
           {
-            "text": "Lit. c) și e) trimit la orice amenințare sau urgență, invocabile practic oricând",
+            "text": "„Prevenirea” oricărei situații de urgență poate justifica o centrală nouă pe cărbune",
             "major": true,
-            "article": "art. 2 alin. (3) lit. c), e)"
+            "article": "art. 2 alin. (3) lit. e)"
           },
           {
-            "text": "Centralele aprobate pe excepție scapă nelimitat de termenul ieșirii din cărbune",
+            "text": "Centralele pe excepții scapă de ordonanță: fără termen de închidere, pot vinde pe piață",
             "major": true,
             "article": "art. 2 alin. (7)"
           },
           {
-            "text": "Avizul CSAT nu are criterii, publicitate, efect la depășirea termenului sau cale de atac",
+            "text": "Avizul conform CSAT decide licențele, fără criterii publice, contestare sau transparență",
             "major": true,
             "article": "art. 2 alin. (5)-(6)"
           },
           {
-            "text": "Închiderea cere „capacități energetice similare”, termen vag care poate amâna retragerea cărbunelui",
+            "text": "Termenele fixe de închidere dispar: grupurile așteaptă CCGT Ișalnița, Turceni și parcurile fotovoltaice",
+            "major": true,
+            "article": "art. 4 alin. (1)"
+          },
+          {
+            "text": "„Capacități energetice similare” nu sunt definite; închiderea grupurilor pe cărbune se poate amâna",
             "major": true,
             "article": "art. 1 alin. (1) lit. b), art. 4 alin. (1²)"
           },
           {
-            "text": "Lit. f) și g) se trimit circular, iar lit. g) nu are sens tehnic",
-            "major": false,
-            "article": "art. 2 alin. (3) lit. f)-g)"
+            "text": "„Stocare pe bază de huilă” și investiții în energie variabilă: formule fără conținut verificabil",
+            "major": true,
+            "article": "art. 2 alin. (3) lit. g)-h)"
           },
           {
-            "text": "Același aviz amestecă prospectarea minieră cu punerea în funcțiune a centralelor",
-            "major": false,
-            "article": "art. 2 alin. (5)"
-          },
-          {
-            "text": "Neclar ce prevalează dacă condițiile de închidere nu sunt îndeplinite până la termen",
-            "major": false,
-            "article": "art. 4 alin. (1²)-(1³)"
-          },
-          {
-            "text": "Alin. (2) conține o eroare de redactare: „deserves industriiei”",
-            "major": false,
-            "article": "art. 2 alin. (2)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Se păstrează interdicția generală a centralelor noi pe cărbune",
+            "text": "Interdicția nu mai scutește capacitățile cu licențe emise înainte de ordonanță; efect neclar",
             "major": true,
             "article": "art. 2 alin. (1)"
           },
           {
-            "text": "Centralele noi pe excepție trebuie să aplice cele mai bune tehnici disponibile (BAT)",
+            "text": "Trimiteri circulare: lit. f) trimite și la ea însăși, lit. g) la f)",
+            "major": false,
+            "article": "art. 2 alin. (3) lit. f)-g)"
+          },
+          {
+            "text": "Partea introductivă permite doar lignit și huilă, dar literele vorbesc de antracit și turbă",
+            "major": false,
+            "article": "art. 2 alin. (3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Rămâne interdicția de principiu pentru centrale noi pe lignit, antracit, turbă sau huilă",
+            "major": true,
+            "article": "art. 2 alin. (1)"
+          },
+          {
+            "text": "Înainte de închidere trebuie dovedită înlocuirea curentului, a căldurii centralizate și a aburului industrial",
+            "major": true,
+            "article": "art. 4 alin. (1²)"
+          },
+          {
+            "text": "Centralele noi pe excepție trebuie să folosească cele mai bune tehnici disponibile (BAT)",
             "major": true,
             "article": "art. 2 alin. (4)"
           },
           {
-            "text": "Închiderea cere dovezi că sistemul, termoficarea și consumatorii industriali rămân alimentați",
-            "major": true,
-            "article": "art. 4 alin. (1²) lit. b)-d)"
+            "text": "Excepțiile pentru război, mobilizare și asediu sunt înguste și legate de legi precise",
+            "major": false,
+            "article": "art. 2 alin. (3) lit. a), b), d)"
           },
           {
-            "text": "Termenul de ieșire din cărbune rămâne explicit neatins pentru centralele existente",
-            "major": true,
+            "text": "Excepțiile cer aviz CSAT cu analiză detaliată a încadrării, emis în 30 de zile",
+            "major": false,
+            "article": "art. 2 alin. (5)-(6)"
+          },
+          {
+            "text": "Data-limită de închidere din art. 3 alin. (1) rămâne neatinsă",
+            "major": false,
             "article": "art. 4 alin. (1³)"
-          },
-          {
-            "text": "Scutirea centralelor noi privește doar ordonanța, nu și legislația de mediu",
-            "major": false,
-            "article": "art. 2 alin. (7)"
-          },
-          {
-            "text": "Avizul CSAT trebuie emis în 30 de zile, cu analiză detaliată a încadrării",
-            "major": false,
-            "article": "art. 2 alin. (6)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 27,
-        "removed": 26,
-        "same": 0.18
+        "added": 12,
+        "removed": 13,
+        "same": 0.66
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:25:44.352Z"
+      "schema": 4,
+      "basis": {
+        "a": "023fbc594542f4fd",
+        "b": "f2056594f32331ee",
+        "findings": "03e9db6bf90f6b05",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:54:56.730Z"
     }
   ]
 }

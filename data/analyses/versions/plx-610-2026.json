@@ -1,7 +1,7 @@
 {
   "slug": "plx-610-2026",
   "billId": "PL-x 610/2026",
-  "updatedAt": "2026-11-10T21:13:28.856Z",
+  "updatedAt": "2026-11-30T23:56:53.248Z",
   "plan": [
     "initiator",
     "senat"
@@ -12,30 +12,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L535FG.PDF",
       "source": "senat.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Medicii specialiști formați în Marea Britanie își pot echivala mai ușor titlul în România",
-      "summaryTlDr": "Lege benignă și utilă: adaugă Regatul Unit pe lista statelor ale căror titluri de medic specialist se echivalează pe procedura simplificată, fără să relaxeze condițiile de verificare. Riscul real e mic. Lipsesc doar câteva precizări practice: dosarele aflate deja în curs, diploma de bază și rutele britanice de specializare.",
+      "plainTitle": "Medicii specialiști formați în Regatul Unit își pot echivala mai ușor titlul în România",
+      "summaryTlDr": "Modificare scurtă și utilă. Adaugă Regatul Unit pe lista statelor ale căror titluri de medic specialist se echivalează prin procedura OUG 80/2012, fără să slăbească condițiile sau controlul Ministerului Sănătății și al Colegiului Medicilor. Riscul e mic. Se cer doar mici corecturi la Art. II și reguli clare pentru tipurile de titluri britanice.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/10/0/se705.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Medicii specialiști formați în Marea Britanie își vor putea echivala mai ușor titlul în România",
-      "summaryTlDr": "Lege tehnică și utilă: specialiștii formați în Regatul Unit intră pe aceeași rută de echivalare ca cei din SUA, Canada sau Israel, iar condițiile de echivalare rămân aceleași. Are doar scăpări de redactare și nu spune ce se întâmplă cu cererile până la actualizarea ordinului ministrului.",
+      "plainTitle": "Medicii specialiști formați în Marea Britanie își pot echivala mai simplu titlul în România",
+      "summaryTlDr": "Lege scurtă, tehnică și benefică. Adaugă Regatul Unit pe lista statelor ale căror titluri de medic specialist se echivalează, alături de SUA, Canada, Australia, Israel și Noua Zeelandă, păstrând toate condițiile și controalele existente.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -43,28 +47,28 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Ministerul Sănătății e obligat acum să modifice explicit Ordinul 969/2013 în 30 de zile",
-      "summary": "Acum Ministerul Sănătății trebuie să modifice în 30 de zile metodologia de echivalare din Ordinul 969/2013. Inițial, normele se modificau doar „după caz”. Restul e la fel: Regatul Unit intră pe listă cu aceleași condiții, iar termenul tot nu are sancțiune.",
+      "headline": "Senatul precizează că Ministerul Sănătății trebuie să modifice Ordinul 969/2013 în 30 de zile",
+      "summary": "Fondul rămâne același: titlurile britanice de medic specialist pot fi echivalate în aceleași condiții. Senatul a numit doar actul pe care Ministerul Sănătății trebuie să-l modifice în 30 de zile, Ordinul 969/2013. Inițial textul vorbea vag de „norme metodologice”.",
       "changes": [
         {
-          "title": "Ministerul trebuie să modifice metodologia, fără „după caz”",
-          "text": "Art. II cerea inițial ministerului să modifice normele „după caz”. Acum îl obligă să modifice Criteriile și metodologia aprobate prin Ordinul 969/2013, care azi numesc doar cinci state.",
+          "title": "Ministerul știe exact ce ordin are de modificat",
+          "text": "Art. II nu mai cere generic modificarea „normelor metodologice” și a altor acte subsecvente. Acum cere modificarea Criteriilor și metodologiei aprobate prin Ordinul 969/2013, actul care aplică echivalarea.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II",
-          "before": "Ministerul Sănătății modifică și completează, după caz, normele metodologice",
-          "after": "Ministerul Sănătății modifică în mod corespunzător Criteriile și metodologia de echivalare a titlurilor oficiale de medic specialist",
+          "before": "Ministerul Sănătății modifică și completează, după caz, normele metodologice și actele administrative subsecvente necesare aplicării Ordonanței de urgență a Guvernului nr. 80/2012.",
+          "after": "Ministerul Sănătății modifică în mod corespunzător Criteriile și metodologia de echivalare a titlurilor oficiale de medic specialist eliberate de Australia, Canada, Israel, Noua Zeelandă și Statele Unite ale Americii, aprobate prin Ordinul ministrului sănătății nr.969/2013.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Obligația privește doar ordinul de metodologie, nu alte acte",
-          "text": "Inițial, art. II viza și „actele administrative subsecvente” necesare aplicării ordonanței. Acum numește doar Ordinul 969/2013. Textul e mai precis, dar alte acte nu mai sunt menționate.",
+          "title": "Reformulări tehnice, fără efect asupra fondului",
+          "text": "La art. I s-au ajustat formulele de introducere ale punctelor 1 și 2 și s-a adăugat legea de aprobare a ordonanței. Conținutul modificărilor a rămas același.",
           "effect": "neutru",
           "major": false,
-          "article": "art. II",
-          "before": "actele administrative subsecvente necesare aplicării Ordonanței de urgență a Guvernului nr. 80/2012",
-          "after": "aprobate prin Ordinul ministrului sănătății nr.969/2013",
+          "article": "art. I",
+          "before": "Titlul ordonanței de urgență va avea următorul cuprins:",
+          "after": "Titlul va avea următorul cuprins:",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -72,41 +76,41 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nicio regulă pentru cererile depuse deja de medicii formați în Regatul Unit",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Nu se precizează ce document britanic contează ca titlu oficial de calificare",
+            "text": "Legea acoperă doar titlul de specialist, nu și diploma de bază de medic",
             "major": true,
             "article": "art. I pct. 2"
           },
           {
-            "text": "Diploma de bază de medic din Regatul Unit rămâne pe procedura generală de recunoaștere",
-            "major": true,
-            "article": "art. I pct. 2"
-          },
-          {
-            "text": "Termenul de 30 de zile pentru minister nu are nicio sancțiune",
+            "text": "Termenul de 30 de zile pentru modificarea Ordinului 969/2013 nu are sancțiune",
             "major": false,
             "article": "art. II"
+          },
+          {
+            "text": "Nu există regulă tranzitorie pentru dosarele de echivalare aflate deja în curs",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Titlurile de specialist din Regatul Unit pot fi echivalate pe procedura simplificată",
+            "text": "Titlurile britanice de medic specialist pot fi echivalate, ca cele din SUA sau Canada",
             "major": true,
-            "article": "art. I pct. 1 și 2"
-          },
-          {
-            "text": "Regatul Unit trece prin aceleași condiții cumulative, fără recunoaștere automată",
-            "major": false,
             "article": "art. I pct. 2"
           },
           {
-            "text": "Ministerul are obligație precisă: modifică Ordinul 969/2013 în 30 de zile",
+            "text": "Rămân condițiile cumulative și ordinul ministrului, după consultarea Colegiului Medicilor",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Actul care trebuie modificat e numit precis: Ordinul 969/2013",
             "major": false,
             "article": "art. II"
+          },
+          {
+            "text": "Nu apar taxe, sancțiuni sau sarcini noi pentru cetățeni și firme",
+            "major": false,
+            "article": null
           }
         ],
         "partial": false
@@ -118,7 +122,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-10T21:13:28.856Z"
+      "basis": {
+        "a": "0fde044311e347e5",
+        "b": "33faadb071c4949f",
+        "findings": "ec9ae09be1895598",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:38:19.038Z"
     }
   ]
 }

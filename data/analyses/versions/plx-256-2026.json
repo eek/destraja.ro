@@ -1,7 +1,7 @@
 {
   "slug": "plx-256-2026",
   "billId": "PL-x 256/2026",
-  "updatedAt": "2026-11-11T13:28:07.039Z",
+  "updatedAt": "2026-11-30T21:26:48.952Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L048FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
-      "riskLevel": "yellow",
-      "plainTitle": "Firmele străine care câștigă bani prin intermediari din România ar putea plăti impozit pe profit aici",
-      "summaryTlDr": "Direcția e bună: urmează regula OCDE contra firmelor care evită sediul permanent prin intermediari locali. Totuși textul adaugă criteriul vag «realizarea veniturilor», care nu există la OCDE, renunță la filtrele OCDE și are în practică un efect mai mic decât promite expunerea, pentru că tratatele fiscale au prioritate.",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Firmele străine pot datora impozit în România când un intermediar local face practic vânzarea, chiar fără să semneze",
+      "summaryTlDr": "Este o aliniere utilă și în mare corectă la standardul OCDE din 2017 împotriva evitării artificiale a sediului permanent, iar textul votat a reparat varianta vagă a inițiatorilor. Riscurile vin din trei surse: o teză prost tradusă, termenul scurt până la 1 ianuarie 2027 și tratatele fiscale, care pot anula mare parte din efect.",
       "scores": {
-        "agy": 6,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/50/6/se269.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Firmele străine care vând prin agenți din România vor plăti impozit pe profit aici",
-      "summaryTlDr": "Este o lege fiscală tehnică și legitimă, care preia standardul OCDE 2017 (BEPS Acțiunea 7) privind agentul dependent. Problemele sunt de redactare și de aplicare practică: teza finală e neclară, iar efectul va fi limitat acolo unde convențiile de evitare a dublei impuneri păstrează vechea definiție.",
+      "plainTitle": "Firmele străine care lucrează prin agenți în România pot plăti impozit pe profit aici",
+      "summaryTlDr": "Modificare tehnică și legitimă. Aduce Codul fiscal la standardul OCDE din 2017 contra evitării artificiale a sediului permanent, fără taxe noi pentru cetățeni sau pentru IMM-urile românești. Redactarea neglijentă și articolele lăsate neschimbate pot însă lăsa în afara regulii tocmai cazurile invocate de inițiatori.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -45,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Firmele străine care încheie afaceri prin intermediari din România vor putea fi impozitate aici",
-      "summaryTlDr": "Legea aliniază Codul fiscal la standardul anti-evitare al OCDE (BEPS Acțiunea 7), lucru util în principiu. Textul e însă redactat stângaci, lasă prea puțin timp de pregătire, iar convențiile fiscale bilaterale, care prevalează, îi reduc mult efectul real.",
+      "plainTitle": "Firmele străine care vând în România prin intermediari locali vor plăti impozit pe profit aici",
+      "summaryTlDr": "E o lege tehnică, utilă, care aduce definiția „agentului dependent” mai aproape de standardul OCDE post-BEPS și închide o portiță reală de evitare a impozitului. Riscurile vin din redactare: termeni neclari, o nepotrivire cu alin. (6), care a rămas neschimbat, și un termen scurt până la aplicare.",
       "scores": {
-        "agy": 3,
-        "claude": 4,
+        "agy": 4,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,72 +65,50 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Rolul principal al agentului unei firme străine creează sediu permanent doar dacă e obișnuit",
-      "summary": "Acum, rolul principal la încheierea contractelor unei firme străine îi creează sediu permanent (deci impozit) în România doar dacă e obișnuit și contractele se semnează fără modificări. Dispare «realizarea veniturilor». Apare însă o regulă nouă, neclară, despre negocierea în România.",
+      "headline": "Dispare criteriul vag care putea face din aproape orice filială un sediu permanent; se adoptă formula OCDE",
+      "summary": "Inițial, o firmă străină ar fi avut sediu permanent în România dacă cineva de aici avea rolul principal în „realizarea veniturilor”, ce putea prinde aproape orice filială. Acum se aplică formula OCDE, mai precisă, care prinde și comisionarii, de la 1 ianuarie a anului următor.",
       "changes": [
         {
-          "title": "Rolul principal contează doar dacă e obișnuit",
-          "text": "Art. I: inițial, orice rol principal în activitatea care duce la contracte crea sediu permanent. Acum contează doar unul exercitat în mod curent, la contracte semnate fără modificări semnificative.",
+          "title": "Scos criteriul vag al „realizării veniturilor”",
+          "text": "Art. I: dispare rolul principal în activitatea care duce la „realizarea veniturilor”, ce putea prinde aproape orice filială; contează doar rolul în încheierea contractelor semnate fără modificări semnificative.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. I",
+          "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)",
           "before": "ori joacă rolul principal în activitatea care duce la încheierea contractelor sau la realizarea veniturilor",
           "after": "are în mod curent rolul principal în procesul de încheiere a contractelor care se semnează în mod obișnuit, fără modificări semnificative din partea societății nerezidente",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Dispare criteriul «realizarea veniturilor»",
-          "text": "Art. I: a dispărut varianta în care rolul principal în «realizarea veniturilor» crea sediu permanent. Era un criteriu vag, fără corespondent în Modelul OCDE.",
-          "effect": "mai_bine",
+          "title": "Regula prinde și comisionarii care semnează în nume propriu",
+          "text": "Art. I: pe lângă contractele în numele firmei străine, contează și cele de transfer sau folosință a bunurilor ei ori de prestare a serviciilor ei, ca în Modelul OCDE 2017.",
+          "effect": "neutru",
           "major": true,
-          "article": "art. I",
-          "before": "sau la realizarea veniturilor",
-          "after": null,
+          "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)",
+          "before": "autoritatea de a încheia contracte în numele nerezidentului",
+          "after": "(ii) pentru a transfera dreptul de proprietate sau pentru a acorda dreptul de utilizare a unor proprietăți deținute de către acea societate sau pe care acea societate are dreptul de a le utiliza; sau",
           "beforeAbsent": false,
-          "afterAbsent": true
+          "afterAbsent": false
         },
         {
-          "title": "Negocierea în România înseamnă contract încheiat aici",
-          "text": "Art. I, teza finală: cine negociază în România toate elementele unui contract al firmei străine e considerat că l-a încheiat aici, chiar dacă altcineva semnează în afară. E greu de probat.",
+          "title": "Negocierea în România înseamnă contract încheiat în România",
+          "text": "Art. I: cine negociază în România toate detaliile unui contract e considerat că l-a încheiat aici, chiar dacă altcineva îl semnează în afară; definiția „încheie contracte” rămâne confuză.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. I",
+          "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)",
           "before": null,
           "after": "O persoană care negociază în România toate elementele și detaliile unui contract care angajează compania nerezidentă se consideră că a încheiat contractul în România, chiar dacă acel contract este semnat de o altă persoană în afara României",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Definiție nouă și neclară pentru «încheie contracte»",
-          "text": "Art. I: «încheie contracte» cuprinde și contractele fără negociere activă sau încheiate în România «conform legii», deși semnate afară. Nu se spune care lege, iar textul depășește Modelul OCDE.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. I",
-          "before": null,
-          "after": "Expresia „încheie contracte” vizează situațiile în care un contract este încheiat fără nicio negociere activă a termenilor acelui contract sau este încheiat în România, conform legii, chiar dacă acel contract este semnat în afara României.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Contractele vizate, enumerate; «nerezident» devine «societate»",
-          "text": "Art. I: contează contractele în numele societății nerezidente, cele de transfer sau folosire a bunurilor ei și cele de servicii prestate de ea. Dar «societate» lasă neclar dacă intră persoanele fizice.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. I",
-          "before": "autoritatea de a încheia contracte în numele nerezidentului",
-          "after": "(i) în numele societății nerezidente; sau (ii) pentru a transfera dreptul de proprietate sau pentru a acorda dreptul de utilizare a unor proprietăți deținute de către acea societate",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Se aplică abia de la 1 ianuarie următor",
-          "text": "Art. II nou: modificarea se aplică abia de la 1 ianuarie al anului de după intrarea în vigoare, deci firmele au timp să se pregătească.",
+          "title": "Noua regulă se aplică abia din anul următor",
+          "text": "Art. II nou: modificarea se aplică de la 1 ianuarie a anului următor intrării în vigoare a legii, deci firmele au timp să se adapteze.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II",
           "before": null,
-          "after": "Prevederile articolului I se aplică de la data de 1 ianuarie a anului următor intrării în vigoare a prezentei legi.",
+          "after": "Art.II.- Prevederile articolului I se aplică de la data de 1 ianuarie a anului următor intrării în vigoare a prezentei legi.",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -132,59 +116,44 @@
       "remaining": {
         "problems": [
           {
-            "text": "Negocierea completă în România e socotită încheiere a contractului aici; greu de probat",
+            "text": "Introducerea alin. (5) cere încă «în numele nerezidentului», deci comisionarii pot scăpa",
             "major": true,
-            "article": "art. I"
+            "article": "art. I (art. 8 alin. (5) Cod fiscal)"
           },
           {
-            "text": "Folosește «societate» și «companie», deci e neclar dacă intră persoanele fizice nerezidente",
+            "text": "Alin. (6) lasă agenții afiliați plătiți la preț de piață drept independenți",
             "major": true,
-            "article": "art. I"
+            "article": "art. 8 alin. (6) Cod fiscal"
           },
           {
-            "text": "«Fără nicio negociere activă» și «conform legii», fără lege indicată, sunt ambigue",
+            "text": "Definiția „încheie contracte” e confuză și nu spune ce lege se aplică",
             "major": false,
-            "article": "art. I"
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
           },
           {
-            "text": "Publicată târziu în 2026, ar încălca termenul de 6 luni din Codul fiscal",
+            "text": "Paragraful se suprapune cu trimiterea la comentariile OCDE, riscând interpretări divergente",
             "major": false,
-            "article": "art. II"
-          },
-          {
-            "text": "Tratatele fiscale clasice au prioritate, deci criteriul nou se aplică limitat",
-            "major": false,
-            "article": "art. I"
-          },
-          {
-            "text": "Nici acum nu definește «agentul dependent», deși expunerea de motive o anunța",
-            "major": false,
-            "article": "art. I"
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
           }
         ],
         "good": [
           {
-            "text": "Criteriul «rolului principal» urmează aproape literal Modelul OCDE, cu reper în Comentariul OCDE",
+            "text": "Scos criteriul vag al rolului principal în „realizarea veniturilor”",
             "major": true,
-            "article": "art. I"
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
           },
           {
-            "text": "Rolul principal contează doar dacă e obișnuit; dispare «realizarea veniturilor»",
+            "text": "Preia formula OCDE 2017 (BEPS Acțiunea 7) privind agentul dependent",
             "major": true,
-            "article": "art. I"
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
           },
           {
-            "text": "Rămân excepțiile de la alin. (4) lit. a)-f), care nu creează sediu permanent",
+            "text": "Condiția „fără modificări semnificative” limitează cine devine sediu permanent",
             "major": true,
-            "article": "art. I"
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
           },
           {
-            "text": "Regula agentului independent din alin. (6) rămâne neschimbată",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Se aplică de la 1 ianuarie al anului următor, deci firmele se pot pregăti",
+            "text": "Regula nouă se aplică din 1 ianuarie a anului următor, cu timp de adaptare",
             "major": false,
             "article": "art. II"
           }
@@ -198,61 +167,67 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:27:34.987Z"
+      "basis": {
+        "a": "80af4e1519f4315f",
+        "b": "0a26c033fbbb34aa",
+        "findings": "2b73324e1ad4f878",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:46:36.542Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a votat textul Senatului fără modificări de fond; diferă doar antetul și data ședinței",
-      "summary": "Camera Deputaților a votat aceleași reguli ca Senatul despre când o firmă străină are sediu permanent în România. Diferă doar antetul, data ședinței și semnătura, așa că riscurile din text rămân aceleași.",
+      "headline": "Camera a adoptat același text ca Senatul; diferă doar antetul, data adoptării și semnătura",
+      "summary": "Camera Deputaților a votat textul Senatului fără nicio schimbare de fond. Diferă doar antetul, data adoptării și semnătura. Regulile despre când o firmă străină are sediu permanent în România prin agent rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Termeni amestecați (nerezident, societate, companie): neclar dacă se aplică persoanelor fizice sau fondurilor",
+            "text": "Definiția „încheie contracte” e confuză: negocierea pare condiție, iar „conform legii” e vag",
             "major": true,
-            "article": "art. I"
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
           },
           {
-            "text": "„Încheiat fără nicio negociere activă” e o traducere trunchiată, citită literal prea largă",
+            "text": "Partea introductivă cere încă acțiune „în numele nerezidentului”; comisionarii pot scăpa",
             "major": true,
-            "article": "art. I"
+            "article": "art. 8 alin. (5) Cod fiscal"
           },
           {
-            "text": "Negocierea tuturor elementelor în România înseamnă contract încheiat aici: ficțiune greu de probat",
+            "text": "Agentul afiliat, plătit la preț de piață, poate rămâne „independent”; alin. (6) nemodificat",
             "major": true,
-            "article": "art. I"
+            "article": "art. 8 alin. (6) Cod fiscal"
           },
           {
-            "text": "„Proprietăți” traduce „property” și poate fi citit ca imobile, deși vizează orice bunuri",
+            "text": "„Societate nerezidentă” în loc de „nerezident” poate exclude nerezidenții care nu sunt firme",
             "major": true,
-            "article": "art. I"
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
           },
           {
-            "text": "Trimiterea „conform legii” nu spune despre ce lege e vorba",
+            "text": "Definiția se suprapune cu trimiterea la comentariile OCDE din alin. (1), riscând interpretări divergente",
             "major": false,
-            "article": "art. I"
-          },
-          {
-            "text": "Dacă apare la final de 2026, nu respectă cele 6 luni din Codul fiscal",
-            "major": false,
-            "article": "art. II"
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
           }
         ],
         "good": [
           {
-            "text": "Criteriul „rolul principal” prinde comisionarii și distribuitorii care negociază tot, dar nu semnează",
+            "text": "Preia criteriul OCDE 2017: contează rolul principal în încheierea contractelor, nu semnătura",
             "major": true,
-            "article": "art. I"
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
           },
           {
-            "text": "Preia aproape literal Modelul OCDE 2017, cu reper interpretativ în Comentariul OCDE",
-            "major": false,
-            "article": "art. I"
+            "text": "Acoperă și contractele pentru bunurile sau serviciile firmei străine, nu doar în numele ei",
+            "major": true,
+            "article": "art. I (art. 8 alin. (5) lit. a) pct. (ii)-(iii) Cod fiscal)"
           },
           {
-            "text": "Aplicare de la 1 ianuarie a anului următor, mai previzibil pentru firme",
+            "text": "Cine negociază totul în România a încheiat contractul aici, chiar dacă semnează altcineva",
+            "major": true,
+            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
+          },
+          {
+            "text": "Se aplică din 1 ianuarie a anului următor, deci firmele au timp de adaptare",
             "major": false,
             "article": "art. II"
           }
@@ -266,7 +241,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:28:07.039Z"
+      "basis": {
+        "a": "0a26c033fbbb34aa",
+        "b": "f56030428fc217e3",
+        "findings": "61ae7674282726cd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:47:11.853Z"
     }
   ]
 }

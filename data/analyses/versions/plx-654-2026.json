@@ -1,37 +1,45 @@
 {
   "slug": "plx-654-2026",
   "billId": "PL-x 654/2026",
-  "updatedAt": "2026-10-29T13:31:58.790Z",
+  "updatedAt": "2026-11-27T10:37:54.836Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L412FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6.7,
-      "riskLevel": "yellow",
-      "plainTitle": "Iazurile-paravan pentru balastiere: termen de 2 ani, garanții de mediu și amenzi mult mai mari",
-      "summaryTlDr": "Problema e reală și documentată, iar termenul de 2 ani, garanțiile de mediu anuale și blocarea firmelor-clonă sunt măsuri utile. Dar plasa e aruncată prea larg: amenzi minime de 150.000 lei pentru firme și confiscarea obligatorie a utilajelor pentru aproape orice contravenție din Legea apelor. Mai e un articol tranzitoriu care, citit literal, stinge toate avizele de gospodărire a apelor emise înainte de lege.",
+      "riskScore": 7.3,
+      "riskLevel": "red",
+      "plainTitle": "Iazurile care ascund balastiere: termene, garanții, confiscări și amenzi de până la 500.000 lei",
+      "summaryTlDr": "Ținta e reală și merită lovită: potrivit ministerului, din peste 1.200 de „iazuri” avizate, sub 10% au ajuns iazuri, iar restul au rămas gropi din care s-a vândut pietriș. Textul lovește însă și pe alții: prevede confiscarea obligatorie a vehiculelor și utilajelor pentru oricare dintre cele 71 de contravenții la Legea apelor, executată înainte de judecată, înmulțește de până la zece ori amenzile firmelor și primăriilor pentru fapte mărunte și conține un Art. II care, citit literal, stinge toate avizele de ape.",
       "scores": {
-        "agy": 6,
-        "claude": 6,
+        "agy": 7,
+        "claude": 7,
         "codex": 8
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/50/4/se741.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Gata cu „iazurile” care ascund balastiere: termene, amenzi uriașe și confiscări",
-      "summaryTlDr": "Ținta e corectă și urgentă: balastierele deghizate în iazuri piscicole. Textul e însă scris cu mâna grea: amenzi de zeci de mii de lei pentru persoane fizice pe baza unor „acte de proveniență” nedefinite, confiscări executate înainte de judecată și o normă tranzitorie care, citită literal, stinge toate avizele de ape existente. Merită susținută, dar doar cu amendamente serioase.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Lege împotriva balastierelor deghizate în iazuri: termene, garanții de mediu, amenzi mult mai mari și confiscări",
+      "summaryTlDr": "Ținta e reală și legitimă: avizele pentru iazuri au devenit o portiță de extragere a agregatelor, iar garanția anuală de refacere a mediului e un câștig clar. Forma Senatului lovește însă mult mai larg decât fraudatorii, prin amenzi de până la 10 ori mai mari pentru toate contravențiile din Legea apelor, plângere nesuspensivă cu confiscare imediată și o dispoziție tranzitorie care, citită literal, face să înceteze toate avizele de gospodărire a apelor emise înainte de lege.",
       "scores": {
-        "agy": 6,
-        "claude": 5,
-        "codex": 7
-      }
+        "agy": 7,
+        "claude": 6,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,61 +47,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Confiscarea utilajelor se limitează la câteva fapte, nu la orice abatere din Legea apelor",
-      "summary": "Acum confiscarea vehiculelor și utilajelor privește doar câteva fapte, iar interdicția de 5 ani e mai îngustă, deci riscul scade puțin. Rămân amenzile de la 150.000 lei pentru firme și executarea înainte ca instanța să judece.",
+      "headline": "Confiscarea utilajelor nu mai e pentru orice abatere de la Legea apelor, doar pentru 11 fapte",
+      "summary": "Confiscarea vehiculelor și utilajelor se aplică acum doar la 11 fapte din Legea apelor, nu la orice abatere; amenzile mari și executarea înainte de judecată rămân. Legea minelor primește reguli noi: infracțiune pentru depășirea perimetrului cu peste 7% și amenzi de 20.000–500.000 lei.",
       "changes": [
         {
-          "title": "Confiscarea utilajelor, doar pentru anumite fapte",
-          "text": "Inițial, orice încălcare a art. 87 aducea confiscarea bunurilor, inclusiv a vehiculelor și utilajelor. Acum confiscarea se aplică doar pentru pct. 1), 2), 4)-6), 9), 15), 22), 36), 61) și 67).",
+          "title": "Confiscarea utilajelor se limitează la 11 fapte",
+          "text": "Art. 91 alin. (3): confiscarea vehiculelor și utilajelor nu se mai aplică la orice faptă din art. 87, ci doar la pct. 1, 2, 4–6, 9, 15, 22, 36, 61 și 67. Spălarea mașinii în râu nu mai e inclusă.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 91 alin. (3)",
-          "before": "În cazul nerespectării dispozițiilor art. 87 se aplică, de către Garda Națională de Mediu și Administrația Națională «Apele Române», sancțiunea contravențională complementară de confiscare a bunurilor, inclusiv vehicule, utilaje și instalații",
+          "article": "art. 91 alin. (3) din Legea apelor",
+          "before": "(2¹) În cazul nerespectării dispozițiilor art. 87 se aplică, de către Garda Națională de Mediu și Administrația Națională «Apele Române», sancțiunea contravențională complementară de confiscare a bunurilor, inclusiv vehicule, utilaje și instalații",
           "after": "(3) În cazul nerespectării dispozițiilor art.87 punctele 1), 2), 4) - 6), 9), 15), 22), 36), 61) și 67) se aplică, de către Garda Națională de Mediu și Administrația Națională «Apele Române», sancțiunea contravențională complementară de confiscare a bunurilor",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Interdicția de 5 ani, doar după o sancțiune",
-          "text": "Interdicția de 5 ani pentru avize noi de agregate se aplică acum doar dacă autorizațiile anterioare au fost suspendate sau retrase ca urmare a unei sancțiuni, nu pentru orice suspendare.",
+          "title": "Licența minieră se anulează abia după dovada refacerii mediului",
+          "text": "Art. 34² din Legea minelor, nou: decizia de anulare se emite după ce titularul prezintă dovada refacerii mediului. Un titular care nu reface mediul poate amâna anularea, deși art. 34 și 34¹ cer 30 de zile.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 34² din Legea minelor",
+          "before": null,
+          "after": "(2) Decizia de anulare a licenței/permisului se emite după prezentarea de către titular a documentului de atestare a execuției lucrărilor de refacere a mediului, cu excepția cazurilor prevăzute la art. 34¹ lit. a).",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Depășirea perimetrului minier: amendă până la 500.000 lei, închisoare",
+          "text": "Art. 57: încălcarea art. 4 alin. (3) se amendează cu 20.000–500.000 lei, față de 70.000–100.000 lei inițial, iar depășirea perimetrului cu peste 7% devine infracțiune, cu 1–5 ani de închisoare ori amendă.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 57 din Legea minelor",
+          "before": "c) de la 70.000 la 100.000 lei, pentru încălcarea obligațiilor stabilite la art. 4 alin. (3) și la art. 39 alin. (1) lit. k), m), p), t);",
+          "after": "e) de la 20.000 la 500.000 lei, pentru încălcarea obligațiilor stabilite la art.4 alin.(3).",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Interdicția de 5 ani, doar după retrageri pentru sancțiuni",
+          "text": "Art. 48¹ alin. (7): interdicția de 5 ani pentru avize noi la agregate se aplică doar dacă autorizațiile anterioare au fost suspendate sau retrase ca urmare a unei sancțiuni, nu din orice motiv legal.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 48¹ alin. (7)",
-          "before": "Interdicția prevăzută la alin. (6) se aplică și în cazul în care titularul unei autorizații de gospodărire a apelor a deținut anterior autorizații care au fost suspendate sau retrase, în condițiile legii.",
-          "after": "Interdicția prevăzută la alin.(6) se aplică și în cazul în care titularul unei autorizații de gospodărire a apelor a deținut anterior autorizații care au fost suspendate sau retrase, ca urmare a unei sancțiuni aplicate.",
+          "article": "art. 48¹ alin. (7) din Legea apelor",
+          "before": "(7) Interdicția prevăzută la alin. (6) se aplică și în cazul în care titularul unei autorizații de gospodărire a apelor a deținut anterior autorizații care au fost suspendate sau retrase, în condițiile legii.",
+          "after": "(7) Interdicția prevăzută la alin.(6) se aplică și în cazul în care titularul unei autorizații de gospodărire a apelor a deținut anterior autorizații care au fost suspendate sau retrase, ca urmare a unei sancțiuni aplicate.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Mai puține infracțiuni cu confiscarea utilajelor",
-          "text": "La infracțiuni, confiscarea vehiculelor și utilajelor nu mai privește în bloc art. 92–96, ci doar art. 92, 93, 95 și 95¹; art. 94 și 96 ies din listă.",
-          "effect": "mai_bine",
+          "title": "Rocile din șantiere, exploatate cu permis simplificat",
+          "text": "Art. 28² din Legea minelor, nou: rocile rezultate din lucrări cu autorizație de construire se pot exploata cu permis pe documentație simplificată, pe durata lucrării și cu plata redevenței.",
+          "effect": "neutru",
           "major": true,
-          "article": "art. 95²",
-          "before": "În cazul nerespectării dispozițiilor art. 92–96 se aplică pedeapsa complementară constând în confiscarea bunurilor, inclusiv vehicule, utilaje și instalații sau orice alte mijloace folosite la săvârșirea infracțiunilor.",
-          "after": "În cazul nerespectării dispozițiilor art.92, 93, art.95 și 95¹ se confiscă vehiculele, utilajele și instalațiile sau orice alte mijloace folosite la săvârșirea infracțiunilor.",
-          "beforeAbsent": false,
+          "article": "art. 28² din Legea minelor",
+          "before": null,
+          "after": "exploatarea rocilor utilizabile în construcții, rezultate în urma realizării unor obiective de investiții, pentru care s-a obținut autorizație de construire, este permisă în baza unui permis de exploatare, emis în baza unei documentații simplificate",
+          "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Până la 2 ani de prelungire, cu decădere",
-          "text": "Prelungirea unică urcă de la 1 la 2 ani, deci până la 4 ani în total: mai mult timp pentru titulari, dar lucrările pot rămâne neterminate mai mult. Cererea depusă cu mai puțin de 30 de zile înainte aduce decăderea.",
-          "effect": "neutru",
+          "title": "Iazurile pot primi 2 ani de prelungire, nu 1",
+          "text": "Art. 48¹ alin. (2): avizul pentru iazuri se poate prelungi o dată cu până la 2 ani, nu 1. Cine nu cere prelungirea cu cel puțin 30 de zile înainte de expirare pierde dreptul la ea.",
+          "effect": "mai_bine",
           "major": false,
-          "article": "art. 48¹ alin. (2)",
-          "before": "pentru o perioadă de maximum 1 an. Titularul avizului are dreptul de a solicita prelungirea duratei avizului, în condițiile legii, cu cel puțin 30 (treizeci) de zile înainte de data expirării duratei inițiale a acestuia.",
-          "after": "pentru o perioadă de maximum 2 ani. Titularul avizului are dreptul de a solicita prelungirea duratei avizului, cu cel puțin 30 de zile înainte de data expirării duratei inițiale a acestuia, sub sancțiunea decăderii din dreptul de a mai cere prelungirea avizului.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Sancțiunea pentru iazuri devine obligatorie",
-          "text": "Autoritatea nu mai «poate» aplica sancțiunile din art. 87, ci le «dispune», dacă fapta nu e infracțiune; dispare mențiunea separată despre sesizarea organelor de urmărire penală.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 48¹ alin. (4)",
-          "before": "În cazul neîndeplinirii obligațiilor prevăzute la alin. (3), autoritatea competentă poate dispune:",
-          "after": "În cazul neîndeplinirii obligațiilor prevăzute la alin.(3), autoritatea competentă dispune aplicarea sancțiunilor contravenționale prevăzute la art.87, dacă nu sunt săvârșite în astfel de condiții încât, potrivit legii penale, să fie considerate infracțiuni.",
+          "article": "art. 48¹ alin. (2) din Legea apelor",
+          "before": "(2) La expirarea perioadei inițiale, durata avizului de gospodărire a apelor poate fi prelungită o singură dată, pentru o perioadă de maximum 1 an.",
+          "after": "(2) La expirarea perioadei inițiale, durata avizului de gospodărire a apelor poate fi prelungită o singură dată, pentru o perioadă de maximum 2 ani.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -101,133 +120,129 @@
       "remaining": {
         "problems": [
           {
-            "text": "Orice firmă riscă minimum 150.000 lei, pentru aproape toate contravențiile din Legea apelor",
-            "major": true,
-            "article": "art. 88 alin. (1)"
-          },
-          {
-            "text": "Plaje de amendă foarte înguste pentru persoane fizice, puțin loc de individualizare",
-            "major": true,
-            "article": "art. 88 alin. (1)"
-          },
-          {
-            "text": "Plângerea în instanță nu suspendă executarea niciunei sancțiuni, inclusiv a confiscării",
-            "major": true,
-            "article": "art. 87¹"
-          },
-          {
-            "text": "O sancțiune încă necontrolată de instanță declanșează interdicția de 5 ani",
-            "major": true,
-            "article": "art. 48¹ alin. (6)"
-          },
-          {
-            "text": "Avizele vechi încetează de drept după un an, inclusiv pentru irigații sau hidrocentrale",
+            "text": "Toate avizele de gospodărire a apelor emise anterior încetează de drept după un an",
             "major": true,
             "article": "art. II alin. (2)"
           },
           {
-            "text": "„Acte de proveniență” nedefinite; peste 20 m³ de agregate, oriunde: minimum 25.000 lei",
+            "text": "Plângerea nu mai suspendă amenda sau confiscarea, pentru nicio faptă din Legea apelor",
             "major": true,
-            "article": "art. 87 pct. 5¹"
+            "article": "art. 87¹ din Legea apelor"
           },
           {
-            "text": "Neclar dacă regula privește și agregatele cumpărate legal de la o carieră",
-            "major": false,
-            "article": "art. 87 pct. 5¹ și anexa 1 pct. 4"
+            "text": "Amenzile pentru firme și primării cresc de 3–6 ori, inclusiv la fapte minore",
+            "major": true,
+            "article": "art. 88 alin. (1) din Legea apelor"
           },
           {
-            "text": "Încetarea după un an contrazice termenul de până la 4 ani dat avizelor recente",
-            "major": false,
-            "article": "art. II"
+            "text": "Confiscarea nu protejează proprietarii terți, cum sunt firmele de leasing",
+            "major": true,
+            "article": "art. 91 alin. (3) din Legea apelor"
           },
           {
-            "text": "Termenul nu se suspendă pentru întârzieri din alte autorizații, litigii sau forță majoră",
-            "major": false,
-            "article": "art. 48¹ alin. (1)–(2)"
+            "text": "Agregate peste 20 m³ fără «acte de proveniență», nedefinite: amendă până la 500.000 lei",
+            "major": true,
+            "article": "art. 87 pct. 5¹ din Legea apelor"
           },
           {
-            "text": "Prelungirea de 2 ani, fără criterii, depășește „cel mult un an” din motivare",
-            "major": false,
-            "article": "art. 48¹ alin. (2)"
+            "text": "Licența minieră se anulează abia după ce titularul dovedește refacerea mediului",
+            "major": true,
+            "article": "art. 34² alin. (2) din Legea minelor"
           },
           {
-            "text": "Textul amestecă termenul lucrărilor cu „durata avizului”",
-            "major": false,
-            "article": "art. 48¹ alin. (2)"
+            "text": "Amenda pentru depășirea perimetrului minier variază între 20.000 și 500.000 lei, fără criterii",
+            "major": true,
+            "article": "art. 57 alin. (1) lit. e) din Legea minelor"
           },
           {
-            "text": "Neclar dacă confiscarea pentru pct. 4)–6) cuprinde și stocarea de agregate (pct. 5¹)",
-            "major": false,
-            "article": "art. 91 alin. (3)"
+            "text": "Plata în 15 zile înjumătățește amenda aplicată, nu minimul legii",
+            "major": true,
+            "article": "art. 58 alin. (3) din Legea minelor"
           },
           {
-            "text": "Anularea licenței miniere așteaptă dovada refacerii mediului adusă chiar de titular",
+            "text": "Rocile din șantiere se pot exploata cu permis pe documentație simplificată",
+            "major": true,
+            "article": "art. 28² din Legea minelor"
+          },
+          {
+            "text": "Termenul de 2 ani curge de la aviz, nu de la autorizația de construire",
             "major": false,
-            "article": "art. 34² alin. (2) Legea minelor"
+            "article": "art. 48¹ alin. (1) din Legea apelor"
+          },
+          {
+            "text": "Cine cere prelungirea cu mai puțin de 30 de zile înainte o pierde",
+            "major": false,
+            "article": "art. 48¹ alin. (2) din Legea apelor"
+          },
+          {
+            "text": "Termenul «entități afiliate» din art. 48¹ nu corespunde definiției «persoană afiliată»",
+            "major": false,
+            "article": "art. 48¹ alin. (6) și anexa nr. 1 pct. 96"
           }
         ],
         "good": [
           {
-            "text": "Termen ferm pentru iazuri: finalizare, punere în funcțiune și refacerea terenului",
+            "text": "Iazurile cu extragere de agregate trebuie terminate în 2 ani, plus cel mult 2",
             "major": true,
-            "article": "art. 48¹ alin. (1)–(3)"
+            "article": "art. 48¹ alin. (1)–(3) din Legea apelor"
           },
           {
-            "text": "Interzise iazurile și lacurile de agrement în ariile naturale protejate",
+            "text": "Interdicția de 5 ani lovește și firmele afiliate sau cu același beneficiar real",
             "major": true,
-            "article": "art. 48¹ alin. (5)"
+            "article": "art. 48¹ alin. (6) din Legea apelor"
           },
           {
-            "text": "Interdicția de 5 ani prinde și firmele afiliate sau cu același beneficiar real",
+            "text": "Iazurile și lacurile de agrement interzise în ariile naturale protejate",
             "major": true,
-            "article": "art. 48¹ alin. (6)"
+            "article": "art. 48¹ alin. (5) din Legea apelor"
           },
           {
-            "text": "Confiscarea la contravenții se aplică doar pentru fapte enumerate, nu oricărei abateri",
+            "text": "Confiscarea utilajelor e limitată la 11 fapte enumerate, nu la orice abatere",
             "major": true,
-            "article": "art. 91 alin. (3)"
+            "article": "art. 91 alin. (3) din Legea apelor"
           },
           {
-            "text": "Interdicția pentru autorizații retrase cere ca retragerea să vină dintr-o sancțiune",
+            "text": "Interdicția de 5 ani se aplică doar după retrageri pentru sancțiuni",
             "major": true,
-            "article": "art. 48¹ alin. (7)"
+            "article": "art. 48¹ alin. (7) din Legea apelor"
           },
           {
-            "text": "Garanție anuală pentru refacerea mediului, indexată cu inflația, executată dacă titularul nu reface",
+            "text": "Funcționarea iazurilor fără autorizație de mediu devine infracțiune, 1–3 ani închisoare",
             "major": true,
-            "article": "art. 20¹ și art. 31¹ Legea minelor"
+            "article": "art. 95¹ din Legea apelor"
           },
           {
-            "text": "În Legea minelor, interdicția de 5 ani curge abia după hotărârea definitivă",
+            "text": "Garanție anuală pentru refacerea mediului, indexată cu inflația și executată la încetare",
+            "major": true,
+            "article": "art. 20¹ și art. 31¹ din Legea minelor"
+          },
+          {
+            "text": "Înregistrările din controale se păstrează 6 luni și apoi se distrug",
             "major": false,
-            "article": "art. 58¹ alin. (3) Legea minelor"
+            "article": "art. 90¹ din Legea apelor și art. 59¹ din Legea minelor"
           },
           {
-            "text": "Controalele Apelor Române se înregistrează, cu păstrare 6 luni și reguli GDPR",
+            "text": "Titularii licențelor de explorare își pot modifica programul de lucrări",
             "major": false,
-            "article": "art. 90¹"
-          },
-          {
-            "text": "Carierele trebuie să înregistreze video zonele de exploatare și accesele",
-            "major": false,
-            "article": "art. 39 alin. (1) lit. w) Legea minelor"
-          },
-          {
-            "text": "Prelungirea licenței de exploatare cere act de mediu valabil",
-            "major": false,
-            "article": "art. 20 alin. (2) lit. c) Legea minelor"
+            "article": "art. 16 alin. (2¹)–(2⁴) din Legea minelor"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 110,
-        "removed": 88,
-        "same": 0.22
+        "added": 95,
+        "removed": 58,
+        "same": 0.44
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:31:58.790Z"
+      "schema": 4,
+      "basis": {
+        "a": "9a20bbfb8e680946",
+        "b": "3da6de6c30958b47",
+        "findings": "3f447b38e1a725d5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:18:03.080Z"
     }
   ]
 }

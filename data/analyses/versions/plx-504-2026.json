@@ -1,7 +1,7 @@
 {
   "slug": "plx-504-2026",
   "billId": "PL-x 504/2026",
-  "updatedAt": "2026-11-11T14:18:56.899Z",
+  "updatedAt": "2026-11-30T17:39:33.250Z",
   "plan": [
     "initiator",
     "senat",
@@ -15,13 +15,15 @@
       "source": "senat.ro",
       "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Taxele pe apa brută cresc treptat, ca să se repare barajele și digurile",
-      "summaryTlDr": "Este o lege de finanțare a Apelor Române, nu o capcană. Contribuțiile cresc cu circa 10% peste inflație până în 2029, iar ANAR e obligată să investească o parte fixă din bani. Problemele țin de redactare și de garanții: accesul pe proprietăți pentru contoare, calculul pe debitul maxim autorizat și o posibilă dublă indexare a taxei pe MWh.",
+      "plainTitle": "Apa brută se scumpește cu 10% peste inflație, iar Apele Române trebuie să investească mai mult",
+      "summaryTlDr": "Este o reformă PNRR în mare parte legitimă. Scumpește moderat apa brută pentru industrie, energie și operatorii de apă și obligă Apele Române să pună cel puțin 12–18% din bani în investiții. Riscurile stau în detalii: contorizare pe terenul oricui fără reguli, o posibilă dublă indexare la hidrocentrale și nicio analiză de impact.",
       "scores": {
         "agy": 5,
         "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -30,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Apele Române își majorează treptat contribuțiile pentru apă și pot monta contoare la utilizatori",
-      "summaryTlDr": "Scopul este legitim: subfinanțarea cronică a barajelor și digurilor e reală, iar alocarea minimă obligatorie pentru investiții e un pas bun. Însă legea adaugă majorări în trepte peste indexarea anuală cu inflația și o obligație de a permite montarea aparaturii pe proprietatea utilizatorului, fără reguli clare despre costuri și acces.",
+      "plainTitle": "Contribuțiile pentru apă cresc cu circa 10% peste inflație până în 2029, cu un minim garantat pentru investiții",
+      "summaryTlDr": "Lege în vigoare din 23 iulie 2026, utilă în fond: scumpește treptat contribuțiile ANAR cu circa 10% peste inflație până în 2029 și obligă instituția să pună minimum 12%, apoi 18% din cheltuieli în investiții, cu efect neglijabil pe factura familiilor. Riscurile sunt în detalii: contribuții noi pe pompele de căldură cu apă freatică, tarif redus pentru hidrogen fără analiză de ajutor de stat și dreptul ANAR de a monta aparate pe terenurile utilizatorilor fără reguli de acces și despăgubire.",
       "scores": {
-        "agy": 5,
-        "claude": 5,
+        "agy": 6,
+        "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd504_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Contribuțiile pentru apă cresc treptat până în 2029, iar «Apele Române» trebuie să investească o parte fixă din bani",
-      "summaryTlDr": "Este o lege tehnică, cerută de PNRR. Scumpește moderat și eșalonat apa brută pentru firme, centrale și operatorii de apă, dar nu și pentru irigații, și obligă «Apele Române» să pună în investiții minimum 12%, apoi 18% din cheltuieli. Nu ascunde o capcană majoră, dar e redactată stângaci și nu oferă nicio garanție celor obligați să accepte contoarele ANAR pe proprietatea lor.",
+      "plainTitle": "Taxele pentru apă cresc treptat până în 2029, iar Apele Române pot monta contoare la firme",
+      "summaryTlDr": "Legea crește în trepte, peste inflație, contribuțiile, tarifele și penalitățile plătite către Apele Române, ca să acopere un deficit real de întreținere a barajelor și digurilor. Scopul e legitim, dar s-a făcut fără nicio evaluare a impactului asupra firmelor și populației. Textul are și erori în anexele de penalități, iar dreptul de a monta contoare pe proprietatea altuia e formulat vag.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,39 +65,133 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a schimbat doar detalii; rămân majorările de circa 10% peste inflație la contribuțiile pentru apă",
-      "summary": "Senatul a corectat greșeli de redactare și a precizat că taxa pentru agregatele din albii se plătește pe metru cub, dar a introdus o etichetă greșită în tabelul de penalități. Majorările, contoarele obligatorii și pragul pentru investiții au rămas la fel.",
+      "headline": "Senatul a adoptat proiectul fără schimbări de fond, doar cu corecturi de redactare",
+      "summary": "Senatul a păstrat textul inițiatorului: aceleași majorări de circa 10% peste inflație, același prag de investiții pentru Apele Române și același drept de a monta contoare la utilizatori. S-au corectat doar greșeli de scriere, numerotarea și câteva formulări.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Contribuții, tarife și penalități cresc cumulat cu circa 10% peste inflație, 2027–2029",
+            "major": true,
+            "article": "art. IV alin. (1) lit. b)–d)"
+          },
+          {
+            "text": "Pragul de investiții se raportează la bugetul inițial, fără raportare sau sancțiune",
+            "major": true,
+            "article": "art. I pct. 3 (art. 85⁴ alin. (4)–(5) din Legea apelor)"
+          },
+          {
+            "text": "ANAR poate monta aparatură la utilizatori fără reguli de cost, acces sau despăgubire",
+            "major": true,
+            "article": "art. II pct. 1 (art. III alin. (1¹) din Legea nr. 122/2020)"
+          },
+          {
+            "text": "Contribuție nouă pentru pompele de căldură pe apă subterană, plus cotă fixă anuală",
+            "major": true,
+            "article": "art. III pct. 2, anexa nr. 2"
+          },
+          {
+            "text": "Refuzul instalării aparaturii ANAR nu are nicio consecință prevăzută în lege",
+            "major": false,
+            "article": "art. II pct. 1 (art. III alin. (1¹) din Legea nr. 122/2020)"
+          },
+          {
+            "text": "Acvacultura nu e scutită de majorare, spre deosebire de irigații",
+            "major": false,
+            "article": "art. IV alin. (1) lit. b)–d)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Apele Române trebuie să investească minimum 12% din cheltuieli, apoi 18% din 2032",
+            "major": true,
+            "article": "art. I pct. 3 (art. 85⁴ alin. (4)–(5) din Legea apelor)"
+          },
+          {
+            "text": "Hidrocentralele fără contoare nu mai sunt scutite de indexare: plus 7,32%",
+            "major": true,
+            "article": "art. IV alin. (1) lit. a)"
+          },
+          {
+            "text": "Contribuția pentru irigații este scutită de majorările din 2027–2029",
+            "major": true,
+            "article": "art. IV alin. (1) lit. b)–d)"
+          },
+          {
+            "text": "Contribuție redusă pentru apa folosită la producerea hidrogenului verde",
+            "major": true,
+            "article": "art. III pct. 2, anexa nr. 2"
+          },
+          {
+            "text": "Lista investițiilor ANAR e avizată de consiliu și aprobată de minister",
+            "major": false,
+            "article": "art. I pct. 1 (art. 85 alin. (3) din Legea apelor)"
+          },
+          {
+            "text": "Utilizatorii sunt anunțați în fiecare ianuarie despre noul nivel al contribuției",
+            "major": false,
+            "article": "art. IV alin. (2)"
+          },
+          {
+            "text": "Ordinul pentru contorizarea indirectă trebuie aprobat în cel mult 6 luni",
+            "major": false,
+            "article": "art. V"
+          }
+        ],
+        "partial": true
+      },
+      "diff": {
+        "added": 62,
+        "removed": 54,
+        "same": 0.65
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "ca74e27cdb5d874a",
+        "b": "6095b9d02ece3352",
+        "findings": "152022e2f62dfe2f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:19:32.784Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "mai_riscant",
+      "headline": "Obligația de a permite aparatele Apelor Române poate cuprinde acum toți operatorii din anexa de contribuții",
+      "summary": "Acum, obligația de a permite montarea aparatelor Apelor Române e formulată astfel încât poate cuprinde toți operatorii economici din anexa de contribuții, nu doar trei categorii. În rest sunt mai ales corecturi de trimiteri și redactare; majorările peste inflație rămân.",
       "changes": [
         {
-          "title": "Contribuția pentru agregate din albii: 9,38 lei/mc",
-          "text": "Anexa cu cuantumul contribuțiilor (lit. D) primește unitatea de măsură care lipsea inițial: cele 9,38 lei pentru exploatarea agregatelor minerale din albii se plătesc pe metru cub.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "anexa nr. 2, lit. D",
-          "before": "Contribuții pentru exploatarea agregatelor minerale din albiile, malurile cursurilor de apă și cuvetele lacurilor de acumulare, precum și fundul apelor maritime interioare și al mării teritoriale | 9,38",
-          "after": "Contribuții pentru exploatarea agregatelor minerale din albiile, malurile cursurilor de apă și cuvetele lacurilor de acumulare, precum și fundul apelor maritime interioare și al mării teritoriale | mc | 9,38",
+          "title": "Aparatele Apelor Române, posibil la mai mulți operatori",
+          "text": "Art. II pct. 1: obligația de a permite aparatura Apelor Române se aplică acum operatorilor economici din anexa nr. 5 la OUG 107/2002 „și” celor trei categorii din tabelul E1; inițial, doar acestor trei categorii.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. II pct. 1",
+          "before": "Prevederea se aplica operatorilor economici din anexa nr.2 E 1:",
+          "after": "Prevederea se aplică operatorilor economici din anexa nr. 5 la Ordonanța de urgență a Guvernului nr. 107/2002 privind înființarea Administrației Naționale «Apele Române»",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Etichetă greșită în tabelul de penalități pentru poluare",
-          "text": "În anexa de penalități, rândul pentru consumul chimic de oxigen prin metoda cu bicromat (CCO-Cr) apare acum ca CCO-Mn, deci CCO-Mn are două niveluri de penalitate. Suma de 3,56 lei/kg e neschimbată.",
+          "title": "Cota fixă trimite acum la anexa corectă",
+          "text": "În notele la cota fixă, orice folosință de apă reglementată plătea cota „conform anexei nr. 1”, care doar enumeră contribuțiile; acum trimiterea e la anexa care chiar stabilește cotele fixe.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "anexa nr. 2, note la lit. E",
+          "before": "se va supune aplicării cotei fixe conform anexei nr. 1.",
+          "after": "se va supune aplicării cotei fixe conform prezentei anexe.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Denumiri încurcate la penalitățile pentru consumul chimic de oxigen",
+          "text": "Anexa cu penalități: rândul de 1.282,36 lei/mii kg devine „CCO-Cr” cu metoda cu permanganat, deși permanganatul e metoda CCO-Mn; nu mai e clar ce penalitate se aplică fiecărui indicator.",
           "effect": "mai_rau",
           "major": false,
           "article": "anexa nr. 3, lit. A",
-          "before": "Consuin chimic de oxigen (CCO-Cr) (metoda cu bicromat de potasiu) | kg | 3,56",
-          "after": "Consum chimic de oxigen (CCO-Mn) (metoda cu bicromat de potasiu) | kg | 3,56",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Clarificat de când crește contribuția hidrocentralelor fără contoare",
-          "text": "Art. IV alin. (1) lit. a) precizează că indexarea cu 7,32% a contribuției pe MWh pentru hidrocentralele fără aparate de măsură se aplică de la intrarea în vigoare a acestei legi; inițial actul nu era numit.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. IV alin. (1) lit. a)",
-          "before": "a) începând cu data intrarii in vigoare, indexarea contribuției la MWh",
-          "after": "a) începând cu data intrării în vigoare a prezentei legi, indexarea contribuției la MWh",
+          "before": "Consum chimic de oxigen (CCO-Mn) (metoda cu permanganat de potasiu) | mii kg | 1.282,36",
+          "after": "Consum chimic de oxigen (CCO-Cr) (metoda cu permanganat de potasiu) | mii kg | 1.282,36",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -104,183 +204,76 @@
             "article": "art. IV alin. (1) lit. b)–d)"
           },
           {
-            "text": "Contoare montate de Apele Române fără reguli de cost, acces și despăgubiri",
+            "text": "Hidrocentralele fără contoare plătesc imediat cu 7,32% mai mult pe MWh",
             "major": true,
-            "article": "art. II pct. 1 (art. III alin. (1¹) din Legea nr. 122/2020)"
+            "article": "art. IV alin. (1) lit. a)"
           },
           {
-            "text": "Calculul indirect, debit maxim autorizat ori timp, poate umfla volumele facturate",
+            "text": "Apele Române montează aparate la utilizatori indiferent de proprietar; lipsesc cost, notificare, despăgubiri",
             "major": true,
-            "article": "art. II pct. 2 (art. III alin. (4) din Legea nr. 122/2020)"
+            "article": "art. II pct. 1"
           },
           {
-            "text": "Regulile concrete de calcul indirect sunt lăsate unui ordin de ministru",
+            "text": "Formularea poate extinde contorizarea la toți operatorii economici din anexa de contribuții",
+            "major": true,
+            "article": "art. II pct. 1"
+          },
+          {
+            "text": "Pompele de căldură pe apă subterană plătesc contribuție nouă plus cotă fixă anuală",
+            "major": true,
+            "article": "anexa nr. 2, pct. 2.5 și lit. E"
+          },
+          {
+            "text": "Hidrogenul verde are contribuție nouă, mai mică decât termocentralele și ceilalți operatori",
+            "major": true,
+            "article": "anexa nr. 2, pct. 1.2.2 și 2.6"
+          },
+          {
+            "text": "Legea nu spune ce date colectează aparatele și cum sunt protejate",
             "major": false,
-            "article": "art. V"
+            "article": "art. II pct. 1"
           },
           {
-            "text": "Pragul minim pentru investiții nu are nicio sancțiune dacă nu e respectat",
+            "text": "Pragul de investiții se raportează la bugetul inițial și nu are sancțiune",
             "major": false,
-            "article": "art. I pct. 3 (art. 85⁴ alin. (4)–(5) din Legea nr. 107/1996)"
+            "article": "art. I pct. 3"
           },
           {
-            "text": "Indicatorul CCO-Cr apare greșit ca CCO-Mn în tabelul de penalități",
+            "text": "Penalitățile pentru consumul chimic de oxigen au indicatorul și metoda încurcate",
             "major": false,
             "article": "anexa nr. 3, lit. A"
           }
         ],
         "good": [
           {
-            "text": "Minim 12% din cheltuieli pentru investiții în 2027–2031, 18% din 2032",
+            "text": "Prag minim pentru investiții: 12% în 2027–2031 și 18% din 2032",
             "major": true,
-            "article": "art. I pct. 3 (art. 85⁴ alin. (4)–(5) din Legea nr. 107/1996)"
+            "article": "art. I pct. 3"
           },
           {
-            "text": "Irigațiile sunt scutite de majorările din 2027–2029",
+            "text": "Contribuția pentru irigații e exceptată de majorările din 2027–2029",
             "major": true,
             "article": "art. IV alin. (1) lit. b)–d)"
           },
           {
-            "text": "Coeficienți reduși la cota fixă pentru operatori mici și folosire prudentă",
+            "text": "Reduceri pentru operatorii cu sub 100 de beneficiari și pentru utilizarea prudentă a apei",
             "major": true,
             "article": "anexa nr. 2, note la lit. E"
           },
           {
-            "text": "Efect mic în factura de apă: circa un ban pe metru cub",
-            "major": false,
-            "article": "anexa nr. 2, pct. 1.1"
-          },
-          {
-            "text": "Fondul de investiții ține cont și de reabilitarea digurilor și barajelor",
-            "major": false,
-            "article": "art. I pct. 2 (art. 85⁴ alin. (3) din Legea nr. 107/1996)"
-          }
-        ],
-        "partial": true
-      },
-      "diff": {
-        "added": 62,
-        "removed": 54,
-        "same": 0.65
-      },
-      "model": "claude",
-      "schema": 4,
-      "updatedAt": "2026-11-11T14:16:17.463Z"
-    },
-    {
-      "from": "senat",
-      "to": "camera",
-      "direction": "mai_riscant",
-      "headline": "Obligația de a accepta contoarele ANAR poate cuprinde acum toți operatorii din anexa contribuțiilor",
-      "summary": "Aproape toate diferențele sunt de redactare; taxele și majorările rămân aceleași. De fond, obligația de a permite contoarele ANAR e formulată mai larg și poate cuprinde toți operatorii economici din anexa contribuțiilor, nu doar trei categorii.",
-      "changes": [
-        {
-          "title": "Contoarele ANAR, posibil impuse mai multor operatori",
-          "text": "Art. II pct. 1: obligația de a permite contoarele ANAR privea inițial trei categorii. Acum privește operatorii economici din anexa nr. 5 a OUG 107/2002 «și» acele categorii, deci poate cuprinde toți operatorii.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. II pct. 1 (art. III alin. (1¹) din Legea 122/2020)",
-          "before": "Prevederea se aplica operatorilor economici din anexa nr.2 E 1:",
-          "after": "Prevederea se aplică operatorilor economici din anexa nr. 5 la Ordonanța de urgență a Guvernului nr. 107/2002 privind înființarea Administrației Naționale «Apele Române», aprobată cu modificări prin Legea nr. 404/2003, cu modificările și completările ulterioare, și următoarelor categorii",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Etichete încurcate la penalitățile pentru oxigen",
-          "text": "În anexa de penalități, linia «CCO-Cr» e descrisă ca «metoda cu permanganat», iar «CCO-Mn» ca «cu bicromat». Eticheta și metoda se contrazic, iar penalitățile diferă de aproape trei ori.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "anexa nr. 6 la OUG 107/2002 (penalități)",
-          "before": "Consum chimic de oxigen (CCO-Mn) (metoda cu permanganat de potasiu) | mii kg | 1.282,36",
-          "after": "Consum chimic de oxigen (CCO-Cr) (metoda cu permanganat de potasiu) | mii kg | 1.282,36",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Trimitere corectată pentru cota fixă",
-          "text": "În nota anexei cu tabelele de cotă fixă, trimiterea «conform anexei nr. 1» devine «conform prezentei anexe», adică anexa în care sunt chiar cotele. Obligația de plată rămâne aceeași.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "anexa nr. 5 la OUG 107/2002, note la E.2",
-          "before": "se va supune aplicării cotei fixe conform anexei nr. 1",
-          "after": "se va supune aplicării cotei fixe conform prezentei anexe",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        }
-      ],
-      "remaining": {
-        "problems": [
-          {
-            "text": "Majorări de 2%, 4%, 3,7% (2027-2029) la contribuții, tarife, penalități, peste inflație",
-            "major": true,
-            "article": "art. IV alin. (1) lit. b)-d)"
-          },
-          {
-            "text": "Contribuția pe MWh a hidrocentralelor fără contoare crește imediat cu 7,32%",
-            "major": true,
-            "article": "art. IV alin. (1) lit. a)"
-          },
-          {
-            "text": "Obligația de a permite contoare ANAR, fără reguli de cost, acces, pagube sau date",
-            "major": true,
-            "article": "art. II pct. 1 (art. III alin. (1¹) din Legea 122/2020)"
-          },
-          {
-            "text": "Formularea poate extinde obligația la toți operatorii economici din anexa nr. 5",
-            "major": true,
-            "article": "art. II pct. 1 (art. III alin. (1¹) din Legea 122/2020)"
-          },
-          {
-            "text": "Metoda indirectă, debit maxim autorizat × timp, poate supraestima volumele plătite",
-            "major": true,
-            "article": "art. II pct. 2 (art. III alin. (4) din Legea 122/2020)"
-          },
-          {
-            "text": "Regulile concrete ale metodelor indirecte vin abia prin ordin, în 6 luni",
-            "major": false,
-            "article": "art. V"
-          },
-          {
-            "text": "Nicio consecință dacă pragul de investiții de 12% sau 18% nu e atins",
-            "major": false,
-            "article": "art. I pct. 3 (art. 85⁴ alin. (4)-(5))"
-          },
-          {
-            "text": "Etichetele CCO-Cr și CCO-Mn contrazic metodele de măsurare la penalități",
-            "major": false,
-            "article": "anexa nr. 6 la OUG 107/2002"
-          }
-        ],
-        "good": [
-          {
-            "text": "Irigațiile sunt scutite de majorările din 2027-2029",
-            "major": true,
-            "article": "art. IV alin. (1) lit. b)-d)"
-          },
-          {
-            "text": "Minimum 12% din cheltuielile proprii pentru investiții în 2027-2031, apoi 18%",
-            "major": true,
-            "article": "art. I pct. 3 (art. 85⁴ alin. (4)-(5))"
-          },
-          {
-            "text": "Alocarea fondului ține cont de reabilitarea digurilor și barajelor",
-            "major": false,
-            "article": "art. I pct. 2 (art. 85⁴ alin. (3))"
-          },
-          {
-            "text": "Utilizatorii sunt anunțați în ianuarie despre noul nivel al contribuției",
+            "text": "Beneficiarii sunt anunțați în ianuarie de noul nivel al contribuției",
             "major": false,
             "article": "art. IV alin. (2)"
           },
           {
-            "text": "Metoda indirectă doar la imposibilitate tehnică dovedită de montare a contoarelor",
+            "text": "Ordinul pentru contorizarea indirectă trebuie aprobat în 6 luni",
             "major": false,
-            "article": "art. II pct. 2 (art. III alin. (4) din Legea 122/2020)"
+            "article": "art. V"
           },
           {
-            "text": "Nota despre cota fixă trimite acum la anexa care conține tabelele",
+            "text": "Cota fixă trimite acum la anexa care chiar o stabilește",
             "major": false,
-            "article": "anexa nr. 5 la OUG 107/2002"
+            "article": "anexa nr. 2, note la lit. E"
           }
         ],
         "partial": true
@@ -292,7 +285,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:18:56.899Z"
+      "basis": {
+        "a": "6095b9d02ece3352",
+        "b": "8829ceabd58ec828",
+        "findings": "6bacb66f9b0b1e8d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:22:19.853Z"
     }
   ]
 }

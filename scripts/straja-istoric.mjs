@@ -316,9 +316,10 @@ async function announcements() {
       dead = !r.calls && r.missed ? dead + 1 : 0;
       if (dead >= 2) {
         // Înainte să tragem concluzia că n-avem rețea, verificăm: pe 1 decembrie rețeaua mergea, doar câteva site-uri
-        // (cotidianul.ro, dcnews.ro) răspundeau 403 la toate articolele unui proiect. Atunci mergem mai departe; articolele
+        // (cotidianul.ro, dcnews.ro) răspundeau 403 la toate articolele unui proiect. fetchPage vrea HTML, deci prima pagină,
+        // nu robots.txt (pe 2 decembrie verificarea a dat „fără rețea” din cauza asta). Atunci mergem mai departe; articolele
         // acelea ajung citite după TRIES zile de încercări.
-        if (!(await fetchPage('https://destraja.ro/robots.txt')).error) dead = 0;
+        if (!(await fetchPage('https://destraja.ro/')).error) dead = 0;
         else {
           console.log('  ⏸️ două loturi la rând fără niciun articol deschis și nici destraja.ro nu răspunde; restul rămâne pe mâine');
           saveHistory(q.h);

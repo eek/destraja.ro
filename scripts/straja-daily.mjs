@@ -273,7 +273,9 @@ const rebasing = () => ['rebase-merge', 'rebase-apply'].some((dir) => fs.existsS
 async function commitData(label) {
   if (!dirty()) return 'ok';
   await step('Pregătire commit', 'git', ['add', '--', ...COMMIT_PATHS]);
-  const commit = await step('Commit', 'git', ['commit', '-q', '-m', `Date: actualizarea din ${label}`, '--', ...COMMIT_PATHS], { timeoutMs: 60_000 });
+  // Nesemnat: semnătura cere 1Password deblocat, iar pe 1 decembrie commit-ul a stat de patru ori până la limită (datele au
+  // rămas necomise). Commit-urile de date ale rulării sunt ale scriptului, nu ale cuiva; cele de cod rămân semnate.
+  const commit = await step('Commit', 'git', ['-c', 'commit.gpgsign=false', 'commit', '-q', '-m', `Date: actualizarea din ${label}`, '--', ...COMMIT_PATHS], { timeoutMs: 60_000 });
   if (commit.ok || !dirty()) return 'ok';
   return commit.timedOut || AUTH_FAILED.test(commit.tail) ? 'auth' : 'failed';
 }
@@ -641,7 +643,8 @@ async function main() {
       // Ce s-a mai întâmplat: inițiatorii intrați sau ieșiți (din fișele Senatului) și schimbările anunțate în articolele
       // noi, citite de GPT; cel mult 20 de apeluri pe zi, restul a doua zi.
       const istoric = await step('Ce s-a mai întâmplat', 'node', ['scripts/straja-istoric.mjs', '--max=20'], { timeoutMs: 1_800_000 });
-      if (!istoric.ok) fail('„ce s-a mai întâmplat” a eșuat');
+      if (!istoric.ok && istoric.code === 3 && !istoric.timedOut) summary.push('„ce s-a mai întâmplat” amânat pe mâine (fără rețea)');
+      else if (!istoric.ok) fail('„ce s-a mai întâmplat” a eșuat');
     }
 
     if (!args.has('--skip-mps')) {

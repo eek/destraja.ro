@@ -75,7 +75,7 @@ if (fs.existsSync(path.dirname(MO_FILE)) && (!fs.existsSync(MO_FILE) || fs.readF
   if (!process.argv.includes('--no-push')) {
     const git = (...a) => spawnSync('perl', ['-e', 'alarm 120; exec @ARGV', 'git', '-C', MO_DIR, ...a], { encoding: 'utf8' });
     git('add', 'docs/acte/contested.json');
-    const c = git('commit', '-q', '-m', `docs/acte/contested.json: ${relations.length} legături și ${acts.length} acte contestate de cititori`, '--', 'docs/acte/contested.json');
+    const c = git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', `docs/acte/contested.json: ${relations.length} legături și ${acts.length} acte contestate de cititori`, '--', 'docs/acte/contested.json');
     if (c.status === 0) {
       git('pull', '--rebase', '--autostash', '-q');
       const p = git('push', '-q');

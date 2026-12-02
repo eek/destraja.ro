@@ -2,7 +2,7 @@
   "billId": "PL-x 124/2026",
   "slug": "plx-124-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:21:25.435Z",
+  "updatedAt": "2026-11-30T23:37:58.991Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 58713,
+      "sourceEndMarker": "SF-D20E1563",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Păstrarea numelui din căsătorie după divorț, fără acordul fostului soț",
+      "verdictShort": "O lege benignă, clară și utilă, deja adoptată ca Legea nr. 57/2026, care elimină o barieră birocratică și o sursă frecventă de blocaj la divorț. Riscul este minim, cu doar câteva imperfecțiuni tehnice minore de redactare.",
+      "initiatorClaim": "Inițiatorii urmăresc să recunoască fiecărui soț dreptul unilateral de a-și păstra numele din căsătorie după divorț, fără acordul celuilalt și fără a proba motive temeinice în instanță, permițând totodată divorțul la notar sau starea civilă chiar fără consens asupra numelui.",
+      "realityCheck": "Legea produce exact efectul anunțat: modifică art. 375 alin. (2), art. 376 alin. (5) și art. 383 din Codul civil (intrate deja în vigoare la 3 mai 2026 prin Legea nr. 57/2026), eliminând cerința acordului pe nume și inversând regula implicită — în lipsa unei opțiuni, fiecare păstrează numele din căsătorie, nu revine la cel anterior. Nu conține taxe, derogări ascunse sau efecte anticoncurențiale; singurele minusuri sunt absența unei norme tranzitorii pentru dosarele în curs și a unei excepții pentru situații abuzive extreme.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 383 alin. (1) Cod civil înlocuiește vechea regulă a consensului sau a probării „motivelor temeinice” cu alegerea unilaterală a fiecărui soț între păstrarea numelui purtat în căsătorie și revenirea la numele anterior.",
+        "Art. 383 alin. (2) inversează prezumția din fostul alin. (3): dacă nu este exprimată o alegere la divorț, fiecare fost soț păstrează automat numele din căsătorie, în loc să revină automat la numele dinaintea căsătoriei.",
+        "Art. 375 alin. (2) și art. 376 alin. (5) elimină neînțelegerea privind numele ca motiv de respingere a divorțului de către notar sau ofițerul de stare civilă, degrevând instanțele și reducând costurile și birocrația reemiterii actelor."
+      ],
+      "blindSpotsCaught": "Două chichițe tehnice subtile: (1) Art. 383 alin. (2) folosește pluralul („Dacă soții nu aleg...”), deși opțiunea este individuală, ceea ce creează o ușoară imprecizie când doar unul dintre soți nu își exprimă voința (ex. pârât absent); (2) Lipsesc dispoziții tranzitorii pentru procesele aflate pe rol la intrarea în vigoare și nu a fost preluată nicio cale judiciară de excepție pentru abuzuri grave (ex. căsătorii fictive), deși modelul olandez citat în Expunerea de Motive are o astfel de supapă. De asemenea, art. 41^1 alin. (3) lit. f) din Legea nr. 119/1996 rămâne neschimbat, păstrând cerința consimțământului fostului soț pentru revenirea ulterioară la numele din căsătorie pe cale administrativă.",
+      "constitutionalityNote": "Compatibilă cu Constituția României: susține dreptul la viață privată și identitate personală (art. 26) și egalitatea în drepturi (art. 16) și a fost adoptată corect ca lege ordinară (art. 76 alin. 2). Sub aspectul clarității și previzibilității (art. 1 alin. 5), textul este în general bine structurat, cu o mică rezervă privind redactarea la plural din art. 383 alin. (2) și absența unei norme tranzitorii exprese.",
+      "euLawNote": "Nu intră în domeniul Directivei (UE) 2018/958 (nu reglementează profesii), nici al Directivei (UE) 2015/1535 / TRIS (nu vizează servicii digitale/AI sau standarde tehnice) și nu distorsionează concurența ori piața unică. Este aliniată jurisprudenței CEDO privind protecția numelui ca element al vieții private (art. 8) și jurisprudenței CJUE privind stabilitatea numelui în exercitarea liberei circulații în UE.",
+      "senatForm": {
+        "articleRef": "Art. unic pct. 3 (Art. 383 alin. 2 Cod civil)",
+        "proposalContent": "(2) În lipsa unei manifestări de voință exprimate de către un soț cu privire la numele pe care îl va purta după divorț, acesta păstrează numele purtat în timpul căsătoriei.",
+        "argumentation": "Formularea la plural („Dacă soții nu aleg...”) este neclară când doar un soț își exprimă opțiunea, iar celălalt lipsește din proces sau tace. Redactarea individualizată elimină ambiguitățile de interpretare ale instanțelor și asigură previzibilitatea legii (art. 1 alin. 5 din Constituție).",
+        "otherComments": "Legea este utilă, debirocratizează divorțul și protejează autonomia personală. Ar fi utilă și o normă tranzitorie expresă pentru divorțurile aflate pe rol, eventual corelată cu o excepție judiciară strictă pentru abuzuri grave (ex. căsătorie fictivă), similar modelului olandez citat de inițiatori."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +165,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:21:25.435Z",
+      "replacedAt": "2026-11-30T23:37:58.991Z",
       "reasons": [
         "reluare"
       ]

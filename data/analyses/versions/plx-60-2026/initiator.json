@@ -2,7 +2,7 @@
   "billId": "Pl-x 60/2026",
   "slug": "plx-60-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:58:35.719Z",
+  "updatedAt": "2026-11-30T21:49:51.653Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "eb758c594a3c0524"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Educația media și digitală devine materie obligatorie la gimnaziu și liceu",
     "summaryTlDr": "Ideea e utilă și nu ascunde capcane pentru cetățeni sau firme: elevii ar învăța obligatoriu să recunoască dezinformarea și să se protejeze online. Textul e însă scris neglijent: finanțarea nu are sursă, termenele pot fi citite ca expirate, un alineat nou se ciocnește cu unul existent, iar orele, clasele și profesorii sunt lăsați integral pe seama Ministerului.",
@@ -39,6 +39,7 @@
     "realityCheck": "Proiectul introduce o disciplină nouă în trunchiul comun la gimnaziu și liceu, aplicabilă din anul școlar 2027–2028, și adaugă aceeași temă în lista de teme obligatorii pentru toate programele (art. 88 alin. 10). Nu spune câte ore, la ce clase, din ce discipline se iau orele și cine o predă. Nu are nicio estimare de cost, deși expunerea invocă Legea 500/2002. Obligația de finanțare e plasată greșit la art. 233, care tratează asigurarea calității și are deja alin. (7), iar termenele de 6 luni, odată intrate în Legea 198/2023, pot fi raportate la 2023.",
     "affectedGroups": [
       "Sănătate & Educație",
+      "Toți cetățenii",
       "Angajați & HR"
     ],
     "senatForm": {
@@ -51,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 95700,
+      "sourceEndMarker": "SF-A357352F",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Educația media și digitală devine materie obligatorie la gimnaziu și liceu, dar cu erori grave de redactare și fără acoperire financiară",
+      "verdictShort": "Intenția proiectului este utilă și benignă (nu introduce cenzură, taxe ori monopoluri), însă textul are defecte serioase de tehnică legislativă și constituționalitate. În forma actuală, suprapune un nou alineat peste un articol deja existent despre calitatea educației și impune cheltuieli naționale de dotare IT fără fișă financiară, riscând respingerea la CCR sau blocajul în aplicare dacă nu este corectat la Senat.",
+      "initiatorClaim": "Inițiatorii susțin că elevii nu au o materie obligatorie distinctă care să îi pregătească sistematic împotriva dezinformării și riscurilor online, invocând orientările europene și analiza britanică „Curriculum and Assessment Review”. Aceștia afirmă că proiectul asigură atât un cadru curricular clar, cât și resurse financiare distincte în bugetul Ministerului Educației.",
+      "realityCheck": "Legea nr. 198/2023 prevede deja la art. 88 alin. (10) integrarea obligatorie a unor teme precum gândirea critică, securitatea cibernetică și educația tehnologică; proiectul adaugă „educație media și digitală” în această listă și impune prin lege o disciplină separată în trunchiul comun pentru gimnaziu și liceu (art. 87^1 și 88^1), fără a stabili numărul de ore, materiile din care se taie timp sau specializările profesorilor care o pot preda. În plus, obligația de finanțare a dotării tehnologice și a formării cadrelor didactice în 6 luni este inserată greșit într-un articol care reglementează asigurarea calității educației și nu este însoțită de identificarea unei surse reale de finanțare.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Coliziune legislativă majoră la Art. I pct. 4: proiectul introduce „după alineatul (6) un nou alineat, alineatul (7)” la art. 233 din Legea nr. 198/2023 privind alocări bugetare, deși art. 233 în vigoare reglementează asigurarea și evaluarea calității educației și conține deja alineatele (7)–(10), fără ca proiectul să le modifice sau renumeroteze.",
+        "Mandat nefinanțat: art. 233 alin. (7) propus obligă Ministerul Educației ca în 6 luni să asigure fonduri distincte pentru programe școlare, formarea cadrelor didactice, resurse digitale și „infrastructura tehnologică indispensabilă” în unitățile de învățământ, fără o estimare a impactului bugetar și fără indicarea unei surse concrete de finanțare.",
+        "Rigidizare curriculară fără parametri de implementare (art. 87^1 și 88^1): disciplina devine obligatorie în trunchiul comun la gimnaziu și liceu din anul școlar 2027–2028 (Art. II), dar legea nu clarifică dacă sporește numărul de ore ale elevilor ori reduce orele altor materii și nici ce categorie de profesori are calificarea necesară.",
+        "Termene tranzitorii plasate eronat: art. 88^1 alin. (4) (care conține și eroarea „se elaborază”) și art. 233 alin. (7) stabilesc termene de „cel mult 6 luni de la data intrării în vigoare a prezentei legi” în interiorul articolelor încorporate în Legea nr. 198/2023, deși legea de bază a intrat deja în vigoare în 2023."
+      ],
+      "blindSpotsCaught": "Cea mai gravă chichiță tehnică este plasarea obligației bugetare ca un nou art. 233 alin. (7) în Legea nr. 198/2023: în forma în vigoare, art. 233 nu tratează finanțarea, ci asigurarea calității educației și are deja un alin. (7) activ (privind capacitatea instituțională, eficacitatea educațională și managementul calității), urmat de alin. (8)–(10). Totodată, inserarea formulei „de la intrarea în vigoare a prezentei legi” în corpul Legii nr. 198/2023 (în loc de dispoziții tranzitorii ale legii de modificare) face ca termenul de 6 luni să se raporteze formal la legea din 2023, nu la legea de modificare, iar expunerea de motive susține inexact că se modifică art. 87, deși proiectul introduce doar art. 87^1.",
+      "constitutionalityNote": "Proiectul ridică două vulnerabilități serioase de constituționalitate. În primul rând, încalcă art. 1 alin. (5) privind calitatea, claritatea și previzibilitatea legii prin crearea unui art. 233 alin. (7) paralel cu alin. (7)–(10) deja existente într-un articol străin de obiectul normei și prin utilizarea ambiguă a sintagmei „prezenta lege” în corpul Legii nr. 198/2023. În al doilea rând, contravine art. 138 alin. (5) și art. 111 alin. (1) din Constituție, întrucât impune cheltuieli bugetare semnificative (dotare cu infrastructură tehnologică, resurse digitale, formare profesională) fără o fișă financiară și fără stabilirea unei surse reale de finanțare, simpla trimitere la „alocări distincte în bugetul anual” fiind insuficientă potrivit jurisprudenței CCR. Pe fond, obiectivul educațional este compatibil cu art. 32 din Constituție.",
+      "euLawNote": "Proiectul nu intră în conflict cu dreptul UE. Conținutul învățământului și organizarea sistemului educațional sunt competențe naționale conform art. 165 TFUE, iar obiectivul alfabetizării media și digitale este aliniat cu Planul de acțiune al UE pentru educația digitală, cadrul DigComp și art. 33a din Directiva serviciilor mass-media audiovizuale (2018/1808). Nu este incidentă Directiva (UE) 2015/1535 (TRIS), deoarece legea nu impune reglementări tehnice pentru servicii ale societății informaționale, platforme online sau sisteme AI, și nici Directiva (UE) 2018/958 privind testul de proporționalitate, întrucât nu creează ori restrânge o profesie reglementată nouă.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 3-4 (art. 88^1 alin. 4, art. 233)",
+        "proposalContent": "Eliminarea pct. 4 (art. 233 alin. 7) și mutarea termenului de 6 luni din art. 88^1 alin. (4) și a normei de finanțare în articole tranzitorii (Art. II-III) ale legii de modificare, cu precizarea sursei reale de finanțare și a specializărilor didactice abilitate să predea disciplina.",
+        "argumentation": "Art. 233 din Legea nr. 198/2023 reglementează calitatea educației și are deja alin. (7)-(10); un nou alin. (7) despre buget dublează numerotarea și încalcă art. 1 alin. (5) din Constituție. Sintagma „prezenta lege” în Legea 198/2023 viciază termenul de 6 luni, iar lipsa fișei financiare contravine art. 138 alin. (5).",
+        "otherComments": "Obiectivul educației media și digitale este util și necesar, dar trebuie corelat cu plafonul de ore al elevilor, cu planurile-cadru de liceu și cu solicitarea fișei financiare de la Guvern (art. 111 alin. 1 Constituție), ca reforma să nu rămână fără acoperire. Corectați și eroarea „se elaborază” din art. 88^1 alin. (4)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +167,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:58:35.719Z",
+      "replacedAt": "2026-11-30T21:49:51.653Z",
       "reasons": [
         "reluare"
       ]

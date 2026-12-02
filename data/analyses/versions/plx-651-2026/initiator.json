@@ -2,7 +2,7 @@
   "billId": "PL-x 651/2026",
   "slug": "plx-651-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:43:10.422Z",
+  "updatedAt": "2026-11-30T20:19:13.299Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "37c03b7250b8b4a7"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Viză și drept de ședere pentru sportivii non-UE pe baza contractului de activitate sportivă",
     "summaryTlDr": "Proiectul corectează o nepotrivire reală între legea străinilor și legea sportului: cluburile n-ar mai fi împinse să încheie contracte de muncă de formă pentru sportivii non-UE. Textul are însă scăpări de redactare, de exemplu un alin. (8) care există deja la art. 69. În plus, lasă noua viză în afara unor verificări pe care le au celelalte categorii, dar acestea se pot repara în comisii.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 70867,
+      "sourceEndMarker": "SF-2491C868",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Viză de ședere pentru sportivii străini cu contract sportiv, dar cu greșeli grave de corelare în lege",
+      "verdictShort": "Intenția legii este legitimă și rezolvă un blocaj real al cluburilor sportive, dar proiectul este redactat pe o versiune veche a legii străinilor și lovește direct în articole aflate deja în vigoare. În plus, lasă sportivii străini în afara regulilor de bază privind cazierul, asigurarea medicală și veniturile minime, creând riscuri de abuz și blocaje la consulate.",
+      "initiatorClaim": "Inițiatorii vor să coreleze OUG nr. 194/2002 cu Legea sportului nr. 69/2000, astfel încât sportivii străini non-UE să poată obține viză de lungă ședere și drept de ședere în baza unui contract de activitate sportivă (CAS), fără a mai fi forțați să încheie contracte individuale de muncă formale.",
+      "realityCheck": "Mecanismul creat permite viza pentru «alte scopuri» (art. 49) și prelungirea șederii (art. 69) doar pe baza unui CAS cu orice structură din Registrul Sportiv, fără aviz de angajare și fără contingent. Însă proiectul suprapune un nou alineat (8) la art. 69 peste alineatul (8) deja existent (lucrătorii au-pair, introdus prin OUG nr. 32/2026) și omite să includă noua categorie în obligațiile de asigurare medicală, cazare, cazier și mijloace de întreținere.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Coliziune directă cu legea în vigoare (Art. I pct. 3): proiectul introduce un nou alin. (8) după alin. (7) al art. 69 din OUG 194/2002, ignorând că art. 69 are deja alin. (8) și (9) privind lucrătorii au-pair (introduse în aprilie 2026); adoptarea în această formă ar crea dublă numerotare și ar rupe trimiterea din actualul alin. (9).",
+        "Sportivii străini sunt omiși din condițiile de bază ale vizei și șederii (Art. I pct. 1-2): art. 49 alin. (2) cere asigurare medicală de 30.000 EUR, dovada cazării și cazier judiciar doar pentru lit. a)-f) și g), nu și pentru noua lit. h); la fel, art. 69 alin. (3) impune dovada mijloacelor de întreținere pentru celelalte categorii, dar nu și pentru noua lit. j).",
+        "Portiță de eludare a regimului imigrării și lipsa protecției minorilor: față de regimul actual (art. 14 alin. 5 Legea 69/2000 cere permis/drept de muncă), proiectul permite șederea fără aviz de angajare, fără prag minim de venit și fără aviz al unei federații sportive — fiind suficient un CAS cu orice structură din Registrul Sportiv; de asemenea, nu cere acordul părinților pentru sportivii minori (spre deosebire de art. 49 alin. 1 lit. d și e).",
+        "Ambiguitate privind durata de 2 ani și eroare de redactare la Art. II: formularea «dar nu mai mult de 2 ani» din art. 69 alin. (8) propus nu clarifică dacă limita se aplică fiecărei prelungiri sau șederii totale, iar art. 14 alin. (5) din Legea 69/2000 conține greșeala de tipar «territoriul» și nu delimitează expres sportivii non-UE de cetățenii UE/SEE."
+      ],
+      "blindSpotsCaught": "Inițiatorii au lucrat pe o formă neactualizată a OUG nr. 194/2002 (anterioară OUG nr. 32/2026), motiv pentru care tabelul comparativ nu conține lit. c^1) și e^1) la art. 49, nici lit. d^1), f^1) și alin. (8)-(9) la art. 69. Această omisiune produce atât conflictul de numerotare la art. 69 alin. (8), cât și «scăparea» noii categorii de sportivi de sub incidența art. 49 alin. (2) (cazier, cazare, asigurare medicală) și art. 69 alin. (3) (mijloace de întreținere).",
+      "constitutionalityNote": "Proiectul prezintă vicii serioase de neconstituționalitate prin raportare la art. 1 alin. (5) din Constituția României (calitatea, claritatea și previzibilitatea legii). Suprapunerea unui nou alin. (8) peste alin. (8) aflat deja în vigoare la art. 69 din OUG 194/2002 (la care face trimitere expresă alin. 9), lipsa corelării cu art. 49 alin. (2) și art. 69 alin. (3) și neclaritatea caracterului reînnoibil al termenului de 2 ani încalcă cerințele de tehnică legislativă și pot genera practici administrative arbitrare.",
+      "euLawNote": "Proiectul nu reglementează servicii digitale sau norme tehnice (nu necesită notificare TRIS conform Directivei UE 2015/1535) și nu introduce restricții noi la profesii reglementate în sensul Directivei (UE) 2018/958. Totuși, la Art. II (art. 14 alin. 5 Legea 69/2000), sintagma generică «sportivii străini» trebuie clarificată pentru a nu sugera condiționarea cetățenilor UE/SEE (care beneficiază de libera circulație conform art. 45 TFUE și Directivei 2004/38/CE), iar neincluderea lit. h) în art. 49 alin. (2) lasă fără temei expres cerința asigurării medicale valabile pe teritoriul statelor membre (30.000 EUR) pentru viza de lungă ședere.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1-3 (art. 49 și 69 OUG 194/2002)",
+        "proposalContent": "1. La art. 49 alin. (2) se include și lit. h) (asigurare, cazare, cazier). 2. La art. 69 alin. (3) se include lit. j) cu dovada mijloacelor de întreținere la nivelul salariului minim brut. 3. Alineatul introdus la art. 69 devine alin. (10), precizând prelungiri de max. 2 ani fiecare, cu avizul federației sportive.",
+        "argumentation": "Art. 69 are deja alin. (8) și (9) (lucrători au-pair, prin OUG 32/2026), deci introducerea unui nou alin. (8) creează conflict de norme (art. 1 alin. 5 Constituție). Omiterea lit. h) din art. 49 alin. (2) și a lit. j) din art. 69 alin. (3) lasă sportivii fără cerințe de cazier, asigurare și venit minim, creând risc de abuz prin contracte fictive.",
+        "otherComments": "Se recomandă și includerea cerinței de încuviințare a părinților pentru sportivii minori (ca la art. 49 alin. 1 lit. d și e), corectarea erorii «territoriul» la Art. II (art. 14 alin. 5 Legea 69/2000) și clarificarea aplicării normei fără a afecta libera circulație a sportivilor cetățeni UE/SEE."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:43:10.422Z",
+      "replacedAt": "2026-11-30T20:19:13.299Z",
       "reasons": [
         "reluare"
       ]

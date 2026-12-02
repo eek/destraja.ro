@@ -2,7 +2,7 @@
   "billId": "PL-x 229/2026",
   "slug": "plx-229-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:48:39.845Z",
+  "updatedAt": "2026-11-30T23:03:20.062Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "429cd3a7bc13ec26"
   },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "Cine lovește sau amenință un executor judecătoresc e pedepsit la fel de aspru ca pentru un judecător",
     "summaryTlDr": "Lege scurtă, rezonabilă și deja în vigoare din 6 iulie 2026. Executorii judecătorești primesc aceeași protecție penală întărită ca judecătorii, procurorii și avocații. Singurul punct slab e o formulare care, citită larg, îi poate proteja în unele situații chiar mai mult decât pe judecători.",
@@ -40,6 +40,7 @@
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Proprietari & Imobiliare",
+      "Toți cetățenii",
       "IMM & Antreprenori"
     ],
     "senatForm": {
@@ -52,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 67110,
+      "sourceEndMarker": "SF-18890BFA",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Agresiunile împotriva executorilor judecătorești devin ultraj judiciar",
+      "verdictShort": "O lege cu scop legitim, deja adoptată ca Legea nr. 125/2026, care aliniază protecția penală a executorilor judecătorești la cea a magistraților și avocaților. Nu introduce abuzuri sistemice sau taxe, dar înăsprește semnificativ pedepsele pentru cetățeni (eliminând amenda chiar și la amenințare) și preia o neclaritate de redactare din Codul penal.",
+      "initiatorClaim": "Inițiatorii susțin că executorii judecătorești sunt direct expuși violențelor în teren și îndeplinesc ultima fază a procesului civil, motiv pentru care au nevoie de aceeași protecție penală sporită ca judecătorii, procurorii și avocații.",
+      "realityCheck": "Înainte de Legea nr. 125/2026, executorii judecătorești beneficiau deja de protecția infracțiunii de ultraj (art. 257 Cod penal, majorarea pedepsei cu o treime, cu păstrarea amenzii ca alternativă pentru fapte ușoare). Noul alin. (5) al art. 279 îi mută în sfera ultrajului judiciar, unde limitele pedepsei cresc cu jumătate și sancțiunea devine exclusiv privativă de libertate (închisoare, conform modificării din 2023), fără a distinge între actele de executare silită și atribuțiile extrajudiciare.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Proprietari & Imobiliare",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Articolul unic (art. 279 alin. (5) Cod penal, deja în vigoare din 6 iulie 2026 prin Legea nr. 125/2026) extinde ultrajul judiciar la executorii judecătorești; combinat cu Legea nr. 248/2023, aceasta înseamnă pedeapsă exclusiv cu închisoarea majorată cu 1/2 chiar și pentru infracțiuni de gravitate redusă (ex. o amenințare verbală în timpul unei executări silite).",
+        "Formularea „faptelor comise împotriva unui executor judecătoresc”, corelată cu trimiterea la alin. (2) și (3) din art. 279 CP, reproduce ambiguitatea deja semnalată de doctrină la alin. (4) (avocați) privind întinderea protecției asupra bunurilor și membrilor de familie ai executorului.",
+        "Legea acoperă generic toate „atribuțiile de serviciu” ale executorului judecătoresc, incluzând astfel sub regimul ultrajului judiciar și activități fără caracter de autoritate judiciară (ex. recuperări amiabile de creanțe sau notificări extrajudiciare)."
+      ],
+      "blindSpotsCaught": "Expunerea de motive omite să menționeze că executorii erau deja protejați de art. 257 CP (ultrajul obișnuit) și nu analizează efectul combinat cu modificarea din 2023 a art. 279, care a eliminat complet pedeapsa amenzii penale. În plus, paragraful 2 al Expunerii de motive conține o eroare materială de redactare, citând „art. 297 alin. (1)-(3)” (abuzul în serviciu) în loc de art. 279, deși textul propriu-zis al legii indică corect art. 279.",
+      "constitutionalityNote": "Opțiunea de politică penală se încadrează în marja de apreciere a Parlamentului (art. 61 și art. 73 alin. 3 lit. h din Constituție) și urmărește protejarea înfăptuirii justiției. Totuși, trimiterea la alin. (3) (membri de familie) printr-o formulare care vizează textual doar faptele „împotriva unui executor judecătoresc” generează o vulnerabilitate minoră sub aspectul clarității și previzibilității legii penale (art. 1 alin. 5 și art. 23 alin. 12 din Constituție).",
+      "euLawNote": "Proiectul nu contravine dreptului Uniunii Europene: nu introduce restricții de acces sau exercitare a unei profesii reglementate (Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă), nu vizează servicii digitale sau AI (Directiva (UE) 2015/1535 TRIS nu se aplică) și nu afectează piața unică. Protejarea executării hotărârilor judecătorești este în acord cu jurisprudența CEDO privind art. 6 (dreptul la un proces echitabil).",
+      "senatForm": {
+        "articleRef": "Articol unic (art. 279 alin. (5) Cod penal)",
+        "proposalContent": "„(5) Dispozițiile alin. (1)-(3) se aplică în mod corespunzător și faptelor comise împotriva unui executor judecătoresc, a bunurilor ori a unui membru de familie al acestuia, în exercitarea sau în legătură cu exercitarea atribuțiilor de executare silită.”",
+        "argumentation": "Textul trimite la alin. (3) (membri de familie), dar vizează doar faptele „împotriva unui executor”, generând neclarități (art. 1 alin. 5 Constituție). În plus, pedeapsa exclusiv cu închisoarea majorată cu 1/2 se justifică strict pentru executarea silită, nu pentru activități extrajudiciare.",
+        "otherComments": "Deși legea este deja adoptată (Legea nr. 125/2026), această clarificare poate fi preluată într-o viitoare modificare a Codului penal. De asemenea, merită reevaluată eliminarea completă a amenzii penale din art. 279 pentru infracțiuni minore (ex. amenințarea)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +170,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:48:39.845Z",
+      "replacedAt": "2026-11-30T23:03:20.062Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 105/2026",
   "slug": "plx-105-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:07:59.420Z",
+  "updatedAt": "2026-11-30T18:40:36.224Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Șoferii de camion nu mai pot fi obligați să încarce sau să descarce marfa",
     "summaryTlDr": "Problema e reală și scopul e corect. Legea însă interzice la grămadă, pentru orice vehicul și orice transport, are o listă de excepții deschisă și amenzi de 10.000–30.000 lei care pot cădea pe oricine din lanț. Riscul vine din imprecizie, nu din intenție.",
@@ -39,8 +39,8 @@
     "realityCheck": "Legea interzice obligarea oricărui șofer angajat al unui operator de transport să încarce sau să descarce, fără prag de tonaj, și declară nule clauzele contrare (art. 2 și 4). Excepțiile din art. 3 sunt o listă deschisă și privesc doar descărcarea. Art. 5 amendează cu 10.000–30.000 lei «încălcarea prevederilor» fără să spună cine răspunde concret: transportatorul, destinatarul, furnizorul sau intermediarul. Distribuitorii, curierii, firmele de mutări și magazinele mici fără personal de descărcare ajung într-o zonă gri.",
     "affectedGroups": [
       "Șoferi & Auto",
-      "Angajați & HR",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. 3 (excepțiile)",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 53177,
+      "sourceEndMarker": "SF-7BD887AD",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Interdicția de a obliga șoferii de marfă să încarce sau să descarce, dar fără prag de tonaj și cu amenzi vagi",
+      "verdictShort": "Intenția de a proteja șoferii de camion împotriva abuzurilor este legitimă, însă legea este redactată deficitar și lipsită de precizie. Absența unui prag de tonaj (ex. peste 7,5 tone) și sancțiunile formulate generic riscă să blocheze livrările ușoare și să genereze amenzi arbitrare.",
+      "initiatorClaim": "Inițiatorii susțin că vor să elimine practica abuzivă prin care șoferii de marfă sunt forțați să descarce marfa, reducând astfel epuizarea fizică, accidentele de muncă și încălcarea timpilor de odihnă.",
+      "realityCheck": "În practică, Art. 2 interzice obligarea la încărcare/descărcare pentru orice transport rutier de mărfuri, fără a exclude vehiculele ușoare (sub 3,5–7,5 t), curieratul sau distribuția urbană, deși modelul spaniol citat în expunerea de motive se aplică doar camioanelor de peste 7,5 tone. Mai mult, Art. 5 sancționează cu 10.000–30.000 lei generic „încălcarea prevederilor prezentei legi” fără a delimita clar fapta și vinovatul dintre operator, beneficiar, furnizor și intermediar, iar amenzile devin aplicabile cu 90 de zile înainte de apariția normelor metodologice.",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "IMM & Antreprenori",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Art. 1 și Art. 2 nu stabilesc niciun prag de masă (ex. >7,5 tone) și nu exceptează curieratul, coletăria sau distribuția cu autoutilitare, lovind disproporționat IMM-urile și logistica urbană.",
+        "Art. 3 exceptează doar operațiunile de „descărcare” (omițând „încărcarea”) și folosește o formulare deschisă („natura transportului impune în mod obiectiv... fără a se limita la acestea”), lăsând aplicarea la discreția inspectorilor ITM.",
+        "Art. 5 instituie o contravenție „în alb” („încălcarea prevederilor prezentei legi”) cu amenzi de 10.000–30.000 lei aplicate „după caz” oricăruia dintre patru actori (inclusiv intermediarilor fără prezență la rampă), fără trimitere la OG nr. 2/2001.",
+        "Art. 7 și Art. 8 creează un vid de 90 de zile: legea, nulitatea de drept a clauzelor (Art. 4) și amenzile intră în vigoare la 30 de zile de la publicare, înainte ca Ministerul Muncii (fără Ministerul Transporturilor) să emită normele metodologice."
+      ],
+      "blindSpotsCaught": "În expunerea de motive (unde tabelul comparativ conține chiar indicii de redactare automatizată, precum formularea „așa cum propui”), inițiatorii invocă explicit modelul Spaniei (care se aplică strict vehiculelor de peste 7,5 tone și exclude coletăria/distribuția), dar au omis complet pragul de tonaj din textul legii. Totodată, Art. 6 extinde controlul ITM asupra contractelor comerciale ale intermediarilor și beneficiarilor fără raport de muncă cu șoferul, ignorând ISCTR, și nu prevede nicio normă tranzitorie pentru contractele în curs.",
+      "constitutionalityNote": "Vulnerabilitate serioasă pe Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): Art. 5 nu descrie concret elementele constitutive ale contravenției și nu stabilește clar răspunderea între cei patru subiecți, iar excepția deschisă de la Art. 3 face imprevizibilă limita dintre legal și sancționabil. Interdicția absolută și nulitatea de drept (Art. 4) aplicate și livrărilor ușoare ridică și întrebări de proporționalitate față de libertatea economică și contractuală (Art. 45 și Art. 53).",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS – nu vizează servicii digitale/reglementări tehnice pentru produse) și nici direct sub Directiva (UE) 2018/958 (nu reglementează accesul la profesii reglementate). Totuși, aplicarea nediferențiată fără prag de tonaj și necorelarea cu Convenția CMR și cu Pachetul Mobilitate I (Regulamentul CE 1072/2009) pot crea fricțiuni disproporționate în prestarea serviciilor de transport intracomunitar și cabotaj pe piața unică (Art. 56 și Art. 91 TFUE).",
+      "senatForm": {
+        "articleRef": "Art. 2, Art. 3 și Art. 5",
+        "proposalContent": "La Art. 2 se introduce pragul de peste 7,5 t (MTMA), excluzând curieratul și distribuția urbană. Art. 3 se completează cu „încărcare/descărcare” și o listă clară de excepții. La Art. 5 se descriu explicit faptele contravenționale pentru fiecare subiect și se face trimitere la OG nr. 2/2001.",
+        "argumentation": "Fără prag de tonaj (prezent în modelul spaniol citat în expunere), legea blochează curieratul și micile livrări. Excepția deschisă de la Art. 3 (limitată doar la descărcare) și sancțiunea generică de la Art. 5 („încălcarea prevederilor”) cu amenzi de 10.000-30.000 lei încalcă previzibilitatea legii (Art. 1 alin. 5 Constituție).",
+        "otherComments": "Corelați intrarea în vigoare (Art. 8) cu emiterea normelor metodologice (Art. 7), cu participarea Ministerului Transporturilor și a ISCTR, și introduceți o normă tranzitorie pentru contractele aflate în derulare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +170,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:07:59.420Z",
+      "replacedAt": "2026-11-30T18:40:36.224Z",
       "reasons": [
         "reluare"
       ]

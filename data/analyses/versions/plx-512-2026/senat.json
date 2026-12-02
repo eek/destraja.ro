@@ -2,7 +2,7 @@
   "billId": "PL-x 512/2026",
   "slug": "plx-512-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T19:15:37.015Z",
+  "updatedAt": "2026-11-30T22:11:27.665Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "bf52811d7eda9d13"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "Scutece pentru adulți compensate 80% de Casa de Sănătate",
     "summaryTlDr": "Măsură socială utilă și fără capcane pentru cetățeni: asigurații primesc dreptul la scutece pentru adulți compensate 80%, pe rețeta medicului specialist. Slăbiciunea e textul de o singură frază, care nu spune cine fixează prețul de referință, câte scutece se dau, din ce bani și de când, așa că dreptul depinde aproape în întregime de normele CNAS.",
@@ -53,8 +53,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 38810,
+      "sourceEndMarker": "SF-1C92BCB3",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Scutece pentru adulți compensate 80% prin CNAS, dar fără mecanism de aplicare în lege",
+      "verdictShort": "O inițiativă umanitară și utilă pentru pacienții vulnerabili, fără capcane sau abuzuri. Totuși, textul are un singur articol declarativ, fără norme tranzitorii, fără corelare cu Legea 95/2006 și fără sursă de finanțare, ceea ce riscă să o facă greu aplicabilă în practică.",
+      "initiatorClaim": "Inițiatorii vor să asigure demnitatea și să prevină complicațiile medicale (escare, infecții) pentru pacienții asigurați cu afecțiuni, dizabilități sau vârstă înaintată, prin compensarea cu 80% a scutecelor pentru adulți pe baza prescripției medicului specialist.",
+      "realityCheck": "Legea introduce în Legea nr. 46/2003 (după art. 2¹ privind screeningul gratuit) un nou art. 2² care consacră dreptul asiguraților CNAS la scutece pentru adulți compensate în proporție de 80% din prețul de referință, indiferent dacă afecțiunea este temporară sau permanentă. Deși expunerea de motive susține că acordarea se va face prin Contractul-cadru și normele metodologice, textul adoptat al legii omite complet orice trimitere la aceste norme, nu fixează un termen de implementare și nu definește prețul de referință sau plafoanele cantitative.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Discrepanță între expunerea de motive și textul legii: expunerea de motive face trimitere la Contractul-cadru și la normele metodologice de aplicare, dar articolul unic (art. 2²) nu conține nicio dispoziție tranzitorie sau de delegare către Guvern/CNAS pentru adoptarea acestora.",
+        "Necorelare cu legislația de finanțare a sănătății: măsura este inserată în Legea drepturilor pacientului nr. 46/2003 (care stabilește principii), fără a modifica și Legea nr. 95/2006 privind reforma în domeniul sănătății, actul care reglementează concret pachetul de servicii și decontarea dispozitivelor medicale din FNUASS.",
+        "Barieră birocratică pentru pacienții imobilizați: art. 2² condiționează compensarea exclusiv de „prescripția medicului specialist”, fără a permite prelungirea prescripției de către medicul de familie în baza unei scrisori medicale, ceea ce poate îngreuna accesul pacienților nedeplasabili sau din mediul rural."
+      ],
+      "blindSpotsCaught": "Textul omite complet atât indicarea sursei de finanțare și a impactului bugetar, cât și un termen de intrare în vigoare amânat sau un termen-limită pentru actualizarea Contractului-cadru CNAS. Astfel, la 3 zile de la publicarea în Monitorul Oficial, dreptul va exista pe hârtie fără să existe un „preț de referință” stabilit, un plafon lunar sau un cod de decontare în sistemul CNAS.",
+      "constitutionalityNote": "Proiectul ridică două vulnerabilități serioase: (1) Art. 138 alin. (5) coroborat cu art. 111 alin. (1) teza a II-a din Constituție, deoarece creează o cheltuială bugetară nouă (în sarcina FNUASS/CNAS) fără a stabili sursa de finanțare și fără o fișă financiară reflectată în documentație; (2) Art. 1 alin. (5) privind calitatea și previzibilitatea legii, întrucât noțiunea de „preț de referință” și modalitatea concretă de exercitare a dreptului nu sunt definite și nici nu sunt trimise expres către legislația secundară.",
+      "euLawNote": "Măsura intră în competența națională privind organizarea și finanțarea sistemelor de sănătate (art. 168 alin. 7 TFUE). Nu restricționează accesul la profesii reglementate (Directiva (UE) 2018/958 nu este incidentă) și nu instituie reguli tehnice ori servicii digitale care să necesite notificare TRIS (Directiva (UE) 2015/1535 nu este aplicabilă). La elaborarea ulterioară a normelor CNAS, stabilirea prețului de referință și a condițiilor de decontare va trebui să respecte principiile pieței unice (art. 34 TFUE) prin criterii obiective și nediscriminatorii între furnizorii de produse absorbante.",
+      "senatForm": {
+        "articleRef": "Articol unic (art. 2²) și art. II tranzitoriu",
+        "proposalContent": "La art. 2², după „medicul specialist” se adaugă „sau al medicului de familie, în baza scrisorii medicale”. Se introduce art. II: „În 60 de zile de la intrarea în vigoare, Guvernul și CNAS actualizează Contractul-cadru și normele metodologice pentru stabilirea prețului de referință, a cantităților și a procedurii de decontare din FNUASS.”",
+        "argumentation": "Fără trimitere expresă la Contractul-cadru, termen pentru norme și corelare cu FNUASS (Legea 95/2006), dreptul riscă să rămână inaplicabil (art. 1 alin. 5 Constituție) și vulnerabil pe lipsa sursei de finanțare (art. 138 alin. 5). Permiterea prescrierii recurente de către medicul de familie evită drumurile inutile ale pacienților imobilizați.",
+        "otherComments": "Inițiativa este foarte utilă pentru pacienții vulnerabili. Pentru a evita blocajele în practică, este necesară și solicitarea fișei financiare de la Guvern (art. 111 alin. 1 Constituție) și armonizarea cu listele de dispozitive medicale compensate de CNAS."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +168,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:15:37.015Z",
+      "replacedAt": "2026-11-30T22:11:27.665Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 121/2026",
   "slug": "plx-121-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:52:56.042Z",
+  "updatedAt": "2026-11-30T20:31:58.304Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "d7b984f3a6184886"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Ochelari și abonamente medicale deductibile pentru PFA",
     "summaryTlDr": "E o facilitate mică și binevenită pentru PFA-urile și întreprinderile individuale impuse în sistem real: câteva zeci, cel mult câteva sute de lei pe an. Textul e însă scris în grabă. Art. II nu spune cine plătește decontul pentru independenți, iar partea despre asigurări ar putea repeta ce prevede deja Codul fiscal.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 93436,
+      "sourceEndMarker": "SF-E47024A7",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Deducere de 500 lei/an pentru ochelari la PFA, dar cu un articol inaplicabil despre decontare",
+      "verdictShort": "Intenția proiectului este benefică și legitimă, însă redactarea conține două defecte juridice majore: dublează o deducere deja existentă în Codul fiscal (400 euro/an) și extinde «decontarea» bugetară din OUG 53/2024 la lucrătorii independenți fără a indica cine le plătește banii. Fără corecturi în comisii, legea va genera blocaje și confuzie fiscală.",
+      "initiatorClaim": "Inițiatorii susțin că elimină discriminarea fiscală dintre salariați și lucrătorii independenți (PFA, II etc.), acordându-le acestora din urmă deductibilitatea pentru ochelari/lentile de vedere (500 lei/an) și pentru asigurări/abonamente medicale (400 euro/an), precum și dreptul la decontarea ochelarilor prevăzut de OUG nr. 53/2024.",
+      "realityCheck": "În realitate, doar deducerea de 500 lei/an pentru ochelari/lentile este nouă (economie efectivă de cel mult 50 lei/an la impozitul pe venit de 10%, și doar pentru cei în sistem real), în timp ce deducerea de 400 euro/an pentru asigurări voluntare și abonamente medicale există deja la art. 68 alin. (5) lit. h) din Codul fiscal, deci textul o dublează inutil. În plus, Art. II extinde la lucrătorii independenți «decontarea» din OUG nr. 53/2024 «în aceleași condiții» ca la bugetari, dar cum un PFA nu are angajator public, norma nu precizează nicio instituție plătitoare sau sursă bugetară, fiind practic inaplicabilă.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. II (numerotat eronat «pct. 4») introduce art. V alin. (2¹) în OUG nr. 53/2024 și extinde «decontarea» dispozitivelor de corecție speciale la persoanele cu activități independente «în aceleași condiții» ca la angajații din instituțiile publice, dar nu stabilește cine face decontarea, din ce buget și după ce procedură (alin. (3) privind normele de aplicare rămâne limitat la alin. (1) și (2)).",
+        "Art. I pct. 1 (art. 68 alin. (4³)–(4⁵) Cod fiscal) introduce deducerea de 400 euro/an pentru primele de asigurare voluntară de sănătate și abonamentele medicale plătite în scop personal, deși această facilitate există deja la art. 68 alin. (5) lit. h) din Codul fiscal — generând paralelism legislativ și riscul interpretării unei duble deduceri.",
+        "Art. I alin. (4⁴) definește vag beneficiarii drept «persoanele fizice autorizate, întreprinderile individuale și alte forme juridice echivalente», creând incertitudine pentru profesiile liberale și întreprinderile familiale, și exclude implicit contribuabilii impuși la normă de venit (art. 69 Cod fiscal).",
+        "Există o contradicție internă de condiții: Art. I alin. (4³) permite deducerea oricăror ochelari sau lentile de vedere fără examen oftalmologic și fără muncă la monitor, pe când Art. II trimite la condițiile stricte din OUG nr. 53/2024 (muncă la ecran de vizualizare și examen oftalmologic care atestă necesitatea dispozitivelor de corecție speciale)."
+      ],
+      "blindSpotsCaught": "Inițiatorii confundă sistematic «deductibilitatea fiscală» (reducerea bazei impozabile, cu economii de 50 lei/an la un plafon de 500 lei) cu «decontarea» (rambursarea integrală a sumei de către angajatorul public), motiv pentru care calculul de impact bugetar din Expunerea de motive (7,5 mil. lei/an) ignoră complet costul unei eventuale decontări directe prin Art. II (care ar ajunge la 75 mil. lei/an). Suplimentar, proiectul poartă eronat formula de lege organică (art. 76 alin. (1) Constituție) deși modifică acte cu caracter ordinar, iar textul conține erori de tehnică legislativă («pct. 4» ca unic punct la Art. II, «(45)»/«(43)» în loc de indici superiori, «dispositive» și un titlu care anunță «modificarea și completarea» OUG 53/2024 deși operează doar o completare).",
+      "constitutionalityNote": "Proiectul prezintă vicii serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): Art. II instituie un drept la «decontare» fără subiect plătitor și fără norme de aplicare, iar Art. I creează paralelism legislativ cu art. 68 alin. (5) lit. h) Cod fiscal (încălcând art. 16 din Legea nr. 24/2000) și folosește sintagma imprecisă «alte forme juridice echivalente». De asemenea, lipsesc fișa financiară a Guvernului (art. 111 alin. (1) Constituție și art. 15 din Legea nr. 500/2002) și indicarea sursei de finanțare (art. 138 alin. (5) Constituție), viciu critic mai ales dacă Art. II ar fi interpretat ca obligație de rambursare din bugetul de stat. Formula finală invocă greșit art. 76 alin. (1) (lege organică) în locul art. 76 alin. (2) (lege ordinară).",
+      "euLawNote": "Nu sunt aplicabile Directiva (UE) 2018/958 (testul de proporționalitate — nu se reglementează accesul sau exercitarea unei profesii) și nici Directiva (UE) 2015/1535 (TRIS — nu vizează norme tehnice sau servicii ale societății informaționale). În plan contextual, OUG nr. 53/2024 reflectă obligația angajatorului prevăzută de Directiva 90/270/CEE privind munca la monitor (astfel cum a fost interpretată de CJUE în cauza C-392/21, TJ c. IGI), care vizează însă exclusiv raporturile de muncă salariale; transpunerea mecanică a acelei «decontări» la lucrătorii independenți fără angajator este o eroare internă, nu o cerință europeană. Deducerile fiscale la impozitul pe venit intră în competența națională și nu ridică probleme de ajutor de stat.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 și Art. II (eliminare)",
+        "proposalContent": "La Art. I, introduceți deducerea pentru ochelari/lentile (500 lei/an) la art. 68 alin. (5) Cod fiscal pentru toți contribuabilii cu activități independente în sistem real, eliminând dublarea plafonului de 400 euro deja existent la art. 68 alin. (5) lit. h). Eliminați Art. II (completarea OUG nr. 53/2024), care nu indică nicio instituție plătitoare.",
+        "argumentation": "Deducerea de 400 euro/an pentru asigurări și abonamente medicale există deja la art. 68 alin. (5) lit. h) Cod fiscal; dublarea încalcă art. 16 din Legea nr. 24/2000. Art. II extinde «decontarea» bugetară din OUG 53/2024 la lucrători independenți fără angajator, fără plătitor și fără procedură, generând neclaritate (art. 1 alin. (5) Constituție).",
+        "otherComments": "Corectați și formula de adoptare (lege ordinară – art. 76 alin. (2) Constituție, nu alin. (1)), erorile de numerotare («(45)», «(43)», «pct. 4») și solicitați fișa financiară a Guvernului (art. 111 alin. (1) Constituție). Precizați dacă deducerea pentru ochelari necesită prescripție oftalmologică pentru a preveni abuzurile și litigiile cu ANAF."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:52:56.042Z",
+      "replacedAt": "2026-11-30T20:31:58.304Z",
       "reasons": [
         "reluare"
       ]

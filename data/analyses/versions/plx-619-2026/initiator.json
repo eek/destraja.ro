@@ -2,7 +2,7 @@
   "billId": "PL-x 619/2026",
   "slug": "plx-619-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:54:52.206Z",
+  "updatedAt": "2026-11-30T21:45:45.403Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "dcc5013a279acb4f"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Societățile agricole vor putea deveni cooperative agricole fără lichidare",
     "summaryTlDr": "O lege tehnică și utilă: adaugă o cale care azi lipsește din Legea 36/1991 și scutește fermierii de lichidare. Textul e însă subțire: retragerea membrilor, protecția creditorilor, scutirea fiscală vagă și procedura lăsată pe seama unui HG fără termen trebuie precizate.",
@@ -39,9 +39,9 @@
     "realityCheck": "Azi, art. 4¹ din Legea 36/1991 permite transformarea societăților agricole doar în societăți reglementate de Legea 31/1990 (SRL, SA etc.), printr-o cerere la judecătorie. Proiectul adaugă cooperativa agricolă ca formă nouă, cu vot de două treimi din membri, drept de retragere și înregistrare la Registrul Comerțului, dar mecanismul e scheletic: procedura concretă e lăsată unui HG fără termen, retragerea nu are termene și nici metodă de evaluare, creditorii nu au drept de opoziție, iar scutirea fiscală („nu constituie transfer impozabil”) e vagă și stă în afara Codului fiscal. Promisiunea că subvențiile „se mențin” e golită de sintagma „în condițiile legii”, pentru că la fondurile PAC decid regulile europene și contractele de finanțare.",
     "affectedGroups": [
       "Agricultură & Mediu",
-      "IMM & Antreprenori",
       "Proprietari & Imobiliare",
-      "Contabili & Fiscalitate"
+      "Contabili & Fiscalitate",
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 3, art. 77⁴ din Legea 36/1991",
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 54865,
+      "sourceEndMarker": "SF-3866EB5D",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Transformarea societăților agricole în cooperative: intenție utilă, lege incompletă",
+      "verdictShort": "Proiectul acoperă o nevoie reală din agricultură, dar este redactat prea sumar pentru a funcționa în practică fără blocaje. Îi lipsesc reguli esențiale privind radierea de la judecătorie, protecția creditorilor, termenul pentru normele de aplicare și corelarea cu Codul fiscal.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul instituie un mecanism clar, complet și neimpozabil prin care vechile societăți agricole (Legea 36/1991) se pot transforma fără lichidare în cooperative agricole moderne (Legea 566/2004), păstrându-și contractele, avizele și subvențiile.",
+      "realityCheck": "În prezent, art. 4^1 din Legea 36/1991 permite deja transformarea societăților agricole în firme (Legea 31/1990), printr-o procedură clară la judecătorie și apoi la Registrul Comerțului. Proiectul extinde opțiunea la cooperative, dar introduce prin art. 77^1–77^6 o procedură paralelă și incompletă, trimițând regulile cheie la o hotărâre de Guvern fără termen și adăugând o scutire fiscală generică în afara Codului fiscal.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Proprietari & Imobiliare",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Paralelism și risc de blocaj administrativ (Art. I pct. 1 și 3 – art. 4^1 vs. art. 77^6): art. 4^1 alin. (3)-(5) în vigoare impune cerere la judecătorie pentru radierea din registrul societăților agricole, în timp ce noul art. 77^6 trimite direct la Registrul Comerțului fără a reglementa radierea veche și lasă întreaga procedură pe seama unei HG fără niciun termen de adoptare.",
+        "Lacune privind membrii minoritari și creditorii (Art. I pct. 3 – art. 77^2 și 77^4): hotărârea cere majoritate de 2/3 din totalul membrilor (greu de atins în societăți cu sute de membri), nu prevede niciun drept de opoziție pentru creditori la transmiterea universală a patrimoniului și nu stabilește termenul, metoda de evaluare a părților sociale sau soarta terenurilor aduse doar în folosință pentru cei care se retrag.",
+        "Scutire fiscală izolată și nefundamentată (Art. II pct. 2 – art. 10^2 alin. 2): proiectul declară operațiunea «transfer neimpozabil în sensul legislației fiscale» direct în Legea cooperației agricole nr. 566/2004, fără modificarea Codului fiscal (Legea 227/2015) și fără nicio estimare a impactului bugetar în expunerea de motive."
+      ],
+      "blindSpotsCaught": "Proiectul omite complet incompatibilitățile structurale dintre cele două legi: nu clarifică cum se aplică regulile Legii 566/2004 privind calitatea obligatorie de producător agricol sau plafonul maxim de deținere a părților sociale atunci când o societate agricolă se transformă, și promite menținerea subvențiilor (art. 77^5 alin. 2) fără a corela textul cu condițiile stricte de transfer al exploatației și eligibilitate APIA din legislația UE.",
+      "constitutionalityNote": "Vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), prin necorelarea art. 4^1 cu art. 77^6, lipsa termenului pentru HG și absența garanțiilor pentru creditori și membrii retrași (cu impact asupra art. 44 privind dreptul de proprietate). Delegarea procedurii esențiale către Guvern fără repere legale tensionază art. 108, iar introducerea unei facilități fiscale fără evaluarea impactului asupra veniturilor bugetare ridică obiecții pe art. 138 alin. (5).",
+      "euLawNote": "Nu intră sub incidența Directivei (UE) 2018/958 (profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS, servicii digitale/standardizare). Totuși, clauza generică de «transfer neimpozabil» (art. 10^2 alin. 2) trebuie corelată cu art. 19 din Directiva TVA 2006/112/CE (transferul de active) și cu normele UE privind ajutoarele de stat, iar menținerea subvențiilor (art. 77^5 alin. 2) nu poate deroga de la regulamentele Politicii Agricole Comune privind transferul exploatațiilor.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 3 (art. 77^4 și art. 77^6)",
+        "proposalContent": "Art. 77^6 se completează cu: termen de 60 de zile pentru emiterea HG, procedura radierii din registrul societăților agricole de la judecătorie și dreptul de opoziție al creditorilor. La art. 77^4 se prevăd termenul de exercitare a retragerii, criteriile de evaluare a părților sociale și regimul terenurilor aduse în folosință.",
+        "argumentation": "Fără termen pentru HG, transformarea rămâne blocată. Lipsa reglementării radierii de la judecătorie creează paralelism cu art. 4^1 alin. (3)-(5). Absența opoziției creditorilor și a regulilor clare pentru retragerea membrilor și restituirea terenurilor aduse în folosință încalcă previzibilitatea legii (art. 1 alin. 5 Constituție) și generează litigii.",
+        "otherComments": "Regimul fiscal neimpozabil din art. 10^2 alin. (2) trebuie corelat cu Codul fiscal și normele UE privind TVA, nu introdus izolat în Legea 566/2004. Totodată, trebuie clarificată compatibilitatea cu regulile Legii 566/2004 privind calitatea de membru cooperator, plafonul părților sociale și menținerea eligibilității pentru subvențiile APIA."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +176,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:54:52.206Z",
+      "replacedAt": "2026-11-30T21:45:45.403Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 377/2026",
   "slug": "plx-377-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T20:02:59.797Z",
+  "updatedAt": "2026-11-30T23:16:50.958Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "1b9c8607ffa3c787"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "Primăriile trebuie anunțate cine administrează vânătoarea pe teritoriul lor",
     "summaryTlDr": "O măsură mică și utilă de transparență: gestionarul fondului de vânătoare trebuie să anunțe primăriile în cel mult 30 de zile de la semnarea contractului, altfel primește amendă de 500–1.500 lei. Problema nu e excesul, ci timiditatea legii: nu acoperă contractele deja în derulare și nu spune ce trebuie să conțină anunțul.",
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 65874,
+      "sourceEndMarker": "SF-1C6ABD15",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Gestionarii fondurilor de vânătoare, obligați să anunțe primăriile",
+      "verdictShort": "Inițiativă utilă și proporțională care aduce transparență în relația cu primăriile, mai ales pentru gestionarea pagubelor produse de vânat. Forma adoptată de Senat are însă formulări prea vagi pentru o normă contravențională (lipsește data de la care curg cele 30 de zile), defecte corectate parțial ulterior în forma promulgată ca Legea 196/2026.",
+      "initiatorClaim": "Inițiatorii arată că primăriile nu cunosc adesea identitatea gestionarului fondului cinegetic sau modificările contractuale, ceea ce îngreunează evaluarea pagubelor, acordarea despăgubirilor și soluționarea petițiilor. Ei propun obligarea gestionarului să comunice contractul în 30 de zile și instituirea unei amenzi contravenționale.",
+      "realityCheck": "Textul adoptat de Senat introduce la art. 9 alin. (1²) obligația gestionarului de a înștiința UAT-urile, în cel mult 30 de zile și prin orice mijloc de comunicare, despre încheierea contractului și a actelor adiționale, sub sancțiunea amenzii de 500–1.500 lei (art. 48 alin. 1 lit. b). Forma Senatului omite însă momentul de la care curge termenul, nu precizează conținutul minim al înștiințării și nu acoperă contractele deja în derulare pe 16 ani; ulterior, în forma promulgată (Legea 196/2026), au fost clarificate data de început a termenului și mijloacele concrete de notificare.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Proprietari & Imobiliare"
+      ],
+      "keyFindings": [
+        "Art. I pct. 1 (art. 9 alin. 1² în forma Senatului): lipsește data de la care curge termenul de «cel mult 30 de zile», iar sintagma «prin orice mijloc de comunicare» creează incertitudine probatorie pentru o obligație sancționată contravențional.",
+        "Discrepanță între expunerea de motive și norma efectivă: motivarea vorbește despre comunicarea oficială a contractului și a identității gestionarului, dar textul Senatului impune doar o «înștiințare» despre încheierea contractului și a actelor adiționale, fără elemente minime obligatorii.",
+        "Art. I pct. 2 (art. 48 alin. 1 lit. b) raportat la art. 48 alin. (2) în vigoare: introducerea noii contravenții (amendă 500–1.500 lei) nu este corelată cu alin. (2), care prevede reținerea permisului de vânătoare «în toate cazurile» de la alin. (1), deși gestionarul este de regulă persoană juridică.",
+        "Lipsă de normă tranzitorie: întrucât contractele de gestionare se încheie pe 16 ani (art. 9 alin. 1), lipsa unei obligații de notificare pentru contractele deja în derulare limitează efectul imediat al legii."
+      ],
+      "blindSpotsCaught": "Cea mai subtilă necorelare este raportul cu art. 48 alin. (2) din Legea nr. 407/2006 (rămas nemodificat), care impune reținerea automată a permisului de vânătoare pentru toate faptele de la alin. (1), măsură inadecvată pentru o contravenție administrativă a gestionarului (persoană juridică). În plus, lipsa normei tranzitorii lasă neacoperite contractele în derulare (16 ani). Pozitiv: Art. II respectă termenul de 30 de zile pentru intrarea în vigoare a contravențiilor (OG nr. 2/2001).",
+      "constitutionalityNote": "În forma adoptată de Senat, art. 9 alin. (1²) prezintă vulnerabilități față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii), deoarece omite momentul de început al termenului de 30 de zile și folosește formula vagă «orice mijloc de comunicare» pentru o faptă sancționată contravențional. Art. 23 alin. (12) nu este direct incident (răspunderea e contravențională, nu penală), iar autonomia locală (art. 120) nu este afectată negativ. Forma finală promulgată (Legea 196/2026) a remediat deficiențele de previzibilitate ale art. 9 alin. (1²).",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS), neinstituind reglementări tehnice sau norme privind servicii digitale/AI, și nici a Directivei (UE) 2018/958, neafectând accesul la profesii reglementate. Nu creează bariere pe piața unică și nu distorsionează concurența, sarcina administrativă a unei notificări către UAT fiind minimă și proporțională.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 (art. 9 alin. 1²) și pct. 2",
+        "proposalContent": "(1²) Gestionarul notifică UAT-urile pe raza cărora este situat fondul cinegetic, în cel mult 30 de zile de la încheierea contractului prevăzut la alin. (1) sau a fiecărui act adițional, prin scrisoare recomandată, e-mail ori depunere la registratură, comunicând identitatea și datele de contact. La art. 48 alin. (2) se exceptează art. 9 alin. (1²).",
+        "argumentation": "Forma Senatului nu stabilește de când curg cele 30 de zile și admite «orice mijloc de comunicare», vulnerabilizând sancțiunea contravențională sub art. 1 alin. (5) din Constituție. În plus, art. 48 alin. (2) prevede automat reținerea permisului de vânătoare pentru toate faptele de la alin. (1), necorelat cu un gestionar persoană juridică.",
+        "otherComments": "Recomandăm și introducerea unei dispoziții tranzitorii care să oblige gestionarii cu contracte deja în derulare (încheiate pe 16 ani) să notifice UAT-urile într-un termen de 60–90 de zile de la intrarea în vigoare a legii, pentru ca primăriile să beneficieze imediat de această transparență."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +169,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:02:59.797Z",
+      "replacedAt": "2026-11-30T23:16:50.958Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 149/2026",
   "slug": "plx-149-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:57:01.916Z",
+  "updatedAt": "2026-11-30T20:34:48.862Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,8 +31,8 @@
     "key": "c0a798ba62a33723"
   },
   "consensus": {
-    "riskScore": 6.5,
-    "riskLevel": "yellow",
+    "riskScore": 7,
+    "riskLevel": "red",
     "plainTitle": "Garanția SGR extinsă la borcane, cafea la doză și sticle reutilizabile, cu cote obligatorii din 2027",
     "summaryTlDr": "Scopul de mediu e legitim, dar forma inițială copiază în grabă regulamentul UE și cere cote de reutilizare de trei ori mai mari decât Bruxelles-ul, de la 1 ianuarie 2027, deși proiectul e încă la comisii la finalul lui 2026. Formulele de calcul sunt inversate, sancțiunile sunt lăsate pe seama Guvernului, iar micii producători de băuturi și conserve nu au nicio scutire.",
     "initiatorClaim": "Inițiatorii vor să extindă SGR la ambalajele reutilizabile pentru băuturi și, etapizat, la alte ambalaje, ca să scadă ambalajele de unică folosință și să crească returnarea și reciclarea, în linie cu Regulamentul (UE) 2025/40. Susțin că totul se face pe infrastructura SGR existentă, fără costuri suplimentare semnificative.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "IMM & Antreprenori",
       "Agricultură & Mediu",
-      "Toți cetățenii",
-      "Contabili & Fiscalitate"
+      "Contabili & Fiscalitate",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. 11 (2)-(5), art. 13 (1^1)-(1^3), Anexa 5^1",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 103943,
+      "sourceEndMarker": "SF-A2C6B7A0",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "SGR extins la toate borcanele alimentare și cote de 30-40% de reutilizabile cu formule greșite",
+      "verdictShort": "Forma inițiatorului este un șoc regulativ major: introduce toate borcanele alimentare în SGR din 2027, impune cote de ambalaje reutilizabile de 3-4 ori mai dure decât cele europene inclusiv magazinelor de peste 100 mp și folosește formule de calcul inversate matematic. În plus, delegă neconstituțional stabilirea de contribuții fiscale către o hotărâre de Guvern.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul aliniază România la Regulamentul european PPWR (UE) 2025/40 prin integrarea ambalajelor reutilizabile de băuturi și a câtorva ambalaje suplimentare în infrastructura SGR existentă, fără costuri semnificative pentru firme, consumatori sau stat.",
+      "realityCheck": "În realitate, forma inițiatorului extinde SGR din 1 ianuarie 2027 nu doar la oțet, borș, apă distilată și cafea, ci la orice produs alimentar ambalat în borcan de sticlă cu capac (gemuri, murături, zacuscă, miere, sosuri), cu doar 3 luni de lichidare a stocurilor. Proiectul obligă atât producătorii, cât și comercianții cu magazine de peste 100 mp să atingă cote de 30%-40% ambalaje reutilizabile între 2027 și 2029 exclusiv prin monopolul SGR, deși fișa Camerei sugerează că Senatul ar fi restrâns proiectul doar la borș, oțet și apă distilată din 2028.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Agricultură & Mediu",
+        "Contabili & Fiscalitate",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Formule matematice inversate în lege (art. 11 alin. 4 și 5, art. 13 alin. 1^3): gradul de returnare este calculat ca raport între ambalajele introduse pe piață și cele returnate (cu cât se returnează mai puține, cu atât scorul crește), iar cota de reutilizabile este calculată ca raport între ambalajele nereutilizabile și cele reutilizabile, contrazicând chiar textul art. 11 alin. (2).",
+        "Toate alimentele la borcan intră în SGR cu termen imposibil de lichidare a stocurilor (art. 10 alin. 5^1 și 5^4): față de legea actuală (care vizează doar băuturi), orice aliment în borcan de sticlă cu capac intră în SGR de la 1 ianuarie 2027, iar stocurile existente devin ilegale la vânzare după 31 martie 2027, deși conservele și borcanele au termene de valabilitate de 1-3 ani.",
+        "Cote de reutilizabile de 3-4 ori peste ținta UE, impuse inclusiv magazinelor >100 mp (art. 11 alin. 2, art. 13 alin. 1^1, Anexa 5^1): față de vechea țintă pe greutate expirată în 2025 și față de Regulamentul UE PPWR (10% în 2030), legea impune 30% (2027), 35% (2028) și 40% (2029) din numărul de unități, responsabilizând inclusiv supermarketurile și magazinele IMM >100 mp pentru alegerile consumatorilor.",
+        "Monopol exclusiv SGR și contradicție cu legea nemodificată (art. 10 alin. 5^2 și 5^7): ambalajele reutilizabile de băuturi sunt trecute exclusiv în SGR, desființând circuitele private existente, fără a abroga art. 10 alin. (1)-(4) din Legea 249/2015 care reglementează în continuare schimbul direct și garanția de 0,5 lei. Administratorul SGR primește puterea unilaterală de a testa și admite ambalajele în registru.",
+        "Sancțiuni și contribuții la Fondul pentru Mediu delegate prin Hotărâre de Guvern (Art. II pct. 1): textul trimite stabilirea sancțiunilor și a contribuțiilor AFM pentru neîndeplinirea cotelor către HG 1074/2021 și declarativ către OUG 196/2005 (fără a o modifica efectiv), făcând în plus trimiteri eronate la „art. 10 alin. (52)” și „Anexa nr. 51”."
+      ],
+      "blindSpotsCaught": "Pe lângă formulele inversate din art. 11 și art. 13, există o discrepanță majoră între fișa oficială a Camerei (care descrie o formă restrânsă la borș, oțet și apă distilată din 2028) și forma inițiatorului încărcată la dosar. De asemenea, expunerea de motive omite complet borcanele alimentare și cotele pentru retaileri, art. 13 alin. (1^1) scutește magazinele de „cel mult 100 m2” în timp ce alin. (1^4) se referă la „sub 100 mp” (blocând pragul exact de 100 mp), iar art. 10 alin. (5^6) impune dimensiuni fizice și greutate maximă pentru ambalaje care necesită notificare obligatorie TRIS la Comisia Europeană.",
+      "constitutionalityNote": "Proiectul prezintă vicii grave de neconstituționalitate: (1) Încalcă art. 1 alin. (5) (claritatea și previzibilitatea legii) prin formule matematice inversate în art. 11 alin. (4)-(5) și art. 13 alin. (1^3), contradicția directă cu art. 10 alin. (1)-(4) rămas în vigoare, numerotări greșite (52 în loc de 5^2, 51 în loc de 5^1, „cinci noi alineate” când sunt patru) și prag neclar la 100 mp. (2) Art. II pct. 1 încalcă art. 139 alin. (1) din Constituție, deoarece contribuțiile la Fondul pentru Mediu au natură fiscală/parafiscală și pot fi stabilite numai prin lege, nu prin HG 1074/2021. (3) Interzicerea vânzării stocurilor legale de borcane după doar 3 luni și sancționarea comercianților pentru structura cererii consumatorilor afectează disproporționat libertatea economică și dreptul de proprietate (art. 44, art. 45, art. 53).",
+      "euLawNote": "Proiectul intră în coliziune directă cu dreptul UE: (1) Regulamentul (UE) 2025/40 (PPWR), direct aplicabil, fixează ținta de reutilizare pentru băuturi la 10% până în 2030, nu 30-40% din 2027-2029, și armonizează cerințele tehnice ale ambalajelor. (2) Specificațiile tehnice naționale obligatorii din art. 10 alin. (5^3) și (5^6) (diametru 40/50-130 mm, înălțime 75-360 mm, greutate max. 1 kg, cod QR) și interdicția de comercializare sunt reglementări tehnice care impun notificare prealabilă la Comisia Europeană conform Directivei (UE) 2015/1535 (TRIS), sub sancțiunea inopozabilității, și riscă să constituie bariere la libera circulație a mărfurilor (art. 34 TFUE). (3) Directiva (UE) 2018/958 nu este direct incidentă (vizează profesii reglementate), dar principiul UE al proporționalității și regulile de concurență (extinderea monopolului legal SGR fără criterii obiective de acces) sunt serios tensionate.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1-4 (art. 10, 11, 13) și Art. II",
+        "proposalContent": "Eliminarea borcanelor alimentare (art. 10 alin. 5^1), a exclusivității SGR pe reutilizabile (alin. 5^2), a cotelor de 30-40% din 2027 (art. 11, 13, Anexa 5^1) și a delegării contribuțiilor prin HG (Art. II). Limitarea extinderii la borș, oțet și apă distilată din 2028, cu 12 luni lichidare stocuri și formule corecte.",
+        "argumentation": "Formulele din art. 11(4)-(5) și art. 13(1^3) sunt inversate matematic (încalcă art. 1 alin. 5 Constituție). Cotele de 30-40% din 2027 depășesc de 3-4 ori ținta UE PPWR (10% în 2030) și lovesc magazinele >100 mp. Art. II delegă neconstituțional contribuții prin HG (art. 139 alin. 1), iar dimensiunile impuse cer notificare TRIS (Dir. 2015/1535).",
+        "otherComments": "Forma Senatului din fișa Camerei vizează doar borșul, oțetul și apa distilată din 2028; solicitați menținerea acestei restrângeri și corelarea cu art. 10 alin. (1)-(4) din Legea 249/2015 (rămas nemodificat), realizarea unui studiu de impact pentru IMM-uri și notificarea prealabilă a Comisiei Europene dacă rămân specificații tehnice obligatorii."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +182,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:57:01.916Z",
+      "replacedAt": "2026-11-30T20:34:48.862Z",
       "reasons": [
         "reluare"
       ]

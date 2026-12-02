@@ -2,7 +2,7 @@
   "billId": "PL-x 434/2026",
   "slug": "plx-434-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:08:04.338Z",
+  "updatedAt": "2026-11-30T22:02:46.253Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Lecții de înot gratuite pentru copiii din grădinițe și primele clase",
     "summaryTlDr": "Ideea e utilă și practic lipsită de riscuri: lecții de înot plătite din bani publici, cu instructori calificați, salvamari și aviz medical. Textul e însă scris în grabă. Promite gratuitate, dar permite imediat o „cofinanțare” de până la 50% fără să spună cine o plătește, lasă pilotul fără criterii și trimite rezultatele copiilor la cluburi fără un acord separat al părinților. Comisiile trebuie să-l corecteze.",
@@ -40,6 +40,7 @@
     "affectedGroups": [
       "Sănătate & Educație",
       "IMM & Antreprenori",
+      "Toți cetățenii",
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
@@ -52,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 59672,
+      "sourceEndMarker": "SF-7C40FB84",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Program național de înot pentru copii, dar cu finanțare neacoperită și coordonare lăsată la bazine",
+      "verdictShort": "Intenția este excelentă și participarea rămâne voluntară, dar textul este redactat neglijent, fără calcul bugetar și cu riscuri serioase de alocare netransparentă a banilor publici. Fără amendamente, riscă neconstituționalitatea pe lipsa sursei reale de finanțare și blocaje chiar în prima zi de aplicare.",
+      "initiatorClaim": "Inițiatorii vor să reducă riscul de înec și să promoveze sănătatea copiilor printr-un program național de inițiere în înot, gratuit pentru preșcolari (de la 5 ani) și elevii din clasele pregătitoare și I-II, cu finanțare de cel puțin 600 lei/copil/an.",
+      "realityCheck": "Legea nu impune obligații părinților, dar instituie cheltuieli bugetare de sute de milioane de lei fără nicio fișă financiară și lasă coordonarea programului pe mâna operatorilor de bazine sportive (inclusiv privați), pe baza unor simple protocoale, fără reguli de selecție competitivă. În plus, legea intră în vigoare abia pe 1 septembrie 2027, iar normele de aplicare se scriu la 60 de zile după acea dată, făcând imposibil startul din prima zi a anului școlar.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 9 alin. (1) și (3) stabilesc o finanțare minimă de 600 lei/copil/an din sume defalcate din bugetul de stat, dar Expunerea de Motive nu conține niciun impact bugetar, estimare a numărului de beneficiari sau fișă financiară, vulnerabilizând legea la CCR.",
+        "Art. 10 alin. (1) deleagă coordonarea unui program public finanțat de stat către «operatorii bazelor sportive implicate» (care pot fi firme private), fără criterii de selecție, mecanism de decontare sau reguli de achiziții publice.",
+        "Art. 4 alin. (1) permite transmiterea rezultatelor copiilor către cluburi sportive partenere pentru selecția de performanță, fără a impune un consimțământ scris distinct al părinților pentru prelucrarea și transferul datelor minorilor.",
+        "Art. 9 alin. (2) se contrazice în două fraze consecutive: declară participarea gratuită, dar permite imediat o cofinanțare de până la 50% pentru elevii de clasa a V-a și a VI-a (clasele a III-a și a IV-a fiind complet omise din Art. 2)."
+      ],
+      "blindSpotsCaught": "Trei capcane tehnice ascunse la finalul legii: (1) Art. 5 alin. (2) calculează perioada-pilot de 3 ani (în cel puțin 5 județe alese pe criterii inexistente) «de la adoptarea legii», deși Art. 12 amână intrarea în vigoare până la 1 septembrie 2027; (2) Art. 11 obligă Ministerul Educației să emită normele metodologice abia în 60 de zile de la intrarea în vigoare (nu de la publicare), lăsând primele două luni ale anului școlar 2027/2028 fără norme; (3) Ministerul Finanțelor, Ministerul Sănătății și Agenția Națională pentru Sport lipsesc complet din avizarea normelor, deși programul implică finanțare bugetară, salvamari, avize medicale și cluburi sportive.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate față de Art. 138 alin. (5) din Constituție (lipsa fișei financiare și a indicării reale a surselor de acoperire a impactului bugetar, conform jurisprudenței constante a CCR) și față de Art. 1 alin. (5) privind calitatea și previzibilitatea legii (contradicții interne la Art. 4 alin. 2 privind curriculumul obligatoriu și la Art. 9 alin. 2 privind gratuitatea, instituție citată cu denumire expirată «Ministerul Educației Naționale», dezacorduri și erori precum «sorocita», «elaborază»). Selecția nedefinită a celor «cel puțin 5 județe» din etapa pilot ridică semne de întrebare și pe Art. 16 (egalitatea în drepturi).",
+      "euLawNote": "Nu sunt incidente Directiva (UE) 2015/1535 (TRIS, nu reglementează servicii digitale/AI) și nici Directiva (UE) 2018/958 (nu introduce noi restricții privind accesul la profesia de instructor de înot, ci face trimitere la autorizarea existentă). Există însă două riscuri europene concrete: (1) Art. 10 alin. (1) combinat cu Art. 9 (alocarea directă a cel puțin 600 lei/copil prin simple «protocoale» către operatori privați de bazine și cluburi) poate încălca normele UE privind achizițiile publice (Directiva 2014/24/UE) și interdicția ajutoarelor de stat selective (Art. 107 TFUE); (2) Art. 4 alin. (1) necesită aliniere la GDPR (Regulamentul UE 2016/679) prin consimțământ explicit al părinților pentru transferul rezultatelor minorilor către cluburi sportive.",
+      "senatForm": {
+        "articleRef": "Art. 10 alin. (1)",
+        "proposalContent": "Coordonarea Programului se realizează la nivel local de autoritățile administrației publice locale și inspectoratele școlare, în parteneriat cu unitățile de învățământ. Selecția operatorilor bazelor sportive și a cluburilor sportive se face prin proceduri transparente și competitive, conform legislației achizițiilor publice.",
+        "argumentation": "Operatorii bazelor sportive pot fi entități private cu scop lucrativ; delegarea coordonării unui program național finanțat cu min. 600 lei/copil direct către aceștia creează conflict de interese și risc de distorsionare a concurenței. Coordonarea trebuie să revină autorităților publice, iar selecția prestatorilor să fie competitivă.",
+        "otherComments": "Recomandăm și: (1) atașarea fișei financiare (Art. 138 alin. 5 Constituție); (2) la Art. 4 alin. 1, acordul scris distinct al părinților (GDPR) pentru transmiterea datelor copiilor la cluburi; (3) la Art. 11, norme elaborate în 60 zile de la publicare (nu de la intrarea în vigoare), împreună cu ANS și Ministerul Finanțelor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +174,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:08:04.338Z",
+      "replacedAt": "2026-11-30T22:02:46.253Z",
       "reasons": [
         "reluare"
       ]

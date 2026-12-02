@@ -2,7 +2,7 @@
   "billId": "PL-x 675/2026",
   "slug": "plx-675-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:19:55.878Z",
+  "updatedAt": "2026-11-30T22:22:18.170Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "b71f1ce2cb0319ca"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 3,
     "riskLevel": "green",
     "plainTitle": "CASS plătită voluntar se recalculează dacă, între timp, ajungi într-o categorie scutită",
     "summaryTlDr": "Corectură binevenită și ieftină: cine optează să plătească CASS și apoi intră într-o categorie scutită nu mai e obligat la suma pe tot anul. Textul e însă mult mai sărac decât promisiunea: angajarea, cazul din expunerea de motive, nu e acoperită, iar recalcularea nu are nicio metodă.",
@@ -39,8 +39,9 @@
     "realityCheck": "Articolul unic schimbă un singur cuvânt în art. 180 alin. (5) din Codul fiscal: „nu se recalculează” devine „se recalculează”, doar pentru cei care, după opțiune, se încadrează în categoriile scutite de la art. 154 alin. (1). Angajarea cu contract de muncă nu e o scutire după art. 154, ci o sursă de CASS obligatorie, așa că situația invocată de inițiatori (CASS voluntară plus CASS reținută din salariu) rămâne neschimbată. Textul nu spune cum se recalculează (pe luni, de la ce dată), cum se cere și de la ce an se aplică, deci regula concretă va fi stabilită de ANAF prin norme.",
     "affectedGroups": [
       "Contabili & Fiscalitate",
+      "Angajați & HR",
       "Sănătate & Educație",
-      "Angajați & HR"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Articol unic – art. 180 alin. (5) Cod fiscal",
@@ -52,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 81956,
+      "sourceEndMarker": "SF-29FA946E",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Recalcularea CASS opționale: intenție corectă, dar text incomplet și inaplicabil",
+      "verdictShort": "Inițiativa are o intenție pozitivă și echitabilă pentru contribuabili, dar textul propus șterge pur și simplu cuvântul «nu» din Codul fiscal, fără a stabili formula sau procedura de recalculare. În plus, contrar promisiunilor centrale din expunerea de motive, persoanele care se angajează ulterior ca salariați nu sunt acoperite deloc de articolul modificat.",
+      "initiatorClaim": "Inițiatorii susțin că vor să elimine dubla plată a CASS pentru persoanele fără venituri care se asigură voluntar prin declarația unică, dar ulterior se angajează sau devin exceptate de la plată. Expunerea de motive promite încetarea de drept a obligației, recalculare proporțională, restituire simplificată și lipsa oricărui prejudiciu bugetar.",
+      "realityCheck": "În prezent, art. 180 alin. (5) din Codul fiscal prevede că CASS opțională «nu se recalculează» dacă persoana intră ulterior într-o categorie exceptată potrivit art. 154 alin. (1); proiectul înlocuiește doar «nu se recalculează» cu «se recalculează». Textul omite complet salariații (care nu sunt exceptați pe art. 154, ci plătitori obligatorii pe art. 155 alin. (1) lit. a)) și nu stabilește nici formula de recalculare (pe luni sau zile), nici procedura de declarație rectificativă ori de restituire a sumelor plătite în plus.",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Omiterea salariaților față de Expunerea de motive (Articol unic raportat la art. 154 alin. (1) și art. 155 alin. (1) lit. a) Cod fiscal): deși inițiatorii justifică legea în principal prin situația celor care se angajează după opțiunea voluntară, textul vizează exclusiv persoanele exceptate potrivit art. 154 alin. (1) (ex. studenți, persoane cu handicap, femei însărcinate fără venituri), nu și salariații.",
+        "Lipsa totală a mecanismului de recalculare (Art. 180 alin. (5) Cod fiscal): simpla formulare «se recalculează» nu indică dacă recalcularea se face proporțional cu lunile sau zilele rămase, de la ce dată operează, cine o inițiază (declarație unică rectificativă sau din oficiu de către ANAF) și cum se restituie sau compensează sumele deja achitate.",
+        "Contradicție în fundamentarea bugetară: expunerea de motive afirmă că bugetul nu suferă niciun prejudiciu deoarece contribuabilul va plăti CASS din salariu; în realitate, singurii beneficiari ai textului scris sunt categoriile exceptate (art. 154 alin. (1)), care nu plătesc CASS, deci FNUASS pierde acele venituri fără o estimare a impactului financiar.",
+        "Risc de blocaj administrativ: în lipsa unor norme tranzitorii și a unei proceduri clare de rectificare, organele fiscale pot refuza aplicarea recalculării până la noi modificări legislative, menținând exact valul de cereri și contestații pe care proiectul declară că îl elimină."
+      ],
+      "blindSpotsCaught": "Art. 180 alin. (4) în vigoare trimite la veniturile de la art. 155 alin. (1) lit. b)–h) (activități independente, chirii, investiții etc.), omițând lit. a) (venituri din salarii). Întrucât proiectul intervine doar pe alin. (5) (categorii exceptate de la art. 154 alin. (1)), salariații rămân într-un vid legislativ între alin. (4) și alin. (5). Totodată, lipsesc dispozițiile tranzitorii pentru opțiunile deja exprimate în anul curent și corelarea cu termenul de intrare în vigoare prevăzut de art. 4 din Codul fiscal.",
+      "constitutionalityNote": "Textul prezintă un risc ridicat de neconstituționalitate sub aspectul art. 1 alin. (5) din Constituție (claritatea, precizia și previzibilitatea legii), întrucât instituie o recalculare fiscală fără formulă de calcul, criteriu temporal, termen și procedură, lăsând aplicarea la arbitriul administrativ. De asemenea, reducerea veniturilor FNUASS pentru categoriile exceptate fără fișă financiară și pe baza unei premise inexacte privind impactul bugetar poate ridica obiecții în raport cu art. 138 alin. (5), iar excluderea salariaților din text creează o diferență de tratament nejustificată față de scopul invocat (art. 16 alin. (1) și art. 56 alin. (2)).",
+      "euLawNote": "Proiectul vizează exclusiv regimul național al contribuțiilor sociale de sănătate, domeniu aflat în competența statelor membre, fără efecte discriminatorii transfrontaliere. Nu reglementează profesii reglementate (Directiva (UE) 2018/958 privind testul de proporționalitate nu este aplicabilă), nu instituie reglementări tehnice ori reguli privind servicii digitale/AI (nu necesită notificare TRIS conform Directivei (UE) 2015/1535) și nu afectează concurența pe piața unică.",
+      "senatForm": {
+        "articleRef": "Art. unic – art. 180 alin. (5) Cod fiscal",
+        "proposalContent": "„(5) Dacă persoana fizică prevăzută la alin. (1) devine, ulterior opțiunii, exceptată potrivit art. 154 alin. (1) sau realizează venituri din salarii potrivit art. 155 alin. (1) lit. a), CASS datorată potrivit alin. (2) se recalculează proporțional cu lunile fără alt temei de asigurare, prin declarație unică rectificativă.”",
+        "argumentation": "Textul propus omite salariații promiși în expunerea de motive (art. 154 alin. (1) vizează doar persoanele exceptate) și nu definește modul de recalculare, încălcând art. 1 alin. (5) din Constituție. Amendamentul include expres salariile, stabilește calculul proporțional pe luni și procedura declarației rectificative, făcând norma aplicabilă.",
+        "otherComments": "Recomandăm introducerea unui alineat care să prevadă compensarea sau restituirea sumelor achitate în plus conform art. 167–168 din Codul de procedură fiscală, o normă tranzitorie pentru opțiunile aflate în curs și solicitarea fișei financiare conform art. 138 alin. (5) din Constituție."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +171,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:19:55.878Z",
+      "replacedAt": "2026-11-30T22:22:18.170Z",
       "reasons": [
         "reluare"
       ]

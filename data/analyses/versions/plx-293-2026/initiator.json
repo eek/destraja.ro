@@ -2,7 +2,7 @@
   "billId": "PL-x 293/2026",
   "slug": "plx-293-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:56:21.970Z",
+  "updatedAt": "2026-11-30T23:10:23.668Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,16 @@
     "key": "341a27cb6b75d1df"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "Banii plătiți de beneficiari ONG-urilor care oferă servicii sociale nu mai sunt impozitați",
     "summaryTlDr": "Este o scutire fiscală mică, țintită și în esență utilă pentru ONG-urile acreditate care oferă servicii sociale. Scutirea nu are însă plafon și nu cere ca banii să fie folosiți pentru servicii sociale, iar articolul despre norme e redactat neglijent.",
     "initiatorClaim": "Inițiatorii spun că legislația socială (Legile nr. 292/2011 și 197/2012) prevede contribuția beneficiarilor ca sursă de finanțare a serviciilor, iar Codul fiscal o impozitează. Vor ca acești bani să ajungă integral la furnizori și să îmbunătățească serviciile pentru persoane vulnerabile.",
     "realityCheck": "Art. I adaugă lit. q) la art. 15 alin. (2): sumele plătite de beneficiari asociațiilor, fundațiilor și federațiilor acreditate devin integral neimpozabile, fără plafon, fără condiție de utilizare și fără legătură cu standardul de cost sau cu licența serviciului. Impozitul de 16% se aplică pe profit, nu pe încasări, deci un serviciu prestat la cost câștigă puțin. Câștigul real se concentrează la furnizorii care încasează peste cost, de exemplu cămine private de vârstnici organizate ca fundații, cu tarife de piață. Un efect colateral: noile venituri neimpozabile măresc baza de 10% din alin. (3), deci și alte venituri comerciale ale ONG-ului, până la 15.000 euro, scapă mai ușor de impozit.",
     "affectedGroups": [
-      "Sănătate & Educație",
       "Contabili & Fiscalitate",
+      "Sănătate & Educație",
+      "Justiție & Drepturi Civile",
       "IMM & Antreprenori"
     ],
     "senatForm": {
@@ -52,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 57489,
+      "sourceEndMarker": "SF-4F174E95",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Scutire de impozit pe profit pentru contribuțiile plătite de beneficiari ONG-urilor sociale",
+      "verdictShort": "Un proiect benefic și proporțional, care elimină impozitarea contribuțiilor plătite de beneficiarii serviciilor sociale furnizate de ONG-uri acreditate. Rămân doar câteva scăpări de tehnică legislativă ușor de reparat prin amendamente la comisie.",
+      "initiatorClaim": "Inițiatorii susțin că legislația asistenței sociale prevede contribuțiile beneficiarilor ca sursă de finanțare, însă absența lor din lista veniturilor neimpozabile din Codul fiscal duce la impozitarea acestor sume peste plafonul de 15.000 euro. Proiectul vizează armonizarea celor două regimuri, pentru ca banii să rămână integral în servicii pentru persoane vulnerabile.",
+      "realityCheck": "În prezent, la art. 15 alin. (2) și (3) din Codul fiscal, contribuțiile beneficiarilor către ONG-uri nu sunt scutite expres, fiind neimpozabile doar în plafonul general de 15.000 euro/an (și cel mult 10% din veniturile neimpozabile), în timp ce cultele religioase au deja o scutire largă pentru servicii sociale acreditate la art. 15 alin. (1) lit. a). Proiectul introduce lit. q) la art. 15 alin. (2), scutind integral aceste contribuții pentru asociații, fundații și federații acreditate, fără a crea taxe noi sau sancțiuni. Totuși, redactarea lasă portițe de interpretare nefavorabilă (nu menționează plățile făcute de susținătorii legali ai beneficiarilor) și de tehnică legislativă (Art. II cere Ministerului Finanțelor să emită norme metodologice, deși acestea se aprobă prin Hotărâre de Guvern).",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. I (art. 15 alin. (2) lit. q) Cod fiscal): elimină pragul de 15.000 euro / 10% pentru contribuțiile bănești ale beneficiarilor serviciilor sociale furnizate de asociații, fundații sau federații acreditate, aliniind parțial tratamentul fiscal cu cel deja existent pentru cultele religioase la art. 15 alin. (1) lit. a).",
+        "Art. I omite să precizeze dacă scutirea acoperă și contribuțiile achitate de susținătorii legali (de ex. copiii care plătesc pentru un părinte vârstnic într-un centru) și nu condiționează expres scutirea de licențierea serviciului social (conform Legii nr. 197/2012, furnizorul se acreditează, dar serviciul se licențiază) sau de utilizarea exclusivă a sumelor în scop social.",
+        "Art. II încalcă normele de tehnică legislativă (inclusiv erori materiale de punctuație «, ,» și «. .») dispunând ca Ministerul Finanțelor să «elaboreze și publice normele metodologice de aplicare» în 30 de zile, deși normele Codului fiscal se aprobă prin Hotărâre de Guvern (HG nr. 1/2016), Ministerul Finanțelor putând actualiza prin ordin doar formularele de declarare (D101)."
+      ],
+      "blindSpotsCaught": "În practică, pentru persoanele vârstnice dependente, persoanele cu dizabilități sau minori, contribuția bănească este virată frecvent de rude/susținători legali, nu direct de beneficiar; formula rigidă «achitate de beneficiarii» poate genera respingeri la controalele ANAF. De asemenea, Expunerea de motive invocă eronat o inexistentă «Directivă europeană privind statul de drept» (cu fragmente de text copiate defectuos), deși măsura în sine nu depinde de această justificare.",
+      "constitutionalityNote": "Proiectul nu aduce atingeri drepturilor fundamentale, însă prezintă vulnerabilități minore de calitate a legii (art. 1 alin. 5 Constituție) prin necorelarea termenilor («acreditare» furnizor vs. «licențiere» serviciu) și atribuirea emiterii normelor metodologice direct Ministerului Finanțelor în locul Guvernului (art. 108 Constituție). Întrucât scutește venituri fiscale, la adoptare este necesară solicitarea fișei financiare de la Guvern (art. 138 alin. 5 Constituție), chiar dacă impactul bugetar estimat este redus.",
+      "euLawNote": "Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și nici a Directivei (UE) 2015/1535 – TRIS (nu vizează standarde tehnice sau servicii digitale). Singurul punct sensibil este regimul ajutorului de stat (art. 107 TFUE) în raport cu furnizorii privați comerciali (SRL-uri acreditate pentru cămine/servicii sociale) care rămân impozitați; riscul este însă deja atenuat de art. 15 alin. (5) din Codul fiscal, care rămâne în vigoare și impune aplicarea scutirilor cu respectarea legislației ajutorului de stat. Conform jurisprudenței CJUE (cauza Stauffer, C-386/04), scutirea trebuie aplicată nediscriminatoriu și entităților nonprofit acreditate din alte state membre UE care operează în România.",
+      "senatForm": {
+        "articleRef": "Art. I (art. 15 alin. (2) lit. q)) și Art. II",
+        "proposalContent": "Art. I lit. q): «q) contribuțiile bănești achitate de beneficiari sau susținătorii lor legali pentru servicii sociale licențiate, furnizate de asociații, fundații ori federații acreditate, utilizate exclusiv în scop social.» La Art. II, înlocuirea normelor metodologice cu modificarea HG nr. 1/2016 și a formularului 101 prin OMFP.",
+        "argumentation": "În practică, contribuțiile pentru vârstnici sau minori sunt plătite frecvent de susținătorii legali; fără includerea lor, ANAF poate refuza scutirea. Condiția licențierii serviciului și a utilizării sumelor exclusiv în scop social previne abuzurile. Normele Codului fiscal se aprobă prin HG (art. 108 Constituție), nu direct de Ministerul Finanțelor.",
+        "otherComments": "Proiectul este util și corectează o inechitate fiscală față de ONG-urile sociale. Recomandăm și corectarea greșelilor de punctuație din Art. II («, ,» și «. .»), stabilirea clară a datei intrării în vigoare conform art. 4 din Codul fiscal și solicitarea fișei financiare de la Guvern (art. 138 alin. 5 Constituție) pentru a evita vicii de procedură."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:56:21.970Z",
+      "replacedAt": "2026-11-30T23:10:23.668Z",
       "reasons": [
         "reluare"
       ]

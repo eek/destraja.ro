@@ -2,7 +2,7 @@
   "billId": "PL-x 508/2026",
   "slug": "plx-508-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:49:47.519Z",
+  "updatedAt": "2026-11-30T21:38:13.677Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "43d8b24a163f37e7"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Instituțiile nu-ți mai pot cere copia buletinului",
     "summaryTlDr": "Lege utilă: instituțiile verifică identitatea și domiciliul direct în registrul de evidență a persoanelor și nu mai pot cere copia actului de identitate, sub sancțiunea unei amenzi. Mai trebuie reparate trei lucruri: consimțământul care poate bloca cererea, situația străinilor și ordinea în care intră în vigoare regulile.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Toți cetățenii",
       "Justiție & Drepturi Civile",
-      "Sănătate & Educație",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Sănătate & Educație"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 1, art. 2 alin. (1)-(2) OUG 41/2016",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 97124,
+      "sourceEndMarker": "SF-B9C81FE4",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Interzicerea copiei după buletin la stat, dar cu termene și reguli GDPR prost corelate",
+      "verdictShort": "Un proiect cu o intenție excelentă de debirocratizare, dar cu o capcană majoră de calendar: amenzile intră în vigoare cu 60 de zile înainte ca Guvernul să fie obligat să adopte normele metodologice, iar ordinul MAI pentru accesul tehnic la RNEP nu are niciun termen. În plus, cerința consimțământului și lipsa garanțiilor statutare la accesul în RNEP riscă să producă blocaje administrative și vulnerabilități GDPR.",
+      "initiatorClaim": "Potrivit expunerii de motive semnate de inițiatori (parlamentari USR, PNL, PSD, UDMR și PACE), proiectul urmărește eliminarea birocrației fotocopiilor actului de identitate, înlocuind depunerea acestora cu verificarea directă, gratuită și la sursă în Registrul național de evidență a persoanelor (RNEP), susținută de amenzi contravenționale.",
+      "realityCheck": "În prezent, art. 2 din OUG nr. 41/2016 obligă instituțiile doar să accepte copia CI transmisă pe e-mail; proiectul înlocuiește această regulă cu obligația verificării directe în RNEP și interdicția de a cere ori reține copia CI, sub sancțiunea unei amenzi de 2.000–3.000 lei aplicate de Poliția Română. În practică însă, interdicția și amenzile intră în vigoare la 180 de zile (art. IV), înaintea termenului de modificare a HG nr. 295/2021 (ziua 240, art. III) și fără un termen pentru ordinul MAI care stabilește accesul tehnic (art. II). Totodată, condiționarea verificării de consimțământ și lipsa unei excepții pentru persoanele neînscrise în RNEP (ex. cetățeni UE/străini) pot bloca soluționarea cererilor.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Calendar inversat (Art. II, III și IV): interdicția și amenzile intră în vigoare la 180 de zile de la publicare, dar Guvernul are termen încă 60 de zile după intrarea în vigoare (ziua 240) să modifice HG nr. 295/2021, iar ordinul MAI care stabilește condițiile efective de verificare în RNEP (art. 11 alin. 8) nu are niciun termen.",
+        "Eludarea garanțiilor de securitate ale RNEP (Art. II vs. art. 11 alin. 3–5 din OUG nr. 97/2005): deși expunerea de motive afirmă că se completează art. 11 alin. (3), textul propus introduce alin. (7) și (8), scoțând noul acces gratuit al instituțiilor și al persoanelor juridice private de utilitate publică de sub incidența protocolului obligatoriu și a măsurilor de securitate prevăzute de art. 11 alin. (5).",
+        "Blocaj procedural și fricțiune GDPR (Art. I pct. 1): art. 2 alin. (1) condiționează verificarea în RNEP de „consimțământul persoanei”, temei inadecvat pentru autorități publice potrivit GDPR, iar art. 2 alin. (2) interzice solicitarea copiei CI fără a prevedea excepții pentru refuzul consimțământului, indisponibilitate tehnică sau persoane absente din RNEP (cetățeni UE/străini).",
+        "Subiect contravențional neclar (Art. I pct. 2): noul art. 14¹ stabilește amenzi de 2.000–3.000 lei aplicate de Poliția Română, dar nu precizează dacă amenda se aplică instituției publice/entității, conducătorului acesteia sau funcționarului care a solicitat copia."
+      ],
+      "blindSpotsCaught": "Expunerea de motive susține (pct. 6) că proiectul completează art. 11 alin. (3) din OUG nr. 97/2005, însă textul de lege introduce în realitate alin. (7) și (8). Această mutare tehnică scoate accesul gratuit la RNEP — extins inclusiv la persoane juridice de drept privat cu statut de utilitate publică — de sub incidența art. 11 alin. (4)–(5), care impun expres protocoale ce stabilesc destinația, volumul, structura și securitatea datelor, lăsând totul la discreția unui ordin MAI fără termen.",
+      "constitutionalityNote": "Proiectul prezintă vulnerabilități față de art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): art. 14¹ nu individualizează subiectul activ al contravenției (instituția, conducătorul sau funcționarul), iar necorelarea dintre art. III și art. IV expune entitățile la sancțiuni înainte de adoptarea normelor metodologice și a ordinului MAI. Delegarea integrală către un ordin ministerial a condițiilor de acces la baza națională de date RNEP (art. 11 alin. 8), fără garanții minimale stabilite în lege, ridică și rezerve privind art. 26 din Constituție (protecția vieții private).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente, proiectul nevizând accesul la profesii reglementate sau norme tehnice pentru servicii ale societății informaționale. Obiectivul se aliniază principiului european „o singură dată” (Regulamentul UE 2018/1724), însă condiționarea verificărilor autorităților publice de „consimțământul persoanei” intră în tensiune cu GDPR (Regulamentul UE 2016/679, art. 6 alin. 1 lit. c/e și considerentul 43), iar lipsa unei excepții pentru cetățenii UE neînscriși în RNEP poate crea blocaje administrative în raport cu art. 18 TFUE.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 (art. 2) și Art. III–IV",
+        "proposalContent": "La art. 2 alin. (1) se elimină „cu consimțământul persoanei”. La art. 2 alin. (2) se exceptează persoanele neînscrise în R.N.E.P. și cazurile de indisponibilitate tehnică. La art. III, HG 295/2021 și ordinul MAI prevăzut la art. II alin. (8) se emit în 90 de zile de la publicarea legii, înainte de intrarea în vigoare a art. 14¹.",
+        "argumentation": "Amenzile intră în vigoare la 180 de zile, dar normele HG 295/2021 au termen la 240 de zile, iar ordinul MAI nu are termen. Condiționarea de consimțământ contravine GDPR (art. 6 alin. 1 lit. c/e) în relația cu autoritățile și poate bloca cererile. Fără excepție pentru persoanele absente din R.N.E.P. (ex. cetățeni UE), instituțiile sunt blocate.",
+        "otherComments": "Clarificați subiectul contravenției la art. 14¹ (instituție, conducător sau funcționar), conform art. 1 alin. (5) din Constituție, și extindeți expres garanțiile de securitate de la art. 11 alin. (5) din OUG 97/2005 (destinație, volum, protecția datelor) la noul alin. (7), mai ales pentru entitățile private de utilitate publică."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +175,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:49:47.519Z",
+      "replacedAt": "2026-11-30T21:38:13.677Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 89/2026",
   "slug": "plx-89-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:49:23.295Z",
+  "updatedAt": "2026-11-30T22:58:06.955Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "0acb529456a580f3"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Cine folosește gratuit o clădire publică o va putea extinde sau moderniza, cu acordul proprietarului",
     "summaryTlDr": "Idee utilă și cu risc mic: permite ONG-urilor și instituțiilor care folosesc gratuit bunuri publice să le modernizeze, de exemplu cu fonduri europene. Textul are însă două scăpări serioase. Îl scutește pe titular de răspundere pentru stricăciunile făcute chiar de lucrări și nu-i garantează folosința bunului cât timp o cer finanțatorii.",
     "initiatorClaim": "Inițiatorii AUR spun că interdicția de a modifica bunul primit în folosință gratuită face să se piardă fonduri nerambursabile (europene, norvegiene, elvețiene). Cu acești bani, asociațiile de utilitate publică și alți beneficiari ar putea extinde sau moderniza clădirile publice, în folosul comunităților.",
     "realityCheck": "Proiectul introduce o excepție de la interdicția actuală de a modifica bunul (art. 350 alin. (2) lit. d)). Cu acordul autorității de la art. 287 (Guvernul, consiliul județean sau local), titularul poate face lucrări care extind sau îmbunătățesc bunul, cu păstrarea destinației, iar lucrările devin proprietate publică. Noua lit. e) îl scutește însă, la restituire, de răspundere pentru ce s-a deteriorat „din cauza lucrărilor de investiții”, inclusiv din lucrări prost făcute, iar formula „în starea în care l-a primit sau îmbunătățit” e ambiguă. Proiectul nu spune nimic despre durata folosinței după investiție: autoritatea poate cere oricând încetarea pentru interes public (alin. (1) lit. b), neschimbat), fără nicio despăgubire.",
     "affectedGroups": [
-      "Toți cetățenii",
       "Proprietari & Imobiliare",
-      "Sănătate & Educație",
-      "IMM & Antreprenori"
+      "Justiție & Drepturi Civile",
+      "Toți cetățenii",
+      "Sănătate & Educație"
     ],
     "senatForm": {
       "articleRef": "Art. unic pct. 2 – art. 350 alin. (2) lit. e)",
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 64317,
+      "sourceEndMarker": "SF-689C82EB",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Investiții pe bunuri publice date în folosință gratuită, dar cu vicii constituționale și portițe la degradări",
+      "verdictShort": "Intenția de a debloca modernizarea și accesarea de fonduri europene pentru bunurile publice date în folosință gratuită este utilă, însă redactarea conține două vicii constituționale clare și o exonerare riscantă pentru deteriorarea bunului public.",
+      "initiatorClaim": "Inițiatorii susțin că interdicția actuală de a modifica bunurile primite în folosință gratuită blochează instituțiile de utilitate publică (precum ONG-urile) să acceseze fonduri europene, norvegiene sau elvețiene pentru extinderea și modernizarea acestora.",
+      "realityCheck": "Față de forma actuală a art. 350 alin. (2) lit. d), care interzice complet modificarea bunului, proiectul permite lucrări de investiții cu acordul autorității de la art. 287. Totuși, textul trece noile investiții în «proprietatea publică a autorităților» (nu a statului/UAT), folosește greșit procedura de lege ordinară și, prin modificarea lit. e), scutește beneficiarul de obligația de a restitui ceea ce «a pierit sau s-a deteriorat din cauza [...] lucrărilor de investiții», creând o portiță periculoasă în caz de lucrări defectuoase sau abandonate.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Viciu de constituționalitate privind titularul proprietății (art. 350 alin. (2) lit. d¹)): proiectul prevede că extinderile «intră în proprietatea publică a autorităților prevăzute la art. 287», deși autoritățile (Guvern, ministere, consilii locale/județene) nu pot fi proprietare, ci doar exercită dreptul de proprietate publică al statului sau al UAT.",
+        "Exonerare periculoasă pentru degradarea patrimoniului public (art. 350 alin. (2) lit. e)): față de legea în vigoare, care scutește la restituire doar uzura din cauza vechimii, proiectul adaugă exceptarea pentru «ceea ce a pierit sau s-a deteriorat [...] din cauza lucrărilor de investiții», fără a limita excepția la modificările autorizate și fără a reglementa răspunderea pentru lucrări proaste sau neterminate.",
+        "Lipsă de claritate procedurală și financiară (art. 350 alin. (2) lit. d¹)): nu se precizează forma acordului autorității (hotărâre/act adițional), momentul și caracterul gratuit al trecerii investiției în domeniul public (pentru a exclude pretenții de despăgubire la încetarea folosinței) și nici caracterul obligatoriu al dării în folosință a extinderii pe perioada de durabilitate a fondurilor UE (textul zice doar «pot fi date»)."
+      ],
+      "blindSpotsCaught": "Formula de adoptare din finalul legii indică art. 76 alin. (2) din Constituție (lege ordinară), deși regimul juridic al proprietății publice și al dării în folosință gratuită intră în sfera legii organice (art. 73 alin. (3) lit. m) și art. 136 alin. (4) din Constituție). În plus, Expunerea de motive vizează și bunurile proprietate privată ale statului/UAT, dar trimiterea din art. 362 Cod administrativ devine incoerentă dacă art. 350 lit. d¹) dispune automat intrarea investițiilor în «proprietatea publică».",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate atât intrinsecă, cât și extrinsecă: (1) încalcă art. 136 alin. (2) din Constituție, potrivit căruia proprietatea publică aparține exclusiv statului sau unităților administrativ-teritoriale, nu autorităților de la art. 287; (2) încalcă art. 76 alin. (1) raportat la art. 73 alin. (3) lit. m) și art. 136 alin. (4), prin calificarea eronată ca lege ordinară; (3) afectează claritatea și previzibilitatea legii (art. 1 alin. (5)) prin formularea largă a exonerării de la lit. e) și inserarea unui drept într-un alineat dedicat obligațiilor.",
+      "euLawNote": "Directiva (UE) 2018/958 privind testul de proporționalitate (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS, servicii ale societății informaționale/reglementări tehnice) nu sunt incidente. Pentru accesarea efectivă a fondurilor europene invocate în Expunerea de motive, textul ar trebui corelat cu cerințele de eligibilitate și durabilitate ale regulamentelor UE și cu regulile privind ajutoarele de stat (art. 107 TFUE), atunci când beneficiarii desfășoară și activități economice conexe.",
+      "senatForm": {
+        "articleRef": "Art. unic, pct. 1-2 (art. 350 OUG 57/2019)",
+        "proposalContent": "La lit. d¹), înlocuiți «proprietatea publică a autorităților prevăzute la art. 287» cu «proprietatea publică a statului sau a UAT, cu titlu gratuit, la recepția lucrărilor». La lit. e), eliminați «sau a lucrărilor de investiții», scutind doar uzura din vechime și modificările aprobate expres.",
+        "argumentation": "Potrivit art. 136 alin. (2) din Constituție, proprietatea publică aparține exclusiv statului sau UAT, nu autorităților de la art. 287, care doar o exercită. Exonerarea generală la lit. e) pentru pieirea sau deteriorarea din cauza investițiilor creează riscul lipsei de răspundere pentru lucrări defectuoase ori abandonate.",
+        "otherComments": "Corectați formula de adoptare la art. 76 alin. (1) (lege organică, cf. art. 73 alin. (3) lit. m) și art. 136 alin. (4) Constituție). Precizați forma juridică a acordului, lipsa dreptului la despăgubiri pentru investiții la încetarea folosinței și corelarea cu art. 362 pentru bunurile proprietate privată."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +169,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:49:23.295Z",
+      "replacedAt": "2026-11-30T22:58:06.955Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 501/2026",
   "slug": "plx-501-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T16:27:29.707Z",
+  "updatedAt": "2026-11-30T19:01:57.151Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 75419,
+      "sourceEndMarker": "SF-B50FD976",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Ajutor de stat de 11,5 milioane euro pentru crescătorii de porci, compromis de erori grave de redactare",
+      "verdictShort": "Măsura de sprijin pentru fermele de suine este în principiu legitimă și condiționată de acordul Comisiei Europene, însă forma adoptată de Senat conține erori majore — inclusiv o cifră bugetară greșită de 1.000 de ori și un formular copiat de la bovine care blochează practic fermierii de porci.",
+      "initiatorClaim": "Inițiatorii din toate grupurile parlamentare susțin că vor să compenseze parțial pierderile crescătorilor de porci din perioada 1 martie – 31 decembrie 2026, cauzate de scumpirea combustibililor, îngrășămintelor și furajelor pe fondul crizei din Orientul Mijlociu, pentru a preveni falimentele și scumpirea alimentelor.",
+      "realityCheck": "Legea instituie granturi de 11,9 euro/loc pentru porc gras și 13,7 euro/loc pentru animale de reproducție (plafonate la 50.000 euro/întreprindere), protejate integral de poprire și plătibile până la 31 decembrie 2026. În textul adoptat de Senat s-au strecurat însă vicii operaționale grave: plafonul în lei este scris greșit ca 58,8 miliarde lei în loc de 58,8 milioane lei, iar Anexa nr. 1 (parte integrantă din lege) cere fermierilor de porci coduri CAEN pentru bovine și un document imposibil de emis înainte de sfârșitul anului.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Eroare bugetară de un factor de 1.000 la Art. 5 alin. (3): legea indică un buget maxim de «58.800.373,436 mii lei» (adică 58,8 miliarde lei), deși echivalentul menționat în aceeași frază este de 11.540.120 euro (58,8 milioane lei la cursul de 5,0953 lei/euro).",
+        "Copy-paste defectuos în Anexa nr. 1 (parte integrantă din lege cf. Art. 16): nota de subsol 2 de la rubrica Cod CAEN enumeră exclusiv coduri de bovine (CAEN 0141, 0142) și ferme mixte (0150), omițând chiar CAEN 0146 (creșterea porcinelor), iar la secțiunea IV pct. 4 cere atașarea la cererea din 2026 a mișcării efectivelor până la 31 decembrie 2026 — document pe care Art. 8 alin. (1) îl cere abia în ianuarie 2027.",
+        "Contradicție internă privind cursul de schimb: Art. 5 alin. (5) stabilește cursul BNR comunicat la 1 martie 2026 (5,0953 lei/euro), în timp ce Anexa nr. 1 face trimitere la cursul comunicat de BNR la data de 1 august 2026 (ambele date picând de altfel în weekend).",
+        "Imunitate absolută la poprire la Art. 1 alin. (8): sumele primite nu pot fi executate silit prin poprire, fără a distinge natura creanțelor (de ex. restanțe salariale sau fiscale), iar recuperarea sumelor necuvenite de la Art. 14 amestecă regimul actului administrativ-fiscal (Legea 207/2015) cu procedura prealabilă de 30 de zile din contenciosul administrativ (Legea 554/2004).",
+        "Formularea Art. 15 alin. (2) prevede că, dacă Comisia Europeană cere modificări, «prevederile prezentei legi se modifică în mod corespunzător», fără a arăta prin ce act normativ, iar calendarul de implementare (notificare CE + 20 zile lucrătoare depunere + plăți până la 31 decembrie 2026) creează risc major de neaplicare."
+      ],
+      "blindSpotsCaught": "În Anexa nr. 1, care are putere de lege conform Art. 16, fermierii specializați exclusiv pe suine (CAEN 0146) sunt excluși accidental prin nota de subsol 2 copiată dintr-o schemă pentru bovine (CAEN 0141/0142), iar la Art. 1 alin. (3) cumulul cu regulamentele de minimis este formulat ambiguu, sugerând includerea sumelor de minimis în același prag de 50.000 euro, deși Art. 1 alin. (4) deduce doar sumele primite pe secțiunea 2.1. În plus, Expunerea de motive invocă și costurile îngrășămintelor (plus o eroare logică: scumpirea furajelor în martie 2026 «față de luna martie a aceluiași an»), însă Art. 1 alin. (1) compensează doar combustibilii.",
+      "constitutionalityNote": "Forma adoptată de Senat prezintă riscuri serioase pe Art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii) din cauza discrepanței de 1.000 de ori din Art. 5 alin. (3), a contradicțiilor dintre articole și Anexa nr. 1 (CAEN, curs BNR, termen depunere documente) și a formulării vagi a Art. 15 alin. (2) care ignoră principiul simetriei actelor normative și rolul Parlamentului (Art. 61). De asemenea, fiind o inițiativă parlamentară cu impact bugetar, lipsa fișei financiare și a informării Guvernului ridică probleme pe Art. 111 alin. (1) și Art. 138 alin. (5) din Constituție.",
+      "euLawNote": "Proiectul intră sub incidența Art. 107–108 TFUE și a Cadrului temporar privind ajutoarele de stat în contextul crizei din Orientul Mijlociu (C(2026) 2947 final). Respectă formal obligația de notificare (Art. 1 alin. 5) și clauza de standstill (Art. 15 alin. 1), dar erorile de cuantum bugetar, ambiguitatea regulii de cumul de la Art. 1 alin. (3) și viciile din Anexa nr. 1 vor genera solicitări de clarificare din partea Comisiei Europene și riscă să împingă aprobarea dincolo de termenul-limită de 31 decembrie 2026. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. 5 alin. (3) și Anexa nr. 1",
+        "proposalContent": "La Art. 5 alin. (3), «58.800.373,436 mii lei» se înlocuiește cu «58.800,373436 mii lei». În Anexa nr. 1: la nota 2 se trece CAEN 0146 (creșterea porcinelor) și 0150; la cursul BNR se corectează data în 1 martie 2026; la secțiunea IV se elimină pct. 4 (mișcarea efectivelor se depune în ianuarie 2027, cf. Art. 8).",
+        "argumentation": "Forma Senatului are o eroare de 1.000x la buget (58,8 mld. lei în loc de 58,8 mil. lei) și greșeli de copy-paste în Anexa 1: cere coduri CAEN de bovine, cursul BNR din 1 august 2026 și un raport pe tot anul 2026 la depunerea din 2026. Corecția elimină viciile de neconstituționalitate (Art. 1 alin. 5) și previne respingerea dosarelor la APIA.",
+        "otherComments": "Solicitați Guvernului fișa financiară (Art. 138 alin. 5 din Constituție), clarificați la Art. 1 alin. (3) cumulul cu ajutoarele de minimis și reformulați Art. 15 alin. (2) pentru a indica procedura legală de modificare la cererea Comisiei Europene. Verificați și proporționalitatea interdicției totale de poprire de la Art. 1 alin. (8)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +175,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:27:29.707Z",
+      "replacedAt": "2026-11-30T19:01:57.151Z",
       "reasons": [
         "metoda"
       ]

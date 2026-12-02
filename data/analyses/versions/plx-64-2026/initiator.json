@@ -2,7 +2,7 @@
   "billId": "PL-x 64/2026",
   "slug": "plx-64-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:10:32.729Z",
+  "updatedAt": "2026-11-30T16:27:33.491Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "06b7baee943407ad"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Fibra optică din liniile de înaltă tensiune: Transelectrica o poate da filialei fără licitație",
     "summaryTlDr": "Rezolvă un gol real: fibra din liniile Transelectrica nu avea regim juridic. Soluția aleasă are însă probleme: atribuire directă către filială, o redevență fixată fără evaluare și o definiție care, citită literal, cuprinde orice cablu optic din țară. Riscul e moderat, pentru că nu îi lovește pe cetățeni, ci concurența și veniturile statului.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 90639,
+      "sourceEndMarker": "SF-1D41B4A9",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Subconcesiune directă fără licitație pe fibra optică a Transelectrica și blocaj prin „Legea 5G”",
+      "verdictShort": "OUG 80/2025 rezolvă o problemă reală de legalitate și un jalon PNRR pentru fibra optică din liniile de înaltă tensiune, dar o face cu o derogare netransparentă pentru o filială comercială de stat, o redevență nefundamentată de 0,4% și o condiție neclară de autorizare pe Legea 5G aplicată eronat clienților.",
+      "initiatorClaim": "Guvernul susține că ordonanța clarifică urgent regimul juridic al fibrei optice din rețeaua națională de transport electric (OPGW) pentru a securiza comunicațiile critice în context geopolitic, a implementa măsuri cerute de organele de control și a respecta jalonul PNRR din 31 martie 2026 pentru un centru de date mobil și securitate cibernetică.",
+      "realityCheck": "Înainte de OUG 80/2025, Legea 123/2012 nu reglementa exploatarea comercială a excedentului de fibră optică, iar art. 36 alin. (1) interzicea discriminarea în favoarea operatorilor afiliați. Prin aprobarea OUG 80/2025, se legalizează retroactiv modelul practicat din 2004 prin care Transelectrica dă fibra direct, fără licitație (prin derogare de la Codul administrativ), filialei comerciale Teletrans SA, contra unei redevențe minime de 0,4% (cel puțin 50.000 lei/an), obligând în același timp toți clienții terți din afara sistemului național de apărare să obțină autorizare după Legea 163/2021 (Legea 5G), lege concepută pentru producători de echipamente, nu pentru cumpărători de servicii de date.",
+      "affectedGroups": [
+        "IT & AI",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. I pct. 3 (art. 36 alin. (2^2)) creează o derogare expresă de la art. 315^1 alin. (1) și (3) din Codul administrativ, permițând atribuirea directă, fără procedură competitivă, a unui contract de subconcesiune către filiale (Teletrans SA), deși aceasta operează comercial pe piața concurențială de telecomunicații (linii închiriate, internet, colocare).",
+        "Art. I pct. 3 (art. 36 alin. (2^3)) condiționează exploatarea către terți din afara sistemului național de apărare de autorizarea acestora potrivit Legii nr. 163/2021 (Legea 5G), fără norme tranzitorii pentru contractele comerciale în derulare și confundând verificarea producătorilor de tehnologie 5G cu autorizarea clienților de fluxuri de date.",
+        "Art. II alin. (2) stabilește o redevență anuală de doar 0,4% din veniturile brute din transport de date (minimum 50.000 lei/an) pentru o rețea strategică de ~5.800 km, fără nicio fundamentare financiară în Expunerea de motive (Secțiunea 4 e goală) și fără a clarifica dacă baza de calcul include veniturile încasate de subconcesionarul Teletrans SA.",
+        "Art. I pct. 2 (art. 3 pct. 99^1) coroborat cu Art. II alin. (1) definește mult prea larg „rețeaua de fibră optică” ca „ansamblul de cabluri optice, prin care se realizează transmisii de date” (fără limitare la rețeaua electrică de transport), desemnând Ministerul Economiei ca autoritate contractantă pentru concesionarea acesteia."
+      ],
+      "blindSpotsCaught": "Expunerea de motive recunoaște că fibra optică nu are inventar contabil distinct și nu a fost evaluată niciodată ca bun de domeniu public, dar bifează „nu se referă la acest domeniu” la secțiunile privind concurența/ajutorul de stat (3.4.2) și legislația UE (5.3), iar la Secțiunea 6.5 lipsesc avizele Consiliului Concurenței, CSAT, CES și Curții de Conturi — deși actul creează exact o subconcesiune directă pe piața telecom și o filtrare de securitate națională prin mecanismul CSAT din Legea 163/2021.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de art. 1 alin. (5) (claritatea și previzibilitatea legii: definiția excesiv de largă din art. 3 pct. 99^1, aplicarea inadecvată a Legii 163/2021 clienților comerciali fără regim tranzitoriu și ambiguitatea bazei redevenței) și față de art. 115 alin. (4) din Constituție (lipsa caracterului neprevăzut al urgenței: practica datează din 2004, contractul PNRR a fost semnat în aprilie 2024, iar proiectul a fost pus în transparență pe 30 septembrie 2025, fiind adoptat abia în decembrie 2025 prin OUG). De asemenea, derogarea prin OUG de la regimul subconcesiunii proprietății publice fără fundamentare de piață ridică riscuri în raport cu art. 135 alin. (2) lit. a) (concurența loială) și art. 136 alin. (4) din Constituție.",
+      "euLawNote": "Directiva (UE) 2018/958 nu este aplicabilă (nu reglementează profesii reglementate), iar Directiva (UE) 2015/1535 (TRIS) este doar marginal atinsă prin extinderea condițiilor Legii 163/2021 la servicii de date. Riscul european major vizează însă normele privind ajutorul de stat (art. 107–108 TFUE) și accesul nediscriminatoriu la infrastructura fizică a utilităților energetice (Codul european al comunicațiilor electronice — Directiva (UE) 2018/1972 și Regulamentul (UE) 2024/1309 — Gigabit Infrastructure Act): acordarea directă a subconcesiunii unui operator comercial de stat (Teletrans SA) la o redevență simbolică de 0,4%, fără evaluare de piață și fără avizul Consiliului Concurenței, poate constitui un avantaj economic selectiv și o distorsionare a pieței telecom.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 3 (art. 36 alin. (2^2)-(2^3))",
+        "proposalContent": "La art. 36 alin. (2^2), subconcesiunea directă să vizeze doar nevoile SEN, ale statului și PNRR, accesul comercial fiind nediscriminatoriu și la preț de piață. La alin. (2^3), autorizarea din Legea 163/2021 să vizeze furnizorii de echipamente/software, nu clienții de date, cu termen tranzitoriu de 12 luni pentru contractele existente.",
+        "argumentation": "Legea 163/2021 autorizează producătorii de echipamente 5G/IT&C, nu clienții comerciali de date; textul actual încalcă art. 1 alin. (5) din Constituție și blochează contractele existente. Subconcesiunea directă pentru servicii comerciale fără licitație și fără avizul Consiliului Concurenței creează risc de ajutor de stat ilegal (art. 107 TFUE).",
+        "otherComments": "Vă rugăm să solicitați avizul Consiliului Concurenței și al CSAT, să restrângeți definiția de la art. 3 pct. 99^1 strict la fibra optică din RET și să clarificați la art. II alin. (2) baza de calcul a redevenței de 0,4% (inclusiv veniturile subconcesionarului), cu o fundamentare financiară reală."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +169,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:10:32.729Z",
+      "replacedAt": "2026-11-30T16:27:33.491Z",
       "reasons": [
         "reluare"
       ]

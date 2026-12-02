@@ -2,7 +2,7 @@
   "billId": "PL-x 335/2026",
   "slug": "plx-335-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:31:47.483Z",
+  "updatedAt": "2026-11-30T17:10:13.202Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "470b74e46930120d"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Profesorii pot fi angajați în ciuda înghețării posturilor, iar statul își face un corp de profesori pentru străinătate",
     "summaryTlDr": "Pachetul e în mare tehnic și util. Scoate concursurile pentru profesori și asistenți universitari din înghețarea angajărilor din 2026 și dă temei legal trimiterii de profesori în străinătate. Rămân două zone slabe: școlile particulare noi fără taxe pot sta luni întregi fără finanțare, iar statutul profesorilor CRES e lăsat pe seama unor ordine și a unei trimiteri la o lege scrisă pentru instituțiile UE.",
@@ -40,6 +40,7 @@
     "affectedGroups": [
       "Sănătate & Educație",
       "Angajați & HR",
+      "Justiție & Drepturi Civile",
       "IMM & Antreprenori"
     ],
     "senatForm": {
@@ -52,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 92560,
+      "sourceEndMarker": "SF-40F6CFCC",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Deblocarea concursurilor din educație, profesori trimiși în străinătate și reguli noi pentru școlile MAI și private",
+      "verdictShort": "O ordonanță în mare parte necesară pentru a evita blocarea anului școlar 2026–2027, dar redactată neglijent și cu efecte ascunse. În timp ce deblochează parțial angajările în școli și universități, amână finanțarea școlilor particulare nou-autorizate fără taxă și înființează un corp de profesori pentru străinătate fără niciun calcul bugetar.",
+      "initiatorClaim": "Guvernul susține că ordonanța de urgență este indispensabilă pentru a evita un blocaj educațional (45.793 de posturi didactice ale căror contracte încetează pe 31 august 2026 și un deficit de 40% de instructori în școlile MAI), pentru a preveni un vid de finanțare al școlilor private/confesionale fără taxă și pentru a crea cadrul trimiterii de profesori români în străinătate (CRES).",
+      "realityCheck": "În realitate, forma inițiatorului deblochează doar posturile didactice de predare și de asistent universitar (lăsând blocate personalul didactic auxiliar, administrativ și lectorii universitari, deși recunoaște lipsa acută a acestora), iar la Art. I pct. 2 face exact invers față de ce promite preambulul: amână finanțarea de bază a școlilor particulare și confesionale nou-acreditate/autorizate fără taxă până la anul financiar următor (creând un gol de finanțare septembrie–decembrie). În plus, proiectul de lege de aprobare conține o eroare materială chiar în Articolul unic (aprobă „OUG nr. 23/2026” în loc de „OUG nr. 28/2026”), iar înființarea CRES vine cu secțiunea de impact financiar complet goală.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. unic al proiectului de lege aprobă eronat „Ordonanța de urgență a Guvernului nr. 23/2026”, deși titlul și textul anexat privesc OUG nr. 28/2026 – o eroare materială gravă care trebuie corectată în Parlament.",
+        "Art. I pct. 2 (art. 138 alin. 10 din Legea nr. 198/2023) dispune că unitățile particulare și confesionale acreditate/autorizate fără taxă în cursul unui an primesc finanțarea de bază abia din anul financiar următor, contrazicând preambulul și suspendând practic principiul „finanțarea urmează elevul” pentru primele luni de școală.",
+        "Art. III (art. XXII alin. 1¹ din Legea nr. 141/2025) exceptează de la înghețarea angajărilor din 2026 doar posturile didactice de predare din preuniversitar, asistenții universitari și promovările, omițând personalul didactic auxiliar/administrativ, lectorii universitari și clauza de încadrare în buget (aspecte remediate ulterior în forma adoptată ca Legea nr. 133/2026).",
+        "Art. IV înființează Corpul românesc pentru educație în străinătate (CRES) ca „organism consultativ”, deși are rol operațional de predare, nu reglementează rezervarea postului de titular în România și acordă drepturile din Legea nr. 105/2012 (experți detașați la instituții UE) fără nicio estimare de cost în Expunerea de motive.",
+        "Art. I pct. 3–4 (art. 206 din Legea nr. 198/2023) și Art. II (art. 122 alin. 2 din Legea nr. 199/2023) sunt măsuri tehnice pragmatice: permit agenților/subofițerilor licențiați cu 3 ani vechime să candideze ca instructori ofițeri în școlile MAI și permit instituțiilor de apărare/securitate fără academie proprie să ia direct în evidență studenții militari școlarizați în universități civile."
+      ],
+      "blindSpotsCaught": "Contradicție flagrantă între Expunerea de motive (Secțiunea 5.1) și textul OUG: nota de fundamentare anunță o Hotărâre de Guvern pentru indemnizația de mobilitate și forma de angajare a membrilor CRES și un ordin exclusiv al MEC pentru selecție, însă Art. IV alin. (3) cere ordin comun MEC–MAE și trimite direct la Legea nr. 105/2012, fără temei pentru HG. Totodată, Art. II omite cuvântul „informațiilor” în a doua enumerare a instituțiilor beneficiare și lasă „acordarea drepturilor aferente” serviciului militar activ pe seama ordinului conducătorului instituției (acte care în sistemul de securitate pot fi nepublicate).",
+      "constitutionalityNote": "Există vulnerabilități punctuale față de Art. 115 alin. (4) din Constituție: dacă deblocarea titularizării (termen 5 mai 2026) și deficitul de instructori MAI justifică urgența, înființarea permanentă a CRES (Art. IV) și redefinirea regimului bilingv (Art. I pct. 1) nu reprezintă situații extraordinare ce nu puteau fi reglementate prin lege ordinară. Calitatea și previzibilitatea legii (Art. 1 alin. 5) sunt afectate de eroarea de indicativ din Articolul unic („nr. 23/2026”), de calificarea CRES drept „organism consultativ”, de lipsa regulilor privind suspendarea contractului de muncă/rezervarea catedrei și de lipsa totală a fișei financiare și a estimării cheltuielilor în Expunerea de motive (tensiune cu Art. 138 alin. 5 privind stabilirea sursei de finanțare).",
+      "euLawNote": "Nu sunt incidente Directiva (UE) 2015/1535 (TRIS, nefiind reglementate servicii digitale/AI) și nici restricții noi de acces la profesii reglementate în sensul Directivei (UE) 2018/958 (dimpotrivă, accesul la funcțiile de instructor MAI este relaxat). În schimb, Art. IV alin. (4) intră sub incidența Regulamentului (UE) 2016/679 (GDPR) prin crearea Registrului Național al CRES (cu date de contact și profesionale), unde trimiterea generică la GDPR este insuficientă fără stabilirea duratei de stocare, a condițiilor de radiere și a caracterului public sau restrâns al registrului. Invocarea Recomandării Consiliului UE din 22 mai 2019 privind plurilingvismul este doar orientativă.",
+      "senatForm": {
+        "articleRef": "Art. unic și Art. III din OUG nr. 28/2026",
+        "proposalContent": "La Art. unic, corectați «nr. 23/2026» în «nr. 28/2026». La Art. III, extindeți excepția la personalul didactic auxiliar, administrativ și lectorii universitari, cu încadrarea în cheltuielile de personal aprobate. La Art. IV, eliminați eticheta «organism consultativ» și includeți rezervarea postului didactic pe durata detașării.",
+        "argumentation": "Articolul unic aprobă eronat OUG 23/2026 în loc de 28/2026. Art. III lasă blocate posturile didactice auxiliare și de lector universitar, contrar deficitului recunoscut în Expunerea de motive, fără clauza de încadrare în buget. La Art. IV, CRES este operațional, nu consultativ, iar profesorii titulari au nevoie de garanția rezervării catedrei.",
+        "otherComments": "Reanalizați Art. I pct. 2: amânarea finanțării de bază până în anul financiar următor lasă fără bani (sept.–dec.) școlile particulare/confesionale nou-autorizate fără taxă. Solicitați Guvernului fișa financiară lipsă pentru CRES (Secțiunea 4 din EM e goală) și precizarea duratei de păstrare a datelor în Registrul CRES conform GDPR."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +175,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:31:47.483Z",
+      "replacedAt": "2026-11-30T17:10:13.202Z",
       "reasons": [
         "metoda"
       ]

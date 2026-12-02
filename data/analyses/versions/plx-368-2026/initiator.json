@@ -2,7 +2,7 @@
   "billId": "PL-x 368/2026",
   "slug": "plx-368-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:50:18.824Z",
+  "updatedAt": "2026-11-30T19:23:28.853Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,8 +39,8 @@
     "realityCheck": "Legea obligă orice furnizor medical, public sau privat, care diagnostichează, tratează sau monitorizează endometrioza să raporteze electronic fiecare caz în 30 de zile, într-un registru administrat de INSP, fără nume sau CNP. Textul nu spune cum se leagă fișele aceleiași paciente fără un identificator, cine ține cheia pseudonimizării, cât se păstrează datele și care furnizori pot vedea fișele individuale. Art. 1¹ îi dă ministrului puterea de a crea, prin ordin, registre similare pentru orice altă boală. Sancțiunile din art. 14 sunt generice și contrazic protecția medicilor din art. 4 alin. (3).",
     "affectedGroups": [
       "Sănătate & Educație",
-      "Justiție & Drepturi Civile",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 1¹ (registre pentru alte afecțiuni)",
@@ -52,8 +52,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76630,
+      "sourceEndMarker": "SF-3B8F55B5",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Registru Național de Endometrioză cu portiță pentru alte baze de date medicale",
+      "verdictShort": "Obiectivul medical este util și legitim, fără taxe noi sau amenzi abuzive, dar proiectul este redactat neglijent și ascunde o delegare legislativă excesivă. Prin Art. 1¹, ministrul sănătății ar primi mână liberă să creeze registre naționale de date medicale pentru orice alte boli printr-un simplu ordin, ocolind Parlamentul.",
+      "initiatorClaim": "Inițiatorii vor să creeze o evidență națională electronică a cazurilor de endometrioză pentru a scurta timpul mediu de diagnostic (7–10 ani), a evalua calitatea tratamentelor și a fundamenta bugetele publice de sănătate și programele de fertilitate.",
+      "realityCheck": "Legea obligă toate clinicile publice și private să raporteze electronic cazurile (inclusiv cele deja existente) în 30 de zile, dar nu stabilește sancțiuni contravenționale concrete (art. 14) și lasă detalii esențiale pe seama unor norme metodologice nerealist programate în 30 de zile (art. 15). Mai grav, Art. 1¹ permite crearea prin ordin de ministru a unor registre similare pentru orice alte afecțiuni, iar regulile de acces și pseudonimizare (art. 6–7) conțin contradicții tehnice care vulnerabilizează protecția datelor medicale.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Delegare legislativă în alb (Art. 1¹): într-o lege dedicată endometriozei, se introduce posibilitatea ca ministrul sănătății să înființeze prin simplu ordin registre naționale pentru orice alte afecțiuni cu «prevalență ridicată sau impact semnificativ», stabilind setul de date și procedurile de raportare.",
+        "Acces prea larg la datele pacientelor (Art. 7 alin. 1): datele individuale pseudonimizate pot fi accesate de «furnizorii de servicii medicale» la modul general, fără a limita accesul strict la medicul curant al pacientei și fără cerințe legale de consimțământ sau jurnalizare a accesărilor.",
+        "Contradicție tehnică privind pseudonimizarea (Art. 3 lit. d, Art. 6 alin. 2, Art. 7 alin. 3): legea interzice colectarea CNP-ului sau a oricăror date de identificare directă, dar impune corelarea datelor între clinici și accesul pacientei prin Dosarul Electronic de Sănătate, fără a reglementa cine deține cheia de legătură cu identitatea reală.",
+        "Finanțare anacronică și fără fișă financiară (Art. 11): dezvoltarea sistemului se bazează prioritar pe PNRR, deși acesta se încheie în 2026, iar operaționalizarea este prevăzută la 12 luni după norme; costurile recurente cad pe bugetul Ministerului Sănătății fără estimare bugetară.",
+        "Sarcină administrativă fără sancțiuni clare (Art. 4–5, Art. 14): cabinetele și clinicile private trebuie să raporteze în 30 de zile atât cazurile noi, cât și pe cele vechi (etapizat), însă art. 14 face doar o trimitere vagă la răspunderea disciplinară, contractuală, administrativă sau civilă existentă."
+      ],
+      "blindSpotsCaught": "Textul conține mai multe fracturi juridice și tehnice: (1) INSP este desemnat operator de date și administrator al registrului (art. 1 alin. 2), dar art. 7 alin. 2 îi interzice accesul la alte date decât cele agregate și anonimizate; (2) art. 15 obligă Ministerul Sănătății să emită normele metodologice «în termen de 30 de zile» fără a preciza de la ce dată curge termenul și prin ce tip de act; (3) apare «Art. II» fără să existe «Art. I», iar legea se autocalifică la final ca lege organică (art. 76 alin. 1, probabil din cauza declarării aplicației ca proprietate publică la art. 13), deși Expunerea de motive susține contrariul.",
+      "constitutionalityNote": "Scopul legii servește art. 34 din Constituție (dreptul la ocrotirea sănătății), însă Art. 1¹ vulnerabilizează sever proiectul sub aspectul art. 1 alin. (5) (claritatea și previzibilitatea legii) și al art. 26 coroborat cu art. 53 (viața privată): jurisprudența CCR cere ca prelucrarea obligatorie a datelor sensibile și elementele esențiale ale bazelor de date naționale să fie stabilite prin lege, nu prin ordin de ministru pe baza unor criterii vagi. De asemenea, lipsa estimării cheltuielilor recurente din bugetul de stat și trimiterea la PNRR în 2026 ridică probleme față de art. 138 alin. (5) din Constituție.",
+      "euLawNote": "Datele medicale pseudonimizate rămân date cu caracter personal speciale în sensul Regulamentului (UE) 2016/679 (GDPR, art. 4 pct. 5 și art. 9). Art. 1¹ (bază legală prin ordin de ministru), accesul nediferențiat din art. 7 alin. (1) și lipsa garanțiilor explicite privind cheia de pseudonimizare și derogările statistice (art. 10 vs. art. 89 GDPR) nu ating standardul de precizie și minimizare cerut de dreptul UE; lipsește și alinierea expresă la Regulamentul (UE) 2025/327 (Spațiul European al Datelor privind Sănătatea – EHDS). Directiva (UE) 2018/958 nu este incidentă (nu restricționează accesul la profesia medicală), iar notificarea TRIS (Directiva 2015/1535) nu este necesară în forma actuală, cât timp normele tehnice ulterioare nu impun specificații obligatorii pentru software-ul comercial privat.",
+      "senatForm": {
+        "articleRef": "Art. 1¹ și Art. 7 alin. (1)",
+        "proposalContent": "Se elimină Art. 1¹. Art. 7 alin. (1) se modifică și va avea următorul cuprins: «(1) Accesul la datele individuale pseudonimizate este permis exclusiv personalului medical autorizat implicat direct în diagnosticul sau tratamentul pacientei, în scopul continuității actului medical, cu trasabilitatea fiecărei accesări.»",
+        "argumentation": "Crearea prin ordin de ministru a unor registre medicale pentru orice alte boli încalcă art. 1 alin. (5) și art. 26 din Constituție și art. 9 GDPR, care impun reglementare prin lege pentru datele de sănătate. De asemenea, art. 7 alin. (1) trebuie să limiteze accesul strict la medicul curant, nu la toți furnizorii, pentru a preveni accesările abuzive.",
+        "otherComments": "Recomandăm clarificarea în lege a modului tehnic de generare a pseudonimului fără colectare CNP (contradicția art. 6 cu art. 7 alin. 3), eliminarea referirii expirate la PNRR din art. 11, precizarea datei de la care curge termenul de 30 zile din art. 15 și corectarea numerotării «Art. II» fără «Art. I»."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +174,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:50:18.824Z",
+      "replacedAt": "2026-11-30T19:23:28.853Z",
       "reasons": [
         "reluare"
       ]

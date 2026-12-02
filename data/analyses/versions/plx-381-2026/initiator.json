@@ -2,7 +2,7 @@
   "billId": "PL-x 381/2026",
   "slug": "plx-381-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:11:11.267Z",
+  "updatedAt": "2026-11-30T20:50:26.587Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -38,9 +38,9 @@
     "initiatorClaim": "Inițiatorii spun că procedura actuală (comisii județene la prefecturi, notă de fundamentare la minister, hotărâre de Guvern) e atât de greoaie încât 1.853 din cele 3.222 de unități administrativ-teritoriale nu au stemă aprobată. Vor ca, pe principiul subsidiarității și al autonomiei locale, aprobarea să treacă la consiliile locale și județene.",
     "realityCheck": "Legea mută aprobarea stemei de la Guvern la consiliul local sau județean, desființează comisiile județene de la prefecturi și abrogă HG 25/2003. Avizul Comisiei Naționale de Heraldică devine consultativ, cu termen de 60/65 de zile și aprobare tacită dacă biroul zonal nu răspunde. Efectele secundare: consiliul poate adopta o stemă respinsă de specialiști, iar singurul filtru rămâne controlul de legalitate al prefectului în instanță. Metodologia trece la Comisie, fără termen și fără publicare în Monitorul Oficial. Art. 12 restrânge în plus art. 10 alin. (1) din Legea 102/1992 de la toate autoritățile publice la cele locale.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile",
       "Toți cetățenii",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 8 alin. (1)",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 109152,
+      "sourceEndMarker": "SF-08EF8A9A",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Stemele locale aprobate direct de consilii, cu aviz heraldic pur consultativ și fără registru național",
+      "verdictShort": "Proiectul urmărește un obiectiv legitim de debirocratizare și descentralizare, dar conține scăpări serioase de redactare și control: elimină caracterul obligatoriu al avizului heraldic, omite registrul național promis în expunerea de motive și restrânge accidental baza legală pentru însemnele autorităților centrale.",
+      "initiatorClaim": "Inițiatorii susțin că procedura actuală de aprobare a stemelor locale prin hotărâre de Guvern este excesiv de birocratică (sub jumătate din cele 3.222 de UAT-uri având stemă aprobată) și vor să transfere aprobarea la consiliile locale și județene, desființând comisiile de pe lângă prefecturi.",
+      "realityCheck": "În realitate, proiectul nu doar elimină etapa aprobării prin HG și comisiile județene, ci transformă avizul Comisiei Naționale de Heraldică a Academiei Române în unul strict consultativ (art. 4 alin. 3 și art. 12), dublat de aprobare tacită la 65 de zile (art. 4 alin. 5), permițând consiliilor să adopte steme chiar împotriva obiecțiilor de specialitate. Mai mult, deși Expunerea de motive promite că MDLPA păstrează atribuția de înregistrare și evidență a stemelor, textul legii nu instituie nicio obligație de raportare sau registru central, iar modificarea art. 10 alin. (1) din Legea nr. 102/1992 elimină din greșeală dreptul celorlalte autorități publice (centrale) de a-și elabora însemne heraldice și sigilii în temeiul acelui articol.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. 4 alin. (3)-(5) și Art. 12: Avizul Comisiei Naționale de Heraldică (prin birourile zonale) devine exclusiv consultativ, iar netransmiterea lui în 65 de zile echivalează cu lipsa obiecțiunilor; consiliile pot adopta prin hotărâre (art. 5) steme neconforme heraldic sau care se suprapun cu alte localități.",
+        "Art. 12 (modificarea art. 10 alin. (1) din Legea nr. 102/1992): Înlocuiește sintagma în vigoare «Autoritățile publice» cu «Autoritățile administrației publice locale», eliminând involuntar temeiul legal general din Legea 102/1992 pentru însemnele heraldice și sigiliile autorităților centrale sau neadministrative.",
+        "Art. 2 alin. (2)-(3) și Art. 11: Abrogă imediat HG nr. 25/2003, dar trimite la o metodologie a Comisiei Naționale fără termen de adoptare sau regulă de publicare; totodată, pentru externalizarea graficii impune lucrul exclusiv cu «graficieni heraldiști abilitați» de pe o listă a Comisiei, fără criterii legale de abilitare și cu cerința anacronică ca macheta originală să fie realizată manual.",
+        "Art. 8 alin. (1) coroborat cu Art. 6 alin. (2) și Art. 9: Sancționează cu amendă de 1.000-2.000 lei (aplicată de prefect) folosirea stemelor «neaprobate prin hotărâre a consiliului local sau județean» — omițând exceptarea expresă a celor aprobate anterior prin HG (art. 9 și art. 10 alin. 1) — precum și folosirea «în alte situații și condiții decât cele prevăzute de prezenta lege», formulare vagă ce poate afecta tipografii sau comercianți de obiecte promoționale.",
+        "Omisiune față de Expunerea de motive: Deși motivarea susține că MDLPA rămâne cu «atribuția de înregistrare și de evidență a stemelor locale», legea nu prevede nicio obligație de transmitere a hotărârilor adoptate către MDLPA și nici publicarea lor în Monitorul Oficial."
+      ],
+      "blindSpotsCaught": "Capcana cea mai subtilă este în art. 12: rescriind art. 10 alin. (1) din Legea nr. 102/1992 pentru a viza doar «autoritățile administrației publice locale» în loc de «autoritățile publice», proiectul golește de bază legală generală însemnele și sigiliile instituțiilor centrale. De asemenea, contravine propriei Expuneri de motive prin absența totală a evidenței centrale la MDLPA și conține erori materiale în Anexă (la Biroul zonal București lipsesc punctele 4 și 8 din numerotare, deși toate cele 41 de județe și Bucureștiul sunt prezente).",
+      "constitutionalityNote": "Transferul aprobării stemelor către consiliile locale și județene respectă principiul autonomiei locale (art. 120 din Constituție), însă proiectul prezintă vulnerabilități serioase pe art. 1 alin. (5) (calitatea și previzibilitatea legii): lipsa criteriilor legale de abilitare a graficienilor heraldiști (art. 2 alin. 2-3), vidul normativ temporar creat de abrogarea imediată a HG nr. 25/2003 fără termen pentru noua metodologie (art. 2 alin. 1 și art. 11) și formularea imprecisă a contravenției de la art. 8 alin. (1) (inclusiv omiterea din textul sancționator a stemelor aprobate anterior prin HG). În plus, abrogarea directă prin lege a unei hotărâri a Guvernului (art. 11) ridică obiecții recurente de tehnică legislativă și separație a puterilor (art. 1 alin. 4 și art. 108 din Constituție).",
+      "euLawNote": "Directiva (UE) 2015/1535 (TRIS) nu este incidentă, proiectul nereglementând servicii digitale sau norme tehnice de produs pe piața unică. Totuși, rezervarea prin art. 2 alin. (2)-(3) a contractelor de elaborare a stemelor exclusiv către «graficieni heraldiști abilitați de Comisia Națională», în lipsa unor criterii obiective, nediscriminatorii și transparente și fără mecanism de recunoaștere pentru prestatori din alte state membre, poate intra în tensiune cu Directiva 2006/123/CE privind serviciile pe piața internă și cu testul de proporționalitate din Directiva (UE) 2018/958 dacă abilitarea operează ca o activitate profesională rezervată.",
+      "senatForm": {
+        "articleRef": "Art. 4 alin. (3), Art. 5 și Art. 12",
+        "proposalContent": "La art. 4 alin. (3) și art. 12 (art. 10 alin. (2) din Legea 102/1992), avizul Comisiei Naționale să fie conform, nu consultativ. La art. 5, se adaugă alin. (2): hotărârile adoptate se comunică MDLPA în 15 zile pentru înscrierea în Registrul național al stemelor. La art. 12 (art. 10 alin. (1)), se păstrează sintagma «Autoritățile publice».",
+        "argumentation": "Descentralizarea aprobării stemelor este utilă, dar avizul pur consultativ permite ignorarea regulilor heraldice și duplicarea stemelor. Expunerea de motive invocă evidența MDLPA, însă legea o omite. În plus, art. 12 restrânge art. 10 alin. (1) din Legea 102/1992 și elimină baza legală pentru însemnele autorităților centrale.",
+        "otherComments": "Alte corecții necesare: (1) criterii transparente de abilitare a graficienilor heraldiști (art. 2) și termen de publicare a metodologiei; (2) exceptarea expresă la art. 8 alin. (1) a stemelor aprobate anterior prin HG (art. 9-10); (3) corectarea numerotării în Anexă (lipsesc pct. 4 și 8 la București) și revizuirea abrogării HG 25/2003 la art. 11."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +176,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:11:11.267Z",
+      "replacedAt": "2026-11-30T20:50:26.587Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "Pl-x 326/2026",
   "slug": "plx-326-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:04:03.292Z",
+  "updatedAt": "2026-11-30T20:44:42.583Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,15 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "România ratifică convenția europeană împotriva meciurilor trucate, iar Agenția Anti-Doping o coordonează",
     "summaryTlDr": "Ratificarea e utilă și benignă. România intră în singurul tratat obligatoriu dedicat meciurilor trucate, fără taxe sau sancțiuni noi pentru cetățeni. Slăbiciunile sunt tehnice: ANAD primește un rol nou fără bani, iar art. 3 cere „acte normative” în 90 de zile fără să spună cine le face.",
     "initiatorClaim": "Cei 50 de parlamentari PSD, PNL și USR vor ca România să ratifice Convenția de la Macolin, semnată în decembrie 2024. Scopul declarat este un cadru național pentru prevenirea, detectarea și sancționarea meciurilor trucate, cu ANAD drept coordonator.",
     "realityCheck": "Legea face mecanic trei lucruri. Ratifică Convenția fără rezerve (art. 1 și art. 4). Numește ANAD coordonator național și coordonator al platformei naționale (art. 2). Dă un termen de 90 de zile pentru „actele normative necesare” (art. 3). Expunerea promite mai mult decât o ratificare formală, dar regulile concrete sunt lăsate pentru acte viitoare: incriminări, raportarea pariurilor suspecte, schimbul de date, blocarea pariurilor ilegale. Art. 3 nu numește autoritățile, nu are sancțiune și nu poate obliga Parlamentul. Autoritatea pentru pariuri cerută de art. 9 din Convenție nu este desemnată.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 3 – termenul de adaptare a legislației",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 86318,
+      "sourceEndMarker": "SF-F550A53F",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Ratificarea Convenției împotriva trucării meciurilor, inițiată neconstituțional de parlamentari",
+      "verdictShort": "Obiectivul combaterii manipulării competițiilor sportive este legitim și necesar, dar proiectul este viciat procedural și constituțional: parlamentarii nu pot iniția ratificarea unui tratat internațional, iar art. 3 conține o delegare vagă și imposibil de aplicat pentru modificarea legislației în 90 de zile.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul ratifică Convenția de la Macolin semnată de România în decembrie 2024 și creează cadrul de coordonare prin Agenția Națională Anti-Doping (ANAD) pentru a preveni, detecta și sancționa manipularea competițiilor sportive și pariurile ilegale.",
+      "realityCheck": "În realitate, cele patru articole ocolesc procedura constituțională de ratificare (care aparține exclusiv Președintelui României, la propunerea Guvernului), nu atașează textul Convenției și nu modifică efectiv nicio lege internă. Art. 2 desemnează ANAD coordonator al Platformei Naționale fără fișă financiară, fără modificarea Legii nr. 310/2021 și fără garanții privind schimbul de date personale, iar art. 3 obligă vag „autoritățile publice competente” să adopte acte normative în 90 de zile, inclusiv în domenii rezervate legii penale.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Viciu major de inițiativă (Art. 1 și inițierea proiectului): deși Expunerea de motive invocă Legea nr. 590/2003, proiectul este o propunere legislativă parlamentară, nu un proiect transmis de Președintele României la propunerea Guvernului, ceea ce încalcă art. 91 alin. (1) din Constituție.",
+        "Delegare legislativă neclară și neconstituțională (Art. 3): obligă nespecificate „autorități publice competente” să adopte în 90 de zile actele normative necesare pentru punerea în acord cu capitolele II–VII ale Convenției, deși acestea includ infracțiuni, răspundere penală a persoanelor juridice și restricții asupra pariurilor, materii ce nu pot fi reglementate prin acte administrative.",
+        "Atribuții noi pentru ANAD fără cadru legal, buget sau garanții de date (Art. 2): ANAD primește rolul de coordonator de politici și al Platformei Naționale fără modificarea Legii nr. 310/2021, fără delimitarea competențelor față de ONJN, ANS sau MAI și fără fișă financiară pentru costurile operaționalizării.",
+        "Renunțare nefundamentată la rezerve și lipsa textului tratatului (Art. 1 și Art. 4): art. 4 interzice formularea de rezerve fără evaluarea MAE și a Ministerului Justiției, iar proiectul nu menționează anexa cu textul oficial al Convenției în limba română."
+      ],
+      "blindSpotsCaught": "Proiectul ocolește complet disputa juridică notorie de la nivelul UE privind Convenția de la Macolin (definiția „pariurilor sportive ilegale” și competența partajată a UE pe piața internă), renunțând în bloc la rezerve prin art. 4. În plus, formula de adoptare indică lege ordinară (art. 76 alin. 2), deși integrarea Convenției și termenul de 90 de zile din art. 3 ating materii de lege organică (drept penal) și ar putea duce la măsuri de blocare a site-urilor de pariuri supuse notificării TRIS.",
+      "constitutionalityNote": "Probleme serioase de constituționalitate: (1) Art. 91 alin. (1) și art. 1 alin. (4) – tratatele internaționale negociate de Guvern sunt supuse ratificării Parlamentului exclusiv de Președintele României, parlamentarii neputând substitui executivul prin art. 74; (2) Art. 1 alin. (5) – art. 3 este imprevizibil și neclar („autoritățile publice competente”); (3) Art. 61 alin. (1) și art. 73 alin. (3) lit. h) – autoritățile executive nu pot adopta norme penale sau modifica legi organice prin acte subsecvente; (4) Art. 138 alin. (5) – lipsesc estimarea impactului bugetar și sursa de finanțare pentru funcționarea Platformei Naționale la ANAD.",
+      "euLawNote": "Convenția de la Macolin are intersecții sensibile cu dreptul UE: măsurile ulterioare impuse prin art. 3 pentru combaterea pariurilor ilegale (restricționarea accesului online și a fluxurilor financiare) trebuie să respecte libertatea de a presta servicii (art. 56 TFUE) și pot necesita notificare prealabilă la Comisia Europeană conform Directivei (UE) 2015/1535 (TRIS), întrucât vizează servicii ale societății informaționale. Colectarea și schimbul de informații prin Platforma Națională (art. 2) necesită temei legal clar și garanții conforme Regulamentului (UE) 2016/679 (GDPR). Directiva (UE) 2018/958 privind testul de proporționalitate nu este declanșată direct de actul de ratificare, dar va fi relevantă dacă normele subsecvente introduc restricții asupra profesiilor reglementate din sport.",
+      "senatForm": {
+        "articleRef": "Art. 1-4 (respingerea propunerii legislative)",
+        "proposalContent": "Propun respingerea propunerii legislative inițiate de parlamentari și solicitarea transmiterii unui proiect de lege de ratificare de către Președintele României, la propunerea Guvernului, cu reglementarea expresă prin lege a competențelor ANAD, a garanțiilor GDPR și a eventualelor modificări penale.",
+        "argumentation": "Conform art. 91 alin. (1) din Constituție și Legii nr. 590/2003, tratatele sunt supuse ratificării Parlamentului exclusiv de Președintele României, la propunerea Guvernului, nu prin inițiativă parlamentară. În plus, art. 3 deleagă vag autorităților publice armonizarea legislației în 90 de zile, deși Convenția vizează și norme penale (art. 73 alin. 3 lit. h).",
+        "otherComments": "Obiectivul combaterii trucării meciurilor este legitim, dar ratificarea necesită avizul MAE, MJ și ONJN, evaluarea rezervelor permise de Convenție, fișă financiară (art. 138 alin. 5) pentru Platforma Națională și verificarea compatibilității cu dreptul UE (art. 56 TFUE, GDPR, Directiva TRIS pentru eventuale blocări de site-uri)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -135,7 +163,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:04:03.292Z",
+      "replacedAt": "2026-11-30T20:44:42.583Z",
       "reasons": [
         "reluare"
       ]

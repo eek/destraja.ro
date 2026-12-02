@@ -2,7 +2,7 @@
   "billId": "PL-x 88/2026",
   "slug": "plx-88-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:34:34.217Z",
+  "updatedAt": "2026-11-30T21:19:40.996Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "e374fa6b286bcfe7"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Jocurile de noroc, interzise sub 21 de ani (acum limita e 18)",
     "summaryTlDr": "Scopul e legitim și are sprijin în Constituție: protecția tinerilor față de dependență. Textul are însă doar două rânduri și două capcane. Interzice «accesul oricărei persoane» sub 21 de ani în săli și cazinouri, deci și al angajaților de 18–20 de ani, și intră în vigoare fără niciun termen de adaptare.",
     "initiatorClaim": "Inițiatorii spun că tinerii de 18–21 de ani sunt mai impulsivi, încă dependenți financiar și ținta principală a marketingului pentru jocuri de noroc. De aceea, ridicarea vârstei la 21 de ani i-ar feri de dependență și de datorii la începutul vieții autonome.",
     "realityCheck": "Articolul unic schimbă două alineate din art. 7 al OUG 77/2009. Vârsta minimă pentru orice joc de noroc autorizat urcă de la 18 la 21 de ani: cazino, sloturi, pariuri, jocuri online, inclusiv biletele loto. Interdicția de acces în locațiile specializate trece de la «minori» la «orice persoană sub 21 de ani». Proiectul nu are perioadă de tranziție, nu spune ce se întâmplă cu conturile online și soldurile tinerilor deja înscriși, nu exceptează personalul și nu corelează restul ordonanței și normele. Expunerea de motive nu dă date despre România, nu estimează pierderea de venituri la buget și nu analizează riscul ca tinerii să treacă la site-uri ilegale.",
     "affectedGroups": [
+      "Toți cetățenii",
       "IMM & Antreprenori",
       "Angajați & HR",
-      "Justiție & Drepturi Civile",
-      "Sănătate & Educație"
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Articol unic, art. 7 alin. (3) OUG 77/2009",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 65437,
+      "sourceEndMarker": "SF-CA25548F",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Interzicerea jocurilor de noroc sub 21 de ani, fără norme tranzitorii și cu blocaje neintenționate",
+      "verdictShort": "Scopul de protejare a tinerilor contra dependenței este legitim, însă proiectul are doar un articol unic, redactat sumar și fără corelare cu restul legii. Fără amendamente, intrarea în vigoare în 3 zile riscă să blocheze accesul angajaților de 18–20 de ani la locul de muncă, să lase în aer conturile online active și să creeze un vid de sancționare.",
+      "initiatorClaim": "Inițiatorii susțin că ridicarea vârstei minime de la 18 la 21 de ani protejează tinerii într-o etapă critică a maturizării neurologice și a tranziției spre independență financiară, reducând impactul marketingului agresiv și riscul de dependență.",
+      "realityCheck": "Modificarea punctuală a art. 7 alin. (1) și (3) din OUG nr. 77/2009 ridică pragul de participare de la 18 la 21 de ani pentru orice joc de noroc (inclusiv online sau Loto/lozuri) și interzice absolut accesul oricărei persoane sub 21 de ani în locațiile specializate. Proiectul nu conține însă nicio dispoziție tranzitorie pentru conturile online existente (bani depuși, pariuri în derulare), nu prevede excepții pentru personalul angajat de 18–20 de ani și nu actualizează celelalte dispoziții ale OUG nr. 77/2009 (inclusiv sancțiunile care se raportează la «minori»).",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Modificare izolată fără corelarea sancțiunilor (Articol unic vs. restul OUG nr. 77/2009): în forma în vigoare, art. 7 alin. (1) definește participantul drept persoană fizică majoră de cel puțin 18 ani, iar alin. (3) interzice accesul «minorilor». Proiectul schimbă pragul la 21 de ani la art. 7, dar nu modifică articolele sancționatorii din ordonanță; acolo unde legea sancționează accesul «minorilor», faptele privind adulții de 18–20 de ani riscă să fie greu sau imposibil de sancționat fără încălcarea principiului legalității.",
+        "Interdicție absolută de acces care lovește angajații de 18–20 de ani (art. 7 alin. 3 propus): textul interzice «accesul oricărei persoane cu vârsta mai mică de 21 de ani împliniți în locațiile specializate» fără a excepta personalul angajat (casieri, crupieri, personal tehnic, pază) sau organele de control, afectând contracte de muncă legal încheiate de adulți.",
+        "Lipsa totală a dispozițiilor tranzitorii și a termenului de conformare: legea ar intra în vigoare la 3 zile de la publicarea în Monitorul Oficial, fără reguli pentru retragerea fondurilor din conturile online ale jucătorilor de 18–20 de ani, pentru biletele/pariurile antepost aflate în derulare și fără timp tehnic pentru actualizarea sistemelor informatice KYC ale operatorilor."
+      ],
+      "blindSpotsCaught": "Textul omite trei vulnerabilități majore: (1) posibila incidență a procedurii de notificare prealabilă la Comisia Europeană (TRIS — Directiva UE 2015/1535), deoarece interdicția vizează și «orice tip de joc de noroc», inclusiv jocurile online (servicii ale societății informaționale); (2) aplicarea nediferențiată și asupra jocurilor cu risc redus precum Loto sau lozuri autorizate prin OUG 77/2009; (3) lipsa oricărei evaluări a impactului bugetar sau a riscului de migrare a tinerilor de 18–20 de ani spre platforme offshore ilegale.",
+      "constitutionalityNote": "Ridicarea pragului la 21 de ani restrânge exercitarea unor libertăți economice/individuale ale unor adulți cu capacitate deplină de exercițiu (art. 16 și art. 53 din Constituție); scopul de protecție a sănătății publice este legitim, dar măsura trebuie să fie proporțională. Vulnerabilitățile reale de constituționalitate privesc claritatea și previzibilitatea legii (art. 1 alin. 5 și art. 23 alin. 12 din Constituție) din cauza necorelării cu regimul sancționator și a lipsei normelor tranzitorii, precum și atingerea disproporționată a dreptului la muncă (art. 41) pentru angajații de 18–20 de ani interziși în locații. Formula finală indică adoptarea ca lege organică (art. 76 alin. 1), deși textul nu modifică expres norme penale.",
+      "euLawNote": "Statele membre au o marjă largă de apreciere sub art. 56 TFUE în reglementarea jocurilor de noroc (jurisprudența CJUE), inclusiv prin praguri de vârstă de 21 de ani (practicate și în alte state UE), cu condiția ca restricția să fie proporțională, coerentă și sistematică. Totuși, întrucât măsura modifică condițiile de acces la jocurile de noroc online (servicii ale societății informaționale), autoritățile trebuie să evalueze notificarea în sistemul TRIS conform Directivei (UE) 2015/1535 pentru a evita riscul de inopozabilitate. Directiva (UE) 2018/958 privind profesiile reglementate nu vizează direct jucătorii, dar excluderea angajaților de 18–20 de ani din locații ridică probleme de proporționalitate.",
+      "senatForm": {
+        "articleRef": "Articol unic (art. 7 alin. 3) și Art. II nou",
+        "proposalContent": "La art. 7 alin. (3) se adaugă: «cu excepția angajaților operatorului și a autorităților de control». Se introduce Art. II: intrare în vigoare la 90 de zile, normă tranzitorie pentru retragerea fondurilor din conturile online ale tinerilor de 18–21 ani și corelarea expresă a sancțiunilor din OUG 77/2009 cu noul prag de 21 de ani.",
+        "argumentation": "Interdicția absolută de acces sub 21 ani blochează dreptul la muncă al angajaților de 18–20 ani din săli. Fără norme tranzitorii, intrarea în vigoare în 3 zile afectează conturile online și banii depuși legal. Totodată, necorelarea cu sancțiunile din OUG 77/2009 (care vizează «minorii») creează vid sancționator și încalcă art. 1 alin. (5) din Constituție.",
+        "otherComments": "Recomandăm și analiza obligativității notificării la Comisia Europeană în procedura TRIS (Directiva UE 2015/1535), întrucât restricția vizează și jocurile de noroc online (servicii ale societății informaționale), precum și evaluarea diferențierii jocurilor cu risc redus (ex. Loto) de păcănele/pariuri."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +173,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:34:34.217Z",
+      "replacedAt": "2026-11-30T21:19:40.996Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 369/2026",
   "slug": "plx-369-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T16:53:15.342Z",
+  "updatedAt": "2026-11-30T19:26:03.234Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,8 +31,8 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Statul dă apicultorilor circa 61 de lei pe an pentru fiecare familie de albine, în 2026-2028",
     "summaryTlDr": "Este o schemă de sprijin utilă și benignă pentru un sector în dificultate, fără taxe, sancțiuni sau monopoluri. Problemele țin de redactare: nu se știe dacă plafonul de 93,5 milioane lei este anual, ce se întâmplă când banii nu ajung, iar trimiterile la legislația UE sunt expirate.",
     "initiatorClaim": "Inițiatorii spun că apicultorii suportă costuri tot mai mari cu hrana albinelor, din cauza secetei și a lipsei culesului, și că programele existente acoperă doar circa 5.000 din 36.785 de apicultori. Ajutorul ar trebui să susțină stupinele, modernizarea, pregătirea profesională și promovarea mierii românești.",
@@ -51,8 +51,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 84797,
+      "sourceEndMarker": "SF-523D4090",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Ajutor de stat de 12 euro/stup pentru apicultori, dar scris cu erori de drept UE și buget neclar",
+      "verdictShort": "Un sprijin bine intenționat pentru sectorul apicol, dar redactat superficial: invocă acte UE expirate sau inexistente, nu indică sursa reală de finanțare și lasă neclar dacă plafonul de 93,5 mil. lei este anual sau pe 3 ani. În forma actuală, riscă blocarea la Comisia Europeană sau obiecții de neconstituționalitate.",
+      "initiatorClaim": "Inițiatorii susțin că vor să acopere cheltuielile vitale cu hrana albinelor (neeligibile prin PNS), să combată mortalitatea stupinelor și concurența mierii ieftine din afara UE și să modernizeze sectorul apicol.",
+      "realityCheck": "În realitate, legea instituie o plată forfetară de 12 euro/familie de albine/an pe perioada 2026–2028, fără nicio obligație privind achiziția de hrană sau investițiile promise în expunerea de motive. Plafonul de 93,5 mil. lei (la curs fix de 5,09 lei/euro) nu acoperă nici măcar într-un singur an cele 2,38 mil. familii existente, lipsește regula de împărțire la depășirea bugetului, iar apicultorii noi (de după 31 decembrie 2025) sunt excluși pe toată durata schemei.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. 8 nu clarifică dacă plafonul de 93.501,94 mii lei este anual sau cumulat pe toți cei 3 ani (2026–2028) și nu prevede reducerea proporțională la depășirea bugetului; la 61,08 lei/familie (art. 9), suma acoperă max. ~1,53 mil. familii, față de 2,38 mil. menționate în expunerea de motive (~145,3 mil. lei/an).",
+        "Trimiteri eronate la legislația UE: art. 4 lit. d) face trimitere la Regulamentul (UE) nr. 702/2014 (ieșit din vigoare și înlocuit de Reg. 2022/2472), iar art. 2 invocă «Orientările UE ... pentru perioada 2026–2028», deși Orientările în vigoare sunt 2023–2027 (2022/C 485/01).",
+        "Art. 10 indică doar generic finanțarea «de la bugetul de stat, prin bugetul MADR», fără a preciza sursa reală de finanțare, vulnerabilizând legea față de art. 138 alin. (5) din Constituție.",
+        "Art. 5 lit. b) cere deținerea familiilor de albine înscrise în baza ANZ la 31 decembrie 2025, ceea ce blochează accesul apicultorilor noi pe întregul interval 2026–2028.",
+        "Art. 13 alin. (2) prevede că Schema «se completează și/sau se modifică în mod corespunzător» dacă decizia Comisiei Europene conține prevederi diferite, fără a stabili actul normativ prin care se modifică legea, iar art. 14 impune norme prin HG în 30 de zile de la intrarea în vigoare, înainte de autorizarea UE (art. 2)."
+      ],
+      "blindSpotsCaught": "Discrepanța aritmetică din art. 8–9 față de datele din expunerea de motive (93,5 mil. lei acoperă doar ~64% din efectivul național pe un singur an, fără mecanism pro-rata), combinată cu referirea la Regulamentul (UE) nr. 702/2014 abrogat și cu acordarea unei sume necondiționate pe stup «pentru producția autohtonă» (art. 7) cu cumul neplafonat (art. 11) — formulare ce riscă respingerea la Bruxelles ca ajutor de exploatare incompatibil.",
+      "constitutionalityNote": "Riscuri serioase față de art. 138 alin. (5) din Constituție (crearea unei cheltuieli bugetare fără indicarea unei surse reale de acoperire la art. 10) și art. 1 alin. (5) privind calitatea și previzibilitatea legii (ambiguitatea plafonului din art. 8, lipsa regulilor de alocare la suprasubscriere, de control și de recuperare a ajutoarelor necuvenite). Art. 13 alin. (2) ridică și o problemă de ierarhie a actelor normative și separație a puterilor (art. 1 alin. 4 și art. 61 alin. 1), neprecizând cum se modifică legea după decizia CE. Imunitatea la poprire din art. 6 limitează executarea silită a creditorilor, dar este o măsură uzuală la subvențiile agricole.",
+      "euLawNote": "Impact major pe regimul ajutoarelor de stat (art. 107–108 TFUE): deși art. 2 condiționează corect aplicarea de autorizarea Comisiei Europene, textul citează acte UE greșite sau abrogate (Reg. 702/2014 în art. 4 lit. d) și inexistente «Orientări 2026–2028» în art. 2). Plata fixă pe stup «pentru producția autohtonă» (art. 7), nelegată de costuri eligibile sau calamități dovedite, plus cumulul fără plafon (art. 11) prezintă risc ridicat de a fi calificată drept ajutor de exploatare incompatibil cu piața internă. Directivele (UE) 2018/958 (proporționalitate profesii reglementate) și (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. 8",
+        "proposalContent": "Art. 8.- (1) Valoarea ajutorului de stat este echivalentul în lei a 12 euro/familie de albine/an, în limita unui buget maxim anual/total [a se preciza] de 93.501,94 mii lei. (2) Dacă sumele solicitate depășesc plafonul aprobat, valoarea pe familie de albine se reduce proporțional pentru toți beneficiarii eligibili.",
+        "argumentation": "Textul nu clarifică dacă plafonul de 93,5 mil. lei este anual sau pe 3 ani și omite regula la depășirea bugetului. La 2,38 mil. familii din expunerea de motive, necesarul ar depăși 145 mil. lei/an. Clarificarea și reducerea proporțională previn blocajele și respectă cerința de previzibilitate (art. 1 alin. 5 Constituție).",
+        "otherComments": "Recomand actualizarea trimiterilor UE din art. 2 și art. 4 lit. d) (Regulamentul 702/2014 este abrogat de Reg. 2022/2472, iar Orientările UE sunt 2023-2027), indicarea sursei reale de finanțare (art. 138 alin. 5 Constituție), clarificarea art. 13 alin. (2) și corelarea regulii de cumul (art. 11) cu dreptul UE."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +168,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:53:15.342Z",
+      "replacedAt": "2026-11-30T19:26:03.234Z",
       "reasons": [
         "reluare"
       ]

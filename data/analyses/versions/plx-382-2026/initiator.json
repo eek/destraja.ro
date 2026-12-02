@@ -2,7 +2,7 @@
   "billId": "PL-x 382/2026",
   "slug": "plx-382-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:02:21.873Z",
+  "updatedAt": "2026-11-30T23:17:52.636Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,14 +31,15 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "O zi pe an dedicată primarilor și consilierilor locali: 9 februarie",
     "summaryTlDr": "Lege simbolică: nu dă zi liberă, nu introduce taxe și nu obligă cetățenii sau firmele la nimic. Are două puncte slabe. Premiile pentru aleși nu au criterii și nici nu se spune cine le acordă. Firmele pot sponsoriza ceremoniile fără nicio regulă de transparență.",
     "initiatorClaim": "Inițiatorii vor ca cetățenii să acorde mai multă atenție și respect celor care conduc comunitățile locale și invocă principiile Cartei europene a autonomiei locale. Data aleasă amintește de primele alegeri locale libere de după 1989 (primul tur, 9 februarie 1992).",
     "realityCheck": "Legea nu creează o zi nelucrătoare și nu modifică Codul muncii. Autoritățile „pot” organiza manifestări, plătite facultativ din bugetele deja aprobate. Art. 2 permite premii și titluri pentru aleșii locali, dar nu spune cine le acordă, după ce criterii și cât valorează. Asta lasă loc ca un consiliu să-și voteze premii din bugetul local. Art. 3 alin. (3) permite firmelor să finanțeze ceremonii în onoarea aleșilor, fără vreo obligație de publicare.",
     "affectedGroups": [
-      "Toți cetățenii"
+      "Toți cetățenii",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 2 și art. 3 alin. (3)",
@@ -50,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 61670,
+      "sourceEndMarker": "SF-409C6238",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Ziua Primarilor și Consilierilor: festivități din bani publici, premii vagi și obligații pentru sindicate",
+      "verdictShort": "O lege simbolic-electorală care nu introduce zi liberă legală, dar conține scăpări serioase: obligă neconstituțional sindicatele și asociațiile să organizeze evenimente, impune modificarea a peste 3.180 de statute locale și deschide portițe pentru premii neclare și sponsorizări private la festivitățile politicienilor locali.",
+      "initiatorClaim": "Inițiatorii susțin că instituirea zilei de 9 februarie ca „Ziua Alesului Local” consolidează democrația și autonomia locală, recunoscând chiar explicit în expunerea de motive că parlamentarii ajung în Parlament „prin implicarea directă, cu precădere, a acestor aleși”.",
+      "realityCheck": "Legea nu acordă zi liberă și nu impune taxe noi, însă obligă toate cele peste 3.180 de unități administrativ-teritoriale să își modifice Statutul UAT fără termen sau corelare cu Codul administrativ. Mai mult, formulează imperativ obligația sindicatelor și a structurilor asociative de a organiza manifestări și permite atât cheltuirea de fonduri publice și acordarea de „premii” fără a exclude banii, cât și finanțarea festivităților de către firme „interesate”, fără reguli de transparență.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. 3 alin. (1) impune imperativ („iau măsurile necesare”) sindicatelor și structurilor asociative (entități private independente) să organizeze manifestări simbolice, încălcând autonomia sindicală și libertatea de asociere și contrazicând caracterul facultativ („poate fi marcată”) din art. 1 alin. (3).",
+        "Art. 2 permite acordarea de „premii, distincții, medalii și titluri onorifice” aleșilor locali „pentru merite deosebite” fără a stabili cine le acordă, după ce criterii și fără a interzice premiile în bani din bugetele publice.",
+        "Art. 3 alin. (2) și (3) autorizează cheltuieli din bugetele locale/centrale și sprijin financiar de la „persoane fizice sau juridice interesate” pentru sărbătorirea aleșilor locali, creând riscuri de risipă a banilor publici și conflicte de interese cu firme care au contracte sau autorizații la primării.",
+        "Art. 1 alin. (4) introduce obligația („se evidențiază”) ca fiecare UAT să își modifice Statutul unității administrativ-teritoriale, generând birocrație inutilă în peste 3.180 de consilii locale și județene, fără termen de conformare."
+      ],
+      "blindSpotsCaught": "Pe lângă ingerința imperativă asupra sindicatelor (art. 3 alin. 1) și riscul ca firme cu interese comerciale locale să finanțeze petrecerile/evenimentele dedicate primarilor și consilierilor fără trimitere la Legea sponsorizării sau reguli de integritate (art. 3 alin. 3), textul încalcă normele de tehnică legislativă (Legea nr. 24/2000) prin includerea unei note de subsol bibliografice („Vezi preambulul...”) și a unor fraze pur declarative direct în corpul art. 1 alin. (1).",
+      "constitutionalityNote": "Proiectul ridică vulnerabilități pe art. 9 și art. 40 din Constituție (autonomia sindicală și libertatea de asociere), întrucât art. 3 alin. (1) obligă prin lege sindicatele și structurile asociative private să ia măsuri de organizare. Totodată, contravine cerințelor de claritate și previzibilitate ale art. 1 alin. (5) prin contradicția dintre art. 1 alin. (3) („poate”) și art. 3 alin. (1) („iau măsurile necesare”), precum și prin absența oricăror criterii, proceduri sau autorități competente pentru „premiile” și „medaliile” din art. 2. Sub aspectul art. 138 alin. (5), trimiterea la „limita alocațiilor bugetare aprobate” (art. 3 alin. 2) limitează formal neconstituționalitatea financiară, dar nu suplinește lipsa unei evaluări de impact bugetar.",
+      "euLawNote": "Proiectul are un caracter strict intern și simbolic-administrativ. Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii), nu vizează servicii digitale sau reglementări tehnice în sensul Directivei (UE) 2015/1535 (TRIS) și nu afectează direct piața unică europeană; totuși, finanțarea privată permisă la art. 3 alin. (3) fără garanții de integritate poate genera riscuri colaterale de conflict de interese în procedurile de achiziții publice locale.",
+      "senatForm": {
+        "articleRef": "Art. 1 alin. (4), Art. 2 și Art. 3",
+        "proposalContent": "Eliminarea art. 1 alin. (4) și a art. 3 alin. (3). La art. 2: precizarea că distincțiile sunt exclusiv onorifice, fără premii în bani. La art. 3 alin. (1): înlocuirea «iau măsurile necesare» cu «pot organiza» și eliminarea obligării sindicatelor. La art. 3 alin. (2): interzicerea alocării de fonduri publice suplimentare.",
+        "argumentation": "Obligarea sindicatelor și asociațiilor încalcă art. 9 și 40 din Constituție. Formularea vagă privind «premiile» (art. 2) și finanțarea de către firme «interesate» (art. 3 alin. 3) riscă auto-premierea din bani publici și conflicte de interese. Obligația modificării celor peste 3.180 de statute UAT (art. 1 alin. 4) generează birocrație inutilă.",
+        "otherComments": "Eliminați nota de subsol și frazele declarative din art. 1 alin. (1) pentru respectarea Legii nr. 24/2000 și corectați eroarea «associative» din art. 3 alin. (1). Dacă ziua rămâne pur simbolică, sărbătorirea nu ar trebui să implice cheltuieli bugetare sau sponsorizări private către autorități locale."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -131,7 +160,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:02:21.873Z",
+      "replacedAt": "2026-11-30T23:17:52.636Z",
       "reasons": [
         "reluare"
       ]

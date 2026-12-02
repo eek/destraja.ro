@@ -2,7 +2,7 @@
   "billId": "PL-x 306/2026",
   "slug": "plx-306-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:20:52.990Z",
+  "updatedAt": "2026-11-30T18:56:17.136Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Angajați & HR",
       "IMM & Antreprenori",
-      "Justiție & Drepturi Civile",
-      "Contabili & Fiscalitate"
+      "Contabili & Fiscalitate",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 76^5 alin. (4)-(5) din Legea 76/2002",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 117732,
+      "sourceEndMarker": "SF-A3B7FCA6",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Prima de 27.000 lei pentru tinerii NEET și bani pentru economia socială, la pachet cu tăieri ascunse de subvenții și capcane la demisie",
+      "verdictShort": "OUG 11/2026 aduce măsuri utile (prima de stabilitate pentru tineri NEET, servicii online ANOFM, sprijin pentru victime ale violenței domestice și întreprinderi sociale), dar ascunde tăieri majore pentru șomerii între 45–50 de ani și pre-pensionari. În plus, conține contradicții grave privind restituirea primei NEET și o interdicție dură de 24 de luni pentru angajații subvenționați care demisionează.",
+      "initiatorClaim": "Guvernul susține că OUG 11/2026 modernizează Legea șomajului nr. 76/2002, corelează finanțarea cu regulamentele UE 2021–2027 pentru a nu pierde fonduri europene, extinde sprijinul pentru grupuri vulnerabile și introduce o primă de stabilitate pentru tinerii NEET.",
+      "realityCheck": "Pe lângă măsurile benefice reale (digitalizare, eliminarea reînnoirii la 6 luni, prima NEET de 27.000 lei, sprijin pentru întreprinderi sociale), ordonanța taie tăcut protecții existente: urcă pragul de subvenționare de la 45 la 50 de ani, reduce de la 5 la 2 ani fereastra de pre-pensionare (modificare nemotivată nicăieri în Expunerea de motive) și înjumătățește plafonul asigurării facultative de șomaj. Totodată, blochează timp de 2 ani accesul la reangajare subvenționată pentru lucrătorii vulnerabili care demisionează și lasă o contradicție legislativă care poate obliga tinerii NEET să returneze integral prima chiar dacă își schimbă legal angajatorul.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Tăieri ascunse la subvențiile pentru angajatori (art. 85 alin. 1 și 5): pragul de vârstă crește de la 45 la 50 de ani (excluzând cohorta 45–50 ani), iar fereastra pentru șomerii aproape de pensie scade de la 5 ani la 2 ani – tăiere complet omisă din secțiunea 2.3 a Expunerii de motive, deși generează economii imediate de 72,5 milioane lei în primul an.",
+        "Capcană legislativă la prima de stabilitate NEET de 27.000 lei (art. 76^5 alin. 4 vs. 5): alin. (4) permite păstrarea primei la schimbarea angajatorului privat în 60 de zile, dar alin. (5) impune restituirea integrală la încetarea contractului prin acordul părților (art. 55 lit. b) sau demisie (art. 81 Codul muncii) în sub 24 de luni, fără a excepta situația de la alin. (4) sau demisia din culpa angajatorului.",
+        "Sancțiune disproporționată pentru lucrătorii care demisionează (art. 95 alin. 1^1a și 1^1b): persoanele angajate prin măsuri subvenționate nu mai pot beneficia de astfel de programe 24 de luni după demisie; excepția pentru abuzuri ale angajatorului cere o hotărâre judecătorească sau un act al organelor abilitate rămas definitiv, procedură care în practică durează mai mult decât interdicția însăși.",
+        "Înjumătățirea plafonului la asigurarea facultativă de șomaj (art. 22 alin. 2): plafonul maxim al venitului asigurat scade de la 5x câștigul salarial mediu brut la 5x salariul minim brut pe țară, prezentat în motivare drept simplă «predictibilitate».",
+        "Măsuri pozitive reale și derogări fiscale: art. 54 alin. (2) introduce servicii online ANOFM până la 31.12.2026, art. 61 alin. (2) elimină reînnoirea cererii la 6 luni, art. 16 lit. g) extinde protecția victimelor violenței domestice cu 12 luni după ordinul de protecție, art. 93^1–93^8 finanțează întreprinderile sociale de inserție (4x ISR/lună), iar art. 47 alin. (4)-(5) scutește de accesorii restituirea voluntară în 180 de zile (dar le calculează retroactiv pe toată perioada dacă termenul e depășit)."
+      ],
+      "blindSpotsCaught": "Trei chichițe majore trec neobservate la prima citire: (1) reducerea de la 5 la 2 ani a subvenției pentru pre-pensionari (art. 85 alin. 5) lipsește complet din explicațiile Expunerii de motive; (2) art. 85 alin. (1) subvenționează angajarea «mamelor» cu cel puțin 3 copii sub 18 ani, excluzând tații în aceeași situație (dacă nu sunt părinți unici), iar art. 85 alin. (3) nu protejează angajatorul dacă unul dintre copii împlinește 18 ani în perioada contractului; (3) textul OUG are erori tehnice evidente – la Art. I pct. 16 modifică lit. b) a art. 83 alin. (2) în «lit. c)», iar la Art. II alin. (1) face trimitere la «prezentei legi» în loc de «prezentei ordonanțe de urgență».",
+      "constitutionalityNote": "Există patru vulnerabilități constituționale: (1) Art. 115 alin. (4) – urgența OUG este șubredă, deoarece proiectul a stat în consultare publică în noiembrie 2025 și a fost adoptat abia în martie 2026, iar Regulamentul UE 2021/1060 era în vigoare din 2021; (2) Art. 1 alin. (5) (claritate și previzibilitate) – contradicția directă dintre alin. (4) și (5) ale art. 76^5 și lipsa definirii sintagmei «se încadrează pentru prima dată în muncă»; (3) Art. 16 alin. (1) (egalitate) și Art. 41 (libertatea muncii) – limitarea categoriei de la art. 85 alin. (1) doar la «mame» și efectul inhibitor al interdicției de 24 de luni după demisie (art. 95 alin. 1^1a-1^1b); (4) Art. 138 alin. (5) – fișa financiară lasă necompletată rubrica privind acoperirea creșterii cheltuielilor bugetului șomajului (-398 până la -720 mil. lei/an în anii 2–5).",
+      "euLawNote": "Actualizarea art. 85^2 la regulamentele politicii de coeziune 2021–2027 (Regulamentul UE 2021/1060 / FSE+) este conformă și necesară pentru absorbția fondurilor europene. Directivele (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și (UE) 2015/1535 (TRIS – art. 54 alin. 2 vizează servicii publice e-gov ANOFM, nu servicii private ale societății informaționale) nu sunt incidente. Totuși, subvenția fixă de 4x ISR pentru întreprinderile sociale de inserție (art. 93^4, eliminând plafonarea la salariul de bază) necesită verificare pe regulile UE privind ajutorul de stat (Regulamentul GBER 651/2014 – limită de 50% din costurile salariale), iar restrângerea categoriei cu 3+ copii exclusiv la «mame» ridică riscuri pe egalitatea de gen (Directiva 2006/54/CE).",
+      "senatForm": {
+        "articleRef": "Art. I pct. 15 (art. 76^5 alin. 5)",
+        "proposalContent": "Completarea art. 76^5 alin. (5): „Prin excepție, tinerii NEET nu restituie prima în situația schimbării angajatorului conform alin. (4) și nici dacă demisia intervine pentru neîndeplinirea obligațiilor angajatorului potrivit art. 81 alin. (8) din Codul muncii.”",
+        "argumentation": "Textul actual generează o contradicție între alin. (4), care menține prima la schimbarea angajatorului în 60 de zile, și alin. (5), care impune restituirea integrală (până la 27.000 lei) la acordul părților sau demisie. Clarificarea elimină incertitudinea juridică (art. 1 alin. 5 Constituție) și protejează tinerii de abuzurile angajatorilor.",
+        "otherComments": "Recomandăm comisiei să reanalizeze și: 1) tăierea subvenției de la art. 85 alin. (5) de la 5 la 2 ani înainte de pensie, nemotivată în Expunerea de motive; 2) înlocuirea termenului «mame» cu «părinți» la art. 85 alin. (1) pentru egalitate de gen; 3) relaxarea probei din art. 95 alin. (1^1b), unde cerința unei hotărâri definitive face excepția inaplicabilă."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +180,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:20:52.990Z",
+      "replacedAt": "2026-11-30T18:56:17.136Z",
       "reasons": [
         "metoda"
       ]

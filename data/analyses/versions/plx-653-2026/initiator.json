@@ -2,7 +2,7 @@
   "billId": "PL-x 653/2026",
   "slug": "plx-653-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:23:16.362Z",
+  "updatedAt": "2026-11-30T17:51:06.838Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "1073a38a2932b27e"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Votul la alegerile locale după adresa de reședință: un an de locuit acolo în loc de 6 luni",
     "summaryTlDr": "Textul e scurt și clar, dar dublează fără nicio cifră perioada după care poți vota primarul localității în care locuiești. Studenții, cei mutați pentru muncă și chiriașii care stau acolo de 6-12 luni ar urma să voteze doar în localitatea din buletin, peste pragul de 6 luni recomandat de Comisia de la Veneția.",
@@ -39,9 +39,9 @@
     "realityCheck": "Proiectul înlocuiește doar „6 luni” cu „un an” la art. 18 alin. (1) și (4¹) din Legea 115/2015. Cine are viză de reședință de 6-12 luni nu mai poate alege primarul și consilierii localității în care locuiește și poate vota numai la domiciliul din buletin, adesea în alt județ. Paradoxal, regula îl trimite să aleagă autoritățile unei comunități în care nu mai trăiește. Schimbările de domiciliu, prin care se poate face același turism electoral, rămân neatinse. Lipsesc o amânare a aplicării și o regulă de calcul al anului atunci când viza de reședință a fost prelungită.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
+      "Toți cetățenii",
       "Angajați & HR",
-      "Sănătate & Educație",
-      "Toți cetățenii"
+      "Sănătate & Educație"
     ],
     "senatForm": {
       "articleRef": "Art. unic pct. 1 și art. II nou",
@@ -53,8 +53,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 77637,
+      "sourceEndMarker": "SF-701D6835",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Viza de flotant ar trebui să aibă peste un an pentru votul la locale",
+      "verdictShort": "Proiectul dublează pragul de reședință pentru votul la alegerile locale de la 6 luni la peste un an, urmărind, potrivit inițiatorilor, combaterea turismului electoral. În forma redactată însă, termenul „mai mult de un an” intră în coliziune directă cu valabilitatea maximă de un an a vizei de reședință și riscă să blocheze practic votul pe bază de reședință pentru alegătorii mobili.",
+      "initiatorClaim": "Inițiatorii (parlamentari AUR) susțin în expunerea de motive că termenul actual de 6 luni s-a dovedit insuficient pentru a preveni „turismul electoral” și că o perioadă de un an ar asigura o legătură reală cu comunitatea locală și stabilitate legislativă, eliminând derogările temporare de dinaintea alegerilor.",
+      "realityCheck": "Mecanismul propus înlocuiește pur și simplu „6 luni” cu „un an” în art. 18 alin. (1) și (4¹) din Legea nr. 115/2015, păstrând dreptul de vot la domiciliu, dar restrângând accesul la urne în localitatea de reședință pentru studenți, chiriași și angajați mutați recent. În plus, întrucât mențiunea de reședință se eliberează pentru cel mult un an (conform OUG nr. 97/2005), textul nu clarifică modul în care se dovedește o vechime „de mai mult de un an” exclusiv pe baza actului de identitate sau cum se cumulează reînnoirile.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Coliziune cu regimul actelor de identitate (art. 18 alin. 1 vs. OUG nr. 97/2005): proiectul cere stabilirea reședinței „de mai mult de un an” verificată „pe baza actului de identitate”, însă mențiunea de reședință (viza de flotant) are o valabilitate maximă de un an; fără norme privind cumularea reînnoirilor și verificarea în Registrul Național de Evidență a Persoanelor, condiția devine greu sau imposibil de dovedit pentru mulți alegători.",
+        "Neconcordanță factuală în expunerea de motive: inițiatorii afirmă că termenul de 6 luni s-a dovedit insuficient „în practica electorală a ultimului deceniu”, însă forma consolidată a Legii nr. 115/2015 arată că acest prag de 6 luni a fost introdus abia la 27 iulie 2023 prin Legea nr. 256/2023.",
+        "Lacună de redactare la limita exactă și efect asupra mobilității (art. 18 alin. 1 și 4¹): textul reglementează situațiile „de mai mult de un an” și „de mai puțin de un an”, omițând ipoteza exactă a împlinirii unui an; în paralel, pragul depășește recomandarea de maximum 6 luni din Codul de bune practici în materie electorală al Comisiei de la Veneția."
+      ],
+      "blindSpotsCaught": "Cea mai importantă chichiță neobservată de inițiatori (care susțin expres în expunerea de motive că regimul stabilirii reședinței nu este afectat) este contradicția dintre pragul electoral de „mai mult de un an” și durata maximă legală de un an a vizei de reședință (OUG nr. 97/2005 art. 30 alin. 2): pe eticheta actuală de pe cartea de identitate apare doar perioada ultimei vize (de sub un an), astfel că o persoană care locuiește cu reședință reînnoită de ani de zile ar putea fi respinsă la secție sau la primărie. În alin. (4¹) apare și eroarea materială „circumscriptția”, iar efectul asupra cetățenilor UE rezidenți în România fără domiciliu românesc nu este corelat explicit.",
+      "constitutionalityNote": "Deși jurisprudența CCR recunoaște marja de apreciere a legiuitorului de a institui condiții rezonabile de reședință pentru protejarea autenticității votului local, dublarea pragului la „mai mult de un an” ridică riscuri semnificative sub aspectul calității și previzibilității legii (art. 1 alin. 5 din Constituție), din cauza incompatibilității practice cu valabilitatea maximă de un an a vizei de reședință și a lipsei de reguli pentru reînnoiri. De asemenea, poate fi contestată proporționalitatea restrângerii exercițiului dreptului de vot (art. 36 coroborat cu art. 53) raportat la standardul de 6 luni recomandat de Comisia de la Veneția, chiar dacă alegătorii cu domiciliu în România pot vota în continuare în localitatea de domiciliu.",
+      "euLawNote": "Directivele (UE) 2018/958 (profesiile reglementate) și (UE) 2015/1535 (TRIS – reglementări tehnice/servicii digitale) nu sunt incidente, proiectul vizând exclusiv dreptul electoral. Este însă relevant art. 22 alin. (1) TFUE și Directiva 94/80/CE privind participarea cetățenilor UE la alegerile locale din statul de reședință: aplicarea unui prag de peste un an fără corelare cu statutul cetățenilor UE (care nu au un „domiciliu” românesc alternativ unde să voteze în baza alin. 4¹) poate genera probleme de proporționalitate și tratament nediscriminatoriu.",
+      "senatForm": {
+        "articleRef": "Art. unic, pct. 1 și 2 (art. 18 alin. 1 și 4¹)",
+        "proposalContent": "Menținerea termenului de 6 luni în art. 18 alin. (1) și (4¹) din Legea nr. 115/2015, cu corelarea limitei exacte („cel puțin 6 luni” la alin. 1) și precizarea expresă că se ia în calcul și durata cumulată a mențiunilor de reședință reînnoite succesiv în aceeași circumscripție.",
+        "argumentation": "Sub OUG nr. 97/2005, viza de reședință se acordă pentru cel mult un an; pragul de „mai mult de un an” nu poate fi dovedit dintr-o singură mențiune pe actul de identitate fără reguli pentru reînnoiri. În plus, Comisia de la Veneția recomandă maximum 6 luni la alegerile locale, pentru proporționalitatea restrângerii dreptului de vot.",
+        "otherComments": "Dacă Parlamentul menține extinderea termenului, este necesară corelarea cu OUG nr. 97/2005, verificarea istoricului de reședință în RNEP și clarificarea situației cetățenilor UE fără domiciliu în România. De corectat și eroarea materială „circumscriptția” din alin. (4¹) și solicitat avizul AEP."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +169,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:23:16.362Z",
+      "replacedAt": "2026-11-30T17:51:06.838Z",
       "reasons": [
         "reluare"
       ]

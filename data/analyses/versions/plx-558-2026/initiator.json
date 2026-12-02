@@ -2,7 +2,7 @@
   "billId": "PL-x 558/2026",
   "slug": "plx-558-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:18:05.896Z",
+  "updatedAt": "2026-11-30T17:48:46.175Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "2352aef78b6986de"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Fără impozit pe casă dacă nu ai apă, canalizare sau gaze la rețea",
     "summaryTlDr": "Scutirea sună bine, dar e scrisă în grabă. Nu spune dacă ajunge lipsa unei singure rețele, se aplică oricărei clădiri a unei persoane fizice, nu doar locuinței, și scade încasările tocmai ale comunelor care n-au rețele. În plus, litera q) pe care o introduce există deja în lege.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 67676,
+      "sourceEndMarker": "SF-816FDA8E",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Scutire de impozit pe clădiri fără apă, canalizare sau gaz, cu risc de falimentare a primăriilor rurale",
+      "verdictShort": "Deși sună atractiv pentru proprietari, proiectul este redactat neglijent: prin conjuncția „ori”, ar scuti masiv de impozit majoritatea clădirilor din mediul rural și periurban (inclusiv spații comerciale sau vile fără rețea de gaz), lăsând exact primăriile fără utilități fără bani pentru a le construi. În plus, textul se suprapune peste o literă deja existentă în Codul fiscal și nu definește cum se dovedește lipsa accesului.",
+      "initiatorClaim": "Inițiatorii susțin că taxele au crescut fără îmbunătățirea serviciilor publice și că scutirea de impozit ar degreva gospodăriile fără utilități, forțând totodată administrațiile locale să dezvolte de urgență rețelele de apă, canalizare și gaze.",
+      "realityCheck": "În realitate, formularea „apă, canalizare ori gaze” (disjunctiv) scutește integral orice clădire a unei persoane fizice dacă lipsește măcar una dintre cele trei rețele — de exemplu, orice imobil dintr-o comună cu apă și canalizare, dar fără gaz. Scutirea nu se limitează la locuința de domiciliu și nu exclude clădirile folosite în scop economic, iar efectul mecanic este exact invers celui declarat: comunele sărace pierd principala sursă proprie de venit și capacitatea de a cofinanța tocmai rețelele de utilități.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Contabili & Fiscalitate",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Coliziune directă cu Codul fiscal în vigoare: Art. 1 din proiect introduce o nouă „lit. q)” după lit. p) la art. 456 alin. (1), însă forma consolidată în vigoare conține deja lit. q) (scutire pentru clădirile ONG-urilor/întreprinderilor sociale) și lit. r) (organizațiile minorităților naționale), creând blocaj de aplicare și risc de suprascriere.",
+        "Efectul masiv al cuvântului „ori” și lipsa limitării la domiciliu (Art. 1): Scutirea vizează toate „clădirile aflate în proprietatea persoanelor fizice” — nu doar domiciliul, spre deosebire de art. 456 alin. (1) lit. o)-p) și alin. (2^4)-(2^6) — și nu exclude încăperile folosite pentru activități economice, permițând scutirea integrală a pensiunilor, depozitelor sau vilelor multiple dacă lipsește o singură utilitate (de ex., rețeaua de gaz).",
+        "Lipsă totală de procedură și definiții: Textul nu clarifică ce înseamnă „acces” (distanța până la rețea, refuzul racordării, capacitatea rețelei) sau „infrastructură aflată în funcțiune” (avarii temporare vs. lipsă permanentă), nici ce documente justificative se depun și cine le eliberează.",
+        "Lipsa analizei de impact bugetar: Proiectul nu conține nicio estimare a pierderilor pentru bugetele locale și nicio sursă de compensare, deși intrarea în vigoare la 1 ianuarie (Art. 2) ar amputa brusc veniturile proprii ale majorității UAT-urilor rurale."
+      ],
+      "blindSpotsCaught": "Două erori tehnice ascunse: (1) Art. 1 introduce o „lit. q)” peste lit. q) deja existentă în art. 456 alin. (1) din Codul fiscal (care scutește clădirile furnizorilor de servicii sociale), riscând abrogarea tacită sau confuzia gravă la aplicare; (2) formula finală de adoptare invocă art. 76 alin. (1) din Constituție (lege organică), deși materia Codului fiscal și a impozitelor locale ține de legea ordinară (art. 76 alin. 2).",
+      "constitutionalityNote": "Proiectul ridică serioase probleme de neconstituționalitate: încalcă art. 1 alin. (5) privind calitatea, claritatea și previzibilitatea legii (termeni nedefiniți precum „acces” și „în funcțiune”, lipsa procedurii probatorii și suprapunerea peste lit. q) în vigoare); contravine art. 138 alin. (5) și art. 111 alin. (1) în absența fișei financiare și a sursei de compensare pentru golul din bugetele locale; afectează autonomia locală (art. 120) și justa așezare a sarcinilor fiscale (art. 56 alin. 2) prin scutirea nediferențiată inclusiv a imobilelor de lux sau comerciale ale persoanelor fizice; califică eronat legea drept organică (art. 76 alin. 1 în loc de alin. 2).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/reglementări tehnice) nu sunt aplicabile. Există însă un risc pe regulile UE privind ajutorul de stat (art. 107 TFUE): întrucât proiectul nu exclude încăperile folosite pentru activități economice (spre deosebire de alte litere ale art. 456 alin. 1), poate crea un avantaj fiscal selectiv pentru persoanele fizice care desfășoară activități economice față de persoanele juridice sau față de operatorii din zone cu utilități. De asemenea, măsura sporește presiunea pe deficitul bugetar consolidat asumat față de UE.",
+      "senatForm": {
+        "articleRef": "Art. 1 (art. 456 alin. (1) Cod fiscal)",
+        "proposalContent": "Se introduce lit. s) după lit. r) (nu lit. q), deja existentă) sau se reformulează ca reducere opțională prin hotărâre de consiliu local, aplicabilă exclusiv clădirii de domiciliu fără activități economice, când lipsesc cumulativ rețelele publice de apă și canalizare, cu definirea clară a „accesului” și a dovezilor.",
+        "argumentation": "Textul actual intră în coliziune cu lit. q) deja în vigoare (servicii sociale ONG), scutește toate clădirile (inclusiv nerezidențiale) dacă lipsește măcar gazul („ori”) și lasă comunele fără venituri proprii pentru cofinanțarea rețelelor, încălcând art. 1 alin. (5), art. 56 și art. 138 alin. (5) din Constituție.",
+        "otherComments": "Este necesară solicitarea fișei financiare cu impactul pe bugetele UAT (art. 111 alin. 1 Constituție) și corectarea formulei finale la art. 76 alin. (2) (lege ordinară, nu organică). Dacă se dorește sprijinirea zonelor defavorizate, finanțarea trebuie compensată de la bugetul de stat, nu din falimentarea primăriilor rurale."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +172,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:18:05.896Z",
+      "replacedAt": "2026-11-30T17:48:46.175Z",
       "reasons": [
         "reluare"
       ]

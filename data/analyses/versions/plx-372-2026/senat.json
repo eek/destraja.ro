@@ -2,7 +2,7 @@
   "billId": "PL-x 372/2026",
   "slug": "plx-372-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T15:09:33.004Z",
+  "updatedAt": "2026-11-30T19:10:21.884Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 5,
     "riskLevel": "yellow",
     "plainTitle": "Furnizorii de servicii online trebuie să-și numească o adresă în UE pentru cererile de probe din dosarele penale",
     "summaryTlDr": "Este o transpunere tehnică și necesară, dar întârziată, a unei directive UE. Nu dă procurorilor puteri noi de acces la date, ci le spune furnizorilor unde primesc cererile. Problema sunt amenzile: un minim de 100.000 lei aplicat de procuror, chiar și unui reprezentant persoană fizică, și până la 2% din cifra de afaceri mondială pentru o notificare lipsă sau nevalidată la timp.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 102170,
+      "sourceEndMarker": "SF-55EBFD55",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Reprezentant legal obligatoriu în UE pentru firmele de IT și telecom, sub amenințarea unor amenzi judiciare uriașe",
+      "verdictShort": "Legea transpune o directivă UE obligatorie privind obținerea probelor electronice în dosare penale, dar introduce în varianta românească un regim sancționator prost calibrat, matematic absurd pentru IMM-uri și vulnerabil constituțional prin lipsa unor garanții reale de contestare.",
+      "initiatorClaim": "Guvernul susține că proiectul transpune Directiva (UE) 2023/1544 pentru a accelera obținerea probelor electronice în anchetele penale transfrontaliere și a crește securitatea juridică pentru furnizorii de servicii digitale și autorități.",
+      "realityCheck": "Furnizorii de comunicații, domenii/IP, mesagerie, cloud sau stocare care au utilizatori în alte state UE (nu și cei care activează exclusiv în România) trebuie să își desemneze un sediu sau reprezentant legal notificat prin ANCOM. Problema majoră nu este obligația europeană în sine, ci „suprareglementarea” sancționatorie: amenzi judiciare de la minimum 100.000 lei până la 2% din cifra de afaceri globală, aplicabile inclusiv pentru fapte vagi („obligația de a coopera”) și contestabile doar prin procedura sumară, fără apel, din art. 284 Cod procedură penală.",
+      "affectedGroups": [
+        "IT & AI",
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Contradicție matematică și disproporție pentru IMM-uri (art. 15 alin. 2–3 și art. 16 alin. 2): minimul amenzii judiciare de 100.000 lei depășește maximul legal de 2% din cifra de afaceri pentru orice firmă cu venituri anuale sub 5 milioane lei, iar minimul contravențional de 10.000 lei depășește plafonul de 2% pentru microîntreprinderile/PFA-urile sub 500.000 lei; în plus, o persoană fizică numită reprezentant legal riscă 100.000–200.000 lei amendă judiciară (art. 15 alin. 3).",
+        "Acces restrâns la justiție pentru sancțiuni de milioane de euro (art. 17 alin. 2): amenzile judiciare de până la 2% din cifra de afaceri mondială sunt aplicate de autoritățile de executare și supuse procedurii sumare din art. 284 Cod procedură penală (cerere de anulare/reducere în 10 zile, hotărâre definitivă fără apel), neadecvată pentru sancțiuni cu natură penală conform criteriilor CEDO.",
+        "Obligații vagi și dublă expunere (art. 8 alin. 4, art. 14 alin. 1, art. 15 alin. 2 lit. c): refuzul vag definit de „a coopera” atrage minim 100.000 lei amendă; notificarea este valabilă doar după validarea autorității fără un termen-limită legal pentru validare; lipsesc clauze care să prevină dubla sancționare (ne bis in idem) față de sancțiunile din Regulamentul (UE) 2023/1543.",
+        "Derogări procedurale în favoarea ANCOM (art. 18, art. 19 alin. 2, art. 20): plângerile contravenționale se judecă la judecătoria de la sediul autorității constatatoare (nu la locul faptei), termenul de prescripție crește de la 6 luni la 3 ani, iar plata în 15 zile vizează jumătate din amenda aplicată, nu din minimul legal."
+      ],
+      "blindSpotsCaught": "Art. 15 alin. (2) omite să precizeze dacă plafonul de 2% din cifra de afaceri mondială se raportează la cifra furnizorului sau a reprezentantului legal sancționat, iar art. 16 alin. (3) vizează eronat sediile desemnate și reprezentanții legali pentru contravenții (art. 15 alin. 1 lit. a, b, d) pe care le pot comite exclusiv furnizorii. În plus, Expunerea de Motive declară fals că legea „nu se referă” la impactul asupra mediului de afaceri, drepturilor fundamentale sau digitalizării, lasă fișa bugetară goală și păstrează referiri la prevederi eliminate între timp din text (termenele din 18 feb./18 aug. 2026 și o decizie normativă ANCOM inexistentă în forma adoptată).",
+      "constitutionalityNote": "Probleme serioase de neconstituționalitate pe art. 1 alin. (5) (calitatea și previzibilitatea legii: prag minim mai mare decât pragul maxim pentru IMM-uri, fapte vagi precum „obligația de a coopera”, neclaritatea bazei de calcul a procentului de 2% la art. 15 alin. 2 și lipsa termenului de validare la art. 8 alin. 4), pe art. 21 și art. 24 (accesul liber la justiție și dreptul la un proces echitabil, afectate de aplicarea procedurii sumare fără apel din art. 284 CPP unor amenzi de până la 2% din cifra globală) și pe art. 53 (proporționalitatea sancțiunilor față de IMM-uri și persoane fizice reprezentanți legali).",
+      "euLawNote": "Proiectul transpune întârziat Directiva (UE) 2023/1544 (termenul-limită era 18 februarie 2026), motiv pentru care intră sub excepția de la notificarea TRIS (Directiva 2015/1535) pentru normele impuse de dreptul UE și nu creează profesii reglementate în sensul Directivei (UE) 2018/958. Totuși, pragul minim rigid de 100.000 lei la amenda judiciară și lipsa criteriilor de individualizare după capacitatea financiară contravin cerinței de proporționalitate din art. 5 și considerentul 27 ale Directivei (UE) 2023/1544, iar suprapunerea art. 15 alin. (2) lit. b) cu sancțiunile din Regulamentul (UE) 2023/1543 creează risc de încălcare a principiului ne bis in idem din Carta UE.",
+      "senatForm": {
+        "articleRef": "Art. 15 alin. (2)-(3) și Art. 17 alin. (2)",
+        "proposalContent": "La art. 15 alin. (2), pragul minim al amenzii scade la 5.000 lei fără a depăși 2% din cifra de afaceri a furnizorului, se elimină lit. c) și se includ criterii pentru IMM-uri. La art. 15 alin. (3), limitele devin 5.000–50.000 lei. La art. 17 alin. (2), sancțiunea se contestă contradictoriu în instanță, cu drept de apel.",
+        "argumentation": "Minimul de 100.000 lei depășește maximul de 2% din cifra de afaceri la orice IMM cu venituri sub 5 mil. lei, încălcând art. 1 alin. (5) din Constituție și Directiva 2023/1544. «Obligația de a coopera» (lit. c) este vagă, iar procedura sumară fără apel din art. 284 CPP este neconstituțională (art. 21) pentru amenzi de până la 2% din cifra globală.",
+        "otherComments": "Corectați și art. 16 alin. (2)-(3) (minimul de 10.000 lei depășește 2% pentru microîntreprinderi sub 500.000 lei; alin. 3 include eronat sediile/reprezentanții), stabiliți termen de validare a notificării la art. 8 alin. (4), eliminați derogarea de competență din art. 18 și preveniți dubla sancționare cu Regulamentul (UE) 2023/1543."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +173,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:09:33.004Z",
+      "replacedAt": "2026-11-30T19:10:21.884Z",
       "reasons": [
         "metoda"
       ]

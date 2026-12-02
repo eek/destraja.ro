@@ -2,7 +2,7 @@
   "billId": "PL-x 567/2026",
   "slug": "plx-567-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:47:48.394Z",
+  "updatedAt": "2026-11-30T17:05:39.148Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -38,10 +38,10 @@
     "initiatorClaim": "Inițiatorii spun că vor să pună capăt suspiciunilor de abuz la capturarea, adăpostirea și eutanasierea câinilor fără stăpân. Mijloacele propuse sunt bodycam, supraveghere video în adăposturi și vizite inopinate ale ONG-urilor acreditate de ANSVSA, cu costuri pe care le numesc „minime” și cu aplicare graduală.",
     "realityCheck": "Proiectul rescrie art. 11. Participarea ONG-urilor la acțiuni și amenda pentru împiedicarea ei existau deja; nou este un mecanism de vizite inopinate pentru ONG-uri acreditate de ANSVSA, după criterii stabilite printr-un ordin pentru care nu e prevăzut niciun termen. Se adaugă art. 13⁷ (bodycam obligatoriu pentru personal la orice activitate cu câinii, cu păstrarea înregistrărilor minimum 120 de zile) și art. 13⁸ (CCTV permanent în toate adăposturile, publice sau private, transmis în direct pe site-ul propriu), ambele cu amendă de 50.000–100.000 lei, iar amenda pentru împiedicarea ONG-urilor urcă de la 10.000–20.000 la 50.000–100.000 lei. „Aplicarea graduală” și costurile „minime” din expunere nu se regăsesc în text: lipsesc termenul de tranziție, sursa de finanțare și durata maximă de păstrare a imaginilor.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile",
-      "Angajați & HR",
       "Agricultură & Mediu",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Angajați & HR",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. unic pct. 4 (art. 14 alin. (1) lit. b¹)",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 112718,
+      "sourceEndMarker": "SF-0DC2BFC9",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Bodycam, livestream 24/7 și amenzi de 100.000 lei pentru adăposturile de câini",
+      "verdictShort": "Intenția de transparență și protecție a animalelor este legitimă, dar textul conține defecte grave: impune livestream public permanent incompatibil cu GDPR, amenzi uriașe aplicabile la 3 zile de la publicare fără termen de tranziție și vizite inopinate nereglementate inclusiv în adăposturi private independente.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul previne abuzurile asupra câinilor fără stăpân și crește încrederea publică prin introducerea de camere bodycam, supraveghere video în adăposturi și vizite inopinate ale ONG-urilor acreditate, cu costuri minime și aplicare graduală.",
+      "realityCheck": "În realitate, legea nu conține niciun termen de tranziție, astfel că la 3 zile de la publicare toți operatorii publici și privați fără bodycam-uri, camere în toate spațiile, site cu livestream 24/7 și stocare de minim 120 de zile riscă amenzi de 50.000–100.000 lei. În plus, obligația de transmisie live pe internet din căile de acces și sălile medicale încalcă protecția datelor angajaților și vizitatorilor, iar vizitele inopinate se extind fără reguli clare și asupra adăposturilor private care nu au parteneriate cu primăriile.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. 13⁸ alin. (2) și (3) — Livestream 24/7 pe site propriu și stocare minimă de 120 de zile: impune transmiterea în direct pe internet din căile de acces, spațiile de tratament și sălile medicale și păstrarea imaginilor minim 120 de zile (fără plafon maxim), expunând public angajații și vizitatorii în contradicție cu GDPR și obligând la predarea filmărilor către ONG-uri fără procedură de protecție a datelor.",
+        "Lipsa dispozițiilor tranzitorii: deși Expunerea de motive promite aplicare graduală, legea nu prevede niciun termen de grație pentru achiziții publice, instalare IT sau emiterea ordinului ANSVSA de acreditare; obligațiile și amenzile intră în vigoare la 3 zile de la publicarea în Monitorul Oficial.",
+        "Art. 14 alin. (1) lit. b¹) și d) — Sancțiuni disproporționate și neclare: amenda de 50.000–100.000 lei este de 5 ori mai mare decât sancțiunile în vigoare pentru condiții improprii sau împiedicarea accesului ONG (10.000–20.000 lei), se aplică la pachet pentru orice defecțiune tehnică și, coroborată cu art. 13⁷ alin. (1), poate viza direct angajații persoane fizice („personalul operatorilor”).",
+        "Art. 11 alin. (2) și (4) — Vizite inopinate fără limite și extinse la adăposturi private independente: spre deosebire de alin. (3) (fostul alin. 2 în vigoare), care vizează doar adăposturile private în parteneriat cu consiliile locale, noul alin. (2) acoperă toate adăposturile private, fără reguli legale privind programul, frecvența sau numărul vizitatorilor, orice condiționare în afara biosecurității fiind sancționată cu 50.000–100.000 lei.",
+        "Art. 13⁷ alin. (1) — Supraveghere audio-video neîntreruptă cu sferă vagă: obligația de purtare a bodycam-ului vizează inclusiv „adăpostirea” și „orice altă activitate care implică câinii fără stăpân”, generând monitorizare audio-video continuă a angajaților și a cetățenilor care vin la adopție/revendicare."
+      ],
+      "blindSpotsCaught": "Există o ruptură majoră între Expunerea de motive („aplicare graduală”, „costuri minime”) și textul normativ, care nu are niciun articol tranzitoriu și aruncă imediat toți operatorii în ilegalitate. Subtil, art. 11 alin. (2) și art. 13⁸ extind obligațiile de vizite inopinate și livestream 24/7 la adăposturile private independente (inclusiv caritabile, fără bani publici), spre deosebire de actualul art. 11 care vizează doar adăposturile private în parteneriat cu consiliile locale. De asemenea, partea introductivă a articolului unic menționează doar „se completează” (deși pct. 1 și 5 modifică articole), iar formula de atestare indică lege organică (art. 76 alin. 1) deși nu se modifică infracțiunile din art. 14 alin. (2).",
+      "constitutionalityNote": "Proiectul ridică riscuri serioase față de Art. 1 alin. (5) (calitatea și previzibilitatea legii — formule vagi precum „orice altă activitate”, lipsa procedurii legale pentru vizitele inopinate și a termenului pentru ordinul ANSVSA, neclaritatea subiectului contravenției și amendă unică nediferențiată), Art. 26 (viața intimă și privată, afectată de livestream-ul public și înregistrarea audio continuă), Art. 44 și Art. 53 (ingerință neîngrădită procedural pe proprietatea adăposturilor private independente și sancțiuni contravenționale disproporționate), Art. 78 (obligații tehnic imposibile în 3 zile) și Art. 138 alin. (5) (cheltuieli substanțiale de infrastructură IT și echipamente impuse bugetelor locale fără evaluare financiară reală).",
+      "euLawNote": "Principalul conflict cu dreptul UE vizează Regulamentul (UE) 2016/679 (GDPR) și Art. 7–8 din Carta Drepturilor Fundamentale a UE: transmiterea live publică pe internet a spațiilor de lucru și a căilor de acces, înregistrarea audio continuă a angajaților și a cetățenilor, stocarea minimă de 120 de zile fără durată maximă și predarea filmărilor către entități private (ONG) fără garanții încalcă principiile proporționalității, minimizării datelor și limitării stocării (Art. 5 și 6 GDPR), mențiunea formală „cu respectarea legislației privind protecția datelor” neputând salva o obligație structural incompatibilă. Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt direct incidente, întrucât textul nu reglementează accesul la o profesie reglementată și nici standarde tehnice de produs sau servicii comerciale ale societății informaționale.",
+      "senatForm": {
+        "articleRef": "Art. 13^8, Art. 14 și introducere Art. II",
+        "proposalContent": "Eliminați transmisia live pe site din art. 13^8 alin. (2), stabiliți stocare de max. 60 zile și accesul ONG la filmări doar cu respectarea GDPR. La art. 14, sancționați operatorii gradual (10.000-50.000 lei), nu angajații. Introduceți Art. II cu termen de 12 luni pentru dotare și 60 zile pentru ordinul ANSVSA.",
+        "argumentation": "Livestream-ul 24/7 cu angajați și vizitatori și stocarea minimă de 120 zile fără plafon maxim încalcă GDPR (Reg. UE 2016/679) și art. 26 din Constituție. Lipsa unui termen de tranziție expune toate adăposturile la amenzi de 50.000-100.000 lei la 3 zile de la publicare, contrar aplicării graduale invocate în expunerea de motive.",
+        "otherComments": "Corelați art. 11 alin. (2) cu alin. (3) pentru adăposturile private fără contract cu primăriile și fixați în lege reguli clare (program, siguranță) pentru vizitele inopinate. Corectați partea introductivă („se modifică și se completează”) și evaluați impactul bugetar local (art. 138 alin. 5 Constituție)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +175,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:47:48.394Z",
+      "replacedAt": "2026-11-30T17:05:39.148Z",
       "reasons": [
         "reluare"
       ]

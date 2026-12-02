@@ -2,7 +2,7 @@
   "billId": "PL-x 511/2026",
   "slug": "plx-511-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:33:03.452Z",
+  "updatedAt": "2026-11-30T20:12:51.202Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Reguli unice pentru cine are acces la ce în aplicațiile statului",
     "summaryTlDr": "Ideea e bună și necesară: drepturi de acces pe roluri, revocare imediată și jurnalizare în aplicațiile statului. Textul e însă scris în grabă. Nu spune cine operează registrele și mecanismul național, nu are etapizarea promisă și amendează funcționari pentru termene care nu există. Riscul real e o lege greu de aplicat, nu un abuz asupra cetățenilor.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "IT & AI",
       "Angajați & HR",
-      "Justiție & Drepturi Civile",
-      "Toți cetățenii"
+      "Sănătate & Educație",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 22 și art. 23 (intrare în vigoare)",
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 103535,
+      "sourceEndMarker": "SF-A749B859",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Acces centralizat în sistemele statului: idee bună, dar lege incompletă și cu risc de blocaj",
+      "verdictShort": "Obiectivul de a pune ordine în conturile și rolurile digitale ale funcționarilor este legitim, însă textul adoptat de Senat este o lege-cadru neterminată, plină de vicii de redactare și capcane operaționale. Fără rescriere la comisii, proiectul riscă să blocheze legal accesul la aplicațiile publice și să cadă la Curtea Constituțională.",
+      "initiatorClaim": "Inițiatorii propun un cadru unitar pentru guvernanța digitală a statului, separând autentificarea de autorizarea pe roluri prin trei registre naționale (RUIP, ODN, RFROD) și implementare etapizată, pentru a elimina conturile neactualizate și digitalizarea fragmentată.",
+      "realityCheck": "În realitate, legea nu conține implementarea etapizată promisă în Expunerea de motive, ci impune accesul «exclusiv» prin noul mecanism național la 180 de zile de la publicare, în timp ce normele metodologice abia urmează să fie adoptate cu 90 de zile după intrarea în vigoare. Proiectul trimite aproape toate regulile esențiale la hotărâri de Guvern, nu desemnează administratorul tehnic al registrelor, ignoră ADR și Legea interoperabilității nr. 242/2022 și instituie amenzi pentru termene care nu există în lege.",
+      "affectedGroups": [
+        "IT & AI",
+        "Angajați & HR",
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Capcană temporală cu risc de blocaj (Art. 14 alin. 2, Art. 16, Art. 22, Art. 23): legea intră în vigoare la 180 de zile de la publicare și impune accesul «exclusiv» prin mecanismul național de autorizare, dar Guvernul are 90 de zile de la intrarea în vigoare să adopte normele metodologice, fără nicio perioadă tranzitorie.",
+        "Contravenții neconstituționale și inaplicabile (Art. 21 alin. 1 vs. Art. 7-12): sunt amendate (1.000-2.000 lei) neactualizările în RUIP, ODN și RFROD «în termenele prevăzute de prezenta lege», deși legea stabilește responsabil și termen (10 zile lucrătoare) exclusiv pentru RUIP, nu și pentru ODN sau RFROD.",
+        "Delegare legislativă în alb și dublare instituțională (Art. 5, Art. 12, Art. 15, Art. 18, Art. 20): nu se precizează cine construiește și administrează tehnic registrele, sunt ignorate ADR, ANFP și Legea nr. 242/2022, iar durata păstrării jurnalelor de acces (date personale) este lăsată integral la o HG.",
+        "Erori grave de redactare rămase în textul venit de la Senat: lipsește complet Art. 17, lipsește Art. 13 alin. (2), Art. 7 alin. (2) face o trimitere circulară la propriul alineat («obligației prevăzute la alin. 2»), iar Art. 15 alin. (1) menționează un registru inexistent («OFD» în loc de «ODN»).",
+        "Extindere neclară a sferei de aplicare (Art. 1 alin. 2 vs. Art. 4 lit. e): definiția «entităților publice» de la Art. 4 lit. e include și entitățile aflate «în administrarea» sau «controlul» autorităților, putând supune companii de stat, regii, spitale și autorități autonome controlului și sancțiunilor SGG."
+      ],
+      "blindSpotsCaught": "Expunerea de motive (pct. 7) susține fals că proiectul «nu prelucrează date personale», deși Art. 18 impune jurnalizarea cu marcă temporală și identificarea persoanelor fizice pentru fiecare operațiune administrativă — o prelucrare clară de date personale sub GDPR. În plus, obligativitatea accesului «exclusiv» prin mecanismul național (Art. 14 alin. 2) fără garanții de reziliență creează un punct unic de eșec cibernetic (SPOF) pentru întreaga administrație publică.",
+      "constitutionalityNote": "Vulnerabilități serioase pe Art. 1 alin. (5) din Constituție (claritate și previzibilitate): sancțiuni contravenționale pentru termene inexistente (Art. 21), erori de numerotare/trimitere (Art. 7 alin. 2, Art. 15, lipsa Art. 17) și delegare excesivă către HG pentru elemente esențiale (regimul rolurilor, proceduri de autorizare, durata stocării logurilor — incident și pe Art. 26 privind viața privată). Supunerea nediferențiată a tuturor «entităților publice» coordonării, auditului și sancțiunilor SGG (organ guvernamental) ridică probleme pe separația puterilor (Art. 1 alin. 4 — față de instanțe, Parlament, autorități autonome) și pe autonomia locală (Art. 120). Costurile majore de dezvoltare și integrare IT nu au sursă de finanțare indicată (Art. 138 alin. 5).",
+      "euLawNote": "Pe GDPR (Regulamentul UE 2016/679), lăsarea duratei de păstrare a jurnalelor nominale (Art. 18 alin. 2) exclusiv la o HG, fără criterii legale de proporționalitate, încalcă principiul limitării stocării (art. 5 și art. 6 alin. 3 GDPR). Proiectul ignoră Regulamentul (UE) 2024/903 (Interoperable Europe Act, direct aplicabil) și corelarea cu portofelul european de identitate digitală eIDAS 2.0 (Regulamentul UE 2024/1183), iar centralizarea accesului necesită aliniere la cerințele de reziliență din Directiva NIS2 (UE) 2022/2555. Directiva (UE) 2018/958 (profesii reglementate) nu este incidentă, iar Directiva (UE) 2015/1535 (TRIS) nu impune notificare pentru legea-cadru privind organizarea internă a statului, dar viitoarele specificații tehnice obligatorii din norme (Art. 16) trebuie să evite bariere anticoncurențiale pentru furnizorii IT pe piața unică.",
+      "senatForm": {
+        "articleRef": "Art. 21, Art. 22 și Art. 23",
+        "proposalContent": "Art. 22: normele metodologice se aprobă în 90 de zile de la publicarea legii (nu de la intrarea în vigoare). Art. 23: se introduc termene tranzitorii etapizate pentru integrarea aplicațiilor și accesul exclusiv (Art. 14 alin. 2). Art. 21 alin. (1): sancțiunile se aplică doar după stabilirea în lege a termenelor și responsabililor pentru ODN și RFROD.",
+        "argumentation": "Forma actuală produce un blocaj: legea intră în vigoare cu 90 de zile înaintea normelor, impunând imediat accesul exclusiv (Art. 14 alin. 2) fără etapizarea promisă în Expunerea de motive. În plus, Art. 21 încalcă art. 1 alin. (5) din Constituție, sancționând nerespectarea unor termene care nu există în lege pentru ODN și RFROD.",
+        "otherComments": "Corectați și erorile de redactare: lipsesc Art. 17 și Art. 13 alin. (2), Art. 7 alin. (2) face trimitere circulară la sine, iar Art. 15 alin. (1) scrie «OFD» în loc de «ODN». Clarificați corelarea cu ADR și Legea 242/2022, durata stocării logurilor (Art. 18, GDPR) și exceptarea autorităților constituționale autonome de sub controlul SGG."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +179,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:33:03.452Z",
+      "replacedAt": "2026-11-30T20:12:51.202Z",
       "reasons": [
         "reluare"
       ]

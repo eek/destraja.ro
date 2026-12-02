@@ -2,7 +2,7 @@
   "billId": "PL-x 655/2026",
   "slug": "plx-655-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:57:22.559Z",
+  "updatedAt": "2026-11-30T23:58:35.434Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "f206407256eead7d"
   },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "Poliția poate amenda vânzarea de lucrări de licență și fără cererea universității",
     "summaryTlDr": "Corecție utilă și punctuală. Poliția va putea amenda comerțul cu lucrări de licență și disertație din oficiu sau la sesizarea oricui, fără să mai aștepte cererea motivată a universității. Proiectul nu creează fapte sau amenzi noi, ci revine la regula obișnuită din dreptul contravențional.",
@@ -53,8 +53,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 59095,
+      "sourceEndMarker": "SF-DAB9BEA4",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Poliția poate amenda din oficiu sau la sesizarea oricui traficul de lucrări de licență",
+      "verdictShort": "Este o corecție procedurală utilă și coerentă cu dreptul contravențional, care elimină un blocaj real al legii din 2023 fără a introduce fapte noi sau sancțiuni suplimentare. Singurele rezerve țin de formularea ușor imprecisă și de faptul că facilitează declanșarea unor amenzi deja existente extrem de dure (100.000-200.000 lei) și a blocării de site-uri fără filtrul universităților.",
+      "initiatorClaim": "Inițiatorii susțin că piața online a lucrărilor de licență, disertație și doctorat prosperă deoarece poliția poate interveni în prezent doar la solicitarea motivată a unei universități. Ei vor să permită autosesizarea poliției și sesizările din partea oricărei persoane fizice sau juridice pentru o reacție rapidă.",
+      "realityCheck": "Proiectul modifică exclusiv art. 259 alin. (6) din Legea nr. 199/2023, înlocuind condiția „solicitării motivate a instituției de învățământ superior” cu „solicitarea oricărei persoane fizice sau juridice de drept public sau drept privat, precum și din oficiu”. Nu modifică faptele sancționate, cuantumul amenzilor și nici procedura de blocare a site-urilor prin ANCOM, care sunt deja în vigoare; efectul real este însă activarea mult mai facilă a acestor sancțiuni severe, inclusiv pentru programele educaționale neautorizate de ARACIS (alin. 4), pe care expunerea de motive nici nu le menționează.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Eliminarea blocajului procedural (Art. unic / art. 259 alin. 6): În legea actuală, poliția nu poate sancționa anunțuri publice evidente de vânzare a lucrărilor fără o cerere motivată a unei universități; proiectul aliniază procedura la regula generală din OG nr. 2/2001 (sesizare și autosesizare din oficiu).",
+        "Efect colateral pozitiv nedeclarat asupra alin. (4): Deși expunerea de motive vorbește doar de traficul de lucrări (alin. 2-3), art. 259 alin. (6) se aplică tuturor faptelor din alin. (5), inclusiv organizării de activități de formare fără autorizare ARACIS (alin. 4), unde până acum nici măcar ARACIS sau Ministerul Educației nu puteau sesiza direct poliția.",
+        "Activarea mai ușoară a unor sancțiuni deja foarte dure: Legea în vigoare prevede amenzi de 100.000-200.000 lei inclusiv pentru cumpărători sau pentru „punerea la dispoziție cu orice titlu” (alin. 2-3) și blocarea site-urilor prin ANCOM fără efect suspensiv al contestației (alin. 7-12); dispariția filtrului academic crește responsabilitatea poliției de a nu sancționa abuziv sesizări șicanatorii."
+      ],
+      "blindSpotsCaught": "Proiectul folosește sintagma „la solicitarea oricărei persoane” în loc de „la sesizarea”, termenul corect în dreptul contravențional (o persoană sesizează o posibilă faptă, nu obligă prin „solicitare” constatarea ei), și păstrează formula vagă din legea actuală privind polițiștii „care au competențe în domeniu”, fără a indica structura exactă din MAI abilitată să evalueze chestiuni academice sau autorizări ARACIS.",
+      "constitutionalityNote": "Proiectul respectă procedura de adoptare ca lege organică (art. 73 alin. 3 lit. n și art. 76 alin. 1 din Constituție, modificând Legea învățământului superior nr. 199/2023) și nu ridică probleme majore de neconstituționalitate. Din perspectiva art. 1 alin. (5) privind calitatea și previzibilitatea legii, se recomandă înlocuirea expresiei „la solicitarea” cu „la sesizarea” și clarificarea competenței agenților MAI („anume desemnați”), pentru a evita interpretări neunitare.",
+      "euLawNote": "Proiectul nu reglementează accesul la profesii reglementate (Directiva (UE) 2018/958 nu este incidentă) și nu introduce reguli tehnice noi privind serviciile societății informaționale care să impună notificare TRIS (Directiva (UE) 2015/1535). Totuși, prin facilitarea constatării contravenției de la alin. (2), proiectul va crește în practică frecvența ordinelor de blocare a conținutului și domeniilor prin ANCOM prevăzute deja la alin. (7)-(12), mecanism care trebuie aplicat cu respectarea strictă a garanțiilor privind ordinele de acțiune împotriva conținutului ilegal din Regulamentul (UE) 2022/2065 (Digital Services Act - art. 9).",
+      "senatForm": {
+        "articleRef": "Art. 259 alin. (6) din Legea nr. 199/2023",
+        "proposalContent": "(6) Constatarea contravenției și aplicarea amenzilor prevăzute la alin. (5) se fac de către polițiștii anume desemnați din cadrul MAI, din oficiu sau la sesizarea oricărei persoane fizice ori juridice, de drept public sau privat. Pentru alin. (4), poliția poate solicita punctul de vedere al ARACIS.",
+        "argumentation": "Termenul „sesizarea” este adecvat dreptului contravențional (OG 2/2001), evitând ideea că o „solicitare” obligă la sancționare. Formula „polițiști anume desemnați” este mai clară decât „care au competențe în domeniu” (art. 1 alin. 5 Constituție), iar consultarea ARACIS previne erori la aplicarea alin. (4).",
+        "otherComments": "Proiectul corectează un blocaj real, dar lasă neschimbate amenzile foarte mari din legea actuală (100.000-200.000 lei inclusiv pentru studenți sau oferirea gratuită) și blocarea site-urilor fără efect suspensiv (alin. 7-12). Comisia ar putea evalua corelarea cu Regulamentul (UE) 2022/2065 (DSA) și diferențierea sancțiunilor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +167,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:57:22.559Z",
+      "replacedAt": "2026-11-30T23:58:35.434Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 307/2026",
   "slug": "plx-307-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:59:02.325Z",
+  "updatedAt": "2026-11-30T17:26:56.039Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "70b97b746e13058a"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Reguli mai blânde pentru comercianții de carburanți, mai stricte la vânzarea părților din SRL-urile cu datorii",
     "summaryTlDr": "O ordonanță în mare parte reparatorie: îndulcește regulile dure din OUG 89/2025 pentru comerțul cu carburanți, alcool și tutun și dă firmelor timp să se autorizeze. Problemele vin din două articole scurte. Primul face ca orice cesiune de părți dintr-un SRL cu restanțe, chiar de 1%, să ceară garanții pentru toate datoriile firmei. Al doilea suspendă dreptul de a-ți afla clasa de risc fiscal.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
-      "Agricultură & Mediu",
-      "Justiție & Drepturi Civile"
+      "Justiție & Drepturi Civile",
+      "Agricultură & Mediu"
     ],
     "senatForm": {
       "articleRef": "Art. I – art. V alin. (1) din Legea nr. 239/2025",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 90824,
+      "sourceEndMarker": "SF-891D7662",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Corecții utile la accize și RO e-TVA, dar blocaj la vânzarea părților sociale minoritare și opacitate pe riscul fiscal",
+      "verdictShort": "OUG nr. 13/2026 repară mai multe erori grave din OUG nr. 89/2025 și elimină notificările redundante RO e-TVA, dar strecoară două măsuri problematice: blochează cesiunea părților sociale pentru orice asociat SRL (inclusiv minoritar) dacă firma are datorii fiscale și suspendă până în 2027 dreptul contribuabililor de a-și afla clasa de risc fiscal.",
+      "initiatorClaim": "Guvernul susține că vrea să prevină fuga din firmele cu datorii a asociaților care dețin controlul, să facă aplicabile noile reguli privind accizele și să asigure continuitatea pieței energetice fără a penaliza firmele corecte.",
+      "realityCheck": "Deși elimină notificările RO e-TVA, corectează criterii absurde de risc fiscal la accize și scade garanțiile pentru GPL și păcură, Art. I elimină tocmai limita „asociatului care deține controlul” invocată în preambul, blocând orice cesiune de părți sociale (chiar și 1%) fără garanții pentru toate datoriile firmei și acordul ANAF. În paralel, Art. V suspendă un drept deja în vigoare de la 1 ianuarie 2026 — accesul contribuabilului la propria clasă de risc fiscal — doar pentru că ANAF nu a finalizat digitalizarea în peste trei ani, iar Art. II pct. 16 păstrează bariere de 5 milioane lei inclusiv pentru angrosiștii de carburanți fără depozitare.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. I (modifică art. V din Legea 239/2025): elimină referința la „asociatul care deține controlul”, astfel încât orice asociat minoritar dintr-un SRL cu datorii fiscale nu își mai poate cesiona părțile sociale fără ca firma sau cumpărătorul să garanteze integral datoriile fiscale ale societății și să obțină acordul ANAF; ONRC verifică certificatul fiscal la fiecare cesiune.",
+        "Art. V: suspendă până la 31 decembrie 2026 aplicarea art. 7 alin. (10) din Codul de procedură fiscală (intrat în vigoare la 1 ianuarie 2026), privând contribuabilii de dreptul de a-și cunoaște clasa de risc fiscal exact când acest risc atrage garanții și restricții severe.",
+        "Art. II pct. 16 (art. 435 alin. 3^14–3^15 Cod fiscal): reduce garanția pentru GPL și păcură la 250.000 lei, dar menține obligația de 2,5 mil. lei garanție plus 2,5 mil. lei active corporale fixe în proprietate chiar și pentru angrosiștii de carburanți fără depozitare și impune reîntregirea garanției la nivelul unui prejudiciu evaluat administrativ doar pe baza unor „indicii ale săvârșirii unei infracțiuni”.",
+        "Art. II pct. 7–8, 12–13, 17, Art. III și Art. IV (măsuri pozitive): abrogă notificarea de conformare RO e-TVA (OUG 70/2024), elimină încadrarea automată la risc fiscal a firmelor autorizate în ultimele 12 luni, relaxează întârzierea declarațiilor de impunere de la 5 la 15 zile, scutește micii producători de vinuri liniștite de atestat angro pentru producția proprie și acordă o perioadă tranzitorie de 30 de zile (31 martie – 30 aprilie 2026)."
+      ],
+      "blindSpotsCaught": "Există o contradicție directă între preambulul OUG (care justifică măsura doar pentru ieșirea din firmă a „asociatului care deține controlul”) și Art. I, care extinde restricția la toți asociații SRL. Mai mult, abrogările din RO e-TVA (Art. IV) și suspendarea transparenței riscului fiscal (Art. V) nu sunt menționate absolut deloc în preambulul OUG, iar la Art. II pct. 10 (art. 369 alin. 4^1) decizia de revocare a autorizației pentru micii producători de vin/bere/distilerii se consideră comunicată chiar în ziua afișării pe ușă, fără termen de grație. Secțiunea 4 a expunerii de motive (impactul bugetar) este lăsată complet goală.",
+      "constitutionalityNote": "Vulnerabilități serioase pe art. 115 alin. (4) (lipsa motivării situației extraordinare în preambul pentru Art. IV și Art. V; neputința administrativă a ANAF de a implementa SPV din 2022 până în 2026 nu constituie urgență constituțională), art. 44, 45 și 53 (îngrădire disproporționată a dreptului de dispoziție al asociaților minoritari fără control în SRL), precum și art. 1 alin. (5) și art. 23 alin. (11) (lipsa de previzibilitate și afectarea prezumției de nevinovăție în obligația de majorare a garanției la simple „indicii ale săvârșirii unei infracțiuni”, fără control judecătoresc). Art. VII derogă din nou de la principiul predictibilității fiscale (art. 4 Cod fiscal).",
+      "euLawNote": "Directiva (UE) 2015/1535 (TRIS) nu este incidentă (măsuri fiscale, iar abrogarea notificărilor RO e-TVA elimină obligații digitale), iar Directiva (UE) 2018/958 nu se aplică direct întrucât nu sunt reglementate profesii liberale. Însă din perspectiva pieței unice (art. 49 TFUE, Directiva 2006/123/CE și Directiva 2020/262 privind accizele), cerința din Art. II pct. 16 ca inclusiv angrosiștii de carburanți fără depozitare să dețină în proprietate active corporale fixe de 2,5 mil. lei (pe lângă garanția de 2,5 mil. lei) ridică probleme serioase de proporționalitate și riscă eliminarea IMM-urilor, fără ca expunerea de motive să evalueze impactul concurențial (marcat eronat „Nu este cazul”).",
+      "senatForm": {
+        "articleRef": "Art. I și Art. V din OUG nr. 13/2026",
+        "proposalContent": "La art. I, menținerea sintagmei «asociatului care deține controlul» la art. V alin. (1) din Legea 239/2025, pentru a nu bloca cesiunile minoritare. Eliminarea art. V din OUG 13/2026, astfel încât contribuabilii să păstreze dreptul de a-și afla clasa de risc fiscal (art. 7 alin. 10 CPF).",
+        "argumentation": "Un asociat minoritar fără control nu poate fi obligat să garanteze toate datoriile firmei ca să-și vândă părțile sociale (art. 44, 53 Constituție; contrazice preambulul OUG). Suspendarea art. 7 alin. (10) CPF elimină transparența exact când riscul fiscal aduce sancțiuni dure și nu are urgența motivată în preambul (art. 115 alin. 4).",
+        "otherComments": "Recomandăm și revizuirea art. II pct. 16 (art. 435 alin. 3^14-3^15 Cod fiscal): cerința de active fixe de 2,5 mil. lei pentru angrosiștii fără depozitare e disproporționată, iar majorarea garanției la simple «indicii de infracțiune», fără control judecătoresc, vulnerabilizează prezumția de nevinovăție și dreptul de proprietate."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -150,7 +179,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:59:02.325Z",
+      "replacedAt": "2026-11-30T17:26:56.039Z",
       "reasons": [
         "metoda"
       ]

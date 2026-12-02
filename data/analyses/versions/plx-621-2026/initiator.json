@@ -2,7 +2,7 @@
   "billId": "PL-x 621/2026",
   "slug": "plx-621-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:12:56.937Z",
+  "updatedAt": "2026-11-30T23:26:36.810Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -38,7 +38,8 @@
     "initiatorClaim": "Inițiatorii spun că sistemul național de decorații nu are o distincție dedicată celor care apără identitatea și drepturile românilor din afara granițelor. Vor să-i onoreze printr-o medalie care poartă numele lui Ilie Ilașcu, deținut nouă ani de autoritățile separatiste din Transnistria.",
     "realityCheck": "Legea creează o medalie civilă, conferită prin decret prezidențial după criteriile largi de la art. 2. Aproape tot restul (model, propuneri, criterii, retragere) rămâne pe seama unei hotărâri de Guvern, care trebuie adoptată în 90 de zile. Medalia nu aduce bani, pensii sau alte drepturi materiale și nu obligă pe nimeni la nimic. Expunerea de motive descrie însă o variantă mai elaborată, cu nominalizări motivate de autorități publice și cu străini și persoane juridice eligibili explicit, iar aceasta nu se regăsește în cele 6 articole.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile"
+      "Justiție & Drepturi Civile",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. 5",
@@ -50,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 51274,
+      "sourceEndMarker": "SF-7A50C0C5",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Crearea unei decorații onorifice civile numite Medalia «Ilie Ilașcu»",
+      "verdictShort": "Un proiect pur simbolic și benign, fără taxe, obligații sau beneficii materiale ascunse. Singurele slăbiciuni sunt de tehnică legislativă: un articol pare să fi dispărut față de Expunerea de motive, iar reguli esențiale sunt pasate Guvernului prin hotărâre.",
+      "initiatorClaim": "Inițiatorii susțin că sistemul actual de decorații nu are o distincție dedicată apărării identității românești din afara granițelor și propun o medalie onorifică pentru cei care promovează limba, cultura, drepturile comunităților românești și curajul civic în fața persecuțiilor.",
+      "realityCheck": "Legea produce exclusiv efecte onorifice: instituie o medalie civilă conferită prin decret de Președintele României, fără pensii speciale, indemnizații sau sarcini birocratice pentru cetățeni și companii. În formă actuală, textul este însă incomplet față de Expunerea de motive — nu stabilește cine face propunerile, nu clarifică dacă sunt eligibile persoanele juridice ori cetățenii străini și lasă reguli de fond (inclusiv retragerea) la latitudinea unei hotărâri de Guvern.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 1–4 instituie o decorație strict civilă și simbolică, conferită prin decret prezidențial; proiectul nu conține alocații financiare, privilegii fiscale, monopoluri sau obligații pentru cetățeni ori mediul de afaceri.",
+        "Art. 5 deleagă excesiv către Guvern (prin HG, în 90 de zile) nu doar designul medaliei, ci și procedurile de nominalizare, criteriile de acordare și cazurile de retragere, fără avizul Administrației Prezidențiale (Cancelaria Ordinelor) și dublând regimul din Legea nr. 29/2000.",
+        "Discrepanțe clare între Expunerea de motive și textul propus: motivarea trimite decalat la art. 4, 6 și 7 (în text fiind art. 3, 5 și 6), invocă «instituțiile menționate în lege» (absente din text) și promite eligibilitatea cetățenilor străini și a persoanelor juridice, în timp ce Art. 2 menționează generic doar «persoanelor»."
+      ],
+      "blindSpotsCaught": "Între varianta descrisă în Expunerea de motive și textul efectiv depus lipsește un articol întreg (toate trimiterile din motivare sunt decalate cu +1 și fac referire la autorități de nominalizare și categorii de beneficiari care nu există în lege). În plus, Art. 6 trimite generic la completarea cu Legea nr. 29/2000 fără a o modifica pentru a fixa rangul medaliei în ierarhia națională, contingentul anual sau finanțarea confecționării însemnelor.",
+      "constitutionalityNote": "Obiectul legii respectă art. 94 lit. a) din Constituție (Președintele conferă decorații), iar caracterul pur onorific exclude riscul de afectare a drepturilor fundamentale. Există însă vulnerabilități punctuale pe art. 1 alin. (5) (claritate și previzibilitate) și pe raportul dintre autorități: Art. 5 lasă prin simplă hotărâre de Guvern stabilirea criteriilor de acordare, a procedurii de propunere și a cazurilor de retragere, elemente pe care Legea nr. 29/2000 le reglementează la nivel de lege.",
+      "euLawNote": "Nu intră în domeniul de aplicare al dreptului Uniunii Europene: sistemul național de decorații este un atribut exclusiv al statului membru. Proiectul nu vizează servicii digitale sau reglementări tehnice (Directiva (UE) 2015/1535 – TRIS nu este incidentă), nu impune restricții profesiilor reglementate (Directiva (UE) 2018/958 nu se aplică) și nu afectează piața unică ori concurența.",
+      "senatForm": {
+        "articleRef": "Art. 5",
+        "proposalContent": "În termen de 90 de zile de la intrarea în vigoare a legii, Guvernul aprobă prin hotărâre, cu avizul Cancelariei Ordinelor, descrierea și modelul Medaliei «Ilie Ilașcu». Propunerile, conferirea și retragerea medaliei se realizează conform Legii nr. 29/2000.",
+        "argumentation": "Lăsarea criteriilor de acordare, a procedurii de propunere și a cazurilor de retragere la discreția unei hotărâri de Guvern vulnerabilizează legea sub art. 1 alin. (5) și art. 94 lit. a) din Constituție și creează paralelism cu Legea nr. 29/2000. Avizul Cancelariei Ordinelor asigură integrarea coerentă în sistemul național de decorații.",
+        "otherComments": "Se recomandă și clarificarea la Art. 2 dacă medalia poate fi conferită și cetățenilor străini sau persoanelor juridice (aspecte menționate în Expunerea de motive, dar absente din lege), precum și corelarea numerotării articolelor cu modificarea corespunzătoare a Legii nr. 29/2000 privind ierarhia decorațiilor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -131,7 +159,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:12:56.937Z",
+      "replacedAt": "2026-11-30T23:26:36.810Z",
       "reasons": [
         "reluare"
       ]

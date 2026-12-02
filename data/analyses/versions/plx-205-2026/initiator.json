@@ -2,7 +2,7 @@
   "billId": "PL-x 205/2026",
   "slug": "plx-205-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:46:50.385Z",
+  "updatedAt": "2026-11-30T19:19:01.723Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "3292c03d7e447740"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Bani de la stat și de la primării pentru asociațiile de presă sportivă",
     "summaryTlDr": "Proiectul deschide bugetul de stat și bugetele locale pentru asociațiile de presă sportivă, dar nu pune nicio regulă care să țină banii publici departe de conținutul editorial. În plus, rescrie greșit numele Comitetului Olimpic și Sportiv Român, o eroare care trebuie corectată în comisie.",
@@ -39,8 +39,9 @@
     "realityCheck": "Articolul unic adaugă la art. 69 alin. (1) asociațiile de presă sportivă de utilitate publică printre cei care pot primi sume de la buget, prin contracte cu ministerul sau cu primăriile. Banii pot merge spre programe sportive și, ca noutate, spre „promovarea sportului”. Legea nu spune cum se aleg beneficiarii, ce anume se finanțează și cum e protejată independența editorială, iar expunerea de motive descrie aceste asociații chiar ca pe un „canal” pentru mesajele autorităților și pentru programele guvernamentale. În trecere, textul înlocuiește denumirea în vigoare „Comitetul Olimpic și Sportiv Român” cu denumirea veche „Comitetul Olimpic Român”.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
-      "Toți cetățenii",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Sănătate & Educație",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. unic – art. 69 alin. (1) din Legea 69/2000",
@@ -52,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 77579,
+      "sourceEndMarker": "SF-EAB4562C",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Bani de la stat și primării pentru asociațiile de presă sportivă de „utilitate publică”",
+      "verdictShort": "Proiectul deschide bugetele destinate sportului către contracte directe cu asociații de presă sportivă de utilitate publică, fără concursuri transparente și fără garanții de independență editorială. Pe lângă riscul de favorizare a unui cerc foarte restrâns de beneficiari și de finanțare a promovării instituționale, textul conține erori grave de redactare, inclusiv schimbarea greșită a denumirii COSR.",
+      "initiatorClaim": "Inițiatorii susțin că vor să recunoască oficial rolul presei sportive și să creeze un mecanism transparent de finanțare pentru promovarea sportului de masă, a juniorilor, a valorilor de fair-play și a formării tinerilor jurnaliști sportivi.",
+      "realityCheck": "În prezent, art. 69 alin. (1) din Legea nr. 69/2000 permite finanțarea de la buget doar pentru structurile sportive fără scop patrimonial, cluburile de la art. 18^1 alin. (2) și Comitetul Olimpic și Sportiv Român, exclusiv pentru „programe sportive”. Proiectul introduce în același coș bugetar asociațiile de presă sportivă cu statut de utilitate publică (acordat prin hotărâre de Guvern, deci accesibil în practică unui număr extrem de mic de entități) și adaugă obiectul vag „de promovare a sportului”, fără proceduri competitive, plafoane sau reguli împotriva publicității politice, deși chiar Expunerea de motive vorbește despre „diseminarea mesajelor privind politicile sportive și programele guvernamentale”.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Finanțare directă și necompetitivă pentru un cerc restrâns: Articolul unic permite încheierea de contracte directe între administrația centrală/locală și asociațiile de presă sportivă „de utilitate publică”, fără a impune concurs de proiecte, criterii obiective de selecție sau transparență, ceea ce avantajează de facto o singură sau foarte puține asociații recunoscute de Guvern.",
+        "Extindere vagă a cheltuielilor eligibile din banii de sport: Introducerea sintagmei nedefinite „și de promovare a sportului” la art. 69 alin. (1) se aplică tuturor beneficiarilor (inclusiv structurilor sportive) și riscă să redirecționeze fonduri publice limitate de la activitatea sportivă propriu-zisă către campanii de imagine și PR instituțional.",
+        "Eroare materială gravă și necorelare în Legea nr. 69/2000: Textul propus înlocuiește involuntar denumirea în vigoare „Comitetul Olimpic și Sportiv Român” cu vechea denumire „Comitetul Olimpic Român” și nu corelează modificarea cu alin. (2) (rămas nemodificat), care obligă ca toate contractele încheiate în baza alin. (1) să cuprindă „parametrii sportivi de realizat” — condiție imposibil de aplicat unei asociații de presă."
+      ],
+      "blindSpotsCaught": "Proiectul operează pe o versiune veche a textului legii și șterge din greșeală cuvintele „și Sportiv” din denumirea oficială a Comitetului Olimpic și Sportiv Român (COSR), creând o contradicție internă în Legea nr. 69/2000. În plus, deși Expunerea de motive se referă repetat la „asociațiile naționale de presă sportivă”, cuvântul „naționale” lipsește din textul normativ, iar alin. (2) nemodificat face practic inaplicabil contractul pentru presă prin cerința de „parametri sportivi de realizat”.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase față de art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), din cauza denumirii greșite a COSR, a lipsei definirii „programelor de promovare a sportului” și a necorelării cu art. 69 alin. (2). Există totodată un risc față de art. 30 (libertatea de exprimare și independența presei) și art. 16 alin. (1) (egalitatea în drepturi), prin crearea unei dependențe contractuale directe de autoritățile publice rezervate exclusiv entităților cu statut de utilitate publică. Deși formula permisivă „pot beneficia” atenuează o sancțiune automată pe art. 138 alin. (5), lipsa estimării impactului bugetar încalcă exigențele de tehnică legislativă.",
+      "euLawNote": "Proiectul intră în zonă de risc față de Regulamentul (UE) 2024/1083 privind libertatea mass-mediei (EMFA), care impune ca fondurile publice și contractele de promovare/comunicare alocate entităților media să respecte criterii transparente, obiective, proporționale și nediscriminatorii, prin proceduri deschise. În măsura în care asociațiile finanțate produc emisiuni, formate video și campanii media (cum sugerează Expunerea de motive), finanțarea selectivă poate ridica probleme de ajutor de stat (art. 107 TFUE) și distorsionare a concurenței față de redacțiile sportive private (IMM-uri). Directivele (UE) 2018/958 (profesii reglementate) și 2015/1535 (TRIS) nu sunt direct incidente.",
+      "senatForm": {
+        "articleRef": "Articol unic - art. 69 alin. (1) Legea 69/2000",
+        "proposalContent": "Eliminarea Articolului unic și menținerea formei în vigoare a art. 69 alin. (1) din Legea nr. 69/2000. Finanțarea proiectelor media și educaționale despre sport trebuie să rămână separată de fondurile destinate structurilor sportive și să se facă doar prin concursuri deschise, nediscriminatorii, accesibile tuturor organizațiilor media eligibile.",
+        "argumentation": "Alocarea directă de bani publici către asociații de presă de utilitate publică riscă să afecteze independența presei și creează un privilegiu pentru foarte puțini beneficiari. Lipsesc procedurile competitive cerute de Regulamentul (UE) 2024/1083 (EMFA), lipsesc criteriile de selecție, iar textul nu este corelat cu alin. (2) care cere parametri sportivi.",
+        "otherComments": "În subsidiar, dacă textul nu e respins, trebuie: 1) corectată eroarea care înlocuiește „Comitetul Olimpic și Sportiv Român” cu „Comitetul Olimpic Român”; 2) introduse selecția competitivă conform EMFA, plafonul bugetar și interdicția promovării politice; 3) corelat alin. (2) și depusă fișa financiară."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +172,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:46:50.385Z",
+      "replacedAt": "2026-11-30T19:19:01.723Z",
       "reasons": [
         "reluare"
       ]

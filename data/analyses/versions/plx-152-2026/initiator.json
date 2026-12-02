@@ -2,7 +2,7 @@
   "billId": "PL-x 152/2026",
   "slug": "plx-152-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:59:23.146Z",
+  "updatedAt": "2026-11-30T21:54:41.047Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,6 +39,7 @@
     "realityCheck": "Forma inițiatorului adaugă în Legea 95/2006 un art. 133¹. Acesta definește medicul curant și atribuțiile lui (alin. 1–2) și declară că medicii de „radiologie intervențională” și de „neurologie intervențională” sunt medici curanți (alin. 3); Ministerul Sănătății face norme în 60 de zile (art. II). Alin. (3) acordă însă statutul după specialitate, deși alin. (1) îl leagă de relația cu pacientul, iar blocajul invocat (cine poate prescrie și trimite în sistemul CNAS) ține de contractul-cadru și normele lui, pe care proiectul nu le modifică. Expunerea anunță în plus că ministerul ar putea cere cursuri sau examene suplimentare, deci normele ar putea restrânge ce acordă legea.",
     "affectedGroups": [
       "Sănătate & Educație",
+      "Toți cetățenii",
       "IMM & Antreprenori"
     ],
     "senatForm": {
@@ -51,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 70290,
+      "sourceEndMarker": "SF-514318EA",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Medicii de radiologie intervențională devin oficial medici curanți",
+      "verdictShort": "Inițiativă utilă și benignă pentru pacienți, menită să elimine drumurile inutile după trimiteri și prescripții, dar redactată neglijent. Comisia de sănătate trebuie să corecteze confuziile terminologice și să clarifice limitele normelor metodologice înainte de votul final.",
+      "initiatorClaim": "Inițiatorii susțin că medicii cu competențe de radiologie intervențională și neuroradiologie intervențională îngrijesc direct pacienții, dar nu pot prescrie proceduri deoarece specialitatea este încadrată ca paraclinică. Proiectul urmărește să definească noțiunea de medic curant și să îi includă expres în această categorie.",
+      "realityCheck": "În forma inițiatorului, proiectul introduce art. 133¹ în Legea nr. 95/2006 pentru a defini medicul curant și a acorda acest statut medicilor de radiologie intervențională și de „neurologie intervențională” (confundând specialitatea cu neuroradiologia intervențională). Deși scopul este pozitiv și nu introduce taxe sau sancțiuni, există o divergență majoră față de fișa oficială a Camerei (care indică modificarea art. 381 cu patru alineate, semn că Senatul a rescris structura), iar normele Ministerului Sănătății din Art. II ar putea introduce discreționar cursuri sau examene suplimentare.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 133¹ alin. (3) folosește sintagma „neurologie intervențională”, deși Expunerea de motive vizează expres „neuroradiologia intervențională” ca subcategorie a radiologiei paraclinice, creând risc de blocaj în aplicare.",
+        "Art. II împuternicește doar Ministerul Sănătății să emită norme în 60 de zile (omițând CNAS, deși motivarea o menționează), iar pct. 2.3 din Expunerea de motive sugerează că prin aceste norme secundare s-ar putea decide impunerea unor cursuri sau examene suplimentare.",
+        "Există o discrepanță între forma inițiatorului analizată (introducerea art. 133¹ cu 3 alineate) și fișa oficială a Camerei Deputaților (completarea art. 381 cu alin. (2¹)–(2⁴) și noțiunea de „medic curant intervenționist”), semn al unor modificări consistente la Senat.",
+        "Expunerea de motive este formală și contradictorie: secțiunea 5.1 declară „Nu este cazul” la măsuri normative de aplicare (contrazicând Art. II), lipsesc consultările cu Colegiul Medicilor și CNAS, iar tabelul financiar folosește un șablon expirat (2022–2026)."
+      ],
+      "blindSpotsCaught": "Detaliul cel mai sensibil se ascunde la pct. 2.3 din Expunerea de motive: inițiatorii afirmă că normele metodologice de la Art. II oferă Ministerului Sănătății posibilitatea să stabilească dacă acești medici au nevoie de cursuri sau examene suplimentare pentru a fi medici curanți. Condiționarea exercitării unei competențe profesionale printr-un act secundar fără criterii în lege vulnerabilizează textul constituțional și poate declanșa obligațiile din Directiva (UE) 2018/958. În plus, cetățenii trebuie să verifice forma amendată de Senat (art. 381), diferită de forma inițiatorului (art. 133¹).",
+      "constitutionalityNote": "Scopul legii sprijină dreptul la ocrotirea sănătății (art. 34 din Constituție), iar încadrarea ca lege ordinară respectă art. 75 și art. 76 alin. (2). Totuși, forma inițiatorului prezintă vulnerabilități față de art. 1 alin. (5) privind claritatea și previzibilitatea legii, din cauza confuziei terminologice între „neurologie intervențională” și „neuroradiologie intervențională” și a delegării necircumstanțiate din Art. II, dacă normele ar adăuga condiții noi la lege.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesiile reglementate) devine incidentă dacă Ministerul Sănătății introduce prin normele de aplicare cursuri sau examene suplimentare ca o nouă cerință de calificare, impunând o evaluare prealabilă de proporționalitate și nediscriminare. De asemenea, denumirile competențelor trebuie aliniate riguros la sistemul recunoașterii calificărilor (Directiva 2005/36/CE). Directiva (UE) 2015/1535 (TRIS) nu este aplicabilă, legea nevizând servicii digitale sau standarde tehnice.",
+      "senatForm": {
+        "articleRef": "Art. 133¹ alin. (3) și Art. II (sau art. 381)",
+        "proposalContent": "Înlocuirea sintagmei «neurologie intervențională» cu «neuroradiologie intervențională» și alinierea la nomenclatorul atestatelor de studii complementare. La Art. II, elaborarea normelor de către Ministerul Sănătății împreună cu CNAS și Colegiul Medicilor, precizând expres că normele nu pot adăuga examene neprevăzute de lege.",
+        "argumentation": "Inițiatorii confundă neuroradiologia intervențională cu neurologia intervențională, creând ambiguitate (art. 1 alin. 5 din Constituție). Totodată, motivarea sugerează introducerea de cursuri/examene prin norme secundare, ceea ce necesită bază legală expresă și test de proporționalitate conform Directivei (UE) 2018/958.",
+        "otherComments": "Vă rugăm să corelați forma finală de la art. 381 (adoptată de Senat) cu normele de contractare CNAS, astfel încât medicii curanți intervenționiști să poată prescrie efectiv proceduri și tratamente decontate, fără blocaje birocratice pentru pacienți."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +168,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:59:23.146Z",
+      "replacedAt": "2026-11-30T21:54:41.047Z",
       "reasons": [
         "reluare"
       ]

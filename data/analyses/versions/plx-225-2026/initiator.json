@@ -2,7 +2,7 @@
   "billId": "PL-x 225/2026",
   "slug": "plx-225-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:29:51.871Z",
+  "updatedAt": "2026-11-30T22:34:22.458Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Guvernul stabilește pe specialități unde e permisă telemedicina; subiectele unice la examenul de medic specialist se aplică abia din a doua jumătate a lui 2026",
     "summaryTlDr": "Lege tehnică și în mare parte utilă. Dă bază legală pentru reguli de telemedicină adaptate fiecărei specialități și amână cu o sesiune subiectele unice la examenul de specialitate. Riscul real e că legea nu fixează niciun criteriu, iar Guvernul poate restrânge telemedicina prin HG fără test de proporționalitate.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 72061,
+      "sourceEndMarker": "SF-B55AEDA0",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Reguli pe specialități pentru telemedicină și amânarea subiectelor unice la examenul de specialist",
+      "verdictShort": "Un proiect cu intenții rezonabile, dar care dă Guvernului un mandat prea larg să limiteze telemedicina prin hotărâre de guvern, fără criterii clare în lege. În plus, urgența examenului de rezidențiat a fost folosită pentru a evita consultarea publică deplină și pe tema telemedicinei.",
+      "initiatorClaim": "Guvernul susține că vrea să crească siguranța pacienților prin reguli diferențiate de telemedicină în funcție de specialitatea medicală și să evite vicierile la examenul de medic specialist prin amânarea subiectelor unice naționale pentru semestrul II din 2026.",
+      "realityCheck": "Textul proiectului de lege are un singur articol prin care aprobă OG nr. 2/2026 (al cărei text integral nu apare anexat în forma inițiatorului, efectele reieșind din expunerea de motive și fișa Camerei). În practică, amânarea subiectelor unice pentru semestrul II 2026 este o măsură tehnică pragmatică, însă completarea Legii 95/2006 (art. 30^1 alin. 7 și art. 30^12) transferă integral către norme subsecvente (HG nr. 1.133/2022) decizia privind ce servicii de telemedicină sunt permise sau interzise pe fiecare specialitate, fără criterii legale de proporționalitate și fără consultarea actorilor din domeniu.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "IT & AI",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. unic aprobă OG nr. 2/2026 fără a include garanții legale pentru delegarea prevăzută la art. 30^12 din Legea nr. 95/2006: Guvernul poate decide prin HG (modificând HG nr. 1.133/2022) tipurile de telemedicină permise, limitele acestora și când consultația fizică devine obligatorie, fără criterii obiective stabilite în lege.",
+        "Modificarea art. 15 alin. (3^2) din OG nr. 18/2009 amână introducerea subiectelor unice naționale la proba scrisă a examenului de medic, stomatolog și farmacist specialist până în semestrul II al anului 2026, o măsură justificată logistic pentru a evita scurgeri de date sau inechități.",
+        "Expunerea de motive afirmă că proiectul nu are impact asupra concurenței și mediului de afaceri (Secțiunile 3.4.2 și 3.5) și declară că nu sunt necesare consultări cu ONG-uri, CES sau Consiliul Concurenței (Secțiunile 6.2 și 6.5), deși restrângerea telemedicinei afectează direct clinicile private și platformele de sănătate digitală."
+      ],
+      "blindSpotsCaught": "În Secțiunea 7.1 a expunerii de motive, Guvernul invocă excepția de urgență de la art. 7 alin. (13) din Legea nr. 52/2003 (transparența decizională) motivând că în februarie 2026 încep înscrierile la examenul de specialist. Prin cuplarea celor două teme în aceeași ordonanță, urgența examenului a fost folosită pentru a ocoli termenul standard de consultare publică și pentru reforma telemedicinei. Totodată, Secțiunea 5.3 privind conformitatea cu dreptul UE este lăsată complet necompletată.",
+      "constitutionalityNote": "Delegarea către o Hotărâre de Guvern (art. 30^12 din Legea nr. 95/2006) a competenței de a stabili limite și interdicții ale actului medical la distanță fără criterii clare în legea primară ridică probleme de previzibilitate și calitate a legii (art. 1 alin. 5 din Constituție) și poate afecta indirect libertatea economică a furnizorilor de telemedicină (art. 45 și art. 53) sau accesul efectiv al pacienților din zone izolate la ocrotirea sănătății (art. 34). Amânarea subiectelor unice la examenul de specialist respectă exigențele constituționale, fiind o măsură tranzitorie obiectiv justificată.",
+      "euLawNote": "Deși ordonanța creează doar temeiul legal pentru reglementarea ulterioară, viitoarele restricții impuse prin modificarea HG nr. 1.133/2022 asupra serviciilor medicale furnizate la distanță pot intra sub incidența Directivei (UE) 2015/1535 (obligația de notificare TRIS pentru reguli aplicabile serviciilor societății informaționale) și a Directivei (UE) 2018/958 (testul de proporționalitate pentru limitarea exercitării profesiilor reglementate), aspecte complet ignorate în expunerea de motive.",
+      "senatForm": {
+        "articleRef": "Art. unic (privind art. 30^12 din Legea 95/2006)",
+        "proposalContent": "Modificarea Art. unic pentru aprobarea OG 2/2026 cu completarea art. 30^12 din Legea 95/2006: normele metodologice privind telemedicina pe specialități se adoptă pe baza unor criterii clinice obiective și proporționale, după consultarea Colegiului Medicilor, a organizațiilor de pacienți și a furnizorilor de servicii digitale medicale.",
+        "argumentation": "Delegarea restricționării telemedicinei către o HG fără criterii legale încalcă previzibilitatea (art. 1 alin. 5 Constituție) și riscă limitarea nejustificată a accesului pacienților la consultații online. Introducerea criteriilor de proporționalitate și a consultării obligatorii previne restricțiile arbitrare și protejează concurența.",
+        "otherComments": "Solicităm comisiei să analizeze dacă viitoarea modificare a HG 1133/2022 necesită notificare TRIS (Directiva UE 2015/1535) și test de proporționalitate (Directiva UE 2018/958), precum și să solicite avizul Consiliului Concurenței și al Colegiului Medicilor, omise la adoptarea OG 2/2026 în regim de urgență."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:29:51.871Z",
+      "replacedAt": "2026-11-30T22:34:22.458Z",
       "reasons": [
         "reluare"
       ]

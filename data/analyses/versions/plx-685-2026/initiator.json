@@ -2,7 +2,7 @@
   "billId": "PL-x 685/2026",
   "slug": "plx-685-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:22:45.352Z",
+  "updatedAt": "2026-11-30T22:23:25.147Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "bce5ee70360f2448"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Statul să te anunțe cu o lună înainte să-ți expire actele",
     "summaryTlDr": "Idee utilă și ieftină pentru cetățean: un e-mail sau un SMS înainte să-ți expire permisul, licența sau autorizația. Forma inițiatorului se aplică însă doar actelor emise din 2027 și amendează un „responsabil” nedefinit, așa că beneficiul real întârzie ani buni.",
     "initiatorClaim": "Inițiatorii USR spun că oamenii de bună-credință uită termenele de expirare ale actelor și ajung amendați, iar statul ar trebui să-i ajute să se conformeze, nu să-i aștepte „după colț”. Propun o notificare electronică cu cel puțin 30 de zile înainte, la costuri pe care le consideră minime.",
     "realityCheck": "Forma inițiatorului (art. 582¹ nou în Codul administrativ) obligă orice emitent public sau operator delegat să trimită e-mail/SMS cu 30 de zile înainte de expirare, dar neprimirea mesajului nu te scapă de amendă (alin. 3), deci cetățeanul câștigă un serviciu, nu o protecție juridică. Obligația vizează doar actele emise după 1 ianuarie 2027 (art. III alin. 2), așa că pentru actele pe care oamenii le au deja nu se schimbă nimic ani la rând. Fișa Camerei descrie o formă diferită (art. 4¹, notificare doar la opțiunea titularului), probabil cea adoptată de Senat; acel text nu a fost disponibil, analiza de față privește forma inițiatorului.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Șoferi & Auto",
       "IMM & Antreprenori",
+      "Șoferi & Auto",
       "Proprietari & Imobiliare"
     ],
     "senatForm": {
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 66971,
+      "sourceEndMarker": "SF-659B75C6",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Notificări prin e-mail și SMS înainte de expirarea actelor, cu amenzi neclare și vid procedural",
+      "verdictShort": "Ideea de a avertiza cetățenii cu 30 de zile înainte de expirarea actelor este utilă și pro-cetățean, dar forma inițiatorului are vicii serioase de redactare și constituționalitate. Legea introduce amenzi împotriva unor persoane și autorități de control nedefinite, omite mecanismul de consimțământ promis în expunerea de motive și creează un vid de 90 de zile până la adoptarea normelor.",
+      "initiatorClaim": "Inițiatorii vor să oblige instituțiile publice și entitățile de stat cu servicii concesionate să notifice contribuabilii, cu acordul lor prealabil, cu cel puțin 30 de zile înainte de expirarea actelor, pentru a preveni amenzi și neconformări involuntare.",
+      "realityCheck": "Textul propus la art. 582¹ instituie o obligație generală, fără mecanism de opt-in sau consimțământ, extinsă și la „alte acte juridice” (nu doar acte administrative individuale) și la toate companiile private cu servicii publice delegate, nu doar la cele cu capital de stat. Sancțiunile de 1.000–2.500 lei vizează o „persoană responsabilă” nedefinită și ar urma să fie aplicate de „structuri cu atribuții de control” nedesemnate, după o procedură stabilită prin HG abia după intrarea în vigoare.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Șoferi & Auto",
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Regim contravențional neconstituțional (Art. I – art. 582¹ alin. 4 și 5): textul nu definește cine este „persoana responsabilă” sancționată cu 1.000–2.500 lei, nu indică ce „structuri cu atribuții de control” constată fapta și trimite procedura sancționatorie la o Hotărâre de Guvern.",
+        "Contradicție majoră între expunerea de motive și text (Art. I – art. 582¹ alin. 1): deși motivarea promite aplicarea doar pe bază de acord prealabil și doar la concesionarii cu capital de stat, articolul obligă necondiționat și companiile private cu servicii delegate și nu prevede niciun mecanism de opt-in sau ce se întâmplă în lipsa datelor de contact.",
+        "Sferă excesiv de largă (Art. I – art. 582¹ alin. 1): formula „acte administrative sau alte acte juridice având termen de valabilitate” poate acoperi și contracte civile, comerciale sau de muncă, depășind cu mult scopul declarat (pașapoarte, permise, autorizații).",
+        "Vid legislativ de 90 de zile (Art. II coroborat cu Art. III alin. 1): legea intră în vigoare la 1 ianuarie 2027, dar Guvernul are 90 de zile de la intrarea în vigoare pentru a adopta normele metodologice, lăsând obligația și amenzile fără mecanism de aplicare timp de trei luni.",
+        "Clauză utilă de securitate juridică (Art. I – art. 582¹ alin. 3): lipsa notificării nu afectează valabilitatea actului și nu suspendă sancțiunile legale pentru activități desfășurate fără documente valabile, evitând blocaje în aplicarea legii."
+      ],
+      "blindSpotsCaught": "Există o discrepanță majoră între fișa Camerei Deputaților (care descrie un art. 4¹ bazat pe „posibilitatea de a opta”, cel mai probabil forma modificată la Senat) și textul inițiatorului analizat aici (art. 582¹, obligație necondiționată cu amenzi). În plus, calendarul de la Art. II–III (intrare în vigoare la 1 ianuarie 2027, norme în 90 de zile după această dată) este nefuncțional procedural, iar lipsa dovezii comunicării pentru SMS/e-mail obișnuit poate genera litigii privind îndeplinirea obligației.",
+      "constitutionalityNote": "Art. 582¹ alin. (4)–(5) prezintă riscuri majore de neconstituționalitate față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii), deoarece elementele esențiale ale răspunderii contravenționale (subiectul activ și agentul constatator) lipsesc din lege și sunt delegate parțial unei HG. De asemenea, lipsa indicării sursei de finanțare pentru dezvoltarea sistemelor IT și costurile recurente de transmitere SMS/e-mail ridică probleme sub art. 138 alin. (5), iar absența criteriilor de prelucrare a datelor creează vulnerabilități față de art. 26 (viața privată). Art. III alin. (2)–(3) respectă principiul neretroactivității (art. 15 alin. 2).",
+      "euLawNote": "Pe Regulamentul (UE) 2016/679 (GDPR), există o necorelare între temeiul invocat în expunerea de motive (consimțământ – art. 6 alin. 1 lit. a) și cel creat de text (obligație legală – art. 6 alin. 1 lit. c), fără ca legea să detalieze categoriile de date, durata stocării și garanțiile cerute de art. 6 alin. (3) GDPR. Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă (nu reglementează profesii). Directiva (UE) 2015/1535 (TRIS) nu este aplicabilă direct textului actual, dar ar trebui verificată dacă normele metodologice impun specificații tehnice obligatorii platformelor private; impunerea de costuri suplimentare operatorilor privați delegați fără compensare poate afecta echilibrul contractelor de concesiune.",
+      "senatForm": {
+        "articleRef": "Art. I (art. 582¹) și Art. II-III",
+        "proposalContent": "Restrângerea art. 582¹(1) la acte administrative individuale cu termen, exclusiv prin opțiune expresă (opt-in). Abrogarea alin. (4)-(5) sau definirea prin lege a subiectului activ și a agentului constatator. Modificarea Art. II-III: adoptarea normelor metodologice anterior intrării în vigoare și prorogarea termenului de 1 ianuarie 2027.",
+        "argumentation": "Art. 582¹(4)-(5) încalcă art. 1(5) Constituție: lasă nedefinite „persoana responsabilă” și „structurile cu atribuții de control” și deleagă procedura unei HG. Lipsa mecanismului opt-in contrazice expunerea de motive și generează riscuri GDPR. Adoptarea normelor la 90 de zile după intrarea în vigoare creează un vid de aplicare.",
+        "otherComments": "Obiectivul notificării cetățenilor este util, dar necesită armonizarea cu forma transmisă de Senat (menționată în fișa Camerei ca art. 4¹, pe bază de opțiune). Este necesară și clarificarea sursei de finanțare (art. 138 alin. 5 Constituție) pentru costurile SMS/IT și a situației în care cetățeanul nu furnizează date electronice de contact."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +180,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:22:45.352Z",
+      "replacedAt": "2026-11-30T22:23:25.147Z",
       "reasons": [
         "reluare"
       ]

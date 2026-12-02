@@ -2,7 +2,7 @@
   "billId": "PL-x 504/2026",
   "slug": "plx-504-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T15:18:30.767Z",
+  "updatedAt": "2026-11-30T17:39:33.247Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "26b4e62aabdcd3a3"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 5,
     "riskLevel": "yellow",
     "plainTitle": "Contribuțiile pentru apă cresc cu circa 10% peste inflație până în 2029, cu un minim garantat pentru investiții",
     "summaryTlDr": "Lege în vigoare din 23 iulie 2026, utilă în fond: scumpește treptat contribuțiile ANAR cu circa 10% peste inflație până în 2029 și obligă instituția să pună minimum 12%, apoi 18% din cheltuieli în investiții, cu efect neglijabil pe factura familiilor. Riscurile sunt în detalii: contribuții noi pe pompele de căldură cu apă freatică, tarif redus pentru hidrogen fără analiză de ajutor de stat și dreptul ANAR de a monta aparate pe terenurile utilizatorilor fără reguli de acces și despăgubire.",
@@ -41,7 +41,7 @@
       "IMM & Antreprenori",
       "Agricultură & Mediu",
       "Proprietari & Imobiliare",
-      "Contabili & Fiscalitate"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Anexa nr. 2 la lege, pct. A.2.5 și nota ****)",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 127957,
+      "sourceEndMarker": "SF-6095B9D0",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Scumpiri ale apei și noi taxe la Apele Române, cu erori grave în tabelele de penalități",
+      "verdictShort": "Deși legea urmărește un scop legitim din PNRR (finanțarea digurilor și barajelor și obligarea ANAR să aloce minimum 12–18% pentru investiții), forma adoptată de Senat ascunde majorări reale de ~10% peste inflație fără studiu de impact, permite montarea de contoare pe terenuri private fără garanții și conține erori materiale grave în anexele cu tarife și penalități.",
+      "initiatorClaim": "Inițiatorii susțin că reformează mecanismul economic al ANAR conform recomandărilor Băncii Mondiale și Jalonului 4 din PNRR, pentru a acoperi deficitul de finanțare al infrastructurii de apă și apărare împotriva inundațiilor, evitând totodată introducerea unei taxe directe pe gospodării.",
+      "realityCheck": "În realitate, Art. IV majorează cumulativ toate contribuțiile, tarifele și penalitățile ANAR cu ~10% peste rata anuală a inflației în perioada 2027–2029 (exceptând irigațiile), costuri purtătoare de TVA pe care operatorii de apă-canal, energie și industrie le vor transfera în facturile populației și ale firmelor. În plus, introduce contribuții noi pentru tehnologii verzi (hidrogen verde, pompe de căldură cu apă subterană, CHEAP), obligă proprietarii privați să accepte instalarea aparaturii ANAR fără reguli de cost sau despăgubire și conține trimiteri legislative rupte și erori majore în tabelele de penalități.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Agricultură & Mediu",
+        "Proprietari & Imobiliare",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Majorări cumulative de ~10% peste inflație (Art. IV): pe lângă indexarea anuală cu IPC, toate contribuțiile, tarifele și penalitățile ANAR (inclusiv pentru utilități publice de apă-canal, energie, industrie și agregate minerale, cu excepția irigațiilor) cresc cu +2% în 2027, +4% în 2028 și +3,7% în 2029, iar contribuția hidro la MWh fără contor se indexează imediat cu 7,32%.",
+        "Instalare forțată pe proprietate privată cu trimitere ruptă (Art. II pct. 1 — Art. III alin. 1¹ din Legea nr. 122/2020): ANAR primește dreptul de a instala aparatură de contorizare și monitorizare «indiferent de regimul juridic al proprietății lucrărilor utilizate și terenului aferent», fără reguli privind costurile, accesul sau daunele, iar textul trimite la o «anexă nr. 2 E 1» inexistentă în Legea nr. 122/2020.",
+        "Erori grave în anexele cu tarife și penalități (Anexele nr. 2 și 3): penalitatea pentru cianuri totale este stabilită la 712,44 lei/mg (de un milion de ori mai mare decât arsenul la 712,44 lei/kg), la CHEAP (pct. 1.4) lipsește complet unitatea de măsură, în E.2 apare tranșa ilizibilă «12.32/L4-L7» și există goluri între pragurile de volum (ex. <58 urmat de 59–117).",
+        "Măsură pozitivă de disciplină investițională (Art. I pct. 1 și 3 — Art. 85 și 85⁴ din Legea nr. 107/1996): ANAR este obligată să aloce investițiilor cel puțin 12% din cheltuielile din surse proprii în 2027–2031 și cel puțin 18% din 2032, iar lista obiectivelor de investiții este supusă aprobării ordonatorului principal de credite (Ministerul Mediului).",
+        "Taxe noi pe tranziția energetică și tarife pentru gospodării (Anexele nr. 1, 2 și 4): apar contribuții și abonamente fixe pentru producătorii de hidrogen verde, pompe de căldură cu apă subterană (fără definirea «gradului de impurificare/poluare termică») și CHEAP, precum și un tarif de 938,29 lei + TVA/prelevare pentru gospodăriile individuale cu sisteme individuale adecvate (SIA)."
+      ],
+      "blindSpotsCaught": "Întreaga Secțiune a 3-a din Expunerea de motive (impact socioeconomic, social, macroeconomic, mediu de afaceri, concurență și ajutoare de stat) este completată formal cu «Proiectul de act normativ nu se referă la acest subiect», deși legea instituie scumpiri reale de ~10% peste inflație cu TVA încasat la buget și introduce noi taxe pe hidrogen verde și pompe de căldură. Totodată, în Nota la E.2 din Anexa nr. 2, «coeficientul de bonitate de 30%» pentru utilizatorii sub 117 mii mc depinde de sintagma nedefinită «utilizare prudentă și rațională», creând risc de aplicare arbitrară.",
+      "constitutionalityNote": "Forma adoptată de Senat prezintă vulnerabilități serioase față de Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): trimiterea normativă din Art. II pct. 1 la «anexa nr. 2 E 1» (inexistentă în Legea nr. 122/2020), absența unității de măsură la pct. 1.4 (CHEAP), eroarea de unitate de măsură la cianuri (lei/mg în loc de lei/kg), golurile între tranșele de abonament și criteriile nedefinite pentru bonitatea de 30% și poluarea termică. De asemenea, impunerea instalării aparaturii ANAR pe terenuri și lucrări private (Art. II pct. 1) fără garanții procedurale, reguli de suportare a costurilor și despăgubire ridică probleme de proporționalitate sub Art. 44 și Art. 53 din Constituție.",
+      "euLawNote": "Obiectivul legii este aliniat la Directiva Cadru Apă (2000/60/CE — principiul recuperării costurilor și «poluatorul plătește») și la Directiva Inundații (2007/60/CE), fiind asumat prin Jalonul 4 din PNRR. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/AI) nu sunt incidente direct, deși echipamentele impuse de ANAR trebuie să respecte standardele pieței unice (Directiva 2014/32/UE MID). Lipsa oricărei evaluări privind concurența și ajutoarele de stat (Secțiunea 3.4.2 necompletată) lasă neanalizate excepția acordată irigațiilor, reducerea discreționară de 30% și impactul noilor taxe asupra sectorului european al hidrogenului verde.",
+      "senatForm": {
+        "articleRef": "Art. II pct. 1 (L. 122/2020) și Anexele 2-3",
+        "proposalContent": "La Art. III alin. (1¹): trimitere clară la Anexa 5 (E.1) din OUG 107/2002 și garanții pentru proprietari (notificare, costuri ANAR, reparare daune). În Anexele 2-3: adăugarea UM la CHEAP, corectarea tranșei 12.32/14-17, a golurilor dintre praguri și a UM la cianuri (lei/kg), plus criterii clare pentru bonitatea de 30%.",
+        "argumentation": "Forma Senatului încalcă art. 1 alin. (5) și art. 44 din Constituție: trimite la o «anexă nr. 2 E 1» inexistentă în Legea 122/2020 și impune aparatură pe terenuri private fără reguli de cost și acces. Anexele au erori grave (712,44 lei/mg cianuri, lipsă UM la CHEAP, tranșa «L4-L7») ce fac legea imprevizibilă.",
+        "otherComments": "Solicităm un studiu real de impact socioeconomic (Secțiunea 3 din Expunerea de motive este goală) privind transferul majorărilor de ~10% peste inflație (Art. IV) în facturile de apă-canal și energie, impactul noilor taxe pe hidrogen verde și pompe de căldură și clarificarea tarifului de 938,29 lei/prelevare pentru gospodăriile individuale cu SIA."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +182,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:18:30.767Z",
+      "replacedAt": "2026-11-30T17:39:33.247Z",
       "reasons": [
         "metoda"
       ]

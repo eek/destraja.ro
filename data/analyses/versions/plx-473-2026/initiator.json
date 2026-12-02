@@ -2,7 +2,7 @@
   "billId": "PL-x 473/2026",
   "slug": "plx-473-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:14:47.460Z",
+  "updatedAt": "2026-11-30T20:56:32.696Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "cdbd24499132c75d"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Anunțurile de vânzare din insolvență, obligatoriu și gratuit pe un portal UNPIR",
     "summaryTlDr": "Ideea e bună: anunțurile de vânzare din insolvență ar ajunge gratuit online, nu doar în ziar. Problema e că textul sancționează orice scăpare de publicitate cu nulitatea absolută și trimite la un portal pe care legea nu îl definește, așa că o vânzare ar putea fi atacată oricând, chiar după ani.",
@@ -39,8 +39,8 @@
     "realityCheck": "Articolul unic păstrează anunțul plătit în ziar și adaugă publicarea gratuită pe «Portalul Electronic al Publicațiilor de Vânzare» al UNPIR. Costurile suportate din averea debitorului nu scad, ci procedura primește un pas în plus. Partea cu efect mare e sancțiunea: nulitatea absolută, pe care o poate invoca oricine are un interes și oricând, acoperă toată fraza, deci și lipsa anunțului din ziar, care azi nu are o sancțiune expresă. Legea nu definește portalul, nu obligă UNPIR să îl administreze gratuit și nu prevede nimic pentru vânzările deja anunțate.",
     "affectedGroups": [
       "IMM & Antreprenori",
-      "Proprietari & Imobiliare",
-      "Justiție & Drepturi Civile"
+      "Justiție & Drepturi Civile",
+      "Proprietari & Imobiliare"
     ],
     "senatForm": {
       "articleRef": "Art. unic – art. 156 alin. (4) din Legea 85/2014",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 65775,
+      "sourceEndMarker": "SF-B232B386",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Anunțuri online gratuite la vânzările din insolvență, dar cu capcana nulității absolute",
+      "verdictShort": "Intenția de a extinde publicitatea online gratuită la toate vânzările din insolvență este bună, dar introducerea sancțiunii nulității absolute pe un portal nereglementat legal și fără norme tranzitorii riscă să blocheze vânzările și să pericliteze dreptul de proprietate al cumpărătorilor de bună-credință.",
+      "initiatorClaim": "Inițiatorii vor să crească transparența și prețurile obținute din valorificarea activelor firmelor în insolvență, extinzând publicitatea electronică gratuită pe un portal al UNPIR de la licitațiile publice la toate tipurile de vânzare (inclusiv negocierea directă), reducând dependența de presa tipărită.",
+      "realityCheck": "În prezent, art. 156 alin. (4) din Legea nr. 85/2014 cere publicarea anunțului de vânzare într-un ziar de largă circulație, fără sancțiune expresă. Proiectul păstrează obligația anacronică a ziarului (cu tot cu costurile aferente) și adaugă cumulativ publicarea gratuită pe un „Portal Electronic al Publicațiilor de Vânzare” al UNPIR, atașând ambelor condiții sancțiunea drastică a nulității absolute. Deoarece portalul nu este definit prin lege, lipsesc termenele și regulile tehnice, iar proiectul nu are dispoziții tranzitorii, o simplă eroare de afișare sau o dispută privind tirajul ziarului ar putea anula imprescriptibil vânzări deja încheiate.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile",
+        "Proprietari & Imobiliare"
+      ],
+      "keyFindings": [
+        "Sancțiune disproporționată (Articolul unic – art. 156 alin. (4)): introducerea „nulității absolute” face ca orice vânzare de active să poată fi atacată oricând (imprescriptibil) și de orice persoană interesată, distrugând predictibilitatea și protecția dobânditorilor de bună-credință.",
+        "Contradicție față de scopul declarat: deși expunerea de motive critică tirajele mici și costurile mari ale presei scrise, textul propus menține obligativitatea „ziarului de largă circulație” și chiar o agravează, supunând-o nulității absolute, fără a defini ce înseamnă „largă circulație”.",
+        "Vid de reglementare pentru portalul UNPIR: legea menționează cu majuscule „Portalul Electronic al Publicațiilor de Vânzare”, dar nici Legea nr. 85/2014 și nici proiectul nu definesc acest portal, nu stabilesc termenul de publicare anterior vânzării, conținutul anunțului, obligația legală de funcționare continuă a UNPIR sau regimul defecțiunilor tehnice.",
+        "Lipsa totală a dispozițiilor tranzitorii: intrarea în vigoare la 3 zile de la publicarea în Monitorul Oficial (art. 78 Constituție) va lovi procedurile de valorificare deja aflate în derulare, regulamentele de vânzare deja votate și anunțurile deja publicate."
+      ],
+      "blindSpotsCaught": "În expunerea de motive sunt indicate două site-uri private/profesionale deja existente ale UNPIR (licitatii-insolventa.ro și licitatii-unpir.ro), însă niciunul nu poartă denumirea din textul de lege („Portalul Electronic al Publicațiilor de Vânzare”) și niciunul nu are regim legal de serviciu public obligatoriu. Mai mult, textul impune gratuitatea publicării pentru practicieni fără a garanta în lege gratuitatea accesului public pentru potențialii cumpărători și fără a reglementa cine răspunde dacă portalul unei organizații profesionale non-statale este indisponibil tehnic în ziua publicării.",
+      "constitutionalityNote": "Proiectul ridică vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), deoarece instituie cea mai gravă sancțiune civilă — nulitatea absolută — raportată la două noțiuni nedefinite legal („ziar de largă circulație” și „Portalul Electronic al Publicațiilor de Vânzare”), fără termen de afișare și fără norme tranzitorii. Totodată, efectul imprescriptibil al nulității absolute asupra transferurilor de active din insolvență afectează securitatea raporturilor juridice și protecția dreptului de proprietate al terților dobânditori de bună-credință (art. 44 din Constituție).",
+      "euLawNote": "Direcția de digitalizare a publicității în insolvență este compatibilă cu Directiva (UE) 2019/1023 (art. 28) și Regulamentul (UE) 2015/848. Totuși, din perspectiva pieței unice și a principiului proporționalității aplicabil obligațiilor impuse profesiilor reglementate (în spiritul Directivei (UE) 2018/958), sancțiunea nulității absolute este disproporționată față de scopul urmărit, iar desemnarea prin lege a unui portal unic operat de organizația profesională UNPIR necesită garanții legale de acces liber, nediscriminatoriu și transfrontalier pentru ofertanții din UE, fără a restricționa utilizarea suplimentară a altor platforme digitale. Proiectul nu impune reglementări tehnice directe furnizorilor de servicii digitale de pe piață care să declanșeze automat notificarea TRIS (Directiva (UE) 2015/1535), însă lipsa specificațiilor tehnice ale portalului creează incertitudine juridică.",
+      "senatForm": {
+        "articleRef": "Art. unic (art. 156 alin. (4), Legea 85/2014)",
+        "proposalContent": "Eliminați „sub sancțiunea nulității absolute” și stabiliți că lipsa publicității atrage nulitatea relativă, invocabilă doar în termenul de contestație din art. 59 al Legii 85/2014. Definiți expres portalul UNPIR și termenul de afișare. Adăugați art. II: aplicare doar vânzărilor aprobate la 60 de zile de la intrarea în vigoare.",
+        "argumentation": "Nulitatea absolută e imprescriptibilă și invocabilă de oricine, inclusiv pentru erori tehnice ori dispute privind „ziarul de largă circulație”, periclitând proprietatea dobânditorilor de bună-credință (art. 44 Constituție). Lipsa definiției portalului, a termenului de afișare și a normelor tranzitorii încalcă art. 1 alin. (5) Constituție.",
+        "otherComments": "Extinderea publicității online gratuite la toate vânzările din insolvență e utilă. Însă păstrarea obligației „ziarului de largă circulație” contrazice expunerea de motive și păstrează costuri din averea debitorului; luați în calcul înlocuirea ziarului cu portalul UNPIR și BPI și reglementați garanțiile de funcționare ale portalului."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:14:47.460Z",
+      "replacedAt": "2026-11-30T20:56:32.696Z",
       "reasons": [
         "reluare"
       ]

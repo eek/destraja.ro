@@ -2,7 +2,7 @@
   "billId": "PL-x 241/2026",
   "slug": "plx-241-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T20:48:52.025Z",
+  "updatedAt": "2026-12-01T00:12:42.136Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,13 +31,14 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 1.5,
+    "riskScore": 1.3,
     "riskLevel": "green",
     "plainTitle": "România ratifică regulile pentru sediul din Sarajevo al secretariatului regional pentru prevenirea dezastrelor",
     "summaryTlDr": "Ratificare tehnică, fără capcane. Este un acord de sediu clasic pentru un mic secretariat regional, iar obligațiile cad aproape în întregime pe țara gazdă. Risc minim; de urmărit doar ca scutirile vamale să fie aplicate în limitele regulilor UE.",
     "initiatorClaim": "Guvernul (MAI și MAE) vrea să exprime consimțământul României de a fi legată de acordul care dă Secretariatului DPPI SEE personalitate juridică și sediu la Sarajevo. Acordul îi stabilește și statutul, privilegiile și imunitățile, în aplicarea art. 7 din Memorandumul ratificat prin Legea nr. 323/2015.",
     "realityCheck": "Legea are două articole: Art. I ratifică acordul, iar Art. II reia declarația de la semnare, prin care România nu aplică acordul provizoriu din 2018, ci doar de la intrarea lui în vigoare pentru partea română. Sediul, imunitățile de jurisdicție și scutirile de impozite cad pe Bosnia și Herțegovina. Pentru România rămân trei angajamente mici, rare în practică: corespondența oficială a Secretariatului nu se cenzurează, publicațiile lui circulă fără restricții, iar bunurile de uz oficial sunt scutite de taxe vamale.",
     "affectedGroups": [
+      "Toți cetățenii",
       "Justiție & Drepturi Civile",
       "Contabili & Fiscalitate"
     ],
@@ -51,8 +52,34 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 36608,
+      "sourceEndMarker": "SF-8B204145",
+      "riskScore": 1,
+      "riskLevel": "green",
+      "plainTitle": "Ratificarea acordului de sediu din Sarajevo pentru cooperarea regională anti-dezastre (DPPI SEE)",
+      "verdictShort": "Lege pur tehnică, benignă și necesară pentru cooperarea regională a IGSU în prevenirea și gestionarea dezastrelor. Nu introduce taxe, sarcini birocratice sau restricții pentru cetățeni ori companii.",
+      "initiatorClaim": "Guvernul (prin MAI și MAE) urmărește ratificarea Acordului de sediu semnat în 2018 pentru ca Secretariatul Inițiativei de Pregătire și Prevenire a Dezastrelor din Sud-Estul Europei (DPPI SEE) să funcționeze legal la Sarajevo, în Bosnia și Herțegovina.",
+      "realityCheck": "Legea are doar două articole: Art. I ratifică acordul de sediu, iar Art. II formulează declarația oficială prin care România exclude aplicarea provizorie a tratatului înainte de ratificarea parlamentară. Obligațiile financiare și de găzduire revin exclusiv Bosniei și Herțegovina; României îi revin doar imunitatea corespondenței oficiale, libera circulație a publicațiilor și scutiri vamale pentru bunurile de uz oficial ale Secretariatului.",
+      "affectedGroups": [
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. I ratifică Acordul de sediu pentru Secretariatul DPPI SEE (semnat de România la 4 iulie 2018), consolidând cadrul legal de cooperare în care România este reprezentată de MAI prin IGSU.",
+        "Art. II introduce o declarație juridică aferentă art. 28 alin. (3) din Acord, confirmând că România nu aplică tratatul provizoriu de la semnare, ci doar de la intrarea în vigoare după finalizarea procedurilor interne.",
+        "Nu există impact bugetar direct asupra statului român și nici obligații noi pentru cetățeni sau IMM-uri, restul obligațiilor de găzduire revenind exclusiv statului gazdă (Bosnia și Herțegovina)."
+      ],
+      "blindSpotsCaught": "Expunerea de motive prezintă două mici inconsecvențe tehnice: (1) invocă art. 19 alin. (1) lit. e) din Legea nr. 590/2003 (tratate privind statutul persoanelor și drepturile omului) la Secțiunea 2.4, dar bifează că proiectul nu are impact asupra drepturilor omului la Secțiunea 3.3; (2) menționează la Secțiunea 2.3 scutiri vamale (art. 14 din Acord), dar declară la Secțiunea 5.3 că nu există nicio legătură cu legislația UE, deși politica vamală este competență exclusivă a Uniunii. În plus, legea folosește cifre romane (Art. I, Art. II) deși nu modifică alte acte normative.",
+      "constitutionalityNote": "Proiectul respectă Constituția României: ratificarea unui tratat guvernamental prin lege ordinară (adoptată conform art. 76 alin. (2)) corespunde art. 11 din Constituție și Legii nr. 590/2003. Declarația din Art. II privind neaplicarea provizorie protejează chiar cerințele constituționale de validare parlamentară prealabilă. Textul este clar și previzibil (art. 1 alin. (5)), sub rezerva publicării integrale a textului tradus al Acordului împreună cu legea în Monitorul Oficial.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru reglementări tehnice/servicii digitale) nu sunt incidente, proiectul neavând impact asupra pieței interne sau concurenței. Singurul punct de intersecție cu dreptul UE îl reprezintă art. 14 din Acord (scutiri vamale pentru uzul oficial al Secretariatului), care intră în competența exclusivă vamală a UE (art. 3 alin. (1) lit. a) TFUE) și trebuie aplicat în limitele art. 128 din Regulamentul (CE) nr. 1186/2009.",
+      "senatForm": {
+        "articleRef": "Art. I și Art. II (formă tehnică)",
+        "proposalContent": "Se propune renumerotarea articolelor cu cifre arabe (Art. 1 și Art. 2) și completarea Art. I cu mențiunea expresă că scutirile vamale prevăzute la art. 14 din Acord se aplică cu respectarea legislației vamale a Uniunii Europene.",
+        "argumentation": "Potrivit Legii nr. 24/2000, cifrele romane se folosesc pentru legile de modificare, nu pentru legile noi de ratificare. De asemenea, politica vamală este competență exclusivă a UE (art. 3 TFUE), iar clarificarea compatibilității cu Regulamentul (CE) nr. 1186/2009 previne riscuri de aplicare.",
+        "otherComments": "Proiectul este benign și util cooperării regionale în situații de urgență (IGSU). Întrucât legea este deja adoptată de Senat ca for decizional și trimisă la promulgare, observațiile au caracter tehnic, fără a recomanda respingerea ratificării."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -136,7 +163,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:48:52.025Z",
+      "replacedAt": "2026-12-01T00:12:42.136Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 371/2026",
   "slug": "plx-371-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:01:08.202Z",
+  "updatedAt": "2026-11-30T23:14:35.763Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "b9e639422bdfa475"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Interdicția telefoanelor devine mai greu de votat în licee, iar telefoanele luate de la elevi primesc reguli clare",
     "summaryTlDr": "Regulile despre cum se iau, se păstrează și se returnează telefoanele elevilor sunt utile și lipseau. Însă, prezentat ca o garanție, proiectul ridică pragul pentru interzicerea telefoanelor în licee la un cvorum de 75% și 2/3 din voturi și nu spune ce se întâmplă cu interdicțiile deja votate.",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 53972,
+      "sourceEndMarker": "SF-30EEFCE5",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Reguli mai stricte de vot în licee și proceduri obligatorii la preluarea telefoanelor elevilor",
+      "verdictShort": "Proiect în esență benign și orientat spre protecția bunurilor și datelor elevilor, dar cu deficiențe de tehnică legislativă: introduce un cvorum rigid de 75% fără mecanism de reconvocare, omite normele tranzitorii pentru regulamentele actuale și poate birocratiza preluarea telefoanelor.",
+      "initiatorClaim": "Inițiatorii susțin că vor să protejeze dreptul de proprietate și viața privată a elevilor prin instituirea unui cvorum calificat în consiliile de administrație ale liceelor pentru interzicerea telefoanelor și prin obligarea școlilor să stabilească proceduri clare de preluare, evidență, depozitare și restituire.",
+      "realityCheck": "Interdicția facultativă la liceu există deja în art. 106 alin. (5) din Legea nr. 198/2023; proiectul face însă adoptarea ei mult mai dificilă, cerând cvorum de 75% și majoritate de 2/3 din prezenți în CA (derogând de la art. 128 alin. 2). În plus, obligă toate școlile unde telefoanele sunt interzise (inclusiv preșcolar, primar și gimnazial) să detalieze în regulamentul intern proceduri formale de preluare, etichetare/sigilare și registre de predare-primire, pasând costurile și munca administrativă în sarcina școlilor. Notă: textul extras al proiectului se oprește brusc după alin. (7¹) lit. b), deși expunerea de motive evocă și reguli de depozitare, restituire și gestionare a incidentelor.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. 106 alin. (5) impune simultan un cvorum de 75% din membrii CA și o majoritate de 2/3 din prezenți pentru interzicerea telefoanelor la liceu; în practică, absența membrilor externi (ex. reprezentanții primarului/consiliului local) poate bloca ușor întrunirea cvorumului, neexistând o regulă de reconvocare.",
+        "Neconcordanță între expunerea de motive și textul legii: expunerea de motive justifică doar cvorumul de 75%, fără a menționa sau motiva pragul suplimentar de majoritate calificată de 2/3 din prezenți introdus în art. 106 alin. (5).",
+        "Lipsesc dispozițiile tranzitorii privind soarta regulamentelor interne ale liceelor care au interzis deja telefoanele cu cvorumul obișnuit și termenul de adaptare la noul alin. (7¹), ceea ce creează incertitudine juridică.",
+        "La art. 106 alin. (7¹) lit. a) și b), impunerea obligatorie de etichetare/sigilare, registre de predare-primire și „confirmarea predării către elev” (formulare ambiguă) adaugă sarcină birocratică personalului didactic, iar eventualele costuri de securizare sunt trecute pe bugetele proprii ale școlilor."
+      ],
+      "blindSpotsCaught": "Deși fișa Camerei sugerează că inițiativa instituie interdicția la liceu, aceasta există deja în lege; în realitate, proiectul o îngreunează procedural printr-o dublă barieră (75% cvorum + 2/3 majoritate, ultima nemenționată în expunerea de motive). Totodată, textul normativ extras se întrerupe după alin. (7¹) lit. b), lipsind normele tranzitorii și restul literelor descrise în motivare.",
+      "constitutionalityNote": "Proiectul consolidează garanțiile pentru dreptul de proprietate (art. 44), viața privată (art. 26) și secretul corespondenței (art. 28). Ridică însă probleme punctuale de claritate și previzibilitate (art. 1 alin. 5 din Constituție) prin absența normelor tranzitorii pentru interdicțiile deja în vigoare în licee, lipsa unui mecanism de reconvocare a CA și formularea ambiguă „confirmarea predării către elev” de la alin. (7¹) lit. b).",
+      "euLawNote": "Educația ține de competența statelor membre (art. 165 TFUE). Proiectul nu reglementează profesii și nu afectează piața unică, deci Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă. Nu impune norme tehnice produselor sau serviciilor societății informaționale, neintrând sub incidența Directivei (UE) 2015/1535 (TRIS). Măsurile de identificare și evidență sunt compatibile cu Regulamentul (UE) 2016/679 (GDPR), reducând riscul accesului neautorizat la datele personale de pe dispozitive.",
+      "senatForm": {
+        "articleRef": "Art. I, art. 106 alin. (5) și (7¹) lit. b)",
+        "proposalContent": "La art. 106 alin. (5), propunem cvorum de 2/3 (cu mecanism de reconvocare) și un art. II cu termen de 90 de zile pentru actualizarea regulamentelor interne existente. La alin. (7¹) lit. b), propunem înlocuirea expresiei „confirmarea predării către elev” cu „dovada preluării, eliberată elevului”.",
+        "argumentation": "Cvorumul rigid de 75% în CA poate bloca decizii când lipsesc reprezentanții autorităților locale. Lipsa normelor tranzitorii creează incertitudine (art. 1 alin. 5 Constituție) privind valabilitatea interdicțiilor deja aplicate în licee. Formularea de la lit. b) este ambiguă, putând fi confundată cu restituirea dispozitivului.",
+        "otherComments": "Atenție și la textul alin. (7¹) în forma finală: asigurați includerea regulilor de depozitare securizată, restituire și gestionare a incidentelor menționate în expunerea de motive, precum și corelarea cu ROFUIP, fără a crea sarcini birocratice excesive pentru profesori în timpul orelor de curs."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +168,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:01:08.202Z",
+      "replacedAt": "2026-11-30T23:14:35.763Z",
       "reasons": [
         "reluare"
       ]

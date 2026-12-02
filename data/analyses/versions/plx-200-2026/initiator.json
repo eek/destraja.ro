@@ -2,7 +2,7 @@
   "billId": "PL-x 200/2026",
   "slug": "plx-200-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:01:12.176Z",
+  "updatedAt": "2026-11-30T21:55:43.547Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Corecții proporționale și raportarea la UE a neregulilor din banii PNRR",
     "summaryTlDr": "Lege tehnică, în mare parte benefică. Renunță la recuperarea integrală a finanțării PNRR pentru orice abatere, introduce corecții proporționale și obligă statul să raporteze neregulile la Comisie, cum cere acordul de împrumut. Riscurile sunt în detalii: procedurile în curs rămân pe regimul vechi, sumele fixe pentru firmele private nu par raportate la paguba reală, iar metodologia vine prin ordin de ministru.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 62494,
+      "sourceEndMarker": "SF-80F006F0",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Raportarea fraudelor PNRR către OLAF și sancțiuni noi pentru firmele beneficiare",
+      "verdictShort": "Legea aprobă o ordonanță în esență utilă pentru protejarea fondurilor PNRR și introducerea corecțiilor proporționale, dar conține capcane serioase pentru firmele aflate deja în control și lasă reguli esențiale la mâna unui ordin de ministru. În plus, legea de aprobare are un singur articol și nu include textul efectiv al ordonanței aprobate, iar documentele oficiale se contrazic asupra cuantumului sancțiunilor.",
+      "initiatorClaim": "Guvernul susține că aprobarea OG nr. 3/2026 este urgentă pentru a institui raportarea obligatorie a neregulilor PNRR către Comisia Europeană (prin AFIS-IMS/OLAF), a alinia controalele la noul Regulament financiar UE (EDES) și a introduce corecții financiare proporționale în locul recuperării integrale de 100%.",
+      "realityCheck": "Textul proiectului conține doar un articol unic care aprobă în bloc OG nr. 3/2026 (emisă în vacanța parlamentară pe baza Legii de abilitare nr. 244/2025), fără a reda articolele efective ale ordonanței sau cele 9 anexe noi. Din Expunerea de motive reiese că, deși introduce raportarea către OLAF/EPPO și corecții graduale, ordonanța exclude de la regimul mai blând controalele deja aflate în curs, impune beneficiarilor privați sume fixe (până la 30.000 lei) plus modificarea propriilor proceduri în 10 zile lucrătoare și deleagă metodologia de aplicare unui ordin MIPE.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Articolul unic aprobă integral OG nr. 3/2026 fără modificări, deși textul ordonanței și al Anexei nr. 13 lipsește din forma inițiatorului, iar între fișa oficială a Camerei (corecții de 5.000–15.000 lei) și Expunerea de motive (5.000–30.000 lei) există o contradicție directă de 100% asupra plafonului maxim.",
+        "Dispoziția tranzitorie menține vechea legislație (recuperare 100% a finanțării chiar și pentru abateri minore) pentru toate procedurile de control deja aflate în desfășurare, perpetuând un tratament pe care chiar Guvernul îl recunoaște în motivare ca fiind excesiv și discriminatoriu.",
+        "Metodologia de aplicare a reducerilor/corecțiilor financiare individuale este delegată unui ordin al ministrului investițiilor și proiectelor europene (emis în 30 de zile), iar beneficiarii sunt obligați să își modifice procedurile de management și control în doar 10 zile lucrătoare de la publicarea ordinului.",
+        "Pe partea pozitivă, se instituie raportarea obligatorie a neregulilor grave prin sistemul european AFIS-IMS (OLAF), sesizarea expresă a Parchetului European (EPPO) la art. 6 alin. (2) și posibilitatea anulării titlului de creanță dacă auditorii renunță la recomandările din raportul final."
+      ],
+      "blindSpotsCaught": "În Secțiunea 3.5 a Expunerii de motive („Impactul asupra mediului de afaceri”), Guvernul scrie sec că „proiectul de act normativ nu se referă la acest subiect” și lasă goale tabelele de impact financiar și social, deși actul introduce o secțiune dedicată exclusiv beneficiarilor privați (Secțiunea 5¹), sancțiuni fixe de până la 30.000 lei și mecanismul EDES de excludere a operatorilor economici. De asemenea, consultarea publică s-a făcut în regim de urgență (art. 7 alin. 13 din Legea 52/2003), prin publicare pe 29 decembrie 2025.",
+      "constitutionalityNote": "Ridică rezerve serioase față de Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), deoarece metodologia concretă de individualizare a corecțiilor financiare este trimisă la un act infralegal (ordin MIPE), iar motivarea nu respectă exigențele Legii nr. 24/2000. Totodată, refuzul de a aplica corecțiile proporționale procedurilor de constatare aflate în curs creează o diferență de tratament discutabilă în raport cu Art. 16 alin. (1) (egalitatea în fața legii) și principiul aplicării legii sancționatorii mai favorabile (Art. 15 alin. 2). Formal, emiterea OG nr. 3/2026 respectă Art. 115 alin. (1)-(3) în baza Legii de abilitare nr. 244/2025.",
+      "euLawNote": "Proiectul este conform în principiu și necesar pentru respectarea Art. 325 TFUE, a Regulamentului (UE) 2021/241 (MRR), a Regulamentului financiar (UE, Euratom) 2024/2509 (extinderea sistemului EDES) și a recomandărilor Curții Europene de Audit, evitând reducerea alocării PNRR. Totuși, aplicarea unor corecții în sumă fixă (până la 30.000 lei) pe contracte mici și lipsa garanțiilor procedurale clare în lege pentru excluderile EDES pot tensiona principiul european al proporționalității și dreptul la bună administrare. Directivele (UE) 2018/958 (profesii reglementate) și (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Articol unic (modificare OG nr. 3/2026)",
+        "proposalContent": "Se aprobă OG nr. 3/2026 cu modificări: (1) corecțiile proporționale să se aplice și procedurilor de constatare în curs (legea mai favorabilă); (2) corecțiile din Anexa 13 pentru beneficiarii privați să fie plafonate procentual (ex. 5%-25% din contract), nu doar în sume fixe; (3) metodologia de individualizare să fie prevăzută în lege, nu prin ordin MIPE.",
+        "argumentation": "Menținerea recuperării de 100% pentru controalele aflate în curs creează discriminare (Art. 16 Constituție), deși Guvernul recunoaște caracterul excesiv al vechii reguli. Sumele fixe (5.000-30.000 lei) pot penaliza disproporționat IMM-urile cu granturi mici, iar delegarea metodologiei prin ordin MIPE încalcă exigențele de previzibilitate (Art. 1 alin. 5).",
+        "otherComments": "Este necesară clarificarea neconcordanței dintre fișa Camerei (5.000-15.000 lei) și Expunerea de motive (5.000-30.000 lei) pentru Anexa 13, precum și includerea unei evaluări reale a impactului asupra IMM-urilor (Secțiunea 3.5 din EM a fost lăsată necompletată), inclusiv garanții procedurale și căi de atac pentru mecanismul de excludere EDES."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:01:12.176Z",
+      "replacedAt": "2026-11-30T21:55:43.547Z",
       "reasons": [
         "reluare"
       ]

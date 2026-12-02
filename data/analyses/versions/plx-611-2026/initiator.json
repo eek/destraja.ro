@@ -2,7 +2,7 @@
   "billId": "PL-x 611/2026",
   "slug": "plx-611-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:59:15.139Z",
+  "updatedAt": "2026-11-30T18:30:54.646Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "ccbb1ab38f082c6e"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 5,
     "riskLevel": "yellow",
     "plainTitle": "Fondul de garantare plătește salariile restante și înainte de insolvență, când firma își pierde licența",
     "summaryTlDr": "Ideea e bună pentru salariații unei firme blocate fără licență (proiectul e gândit pentru CFR Marfă). Textul însă a fost scris pe legea de dinaintea OUG 44/2026: ar șterge din greșeală o regulă anti-dublă plată, ar scoate din art. 2 creanțele prevăzute de lege și îi lasă pe dinafară pe salariații firmelor mici.",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 99602,
+      "sourceEndMarker": "SF-C03CA481",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Plăți din Fondul de garantare salarială înainte de insolvență (proiect gândit pentru CFR Marfă, dar cu grave erori tehnice)",
+      "verdictShort": "Scopul social — protejarea angajaților concediați colectiv ai firmelor rămase fără licență — este legitim, dar proiectul este necorelat cu modificările făcute deja prin OUG nr. 44/2026 și conține erori grave de redactare. Adoptat în această formă, ar elimina accidental reguli-cheie anti-abuz și titlul executoriu pentru recuperarea banilor din Fond.",
+      "initiatorClaim": "Inițiatorii susțin în expunerea de motive că urmăresc să garanteze plata efectivă a compensațiilor legale (minim 5 salarii medii brute) pentru cei până la 1.627 de angajați ai SNTFM „CFR Marfă” S.A. concediați colectiv după pierderea licenței de transport, cu un impact estimat de 74,78 mil. lei suportat din Fondul de garantare.",
+      "realityCheck": "În realitate, textul legii nu menționează deloc CFR Marfă, ci modifică permanent Legea nr. 200/2006 pentru orice angajator din România rămas fără licență/autorizație esențială, aflat în concediere colectivă și cu o cerere de insolvență sau concordat nesoluționată. Redactat înainte de OUG nr. 44/2026, proiectul suprascrie accidental regula anti-cumul de la art. 15 alin. (4), elimină titlul executoriu pentru recuperările din concordat sau insolvență redresată la art. 21 alin. (2) și conține trimiteri greșite la articole, fără a evalua impactul financiar real la nivel național asupra Fondului alimentat de toți angajatorii.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Suprascriere accidentală a regulii anti-cumul (Art. I pct. 8 / art. 15 alin. 4): OUG nr. 44/2026 a mutat regula perioadei anterioare la art. 15 alin. (3) și a pus la alin. (4) deducerea perioadelor între concordat și insolvență; proiectul rescrie alin. (4) cu vechea formulare, ștergând interdicția dublului cumul și creând o trimitere circulară la «alin. (1)-(3)».",
+        "Eliminarea accidentală a titlului executoriu pentru recuperări (Art. I pct. 13 / art. 21 alin. 2): în forma în vigoare, decizia AJOFM este titlu executoriu pentru toate restituirile de la art. 17; proiectul restrânge caracterul de titlu de creanță și titlu executoriu exclusiv la plățile de la art. 2 alin. (2), lăsând descoperită executarea silită a firmelor redresate sau ieșite din concordat preventiv.",
+        "Trimiteri greșite și asimetrie privind concordatul preventiv: art. 2 alin. (2) lit. e) și art. 14 alin. (2) fac trimitere la «art. 19 alin. (4)» (care vizează insolvența/concordatul clasic) în loc de «art. 19 alin. (3)»; deși art. 2 alin. (2) lit. e) admite cererea de concordat preventiv, art. 17 alin. (2) lit. a), art. 18 alin. (1), art. 19 alin. (5) lit. a) și Art. III menționează doar cererea de insolvență, creând o portiță împotriva restituirii.",
+        "Contradicție internă privind izvorul creanțelor (Art. I pct. 1 vs. pct. 3 și 5): art. 2 alin. (1) propus elimină «actele normative cu putere de lege» (introduse de OUG nr. 44/2026), intrând în conflict direct cu art. 4 lit. d) și art. 13 alin. (1) lit. c) din același proiect.",
+        "Sarcină administrativă și de verificare mutată pe AJOFM (art. 2 alin. 2 și art. 19 alin. 5-7): agențiile teritoriale de ocupare trebuie să constate în 30 de zile «încetarea efectivă, totală sau substanțială» a activității și incapacitatea de plată pe baza extraselor pe 60 de zile și a fluxurilor de numerar pe 30 de zile certificate de auditor/expert contabil."
+      ],
+      "blindSpotsCaught": "Discrepanță majoră între Expunerea de motive (scrisă ca pentru o lege cu dedicație pentru SNTFM „CFR Marfă” S.A., în care plățile ar fi coordonate de Ministerul Transporturilor și efectuate de societate) și textul normativ (care extinde permanent accesul la Fondul de garantare pentru orice angajator fără licență). În plus, art. 14 alin. (1^6) nu este actualizat pentru a deduce sumele plătite prin art. 2 alin. (2) din plafonul de 5/12 salarii dacă ulterior se deschide insolvența, iar la art. 14 alin. (1^2) creșterea la 12 salarii medii brute pentru operatorii strategici în concordat a fost deja legiferată prin OUG nr. 44/2026.",
+      "constitutionalityNote": "Vulnerabilitate serioasă pe art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii) din cauza coliziunii cu OUG nr. 44/2026, a trimiterilor eronate la art. 19 alin. (4), a ștergerii accidentale a art. 15 alin. (4) și a contradicției dintre art. 21 alin. (2) și art. 22 alin. (2), precum și a rupturii dintre expunerea de motive (dedicată CFR Marfă) și legea generală propusă (încălcarea Legii nr. 24/2000). Risc și pe art. 138 alin. (5) (lipsa evaluării impactului financiar real asupra Fondului pentru toate sectoarele reglementate, fiind calculat doar costul CFR Marfă), deși obiectivul de protecție socială corespunde art. 41 alin. (2) și art. 47.",
+      "euLawNote": "Directiva 2008/94/CE privind protecția lucrătorilor în caz de insolvență permite statelor membre (art. 2 alin. 4 și art. 11) să extindă protecția la situații de încetare de facto a plăților, deci mecanismul de principiu este compatibil. Există însă risc sensibil pe regulile de ajutor de stat (art. 107-108 TFUE): deși art. 17 alin. (5) impune dobânda de recuperare a Comisiei Europene, croirea criteriilor după situația unei singure companii de stat cu istoric de ajutor de stat ilegal (CFR Marfă), plafonul preferențial de 12 salarii pentru operatori strategici și slăbirea mecanismului de recuperare la art. 17 alin. (2) lit. a) și art. 21 alin. (2) pot atrage verificări ale Comisiei. Directivele (UE) 2018/958 și 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 8 și 13 (art. 15, art. 21)",
+        "proposalContent": "La art. I pct. 8, se modifică art. 15 alin. (3) (nu alin. 4) pentru a include art. 19 alin. (3), iar alin. (4) rămâne cu regula deducerii perioadelor, extinsă și la art. 2 alin. (2). La pct. 13, art. 21 alin. (2) menține caracterul de titlu de creanță și titlu executoriu pentru toate situațiile de la art. 17, nu doar pentru art. 2 alin. (2).",
+        "argumentation": "Proiectul nu este corelat cu OUG nr. 44/2026: suprascrie accidental art. 15 alin. (4), eliminând interdicția cumulului de perioade între concordat și insolvență, și restrânge art. 21 alin. (2), eliminând titlul executoriu pentru recuperările din art. 17 alin. (1) și (4). Fără corectare, Fondul de garantare nu va putea executa silit firmele redresate.",
+        "otherComments": "De corectat și: (1) trimiterea eronată la art. 19 alin. (4) în loc de alin. (3) în art. 2 alin. (2) lit. e) și art. 14 alin. (2); (2) omiterea «actelor normative cu putere de lege» din art. 2 alin. (1); (3) includerea concordatului preventiv în art. 17 alin. (2) lit. a), art. 18 alin. (1) și art. 19 alin. (5) lit. a); (4) evaluarea impactului real asupra Fondului."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +179,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:59:15.139Z",
+      "replacedAt": "2026-11-30T18:30:54.646Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 439/2026",
   "slug": "plx-439-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:33:30.573Z",
+  "updatedAt": "2026-11-30T16:53:14.238Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "67067fc9c63e8773"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Trei zile lucrătoare pentru trecerea la TVA după depășirea plafonului",
     "summaryTlDr": "Ideea e bună: firmele mici primesc 3 zile lucrătoare ca să ceară codul de TVA și să-și reprogrameze casa de marcat. Redactarea însă lasă fără TVA chiar tranzacția care depășește plafonul și tot ce se vinde până la comunicarea codului. În plus, textul se contrazice în privința celor care nu cer deloc înregistrarea.",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 101809,
+      "sourceEndMarker": "SF-DB60AFD1",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Răgaz de 3 zile lucrătoare pentru trecerea la TVA, dar cu contradicții majore în Codul fiscal",
+      "verdictShort": "Intenția de a corecta rigiditatea extremă impusă firmelor mici prin OG nr. 22/2025 este legitimă, însă redactarea proiectului introduce contradicții directe între articole și un risc serios de încălcare a Directivei europene de TVA. Adoptat fără amendamente în comisie, ar genera litigii cu ANAF și o portiță de scutire fără plafon valoric.",
+      "initiatorClaim": "Inițiatorii susțin că oferă IMM-urilor un termen rezonabil de 3 zile lucrătoare după depășirea plafonului de 395.000 lei pentru a cere înregistrarea în scopuri de TVA, a face inventarul stocurilor și a actualiza casele de marcat, eliminând obligația nerealistă din OG nr. 22/2025 de a aplica TVA imediat din ziua depășirii.",
+      "realityCheck": "Proiectul mută aplicarea regimului normal de TVA din ziua depășirii plafonului abia în ziua următoare comunicării codului de TVA de către ANAF, fără plafon valoric maxim și fără un termen-limită pentru ANAF. Mai grav, art. 316 alin. (1¹) lit. b) și f) contrazic frontal art. 310 alin. (6¹) și (6²): în timp ce art. 310 fixează retroactiv data expirării celor 3 zile lucrătoare pentru firmele care întârzie sau sunt înregistrate din oficiu, art. 316 declară înregistrarea valabilă abia din ziua următoare comunicării codului de TVA. În plus, teza finală a art. 310 alin. (6) și modificarea art. 330 alin. (3¹) rămân rupte logic de noua regulă.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Contradicție normativă gravă între art. 310 alin. (6¹)-(6²) lit. a) și art. 316 alin. (1¹) lit. b) și f): la înregistrarea cu întârziere sau din oficiu de către ANAF, art. 310 stabilește data expirării celor 3 zile lucrătoare, dar art. 316 face valabilă înregistrarea abia din ziua următoare comunicării codului de TVA — riscând să blocheze stabilirea TVA retroactiv pentru contribuabilii care omit înregistrarea.",
+        "Risc de neconformitate cu Directiva 2006/112/CE (modificată prin Directiva (UE) 2020/285): amânarea taxării până la comunicarea codului de TVA, fără plafon valoric, permite continuarea scutirii chiar și la depășirea pragului maxim european de 100.000 euro cifră de afaceri anuală sau a marjei de toleranță de 10% prevăzute de art. 288a.",
+        "Incoerență internă în art. 310 alin. (6) teza a treia și art. 330 alin. (3¹): deși TVA se aplică abia după comunicarea codului de către ANAF, textul păstrează opțiunea de taxare pentru operațiunile anterioare din ziua depășirii plafonului, creând un gol logic pentru tranzacția care depășește plafonul și zilele intermediare.",
+        "Lipsă de previzibilitate administrativă și vicii tehnice: data începerii colectării TVA depinde arbitrar de viteza fiecărui organ fiscal ANAF; proiectul nu conține dispoziții tranzitorii, citează greșit Monitorul Oficial al Codului fiscal (nr. 668 în loc de nr. 688/2015) și folosește formula de lege organică (art. 76 alin. 1) pentru modificări de lege ordinară."
+      ],
+      "blindSpotsCaught": "Chichița majoră ascunsă la pct. 5: modificarea art. 316 alin. (1¹) lit. b) și f) suprascrie efectiv regimul sancționator/retroactiv din art. 310 alin. (6¹) și (6²), deoarece stabilește ca dată de valabilitate a înregistrării inclusiv pentru înregistrarea din oficiu de către ANAF „ziua următoare comunicării codului de TVA”. În plan european, proiectul ignoră plafonul imperativ de 100.000 euro din art. 288a al Directivei TVA (transpus prin OG nr. 22/2025), deschizând o fereastră de facturare fără TVA de valoare nelimitată între depășirea plafonului și comunicarea codului de către ANAF.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), din cauza coliziunii directe dintre art. 310 alin. (6¹)-(6²) și art. 316 alin. (1¹) lit. b) și f) și a tezei finale contradictorii din art. 310 alin. (6). Condiționarea momentului taxării de viteza administrativă neuniformă a ANAF poate afecta egalitatea și așezarea justă a sarcinilor fiscale (art. 16 alin. 1 și art. 56 alin. 2), iar posibila depășire a plafonului european contravine art. 148 alin. (2) și (4). Suplimentar, formula finală invocă eronat art. 76 alin. (1) în locul art. 76 alin. (2).",
+      "euLawNote": "Măsura intră în zona sensibilă a Directivei 2006/112/CE privind sistemul comun al TVA, astfel cum a fost modificată prin Directiva (UE) 2020/285 privind regimul special pentru întreprinderile mici (transpusă prin OG nr. 22/2025). Conform art. 288a, dacă un stat membru permite continuarea temporară a scutirii după depășirea plafonului național, încetarea scutirii este obligatorie la depășirea marjei de 10% (sau a opțiunii de 25%/fără marjă), dar în niciun caz scutirea nu poate depăși plafonul absolut de 100.000 euro. Fără acest plafon în text, România riscă infringement. Directivele (UE) 2018/958 și (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. unic pct. 1 și pct. 5 (art. 310 și 316 CF)",
+        "proposalContent": "La art. 316 alin. (1¹) lit. b) și f), pentru art. 310 alin. (6¹) și (6²) lit. a) se menține data expirării termenului de 3 zile lucrătoare, nu data comunicării codului. La art. 310 alin. (6) se introduce plafonul UE de 100.000 euro conform Directivei 2020/285, un termen fix pentru ANAF și se elimină teza a treia contrară.",
+        "argumentation": "Textul actual creează o contradicție directă între art. 310 alin. (6¹)-(6²) și art. 316 alin. (1¹) lit. b) și f), riscând să blocheze colectarea retroactivă a TVA la înregistrarea din oficiu (art. 1 alin. 5 Constituție). Totodată, amânarea taxării fără plafon valoric încalcă art. 288a din Directiva TVA (2020/285) și pragul UE de 100.000 euro.",
+        "otherComments": "Solicităm și armonizarea art. 330 alin. (3¹), introducerea de dispoziții tranzitorii pentru depășirile aflate în curs la intrarea în vigoare, corectarea citării Monitorului Oficial (nr. 688, nu 668/2015) și verificarea formulei de adoptare (art. 76 alin. 2, lege ordinară). Susținem termenul de 3 zile lucrătoare pentru IMM-uri odată corectate aceste erori."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +167,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:33:30.573Z",
+      "replacedAt": "2026-11-30T16:53:14.238Z",
       "reasons": [
         "reluare"
       ]

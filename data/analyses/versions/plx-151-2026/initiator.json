@@ -2,7 +2,7 @@
   "billId": "Pl-x 151/2026",
   "slug": "plx-151-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:55:33.152Z",
+  "updatedAt": "2026-11-30T21:52:08.279Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,8 +31,8 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Orașul Voluntari (Ilfov) devine municipiu",
     "summaryTlDr": "Lege scurtă și în mare parte simbolică: Voluntari primește statutul de municipiu, pe o cale constituțională corectă și fără costuri pentru bugetul de stat. Expunerea de motive tace însă despre singura urmare practică: rangul mai mare al localității poate scumpi impozitele pe proprietate ale voluntărenilor.",
     "initiatorClaim": "Inițiatorul spune că Ilfov, cu peste 540.000 de locuitori și singurul județ cu spor demografic pozitiv în 2025, nu are niciun municipiu. Susține că Voluntari, cu 49.417 locuitori, îndeplinește indicatorii din Legea nr. 351/2001 și are acordul locuitorilor de la referendumul din 2004 (15.800 de voturi «DA» din 15.927 valabile).",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 70568,
+      "sourceEndMarker": "SF-7AD1E00A",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Orașul Voluntari devine municipiu pe baza unui referendum din 2004",
+      "verdictShort": "Proiectul ridică Voluntariul la rang de municipiu folosind un referendum și avize vechi de 22 de ani, deși propria fișă a primăriei recunoaște că nu îndeplinește toate criteriile legale. Schimbarea va crește automat coeficienții impozitelor locale și indemnizațiile aleșilor, fără o consultare actuală a populației aproape dublate.",
+      "initiatorClaim": "Inițiatorul susține că județul Ilfov nu are niciun municipiu, că Voluntariul are o populație în creștere (49.417 locuitori) și că îndeplinește toți indicatorii din Legea nr. 351/2001, invocând voința exprimată de cetățeni la referendumul din 31 octombrie 2004.",
+      "realityCheck": "În realitate, proiectul de două articole reciclează un dosar din 2004 (referendum, hotărâri locale, aviz de urbanism și notă justificativă ce menționează 29.995 locuitori și firme din 2004), actualizând prin INS doar primii 5 indicatori statistici. Chiar fișa Primăriei din 2026 consemnează «NU» la un criteriu obligatoriu (depozit controlat de deșeuri), iar trecerea de la rang III la rang II majorează coeficienții Codului Fiscal pentru impozitele pe terenuri și clădiri și indemnizațiile aleșilor locali, fără studiu de impact financiar sau norme tranzitorii.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Încălcare explicită a Legii nr. 351/2001: deși Expunerea de motive susține că toți indicatorii sunt îndepliniți, Fișa orașului Voluntari (2026) menționează «NU» la pct. 17 («Depozit controlat de deșeuri cu acces asigurat»), iar indicatorii neavizați de INS conțin salturi neverificate (ex. 220 mp spații verzi/locuitor față de 12 mp în 2004).",
+        "Referendum și avize vechi de 22 de ani: consultarea populară invocată datează din 31.10.2004 (24.426 persoane înscrise pe liste), ignorând faptul că populația aproape s-a dublat între timp (49.417 locuitori la 1 iulie 2025); la dosar sunt anexate și avizul CTATU Ilfov din 09.11.2004 și nota justificativă din 2004.",
+        "Impact fiscal și bugetar nemăsurat: trecerea de la oraș (rang III) la municipiu (rang II) crește coeficienții legali de impozitare a terenurilor și clădirilor conform Codului Fiscal și permite indemnizații mai mari pentru primar, viceprimar și aparatul administrativ, fără nicio fișă financiară anexată.",
+        "Tehnică legislativă deficitară (Art. 2): formula generică «se modifică în mod corespunzător» pentru anexele Legilor nr. 2/1968 și nr. 351/2001 nu respectă cerința de modificare expresă din Legea nr. 24/2000, iar legea nu conține dispoziții tranzitorii pentru acte de identitate, sedii sociale sau termenul de aplicare fiscală."
+      ],
+      "blindSpotsCaught": "Chiar avizul CTATU Ilfov din 09.11.2004, atașat la dosar de inițiator, avertiza că «viitorul municipiu, fiind amplasat în imediata vecinătate a capitalei, va avea rol limitat de servire teritorială și polarizare» – contrazicând rolul de echilibru teritorial al municipiilor de rang II din Legea nr. 351/2001. Mai mult, INS (Aviz nr. 520/20.02.2026) a certificat doar indicatorii 1–5, lăsând neverificate cifrele auto-declarate de primărie la pct. 6–17 (unde pct. 17 este «NU», iar pct. 16 urcă inexplicabil la 220 mp spațiu verde/locuitor).",
+      "constitutionalityNote": "Proiectul este încadrat corect ca lege organică (art. 73 alin. 3 lit. o și art. 76 alin. 1 din Constituție), dar prezintă vulnerabilități serioase față de art. 1 alin. (5) (lipsa de claritate și precizie a Art. 2, absența normelor tranzitorii și neîndeplinirea criteriilor cumulative din Legea nr. 351/2001) și art. 138 alin. (5) (lipsa fișei financiare pentru cheltuielile suplimentare cu administrația și indemnizațiile). Bazarea pe un referendum din 2004 slăbește respectarea principiului consultării reale a comunității locale (art. 120 și Carta Europeană a Autonomiei Locale).",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) sau a Directivei (UE) 2015/1535 (TRIS – servicii digitale/reglementări tehnice) și nu instituie bariere directe în Piața Unică. Totuși, lipsa unui depozit controlat de deșeuri cu acces asigurat (recunoscută la pct. 17) contravine obiectivelor europene privind gestionarea deșeurilor (Directiva-cadru 2008/98/CE), iar majorarea impozitelor locale pe terenuri și clădiri va crește costurile firmelor din polul economic Voluntari–Pipera.",
+      "senatForm": {
+        "articleRef": "Art. 1 și Art. 2 (respingere / retrimitere)",
+        "proposalContent": "Se propune respingerea proiectului până la îndeplinirea integrală a Legii nr. 351/2001 (inclusiv pct. 17 – depozit deșeuri), organizarea unui nou referendum local, actualizarea avizelor tehnice din 2004 și introducerea de norme tranzitorii privind taxele locale și actele cetățenilor.",
+        "argumentation": "Dosarul reciclează un referendum din 2004 (la o populație aproape la jumătate) și avize vechi de 22 de ani. Chiar fișa Primăriei din 2026 arată neîndeplinirea indicatorului 17 (depozit deșeuri: NU). Trecerea la rang II crește automat coeficienții impozitelor pe terenuri/clădiri și salariile aleșilor, fără impact financiar calculat.",
+        "otherComments": "Art. 2 încalcă Legea nr. 24/2000 folosind formula vagă „se modifică în mod corespunzător” în locul modificării exprese a anexelor Legilor 2/1968 și 351/2001. Solicităm verificarea independentă a datelor auto-declarate (ex. 220 mp spațiu verde/locuitor) și evaluarea impactului fiscal asupra locuitorilor și firmelor din Voluntari."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +168,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:55:33.152Z",
+      "replacedAt": "2026-11-30T21:52:08.279Z",
       "reasons": [
         "reluare"
       ]

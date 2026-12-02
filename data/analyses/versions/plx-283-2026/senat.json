@@ -2,7 +2,7 @@
   "billId": "PL-x 283/2026",
   "slug": "plx-283-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T13:49:14.948Z",
+  "updatedAt": "2026-11-30T17:08:40.630Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "d9a8167e151563c5"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Împrumutul SAFE de 16,7 mld. € pentru apărare: cine cumpără, cine plătește și ce derogări primește",
     "summaryTlDr": "Cadrul e necesar ca România să poată folosi a doua cea mai mare alocare SAFE din UE. Modificarea Senatului e mică: banii pot fi angajați de la semnarea acordului de împrumut. Riscurile reale stau în ordonanța aprobată: contracte de apărare care pot fi scumpite fără plafon și fără competiție, depășiri de 30% plătite din bani naționali și măsuri administrative adăugate fără să se justifice urgența.",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 100463,
+      "sourceEndMarker": "SF-71D9CD3F",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Împrumut UE de 16,68 mld. € pentru apărare, la pachet cu excepții la licitații și posturi în primării",
+      "verdictShort": "Deși operaționalizarea finanțării europene SAFE și flexibilizarea termenelor PNRR au un scop legitim, legea aprobă o „ordonanță trenuleț” cu derogări largi de la achizițiile publice, fără nicio evaluare a impactului bugetar. În plus, sub pretextul urgenței militare, strecoară exceptări de la tăierea posturilor din primării și modificări ale Codului administrativ nemotivate în preambul.",
+      "initiatorClaim": "Guvernul susține că actul normativ creează urgent cadrul instituțional și bugetar pentru a absorbi împrumutul european SAFE de cca. 16,68 miliarde EUR (înainte de termenul-limită 30 mai 2026) și pentru a evita pierderea fondurilor PNRR.",
+      "realityCheck": "Pe lângă regulile financiare pentru SAFE și aprobarea tacită a prelungirilor PNRR, legea permite achiziții de miliarde prin negociere fără publicare (cu selecție închisă la Cancelaria PM și CSAT), modificarea prețurilor și cantităților din contracte deja existente prin derogare generală de la Legea 98/2016 și OUG 114/2011, precum și depășirea cu 30% din bugetul de stat a valorii proiectelor rutiere. Totodată, Art. IV și V blochează parțial tăierile de posturi din primării introduse recent prin OUG 7/2026 și modifică Codul administrativ (jurământul aleșilor locali și împărțirea unui post de funcționar public la doi angajați part-time), fără legătură cu apărarea. Senatul a adăugat o modificare la art. 8^7 care permite încheierea de angajamente legale chiar de la semnarea acordului de împrumut (înainte de HG-ul de repartizare), dar a omis din enumerare Ministerul Transporturilor.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Derogare largă de la achizițiile publice și exonerare de daune (Art. I pct. 7, art. 5^1): autoritățile pot modifica contracte aflate în derulare (cantități, prețuri, adăugare de noi autorități contractante) prin derogare de la Legea 98/2016 și OUG 114/2011; dacă o achiziție individuală nu e semnată până la 30 mai 2026, autoritatea o poate anula „fără obligația de a suporta daune”, blocând despăgubirea firmelor afectate.",
+        "Costuri suplimentare din bugetul de stat fără fișă financiară (Art. I pct. 9, art. 8^6 alin. 2-3 și Art. IV): proiectele rutiere din Plan pot depăși cu până la 30% suma alocată, diferența și TVA-ul neeligibil fiind plătite direct din bugetul de stat; în același timp, Secțiunile 3 și 4 (impact socioeconomic și financiar) din Expunerea de motive sunt complet goale.",
+        "„Pasageri clandestini” în administrația locală (Art. IV și V): deși OUG 21/2026 este motivată exclusiv de urgența geopolitică SAFE, Art. IV exceptează comunele din grupele 6 și 7 (plus UAT-urile cărora le-a scăzut populația conform INS) de la reducerea cu 30% a posturilor din OUG 7/2026, iar Art. V modifică Codul administrativ privind depunerea jurământului în fața judecătorului și ocuparea unei funcții publice vacante de către doi funcționari cu jumătate de normă (art. 378 alin. 6).",
+        "Control parlamentar comprimat și utilizarea împrumutului pentru deficit (Art. I pct. 9-10, art. 8^3 alin. 4 și art. 11): față de forma anterioară a OUG 62/2025, sumele din împrumutul SAFE (inclusiv prefinanțarea de ~2,5 mld. EUR) alimentează finanțarea deficitului bugetar și refinanțarea datoriei publice, iar termenul de aprobare prealabilă în comisiile reunite de apărare ale Parlamentului este comprimat la 20 de zile.",
+        "Prelungiri simplificate pentru PNRR (Art. II și III): modifică art. II din Legea 102/2024 permițând prelungirea contractelor PNRR până la 31 august 2026 (31 mai 2026 pentru cererea de plată nr. 5) prin aprobare tacită în 5 zile lucrătoare și introduce monitorizarea fizică regională prin ADR-uri (OUG 124/2021) — măsuri administrativ utile, dar inserate într-o ordonanță de apărare."
+      ],
+      "blindSpotsCaught": "În forma adoptată de Senat, modificarea de la punctul 2 trimite eronat la „articolul 87” (în loc de art. 8^7) și restrânge dreptul de a semna angajamente legale la „instituțiile din sistemul de apărare, ordine publică și siguranță națională”, creând un blocaj juridic pentru Ministerul Transporturilor (inclus la art. 1^1 alin. 1 lit. c) pentru infrastructura rutieră). De asemenea, art. 8^6 alin. (3) face trimitere greșită la „art. 1 alin. (1) lit. c)” (care nu există) în loc de „art. 1^1 alin. (1) lit. c)”, iar în Expunerea de motive lipsesc complet avizele CES, Curții de Conturi și Consiliului Concurenței, precum și toate cifrele de impact bugetar. Subtil este și Art. IV alin. (2), care blochează reducerea posturilor în 2026 pentru toate primăriile cu populație în scădere, permițând aplicarea datelor INS doar pentru UAT-urile care trec într-o grupă superioară.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de Constituția României: (1) Art. 115 alin. (4) — preambulul OUG 21/2026 nu motivează deloc situația extraordinară și urgența pentru Art. II–V (PNRR, excepții la posturile din primării și modificări ale Codului administrativ); (2) Art. 138 alin. (5) — impune obligații bugetare majore (marja de +30% pentru infrastructură rutieră, menținerea posturilor în UAT-uri, costurile împrumutului) în lipsa totală a fișei financiare și a indicării sursei de finanțare; (3) Art. 1 alin. (5) — încălcarea cerințelor de claritate și unicitate legislativă (lege „omnibus”, contradicția dintre art. 8^7 și art. 1^1 pentru MTI, trimiteri greșite la articole); (4) Art. 52 și Art. 21 — exonerarea absolută de daune a statului la anularea procedurilor de achiziție (art. 5^1 alin. 1) poate restrânge neconstituțional dreptul persoanei vătămate de o autoritate publică la repararea pagubei.",
+      "euLawNote": "Regulamentul (UE) 2025/1106 (SAFE) este direct aplicabil și autorizează în condiții stricte negocierea fără publicare (art. 19) și extinderea achizițiilor în comun, iar Decizia (UE) 2026/368 aprobă finanțarea României. Totuși, derogarea națională foarte largă de la art. 5^1 alin. (2) (modificarea prețurilor și cantităților în contractele aflate în derulare fără plafoane explicite în legea internă) prezintă riscuri de incompatibilitate cu Directivele 2009/81/CE și 2014/24/UE privind achizițiile publice și distorsionarea concurenței pe piața unică, în special pentru lucrările civile/rutiere dual-use. Exonerarea totală de daune de la art. 5^1 alin. (1) intră în tensiune cu Directivele privind căile de atac (89/665/CEE și 2007/66/CE) și principiul efectivității remediilor. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS, servicii digitale/AI) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 7 (art. 5^1), pct. 9 și Art. IV-V",
+        "proposalContent": "La art. 5^1 alin. (1) se elimină sintagma «fără obligația de a suporta daune». La art. 5^1 alin. (2) se introduc plafoanele de modificare a prețului din Legea 98/2016. La art. 8^7 se reintroduce MTI și condiția aprobării HG de repartizare. Se elimină Art. IV și V, urmând a fi promovate în proiecte de lege distincte.",
+        "argumentation": "Exonerarea de daune încalcă art. 52 din Constituție și remediile UE. Modificarea nelimitată a prețurilor distorsionează concurența. Art. IV-V (primării și Codul administrativ) nu au legătură cu SAFE și nu au urgența motivată în preambul (art. 115 alin. 4 Constituție), iar fișa financiară cerută de art. 138 alin. 5 lipsește complet.",
+        "otherComments": "Corectați erorile materiale: pct. 2 al legii trimite la «articolul 87» în loc de «articolul 8^7», iar art. 8^6 alin. (3) la «art. 1 alin. (1) lit. c)» în loc de «art. 1^1 alin. (1) lit. c)». Solicitați Guvernului fișa financiară pentru marja de +30% la proiectele rutiere și avizele CES și Curții de Conturi."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -152,7 +183,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:49:14.948Z",
+      "replacedAt": "2026-11-30T17:08:40.630Z",
       "reasons": [
         "metoda"
       ]

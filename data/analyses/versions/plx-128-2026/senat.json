@@ -2,7 +2,7 @@
   "billId": "PL-x 128/2026",
   "slug": "plx-128-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T16:32:10.928Z",
+  "updatedAt": "2026-11-30T18:50:06.256Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Statul își face inventarul digital: site-uri, aplicații, licențe și calculatoare într-un singur registru",
     "summaryTlDr": "Ideea e bună și necesară: statul află, în sfârșit, ce site-uri, aplicații și licențe are, iar cetățenii pot verifica dacă un site e oficial. Problema e execuția: calendarul e nerealist, amenzile de 5.000–10.000 lei cad personal pe funcționari, iar blocarea finanțării pentru resursele neînregistrate poate transforma reforma într-o capcană pentru instituțiile mici.",
@@ -39,9 +39,9 @@
     "realityCheck": "Legea obligă mii de instituții centrale și locale să înregistreze în 6 luni toate resursele IT, de la domenii și aplicații la licențe și echipamente. Obligația vizează și unitățile subordonate sau coordonate (spitale, școli, servicii publice), care trebuie, sub controlul ADR, să afișeze coduri unice pe site-uri și documente electronice și să-și pună la comun licențele și aplicațiile. Termenul fix curge deși normele apar abia după 60 de zile și registrele se construiesc treptat, iar amenzile de 5.000–10.000 lei cad personal pe funcționarul desemnat sau pe șeful instituției; la repetare se suspendă accesul la platformă, iar resursele neînregistrate nu mai pot fi finanțate sau cumpărate, o buclă din care instituțiile mici ies greu.",
     "affectedGroups": [
       "IT & AI",
-      "Angajați & HR",
-      "IMM & Antreprenori",
-      "Sănătate & Educație"
+      "Sănătate & Educație",
+      "Toți cetățenii",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. 24 – Sancțiuni",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 84206,
+      "sourceEndMarker": "SF-0F523BB7",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Registrul național al IT-ului de stat: transparență utilă, dar cu risc de blocaj în achiziții",
+      "verdictShort": "Proiectul urmărește un scop legitim și necesar — inventarierea infrastructurii IT a statului, reutilizarea softurilor și combaterea site-urilor false — dar conține blocaje operaționale grave în achizițiile publice și extinde tacit regimul strict NIS2 la toate instituțiile publice, fără finanțare.",
+      "initiatorClaim": "Inițiatorii susțin că legea elimină fragmentarea și risipa bugetară din IT-ul public, aliniază România la Directiva NIS2, crește transparența prin verificarea oficială a site-urilor publice și nu are impact bugetar.",
+      "realityCheck": "În practică, interdicția de a achiziționa, finanța sau moderniza resurse neînregistrate în PNIDP (art. 6 alin. 4) riscă să blocheze achizițiile IT noi și proiectele europene înainte ca platforma și normele de aplicare să existe. În plus, art. 16 alin. (1) supune automat toate resursele înregistrate regimului OUG nr. 155/2024 (NIS2), iar art. 24 introduce amenzi personale pentru norme neclare și sancțiuni contradictorii care pot bloca chiar conformarea.",
+      "affectedGroups": [
+        "IT & AI",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Blocaj logic în achiziții (art. 6 alin. 4 coroborat cu art. 5 alin. 1 și art. 25 alin. 2): interzice finanțarea, achiziționarea și modernizarea resurselor digitale neînregistrate în PNIDP, deși un bun nou nu poate fi înregistrat înainte de cumpărare, normele metodologice apar abia la 60 de zile după intrarea în vigoare, iar platforma se dezvoltă gradual.",
+        "Extindere tacită a regimului NIS2 (art. 16 alin. 1 vs. art. 15 alin. 3): toate resursele digitale publice înregistrate intră sub incidența OUG nr. 155/2024 (Legea nr. 124/2025), ceea ce împovărează inclusiv primăriile mici, școlile și spitalele locale cu obligații cibernetice stricte, contrazicând abordarea selectivă din art. 15 alin. (3).",
+        "Contravenții neclare și capcană procedurală (art. 24 alin. 1 și 3): responsabilii digitali sau conducătorii instituțiilor riscă amenzi de 5.000–10.000 lei pentru concepte nedefinite („duplicarea funcțională a datelor” din art. 12 alin. 2) și chiar pentru art. 6 alin. (3) (care instituie o obligație a ADR, nu a entității). La recidivă în 6 luni, suspendarea accesului la PNIDP (art. 24 alin. 3) blochează fizic entitatea să se conformeze.",
+        "Sarcină administrativă masivă fără buget (art. 8 alin. 2 lit. f și art. 2 lit. k): inventarierea centralizată a tuturor echipamentelor hardware din toate instituțiile publice (și posibil din entități aflate „în administrarea sau controlul” acestora, prin lărgirea definiției de la art. 2 lit. k față de art. 1 alin. 2) contrazice afirmația din expunerea de motive privind lipsa impactului bugetar.",
+        "Elemente reale de interes public (art. 11 alin. 3, art. 19, art. 21–23): redistribuirea licențelor neutilizate, reutilizarea aplicațiilor finanțate din bani publici, verificarea autenticității portalurilor pe data.gov.ro prin coduri unice persistente și monitorizarea accesibilității pentru persoanele cu dizabilități sunt măsuri binevenite."
+      ],
+      "blindSpotsCaught": "Textul ascunde o coliziune de termene și o suprareglementare NIS2: normele metodologice (art. 25 alin. 2) și ordinul comun ADR-STS-DNSC (art. 3 alin. 4) se emit la 60, respectiv 90 de zile după intrarea în vigoare, consumând jumătate din termenul de 6 luni pentru înregistrarea completă (art. 6 alin. 1), timp în care art. 6 alin. (4) blochează achizițiile. De asemenea, art. 6 alin. (6) introduce „codul unic sursă” fără a-l defini la art. 2, iar art. 2 lit. k) adaugă entitățile aflate „în administrarea sau controlul” autorităților, depășind aria de aplicare din art. 1 alin. (2).",
+      "constitutionalityNote": "Există vulnerabilități serioase față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii), în special privind sancționarea contravențională a unor noțiuni tehnice nedefinite („duplicarea funcțională” la art. 12 alin. 2), trimiterea eronată din art. 24 alin. (1) la obligația ADR din art. 6 alin. (3) și imposibilitatea logică din art. 6 alin. (4) și art. 24 alin. (3). În plus, raportat la art. 138 alin. (5) din Constituție, susținerea că proiectul nu are impact bugetar ignoră costurile reale de dezvoltare, audit, securitate și conformare NIS2, fără o fișă financiară și o sursă certă de finanțare (referirea vagă la PNRR fiind insuficientă). Presiunea asupra UAT-urilor mici (art. 120) este însă parțial atenuată de posibilitatea unui responsabil digital comun (art. 13 alin. 3).",
+      "euLawNote": "Art. 16 alin. (1) generează un risc clar de supra-reglementare („gold-plating”) față de Directiva (UE) 2022/2555 (NIS2), aplicând regimul OUG nr. 155/2024 tuturor resurselor din PNIDP fără analiza de risc și pragurile de proporționalitate europene. Directiva (UE) 2018/958 nu este incidentă (responsabilul digital nu este profesie reglementată pe piață). Directiva (UE) 2015/1535 (TRIS) nu este declanșată direct, legea vizând organizarea internă a administrației, însă standardele tehnice minime obligatorii actualizate anual de ADR (art. 20) și interdicția de achiziție (art. 6 alin. 4) pot afecta indirect furnizorii IT din piața unică dacă nu respectă regulile de achiziții publice (Directiva 2014/24/UE). Există o mică tensiune cu RGPD între art. 9 alin. (3) (interzicerea datelor personale) și art. 9 alin. (1) lit. c) (datele de contact ale responsabilului); în schimb, art. 23 se aliniază pozitiv la Directiva (UE) 2016/2102 privind accesibilitatea web.",
+      "senatForm": {
+        "articleRef": "Art. 6 alin. (4)",
+        "proposalContent": "Art. 6 alin. (4) se modifică: „(4) Nu pot fi finanțate sau modernizate resurse digitale publice existente neînregistrate în PNIDP după expirarea termenelor din calendarul prevăzut la art. 5 alin. (1). Achiziția de resurse noi este permisă, cu obligația înregistrării în PNIDP în 15 zile de la recepție.”",
+        "argumentation": "Forma actuală blochează achiziția de resurse IT noi (imposibil de înregistrat înainte de cumpărare) și paralizează proiectele digitale, inclusiv cele din fonduri UE, înainte ca PNIDP și normele de aplicare (emise la 60 de zile după intrarea în vigoare) să devină funcționale. Amendamentul corelează interdicția cu calendarul gradual de la art. 5 alin. (1).",
+        "otherComments": "Recomandăm și corelarea art. 16 alin. (1) cu pragurile OUG 155/2024 (NIS2) pentru a nu supraîncărca instituțiile mici (școli, comune), eliminarea trimiterii eronate la art. 6 alin. (3) din art. 24 alin. (1) și revizuirea art. 24 alin. (3), deoarece suspendarea accesului la PNIDP împiedică chiar conformarea entității sancționate."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -150,7 +180,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:32:10.928Z",
+      "replacedAt": "2026-11-30T18:50:06.256Z",
       "reasons": [
         "metoda"
       ]

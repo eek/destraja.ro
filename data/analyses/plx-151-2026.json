@@ -2,7 +2,7 @@
   "billId": "Pl-x 151/2026",
   "slug": "plx-151-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T17:59:34.229Z",
+  "updatedAt": "2026-11-30T21:53:30.749Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,8 +31,8 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Orașul Voluntari (Ilfov) devine municipiu, primul din județ",
     "summaryTlDr": "Lege scurtă și în esență inofensivă: Voluntari trece clar peste pragurile de populație și dotări cerute unui municipiu. Are două chichițe: fișa proprie arată un indicator neîndeplinit, deși expunerea spune că toți sunt îndepliniți, iar posibila creștere a impozitelor locale nu e pomenită nicăieri.",
     "initiatorClaim": "Inițiatorul spune că Ilfovul nu are niciun municipiu, deși are peste 540.000 de locuitori. Mai spune că Voluntari îndeplinește indicatorii din Legea 351/2001 și că locuitorii au cerut schimbarea la referendumul din 31.10.2004, cu 15.800 de voturi „da”.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "IMM & Antreprenori",
-      "Agricultură & Mediu",
-      "Toți cetățenii"
+      "Contabili & Fiscalitate",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 3 (nou) – dispoziții tranzitorii",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 82467,
+      "sourceEndMarker": "SF-42227E6F",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Voluntari devine municipiu pe baza unui referendum din 2004, cu taxe și salarii locale mai mari",
+      "verdictShort": "Un proiect scurt, dar cu o fundație procedurală viciată: ridică Voluntariul la rang de municipiu reciclând un referendum și avize de acum 22 de ani, deși propriile acte din 2026 recunosc neîndeplinirea unui criteriu legal. Mecanismul aduce automat impozite locale mai mari pentru proprietari și firme și plafoane salariale majorate în primărie, fără analiză de impact bugetar.",
+      "initiatorClaim": "Inițiatorul susține că județul Ilfov nu are niciun municipiu, iar orașul Voluntari are o populație în creștere, îndeplinește toți indicatorii din Legea nr. 351/2001 și are acordul cetățenilor exprimat la referendumul local.",
+      "realityCheck": "Art. 1 și Art. 2 trec automat orașul Voluntari de la rang III la rang II, ceea ce majorează prin efectul legii coeficienții de impozitare pe clădiri și terenuri din Codul fiscal și plafoanele salariale ale primarului, viceprimarului și aparatului primăriei (Legea nr. 153/2017). În realitate, dosarul reciclează referendumul, hotărârile Consiliului Local, avizul de urbanism (CTATU) și nota justificativă din 2004, când populația era aproape la jumătate, iar fișa din 2026 bifează explicit «NU» la accesul la un depozit controlat de deșeuri.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Consultare publică expirată (referendum din 31.10.2004): proiectul invocă votul a 16.063 de persoane din 24.426 înscrise în 2004, deși în 2025 populația a ajuns la 49.417 locuitori; zeci de mii de rezidenți actuali nu au fost niciodată consultați, deși vor suporta taxe locale de municipiu.",
+        "Neîndeplinirea criteriilor Legii nr. 351/2001 și cifre neverificate: fișa orașului din 2026 consemnează explicit «NU» la pct. 17 (depozit controlat de deșeuri), iar DJS Ilfov (Aviz nr. 520/20.02.2026) a validat doar pct. 1–5; restul conțin valori neverosimile asumate unilateral (25 paturi de spital la 1.000 locuitori, adică ~1.250 paturi, și 220 mp spațiu verde/locuitor, adică ~1.087 ha de parcuri).",
+        "Impact fiscal și bugetar ascuns: trecerea de la rang III la rang II crește coeficienții de corecție și grilele de impozit pe clădiri și terenuri (art. 457 și art. 465 Cod fiscal) și majorează indemnizațiile primarului/viceprimarului și plafonul salariilor din primărie (Legea nr. 153/2017), fără fișă financiară.",
+        "Tehnică legislativă defectuoasă în Art. 2: formula vagă «se modifică în mod corespunzător» aplicată Legii nr. 2/1968 și Legii nr. 351/2001 (unde apar și erori de redactare, ex. «territoriului») nu indică textele exacte modificate și omite complet dispozițiile tranzitorii privind valabilitatea actelor și intrarea în vigoare fiscală."
+      ],
+      "blindSpotsCaught": "Întregul dosar de fundamentare din spatele celor două pagini de expunere de motive este un «colaj» arhivistic din 2004: HCL nr. 46 și nr. 68 din 2004, avizul CTATU nr. 10718/09.11.2004 (care chiar avertiza că localitatea va avea «rol limitat de servire teritorială și polarizare» lângă București) și o notă justificativă din 2004–2005 care citează firme dispărute precum Practiker, Banca Ion Țiriac, Eurombank și Astra Asigurări. Nu există nicio hotărâre actuală a Consiliului Local Voluntari și niciun aviz tehnic actualizat.",
+      "constitutionalityNote": "Vulnerabilități serioase față de Art. 1 alin. (5) (principiul legalității, calității și previzibilității legii) și Art. 138 alin. (5) (lipsa fișei financiare pentru cheltuielile salariale suplimentare generate prin Legea nr. 153/2017). Folosirea unui referendum din 2004 și ignorarea neîndeplinirii indicatorilor obligatorii din Legea nr. 351/2001 golește de conținut condițiile legale ale procedurii de reorganizare administrativă, iar formula «se modifică în mod corespunzător» din Art. 2 contravine rigorilor Legii nr. 24/2000.",
+      "euLawNote": "Nu sunt aplicabile Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și nici Directiva (UE) 2015/1535 (TRIS), întrucât legea privește organizarea administrativ-teritorială internă. Indirect, recunoașterea în fișa din 2026 a lipsei accesului asigurat la un depozit controlat de deșeuri semnalează o deficiență de infrastructură în raport cu obiectivele UE privind gestionarea deșeurilor (Directiva 2008/98/CE).",
+      "senatForm": {
+        "articleRef": "Art. 1 și Art. 2 (respingere / amânare)",
+        "proposalContent": "Respingerea proiectului în forma actuală sau condiționarea adoptării de organizarea unui nou referendum local, actualizarea tuturor avizelor (CTATU, mediu) și verificarea indicatorilor din Legea nr. 351/2001. Introducerea unui termen clar (1 ianuarie) și a normelor tranzitorii privind actele și impozitele locale, cu modificarea expresă a anexelor.",
+        "argumentation": "Proiectul se bazează pe un referendum din 2004 (24.426 alegători), deși populația s-a dublat la 49.417 locuitori, iar avizul CTATU e tot din 2004. Fișa din 2026 recunoaște explicit neîndeplinirea pct. 17 (depozit deșeuri: NU) și conține date neverificate (25 paturi/1.000 loc.). Lipsesc fișa financiară (art. 138 alin. 5 Const.) și normele tranzitorii.",
+        "otherComments": "Trecerea de la rang III la rang II majorează automat impozitele locale pe clădiri și terenuri (Codul fiscal) și plafoanele salariale din primărie (Legea 153/2017). Cetățenii actuali din Voluntari au dreptul să fie informați corect și consultați printr-un referendum actual, nu unul de acum 22 de ani. Art. 2 trebuie reformulat conform Legii nr. 24/2000."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +171,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:59:34.229Z",
+      "replacedAt": "2026-11-30T21:53:30.749Z",
       "reasons": [
         "reluare"
       ]

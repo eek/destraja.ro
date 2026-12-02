@@ -2,7 +2,7 @@
   "billId": "PL-x 443/2026",
   "slug": "plx-443-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T19:39:39.573Z",
+  "updatedAt": "2026-11-30T22:41:33.911Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -39,8 +39,8 @@
     "realityCheck": "Articolul unic al OUG adaugă un singur alineat, care scoate STS de sub condiția acordurilor guvernamentale de licențiere. Achizițiile se fac în continuare după legea achizițiilor publice, iar licențele trec gratuit la ADR. Chichițele: derogarea nu are termen și nu e limitată la banii PNRR, iar contractele semnate acum nu trebuie aliniate la condițiile mai bune pe care statul le-ar putea negocia ulterior. Senatul a adăugat și Art. II, care permite prelungirea contractului de finanțare al investiției I1 „Cloud guvernamental” până la 31 august 2026, termen între timp trecut.",
     "affectedGroups": [
       "IT & AI",
-      "IMM & Antreprenori",
-      "Toți cetățenii"
+      "Toți cetățenii",
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. 10 alin. (12^1) din OUG 89/2022",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 80820,
+      "sourceEndMarker": "SF-F75F8E9A",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "STS poate cumpăra licențe pentru Cloudul Guvernamental fără a mai aștepta acordurile Guvernului",
+      "verdictShort": "Măsură tehnică utilă de deblocare a fondurilor PNRR (cca. 6 mil. euro) și de prelungire a termenului pentru Cloudul Guvernamental, fără riscuri directe pentru cetățeni sau IMM-uri. Rămân totuși vulnerabilități de eficiență: lipsa unui termen-limită în textul derogării și riscul de achiziții scumpe pe ultima sută de metri, fără discounturile negociate la nivel guvernamental.",
+      "initiatorClaim": "Guvernul susține că MEDAT nu a reușit să încheie la timp acordurile guvernamentale de licențiere cu marii producători software, blocând STS să cumpere licențele de sisteme de operare și baze de date necesare cloudului intern, cu riscul pierderii a 6 milioane de euro din PNRR înainte de termenul din 31 august 2026.",
+      "realityCheck": "Art. I aprobă OUG nr. 34/2026, permițând STS să încheie acorduri-cadru și contracte subsecvente pentru licențe software și înainte ca MEDAT să semneze acordurile guvernamentale (rămânând însă aplicabilă legea achizițiilor publice prevăzută la art. 10 alin. 11). Art. II, adăugat de Senat, modifică Legea nr. 102/2024 pentru a permite prelungirea contractului de finanțare al Investiției I1 (Cloud Guvernamental) din Cererea de plată nr. 5 de la 30 iunie 2026 până la 31 august 2026. Deși rezolvă blocajul PNRR, statul renunță temporar la puterea de negociere centralizată cu producătorii software, iar derogarea nu include o dată de expirare expresă.",
+      "affectedGroups": [
+        "IT & AI",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. I (art. 10 alin. 12¹ din OUG nr. 89/2022) elimină condiția prealabilă a acordurilor guvernamentale negociate de MEDAT (art. 3 alin. 5¹), permițând STS să achiziționeze licențe OS și baze de date prin proceduri de achiziții publice conform art. 10 alin. (11), fără însă a impune în text un plafon temporal expres (limita perioadei de implementare rezultă doar indirect din art. 10 alin. 14).",
+        "Art. II (introdus la Senat, modificând art. II alin. 5 din Legea nr. 102/2024) creează o excepție de la termenul de 30 iunie 2026 aplicabil Cererii de plată nr. 5 din PNRR, prelungind până la 31 august 2026 durata contractului de finanțare pentru Investiția I1 («Implementarea infrastructurii de Cloud Guvernamental»), fără o fundamentare publică separată privind impactul asupra calendarului de plată.",
+        "Secțiunea a 4-a a Expunerii de motive (impactul financiar) este lăsată necompletată («Nu este cazul»), deși nota de fundamentare invocă evitarea pierderii a 6 milioane de euro din PNRR, care altfel ar fi trebuit acoperite de la bugetul de stat."
+      ],
+      "blindSpotsCaught": "Senatul a introdus Art. II într-o lege de aprobare a unei OUG cu articol unic, extinzând termenul pentru Investiția I1 (Cererea de plată nr. 5), deși OUG 34/2026 fusese motivată prin Investiția I2 (migrare în cloud) și doar pentru OUG se menționează acordul prealabil al Comisiei Europene. În plus, textul Senatului conține eroarea materială «Investiției Il» (în loc de «I1»), consultarea publică pe site-ul MEDAT a durat doar 5 zile (29.04–04.05.2026), iar legiuitorul a ratat ocazia de a corecta trimiterile eronate preexistente din art. 10 alin. (12) și (13) ale OUG 89/2022 (care fac trimitere la alin. 1 și 2 în loc de alin. 11 și 12).",
+      "constitutionalityNote": "Urgența prevăzută de art. 115 alin. (4) este plauzibil justificată prin termenul-limită PNRR (31 august 2026) și riscul pierderii a 6 milioane de euro, chiar dacă blocajul provine din întârzierea executivului (MEDAT). Introducerea Art. II de către Senat (prima Cameră sesizată) nu încalcă principiul bicameralismului (art. 61 și 75), Camera Deputaților urmând să decidă asupra lui. Există doar deficiențe minore de tehnică legislativă sub art. 1 alin. (5): lipsa unui termen-limită explicit în alin. (12¹), absența unei fundamentări scrise pentru Art. II și eroarea de redactare «Investiției Il».",
+      "euLawNote": "Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (notificarea TRIS) nu sunt incidente, actul vizând achiziții interne ale statului și termene administrative PNRR. Conformitatea formală cu Directiva 2014/24/UE privind achizițiile publice este păstrată, întrucât art. 10 alin. (11) din OUG 89/2022 menține obligativitatea procedurilor competitive de achiziție publică; totuși, achiziția grăbită înainte de 31 august 2026 comportă riscuri practice de captivitate tehnologică (vendor lock-in). Pentru Art. II, impactul prelungirii Investiției I1 asupra evaluării Cererii de plată nr. 5 de către Comisia Europeană (Regulamentul UE 2021/241) nu este documentat în expunerea de motive.",
+      "senatForm": {
+        "articleRef": "Art. I (art. 10 alin. (12¹) OUG 89/2022)",
+        "proposalContent": "„(12¹) Prin excepție, până la 31 august 2026 și exclusiv pentru proiectele PNRR, încheierea de către STS a acordurilor-cadru și contractelor subsecvente de la alin. (11) și (12) se poate face anterior acordurilor guvernamentale de la art. 3 alin. (5¹), cu respectarea legislației achizițiilor publice și fără clauze de exclusivitate.”",
+        "argumentation": "Derogarea este justificată în Expunerea de motive strict de termenul PNRR (31 august 2026), dar textul actual nu are termen-limită. Fără limitare expresă în timp și fără interzicerea clauzelor de captivitate (lock-in), excepția poate deveni regulă, anulând avantajul negocierii centralizate la nivel guvernamental prevăzut de art. 3 alin. (5¹).",
+        "otherComments": "La Art. II, corectați eroarea materială «Investiției Il» în «Investiției I1» și solicitați MIPE confirmarea că prelungirea până la 31 august 2026 nu întârzie Cererea de plată nr. 5. Corectați și trimiterile eronate din art. 10 alin. (12) și (13) ale OUG 89/2022 (care trimit la alin. (1)/(2) în loc de (11)/(12))."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +166,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:39:39.573Z",
+      "replacedAt": "2026-11-30T22:41:33.911Z",
       "reasons": [
         "reluare"
       ]

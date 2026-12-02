@@ -2,7 +2,7 @@
   "billId": "PL-x 509/2026",
   "slug": "plx-509-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:34:36.110Z",
+  "updatedAt": "2026-11-30T23:52:50.595Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,8 +39,8 @@
     "realityCheck": "Legea adaugă un singur articol, 18¹. Consiliul director al fundației poate hotărî înființarea unor sucursale fără personalitate juridică, care funcționează numai după înscrierea în Registrul asociațiilor și fundațiilor, la judecătoria de la sediul fundației. Sucursala e o posibilitate, nu o obligație, și rămâne parte din fundație, care răspunde pentru ea. Textul nu spune ce conține cererea, cine conduce sucursala și cum se înscriu modificările ori desființarea ei, iar trimiterea la art. 15-17 „în mod corespunzător” lasă grefelor să decidă ce anume se aplică.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
-      "Angajați & HR",
       "Contabili & Fiscalitate",
+      "Angajați & HR",
       "Sănătate & Educație"
     ],
     "senatForm": {
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 51363,
+      "sourceEndMarker": "SF-1952572D",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Fundațiile primesc dreptul să deschidă sucursale fără personalitate juridică",
+      "verdictShort": "O lege tehnică, benignă și necesară, care elimină un blocaj legal și fiscal real al fundațiilor, aliniindu-le la regimul asociațiilor. Singurele minusuri sunt câteva scăpări de redactare și o trimitere legală imprecisă, ușor de corectat.",
+      "initiatorClaim": "Inițiatorii susțin că fundațiile nu pot deschide sucursale fără personalitate juridică și intră într-un blocaj cu ANAF și instanțele atunci când au angajați în alte localități (obligație fiscală din Legea nr. 273/2006), fiind dezavantajate față de asociații.",
+      "realityCheck": "Textul chiar rezolvă exact problema invocată, introducând art. 18¹ în OG nr. 26/2000 pentru a permite fundațiilor să constituie sucursale fără personalitate juridică prin hotărâre a consiliului director și înscriere la judecătorie. Nu ascunde taxe, sancțiuni sau monopoluri, dar impune înregistrarea judecătorească prealabilă începerii activității și conține mici erori de tehnică legislativă care pot genera practică neunitară la instanțe.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. 18¹ alin. (1)–(2) permite în premieră fundațiilor să înființeze sucursale fără personalitate juridică prin simplă hotărâre a consiliului director, eliminând asimetria față de asociații (art. 13¹ din OG nr. 26/2000).",
+        "Art. 18¹ alin. (3) condiționează funcționarea sucursalei de înscrierea prealabilă în Registrul asociațiilor și fundațiilor de la judecătoria sediului fundației, ceea ce asigură evidența oficială cerută de ANAF, dar menține un pas judiciar birocratic.",
+        "Art. 18¹ alin. (3) face trimitere la aplicarea corespunzătoare a art. 15–17 (care reglementează constituirea, patrimoniul inițial și actul constitutiv al fundației), în loc să trimită direct la procedura de înscriere de la art. 8–12, cum face art. 13¹ pentru asociații."
+      ],
+      "blindSpotsCaught": "Textul conține trei scăpări de tehnică legislativă: (1) trimiterea din art. 18¹ alin. (3) la art. 15–17 (norme despre patrimoniul inițial și dobândirea personalității juridice, inaplicabile unei sucursale) în locul art. 8–12 poate determina unele judecătorii să ceară acte nejustificate; (2) dezacordul gramatical din alin. (1) („Fundațiile își poate constitui”); (3) citarea eronată din Art. unic a OG nr. 26/2000 ca fiind „republicată” (în realitate a fost publicată) în MO nr. 39/31.01.2000. De asemenea, nu se reglementează expres radierea sucursalelor.",
+      "constitutionalityNote": "În esență constituțională: elimină o diferență de tratament nejustificată între asociații și fundații în exercitarea libertății de asociere (art. 40 și art. 16 din Constituție). Totuși, dezacordul gramatical, eroarea de citare și trimiterea imprecisă la art. 15–17 diminuează rigoarea cerută de art. 1 alin. (5) privind calitatea și previzibilitatea legii, fără a atinge însă un prag de neconstituționalitate substanțială.",
+      "euLawNote": "Compatibilă cu dreptul Uniunii Europene. Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS — nu vizează servicii ale societății informaționale sau reglementări tehnice). Nu restricționează concurența pe piața unică și sprijină practic implementarea proiectelor cu finanțare europeană.",
+      "senatForm": {
+        "articleRef": "Art. unic pct. 1 (art. 18¹ alin. (1) și (3))",
+        "proposalContent": "Alin. (1): „Fundația își poate constitui sucursale, ca structuri teritoriale fără personalitate juridică.” La alin. (3), sintagma „prevederile art. 15-17” se înlocuiește cu „prevederile art. 8-12”. În partea introductivă a Art. unic, „republicată” se înlocuiește cu „publicată”.",
+        "argumentation": "Corectează dezacordul „Fundațiile își poate” și citarea greșită (OG 26/2000 a fost publicată, nu republicată, în MO 39/2000). Trimiterea la art. 8-12 (în oglindă cu art. 13¹ pentru asociații), în locul art. 15-17, evită solicitarea de către instanțe a unor acte inaplicabile sucursalelor fără personalitate juridică (patrimoniu, statut).",
+        "otherComments": "Inițiativa este utilă și deblochează conformarea fiscală a fundațiilor la Legea 273/2006. Ar fi util să se precizeze expres în alin. (3) dacă este necesară dovada sediului sucursalei și procedura de radiere prin hotărârea consiliului director, pentru practică unitară la judecătorii și ANAF."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +173,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:34:36.110Z",
+      "replacedAt": "2026-11-30T23:52:50.595Z",
       "reasons": [
         "reluare"
       ]

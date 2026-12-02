@@ -2,7 +2,7 @@
   "billId": "PL-x 28/2026",
   "slug": "plx-28-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:28:07.788Z",
+  "updatedAt": "2026-11-30T21:04:06.781Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "b885471b60dff78e"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Școli tehnologice mici păstrate, masteratul didactic prelungit, voucherele culturale amânate",
     "summaryTlDr": "În mare, sunt măsuri tehnice de tranziție care evită blocarea înscrierilor din 2026-2027 și asigură continuitatea formării profesorilor. Amânarea voucherelor culturale de 250 lei lipsește din rezumatul oficial, iar autorizările «din oficiu» și criteriul vag «preponderent agricol și silvic» slăbesc controlul calității și previzibilitatea legii.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 78080,
+      "sourceEndMarker": "SF-A17BE2D3",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Cârpiri urgente în educație cu amânarea ascunsă a voucherelor culturale pentru elevi",
+      "verdictShort": "OUG-ul rezolvă blocaje administrative reale pentru anul școlar și universitar 2026–2027, dar strecoară în ultimul articol amânarea până în 2027–2028 a voucherelor culturale de 250 lei pentru elevi și acordă autorizări automate fără verificare ARACIP.",
+      "initiatorClaim": "Guvernul susține că ordonanța de urgență asigură continuitatea admiterilor din 2026–2027 pentru liceele tehnologice, agricole, duale, pedagogice și pentru formarea profesorilor, invocând lipsa cadrului organizatoric pentru amânarea voucherelor culturale.",
+      "realityCheck": "Articolele I–III sunt măsuri tranzitorii pragmatice (salvează personalitatea juridică a liceelor agricole/silvice și duale sub pragul de 500 de elevi introdus prin Legea 141/2025, reorganizează PIPP în PIP și amână cu un an lichidarea masteratului didactic). Totuși, Art. III acordă automat autorizare provizorie de nivel 4 CNC unor școli evaluate doar pentru nivel 3, ocolind verificarea ARACIP, iar Art. IV blochează de îndată voucherele culturale pentru elevi din motive bugetare, deși acest articol lipsește complet din rezumatul oficial al Camerei Deputaților.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Agricultură & Mediu",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Amânare „ascunsă” a voucherelor culturale (Art. IV): se suspendă art. 248 alin. (34) din Legea nr. 198/2023 până în anul școlar 2027–2028, cu intrare în vigoare imediată prin derogare de la regula de predictibilitate din art. 10 alin. (2), deși măsura este omisă din fișa oficială a Camerei Deputaților.",
+        "Autorizare automată fără control de calitate (Art. III alin. 1–2): prin derogare de la art. 237 din Legea nr. 198/2023, școlile autorizate/acreditate în 2025–2026 pentru nivel 3 CNC devin automat autorizate provizoriu pentru nivel 4 CNC (și invers) în același domeniu, fără verificarea prealabilă a resursei umane și a dotărilor și fără un termen explicit de evaluare ulterioară.",
+        "Excepție neclară pentru liceele agricole și silvice (Art. II): noul art. 16 alin. (4^1) din Legea nr. 198/2023 permite funcționarea cu personalitate juridică sub pragul de 500 de elevi pentru liceele cu „profil preponderent agricol și silvic” (fără un procent definit, spre deosebire de pragul clar de „peste 75%” la dual) și fără un efectiv minim.",
+        "Măsuri tranzitorii utile în universitar (Art. I): programul PIPP trece la PIP fără o nouă evaluare de autorizare/acreditare (păstrând termenele de evaluare periodică din art. 232/237), iar lichidarea masteratului didactic pe Legea nr. 1/2011 se amână pentru anul universitar 2027–2028."
+      ],
+      "blindSpotsCaught": "Trei discrepanțe majore: (1) Art. IV suspendă doar art. 248 alin. (34) (implementarea progresivă), nu și art. 83 alin. (15) (dreptul la voucherele de 250 lei), contrar propriei Expuneri de Motive, creând confuzie juridică; (2) Preambulul OUG recunoaște explicit că amânarea se face din „constrângeri bugetare”, dar Expunerea de Motive invocă lipsa cadrului organizatoric, iar Secțiunea 4.8 declară „Nu are impact financiar”; (3) Fișa Camerei și Expunerea de Motive susțin că Art. III alin. (3) acoperă toate cele 5 specializări pedagogice din art. 52 alin. (2), dar textul adoptat echivalează efectiv doar două (învățător-educator -> pedagogia învățământului primar și educator-puericultor -> educație timpurie).",
+      "constitutionalityNote": "Vulnerabilități privind art. 115 alin. (4) (situația extraordinară): termenele de tranziție din Legile 198/2023 și 199/2023 erau cunoscute din iulie 2023, iar proiectul a stat în consultare publică din 28.11.2025, deci urgența rezultă în mare parte din pasivitatea administrativă a executivului. Vulnerabilități privind art. 1 alin. (5) (claritatea și predictibilitatea legii): sintagma nedefinită „profil preponderent agricol și silvic” din Art. II, suspendarea imprecisă doar a art. 248 alin. (34) în Art. IV și derogarea imediată de la art. 10 alin. (2) din Legea nr. 198/2023.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate): deși profesia didactică este reglementată, Art. I și Art. III elimină blocaje tranzitorii și nu introduc restricții noi de acces, fiind compatibile cu directiva; totuși, autorizarea automată la nivel 4 CNC/EQF fără verificare ARACIP necesită monitorizare rapidă pentru a nu afecta credibilitatea calificărilor la nivel UE. Directiva (UE) 2015/1535 (TRIS) nu este incidentă (nu reglementează servicii digitale sau norme tehnice). Prorogarea masteratului didactic de 120 ECTS sprijină sustenabilitatea proiectului cu finanțare europeană „Start în carieră prin masterat didactic”.",
+      "senatForm": {
+        "articleRef": "Art. IV din OUG nr. 1/2026 (PL-x 28/2026)",
+        "proposalContent": "La Art. IV, alin. (1) și (2) se elimină, sau, în subsidiar, se clarifică expres raportarea la art. 83 alin. (15) din Legea nr. 198/2023 și se instituie obligația MEC de a publica în 90 de zile normele metodologice și calendarul ferm de operaționalizare a programului „Vouchere culturale pentru elevi”, fără derogare de la art. 10 alin. (2).",
+        "argumentation": "Art. IV suspendă doar art. 248 alin. (34) (aplicarea progresivă), nu și art. 83 alin. (15), creând ambiguitate juridică (art. 1 alin. 5 Constituție). Motivarea e contradictorie (economii bugetare în preambul vs. cadru organizatoric în EM vs. „fără impact financiar”), iar derogarea de la art. 10 alin. (2) subminează predictibilitatea legii educației.",
+        "otherComments": "Se recomandă și clarificarea a două lacune: 1) la Art. II, definirea pragului procentual pentru „profil preponderent agricol și silvic” (similar pragului de 75% la dual) și a efectivului minim; 2) la Art. III alin. (1), stabilirea unui termen ferm pentru evaluarea externă ARACIP a școlilor autorizate automat de la nivel 3 la nivel 4 CNC."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +175,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:28:07.788Z",
+      "replacedAt": "2026-11-30T21:04:06.781Z",
       "reasons": [
         "reluare"
       ]

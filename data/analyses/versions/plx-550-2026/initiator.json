@@ -2,7 +2,7 @@
   "billId": "PL-x 550/2026",
   "slug": "plx-550-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:14:06.913Z",
+  "updatedAt": "2026-11-30T22:17:23.768Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 3,
     "riskLevel": "green",
     "plainTitle": "Câte mașini, autoutilitare și bărci poate avea Agenția Domeniilor Statului și Pescuitului",
     "summaryTlDr": "Lege tehnică, practic fără miză pentru cetățeni: fixează flota agenției, de 115 vehicule plus ambarcațiuni. Problemele sunt de redactare. Expunerea vorbește doar de 4 autoutilitare pentru un jalon PNRR al cărui termen a trecut, iar regula pentru carburant e neclară.",
@@ -39,6 +39,7 @@
     "realityCheck": "Articolul unic stabilește, prin derogare de la art. 5 alin. (3) din OG 80/2001, întreaga dotare a ANADSPA: 115 autovehicule (78 pentru activități specifice, 9 autospeciale, 28 autoutilitare), 37 de bărci și șalupe, 3 ambarcațiuni de aprovizionare și 4 autoutilitare frigorifice. Plafonul de carburant pentru vehicule se fixează prin ordin al ministrului agriculturii. Pentru bărci limita e „în limitele prevederilor bugetare”, fără să se spună cine o stabilește, iar pentru ultimele 7 mijloace „nu se stabilește și nu se alocă” consum, o formulare ambiguă. Dosarul nu conține un tabel cu dotarea actuală, așa că afirmația că totalul rămâne același nu poate fi verificată.",
     "affectedGroups": [
       "Agricultură & Mediu",
+      "Toți cetățenii",
       "Șoferi & Auto"
     ],
     "senatForm": {
@@ -51,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 59780,
+      "sourceEndMarker": "SF-9EFFAEEB",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Flotă de 119 mașini și 40 de bărci pentru ANADSPA, cu plafon de carburant la pixul ministrului",
+      "verdictShort": "Sub pretextul înlocuirii a 4 mașini prin PNRR, textul stabilește o derogare largă pentru întreaga flotă auto și navală a ANADSPA și elimină plafoanele fixe din lege pentru consumul de carburanți. Proiectul are vicii serioase de disciplină bugetară și de tehnică legislativă.",
+      "initiatorClaim": "Inițiatorul susține că proiectul doar înlocuiește 4 autoturisme cu 4 autoutilitare pentru Agenția Domeniilor Statului (ADS), păstrând numărul total de mașini neschimbat, pentru a îndeplini Jalonul 508 din PNRR (RePowerEU) privind inventarierea terenurilor pentru energie regenerabilă.",
+      "realityCheck": "În realitate, articolul unic nu vorbește despre ADS și 4 mașini, ci creează o derogare de la OG 80/2001 pentru Agenția Națională pentru Administrarea Domeniilor Statului, Pescuit și Acvacultură (ANADSPA), alocând 115 autovehicule, 4 autoutilitare frigorifice și 40 de ambarcațiuni. Mai grav, elimină limita legală de consum de carburant, mutând stabilirea cotei lunare pentru cele 115 mașini la discreția ministrului agriculturii (prin ordin) și lăsând consumul a 37 de bărci și șalupe la formula vagă „în limitele prevederilor bugetare”.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Articol unic alin. (2)-(3) – Carburant fără plafon legal: derogarea scoate cele 115 autovehicule de sub limitele de consum ale OG 80/2001 și transferă stabilirea normativului litri/lună unui simplu ordin al ministrului agriculturii, iar pentru 37 de bărci și șalupe nu fixează niciun plafon numeric, ci doar trimiterea generică la „prevederile bugetare”.",
+        "Discrepanță majoră între Expunerea de motive și Articolul unic: motivarea justifică strict înlocuirea a 4 autoturisme cu 4 autoutilitare pentru ADS în cadrul PNRR, dar textul legii reglementează o flotă completă (115 autovehicule + 4 autoutilitare frigorifice + 40 de ambarcațiuni) pentru ANADSPA, fără nicio fundamentare pentru relaxarea normelor de carburant.",
+        "Articol unic alin. (3) – Regim contradictoriu: agenția „utilizează” 3 ambarcațiuni transport-aprovizionare și 4 autoutilitare frigorifice, dar legea prevede expres că „pentru acestea nu se stabilește și nu se alocă consum lunar de carburanți”, lăsând neclar cum pot fi exploatate legal.",
+        "Vicii grave de tehnică legislativă în Titlu și Articol unic alin. (1): titlul anunță „modificarea și completarea” art. 5 alin. (3) din OG 80/2001, dar textul operează printr-o derogare; OG 80/2001 este citată greșit ca publicată în „Monitorul Oficial nr. 624 din 31 august 2003” (în realitate M.Of. nr. 542 din 1 septembrie 2001), iar textul conține erori gramaticale evidente („articolul 5”, „activităților specific”, „115 de autovehicule”)."
+      ],
+      "blindSpotsCaught": "Este un caz clasic de „derogare lărgită” pe parcursul traseului parlamentar: fișa Camerei și Expunerea de motive au rămas la vechea poveste benignă (4 autoutilitare PNRR pentru ADS, impact zero), în timp ce textul efectiv (forma cu semnăturile președinților) a preluat structura comasată ANADSPA și a strecurat în alin. (2) delegarea plafonului de combustibil din lege în ordin de ministru — un precedent care ocolește controlul parlamentar al cheltuielilor cu parcul auto instituit prin OG 80/2001.",
+      "constitutionalityNote": "Proiectul prezintă vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): titlul contrazice conținutul (modificare vs. derogare), referința la Monitorul Oficial este eronată, expunerea de motive nu susține soluțiile legislative din text (încălcând exigențele Legii nr. 24/2000), iar alin. (3) creează o regulă absurdă/neclară pentru vehiculele utilizate fără alocare de carburant. De asemenea, eliminarea plafonului legal de consum fără fișă financiară ridică semne de întrebare raportat la art. 138 alin. (5) privind stabilirea sursei de finanțare a cheltuielilor bugetare.",
+      "euLawNote": "Proiectul reglementează exclusiv organizarea și dotarea internă a unei agenții publice, neafectând piața unică sau concurența privată; Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/reglementări tehnice) nu sunt incidente. Singura tangență cu dreptul UE este invocarea PNRR (Componenta 16 RePowerEU, Jalonul 508), însă extinderea derogării la 115 mașini, 40 de ambarcațiuni și eliminarea plafoanelor legale de carburant depășesc clar necesitățile jalonului european.",
+      "senatForm": {
+        "articleRef": "Articol unic alin. (1)-(3) și Titlul legii",
+        "proposalContent": "Modificarea titlului ca lege de derogare, corectarea M.Of. nr. 542/2001 și a greșelilor gramaticale. La alin. (2)-(3), stabilirea expresă în lege a plafoanelor maxime lunare de carburant (litri/lună) pentru autovehicule și ambarcațiuni, nu prin ordin de ministru, și clarificarea regimului juridic al celor 4 autoutilitare frigorifice și 3 ambarcațiuni.",
+        "argumentation": "Delegarea plafonului de carburant către ordinul ministrului agriculturii anulează controlul bugetar din OG 80/2001 și încalcă art. 1 alin. (5) din Constituție. Textul depășește expunerea de motive (doar 4 autoutilitare PNRR pentru ADS), citează greșit M.Of. și lasă neclar cum pot fi utilizate cele 4 autoutilitare frigorifice și 3 ambarcațiuni fără carburant.",
+        "otherComments": "Solicităm comisiei să verifice fișa financiară potrivit art. 138 alin. (5) din Constituție și să solicite avizul Ministerului Finanțelor înainte de raport, întrucât eliminarea plafoanelor legale de consum carburant pentru 115 autovehicule și 37 de ambarcațiuni poate genera creșteri necontrolate de cheltuieli publice."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -135,7 +164,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:14:06.913Z",
+      "replacedAt": "2026-11-30T22:17:23.768Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 5/2026",
   "slug": "plx-5-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T19:25:52.077Z",
+  "updatedAt": "2026-11-30T22:51:01.218Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "Impozit minim de 9% pe unele plăți între firmele aceluiași grup, prin tratatele fiscale existente",
     "summaryTlDr": "Lege de ratificare tehnică și, în ansamblu, utilă: România capătă dreptul să impoziteze suplimentar dobânzi, redevențe, servicii și alte plăți către firme afiliate care în străinătate sunt taxate sub 9%. Problemele sunt de aplicare: lipsește procedura internă de colectare și există o posibilă coliziune cu directiva UE privind dobânzile și redevențele.",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 51834,
+      "sourceEndMarker": "SF-FAB209D2",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Ratificarea convenției OCDE privind impozitul minim de 9% pe plăți intragrup externe",
+      "verdictShort": "Lege tehnică, în esență benignă și aliniată standardelor OCDE împotriva transferului profiturilor, care nu afectează cetățenii obișnuiți sau firmele mici independente. Singurele puncte slabe sunt omiterea listei concrete a tratatelor vizate din textul Art. 2 și o expunere de motive completată formal la secțiunile de impact.",
+      "initiatorClaim": "Guvernul urmărește ratificarea Convenției multilaterale OCDE (STTR) pentru a actualiza rapid acordurile bilaterale de evitare a dublei impuneri și a permite impozitarea suplimentară până la 9% a unor plăți intragrup (dobânzi, redevențe, servicii) taxate prea slab în străinătate.",
+      "realityCheck": "Textul legii are doar două articole: ratifică tratatul (Art. 1) și enunță la nivel de principiu cinci tipuri de notificări (Art. 2), fără a enumera concret în lege țările partenere sau impozitul românesc vizat (impozitul pe microîntreprinderi). Mecanismul vizează strict plăți între persoane legate peste praguri ridicate (1 milion EUR/an sau 250.000 EUR pentru state cu PIB sub 40 mld. EUR) și include două plase de siguranță importante: clauza de suspendare dacă România devine stat dezvoltat (Art. 2 alin. 4) și blocarea efectelor până la îndeplinirea procedurilor interne (Art. 2 alin. 5).",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. 2 alin. (1)-(3) formulează notificările României la modul generic („dorește să listeze”, „indicând denumirea impozitului”), fără a include în corpul legii sau într-o anexă lista efectivă a tratatelor bilaterale modificate ori trimiterea explicită la impozitul pe veniturile microîntreprinderilor.",
+        "Art. 2 alin. (4) și (5) introduc garanții utile: activarea Anexei V (suspendarea STTR dacă România depășește statutul de țară în curs de dezvoltare) și condiționarea intrării în vigoare a modificărilor de finalizarea procedurilor interne pentru fiecare acord în parte (art. 12 par. 6 din Convenție).",
+        "Expunerea de motive se contrazice între secțiuni: la Secțiunea 2.3 recunoaște efecte fiscale asupra firmelor românești cu relații în 31 de state și necesitatea unor noi declarații și proceduri de colectare, dar la Secțiunile 3, 4 și 5.1 bifează mecanic „Proiectul de lege nu se referă la acest subiect”."
+      ],
+      "blindSpotsCaught": "Deși în mod obișnuit microîntreprinderile au cifre de afaceri reduse, Art. 2 alin. (2) coroborat cu Secțiunea 2.3 confirmă că regimul micro (cota sub 9%) expune grupurile din care fac parte microîntreprinderi românești la un impozit suplimentar reținut la sursă în 31 de state partenere dacă plățile intragrup depășesc pragurile Convenției; în plus, lăsarea selecției concrete a tratatelor în afara textului Art. 2 diminuează controlul parlamentar direct asupra convențiilor modificate.",
+      "constitutionalityNote": "Legea a fost adoptată ca lege ordinară (Art. 76 alin. 2) și respectă în principiu cadrul ratificării tratatelor (Art. 11 și Art. 91 din Constituție). Totuși, neenumerarea în textul Art. 2 a acordurilor bilaterale vizate și a impozitului intern notificat creează o vulnerabilitate minoră de claritate și previzibilitate (Art. 1 alin. 5) și de legalitate fiscală (Art. 139 alin. 1), atenuată însă parțial de rezerva procedurilor interne din Art. 2 alin. (5).",
+      "euLawNote": "Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente, fiind o ratificare fiscală internațională. Convenția este complementară Pilonului Doi OCDE (transpus parțial în UE prin Directiva (UE) 2022/2523); în aplicarea STTR față de state membre UE (ex. Belgia, Olanda, Luxemburg, Ungaria, Bulgaria), autoritățile vor trebui să asigure compatibilitatea cu libertățile pieței unice și cu Directiva 2003/49/CE privind dobânzile și redevențele.",
+      "senatForm": {
+        "articleRef": "Art. 2 alin. (1) - (3)",
+        "proposalContent": "La Art. 2, lista exactă a acordurilor fiscale vizate (alin. 1 și 3) și denumirea precisă, cu referințele juridice din Codul fiscal, ale impozitului calculat pe bază alternativă (alin. 2) să fie prevăzute expres într-o anexă la legea de ratificare, nu lăsate la aprecierea ulterioară a Executivului.",
+        "argumentation": "Acordurile de evitare a dublei impuneri sunt ratificate prin lege. Omiterea listei concrete a tratatelor și a impozitului vizat (microîntreprinderi) afectează previzibilitatea legii (art. 1 alin. 5 și art. 139 din Constituție). Contribuabilii trebuie să știe exact din lege ce tratate fiscale se modifică.",
+        "otherComments": "Deși proiectul a parcurs etapele parlamentare (Lege 60/2026), recomandăm Ministerului Finanțelor publicarea rapidă a listei consolidate a acordurilor acoperite, a notificărilor depuse la OCDE și a normelor privind declarațiile STTR, pentru a evita incertitudinea fiscală și dubla impunere pentru firmele românești cu relații intragrup."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +165,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:25:52.077Z",
+      "replacedAt": "2026-11-30T22:51:01.218Z",
       "reasons": [
         "reluare"
       ]

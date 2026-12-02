@@ -2,7 +2,7 @@
   "billId": "Pl-x 394/2026",
   "slug": "plx-394-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:12:00.798Z",
+  "updatedAt": "2026-11-30T20:51:45.838Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,14 +31,15 @@
     "key": "b311d5459c8a9689"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "O oră obligatorie pe săptămână de educație emoțională și prevenirea violenței, în clasele primare și gimnaziale",
     "summaryTlDr": "Scopul e util, iar legea nu impune nimic firmelor sau cetățenilor, dar textul e doar o schiță. Data de intrare în vigoare, 1 septembrie 2026, a trecut deja. Proiectul nu spune ce clase sunt vizate, cine predă, dacă ora se adaugă la program și cât costă.",
     "initiatorClaim": "Inițiatorii spun că violența, bullyingul și cyberbullyingul din școli au crescut. Ei observă că nu există o disciplină obligatorie și unitară la nivel național pentru competențe socio-emoționale și prevenirea violenței. Propun o oră pe săptămână în primar și gimnaziu, cu un impact bugetar pe care îl numesc „limitat” și „etapizat”.",
     "realityCheck": "Proiectul obligă Ministerul să introducă în planurile-cadru o disciplină nouă, de o oră pe săptămână, pentru tot primarul și gimnaziul, și să elaboreze singur programa și manualele. Formarea profesorilor rămâne facultativă („pot beneficia”) și nu are finanțare. Textul nu spune dacă ora vine în plus sau înlocuiește alta, cine are dreptul s-o predea și cum se leagă de orele de dezvoltare personală și consiliere care există deja. Etapizarea invocată în expunere nu apare nicăieri în articole. Termenul fix de 1 septembrie 2026 e deja depășit, deci Art. II trebuie rescris oricum.",
     "affectedGroups": [
-      "Sănătate & Educație"
+      "Sănătate & Educație",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. II (data intrării în vigoare)",
@@ -50,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79242,
+      "sourceEndMarker": "SF-032398A8",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Oră obligatorie de educație emoțională și prevenire a violenței la primar și gimnaziu",
+      "verdictShort": "Intenția de a combate bullyingul este legitimă, dar proiectul impune o oră suplimentară săptămânal pe tot ciclul primar și gimnazial fără sursă de finanțare, fără criterii de calificare pentru profesori și cu o dată de intrare în vigoare deja depășită (1 septembrie 2026). Adoptată în această formă, legea riscă invalidarea la CCR (art. 78 și art. 138 alin. 5) și blocaje în școli.",
+      "initiatorClaim": "Inițiatorii susțin că violența școlară, bullyingul și cyberbullyingul au crescut, iar introducerea unei discipline obligatorii dedicate va dezvolta competențele socio-emoționale și va asigura un climat școlar sigur și unitar la nivel național. Ei afirmă că impactul bugetar ar fi limitat și gestionabil prin structurile existente.",
+      "realityCheck": "Art. 88 alin. (10) din Legea nr. 198/2023 cere deja includerea obligatorie a dezvoltării personale și a educației pentru sănătate în planurile-cadru, dar fără o disciplină distinctă de o oră pe săptămână. Proiectul îngheață prin lege o oră obligatorie săptămânal pe 9 ani de școală (primar și gimnaziu), fără să clarifice dacă mărește orarul maxim al elevilor sau reduce alte materii și fără a preciza cine are calificarea s-o predea, formarea cadrelor didactice rămânând opțională («pot beneficia»). În plus, derogă de la art. 10 alin. (2) pentru a fixa intrarea în vigoare la 1 septembrie 2026 – o dată deja depășită și imposibilă operațional.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. II stabilește, prin derogare de la art. 10 alin. (2) din Legea nr. 198/2023, intrarea în vigoare la data fixă de 1 septembrie 2026, termen deja depășit, ceea ce ar contraveni art. 78 și art. 15 alin. (2) din Constituție dacă textul nu este modificat.",
+        "Art. I (nou alin. 4¹) introduce 1 oră/săptămână obligatorie în toate clasele primare și gimnaziale, generând costuri salariale recurente, cheltuieli cu manuale și cursuri de formare, fără fișă financiară și fără indicarea sursei de finanțare (risc pe art. 138 alin. 5 din Constituție).",
+        "Art. I (nou alin. 4³) lasă pregătirea cadrelor didactice la nivel facultativ («pot beneficia») și nu stabilește calificarea necesară predării (învățător, diriginte, consilier școlar sau psiholog), existând riscul unei predări formale sau necalificate.",
+        "Textul nu clarifică impactul asupra numărului maxim de ore pe săptămână ale elevilor, omite mențiunea aprobării programei prin ordin de ministru (spre deosebire de art. 88 alin. 4 în vigoare) și conține erori de redactare («Planurile-cadru ..., include», «se elaborază» și denumirea «Ministerul Educației și Cercetării» necorelată cu restul art. 88)."
+      ],
+      "blindSpotsCaught": "Derogarea din Art. II de la art. 10 alin. (2) din Legea nr. 198/2023 ocolește tocmai regula de predictibilitate a anului școlar și fixează o dată calendaristică rigidă (1 septembrie 2026) care a expirat deja pe parcursul procedurii parlamentare. De asemenea, spre deosebire de disciplinele din trunchiul comun de la art. 88 alin. (3) («Istoria evreilor. Holocaustul» și «Istoria comunismului din România»), unde legea nu impune un număr fix de ore, noul alin. (4¹) fixează rigid o oră pe săptămână pe parcursul a nouă clase și se suprapune neclar peste tema obligatorie de «dezvoltare personală» deja existentă la art. 88 alin. (10).",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate din trei motive: (1) Art. 78 și Art. 15 alin. (2) – data fixă de intrare în vigoare (1 septembrie 2026) este anterioară unei eventuale publicări în Monitorul Oficial, legea neputând intra în vigoare retroactiv; (2) Art. 138 alin. (5) – instituirea unei discipline obligatorii la scară națională (ore didactice, manuale, formări inclusiv în străinătate) generează cheltuieli bugetare fără stabilirea sursei de finanțare și fără fișa financiară cerută constant de CCR; (3) Art. 1 alin. (5) – lipsa de claritate privind calificarea profesorilor, actul de aprobare și încadrarea în plaja orară a elevilor, dublată de greșeli gramaticale. Fondul obiectivului este însă compatibil cu art. 32 (dreptul la învățătură) și art. 49 (protecția copiilor).",
+      "euLawNote": "Organizarea învățământului și conținutul programelor școlare țin de competența statelor membre (art. 165 TFUE), iar obiectivul proiectului este aliniat cu prioritățile UE privind prevenirea bullyingului și sănătatea mintală a copiilor. Nu sunt incidente Directiva (UE) 2015/1535 (TRIS), nefiind reglementate produse sau servicii ale societății informaționale, și nici Directiva (UE) 2018/958 (testul de proporționalitate), deoarece textul nu instituie o nouă profesie reglementată și nu restricționează accesul furnizorilor acreditați pe piața formării profesionale.",
+      "senatForm": {
+        "articleRef": "Art. I (alin. 4¹–4³) și Art. II",
+        "proposalContent": "La Art. II, eliminarea datei expirate (1 sept. 2026) și aplicarea din anul școlar următor, la minim 12 luni de la publicare. La Art. I: corectarea erorilor («includ», «se elaborează»), aprobarea programei prin ordin de ministru, încadrarea în plafonul actual de ore al elevilor și definirea calificării și formării obligatorii a profesorilor.",
+        "argumentation": "Data de 1 septembrie 2026 este depășită, iar adoptarea ei ar încălca art. 78 și art. 15 alin. (2) din Constituție. Totodată, introducerea unei ore obligatorii pe 9 ani de școală fără fișă financiară și sursă de finanțare riscă neconstituționalitatea (art. 138 alin. 5), iar lipsa criteriilor de calificare și a tranziției compromite calitatea predării.",
+        "otherComments": "Solicitați Guvernului fișa financiară prevăzută de Legea nr. 69/2010 și punctul de vedere al Ministerului Educației privind corelarea cu tema «dezvoltare personală» deja existentă la art. 88 alin. (10). Alternativ, evaluați introducerea disciplinei ca modul integrat sau opțional prioritar, pentru a nu supraîncărca orarul elevilor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -135,7 +164,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:12:00.798Z",
+      "replacedAt": "2026-11-30T20:51:45.838Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 529/2026",
   "slug": "plx-529-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:59:36.510Z",
+  "updatedAt": "2026-11-30T19:39:42.141Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,15 @@
     "key": "44fca96c1b8643dd"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Cine aprobă înțelegerile prin care statul încheie sau evită un proces",
     "summaryTlDr": "Lege tehnică și în principiu utilă: spune cine aprobă tranzacțiile statului și cere memorandum, evaluare și motivare pentru cele mari. Riscul vine din ce lipsește: transparență pentru ordinele sub 500.000 lei și o regulă împotriva împărțirii tranzacțiilor ca să rămână sub prag.",
     "initiatorClaim": "Inițiatorii spun că azi nu e clar cine aprobă o tranzacție a statului, cum se negociază și cum se evaluează ce dă și ce primește statul. Ei vor reguli unitare și transparente, care să protejeze patrimoniul public.",
     "realityCheck": "Proiectul nu dă statului un drept nou, pentru că tranzacția e deja permisă de Codul civil (art. 2267). Stabilește doar cine o aprobă: Guvernul, prin memorandum și apoi prin hotărâre (HG), pentru imobilele din domeniul privat și pentru valori peste 500.000 lei, iar ministrul, prin ordin, sub acest prag. Asta aduce claritate firmelor și persoanelor aflate în proces cu statul, dar lungește drumul pentru înțelegerile mari. Chichițele: metoda de calcul a valorii e scrisă doar pentru cazurile cu HG, nimic nu oprește fragmentarea sub prag, ordinele și memorandumurile nu trebuie publicate, iar un imobil al statului poate fi transferat prin tranzacție fără licitație.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile",
       "Proprietari & Imobiliare",
+      "Justiție & Drepturi Civile",
       "IMM & Antreprenori",
       "Toți cetățenii"
     ],
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 80481,
+      "sourceEndMarker": "SF-C44E46E9",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Reguli pentru înțelegerile amiabile ale statului, cu portițe sub 500.000 lei și erori de redactare",
+      "verdictShort": "Intenția de a crea un cadru legal clar pentru tranzacțiile încheiate de stat este legitimă și necesară, însă textul adoptat în procedură de urgență are scăpări majore de tehnică legislativă și lasă portițe de netransparență. Lipsa regulilor de evaluare, anti-fragmentare și verificare a ajutorului de stat pentru tranzacțiile aprobate prin simplu ordin de ministru creează riscuri reale de abuz patrimonial.",
+      "initiatorClaim": "Inițiatorii susțin că OUG nr. 57/2019 (Codul administrativ) nu are norme exprese privind procedura de negociere, evaluare și aprobare a tranzacțiilor prin care statul stinge litigii sau reglementează raporturi patrimoniale. Ei afirmă că noul art. 364² aduce predictibilitate, transparență și protecția interesului public prin diferențierea competenței între Guvern și miniștri.",
+      "realityCheck": "În realitate, mecanismul de control se aplică doar tranzacțiilor peste 500.000 lei și celor privind imobile ale statului (care necesită memorandum și hotărâre de Guvern), lăsând tranzacțiile de până la 500.000 lei aprobate prin ordin de ministru fără reguli de evaluare, fără interdicție de fracționare și fără publicitate obligatorie. În plus, art. 364² alin. (4) conține o eroare gravă de redactare (numește hotărârile de Guvern «propuneri legislative») și nu introduce garanții contra ocolirii licitației publice sau a regulilor europene privind ajutorul de stat.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Eroare flagrantă de tehnică legislativă la art. 364² alin. (4): textul obligă «inițiatorul propunerii legislative prevăzute la alin. (1) lit. a) și b)» să determine valoarea tranzacției, deși alin. (1) lit. a) și b) vizează hotărâri ale Guvernului, nu propuneri legislative parlamentare.",
+        "Vid de reglementare pentru tranzacțiile de până la 500.000 lei (alin. 1 lit. c): obligațiile privind mandatul prealabil (alin. 2), intrarea în vigoare (alin. 3) și determinarea valorii prin evaluator (alin. 4) se aplică exclusiv lit. a) și b), deschizând riscul subevaluării sau al divizării artificiale a unei tranzacții în mai multe ordine de ministru.",
+        "Suprapunere normativă între alin. (1) lit. a) și lit. c): lit. c) nu exclude expres tranzacțiile cu imobile de la lit. a), lăsând ambiguă autoritatea competentă atunci când un imobil proprietate privată a statului are o valoare sub sau egală cu 500.000 lei.",
+        "Lipsa garanțiilor de transparență și a calificării evaluatorului: memorandumul Guvernului (alin. 2) și ordinele de ministru (alin. 1 lit. c) nu au obligație expresă de publicare, iar alin. (4) nu cere explicit un evaluator autorizat (ANEVAR) și nu stabilește cum se evaluează renunțările la drepturi sau bunurile mobile.",
+        "Neconcordanță formală și urgență nejustificată: deși proiectul are articol unic care doar completează OUG nr. 57/2019 (după art. 364¹ privind donațiile, care vizează și UAT-urile, în timp ce art. 364² privește doar statul), titlul din forma textului vorbește de «modificarea și completarea», iar procedura de urgență nu este motivată în expunerea de motive."
+      ],
+      "blindSpotsCaught": "Proiectul permite transferul de bunuri imobile proprietate privată a statului prin tranzacție fără nicio corelare cu art. 363 din Codul administrativ (regula licitației publice) și fără mecanisme de verificare a existenței reale a litigiului pentru a preveni tranzacțiile simulate. Totodată, alin. (4) folosește termenul «concesii» (preluat din art. 2267 Cod civil), care în Codul administrativ riscă să fie confundat cu contractele de concesiune, iar lipsa raportării la criteriul operatorului privat în economia de piață creează risc de ajutor de stat ilegal (art. 107 TFUE).",
+      "constitutionalityNote": "Textul ridică serioase vulnerabilități față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): confundarea hotărârii de Guvern (act al executivului, art. 108) cu «propunerea legislativă» (art. 74), suprapunerea competențelor între alin. (1) lit. a) și c) și lipsa procedurii de evaluare pentru lit. c). De asemenea, alin. (1) lit. b) și c) nu delimitează expres excluderea drepturilor aferente proprietății publice inalienabile (art. 136 alin. 4 din Constituție), deși amplasarea în Partea a V-a, Titlul II, Capitolul III indică domeniul privat.",
+      "euLawNote": "Proiectul nu reglementează profesii reglementate și nu instituie reguli tehnice sau servicii digitale, deci nu intră sub incidența Directivei (UE) 2018/958 (testul de proporționalitate) sau a Directivei (UE) 2015/1535 (TRIS). În schimb, are incidență directă pe regimul european al ajutorului de stat (art. 107–108 TFUE): o tranzacție prin care statul renunță la creanțe sau transferă active către o întreprindere fără aplicarea testului operatorului privat în economia de piață și fără evaluare obiectivă (mai ales sub pragul de 500.000 lei) poate constitui ajutor de stat ilegal și poate distorsiona concurența pe piața unică.",
+      "senatForm": {
+        "articleRef": "Articol unic - art. 364^2 alin. (1), (4) și (5)",
+        "proposalContent": "La alin. (1) lit. c), se adaugă „altele decât cele de la lit. a)” și interdicția divizării tranzacției. La alin. (4), „inițiatorul propunerii legislative” devine „inițiatorul actului prevăzut la alin. (1)”, cu evaluare autorizată obligatorie și sub 500.000 lei. La alin. (5), se adaugă publicarea actului și verificarea normelor de ajutor de stat.",
+        "argumentation": "Alin. (4) conține o eroare gravă (confundă HG cu „propunerea legislativă”), încălcând art. 1 alin. (5) din Constituție. Lipsa regulilor de evaluare, transparență și anti-fragmentare pentru ordinele sub 500.000 lei creează riscuri de subevaluare, ocolire a HG și ajutor de stat ilegal (art. 107 TFUE). Suprapunerea lit. a) și c) generează ambiguitate.",
+        "otherComments": "Se recomandă și corelarea expresă cu art. 363 din Codul administrativ (pentru a preveni ocolirea licitației prin tranzacții simulate), clarificarea termenului „concesii” (distinct de concesiunea administrativă) și corectarea titlului proiectului (doar completează OUG 57/2019). Procedura de urgență nu este justificată în expunerea de motive."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +174,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:59:36.510Z",
+      "replacedAt": "2026-11-30T19:39:42.141Z",
       "reasons": [
         "reluare"
       ]

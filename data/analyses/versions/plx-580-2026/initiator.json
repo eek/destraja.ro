@@ -2,7 +2,7 @@
   "billId": "PL-x 580/2026",
   "slug": "plx-580-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:54:08.691Z",
+  "updatedAt": "2026-11-30T18:29:15.035Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,9 +39,9 @@
     "realityCheck": "Formatul electronic e obligatoriu deja din 2018 (art. 1 alin. (7) în vigoare), iar RAN administrat de ANCPI e prevăzut în lege din 2017. Noutatea reală este alta: din 1 ianuarie 2028 RAN devine singurul sistem permis, programele locale sunt interzise, hârtia rămâne doar copie de siguranță, iar situațiile centralizate trimise de primării dispar în favoarea accesului direct al instituțiilor. Chichițele: amenzile cresc de 4 până la 40 de ori, ANCPI primește drept de control și de sancțiune asupra primăriilor, iar regulile de acces la date și chiar momentul trecerii depind de norme fără termen de adoptare.",
     "affectedGroups": [
       "Agricultură & Mediu",
-      "IT & AI",
-      "Angajați & HR",
-      "Justiție & Drepturi Civile"
+      "Proprietari & Imobiliare",
+      "IMM & Antreprenori",
+      "IT & AI"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 9 (art. 20 alin. (2)-(3) OG 28/2008)",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 85979,
+      "sourceEndMarker": "SF-E7740A27",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Registru agricol unic la ANCPI, softuri locale interzise și amenzi de până la 40 de ori mai mari",
+      "verdictShort": "Digitalizarea reală a registrului agricol și eliminarea raportărilor manuale sunt obiective utile, dar proiectul este redactat neglijent la capitolul sancțiuni și tranziție. Crește brusc amenzile pentru fermieri și funcționari, dă ANCPI dreptul să sancționeze o faptă neincriminată în lege și nu garantează migrarea datelor înainte de blocarea aplicațiilor locale în 2028.",
+      "initiatorClaim": "Inițiatorii susțin că elimină haosul dintre registrele pe hârtie și zecile de aplicații locale neinteroperabile prin instituirea Registrului Agricol Național (RAN) drept platformă unică administrată de ANCPI, economisind bani publici și facilitând accesul fermierilor la subvenții.",
+      "realityCheck": "Legea în vigoare impunea deja formatul electronic încă de la 1 ianuarie 2018 (art. 1 alin. 7), dar permitea primăriilor să cumpere softuri separate sau să rămână pe hârtie. Proiectul interzice softurile locale din 1 ianuarie 2028, eliminând piața privată de aplicații de profil, și majorează amenzile de 4-7 ori pentru cetățeni/firme (până la 2.000/10.000 lei) și de 40 de ori pentru funcționarii primăriilor (2.000-10.000 lei). În plus, acordă ANCPI puterea de a amenda pentru „utilizarea neconformă a RAN”, deși legea nu definește această contravenție și nu prevede o sancțiune pentru ea.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Contravenție-fantomă și competențe suprapuse (Art. I pct. 9, art. 20 alin. 3): ANCPI primește competența de a aplica sancțiuni pentru „neutilizarea sau utilizarea neconformă a RAN”, fapte care nu sunt definite drept contravenții și nu au cuantum de amendă la alin. (1) sau (2); totodată, dispar limitele care separau competența primarului (alin. 1) de cea a prefectului (alin. 2).",
+        "Explozie a amenzilor (Art. I pct. 9, art. 20 alin. 1-2): sancțiunile cresc de la 100-500 lei la 500-2.000 lei pentru persoane fizice, de la 300-1.500 lei la 2.000-10.000 lei pentru persoane juridice și de la 50-250 lei la 2.000-10.000 lei pentru personalul primăriei/secretar, fără exonerare dacă platforma centrală RAN este nefuncțională.",
+        "Monopol public și risc de blocaj la tranziție (Art. I pct. 2-3 și Art. II): de la 1 ianuarie 2028 sunt interzise aplicațiile locale și se abrogă art. 6 alin. (3), dar legea nu reglementează procedura de migrare a bazelor de date istorice din softurile primăriilor și nici soarta contractelor în derulare dacă RAN nu e complet operațional.",
+        "Acces în timp real la date fără garanții legale minime (Art. I pct. 1 și 7, art. 1 alin. 1²-1³ și art. 16): interconectarea cu 5 sisteme naționale și accesul direct al instituțiilor la datele gospodăriilor sunt lăsate integral în sarcina unei hotărâri de Guvern, fără audit al accesărilor și fără clarificarea statutului de operator GDPR al ANCPI."
+      ],
+      "blindSpotsCaught": "În Art. I pct. 9 (art. 20 alin. 3 lit. c), legiuitorul autorizează ANCPI să sancționeze o faptă inexistentă în lista contravențiilor („utilizarea neconformă a RAN”), iar la alin. (2) lit. c) șterge subiectul activ al contravenției (secretarul UAT). Apar și necorelări multiple: Expunerea de motive indică termenul de 1 ianuarie 2027 în timp ce legea prevede 1 ianuarie 2028; Art. II alin. (3) obligă Guvernul să modifice „normele tehnice”, deși art. 7 alin. (3) în vigoare prevede adoptarea lor prin ordin comun a 7 instituții, nu prin HG; Art. I pct. 1 introduce alin. (1²) și (1³) fără a le menționa în partea dispozitivă, iar art. 6 alin. (1)-(2) rămân nemodificate cu regulile registrului cusut pe hârtie.",
+      "constitutionalityNote": "Proiectul prezintă un viciu clar de neconstituționalitate pe art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii) prin art. 20 alin. (3) lit. c), care conferă ANCPI competența de a sancționa fapte neincriminate și lipsite de sancțiune, precum și prin neclaritatea subiectului activ la art. 20 alin. (2) lit. c) și a competențelor de la alin. (3) lit. a)-b). De asemenea, delegarea integrală către HG a regulilor de acces în timp real la datele personale din RAN (art. 16) ridică rezerve privind art. 26 (viața privată) raportat la art. 53 din Constituție. Centralizarea evidenței naționale nu încalcă în sine autonomia locală (art. 120), UAT-urile rămânând autoritățile care înscriu datele.",
+      "euLawNote": "Pe GDPR (Regulamentul (UE) 2016/679), textul califică UAT-urile drept „operatori de date” (art. 1 alin. 1²), dar lasă neclar rolul ANCPI (operator asociat art. 26 sau persoană împuternicită art. 28) și nu stabilește în lege garanții de minimizare a datelor și trasabilitate pentru accesul în timp real al instituțiilor. Directiva (UE) 2015/1535 (TRIS) și Directiva (UE) 2018/958 nu sunt incidente (reglementează un registru administrativ intern, nu servicii digitale comerciale sau profesii reglementate). Abrogarea art. 6 alin. (3) închide piața de achiziții publice pentru aplicații locale de registru agricol; deși justificabilă prin interesul interoperabilității, tranziția trebuie reglementată proporțional pentru contractele existente și exportul datelor.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 9 (art. 20 alin. (2) și (3))",
+        "proposalContent": "La art. 20 alin. (2) lit. a), se adaugă: „cu excepția situațiilor cauzate de indisponibilitatea RAN”. La alin. (3), lit. a) se limitează la alin. (1), lit. b) la alin. (2), iar din lit. c) se elimină sintagma „și pentru faptele privind neutilizarea sau utilizarea neconformă a Registrului Agricol Național”, menținând competența ANCPI strict pentru alin. (2).",
+        "argumentation": "Alin. (3) lit. c) încalcă art. 1 alin. (5) din Constituție și OG nr. 2/2001: conferă ANCPI dreptul de a sancționa „utilizarea neconformă a RAN”, faptă neincriminată și fără amendă prevăzută în lege. De asemenea, lit. a)-b) nu delimitează competențele primarului și prefectului, iar funcționarii nu trebuie amendați pentru blocaje ale platformei centrale.",
+        "otherComments": "Necesare și: (1) legarea termenului de 1 ianuarie 2028 de certificarea operaționalizării RAN și migrarea datelor din aplicațiile locale; (2) clarificarea statutului GDPR al ANCPI și garanții de audit al accesului în timp real (art. 16); (3) corectarea tehnicii legislative (art. I pct. 1, art. 6 alin. 1-2, confuzia norme tehnice/metodologice)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -153,7 +184,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:54:08.691Z",
+      "replacedAt": "2026-11-30T18:29:15.035Z",
       "reasons": [
         "reluare"
       ]

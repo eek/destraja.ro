@@ -2,7 +2,7 @@
   "billId": "PL-x 447/2026",
   "slug": "plx-447-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:45:06.332Z",
+  "updatedAt": "2026-11-30T18:16:39.517Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "460f9003e8cdeb25"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Zăcămintele de gaze pot deveni depozite fără licitație, pentru firma care le exploatează deja",
     "summaryTlDr": "Scopul e util: România are puțin spațiu de stocare pentru gaze, iar zăcămintele epuizate se pot transforma mai repede în depozite. Dar legea dă titularului actual un drept asupra subsolului public fără licitație și nu spune pe ce durată, cu ce redevență, cine plătește gazele rămase în zăcământ și cine suportă costurile de abandonare.",
@@ -39,8 +39,8 @@
     "realityCheck": "Noul art. 31¹ permite autorității să transforme, la cererea titularului, un acord de exploatare într-unul de înmagazinare, fără apel public de ofertă. Publicul primește doar o notificare cu 30 de zile înainte, care nu dă nimănui dreptul să concureze. Durata, redevența și condițiile noului acord rămân în seama Guvernului. Expunerea de motive prezintă ca avantaj evitarea costurilor de abandonare, dar textul nu spune ce se întâmplă cu aceste obligații și nici cu gazele statului rămase în zăcământ.",
     "affectedGroups": [
       "Agricultură & Mediu",
-      "Toți cetățenii",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. I – art. 31¹, alineat nou (6)",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 81538,
+      "sourceEndMarker": "SF-54538117",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Transformarea fără licitație a zăcămintelor de gaze în depozite de înmagazinare",
+      "verdictShort": "Scopul strategic de creștere a capacității de stocare a gazelor este justificat, dar proiectul este redactat lacunar și elimină licitația publică în favoarea producătorilor actuali fără garanții reale de concurență, mediu sau durată. Textul conține inclusiv un viciu clar de neconstituționalitate privind intrarea în vigoare a hotărârii de Guvern și o eroare materială de trimitere la o altă hotărâre de Guvern.",
+      "initiatorClaim": "Inițiatorii vor să simplifice și să accelereze cu cel puțin 24 de luni transformarea zăcămintelor mature de gaze în depozite subterane de înmagazinare, permițând titularilor actuali să reutilizeze infrastructura existentă fără proceduri de abandon și fără o nouă licitație.",
+      "realityCheck": "Art. 31¹ introduce o atribuire directă a dreptului de înmagazinare subterană către titularul acordului de exploatare existent, prin derogare de la apelul public de ofertă (art. 30 alin. 2), cu o simplă notificare de 30 de zile în Monitorul Oficial care nu dă nimănui dreptul să depună oferte concurente. Legea nu stabilește durata acordului convertit, regimul redevențelor după conversie, soarta obligațiilor legale de abandonare/ecologizare sau separarea față de activitatea de producție (unbundling), lăsând decizia la discreția autorității și a normelor ulterioare. În plus, dispune neconstituțional intrarea în vigoare a acordului aprobat prin HG de la data aprobării și trimite la o hotărâre de Guvern greșită la Art. II.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Eliminarea licitației și transparență formală (Art. 31¹ alin. 1 și 4): Titularul actual primește direct acordul de înmagazinare, iar notificarea publicată cu 30 de zile înainte în Monitorul Oficial Partea a IV-a nu este însoțită de niciun mecanism de test de piață, ofertare alternativă sau contestare.",
+        "Lacune esențiale privind durata, redevențele și obligațiile de mediu (Art. 31¹): Textul nu clarifică dacă acordul convertit păstrează doar durata reziduală sau se prelungește, cum se recalculează redevența (diferită între extracție și înmagazinare) și ce se întâmplă cu garanțiile și obligațiile de abandonare/refacere a mediului, deși Expunerea de motive recunoaște explicit că operatorii vor să evite costurile mari de abandon.",
+        "Viciu de constituționalitate și contradicție internă (Art. 31¹ alin. 2 și 5): Alin. (2) prevede că conversia se realizează prin decizia autorității, dar alin. (5) prevede aprobarea acordului modificat prin HG care «intră în vigoare de la data aprobării», încălcând art. 108 alin. (4) din Constituție (HG produce efecte doar după publicarea în Monitorul Oficial).",
+        "Eroare materială gravă de trimitere (Art. II): Articolul obligă Guvernul să modifice Normele metodologice aprobate prin «Hotărârea Guvernului nr. 238/2004», confundând numărul HG-ului cu cel al Legii petrolului; în realitate, normele metodologice ale Legii 238/2004 sunt aprobate prin HG nr. 2075/2004 (menționată corect doar în Expunerea de motive)."
+      ],
+      "blindSpotsCaught": "Proiectul invocă Directiva 94/22/CE la art. 31¹ alin. (4) pentru a mima transparența printr-un anunț de 30 de zile, deși directiva privește explorarea/extracția hidrocarburilor și nu înmagazinarea; în schimb, omite complet cerințele obligatorii de separare legală/funcțională (unbundling) și acces al terților din legislația UE a pieței de gaze (Directiva (UE) 2024/1788) atunci când un producător devine operator de înmagazinare. Totodată, Art. II trimite la un act greșit (HG nr. 238/2004 în loc de HG nr. 2075/2004), iar condiția de la alin. (2) lit. d) privind evitarea întreruperii peste 12 luni este redactată vag, fiind imposibil de verificat obiectiv ex-ante.",
+      "constitutionalityNote": "Există probleme clare pe art. 108 alin. (4) din Constituție: art. 31¹ alin. (5) stabilește intrarea în vigoare a acordului aprobat prin HG «de la data aprobării», deși nepublicarea în Monitorul Oficial atrage inexistența hotărârii. Sunt afectate și cerințele de calitate și previzibilitate a legii (art. 1 alin. 5) prin trimiterea greșită la HG nr. 238/2004 în Art. II, contradicția între rolul deciziei autorității (alin. 2) și al HG (alin. 5), marja discreționară nedeterminată («poate aproba») și omiterea unor elemente esențiale ale concesiunii bunurilor proprietate publică (art. 136 alin. 3-4) precum durata, redevențele și răspunderea de mediu.",
+      "euLawNote": "Schimbarea obiectului unei concesiuni publice din extracție în înmagazinare fără procedură competitivă creează riscuri față de principiile TFUE (art. 49, 56 – transparență, nediscriminare) și Directiva 2014/23/UE privind concesiunile, precum și riscuri de ajutor de stat (art. 107 TFUE) dacă incumbentul evită costurile de abandonare și își consolidează o poziție dominantă pe piața concentrată de stocare. Proiectul trebuie corelat cu Directiva (UE) 2024/1788 (separarea operatorului de înmagazinare de producător și accesul terților) și Directiva EIA (2011/92/UE). Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. I (Art. 31^1 alin. 4-5) și Art. II",
+        "proposalContent": "La art. 31^1: clarificarea duratei acordului, a obligațiilor de mediu/abandon și a unbundling-ului; la alin. (4) prevederea unui test de piață real în cele 30 de zile; la alin. (5) înlocuirea «de la data aprobării» cu «de la data publicării în Monitorul Oficial». La Art. II, corectarea «HG nr. 238/2004» în «HG nr. 2075/2004».",
+        "argumentation": "Intrarea în vigoare a unui HG «de la data aprobării» încalcă art. 108 alin. (4) din Constituție. Art. II trimite eronat la HG 238/2004 în loc de HG 2075/2004 (art. 1 alin. 5 Constituție). Fără reguli clare privind durata, garanțiile de abandon, concurența și separarea de producție, conversia directă riscă ajutoare de stat și blocarea concurenței.",
+        "otherComments": "Solicităm avizul Consiliului Concurenței, ANRE și Ministerului Mediului înainte de raport. Conversia zăcămintelor mature poate crește util capacitatea de stocare a gazelor, dar numai cu garanții stricte de transparență, evaluare de mediu (EIA), menținerea răspunderii pentru sondele nefolosite și acces nediscriminatoriu al terților."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +175,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:45:06.332Z",
+      "replacedAt": "2026-11-30T18:16:39.517Z",
       "reasons": [
         "reluare"
       ]

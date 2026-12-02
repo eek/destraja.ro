@@ -2,7 +2,7 @@
   "billId": "PL-x 12/2026",
   "slug": "plx-12-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T20:42:22.993Z",
+  "updatedAt": "2026-12-01T00:01:31.285Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,15 +31,15 @@
     "key": "3731882ee8547b9b"
   },
   "consensus": {
-    "riskScore": 1.5,
+    "riskScore": 1.7,
     "riskLevel": "green",
     "plainTitle": "Românii din străinătate își pot depune actele de stare civilă prin avocat, fără procură la notar",
     "summaryTlDr": "Lege utilă și fără capcane: adaugă avocatul, pe bază de împuternicire avocațială, ca a treia cale de depunere a cererilor de stare civilă, lângă depunerea personală și procura notarială. Textul e deja în vigoare ca Legea nr. 120/2026.",
     "initiatorClaim": "Inițiatorii spun că românii din diaspora trebuie azi să vină în țară sau să plătească o procură notarială, adesea scumpă și greu de obținut, ca să-și transcrie actele de stare civilă emise în străinătate. Ei vor ca o împuternicire avocațială să fie suficientă și susțin că astfel se degrevează și consulatele.",
     "realityCheck": "Articolul unic rescrie art. 59¹ și permite depunerea prin avocat a cererilor enumerate prin trimiteri la art. 41 alin. (1)-(6) și (11)-(16), art. 41³ alin. (1), art. 41¹⁷ alin. (2), art. 44, 46 alin. (2), 47, 48 și 54 alin. (1³). Lista cuprinde deci mai mult decât transcrierea despre care vorbește expunerea. Legea nu elimină nicio cale existentă și nu introduce taxe, sancțiuni sau costuri bugetare. Singurul gol practic: textul vorbește doar de depunerea cererii, nu și de ridicarea certificatului sau de corespondența cu primăria.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile",
-      "Toți cetățenii"
+      "Toți cetățenii",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 59¹ Legea 119/1996, alineat nou (2)",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 56023,
+      "sourceEndMarker": "SF-DF14B144",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Transcrierea actelor de stare civilă din străinătate, posibilă și prin avocat",
+      "verdictShort": "O modificare legislativă utilă, debirocratizantă și proporțională, care elimină un blocaj practic real pentru românii din străinătate fără a crea monopoluri sau costuri bugetare. Riscurile sunt minime și țin doar de detalii de tehnică legislativă și de aplicare administrativă uniformă.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul facilitează transcrierea certificatelor și extraselor de stare civilă eliberate în străinătate permițând depunerea cererilor și prin avocat, cu împuternicire avocațială, pentru a reduce costurile notariale, deplasările din diaspora și aglomerația de la consulate.",
+      "realityCheck": "Legea face exact ce promite: extinde art. 59^1 din Legea nr. 119/1996 prin includerea cererilor de transcriere de la art. 41 alin. (1)-(6) și (11)-(16) în categoria celor care pot fi depuse prin avocat, fără a elimina variantele existente (personal, procură notarială sau consulară). Efectul secundar practic este că textul vorbește strict despre „depunerea” cererilor, lăsând loc de interpretări restrictive la ridicarea certificatelor transcrise, iar proiectul a fost deja promulgat ca Legea nr. 120/2026 (în vigoare din 6 iulie 2026).",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Articolul unic (modificarea art. 59^1 din Legea nr. 119/1996) adaugă expres cererile de transcriere din art. 41 alin. (1)-(6) și (11)-(16) pe lista celor ce pot fi depuse prin avocat în baza împuternicirii avocațiale, reducând dependența de procurile notariale apostilate sau de programările consulare.",
+        "Formularea „pot fi depuse și prin avocat” este neexclusivă și păstrează integral dreptul cetățenilor de a acționa personal ori prin mandatar cu procură specială notarială sau consulară, fără a crea un monopol al avocaților.",
+        "Textul păstrează o vulnerabilitate de tehnică legislativă (trimiterea fixă dintr-o lege la Hotărârea Consiliului UNBR nr. 64/2011) și nu clarifică expres dacă aceeași împuternicire avocațială acoperă și ridicarea certificatelor transcrise sau modul de verificare a identității clientului aflat în străinătate."
+      ],
+      "blindSpotsCaught": "Trei detalii subtile: (1) textul acoperă expres doar „depunerea” cererilor, nu și eliberarea/ridicarea certificatelor rezultate, ceea ce poate genera refuzuri la ghișeele unor primării care invocă cerința de procură specială rămasă în art. 41; (2) trimiterea normativă fixă la Hotărârea Consiliului UNBR nr. 64/2011 încorporează într-o lege un act profesional intern ce poate fi abrogat și înlocuit; (3) forma adoptată de Senat conține o virgulă greșită între subiect și predicat („alin. (1³), pot fi depuse”), corectată ulterior la publicarea Legii nr. 120/2026.",
+      "constitutionalityNote": "Proiectul respectă Constituția României: a fost adoptat ca lege ordinară conform art. 76 alin. (2), nu instituie infracțiuni sau sancțiuni (art. 23 alin. 12 neincident) și consolidează accesul la servicii publice și asistență juridică (art. 24). Sub aspectul art. 1 alin. (5) privind calitatea și previzibilitatea legii, există doar imperfecțiuni minore de tehnică legislativă (trimiterea statică la o hotărâre UNBR și neprecizarea expresă a ridicării actelor), insuficiente pentru a atrage neconstituționalitate.",
+      "euLawNote": "Pe deplin compatibil cu dreptul UE. În raport cu Directiva (UE) 2018/958 (testul de proporționalitate), legea nu introduce restricții noi asupra profesiilor reglementate, ci reduce o barieră administrativă și lărgește opțiunile cetățeanului. Directiva (UE) 2015/1535 (TRIS) nu este aplicabilă, nefiind reglementate servicii ale societății informaționale sau standarde tehnice. Măsura sprijină libera circulație a cetățenilor în piața internă, în spiritul Regulamentului (UE) 2016/1191.",
+      "senatForm": {
+        "articleRef": "Art. unic (art. 59^1 din Legea nr. 119/1996)",
+        "proposalContent": "Se propune completarea art. 59^1 din Legea nr. 119/1996 astfel încât avocatul împuternicit să poată atât depune cererile enumerate, cât și ridica certificatele sau extrasele rezultate, cu înlocuirea trimiterii fixe la Hotărârea UNBR nr. 64/2011 cu referirea generală la Statutul profesiei de avocat și eliminarea virgulei de după „alin. (1^3)”.",
+        "argumentation": "Textul menționează doar „depunerea” cererilor, putând genera refuzuri la ridicarea certificatelor transcrise fără procură notarială. În plus, trimiterea fixă din lege la Hotărârea UNBR nr. 64/2011 riscă să devină caducă dacă statutul este înlocuit, iar virgula între subiect și predicat din forma Senatului necesită corecție.",
+        "otherComments": "Inițiativa este utilă pentru diaspora și degrevează consulatele. Recomandăm și actualizarea normelor metodologice ale Legii nr. 119/1996 pentru a clarifica verificarea identității titularului aflat în străinătate la emiterea împuternicirii avocațiale la distanță (ex. semnătură electronică calificată), prevenind practici neunitare între primării."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +165,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:42:22.993Z",
+      "replacedAt": "2026-12-01T00:01:31.285Z",
       "reasons": [
         "reluare"
       ]

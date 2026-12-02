@@ -2,7 +2,7 @@
   "billId": "PL-x 258/2026",
   "slug": "plx-258-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:40:01.472Z",
+  "updatedAt": "2026-11-30T21:28:04.647Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "cb7a20ab49f868cd"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Evaluarea pentru punerea sub ocrotire nu mai e plătită de familie; audierea poate fi și online",
     "summaryTlDr": "Proiectul e util și protejează persoanele vulnerabile: oprește plata evaluărilor medicale și psihologice de către persoană sau familie și dă instanței încă o variantă de audiere. Are două goluri, care trebuie completate în comisie, dar nu ascund capcane: nu spune cine plătește evaluările și nu pune garanții pentru audierea online.",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 75689,
+      "sourceEndMarker": "SF-572BB254",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Evaluări gratuite și audieri online pentru persoanele puse sub ocrotire, dar fără plătitor și fără garanții clare",
+      "verdictShort": "Intenția de a scuti persoanele vulnerabile de costurile evaluărilor și de a flexibiliza audierile este lăudabilă, însă redactarea lasă un gol major: nu spune cine plătește efectiv evaluatorii și introduce audierea «online» fără garanții împotriva abuzurilor.",
+      "initiatorClaim": "Inițiatorii susțin că vor să elimine practica neunitară prin care persoanele vulnerabile sau familiile lor plătesc evaluările medicale și psihologice dispuse de procuror și să permită instanței audierea online sau chiar derogarea motivată de la audiere când starea de sănătate o impune.",
+      "realityCheck": "Articolul unic adaugă doar interdicția de a impune costurile în sarcina persoanei ori a familiei (art. 938 alin. 3¹), fără a desemna un plătitor sau o sursă de finanțare, și inserează sintagma vagă «prin mijloace tehnice online» la audiere (art. 940 alin. 3). În contradicție flagrantă cu Expunerea de motive, textul legii nu introduce nicio derogare nouă de la obligația instanței de a asculta persoana (excepția actuală de la art. 940 alin. 5 rămâne limitată la prelungirea tutelei speciale peste 5 ani).",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Vid legislativ și bugetar la art. 938 alin. (3¹): legea interzice imputarea costurilor către «persoana ocrotită/examinată sau familia acesteia», dar nu stabilește cine suportă cheltuiala (FNUASS, bugetul Ministerului Public ori al Justiției) pentru persoanele neasigurate sau pentru psihologii și medicii fără contract cu CAS, riscând refuzul evaluatorilor și blocarea dosarelor urgente.",
+        "Audiere online fără garanții procesuale la art. 940 alin. (3): sintagma «mijloace tehnice online» nu obligă nici măcar la conexiune audio-video și nu prevede mecanisme prin care judecătorul să verifice identitatea sau faptul că persoana vulnerabilă nu este intimidată ori dirijată din afara cadrului camerei de cel care cere tutela.",
+        "Ruptură între Expunerea de motive și textul propriu-zis: motivarea justifică pe larg o pretinsă competență a instanței de a excepta persoana de la ascultare pe baza raportului medical, dar articolele propuse nu conțin o asemenea normă; în plus, textul are erori de tehnică legislativă («ocrotite/examinate», «familie» nedefinită, punct și virgulă eronat și dezacordul «mijloace tehnice online apreciat»)."
+      ],
+      "blindSpotsCaught": "Inițiatorii se bazează în Expunerea de motive pe Ordinul 2692/1889/2023 (care prevede gratuitatea doar la furnizorii aflați în contract cu casele de asigurări de sănătate), dar formulează în Codul de procedură civilă o scutire absolută fără mecanism de decontare — ceea ce ar obliga de facto cabinetele private necontractate cu CAS să lucreze gratuit sau ar genera blocaje în faza de cercetare a procurorului. De asemenea, necorelarea cu Expunerea de motive trădează probabil eliminarea unei teze dintr-un draft anterior fără actualizarea motivării.",
+      "constitutionalityNote": "Art. 938 alin. (3¹) ridică probleme serioase pe art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), deoarece nu precizează subiectul care suportă cheltuiala și folosește termeni impreciși («persoana ocrotită/examinată», «familia»). Dacă efectul normei este transferarea costului către bugetul public sau FNUASS, lipsa sursei de finanțare contravine art. 138 alin. (5), iar dacă forțează prestarea gratuită de către cabinete private, atinge art. 45 (libertatea economică). La art. 940 alin. (3), lipsa garanțiilor pentru audierea la distanță poate afecta dreptul la un proces echitabil (art. 21) și protecția specială a persoanelor cu handicap (art. 50).",
+      "euLawNote": "Proiectul nu reglementează accesul la profesii reglementate (Directiva UE 2018/958 nu este incidentă) și nu instituie reguli tehnice pentru servicii ale societății informaționale care să impună notificarea TRIS (Directiva UE 2015/1535). Totuși, în materia capacității juridice a persoanelor cu dizabilități, Convenția ONU (ratificată de UE și România) și jurisprudența CEDO (art. 6 și art. 8) impun contact efectiv al judecătorului cu persoana și garanții anti-abuz, astfel că videoconferința trebuie reglementată strict subsidiar și cu verificări clare.",
+      "senatForm": {
+        "articleRef": "Art. unic (art. 938 și art. 940 CPC)",
+        "proposalContent": "Art. 938 alin. (3¹): „Costurile evaluării medicale și psihologice dispuse de procuror se suportă din FNUASS ori bugetul de stat, nu de persoana vizată.” Art. 940 alin. (3): înlocuirea „mijloace tehnice online” cu „videoconferință, cu garanții privind identitatea și lipsa presiunilor”, și corectarea punctuației și acordului.",
+        "argumentation": "Textul interzice imputarea costurilor persoanei sau familiei fără a stabili cine plătește evaluatorii, riscând blocaje și vicii pe art. 1(5) și art. 138(5) Constituție. La art. 940, formula vagă „online” nu impune audio-video și nu previne presiunile asupra persoanei vulnerabile din afara cadrului camerei.",
+        "otherComments": "Solicit și clarificarea discrepanței față de Expunerea de motive (care invocă o derogare de la ascultare absentă din text), eliminarea slash-ului „ocrotite/examinate”, înlocuirea punctului și virgulei eronate din art. 940 alin. (3) și menținerea ascultării online ca soluție subsidiară deplasării instanței."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -137,7 +164,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:40:01.472Z",
+      "replacedAt": "2026-11-30T21:28:04.647Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 443/2026",
   "slug": "plx-443-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:37:00.666Z",
+  "updatedAt": "2026-11-30T22:40:13.086Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 63929,
+      "sourceEndMarker": "SF-AD048B67",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "STS poate cumpăra licențe software pentru Cloudul Guvernamental fără să mai aștepte acordurile Guvernului",
+      "verdictShort": "Măsură tehnică pragmatică, cu risc redus, care deblochează achiziția de licențe IT pentru a salva circa 6 milioane de euro din PNRR înainte de termenul din 31 august 2026. Nu elimină legea achizițiilor publice și nu impune sarcini cetățenilor, dar lasă statul fără avantajul negocierii centralizate a prețurilor de licențiere.",
+      "initiatorClaim": "Guvernul susține că, întrucât Ministerul Economiei și Digitalizării (MEDAT) nu a reușit încă să încheie acordurile guvernamentale cu producătorii software, STS este blocat și România riscă să piardă 6 milioane de euro nerambursabili din PNRR, sumă care ar ajunge apoi în sarcina bugetului de stat.",
+      "realityCheck": "Articolul unic din OUG nr. 34/2026 introduce un singur alineat, art. 10 alin. (12¹) în OUG nr. 89/2022, care permite STS să încheie acorduri-cadru și contracte subsecvente pentru sisteme de operare și baze de date înainte de semnarea acordurilor guvernamentale prevăzute la art. 3 alin. (5¹). Regula achizițiilor publice competitive din art. 10 alin. (11) și limitarea la perioada de implementare a cloudului intern din alin. (14) rămân în vigoare, însă derogarea nu are un plafon valoric și nici obligația de aliniere ulterioară la condițiile negociate de MEDAT; în plus, pe parcursul parlamentar (reflectat în titlul oficial al Legii 109/2026), proiectul a fost extins și cu o modificare a Legii nr. 102/2024 pentru prelungirea contractului de finanțare PNRR până la 31 august.",
+      "affectedGroups": [
+        "IT & AI"
+      ],
+      "keyFindings": [
+        "Articolul unic din OUG nr. 34/2026 adaugă art. 10 alin. (12¹) la OUG nr. 89/2022: STS poate semna acorduri-cadru și contracte subsecvente pentru licențe de sisteme de operare și baze de date anterior încheierii acordurilor guvernamentale de către MEDAT (art. 3 alin. 5¹).",
+        "Garanțiile existente din art. 10 alin. (11) și (14) ale OUG nr. 89/2022 rămân aplicabile: achizițiile se fac conform legislației achizițiilor publice și exclusiv pe durata implementării cloudului intern, după care obligația revine utilizatorilor sau ADR.",
+        "Derogarea nu conține un mecanism de corelare cu viitoarele acorduri guvernamentale și nici o limitare expresă la fondurile PNRR, ceea ce poate slăbi puterea de negociere a statului și poate duce la prețuri unitare mai mari sau condiții neuniforme de licențiere.",
+        "Titlul oficial și fișa Camerei Deputaților indică adăugarea în Parlament a unei modificări la art. II alin. (5) din Legea nr. 102/2024 (prelungirea duratei contractului de finanțare pentru Investiția I1 din PNRR până la 31 august), prevedere care nu exista în forma inițiatorului."
+      ],
+      "blindSpotsCaught": "În forma inițiatorului, titlul proiectului de lege de aprobare conține o eroare materială flagrantă, trimițând la „OUG nr. 37/2026”, în timp ce articolul unic aprobă „OUG nr. 34/2026” (eroare corectată în titlul final al PL-x 443/2026). De asemenea, proiectul nu corectează trimiterile interne greșite deja existente în art. 10 alin. (12) și (13) din OUG nr. 89/2022 (care trimit la alin. 1 și 2 în loc de alin. 11 și 12), iar Expunerea de motive lasă complet necompletat tabelul de impact financiar, deși invocă protejarea a 6 milioane de euro din PNRR.",
+      "constitutionalityNote": "Sub aspectul art. 115 alin. (4) din Constituție, termenul ferm din PNRR (31 august 2026) și riscul concret de pierdere a 6 milioane de euro oferă o justificare plauzibilă a urgenței, chiar dacă blocajul provine din întârzierea administrativă a MEDAT. Pe art. 1 alin. (5) (claritatea și previzibilitatea legii), textul alin. (12¹) este scurt și clar, dar nu reglementează tranziția contractelor încheiate anticipat către viitoarele acorduri guvernamentale; în plus, introducerea în Parlament a modificării Legii nr. 102/2024 într-o lege de aprobare a unei OUG trebuie să respecte limitele principiului bicameralismului (art. 61 și 75).",
+      "euLawNote": "Nu sunt incidente Directiva (UE) 2018/958 (testul de proporționalitate privește profesiile reglementate) și nici Directiva (UE) 2015/1535 (TRIS), deoarece actul reglementează exclusiv organizarea internă a achizițiilor publice ale statului, nu cerințe impuse serviciilor societății informaționale. În materia achizițiilor publice (Directiva 2014/24/UE), STS rămâne ținut de procedurile competitive prevăzute de art. 10 alin. (11), dar presiunea termenului PNRR impune atenție sporită în practică pentru a evita specificații tehnice restrictive sau blocarea într-un singur furnizor (vendor lock-in); Guvernul menționează că a obținut în prealabil acordul Comisiei Europene că nu este afectat jalonul PNRR de guvernanță a cloudului.",
+      "senatForm": {
+        "articleRef": "Art. unic OUG 34/2026 (art. 10 alin. 12^1)",
+        "proposalContent": "„(12^1) Prin excepție, până la 31 august 2026 și strict pentru proiectele finanțate prin PNRR, STS poate încheia acordurile-cadru și contractele subsecvente prevăzute la alin. (11) și (12) anterior încheierii acordurilor guvernamentale de la art. 3 alin. (5^1), cu clauze de aliniere la condițiile acestora după încheiere.”",
+        "argumentation": "Derogarea este justificată exclusiv de termenul PNRR (31 august 2026) și de riscul pierderii a 6 mil. euro. Fără un termen-limită expres și o clauză de aliniere, achizițiile făcute înaintea acordurilor guvernamentale negociate de MEDAT pot genera prețuri mai mari, condiții neuniforme de licențiere și dependență tehnologică pe termen lung.",
+        "otherComments": "Se impune corectarea erorii materiale din titlul formei inițiatorului (trimitea la OUG 37/2026 în loc de OUG 34/2026), precum și îndreptarea trimiterilor greșite preexistente din art. 10 alin. (12) și (13) ale OUG 89/2022 (care indică alin. 1 și 2 în loc de alin. 11 și 12), pentru claritate legislativă."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +165,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:37:00.666Z",
+      "replacedAt": "2026-11-30T22:40:13.086Z",
       "reasons": [
         "reluare"
       ]

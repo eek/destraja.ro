@@ -2,7 +2,7 @@
   "billId": "PL-x 410/2026",
   "slug": "plx-410-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:52:50.284Z",
+  "updatedAt": "2026-11-30T19:27:08.656Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "d0e8a4af199f89ae"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Instituțiile publice datoare primesc 6 luni în care nu le pot fi poprite conturile",
     "summaryTlDr": "Legea transformă termenul de 6 luni din OG 22/2002 într-un scut automat. O simplă notificare a debitorului, pe care nimeni nu o verifică, oprește orice poprire, iar sumele nu rămân nici măcar blocate. Scopul e legitim (salarii plătite, servicii publice care funcționează) și durata e limitată, dar redactarea contradictorie și lipsa dovezilor îi dezavantajează pe furnizori și pe angajații care au câștigat în instanță.",
@@ -39,9 +39,9 @@
     "realityCheck": "Art. 2¹ suspendă de drept, timp de 6 luni de la somație, orice poprire pe conturile instituțiilor publice, la Trezorerie sau la bănci, dacă debitorul notifică în 15 zile «lipsa fondurilor în bugetul aprobat». Pentru notificare legea nu stabilește destinatarul, forma sau dovezile. Nici băncile nu sunt obligate să blocheze sumele între timp, deci instituția poate cheltui banii, iar după 6 luni creditorul poprește ce a mai rămas. Dobânzile și penalitățile curg în continuare, așa că amânarea poate costa bugetul mai mult la final.",
     "affectedGroups": [
       "IMM & Antreprenori",
-      "Angajați & HR",
       "Justiție & Drepturi Civile",
-      "Sănătate & Educație"
+      "Angajați & HR",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 1 – art. 2¹ alin. (1)-(2) OG 22/2002",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 65411,
+      "sourceEndMarker": "SF-FC9F7838",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Instituțiile publice își pot bloca automat popririle pe conturi timp de 6 luni, cu o simplă notificare",
+      "verdictShort": "Deși termenul de grație de 6 luni există deja în OG nr. 22/2002, proiectul îl transformă într-o suspendare automată de drept a tuturor popririlor (inclusiv pe conturi bancare) printr-o simplă notificare unilaterală, fără verificare și fără sancțiuni concrete pentru abuz. Textul este redactat contradictoriu și dezechilibrează executarea silită în defavoarea firmelor și cetățenilor care au câștigat procese cu statul.",
+      "initiatorClaim": "Inițiatorii susțin că vor doar să aplice unitar termenul de 6 luni deja existent în OG nr. 22/2002 și asupra conturilor deschise de instituțiile publice la bănci comerciale, pentru a preveni blocarea serviciilor esențiale (salarii, plăți curente) și pentru a reduce litigiile.",
+      "realityCheck": "În practică, noul art. 2^1 blochează poprirea cel puțin 15 zile de la somație chiar și când instituția are bani, iar dacă aceasta notifică unilateral lipsa fondurilor, poprirea se suspendă de drept 6 luni fără ca legea să ceară dovezi sau să arate cui se trimite notificarea. Spre deosebire de ce promite expunerea de motive, textul nu obligă instituția să dovedească inițierea demersurilor bugetare și lasă răspunderea ordonatorului de credite fără nicio sancțiune concretă.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile",
+        "Angajați & HR",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Contradicție și neclaritate majoră între art. 2^1 alin. (1) și (2): alin. (1) dispune suspendarea de drept a oricărei popriri pe durata celor 6 luni, în timp ce alin. (2) prevede că poprirea operează „în termen de 15 zile” de la somație dacă instituția nu notifică lipsa fondurilor, fără a stabili destinatarul notificării (executor, bancă, creditor), forma acesteia sau documentele justificative.",
+        "Decalaj între expunerea de motive și lege: motivarea promite verificarea „inițierii demersurilor” bugetare și o derogare punctuală de la art. 781–794 CPC, dar art. 2^1 alin. (4) derogă în bloc de la întreg Codul de procedură civilă „în materia popririi” și nu impune dovada demersurilor de alocare a banilor.",
+        "Răspundere pur declarativă la art. 2^1 alin. (3): ordonatorul de credite „răspunde pentru exactitatea și veridicitatea datelor”, dar legea nu precizează natura răspunderii (contravențională, civilă, penală) și nicio sancțiune efectivă pentru notificările abuzive sau inexacte.",
+        "Întârziere procedurală suplimentară de 15 zile chiar și când există bani în cont: spre deosebire de dreptul comun unde poprirea se înființează fără somație prealabilă, instituția este avertizată prin somație și are 15 zile înainte ca poprirea să opereze."
+      ],
+      "blindSpotsCaught": "Clauza finală de adoptare a legii invocă eronat „art. 73 alin. 3 lit. m) din Constituția României” (care privește regimul juridic general al proprietății și al moștenirii), omițând temeiurile procedurale corecte (art. 75 și art. 76). În plus, derogarea generică de la CPC „în materia popririi” din alin. (4) riscă să lase în aer reguli esențiale precum validarea popririi, obligațiile terțului poprit și regimul contestației la executare.",
+      "constitutionalityNote": "Proiectul ridică riscuri serioase din perspectiva art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), din cauza contradicției dintre alin. (1) și (2), a lipsei procedurii de notificare/verificare și a unei „răspunderi” fără sancțiune la alin. (3). Deși CCR a admis în principiu termenul de 6 luni din OG nr. 22/2002 (Decizia nr. 598/2021), automatizarea suspendării fără dovezi și fără control afectează dreptul de acces la justiție și executarea efectivă a hotărârilor (art. 21 și art. 44 din Constituție, coroborate cu art. 6 CEDO).",
+      "euLawNote": "Nu intră sub incidența Directivei (UE) 2018/958 (profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS, reglementări tehnice/servicii digitale). Însă, prin facilitarea amânării automate cu 6 luni a executării silite împotriva autorităților publice fără verificare reală a lipsei de fonduri, poate afecta în practică eficacitatea Directivei 2011/7/UE privind combaterea întârzierii în efectuarea plăților în tranzacțiile comerciale și dreptul la o cale de atac efectivă (art. 47 din Carta UE) pentru furnizorii IMM.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 (art. 2^1 din OG nr. 22/2002)",
+        "proposalContent": "Modificarea art. 2^1: suspendarea popririi să opereze doar dacă debitorul comunică executorului, în 15 zile de la somație, dovada lipsei fondurilor avizată de Trezorerie și dovada demersurilor de rectificare bugetară; precizarea sancțiunii concrete la alin. (3) și restrângerea derogării la art. 781-794 CPC.",
+        "argumentation": "Textul încalcă art. 1 alin. (5) Constituție: alin. (1)-(2) se contrazic, nu arată destinatarul și forma notificării și permit blocarea popririi 6 luni printr-o simplă declarație neverificată, fără sancțiune concretă. Afectează dreptul IMM-urilor și cetățenilor la executarea hotărârilor (art. 21 Constituție, art. 6 CEDO).",
+        "otherComments": "Formula de adoptare invocă eronat art. 73 alin. (3) lit. m) Constituție (regimul proprietății) în loc de art. 75 și art. 76. Lipsește obligația de a proba inițierea demersurilor bugetare din expunerea de motive, iar derogarea generică de la CPC în materia popririi va genera litigii privind validarea și contestarea popririi."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +175,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:52:50.284Z",
+      "replacedAt": "2026-11-30T19:27:08.656Z",
       "reasons": [
         "reluare"
       ]

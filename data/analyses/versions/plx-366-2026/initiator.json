@@ -2,7 +2,7 @@
   "billId": "PL-x 366/2026",
   "slug": "plx-366-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:33:28.259Z",
+  "updatedAt": "2026-11-30T16:51:32.419Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "971b3e35fbd88eae"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Acciză mai mică la motorină, taxă de criză pentru petroliști și scumpiri la pompă doar o dată pe zi",
     "summaryTlDr": "Ajutorul la pompă e real, dar mic, și e finanțat parțial de o taxă de solidaritate prost croită. Cine vinde țițeiul brut dă 60% din câștigul peste 70 $, iar grupul integrat dă un procent din venituri, cu salturi bruște între trepte. Regula «o scumpire pe zi» aduce amenzi de minimum 100.000 lei, aceleași pentru o benzinărie de sat și pentru un lanț național.",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 88347,
+      "sourceEndMarker": "SF-370042DD",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Acciză mai mică la motorină, dar suprataxă cu hibe pe țiței și amenzi uriașe pentru benzinării",
+      "verdictShort": "Deși reduce util acciza la motorină cu 30 bani/litru, proiectul aprobă o suprataxă redactată defectuos (cu o scutire offshore inexplicabilă) și impune benzinăriilor amenzi minime de 100.000 lei fără avertisment.",
+      "initiatorClaim": "Guvernul susține că atenuează scumpirea carburanților în criza din Orientul Mijlociu prin reducerea temporară a accizei la motorină, finanțată prin redistribuirea veniturilor excepționale ale producătorilor de țiței și limitarea scumpirilor repetate la pompă.",
+      "realityCheck": "OUG nr. 24/2026 (deja aplicată și propusă spre aprobare nemodificată prin PL-x 366/2026) introduce o „contribuție de solidaritate” calculată pe venituri brute (nu pe profit), cu efect brutal de prag și pe baza ponderii producției din 2025, dar exceptează țițeiul extras din marea teritorială, contrazicând propria expunere de motive. În paralel, completează OUG nr. 19/2026 (care anterior plafona doar adaosul comercial) cu interdicția de a scumpi carburanții după ora 12:00, sub sancțiunea unor amenzi de 100.000–500.000 lei fără posibilitate de avertisment sau plată la jumătate, lovind disproporționat benzinăriile independente.",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Scutire offshore contradictorie (Art. 2 alin. 8): țițeiul extras din marea teritorială a României este exclus explicit de la contribuția de solidaritate, deși Expunerea de motive justifică pragul de 70 USD/baril tocmai prin costurile de producție offshore (35–55 USD/baril).",
+        "Suprataxă pe venituri brute cu parametri lipsă și date înghețate din 2025 (Art. 2 alin. 2, 5, 7 și Art. 3 alin. 1): legea nu indică bursa/sursa oficială pentru cotația Brent (menționată doar în Expunerea de motive) și nici cursul BNR, folosește raportul de țiței din 2025 pentru veniturile din 2026 și aplică cotele (1,5%–9,9%) pe întregul venit brut cu efect sever de prag.",
+        "Amenzi disproporționate și intrare în vigoare în 5 zile pentru benzinării (Art. 8 pct. 1–5 și Art. 9 alin. 2): majorarea prețului la pompă după ora 12:00 sau de două ori pe zi atrage amendă de 100.000–500.000 lei, cu prescripție extinsă la 3 ani și eliminarea avertismentului și a plății la jumătate (excluderea art. 5, 28 și 29 din OG 2/2001), chiar și pentru micile benzinării IMM afectate de scumpiri angro în timpul zilei.",
+        "Amenzi fiscale de până la 1.000.000 lei și recalificare vagă (Art. 6 alin. 2 și Art. 7 alin. 2–4): lipsa evidențelor distincte se sancționează cu 200.000–1.000.000 lei (fără plata la jumătate), iar ANAF poate recalifica vânzările către neafiliați pe baza termenului nedefinit «preponderent»."
+      ],
+      "blindSpotsCaught": "Trei capcane tehnice ascunse în text: (1) Art. 8 a introdus noua contravenție la art. 6 alin. (1^1) din OUG 19/2026, dar a omis să modifice art. 6 alin. (11), care trimite la regimul general din OG 2/2001 doar pentru alin. (1), creând un vid procedural privind căile de atac; (2) Art. 2 alin. (8) face trimitere la «prezentului capitol», deși ordonanța nu are capitole, ascunzând scutirea offshore; (3) Proiectul a stat în consultare publică doar 24 de ore (afișat pe 02.04.2026, adoptat pe 03.04.2026), iar avizul Consiliului Concurenței (adresa nr. 5251/2026) nu este detaliat, Secțiunea 3.4.2 declarând fals «Nu este cazul» la impactul concurențial.",
+      "constitutionalityNote": "Riscuri serioase pe Art. 1 alin. (5) (lipsa de previzibilitate privind sursa oficială a cotației Brent, cursul valutar, criteriul «preponderent» de recalificare și omisiunea corelării art. 6 alin. 11 din OUG 19/2026), Art. 56 alin. (2) și Art. 16 alin. (1) (impozitare pe cifra de afaceri cu efect de prag și coeficient istoric din 2025, plus excluderea nejustificată a extracției din marea teritorială) și Art. 45 coroborat cu Art. 53 (restricție rigidă a prețurilor la pompă combinată cu amenzi minime de 100.000 lei fără avertisment, disproporționate pentru IMM-uri). Deși urgența crizei petroliere susține formal Art. 115 alin. (4), introducerea unui impozit nou de pe o zi pe alta încalcă predictibilitatea fiscală.",
+      "euLawNote": "Reducerea accizei la motorină la 2.504,29 lei/1.000 litri (~500 EUR) respectă pragul minim din Directiva 2003/96/CE (330 EUR/1.000 litri). Totuși, analogia din Expunerea de motive cu Regulamentul (UE) 2022/1854 este forțată: regulamentul UE taxa profiturile excedentare, nu veniturile brute (cifra de afaceri). Exceptarea selectivă a țițeiului din marea teritorială (Art. 2 alin. 8) poate ridica suspiciuni de ajutor de stat selectiv (Art. 107 TFUE), iar fereastra unică zilnică de scumpire (până la 12:00) poate genera rigiditate de preț și coordonare tacită pe piața cu amănuntul. Directivele (UE) 2018/958 (profesii reglementate) și 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. 8 pct. 3 din OUG nr. 24/2026",
+        "proposalContent": "Modificarea art. 6 alin. (2^1) introdus în OUG 19/2026: «Contravențiile prevăzute la alin. (1^1) se sancționează cu amendă de la 10.000 lei la 100.000 lei, cu aplicarea dispozițiilor OG nr. 2/2001.» Completarea art. 6 alin. (11) prin includerea trimiterii și la alin. (1^1).",
+        "argumentation": "Amenda minimă de 100.000 lei, fără avertisment și fără plata la jumătate (excluderea art. 5, 28, 29 din OG 2/2001), este disproporționată pentru benzinăriile IMM (art. 45 și 53 Constituție). Omisiunea includerii alin. (1^1) în art. 6 alin. (11) lasă contravenția fără regim procedural complet din OG 2/2001 (art. 1 alin. 5 Constituție).",
+        "otherComments": "Corectați și viciile art. 2–3: precizați în lege sursa oficială a cotației Brent și cursul BNR (art. 2 alin. 2 și 7), înlocuiți coeficientul istoric din 2025 cu datele lunare reale din 2026 (art. 3 alin. 1), eliminați efectul de prag al cotelor (art. 2 alin. 5) și clarificați exceptarea țițeiului din marea teritorială (art. 2 alin. 8)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -153,7 +183,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:33:28.259Z",
+      "replacedAt": "2026-11-30T16:51:32.419Z",
       "reasons": [
         "metoda"
       ]

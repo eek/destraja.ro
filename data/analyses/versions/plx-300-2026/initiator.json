@@ -2,7 +2,7 @@
   "billId": "PL-x 300/2026",
   "slug": "plx-300-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:01:32.236Z",
+  "updatedAt": "2026-11-30T20:43:16.257Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Toți cetățenii",
       "IT & AI",
-      "Justiție & Drepturi Civile",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 4 alin. (4)",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 95313,
+      "sourceEndMarker": "SF-0C361700",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Un singur design și reguli de accesibilitate pentru site-urile și aplicațiile statului",
+      "verdictShort": "Un proiect util și benign pentru cetățeni și firme, inspirat din modele europene funcționale (GOV.UK, Franța), care unifică interfețele statului fără a impune taxe ori sarcini mediului privat. Totuși, conține câteva hibe tehnice serioase — inclusiv o amendă legată de un articol inexistent și obligații ce intră în vigoare înainte să existe standardul — care trebuie corectate în comisiile Camerei.",
+      "initiatorClaim": "Inițiatorii susțin că vor elimina fragmentarea și costurile repetitive ale site-urilor publice printr-un Sistem Unic de Design Digital (SUDD) gratuit și reutilizabil, garantând servicii digitale coerente și accesibile, inclusiv pentru persoanele cu dizabilități.",
+      "realityCheck": "În practică, legea obligă instituțiile centrale (și etapizat primăriile) să alinieze interfețele publice și achizițiile IT la un standard tehnic dezvoltat de ADR, introducând un mecanism de feedback cu răspuns în 30 de zile și amenzi de 5.000–10.000 lei pentru șefii de instituții. Efectul secundar critic este unul de tranziție și tehnică legislativă: obligațiile pentru proiecte noi și achiziții publice (art. 4 alin. 3 și art. 8) intră în vigoare înainte de adoptarea HG de aplicare și fără un termen impus ADR pentru publicarea SUDD, ceea ce poate bloca licitațiile IT, iar amenda pentru alinierea sistemelor vechi trimite greșit la un articol inexistent.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IT & AI",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Trimitere greșită care invalidează sancțiunea: Art. 4 alin. (4) impune alinierea în 24 de luni pentru „entitățile publice prevăzute la art. 2 alin. (1)” — alineat care nu există (Art. 2 conține doar definiții, intenția fiind art. 1 alin. 2), afectând direct amenda din Art. 9 alin. (1).",
+        "Decalaj periculos de aplicare: Legea intră în vigoare la 60 de zile de la publicare (Art. 10 alin. 1), dar normele metodologice vin abia la încă 60 de zile (Art. 10 alin. 2), iar ADR nu are niciun termen legal pentru a publica efectiv bibliotecile SUDD; totuși, termenul de 24 de luni și obligația din achizițiile IT (Art. 8) pornesc de la intrarea în vigoare.",
+        "Drept concret și util pentru utilizatori: Art. 5 instituie obligația unui buton/mecanism vizibil de feedback și răspuns cu măsuri de remediere în 30 de zile pentru probleme de accesibilitate sau disfuncționalități esențiale, plus escaladare la instituția ierarhic superioară.",
+        "Finanțare prevăzută doar pentru ADR: Art. 10 alin. (4) acoperă din bugetul de stat doar costurile ADR pentru crearea SUDD, fără a indica sursa de finanțare pentru costurile celorlalte ministere și agenții obligate să își refacă portalurile vechi în 24 de luni."
+      ],
+      "blindSpotsCaught": "Pe lângă eroarea materială din Art. 4 alin. (4) („art. 2 alin. (1)” inexistent), Art. 7 obligă ADR să obțină avizul Consiliului Național de Transformare Digitală pentru toate actele și documentele sale fără a preciza dacă avizul este consultativ ori conform și fără termene (risc de blocaj birocratic). De asemenea, Art. 10 alin. (3) lit. b) introduce prin HG o verificare prealabilă obligatorie înainte de lansarea serviciilor digitale (fără termen maxim), Art. 2 lit. f) menționează „excepții” fără ca legea să le reglementeze, iar includerea asistenților conversaționali la Art. 2 lit. c) pct. (v) intersectează obligațiile de transparență din Regulamentul UE privind IA (AI Act).",
+      "constitutionalityNote": "Principalele vulnerabilități privesc Art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): Art. 9 alin. (1) sancționează contravențional nerespectarea Art. 4 alin. (4), care trimite la un „art. 2 alin. (1)” inexistent, și instituie sancțiuni „în alb” raportate la cerințe tehnice viitoare stabilite nu în lege, ci prin HG și acte ale ADR. Există și o vulnerabilitate pe Art. 138 alin. (5) (stabilirea sursei de finanțare), întrucât Art. 10 alin. (4) finanțează doar ADR, nu și adaptarea sistemelor existente ale celorlalte instituții centrale (pentru administrația locală, riscul pe Art. 120-121 privind autonomia locală este atenuat de corelarea cu finanțările publice din Art. 1 alin. 3).",
+      "euLawNote": "Proiectul este compatibil cu Directiva (UE) 2016/2102 privind accesibilitatea site-urilor publice, protejând expres regimul OUG nr. 112/2018 (Art. 1 alin. 4). Directiva (UE) 2018/958 (testul de proporționalitate) nu este aplicabilă, nefiind reglementate profesii. Directiva (UE) 2015/1535 (TRIS) nu este declanșată direct de reguli interne de design ale administrației, dar normele metodologice și specificațiile de achiziții (Art. 8, inclusiv pentru terminale de autoservire și software) trebuie să respecte art. 42 din Directiva 2014/24/UE (standarde deschise, fără discriminare sau dependență de furnizori), Regulamentul (UE) 2024/903 (Interoperable Europe Act) și obligațiile de transparență din AI Act (Art. 50) pentru asistenții conversaționali.",
+      "senatForm": {
+        "articleRef": "Art. 4 alin. (4) și Art. 9 alin. (1)",
+        "proposalContent": "La art. 4 alin. (4), „art. 2 alin. (1)” se înlocuiește cu „art. 1 alin. (2)”, iar termenul de 24 de luni curge de la publicarea SUDD de către ADR. La art. 9 alin. (1), obligațiile și amenzile legate de art. 4 alin. (3)-(4) și art. 8 devin aplicabile abia după adoptarea normelor metodologice și publicarea primei versiuni a SUDD.",
+        "argumentation": "Art. 4 alin. (4) trimite la „art. 2 alin. (1)”, care nu există, încălcând claritatea legii (art. 1 alin. 5 Constituție) și făcând inaplicabilă amenda din art. 9 alin. (1). În plus, legea intră în vigoare înainte de adoptarea HG și fără termen pentru publicarea SUDD, riscând amenzi și blocaje în achizițiile IT pentru un standard încă inexistent.",
+        "otherComments": "Recomandăm și stabilirea unui termen clar pentru publicarea SUDD de către ADR (ex. 6 luni de la HG), precizarea caracterului consultativ al avizului CNTD (art. 7), reglementarea excepțiilor în lege (menționate doar la art. 2 lit. f) și indicarea sursei de finanțare pentru alinierea sistemelor existente (art. 138 alin. 5 Constituție)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +175,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:01:32.236Z",
+      "replacedAt": "2026-11-30T20:43:16.257Z",
       "reasons": [
         "reluare"
       ]

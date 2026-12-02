@@ -2,7 +2,7 @@
   "billId": "PL-x 117/2026",
   "slug": "plx-117-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:52:03.317Z",
+  "updatedAt": "2026-11-30T17:14:30.982Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "ff05ef84c007be93"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Fără impozit pe salariu pentru părinții cu cel puțin doi copii",
     "summaryTlDr": "Scopul este generos, dar textul se contrazice: citit literal, îi exclude chiar pe părinții de copii mici. Data de intrare în vigoare a trecut deja, iar costul de 7–8 miliarde lei pe an nu are nicio sursă de acoperire. Beneficiul crește odată cu salariul, deci ajută cel mai puțin familiile sărace pe care spune că le vizează.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 56789,
+      "sourceEndMarker": "SF-4F7002C7",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Scutire de impozit pe salariu pentru părinții cu cel puțin 2 copii, redactată cu vicii grave de constituționalitate și aplicare",
+      "verdictShort": "Deși obiectivul sprijinirii familiilor cu copii este legitim, proiectul este neconstituțional și nefuncțional în forma actuală: prevede intrare în vigoare retroactivă, lasă un gol bugetar de 7–8 miliarde lei/an fără sursă de finanțare și conține reguli fiscale imposibil de aplicat de către angajatori.",
+      "initiatorClaim": "Inițiatorul propune combaterea crizei demografice și a sărăciei infantile prin scutirea de la plata impozitului pe venitul din salarii pentru părinții cu cel puțin doi copii, estimând aproximativ 1,2 milioane de beneficiari și creșterea consumului intern.",
+      "realityCheck": "Legea introduce art. 60^1 în Codul fiscal cu un plafon anual de 150.000 lei per contribuabil și prevede «cumularea» plafonului între soți, mecanism imposibil de aplicat la reținerea lunară de către angajatori, deoarece România nu are impozitare comună a familiilor. Totodată, textul se contrazice asupra vârstei copiilor (minori vs. studenți până la 25 ani), exclude părinții cu venituri din PFA/activități independente și impune aplicarea de la 1 ianuarie 2026 pentru un proiect încă aflat în dezbatere parlamentară în 2026.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "Contabili & Fiscalitate",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Impact bugetar masiv fără sursă de finanțare: Expunerea de motive admite o pierdere netă de 7–8 miliarde lei anual fără a indica vreo sursă de compensare, încălcând art. 138 alin. (5) din Constituție și Legea responsabilității fiscal-bugetare nr. 69/2010.",
+        "Intrare în vigoare retroactivă (pct. II): Proiectul prevede intrarea în vigoare la 1 ianuarie 2026, deși se află la comisii în Camera Deputaților în 2026 (termen de amendamente 12 martie 2026), contravenind art. 15 alin. (2) și art. 78 din Constituție, precum și art. 4 din Codul fiscal.",
+        "Contradicții interne care blochează aplicarea (art. 60^1): alin. (1) lit. a) cere «cel puțin doi copii minori», în timp ce alin. (3) extinde noțiunea până la 25 de ani pentru studenți (însă fără a include adeverința de student în lista documentelor de la alin. 5), iar alin. (2) impune un plafon anual cumulat între soți fără a defini modul de calcul lunar la angajatori diferiți.",
+        "Inechitate și lacune de acoperire: Scutirea se aplică exclusiv veniturilor salariale din funcția de bază (excluzând părinții cu PFA, profesii liberale sau activități agricole), iar cumulul de plafon vizează doar «soții» căsătoriți, lăsând neclară situația părinților necăsătoriți."
+      ],
+      "blindSpotsCaught": "Formula de adoptare din final invocă eronat art. 76 alin. (1) din Constituție (lege organică), deși completarea Codului fiscal ține de lege ordinară (art. 76 alin. 2). În plus, există o contradicție directă privind ordinul Ministerului Finanțelor: art. 60^1 alin. (6) fixează un termen de 60 de zile de la «intrarea în vigoare», pe când pct. II fixează 60 de zile de la «publicarea» legii. De asemenea, alin. (3) nu corelează calitatea de copil aflat în întreținere cu plafonul de venituri proprii ale copilului din art. 77 Cod fiscal.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe patru direcții: (1) Art. 138 alin. (5) și art. 111 alin. (1) – diminuare masivă a veniturilor bugetare (7–8 mld. lei/an) fără sursă de finanțare și fișă financiară; (2) Art. 15 alin. (2) și art. 78 – aplicare retroactivă de la 1 ianuarie 2026; (3) Art. 1 alin. (5) – lipsă de claritate și previzibilitate (contradicția «copii minori» vs. «25 ani», cumulul nedefinit al plafoanelor între soți, calculul anual vs. reținere lunară); (4) Art. 56 alin. (2) și art. 16 – posibile critici de așezare inechitabilă a sarcinilor fiscale între părinții salariați și cei cu venituri independente, respectiv între soți și părinții necăsătoriți.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și nici a Directivei (UE) 2015/1535 (TRIS – nu vizează servicii digitale sau reglementări tehnice). Totuși, un impact bugetar neacoperit de 7–8 miliarde lei/an intră în coliziune directă cu angajamentele României din Procedura de Deficit Excesiv (PDE) și Planul bugetar-structural în temeiul Pactului de Stabilitate și Creștere al UE. Suplimentar, pentru respectarea liberei circulații a lucrătorilor (art. 45 TFUE), recunoașterea studiilor acreditate și a documentelor de stare civilă din art. 60^1 ar trebui extinsă explicit la instituțiile și documentele din alte state membre UE/SEE.",
+      "senatForm": {
+        "articleRef": "Art. unic pct. I (art. 60^1) și pct. II",
+        "proposalContent": "Alin. (1) lit. a) se corelează cu alin. (3) (minori sau studenți până la 25 ani); se elimină cumulul de plafon între soți de la alin. (2) și se stabilește plafon lunar de 12.500 lei; se adaugă adeverința de studii la alin. (5); la pct. II intrarea în vigoare devine 1 ianuarie 2027, cu indicarea sursei de finanțare.",
+        "argumentation": "Textul actual e neconstituțional: data de 1 ianuarie 2026 e retroactivă (art. 15 alin. 2 și art. 78 Constituție), iar impactul de 7-8 mld. lei/an nu are sursă de finanțare (art. 138 alin. 5). În plus, angajatorii nu pot cumula veniturile soților și există contradicție între «copii minori» și limita de 25 ani.",
+        "otherComments": "Corectați formula de adoptare la art. 76 alin. (2) din Constituție (lege ordinară, nu organică), eliminați contradicția termenului de 60 de zile dintre alin. (6) și pct. II și solicitați fișa financiară Guvernului (art. 111 Constituție). Evaluați extinderea echitabilă și la părinții cu venituri PFA."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +174,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:52:03.317Z",
+      "replacedAt": "2026-11-30T17:14:30.982Z",
       "reasons": [
         "reluare"
       ]

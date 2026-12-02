@@ -2,7 +2,7 @@
   "billId": "PL-x 513/2026",
   "slug": "plx-513-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:35:19.890Z",
+  "updatedAt": "2026-11-30T23:54:56.964Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "64e3a69081179b32"
   },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "La buletin, ghișeul verifică singur certificatele de naștere și căsătorie",
     "summaryTlDr": "Lege scurtă și utilă: când îți faci actul de identitate, statul își verifică singur datele de stare civilă în registrul electronic, în loc să te pună să aduci certificatele. Singura scăpare serioasă: interdicția este absolută și nu spune ce se întâmplă când actul lipsește din sistem.",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 46085,
+      "sourceEndMarker": "SF-EEA714C9",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Fără certificate de naștere sau căsătorie aduse pe hârtie la schimbarea buletinului",
+      "verdictShort": "O inițiativă utilă și benefică pentru cetățeni, care interzice funcționarilor de la Evidența Persoanelor să mai ceară certificate de stare civilă pe care statul le are deja în sistem. Necesită însă două retușuri tehnice în comisii pentru a nu bloca eliberarea actelor atunci când datele lipsesc din sistemul digital și pentru a actualiza hotărârea de guvern corectă.",
+      "initiatorClaim": "Inițiatorii vor să elimine birocrația redundantă prin care cetățenii sunt puși să aducă repetat certificatele de naștere sau de căsătorie la eliberarea actelor de identitate, deși statul le deține deja în sistemul informatic SIIEASC.",
+      "realityCheck": "Art. 20¹ obligă într-adevăr serviciile de evidență a persoanelor să verifice din oficiu datele de stare civilă în SIIEASC și le interzice să mai ceară certificate sau copii. Totuși, spre deosebire de ce promite Expunerea de motive, textul nu prevede nicio excepție pentru actele încă nedigitalizate ori indisponibilitatea tehnică a sistemului, iar Art. II obligă Guvernul să actualizeze normele de stare civilă (HG nr. 255/2024), omițând normele efective de emitere a cărților de identitate (HG nr. 295/2021).",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. I (noul art. 20¹ alin. 1 din OUG nr. 97/2005) obligă serviciile publice comunitare de evidență a persoanelor să verifice din oficiu datele de stare civilă în SIIEASC la prima eliberare (art. 12, 12¹), la reînnoire/preschimbare (art. 19) și la emiterea cărții de identitate provizorii (art. 20).",
+        "Art. I (art. 20¹ alin. 2) instituie o interdicție absolută de a solicita cetățeanului prezentarea sau depunerea certificatelor de stare civilă ori a copiilor acestora, fără o clauză de salvgardare pentru situațiile în care datele nu sunt încă migrate în SIIEASC sau provin din acte străine netranscrise.",
+        "Art. II acordă Guvernului 90 de zile pentru actualizarea HG nr. 255/2024 (normele Legii nr. 119/1996 privind starea civilă), dar omite modificarea HG nr. 295/2021 (normele de aplicare a OUG nr. 97/2005), unde se află de fapt listele documentelor cerute la eliberarea actelor de identitate."
+      ],
+      "blindSpotsCaught": "Contradicție între Expunerea de motive și textul de lege: motivarea afirmă că proiectul „va limita solicitarea documentelor de stare civilă la situații excepționale, clar definite”, dar art. 20¹ alin. (2) nu conține nicio excepție, riscând blocaje administrative în cazul actelor vechi nedigitalizate sau al defecțiunilor SIIEASC. În plus, Art. II vizează normele greșite (HG 255/2024 în loc de HG 295/2021, cu eroarea materială „nr. 269 fin 29 martie 2024”), iar interdicția ar intra în vigoare la 3 zile de la publicare, cu 87 de zile înainte de termenul de actualizare a normelor.",
+      "constitutionalityNote": "Proiectul respectă competența legislativă și procedura legii ordinare (art. 75 și art. 76 alin. 2 din Constituție) și nu afectează drepturi fundamentale. Prezintă însă o vulnerabilitate minoră pe art. 1 alin. (5) (claritatea și coerența legii), întrucât lipsa unei reguli de rezervă pentru datele absente din SIIEASC și trimiterea incompletă din Art. II (omisiunea HG nr. 295/2021) pot genera aplicare neunitară sau blocaje procedurale.",
+      "euLawNote": "Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și nici a Directivei (UE) 2015/1535 / TRIS (vizează exclusiv proceduri interne ale administrației publice, nu reglementări tehnice pentru servicii ale societății informaționale). Este pe deplin aliniată principiului european „o singură dată” (Regulamentul (UE) 2018/1724 privind portalul digital unic) și compatibilă cu RGPD (prelucrare în temeiul unei obligații legale, art. 6 alin. 1 lit. c).",
+      "senatForm": {
+        "articleRef": "Art. I (art. 20¹ alin. 2) și Art. II",
+        "proposalContent": "La art. 20¹ alin. (2), introduceți excepția: „cu excepția situațiilor în care datele nu există în SIIEASC ori sistemul este indisponibil tehnic, caz în care solicitantul poate prezenta certificatul”. La Art. II, adăugați actualizarea HG nr. 295/2021 privind normele de aplicare a OUG nr. 97/2005.",
+        "argumentation": "Fără o excepție pentru actele încă nedigitalizate, actele emise în străinătate netranscrise sau avariile SIIEASC, interdicția absolută poate bloca eliberarea actului de identitate. În plus, Art. II trimite doar la HG nr. 255/2024 (stare civilă), omițând HG nr. 295/2021, care stabilește concret actele cerute la emiterea cărții de identitate.",
+        "otherComments": "Inițiativa este foarte utilă cetățenilor și aplică principiul „o singură dată”. Recomand corelarea intrării în vigoare cu termenul de actualizare a normelor metodologice și corectarea erorii materiale din Art. II („nr. 269 din 29 martie 2024”, nu „fin”)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -136,7 +163,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:35:19.890Z",
+      "replacedAt": "2026-11-30T23:54:56.964Z",
       "reasons": [
         "reluare"
       ]

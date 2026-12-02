@@ -2,7 +2,7 @@
   "billId": "PL 646/2026",
   "slug": "plx-646-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:45:23.468Z",
+  "updatedAt": "2026-11-30T22:49:15.173Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 51833,
+      "sourceEndMarker": "SF-1902B719",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Obligația bancomatelor de a permite retragerea oricărei sume alese de client",
+      "verdictShort": "Proiect util și benign pentru consumatori, care elimină practica bancomatelor de a forța utilizatorii altor bănci să aleagă doar sume fixe. Totuși, formularea actuală lasă o portiță pentru operatorii independenți de ATM și are mici necorelări procedurale ușor de corectat în comisie.",
+      "initiatorClaim": "Inițiatorii susțin că multe ATM-uri obligă clienții altor bănci să retragă doar sume prestabilite, forțându-i să scoată mai mulți bani decât au nevoie, și propun obligarea tuturor operatorilor ATM să ofere opțiunea introducerii unei sume personalizate în condiții nediscriminatorii.",
+      "realityCheck": "Proiectul introduce art. 221¹ în Legea nr. 209/2019, obligând prestatorii de servicii de plată care operează ATM-uri să permită introducerea unei sume personalizate (în limita bancnotelor, a disponibilului și a regulilor tehnice/de securitate), și include încălcarea în lista contravențiilor deja existente la art. 230 (amendă 50.000–100.000 lei, neschimbată ca prag). Mecanic însă, obligația vizează doar prestatorii prevăzuți la art. 2 din lege, riscând să lase în afară rețelele independente de ATM-uri și cardurile emise în alte state UE fără autorizare locală.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Portiță pentru ATM-urile independente: art. 221¹ și art. 230 se aplică exclusiv «prestatorilor de servicii de plată» (art. 2 din Legea nr. 209/2019), nu și operatorilor independenți de ATM care nu furnizează alte servicii de plată (parțial exceptați de regimul PSD2/art. 4), exact categoria frecvent criticată pentru meniuri cu sume fixe mari.",
+        "Necorelare la intrarea în vigoare a sancțiunii: Art. III acordă 90 de zile de la intrarea în vigoare pentru conformare, dar nu amână explicit aplicarea Art. II (modificarea art. 230), ceea ce creează incertitudine juridică privind aplicarea amenzii de 50.000–100.000 lei în primele 90 de zile.",
+        "Limitare potențial discriminatorie în art. 221¹ alin. (2): obligația acoperă doar cardurile emise de prestatori «autorizați să desfășoare activitate pe teritoriul României», formulă ambiguă pentru cardurile emise în alte state membre UE/SEE în baza liberei prestări a serviciilor.",
+        "Protecție contravențională limitată la consumatori: art. 230 (aflat deja în vigoare) sancționează faptele doar când sunt afectate interesele consumatorilor, astfel încât utilizatorii persoane juridice (IMM-uri cu carduri de firmă) nu beneficiază direct de pârghia contravențională."
+      ],
+      "blindSpotsCaught": "Proiectul plasează noul art. 221¹ în Titlul IV (care reglementează accesul între instituții la sistemele și conturile de plăți, imediat după art. 221), nu în Titlul III (relația cu utilizatorii), și omită integrarea expresă a operatorilor independenți de ATM. De asemenea, clauza din art. 221¹ alin. (4) privind «limitele tehnice și de securitate» nu interzice expres stabilirea unor plafoane discriminatorii pentru cardurile altor bănci.",
+      "constitutionalityNote": "Proiectul respectă în esență Constituția României și urmărește un scop legitim de protecție a consumatorilor (art. 135). Singurele vulnerabilități țin de calitatea și previzibilitatea legii (art. 1 alin. 5): necorelarea aplicării sancțiunii contravenționale (Art. II) cu termenul de conformare de 90 de zile (Art. III), sintagma vagă «limite tehnice și de securitate» și mici scăpări de redactare («1)» fără paranteză stângă).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) nu este aplicabilă, iar Directiva (UE) 2015/1535 (TRIS) nu se activează pentru servicii ale societății informaționale, vizând terminale fizice ATM. În raport cu Piața Unică și PSD2 (Directiva (UE) 2015/2366), limitarea din art. 221¹ alin. (2) la prestatori «autorizați să desfășoare activitate pe teritoriul României» riscă o tratare inegală a cardurilor emise în alte state membre UE/SEE (art. 56 TFUE) și ar trebui extinsă explicit la întregul spațiu UE/SEE.",
+      "senatForm": {
+        "articleRef": "Art. I (art. 221¹ alin. 2) și Art. III",
+        "proposalContent": "La art. 221¹ alin. (2), înlocuiți «autorizați să desfășoare activitate pe teritoriul României» cu «autorizați în România sau în alte state membre ale UE/SEE» și extindeți obligația la operatorii independenți de ATM. La Art. III, precizați că sancțiunea de la Art. II intră în vigoare la 90 de zile de la publicare.",
+        "argumentation": "Fără includerea expresă a operatorilor independenți de ATM (exceptați parțial de art. 4 din Legea 209/2019), tocmai rețelele ne-bancare pot evita obligația. Formula actuală riscă discriminarea cardurilor emise în alte state UE/SEE. Corelarea termenului de 90 de zile cu aplicarea amenzii previne sancționarea în perioada de conformare.",
+        "otherComments": "Propunem și clarificarea în art. 221¹ alin. (4) că limitele tehnice/de securitate nu pot fi stabilite discriminatoriu față de utilizatorii altor emitenți, precum și remedierea erorilor minore de tehnică legislativă («1)» în loc de «(1)», mutarea normei în Titlul III al Legii nr. 209/2019)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -137,7 +165,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:45:23.468Z",
+      "replacedAt": "2026-11-30T22:49:15.173Z",
       "reasons": [
         "reluare"
       ]

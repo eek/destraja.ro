@@ -2,7 +2,7 @@
   "billId": "PL-x 523/2026",
   "slug": "plx-523-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:54:31.883Z",
+  "updatedAt": "2026-11-30T16:11:49.836Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "6304137f8a6aa026"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Bonusuri pentru angajații ANAF și ai Vămii, plus prime din banii recuperați",
     "summaryTlDr": "Este sistemul bonus/malus cerut de PNRR și are câteva protecții bune: primele se plătesc doar din sume definitive și încasate, iar abaterile disciplinare exclud de la bonus. În schimb, legea scoate plafonul pe persoană, coboară pragul de 10 ori și lasă aproape toate regulile pe seama Guvernului. Inspectorii, juriștii și șefii lor capătă astfel un interes personal direct în mărimea sumelor impuse.",
@@ -41,7 +41,7 @@
       "Contabili & Fiscalitate",
       "IMM & Antreprenori",
       "Angajați & HR",
-      "Justiție & Drepturi Civile"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. 6 alin. (4) din Legea nr. 164/2026",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 105454,
+      "sourceEndMarker": "SF-329BADC8",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Bonusuri neplafonate pentru ANAF și Vamă, inclusiv pentru șefi, fără calcul de impact bugetar",
+      "verdictShort": "Sub paravanul reformei PNRR, legea desființează plafonul individual de 3 salarii din legislația actuală, coboară de 10 ori pragul pentru stimulentele de 3% (de la 10 la 1 mil. EUR) și include conducerea ierarhică printre beneficiari. În plus, aprobă un fond anual de recompense de până la 12% din salariile de bază fără condiția de autofinanțare promisă în Expunerea de motive și cu tabelul de impact financiar complet gol.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul îndeplinește Jalonul 197 și Reforma R2 din PNRR printr-un mecanism echitabil de tip bonus/malus pentru retenția personalului ANAF și AVR. Ei afirmă expres că legea nu are impact bugetar negativ, deoarece recompensele s-ar plăti exclusiv dintr-un procent din veniturile suplimentare încasate peste ținta anuală programată.",
+      "realityCheck": "În realitate, Art. 2 nu condiționează fondul anual de 12% din salariile de bază de depășirea vreunei ținte de încasări bugetare, contrazicând direct Expunerea de motive. Mai mult, prin abrogarea art. VIII din OUG 132/2024 (Art. 7) și introducerea Art. 6, pragul pentru stimulentele de 3% din sumele încasate scade de la 10 milioane EUR la 1 milion EUR, dispare plafonul individual de 3 salarii de bază și sunt incluși la împărțirea banilor și șefii ierarhici, fără nicio formulă legală de distribuție.",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Eliminarea plafonului individual și scăderea pragului de 10 ori (Art. 6 și Art. 7 vs. Art. VIII din OUG 132/2024): Dacă OUG 132/2024 acorda stimulente doar la ANAF pentru încasări peste 10 mil. EUR și le plafona individual la maximum 3 salarii de bază, noua lege scade pragul la 1 mil. EUR, extinde mecanismul la Vamă (AVR), elimină orice plafon individual și introduce o cotă de 3% distribuită discreționar prin ordin al președintelui ANAF/AVR inclusiv către „conducerea ierarhică”.",
+        "Contradicție flagrantă cu Expunerea de motive și absența impactului bugetar (Art. 2): Secțiunea 3.9 din Expunerea de motive pretinde că recompensele vin strict din încasări peste programul anual, însă Art. 2 autorizează cheltuieli de până la 12% din bugetul salariilor de bază fără nicio astfel de condiție, în timp ce Secțiunea 4 (Impactul financiar) este complet necompletată.",
+        "Posibil cumul și ambiguitate de calcul (Art. 2 și Art. 6 alin. 4): Textul nu clarifică dacă fondul de 3% din Art. 6 (constituit ca fond special conform Legii 500/2002) intră în plafonul anual de 12% de la Art. 2 sau se adaugă peste acesta, nici dacă procentul de 3% se aplică întregii creanțe ce depășește 1 mil. EUR sau doar tranșei de peste prag.",
+        "Conflict de competență și delegare excesivă (Art. 1 alin. 1, Art. 3 alin. 2 și Art. 5): Indicatorii-cheie de performanță sunt aprobați prin ordin al ministrului finanțelor (Art. 1 alin. 1), dar metodologia stabilirii lor și mecanismele bonus/malus (inclusiv sancțiunea reducerii salariale la calificativul „satisfăcător”) sunt delegate unor hotărâri ale Guvernului (Art. 5)."
+      ],
+      "blindSpotsCaught": "Expunerea de motive trădează o preluare neatentă dintr-un proiect guvernamental: la Secțiunea 7.1 conține formula necompletată „La data de ....a fost publicat anunțul privind deschiderea consultării publice” (Legea 52/2003), iar Secțiunea 4 nu are nicio cifră. Deși a fost trecută prin procedură de urgență, legea intră în vigoare abia la 1 ianuarie 2027 (Art. 8). Totodată, Art. 3 alin. (2) face trimitere la sancțiunea diminuării salariale din Codul administrativ (art. 485 alin. 7 lit. c din OUG 57/2019), aplicabilă funcționarilor publici, lăsând neclar regimul „malus” pentru personalul contractual al ANAF/AVR, iar Art. 6 alin. (1) amestecă sintactic „constatările” vamale/accizabile cu titlurile definitive efectiv încasate de la alin. (4).",
+      "constitutionalityNote": "Vulnerabilități serioase pe Art. 138 alin. (5) din Constituție: aprobarea unui mecanism anual de până la 12% din salariile de bază fără fișă financiară (art. 15 din Legea nr. 500/2002) și cu Secțiunea 4 goală încalcă cerința indicării sursei reale de finanțare. Art. 1 alin. (5) (claritatea și previzibilitatea legii) este afectat de contradicția OMFP vs. HG (Art. 1 alin. 1 vs. Art. 5), de ambiguitatea bazei de calcul a cotei de 3% (Art. 6 alin. 4) și de absența criteriilor legale de împărțire între inspectori și șefi. În plus, delegarea prin HG a mecanismului de diminuare salarială pentru funcționarii publici (Art. 3 alin. 2 coroborat cu Art. 5) intră în tensiune cu Art. 73 alin. (3) lit. j) (reglementarea statutului funcționarilor publici prin lege organică).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS privind servicii digitale/reglementări tehnice) nu sunt incidente. Deși proiectul invocă Jalonul 197 și Reforma R2 din PNRR (mecanism bonus/malus bazat pe indicatori de performanță și integritate), introducerea de stimulente individuale neplafonate din 3% din creanțele încasate — inclusiv cele rămase definitive prin necontestare — depășește cerința PNRR și poate crea stimulente perverse în controalele de TVA și accize (domenii armonizate UE), tensionând principiile bunei administrări și imparțialității (Art. 41 și Art. 47 din Carta Drepturilor Fundamentale a UE).",
+      "senatForm": {
+        "articleRef": "Art. 6 alin. (2) și alin. (4)",
+        "proposalContent": "La art. 6 alin. (2) se elimină sintagma «precum și conducerea ierarhică a personalului». La art. 6 alin. (4) se introduce plafonul individual din OUG 132/2024 (maximum 3 salarii de bază/an), se clarifică aplicarea cotei de 3% strict asupra sumei ce depășește pragul și includerea acestor sume în plafonul anual de 12% de la art. 2.",
+        "argumentation": "Abrogarea art. VIII din OUG 132/2024 elimină plafonul individual de 3 salarii de bază și scade pragul de 10 ori (de la 10 la 1 mil. EUR), incluzând șefii ierarhici fără criterii legale de alocare. Lipsa plafonării creează riscuri de controale abuzive și inechități salariale majore, încălcând claritatea legii (art. 1 alin. 5 Constituție).",
+        "otherComments": "Solicitați Guvernului fișa financiară obligatorie (art. 138 alin. 5 Constituție), deoarece Secțiunea 4 a Expunerii de motive este goală. Corelați art. 2 cu Expunerea de motive, condiționând expres fondul de 12% de depășirea țintelor de încasări, și eliminați contradicția dintre art. 1 alin. (1) (OMFP) și art. 5 (HG)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +178,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:54:31.883Z",
+      "replacedAt": "2026-11-30T16:11:49.836Z",
       "reasons": [
         "reluare"
       ]

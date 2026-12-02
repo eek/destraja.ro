@@ -2,7 +2,7 @@
   "billId": "PL-x 527/2026",
   "slug": "plx-527-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T14:46:41.408Z",
+  "updatedAt": "2026-11-30T16:58:14.079Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "a0eafcb3f8e4b7e5"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Pachet fiscal: firme în concordat, restituiri ANAF compensate, salvarea ROMATSA, taxa pe km pentru camioane",
     "summaryTlDr": "Lege-pachet trecută prin Senat în două zile: partea fiscală e în mare tehnică și utilă, dar firmele în litigiu cu ANAF își văd restituirile compensate în loc de plătite, iar cele în concordat preventiv pierd eșalonarea. Plasa de siguranță de miliarde pentru ROMATSA și alte companii publice vine fără nicio cifră în fișa financiară.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
-      "Justiție & Drepturi Civile",
-      "Șoferi & Auto"
+      "Șoferi & Auto",
+      "Proprietari & Imobiliare"
     ],
     "senatForm": {
       "articleRef": "Art. IV pct. 4 (art. 166 Cod proc. fiscală)",
@@ -53,8 +53,41 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 113904,
+      "sourceEndMarker": "SF-2D52C5D1",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Lege-omnibus fiscală: salvarea ROMATSA, compensări ANAF peste suspendări în instanță și articole nemotivate",
+      "verdictShort": "Proiectul rezolvă urgențe reale (continuitatea ROMATSA după poprirea EUROCONTROL, scutiri de TVA pentru NATO/misiuni diplomatice și corelarea procedurilor de prevenire a insolvenței), dar ascunde capcane serioase pentru firme și vicii grave de redactare. Cel mai periculos efect este golirea de conținut a suspendării judiciare a executării silite prin compensare ANAF (art. 166 CPF), alături de un impact bugetar necalculat și patru articole introduse fără nicio justificare în expunerea de motive.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul consolidează sustenabilitatea finanțelor publice, îmbunătățește administrarea creanțelor fiscale și asigură cadrul legal pentru îndeplinirea obligațiilor naționale și europene, inclusiv continuitatea serviciilor de navigație aeriană ale ROMATSA.",
+      "realityCheck": "Forma adoptată de Senat diferă masiv de expunerea de motive: au dispărut șapte capitole majore (criza carburanților, tranzacțiile Codului administrativ, gazele Neptun Deep/ANRSPS, BID, plafonarea energiei, licitațiile online), dar au apărut fără motivare scutirea temporară de impozit pe succesiuni (Art. III), termenul TollRo din 31 august 2026 (Art. IX), abrogarea neexplicată a Art. XVIII din OUG 17/2026 (Art. X) și finanțarea litigiilor sportive internaționale de către ANS/COSR (Art. XI). În plan fiscal, Art. IV pct. 4 permite ANAF să compenseze rambursări de TVA chiar și cu datorii a căror executare silită a fost suspendată de instanță, iar Art. IV pct. 7–12 blochează eșalonările pentru firmele aflate în prevenirea insolvenței, inclusiv pentru cererile aflate deja în curs.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Șoferi & Auto",
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. IV pct. 4 (art. 166 Cod de procedură fiscală): reformulează regula astfel încât obligațiile cu executare silită suspendată (art. 233 alin. 1 lit. a și d) se pot stinge prin orice altă modalitate, inclusiv prin compensare din rambursări de TVA, anulând practic protecția lichidității obținută de contribuabil în instanță.",
+        "Art. IV pct. 7–12, Art. V și Art. VI alin. (2): interzic accesul și menținerea eșalonărilor la plată (clasice și simplificate) pentru debitorii aflați în proceduri de prevenire a insolvenței, aplicând noua restricție inclusiv cererilor deja depuse și nesoluționate la data intrării în vigoare.",
+        "Art. VII și Art. VIII (Exim Banca Românească și OG 46/1998): creează finanțări temporare fără dobândă și fără garanții obligatorii pe până la 5 ani pentru întreprinderi publice centrale poprite pentru datorii ale statului și permit alimentarea ROMATSA din Fondul de rezervă prin derogare de la art. 30 alin. (2) din Legea 500/2002 (expunerea de motive menționează o poprire de peste 3,4 miliarde lei).",
+        "Art. II și Art. III (Codul fiscal): măsuri punctuale pozitive — permit aplicarea retroactivă a scutirii directe de TVA pe baza certificatului obținut în termenul de prescripție (misiuni diplomatice, NATO) și scutesc de impozit succesiunile finalizate până la 30 septembrie 2026 al căror termen de 2 ani se împlinește între 14 iulie și 30 septembrie 2026.",
+        "Art. IX, X și XI: introduc fără fundamentare în expunerea de motive data de 31 august 2026 pentru sistemul STRR/TollRo (vehicule >3,5t și mixte), abrogă neexplicat Art. XVIII din OUG 17/2026 și autorizează ANS și COSR să suporte costuri de litigii sportive internaționale."
+      ],
+      "blindSpotsCaught": "Eroare gravă de renumerotare în Art. VI alin. (1): norma tranzitorie dispune că «Prevederile art. III se aplică și debitorilor care [...] se află în procedurile de prevenire a insolvenței», deși Art. III privește impozitul pe succesiuni, iar modificările Codului de procedură fiscală privind prevenirea insolvenței sunt la Art. IV. În plus, Art. II conține eroarea materială «lit. 1¹)» în loc de «lit. l¹)», tabelul de impact financiar din Secțiunea a 4-a a expunerii de motive este complet gol, iar abrogarea Art. XVIII din OUG 17/2026 (Art. X) nu are niciun cuvânt de justificare în dosarul legii.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de art. 1 alin. (5) (calitatea și previzibilitatea legii), din cauza trimiterii eronate din Art. VI alin. (1) la «art. III» în loc de «art. IV», a caracterului eterogen («lege-trenuleț») și a lipsei totale de motivare pentru Art. III, IX, X și XI. Reformularea art. 166 CPF (Art. IV pct. 4) ridică probleme din perspectiva art. 21, art. 44 și art. 126, deoarece permite fiscului să neutralizeze administrativ, prin compensare, o suspendare a executării silite dispusă de instanță. Totodată, aprobarea de mecanisme bugetare de miliarde de lei (derogare de la Legea 500/2002 pentru Fondul de rezervă, finanțări EximBank, cheltuieli de litigii COSR/ANS) cu Secțiunea a 4-a complet goală și fără fișă financiară contravine art. 138 alin. (5) din Constituție.",
+      "euLawNote": "Art. VII (finanțări EximBank fără dobândă și fără garanții pe până la 5 ani) prezintă un risc real din perspectiva normelor UE privind ajutorul de stat (art. 107–108 TFUE): deși expunerea de motive invocă natura non-economică a serviciilor ROMATSA, textul Art. VII se aplică generic oricărei întreprinderi publice centrale (OUG 109/2011), inclusiv societăților cu activitate comercială pe piețe concurențiale, fără a prevedea notificarea/autorizarea Comisiei Europene. În schimb, Art. VIII (statutul certificatului ROMATSA) se aliniază corect la Regulamentele (UE) 2018/1139, 2017/373 și 2024/2803 (Cerul Unic European), Art. II este compatibil cu art. 151 din Directiva 2006/112/CE (TVA), iar Art. IX vizează calendarul sistemului TollRo/SETRE (Directivele 2019/520 și 1999/62/CE). Nu sunt incidente Directiva (UE) 2018/958 (profesii reglementate) și nici Directiva (UE) 2015/1535 (TRIS, servicii digitale/AI).",
+      "senatForm": {
+        "articleRef": "Art. IV pct. 4 și Art. VI alin. (1)",
+        "proposalContent": "Eliminarea Art. IV pct. 4 (păstrarea interdicției de stingere prin compensare a creanțelor cu executare silită suspendată în instanță) și corectarea trimiterii din Art. VI alin. (1) prin înlocuirea sintagmei «art. III» cu «art. IV», în acord cu obiectul normei (procedurile de prevenire a insolvenței).",
+        "argumentation": "Compensarea de către ANAF a creanțelor cu executare silită suspendată de instanță golește de conținut protecția judiciară (art. 21 și 126 Constituție) și blochează lichiditatea firmelor. În plus, Art. VI alin. (1) trimite eronat la art. III (succesiuni) în loc de art. IV (Codul de procedură fiscală), afectând claritatea legii (art. 1 alin. 5).",
+        "otherComments": "Se impun, de asemenea: corectarea erorii materiale din Art. II («lit. 1¹)» în loc de «l¹)»), prezentarea fișei financiare (art. 138 alin. 5 Constituție), justificarea abrogării Art. XVIII din OUG 17/2026 (Art. X) și clarificarea conformității cu regulile UE privind ajutorul de stat pentru finanțările EximBank fără dobândă (Art. VII)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -157,7 +190,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:46:41.408Z",
+      "replacedAt": "2026-11-30T16:58:14.079Z",
       "reasons": [
         "metoda"
       ]

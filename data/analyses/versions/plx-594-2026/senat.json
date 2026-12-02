@@ -2,7 +2,7 @@
   "billId": "PL-x 594/2026",
   "slug": "plx-594-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T17:14:14.685Z",
+  "updatedAt": "2026-11-30T19:49:00.190Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "48aac26d91fae1ff"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Pensionarii călătoresc cu talonul de pensie cu cod QR, nu cu card; veteranii pot alege și autobuzul sau vaporul",
     "summaryTlDr": "O lege utilă. Scapă pensionarii de cardul de transport reînnoit în fiecare an. Veteranilor, invalizilor și văduvelor de război le extinde călătoriile gratuite și la autobuz sau vapor, nu doar la tren. Riscul ține de punerea în practică: totul pornește la 1 ianuarie 2027, fără regim de tranziție, iar legea veteranilor trimite la un articol pe care același proiect îl abrogă chiar în acea zi.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Toți cetățenii",
       "IMM & Antreprenori",
-      "Justiție & Drepturi Civile",
-      "IT & AI"
+      "IT & AI",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art.VI și art.III pct.3 (intrare în vigoare)",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 95856,
+      "sourceEndMarker": "SF-195CD33A",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Taloane de pensie cu cod QR și carduri cu QR pentru transportul gratuit sau redus, cu riscuri de blocaj la 1 ianuarie 2027",
+      "verdictShort": "Intenția de a înlocui cardurile neimplementate pentru pensionari cu talonul de pensie prevăzut cu cod QR/de bare și de a extinde opțiunile de transport pentru veteranii de război este utilă, dar legea conține o contradicție normativă gravă chiar la data intrării în vigoare (1 ianuarie 2027), expune inutil datele financiare ale pensionarilor și lasă neclarificate costurile și accesul tehnic al operatorilor privați.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul simplifică accesul pensionarilor, veteranilor, invalizilor și văduvelor de război la facilitățile de transport prin transformarea talonului de pensie cu cod QR sau cod de bare în document unic de verificare electronică, reducând frauda și litigiile la decontare.",
+      "realityCheck": "În realitate, legea înlocuiește pentru pensionari cardul de transport prevăzut de legea actuală (art. 1¹ din Legea nr. 147/2000) cu talonul de pensie «în integralitatea lor» — ceea ce obligă pensionarii să arate controlorilor cuantumul pensiei și eventuale rețineri —, iar pentru veteranii de război extinde gratuitățile la transportul auto și fluvial, dar trimite la un articol din OG nr. 8/2011 (art. VII) pe care chiar această lege îl abrogă în aceeași zi (1 ianuarie 2027). În plus, calendarul de implementare este practic imposibil (normele metodologice au termen de 30 de zile de la intrarea în vigoare), iar interoperabilitatea «în timp real» omite transportul fluvial și nu stabilește cum accesează operatorii privați sistemul sau ce se întâmplă în zonele fără internet.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Contradicție normativă directă la 1 ianuarie 2027 (Art. II pct. 2, Art. III pct. 3, Art. IV alin. 1 și Art. VI): art. 16¹ din Legea nr. 44/1994 intră în vigoare la 1 ianuarie 2027 și trimite la legitimația tip card din art. VII al OG nr. 8/2011, însă Art. III pct. 3 abrogă exact art. VII la 1 ianuarie 2027, creând un vid legal asupra emiterii cardurilor pentru veterani și văduve de război.",
+        "Expunere inutilă de date personale și financiare (Art. I, art. 1¹ alin. 3): obligarea ca talonul de pensie să fie prezentat «în integralitatea lor» dezvăluie terților (șoferi, controlori, operatori privați) cuantumul pensiei, tipul pensiei sau eventuale popriri, fără a clarifica dacă versiunea electronică (pentru cei cu pensia pe card) este acceptată.",
+        "Lacune operaționale și omisiuni în interoperabilitate (Art. IV și Art. VI): protocoalele de acces în timp real includ doar ARF (feroviar) și ARR (rutier), omițând complet transportul fluvial (prevăzut la Art. II), nu reglementează costurile și accesul tehnic al operatorilor privați (IMM-uri) și nu prevăd proceduri pentru zonele fără semnal; în plus, Art. III pct. 2 sancționează beneficiarul cu pierderea cardului până la expirare dacă e folosit de altă persoană, fără a excepta explicit furtul produs în interiorul termenului de 10 zile de raportare."
+      ],
+      "blindSpotsCaught": "Cea mai gravă chichiță este autodistrugerea trimiterii legale la 1 ianuarie 2027: Art. II pct. 2 elimină CNAS ca emitent al cardului pentru veterani și trimite la art. VII din OG nr. 8/2011, dar Art. III pct. 3 abrogă art. VII fix la 1 ianuarie 2027. De asemenea, protocoalele bilaterale nepublicate din Art. IV alin. (3) vor stabili accesul în timp real la bazele de date ale caselor sectoriale de pensii (inclusiv MApN, MAI, SRI), iar calendarul (legea fiind la promulgare la final de noiembrie 2026) face ca aplicarea Art. I și II de la 1 ianuarie 2027 să preceadă chiar termenul legal de aprobare a normelor metodologice din Art. V.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase față de Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii) prin trimiterea din Art. II pct. 2 și Art. IV alin. (1) la un articol (art. VII din OG nr. 8/2011) abrogat la aceeași dată, prin necorelarea termenelor dintre Art. V și Art. VI și prin erori de redactare (ex. «competență» în loc de «competentă» la Art. I). Față de Art. 26 (viața privată), impunerea prezentării integrale a talonului de pensie și delegarea stabilirii categoriilor de date și a securității către protocoale administrative nepublicate (Art. IV alin. 3) sunt vulnerabile. Totodată, extinderea gratuităților auto/fluviale și costurile sistemului IT în timp real nu au o evaluare a impactului bugetar în Expunerea de motive (Art. 138 alin. 5).",
+      "euLawNote": "Deși Art. IV alin. (2) invocă formal Regulamentul (UE) 2016/679 (GDPR), obligația prezentării talonului de pensie «în integralitatea lor» (Art. I) contravine principiului minimizării datelor (art. 5 alin. 1 lit. c GDPR), iar stabilirea tipurilor de date și a regulilor de acces prin simple protocoale instituționale slăbește exigențele de bază legală previzibilă din art. 6 alin. (3) GDPR. Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă (nu vizează profesii reglementate), iar Directiva (UE) 2015/1535 (TRIS) nu impune notificare pentru aceste documente sociale naționale, însă normele tehnice pentru QR/codul de bare nu trebuie să creeze bariere tehnice discriminatorii pentru operatorii de transport europeni activi în România.",
+      "senatForm": {
+        "articleRef": "Art. I (art. 1¹ alin. 3) și Art. VI",
+        "proposalContent": "La Art. I, art. 1¹ alin. (3) se modifică: «(3) Validarea dreptului se face prin codul QR/de bare de pe documentele de la alin. (1), inclusiv în format electronic, fără divulgarea cuantumului pensiei.» La Art. VI, termenul «1 ianuarie 2027» devine «1 iulie 2027», iar la Art. III pct. 3 se elimină abrogarea art. VII din OG nr. 8/2011.",
+        "argumentation": "Prezentarea integrală a talonului încalcă minimizarea datelor (GDPR), expunând cuantumul pensiei. Totodată, Art. III pct. 3 abrogă la 1 ianuarie 2027 chiar art. VII din OG 8/2011 la care trimite Art. II pct. 2 în aceeași zi, creând vid normativ. Amânarea la 1 iulie 2027 previne blocajul tehnic la validarea biletelor.",
+        "otherComments": "Art. IV omite autoritățile din transportul fluvial și nu clarifică accesul operatorilor privați (IMM-uri) ori validarea offline fără internet. La Art. III pct. 2, sancțiunea pierderii cardului nu trebuie să se aplice în caz de furt anunțat în 10 zile. Corectați eroarea de redactare «competență» din Art. I alin. (1)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +177,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:14:14.685Z",
+      "replacedAt": "2026-11-30T19:49:00.190Z",
       "reasons": [
         "reluare"
       ]

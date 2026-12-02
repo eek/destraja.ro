@@ -2,7 +2,7 @@
   "billId": "Pl-x 531/2026",
   "slug": "plx-531-2026",
   "version": "camera",
-  "updatedAt": "2026-11-26T19:40:06.171Z",
+  "updatedAt": "2026-11-30T22:46:11.765Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "camera",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "România ia un împrumut de 544 mil. € de la Banca Mondială pentru deficit și datorii",
     "summaryTlDr": "Este o lege tehnică de ratificare. Statul se împrumută 544 mil. € pe 18 ani de la Banca Mondială, probabil mai ieftin decât de pe piață, ca să acopere deficitul și să refinanțeze datorii vechi. Legea nu aduce taxe sau obligații noi pentru oameni ori firme. Singura zonă gri este mâna liberă dată Guvernului să modifice acordul prin hotărâre, fără să mai informeze Parlamentul.",
@@ -50,8 +50,34 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 75868,
+      "sourceEndMarker": "SF-BE292958",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Împrumut de 544 mil. euro de la Banca Mondială pentru acoperirea deficitului",
+      "verdictShort": "Împrumutul BIRD este tehnic avantajos pentru finanțarea deficitului bugetar, dar ratificarea prin inițiativă parlamentară de urgență ocolește procedura constituțională (art. 91) și lasă Guvernului modificarea clauzelor nefinanciare prin HG.",
+      "initiatorClaim": "Inițiatorii susțin că ratificarea primului împrumut DPL de 544 milioane de euro de la BIRD asigură finanțarea deficitului bugetar și refinanțarea datoriei publice la costuri mai mici și pe termen lung (18 ani), sprijinind reformele fiscale și energetice asumate prin PNRR și Planul bugetar-structural 2025–2031.",
+      "realityCheck": "Cele 4 articole ratifică efectiv un împrumut suveran standard de 544 mil. EUR (cu rambursare integrală la scadență în 2044, dobândă variabilă EURIBOR 6M + ~1,48% și comisioane de 0,25%), fără a introduce direct taxe sau obligații noi pentru cetățeni. Totuși, legea a fost inițiată în procedură de urgență de 4 deputați — ocolind calea constituțională a transmiterii de către Președinte/Guvern —, nu include în textul dezbătut condițiile concrete ale Acordului și permite Guvernului (art. 4) să modifice prin simplă HG clauzele nefinanciare.",
+      "affectedGroups": [
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 1–3 adaugă 544 mil. EUR la datoria publică (cu rambursare într-o singură tranșă la 15 februarie 2044 și dobândă variabilă EURIBOR 6M + ~1,48%), generând un serviciu al datoriei estimat în Fișa financiară la o medie de 94,08 mil. lei/an în primii 5 ani (peste 112–118 mil. lei/an în 2027–2030).",
+        "Art. 4 alin. (1)–(2) autorizează Guvernul ca, prin Ministerul Finanțelor, să modifice Acordul de împrumut prin hotărâre de Guvern (HG) atât timp cât nu cresc obligațiile financiare față de BIRD, permițând alterarea fără control parlamentar a condiționalităților de politici publice (fiscale/energetice) asociate împrumutului DPL.",
+        "Deși Expunerea de motive confirmă că Acordul a fost aprobat de Guvern și Președintele României prin Memorandumul nr. 395250/2026 și semnat în numele statului, ratificarea a fost depusă ca propunere legislativă a 4 parlamentari în procedură de urgență, scurtcircuitând procedura de inițiativă a Executivului/Președintelui."
+      ],
+      "blindSpotsCaught": "Scurtcircuitarea procedurii constituționale de ratificare a tratatelor: un acord de împrumut aprobat de Președinte și Guvern la nivel de stat este introdus de 4 deputați în procedură de urgență, evitând circuitul formal de avizare interministerială și transmiterea oficială de către Președinte. În plus, fiind un împrumut de tip DPL (legat de reforme fiscale precum «lărgirea bazei impozabile»), delegarea din art. 4 permite renegocierea prin HG a angajamentelor nefinanciare fără dezbatere parlamentară, iar textul integral al Acordului nu apare anexat în forma prezentată.",
+      "constitutionalityNote": "Art. 91 alin. (1) din Constituție prevede expres că tratatele internaționale negociate de Guvern și încheiate de Președinte în numele României sunt supuse spre ratificare Parlamentului de către Președinte (procedură detaliată în Legea nr. 590/2003); inițierea ratificării ca propunere legislativă a parlamentarilor ridică un viciu extrinsec de neconstituționalitate. Sub aspectul art. 1 alin. (5) (previzibilitate), criteriul larg din art. 4 («nu sunt de natură să majoreze obligațiile financiare») lasă o marjă amplă Executivului să modifice prin HG clauze ale unui acord ratificat prin lege. Art. 138 alin. (5) (sursa de finanțare) este acoperit formal prin trimiterea din art. 3 la mecanismul OUG nr. 64/2007 și prin fișa financiară, iar art. 23 alin. (12) nu este incident (legea nu cuprinde sancțiuni).",
+      "euLawNote": "Nu are incidență directă asupra Directivei (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate), nici asupra Directivei (UE) 2015/1535 (TRIS — servicii digitale/reglementări tehnice) și nu distorsionează concurența ori piața unică. Împrumutul este compatibil cu dreptul UE, fiind destinat finanțării deficitului în cadrul traiectoriei de ajustare asumate de România sub procedura de deficit excesiv (art. 126 TFUE) și corelat cu PNRR și Planul bugetar-structural 2025–2031.",
+      "senatForm": {
+        "articleRef": "Art. 4 alin. (1) și (2)",
+        "proposalContent": "(1) Guvernul, prin Ministerul Finanțelor, poate conveni cu BIRD amendamente tehnice care nu majorează obligațiile financiare ale României și nu modifică angajamentele de politică fiscală ori scadența. (2) Amendamentele se aprobă prin HG și se transmit Parlamentului în 15 zile, cu textul actualizat al Acordului.",
+        "argumentation": "Împrumutul DPL vizează reforme fiscale și energetice cu impact asupra cetățenilor. Forma actuală a art. 4 permite modificarea prin HG a oricăror clauze nefinanciare fără control parlamentar. Limitarea la amendamente tehnice și comunicarea către Parlament protejează transparența și rolul legislativului (art. 1 alin. 5 și art. 61 Constituție).",
+        "otherComments": "Solicit publicarea integrală a Acordului de împrumut și a condițiilor DPL înainte de vot, precum și verificarea conformității cu art. 91 alin. (1) din Constituție și Legea nr. 590/2003, întrucât ratificarea unui acord semnat în numele statului a fost inițiată de deputați, nu transmisă Parlamentului de Președinte/Guvern."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -134,7 +160,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:40:06.171Z",
+      "replacedAt": "2026-11-30T22:46:11.765Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "Pl-x 337/2026",
   "slug": "plx-337-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:59:31.187Z",
+  "updatedAt": "2026-11-30T17:29:22.736Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "3a801cd195ecc203"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Cine pierde accesul la secrete de stat ar afla de ce și ar putea contesta pe fond",
     "summaryTlDr": "Ideea e bună și cerută de jurisprudența CEDO: cine primește refuzul sau retragerea accesului la informații clasificate află motivele, iar judecătorul verifică probele. Dar textul înlocuiește din greșeală art. 30, regula care limitează accesul străinilor la secrete de stat, și lasă neclar ce act se motivează și se atacă.",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 62153,
+      "sourceEndMarker": "SF-DDFF935B",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Motivarea retragerii accesului la secrete de stat, dar cu o eroare gravă în lege",
+      "verdictShort": "Intenția de a motiva refuzul sau retragerea accesului la informații clasificate și de a permite controlul judecătoresc pe fond este legitimă și necesară după condamnarea la CEDO. Însă textul este redactat sumar și șterge accidental articolul din lege care reglementează accesul străinilor și al persoanelor cu dublă cetățenie la secrete de stat.",
+      "initiatorClaim": "Potrivit expunerii de motive, inițiatorii urmăresc eliminarea arbitrariului în retragerea sau refuzul certificatului de securitate (ORNISS) și alinierea la hotărârea CEDO Corneschi împotriva României (2022), prin impunerea unui rezumat neclasificat al motivelor și a unui control judiciar real pe fond.",
+      "realityCheck": "Art. I pct. 1 introduce obligația motivării în fapt și în drept a refuzului/retragerii „autorizației de securitate” (cu rezumat neclasificat, sub sancțiunea nulității absolute), iar Art. I pct. 2 prevede contestarea în contencios administrativ cu accesul instanței la dosar. În realitate, prin rescrierea integrală a art. 30, proiectul elimină complet norma în vigoare privind condițiile de acces al cetățenilor străini, cu dublă cetățenie și al apatrizilor la secrete de stat, iar procedura judiciară rămâne neclară și incompletă.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Suprascriere accidentală gravă la Art. I pct. 2: proiectul înlocuiește complet art. 30 din Legea nr. 182/2002 (care reglementează accesul străinilor, al cetățenilor români cu dublă cetățenie și al apatrizilor la secrete de stat prin tratate internaționale sau HG) cu norma privind contestarea în contencios administrativ, creând un vid legislativ major.",
+        "Terminologie inconsistentă și domeniu neclar la Art. 28¹ și Art. 30: textul folosește noțiunile de „autorizație de securitate” și „aviz negativ”, fără a le corela cu distincția din Legea nr. 182/2002 și HG nr. 585/2002 dintre certificatul de securitate (secrete de stat) și autorizația de acces, și fără a delimita obligațiile autorității emitente față de cele ale serviciilor de verificare care dețin informațiile clasificate.",
+        "Lacune procedurale și delegare improprie la Art. 30 și Art. II: nu sunt stabilite instanța competentă, termenul de contestare, condițiile de acces al judecătorilor și al avocaților la dosarul clasificat (deși expunerea de motive invocă Decizia CCR nr. 21/2018) și nici efectele nulității absolute, lăsând adaptarea pe seama actualizării HG nr. 585/2002 în 60 de zile."
+      ],
+      "blindSpotsCaught": "Cea mai gravă eroare ascunsă este înlocuirea neintenționată a art. 30 în vigoare din Legea nr. 182/2002: în loc să introducă un articol nou (de tipul art. 28²) pentru contestarea în instanță, proiectul modifică art. 30 și șterge astfel baza legală care restricționează și condiționează accesul cetățenilor străini, cu dublă cetățenie și al apatrizilor la informații secrete de stat și în obiective clasificate.",
+      "constitutionalityNote": "Deși proiectul urmărește consolidarea art. 21 (accesul liber la justiție) și art. 24 (dreptul la apărare) din Constituție, forma actuală ridică riscuri serioase de neconstituționalitate față de art. 1 alin. (5) privind calitatea, claritatea și previzibilitatea legii (suprascrierea art. 30, terminologie necorelată, absența criteriilor pentru rezumatul neclasificat și a regulilor procedurale). În plus, aspectele esențiale ale procedurii de judecată și ale accesului la dosare clasificate trebuie reglementate prin lege (art. 73 alin. (3) și art. 126 alin. (2)), nu lăsate pe seama actualizării HG nr. 585/2002.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS), întrucât nu reglementează servicii digitale sau piețe reglementate. Deși securitatea națională rămâne responsabilitatea statelor membre (art. 4 alin. (2) TUE), direcția reformei este aliniată cu art. 6 CEDO (hotărârea Corneschi c. României, 2022) și cu principiul căii de atac efective (art. 47 din Carta DFUE, acolo unde sunt implicate informații clasificate relevante pentru dreptul UE), cu condiția remedierii lacunelor procedurale.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 2 (Art. 30) - mutare la art. 28^2",
+        "proposalContent": "Se păstrează art. 30 în vigoare și se introduce art. 28^2: „(1) Decizia de refuz ori retragere a certificatului de securitate sau a autorizației de acces poate fi atacată la instanța de contencios administrativ. (2) Instanța verifică legalitatea și temeinicia, cu acces la dosarul complet în regim clasificat, asigurând garanții efective dreptului la apărare.”",
+        "argumentation": "Art. I pct. 2 suprascrie accidental art. 30 în vigoare, eliminând regimul accesului străinilor, al persoanelor cu dublă cetățenie și al apatrizilor la secrete de stat. Totodată, terminologia trebuie corelată cu Legea 182/2002 (certificat de securitate și autorizație de acces) pentru previzibilitate conform art. 1 alin. (5) din Constituție.",
+        "otherComments": "Clarificați în lege cine întocmește rezumatul neclasificat (autoritatea de verificare vs. emitentul deciziei), instanța competentă, termenul de contestare, accesul avocatului (conform Deciziei CCR nr. 21/2018) și efectele anulării deciziei, fără a lăsa reguli esențiale de procedură judiciară pe seama unei hotărâri de Guvern."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +168,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:59:31.187Z",
+      "replacedAt": "2026-11-30T17:29:22.736Z",
       "reasons": [
         "reluare"
       ]

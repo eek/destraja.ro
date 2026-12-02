@@ -2,7 +2,7 @@
   "billId": "PL-x 6/2026",
   "slug": "plx-6-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:16:05.801Z",
+  "updatedAt": "2026-11-30T23:29:31.124Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 62891,
+      "sourceEndMarker": "SF-70C954F5",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Procese civile prin videoconferință pentru românii și firmele din alte state UE",
+      "verdictShort": "Proiect tehnic, benign și util, care pune în aplicare regulile UE privind participarea prin videoconferință la procesele civile transfrontaliere. Riscurile sunt minime și țin doar de lipsa unor standarde tehnice unitare și a câtorva garanții procedurale secundare.",
+      "initiatorClaim": "Guvernul susține că proiectul creează cadrul legal național pentru aplicarea art. 5 din Regulamentul (UE) 2023/2844, permițând părților și reprezentanților aflați în alte state UE să participe la ședințele de judecată civile prin mijloace audiovizuale.",
+      "realityCheck": "În realitate, legea chiar asta face, strict pentru litigii civile și comerciale transfrontaliere din UE — nu extinde videoconferința la procesele pur interne și nu modifică materia penală (unde Expunerea de motive arată că Legea nr. 302/2004 acoperă deja art. 6 din Regulament). Participarea online rămâne la aprecierea instanței (nu devine un drept absolut), iar declarația de impact financiar zero, coroborată cu lipsa unei platforme unitare, poate genera aplicare neuniformă între instanțe.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Participare la distanță la decizia instanței (Art. I^13, Art. 1–2): în cauzele civile transfrontaliere UE, instanța poate dispune desfășurarea ședinței prin mijloace audiovizuale ținând cont de disponibilitatea tehnologiei, opinia părților și circumstanțele cauzei, fără a crea o obligație automată.",
+        "Garanții de informare și flexibilitate pentru apărare (Art. I^13, Art. 3–4): citația include intervalul orar orientativ și datele tehnice de acces/autentificare (cu înștiințare telefonică sau pe e-mail chiar dacă părțile au termen în cunoștință), iar avocatul, traducătorul sau interpretul se pot conecta separat fizic de parte.",
+        "Sferă strict delimitată (Art. I^13, Art. 1): deși fișa de prezentare menționează și cooperarea judiciară penală, textul normativ completator al OUG nr. 119/2006 vizează exclusiv cauzele civile/comerciale intra-UE, fără a modifica regulile pentru litigiile interne."
+      ],
+      "blindSpotsCaught": "Expunerea de motive declară lipsa impactului financiar, deși Art. I^13 Art. 1 cere mijloace audiovizuale care garantează verificarea identității, securitatea, integritatea, confidențialitatea și respectarea GDPR — fără a indica o platformă națională unică sau norme tehnice unitare. Totodată, Art. 4 permite conectarea separată a avocatului de parte, dar nu prevede expres un canal confidențial parte-avocat și nici consecințele procedurale ale unei defecțiuni tehnice în timpul ședinței.",
+      "constitutionalityNote": "Proiectul este conform cu Constituția și sprijină accesul liber la justiție (art. 21) și dreptul la apărare (art. 24) în litigii transfrontaliere. Sub aspectul clarității și previzibilității legii (art. 1 alin. 5), textul este minimalist și se completează cu Codul de procedură civilă, însă lipsa unor reguli exprese privind verificarea identității la distanță sau incidentele tehnice lasă o marjă largă de apreciere instanțelor.",
+      "euLawNote": "Pune în aplicare art. 5 din Regulamentul (UE) 2023/2844 (aplicabil de la 1 mai 2025, deci cu o întârziere de adoptare în dreptul intern). Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și nici a Directivei (UE) 2015/1535 (TRIS), reglementând procedură judiciară, nu cerințe tehnice pentru servicii ale societății informaționale. Reduce costurile litigiilor transfrontaliere pe piața unică.",
+      "senatForm": {
+        "articleRef": "Art. unic (Art. I^13, Art. 4 din OUG 119/2006)",
+        "proposalContent": "La art. I^13, art. 4 se completează cu un nou alineat, alin. (2), cu următorul cuprins: „(2) Instanța asigură condițiile tehnice pentru comunicarea confidențială dintre parte și avocat sau reprezentant în timpul ședinței și consemnează în încheiere eventualele disfuncționalități tehnice care impun amânarea cauzei.”",
+        "argumentation": "Art. 4 permite avocatului să participe separat fizic de parte, dar nu prevede expres garanția comunicării confidențiale parte-avocat în timpul ședinței, esențială pentru dreptul la apărare (art. 24 Constituție). Clarificarea regimului defecțiunilor tehnice previne practica neunitară și protejează accesul efectiv la justiție.",
+        "otherComments": "Proiectul este util și necesar pentru aplicarea Regulamentului (UE) 2023/2844. Ar fi benefică și adoptarea de norme tehnice unitare la nivel național (de ex. prin ordin MJ/CSM) privind verificarea identității și securitatea transmisiunii, pentru a evita aplicarea inegală între instanțe."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +165,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:16:05.801Z",
+      "replacedAt": "2026-11-30T23:29:31.124Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 552/2026",
   "slug": "plx-552-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:43:17.756Z",
+  "updatedAt": "2026-11-30T22:48:23.330Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "6fc020429b077d47"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "ONG-urile și cultele religioase pot lucra legal cu zilieri",
     "summaryTlDr": "Lege utilă, în mare parte de clarificare: asociațiile, fundațiile și unitățile de cult pot folosi zilieri la fel ca firmele, cu evidență și impozit, nu la negru. Singura problemă reală este noul alin. (3) de la art. 13. E scris neglijent și poate fi citit ca o portiță pentru orice beneficiar care nu are codul CAEN al activității.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Angajați & HR",
       "Contabili & Fiscalitate",
-      "Agricultură & Mediu",
-      "IMM & Antreprenori"
+      "Justiție & Drepturi Civile",
+      "Agricultură & Mediu"
     ],
     "senatForm": {
       "articleRef": "Art. unic pct. 2 (art. 13 alin. (3) nou)",
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79474,
+      "sourceEndMarker": "SF-2365EAB6",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "ONG-urile și unitățile de cult vor putea folosi legal zilieri fără cod CAEN",
+      "verdictShort": "Inițiativă benignă și utilă în principiu, menită să scoată din zona gri munca ocazională din ONG-uri și unități de cult, fără taxe noi sau restrângeri de drepturi. Textul propus are însă o eroare gravă de redactare în noul art. 13 alin. (3) care îi poate bloca aplicarea dacă nu este corectată la comisie.",
+      "initiatorClaim": "Inițiatorii susțin că practica administrativă neunitară împiedică asociațiile, fundațiile și unitățile de cult fără cod CAEN să folosească zilieri, deși apelează frecvent la muncă necalificată punctuală. Proiectul urmărește clarificarea legii și reducerea muncii nedeclarate.",
+      "realityCheck": "În legea actuală, asociațiile, fundațiile și majoritatea unităților de cult intrau deja în noțiunea de „persoană juridică” de la art. 1 alin. (1) lit. b), însă blocajul real venea din legarea domeniilor din art. 13 de codurile CAEN. Proiectul adaugă expres aceste entități și introduce un nou alin. (3) la art. 13, păstrând intacte toate limitele și taxele actuale ale Legii nr. 52/2011, dar formulează greșit regula („activitățile... pot fi prestate de către beneficiari” în loc de „pentru beneficiari”) și riscă să lase pe dinafară entitățile care au un cod CAEN general.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "Contabili & Fiscalitate",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Articol unic pct. 1 (art. 1 alin. 1 lit. b) menționează expres asociațiile, fundațiile, unitățile de cult și instituțiile cultelor recunoscute printre beneficiarii de lucrări, clarificând categoria existentă a persoanelor juridice, dar omite indicarea „alineatului (1)” în norma de trimitere.",
+        "Articol unic pct. 2 (art. 13 alin. 3) conține o inversare juridică și un dezacord gramatical: scrie că activitățile „pot fi prestate inclusiv de către beneficiarii care nu au cod CAEN prevăzute la art. 1 lit. b)”, deși în Legea nr. 52/2011 zilierul prestează activitatea pentru beneficiar, nu invers.",
+        "Niciun plafon sau obligație de protecție a zilierilor nu se relaxează (rămân în vigoare limita de zile, salariul minim orar, impozitul de 10%, CAS de 25%, Registrul electronic și domeniile limitative din art. 13 alin. 1), însă lipsește orice normă tranzitorie pentru adaptarea aplicației Registrului electronic al Inspecției Muncii."
+      ],
+      "blindSpotsCaught": "Sintagma „beneficiarii care nu au cod CAEN” din noul art. 13 alin. (3) creează o capcană practică: multe ONG-uri și unități de cult au înregistrat fiscal un cod CAEN general (ex. 9499 sau 9491), dar nu dețin codurile CAEN specifice din art. 13 alin. (1) (agricultură, peisagistică, evenimente etc.), putând fi în continuare respinse la control. În plus, alin. (3) trimite doar la alin. (1), nu și la alin. (2) (curățenie, întreținere, manipulare mărfuri), iar includerea „unităților de cult” fără a distinge pe cele fără personalitate juridică/CIF propriu lasă neclar cine declară contribuțiile în D112 și operează Registrul electronic.",
+      "constitutionalityNote": "Proiectul nu afectează drepturi fundamentale și nu introduce infracțiuni sau contravenții noi (art. 23 alin. 12 din Constituție nu este incident). Prezintă însă vicii evidente de claritate, coerență și previzibilitate raportat la art. 1 alin. (5) din Constituție — inversarea subiectului prestării în art. 13 alin. (3), dezacordul gramatical și trimiterea incompletă la art. 1 — vicii care pot fi remediate ușor prin amendamente la Comisia pentru muncă.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate) nu este aplicabilă, întrucât legea vizează munca necalificată ocazională, nu profesii reglementate. Directiva (UE) 2015/1535 (TRIS) nu este incidentă, proiectul nereglementând servicii digitale sau norme tehnice. Pe piața unică și concurență riscul este redus (regimul fiscal și salarial al zilierilor rămâne identic), dar este recomandabil ca excepția de la codul CAEN să fie strict circumscrisă entităților non-profit, de cult și UAT-urilor, pentru a evita o discriminare față de firmele obligate să își autorizeze codurile CAEN la ONRC.",
+      "senatForm": {
+        "articleRef": "Articol unic, pct. 1 și 2 (art. 1 și art. 13)",
+        "proposalContent": "La pct. 1 se indică „art. 1 alin. (1) lit. b)”. La pct. 2, art. 13 alin. (3) va avea cuprinsul: „(3) Activitățile prevăzute la alin. (1) și (2) pot fi prestate și pentru asociații, fundații, unități de cult, instituții ale cultelor recunoscute și UAT-uri, indiferent dacă dețin codul CAEN aferent domeniului respectiv.”",
+        "argumentation": "Textul actual inversează subiectul: activitățile apar „prestate de către beneficiari”, deși zilierul le prestează pentru aceștia. Sintagma „care nu au cod CAEN” riscă să excludă ONG-urile și cultele cu CAEN general (9499/9491), dar fără codurile din art. 13. Corectarea respectă art. 1 alin. (5) din Constituție.",
+        "otherComments": "Recomandăm un articol tranzitoriu pentru actualizarea normelor metodologice și a aplicației Registrului electronic al zilierilor (Inspecția Muncii) în 60 de zile, ca beneficiarii fără CAEN din art. 13 să se poată înregistra efectiv, plus clarificarea unităților de cult fără personalitate juridică și CIF propriu."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +166,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:43:17.756Z",
+      "replacedAt": "2026-11-30T22:48:23.330Z",
       "reasons": [
         "reluare"
       ]

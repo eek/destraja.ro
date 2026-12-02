@@ -2,7 +2,7 @@
   "billId": "PL-x 509/2026",
   "slug": "plx-509-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T20:36:34.330Z",
+  "updatedAt": "2026-11-30T23:54:10.870Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -38,10 +38,10 @@
     "initiatorClaim": "Inițiatorii spun că fundațiile, spre deosebire de asociații, nu pot avea structuri locale fără personalitate juridică. Din acest motiv, instanțele și ANAF le blochează înregistrarea punctelor de lucru unde au angajați, de exemplu în proiectele europene derulate în mai multe județe.",
     "realityCheck": "Articolul unic introduce art. 18¹: fundația poate înființa sucursale fără personalitate juridică, prin hotărârea consiliului director. Sucursalele se înscriu în Registrul asociațiilor și fundațiilor de la judecătoria sediului fundației, după procedura art. 15-17. Azi, art. 18 permite fundațiilor doar filiale, cu patrimoniu alocat și consiliu director propriu de cel puțin 3 membri; sucursala e varianta ușoară, fără patrimoniu și conducere separate. Textul nu spune cine conduce și reprezintă sucursala, cum se modifică sau se radiază și nu are dispoziții tranzitorii, dar golurile pot fi acoperite prin aplicarea corespunzătoare a art. 15-17.",
     "affectedGroups": [
+      "Justiție & Drepturi Civile",
       "Contabili & Fiscalitate",
       "Angajați & HR",
-      "Sănătate & Educație",
-      "Justiție & Drepturi Civile"
+      "Sănătate & Educație"
     ],
     "senatForm": {
       "articleRef": "Art. unic – art. 18¹ din OG nr. 26/2000",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 80270,
+      "sourceEndMarker": "SF-196A010B",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Fundațiile pot deschide sucursale locale fără să înființeze noi ONG-uri",
+      "verdictShort": "Proiect benign, tehnic și util, care deblochează o problemă birocratică reală a fundațiilor în relația cu instanțele și ANAF. Singura vulnerabilitate notabilă este o trimitere legislativă imprecisă la art. 15–17, ușor de corectat prin amendament pentru a evita practica judiciară neunitară.",
+      "initiatorClaim": "Inițiatorii vor să elimine inegalitatea dintre asociații și fundații, permițându-le fundațiilor să înființeze sucursale fără personalitate juridică. Astfel, fundațiile cu salariați în alte localități vor putea obține înscrierea în instanță cerută de ANAF pentru înregistrarea fiscală conform Legii nr. 273/2006.",
+      "realityCheck": "Legea face exact ce promite: introduce art. 18¹ în OG nr. 26/2000, permițând constituirea de sucursale prin hotărârea consiliului director și înscrierea lor în Registrul asociațiilor și fundațiilor la judecătoria sediului fundației. Nu conține taxe ascunse, monopoluri sau sancțiuni disproporționate. Singura chichiță tehnică este trimiterea în bloc la art. 15–17 (articole despre patrimoniu inițial, statut și personalitate juridică), care poate crea neclarități în instanță cu privire la actele cerute la dosar.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. 18¹ alin. (1)–(2) permite fundațiilor să constituie sucursale fără personalitate juridică prin hotărârea consiliului director, spre deosebire de legea în vigoare (art. 18), care reglementează doar filiale cu personalitate juridică, patrimoniu alocat și consiliu director propriu.",
+        "Art. 18¹ alin. (3) impune înscrierea prealabilă în Registrul asociațiilor și fundațiilor la judecătoria de la sediul fundației înainte de începerea activității, oferind documentul judecătoresc necesar în practică pentru înregistrarea fiscală la ANAF ca plătitor de salarii.",
+        "Trimiterea din art. 18¹ alin. (3) la «prevederile art. 15–17 aplicându-se în mod corespunzător» este imprecisă: art. 15–17 reglementează definiția fundației, patrimoniul inițial, actul constitutiv/statutul și dobândirea personalității juridice, trimițând abia indirect (prin art. 17 alin. 3) la procedura de înregistrare din art. 8–12.",
+        "Forma adoptată de Senat conține o eroare materială de redactare la art. 18¹ alin. (1) («structuri territoriale») și nu precizează explicit dacă cererea de înscriere trebuie însoțită de dovada sediului sucursalei."
+      ],
+      "blindSpotsCaught": "Trimiterea în cascadă («dublă trimitere») din art. 18¹ alin. (3) la art. 15–17 este o scăpare de tehnică legislativă: deoarece sucursala nu are personalitate juridică, patrimoniu propriu sau statut, aplicarea «în mod corespunzător» a acestor articole poate duce la cerințe neunitare între judecătorii (de exemplu privind dovada sediului local sau forma autentică). În plus, spre deosebire de art. 18 alin. (4) aplicabil filialelor, noul art. 18¹ nu menționează comunicarea către Secretariatul de Stat pentru Culte în cazul fundațiilor cu activități religioase.",
+      "constitutionalityNote": "Proiectul este compatibil cu Constituția României și sprijină exercitarea efectivă a dreptului de asociere (art. 40). Singura rezervă tehnică vizează cerința de claritate și previzibilitate a legii (art. 1 alin. 5 din Constituție), afectată minor de trimiterea improprie la art. 15–17 în locul normelor strict procedurale (art. 9–12).",
+      "euLawNote": "Proiectul nu instituie bariere pe piața unică și nu reglementează profesii reglementate sau servicii ale societății informaționale, nefiind incidente testul de proporționalitate din Directiva (UE) 2018/958 sau obligația de notificare TRIS din Directiva (UE) 2015/1535. Indirect, măsura facilitează implementarea de proiecte finanțate din fonduri europene de către fundații.",
+      "senatForm": {
+        "articleRef": "Art. unic, art. 18¹ alin. (1) și (3)",
+        "proposalContent": "La art. 18¹ alin. (1), «territoriale» devine «teritoriale». Alin. (3) teza a II-a se modifică astfel: «Cererea de înscriere, însoțită de hotărârea consiliului director și dovada sediului sucursalei, se depune la grefa judecătoriei unde își are sediul fundația, prevederile art. 9–12 aplicându-se în mod corespunzător.»",
+        "argumentation": "Art. 15–17 vizează patrimoniul inițial, statutul și personalitatea juridică, fiind inaplicabile unei sucursale fără personalitate juridică. Trimiterea directă la procedura de înscriere (art. 9–12) și menționarea dovezii sediului elimină dubla trimitere, asigurând claritatea legii (art. 1 alin. 5 Constituție) și practică judiciară unitară.",
+        "otherComments": "Proiectul este util și merită adoptat rapid pentru a debloca înregistrarea fiscală a punctelor de lucru ale fundațiilor. Este indicată și verificarea corelării cu art. 18 alin. (4) din OG 26/2000 pentru fundațiile care desfășoară activități religioase."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +173,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:36:34.330Z",
+      "replacedAt": "2026-11-30T23:54:10.870Z",
       "reasons": [
         "reluare"
       ]

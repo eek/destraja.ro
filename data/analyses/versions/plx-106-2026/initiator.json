@@ -2,7 +2,7 @@
   "billId": "PL-x 106/2026",
   "slug": "plx-106-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:30:01.382Z",
+  "updatedAt": "2026-11-30T18:00:47.421Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "ab6cbb2549ff304f"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Primăriile și județele ar putea plăti salariile și primele sportivilor din cluburile private",
     "summaryTlDr": "Un articol scurt care deschide bugetele locale pentru salariile și primele sportivilor, antrenorilor și staff-ului din cluburile private. Pune plafon pe om, dar nu pe club, nu cere expres hotărâre de consiliu și nu spune nimic despre ajutorul de stat. Ideea se poate apăra, însă redactarea lasă prea multe uși deschise pentru bani publici.",
@@ -39,8 +39,9 @@
     "realityCheck": "Legea de acum permite consiliilor locale să finanțeze «programele sportive» ale cluburilor private fără scop patrimonial (art. 18¹ alin. 2 lit. b). Proiectul adaugă alin. (3¹), care numește explicit plata salariilor și a «remunerațiilor de orice altă natură». Plafonul este de până la 30 de salarii minime brute pe an de persoană, adică peste 120.000 lei la salariul minim de 4.050 lei, plus până la 12 prime a câte jumătate de salariu minim. Plafonul e numai pe persoană: nu limitează suma pe club sau ponderea în bugetul local și nu spune dacă plafonul se aplică fiecărei autorități sau cumulat (primărie plus consiliu județean). Nu cere hotărâre de consiliu, concurs de proiecte sau publicarea sumelor, deși expunerea de motive promite transparență. Plafonul crește automat cu fiecare majorare a salariului minim.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Angajați & HR",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Sănătate & Educație",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. unic – art. 18¹ alin. (3¹) L. 69/2000",
@@ -52,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 85977,
+      "sourceEndMarker": "SF-524D63E7",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Salarii și prime din bani publici locali pentru sportivii cluburilor private ONG",
+      "verdictShort": "Deși plafonează sumele pe persoană și este facultativă, legea deschide finanțarea directă din bugetele locale a salariilor și primelor în cluburi private fără reguli de ajutor de stat, fără plafon total pe UAT și cu o portiță care ocolește cota obligatorie de 30% pentru copii și juniori.",
+      "initiatorClaim": "Inițiatorii susțin că vor să creeze un cadru legal clar și plafonat prin care primăriile și consiliile județene să poată sprijini stabilitatea și performanța cluburilor sportive locale, plătind salarii și prime de victorie sportivilor și antrenorilor.",
+      "realityCheck": "În prezent, art. 18¹ alin. (2) lit. b) din Legea nr. 69/2000 permite consiliilor locale/județene să finanțeze „programe sportive” ale cluburilor de drept privat fără scop patrimonial (inclusiv ONG-uri înființate de chiar UAT-uri), iar alin. (5) impune ca minimum 30% din banii alocați după alin. (1), (2) și (4) să meargă la copii și juniori. Noul alin. (3¹) autorizează expres plata directă a salariilor sau „remunerațiilor de orice altă natură” (până la 30 salarii minime brute/an) și a până la 12 prime de victorie/obiectiv pe an (încă 6 salarii minime brute/an) per sportiv, antrenor și „colectiv tehnic”, fără a impune hotărârea consiliului, fără limită pe club/UAT, fără a interzice cumulul de la mai multe UAT-uri și fără a introduce alin. (3¹) în obligația de 30% pentru juniori.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Ocolirea cotei de 30% pentru copii și juniori: art. 18¹ alin. (5) din legea în vigoare aplică pragul minim de 30% doar sumelor alocate potrivit alin. (1), (2) și (4), iar proiectul nu actualizează alin. (5) pentru a include noul alin. (3¹).",
+        "Lipsa unui plafon cumulat și a unei limite totale: plafonul de 36 salarii minime brute/an (30 salarii + 12 prime x 0,5) nu precizează dacă se aplică cumulat de la toate UAT-urile (de ex. primărie + consiliu județean la cluburile cu mai mulți membri asociați UAT) și nu limitează numărul de beneficiari finanțați într-un club.",
+        "Redactare ambiguă în art. 18¹ alin. (3¹): nu precizează dacă alocarea cere hotărâre a autorității deliberative (ca la alin. 1 și 2), lasă nedefinit „colectivul tehnic” (plafon per membru sau per întreg colectiv?), nu spune cine stabilește „obiectivul intermediar” pentru prime și include formula largă „remunerații de orice altă natură” (alături de eroarea materială „prime de victoriei/obiectiv”).",
+        "Risc major de ajutor de stat ilegal: finanțarea directă a cheltuielilor operaționale (salarii și prime de meci) în cluburi de drept privat care desfășoară activități economice, fără trimitere la normele de ajutor de stat și fără selecție competitivă, distorsionează piața față de cluburile comerciale (SRL/SA)."
+      ],
+      "blindSpotsCaught": "Proiectul creează două portițe discrete: (1) inserarea ca alineat separat (3¹) scoate cheltuielile salariale ale seniorilor de sub incidența art. 18¹ alin. (5), care obligă la direcționarea a cel puțin 30% către copii și juniori doar pentru alin. (1), (2) și (4); (2) întrucât art. 18¹ alin. (2) lit. b) a fost modificat recent (Legea nr. 162/2025) pentru a include cluburi private asociate din mai multe UAT-uri, absența mențiunii „cumulat” permite fiecărui UAT să aloce separat până la 36 salarii minime brute/an aceluiași sportiv.",
+      "constitutionalityNote": "Textul prezintă vulnerabilități serioase față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): nu clarifică dacă decizia aparține autorității deliberative sau celei executive, nu definește componența și regimul plafonului pentru „colectiv tehnic”, nu stabilește cine fixează „obiectivul intermediar” și folosește sintagma imprecisă „remunerații de orice altă natură”. Deși alocarea este facultativă („pot aloca”), lipsa oricărei analize de impact bugetar în expunerea de motive (în raport cu rigorile disciplinei financiar-bugetare și art. 138 din Constituție) și tratamentul preferențial acordat exclusiv cluburilor ONG față de cluburile sportive comerciale ridică semne de întrebare și din perspectiva art. 16 (egalitate) și art. 135 (concurență loială).",
+      "euLawNote": "Principalul risc de drept al UE vizează art. 107–108 TFUE (ajutorul de stat): în jurisprudența CJUE, forma juridică „fără scop patrimonial” (ONG) nu exclude calificarea unui club sportiv ca „întreprindere” dacă desfășoară activitate economică (competiții profesioniste/semiprofesioniste, bilete, sponsorizări, transferuri). Subvenționarea directă a salariilor și primelor reprezintă ajutor de exploatare (cel mai distorsiv tip de ajutor, neacoperit de art. 55 din Regulamentul GBER UE 651/2014 privind infrastructura sportivă), necesitând cel puțin încadrarea expresă în pragul de minimis sau notificarea la Comisia Europeană. Directivele (UE) 2018/958 (profesii reglementate) și (UE) 2015/1535 (TRIS, servicii digitale/reglementări tehnice) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. unic, art. 18¹ alin. (3¹) și alin. (5)",
+        "proposalContent": "Alin. (3¹) să impună hotărârea autorității deliberative, respectarea normelor privind ajutorul de stat, plafonul cumulat de la toate UAT-urile pentru fiecare sportiv, antrenor sau membru al colectivului tehnic și obiective stabilite în contract. Alin. (5) să includă alin. (3¹) în baza cotei de 30% pentru copii și juniori.",
+        "argumentation": "Forma actuală omite alin. (3¹) din art. 18¹ alin. (5), permițând ocolirea pragului de 30% pentru copii și juniori. Finanțarea salariilor în cluburi private cu activitate economică fără reguli de ajutor de stat riscă încălcarea art. 107 TFUE. Termeni vagi ca „colectiv tehnic” și lipsa plafonului cumulat încalcă art. 1 alin. (5) din Constituție.",
+        "otherComments": "Corectați eroarea de redactare „prime de victoriei/obiectiv” și introduceți un plafon global din bugetul local al UAT pentru aceste cheltuieli, plus obligația publicării contractelor și a numărului de beneficiari. Solicitați avizul Consiliului Concurenței și fișa financiară privind impactul asupra bugetelor locale înainte de raportul comisiilor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +171,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:30:01.382Z",
+      "replacedAt": "2026-11-30T18:00:47.421Z",
       "reasons": [
         "reluare"
       ]

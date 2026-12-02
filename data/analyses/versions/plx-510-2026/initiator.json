@@ -2,7 +2,7 @@
   "billId": "PL-x 510/2026",
   "slug": "plx-510-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:14:42.855Z",
+  "updatedAt": "2026-11-30T17:40:43.558Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Iertarea TVA cerute retroactiv firmelor cu codul de TVA anulat",
     "summaryTlDr": "Repară o nedreptate reală: TVA și penalități cerute retroactiv, pe ani întregi, unor firme care n-au încasat TVA de la clienți. O face însă printr-o amnistie totală, fără sursă de acoperire pentru cele 500-800 mil. lei estimate chiar de inițiatori și cu risc serios de conflict cu Directiva TVA. Iartă la grămadă și firmele declarate inactive pentru că s-au ascuns de control.",
@@ -40,6 +40,7 @@
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
+      "Justiție & Drepturi Civile",
       "Toți cetățenii"
     ],
     "senatForm": {
@@ -52,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 70304,
+      "sourceEndMarker": "SF-E047742A",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Amnistie fiscală pentru firmele taxate retroactiv cu TVA după anularea codului",
+      "verdictShort": "Măsura repară o nedreptate reală pentru IMM-urile taxate retroactiv de ANAF fără să fi încasat TVA, dar ascunde vicii juridice serioase. Legea discriminează bun-platnicii care au declarat voluntar taxa, nu indică sursa de finanțare pentru un impact de 500–800 mil. lei și nu repară cauza din Codul fiscal.",
+      "initiatorClaim": "Inițiatorii susțin că ANAF a impus abuziv și retroactiv TVA și accesorii firmelor cu codul anulat care nu au colectat taxa de la clienți, generând falimente și mii de litigii, și propun anularea și restituirea acestor obligații.",
+      "realityCheck": "Legea anulează din oficiu diferențele de TVA și accesoriile impuse prin decizii ANAF pentru 2019–2026 (inactivitate, nedepunere deconturi sau deconturi pe zero) și restituie sumele deja stinse, excluzând corect cazurile în care firma a facturat ori încasat TVA (alin. 4). În realitate însă, textul lasă pe dinafară contribuabilii care s-au conformat voluntar prin declarația D311 fără decizie de impunere și funcționează doar ca un pansament retroactiv, lăsând neatins mecanismul punitiv din Codul fiscal.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Articol unic alin. (1) și (2): Anularea și restituirea vizează strict sumele stabilite de ANAF prin «decizie de impunere», excluzând contribuabilii de bună-credință care și-au declarat singuri TVA-ul prin formularul D311 și au plătit din buzunarul propriu.",
+        "Articol unic alin. (4): Introduce un filtru corect anti-abuz — legea nu se aplică dacă firma a înscris TVA pe facturi sau l-a colectat de la clienți — însă sintagma «fapt constatat de organul fiscal» poate genera noi verificări și întârzieri la anularea din oficiu prevăzută la alin. (6).",
+        "Articol unic alin. (1) și (5): Efectul este strict limitat la perioada 1 ianuarie 2019 – intrarea în vigoare a legii, fără modificarea art. 11 alin. (6) și (8) din Codul fiscal; după intrarea în vigoare, exact aceleași impuneri retroactive pot reîncepe.",
+        "Impact bugetar negativ estimat de inițiatori la 500–800 milioane lei (inclusiv restituiri directe din buget conform alin. 2), fără indicarea concretă a sursei de finanțare."
+      ],
+      "blindSpotsCaught": "Chichița majoră stă în formula «stabilite de organul fiscal prin decizie de impunere» de la alin. (1)–(2): o firmă care a respectat legea, a depus declarația D311 și a achitat TVA-ul necolectat din propriul buzunar nu își recuperează banii, în timp ce firma care nu a declarat și a primit decizie de impunere la control beneficiază de anulare sau restituire integrală. În plus, nu este clarificat regimul sumelor deja tranșate prin hotărâri judecătorești definitive.",
+      "constitutionalityNote": "Risc moderat-ridicat de neconstituționalitate pe două direcții: (1) art. 138 alin. (5) din Constituție, deoarece alin. (2) generează restituiri efective din buget cu un impact estimat la 500–800 mil. lei fără indicarea sursei de finanțare și fără fișă financiară; (2) art. 16 alin. (1) și art. 56 alin. (2) (egalitate și așezarea justă a sarcinilor fiscale), prin tratamentul discriminatoriu aplicat contribuabililor conformi (declarația D311) față de cei impuși prin decizie ANAF. Sub art. 1 alin. (5), norma este în mare parte clară, dar procedura de verificare a excepției de la alin. (4) în cadrul anulării din oficiu (alin. 6) rămâne delegată integral unui ordin ANAF (alin. 8).",
+      "euLawNote": "Directivele (UE) 2018/958 (profesii reglementate) și (UE) 2015/1535 (TRIS) nu sunt incidente, fiind o măsură pur fiscală. Riscurile reale vizează Directiva TVA (2006/112/CE) și art. 107 TFUE (ajutor de stat): deși jurisprudența CJUE critică sancțiunile automate și disproporționate pe TVA iar alin. (4) protejează corect taxa facturată, iertarea retroactivă pe 7 ani a TVA-ului necolectat pentru firme neconforme (nedepunere deconturi), fără distincție față de plafonul de scutire, poate afecta resursele proprii ale UE și denatura concurența față de operatorii care au colectat regulat TVA.",
+      "senatForm": {
+        "articleRef": "Articol unic alin. (2) și completare Cod fiscal",
+        "proposalContent": "La alin. (2) se includ pentru restituire și sumele declarate voluntar prin formularul D311 și achitate de contribuabilii care nu au colectat TVA. Totodată, propun modificarea art. 11 alin. (6) și (8) din Codul fiscal pentru a elimina pe viitor impunerea retroactivă a TVA necolectat în cazul erorilor administrative.",
+        "argumentation": "Forma actuală restituie TVA doar celor impuși prin decizie ANAF, discriminând contribuabilii de bună-credință care s-au conformat voluntar prin D311 (art. 16 și 56 Constituție). În plus, fără corectarea Codului fiscal, aceleași impuneri abuzive vor continua după intrarea în vigoare a legii.",
+        "otherComments": "Este necesară fișa financiară cu sursa de finanțare (art. 138 alin. 5 Constituție) și verificarea compatibilității cu Directiva TVA 2006/112/CE și regulile UE privind ajutorul de stat, pentru a evita riscul respingerii la CCR sau al unei proceduri de infringement."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +170,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:14:42.855Z",
+      "replacedAt": "2026-11-30T17:40:43.558Z",
       "reasons": [
         "reluare"
       ]

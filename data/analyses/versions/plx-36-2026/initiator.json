@@ -2,7 +2,7 @@
   "billId": "PL-x 36/2026",
   "slug": "plx-36-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:40:19.934Z",
+  "updatedAt": "2026-11-30T19:11:40.407Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "ff553ab42e3e6620"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Companiile de stat primesc încă un termen pentru conduceri provizorii, cu amenzi pentru întârzieri",
     "summaryTlDr": "O cârpeală pentru o problemă creată chiar de autorități: OUG-ul legalizează încă o rundă de administratori provizorii în circa 48 de companii de stat, deși exact interimatele trebuiau reduse prin PNRR. În schimb promite amenzi dublate, dar e incert dacă vor fi aplicate unor miniștri și primari. Termenele au expirat deja, iar ce rămâne cu adevărat în joc e excepția permanentă pentru firmele din industria de armament.",
@@ -39,8 +39,8 @@
     "realityCheck": "Art. I alin. (4) permite numirea din nou de administratori provizorii până la 31 martie 2026, peste plafonul de 12 luni la care, potrivit art. 29^1 alin. (6) din OUG 109/2011, mandatul încetează de drept. E deci o derogare de la regula care trebuia să reducă interimatele. Ca să compenseze, OUG-ul introduce amenzi cu limite dublate pentru conducătorii autorităților tutelare și pentru consiliile care nu finalizează selecțiile, aplicate de AMEPIP. Art. II, singura parte permanentă, scoate din noțiunea de «control» clauzele de securitate din domeniul armamentului: societățile la care statul are influență doar prin astfel de clauze nu mai sunt întreprinderi publice și ies de sub regulile de guvernanță corporativă.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Angajați & HR",
       "IMM & Antreprenori",
+      "Angajați & HR",
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
@@ -53,8 +53,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 78512,
+      "sourceEndMarker": "SF-4031FD54",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Prelungirea provizoratului la companiile de stat și o excepție strecurată pentru industria de armament",
+      "verdictShort": "Legea rezolvă un blocaj real la circa 48 de companii de stat care riscau dizolvarea, dar strecoară în Art. II o modificare permanentă pentru industria de armament nemotivată în preambulul OUG și fără garanțiile europene anti-distorsionare a concurenței.",
+      "initiatorClaim": "Guvernul susține că OUG 69/2025 previne blocarea și dizolvarea întreprinderilor publice care au depășit limita de 12 luni de interimat, asigură îndeplinirea Țintei 442 din PNRR prin sancțiuni dublate și clarifică regimul clauzelor de securitate națională în industria de apărare.",
+      "realityCheck": "Art. I acordă o păsuire temporară pentru numirea administratorilor provizorii (până la 31 martie 2026) și a directorilor provizorii (până la 31 mai 2026), dublând amenzile pentru întârzieri și obligând AMEPIP la verificări. În schimb, Art. II — omis complet din fișa Camerei Deputaților și din preambulul OUG — modifică permanent definiția «controlului» din OUG 109/2011, scoțând de sub regulile de guvernanță corporativă societățile mixte în care statul minoritar deține doar clauze de veto pe securitate națională în domeniul armamentului.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. II modifică permanent art. 2 pct. 4 lit. c) din OUG 109/2011: anterior OUG 69/2025, orice clauză prin care statul exercita o influență determinantă asupra strategiei de management califica societatea ca «controlată» (deci întreprindere publică); noua excepție scoate de sub incidența OUG 109/2011 clauzele privind securitatea națională în producția/comerțul cu armament, muniție și material de război, fără a prelua în text condiția din Expunerea de motive de a nu distorsiona concurența pentru produse non-militare.",
+        "Art. I alin. (5) și (6) au vicii de claritate și corelare contravențională: alin. (5) vizează doar «consiliile de administrație» (sistem unitar, cu directori), însă alin. (6) sancționează cu amendă dublată și «consiliul de supraveghere» (sistem dualist, unde există directorat, nu directori), fără a individualiza răspunderea membrilor și fără a delimita clar dacă fapta sancționată este nedesemnarea provizorilor sau depășirea termenului de 31 mai 2026.",
+        "Art. I alin. (1)-(4) derogă de facto de la plafonul maxim de 12 luni de interimat din art. 29¹ alin. (6) OUG 109/2011 pentru a salva ~48 de companii centrale (ex. FNGCIMM) de riscul dizolvării pe art. 237 din Legea 31/1990, compensând amânarea prin verificări obligatorii ale AMEPIP în 30 de zile și dublarea amenzilor pentru conducătorii autorităților tutelare."
+      ],
+      "blindSpotsCaught": "Art. II (excepția permanentă pentru industria de armament) lipsește complet din obiectul de reglementare prezentat în fișa Camerei Deputaților și din preambulul OUG 69/2025. În plus, Expunerea de motive lasă goale secțiunile privind impactul concurențial și conformitatea cu dreptul UE («nu se referă la acest subiect»), deși la Secțiunea 2.2-2.3 invocă direct TFUE și piața internă; de asemenea, lipsește avizul CSAT, iar fișa Camerei menționează eronat termenul de «30 mai 2026» față de «31 mai 2026» din textul OUG.",
+      "constitutionalityNote": "Vulnerabilitate serioasă față de Art. 115 alin. (4) din Constituție: preambulul OUG 69/2025 nu conține nicio motivare a situației extraordinare și a urgenței pentru Art. II (industria de armament), aspect sancționat constant de CCR. Totodată, Art. I alin. (6) ridică probleme față de Art. 1 alin. (5) (calitatea și previzibilitatea legii) și principiul caracterului personal al răspunderii contravenționale, sancționând un organ colegial («consiliul de administrație/supraveghere») fără personalitate juridică și necorelat cu subiectul din alin. (5).",
+      "euLawNote": "Nu sunt incidente Directiva (UE) 2018/958 (nu reglementează profesii reglementate) și nici Directiva (UE) 2015/1535 / TRIS (nu vizează servicii digitale, AI sau norme tehnice). Însă Art. II intră direct sub incidența art. 346 alin. (1) lit. b) TFUE: deși Expunerea de motive citează teza a doua (interdicția modificării condițiilor de concurență pentru produse care nu sunt destinate unor scopuri specific militare), această salvgardare nu este transpusă în norma efectivă, creând riscuri pe dreptul UE al concurenței pentru companii cu producție mixtă/civilă. Art. I sprijină îndeplinirea Țintei 442 din PNRR (Componenta 14).",
+      "senatForm": {
+        "articleRef": "Articol unic (Art. II din OUG nr. 69/2025)",
+        "proposalContent": "La Art. II din OUG nr. 69/2025, art. 2 pct. 4 lit. c) din OUG nr. 109/2011 se completează în final cu: «Excepția se aplică exclusiv activităților destinate unor scopuri specific militare și nu trebuie să modifice condițiile de concurență pe piața internă în privința produselor care nu sunt destinate unor astfel de scopuri.»",
+        "argumentation": "Expunerea de motive invocă art. 346 TFUE și recunoaște că excepția nu trebuie să afecteze concurența pentru produse non-militare, dar această limită lipsește din norma juridică. Introducerea ei previne eludarea guvernanței corporative la societăți cu producție mixtă și evită riscul de încălcare a dreptului UE.",
+        "otherComments": "Clarificați și Art. I alin. (5)-(6): alin. (6) sancționează „consiliul de supraveghere” (absent din alin. 5), nu individualizează răspunderea membrilor care au votat pentru respectarea legii și nu delimitează clar fapta contravențională (nedesemnarea directorilor provizorii vs. nefinalizarea selecției)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +171,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:40:19.934Z",
+      "replacedAt": "2026-11-30T19:11:40.407Z",
       "reasons": [
         "reluare"
       ]

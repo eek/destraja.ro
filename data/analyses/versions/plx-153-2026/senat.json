@@ -2,7 +2,7 @@
   "billId": "PL-x 153/2026",
   "slug": "plx-153-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T19:52:48.298Z",
+  "updatedAt": "2026-11-30T23:00:08.526Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -52,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 58789,
+      "sourceEndMarker": "SF-EC0A8556",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Telerecuperarea medicală intră oficial în legea telemedicinei",
+      "verdictShort": "Proiect benign și util, care adaugă recuperarea medicală la distanță în lista serviciilor de telemedicină fără a introduce taxe, monopoluri sau sancțiuni. Totuși, forma Senatului este mult mai sumară decât promite expunerea de motive și are mici necorelări tehnice privind profesiile eligibile și normele de aplicare.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul definește telerecuperarea, stabilește condițiile de furnizare, responsabilitățile profesioniștilor, consimțământul pacientului, integrarea în dosarul electronic de sănătate și posibilitatea decontării prin CNAS, pentru a crește accesul la recuperare în special în zonele rurale sau pentru persoanele cu mobilitate redusă.",
+      "realityCheck": "Până la acest proiect, art. 30^1 alin. (6) din Legea nr. 95/2006 enumera șase servicii de telemedicină (lit. a-f), fără recuperarea medicală; forma Senatului adaugă lit. g) „telerecuperarea” (devenită ulterior „telereabilitarea” în forma finală promulgată) și introduce art. 30^13 cu o definiție-cadru. În realitate, textul nu reglementează consimțământul specific, dosarul electronic de sănătate sau decontarea CNAS, ci trimite toată aplicarea practică la o hotărâre de Guvern ce ar trebui elaborată în 30 de zile.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "IT & AI"
+      ],
+      "keyFindings": [
+        "Decalaj între expunerea de motive și text: deși motivarea promite reguli despre informarea pacientului, dosarul electronic de sănătate și decontarea prin CNAS, Art. I pct. 2 (art. 30^13) nu conține nicio dispoziție în acest sens.",
+        "Necorelare internă la art. 30^13: alin. (1) menționează doar medicii specialiști în medicină fizică și de reabilitare/balneologie și fizioterapeuții, însă alin. (2) și (3) includ generic „serviciile conexe actului medical” (categorie care cuprinde legal și alți specialiști, precum logopezi sau terapeuți ocupaționali), fără a clarifica cine poate furniza efectiv serviciul.",
+        "Paralelism normativ la Art. II: proiectul cere o nouă hotărâre de Guvern cu norme metodologice în 30 de zile (termen greu de respectat procedural), deși art. 30^1 alin. (7) din Legea nr. 95/2006 prevede deja norme unitare aprobate prin HG pentru toate serviciile de telemedicină.",
+        "Scăpări minore de redactare: formularea facultativă „pot face parte” din art. 30^13 alin. (1) contrastează cu enumerarea fermă din art. 30^1 alin. (6), lipsesc ghilimelele de închidere la finalul art. 30^13 alin. (3), iar la Art. II apare eroarea „elaborază”."
+      ],
+      "blindSpotsCaught": "Cea mai subtilă problemă este tensiunea dintre art. 30^13 alin. (1) și alin. (3): alin. (3) condiționează „serviciile conexe actului medical” de „strictă concordanță cu prescripția și recomandările medicului curant”. Dacă fizioterapeuții sunt asimilați implicit serviciilor conexe, formularea poate crea confuzie față de autonomia de evaluare funcțională prevăzută de Legea nr. 229/2016, în timp ce alți medici implicați în recuperare (ex. neurologie, cardiologie) nu apar în alin. (1). De asemenea, normele tehnice ulterioare din HG vor trebui atent calibrate pentru a nu introduce cerințe naționale restrictive pentru platformele digitale.",
+      "constitutionalityNote": "Proiectul sprijină dreptul la ocrotirea sănătății (art. 34 din Constituție) și nu aduce atingeri drepturilor fundamentale. Prezintă însă o vulnerabilitate minoră de claritate și previzibilitate (art. 1 alin. 5 din Constituție), din cauza necorelării între enumerarea limitativă a profesioniștilor din art. 30^13 alin. (1) și sfera mai largă a „serviciilor conexe” din alin. (2)-(3), precum și din cauza lipsei de integrare explicită cu normele deja prevăzute la art. 30^1 alin. (7).",
+      "euLawNote": "Măsura este aliniată tendințelor UE privind sănătatea digitală și asistența transfrontalieră (Directiva 2011/24/UE). Pe Directiva (UE) 2018/958 (testul de proporționalitate), proiectul nu creează o profesie nouă, dar o interpretare restrictivă a art. 30^13 alin. (1) care ar exclude nejustificat alți profesioniști din recuperare ar putea ridica probleme de proporționalitate. Pe Directiva (UE) 2015/1535 (TRIS), legea-cadru nu impune reglementări tehnice directe, însă HG-ul de la Art. II va necesita analiză TRIS (și corelare cu GDPR și Regulamentul MDR privind dispozitivele medicale) dacă impune standarde tehnice naționale specifice pentru aplicații sau platforme.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 2 (Art. 30^13) și Art. II",
+        "proposalContent": "La art. 30^13 alin. (1), înlocuiți «pot face parte» cu «fac parte» și aliniați lista furnizorilor cu serviciile conexe din alin. (2)-(3) (incluzând terapeuții ocupaționali și logopezii, conform legii). La Art. II, corectați «elaborază» și dispuneți modificarea HG existente privind telemedicina, nu emiterea unei HG separate.",
+        "argumentation": "Corelarea alin. (1) cu alin. (2)-(3) elimină ambiguitatea privind profesiile eligibile și respectă art. 1 alin. (5) din Constituție (previzibilitatea legii). Integrarea normelor în HG-ul existent pentru telemedicină (art. 30^1 alin. 7) evită paralelismul normativ și fragmentarea cadrului de reglementare pentru furnizori.",
+        "otherComments": "Expunerea de motive promite reguli privind consimțământul, dosarul electronic de sănătate și decontarea CNAS, dar textul nu le cuprinde. Recomandăm explicitarea lor în normele metodologice și verificarea cerințelor tehnice conform Directivei (UE) 2015/1535 (TRIS) și GDPR. Corectați și lipsa ghilimelelor finale de la art. 30^13."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +169,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:52:48.298Z",
+      "replacedAt": "2026-11-30T23:00:08.526Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "Pl-x 167/2026",
   "slug": "plx-167-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:45:32.748Z",
+  "updatedAt": "2026-11-30T19:17:44.137Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,16 @@
     "key": "e4293d1160113963"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Referendumul pentru unirea sau separarea comunelor ar fi valabil cu 20% prezență",
     "summaryTlDr": "Este o schimbare mică și în mare parte rezonabilă: referendumul local pentru comasarea sau separarea localităților ar fi valabil cu 20% prezență în loc de 30%, iar ultimul cuvânt rămâne la Parlament. Problema este redactarea. Derogarea de la «art. 5» în bloc nu spune ce se întâmplă cu pragul de 25% voturi valabile, așa că legea poate ieși fără efect sau poate elimina orice prag de aprobare.",
     "initiatorClaim": "Inițiatorii spun că referendumurile locale pentru comasarea localităților depopulate eșuează din cauza absenteismului. Un prag de 20% ar debloca, în opinia lor, reorganizarea voluntară și ar duce la administrații mai ieftine și mai capabile.",
     "realityCheck": "Articolul unic adaugă la art. 95 din Codul administrativ un alin. (5). Acesta coboară pragul de participare de la 30% la 20% pentru orice referendum local privind înființarea, reînființarea sau reorganizarea unităților administrativ-teritoriale, deci și pentru desprinderea unor sate în comune noi, nu doar pentru comasările invocate în expunere. Referendumul rămâne o consultare, iar limitele se schimbă tot prin lege. Textul nu spune însă dacă mai rămâne condiția din Legea nr. 3/2000 ca voturile valabile să reprezinte cel puțin 25% din înscriși. Dacă această condiție rămâne, o prezență între 20% și 25% tot nu ajunge, iar promisiunea legii e golită.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Justiție & Drepturi Civile"
+      "Justiție & Drepturi Civile",
+      "Proprietari & Imobiliare"
     ],
     "senatForm": {
       "articleRef": "Art. unic, art. 95 alin. (5) din OUG 57/2019",
@@ -51,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 75619,
+      "sourceEndMarker": "SF-A5175DC7",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Prag scăzut la 20% pentru referendumurile care schimbă granițele comunelor, orașelor și județelor",
+      "verdictShort": "Scopul declarat — ușurarea comasării localităților depopulate — este legitim, dar textul are o eroare tehnică majoră față de Legea referendumului și un domeniu mult mai larg decât cel promis. În forma actuală, legea riscă fie să devină inaplicabilă între 20% și 25% prezență, fie să permită redesenarea orașelor și județelor cu votul unei minorități infime.",
+      "initiatorClaim": "Inițiatorii susțin că depopularea și fragmentarea administrativă fac multe localități rurale nesustenabile financiar, iar pragul actual de participare blochează comasările voluntare dorite de comunități. Ei propun scăderea pragului de prezență la 20% pentru a debloca aceste fuziuni.",
+      "realityCheck": "În vigoare, art. 95 alin. (4) din Codul administrativ cere referendum local (în condițiile Legii nr. 3/2000, unde pragul general este 30% prezență și 25% opțiuni valabile) pentru orice modificare de limite teritoriale — nu doar comasări voluntare de comune, ci și înființări, divizări (reînființări) sau reorganizări de orașe și județe. Noul alin. (5) coboară pragul la 20% pentru toate aceste situații și derogă vag de la „art. 5 din Legea 3/2000”, lăsând neclar dacă pragul de validare de 25% opțiuni valabile din art. 5 alin. (3) rămâne activ (caz în care pragul de 20% e inutil) ori dispare complet (caz în care nu mai există niciun prag minim de voturi valabile).",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile",
+        "Proprietari & Imobiliare"
+      ],
+      "keyFindings": [
+        "Contradicție normativă în Art. 95 alin. (5) propus: textul derogă generic de la «art. 5 din Legea 3/2000» și stabilește doar pragul de participare (20%), fără a clarifica soarta pragului de validare a rezultatului din art. 5 alin. (3) al Legii nr. 3/2000 (25% opțiuni valabil exprimate din listele permanente). Dacă alin. (3) continuă să se aplice, un referendum cu prezență între 20% și 25% nu va putea fi validat niciodată; dacă este înlăturat integral, rezultatul se poate valida chiar și cu un număr derizoriu de voturi valabile.",
+        "Efect mult mai larg decât cel din Expunerea de Motive: deși motivarea invocă exclusiv «comasarea voluntară» a localităților depopulate, art. 95 alin. (4) din OUG nr. 57/2019 acoperă înființarea, reînființarea și orice reorganizare teritorială a comunelor, orașelor și județelor. Astfel, textul poate facilita inclusiv fragmentarea suplimentară a localităților sau mutarea unor zone economice valoroase între UAT-uri cu o prezență de doar 20%.",
+        "Asimetrie de legitimitate democratică: prin această derogare izolată în Codul administrativ, devine mai ușor din punct de vedere al cvorumului (20%) să desființezi sau să modifici granițele unei comune, ale unui oraș sau județ decât să demiți un primar ori să organizezi un referendum local pe alte teme de interes local (unde rămâne pragul de 30% din Legea nr. 3/2000).",
+        "Deficiențe de tehnică legislativă: proiectul introduce o derogare în Codul administrativ în loc să modifice unitar legea-cadru (Legea nr. 3/2000), omite formula introductivă «Articol unic» și nu evaluează impactul administrativ sau bugetar al reorganizărilor asupra cetățenilor și proprietarilor (schimbări de adrese, planuri urbanistice, taxe locale)."
+      ],
+      "blindSpotsCaught": "Capcana ascunsă este interacțiunea dintre art. 5 alin. (2) și art. 5 alin. (3) din Legea nr. 3/2000: legea referendumului are două praguri distincte — 30% participare pentru valabilitate și 25% voturi valabil exprimate pentru validarea rezultatului. Derogând nediferențiat de la «art. 5», dar rescriind doar regula de participare (20%), proiectul creează un blocaj juridic (20% prezență nu poate atinge 25% voturi valabile) sau un vid legislativ privind pragul de validare a rezultatului.",
+      "constitutionalityNote": "Proiectul ridică o problemă serioasă de constituționalitate în raport cu art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), din cauza derogării imprecise de la art. 5 din Legea nr. 3/2000, care creează incertitudine asupra aplicării pragului de validare de 25%. În rest, stabilirea nivelului cvorumului de participare la referendum intră, potrivit jurisprudenței CCR, în marja de apreciere a Parlamentului (art. 2 alin. 1, art. 3 alin. 3 și art. 120), iar caracterul de lege organică este corect asumat prin invocarea art. 76 alin. (1) raportat la art. 73 alin. (3) lit. d) și o).",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează accesul sau exercitarea profesiilor reglementate) și nici a Directivei (UE) 2015/1535 / TRIS (nu vizează reglementări tehnice, produse, servicii digitale sau AI). Nu afectează concurența sau piața unică: organizarea administrativ-teritorială și autonomia locală sunt competențe naționale protejate de art. 4 alin. (2) TUE. Ca reper european de bună practică, Comisia de la Veneția acceptă praguri reduse de cvorum, dar cere norme clare și coerente.",
+      "senatForm": {
+        "articleRef": "Art. 95 alin. (5) din OUG nr. 57/2019",
+        "proposalContent": "Articol unic. La art. 95 din OUG nr. 57/2019 se introduce alin. (5): „(5) Prin derogare de la art. 5 alin. (2) și (3) din Legea nr. 3/2000, referendumul pentru comasarea comunelor sau orașelor este valabil la o prezență de cel puțin 20%, iar rezultatul se validează dacă opțiunile valabil exprimate reprezintă minimum 15% din listele electorale permanente.”",
+        "argumentation": "Forma actuală derogă vag de la art. 5 din Legea nr. 3/2000, lăsând neclar raportul cu pragul de 25% voturi valabile din art. 5 alin. (3) (risc pe art. 1 alin. 5 Constituție). Deși expunerea vizează comasări voluntare, textul permite și divizări ori modificări de județe la 20% prezență. Amendamentul corelează pragurile și limitează norma la comasări.",
+        "otherComments": "Pentru coerență legislativă (Legea nr. 24/2000), modificarea ar trebui operată direct în Legea nr. 3/2000 privind referendumul, nu prin derogare izolată în Codul administrativ. De asemenea, proiectului îi lipsește formula „Articol unic” și necesită corelarea cu normele privind listele electorale reale în localitățile depopulate."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +168,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:45:32.748Z",
+      "replacedAt": "2026-11-30T19:17:44.137Z",
       "reasons": [
         "reluare"
       ]

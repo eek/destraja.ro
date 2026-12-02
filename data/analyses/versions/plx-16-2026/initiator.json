@@ -2,7 +2,7 @@
   "billId": "PL-x 16/2026",
   "slug": "plx-16-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:15:12.041Z",
+  "updatedAt": "2026-11-30T19:50:45.598Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,6 +39,7 @@
     "realityCheck": "Forma inițială face automată consilierea psihologică a agresorului în orice ordin (înainte era la aprecierea instanței) și ridică plafonul la 24 de luni dacă agresorul a mai avut, în ultimii 5 ani, un ordin expirat la termen, indiferent de victimă. Tot ea adaugă competența instanței locului faptei, trimite ordinul în 5 ore și autorității locale și o obligă să contacteze victima la emitere, cu cel puțin 14 zile înainte de expirare și la expirare. Expunerea promite mai mult decât textul: vorbește de agresor „sancționat” (ordinul de protecție nu e o sancțiune), de internare dispusă obligatoriu (textul permite doar recomandarea sau solicitarea ei) și de costuri nesemnificative la nivel central, deși forma inițială dădea avocat obligatoriu și gratuit și agresorului la contestarea ordinului provizoriu; în art. 9 în vigoare aceste alineate nu mai apar, ONG-urile de la art. 24 au fost scoase, iar trimiterile greșite la violența domestică din Legea 26/2024 au devenit „victimele infracțiunilor”.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
+      "Toți cetățenii",
       "Sănătate & Educație"
     ],
     "senatForm": {
@@ -51,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 105399,
+      "sourceEndMarker": "SF-AF2C6357",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Ordine de protecție de până la 2 ani pentru recidiviști și consiliere obligatorie",
+      "verdictShort": "Un proiect benefic și necesar pentru protecția victimelor violenței, fără capcane ascunse, taxe sau blocaje economice. Forma inițiatorului are însă scăpări de tehnică legislativă privind consilierea obligatorie fără finanțare clară, asistența gratuită neacoperită bugetar și erori de copiere între cele două legi (o parte corectate deja la promulgarea Legii nr. 36/2026).",
+      "initiatorClaim": "Inițiatorii urmăresc consolidarea protecției victimelor violenței domestice și generale, prevenirea golurilor de protecție la expirarea ordinelor și reducerea recidivei prin intervenție instituțională rapidă și consiliere psihologică obligatorie pentru agresori.",
+      "realityCheck": "Legea aduce îmbunătățiri reale (competență teritorială alternativă la locul faptei, comunicarea hotărârii în maximum 5 ore către primării/DAS, contactarea proactivă a victimei cu 14 zile înainte de expirare și ordine de până la 24 de luni pentru agresorii recidiviști). În forma inițiatorului apar însă goluri practice: consilierea devine obligatorie fără a preciza frecvența sau cine o plătește, asistența juridică gratuită a agresorului contrazice expunerea de motive privind impactul bugetar, iar în Legea nr. 26/2024 au fost copiate greșit trimiteri la «violență domestică». Între timp, proiectul a devenit Legea nr. 36/2026 (M.Of. nr. 232/25.03.2026), care a eliminat asistența gratuită din art. 9 și a corectat erorile de copiere, dar a păstrat lipsa regulilor de frecvență și finanțare a consilierii în Legea nr. 217/2003.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. I pct. 2 (art. 38 alin. 4 Legea 217/2003) și Art. II pct. 2 (art. 12 alin. 3 Legea 26/2024) transformă consilierea psihologică/psihoterapia agresorului din măsură facultativă în obligație impusă în orice ordin de protecție, însă forma inițiatorului nu stabilește frecvența ședințelor, durata sau cine suportă costurile, deși nerespectarea măsurilor constituie infracțiune (în Legea 36/2026 promulgată, pragul minim de o ședință/lună a fost introdus doar în Legea 26/2024, nu și în Legea 217/2003).",
+        "Art. I pct. 3 (art. 39 alin. 3-4 Legea 217/2003) și Art. II pct. 3 (art. 13 alin. 3-4 Legea 26/2024) permit instanței să extindă durata maximă a unui nou ordin de la 12 la 24 de luni pentru agresorii care au mai avut un ordin expirat în ultimii 5 ani, indiferent de identitatea victimei.",
+        "Art. I pct. 1, 4 și 5 (art. 7 alin. 2¹-2², art. 40 alin. 1, art. 46 alin. 1 Legea 217/2003) obligă primăriile/DAS să contacteze victima în 3 zile de la emitere și cu cel puțin 14 zile înainte de expirare, scurtează comunicarea dispozitivului către structurile locale la maximum 5 ore și introduc competența teritorială alternativă la locul săvârșirii actelor de violență.",
+        "Art. II pct. 1 (art. 9 alin. 2¹-2² Legea 26/2024) introduce în forma inițiatorului asistență juridică obligatorie și gratuită atât pentru victimă, cât și pentru agresor la contestarea ordinului provizoriu, fără fișă financiară, contrazicând afirmația din expunerea de motive privind lipsa impactului bugetar (prevedere eliminată ulterior în forma finală a Legii 36/2026)."
+      ],
+      "blindSpotsCaught": "Trei chichițe subtile în textul inițiatorului: (1) Eroare de copy-paste în Art. II pct. 5-6 (art. 23 alin. 1 și art. 24 alin. 2 lit. b-c din Legea nr. 26/2024), care vizează ordinul de protecție extins (inclusiv violență non-domestică), dar trimite hotărârile și dreptul de acțiune către autorități/ONG-uri de «violență domestică» în loc de «protecția victimelor infracțiunilor» (eroare corectată ulterior la adoptarea Legii 36/2026); (2) Asimetrie între legi: obligația autorităților locale de a contacta victima în 3 zile și cu 14 zile înainte de expirare a fost introdusă doar în Legea 217/2003, nu și în Legea 26/2024, deși dispozitivul se comunică în 5 ore și în temeiul acesteia; (3) Scăpare procedurală la art. 39 alin. (3) / art. 13 alin. (3): durata extinsă de 24 de luni se aplică doar dacă ordinul anterior «a expirat prin ajungere la termen», lăsând descoperit cazul unui agresor care comite noi violențe (inclusiv față de o altă victimă) în timp ce primul ordin este încă activ, plus absența unei proceduri exprese prin care instanța verifică ordinele anterioare emise în alte județe pentru alte victime.",
+      "constitutionalityNote": "Obiectivele și mecanismele principale respectă art. 21 (accesul liber la justiție), art. 22 (dreptul la viață și integritate) și art. 53 (proporționalitatea restrângerii exercițiului unor drepturi, durata de 24 de luni fiind un plafon maxim lăsat la aprecierea judecătorului). Există însă două vulnerabilități în forma inițiatorului: (1) Art. 1 alin. (5) și art. 23 alin. (12) privind claritatea și previzibilitatea legii penale — obligarea agresorului la consiliere/psihoterapie fără definirea frecvenței, furnizorilor și sursei de finanțare, în condițiile în care încălcarea oricărei măsuri din ordin este infracțiune (art. 47 Legea 217/2003, art. 18 Legea 26/2024); (2) Art. 138 alin. (5) privind indicarea sursei de finanțare — introducerea asistenței juridice gratuite obligatorii pentru ambele părți la art. 9 din Legea 26/2024 fără fișă financiară și fără resurse alocate (problemă înlăturată în forma promulgată a Legii 36/2026).",
+      "euLawNote": "Proiectul nu are impact asupra concurenței sau pieței unice, nu reglementează profesii reglementate (Directiva (UE) 2018/958 nu este aplicabilă) și nu instituie norme tehnice sau reguli pentru servicii digitale/AI (nu necesită notificare TRIS conform Directivei (UE) 2015/1535). Măsurile sunt, dimpotrivă, convergente cu Directiva 2012/29/UE privind drepturile victimelor criminalității, Directiva (UE) 2024/1385 privind combaterea violenței împotriva femeilor și a violenței domestice și cu obligațiile asumate prin Convenția de la Istanbul.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 2 (art. 38 alin. 4 Legea 217/2003)",
+        "proposalContent": "La art. 38, după alin. (4) se introduce alin. (4^1): „Consilierea psihologică sau psihoterapia se dispune cu frecvența stabilită de instanță, minim o ședință pe lună, fiind asigurată prin servicii publice sau furnizori acreditați, gratuit pentru agresorii fără venituri și pe cheltuiala agresorului în celelalte cazuri.”",
+        "argumentation": "Încălcarea măsurilor din ordinul de protecție constituie infracțiune (art. 47). Obligarea la consiliere fără precizarea frecvenței și a modului de finanțare afectează previzibilitatea normei (art. 1 alin. 5 și art. 23 alin. 12 din Constituție) și riscă să facă măsura inaplicabilă în mediul rural sau pentru persoanele fără venituri.",
+        "otherComments": "Corelați și art. 39 alin. (3) / art. 13 alin. (3), extinzând durata de 24 luni și la ordinele emise în timpul valabilității unui ordin anterior, nu doar după expirarea lui. În Art. II (art. 23-24 Legea 26/2024), înlocuiți «violență domestică» cu «protecția victimelor infracțiunilor» (corecție deja operată parțial în Legea 36/2026)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +169,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:15:12.041Z",
+      "replacedAt": "2026-11-30T19:50:45.598Z",
       "reasons": [
         "reluare"
       ]

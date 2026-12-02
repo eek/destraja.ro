@@ -2,7 +2,7 @@
   "billId": "Pl-x 483/2026",
   "slug": "plx-483-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T18:20:03.114Z",
+  "updatedAt": "2026-11-30T22:09:55.931Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "c9e9d807e686c07f"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Directorii și inspectorii școlari predau din nou mai puține ore",
     "summaryTlDr": "Este o lege de organizare a școlii, fără capcane pentru cetățeni: anulează tăierea din 2025 a degrevării directorilor și inspectorilor și mută în legea educației interdicția de a lua ore plătite în plus. Rămân trei neclarități: costul, care nu e finanțat explicit, excepția vagă pentru „zone izolate” și un articol adăugat pe parcurs, care amână un termen fără să spună care.",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76598,
+      "sourceEndMarker": "SF-F4F13B37",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Mai puține ore la catedră pentru directori, inspectori și sindicaliști, plus o amânare strecurată în Senat",
+      "verdictShort": "Legea are un scop administrativ legitim — reducerea normei de predare a directorilor și interzicerea plății cu ora pentru personalul degrevat — dar ascunde riscuri bugetare și de calitate legislativă. Elimină o măsură fiscal-bugetară fără fișă financiară, introduce o excepție neclară și strecoară în Senat o prorogare de termen nemotivată.",
+      "initiatorClaim": "Inițiatorii susțin că limitele din Legea nr. 141/2025 au obligat directorii să predea circa 10 ore pe săptămână în detrimentul managementului școlar și propun revenirea la degrevări mai mari, dublate de integrarea în Legea nr. 198/2023 a interdicției plății cu ora și a cumulului.",
+      "realityCheck": "În practică, legea (deja promulgată ca Legea nr. 182/2026) plafonează predarea la maximum 40% din normă pentru directori și personal de îndrumare/control și 30% pentru conducerea inspectoratelor (cu rotunjire în minus și posibilitate de degrevare totală), menținând același privilegiu plătit integral și pentru reprezentanții federațiilor sindicale. În plus, lasă criterii esențiale la ordin de ministru, creează o excepție vagă pentru „zone izolate geografic și lingvistic” și introduce la Art. II o amânare până la 1 septembrie 2027 a termenului din art. 248 alin. (23) din Legea nr. 198/2023, complet absentă din expunerea de motive.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Art. I pct. 1 și Art. III abrogă plafonările de austeritate din art. LIX al Legii nr. 141/2025 (maxim 30% degrevare la directori și 50% la inspectori generali) și limitează obligația de predare la cel mult 40% din normă (30% la conducerea ISJ), permițând chiar degrevarea totală cu salariu integral, inclusiv pentru persoane desemnate de federațiile sindicale.",
+        "Art. I pct. 2 (art. 208 alin. (11^1) și (11^2)) introduce o regulă bună — interzicerea plății cu ora și a cumulului pentru personalul degrevat — dar o atenuează printr-o excepție vagă („zone izolate geografic și lingvistic”), fără definiție legală, fără plafon de ore și la discreția consiliului de administrație al ISJ.",
+        "Art. II prorogă până la 1 septembrie 2027 termenul de intrare în vigoare din art. 248 alin. (23) al Legii nr. 198/2023, deși această măsură lipsește complet din expunerea de motive și din obiectul inițial înregistrat la Camera Deputaților.",
+        "Art. IV derogă de la art. 10 alin. (2) din Legea nr. 198/2023 pentru intrarea în vigoare în 3 zile de la publicare (31 august 2026), impunând reîmpărțirea normelor didactice chiar în pragul anului școlar și fără o evaluare a impactului bugetar."
+      ],
+      "blindSpotsCaught": "În forma adoptată de Senat ca for decizional au fost adăugate două articole absente din expunerea de motive: Art. II (prorogarea termenului din art. 248 alin. (23) din Legea nr. 198/2023 până la 1 septembrie 2027) și Art. IV (derogarea de la regula de predictibilitate a intrării în vigoare din art. 10 alin. (2)). În plus, sintagma „zone izolate geografic și lingvistic” din alin. (11^2) este ambiguă (cumulativă sau alternativă?) și permite CA al ISJ să aprobe excepții de plată cu ora fără criterii obiective sau limite de ore, inclusiv într-o zonă cu potențial conflict de interese instituțional.",
+      "constitutionalityNote": "Există vulnerabilități serioase pe Art. 138 alin. (5) din Constituție: abrogarea unei măsuri fiscal-bugetare (art. LIX din Legea nr. 141/2025) și extinderea degrevărilor plătite integral (care impun acoperirea orelor eliberate prin alte plăți) generează cheltuieli bugetare fără fișă financiară și fără indicarea sursei de finanțare. Sunt afectate și Art. 1 alin. (5) (lipsa de claritate a expresiei „zone izolate geografic și lingvistic”, delegarea largă către ordin de ministru a degrevărilor totale și a atribuțiilor sindicaliștilor degrevați, nemotivarea Art. II) și potențial principiul bicameralismului (Art. 61 alin. (2) și Art. 75), prin introducerea în Senat a Art. II în afara obiectului inițial. Procedura de adoptare ca lege organică respectă Art. 76 alin. (1).",
+      "euLawNote": "Nu sunt incidente Directiva (UE) 2015/1535 (TRIS), întrucât nu reglementează servicii digitale, AI sau norme tehnice, și nici Directiva (UE) 2018/958 privind testul de proporționalitate, deoarece legea nu impune bariere noi de acces ori exercitare pe piața internă a unei profesii reglementate, ci stabilește alocarea internă a normelor în învățământul public. Nu afectează concurența în piața unică, având doar un impact indirect asupra disciplinei fiscal-bugetare asumate la nivel UE prin eliminarea fără cuantificare a unei măsuri din pachetul fiscal-bugetar al Legii nr. 141/2025.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 2 (alin. 11^2) și Art. II",
+        "proposalContent": "La art. 208 alin. (11^2), sintagma «din zone izolate geografic și lingvistic» se înlocuiește cu «din zone izolate geografic sau cu deficit dovedit de personal calificat, definite prin metodologie, în limita a cel mult 4 ore/săptămână, cu aviz motivat și public al CA al ISJ». Se elimină Art. II dacă nu este fundamentat.",
+        "argumentation": "Expresia «izolate geografic și lingvistic» este neclară (art. 1 alin. 5 Constituție) și nu fixează un plafon de ore sau criterii obiective, permițând aprobări discreționare. În plus, Art. II prorogă termenul din art. 248 alin. (23) fără nicio motivare în expunerea de motive, încălcând cerințele Legii nr. 24/2000 și transparența legislativă.",
+        "otherComments": "Solicităm publicarea fișei financiare și indicarea sursei de finanțare (art. 138 alin. 5 Constituție) pentru costurile generate de degrevările extinse, inclusiv ale reprezentanților sindicali, și stabilirea prin lege a criteriilor de degrevare totală. Notă: proiectul a devenit deja Legea nr. 182/2026; propunerea vizează o inițiativă de corectare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -137,7 +165,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:20:03.114Z",
+      "replacedAt": "2026-11-30T22:09:55.931Z",
       "reasons": [
         "reluare"
       ]

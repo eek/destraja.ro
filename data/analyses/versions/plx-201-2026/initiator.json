@@ -2,7 +2,7 @@
   "billId": "PL-x 201/2026",
   "slug": "plx-201-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:37:49.722Z",
+  "updatedAt": "2026-11-30T21:23:18.392Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Un singur cod fiscal pe localitate pentru punctele de lucru cu angajați, plus alte trei schimbări fiscale",
     "summaryTlDr": "Partea principală e o simplificare reală pentru circa 400.000 de puncte de lucru, iar amenzile pentru neînregistrare sunt suspendate. Sub eticheta «unele măsuri fiscal-bugetare», ordonanța mai abrogă un articol din Codul fiscal și scoate locuitorii din Apuseni și Delta de sub plafonul de 5% la creșterea impozitelor locale. Pentru niciuna dintre aceste măsuri nu există vreo cifră de impact bugetar.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
-      "Angajați & HR",
-      "Proprietari & Imobiliare"
+      "Proprietari & Imobiliare",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. 489¹ alin. (4) Cod fiscal (OG 6/2026)",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 59708,
+      "sourceEndMarker": "SF-08FE3806",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Relaxare fiscală: mai puțină birocrație la puncte de lucru și amânare e-Factura",
+      "verdictShort": "Este o lege de aprobare în esență utilă, care repară parțial blocajul birocratic pentru ~400.000 de sedii secundare, amână e-Factura pentru persoane fizice și clarifică reduceri de impozite locale. Principalele riscuri nu sunt măsurile de fond, ci lipsa totală a calculelor de impact bugetar și introducerea „la pachet” a abrogării art. 25¹ din Codul fiscal, omisă din rezumatul oficial al Camerei.",
+      "initiatorClaim": "Guvernul afirmă că aprobă OG nr. 6/2026 pentru a debirocratiza înregistrarea fiscală a sediilor secundare cu minimum un salariat, a suspenda amenzile aferente, a clarifica reducerea de 50% a impozitelor locale în Delta Dunării și Munții Apuseni și a oferi tranziție la RO e-Factura până la 1 iunie 2026.",
+      "realityCheck": "Textul proiectului conține doar un articol unic de aprobare a OG nr. 6/2026 (textul propriu-zis al ordonanței nefiind reprodus în forma inițiatorului). Potrivit expunerii de motive, pe lângă simplificările reale pentru contribuabili, ordonanța abrogă și art. 25¹ din Codul fiscal (introdus prin Legea nr. 239/2025) la recomandarea OCDE — o măsură fiscală majoră necuprinsă în fișa de prezentare și lipsită de orice cuantificare bugetară în Secțiunea a 4-a.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Proprietari & Imobiliare"
+      ],
+      "keyFindings": [
+        "Articol unic (aprobare OG nr. 6/2026): deși simplifică înregistrarea sediilor secundare din același UAT (un singur sediu desemnat sau plata pe CIF propriu în UAT-ul domiciliului fiscal) și suspendă sancțiunea de la art. 336 alin. (2) lit. d) Cod procedură fiscală, măsura nu abrogă pragul de 1 salariat din Legea nr. 245/2025 pentru punctele de lucru din alte UAT-uri.",
+        "Expunerea de motive (pct. I.A) dezvăluie abrogarea art. 25¹ din Codul fiscal la recomandarea OCDE privind nediscriminarea, măsură care lipsește complet din obiectul de reglementare rezumat în fișa oficială a Camerei Deputaților.",
+        "Secțiunea a 4-a din Expunerea de motive (Impactul financiar pe 5 ani) este lăsată complet goală, fără cifre sau surse de compensare, deși actul abrogă o normă fiscală și clarifică reduceri de 50% la impozitele locale (art. 489¹ alin. (4) Cod fiscal) pentru Delta Dunării și Munții Apuseni.",
+        "Prelungirea perioadei de tranziție pentru RO e-Factura până la 1 iunie 2026 (modificarea OUG nr. 120/2021) aduce egalitate de tratament pentru persoanele fizice impozabile identificate prin CNP față de agricultorii persoane fizice."
+      ],
+      "blindSpotsCaught": "Două chichițe procedurale majore: (1) abrogarea art. 25¹ din Codul fiscal apare în expunerea de motive, dar a fost omisă din fișa oficială a obiectului de reglementare și nu are fișă financiară; (2) Secțiunea 6.5 nu menționează avize de la CES sau Consiliul Concurenței, ci doar avizul Consiliului Legislativ nr. 124/2026, iar caracterul „omnibus” al ordonanței impune verificarea încadrării stricte în legea de abilitare.",
+      "constitutionalityNote": "Fiind o lege de aprobare a unei ordonanțe simple emise în temeiul art. 1 pct. I poz. 3 din Legea de abilitare nr. 244/2025 (art. 115 alin. (1)–(3) Constituție), Parlamentul trebuie să verifice dacă toate cele patru intervenții distincte (Cod procedură fiscală, abrogarea art. 25¹ și modificarea art. 489¹ din Codul fiscal, OUG nr. 120/2021) respectă strict limitele domeniului de abilitare. Absența calculelor din Secțiunea a 4-a vulnerabilizează fundamentarea financiară în raport cu art. 138 alin. (5) din Constituție și art. 15 din Legea nr. 500/2002; în schimb, clarificările privind art. 489¹ și sediile secundare sporesc previzibilitatea legii (art. 1 alin. (5)).",
+      "euLawNote": "Nu sunt incidente Directiva (UE) 2018/958 (nu reglementează profesii) și nici Directiva (UE) 2015/1535 TRIS (măsurile sunt fiscale și de relaxare temporară, nu reglementări tehnice noi privind servicii digitale). Amânarea RO e-Factura până la 1 iunie 2026 pentru persoanele fizice cu CNP relaxează temporar obligația instituită în baza derogării UE de la Directiva TVA 2006/112/CE, iar abrogarea art. 25¹ Cod fiscal pentru alinierea la principiul nediscriminării (recomandare OCDE) reduce riscul de incompatibilitate cu libertățile pieței unice din TFUE.",
+      "senatForm": {
+        "articleRef": "Articol unic (aprobare OG nr. 6/2026)",
+        "proposalContent": "Aprobarea OG nr. 6/2026 cu modificări: completarea art. 32 alin. (7) din Legea 273/2006 prin revenirea la pragul de minimum 5 salariați pentru înregistrarea fiscală a sediilor secundare și menținerea suspendării sancțiunilor până la operaționalizarea notificării online în SPV.",
+        "argumentation": "Deși OG 6/2026 simplifică raportarea pe același UAT, menținerea pragului de 1 salariat impune în continuare înregistrări și notificări costisitoare pentru IMM-urile cu puncte de lucru în alte UAT-uri. În plus, lipsa calculului de impact bugetar pentru abrogarea art. 25¹ Cod fiscal impune completarea fundamentării financiare în comisie.",
+        "otherComments": "Solicităm Comisiei pentru buget să verifice încadrarea tuturor celor 4 intervenții (Cod procedură fiscală, art. 25¹ și art. 489¹ Cod fiscal, OUG 120/2021) în limitele abilitării de la art. 1 pct. I poz. 3 din Legea 244/2025 și să solicite Ministerului Finanțelor fișa financiară lipsă din Secțiunea 4 a Expunerii de motive."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +177,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:37:49.722Z",
+      "replacedAt": "2026-11-30T21:23:18.392Z",
       "reasons": [
         "reluare"
       ]

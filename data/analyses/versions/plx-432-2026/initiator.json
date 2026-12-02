@@ -2,7 +2,7 @@
   "billId": "PL-x 432/2026",
   "slug": "plx-432-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:39:55.548Z",
+  "updatedAt": "2026-11-30T18:13:59.248Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 5,
     "riskLevel": "yellow",
     "plainTitle": "Bani de la stat pentru crescătorii de porci loviți de pesta porcină africană",
     "summaryTlDr": "Ajutorul răspunde unei crize reale, dar textul e construit pe un model vechi. Plătește după numărul de locuri din adăposturi, nu după pierderea reală, și lasă neclar dacă banii vin o dată sau în fiecare an până în 2030. Finanțarea e legată de bugetul pe 2024, iar gospodăriile invocate în expunere nu primesc nimic.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 74456,
+      "sourceEndMarker": "SF-268F1C69",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Ajutor de stat de 140,8 mil. lei pentru fermele de porci, scris prin copy-paste din 2024 și cu riscuri de blocaj la UE",
+      "verdictShort": "Deși scopul de a sprijini crescătorii de porci loviți de pesta porcină africană este legitim, legea conține erori grave de redactare (trimite la bugetul MADR pe 2024), plătește capacități teoretice de cazare fără dovada pierderii și contravine regulilor UE de ajutor de stat. Clauza de aprobare prealabilă de către Comisia Europeană previne un abuz imediat, dar face legea practic inaplicabilă în forma actuală.",
+      "initiatorClaim": "Inițiatorii susțin că vor să compenseze parțial pierderile suferite între 1 martie 2025 și 1 februarie 2026 din cauza pestei porcine africane și a restricțiilor aferente, invocând inclusiv salvarea gospodăriilor populației și reducerea dependenței de importuri.",
+      "realityCheck": "În realitate, Art. 3 exclude complet gospodăriile populației, limitând banii la firme, PFA, ÎI, ÎF și societăți agricole cu exploatații autorizate sanitar-veterinar. Sprijinul (100 euro/UVM, maxim 250.000 euro/întreprindere) se calculează pe capacitatea teoretică de cazare, fiind suficientă dovada activității într-o singură lună (Art. 5 alin. 1 lit. c), iar sumele sunt declarate imposibil de poprit (Art. 1 alin. 8). Mai grav, legea din 2026 trimite la bugetul MADR „pe anul 2024” (Art. 4 alin. 6) și suprapune o schemă multianuală până în 2030 cu un singur plafon bugetar neclar.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Sursă de finanțare imposibilă (Art. 4 alin. 6): legea adoptată în 2026 prevede că cele 140.886,75 mii lei (27,75 mil. euro) se asigură din bugetul MADR „pe anul 2024”, an fiscal demult încheiat, în timp ce Art. 1 alin. (2) și Art. 6 alin. (1)-(2) prevăd depuneri și plăți anuale până la 1 martie 2030.",
+        "Decuplare de pierderile reale și risc de supracompensare (Art. 1 alin. 4, Art. 4 alin. 3, Art. 5 alin. 1 lit. c): ajutorul se acordă pe numărul maxim de locuri de cazare în condiții de bunăstare, pe baza mișcării efectivelor dintr-o singură lună, fără dovada unui focar PPA sau a unei pierderi efective, și se cumulează nelimitat cu orice alte scheme de la bugetul de stat.",
+        "Contradicții interne severe și excluderea micilor gospodării (Art. 3, Art. 4 alin. 1 lit. d și Anexa 1): Expunerea de motive justifică legea prin salvarea gospodăriilor populației, dar Art. 3 nu le include; lichidarea/falimentul se verifică la o dată trecută diferită în lege (1 februarie 2025) față de Anexa 1 (1 martie 2025), iar Anexa 1 extinde eronat perioada mișcării efectivelor până la 1 decembrie 2026 în loc de 1 februarie 2026.",
+        "Imunitate la executare silită (Art. 1 alin. 8): sumele primite ca ajutor de stat de către societăți comerciale și ferme nu pot fi poprite de creditori, creând un privilegiu atipic față de regimul general al executării silite."
+      ],
+      "blindSpotsCaught": "Textul poartă urme clare de preluare necorelată dintr-o schemă anterioară din 2024: păstrează referința la bugetul MADR pe anul 2024 (Art. 4 alin. 6), fixează un curs valutar din 1 august 2025 (5,0770 lei/euro) pentru plăți până în 2030, citează greșit secțiunea 1.3.3 din Orientările UE (care vizează ameliorarea/registrele genealogice, nu pierderile din boli animale) și verifică falimentul doar la 1 februarie 2025, permițând firmelor intrate ulterior în dificultate financiară să solicite bani publici.",
+      "constitutionalityNote": "Legea prezintă vicii serioase de neconstituționalitate raportat la Art. 1 alin. (5) (calitatea, claritatea și previzibilitatea legii), din cauza contradicțiilor flagrante între durata schemei (2030), plățile anuale (Art. 6), bugetul „pe anul 2024” (Art. 4 alin. 6) și datele necorelate din Anexa 1, precum și față de Art. 138 alin. (5), care impune indicarea unei surse reale de finanțare (bugetul pe 2024 fiind executat și închis). De asemenea, Art. 13 alin. (2) dispune vag că legea „se modifică în mod corespunzător” la cererea Comisiei Europene fără a indica procedura constituțională, iar interdicția de poprire din Art. 1 alin. (8) poate afecta proporționalitatea protecției creanțelor (Art. 44).",
+      "euLawNote": "Proiectul intră direct sub incidența art. 107–108 TFUE și a Orientărilor UE privind ajutoarele de stat în agricultură (JO C 485/22.12.2022). Deși Art. 1 alin. (5) și Art. 13 alin. (1) respectă obligația de notificare și clauza de standstill, schema riscă respingerea la Bruxelles din patru motive: invocă greșit secțiunea 1.3.3 (în loc de secțiunea 1.2.1.3 privind bolile animalelor), permite cumulul nelimitat fără plafon de intensitate (Art. 1 alin. 4), acordă ajutor de funcționare pe capacitatea teoretică fără dovada pierderii și nu exclude întreprinderile aflate în dificultate la data acordării. Directivele (UE) 2018/958 (profesii reglementate) și (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. 4 alin. (1) lit. d), alin. (3) și alin. (6)",
+        "proposalContent": "La art. 4 alin. (1) lit. d), lipsa lichidării/falimentului să fie verificată la data depunerii cererii. La alin. (3), sprijinul să compenseze pierderi reale dovedite, nu locuri teoretice de cazare. La alin. (6), să se elimine trimiterea eronată la bugetul MADR «pe anul 2024» și să se indice clar sursa bugetară reală și plafonul anual.",
+        "argumentation": "Trimiterea la bugetul MADR pe 2024 într-o lege din 2026 încalcă art. 138 alin. (5) și art. 1 alin. (5) din Constituție. Verificarea falimentului la o dată din trecut, plata pe capacitatea teoretică de cazare fără dovada pierderii și cumulul nelimitat contravin regulilor UE de ajutor de stat și vor bloca aprobarea Comisiei Europene.",
+        "otherComments": "Corectați și temeiul UE din art. 1 alin. (3) (secțiunea 1.3.3 nu acoperă pierderile PPA), limitați cumulul la art. 1 alin. (4) împotriva supracompensării și corelați datele greșite din Anexa 1 (01.03.2025 vs. 1 feb 2025; 1 dec 2026 vs. 1 feb 2026). Art. 3 exclude gospodăriile populației, contrar Expunerii de motive."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +174,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:39:55.548Z",
+      "replacedAt": "2026-11-30T18:13:59.248Z",
       "reasons": [
         "metoda"
       ]

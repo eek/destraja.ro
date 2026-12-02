@@ -2,7 +2,7 @@
   "billId": "PL-x 124/2026",
   "slug": "plx-124-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T20:24:12.814Z",
+  "updatedAt": "2026-11-30T23:39:00.705Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 61710,
+      "sourceEndMarker": "SF-A6CFC628",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Păstrarea numelui din căsătorie după divorț fără acordul fostului soț",
+      "verdictShort": "O reformă civilă benignă și utilă, care elimină un blocaj birocratic și conflictual frecvent la divorț, fără riscuri economice sau constituționale majore. Singurele minusuri sunt câteva scăpări minore de tehnică legislativă și absența unei norme tranzitorii exprese.",
+      "initiatorClaim": "Inițiatorii susțin că numele face parte din identitatea personală și nu ar trebui condiționat de acordul fostului soț, propunând recunoașterea dreptului unilateral de a păstra numele din căsătorie și facilitarea divorțului amiabil.",
+      "realityCheck": "Față de vechea reglementare a Codului civil (înainte ca proiectul să devină Legea nr. 57/2026), textul elimină obligația acordului soților asupra numelui și proba „motivelor temeinice” în instanță, permițând divorțul la notar sau la starea civilă chiar fără consens pe nume. În plus, inversează regula implicită: dacă nu se exprimă o opțiune la divorț, fiecare fost soț păstrează automat numele din căsătorie, în loc să revină la cel anterior.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 383 alin. (1) transformă alegerea numelui după divorț într-o manifestare unilaterală de voință (păstrarea numelui din căsătorie sau revenirea la cel anterior), eliminând atât consimțământul celuilalt soț, cât și procedura judiciară a „motivelor temeinice” din vechiul alin. (2).",
+        "Art. 383 alin. (2) schimbă complet regula de default: în lipsa unei alegeri exprese, foștii soți păstrează numele purtat în timpul căsătoriei (anterior, vechiul alin. 3 impunea revenirea automată la numele dinaintea căsătoriei).",
+        "Art. 375 alin. (2) și art. 376 alin. (5) elimină neînțelegerea asupra numelui dintre motivele de respingere a divorțului amiabil la notar sau la ofițerul de stare civilă, degrevând instanțele și reducând costurile birocratice de schimbare a actelor."
+      ],
+      "blindSpotsCaught": "În art. 376 alin. (5) teza a II-a, după eliminarea ipotezei neînțelegerii privind numele, trimiterea la „ofițerul de stare civilă” a rămas orfană, deoarece singura ipoteză păstrată (art. 375 alin. 2 – divorț cu minori) este de competența exclusivă a notarului public. În plus, art. 383 alin. (2) folosește pluralul („Dacă soții nu aleg”), lăsând neexplicitat cazul în care doar unul optează, proiectul nu include norme tranzitorii pentru procesele aflate pe rol și, spre deosebire de modelul olandez citat în expunerea de motive, nu lasă instanței nicio excepție pentru motive grave.",
+      "constitutionalityNote": "Proiectul este în substanță conform cu Constituția României, consolidând dreptul la viață privată și identitate personală (art. 26). Există doar imperfecțiuni minore de calitate a legii sub aspectul clarității și corelării interne (art. 1 alin. 5) la art. 376 alin. (5) (mențiunea reziduală a ofițerului de stare civilă) și art. 383 alin. (2) (formularea la plural). Art. 23 alin. (12) nu este incident, nefiind o reglementare penală.",
+      "euLawNote": "Materia numelui și a efectelor divorțului aparține competenței naționale; proiectul nu afectează concurența și piața unică și nu intră sub incidența Directivei (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) sau a Directivei (UE) 2015/1535 (TRIS, servicii digitale/reguli tehnice). Soluția este aliniată standardelor europene și jurisprudenței CEDO privind art. 8 (dreptul la viață privată și identitate).",
+      "senatForm": {
+        "articleRef": "Art. 376 alin. (5) și art. 383 alin. (2)",
+        "proposalContent": "La art. 376 alin. (5), teza a II-a se elimină sintagma „ofițerul de stare civilă sau, după caz,”, iar la art. 383 alin. (2) textul devine: „Dacă unul dintre soți nu își exprimă opțiunea privind numele după divorț, acesta păstrează numele purtat în timpul căsătoriei.”",
+        "argumentation": "După eliminarea condiției acordului pe nume, art. 376 alin. (5) vizează doar divorțul cu minori (art. 375 alin. 2), unde ofițerul de stare civilă nu are competență. La art. 383 alin. (2), pluralul „soții nu aleg” creează ambiguitate când doar un soț optează (ex. divorț în lipsa pârâtului).",
+        "otherComments": "Este utilă o dispoziție tranzitorie expresă pentru divorțurile aflate deja pe rol la intrarea în vigoare, prevenind practica neunitară. Totodată, comisia poate analiza oportunitatea unei excepții judiciare stricte în cazuri grave de culpă exclusivă sau atingere adusă reputației numelui."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -137,7 +164,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:24:12.814Z",
+      "replacedAt": "2026-11-30T23:39:00.705Z",
       "reasons": [
         "reluare"
       ]

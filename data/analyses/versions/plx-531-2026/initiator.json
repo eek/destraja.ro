@@ -2,7 +2,7 @@
   "billId": "Pl-x 531/2026",
   "slug": "plx-531-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:37:51.298Z",
+  "updatedAt": "2026-11-30T22:44:55.896Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,14 +31,16 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "Împrumut de 544 milioane euro de la Banca Mondială pentru deficit și datoria publică",
     "summaryTlDr": "Lege tehnică de ratificare. Aduce 544 mil. euro pe 18 ani, mai ieftin decât finanțarea obișnuită din piață, pentru deficit și refinanțarea datoriei, fără taxe sau obligații noi pentru oameni ori firme. Singurul punct de vigilență: Guvernul poate modifica ulterior acordul prin simplă hotărâre, fără vot în Parlament.",
     "initiatorClaim": "Inițiatorii spun că România are deficite excesive și nevoi mari de refinanțare a datoriei. Împrumutul BIRD ar aduce costuri mai mici și scadențe mai lungi și ar sprijini reforme fiscale, energetice și de acces la finanțare pentru IMM-uri, deja asumate prin PNRR și planul bugetar-structural 2025–2031.",
     "realityCheck": "Legea ratifică un împrumut de sprijin bugetar (DPL). Banii intră în contul în valută al MF la BNR și acoperă deficitul și datoria în general (art. 2), fără să fie legați de proiecte anume. Reformele din cei doi piloni nu apar în textul legii: sunt condiții ale acordului, majoritatea deja îndeplinite prin alte acte. Costul e variabil (EURIBOR la 6 luni plus o marjă de aproximativ 1,48%), cu rambursarea întregii sume într-o singură tranșă, la 15 februarie 2044. Art. 4 îi permite Guvernului să modifice acordul prin HG, cu condiția să nu crească obligațiile financiare.",
     "affectedGroups": [
-      "Toți cetățenii"
+      "Toți cetățenii",
+      "Contabili & Fiscalitate",
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. 4 alin. (2)",
@@ -50,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 73403,
+      "sourceEndMarker": "SF-24F9D949",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Împrumut de 544 milioane euro de la Banca Mondială pentru acoperirea deficitului",
+      "verdictShort": "Lege tehnică standard care ratifică un împrumut de 544 mil. euro de la BIRD pentru finanțarea deficitului și refinanțarea datoriei publice în condiții de regulă mai avantajoase decât pe piețele comerciale. Riscul direct pentru cetățeni este scăzut, însă depunerea ei ca inițiativă a unor deputați în procedură de urgență și lipsa de transparență privind condițiile de reformă fiscală reprezintă minusuri procedurale reale.",
+      "initiatorClaim": "Inițiatorii arată că împrumutul BIRD de 544 mil. euro ajută statul să finanțeze deficitul bugetar excesiv și să refinanțeze datoria publică pe termen lung (18 ani), la costuri reduse. Împrumutul face parte dintr-o serie de două operațiuni de tip DPL corelate cu reformele din PNRR și Planul bugetar-structural 2025–2031.",
+      "realityCheck": "Cele 4 articole ratifică acordul semnat la Washington la 16 aprilie 2026 și direcționează banii în contul Ministerului Finanțelor la BNR pentru cheltuieli bugetare generale și plata datoriei, cu dobândă variabilă (EURIBOR 6M + ~1,48%) și rambursare într-o singură tranșă în februarie 2044. Deși legea nu introduce direct taxe sau restricții, textul acordului cu țintele concrete de politică fiscală („lărgirea bazei impozabile”) nu apare anexat în proiect, iar art. 4 permite Guvernului să modifice acordul prin hotărâre de Guvern dacă nu cresc obligațiile financiare.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. 1 și Art. 2 ratifică împrumutul BIRD de 544 mil. EUR și alocă sumele direct pentru finanțarea deficitului bugetului de stat și refinanțarea datoriei publice, fără legare de proiecte de investiții punctuale, conform OUG nr. 64/2007.",
+        "Art. 3 și Fișa financiară angajează bugetul la o dobândă variabilă (EURIBOR 6M + marjă indicativă de 1,48%), comision inițial și de angajament de câte 0,25% (cost estimat ~94 mil. lei/an în perioada 2026–2030) și rambursare integrală de tip „bullet” de 544 mil. EUR la 15 februarie 2044.",
+        "Art. 4 alin. (1)–(2) autorizează Guvernul să modifice Acordul prin hotărâre de Guvern fără revenire în Parlament, cu singura limită să nu majoreze obligațiile financiare — clauză uzuală pentru împrumuturile IFI, dar sensibilă în cazul unui DPL care conține angajamente de politici fiscale și energetice.",
+        "Deși este un împrumut pentru politici de dezvoltare (DPL) cu ținte privind lărgirea bazei impozabile, energie și finanțarea IMM-urilor, textul propriu-zis al Acordului și lista concretă de condiționalități lipsesc din documentul supus dezbaterii."
+      ],
+      "blindSpotsCaught": "Deși acordul a fost negociat de Guvern și aprobat de Guvern și Președinte prin Memorandumul nr. 395250/2026, ratificarea a fost introdusă ca „propunere legislativă” de 4 deputați PNL în procedură de urgență (ocolind procedura standard a proiectului de lege guvernamental și consultarea publică din Legea nr. 52/2003). În plus, clauza de adoptare invocă art. 76 alin. (1) din Constituție (lege organică), deși ratificarea unui acord de împrumut fără derogări organice intră în mod obișnuit în categoria legii ordinare (art. 76 alin. 2).",
+      "constitutionalityNote": "Sub aspect procedural, art. 91 alin. (1) din Constituție și Legea nr. 590/2003 prevăd supunerea tratatelor spre ratificare de către Președinte, la propunerea Guvernului; asumarea proiectului ca inițiativă parlamentară a unor deputați reprezintă o deviere de la rigoarea constituțională, chiar dacă există acordul prealabil al Executivului prin memorandum. Pe fond, legea este clară operațional (art. 1 alin. 5), dar absența textului integral al Acordului ca anexă afectează previzibilitatea, iar delegarea de la art. 4 rămâne constituțională doar dacă amendamentele prin HG se limitează la aspecte tehnice fără a altera obligațiile esențiale ratificate de Parlament.",
+      "euLawNote": "Proiectul nu reglementează profesii (Directiva (UE) 2018/958 privind testul de proporționalitate nu este aplicabilă) și nu instituie reguli tehnice sau privind servicii digitale/AI (Directiva (UE) 2015/1535 – TRIS nu este incidentă). Nu afectează concurența sau piața unică și este compatibil cu guvernanța economică europeană (art. 126 TFUE și Planul bugetar-structural 2025–2031, corelat cu PNRR), urmărind finanțarea ajustării deficitului sub 3% din PIB până în 2031; eventualele măsuri ulterioare din Pilonul 2 (energie, IMM) vor trebui însă verificate individual sub aspectul ajutoarelor de stat la adoptare.",
+      "senatForm": {
+        "articleRef": "Art. 4 alin. (1) și (2)",
+        "proposalContent": "Art. 4 - (1) Guvernul, prin MF, poate conveni cu BIRD amendamente tehnice care nu majorează obligațiile financiare și nu adaugă noi condiționalități fiscale ori de politici publice. (2) Amendamentele se aprobă prin HG și se comunică Parlamentului în 15 zile, împreună cu textul consolidat al Acordului și al țintelor de reformă asumate.",
+        "argumentation": "Împrumuturile DPL implică angajamente de politică fiscală și energetică cu impact asupra tuturor contribuabililor. Limitarea amendamentelor prin HG la aspecte tehnice și obligarea Guvernului să informeze Parlamentul asigură controlul democratic, previzibilitatea (art. 1 alin. 5 Constituție) și transparența condiționalităților asumate în numele României.",
+        "otherComments": "Solicităm publicarea integrală a textului Acordului de împrumut și a matricei de politici (Pilonii 1 și 2) în anexa legii, precum și clarificarea temeiului din clauza de adoptare (art. 76 alin. 2 vs. alin. 1 Constituție). Recomandăm ca ratificările viitoare de tratate/împrumuturi să urmeze procedura proiectelor de lege ale Guvernului."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -131,7 +162,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:37:51.298Z",
+      "replacedAt": "2026-11-30T22:44:55.896Z",
       "reasons": [
         "reluare"
       ]

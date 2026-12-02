@@ -2,7 +2,7 @@
   "billId": "PL-x 40/2026",
   "slug": "plx-40-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:48:30.851Z",
+  "updatedAt": "2026-11-30T17:13:34.188Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "66e4b5f15f04e539"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Fonduri UE: datorii calculate prin extrapolare pentru beneficiari și excluderi rapide din conturi",
     "summaryTlDr": "Partea despre conturile anuale e tehnică și cerută de calendarul UE. Problema e noul art. 21^1: beneficiarii pot primi datorii calculate statistic pentru cheltuieli neverificate. Legea nu conține regula de calcul și nu le dă explicit dreptul la proba contrară. Ordonanța se aplică deja din 24.12.2025.",
@@ -39,9 +39,9 @@
     "realityCheck": "Art. 19 alin. (21)–(21^5) obligă autoritățile, direct prin lege, să excludă definitiv din conturi suma care aduce rata de eroare la cel mult 2%. Sumele excluse rămân cheltuială definitivă a bugetului de stat, iar costul nu e estimat: secțiunea 4 a fișei e goală. Art. 21^1 adaugă la titlul de creanță, odată confirmată o eroare individuală, o sumă extrapolată statistic la toată cererea de rambursare, deși expunerea de motive admite că actul de control nu poate arăta motive de fapt pentru ea. În textul vizibil nimic nu cere comunicarea metodei de eșantionare, nu permite beneficiarului să dovedească regularitatea restului cheltuielilor și nu împiedică imputarea aceleiași erori atât din verificarea AM, cât și din auditul AA.",
     "affectedGroups": [
       "IMM & Antreprenori",
+      "Contabili & Fiscalitate",
       "Sănătate & Educație",
-      "Justiție & Drepturi Civile",
-      "Contabili & Fiscalitate"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. 21^1 OUG 66/2011 (pct. 4 din OUG 86/2025)",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 85951,
+      "sourceEndMarker": "SF-491CFE55",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Corecții pe fonduri UE: decertificare fără HG și imputare statistică beneficiarilor",
+      "verdictShort": "Deși deblochează justificat raportarea conturilor către Comisia Europeană, proiectul permite sancționarea beneficiarilor de fonduri UE prin calcule statistice extrapolate pe cheltuieli neverificate și conține o eroare gravă de redactare (aprobă OUG nr. 82/2025 în loc de 86/2025).",
+      "initiatorClaim": "Guvernul susține că modificarea OUG nr. 66/2011 este urgentă pentru a respecta termenul european de 15 februarie privind transmiterea conturilor anuale cu o rată de eroare sub 2% (Regulamentul UE 2021/1060) și pentru a permite recuperarea erorilor extrapolate în proiectele cu foarte mulți beneficiari.",
+      "realityCheck": "OUG nr. 86/2025 (deja în vigoare din 24.12.2025 și supusă acum aprobării Parlamentului) elimină cerința anterioară de a adopta o Hotărâre de Guvern pentru excluderea definitivă a sumelor neconforme și trece aceste pierderi automat drept cheltuială definitivă a bugetului de stat, fără fișă financiară. Mai grav, art. 21^1 derogă de la garanțiile art. 18 alin. (1) și art. 21 pentru a imputa beneficiarilor, prin titlu de creanță, și „eroarea extrapolată” – o sumă estimată statistic pentru cheltuieli neverificate, fără a le oferi dreptul expres de a solicita verificarea integrală pentru a răsturna prezumția.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Articolul unic al proiectului de lege de aprobare conține o eroare materială flagrantă: aprobă „OUG nr. 82/2025”, deși titlul proiectului și textul ordonanței anexate vizează OUG nr. 86/2025.",
+        "Art. 21^1 (nou introdus în OUG nr. 66/2011) derogă expres de la art. 18 alin. (1) și art. 21 și permite autorităților să includă în titlul de creanță împotriva beneficiarului atât neregula individuală, cât și „eroarea extrapolată” statistic, fără a reglementa în lege metodologia, pragurile sau dreptul beneficiarului de a cere verificarea exhaustivă.",
+        "Art. 19 alin. (21) și alin. (21^1)-(21^4) elimină condiția anterioară a adoptării unei Hotărâri de Guvern pentru decertificarea sumelor necesare scăderii ratei de eroare sub 2% și stabilesc că aceste sume rămân cheltuială definitivă a bugetului de stat, fără o evaluare financiară prealabilă (Secțiunea 4 a Expunerii de motive este necompletată).",
+        "Art. 19 alin. (21^3) obligă autoritățile de management, atunci când Autoritatea de Audit constată erori sistemice, să identifice situațiile similare din cheltuielile neauditate și să le reverifice pentru emiterea de titluri de creanță individualizate."
+      ],
+      "blindSpotsCaught": "În Articolul unic al legii de aprobare scrie greșit „OUG nr. 82/2025” în loc de „OUG nr. 86/2025”, iar în copia depusă a ordonanței textul art. 21^1 este trunchiat la final („și suma”). În plus, Expunerea de motive recunoaște explicit că pentru eroarea extrapolată „nu este posibil” să fie precizate motivele de fapt și temeiul de drept în actul de control, iar la Secțiunea 5.3 declară absurd că proiectul „nu se referă” la conformitatea cu legislația UE, deși transpune operativ obligații din Regulamentul (UE) 2021/1060.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase sub aspectul art. 1 alin. (5) din Constituție (calitatea și claritatea legii), atât din cauza erorii „82/2025 vs. 86/2025” din Articolul unic, cât și prin lipsa criteriilor clare și a procedurii de contestare în art. 21^1. Imputarea unei creanțe bugetare pe bază de extrapolare statistică fără motivare individuală și fără drept expres la contraprobă vulnerabilizează dreptul la apărare, accesul efectiv la justiție și dreptul de proprietate (art. 21, art. 24, art. 44 și art. 52). Trecerea automată a sumelor excluse pe cheltuiala bugetului de stat fără fișă financiară tensionează art. 138 alin. (5), iar urgența din art. 115 alin. (4), deși justificată pentru art. 19 (termenul de 15 februarie), este slab fundamentată pentru art. 21^1.",
+      "euLawNote": "Modificările de la art. 19 alin. (21)-(21^5) sunt conforme și necesare în raport cu art. 98 alin. (5) și alin. (6) lit. c) din Regulamentul (UE) 2021/1060 pentru admisibilitatea conturilor anuale și evitarea blocării plăților UE. Totuși, transpunerea „erorii extrapolate” (din Regulamentul delegat UE 2023/67, conceput pentru audit și gestiune financiară la nivel de program) direct în titluri de creanță împotriva beneficiarilor, fără garanția răsturnării prezumției statistice, riscă să contravină principiului proporționalității și art. 41/47 din Carta Drepturilor Fundamentale a UE. Directivele (UE) 2018/958 (profesii reglementate) și (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. unic lege și pct. 4 OUG (art. 21^1)",
+        "proposalContent": "1. La Art. unic, „nr. 82/2025” se înlocuiește cu „nr. 86/2025”. 2. La art. 21^1 din OUG 66/2011 se adaugă: „Eroarea extrapolată se motivează prin indicarea metodologiei și a datelor de calcul. Beneficiarul poate solicita, în termen de 15 zile, verificarea exhaustivă a cheltuielilor neauditate pentru a înlătura prezumția statistică.”",
+        "argumentation": "Art. unic conține o eroare materială gravă (aprobă OUG 82/2025 în loc de 86/2025), contrară art. 1 alin. (5) Constituție. Imputarea „erorii extrapolate” fără motivarea calculului și fără dreptul la contraprobă afectează dreptul la apărare, accesul efectiv la justiție și proprietatea beneficiarilor (art. 21, 24 și 44 din Constituție).",
+        "otherComments": "Atenție: în forma depusă a OUG 86/2025, textul art. 21^1 este trunchiat la final („și suma”), impunându-se verificarea cu Monitorul Oficial. Recomandăm și obligarea Guvernului să publice anual sumele trecute pe cheltuiala bugetului de stat prin art. 19 alin. (21^4), întrucât eliminarea HG-ului de decertificare reduce transparența bugetară."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +176,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:48:30.851Z",
+      "replacedAt": "2026-11-30T17:13:34.188Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 501/2026",
   "slug": "plx-501-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:24:10.701Z",
+  "updatedAt": "2026-11-30T19:00:41.729Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Bani de la stat pentru fermele de porci, pentru scumpirile din 2026",
     "summaryTlDr": "Ajutor util pentru fermele de porci autorizate. Plafonul de 50.000 € pe firmă avantajează fermele mici și mijlocii. Forma inițiatorului are însă greșeli copiate din alte scheme: bugetul e scris în „mii lei”, iar formularul cere coduri CAEN pentru bovine. Are și o capcană: cine rămâne fără porci din cauza pestei porcine poate fi obligat să dea banii înapoi cu penalități.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 73954,
+      "sourceEndMarker": "SF-BED1B38E",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Ajutor de stat pentru crescătorii de porci în 2026, dar cu erori grave de copy-paste în plafon și formulare",
+      "verdictShort": "Măsura de sprijin pentru fermele de porci are un scop legitim și e notificată la Comisia Europeană, dar textul conține erori normative majore de copy-paste care îi pot bloca aplicarea. Plafonul în lei e scris greșit de 1.000 de ori mai mare (58,8 miliarde lei în loc de 58,8 milioane), iar formularul oficial impune crescătorilor de porci coduri CAEN de bovine.",
+      "initiatorClaim": "Inițiatorii vor să instituie o schemă temporară de ajutor de stat în 2026, în baza cadrului UE pentru criza din Orientul Mijlociu, pentru a compensa parțial pierderile crescătorilor de suine generate de scumpirea combustibililor, îngrășămintelor și furajelor.",
+      "realityCheck": "Legea acordă prin APIA subvenții de 11,9 euro/loc pentru porc gras și 13,7 euro/loc pentru animale de reproducție (plafon 50.000 euro/fermă), protejate de poprire, cu verificarea activității în ianuarie 2027 și recuperare prin ANAF în caz de neeligibilitate. Însă neglijența de redactare creează blocaje juridice directe: plafonul bugetar din Art. 5 alin. (3) este umflat prin sintagma «mii lei» la 58,8 miliarde lei, iar Anexa nr. 1 (parte integrantă din lege) cere coduri CAEN de bovine și un document din viitor la depunerea cererii.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Eroare de 1.000x la plafonul bugetar (Art. 5 alin. 3): legea prevede «58.800.373,436 mii lei» (58,8 miliarde lei), deși echivalentul celor 11.540.120 euro la cursul de 5,0953 lei/euro (Art. 5 alin. 5) este 58.800.373,436 lei (58,8 milioane lei). Eroarea viciază mecanismul de reducere proporțională de la Art. 9 alin. (3).",
+        "Coduri CAEN de bovine impuse fermelor de porci (Anexa nr. 1, nota de subsol 2): formularul de cerere, obligatoriu conform Art. 16, obligă solicitanții să completeze CAEN 0141 (bovine lapte), 0142 (alte bovine) sau 0150 (ferme mixte), omițând CAEN 0146 (creșterea porcinelor).",
+        "Document imposibil de depus la termen (Anexa nr. 1, Secțiunea IV, pct. 4 vs. Art. 8 alin. 1): anexa cere atașarea la cererea depusă în 2026 a «mișcării cumulate a efectivelor pentru 1 martie - 31 decembrie 2026», contrazicând Art. 8 alin. (1), care prevede depunerea acestui document abia până la finalul lunii ianuarie 2027.",
+        "Imunitate totală la poprire (Art. 1 alin. 8): sumele încasate nu pot fi poprite în procedurile de executare silită, protejând continuitatea fermelor, dar limitând recuperarea creanțelor de către creditori (furnizori, salariați sau stat)."
+      ],
+      "blindSpotsCaught": "Pe lângă eroarea de «mii lei» și copierea notei de subsol CAEN dintr-o schemă pentru bovine, Art. 1 alin. (3) cere încadrarea cumulului cu ajutoarele de minimis în pragul de 50.000 euro, dar Art. 1 alin. (4) și declarația din Anexa nr. 1 verifică doar sumele primite pe secțiunea 2.1 din Cadrul temporar UE. De asemenea, formula de calcul din Anexa nr. 2 pentru coloana 13 apare trunchiată («13=1 25, 953» în loc de «13=12*5,0953»), iar Expunerea de motive invocă și costul îngrășămintelor, deși Art. 1 alin. (1) menționează doar combustibilii.",
+      "constitutionalityNote": "Principala vulnerabilitate privește Art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), afectat sever de contradicția internă a plafonului financiar (58,8 miliarde lei vs. 11,54 milioane euro) și de cerințele contradictorii din Anexa nr. 1 (coduri CAEN de bovine și documente aferente întregului an 2026 cerute anticipat). În plus, Art. 15 alin. (2) («prevederile prezentei legi se modifică în mod corespunzător» la cererea CE) este lipsit de eficiență juridică proprie, o lege putând fi modificată doar printr-un act normativ de rang egal, iar adoptarea ca lege organică (art. 76 alin. 1) depășește domeniul obișnuit al unei scheme de ajutor de stat. Sursa de finanțare respectă formal Art. 138 alin. (5) prin trimiterea la bugetul aprobat al MADR (Art. 5 alin. 4).",
+      "euLawNote": "Proiectul respectă mecanismul art. 108 alin. (3) TFUE (clauza de standstill): schema se notifică Comisiei Europene (Art. 1 alin. 5), iar obligația de plată se naște abia la primirea deciziei de autorizare (Art. 15 alin. 1). Este aliniat la Cadrul temporar UE C(2026) 2947 final (plafon 50.000 euro/întreprindere, transparență peste 10.000 euro la Art. 12 alin. 3, arhivare 10 ani fiscali). Nu intră sub incidența Directivei (UE) 2018/958 (profesii reglementate) sau a Directivei (UE) 2015/1535 (TRIS). Totuși, necorelările din Art. 5 alin. (3) și Anexa nr. 1 pot genera solicitări de clarificare și întârzieri din partea Comisiei Europene.",
+      "senatForm": {
+        "articleRef": "Art. 5 alin. (3) și Anexa nr. 1",
+        "proposalContent": "La Art. 5 alin. (3), «58.800.373,436 mii lei» se înlocuiește cu «58.800.373,436 lei» (sau «58.800,373 mii lei»). La Anexa nr. 1, nota 2 (Cod CAEN), se înlocuiesc codurile de bovine (0141, 0142) cu «CAEN 0146 - Creșterea porcinelor» și se elimină pct. 4 din Secțiunea IV.",
+        "argumentation": "La 5,0953 lei/euro, 11.540.120 euro înseamnă 58,8 mil. lei, nu 58,8 mld. lei («mii lei» e o eroare de 1.000x). Nota 2 din Anexa 1 impune crescătorilor de porci coduri CAEN de bovine, excluzând CAEN 0146. Pct. 4 din Secțiunea IV cere în 2026 situația efectivelor până la 31 dec. 2026, contrazicând Art. 8 alin. (1) (termen ianuarie 2027).",
+        "otherComments": "Se impune și corelarea Art. 1 alin. (3)-(4) cu Anexa nr. 1 privind cumulul ajutoarelor de minimis, corectarea formulei coloanei 13 din Anexa nr. 2 (13=12*5,0953) și clarificarea Art. 15 alin. (2), întrucât o lege nu se poate modifica automat fără un nou act normativ."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +172,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:24:10.701Z",
+      "replacedAt": "2026-11-30T19:00:41.729Z",
       "reasons": [
         "metoda"
       ]

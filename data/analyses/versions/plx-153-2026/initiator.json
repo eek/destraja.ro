@@ -2,7 +2,7 @@
   "billId": "PL-x 153/2026",
   "slug": "plx-153-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:49:25.521Z",
+  "updatedAt": "2026-11-30T22:59:09.733Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,8 +39,9 @@
     "realityCheck": "Forma inițiatorului face două lucruri. Adaugă litera g) în lista serviciilor de telemedicină de la art. 30^1 alin. (6) și definește serviciul: consult, evaluare funcțională, terapie, educare și monitorizare la distanță, acordate la indicația medicului de medicină fizică și de reabilitare sau de balneologie, în colaborare cu fizioterapeuți, dieteticieni, psihologi, logopezi și terapeuți ocupaționali. Textul nu reglementează consimțământul, dosarul electronic sau decontarea, deși expunerea de motive le anunță; acestea depind de normele aprobate prin HG și de contractul-cadru. Efectul secundar este că indicația obligatorie de la medicul de recuperare poate îngusta regula generală din alin. (3), după care orice profesionist din sănătate poate acorda servicii de telemedicină, iar în zonele rurale vizate de lege tocmai acești medici lipsesc.",
     "affectedGroups": [
       "Sănătate & Educație",
-      "IMM & Antreprenori",
-      "IT & AI"
+      "IT & AI",
+      "Toți cetățenii",
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. II – art. 30^12 din Legea nr. 95/2006",
@@ -52,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 62769,
+      "sourceEndMarker": "SF-9C4A431B",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Recuperarea medicală la distanță intră oficial în telemedicină",
+      "verdictShort": "Inițiativă utilă și benignă, care recunoaște legal recuperarea medicală la distanță (telerecuperarea, adoptată ulterior ca «telereabilitarea» prin Legea nr. 138/2026) în Legea sănătății, fără taxe, sancțiuni sau restricții abuzive. Principala slăbiciune este că forma inițiatorului e mult mai sumară decât promite expunerea de motive și lasă detaliile esențiale în seama normelor Guvernului.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul introduce telerecuperarea în Legea nr. 95/2006 pentru a crește accesul pacienților vulnerabili sau din zone rurale la reabilitare medicală, reglementând condițiile de furnizare, consimțământul, integrarea în dosarul electronic de sănătate (DES) și decontarea prin CNAS fără creșterea bugetului.",
+      "realityCheck": "În realitate, forma inițiatorului are doar 3 articole: adaugă lit. g) «Telerecuperarea» la art. 30^1 alin. (6) (care anterior acoperea 6 tipuri de telemedicină și care, în forma promulgată ca Legea nr. 138/2026, a fost corectată în «telereabilitarea»), definește serviciul la art. 30^12 și mandatează Ministerul Sănătății să elaboreze norme prin HG în 30 de zile. Textul vizibil nu reglementează efectiv integrarea în DES, consimțământul specific sau decontarea CNAS, lăsând aplicarea practică pe seama legislației generale și a normelor secundare; în plus, restrânge indicația medicală doar la specialiștii în medicină fizică și de recuperare / balneologie.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "IT & AI",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Decalaj între expunerea de motive și textul de lege: fișa oficială și expunerea de motive promit reguli privind consimțământul informat, responsabilitățile profesionale, integrarea în DES și decontarea CNAS, dar articolele I–III din forma inițiatorului se limitează la definiție și la o trimitere de 30 de zile către norme aprobate prin HG.",
+        "Limitarea medicilor care pot indica serviciul: Art. II (art. 30^12) prevede că serviciile sunt furnizate strict la indicația medicului specialist în medicină fizică și de recuperare, respectiv medicină fizică și balneologie, în colaborare cu o listă închisă de profesioniști (fizioterapeuți, dieteticieni, psihologi, logopezi, specialiști în terapie ocupațională), ceea ce poate exclude alți specialiști relevanți (ex. neurologi, ortopezi).",
+        "Viciu de redactare și corecție parlamentară ulterioară: forma inițiatorului conține inconsecvențe terminologice («telerecuperare» vs. «medicină fizică și de reabilitare» vs. «medicină fizică și de recuperare / balneologie») și greșeli gramaticale; forma consolidată a Legii nr. 95/2006 arată că Legea nr. 138/2026 (în vigoare din 16.07.2026) a înlocuit deja la art. 30^1 alin. (6) lit. g) termenul cu «telereabilitarea»."
+      ],
+      "blindSpotsCaught": "În textul extras din forma inițiatorului, imediat după art. 30^12 apare un fragment corupt de OCR («(1) 证明: H₂ ...»), indicând că un posibil alineat sau o notă din scanul original nu a fost recunoscut corect la digitizare. Totodată, Art. III creează un termen separat de 30 de zile pentru un HG cu norme metodologice, deși art. 30^1 alin. (7) din Legea nr. 95/2006 trimite deja la normele unitare de aplicare a telemedicinei; dacă aceste norme vor impune standarde tehnice obligatorii platformelor digitale sau dispozitivelor conectate, vor trebui verificate obligațiile de notificare UE.",
+      "constitutionalityNote": "Proiectul este compatibil în esență cu art. 34 din Constituție (dreptul la ocrotirea sănătății), facilitând accesul la îngrijiri pentru pacienții cu mobilitate redusă sau din zone izolate. Pe art. 1 alin. (5) (calitatea și previzibilitatea legii), forma inițiatorului prezintă deficiențe tehnice minore: inconsecvențe de terminologie medicală, greșeli de redactare și o delegare foarte largă către Guvern (Art. III) fără criterii clare în lege pentru aspectele enunțate în expunerea de motive; garanțiile generale de securitate a datelor din art. 30^1 alin. (2) și (5) rămân însă aplicabile.",
+      "euLawNote": "Pe Directiva (UE) 2018/958 (testul de proporționalitate), rezervarea indicației telerecuperării exclusiv pentru două specialități medicale și delimitarea profesioniștilor colaboratori trebuie să rămână proporționale cu siguranța pacientului și să nu creeze bariere nejustificate față de alți profesioniști reglementați. Pe Directiva (UE) 2015/1535 (TRIS), simpla recunoaștere a serviciului în lege nu impune bariere tehnice, însă normele metodologice elaborate prin HG potrivit Art. III ar putea intra sub incidența notificării TRIS dacă stabilesc cerințe tehnice obligatorii pentru aplicații, platforme video sau servicii ale societății informaționale. Prelucrarea datelor medicale rămâne guvernată direct de GDPR (Regulamentul UE 2016/679).",
+      "senatForm": {
+        "articleRef": "Art. I, Art. II (art. 30^12) și Art. III",
+        "proposalContent": "Înlocuirea termenului «telerecuperare» cu «telereabilitare», corelarea specialității «medicină fizică și de reabilitare» și prevederea expresă în Art. III a modificării HG-ului existent privind telemedicina (pentru consimțământ, integrare DES, securitate date și decontare CNAS), fără a exclude indicația altor medici specialiști relevanți.",
+        "argumentation": "Textul inițiatorului folosește denumiri inconsecvente ale specialității și omite regulile promise în expunerea de motive (consimțământ, DES, decontare CNAS). Modificarea directă a normelor de telemedicină existente evită reglementări paralele, iar extinderea indicației medicale asigură accesul proporțional al pacienților (art. 1 alin. 5 și art. 34 Constituție).",
+        "otherComments": "Notă: proiectul este deja adoptat ca Legea nr. 138/2026 (care a corectat termenul în «telereabilitare» în art. 30^1 alin. 6 lit. g). Propunerile rămân relevante pentru elaborarea normelor metodologice (HG) și pentru eventualele corecții de aplicare, inclusiv evaluarea notificării TRIS (Dir. UE 2015/1535) dacă normele impun cerințe tehnice platformelor digitale."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +170,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:49:25.521Z",
+      "replacedAt": "2026-11-30T22:59:09.733Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 524/2026",
   "slug": "plx-524-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:16:10.391Z",
+  "updatedAt": "2026-11-30T17:43:36.392Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "57be77514e7acd42"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Trepte noi de carieră pentru funcționarii publici și reguli de funcționar pentru contractualii din instituții",
     "summaryTlDr": "Reformă tehnică, cerută de PNRR, în mare parte utilă. Deschide trei trepte de carieră peste gradul superior, plafonate la 20% din posturi, și aduce personalul contractual din instituții sub reguli de integritate și răspundere. Riscul este că accesul la noile trepte trece printr-o notă dată de șeful direct, iar regimul disciplinar al contractualilor e scris vag și pe jumătate împrumutat de la funcționari.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 108522,
+      "sourceEndMarker": "SF-981DDAD3",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Reforma angajaților din administrație: trepte noi de promovare și reguli de funcționari extinse la contractuali",
+      "verdictShort": "Deși proiectul răspunde unui jalon PNRR necesar pentru profesionalizarea resurselor umane, aplică mecanic obligații, comisii disciplinare și incompatibilități dure personalului contractual fără a-i oferi stabilitatea funcționarilor publici. În plus, noile trepte de promovare pentru funcționari introduc un filtru subiectiv al șefului ierarhic și conțin contradicții serioase de redactare.",
+      "initiatorClaim": "Inițiatorul susține că legea îndeplinește Jalonul 418 din PNRR, introduce un management unitar bazat pe competențe și meritocrație prin ANFP, elimină suprapunerile de funcții și deblochează cariera celor 76% dintre funcționarii publici plafonați în gradul superior.",
+      "realityCheck": "În practică, art. 550 din forma inițiatorului extinde la tot personalul contractual (medici, IT-iști, tehnicieni, suport — care nu exercită putere publică) regimul sever de incompatibilități al funcționarilor publici din Legea 161/2003, eroare atât de gravă încât Parlamentul a fost nevoit să abroge art. 550 alin. (2)-(6) la o lună după intrarea în vigoare a Legii 165/2026 (prin Legea 186/2026). Noile grade „superior nivel 2–4” (plafonate la 20%, respectiv 8% din posturi) păstrează bariere rigide de vechime de câte 3 ani, contrar expunerii de motive, și condiționează accesul la examen de nota maximă 5/5 dată de șef pe o singură competență. Atenție: din PDF-ul de 113 pagini au fost extrase doar primele 40 (Art. I pct. 1–37), astfel că anexele 12–13 și dispozițiile tranzitorii finale nu au putut fi auditate complet.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Extindere disproporționată a incompatibilităților și a răspunderii la personalul contractual (art. 549¹, 550, 553¹–553³): contractualii primesc îndatoririle funcționarilor, răspunderea solidară cu instituția pentru daune (art. 553¹), comisiile de disciplină din Anexa 7 (art. 553²) și incompatibilitățile din art. 94–97 ale Legii 161/2003 (art. 550 alin. 6), deși nu au stabilitatea funcției publice; ulterior adoptării ca Legea 165/2026, art. 550 alin. (2)–(6) au fost deja abrogate prin Legea 186/2026.",
+        "Trei noi trepte de „grad superior” pentru funcționarii clasa I cu filtru subiectiv (art. 393 alin. 2–9, art. 478 alin. 5–6, art. 479 alin. 1¹–1⁵ și 3): se introduc nivelurile superior 2, 3 și 4 (maxim 20% cumulat și 8% pentru nivelul 4 din totalul posturilor), accesibile doar după minimum 3 ani vechime în fiecare nivel (și 1 an în instituție pentru nivelul 2) și numai cu nota maximă 5/5 la o competență generală evaluată de șef.",
+        "Uniformizare utilă, dar cu vid legislativ pentru personalul suport (art. 392, art. 401 alin. 5, art. 539): se elimină funcția redundantă de „expert” (rămâne „consilier”), se extinde rolul ANFP asupra personalului contractual și se adaugă incompatibilitatea definitivă drept cauză de eliberare a administratorului public (art. 244 alin. 8 lit. c¹), însă art. 539 alin. (2) lit. e) definește personalul suport doar cu diplomă de bacalaureat, lăsând lucrătorii necalificați/cu studii profesionale în afara clasificării.",
+        "Extinderea cadrelor de competențe și amânarea aplicării (art. 478 alin. 2¹, art. 505 alin. 11–12, art. 506 alin. 8², art. 554¹, art. 597): verificarea competențelor specifice devine regulă la promovare, detașare și transfer (cu excepție în același domeniu funcțional), intră în vigoare la 1 ianuarie 2027 pentru administrația locală, iar regulile noi de concurs din Anexa 12 sunt amânate până la 1 ianuarie 2029 (31 decembrie 2030 în legea adoptată)."
+      ],
+      "blindSpotsCaught": "1) Chichița de arbitrar din art. 479 alin. (1¹)–(1⁴): pentru a putea da examenul de promovare în noile trepte superior 2–4 (limitate la 20%/8% din posturi), funcționarul trebuie notat cu 5/5 la o competență generală aleasă împreună cu evaluatorul, dar această notă NU intră în calculul calificativului anual final (alin. 1⁴) — transformând-o într-un buton discreționar al șefului pentru a bloca sau favoriza candidați. 2) Contradicție flagrantă în art. 539: alin. (2) lit. e) afirmă că personalului suport „nu i se aplică prevederile prezentului cod”, dar alin. (9) îi aplică expres art. 557–560. 3) Erori tehnice în art. 17 din Anexa nr. 8 (lipsește lit. a) din introducere, iar competența „Comunicare” pentru principal/superior figurează ca „operațional” în tabelul I și „extins” în tabelul II). 4) Restul de 73 de pagini neextrase (anexele 12–13 și normele tranzitorii) pot conține derogări sau impact bugetar nevizibil în fragmentul analizat.",
+      "constitutionalityNote": "Probleme serioase față de art. 41 și art. 53 din Constituție (dreptul la muncă și proporționalitatea restrângerii): aplicarea nediferențiată a incompatibilităților funcționarilor publici (art. 550 alin. 6) tuturor angajaților contractuali care nu exercită putere publică (art. 541) restrânge excesiv libertatea muncii și activitatea profesională secundară (viciu confirmat de abrogarea rapidă prin Legea 186/2026). Vulnerabilități față de art. 1 alin. (5) (claritatea și previzibilitatea legii): contradicția directă dintre art. 539 alin. (2) lit. e) și alin. (9), excluderea involuntară a personalului suport fără bacalaureat, referirea ambiguă din art. 554¹ alin. (1) la statutele speciale și inconsistențele din Anexa nr. 8. Asimetria juridică din art. 549¹ și art. 553¹–553³ ridică și semne de întrebare privind art. 16 (egalitatea), întrucât impune contractualilor regimul de obligații și răspundere al funcționarilor fără garanțiile de stabilitate aferente.",
+      "euLawNote": "Proiectul transpune angajamentul României din PNRR, Componenta 14, Reforma R3, Jalonul 418 (Decizia de punere în aplicare a Consiliului din 17 noiembrie 2025). Directiva (UE) 2015/1535 (TRIS) nu este incidentă, nefiind reglementate servicii ale societății informaționale, standarde tehnice sau sisteme AI. Directiva (UE) 2018/958 privind testul de proporționalitate nu se aplică direct organizării interne a funcției publice, dar art. 550 alin. (6) afectează indirect exercitarea în paralel a profesiilor reglementate (medici, psihologi, proiectanți angajați contractual) fără o analiză de proporționalitate. Nu introduce taxe ori bariere concurențiale pentru IMM-uri, dar rigidizarea statutului personalului contractual scade atractivitatea sectorului public pentru specialiștii de pe piața muncii.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 21 (art. 550 alin. (2)-(6))",
+        "proposalContent": "Eliminarea alin. (2)-(6) ale art. 550 sau restrângerea aplicării incompatibilităților din art. 94-97 ale Legii nr. 161/2003 exclusiv la personalul contractual cu funcții de conducere, contract de management (ex. administrator public) ori din cabinetele demnitarilor, excluzând personalul contractual de execuție și suport.",
+        "argumentation": "Extinderea automată a incompatibilităților funcționarilor publici la tot personalul contractual (care nu exercită putere publică conform art. 541) încalcă disproporționat dreptul la muncă (art. 41 și 53 Constituție) și blochează atragerea specialiștilor (IT, medici, tehnicieni). Regimul sever trebuie limitat la funcțiile cu rol decizional sau de influență.",
+        "otherComments": "Corectați și art. 539 alin. (2) lit. e) (exclude lucrătorii suport fără bacalaureat și contrazice alin. (9)) și art. 479 alin. (1^1)-(1^3) (filtrarea promovării prin nota 5/5 acordată subiectiv de șef favorizează arbitrarul). Notă: legea a fost adoptată ca Legea 165/2026, iar art. 550 alin. (2)-(6) au fost deja abrogate ulterior prin Legea 186/2026."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +177,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:16:10.391Z",
+      "replacedAt": "2026-11-30T17:43:36.392Z",
       "reasons": [
         "metoda"
       ]

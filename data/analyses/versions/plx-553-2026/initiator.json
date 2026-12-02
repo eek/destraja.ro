@@ -2,7 +2,7 @@
   "billId": "PL-x 553/2026",
   "slug": "plx-553-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:08:15.875Z",
+  "updatedAt": "2026-11-30T19:44:59.248Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "O singură aplicație a statului pentru servicii publice online, fără acte cerute de două ori",
     "summaryTlDr": "Lege utilă pentru cetățeni: promite servicii publice rezolvate complet online, interzice instituțiilor să ceară acte pe care statul le are deja și îți arată cine ți-a accesat datele. Problemele sunt la execuție: amenzi aplicate de Poliție șefilor de instituții după reguli neclare, un calendar lăsat pe seama Guvernului și nicio estimare a costului.",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 74324,
+      "sourceEndMarker": "SF-866ADF80",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Aplicația Mobilă Unică a statului: idee bună pentru cetățeni, dar cu reguli neclare și amenzi date de Poliție",
+      "verdictShort": "Proiectul urmărește un obiectiv legitim și util (servicii digitale complete, principiu „doar o singură dată” și acces voluntar), fără să impună obligații cetățenilor. Totuși, are vicii serioase de redactare și guvernanță — de la amenzi aplicate de Poliția Română pentru chestiuni de arhitectură IT, până la auto-auditarea ADR și un vid de norme metodologice.",
+      "initiatorClaim": "Inițiatorii vor să transforme digitalizarea într-o obligație reală a administrației, creând Aplicația Mobilă Unică (AMU) și un portal web unitar care oferă servicii complete cap-coadă, organizate pe evenimente de viață, eliminând cererea repetată de documente și risipa bugetară pe sisteme paralele.",
+      "realityCheck": "În practică, legea nu conține standardele tehnice sau calendarul de digitalizare, delegând totul către o hotărâre de Guvern adoptată abia la 60 de zile după intrarea în vigoare. În același timp, instituie amenzi de 10.000–20.000 lei pentru șefii instituțiilor pe interdicții formulate vag (excepții „aprobate potrivit legii”, fără a spune de cine) și pune ofițerii și agenții Poliției Române să constate abateri de interoperabilitate IT.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Competență absurdă de sancționare (Art. 21 alin. 1–2): ofițerii și agenții Poliției Române sunt desemnați să constate și să amendeze cu 10.000–20.000 lei conducătorii entităților publice pentru duplicarea sistemelor IT (Art. 8), nerespectarea principiului „only once” (Art. 9 alin. 2) sau neoperaționalizarea AMU în 12 luni (Art. 17 alin. 4, obligație care privește doar ADR, nu toți conducătorii de instituții).",
+        "Interdicție imprevizibilă de achiziții/dezvoltări IT (Art. 8 alin. 2): interzice instituțiilor dezvoltarea sau utilizarea de sisteme care dublează platformele transversale, cu excepția situațiilor „justificate tehnic sau operațional, aprobate potrivit legii”, fără ca proiectul să indice autoritatea care acordă aprobarea sau procedura.",
+        "Conflict de interese în audit și confuzie instituțională (Art. 18 și Art. 19 alin. 2–3): ADR operează infrastructura digitală națională și tot ADR face anual auditul de conformitate al acesteia (auto-audit); în plus, textul atribuie monitorizare cibernetică „Serviciului Român de Telecomunicații Speciale” (denumire legală greșită pentru STS) fără a clarifica raportul cu DNSC pe OUG 155/2024.",
+        "Vid normativ la intrarea în vigoare (Art. 22): legea intră în vigoare la 180 de zile de la publicare, dar Guvernul are 60 de zile de la intrarea în vigoare pentru a adopta normele metodologice — lăsând 2 luni în care obligațiile și contravențiile sunt în vigoare fără regulile tehnice de aplicare.",
+        "Garanții pozitive, dar incomplete pentru utilizatori (Art. 5 și Art. 16): utilizarea AMU este strict voluntară, fără eliminarea ghișeelor (Art. 5), iar jurnalul electronic al accesărilor datelor personale (Art. 16) crește transparența, însă nu prevede nicio excepție legală pentru accesările din anchete penale sau securitate națională."
+      ],
+      "blindSpotsCaught": "Proiectul ignoră corelarea cu portofelul european de identitate digitală (EUDI Wallet, obligatoriu prin Regulamentul eIDAS 2.0), riscând dezvoltarea în paralel a unei aplicații naționale nealiniate. De asemenea, lipsa excepțiilor din Art. 16 ar putea obliga afișarea în jurnalul cetățeanului a verificărilor efectuate în dosare penale confidențiale, iar Art. 22 creează un decalaj de 60 de zile între intrarea în vigoare a sancțiunilor și adoptarea normelor metodologice.",
+      "constitutionalityNote": "Există riscuri serioase pe Art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii), deoarece Art. 21 sancționează contravențional încălcarea Art. 8 alin. (2) fără definirea procedurii de avizare a excepțiilor și impută generic conducătorilor de entități publice termenul de operaționalizare al AMU (Art. 17 alin. 4), aplicând sancțiuni înainte de apariția normelor metodologice. De asemenea, Art. 2 alin. (3) impune finanțare de la bugetul de stat fără indicarea concretă a sursei de finanțare/fișei financiare (risc pe Art. 138 alin. 5), iar interdicțiile impuse autorităților locale necesită corelare cu principiul autonomiei locale (Art. 120).",
+      "euLawNote": "Proiectul se aliniază declarativ cu Regulamentul (UE) 2018/1724 (Single Digital Gateway / „only once”) și trimite la OUG 155/2024 (Directiva NIS2), dar omite integrarea explicită cu Regulamentul (UE) 2024/1183 (eIDAS 2.0 / EUDI Wallet). Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) nu este incidentă. Directiva (UE) 2015/1535 (TRIS) nu se aplică direct întrucât obligațiile vizează autorități publice, nu cerințe pentru operatori privați, însă standardele tehnice din normele metodologice și interdicția din Art. 8 trebuie calibrate pentru a nu distorsiona concurența în achizițiile publice IT. Pe GDPR, Art. 16 trebuie corelat cu restricțiile permise de Art. 23 GDPR (apărare, securitate, urmărire penală).",
+      "senatForm": {
+        "articleRef": "Art. 21 alin. (1) și (2)",
+        "proposalContent": "La art. 21 alin. (1), răspunderea pentru art. 17 alin. (4) se limitează la conducerea ADR, iar sancțiunile pe art. 8 și 9 se aplică doar după adoptarea normelor metodologice și stabilirea procedurii de avizare. La alin. (2), se elimină Poliția Română ca agent constatator și se desemnează o autoritate de control cu competență IT/administrativă.",
+        "argumentation": "Poliția Română nu are competență tehnică să verifice interoperabilitatea sau duplicarea sistemelor IT. De asemenea, art. 8 alin. (2) nu indică cine aprobă excepțiile, iar art. 22 pune legea în vigoare cu 60 de zile înaintea normelor. În forma actuală, art. 21 încalcă principiul clarității și previzibilității legii (art. 1 alin. 5 din Constituție).",
+        "otherComments": "Recomandăm și: 1) audit independent, nu auto-audit ADR (art. 19 alin. 2); 2) corectarea denumirii STS și rolul DNSC (art. 19 alin. 3); 3) excepții penale/securitate națională la jurnalul de acces (art. 16); 4) corelarea AMU cu EUDI Wallet și indicarea sursei de finanțare (art. 138 alin. 5 Constituție)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +179,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:08:15.875Z",
+      "replacedAt": "2026-11-30T19:44:59.248Z",
       "reasons": [
         "metoda"
       ]

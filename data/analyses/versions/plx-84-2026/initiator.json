@@ -2,7 +2,7 @@
   "billId": "PL-x 84/2026",
   "slug": "plx-84-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:20:51.236Z",
+  "updatedAt": "2026-11-30T19:56:27.131Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "a86d3c285b7a3c83"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Firmele pot plăti angajaților tratamente de fertilitate fără impozit, iar cele „prietenoase cu familia” primesc o deducere mai mare",
     "summaryTlDr": "Măsură pro-natalitate utilă și ieftină, dar scrisă în grabă. Art. II trimite la alt punct decât cel corect, data de intrare în vigoare nu mai poate fi respectată, iar plafonul de 7% nu spune dacă înlocuiește plafonul de 5% sau se adaugă lui. Riscul e mic, iar problemele se pot repara ușor în comisie.",
     "initiatorClaim": "Inițiatorii vor să combată scăderea natalității încurajând firmele să plătească angajaților tratamente de fertilitate (de exemplu FIV) și să adopte politici favorabile familiei. Stimulul fiscal propus este creșterea plafonului cheltuielilor sociale deductibile de la 5% la 7% din fondul de salarii, pentru angajatorii certificați de Ministerul Muncii.",
     "realityCheck": "Legea creează un ajutor nou, scutit integral pentru angajat de impozit pe venit, CAS și CASS, fără plafon pe persoană și fără obligația de a dovedi cheltuiala. Spre deosebire de ce afirmă expunerea de motive, este deci o facilitate fiscală reală, cu un cost bugetar necuantificat, deși probabil mic. Plafonul de 7% se aplică tuturor cheltuielilor sociale, inclusiv cadourilor și vacanțelor, nu doar celor pentru familie, iar regulile certificării sunt lăsate în întregime unui ordin de ministru. Avantajul la deducere contează doar pentru firmele care plătesc impozit pe profit, nu și pentru microîntreprinderi.",
     "affectedGroups": [
-      "Angajați & HR",
-      "Contabili & Fiscalitate",
       "IMM & Antreprenori",
+      "Contabili & Fiscalitate",
+      "Angajați & HR",
       "Sănătate & Educație"
     ],
     "senatForm": {
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 69160,
+      "sourceEndMarker": "SF-48378333",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Scutiri fiscale pentru tratamente de fertilitate și plafon social de 7% cu certificare ministerială",
+      "verdictShort": "Intenție benignă și opțională pentru angajatori, dar redactarea conține o eroare gravă de trimitere care blochează normele de aplicare și leagă o facilitate fiscală de o certificare ministerială nedefinită în lege. Fără corecturi în comisii, legea riscă blocaje administrative, ambiguități fiscale și dezavantajarea IMM-urilor.",
+      "initiatorClaim": "Inițiatorii susțin că vor să combată declinul demografic permițând firmelor să deconteze fără taxe tratamentele de fertilitate (FIV) și stimulând companiile «prietenoase cu familia» printr-o creștere a plafonului deductibil de cheltuieli sociale de la 5% la 7% din fondul de salarii.",
+      "realityCheck": "Pe lângă scutirea de impozit și contribuții pentru ajutoarele de natalitate (deja posibile parțial, dar acum clarificate și extinse și la administratori/directori), proiectul introduce un regim fiscal preferențial de 7% condiționat integral de o certificare emisă de Ministerul Muncii pe criterii stabilite abia ulterior, prin ordin de ministru. Redactarea defectuoasă conține o trimitere greșită în Art. II care rupe temeiul juridic al acestui ordin, lasă neclar dacă plafonul de 7% îl înlocuiește sau se adaugă la cel de 5% și nu cuantifică impactul bugetar.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Eroare flagrantă de trimitere în Art. II: ordinul ministrului Muncii privind certificarea angajatorilor face trimitere la «Art. I pct. 3» (care modifică art. 76 privind impozitul pe venit și nu prevede nicio instrucțiune), în loc de «Art. I pct. 2» (art. 25 alin. (3) lit. b^1), lipsind ordinul de temei legal corect.",
+        "Facilitate fiscală lăsată la discreția unui ordin de ministru (Art. I pct. 2): legea nu stabilește criteriile obiective minime, durata valabilității certificării, procedura de audit, costurile sau calea de contestare pentru statutul de «angajator favorabil mediului familial», creând risc de birocrație arbitrară și barieră de acces pentru IMM-uri față de corporații.",
+        "Ambiguitate privind cumulul plafoanelor (Art. I pct. 2): noua lit. b^1) introduce limita de 7% fără formula «prin excepție de la lit. b)», ceea ce ar putea genera litigii privind cumularea cu plafonul general de 5% (până la 12%); totodată, lit. b^1) pct. 3 trimite la «lit. b) pct. 1-4» fără a menționa explicit noile puncte 1^1 și 3^1.",
+        "Necorelare între Titlul II și Titlurile IV–V (Art. I pct. 1, 3 și 4): art. 76 alin. (4) lit. a) și art. 142 lit. b) scutesc «ajutoarele pentru creșterea natalității» fără plafon valoric și fără trimitere expresă la definiția și condiția recomandării medicale din art. 25 alin. (3) lit. b) pct. 1^1 (ceea ce lasă microîntreprinderile fără definiție aplicabilă și creează risc de reinterpretare la controale); totodată, art. 25 vizează și administratori/directori, în timp ce art. 142 se raportează doar la contractul de muncă sau regulamentul intern.",
+        "Calendar nefuncțional (Art. II și Art. III): legea intră în vigoare la 1 ianuarie 2027, dar instrucțiunile de certificare se publică în 30 de zile după intrarea în vigoare, făcând facilitatea de 7% imposibil de aplicat efectiv de la începutul anului fiscal 2027."
+      ],
+      "blindSpotsCaught": "În Art. I pct. 3 și pct. 4, prin rescrierea integrală a art. 76 alin. (4) lit. a) și art. 142 lit. b), proiectul introduce eroarea de tipar «dispositive medicale» în locul termenului în vigoare «dispozitive medicale». De asemenea, deși Expunerea de motive invocă procedura de urgență pentru a prinde termenul de 1 ianuarie 2027, proiectul nu se află în procedură de urgență la Camera Deputaților, iar lipsa trimiterii din art. 76/142 către art. 25 lasă neacoperită condiția «recomandării medicului specialist» în materia impozitului pe venit și a contribuțiilor sociale.",
+      "constitutionalityNote": "Proiectul prezintă vulnerabilități față de art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii) prin trimiterea eronată din Art. II, ambiguitatea raportului dintre plafonul de 5% și cel de 7% și lipsa elementelor esențiale ale procedurii de certificare în lege. Delegarea integrală a condițiilor de acordare a unei facilități fiscale către un ordin de ministru intră în tensiune cu art. 139 alin. (1) (legalitatea impunerii și a facilităților fiscale). Totodată, absența unei estimări cifrice a impactului bugetar în Expunerea de motive ridică probleme de conformitate cu art. 138 alin. (5) din Constituție și cu cerințele privind fișa financiară.",
+      "euLawNote": "Proiectul nu reglementează servicii digitale/AI (nu necesită notificare TRIS conform Directivei (UE) 2015/1535) și nici accesul la profesii reglementate (nu intră sub incidența Directivei (UE) 2018/958). Totuși, instituirea unei deductibilități fiscale sporite (7% față de 5%) condiționate de o certificare administrativă națională impune prudență față de normele privind ajutoarele de stat (art. 107 TFUE — criteriul selectivității) și libertatea de stabilire, dacă criteriile din ordinul de ministru vor dezavantaja de facto IMM-urile sau sediile permanente ale companiilor din alte state membre.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 2 și Art. II din PL-x 84/2026",
+        "proposalContent": "La Art. I pct. 2 (art. 25 alin. (3) lit. b^1), se adaugă «prin excepție de la lit. b)», se includ expres pct. 1^1 și 3^1 și se prevăd în lege criteriile minime, durata și contestarea certificării. La Art. II, trimiterea «Art. I pct. 3» se corectează în «Art. I pct. 2», iar termenul devine «cu 90 zile înainte de intrarea în vigoare».",
+        "argumentation": "Art. II trimite eronat la Art. I pct. 3 (art. 76), blocând emiterea instrucțiunilor pentru art. 25 lit. b^1. Fără «prin excepție», plafoanele de 5% și 7% par cumulative. Lăsarea integrală a criteriilor unei facilități fiscale la un ordin de ministru încalcă art. 1 alin. (5) și art. 139 alin. (1) din Constituție și dezavantajează IMM-urile.",
+        "otherComments": "Corelați art. 76 alin. (4) lit. a) și art. 142 lit. b) prin trimitere expresă la definiția ajutorului pentru creșterea natalității din art. 25 alin. (3) lit. b) pct. 1^1 (inclusiv pentru administratori/directori și microîntreprinderi) și corectați eroarea de tipar «dispositive» în «dispozitive». Solicitați Guvernului fișa financiară."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +178,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:20:51.236Z",
+      "replacedAt": "2026-11-30T19:56:27.131Z",
       "reasons": [
         "reluare"
       ]

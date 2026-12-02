@@ -2,7 +2,7 @@
   "billId": "PL-x 673/2026",
   "slug": "plx-673-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:46:52.891Z",
+  "updatedAt": "2026-11-30T20:23:06.651Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "5c93244b65c5dc58"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "CT, RMN și scintigrafii decontate cât cere medicul pentru bolile de inimă, neurologice și rare",
     "summaryTlDr": "Proiectul corectează o limită reală și dăunătoare: pacienții cu boli cardiovasculare, cerebrovasculare, neurologice sau rare ar primi toate investigațiile de monitorizare cerute de medic, nu doar una pe an. Problema e art. II, care rescrie retroactiv legea sub formă de „interpretare”, riscă să fie declarat neconstituțional și vine fără nicio cifră de cost.",
@@ -39,6 +39,8 @@
     "realityCheck": "Art. I scoate plafonul de o investigație pe an pentru bolile cardiovasculare, cerebrovasculare, neurologice și rare și îl păstrează pentru diabet și boala cronică renală. Acest plafon privește plata prin suplimentarea contractelor după încheierea lunii (alin. 4). Legea de acum nu interzice a doua investigație: o permite „în condițiile pachetului”, adică din bugetul obișnuit al furnizorului. Proiectul mută toată monitorizarea acestor boli pe plata suplimentară, fără plafon. Art. II „interpretează” retroactiv, de la 1 ianuarie 2026, că se decontează toate investigațiile, inclusiv pentru diabet și boala renală, deși textul în vigoare spune clar altceva, iar art. I păstrează limita pentru aceste două boli.",
     "affectedGroups": [
       "Sănătate & Educație",
+      "Justiție & Drepturi Civile",
+      "Toți cetățenii",
       "IMM & Antreprenori"
     ],
     "senatForm": {
@@ -51,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 82802,
+      "sourceEndMarker": "SF-10A00232",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Decontarea tuturor investigațiilor imagistice pentru 4 boli cronice grave, dar cu un articol retroactiv riscant",
+      "verdictShort": "Pe fond, proiectul repară o restricție nocivă și redă pacienților cu boli cardiovasculare, cerebrovasculare, neurologice și rare accesul la investigații imagistice vitale. Totuși, Articolul II maschează o modificare retroactivă sub forma unei «interpretări» care contrazice litera legii din 2026, riscând invalidarea la CCR și blocarea întregii reparații.",
+      "initiatorClaim": "Inițiatorii arată că limita de o singură investigație Monitor pe an, intrată în vigoare la 1 ianuarie 2026, a scăzut numărul investigațiilor cu 47% și a blocat sistemul din cauza nefuncționării PIAS. Ei cer restabilirea urgentă a decontării conform indicației medicului specialist și remedierea inechităților de decontare apărute după 1 ianuarie 2026.",
+      "realityCheck": "Articolul I elimină plafonul anual doar pentru boli cardiovasculare, cerebrovasculare, neurologice și rare, dar îl păstrează pentru diabet și boală cronică renală — menținând exact blocajul PIAS invocat chiar de inițiatori. În paralel, Articolul II impune retroactiv ca textul din 2026 («o singură investigație») să fie «interpretat» ca «toate investigațiile» pentru toate cele 6 categorii de boli, fără reguli de aplicare sau de rambursare pentru pacienții care au plătit din buzunar. În plus, proiectul crește cheltuielile FNUASS fără cifre și fără fișă financiară.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. I modifică art. IX alin. (5) din OUG nr. 44/2022: pacienții cu boli cardiovasculare, cerebrovasculare, neurologice și afecțiuni rare vor avea decontate toate investigațiile de înaltă performanță sau medicină nucleară necesare monitorizării (conform indicației medicului specialist), eliminând limita de o investigație/an introdusă din 01.01.2026 prin Legea nr. 163/2025.",
+        "Art. I menține limita de o singură investigație Monitor pe an pentru pacienții cu diabet zaharat și boală cronică renală, deși Expunerea de Motive recunoaște că PIAS nu poate verifica în timp real numărul investigațiilor efectuate, perpetuând blocajele și practicile neunitare ale furnizorilor pentru aceste două categorii.",
+        "Art. II instituie o normă retroactivă deghizată în interpretare (pentru 01.01.2026 – intrarea în vigoare): impune ca sintagma legală «o singură investigație» să fie interpretată ca «toate investigațiile» pentru întreaga sferă a alin. (4) — inclusiv diabet și boală cronică renală —, contrazicând atât litera legii în vigoare, cât și distincția din Art. I.",
+        "Lipsa mecanismului procedural și a estimării bugetare: proiectul nu reglementează decontarea retroactivă pe luni contabile deja închise, nu prevede rambursarea pacienților care au achitat din buzunar investigațiile refuzate și nu cuprinde o fișă financiară cu cifre și surse concrete de finanțare."
+      ],
+      "blindSpotsCaught": "Contradicția subtilă dintre Art. I și Art. II, combinată cu absența rambursării pentru pacienți: Art. II «interpretează» retroactiv alin. (5) prin trimitere la tot alin. (4) (acoperind toate cele 6 boli, inclusiv diabetul și boala cronică renală), dar nu creează niciun mecanism de restituire pentru asigurații care și-au plătit singuri RMN/CT-ul în 2026, părând concepută mai ales pentru a debloca facturile neachitate furnizorilor din ianuarie-februarie 2026. De asemenea, Art. I adaugă sintagma «conform indicației medicului specialist» fără a o corela explicit cu cerința «potrivit ghidurilor de practică medicală» rămasă în alin. (4).",
+      "constitutionalityNote": "Vulnerabilitate majoră pe art. 15 alin. (2) (neretroactivitatea legii) și art. 1 alin. (5) (calitatea și previzibilitatea legii): potrivit jurisprudenței constante a CCR, o normă de interpretare nu poate atribui unui text clar («o singură investigație») sensul său opus («toate investigațiile») pentru trecut; Art. II este o modificare retroactivă mascată. Există și un risc serios pe art. 138 alin. (5) (interdicția aprobării cheltuielilor bugetare fără stabilirea sursei de finanțare și solicitarea fișei financiare), impactul asupra FNUASS fiind tratat pur declarativ. Pe fond, Art. I susține art. 34 (dreptul la ocrotirea sănătății), însă menținerea restricției pentru diabet și boală cronică renală necesită o justificare clinică solidă în raport cu art. 16.",
+      "euLawNote": "Nu ridică probleme de conformitate cu Directiva (UE) 2018/958 (nu introduce restricții noi privind accesul la profesii reglementate) și nu intră sub incidența obligației de notificare TRIS conform Directivei (UE) 2015/1535 (nu reglementează servicii digitale/AI ori specificații tehnice). Organizarea și finanțarea sistemelor de sănătate țin de competența statelor membre conform art. 168 alin. (7) TFUE; totuși, eventualele regularizări de decontare cu furnizorii publici și privați trebuie aplicate transparent și nediscriminatoriu.",
+      "senatForm": {
+        "articleRef": "Articolul II (și corelare Art. I)",
+        "proposalContent": "Eliminarea Art. II (norma retroactivă de interpretare) și înlocuirea cu o dispoziție tranzitorie clară privind decontarea biletelor emise anterior intrării în vigoare, dar neefectuate. La Art. I, corelarea «indicației medicului specialist» cu «ghidurile de practică medicală» din alin. (4) și clarificarea regimului pentru diabet/boală cronică renală.",
+        "argumentation": "Art. II încalcă art. 15 alin. (2) din Constituție: nu poți «interpreta» retroactiv sintagma «o singură investigație» ca însemnând «toate investigațiile». Riscul de invalidare la CCR ar bloca întreaga lege și ar prelungi lipsa de acces a pacienților la RMN/CT. În plus, Art. II contrazice Art. I, incluzând retroactiv diabetul și boala cronică renală.",
+        "otherComments": "Solicitați Guvernului fișa financiară (art. 138 alin. (5) Constituție) cu impactul real pe FNUASS, ca să evitați blocarea legii la CCR. Totodată, clarificați cu CNAS cum se verifică în PIAS limita de o investigație/an pentru diabet și boală cronică renală, pentru a elimina declarațiile pe proprie răspundere și practicile neunitare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +170,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:46:52.891Z",
+      "replacedAt": "2026-11-30T20:23:06.651Z",
       "reasons": [
         "reluare"
       ]

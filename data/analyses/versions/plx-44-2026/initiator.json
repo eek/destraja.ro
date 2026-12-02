@@ -2,7 +2,7 @@
   "billId": "PL-x 44/2026",
   "slug": "plx-44-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:50:31.472Z",
+  "updatedAt": "2026-11-30T20:28:18.681Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "b05ee11a22dacdd8"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "O parte mai mare din contribuția ta merge în pensia privată obligatorie (Pilonul 2)",
     "summaryTlDr": "Ideea e utilă pentru participanții la Pilonul 2 și nu ia niciun leu în plus din salariu. Textul a rămas însă în urmă: 1 ianuarie 2026 a trecut, iar gaura creată în bugetul pensiilor de stat nu are o sursă reală de acoperire.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 66853,
+      "sourceEndMarker": "SF-3CC6E06A",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Creșterea contribuției la Pilonul 2 la 6%, dar cu termen deja depășit și fără sursă de finanțare",
+      "verdictShort": "Pe fond, măsura este benefică pentru salariați și nu crește taxele pe muncă, dar forma actuală este vulnerabilă la CCR: impune retroactiv cota de 5,25% din 1 ianuarie 2026 și nu cuantifică sursa de acoperire pentru golul creat la Pilonul 1.",
+      "initiatorClaim": "Inițiatorii susțin că vor să consolideze acumulările celor peste 8,4 milioane de participanți la Pilonul 2 și să respecte angajamentul din PNRR (reforma C8.R6), atingând treptat ținta inițială de 6%. Aceștia afirmă că impactul bugetar ar fi compensat de eliminarea facilităților fiscale din 2024-2025 (IT, construcții, agricultură).",
+      "realityCheck": "Legea în vigoare (art. 43 alin. 4 din Legea nr. 411/2004) stabilește cota Pilonului 2 la 4,75% din 1 ianuarie 2024; proiectul adaugă alin. (5)-(6) pentru a o urca la 5,25% de la 1 ianuarie 2026 și la 6% de la 1 ianuarie 2027, fără a mări CAS total (25%) și fără a scădea salariul net. În realitate, termenul de 1 ianuarie 2026 este deja depășit în cursul dezbaterii la Camera Deputaților, ceea ce face alin. (5) retroactiv și inaplicabil fără norme tranzitorii, iar redirecționarea a 1,25 puncte procentuale diminuează direct veniturile bugetului public de pensii (Pilonul 1) fără o fișă financiară și fără acoperire bugetară reală.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "Contabili & Fiscalitate",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Articol unic (nou art. 43 alin. 5): stabilește cota de 5,25% «începând cu data de 1 ianuarie 2026», o dată deja expirată în momentul dezbaterii în comisii la Camera Deputaților (termen de amendamente 18.02.2026), creând un viciu clar de retroactivitate și blocaje privind contribuțiile deja declarate și virate.",
+        "Articol unic (nou art. 43 alin. 6): crește cota de la 5,25% la 6% de la 1 ianuarie 2027 (+1,25 pp cumulat față de cota actuală de 4,75% din alin. 4), ceea ce majorează economiile private ale angajaților fără taxe noi, dar reduce semnificativ veniturile Bugetului Asigurărilor Sociale de Stat (Pilonul 1).",
+        "Lipsa cuantificării impactului bugetar: Expunerea de motive nu indică nicio cifră și invocă generic veniturile din eliminarea facilităților fiscale din 2024-2025, sume deja încorporate în construcțiile bugetare precedente, nu o sursă nouă de finanțare.",
+        "Lipsa normelor tranzitorii: legea nu prevede niciun mecanism de regularizare pentru lunile scurse din 2026, ceea ce ar bloca aplicarea practică între ANAF, Casa Națională de Pensii Publice și administratorii de fonduri."
+      ],
+      "blindSpotsCaught": "Contradicție procedurală decisivă: în Expunerea de motive, inițiatorii au cerut expres «procedura de urgență» tocmai pentru ca legea să intre în vigoare la 1 ianuarie 2026, însă fișa oficială a Camerei Deputaților arată «Procedură de urgență: NU». Pentru că traseul legislativ a depășit data de 1 ianuarie 2026 fără ca textul să fie actualizat, proiectul a devenit o capcană de neconstituționalitate (retroactivitate), iar trimiterea la venituri fiscale din 2024-2025 ca «sursă» dublează contabil bani deja cheltuiți în bugetele anterioare.",
+      "constitutionalityNote": "Proiectul ridică două probleme serioase de constituționalitate în forma actuală: (1) Art. 15 alin. (2) (neretroactivitatea legii) și Art. 1 alin. (5) (claritatea și previzibilitatea legii), prin impunerea cotei de 5,25% cu începere de la 1 ianuarie 2026, dată anterioară adoptării și promulgării legii; (2) Art. 138 alin. (5) și Art. 111 alin. (1) teza a II-a din Constituție, întrucât diminuarea veniturilor bugetului asigurărilor sociale de stat (Pilonul 1) impune solicitarea fișei financiare de la Guvern și indicarea unei surse reale, cuantificate de finanțare — jurisprudența constantă a CCR sancționează cu neconstituționalitatea trimiterile generice și necuantificate.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/reglementări tehnice) nu sunt incidente, proiectul neintroducând bariere profesionale, tehnice sau distorsiuni de concurență pe piața unică (cota se aplică uniform tuturor fondurilor). Pe fond, măsura este aliniată angajamentului României din PNRR (reforma C8.R6) privind viabilitatea Pilonului 2, însă în contextul guvernanței economice UE și al procedurii de deficit excesiv, reducerea veniturilor Pilonului 1 fără măsuri compensatorii trebuie corelată cu traiectoria fiscal-bugetară asumată față de Comisia Europeană.",
+      "senatForm": {
+        "articleRef": "Articol unic, art. 43 alin. (5) și (6)",
+        "proposalContent": "Modificarea calendarului de la alin. (5)-(6) pentru aplicare exclusiv prospectivă, de ex.: «(5) Începând cu 1 ianuarie 2027, cota de contribuție la fondul de pensii este de 5,25%. (6) Începând cu 1 ianuarie 2028, cota de contribuție la fondul de pensii este de 6%.»",
+        "argumentation": "Data de 1 ianuarie 2026 din alin. (5) este deja depășită; adoptarea în forma actuală încalcă neretroactivitatea legii (art. 15 alin. 2 Constituție) și previzibilitatea (art. 1 alin. 5), creând blocaje pentru contribuțiile deja virate. Decalarea calendarului asigură constituționalitatea și aplicabilitatea reală a majorării.",
+        "otherComments": "Pentru respectarea art. 138 alin. (5) și art. 111 alin. (1) din Constituție, comisia trebuie să solicite Guvernului fișa financiară actualizată (Legea nr. 500/2002) și să indice sursa concretă de acoperire a diminuării veniturilor Pilonului 1, evitând declararea legii neconstituționale la CCR."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +169,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:50:31.472Z",
+      "replacedAt": "2026-11-30T20:28:18.681Z",
       "reasons": [
         "reluare"
       ]

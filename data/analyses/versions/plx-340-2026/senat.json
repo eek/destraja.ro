@@ -2,7 +2,7 @@
   "billId": "PL-x 340/2026",
   "slug": "plx-340-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T15:43:52.274Z",
+  "updatedAt": "2026-11-30T18:12:44.785Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,16 +31,16 @@
     "key": "65e2217c3cd86cbc"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Plafonul pe adaosul la alimentele de bază, prelungit și scos de la producători și procesatori",
     "summaryTlDr": "Pare o prelungire de rutină a plafonării adaosului la alimente, dar ascunde o schimbare reală: producătorii și procesatorii ies de sub plafon, deci protecția consumatorului se reduce la etapa comercianților. Măsura „temporară” din 2023 e prelungită din nou prin ordonanță de urgență, fără date noi care să arate că funcționează.",
     "initiatorClaim": "Guvernul spune că războiul din Ucraina, criza din Orientul Mijlociu și carburanții de peste 10 lei/litru împing în sus prețurile alimentelor, așa că plafonul pe adaos trebuie menținut încă 3 luni, până la 30 iunie 2026. Scoaterea producției și procesării de sub plafon ar ajuta fermierii și procesatorii loviți de costuri.",
     "realityCheck": "OUG 22/2026 face două lucruri. Mută termenul de la 31 martie la 30 iunie 2026 (art. 8). Restrânge art. 2 de la „întreg lanțul de producție” la import, comerț intracomunitar, distribuție, retail și cash&carry. Procesatorul își poate mări liber marja, iar comerciantul, al cărui adaos e plafonat peste costul de achiziție, trece scumpirea în prețul de la raft. Protecția consumatorului scade, deși modificarea pare tehnică. Justificarea folosește date vechi (2022 – iulie 2025) și afirmă, fără cifre, că plafonarea s-a văzut în prețuri.",
     "affectedGroups": [
-      "Toți cetățenii",
+      "IMM & Antreprenori",
       "Agricultură & Mediu",
-      "IMM & Antreprenori"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. 2 din OUG 67/2023, modificat de OUG 22/2026",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 81864,
+      "sourceEndMarker": "SF-9B317520",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Prelungirea plafonării adaosului la alimente, dar fără producători și cu adăugarea cash&carry",
+      "verdictShort": "O măsură declarată «temporară» în 2023 ajunge la 3 ani de prelungiri din scurt prin OUG, iar sub eticheta unei simple prelungiri se operează o schimbare majoră de regim: producătorii sunt scoși de sub plafon, în timp ce importatorii, comerțul intracomunitar, distribuitorii, retailerii și cash&carry rămân blocați.",
+      "initiatorClaim": "Guvernul susține că războiul din Ucraina, tensiunile recente din Orientul Mijlociu și motorina de peste 10 lei/litru impun prelungirea plafonării adaosurilor până la 30 iunie 2026 pentru a proteja puterea de cumpărare, eliberând totodată producătorii și procesatorii de presiunea costurilor.",
+      "realityCheck": "Forma adoptată de Senat aprobă fără modificări OUG 22/2026, care nu doar prelungește termenul de la 31 martie la 30 iunie 2026 (ulterior împins prin forma finală a Legii 105/2026 până la 31 decembrie 2026), ci rescrie art. 2: scoate complet «lanțul de producție» din sfera plafonării și introduce explicit «cash&carry». Eliminarea producătorilor doar din art. 2 fără corelarea restului OUG 67/2023 lasă norme necorelate, mută toată presiunea marjelor pe distribuție, retail și comerț intracomunitar și transformă o intervenție de criză într-un control cvasipermanent al pieței.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Schimbare de fond ascunsă din rezumatul oficial: fișa Camerei prezintă proiectul doar ca o prelungire pe 3 luni (art. 8), omițând modificarea art. 2 care scoate producătorii/procesatorii de sub plafon și include expres activitățile de «cash&carry».",
+        "Necorelare legislativă și termeni nedefiniți (art. 2): OUG 22/2026 modifică exclusiv art. 2 și art. 8, fără a adapta celelalte dispoziții din OUG 67/2023 care vizează procesatorii, introduce noțiunea nedefinită «cash&carry» și conține eroarea materială «parte integranță».",
+        "Adoptare de pe o zi pe alta fără avize economice esențiale: proiectul a fost afișat pe site-ul MADR pe 30.03.2026 și adoptat pe 31.03.2026 (art. 7 alin. 13 din Legea 52/2003), având doar avizul Consiliului Legislativ (nr. 300/2026), fără avizul CES sau al Consiliului Concurenței, deși acesta din urmă este desemnat instituție de implementare.",
+        "Expunere de motive formală și contrafactuală: documentul susține «Nu este cazul» la impactul asupra concurenței (3.4.2), drepturilor fundamentale (3.3) și dreptului UE (5.3), dar pretinde la secțiunea 3.6 că plafonarea adaosurilor reduce poluarea mediului prin investiții în ferme."
+      ],
+      "blindSpotsCaught": "Cea mai subtilă capcană este asimetria introdusă la art. 2: prin folosirea cuvântului «doar» și eliminarea «lanțului de producție», producătorii/procesatorii interni pot negocia liber prețurile, însă operatorii care fac «import» și «comerț intracomunitar» rămân supuși plafonării adaosului. Această diferență de tratament între producția internă și fluxurile intracomunitare, combinată cu absența avizului Consiliului Concurenței, creează un risc serios de incompatibilitate cu piața unică europeană și cu Regulamentul (UE) nr. 1308/2013.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de art. 115 alin. (4) din Constituție: expirarea la 31 martie 2026 a unui termen cunoscut dinainte și perpetuarea timp de 3 ani prin OUG-uri succesive a unei măsuri «temporare» nu întrunesc criteriul situației extraordinare imprevizibile. De asemenea, restrângerea repetată a libertății economice și a concurenței (art. 45 și art. 135) devine disproporționată în raport cu art. 53, iar modificarea izolată a art. 2 fără definirea «cash&carry» și fără corelarea restului OUG 67/2023 afectează claritatea și previzibilitatea legii (art. 1 alin. 5).",
+      "euLawNote": "Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535/TRIS (servicii digitale/standardizare tehnică) nu sunt direct incidente. În schimb, măsura intră în coliziune potențială cu art. 34 TFUE (libera circulație a mărfurilor) și cu Regulamentul (UE) nr. 1308/2013 privind organizarea comună a piețelor agricole: jurisprudența CJUE (ex. cauza C-557/23 SPAR Magyarország) sancționează intervențiile naționale care afectează formarea liberă a prețurilor produselor agricole când nu sunt strict proporționale și nediscriminatorii — risc amplificat aici de plafonarea expresă a «comerțului intracomunitar» simultan cu exceptarea producătorilor interni.",
+      "senatForm": {
+        "articleRef": "Articol unic (art. 2 și 8 din OUG 67/2023)",
+        "proposalContent": "La Art. unic, OUG 22/2026 se aprobă cu modificări: la art. 2 se corelează expres eliminarea producătorilor cu restul articolelor din OUG 67/2023 și se definește noțiunea de «cash&carry», iar la art. 8 se adaugă obligația publicării unei evaluări de impact a Consiliului Concurenței înaintea oricărei prelungiri sau măsuri similare.",
+        "argumentation": "Modificarea doar a art. 2 (eliminarea producției și adăugarea termenului nedefinit «cash&carry») creează necorelări în OUG 67/2023 (art. 1 alin. 5 Constituție) și asimetrie față de comerțul intracomunitar (Reg. UE 1308/2013). Prelungirea prin OUG timp de 3 ani fără avizul Consiliului Concurenței distorsionează piața.",
+        "otherComments": "Proiectul a fost pus în transparență doar 24 de ore (30–31.03.2026) și nu are avizele CES și Consiliului Concurenței. În forma finală a legii, solicitați expres avizul Consiliului Concurenței privind efectele asupra micilor comercianți și riscul de infringement pe piața unică, și corectați eroarea materială «integranță» din art. 2."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +170,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:43:52.274Z",
+      "replacedAt": "2026-11-30T18:12:44.785Z",
       "reasons": [
         "reluare"
       ]

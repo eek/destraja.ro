@@ -2,7 +2,7 @@
   "billId": "PL-x 118/2026",
   "slug": "plx-118-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:14:34.853Z",
+  "updatedAt": "2026-11-30T16:30:58.748Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "3b8ecaf6cf26d735"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Bani din profit pentru angajați, fără CAS, CASS și CAM",
     "summaryTlDr": "Ideea e bună pentru salariați, dar e construită cu găuri. Suma din profit scapă de toate contribuțiile, fără plafon pe angajat, și poate înlocui prime sau dividende. Cerința de bilanț auditat lasă pe dinafară majoritatea IMM-urilor, iar nimeni n-a calculat cât pierde bugetul de pensii.",
     "initiatorClaim": "Inițiatorii spun că firmele românești nu au un instrument fiscal prin care să-și motiveze și să-și păstreze angajații dându-le o parte din profit. Susțin că măsura ar crește productivitatea, ar reduce migrația și s-ar plăti singură din creșterea economică.",
     "realityCheck": "Participarea salariaților la profit e deja posibilă și deductibilă azi (art. 76 alin. 2 lit. e și art. 25 alin. 2), dar e tratată ca salariu, cu CAS 25%, CASS 10% și CAM 2,25%. Proiectul o mută la «venituri din alte surse», cu impozit de 10% și fără nicio contribuție, până la 15% din profitul brut și fără plafon pe angajat. Banii nu mai contează la pensie, bugetul pierde contribuții fără nicio estimare, iar cerința de situații financiare auditate și excluderea microîntreprinderilor lasă facilitatea mai ales firmelor mari.",
     "affectedGroups": [
-      "Angajați & HR",
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
+      "Angajați & HR",
       "Toți cetățenii"
     ],
     "senatForm": {
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 111763,
+      "sourceEndMarker": "SF-0D6997E4",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Participarea angajaților la profit cu doar 10% taxe, dar blocată pentru firmele mici și cu erori grave de redactare",
+      "verdictShort": "Ideea participării salariaților la profit este legitimă, dar proiectul este redactat defectuos (introduce texte în alineate fără litere) și deschide o portiță masivă de optimizare fiscală (10% impozit și 0% contribuții sociale, fără plafon per angajat), fără niciun calcul de impact bugetar.",
+      "initiatorClaim": "Inițiatorii susțin că vor să stimuleze productivitatea, echitatea socială și retenția specialiștilor, permițând firmelor să ofere angajaților până la 15% din profitul brut în condiții fiscale avantajoase.",
+      "realityCheck": "În prezent, participarea salariaților la profit este taxată ca salariu (impozit 10%, CAS 25%, CASS 10%, CAM 2,25%). Proiectul o mută la „venituri din alte surse” cu doar 10% impozit, zero contribuții sociale și deductibilitate integrală la impozitul pe profit, dar doar pentru firmele plătitoare de impozit pe profit cu situații financiare auditate—excluzând microîntreprinderile și împovărând IMM-urile neauditate, în timp ce permite concentrarea întregului 15% către 1-2 directori angajați fără plafon individual.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Eroare grosolană de tehnică legislativă la Art. I pct. 1: introduce o literă nouă n) „după art. 25 alin. (1) lit. m)”, deși în Codul fiscal în vigoare art. 25 alin. (1) este un singur paragraf fără nicio enumerare pe litere (literele există abia la alin. 3 și 4).",
+        "Barieră ascunsă împotriva IMM-urilor (Art. 25¹ alin. 1-2): facilitatea se aplică exclusiv plătitorilor de impozit pe profit (nu și microîntreprinderilor) și impune determinarea profitului brut din „situații financiare anuale auditate”, deși firmele mici nu au obligația legală de audit și ar suporta costuri suplimentare semnificative.",
+        "Risc major de arbitraj fiscal și afectare a pensiilor/sănătății (Art. 25¹ alin. 1, 5, 6 și pct. 4-9): fără plafon pe angajat și fără excluderea rudelor asociaților, 15% din profitul brut poate fi acordat discreționar cu taxare efectivă de doar 10% (față de ~42,8% pe salarii și peste 24% pe dividende), erodând bugetele CAS/CASS și diminuând punctajul de pensie și indemnizațiile de concediu medical/creștere copil ale salariaților vizați.",
+        "Vid legislativ și sancțiune incompletă (Art. I pct. 3, 5, 8, 9 și Art. 25¹ alin. 8): abrogarea generală a art. 76 alin. (2) lit. e), 139(1)(h), 157(1)(j) și 220⁴(1)(f) lasă neclar regimul fiscal al participării la profit plătite de microîntreprinderi sau companii de stat (OG nr. 64/2001), iar art. 25¹ alin. (8) recalifică drept salariu doar „sumele acordate în plus față de limite”, nu și sumele acordate cu încălcarea condițiilor calitative (datorii fiscale, vechime).",
+        "Condiție potențial discriminatorie și delegare nepermisă (Art. 25¹ alin. 3 lit. c și Art. II alin. 2): cerința ca angajatul să fi „lucrat efectiv cel puțin 12 luni consecutive” poate exclude angajații aflați în concediu medical sau de maternitate, iar condițiile de justificare a criteriilor obiective și modalitățile de control fiscal sunt lăsate la latitudinea normelor Ministerului Finanțelor."
+      ],
+      "blindSpotsCaught": "Pe lângă inserarea imposibilă într-o literă inexistentă la art. 25 alin. (1), proiectul are trimiteri incomplete la art. 114 (pct. 6 și 7 citează „art. 114 lit. n)” omițând alin. 2), introduce greșit un venit „din alte surse” în art. 142 (care privește doar venituri salariale scutite de CAS) și, prin abrogarea art. 76(2)(e) coroborată cu limitarea noului art. 114(2)(n) doar la plătitorii de impozit pe profit conform art. 25¹, lasă în aer impozitarea participării la profit acordate în afara acestui regim (ex. microîntreprinderi sau întreprinderi publice).",
+      "constitutionalityNote": "Vulnerabilitate ridicată pe Art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), din cauza referinței inexistente din Art. I pct. 1, a trimiterilor eronate din pct. 6-7, a ambiguității recalificării din Art. 25¹ alin. (8) și a delegării către norme ministeriale (Art. II alin. 2) a unor elemente esențiale ale facilității și controlului fiscal. De asemenea, expunerea de motive nu conține nicio cifră privind pierderea de venituri bugetare (impozit pe profit, CAS, CASS, CAM), încălcând cerințele Legii nr. 500/2002 și Legii nr. 69/2010 privind fișa financiară, viciu sancționat constant de CCR prin raportare la Art. 1 alin. (5) și Art. 111 alin. (1) din Constituție.",
+      "euLawNote": "Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și nici a Directivei (UE) 2015/1535 (TRIS, nu vizează servicii digitale sau reglementări tehnice). Totuși, condiționarea scutirii de auditarea situațiilor financiare avantajează de facto companiile mari în raport cu IMM-urile neauditate (posibile semne de întrebare privind selectivitatea în materia ajutoarelor de stat conform Art. 107 TFUE), iar crearea unei noi nișe de impozitare redusă a muncii fără impact bugetar estimat contravine angajamentelor României în cadrul Procedurii de Deficit Excesiv și al PNRR.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 și pct. 2 (art. 25¹)",
+        "proposalContent": "Eliminați pct. 1 (art. 25 alin. (1) nu are litere). La art. 25¹: eliminați obligația auditării din alin. (2) pentru firmele mici; introduceți un plafon anual per angajat și criterii nediscriminatorii (inclusiv la concedii medicale/maternitate); la alin. (8) recalificați integral sumele acordate cu încălcarea condițiilor.",
+        "argumentation": "Pct. 1 inserează o literă într-un alineat fără litere (art. 1 alin. 5 Constituție). Cerința de auditare blochează IMM-urile plătitoare de impozit pe profit. Fără plafon individual, 15% din profitul brut poate fi direcționat spre 1-2 directori cu doar 10% taxe (vs. ~42,8% pe salarii), erodând bugetele de pensii și sănătate fără fișă financiară.",
+        "otherComments": "Solicitați Guvernului fișa financiară obligatorie (Legea nr. 500/2002 și Legea nr. 69/2010) înainte de vot. Corectați trimiterile incomplete din pct. 6 și 7 (lipsește alin. (2) la art. 114) și clarificați regimul participării la profit acordate de microîntreprinderi sau companii de stat (OG 64/2001) după abrogarea art. 76 alin. (2) lit. e)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +176,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:14:34.853Z",
+      "replacedAt": "2026-11-30T16:30:58.748Z",
       "reasons": [
         "reluare"
       ]

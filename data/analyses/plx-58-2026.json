@@ -2,7 +2,7 @@
   "billId": "PL-x 58/2026",
   "slug": "plx-58-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T18:36:30.210Z",
+  "updatedAt": "2026-11-30T21:08:03.548Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3,
     "riskLevel": "green",
     "plainTitle": "Scut pentru jurnaliști, activiști și ONG-uri împotriva proceselor făcute ca să le închidă gura (SLAPP)",
     "summaryTlDr": "Lege utilă: dă presei, activiștilor și oricui vorbește despre subiecte de interes public unelte reale contra proceselor de intimidare, adică cauțiune, respingere rapidă, amenzi și despăgubiri. Problemele sunt de calibrare, nu capcane: cauțiunea nu are criterii, termenul pentru despăgubiri e prea scurt, iar amenda e plafonată la 100.000 lei.",
@@ -39,9 +39,9 @@
     "realityCheck": "Legea chiar face asta. Pârâtul poate cere ca reclamantul să depună o cauțiune (art.7) și poate cere respingerea rapidă a acțiunii, caz în care reclamantul trebuie să facă dovada (art.9); poate obține și publicarea hotărârii, despăgubiri scutite de taxă, o amendă de 10.000–100.000 lei pentru reclamant și cheltuielile de judecată (art.10–13). Protecția e simetrică: orice persoană juridică, inclusiv un trust media mare, poate invoca «mobilizarea publică» contra unui reclamant mai slab, iar cauțiunea se poate cere fără niciun criteriu legal. Plângerile penale și presiunile administrative folosite și ele contra jurnaliștilor rămân în afara legii.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
+      "Toți cetățenii",
       "IMM & Antreprenori",
-      "Agricultură & Mediu",
-      "Toți cetățenii"
+      "Agricultură & Mediu"
     ],
     "senatForm": {
       "articleRef": "Art. 7 alin. (1)",
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 65006,
+      "sourceEndMarker": "SF-3AEF10B7",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Legea anti-SLAPP: scut juridic împotriva proceselor civile de intimidare",
+      "verdictShort": "O lege necesară și benefică ce protejează jurnaliștii, ONG-urile și cetățenii împotriva proceselor civile abuzive (SLAPP), extinzând directiva europeană și la cauzele interne. Deși mecanismul de protecție este solid, prezintă câteva scăpări procedurale punctuale care merită corectate pentru a preveni blocaje sau excepții de neconstituționalitate.",
+      "initiatorClaim": "Guvernul propune transpunerea Directivei (UE) 2024/1069 și aplicarea Recomandării (UE) 2022/758 pentru a descuraja acțiunile strategice în justiție (SLAPP) îndreptate împotriva celor implicați în dezbateri de interes public, inclusiv în litigii pur interne.",
+      "realityCheck": "Legea chiar instituie mecanisme reale și eficace de apărare în procesele civile: obligația reclamantului de a depune cauțiune (art. 7), respingerea rapidă cu inversarea sarcinii probei asupra caracterului neîntemeiat (art. 8-9), despăgubiri scutite de taxa de timbru (art. 11) și amenzi judiciare de 10.000–100.000 lei (art. 12). Totuși, exclude acțiunile penale — inclusiv latura civilă din procesul penal — și contenciosul administrativ (art. 1 alin. 3), lăsând descoperite tocmai unele canale folosite frecvent pentru intimidare, iar câteva termene și lacune procedurale pot genera litigii paralele.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Extindere lăudabilă la cauzele interne (art. 1 alin. 4): spre deosebire de minimul impus de Directiva UE (doar cauze transfrontaliere), legea protejează și cetățenii sau jurnaliștii dați în judecată în litigii exclusiv românești.",
+        "Instrumente procedurale puternice pentru pârât: cauțiune obligatorie sub sancțiunea suspendării cauzei (art. 7), respingere rapidă în care reclamantul trebuie să demonstreze că cererea nu e vădit neîntemeiată (art. 9 alin. 2), sprijin din partea ONG-urilor/sindicatelor (art. 6) și protecție împotriva hotărârilor din țări non-UE (art. 14-15).",
+        "Viciu procedural cu risc constituțional la art. 7 alin. (2): încheierea motivată prin care se dispune cauțiunea poate fi atacată cu apel în 5 zile «de la pronunțare», nu de la comunicare, ceea ce poate afecta dreptul la apărare dacă motivarea nu e redactată imediat.",
+        "Sancțiune disuasivă fără criterii de individualizare la art. 12: amenda judiciară de 10.000–100.000 lei nu conține criterii legale de dozare (ex. capacitate financiară sau gravitatea abuzului), iar art. 8-9 nu prevăd expres suspendarea judecării fondului până la soluționarea cererii de respingere rapidă."
+      ],
+      "blindSpotsCaught": "1) Art. 7 alin. (2) face ca termenul de apel de 5 zile împotriva încheierii motivate de stabilire a cauțiunii să curgă de la pronunțare, nu de la comunicare, contrar practicii CCR. 2) Capitolul III (art. 8-9) omite regula din art. 11 al Directivei (UE) 2024/1069 privind suspendarea procedurii principale până la soluționarea cererii de respingere rapidă. 3) Art. 1 alin. (3) exclude acțiunea civilă exercitată în procesul penal, zonă vulnerabilă în practica românească. 4) Lipsesc dispozițiile tranzitorii privind procesele în curs, iar mențiunea de transpunere conține o eroare materială flagrantă («JOUE Seria L nr.1000000/2024»).",
+      "constitutionalityNote": "În ansamblu, legea consolidează libertatea de exprimare (art. 30) și dreptul de asociere (art. 40). Există însă un risc punctual de neconstituționalitate pe art. 21 (acces liber la justiție) și art. 24 (dreptul la apărare) la art. 7 alin. (2), deoarece Curtea Constituțională a statuat constant că termenele scurte de exercitare a căilor de atac împotriva hotărârilor motivate trebuie să curgă de la comunicare, nu de la pronunțare. De asemenea, lipsa criteriilor de individualizare pentru amenda judiciară mare din art. 12 (10.000–100.000 lei) poate fi criticată prin prisma art. 1 alin. (5) privind previzibilitatea legii.",
+      "euLawNote": "Transpune corect și extins Directiva (UE) 2024/1069 (anti-SLAPP), urmând și Recomandarea (UE) 2022/758 prin includerea cauzelor interne. Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează accesul la profesii) și nici a Directivei (UE) 2015/1535 (TRIS, nu instituie norme tehnice sau restricții privind servicii digitale). De remediat: trimiterea simplă de la art. 13 la art. 451-455 CPC permite reducerea onorariilor de avocat (deși art. 14 din Directivă vizează recuperarea integrală a costurilor neexcesive), lipsa prevederii exprese de suspendare a fondului cf. art. 11 din Directivă și corectarea numărului JOUE din clauza de transpunere.",
+      "senatForm": {
+        "articleRef": "Art. 7 alin. (2)",
+        "proposalContent": "Art. 7 alin. (2) se modifică și va avea următorul cuprins: «(2) Instanța va cita părțile în termen scurt, în camera de consiliu, și se va pronunța printr-o încheiere motivată, care poate fi atacată, în mod separat, numai cu apel, în termen de 5 zile de la comunicare.»",
+        "argumentation": "Calcularea termenului de apel de 5 zile de la pronunțare, înainte ca părțile să vadă motivarea încheierii privind cauțiunea, contravine jurisprudenței CCR privind accesul la justiție și dreptul la apărare (art. 21 și 24 Constituție). Termenul de la comunicare previne neconstituționalitatea.",
+        "otherComments": "Se recomandă și: 1) prevederea expresă a suspendării judecării fondului până la soluționarea cererii de respingere rapidă (art. 8-9, cf. art. 11 din Directiva UE 2024/1069); 2) criterii de individualizare pentru amenda judiciară de 10.000-100.000 lei (art. 12); 3) corectarea citării JOUE din clauza de transpunere."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +176,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:36:30.210Z",
+      "replacedAt": "2026-11-30T21:08:03.548Z",
       "reasons": [
         "metoda"
       ]

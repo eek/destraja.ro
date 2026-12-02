@@ -2,7 +2,7 @@
   "billId": "PL-x 532/2026",
   "slug": "plx-532-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T13:59:12.079Z",
+  "updatedAt": "2026-11-30T16:15:13.174Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 6.5,
+    "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Strategia pentru protejarea naturii 2026-2030, cu frâne puse de Senat",
     "summaryTlDr": "Strategia în sine e utilă și cerută de ONU și de UE. Senatul i-a adăugat însă clauze care pot suspenda protecția Natura 2000 pe terenurile agricole și pot condiționa noile arii protejate de avizul primăriilor și de criterii economice, în conflict cu dreptul UE. Cetățenii nu plătesc nimic direct, dar crește riscul de infringement și de bani pierduți din PNRR.",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 96785,
+      "sourceEndMarker": "SF-A81310ED",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Strategia pentru biodiversitate 2026-2030: garanții pentru proprietari, dar cu clauze contradictorii față de legea UE",
+      "verdictShort": "Legea este necesară pentru îndeplinirea jalonului 31 din PNRR (miză de 972 mil. EUR) și blochează abuzurile administrative prin garanții de proprietate și compensații. Însă amendamentele din Senat au introdus contradicții juridice interne și o clauză care suspendă efectele planurilor Natura 2000 în agricultură, creând risc serios de infringement și de pierdere a banilor europeni.",
+      "initiatorClaim": "Inițiatorii urmăresc aprobarea în procedură de urgență a Strategiei naționale și a Planului de acțiune pentru conservarea biodiversității 2026-2030, pentru alinierea la Cadrul Global Kunming-Montreal, Strategia UE 2030 (ținte 30%/10%) și Regulamentul (UE) 2024/1991, evitând penalitatea PNRR de 972,45 milioane euro aferentă jalonului 31.",
+      "realityCheck": "Articolele 1, 2 și 5 limitează legea la un caracter programatic, interzic obligații suplimentare față de normele UE fără legi distincte și impun analize de impact și compensații înainte de orice restricție. În paralel însă, forma adoptată de Senat coboară țintele din anexe de la 30%/10% la 25%/5%, strecoară în Anexa I o normă cu efect juridic direct care suspendă opozabilitatea restricțiilor Natura 2000 asupra terenurilor agricole până la finanțarea compensațiilor și creează o procedură defectuoasă de avizare la consiliile locale.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Contradicție normativă gravă (Art. 1 alin. 2 vs. Anexa I, secțiunea B1.4): deși Art. 1 alin. (2) declară Strategia pur programatică, Anexa I (parte integrantă din lege cf. Art. 6) prevede expres că restricțiile din planurile de management Natura 2000 asupra terenurilor agricole „nu sunt opozabile” și „nu produc efecte juridice” până la operaționalizarea și finanțarea efectivă a plăților compensatorii.",
+        "Viciu juridic la Art. 3 și conflict cu Anexa II (A.1.1): Art. 3 obligă autoritățile să ceară un „aviz consultativ” prin hotărâre de consiliu local/județean „cu caracter normativ” în 60 de zile (altfel operează aprobarea tacită), deși un aviz nu este act normativ; mai mult, Anexa II (A.1.1) cere desemnarea de noi arii „numai cu avizul UAT-urilor implicate”, formulare de aviz conform/blocant.",
+        "Diluarea țintelor față de Expunerea de Motive și incoerență internă: Senatul a redus ținta de protecție la 25% și protecția strictă la 5% (Anexa I A1 și Anexa II A.1.1.1), dar Tabelul 3 din Capitolul 7.1.1 (Ținta T3) păstrează ținta globală de 30%; tot în Tabelul 3 (Ținta T7), plafonul național de pesticide/nutrienți este calculat ca media între media UE și cel mai mare consumator UE, permițând creșterea consumului peste media europeană.",
+        "Garanții utile pentru mediul economic și transparență (Art. 1 alin. 3-6, Art. 2, Art. 5): legea impune registru electronic public al proiectelor finanțate, raport anual în Parlament, evaluare individuală pentru eventuale blocaje ale proiectelor strategice și interzice supra-reglementarea (gold-plating) față de actele obligatorii ale UE fără lege și studiu de impact.",
+        "Neconcordanțe de tehnică legislativă în Anexe: la A.3.5.2 (bariere pe râuri) acțiunea cere aprobare prin Hotărâre de Guvern, dar indicatorul și ținta cer „Ordin aprobat”; la A.3.1 apare eronat „Regulamentul (UE) 2024/1191” în loc de 2024/1991; Cap. 7.2 face trimitere la „subcapitolul 7.2.1” în loc de „7.1.1”."
+      ],
+      "blindSpotsCaught": "Chichița majoră ascunsă în sutele de pagini de text descriptiv este inserarea în Anexa I (B1.4 Agricultura) a unei norme executorii care lipsește de efecte juridice planurile de management Natura 2000 deja aprobate pentru terenurile agricole în lipsa compensațiilor finanțate. Coroborată cu subfinanțarea cronică recunoscută în Cap. 5.4 (necesar Natura 2000 de peste 500 mil. EUR/an vs. alocare PDD de ~180 mil. EUR pe 7 ani), clauza poate paraliza aplicarea Directivei Habitate. De asemenea, calificarea avizului consultativ din Art. 3 ca HCL/HCJ „cu caracter normativ” activează procedura de transparență de 30 zile lucrătoare din Legea 52/2003 în interiorul termenului de 60 de zile calendaristice, forțând aprobarea tacită.",
+      "constitutionalityNote": "Textul prezintă vulnerabilități serioase pe Art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): Art. 3 califică juridic greșit un „aviz consultativ” drept hotărâre „cu caracter normativ” și intră în coliziune cu Anexa II (A.1.1); Art. 1 alin. (2) neagă efectele juridice directe ale Anexelor, dar Anexa I (B1.4) conține o regulă obligatorie de inopozabilitate a actelor administrative Natura 2000; în plus, aprobarea prin lege a unui document strategic/executiv amplu, plin de tabele cu trimiteri eronate, ridică probleme din perspectiva Art. 1 alin. (4) (separația puterilor) și a jurisprudenței CCR privind actele cu caracter preponderent administrativ/programatic. Totodată, clauzele de compensare financiară integrală fără stabilirea surselor bugetare concrete sunt tensionate în raport cu Art. 138 alin. (5) din Constituție, chiar dacă sunt temperate formal de trimiterea la legi bugetare ulterioare.",
+      "euLawNote": "Risc ridicat de încălcare a art. 6 alin. (1)-(2) din Directiva Habitate (92/43/CEE) prin teza din Anexa I (B1.4) care face inopozabile restricțiile Natura 2000 în lipsa plăților compensatorii, agravând procedura de infringement INFR(2020)2238 menționată chiar în Anexa II (A.1.4.1). Reducerea țintelor la 25%/5% (vs. 30%/10% din Strategia UE 2030) și excepțiile largi pentru barierele hidrotehnice/hidrocentrale viitoare (Cap. 7.4, A.3.5.2) pot genera fricțiuni cu Regulamentul (UE) 2024/1991 privind restaurarea naturii și cu evaluarea Comisiei Europene pentru jalonul 31 din PNRR (~972 mil. EUR). Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente direct în acest stadiu datorită caracterului programatic (Art. 1 alin. 2) și clauzei anti-gold-plating (Art. 5), dar notificarea TRIS va trebui verificată la adoptarea actelor normative subsecvente (ex. standarde tehnice agricole, regimul vehiculelor off-road).",
+      "senatForm": {
+        "articleRef": "Art. 3 și Anexa I (B1.4) / Anexa II (A.1.1)",
+        "proposalContent": "La Art. 3, eliminați sintagma «cu caracter normativ» și corelați termenul cu Legea 52/2003. În Anexa I (B1.4), eliminați teza care declară inopozabile restricțiile Natura 2000 până la plățile compensatorii, înlocuind-o cu termen ferm de operaționalizare a compensațiilor. Corelați avizul UAT din Anexa II (A.1.1) cu Art. 3 și armonizați țintele 25%/5% cu Tabelul 3.",
+        "argumentation": "Un aviz consultativ nu poate fi «cu caracter normativ» (art. 1 alin. 5 Constituție) și contrazice avizul din Anexa II (A.1.1). Suspendarea efectelor juridice ale planurilor Natura 2000 din Anexa I contrazice Art. 1 alin. (2), încalcă art. 6 din Directiva Habitate (infringement INFR(2020)2238) și riscă penalitatea PNRR de 972 mil. EUR (jalonul 31).",
+        "otherComments": "Corectați inconsecvențele tehnice din anexe înainte de votul final: la A.3.5.2 acțiunea cere Hotărâre de Guvern, dar indicatorul menționează «Ordin aprobat»; la A.3.1 apare greșit «Regulamentul 2024/1191» în loc de 2024/1991; în Cap. 7.2 se trimite la «7.2.1» în loc de «7.1.1». Clarificați sursa bugetară a compensațiilor pentru fermieri și proprietari de păduri."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +180,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:59:12.079Z",
+      "replacedAt": "2026-11-30T16:15:13.174Z",
       "reasons": [
         "metoda"
       ]

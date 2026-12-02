@@ -2,7 +2,7 @@
   "billId": "PL-x 566/2026",
   "slug": "plx-566-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:34:48.547Z",
+  "updatedAt": "2026-11-30T19:03:02.812Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "8d12f2a8704f64bb"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Vânzarea online a bunurilor confiscate: proiect depășit, care ar șterge reguli deja în vigoare",
     "summaryTlDr": "Proiectul a rămas în urma legii: licitația online și vânzarea prin magazine sau platforme online sunt deja prevăzute în art. 9 în vigoare, rescris de OUG nr. 43/2026. Votat așa, n-ar aduce nimic nou, dar ar șterge grila reducerilor de preț, scutirea de certificat de atestare fiscală și renotificarea coproprietarilor.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "Contabili & Fiscalitate",
-      "Justiție & Drepturi Civile",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Articol unic (art. 9 din OG 14/2007)",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 65654,
+      "sourceEndMarker": "SF-701EB793",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Vânzarea online a bunurilor confiscate de stat: un proiect depășit de OUG 43/2026 care șterge garanții deja în vigoare",
+      "verdictShort": "Deși intenția de modernizare a vânzării bunurilor confiscate este benignă, reforma a fost deja introdusă într-o formă mai bună prin OUG nr. 43/2026. Adoptarea PL-x 566/2026 în forma actuală ar suprascrie legea în vigoare și ar elimina involuntar garanții importante pentru proprietari și transparența licitațiilor.",
+      "initiatorClaim": "Inițiatorii susțin că metodele actuale din OG nr. 14/2007 sunt învechite și nu oferă temei legal pentru licitații și magazine online, propunând diversificarea lor pentru a accelera vânzarea bunurilor confiscate și a crește veniturile bugetare.",
+      "realityCheck": "Articolul 9 din OG nr. 14/2007 a fost deja modificat pe 30 octombrie 2026 prin OUG nr. 43/2026, incluzând deja licitațiile și platformele online. Dacă ar fi adoptat acum, PL-x 566/2026 ar da ceasul înapoi: ar elimina grila legală de reduceri la licitație (-25%/-50%/-75%), ar tăia dreptul coproprietarilor și vecinilor de a fi renotificați după reduceri de preț, ar suprima derogarea de la certificatul de atestare fiscală și ar lăsa aproape toate regulile pe seama unor ordine ale președintelui ANAF.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Paralelism legislativ cu efect de regres (Art. unic / art. 9): metodele moderne propuse (licitații online, site-uri specializate, brokeri, case de licitații) sunt deja în vigoare prin OUG nr. 43/2026, care acoperă chiar mai larg „platformele de comerț online”, omise de PL-x 566/2026 la alin. (1) lit. f).",
+        "Eliminarea protecției preemptorilor la reduceri de preț (art. 9 alin. 6-11 propus vs. alin. 10-12 în vigoare): proiectul șterge obligația organului de valorificare de a relua notificarea coproprietarilor, proprietarilor de construcții sau de terenuri după fiecare reducere de preț, lăsându-i cu o singură șansă la prețul inițial de evaluare.",
+        "Ștergerea pragurilor legale de preț și a derogării fiscale: prin rescrierea integrală a art. 9, dispar din lege pragurile fixe de reducere la licitațiile succesive (-25%, -50%, -75% din actualul alin. 5), derogarea de la prezentarea certificatului de atestare fiscală din Codul de procedură fiscală (actualul alin. 4) și regula expresă privind evaluarea bunurilor mobile (actualul alin. 3).",
+        "Singura noutate reală rămasă neacoperită de OUG 43/2026 este art. 9 alin. (4) propus, care prevede aprobarea prin ordin al președintelui ANAF a procedurii de valorificare a metalelor prețioase, aliajelor acestora și pietrelor prețioase."
+      ],
+      "blindSpotsCaught": "Expunerea de motive conține un rest de redactare dintr-un pachet guvernamental („propunerea legislativă privind unele măsuri fiscal-bugetare...”), indicând că proiectul a preluat o variantă timpurie a textului adoptat ulterior și îmbunătățit de Guvern prin OUG nr. 43/2026. În plus, proiectul păstrează anomalia tehnică din alin. (1) lit. c), unde „agențiile imobiliare” sunt listate ca metodă de valorificare pentru bunuri mobile, și lasă alin. (2) cu o formulare rigidă („la valoarea stabilită de comisia de evaluare”) fără mecanismul legal al reducerilor ulterioare.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase pe art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): adoptarea lui ar crea un paralelism legislativ care abrogă tacit garanții introduse recent prin OUG nr. 43/2026, lasă neclar regimul reducerilor de preț la imobile și transferă integral reguli esențiale de valorificare a patrimoniului statului din lege în acte administrative subsecvente (ordine ANAF), fără repere legale minime privind prețurile de pornire sau selecția intermediarilor privați.",
+      "euLawNote": "Proiectul nu impune restricții noi accesului la profesii reglementate (Directiva UE 2018/958 nu este activată direct) și nu instituie norme tehnice obligatorii pentru servicii ale societății informaționale care să impună notificare TRIS (Directiva UE 2015/1535), deși eventuale cerințe tehnice viitoare din ordinele ANAF pentru platforme private ar trebui verificate. Eliminarea pragurilor legale de reducere și a regulilor clare pentru vânzarea directă poate genera însă riscuri punctuale de vânzare sub prețul pieței (incidență potențială pe art. 107 TFUE privind ajutorul de stat) și necesită respectarea normelor UE de achiziții publice la contractarea intermediarilor.",
+      "senatForm": {
+        "articleRef": "Articol unic (art. 9 din OG nr. 14/2007)",
+        "proposalContent": "Respingerea proiectului ca rămas fără obiect sau armonizarea cu art. 9 în vigoare (modificat prin OUG 43/2026), păstrând doar completarea privind metalele și pietrele prețioase (alin. 4) și menținând pragurile de reducere la licitație, scutirea de certificat fiscal și reluarea notificării preemptorilor după fiecare reducere de preț.",
+        "argumentation": "Art. 9 din OG 14/2007 a fost deja modernizat prin OUG 43/2026 (MO 915/30.10.2026). Adoptarea PL-x 566/2026 în forma actuală ar abroga involuntar garanții esențiale deja în vigoare: grila legală de reduceri (-25%/-50%/-75%), reluarea dreptului de preempțiune după reduceri, evaluarea bunurilor mobile și derogarea de la certificatul fiscal.",
+        "otherComments": "Corectați și eroarea tehnică din alin. (1) lit. c), unde «agențiile imobiliare» figurează ca metodă de valorificare a bunurilor mobile. Recomandăm ca orice delegare către OPANAF pentru metale prețioase sau platforme online să includă criterii transparente de selecție a intermediarilor în legea primară."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +174,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:34:48.547Z",
+      "replacedAt": "2026-11-30T19:03:02.812Z",
       "reasons": [
         "reluare"
       ]

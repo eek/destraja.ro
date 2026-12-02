@@ -2,7 +2,7 @@
   "billId": "PL-x 123/2026",
   "slug": "plx-123-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:53:39.826Z",
+  "updatedAt": "2026-11-30T20:33:04.909Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,15 @@
     "key": "45a131f712adaf38"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Experiență obligatorie și cel mult două mandate pentru membrii comisiilor care stabilesc gradul de handicap",
     "summaryTlDr": "Idee bună și aproape fără cost: comisiile care decid gradul de handicap devin mai profesioniste și nu mai pot fi ocupate pe termen nelimitat. Textul e însă scris în grabă: tranziția vorbește de 10 ani, deși regula nouă permite cel mult 8, revocarea nu are motive definite, iar „experiența relevantă” nu e definită nicăieri.",
     "initiatorClaim": "Inițiatorii, în majoritate deputați USR, spun că vor comisii de evaluare mai competente și mai credibile, fără suspiciuni de favoruri. Pentru asta, psihologul, asistentul social și juristul ar trebui să aibă experiență cu persoanele cu dizabilități, iar membrii nu ar mai putea rămâne în comisie oricât de mult.",
     "realityCheck": "Legea cere psihologului, asistentului social și juristului din comisie cel puțin 3 ani de experiență în asistența persoanelor cu dizabilități, acumulați în ultimii 5 ani. Juristul are deja azi obligația unei „experiențe în dizabilitate”, deci la el se schimbă doar pragul. Proiectul introduce mandate de 4 ani pentru toți membrii, inclusiv medicii și reprezentantul ONG, cu o limită de două mandate. În text, limita e pe toată viața, nu doar pentru mandate consecutive, cum spune expunerea de motive. Dispoziția tranzitorie îi înlocuiește în 120 de zile doar pe cei cu peste 10 ani în comisie. Ea nu spune dacă anii deja lucrați se numără la limita de 8 ani și nici nu spune explicit că membrii vechi rămân în funcție până la numirea înlocuitorilor.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile",
       "Sănătate & Educație",
+      "Justiție & Drepturi Civile",
       "Angajați & HR"
     ],
     "senatForm": {
@@ -52,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 66595,
+      "sourceEndMarker": "SF-4CFED8AB",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Limită de două mandate și condiții noi de experiență în comisiile de handicap, dar cu revocare arbitrară",
+      "verdictShort": "Intenția de a profesionaliza și roti membrii comisiilor de evaluare a gradului de handicap este legitimă, dar redactarea are breșe serioase. Proiectul permite revocarea discreționară a membrilor la propunerea șefului DGASPC, contrazice propria expunere de motive privind mandatele și riscă să blocheze comisiile din județele mici.",
+      "initiatorClaim": "Inițiatorii susțin că vor profesionalizarea comisiilor de evaluare a persoanelor cu handicap și eliminarea suspiciunilor de favoritism prin cerințe minime de experiență în dizabilitate și limitarea la două mandate consecutive de câte 4 ani.",
+      "realityCheck": "Legea impune 3 ani de experiență în ultimii 5 ani pentru psiholog, asistent social și jurist (unde legea în vigoare cerea deja «experiență în dizabilitate», dar necuantificată), fără a defini cum se dovedește «experiența relevantă». În plus, spre deosebire de expunerea de motive, textul blochează participarea la maximum două mandate pe viață (inclusiv dacă un mandat a fost întrerupt prin suspendare) și permite demiterea oricărui membru la simpla propunere a directorului DGASPC, fără criterii obiective.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Revocare fără criterii obiective (Art. I pct. 2, art. 85 alin. 5^3 lit. b): orice membru — inclusiv reprezentantul ONG sau medicul propus de DSP — poate fi înlăturat înainte de termen la «propunerea motivată» a directorului general DGASPC, cu aprobarea Consiliului Județean/Local, fără motive limitativ prevăzute de lege și fără avizul autorității naționale (ANPDPD).",
+        "Contradicție majoră privind mandatele (Art. I pct. 2, art. 85 alin. 5^1 și 5^2): expunerea de motive vorbește despre cel mult două mandate «consecutive», dar legea interzice mai mult de două mandate în total și pune la socoteală inclusiv mandatele întrerupte prin «suspendare» (deși legea nu reglementează suspendarea).",
+        "Risc de blocaj administrativ și tranziție incompletă (Art. I pct. 1 și Art. II): în 120 de zile trebuie înlocuiți toți membrii cu peste 10 ani vechime, dar legea nu spune ce se întâmplă cu cei care au între 8 și 10 ani vechime și nu definește ce acte dovedesc «experiența relevantă» de 3 ani din ultimii 5 ani (dificil de găsit în județe mici, mai ales pentru juriști din afara Serviciului de evaluare complexă)."
+      ],
+      "blindSpotsCaught": "Art. 85 alin. (6) în vigoare permite ca președintele comisiei de evaluare să facă parte din structura de personal a DGASPC (cu contract de muncă), iar alin. (7)-(8) disting între «președinte, vicepreședinte și membri». Proiectul nu clarifică dacă limita de 2 mandate și revocarea de la alin. (5^3) se aplică și președintelui/vicepreședintelui și cum încetează un eventual contract de muncă în DGASPC; în plus, Art. II folosește denumirea veche a autorității (ANPD în loc de ANPDPD).",
+      "constitutionalityNote": "Există vulnerabilități serioase față de Art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): sintagmele «experiență relevantă» și «propunerea motivată» a directorului DGASPC nu au criterii obiective, deschizând ușa arbitrarului, iar Art. II lasă nereglementată situația tranzitorie a mandatelor aflate în curs cu vechime sub 10 ani. De asemenea, încetarea automată a mandatului «în cazul săvârșirii unei infracțiuni» (alin. 5^3 lit. c), fără a distinge infracțiunile intenționate de cele din culpă, riscă să fie considerată disproporționată în lumina jurisprudenței CCR.",
+      "euLawNote": "Directiva (UE) 2015/1535 (TRIS) nu este aplicabilă, deoarece proiectul nu reglementează norme tehnice sau servicii digitale. Nici Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă direct, întrucât vizează condiții de numire într-un organ administrativ public, nu accesul general la o profesie reglementată. Totuși, subordonarea reprezentantului ONG față de directorul DGASPC și riscul de blocaj al evaluărilor pot afecta indirect obligațiile asumate prin Convenția ONU privind drepturile persoanelor cu dizabilități (parte a dreptului UE).",
+      "senatForm": {
+        "articleRef": "Art. I pct. 2 - art. 85 alin. (5^2) și (5^3)",
+        "proposalContent": "La alin. (5^2) se elimină „sau suspendării”. La alin. (5^3) lit. b) se introduc criterii obiective de revocare (absențe nemotivate, incompatibilitate, abateri grave) și avizul ANPDPD. La lit. c) se precizează „condamnarea definitivă pentru o infracțiune săvârșită cu intenție”.",
+        "argumentation": "Textul permite revocarea discreționară a oricărui membru (inclusiv reprezentantul ONG sau medicul DSP) la propunerea șefului DGASPC, fără criterii legale, afectând independența comisiei și Art. 1 alin. (5) din Constituție. Contabilizarea suspendării ca mandat întreg și revocarea pentru orice infracțiune (inclusiv din culpă) sunt disproporționate.",
+        "otherComments": "Clarificați la alin. (5^1) dacă limita de 2 mandate privește mandatele consecutive (cum scrie în expunerea de motive) și dacă include președintele angajat DGASPC. Definiți prin ordin comun dovada „experienței relevante” și reglementați la Art. II tranziția pentru membrii cu vechime sub 10 ani, pentru a evita blocarea comisiilor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +170,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:53:39.826Z",
+      "replacedAt": "2026-11-30T20:33:04.909Z",
       "reasons": [
         "reluare"
       ]

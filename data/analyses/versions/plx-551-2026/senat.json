@@ -2,7 +2,7 @@
   "billId": "PL-x 551/2026",
   "slug": "plx-551-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T19:42:53.801Z",
+  "updatedAt": "2026-11-30T22:47:03.846Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,15 +31,15 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 3,
     "riskLevel": "green",
     "plainTitle": "Încă 2 ani pentru primăriile cu șantiere PNDL neterminate",
     "summaryTlDr": "Lege tehnică și utilă. Amână cu 2 ani termenul-limită pentru lucrările PNDL neterminate, ca primăriile să nu fie obligate să returneze miliarde de lei pentru șantiere începute. Redactarea e neglijentă, dar nu ascunde capcane, taxe sau sancțiuni.",
     "initiatorClaim": "Inițiatorul spune că 1.950 de investiții PNDL întârzie din cauze obiective: litigii, constructori în faliment, scumpiri, pandemie, avize de mediu și alunecări de teren. Fără prelungire, primăriile ar trebui să returneze circa 10,86 miliarde lei, iar șantierele s-ar bloca.",
     "realityCheck": "Legea permite prelungirea cu 2 ani, la cererea UAT-ului, a contractelor de finanțare PNDL I și II care expiră la 31.12.2026 sau 31.12.2027. Ministerul trebuie să modifice ordinele și contractele cu cel puțin 15 zile înainte de expirare. Nu aduce bani noi și nu cere nicio dovadă de progres, așa că un proiect blocat de ani buni primește același răgaz ca unul aproape gata. Plata celor 2,13 mld lei rămași se poate întinde pe încă doi ani bugetari. Formulări ca „respectiv”, „cu cel mult 3 luni” și „se pot prelungi” lasă loc unor interpretări diferite la minister.",
     "affectedGroups": [
-      "IMM & Antreprenori",
-      "Toți cetățenii"
+      "Toți cetățenii",
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. 1 (Legea 215/2026)",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 52072,
+      "sourceEndMarker": "SF-09C2D404",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "A cincea amânare pentru șantierele PNDL: încă 2 ani fără criterii de performanță",
+      "verdictShort": "Legea rezolvă pragmatic un blocaj financiar iminent pentru sute de primării, dar o face printr-un cec în alb: acordă a cincea prelungire a PNDL fără criterii obiective, lăsând o marjă discreționară ministerului și ignorând corelarea termenelor procedurale.",
+      "initiatorClaim": "Inițiatorul susține că prelungirea cu 2 ani a contractelor PNDL I și II este necesară pentru finalizarea celor 1.950 de investiții întârziate din cauze obiective (litigii, insolvențe, scumpiri, avize de mediu), evitând obligarea primăriilor să restituie 10,86 miliarde lei și blocarea șantierelor.",
+      "realityCheck": "În practică, textul de doar două articole împinge durata unui program gândit inițial pe 4 ani la 13-14 ani (până în 2028-2029), fără a cere primăriilor dovezi privind stadiul lucrărilor sau cauzele întârzierii. Formula «se pot prelungi» de la Art. 1 nu stabilește criterii de aprobare sau respingere, creând risc de aplicare arbitrară de către MDLPA, și nu fixează un termen-limită de depunere a cererilor, deși Art. 2 obligă ministerul să modifice actele cu cel puțin 15 zile înainte de expirare.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. 1 introduce o putere discreționară fără criterii: sintagma «se pot prelungi, la solicitarea beneficiarilor, cu o perioadă de 2 ani» nu precizează în ce condiții MDLPA aprobă sau refuză o solicitare, nu impune un prag minim de execuție și nu diferențiază întârzierile obiective de managementul defectuos.",
+        "Contradicție procedurală între Art. 1 și Art. 2: Art. 1 nu stabilește o dată-limită până la care primăriile trebuie să depună cererea de prelungire, însă Art. 2 obligă MDLPA să modifice ordinele de ministru și contractele «cu cel puțin 15 zile înainte de data expirării», ceea ce poate bloca cererile depuse în ultimele două săptămâni ale anului.",
+        "A cincea prelungire succesivă a PNDL (după OUG 214/2020, OUG 93/2021, OG 28/2022 și OG 34/2024) consolidează hazardul moral pe bani publici: 10,86 miliarde lei deja transferați rămân fără termen ferm de recepție, iar 2,13 miliarde lei rămân de decontat pe 2027-2029 fără mecanisme de responsabilizare.",
+        "Formularea de la Art. 1 («pentru care nu este efectuată recepția la terminarea lucrărilor cu cel mult 3 luni anterior datelor de 31 decembrie 2026, respectiv 31 decembrie 2027») este neclară gramatical și juridic, putând genera interpretări divergente privind momentul exact la care se verifică stadiul recepției."
+      ],
+      "blindSpotsCaught": "Există o necorelare flagrantă între Expunerea de Motive și textul adoptat de Senat: motivarea vorbește despre prelungirea «cu o perioadă de până la 2 ani» și scapă expresia «la data intrării în vigoare a prezentei ordonanțe» (semn că textul a fost preluat dintr-un proiect de OUG/OG al ministerului), în timp ce Art. 1 adoptat impune o durată fixă de «2 ani», eliminând flexibilitatea ajustării termenului la nevoile reale ale fiecărui șantier.",
+      "constitutionalityNote": "Principala vulnerabilitate privește Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): sintagma «se pot prelungi» fără criterii legale de evaluare a solicitărilor, expresia neclară «cu cel mult 3 luni anterior» și lipsa unui termen-limită pentru cererile beneficiarilor corelat cu termenul de 15 zile impus MDLPA creează insecuritate juridică și risc de tratament inegal între UAT-uri. Sub aspectul Art. 138 alin. (5), deși proiectul prelungește angajamente bugetare existente și nu creează cheltuieli noi propriu-zise, amânarea recuperării a 10,86 mld. lei și reeșalonarea a 2,13 mld. lei fără fișă financiară reflectă o disciplină bugetară precară.",
+      "euLawNote": "Directiva (UE) 2018/958 privind testul de proporționalitate (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS – reglementări tehnice/servicii ale societății informaționale) nu sunt incidente, proiectul vizând exclusiv finanțarea internă a infrastructurii locale. Din perspectiva dreptului UE al achizițiilor publice (Directiva 2014/24/UE), prelungirea contractelor de finanțare dintre minister și UAT-uri nu contravine pieței unice, dar beneficiarii vor trebui să respecte strict limitele legale privind modificarea contractelor de lucrări cu firmele de construcții (art. 72 din Directivă) pentru a evita modificări substanțiale neconcurențiale.",
+      "senatForm": {
+        "articleRef": "Art. 1 și Art. 2",
+        "proposalContent": "La Art. 1, prelungirea să fie de până la 2 ani, condiționată de dovedirea cauzelor obiective ale întârzierii, stadiul fizic și un grafic asumat, pe baza cererilor depuse cu minimum 45 de zile înainte de expirare. La Art. 2, MDLPA să publice online lista contractelor prelungite, motivele și noul termen.",
+        "argumentation": "Formula «se pot prelungi» nu are criterii obiective, permițând decizii discreționare, și nu fixează un termen-limită de depunere corelat cu termenul de 15 zile din Art. 2. După patru prelungiri anterioare și 10,86 mld. lei deja plătiți, sunt necesare condiții clare, grafice asumate și transparență, conform art. 1 alin. (5) din Constituție.",
+        "otherComments": "Expunerea de motive menționează o prelungire de «până la 2 ani» și «prezentei ordonanțe», indicând o preluare necorelată a unui text de OUG. Recomandăm armonizarea cu textul legii și obligarea MDLPA la un raport anual public privind stadiul celor 1.950 de obiective PNDL rămase nefinalizate."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -135,7 +163,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:42:53.801Z",
+      "replacedAt": "2026-11-30T22:47:03.846Z",
       "reasons": [
         "reluare"
       ]

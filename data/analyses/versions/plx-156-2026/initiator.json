@@ -2,7 +2,7 @@
   "billId": "PL-x 156/2026",
   "slug": "plx-156-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:44:08.010Z",
+  "updatedAt": "2026-11-30T19:16:28.510Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "ebca94a35f9fe80b"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Penalități zilnice obligatorii și duble pentru cine nu execută o hotărâre",
     "summaryTlDr": "Scopul e legitim: hotărârile care obligă pe cineva să facă ceva trebuie executate, iar CEDO cere asta. Textul e însă scris în grabă. Dă apel doar creditorului, transformă penalitatea în automatism fără ieșire pentru debitorul aflat în imposibilitate și nu spune dacă se aplică dosarelor vechi pentru care a fost gândit.",
@@ -39,9 +39,9 @@
     "realityCheck": "Penalitatea zilnică devine obligatorie dacă debitorul nu execută în 10 zile. Plafonul se dublează la 200–2.000 lei pe zi. Creditorul respins primește apel și dreptul la o cerere nouă după 3 luni. Debitorul nu primește niciun apel. Singura lui ieșire rămâne contestația la executare, care merge doar dacă execută obligația, deci nu-l ajută dacă executarea e obiectiv imposibilă. Fără normă tranzitorie, dosarele vechi de 5–8 ani din motivare riscă să rămână sub legea veche (art. 24 CPC).",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
-      "Proprietari & Imobiliare",
-      "Angajați & HR",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Toți cetățenii",
+      "Proprietari & Imobiliare"
     ],
     "senatForm": {
       "articleRef": "Art. unic pct. 3 – art. 906 alin. (2) CPC",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 77052,
+      "sourceEndMarker": "SF-BE98E434",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Penalități duble pentru neexecutarea hotărârilor, cu apel doar pentru creditor",
+      "verdictShort": "Deși urmărește un scop legitim — grăbirea executării obligațiilor stabilite prin hotărâri judecătorești — proiectul conține defecte constituționale grave (apel unilateral doar pentru creditor) și o dublare neanunțată a penalităților zilnice. Textul are și erori severe de redactare care riscă să blocheze practica instanțelor.",
+      "initiatorClaim": "Inițiatorii susțin că vor să elimine întârzierile de ani de zile în executarea obligațiilor de a face sau de a nu face, limitând refuzul discreționar al instanțelor de a aplica penalități și introducând un control judiciar prin apel, în acord cu art. 6 CEDO.",
+      "realityCheck": "În realitate, pe lângă judecata de urgență și posibilitatea redepunerii cererii la fiecare 3 luni după o respingere, proiectul dublează discret penalitățile zilnice de la 100–1.000 lei la 200–2.000 lei/zi (până la 180.000 lei pe trimestru), fără a menționa asta în expunerea de motive. Mai grav, acordă drept de apel exclusiv creditorului (nu și debitorului sancționat), declară încheierea „executorie” înainte de stabilirea sumei definitive și conține o formulare agramată în norma centrală („instanța... este obliga pe debitor”).",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 906 alin. (2) introduce un apel asimetric: doar creditorul poate ataca încheierea în caz de respingere, în timp ce debitorul obligat la penalități de până la 2.000 lei/zi nu primește o cale de atac simetrică (în prezent încheierea este definitivă pentru ambele părți).",
+        "Art. 906 alin. (2) dublează cuantumul penalităților pentru obligațiile neevaluabile în bani (de la 100–1.000 lei/zi la 200–2.000 lei/zi), majorare complet omisă din expunerea de motive și din prezentarea obiectului proiectului.",
+        "Art. 906 alin. (1) și (2) transformă constrângerea din facultativă („poate fi constrâns”) în obligatorie („este constrâns”, respectiv formularea defectuoasă „este obliga pe debitor”) și califică încheierea drept „executorie” în loc de „definitivă”, deși lichidarea sumei executorii are loc abia ulterior, la alin. (4) și (6).",
+        "Art. 906 alin. (1¹) permite creditorului să reia cererea de penalități la fiecare 3 luni după o respingere definitivă, fără a cere circumstanțe noi, iar art. 906 alin. (3) (obligații evaluabile în bani) rămâne nemodificat și necorelat cu noul apel."
+      ],
+      "blindSpotsCaught": "Trei capcane ascunse în text: (1) dublarea penalităților zilnice (200–2.000 lei/zi) nu apare nicăieri în expunerea de motive sau în fișa Camerei; (2) înlocuirea sintagmei „încheiere definitivă” cu „încheiere executorie” la alin. (2) contrazice arhitectura art. 906 alin. (4) și (6), întrucât încheierea de la alin. (2) fixează doar rata zilnică, nu o creanță lichidă ce poate fi pusă în executare; (3) lipsa unui termen explicit pentru apel și necorelarea cu alin. (3), care rămâne facultativ („poate fi stabilită”).",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe două paliere majore: (1) Art. 16 alin. (1), Art. 21 alin. (3) și Art. 129 din Constituție (egalitatea în fața legii, procesul echitabil și egalitatea de arme) sunt afectate direct prin acordarea dreptului de apel exclusiv creditorului, fără remediu simetric pentru debitor; (2) Art. 1 alin. (5) privind calitatea și previzibilitatea legii este încălcat prin sintaxa agramată din dispoziția operativă („instanța... este obliga pe debitor”, precum și „ca avea” la pct. 1 și 3), contradicția internă dintre obligativitatea aplicării penalităților și reglementarea respingerii lor, respectiv calificarea eronată a încheierii de la alin. (2) ca „executorie”.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează accesul la profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS — nu vizează reglementări tehnice sau servicii ale societății informaționale). Nu ridică obstacole directe privind concurența pe piața unică, însă asimetria căii de atac intră în tensiune cu garanțiile de egalitate de arme din art. 6 CEDO și art. 47 din Carta Drepturilor Fundamentale a UE (în litigiile cu element de drept al Uniunii).",
+      "senatForm": {
+        "articleRef": "Art. 906 alin. (1), (1¹) și (2) CPC",
+        "proposalContent": "La art. 906 alin. (2): corectați formularea „este obliga”, păstrați marja instanței pentru motive temeinice, eliminați caracterul „executoriu” al încheierii (specific doar alin. 4/6) și acordați drept de apel ambelor părți în 10 zile, inclusiv pentru alin. (3). Mențineți pragul de 100–1.000 lei/zi sau fundamentați dublarea lui.",
+        "argumentation": "Apelul acordat exclusiv creditorului încalcă egalitatea de arme (art. 16 și 21 Constituție). Formula „este obliga” încalcă claritatea legii (art. 1 alin. 5). Încheierea de la alin. (2) fixează doar rata zilnică, nu suma lichidă, deci nu poate fi „executorie” înainte de alin. (4). Dublarea penalităților nu este motivată în expunerea de motive.",
+        "otherComments": "La alin. (1¹), condiționați noua cerere după 3 luni de menținerea refuzului nejustificat al debitorului sau de elemente noi, pentru a evita hărțuirea procesuală și încălcarea autorității de lucru judecat. Corectați și erorile materiale „ca avea” din pct. 1 și 3 ale articolului unic."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +173,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:44:08.010Z",
+      "replacedAt": "2026-11-30T19:16:28.510Z",
       "reasons": [
         "reluare"
       ]

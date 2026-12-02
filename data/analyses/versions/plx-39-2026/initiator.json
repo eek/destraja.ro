@@ -2,7 +2,7 @@
   "billId": "PL-x 39/2026",
   "slug": "plx-39-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:09:22.714Z",
+  "updatedAt": "2026-11-30T16:25:05.720Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "27e5ae7db9db419b"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Taxele locale pe 2026: termen de urgență pentru primării și impozit auto după norma de poluare",
     "summaryTlDr": "O ordonanță de avarie, aplicată deja de aproape un an, care a salvat calendarul taxelor locale pe 2026. A urcat însă din oficiu taxele la nivelul maxim în primăriile care n-au indexat și a amenințat bugetele locale cu tăierea banilor. Legea de aprobare trebuie măcar să corecteze numărul greșit al ordonanței și să clarifice regulile de după 2026.",
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 68590,
+      "sourceEndMarker": "SF-9D504E0D",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Taxe auto pe norme de poluare, termene-limită imposibile pentru primării și impozite maxime automate",
+      "verdictShort": "OUG-ul rezolvă blocajul calendaristic creat de adoptarea târzie a Legii 239/2025, dar forțează primăriile și contribuabilii prin derogări de la predictibilitatea fiscală, sancțiuni bugetare dure și aplicarea automată a taxelor maxime în caz de neindexare. În plus, proiectul de lege are o eroare grosolană chiar în articolul unic, aprobând OUG nr. 28/2025 în loc de 78/2025.",
+      "initiatorClaim": "Guvernul susține că ordonanța stabilește urgent cadrul necesar pentru ca autoritățile locale să poată adopta până la 31 decembrie 2025 hotărârile privind impozitele și taxele locale pe 2026, asigurând certitudinea contribuabililor, transparența decizională și alimentarea bugetelor locale după întârzierile provocate de cele două sesizări la CCR asupra Legii nr. 239/2025.",
+      "realityCheck": "În realitate, textul acordă primăriilor doar 13 zile calendaristice (18–31 decembrie 2025, incluzând sărbătorile) pentru analize cost-beneficiu și adoptarea hotărârilor, sub sancțiunea sistării transferurilor de la bugetul de stat (art. 489^2). Totodată, introduce grile noi de impozit auto pe norme de poluare, limitează reducerea la hibridele plug-in la maximum 30%, plafonează scutirile locale la 5% din venituri și penalizează cetățenii din localitățile care nu au indexat taxele în 2025 prin aplicarea automată a nivelurilor maxime din Codul fiscal, fără niciun calcul de impact financiar.",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "Proprietari & Imobiliare",
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Eroare materială gravă în Articolul unic al legii de aprobare: deși titlul și anexa vizează OUG nr. 78/2025, articolul unic aprobă „Ordonanța de urgență a Guvernului nr. 28/2025”.",
+        "Art. I pct. 5 (art. 491 alin. 1 Cod fiscal): dacă un consiliu local nu a efectuat indexarea în 2025, aparatul de specialitate al primarului aplică automat nivelurile maxime din Codul fiscal, indexate anual, transferând culpa autorității asupra contribuabililor.",
+        "Art. I pct. 2 și 3 (art. 470 alin. 2–3 Cod fiscal): impozitul auto se recalculează din 1 ianuarie 2026 în funcție de capacitatea cilindrică și norma de poluare (de la 19,5 lei/200 cm³ la Non-euro/E0–E3 sub 1.600 cm³ până la 319 lei/200 cm³ la peste 3.001 cm³), iar reducerea pentru hibridele cu emisii ≤50 g CO₂/km este limitată la maximum 30%, la decizia consiliului local.",
+        "Art. I pct. 4 (art. 489^1 și 489^2 Cod fiscal): scutirile locale se acordă pe maximum 2 ani, cu analize cost-beneficiu și plafon de cel mult 5% din veniturile locale din taxe; necomunicarea HCL în 3 zile lucrătoare atrage sistarea cotelor și sumelor defalcate din bugetul de stat (cu excepția salariilor și protecției sociale).",
+        "Art. III derogă expres de la art. 4 din Codul fiscal (regula predictibilității de 6 luni): normele intră în vigoare pe 18 decembrie 2025, respectiv pe 1 ianuarie 2026 (la doar 14 zile de la publicare), iar Secțiunile 3 și 4 ale Expunerii de motive nu conțin nicio estimare de impact financiar sau socioeconomic."
+      ],
+      "blindSpotsCaught": "În Articolul unic al proiectului de lege apare numărul greșit „OUG nr. 28/2025” în loc de „78/2025” — o eroare de redactare ce ar invalida practic aprobarea ordonanței reale dacă trece neobservată de comisie. De asemenea, deși Expunerea de motive invocă respectarea transparenței decizionale, termenul efectiv de 13 zile calendaristice (18–31 decembrie) face imposibilă aplicarea procedurilor normale din Legea nr. 52/2003, iar la art. 464 alin. (3) scutirea de impozit pe teren este condiționată suplimentar de plata la termen a impozitului din anul anterior.",
+      "constitutionalityNote": "Articolul unic încalcă flagrant art. 1 alin. (5) din Constituție (calitatea și precizia legii) prin indicarea eronată a OUG nr. 28/2025 în locul OUG nr. 78/2025. Pe fond, derogarea repetată de la art. 4 Cod fiscal cu doar 14 zile înainte de aplicare vulnerabilizează securitatea juridică și previzibilitatea fiscală (art. 1 alin. 5 și art. 56 Constituție). În plus, aplicarea automată a nivelurilor maxime de impozitare de către aparatul primarului (art. 491 alin. 1) și condiționarea financiară severă a UAT-urilor într-un termen aproape imposibil (art. 489^2) tensionează principiile autonomiei locale și legalității impunerii (art. 120, art. 121 și art. 139 din Constituție).",
+      "euLawNote": "Proiectul nu reglementează profesii reglementate (Directiva 2018/958 nu este incidentă) și nici servicii digitale/AI sau standarde tehnice (Directiva TRIS 2015/1535 nu este aplicabilă). Taxarea diferențiată a autovehiculelor după norma de poluare este compatibilă în principiu cu art. 110 TFUE (nu discriminează vehiculele importate față de cele autohtone similare) și cu principiul „poluatorul plătește”, deși limitarea facilității pentru hibridele plug-in la maximum 30% reduce stimulentele de tranziție verde. Art. 491 alin. (2) menține corelarea vehiculelor grele cu cursul euro și Directiva 1999/62/CE (între timp actualizată prin Directiva (UE) 2022/362).",
+      "senatForm": {
+        "articleRef": "Articolul unic și Art. I pct. 5 (art. 491)",
+        "proposalContent": "La Articolul unic, nr. 28/2025 se înlocuiește cu nr. 78/2025, iar OUG se aprobă cu modificarea art. 491 alin. (1) Cod fiscal: teza finală privind aplicarea automată a nivelurilor maxime de către aparatul primarului în caz de neindexare în 2025 se elimină, aplicându-se nivelurile anterioare indexate doar cu rata inflației.",
+        "argumentation": "Articolul unic conține o eroare materială gravă (aprobă OUG 28/2025 în loc de 78/2025), încălcând art. 1 alin. (5) din Constituție. În plus, aplicarea automată a nivelurilor maxime de către aparatul primarului penalizează contribuabilii pentru culpa consiliului local și afectează autonomia locală și legalitatea impunerii (art. 120, 139 Constituție).",
+        "otherComments": "Solicităm completarea fișei de impact financiar și socioeconomic (lăsate goale în expunerea de motive) și revizuirea plafonului de 5% pentru scutirile locale (art. 489^1), precum și renunțarea la derogările de la regula celor 6 luni prevăzută de art. 4 din Codul fiscal."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -152,7 +184,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:09:22.714Z",
+      "replacedAt": "2026-11-30T16:25:05.720Z",
       "reasons": [
         "reluare"
       ]

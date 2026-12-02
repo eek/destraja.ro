@@ -2,7 +2,7 @@
   "billId": "Pl-x 75/2026",
   "slug": "plx-75-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:18:42.853Z",
+  "updatedAt": "2026-11-30T19:55:17.957Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Avocat, psiholog și reconversie pentru polițiști și militari, dar fără drepturi garantate",
     "summaryTlDr": "Intenția e bună și riscul pentru cetățeni e mic, însă textul se contrazice singur. Promite asistență juridică, evaluare psihologică și concediu de refacere, apoi declară că nu creează drepturi individuale și că totul depinde de buget, așa că riscă să rămână o lege de vitrină.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Angajați & HR",
       "Justiție & Drepturi Civile",
-      "Sănătate & Educație",
-      "Toți cetățenii"
+      "Toți cetățenii",
+      "Sănătate & Educație"
     ],
     "senatForm": {
       "articleRef": "Art. 4 alin. (3) – excluderi și recuperare",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 78766,
+      "sourceEndMarker": "SF-DAB47910",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Protecție juridică și psihologică pentru MAI și MApN, dar cu portițe și reguli neclare",
+      "verdictShort": "Intenția de a sprijini angajații din MAI și MApN este legitimă, dar legea este scrisă ca o declarație vagă, plină de contradicții interne și delegări neconstituționale către miniștri. În plus, lasă o portiță serioasă privind banii publici cheltuiți pe avocați și extinde tăcut beneficiile la tot personalul civil fără evaluare bugetară.",
+      "initiatorClaim": "Inițiatorul susține că legea creează un cadru unitar, preventiv și fără impact bugetar suplimentar pentru a proteja juridic, psihologic și profesional personalul cu statut special din MAI și MApN, expus riscului și uzurii psihice.",
+      "realityCheck": "În realitate, legea promite asistență juridică, evaluări psihologice anuale și un concediu suplimentar, dar la Art. 2 alin. (3) și Art. 8 alin. (2) anulează caracterul de drept individual și condiționează totul de banii din buget și de ordinele miniștrilor, ceea ce deschide calea aplicării arbitrare. Totodată, Art. 2 alin. (1) include pe tăcute și personalul civil (neamintit în titlu), iar Art. 4 nu prevede recuperarea banilor publici dacă angajatul apărat de stat este condamnat penal definitiv.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Portiță la asistența juridică din bani publici (Art. 4 alin. 3): asistența este exclusă abia după constatarea «definitivă» a relei-credințe sau a unei abateri grave — moment ulterior procesului — fără nicio obligație de restituire a sumelor și fără menționarea condamnării penale definitive.",
+        "Contradicție normativă și aplicare discreționară (Art. 2 alin. 3, Art. 8 alin. 2 și Art. 10): legea enunță beneficii concrete, dar declară că nu creează drepturi individuale și condiționează totul de creditele bugetare anuale, transformând sprijinul într-o decizie discreționară a conducerii.",
+        "Extindere ascunsă la personalul civil și delegare excesivă (Art. 2 alin. 1, Art. 7 alin. 2 și Art. 12): deși titlul și expunerea de motive vizează exclusiv personalul cu statut special, Art. 2 alin. (1) adaugă personalul civil, iar durata și condițiile concediului de refacere psihologică sunt pasate integral normelor interne ale ministerelor.",
+        "Risc operativ privind evaluarea psihologică (Art. 6 alin. 3): interdicția absolută de a restrânge drepturi profesionale pe baza evaluării psihologice nu este delimitată de evaluările obligatorii de aptitudine pentru port-armă și misiuni cu risc ridicat."
+      ],
+      "blindSpotsCaught": "Două detalii discrete din text: (1) deși titlul și Art. 1 vizează doar «personalul cu statut special», Art. 2 alin. (1) introduce și «personalul civil» din MAI și MApN, mărind substanțial baza de beneficiari fără fișă financiară; (2) Art. 13 prevede intrarea în vigoare la 6 luni de la publicare, dar Art. 12 acordă ministerelor încă 90 de zile de la intrarea în vigoare pentru norme, creând un vid de aplicabilitate de 3 luni, peste paralelismul necorelat cu legislația deja existentă (ex. Statutul polițistului).",
+      "constitutionalityNote": "Vulnerabilități serioase pe Constituție: (1) Art. 1 alin. (5) privind calitatea și previzibilitatea legii — contradicția directă dintre acordarea de beneficii și negarea drepturilor individuale (Art. 2 alin. 3), plus lipsa conținutului normativ al «mecanismului de siguranță» (Art. 8); (2) Art. 73 alin. (3) lit. j) și p) — elemente esențiale ale raportului de serviciu, precum durata și regimul de plată al concediului de refacere psihologică (Art. 7), sunt delegate integral ordinelor de ministru; (3) Art. 138 alin. (5) — lipsa unei fișe financiare reale pentru obligații costisitoare, mascată prin formula «în limita bugetului aprobat»; (4) Art. 16 — excluderea fără justificare a altor categorii similare cu statut special (ex. poliția penitenciară, structurile de informații).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/AI) nu sunt incidente, materia vizând organizarea internă a administrației publice și protecția personalului propriu. Totuși, parteneriatele cu entități private pentru reconversie profesională (Art. 9 alin. 2) și eventuala contractare de servicii juridice sau psihologice externe vor trebui să respecte directivele UE privind achizițiile publice, concurența loială și regulile de eligibilitate a fondurilor europene.",
+      "senatForm": {
+        "articleRef": "Art. 4 alin. (3)",
+        "proposalContent": "Modificarea Art. 4 alin. (3): „(3) Asistența juridică nu se acordă, iar sumele suportate de stat se recuperează integral, dacă prin hotărâre judecătorească sau act definitiv se constată săvârșirea cu intenție a unei infracțiuni, reaua-credință ori o abatere disciplinară gravă. Procedura de recuperare se stabilește prin lege.”",
+        "argumentation": "Textul actual refuză asistența abia după constatarea „definitivă” a relei-credințe, adică după încheierea procesului, fără a obliga la restituirea banilor publici și fără a menționa condamnarea penală. Fără o clauză de recuperare, statul ar suporta definitiv costurile de apărare și pentru fapte penale intenționate comise în serviciu.",
+        "otherComments": "Corelați Art. 2(1) cu titlul (eliminarea sau justificarea includerii personalului civil), eliminați contradicția din Art. 2(3) („nu instituie drepturi individuale”) și stabiliți direct în lege durata și regimul de plată al concediului de la Art. 7, nu prin ordine de ministru. Delimitați Art. 6(3) de evaluările de aptitudine pentru port-armă."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +173,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:18:42.853Z",
+      "replacedAt": "2026-11-30T19:55:17.957Z",
       "reasons": [
         "reluare"
       ]

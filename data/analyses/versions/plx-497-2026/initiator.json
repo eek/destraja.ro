@@ -2,7 +2,7 @@
   "billId": "PL-x 497/2026",
   "slug": "plx-497-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:50:23.919Z",
+  "updatedAt": "2026-11-30T18:21:08.301Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Clădirile publice pot fi recepționate și plătite înainte de ultimele 5% din lucrări",
     "summaryTlDr": "Este o soluție practică pentru școlile și spitalele blocate de un gard, o alee sau un branșament electric întârziat. Are plafon de 5% și un termen de 120 de zile. Totuși, permite plata unor clădiri care încă nu pot fi folosite, ține ISC departe de recepția care dă drept de folosire și are un regim de amenzi scris prost.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "IMM & Antreprenori",
       "Sănătate & Educație",
-      "Toți cetățenii",
-      "Contabili & Fiscalitate"
+      "Contabili & Fiscalitate",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. 9 alin. (4) lit. c) și art. 14 alin. (3)",
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 92842,
+      "sourceEndMarker": "SF-87D60D32",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Recepția și plata construcțiilor publice aproape gata, dar fără ISC la deschidere și cu sancțiuni neclare",
+      "verdictShort": "Scopul de a debloca investițiile PNRR blocate la 95% din execuție este legitim, dar legea conține vicii grave de control și constituționalitate. Clădirile publice pot fi deschise fără participarea ISC, aplicarea legii dincolo de PNRR depinde de instrucțiuni opționale ale ministerelor, iar regimul amenzilor de până la 500.000 lei este neclar și nepredictibil.",
+      "initiatorClaim": "Inițiatorul susține că legea introduce un mecanism tehnic excepțional și temporar pentru a permite recepția și decontarea investițiilor publice (în special PNRR) atunci când mai rămân doar lucrări auxiliare de cel mult 5% sau branșamente electrice, fără a afecta calitatea și siguranța construcțiilor.",
+      "realityCheck": "În realitate, deși se declară temporară, legea nu are termen de expirare și exclude Inspectoratul de Stat în Construcții (ISC) de la recepția lucrărilor esențiale chiar și atunci când clădirea (școală, spital etc.) este dată în folosință. În plus, permite recepția și decontarea exclusiv pentru plată chiar dacă obiectivul nu poate fi folosit (Art. 9 alin. 2), iar pentru toate investițiile din afara PNRR lasă aplicabilitatea legii la discreția ministerelor prin instrucțiuni facultative (Art. 18 alin. 1).",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Sănătate & Educație",
+        "Contabili & Fiscalitate",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Excluderea ISC înainte de punerea în funcțiune (Art. 7 alin. 6 lit. a și Art. 9 alin. 1): ISC participă abia la recepția finală a lucrărilor auxiliare, deși construcția poate fi deja deschisă publicului și plătită în baza deciziei unei comisii în care investitorul numește președintele și 1-3 specialiști (Art. 7 alin. 7).",
+        "Aplicarea legii condiționată de voința ministerelor (Art. 18 alin. 1-2): ministerele «pot» emite instrucțiuni tehnice în 90 de zile, iar în lipsa lor legea nu se aplică deloc fondurilor europene, bugetului de stat, bugetelor locale și altor surse (rămâne activă practic doar pentru PNRR); în plus, instrucțiunile ar urma să reglementeze componența comisiilor deja stabilită prin lege.",
+        "Regim contravențional viciat și confuz (Art. 15 coroborat cu Art. 4 alin. 3 lit. d și Art. 8 alin. 2 lit. d): plafonul de 5% este raportat contradictoriu la «valoarea contractului» în Art. 4, dar la «valoarea investiției» în Art. 8; amenzile de până la 500.000 lei nu precizează cine este contravenientul, Art. 15 alin. (2) instituie o «răspundere solidară» incompatibilă cu caracterul personal al sancțiunilor, iar încadrarea tehnică nelegală a lucrărilor este sancționată de organele fiscale sau «alte instituții» (Art. 15 alin. 5 lit. c), nu de ISC.",
+        "Decontare fără funcționalitate și prelungiri fără plafon (Art. 9 alin. 2 și Art. 8 alin. 3): legea permite recepția și plata lucrărilor chiar când clădirea nu poate fi utilizată, precum și prelungirea termenului de 120 de zile fără o limită maximă expresă, pentru «alte cauze independente de voința și capacitatea tehnică și economică».",
+        "Lege declarată «temporară» fără termen de încetare (Art. 1 alin. 1) și recepție etapizată pe calea ferată fără ISC (Art. 16-17): deși se prezintă ca derogare temporară, nu există o dată de expirare; totodată, Art. 17 instituie permanent recepții pe faze de execuție pentru infrastructura feroviară, prin derogare de la Art. 17 din Legea nr. 10/1995.",
+        "Garanții reale prezente, dar incomplete (Art. 11 alin. 6 și Art. 14): interdicția intabulării și a emiterii certificatului de edificare până la finalizarea integrală, prezența ISU în comisie și reținerea unei cote din garanția de bună execuție (dar fără un procent minim legal) atenuează parțial riscul abandonării lucrărilor."
+      ],
+      "blindSpotsCaught": "Art. 18 alin. (1) blochează tăcut aplicarea legii pentru bugetele locale și fondurile UE (altele decât PNRR) dacă ministerele aleg să nu emită instrucțiuni facultative, deși primăriile nici nu au un «minister de resort» unic pentru investițiile din buget local. Totodată, Art. 18 alin. (4) obligă Ministerul Transporturilor să «revizuiască și actualizeze» direct o Hotărâre de Guvern (HG 845/2018), deși un minister nu are competența de a modifica un act al Guvernului, iar Art. 15 alin. (7) permite plata a jumătate din amenda «aplicată» (nu din minimul legal din OG 2/2001), cu litere lipsă în numerotare la Art. 7(4), Art. 12(2) și Art. 15(5).",
+      "constitutionalityNote": "Proiectul ridică vulnerabilități serioase față de Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): Art. 15 nu indică subiectul activ al contravențiilor de până la 500.000 lei, contrazice principiul personalității răspunderii contravenționale prin «răspunderea solidară» (Art. 15 alin. 2 vs. Art. 6 alin. 1), definește contradictoriu pragul de 5% (valoarea contractului vs. valoarea investiției) și desemnează vag «alte instituții cu atribuții de control». De asemenea, Art. 18 alin. (1)-(2) încalcă Art. 1 alin. (4) și Art. 61 alin. (1) condiționând intrarea efectivă în aplicare a unei legi de instrucțiuni ministeriale facultative, iar Art. 18 alin. (4) încalcă Art. 108 delegând unui minister modificarea unei HG.",
+      "euLawNote": "Proiectul nu instituie bariere de acces la profesii reglementate (nu declanșează testul de proporționalitate din Directiva (UE) 2018/958) și nu reglementează servicii digitale sau standarde de produs care să necesite notificare TRIS conform Directivei (UE) 2015/1535. În schimb, sub incidența Regulamentului (UE) 2021/241 (PNRR) și a Regulamentului (UE) 2021/1060 privind fondurile UE, recepția și decontarea fără punere în funcțiune (Art. 9 alin. 2) combinate cu prelungiri nelimitate (Art. 8 alin. 3) expun România la riscuri de corecții financiare dacă investițiile certificate nu devin efectiv operaționale în termenele asumate față de Comisia Europeană.",
+      "senatForm": {
+        "articleRef": "Art. 7 alin. (6), Art. 15 și Art. 18 alin. (1)",
+        "proposalContent": "La Art. 7(6), mențineți participarea ISC la recepția lucrărilor esențiale cu dare în folosință. La Art. 15, precizați făptuitorul fiecărei contravenții, eliminați răspunderea solidară și atribuiți ISC (nu FISC-ului) fapta de la alin. (3) lit. a). La Art. 18(1), eliminați teza a II-a care blochează aplicarea legii în lipsa instrucțiunilor.",
+        "argumentation": "Excluderea ISC înainte de deschiderea unor școli sau spitale slăbește controlul independent al calității. Art. 15 încalcă Art. 1(5) din Constituție prin lipsa subiectului contravenției, confuzia între 5% din contract (Art. 4) vs. investiție (Art. 8) și competența ANAF pe încadrări tehnice. Art. 18(1) lasă aplicarea legii la discreția ministerelor.",
+        "otherComments": "Corectați și: 1) Art. 1(1) declară măsuri temporare, dar legea nu are termen de expirare; 2) Art. 8(3) permite prelungiri nelimitate peste 120 de zile; 3) Art. 18(4) obligă un minister să modifice o HG (competența aparține Guvernului, Art. 108 Constituție); 4) corectați literele lipsă din Art. 7(4), Art. 12(2), Art. 15(5) și pragul unic de 5%."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -150,7 +182,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:50:23.919Z",
+      "replacedAt": "2026-11-30T18:21:08.301Z",
       "reasons": [
         "metoda"
       ]

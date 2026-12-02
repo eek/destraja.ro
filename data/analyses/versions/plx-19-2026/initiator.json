@@ -2,7 +2,7 @@
   "billId": "PL-x 19/2026",
   "slug": "plx-19-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:27:31.698Z",
+  "updatedAt": "2026-11-30T21:12:22.781Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "a87c16525a95b51c"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Reparația sau înlocuirea unui produs defect poate dura 15 zile lucrătoare, nu 15 zile calendaristice",
     "summaryTlDr": "Modificare tehnică, de un singur cuvânt, care nu ascunde alte prevederi și se încadrează în marja lăsată de directiva UE. Are totuși un cost real pentru consumator: așteptarea maximă crește de la două la trei săptămâni și ajunge la aproape patru în preajma sărbătorilor. Prezentarea ei ca „mai bună protecție a consumatorilor” e inexactă.",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 55591,
+      "sourceEndMarker": "SF-03F5D4F7",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Termen mai lung pentru reparațiile în garanție: de la 15 zile calendaristice la 15 zile lucrătoare",
+      "verdictShort": "Deși prezentat drept o măsură de protecție a consumatorilor, proiectul prelungește cu cel puțin 40% timpul maxim în care poți rămâne fără un produs trimis în garanție, mutând presiunea de pe comercianți și service-uri pe umerii cumpărătorilor. Legea nu are capcane grave, dar lipsește o normă tranzitorie și nu oferă nicio garanție compensatorie pentru bunurile esențiale.",
+      "initiatorClaim": "Inițiatorii susțin că termenul actual de 15 zile calendaristice este imposibil de respectat obiectiv din cauza weekendurilor și sărbătorilor legale în care service-urile și curierii nu lucrează, iar trecerea la zile lucrătoare ar oferi un cadru echitabil și o mai bună protecție a consumatorilor.",
+      "realityCheck": "În prezent, art. 12 alin. (1) lit. b) din OUG nr. 140/2021 obligă vânzătorul să repare sau să înlocuiască bunul neconform în maximum 15 zile calendaristice. Proiectul schimbă regula la 15 zile lucrătoare, ceea ce înseamnă automat minimum 21 de zile calendaristice și până la 23–26 de zile în jurul sărbătorilor legale (Paște, Crăciun, 1 Mai). În lipsa unei obligații de a oferi un bun de schimb, consumatorii suportă singuri costul acestei relaxări acordate operatorilor economici.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Articolul unic modifică art. 12 alin. (1) lit. b) din OUG nr. 140/2021, înlocuind plafonul de 15 zile calendaristice cu 15 zile lucrătoare — o creștere minimă de 6 zile calendaristice (+40%), care poate ajunge aproape la o lună în perioadele cu sărbători legale.",
+        "Expunerea de motive afirmă paradoxal că modificarea „va contribui la o mai bună protecție a consumatorilor”, deși efectul mecanic este exact invers: reduce standardul de protecție al consumatorilor și reduce riscul de sancționare a vânzătorilor și unităților de service.",
+        "Proiectul nu conține nicio dispoziție tranzitorie pentru bunurile aflate deja în service la data intrării în vigoare a legii, ceea ce va genera dispute între consumatori și comercianți privind termenul aplicabil.",
+        "Restul garanțiilor din art. 12 OUG nr. 140/2021 rămân neschimbate: reparația rămâne gratuită (alin. 1 lit. a), fără inconveniente semnificative (alin. 1 lit. c), iar termenul de garanție se prelungește cu perioada de nefuncționare (alin. 6)."
+      ],
+      "blindSpotsCaught": "Există două scăpări de tehnică legislativă și o tensiune practică: (1) Titlul formei inițiatorului vorbește despre „completarea” art. 12 alin. (1), deși articolul unic operează o „modificare” a lit. b) (corectată doar în fișa Camerei Deputaților); (2) Lipsa unei norme tranzitorii lasă neclar regimul reclamațiilor depuse înainte de intrarea în vigoare; (3) Deși art. 12 alin. (1) lit. c) impune remedierea „fără vreun inconvenient semnificativ”, în practică plafonul maxim devine termenul standard, astfel că așteptarea de 3–4 săptămâni pentru bunuri esențiale (frigider, centrală, telefon) intră în tensiune cu acest principiu.",
+      "constitutionalityNote": "Proiectul nu ridică probleme grave de neconstituționalitate de fond, întrucât stabilirea termenelor în raporturile comerciale intră în marja de apreciere a legiuitorului (art. 44 și art. 135 din Constituție). Totuși, sub aspectul art. 1 alin. (5) privind calitatea și previzibilitatea legii (raportat la Legea nr. 24/2000), prezintă vicii remediabile: neconcordanța dintre titlul formei inițiatorului („completarea”) și corpul articolului unic („se modifică”), absența unei norme tranzitorii și lipsa unei clarificări pentru comercianții care operează și în zilele de weekend.",
+      "euLawNote": "OUG nr. 140/2021 transpune Directiva (UE) 2019/771 privind contractele de vânzare de bunuri. Art. 14 alin. (1) lit. b) din directivă cere doar un „termen rezonabil”, fără a fixa un număr precis de zile, astfel că plafonul de 15 zile lucrătoare nu încalcă direct dreptul UE, cu condiția ca în practică termenul efectiv să respecte criteriile de rezonabilitate și lipsa inconvenientului semnificativ (considerentul 55). Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente, proiectul nereglementând profesii sau servicii digitale.",
+      "senatForm": {
+        "articleRef": "Art. 12 alin. (1) lit. b) din OUG nr. 140/2021",
+        "proposalContent": "Menținerea termenului actual de 15 zile calendaristice sau, în subsidiar, completarea cu un nou alineat prin care, pentru bunurile de folosință esențială (electrocasnice mari, telefoane, centrale termice), termenul rămâne de 15 zile calendaristice ori vânzătorul asigură gratuit un bun de înlocuire pe durata depășirii celor 15 zile calendaristice.",
+        "argumentation": "Trecerea la 15 zile lucrătoare prelungește garanția la cel puțin 21 de zile calendaristice și până la 25-26 de zile în perioadele cu sărbători legale. Contrar expunerii de motive, măsura reduce protecția consumatorului, afectând disproporționat familiile rămase aproape o lună fără bunuri esențiale (frigider, centrală, mașină de spălat).",
+        "otherComments": "Proiectul necesită două corecții de tehnică legislativă (art. 1 alin. 5 din Constituție): 1) corectarea titlului formei inițiatorului („modificarea”, nu „completarea” art. 12); 2) introducerea unei dispoziții tranzitorii clare pentru reclamațiile de garanție depuse anterior intrării în vigoare a legii, pentru a evita litigiile."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +166,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:27:31.698Z",
+      "replacedAt": "2026-11-30T21:12:22.781Z",
       "reasons": [
         "reluare"
       ]

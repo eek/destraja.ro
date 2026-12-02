@@ -2,7 +2,7 @@
   "billId": "Pl-x 27/2026",
   "slug": "plx-27-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:16:30.080Z",
+  "updatedAt": "2026-11-30T23:32:11.262Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "c94f5d416a68444f"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "Consiliere psihologică gratuită pentru părinții copiilor cu sindrom Down sau autism",
     "summaryTlDr": "Măsură socială utilă și cu risc mic: părinții și tutorii copiilor cu sindrom Down sau autism primesc dreptul la consiliere psihologică plătită integral din asigurările de sănătate. Textul e însă vag. Nu spune câte ședințe se decontează, pe ce dovadă, dacă părintele trebuie să fie asigurat și cine plătește, Casa sau Ministerul, așa că dreptul real depinde de normele care vin după bugetul pe 2027.",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 50930,
+      "sourceEndMarker": "SF-FA74DA90",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Consiliere psihologică decontată pentru părinții copiilor cu autism sau sindrom Down",
+      "verdictShort": "O inițiativă socială utilă și benignă, fără capcane ascunse sau restricții abuzive. Singurele vulnerabilități sunt redactarea tehnică sumară (termenul impropriu „autorizate CNAS”, lipsa normelor și a sursei de finanțare), care riscă să îngreuneze aplicarea în practică.",
+      "initiatorClaim": "Inițiatorii vor să introducă sprijin psihologic gratuit, decontat integral din fondurile asigurărilor de sănătate, pentru părinții și tutorii legali ai copiilor cu sindrom Down sau cu tulburări din spectrul autist, pentru a preveni epuizarea emoțională și a proteja echilibrul familiei.",
+      "realityCheck": "Legea nr. 95/2006 prevedea deja la art. 230 alin. (2) lit. g^1) dreptul asiguraților la consiliere psihologică „în limita bugetului aprobat” și la art. 48 alin. (2) lit. b) servicii conexe pentru persoanele diagnosticate cu autism. Proiectul adaugă explicit părinții și tutorii acestor copii în sfera sănătății publice (art. 6, art. 48) și prevede decontarea integrală din FNUASS (art. 230 alin. 5-6), însă folosește formula facultativă „pot beneficia”, nu trimite la Contractul-cadru și nu clarifică accesul părinților neasigurați ori interacțiunea cu contribuția personală la furnizorii privați.",
+      "affectedGroups": [
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Includere în asistența de sănătate publică și decontare integrală (art. 6 lit. h) pct. 11 și art. 230 alin. (5)): extinde expres serviciile de consiliere psihologică la părinții și tutorii copiilor cu sindrom Down sau tulburări din spectrul autist, cu decontare integrală din FNUASS, depășind formularea generală „în limita bugetului aprobat” de la art. 230 alin. (2) lit. g^1).",
+        "Improprietate instituțională care poate bloca furnizorii (art. 230 alin. (6)): textul menționează „centre comunitare autorizate CNAS”, deși CNAS nu are atribuții de autorizare sanitară sau profesională (acestea aparțin MS/DSP și Colegiului Psihologilor), ci încheie contracte de furnizare de servicii.",
+        "Necorelare internă privind beneficiarii (art. 48 alin. (2) lit. a) pct. (ix)): la programele naționale de sănătate publică sunt menționați doar „părinții”, fiind omiși „tutorii legali”, deși aceștia apar explicit la art. 6 și art. 230 alin. (5).",
+        "Lipsa detaliilor de implementare și a sursei de finanțare: forma inițiatorului nu stabilește numărul de ședințe, normele metodologice ori impactul bugetar, lăsând aplicarea efectivă dependentă de acte subsecvente și de alocări bugetare ulterioare (aspect confirmat și de amânarea aplicării din Legea nr. 61/2026 până după legea bugetului pe 2027)."
+      ],
+      "blindSpotsCaught": "Art. 230 din Legea nr. 95/2006 reglementează drepturile „asiguraților” și permite la alin. (2^1) perceperea unei contribuții personale de către furnizorii privați aflați în contract cu CNAS; fără o precizare expresă în alin. (5), părinții neasigurați ar putea fi excluși, iar furnizorii privați ar putea invoca diferența de tarif. În plus, proiectul nu corelează terminologia cu restul legii („tulburări de spectru autist” și „sănătate mentală” față de „tulburări din spectrul autist” și „sănătate mintală”).",
+      "constitutionalityNote": "Ridică rezerve tehnice minore pe art. 1 alin. (5) din Constituție (claritate și previzibilitate) din cauza expresiilor „pot beneficia” și „autorizate CNAS” și a lipsei trimiterii la norme de aplicare, precum și pe art. 138 alin. (5), întrucât expunerea de motive nu indică impactul financiar și sursa de finanțare. Limitarea la două diagnostice (sindrom Down și autism), lăsând în afară alte dizabilități grave, reprezintă o opțiune legitimă de politică publică etapizată, nefiind neconstituțională în sine față de art. 16.",
+      "euLawNote": "Fără incompatibilități cu dreptul UE. Organizarea și finanțarea serviciilor de sănătate țin de competența statelor membre (art. 168 TFUE). Proiectul nu reglementează servicii digitale sau AI (nu intră sub incidența Directivei (UE) 2015/1535 - TRIS) și nu introduce noi restricții de acces la profesia de psiholog în sensul Directivei (UE) 2018/958, cu condiția ca formula „autorizate CNAS” să nu fie aplicată ca o autorizare suplimentară, ci ca simplă contractare nediscriminatorie.",
+      "senatForm": {
+        "articleRef": "Art. unic pct. 2 și 3 (art. 48, art. 230)",
+        "proposalContent": "La art. 48 alin. (2) lit. a) pct. (ix) se adaugă „ori tutorilor legali”. La art. 230 alin. (6), „autorizate CNAS” se înlocuiește cu „aflate în relație contractuală cu casele de asigurări de sănătate”. Se precizează că decontarea integrală se face fără contribuție personală, în condițiile Contractului-cadru.",
+        "argumentation": "CNAS contractează furnizori, nu îi autorizează; formula „autorizate CNAS” poate bloca accesul la psihologi. Adăugarea tutorilor legali la art. 48 elimină o omisiune internă, iar trimiterea la Contractul-cadru și excluderea expresă a coplății fac dreptul aplicabil și previzibil, în acord cu art. 1 alin. (5) din Constituție.",
+        "otherComments": "Recomandăm clarificarea accesului pentru părinții neasigurați (art. 230 vizează asigurații) și evaluarea impactului bugetar conform art. 138 alin. (5) din Constituție, precum și extinderea treptată către părinții copiilor cu alte dizabilități severe sau boli rare. Notă: proiectul a fost deja promulgat ca Legea nr. 61/2026."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +167,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:16:30.080Z",
+      "replacedAt": "2026-11-30T23:32:11.262Z",
       "reasons": [
         "reluare"
       ]

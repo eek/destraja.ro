@@ -2,7 +2,7 @@
   "billId": "PL-x 33/2026",
   "slug": "plx-33-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:09:02.647Z",
+  "updatedAt": "2026-11-30T16:21:47.271Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "8d1d39c70844e9ff"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Ce se întâmplă cu proiectele scoase din PNRR: unele trec pe alți bani, altele se închid",
     "summaryTlDr": "E o ordonanță de triaj bugetar, necesară după tăierea PNRR. Protejează banii deja cheltuiți și salvează drumuri, spitale și rețele de apă. Riscul vine din discreția lăsată prin memorandum, din termenele strânse pentru beneficiarii publici, din partenerul CNI ales fără selecție și din garanția fără plafon de la buget pentru cogenerare.",
     "initiatorClaim": "Bugetul PNRR a scăzut de la 28,5 la circa 21,4 mld. euro. Guvernul spune că trebuie salvate proiectele mature, mutându-le pe alte surse, închise contractele care nu mai pot fi terminate până la 31 august 2026 și clarificat ce se întâmplă cu banii deja plătiți, fără dublă finanțare și fără risc de deficit.",
     "realityCheck": "Ordonanța sortează proiectele. Cele mature trec pe fonduri de coeziune (Transport, Sănătate), pe Fondul pentru Mediu sau pe bugetul de stat. Contractele fără licitație finalizată ori fără ordin de începere se denunță obligatoriu, iar banii deja plătiți rămân cheltuială definitivă. Problemele: soarta proiectelor suspendate o decide un memorandum nepublicat, termenul de 10 zile pentru decontare expira înaintea denunțării, avansurile rămân în sarcina beneficiarilor, CNI primea 4% fără selecție, iar statul preia fără plafon tăierile UE la cogenerare.",
     "affectedGroups": [
-      "IMM & Antreprenori",
       "Sănătate & Educație",
       "Agricultură & Mediu",
+      "IMM & Antreprenori",
       "Toți cetățenii"
     ],
     "senatForm": {
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 143185,
+      "sourceEndMarker": "SF-7964DB53",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Salvarea pe bucăți a proiectelor scoase din PNRR: mutări pe buget și Fondul de Mediu, denunțări de contracte și derogări pentru C.N.I.",
+      "verdictShort": "O intervenție necesară după tăierea bugetului PNRR de la 28,5 la 21,4 miliarde euro, dar redactată grăbit, cu costuri bugetare necuantificate și capcane procedurale serioase. Legea validează guvernarea prin memorandumuri nepublicate, impune termene-capcană beneficiarilor și acordă C.N.I. S.A. un regim privilegiat cu contradicții interne.",
+      "initiatorClaim": "Guvernul susține că actul asigură continuarea proiectelor strategice de transport, spitale, mediu și energie afectate de renegocierea PNRR, evită dubla finanțare și litigiile, și protejează bugetul de angajamente de circa 6 miliarde lei aferente unor investiții imposibil de finalizat până la 31 august 2026.",
+      "realityCheck": "În realitate, ordonanța transferă sarcini financiare majore către bugetul de stat și Fondul pentru Mediu fără o fișă financiară pe 5 ani (raportând doar 200 mil. lei impact, aferent cheltuielilor nerecuperabile din contractele denunțate), suspendă încă un an programul AFM de eficiență energetică în clădiri publice și permite Ministerului Finanțelor redistribuiri largi între ministere fără rectificare bugetară. În plus, introduce la Art. XVII–XVIII o exceptare de la selecție și o cotă de 4% pentru C.N.I. S.A. cu prevederi contradictorii în același alineat, iar textul articolelor contrazice în mai multe puncte explicațiile din Expunerea de Motive.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Denunțare unilaterală și ștergere de facto a 200 mil. lei cheltuiți (Art. II și IV): contractele PNRR suspendate și neincluse în memorandumuri sau fără proceduri de achiziție/ordin de începere a lucrărilor se denunță unilateral, iar plățile anterioare (fără avansuri) rămân cheltuieli definitive nerecuperabile de la beneficiari. La Art. IV alin. (3), beneficiarii au doar 10 zile de la intrarea în vigoare a OUG să ceară decontarea, deși denunțarea se poate notifica în 60 de zile.",
+        "Derogare fără selecție și contradicție internă pentru C.N.I. S.A. (Art. XVII–XVIII): prin derogare de la art. 34 alin. (1) din OUG nr. 133/2021 (care impune procedură de selecție transparentă pentru parteneri privați) și de la art. 193 alin. (2^1) și (2^3) din Legea nr. 95/2006, C.N.I. S.A. devine partener fără selecție la spitalele mutate în Programul Sănătate. Același alineat spune mai întâi că cheltuielile C.N.I. sunt neeligibile și suportate de liderul de parteneriat, iar imediat după acordă o cotă de 4% din bugetul de stat, derogând de la OG nr. 25/2001.",
+        "Costuri bugetare necuantificate și suspendări pentru autoritățile locale (Art. VII–X, XV, XVI, XX): proiectele de apă și deșeuri sunt mutate pe Fondul pentru Mediu și pe veniturile din certificate ETS (cu TVA la bugetul MMAP pentru I1.a–I1.c și plăți amânate abia din anul 2 pentru reciclatorii privați din I1.d); tăierile Comisiei Europene la cogenerare sunt preluate fără plafon pe bugetul de stat (Art. XVI); programul AFM de eficiență energetică în clădiri publice se suspendă până la 31.12.2026 (Art. XV, completând art. 12 din OUG 41/2025 care suspenda programele AFM doar până la 31.12.2025), iar avizele de împrumut din Trezorerie ale UAT-urilor pentru proiecte suspendate se revocă de îndată (Art. XX).",
+        "Discreție bugetară extinsă pentru Ministerul Finanțelor (Art. XXI): MF este autorizat să redistribuie credite de angajament și bugetare între ordonatorii principali de credite și între titlurile 61, 60, 56 și 58, precum și să retragă economiile ministerelor în bugetul MF–Acțiuni Generale, ocolind procedura obișnuită de rectificare bugetară."
+      ],
+      "blindSpotsCaught": "1) Termenul-capcană din Art. IV alin. (3) curge 10 zile de la intrarea în vigoare a OUG, nu de la notificarea denunțării (spre deosebire de Art. II alin. 2). 2) Textele consolidate arată că alin. (1^1) introdus la art. 34 din OUG nr. 133/2021 prin Art. XVII a fost ulterior abrogat chiar de Guvern (prin OUG nr. 15/2026), iar alin. (2^6) al art. 193 din Legea nr. 95/2006 are deja alt conținut în forma consolidată, ceea ce creează un conflict de tehnică legislativă dacă Parlamentul aprobă OUG nr. 72/2025 cu articol unic nemodificat. 3) Expunerea de Motive și fișa Camerei conțin nepotriviri majore față de text: invocă o completare a art. 24^1 din OUG nr. 124/2021 care nu există în Art. XVI, menționează proiecte MDLPA și compensări din economii PNRR absente din articole, și afirmă eronat că se denunță contracte unde s-au încheiat deja furnizări, când Art. IV alin. (1) vizează lipsa achizițiilor finalizate.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): contradicția internă din Art. XVII–XVIII privind cine plătește cheltuielile C.N.I. și baza de calcul a cotei de 4% (deviz vs. situații de plată), precum și trimiterea cu efecte juridice directe la memorandumuri ale Guvernului nepublicate în Monitorul Oficial (Art. I, VI, VII), afectând accesibilitatea normei (art. 108 alin. 4). În plus, Art. XVI (preluarea din bugetul de stat a reducerilor UE la cogenerare), Art. VII alin. (4) lit. b) (TVA din bugetul MMAP) și cota de 4% din Art. XVII–XVIII implică cheltuieli publice necuantificate în fișa financiară a Expunerii de Motive (lăsată goală pe următorii 4 ani), ridicând probleme sub aspectul art. 138 alin. (5) din Constituție. Utilizarea OUG (art. 115 alin. 4) este justificată de revizuirea PNRR din 17 noiembrie 2025, dar include măsuri structurale pe termen lung (până în 2029) și derogări permanente în legi organice/ordinare.",
+      "euLawNote": "Măsurile de evitare a dublei finanțări (Art. V alin. 2–3, Art. XIII) urmăresc conformarea cu art. 9 și art. 21 din Regulamentul (UE) 2021/241 (MRR), dar reclasificarea retroactivă a cheltuielilor din 1 ianuarie–17 noiembrie 2025 necesită trasabilitate strictă pentru a evita corecții financiare. Desemnarea directă fără selecție a C.N.I. S.A. ca partener în Programul Sănătate 2021–2027 (Art. XVII–XVIII) ridică riscuri majore de neeligibilitate și încălcare a principiilor transparenței și tratamentului egal din Regulamentul (UE) 2021/1060 și Directiva 2014/24/UE (fapt confirmat de abrogarea ulterioară a art. 34 alin. 1^1 din OUG 133/2021). Mutarea schemelor pentru operatori economici (reciclare C3 I1.d, cogenerare) din PNRR pe Fondul pentru Mediu și bugetul de stat necesită verificarea conformității cu art. 107–108 TFUE (ajutor de stat), iar folosirea veniturilor din licitarea certificatelor ETS (Art. VII–IX) trebuie să respecte destinațiile climatice din art. 10 alin. (3) al Directivei 2003/87/CE. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. XVII și Art. XVIII din OUG nr. 72/2025",
+        "proposalContent": "Eliminarea Art. XVII (deja abrogat ulterior prin OUG nr. 15/2026) și reformularea Art. XVIII pentru a elimina contradicția privind suportarea cheltuielilor C.N.I. S.A. (lider de parteneriat vs. bugetul de stat), a corela numerotarea la art. 193 din Legea nr. 95/2006 și a condiționa cota de 4% de plafonul legal din OG nr. 25/2001.",
+        "argumentation": "Textul încalcă art. 1 alin. (5) din Constituție prin contradicție internă: cheltuielile C.N.I. sunt imputate simultan liderului de parteneriat și bugetului de stat, iar cota de 4% variază între deviz și situațiile de plată. Desemnarea fără selecție riscă corecții UE, fapt confirmat de abrogarea art. 34 alin. (1^1) din OUG 133/2021.",
+        "otherComments": "Solicităm și modificarea Art. IV alin. (3) pentru ca termenul de 10 zile să curgă de la notificarea denunțării, nu de la intrarea în vigoare a OUG, publicarea listelor din memorandumurile invocate la Art. I, VI și VII, precum și o fișă financiară completă pe 5 ani pentru costurile preluate la buget (Art. XVI și TVA din Art. VII)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +181,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:09:02.647Z",
+      "replacedAt": "2026-11-30T16:21:47.271Z",
       "reasons": [
         "metoda"
       ]

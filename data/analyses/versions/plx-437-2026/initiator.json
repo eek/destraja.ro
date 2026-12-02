@@ -2,7 +2,7 @@
   "billId": "PL-x 437/2026",
   "slug": "plx-437-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:07:48.980Z",
+  "updatedAt": "2026-11-30T22:04:05.701Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "6640500d24c38cee"
   },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "Amenzile șoferilor străini: aceeași regulă reformulată, plus un cont de plată",
     "summaryTlDr": "Lege aproape goală. Art. I spune cu alte cuvinte ce prevede deja art. 113 alin. (1^1), iar art. II cere doar comunicarea unui cont de plată. Nu face rău, dar nici nu rezolvă recuperarea amenzilor de la străini, cum promite expunerea de motive.",
@@ -39,9 +39,9 @@
     "realityCheck": "Azi, șoferul cu permis străin suspendat își poate cere deja permisul înapoi cu cel mult o zi lucrătoare înainte de plecare, dacă dovedește că a plătit amenda. Art. I păstrează exact această regulă și schimbă doar formularea, ba chiar pierde precizarea că e vorba de amenda pentru fapta care a dus la suspendare și introduce greșeala „constată”. Singurul element nou e art. II: ministerul, numit cu denumirea veche „al Finanțelor Publice”, „va comunica” în 90 de zile un cont unic pentru plata amenzilor de către cetățenii străini, fără să spună cui sau unde și fără nicio consecință dacă nu o face. Constatarea, executarea silită și schimbul transfrontalier de date rămân neschimbate.",
     "affectedGroups": [
       "Șoferi & Auto",
+      "Justiție & Drepturi Civile",
       "IMM & Antreprenori",
-      "Contabili & Fiscalitate",
-      "Justiție & Drepturi Civile"
+      "Contabili & Fiscalitate"
     ],
     "senatForm": {
       "articleRef": "Art. II (contul pentru plata amenzilor)",
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79441,
+      "sourceEndMarker": "SF-F761D6F8",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Plata amenzii pentru restituirea permisului străin: regulă deja în lege, rescrisă neclar",
+      "verdictShort": "Inițiativa are un scop legitim (facilitarea încasării amenzilor de la șoferii nerezidenți), dar este în mare parte redundantă și redactată neglijent: condiția plății amenzii există deja în Codul rutier, iar proiectul o înlocuiește cu o formulare mai vagă și introduce un cont unic definit confuz.",
+      "initiatorClaim": "Inițiatorii susțin că legislația națională are lacune care împiedică recuperarea amenzilor rutiere de la cetățenii străini, afectând bugetul de stat și concurența loială în transporturi, motiv pentru care propun condiționarea restituirii permisului de plata amenzii și comunicarea unui cont unic de încasare.",
+      "realityCheck": "În realitate, art. 113 alin. (1¹) din OUG nr. 195/2002 impune deja „dovada achitării amenzii aplicate pentru săvârșirea contravenției care a determinat suspendarea dreptului de a conduce”, iar proiectul rescrie acest text mai prost și mai ambiguu („pe baza înscrisului care face dovada că amenda a fost achitată”). Art. II cere Ministerului Finanțelor să „comunice” în 90 de zile un cont unic pentru „cetățenii străini”, fără a preciza prin ce act normativ și fără a corela regula cu Legea nr. 203/2018 sau cu distincția fiscală dintre rezidenți și nerezidenți.",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. I este redundant și degradează legea în vigoare: art. 113 alin. (1¹) din OUG nr. 195/2002 cere deja dovada achitării amenzii pentru restituirea permisului străin înainte de părăsirea țării. Proiectul elimină precizarea esențială „aplicate pentru săvârșirea contravenției care a determinat suspendarea”, restrânge formularea la un „înscris” și introduce o eroare de redactare („pe raza căreia a fost constată fapta, restituirea...”).",
+        "Art. II conține lacune de tehnică legislativă: desemnează instituția cu vechea denumire („Ministerul Finanțelor Publice” în loc de Ministerul Finanțelor) și folosește formula vagă „va comunica contul unic”, fără a stabili actul normativ (ordin de ministru publicat în Monitorul Oficial), modalitatea de plată sau corelarea cu contul unic deja prevăzut în Legea nr. 203/2018.",
+        "Confuzie între cetățenie, domiciliu fiscal și emitentul permisului: Art. I vizează titularii de permise eliberate de autorități străine (care pot fi inclusiv cetățeni români), Art. II se referă la „cetățenii străini”, iar OG nr. 2/2001 și Legea nr. 203/2018 împart veniturile după domiciliul în România (un cetățean străin cu domiciliul în România plătește la bugetul local, nu la bugetul de stat).",
+        "Proiectul nu rezolvă blocajul real descris chiar în expunerea de motive: neimplementarea integrală a sistemului informatic și a seriei unice de evidență a proceselor-verbale din Legea nr. 203/2018, precum și încasarea amenzilor fără suspendare de permis (când permisul nu este reținut)."
+      ],
+      "blindSpotsCaught": "Inițiatorii par să fi redactat Art. I raportându-se la o formă veche a Codului rutier, ignorând faptul că art. 113 alin. (1¹) în vigoare condiționează deja restituirea permisului de dovada plății amenzii. În plus, confuzia din Art. II dintre „cetățeni străini” și persoane fără domiciliu în România poate genera plăți virate greșit la bugetul de stat în locul bugetelor locale. Expunerea de motive conține chiar și un fragment rămas prin copy-paste dintr-o solicitare de date („Datele solicitate vor fi prelucrate cu respectarea pvederilor legale...”) și citează inexact Directiva (UE) 2024/3237 ca „Directiva 3237/2024”.",
+      "constitutionalityNote": "Există riscuri moderate privind calitatea și previzibilitatea legii (Art. 1 alin. 5 din Constituție): Art. I elimină legătura expresă dintre amenda achitată și contravenția care a determinat suspendarea permisului, iar Art. II impune o obligație imprecisă („va comunica”) unei instituții denumite eronat, fără indicarea actului normativ și în neconcordanță cu legislația fiscal-contravențională în vigoare. De asemenea, nici textul actual, nici proiectul nu clarifică efectul exercitării dreptului la plângere contravențională (Art. 21 din Constituție) asupra restituirii permisului înainte de părăsirea țării. Încadrarea ca lege ordinară (Art. 76 alin. 2) este corectă.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS — nu vizează reglementări tehnice sau servicii ale societății informaționale/AI) și nici a Directivei (UE) 2018/958 (nu reglementează profesii). Criteriul „cetățenii străini” din Art. II este însă defectuos din perspectiva nediscriminării pe motiv de cetățenie (Art. 18 TFUE), trebuind înlocuit cu criteriul obiectiv al rezidenței/domiciliului fiscal. În raport cu Directiva (UE) 2015/413, modificată prin Directiva (UE) 2024/3237, crearea unui mecanism clar de plată pentru nerezidenți este utilă și compatibilă, dar trebuie integrată coerent cu Legea nr. 5/2014 și Legea nr. 203/2018.",
+      "senatForm": {
+        "articleRef": "Art. I și Art. II din PL-x 437/2026",
+        "proposalContent": "Eliminarea Art. I (regula există deja, mai precis, la art. 113 alin. (1¹) OUG 195/2002). Reformularea Art. II: „În 90 de zile, Ministerul Finanțelor stabilește prin ordin publicat în Monitorul Oficial contul unic și plata electronică a amenzilor aplicate persoanelor fizice fără domiciliu în România, corelat cu Legea 203/2018.”",
+        "argumentation": "Art. 113 alin. (1¹) în vigoare cere deja dovada plății amenzii; Art. I o rescrie mai vag și cu erori („constată”). La Art. II, instituția se numește Ministerul Finanțelor, „va comunica” nu indică actul normativ, iar criteriul „cetățeni străini” intră în conflict cu criteriul domiciliului fiscal din OG 2/2001 și Legea 203/2018.",
+        "otherComments": "Recomandăm clarificarea situației șoferilor nerezidenți care contestă procesul-verbal în instanță (plângerea suspendă executarea) și operaționalizarea efectivă a sistemului electronic din Legea nr. 203/2018, inclusiv plata online/POS direct la constatare, pentru a rezolva real blocajul semnalat în expunerea de motive."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +169,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:07:48.980Z",
+      "replacedAt": "2026-11-30T22:04:05.701Z",
       "reasons": [
         "reluare"
       ]

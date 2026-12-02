@@ -2,7 +2,7 @@
   "billId": "Pl-x 56/2026",
   "slug": "plx-56-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:26:01.742Z",
+  "updatedAt": "2026-11-30T22:27:10.737Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,15 @@
     "key": "241b5ca095cc02f9"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "ONG-urile pot primi finanțare publică pe până la 4 ani, nu doar pe un an",
     "summaryTlDr": "Lege utilă și cu risc mic. Permite autorităților să finanțeze proiecte nonprofit pe până la 4 ani printr-o singură selecție, fără să creeze cheltuieli obligatorii. Punctul slab: continuarea depinde în fiecare an de bugetul autorității și de aprobarea rapoartelor, iar pentru aceasta nu există termene, așa că predictibilitatea promisă rămâne parțială.",
     "initiatorClaim": "Inițiatorii vor să elimine limitarea finanțărilor din Legea 350/2005 la un singur an bugetar. Scopul este ca ONG-urile să poată planifica, să angajeze personal și să derulei proiecte complexe pe mai mulți ani, cu mai puțină birocrație și fără bani suplimentari de la buget.",
     "realityCheck": "Legea introduce acordul-cadru de finanțare multianuală, de cel mult 4 ani, cu o singură selecție publică la început și cu contracte anuale subsecvente. Cheltuielile pot fi contractate pe toată durata acordului (art. 13, art. 13¹). Totalul aprobat nu e însă garantat: fiecare an depinde de creditele bugetare și de aprobarea rapoartelor depuse până la 31 ianuarie, iar legea nu dă un termen autorității și nu stabilește reguli de încetare. Selecția unică poate bloca timp de 4 ani accesul altor organizații și poate lega consiliile locale dincolo de mandatul lor.",
     "affectedGroups": [
-      "Sănătate & Educație",
       "Justiție & Drepturi Civile",
+      "Sănătate & Educație",
       "Toți cetățenii",
       "Angajați & HR"
     ],
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 64875,
+      "sourceEndMarker": "SF-A2B57254",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Finanțări nerambursabile pe până la 4 ani pentru ONG-uri din fonduri publice",
+      "verdictShort": "O reformă în esență pozitivă și mult cerută, care scoate proiectele nonprofit din blocajul bugetar anual, permițând acorduri-cadru de până la 4 ani. Rămân totuși două lacune tehnice care pot favoriza concentrarea banilor publici la aceiași beneficiari și blocaje birocratice la început de an.",
+      "initiatorClaim": "Inițiatorii (o coaliție transpartinică largă PSD, PNL, USR, UDMR și Minorități) susțin că limitarea actuală la un singur an bugetar împiedică ONG-urile să deruleze proiecte complexe și durabile. Ei afirmă că finanțările multianuale vor aduce predictibilitate, mai puțină birocrație și impact social mai mare, fără costuri bugetare suplimentare.",
+      "realityCheck": "Legea (între timp promulgată ca Legea nr. 91/2026) oferă autorităților opțiunea — nu obligația — de a încheia acorduri-cadru pe maximum 4 ani, printr-o singură selecție publică, cu contracte anuale subsecvente în limita creditelor de angajament și bugetare. În practică, mecanismul chiar reduce birocrația, dar include și «ediții anuale succesive» ale aceluiași eveniment și lasă valabilă pe 4 ani declarația inițială privind plafonul de 1/3 din buget, ceea ce poate bloca competiția locală pe un mandat întreg.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. I pct. 1 și 4 (art. 2 lit. i–k și art. 13^1 nou): Introduce finanțarea multianuală de până la 4 ani prin selecție unică și contracte subsecvente anuale, respectând legile finanțelor publice (nr. 500/2002 și nr. 273/2006), însă include și «ediții anuale succesive» (art. 2 lit. k pct. ii), ceea ce permite atribuirea pe 4 ani fără reluarea competiției a unor evenimente repetitive.",
+        "Art. I pct. 2 (art. 12 alin. 4 nou): Declarația pe propria răspundere privind interdicția dublei finanțări (alin. 1) și plafonul maxim de 1/3 din bugetul anual al autorității (alin. 2) se depune «o singură dată, la încheierea acordului-cadru» și rămâne valabilă toată durata acestuia, deși alin. (3) o cere înainte de selecție și situația bugetară se poate schimba în anii 2–4.",
+        "Art. I pct. 3, 4 și 5 (art. 13, art. 13^1 alin. 5, art. 37 alin. 1): Permite plata cheltuielilor contractate pe întreaga durată a acordului-cadru și plăți în tranșe în avans, dar obligă beneficiarii să depună raportul anual până la 31 ianuarie fără a impune autorității un termen limită de aprobare a acestuia, condiționând însă continuarea finanțării de aprobare și de existența creditelor bugetare."
+      ],
+      "blindSpotsCaught": "Cea mai subtilă breșă este la art. 12 alin. (4): pe de o parte mută declarația de eligibilitate de la etapa selecției (cum cere alin. 3) la momentul încheierii acordului-cadru (după desemnarea câștigătorului), iar pe de altă parte îi prelungește valabilitatea până la 4 ani fără reconfirmare anuală. Dacă în anul 2 sau 3 bugetul autorității scade ori beneficiarul câștigă și alte finanțări anuale, plafonul legal de 1/3 din fondurile autorității nu mai este verificat prin declarație la contractul subsecvent.",
+      "constitutionalityNote": "Textul este în ansamblu compatibil cu Constituția României: respectă regulile disciplinei bugetare (art. 137–138, trimițând expres la Legile nr. 500/2002 și nr. 273/2006) și neretroactivitatea (art. 15 alin. 2, prin Art. II care aplică legea doar procedurilor inițiate după intrarea în vigoare). Prezintă însă vulnerabilități minore de claritate și previzibilitate (art. 1 alin. 5) prin necorelarea art. 12 alin. (4) cu alin. (2)–(3) și prin lipsa unui termen explicit în care autoritatea trebuie să aprobe rapoartele anuale de la art. 13^1 alin. (5).",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS – servicii digitale/reglementări tehnice) și nici a Directivei (UE) 2018/958 privind testul de proporționalitate pentru profesii reglementate. Pe zona pieței interne și a concurenței (art. 107 TFUE), finanțările pe 4 ani fără reluarea selecției impun autorităților să verifice incidența normelor privind ajutoarele de stat (inclusiv pragurile de minimis) atunci când beneficiarii desfășoară și activități cu caracter economic.",
+      "senatForm": {
+        "articleRef": "Art. I, pct. 2 – art. 12 alin. (4)",
+        "proposalContent": "La art. 12, alin. (4) se modifică: «(4) Pentru proiectele multianuale, declarația prevăzută la alin. (3) se depune la participarea la procedura de selecție și se actualizează anual, la încheierea fiecărui contract subsecvent anual, pentru verificarea încadrării în prevederile alin. (1) și (2).»",
+        "argumentation": "Forma propusă contravine alin. (3), care cere declarația la selecție, nu la semnare, și permite eludarea plafonului anual de 1/3 din buget (alin. 2) sau a interdicției dublei finanțări (alin. 1) în anii 2–4, dacă bugetul scade ori beneficiarul ia alte granturi. Reconfirmarea anuală la contractul subsecvent previne concentrarea fondurilor.",
+        "otherComments": "Recomandăm și completarea art. 13^1 alin. (5) cu un termen de 30 de zile pentru aprobarea rapoartelor anuale depuse până la 31 ianuarie (similar art. 37 alin. 3), pentru a preveni blocarea arbitrară a plăților în anii 2–4, precum și clarificarea limitelor pentru «edițiile anuale succesive» de la art. 2 lit. k) pct. ii."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +174,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:26:01.742Z",
+      "replacedAt": "2026-11-30T22:27:10.737Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 177/2026",
   "slug": "plx-177-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:29:44.072Z",
+  "updatedAt": "2026-11-30T22:33:10.391Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "0008160da98b4035"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Un teren de 0,24 ha din Băneasa trece la institutul care testează soiurile de plante, pentru un sediu propriu",
     "summaryTlDr": "Lege tehnică și utilă. Mută 0,24 ha de curți-construcții din Băneasa între două instituții ale statului, ca ISTIS să-și poată construi sediu și laboratoare. Terenul rămâne public; problemele sunt de aritmetică și redactare (15 mp nepotriviți, totalul anexei 3, lipsa unei condiții de folosire), nu de fond.",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 77863,
+      "sourceEndMarker": "SF-C970E878",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Teren public din Băneasa mutat între două instituții agricole, dar cu erori grave de redactare",
+      "verdictShort": "Pe fond, proiectul este benign și legitim — mută administrarea unui teren public de ~2.372 mp din Băneasa de la o stațiune de cercetare la institutul care testează soiurile agricole (I.S.T.I.S.), fără a-l privatiza. Totuși, forma inițiatorului riscă neconstituționalitatea ca lege individuală și conține o eroare grosolană care rescrie totalul național al terenurilor din Anexa nr. 3 la suprafața unei singure stațiuni.",
+      "initiatorClaim": "Inițiatorii PSD susțin că I.S.T.I.S. nu are sediu propriu și nu poate îndeplini standardele europene (CPVO/UPOV) pentru laboratoare și depozite de semințe/reactivi, motiv pentru care cer trecerea unui teren de ~2.372 mp din Bd. Ion Ionescu de la Brad nr. 5 (Băneasa) din administrarea SCDP Băneasa în cea a I.S.T.I.S., cu acordul ASAS.",
+      "realityCheck": "Terenul vizat (curți-construcții, parcela 737) rămâne în domeniul public al statului și nu este scos la privatizare, însă textul inițiatorului (art. 54 alin. 7) dispune direct transferul dreptului de administrare prin lege, deși acesta este de competența Guvernului prin HG (aspect pe care fișa Camerei sugerează deja necesitatea de a-l corecta). Mai grav, punctul 3 al articolului unic modifică „Totalul anexei nr. 3” a Legii nr. 45/2009 la doar 429,7613 ha — suprafața exclusivă a SCDP Băneasa — în loc să recalculeze totalul național al tuturor stațiunilor cuprinse în acea anexă.",
+      "affectedGroups": [
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Eroare masivă la Articolul unic pct. 3: proiectul stabilește „Totalul anexei nr. 3” la 429,7613 ha (copiind totalul SCDP Băneasa de la nr. crt. 26), deși Anexa nr. 3 însumează suprafețele tuturor stațiunilor de cercetare-dezvoltare din România.",
+        "Transfer direct de administrare prin lege (Articolul unic pct. 1, art. 54 alin. 7): deși scoaterea terenului din anexele terenurilor indispensabile cercetării se face prin lege, transmiterea efectivă în administrare către I.S.T.I.S. printr-o normă individuală de lege intră în coliziune cu jurisprudența CCR privind separația puterilor în stat (fiind atributul Guvernului prin HG).",
+        "Neconcordanțe de identificare imobiliară: din Anexa 3.35 și nr. crt. 26 s-au scăzut 0,2387 ha (suprafața din acte: 430,0000 - 0,2387 = 429,7613 ha), dar art. 54 alin. (7) transmite doar 0,2372 ha (suprafața măsurată), lăsând 15 mp necorelați; în plus, numerele de Carte Funciară diferă între textul legii/secțiunea 2 a expunerii (CF 288438, 288439) și secțiunea 1 a expunerii de motive (CF 284438, 284439).",
+        "Viciu de fundamentare bugetară și titlu inexact: expunerea de motive declară „Impactul financiar: Nu este cazul”, deși scopul asumat este construirea unui sediu nou cu laboratoare genetice/NGT pentru o instituție publică, iar titlul formei inițiatorului menționează doar „completarea” Legii 45/2009, deși pct. 2–4 operează modificări."
+      ],
+      "blindSpotsCaught": "În afara erorii evidente de la pct. 3 (unde totalul întregii Anexe nr. 3 a fost redus din greșeală la 429,7613 ha), analiza încrucișată arată un decalaj de 15 mp între suprafața scăzută din tabele (0,2387 ha, care corespunde și fișei Camerei) și cea transferată în art. 54 alin. (7) (0,2372 ha), precum și două seturi diferite de numere de carte funciară (288438/288439 vs. 284438/284439). În plus, nota de subsol cu nr. MF 108348 din Anexa 3.35 nu are niciun asterisc corespondent în tabel.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe forma inițiatorului sub două aspecte: (1) Art. 1 alin. (4) și Art. 61 alin. (1) din Constituție — conform jurisprudenței constante a CCR (ex. Deciziile nr. 494/2013, 574/2014, 118/2018, 250/2019), Parlamentul nu poate adopta legi cu caracter individual pentru a transfera administrarea unui bun determinat din domeniul public al statului între instituții publice, aceasta fiind competența Guvernului prin HG (legea trebuie să se limiteze la scoaterea parcelei din anexa terenurilor protejate); (2) Art. 1 alin. (5) privind calitatea și claritatea legii — din cauza erorii la totalul Anexei nr. 3 și a contradicțiilor de suprafață/CF. De asemenea, formula de atestare invocă art. 76 alin. (2) (lege ordinară), ceea ce necesită verificare în raport cu art. 73 alin. (3) lit. m) (regimul proprietății publice).",
+      "euLawNote": "Proiectul nu contravine dreptului Uniunii Europene. Nu reglementează profesii (Directiva (UE) 2018/958 nu este aplicabilă), nu vizează servicii ale societății informaționale sau reglementări tehnice pentru produse (Directiva (UE) 2015/1535 – TRIS nu este aplicabilă) și nu constituie ajutor de stat, fiind o realocare internă a unui bun din domeniul public al statului către o autoritate publică națională (I.S.T.I.S.) care exercită prerogative de putere publică în testarea și înregistrarea soiurilor, în concordanță cu cerințele CPVO și ale legislației UE privind semințele.",
+      "senatForm": {
+        "articleRef": "Articol unic, pct. 1 și pct. 3 (PL-x 177/2026)",
+        "proposalContent": "La pct. 1 (art. 54 alin. 7), înlocuiți transmiterea directă prin lege cu scoaterea parcelei 737 (verificând suprafața exactă: 0,2387 vs 0,2372 ha și CF-urile reale: 288438/288439 vs 284438/284439) din administrarea SCDP Băneasa în vederea transmiterii prin HG către ISTIS. La pct. 3, recalculați totalul real al întregii Anexe nr. 3, nu 429,7613 ha.",
+        "argumentation": "Potrivit jurisprudenței constante a CCR (art. 1 alin. 4 și art. 61 alin. 1 Constituție), transferul dreptului de administrare al unui bun public determinat se dispune prin HG, nu prin lege individuală. De asemenea, pct. 3 stabilește eronat totalul întregii Anexe nr. 3 la 429,7613 ha (suprafața unei singure stațiuni), încălcând art. 1 alin. 5 din Constituție.",
+        "otherComments": "Corectați și titlul proiectului („modificarea și completarea”, nu doar „completarea”), armonizați suprafața scăzută din anexă (0,2387 ha) cu cea din articol (0,2372 ha) și verificați necesitatea procedurii de lege organică (art. 76 alin. 1 vs alin. 2). Nota de subsol cu nr. MF 108348 din Anexa 3.35 nu are trimitere (*) în tabel."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -136,7 +163,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:29:44.072Z",
+      "replacedAt": "2026-11-30T22:33:10.391Z",
       "reasons": [
         "reluare"
       ]

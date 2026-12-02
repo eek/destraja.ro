@@ -2,7 +2,7 @@
   "billId": "PL-x 556/2026",
   "slug": "plx-556-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:54:57.454Z",
+  "updatedAt": "2026-11-30T18:27:49.050Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "6554ffcfd25ca35e"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Pensionarii caselor de pensii ale cultelor și avocaților, cu aceleași ajutoare ca cei din sistemul public",
     "summaryTlDr": "Pe fond, proiectul repară discriminări reale pentru oamenii din sistemele de pensii neintegrate, mai ales din casele cultelor. Îl fac însă vulnerabil la Curtea Constituțională trei lucruri: formula deschisă „toate drepturile sociale”, lipsa oricărei estimări de cost și o scutire de impozit pe profit care trimite la o literă greșit aleasă.",
@@ -41,7 +41,7 @@
       "Contabili & Fiscalitate",
       "Angajați & HR",
       "Justiție & Drepturi Civile",
-      "IMM & Antreprenori"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 1 (art. 4¹ alin. (2) L. 360/2023)",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 115184,
+      "sourceEndMarker": "SF-BBE5AC0B",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Bani publici, scutiri de impozit și tarife poștale reduse pentru sistemele de pensii neintegrate și culte",
+      "verdictShort": "Sub umbrela unor reparații legitime (cumulul stagiilor pentru mame și accesul la sistemul european EESSI), proiectul transferă către bugetul de stat și Poșta Română costurile unor sisteme de pensii autonome și acordă un privilegiu fiscal exclusiv caselor de pensii ale cultelor religioase. Lipsesc sursa de finanțare, fișa financiară și corelările esențiale cu Codul fiscal.",
+      "initiatorClaim": "Inițiatorii susțin că elimină discriminările și blocajele administrative pentru pensionarii din sistemele neintegrate (precum cultele religioase și avocații), permițând cumulul stagiilor pentru mame, accesul la platforma europeană EESSI, tarife poștale egale și clarificarea regimului fiscal.",
+      "realityCheck": "În realitate, proiectul obligă bugetul de stat să plătească indemnizația socială (pensia minimă) și „toate drepturile sociale” către pensionari din sisteme autonome în care statul nu a încasat contribuții și nu controlează formulele de calcul, în timp ce direcționează obligatoriu CAS-ul aferent salariilor (inclusiv din subvenții publice) în fondurile proprii ale acestor case. Mai mult, scutește de impozit pe profit exclusiv casele de pensii ale cultelor religioase, obligă CNPP să le finanțeze infrastructura IT locală și impune Poștei Române tarife plafonate fără compensație.",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Cheltuieli publice fără sursă de finanțare și hazard moral (Art. I pct. 1 – Art. 4^1 alin. 2): Pensionarii exclusiv din sisteme neintegrate primesc din bugetul de stat indemnizația socială (OUG 6/2009) și vag definitele «toate drepturile sociale», deși contribuțiile lor nu au intrat în sistemul public, iar regulile de pensionare sunt stabilite autonom de fiecare sistem.",
+        "Scutire selectivă de impozit pe profit pentru culte (Art. II pct. 1 – Art. 15^1 Cod fiscal): Casele de pensii ale cultelor religioase sunt declarate «parte componentă a Bisericii» și asimilate regimului de scutire de la art. 15 alin. (1) lit. a) Cod fiscal (inclusiv pentru activități economice și chirii), privilegiu neacordat altor sisteme neintegrate (ex. avocați) sau fondurilor private.",
+        "Redirecționarea CAS din subvenții publice fără corelare fiscală (Art. II pct. 2 – Art. 137^1 Cod fiscal): Obligă plata CAS aferent salariilor și subvențiilor bugetare direct în fondurile proprii ale caselor neintegrate, fără a modifica art. 141 și art. 146 din Codul fiscal și fără termenul obligatoriu de 6 luni prevăzut de art. 4 Cod fiscal.",
+        "Plafonare forțată a tarifelor Poștei Române și dotare IT din bugetul CNPP (Art. I pct. 3 – Art. 97 alin. 3^1 și pct. 5 – Art. 152^1): Impune societății pe acțiuni Poșta Română tarifele plafonate din BASS (max. 1,1%) și pentru sistemele autonome, iar CNPP este obligată să asigure «infrastructura locală la sediile caselor de pensii neintegrate» din fonduri publice.",
+        "Măsuri pozitive amestecate cu riscuri juridice (Art. I pct. 2 și pct. 6): Cumularea stagiilor contributive pentru reducerea vârstei de pensionare la mame (Art. 51 alin. 3) este echitabilă, însă extinderea Art. 156 alin. (8) permite unor entități nepublice să oblige băncile să debiteze conturile titularilor decedați fără ca decizia lor de recuperare să aibă un regim juridic clar de titlu executoriu în alin. (1)-(3)."
+      ],
+      "blindSpotsCaught": "Trei chichițe discrete trec ușor neobservate: (1) Art. 15^1 Cod fiscal justifică scutirea prin sintagma «fiind parte componentă a Bisericii», formulare care exclude conceptual cultele recunoscute necreștine (mozaic, musulman); (2) Art. 156 alin. (8) acordă caselor nepublice acces direct la banii din contul unui decedat (masa succesorală) fără a modifica alin. (1)-(3) și (7), care reglementează titlul executoriu exclusiv pentru casele teritoriale de pensii; (3) lipsa oricărei dispoziții privind intrarea în vigoare încalcă regula de 6 luni din Art. 4 alin. (1) Cod fiscal.",
+      "constitutionalityNote": "Riscuri serioase pe Art. 138 alin. (5) din Constituție (cheltuieli bugetare noi prin Art. 4^1 și Art. 152^1 și scăderi de venituri prin Art. II fără stabilirea sursei de finanțare și fără fișă financiară), Art. 1 alin. (5) privind claritatea și previzibilitatea legii (sintagme vagi precum «toate drepturile sociale», «în legătură cu calitatea de asigurat» și necorelarea Art. 156 alin. 8 cu restul articolului), Art. 16 și Art. 56 alin. (2) (privilegiu fiscal selectiv doar pentru culte), Art. 45 și Art. 135 (impunerea de tarife plafonate unui operator comercial – Poșta Română) și Art. 44 (debitarea conturilor moștenitorilor de către entități private fără garanții procesuale clare).",
+      "euLawNote": "Scutirea exclusivă de impozit pe profit pentru casele de pensii ale cultelor (Art. 15^1 Cod fiscal), inclusiv pentru venituri economice/imobiliare, și impunerea fără compensație a unor tarife plafonate Poștei Române (Art. 97 alin. 3^1) ridică riscuri de ajutor de stat selectiv și distorsiune a concurenței conform Art. 106–107 TFUE. Accesul sistemelor neintegrate la platforma europeană EESSI (Art. 152^1) este în sine aliniat Regulamentelor (CE) nr. 883/2004 și nr. 987/2009, dar finanțarea infrastructurii locale private de către CNPP nu decurge din dreptul UE. Art. 100 alin. (4) (accesul entităților nepublice la extrase de stare civilă) necesită garanții explicite conform RGPD (Regulamentul UE 2016/679). Directivele (UE) 2018/958 și 2015/1535 (TRIS) nu sunt incidente direct.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1, 3, 5 și Art. II pct. 1",
+        "proposalContent": "Eliminarea Art. II pct. 1 (scutirea de impozit pe profit), a Art. 97 alin. (3^1) (plafonarea tarifelor Poștei Române) și a tezei finale a Art. 152^1 (dotarea sediilor private din bugetul CNPP). La Art. 4^1 alin. (2), eliminarea sintagmei vagi «toate drepturile sociale» și a indemnizației sociale fără cotizare publică.",
+        "argumentation": "Încalcă Art. 138 alin. (5) din Constituție: introduce cheltuieli bugetare fără sursă de finanțare. Completarea din bugetul de stat a pensiilor stabilite autonom generează hazard moral. Scutirea fiscală exclusivă a cultelor și plafonarea tarifelor Poștei Române riscă să încalce Art. 107 TFUE (ajutor de stat) și Art. 16 Constituție.",
+        "otherComments": "Păstrați Art. 51 alin. (3) (cumul stagii pentru mame) și accesul EESSI pe cost propriu. Corelați Art. 137^1 cu Art. 141 și Art. 4 Cod fiscal (termen 6 luni) și clarificați la Art. 156 alin. (8) regimul deciziei emise de entități nepublice. Solicitați fișa financiară și avizul Consiliului Concurenței."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +179,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:54:57.454Z",
+      "replacedAt": "2026-11-30T18:27:49.050Z",
       "reasons": [
         "reluare"
       ]

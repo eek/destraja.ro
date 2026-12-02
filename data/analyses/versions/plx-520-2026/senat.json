@@ -2,7 +2,7 @@
   "billId": "Pl-x 520/2026",
   "slug": "plx-520-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T19:16:02.652Z",
+  "updatedAt": "2026-11-30T22:14:07.250Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Aprobarea împrumutului UE de 16,68 mld. euro pentru apărare (SAFE)",
     "summaryTlDr": "Lege tehnică și, în esență, benefică: aprobă un împrumut UE mult mai ieftin decât piața, pe 45 de ani, pentru apărare și drumuri strategice. Punctele slabe sunt art. 3, care lasă Guvernul să modifice acordul prin HG fără să informeze Parlamentul, și tăcerea legii despre felul în care se cheltuie cele 16,68 mld. euro.",
@@ -51,8 +51,34 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 82296,
+      "sourceEndMarker": "SF-15AD86B2",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Aprobarea împrumutului UE (SAFE) de 16,68 miliarde euro pentru apărare și autostrăzi",
+      "verdictShort": "Împrumutul UE este avantajos financiar față de dobânzile pieței, dar legea aprobă o datorie de 16,68 mld. euro prin procedură parlamentară de urgență fără textul acordului anexat și cu modificări delegate Guvernului prin HG.",
+      "initiatorClaim": "Inițiatorii susțin că aprobarea urgentă a Acordului SAFE este necesară pentru a respecta termenul de intrare în vigoare de 6 luni, a încasa prefinanțarea de cca. 2,5 mld. euro în 2026 și a finanța la dobânzi reduse înzestrarea armatei și infrastructura rutieră.",
+      "realityCheck": "În doar trei articole, legea aprobă un împrumut suveran masiv (16,68 mld. euro pe 45 de ani) și alocă plata dobânzilor și costurilor conexe din bugetul Ministerului Finanțelor, dar nu conține clauzele acordului, jaloanele sau lista proiectelor (stabilite separat prin planul CSAT, Acordul operațional și hotărâri de Guvern). Deși un contract de stat negociat de Executiv ar trebui inițiat de Guvern cu fișă financiară, asumarea lui ca propunere parlamentară în procedură de urgență ocolește consultarea publică și controlul parlamentar detaliat.",
+      "affectedGroups": [
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 1 aprobă Acordul de împrumut SAFE în valoare de 16.680.055.394 euro fără a anexa sau integra în lege clauzele acordului, graficul de rambursare ori condiționalitățile și jaloanele de plată.",
+        "Art. 2 alin. (1)-(3) angajează bugetul de stat pe termen lung (maturitate de 45 de ani per tranșă, conform expunerii de motive) prin bugetul Ministerului Finanțelor (cap. 55.01, titlurile 30 și 20) pentru rambursarea capitalului, dobânzi, costuri de administrare a lichidității și cheltuieli de regie conform Deciziei (UE, Euratom) 2024/1974.",
+        "Art. 3 alin. (1)-(2) autorizează Guvernul să convină și să aprobe prin simplă hotărâre de Guvern (HG) amendamente ulterioare la Acordul de împrumut care nu majorează obligațiile financiare ale României față de UE, fără nicio obligație de raportare către Parlament."
+      ],
+      "blindSpotsCaught": "Deși acordul este un contract de stat negociat de Ministerul Finanțelor și semnat în baza unui Memorandum aprobat de Guvern și Președinte, el a fost introdus în Parlament ca «propunere legislativă» a 15 parlamentari în procedură de urgență. Această rută ocolește filtrele obligatorii ale inițiativelor guvernamentale (avize interministeriale, transparență decizională conform Legii 52/2003 și fișa financiară detaliată), în timp ce alocarea celor 16,68 mld. euro către armată, servicii de informații (SRI, SIE, STS, SPP), MAI, MTI și ANP rămâne exclusiv la nivelul deciziilor executive (HG și acorduri subsidiare).",
+      "constitutionalityNote": "Pe fond, aprobarea prin lege ordinară (art. 76 alin. 2) a unui împrumut contractat de stat respectă regimul datoriei publice (OUG 64/2007). Există însă vulnerabilități procedurale și de calitate a legii: art. 111 alin. (1) și art. 138 alin. (5) din Constituție impun solicitarea informării Guvernului și fundamentarea riguroasă a impactului bugetar pentru propunerile parlamentare cu implicații financiare, iar aprobarea prin art. 1 a unui acord neanexat legii, dublată de delegarea din art. 3, tensionează cerințele de claritate, previzibilitate și control parlamentar (art. 1 alin. 5).",
+      "euLawNote": "Proiectul este conform dreptului UE, punând în aplicare Regulamentul (UE) 2025/1106 (SAFE), Decizia de punere în aplicare (UE) 2026/368 a Consiliului și Decizia (UE, Euratom) 2024/1974 privind alocarea costurilor de finanțare. Nu reglementează profesii și nici servicii digitale sau sisteme AI, astfel că Directiva (UE) 2018/958 (testul de proporționalitate) și Directiva (UE) 2015/1535 (TRIS) nu sunt aplicabile; implementarea ulterioară va depinde însă de respectarea strictă a regulilor de achiziții publice în comun din Regulamentul SAFE.",
+      "senatForm": {
+        "articleRef": "Art. 3 (completare cu alin. (3))",
+        "proposalContent": "La art. 3 se introduce alin. (3): «(3) Textul Acordului de împrumut se publică în Monitorul Oficial, iar Ministerul Finanțelor transmite anual Parlamentului un raport privind tragerile, costurile plătite, amendamentele aprobate prin HG și stadiul îndeplinirii jaloanelor, cu respectarea legii privind informațiile clasificate.»",
+        "argumentation": "Împrumutul angajează 16,68 mld. EUR pe 45 de ani, însă textul acordului nu este anexat legii, iar modificările sunt delegate Guvernului prin HG. Publicarea acordului și raportarea anuală către Parlament asigură control democratic și transparență bugetară conform art. 1 alin. (5) din Constituție, protejând datele clasificate.",
+        "otherComments": "Deși condițiile financiare UE (dobândă redusă, maturitate 45 ani) sunt avantajoase, inițierea ca propunere parlamentară în procedură de urgență a eludat consultarea publică și fișa financiară detaliată cerută inițiativelor guvernamentale (art. 111 alin. 1 Constituție). Solicităm publicarea impactului bugetar multianual înaintea votului final."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -133,7 +159,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:16:02.652Z",
+      "replacedAt": "2026-11-30T22:14:07.250Z",
       "reasons": [
         "reluare"
       ]

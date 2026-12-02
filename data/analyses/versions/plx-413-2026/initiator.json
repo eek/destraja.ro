@@ -2,7 +2,7 @@
   "billId": "PL-x 413/2026",
   "slug": "plx-413-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:28:56.220Z",
+  "updatedAt": "2026-11-30T20:02:36.897Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,17 @@
     "key": "9fdf7022fcba6e6c"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Firmele ar putea plăti pensia ocupațională a angajaților din impozitul pe profit, în plafonul sponsorizărilor",
     "summaryTlDr": "Ideea e utilă: angajatorul plătește pentru pensia ocupațională a angajaților. Problema e că facilitatea e lipită de plafonul sponsorizărilor, așa că suma reală va fi mult sub 500 lei/lună, ce nu încape în plafon devine cheltuială nedeductibilă, iar ONG-urile pot pierde sponsorizări. Expunerea neagă costul bugetar, iar textul are erori de numerotare care trebuie corectate.",
     "initiatorClaim": "Inițiatorii vor să întărească pensiile private pe fondul declinului demografic. Angajatorii ar putea plăti până la 500 lei/lună pentru fiecare angajat la un fond de pensii ocupaționale și ar scădea suma din impozitul pe profit, ca la sponsorizări. Pentru angajat suma ar fi scutită de impozit și contribuții, iar statul, spun ei, n-ar pierde nimic.",
     "realityCheck": "Proiectul pune contribuțiile la pensii ocupaționale în același plafon cu sponsorizările. Firma scade suma din impozit doar până la minimul dintre 0,75% din cifra de afaceri și 20% din impozitul pe profit, iar pensiile pot lua cel mult jumătate din acest plafon. La o firmă cu 1 milion lei profit impozabil (160.000 lei impozit), asta înseamnă cel mult 16.000 lei pe an pentru toți angajații, adică 500 lei/lună pentru doi-trei oameni. Ce depășește plafonul devine cheltuială nedeductibilă. ONG-urile pot pierde sponsorizări mutate spre pensii, microîntreprinderile rămân pe dinafară, iar scutirea de impozit pe venit și CAS are un cost bugetar pe care expunerea îl neagă.",
     "affectedGroups": [
-      "Angajați & HR",
       "IMM & Antreprenori",
-      "Contabili & Fiscalitate"
+      "Contabili & Fiscalitate",
+      "Angajați & HR",
+      "Sănătate & Educație"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 1 (art. 25 alin. 4 lit. i Cod fiscal)",
@@ -52,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 67248,
+      "sourceEndMarker": "SF-926BF63B",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Pensii ocupaționale din impozitul pe profit: facilitate utilă, dar care taie din sponsorizările ONG-urilor și are erori majore de redactare",
+      "verdictShort": "Intenția de a debloca pensiile ocupaționale (Pilonul IV) este bună, însă mecanismul ales canibalizează cu până la 50% sponsorizările către ONG-uri, exclude microîntreprinderile și conține vicii grave de tehnică legislativă.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul stimulează economisirea pentru pensie (până la 500 lei/angajat/lună) și fidelizarea angajaților, cu impact bugetar zero, prin simpla extindere a mecanismului existent al sponsorizărilor din impozitul pe profit.",
+      "realityCheck": "În realitate, creditul fiscal va fi folosit masiv de firme pentru propriii salariați, ceea ce va reduce încasările bugetare din impozitul pe profit (contrar afirmației de impact zero) și va tăia până la jumătate din fondurile direcționate azi către ONG-uri, cultură, educație sau sănătate. În plus, scutirea de impozit pe venit și contribuții sociale se aplică doar angajaților firmelor plătitoare de impozit pe profit, discriminând microîntreprinderile, iar textul nu rezolvă ce se întâmplă cu contribuțiile virate lunar dacă firma încheie anul pe pierdere.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. I pct. 1 (modificarea art. 25 alin. (4) lit. i) Cod fiscal): introduce contribuțiile la pensii ocupaționale (max. 500 lei/angajat/lună) în același plafon cu sponsorizările și mecenatul (minimul dintre 0,75% din cifra de afaceri și 20% din impozitul pe profit), cu o sub-limită de 50%, punând în competiție directă beneficiile salariale cu finanțarea ONG-urilor.",
+        "Art. I pct. 2 și 3 (art. 76 alin. (4) și art. 142 lit. s) Cod fiscal): erori flagrante de tehnică legislativă — proiectul introduce «lit. x)» după «litera y)» și un «nou punct, pct. 6» la art. 142 lit. s), deși punctul 6 există deja în lege ca abrogat; totodată, legea nu modifică expres articolele privind CASS (art. 157), deși expunerea de motive promite scutire de CAS și CASS.",
+        "Inechitate pentru IMM-uri: deoarece scutirile salariale de la art. 76 și art. 142 trimit exclusiv la «contribuțiile prevăzute la art. 25 alin. (4) lit. i)», angajații microîntreprinderilor, ai firmelor pe pierdere fiscală sau ai PFA-urilor nu pot beneficia de facilitatea de 500 lei/lună.",
+        "Art. II alin. (2)-(3): lasă la latitudinea unor ordine ale Ministerului Finanțelor și ASF mecanismul de repartizare din impozitul pe profit și viramentul lunar, fără a reglementa în lege conflictul dintre plățile lunare ale pensiei și stabilirea trimestrială/anuală a impozitului pe profit."
+      ],
+      "blindSpotsCaught": "Există o necorelare majoră cu regimul fiscal deja existent al pensiilor ocupaționale din Codul fiscal (plafonul anual de 400 euro/an și limita lunară globală de 33% din salariul de bază pentru beneficii extra-salariale): proiectul introduce un regim paralel de 500 lei/lună (6.000 lei/an) fără să clarifice dacă sumele se cumulează sau se exclud și ce regim fiscal au contribuțiile deja virate lunar dacă, la final de an, impozitul pe profit datorat este insuficient sau zero.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe trei paliere: (1) Art. 1 alin. (5) privind calitatea și previzibilitatea legii — din cauza numerotării absurde (lit. x după lit. y; pct. 6 deja abrogat), a plasării pct. 3 după paragraful privind Registrul entităților de cult și a necorelării cu regularizarea anuală a impozitului; (2) Art. 138 alin. (5) — inițiatorii afirmă eronat un impact bugetar zero fără fișă financiară și fără sursă de finanțare, deși rata de utilizare a creditului fiscal va crește puternic; (3) Art. 16 și Art. 56 alin. (2) — tratament fiscal discriminatoriu față de salariații microîntreprinderilor.",
+      "euLawNote": "Directiva (UE) 2016/2341 (IORP II), invocată în expunerea de motive ca presupusă obligație, reglementează guvernanța și supravegherea fondurilor de pensii ocupaționale și nu obligă statele membre să acorde credite fiscale din impozitul pe profit. Directivele (UE) 2018/958 (testul de proporționalitate pentru profesii) și 2015/1535 (TRIS) nu sunt incidente. Limitarea facilității doar la plătitorii de impozit pe profit ridică însă întrebări de neutralitate fiscală pe piața internă.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1-3 (art. 25, 76, 142 Cod fiscal)",
+        "proposalContent": "Acordarea unui plafon fiscal distinct pentru pensiile ocupaționale, separat de cel de 20% pentru sponsorizări, accesibil și microîntreprinderilor; corectarea numerotării la art. 76 alin. (4) (lit. z, nu x după y) și art. 142 lit. s) (pct. 7); clarificarea corelării cu plafonul de 33% și cu regularizarea anuală a impozitului.",
+        "argumentation": "Includerea pensiilor ocupaționale în plafonul de sponsorizări poate reduce cu până la 50% fondurile ONG-urilor. Trimiterea exclusivă la art. 25 discriminează microîntreprinderile. Introducerea lit. x) după y) și a pct. 6 deja abrogat încalcă art. 1 alin. (5) din Constituție, iar lipsa fișei financiare încalcă art. 138 alin. (5).",
+        "otherComments": "Solicităm fișa financiară de la Ministerul Finanțelor conform art. 15 din Legea 500/2002 și avizul Consiliului Legislativ. Este necesară și clarificarea situației contribuțiilor virate lunar dacă firma încheie anul pe pierdere fiscală, pentru a evita recalificarea retroactivă a sumelor ca venituri impozabile ale salariaților."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +173,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:28:56.220Z",
+      "replacedAt": "2026-11-30T20:02:36.897Z",
       "reasons": [
         "reluare"
       ]

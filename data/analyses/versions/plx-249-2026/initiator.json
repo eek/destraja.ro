@@ -2,7 +2,7 @@
   "billId": "PL-x 249/2026",
   "slug": "plx-249-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:32:10.466Z",
+  "updatedAt": "2026-11-30T22:36:10.606Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,8 +31,8 @@
     "key": "5987f19e393ad9e0"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Gărzile de 24 de ore ale medicilor să conteze ca două zile de vechime",
     "summaryTlDr": "Intenția e corectă, dar textul se anulează singur: cu condiția «zi calendaristică acoperită integral», garda obișnuită de la 8 la 8 nu aduce nicio zi în plus. Riscul real nu e un abuz, ci confuzia juridică și un posibil cost bugetar pe care inițiatorii nu îl declară.",
     "initiatorClaim": "Inițiatorii spun că o gardă de 24 de ore, care se întinde pe două zile calendaristice, e socotită azi o singură zi de vechime. Ei vor ca fiecare zi de gardă să conteze separat, cu efecte în carieră și la pensie, fără costuri pentru buget.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 108139,
+      "sourceEndMarker": "SF-7786796F",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Gărzile medicale de 24 de ore trecute ca vechime, printr-o lege contradictorie și inaplicabilă",
+      "verdictShort": "Intenția de a recunoaște munca din gărzile medicale este legitimă, dar proiectul este redactat contradictoriu și riscă să nu producă efectul promis. Formula «zi calendaristică acoperită integral» exclude gărzile reale (08:00–08:00), iar obligația de raportare zilnică în REGES în 30 de zile va crea blocaje administrative în spitale și clinici.",
+      "initiatorClaim": "Inițiatorii (parlamentari AUR) susțin că legislația actuală nedreptățește personalul medical contabilizând o gardă de 24 de ore drept o singură zi de vechime și propun recunoașterea fiecărei zile calendaristice implicate ca zi distinctă de vechime în muncă, cu efecte asupra carierei și pensiei, fără costuri bugetare.",
+      "realityCheck": "În realitate, o gardă de 24 de ore (de exemplu 08:00–08:00) nu acoperă «integral» nicio zi calendaristică (00:00–24:00), astfel că norma propusă își anulează propriul scop și se contrazice între alin. (1) și (2) ale art. 194¹. În plus, proiectul nu modifică Legea pensiilor nr. 360/2023 (deci nu adaugă stagiu de cotizare la pensie), introduce textul în capitolul dedicat formării profesionale din Codul muncii și obligă angajatorii sanitari să evidențieze zilele de gardă în registrul general de evidență a salariaților (REGES/Revisal) în 30 de zile, deși platforma nu înregistrează pontaje zilnice.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Contradicție logică în art. 386¹ alin. (1) și art. 194¹ alin. (1)–(2): condiția ca ziua calendaristică să fie «acoperită integral» (00:00–24:00) exclude tocmai gărzile desfășurate pe două zile (ex. 08:00–08:00), iar art. 194¹ alin. (2) contrazice alin. (1), referindu-se la orice zi «în care se desfășoară» garda.",
+        "Inserare sistemic eronată în Codul muncii și arie neclară: art. II introduce art. 194¹ imediat după art. 194 (care reglementează obligația angajatorilor privind formarea profesională, Titlul VI), fără legătură cu timpul de muncă sau vechimea; totodată, art. 386¹ vizează «personalul medical» nedefinit, dar este introdus în titlul Legii nr. 95/2006 dedicat exclusiv exercitării profesiei de medic.",
+        "Obligație administrativă imposibil de îndeplinit în 30 de zile (art. 194¹ alin. 4 și art. III): unitățile sanitare publice și private sunt obligate să evidențieze distinct zilele de gardă în registrul general de evidență a salariaților (REGES/Revisal), deși acesta gestionează contracte, nu pontaje zilnice, iar legea nu prevede adaptarea tehnică a sistemului.",
+        "Efect neclar asupra vechimii și excluderea gărzilor din cursul săptămânii: proiectul nu clarifică modul de calcul atunci când salariatul are deja un contract de bază cu normă întreagă (care acoperă oricum toate zilele calendaristice ca vechime), nu modifică Legea nr. 360/2023 privind pensiile, iar pragul de «cel puțin 24 de ore» lasă pe dinafară gărzile din zilele lucrătoare (uzual 17–18 ore)."
+      ],
+      "blindSpotsCaught": "Există o discrepanță între fișa Camerei Deputaților (care menționează doar completarea Legii nr. 95/2006 cu art. 386¹) și forma inițiatorului (care adaugă și art. II de completare a Codului muncii cu art. 194¹ — plasat greșit la formare profesională). Mai subtil, declararea gărzilor de 24h+ drept «timp de muncă în sensul Codului muncii» simultan cu clauza că «nu afectează regimul juridic al muncii suplimentare și al timpului de odihnă» creează un conflict juridic direct cu plafonul de 48 de ore/săptămână (art. 114) și repausul de 24 de ore după 12 ore de muncă (art. 115 alin. 2) din Codul muncii.",
+      "constitutionalityNote": "Proiectul prezintă vicii serioase față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii) prin contradicția «acoperită integral» vs. «în care se desfășoară», plasarea eronată a art. 194¹ la formare profesională și lipsa corelării cu regulile generale de calcul al vechimii și al pensiilor. Pragul de «cel puțin 24 de ore» ridică probleme de egalitate în drepturi (art. 16 alin. 1) față de personalul medical care efectuează gărzi de 17–18 ore în zilele lucrătoare. De asemenea, dacă s-ar interpreta că generează vechime suplimentară cu efect asupra gradațiilor salariale (Legea nr. 153/2017) sau pensiilor, lipsa fișei financiare și a sursei de finanțare contravine art. 138 alin. (5) din Constituție.",
+      "euLawNote": "Deși expunerea de motive invocă corect art. 2 din Directiva 2003/88/CE privind organizarea timpului de lucru (garda cu prezență fizică este timp de lucru potrivit jurisprudenței CJUE – cauzele SIMAP și Jaeger), textul ignoră implicațiile asupra limitei maxime de 48 ore/săptămână (art. 6) și repausului zilnic (art. 3), declarând contradictoriu că regimul muncii suplimentare și al odihnei rămâne neafectat, fără a reglementa derogările și repausul compensatoriu conform art. 17. Directiva (UE) 2018/958 (testul de proporționalitate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. I (art. 386¹) și Art. II (art. 194¹)",
+        "proposalContent": "Respingerea art. II (plasat eronat la formare profesională) și reformularea art. 386¹ pentru a recunoaște explicit vechimea în muncă și în specialitate aferentă orelor prestate în baza contractului distinct de gărzi (inclusiv cele de 17-18 ore), prin corelare cu Legea nr. 360/2023, păstrând evidența exclusiv în pontajul unității sanitare, nu în REGES.",
+        "argumentation": "Textul încalcă art. 1 alin. (5) din Constituție: o gardă de 24h (08:00-08:00) nu acoperă «integral» nicio zi calendaristică, iar alin. (1) și (2) din art. 194¹ se contrazic. Art. 194 Codul muncii vizează formarea profesională, nu vechimea. Fără corelarea cu Legea nr. 360/2023 nu se recunoaște stagiul de pensie, iar raportarea în REGES în 30 de zile e imposibilă.",
+        "otherComments": "Solicităm consultarea Ministerului Sănătății, Ministerului Muncii, CNPP, CMR și sindicatelor din sănătate, solicitarea fișei financiare conform art. 138 alin. (5) din Constituție și armonizarea regimului gărzilor cu limitele de timp de lucru și repaus compensatoriu din Directiva 2003/88/CE."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +172,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:32:10.466Z",
+      "replacedAt": "2026-11-30T22:36:10.606Z",
       "reasons": [
         "reluare"
       ]

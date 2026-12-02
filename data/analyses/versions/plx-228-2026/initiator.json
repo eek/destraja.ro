@@ -2,7 +2,7 @@
   "billId": "PL-x 228/2026",
   "slug": "plx-228-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:56:49.141Z",
+  "updatedAt": "2026-11-30T17:19:27.524Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,7 +39,8 @@
     "realityCheck": "Proiectul are 60 de puncte. Mută la tribunal infracțiunile sexuale cu victime minore și trimite la judecătorie accesul ilegal la un sistem informatic (art. 360 CP). Pune termene și decăderi în camera preliminară, inclusiv termene în continuare fără citare. Extinde și drepturile victimelor: copie și traducere a rechizitoriului, plângere pe e-mail fără semnătură electronică, protecție după proces, anunț înainte de eliberarea agresorului. Costul ascuns îl plătește apărarea. Percheziția informatică se face fără suspect. Excepțiile neinvocate până la termenul de la art. 344 alin. (4) se pierd. Actele unui parchet superior celui competent rămân valabile. Citația poate veni pe o rețea socială. Pentru dosarele aflate deja la judecătorii nu există nicio regulă tranzitorie.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
-      "Toți cetățenii"
+      "Toți cetățenii",
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Pct. 18-19: art. 168 alin. (9) și (11) CPP",
@@ -51,8 +52,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 134151,
+      "sourceEndMarker": "SF-5A0238FA",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Procese penale mai rapide și protecție sporită pentru victime, dar cu tăieri ale dreptului la apărare",
+      "verdictShort": "Proiectul aduce reforme autentice și necesare pentru victimele vulnerabile și accelerarea camerei preliminare, însă strecoară restrângeri serioase ale garanțiilor procesuale: elimină prezența inculpatului și a avocatului la percheziția informatică, introduce citarea prin rețele sociale fără acord și slăbește controlul competenței parchetelor. Necesită amendamente de echilibrare în comisiile Camerei Deputaților, inclusiv norme tranzitorii care lipsesc complet.",
+      "initiatorClaim": "Inițiatorii susțin că modifică Codul de procedură penală pentru a reduce durata excesivă a proceselor penale (mai ales a camerei preliminare), a proteja mai bine victimele vulnerabile și minorii (trecând infracțiunile sexuale cu minori la tribunale) și a moderniza citarea fără a afecta garanțiile procesuale fundamentale.",
+      "realityCheck": "Pe lângă măsurile reale de protecție a victimelor (informare la eliberare/evadare, circuit separat în instanță, traduceri, extinderea contestației privind durata procesului la camera preliminară), legea reduce semnificativ garanțiile apărării. Abrogă dreptul suspectului/inculpatului și al avocatului de a asista la percheziția informatică (art. 168 alin. 11), elimină acordul persoanei pentru citarea electronică, permite citarea prin conturi de rețele sociale (art. 257 alin. 5^1), acoperă nelegalitatea citării prin simpla prezență a avocatului din oficiu (art. 353 alin. 1) și scutește parchetele superioare/specializate de nulitatea absolută pentru necompetență (art. 281 lit. b^1).",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Percheziția informatică fără apărare (pct. 18-19, art. 168 alin. 9 și 11): se abrogă obligația efectuării percheziției informatice în prezența suspectului/inculpatului și a avocatului; rămâne doar posibilitatea de a asista la clonare pentru persoana de la care s-a ridicat dispozitivul, fără termen minim de notificare, fără menționarea avocatului și fără garanții pentru secretul profesional sau verificarea integrității (hash).",
+        "Citare prin rețele sociale și risc de judecată în lipsă (pct. 10, 22-23, 52; art. 107, 257 alin. 5 și 5^1, 353 alin. 1): dispare acordul persoanei pentru citarea prin e-mail/mesagerie, se adaugă citarea prin rețele sociale dovedită printr-un simplu proces-verbal al funcționarului, iar prezența avocatului din oficiu (dacă susține că a luat legătura cu partea) acoperă orice nelegalitate a citării.",
+        "Asimetrie pe nulitatea absolută a competenței parchetelor (pct. 5, 28-29; art. 58 alin. 4, art. 281 alin. 1 lit. b^1 și alin. 1^1): nulitatea absolută se restrânge la parchetele inferioare și la parchetele nespecializate în cauze DNA/DIICOT, fără a sancționa situația inversă în care DNA/DIICOT își depășesc competența specializată, salvând automat probele parchetelor superioare.",
+        "Decăderi dure și blocaje în camera preliminară (pct. 31, 45, 49, 51; art. 282 alin. 4, art. 343, 344 alin. 5-8, art. 346^1): termene în zile succesive fără citare, decădere din invocarea nulităților relative după primul termen de dezbateri și autoritate absolută de lucru judecat pentru respingerea excepțiilor chiar și în cauze disjunse (unde alți inculpați nu au fost părți) sau când apar fapte noi după restituire.",
+        "Scoaterea victimei de sub nulitatea absolută a apărării obligatorii (pct. 14, 28, 33; art. 111 alin. 11-12, art. 281 alin. 1 lit. f, art. 283 alin. 4 lit. m^1): audierea victimei fără avocat obligatoriu trece de la nulitate absolută la nulitate relativă și devine permisă de îndată în prezența unui psiholog, iar amenda judiciară nouă se aplică doar organului de cercetare penală, nu și procurorului.",
+        "Măsuri clar benefice: mutarea infracțiunilor sexuale cu minori la tribunale și a art. 360 CP la judecătorii (art. 36), extinderea contestației privind durata procesului la camera preliminară cu cheltuieli în sarcina statului (art. 488^1-488^6), termen de 30 de zile pentru cererile de probatorii la parchet (art. 306), măsuri de protecție post-judecată și informarea victimei la eliberare/evadare (art. 128^1, 331^1, 576^1), plângeri prin e-mail fără semnătură electronică pentru infracțiuni contra persoanei/familiei (art. 289 alin. 5^1)."
+      ],
+      "blindSpotsCaught": "1) Reforma structurală de la pct. 50 (art. 346 alin. 7) — care separă judecătorul de cameră preliminară de judecătorul de fond în toate cazurile în care s-au formulat cereri/excepții — NU este menționată sau justificată nicăieri în Expunerea de Motive și nu are studiu de impact pe instanțele mici. 2) Proiectul nu conține NICIUN articol cu dispoziții tranzitorii pentru miile de dosare în curs afectate de schimbarea competenței (art. 36: art. 218^1-222^1 și art. 360 CP) sau de noile reguli de cameră preliminară. 3) La art. 260 alin. 5^1, procesul-verbal de citare al unui funcționar face dovadă „până la stabilirea săvârșirii infracțiunii de fals intelectual”, blocând proba contrară obișnuită. 4) Erori flagrante de redactare: pct. 8 modifică un inexistent „art. 81 alin. (5)” (lit. a-h sunt la alin. 1), iar pct. 45 anunță trei alineate noi la art. 343, dar redactează doar două.",
+      "constitutionalityNote": "Proiectul prezintă riscuri serioase pe art. 1 alin. (5) (claritate și previzibilitate: lipsa normelor tranzitorii, trimitere la un alineat inexistent la art. 81, alin. 4 omis la art. 343, condiția vagă de „temeiuri noi” la art. 242 alin. 3^1), art. 24 și art. 21 alin. (3) (dreptul la apărare și proces echitabil: abrogarea art. 168 alin. 11 privind percheziția informatică, citarea prin rețele sociale fără garanții de recepție, acoperirea nelegalității citării prin avocatul din oficiu la art. 353 alin. 1 și opozabilitatea absolută a art. 346^1 în cauze disjunse) și art. 26/28 (viața privată și secretul corespondenței în perchezițiile informatice). Restricționarea nulității absolute pe competența parchetelor (art. 281 lit. b^1 și alin. 1^1) fără sancționarea depășirii competenței de către DNA/DIICOT intră în tensiune cu Deciziile CCR nr. 302/2017, nr. 231/2021 și nr. 380/2021.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pe profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente, fiind norme de procedură penală. Proiectul aliniază pozitiv legislația cu Directiva 2010/64/UE (traducerea documentelor esențiale), Directiva 2012/29/UE (drepturile victimelor) și Directiva 2011/36/UE modificată prin Directiva (UE) 2024/1712 (traficul de persoane). Totuși, citarea prin rețele sociale combinată cu acoperirea viciilor de citare prin avocatul din oficiu (art. 257 alin. 5^1, art. 353 alin. 1) intră în tensiune cu Directiva (UE) 2016/343 (art. 8-9, dreptul de a fi prezent la proces), iar abrogarea garanțiilor de la percheziția informatică (art. 168 alin. 11) ridică probleme față de Directiva 2013/48/UE (accesul la avocat) și art. 7, 8 și 48 din Carta Drepturilor Fundamentale a UE.",
+      "senatForm": {
+        "articleRef": "Pct. 18-19 (Art. 168 alin. (9) și (11) CPP)",
+        "proposalContent": "Eliminarea pct. 19 (menținerea art. 168 alin. 11) și completarea art. 168 alin. (9): notificarea cu cel puțin 48h înainte a persoanei de la care s-a ridicat suportul, a suspectului/inculpatului și a avocaților acestora, cu dreptul de a asista la clonare, verificare hash și filtrarea datelor protejate de secret profesional.",
+        "argumentation": "Abrogarea art. 168 alin. (11) elimină complet suspectul, inculpatul și avocatul de la percheziția informatică, iar alin. (9) nu prevede termen de notificare, prezența avocatului sau garanții tehnice (hash). Dispozitivele conțin corespondență avocat-client și date private; eliminarea garanțiilor încalcă art. 24 și 26 Constituție și art. 8 CEDO.",
+        "otherComments": "Solicităm și: eliminarea citării prin rețele sociale (art. 257 alin. 5^1) și a acoperirii citării nelegale prin avocatul din oficiu (art. 353 alin. 1); corelarea art. 281 lit. b^1 cu Deciziile CCR 231 și 380/2021; introducerea unui articol tranzitoriu pentru dosarele vizate de art. 36 și 346 alin. 7; corectarea trimiterii eronate la art. 81 alin. 5."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +181,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:56:49.141Z",
+      "replacedAt": "2026-11-30T17:19:27.524Z",
       "reasons": [
         "metoda"
       ]

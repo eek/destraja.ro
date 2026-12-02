@@ -2,7 +2,7 @@
   "billId": "PL-x 8/2026",
   "slug": "plx-8-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:04:07.459Z",
+  "updatedAt": "2026-11-30T16:19:24.077Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "21418b8abf8fe476"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Guvernul poate scoate un partener dintr-un contract petrolier, iar ceilalți pot continua fără licitație",
     "summaryTlDr": "Scopul e legitim și a fost cu adevărat urgent: un titular sancționat iese din acord fără ca proiectul să se oprească. Dar OUG, aprobată ca atare, lasă o ușă permanentă: atribuire directă, fără licitație, pe cel mult durata întregului acord inițial, ori de câte ori un co-titular refuză condițiile propuse de ANRMPSG, chiar fără nicio legătură cu sancțiunile.",
@@ -39,8 +39,8 @@
     "realityCheck": "Legea doar aprobă OUG 67/2025, în vigoare din 5.12.2025: forma consolidată a Legii petrolului conține deja aceste texte, deci aprobarea nu schimbă nimic față de ce se aplică azi, ci le face definitive. Art. 3^1 permite Guvernului, cu avizul CSAT, să scoată un titular din acord. Ceilalți titulari au 30 de zile să opteze, iar tăcerea lor înseamnă renunțare și încetarea concesiunii. Art. 30 alin. (2^1) merge mult dincolo de sancțiuni: orice refuz al unui co-titular de a semna un act adițional propus de ANRMPSG permite atribuirea directă, prin HG, a unui acord nou către ceilalți. Nicio regulă nu privește despăgubirea, garanțiile sau abandonarea sondelor.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Agricultură & Mediu",
       "IMM & Antreprenori",
+      "Agricultură & Mediu",
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76775,
+      "sourceEndMarker": "SF-58194265",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Excluderea firmelor sancționate din petrol și gaze, la pachet cu atribuiri directe fără licitație",
+      "verdictShort": "Mecanismul de scoatere a unui partener sancționat dintr-un acord petrolier fără a bloca întregul proiect este justificat strategic, dar OUG strecoară o derogare permanentă care permite atribuirea directă a perimetrelor fără licitație și în simple dispute comerciale. În plus, lipsa regulilor clare de decontare și de preluare a obligațiilor de mediu expune statul la infringement UE și litigii arbitrale costisitoare.",
+      "initiatorClaim": "Guvernul susține că OUG 67/2025 protejează securitatea energetică în contextul sancțiunilor internaționale (menționând expres cazul Lukoil și perimetrul Trident), permițând continuarea acordurilor petroliere cu mai mulți titulari după excluderea unui partener sau când acesta blochează semnarea unui act adițional.",
+      "realityCheck": "Legea aprobă OUG 67/2025 (deja în vigoare din 5 decembrie 2025), care extinde art. 3^1 din Legea petrolului nr. 238/2004 de la denunțarea totală la denunțarea unilaterală parțială prin HG cu aviz CSAT și obligă partenerii rămași să decidă în doar 30 de zile dacă continuă, sub sancțiunea pierderii concesiunii. Însă noul art. 30 alin. (2^1) merge mult dincolo de sancțiuni: permite atribuirea directă, fără apel public de ofertă, a unui nou acord de explorare-dezvoltare-exploatare pe perimetrul redelimitat, pe o durată de până la întreaga durată a acordului inițial, doar pentru că un co-titular refuză un act adițional propus de ANRMPSG.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Portiță de atribuire directă fără licitație (Art. unic pct. 3 – art. 30 alin. 2^1): prin derogare de la regula apelului public de ofertă (art. 30 alin. 2), Guvernul poate atribui direct un nou acord petrolier pe un perimetru liber redelimitat, pentru cel mult durata acordului inițial (resetând durata concesiunii), fără condiția securității naționale sau a avizului CSAT, doar pentru refuzul unui co-titular de a semna un act adițional propus de ANRMPSG.",
+        "Termen foarte strâns cu sancțiunea decăderii (Art. unic pct. 2 – art. 3^1 alin. 4): după denunțarea parțială, titularii de bună-credință au doar 30 de zile de la notificare să comunice opțiunea de continuare; lipsa răspunsului valorează renunțare și duce la încetarea concesiunii (art. 38 lit. b), un interval insuficient pentru evaluări financiare și aprobări corporative la proiecte de sute de milioane de euro.",
+        "Vid legislativ privind decontarea, capacitatea financiară și mediul (art. 3^1 alin. 3-5 și art. 30 alin. 2^1): textul nu stabilește cine și în ce condiții preia cota, datele geologice, garanțiile financiare și obligațiile de mediu/dezafectare ale titularului exclus și nici nu impune verificarea capacității tehnico-financiare sporite a titularilor rămași.",
+        "Conceptul de „motive de securitate națională” rămâne nedefinit (art. 3^1 alin. 2): legea nu leagă denunțarea parțială de criterii obiective sau de sancțiuni internaționale formale, deși preambulul și expunerea de motive invocă sancțiunile ONU, UE și OFAC (SUA)."
+      ],
+      "blindSpotsCaught": "Contradicție flagrantă în documentație: preambulul OUG invocă „necesitatea urgentă de transpunere integrală a art. 2 alin. (2) și art. 3 din Directiva 94/22/CE”, dar Secțiunea 5.3 din Expunerea de Motive afirmă că proiectul „nu se referă la acest subiect”, iar Secțiunea 6.5 bifează același refuz inclusiv la avizele CSAT și Consiliului Concurenței. În plus, tabelul de impact bugetar din Secțiunea 4 a fost copiat neglijent din șablonul Legii minelor („redevență minieră 20%/80%”) fără nicio cifră reală, iar art. 30 alin. (2^1) permite acordarea noului acord pe „cel mult durata acordului petrolier inițial”, nu pe durata rămasă, creând o prelungire masivă fără competiție.",
+      "constitutionalityNote": "Vulnerabilități pe art. 1 alin. (5) (calitatea și previzibilitatea legii), deoarece „motivele de securitate națională” nu sunt circumstanțiate și lipsesc regulile privind efectele patrimoniale ale excluderii unui co-titular, cu impact asupra dreptului de proprietate/concesiune (art. 44) și administrării proprietății publice a statului (art. 136). De asemenea, pe art. 115 alin. (4), urgența este credibilă pentru rezolvarea blocajului generat de sancțiunile OFAC privind Lukoil (termen 13.12.2025) din art. 3^1, dar greu de susținut pentru instituirea prin OUG a unei derogări permanente de la licitația publică în simple dezacorduri comerciale (art. 30 alin. 2^1).",
+      "euLawNote": "Risc ridicat de neconformitate cu art. 3 din Directiva 94/22/CE privind hidrocarburile, care impune proceduri deschise, transparente și nediscriminatorii pentru acordarea concesiunilor: excepția de atribuire directă din art. 30 alin. (2^1) nu este limitată la securitatea națională (art. 2 alin. 2) și poate atrage infringement UE, precum și riscuri de ajutor de stat selectiv (art. 107 TFUE) dacă atribuirea se face fără concurență. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 TRIS (servicii ale societății informaționale/reglementări tehnice pentru produse) nu sunt incidente în obiectul proiectului.",
+      "senatForm": {
+        "articleRef": "Art. unic, pct. 3 (Art. 30 alin. 2^1)",
+        "proposalContent": "Eliminarea atribuirii directe discreționare de la art. 30 alin. (2^1) sau limitarea ei strict la cazuri de securitate națională/sancțiuni (cu aviz CSAT), doar pe durata rămasă a acordului inițial, cu verificarea capacității tehnico-financiare a titularilor rămași și preluarea expresă a obligațiilor de mediu și dezafectare.",
+        "argumentation": "Forma actuală permite atribuirea directă fără licitație și în simple dispute comerciale, contrar art. 3 din Directiva 94/22/CE, creând risc de infringement UE și abuz. Resetarea duratei la „cel mult durata acordului inițial” prelungește neconcurențial concesiunea, iar lipsa regulilor privind obligațiile de mediu și decontarea expune statul la arbitraje.",
+        "otherComments": "La art. 3^1 alin. (2)-(4), definiți obiectiv „motivele de securitate națională” (art. 1 alin. 5 Constituție), extindeți termenul de opțiune de la 30 la 60-90 zile pentru aprobări corporative și solicitați avizul Consiliului Concurenței înainte de adoptare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:04:07.459Z",
+      "replacedAt": "2026-11-30T16:19:24.077Z",
       "reasons": [
         "reluare"
       ]

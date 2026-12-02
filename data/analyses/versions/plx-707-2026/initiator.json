@@ -2,7 +2,7 @@
   "billId": "PL-x 707/2026",
   "slug": "plx-707-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:23:56.294Z",
+  "updatedAt": "2026-11-30T22:26:05.854Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -38,7 +38,8 @@
     "initiatorClaim": "Inițiatorii spun că avansul de 15% cerut la creditele de peste 70.000 EUR îi blochează pe tinerii din marile orașe, unde creditul mediu a trecut deja de acest prag, deși își permit rata. Ei vor ca tinerii să plătească 5% avans pe tot intervalul programului, fără costuri pentru buget.",
     "realityCheck": "Articolul unic adaugă lit. c) la art. 1¹: cine nu a împlinit 35 de ani la promisiunea de vânzare poate plăti minimum 5% avans, în loc de 15%, când finanțarea e între 70.001 și 140.000 EUR. Plafonul de garanții nu crește, dar fiecare credit devine mai mare și mai riscant (95% finanțare), deci plafonul ajunge la mai puțini cumpărători, iar o scădere a prețurilor i-ar lăsa pe unii tineri cu datorii mai mari decât valoarea casei. Fără termen pentru actualizarea normelor (HG 717/2009), aplicarea depinde de Guvern și de bănci, care nu sunt obligate să ofere avansul redus.",
     "affectedGroups": [
-      "Proprietari & Imobiliare"
+      "Proprietari & Imobiliare",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Articol unic – art. 1¹ lit. c) din OUG 60/2009",
@@ -50,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 62325,
+      "sourceEndMarker": "SF-7B6EB0C5",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Avans de 5% prin „Noua casă” pentru tinerii sub 35 de ani, până la 140.000 EUR",
+      "verdictShort": "Măsură socială benignă și opțională, care elimină un prag de avans devenit greu de atins în marile orașe, dar redactată incomplet (ignoră cazul soților cu vârste diferite și nu fixează termen pentru normele de aplicare) și cu riscuri financiare subestimate pentru tineri și buget.",
+      "initiatorClaim": "Inițiatorii susțin că pragul actual de 70.000 EUR pentru avansul de 5% este depășit de prețurile reale din marile orașe, blocând accesul tinerilor cu venituri stabile la prima locuință, fără costuri bugetare suplimentare.",
+      "realityCheck": "Legea extinde opțiunea avansului minim de 5% (în loc de 15% la art. 1¹ lit. b) pentru finanțări între 70.001 și 140.000 EUR exclusiv pentru beneficiarii sub 35 de ani. În practică, un avans mai mic înseamnă un credit cu circa 12% mai mare, rate mai mari și o expunere garantată de stat mai ridicată per beneficiar, ceea ce va epuiza mai repede plafonul anual de 500 mil. lei și poate pune presiune suplimentară pe prețurile locuințelor.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Articolul unic adaugă art. 1¹ lit. c) la OUG nr. 60/2009: tinerii care nu au împlinit 35 de ani la data promisiunii bilaterale de vânzare pot opta pentru avans de minimum 5% (față de 15% în prezent la lit. b) și pentru finanțări între 70.001 și 140.000 EUR.",
+        "Lacună de previzibilitate la achiziția în cuplu: textul vorbește despre „beneficiarii care nu au împlinit vârsta de 35 de ani”, fără a clarifica dacă în cazul soților sau codebitorilor condiția de vârstă trebuie îndeplinită de ambii sau de cel puțin unul.",
+        "Omiterea normelor tranzitorii și a termenului de implementare: deși expunerea de motive recunoaște că trebuie modificată HG nr. 717/2009, proiectul nu conține un articol care să oblige Guvernul la actualizarea normelor într-un termen precis și nu reglementează promisiunile de vânzare deja semnate.",
+        "Impactul bugetar nu este complet neutru: deși plafonul anual de 500 mil. lei rămâne fix, creșterea gradului de finanțare de la 85% la 95% (LTV) mărește suma garantată de stat per credit (reducând numărul total de beneficiari) și sporește riscul contingent de pierdere în caz de neplată."
+      ],
+      "blindSpotsCaught": "Trei chichițe tehnice trecute cu vederea: (1) lit. c) derogă de la lit. b) fără a relua expres trimiterea la categoriile de locuințe din art. 1 alin. (3) și (4) (locuințe noi/consolidate); (2) nu reglementează situația soților când doar unul are sub 35 de ani; (3) formula finală invocă art. 76 alin. (1) din Constituție (lege organică), deși OUG nr. 60/2009 reglementează garanții financiare de stat, materie de lege ordinară.",
+      "constitutionalityNote": "Diferențierea după vârstă (sub 35 de ani) este în principiu compatibilă cu art. 16 alin. (1) din Constituție, fiind o măsură de sprijin pozitiv cu criteriu obiectiv și scop legitim. Există însă vulnerabilități minore pe art. 1 alin. (5) (calitatea și previzibilitatea legii) din cauza ambiguității privind soții/codebitorii, a omiterii categoriilor de locuințe și a lipsei normelor tranzitorii, precum și o necorelare procedurală prin calificarea proiectului ca lege organică (art. 76 alin. 1).",
+      "euLawNote": "Nu sunt incidente Directiva (UE) 2018/958 (nu reglementează profesii), Directiva (UE) 2015/1535 TRIS (nu vizează servicii digitale/reglementări tehnice) și nici regulile privind ajutorul de stat (art. 107 TFUE), beneficiarii fiind persoane fizice. În raport cu Directiva 2014/17/UE privind creditul ipotecar și recomandările macroprudențiale europene, băncile rămân obligate să verifice strict bonitatea debitorilor, iar avansul redus de 5% la finanțări mari necesită evaluarea riscului de supraîndatorare.",
+      "senatForm": {
+        "articleRef": "Art. unic (art. 1¹ lit. c) din OUG 60/2009)",
+        "proposalContent": "c) prin derogare de la lit. b), beneficiarii (sau cel puțin unul dintre soți/codebitori) care nu au împlinit 35 de ani la data promisiunii bilaterale de vânzare pot opta pentru un avans de minimum 5% pentru locuințele de la art. 1 alin. (3) și (4), la finanțări între 70.001 și 140.000 EUR. Guvernul actualizează HG nr. 717/2009 în 30 de zile.",
+        "argumentation": "Textul nu clarifică situația soților/codebitorilor când doar unul are sub 35 de ani și omite trimiterea la locuințele de la art. 1 alin. (3)-(4), generând ambiguitate (art. 1 alin. 5 Constituție). Fără un termen pentru actualizarea HG nr. 717/2009, măsura riscă blocaje administrative.",
+        "otherComments": "Comisia ar trebui să solicite puncte de vedere de la Ministerul Finanțelor, FNGCIMM și BNR privind impactul creșterii LTV la 95% asupra riscului de neplată, gradului de îndatorare al tinerilor și ritmului de epuizare a plafonului anual de 500 mil. lei. E utilă și o normă tranzitorie pentru promisiunile deja semnate."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -136,7 +165,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:23:56.294Z",
+      "replacedAt": "2026-11-30T22:26:05.854Z",
       "reasons": [
         "reluare"
       ]

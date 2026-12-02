@@ -2,7 +2,7 @@
   "billId": "PL-x 42/2026",
   "slug": "plx-42-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T18:38:15.751Z",
+  "updatedAt": "2026-11-30T21:17:35.143Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "f87228c85a15452c"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Legea femicidului: pedepse mai mari pentru violența în cuplu și o evidență reală a omorurilor de femei",
     "summaryTlDr": "Lege utilă și deja în vigoare (Legea nr. 53/2026, din 26.04.2026). Uciderea partenerei devine omor calificat, violența în familie se urmărește din oficiu, iar statul e obligat să numere femicidele și să evalueze riscul. Problemele sunt tehnice, dar reale: agravante care se cumulează pentru aceeași împrejurare, criteriul vag al «controlului» și date penale date unui laborator de cercetare fără garanții scrise în lege.",
@@ -52,8 +52,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 127215,
+      "sourceEndMarker": "SF-BF730A55",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Legea antifemicid: măsuri utile de protecție, dar cu norme penale vagi și duble agravante",
+      "verdictShort": "Forma adoptată de Senat urmărește un scop legitim și necesar (prevenirea violenței letale și protecția victimelor și a copiilor orfani), dar conține vicii serioase de tehnică penală: definiții subiective la infracțiuni pasibile de detențiune pe viață, cumul de agravante pentru aceeași relație și accesul unui laborator academic la dosare penale fără garanții GDPR.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul instituie un cadru unitar pentru prevenirea și combaterea femicidului prin colectare standardizată de date, instrumente de evaluare a riscului, educație pentru relații non-violente și pedepse mai aspre, inclusiv detențiune pe viață, pentru violențele care preced sau culminează cu uciderea femeilor.",
+      "realityCheck": "În realitate, legea nu creează o infracțiune penală distinctă de «femicid» (definițiile din art. I au rol statistic și de prevenție), ci introduce în Codul penal agravante neutre de gen și reguli de urmărire din oficiu. Totuși, forma Senatului suferă de formulări penal-imprevizibile («pretinde că este îndreptățit să exercite control sau dominație» în relații «indiferent de durată sau conviețuire»), permite cumularea dublei agravante de cuplu (art. 199 peste art. 189 lit. j)/l) și art. 195¹) și suprapune violarea de domiciliu agravată cu nerespectarea ordinului de protecție (art. 224 alin. 2¹-2²).",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Formulare imprevizibilă la pedepse până la detențiune pe viață (Art. II pct. 2, 3, 6 și 8 — art. 189 alin. 1 lit. j, art. 191 alin. 3¹, art. 195¹ alin. 1 și art. 208¹ alin. 1 C.pen.): expresia «pretinde că este îndreptățit să exercite control sau dominație» și extinderea la «relații asemănătoare aceleia dintre soți, indiferent de durata acesteia sau de împrejurarea că făptuitorul a locuit sau nu cu victima» lipsesc norma penală de repere obiective.",
+        "Risc de dublă agravare pentru aceeași calitate de partener/membru de familie (Art. II pct. 7 — art. 199 alin. 1 C.pen.): trimiterea expresă a art. 199 la art. 189 (care include noile lit. j și l) și la art. 195¹ (care deja majorează limitele cu 1/4 pentru relația de cuplu) poate duce la cumularea de două ori a aceleiași circumstanțe factuale.",
+        "Dublă incriminare la violarea de domiciliu (Art. II pct. 11 — art. 224 alin. 2¹-2² C.pen.): introduce o variantă agravată pentru încălcarea ordinului de protecție (1-5 ani) și impune simultan regulile concursului de infracțiuni dacă fapta constituie o infracțiune în sine, suprapunându-se direct cu infracțiunea distinctă de nerespectare a ordinului de protecție.",
+        "Schimbări pozitive de protecție și procedură (Art. II pct. 1, 7, 9-10 și Art. III): durata maximă a interdicțiilor complementare de apropiere/drepturi părintești crește la 10 ani (art. 66 alin. 1¹ C.pen.), acțiunea penală devine obligatoriu din oficiu la loviri în familie/art. 195¹, dispar barierele de plângere/împăcare la art. 218(5) și art. 219(5) C.pen., iar organele judiciare primesc obligația de a sesiza protecția minorilor (art. 294² C.proc.pen.) și de a constata nedemnitatea succesorală a ucigașului (art. 404 alin. 6² C.proc.pen.).",
+        "Acces larg la date penale fără garanții legale (Art. I art. 3 alin. 3-4): ORAPO (laborator în cadrul Institutului de Sociologie al Academiei Române) primește dreptul de a prelucra date privind condamnări, infracțiuni și informații din dosare penale soluționate, inclusiv pentru suspecți decedați fără condamnare definitivă, fără reguli de stocare, pseudonimizare sau refuz."
+      ],
+      "blindSpotsCaught": "Trei capcane subtile trec ușor neobservate: (1) Art. I art. 3 alin. (3)-(4) nu prevede garanțiile adecvate impuse imperativ de art. 10 GDPR pentru prelucrarea datelor privind condamnările și infracțiunile de către ORAPO; (2) Art. I art. 1 alin. (4) conține o trimitere juridică ruptă la «alin. (2) lit. b) și c)» (care nu există; definițiile sunt la alin. 3); (3) Art. III pct. 2 (art. 404 alin. 6² C.proc.pen.) obligă instanța penală de fond să constate nedemnitatea succesorală de drept, deși art. 958 Cod civil condiționează nedemnitatea de o hotărâre definitivă și de stabilirea civilă a vocației succesorale.",
+      "constitutionalityNote": "Proiectul respectă principiul egalității (art. 16 Constituție) în materia penală deoarece agravantele din Codul penal sunt formulate neutru de gen, nu exclusiv pentru victime femei. Există însă vulnerabilități serioase față de art. 1 alin. (5) și art. 23 alin. (12) (claritatea și previzibilitatea legii penale) la sintagmele «pretinde că este îndreptățit să exercite control sau dominație», relații «asemănătoare căsătoriei» fără criteriu de durată sau conviețuire și clauza deschisă «alte împrejurări de același fel» din art. 189 alin. (1) lit. k). De asemenea, cumulul de agravante din art. 199(1) cu art. 189 lit. j)/l) și art. 195¹, precum și art. 224 alin. (2¹)-(2²) ridică probleme de proporționalitate și ne bis in idem; analiza post-omor asupra autorilor decedați fără hotărâre definitivă atinge prezumția de nevinovăție și viața privată (art. 23 alin. 11 și art. 26), iar lipsa indicării sursei de finanțare pentru noile registre, sisteme de colectare și formarea profesorilor atinge art. 138 alin. (5).",
+      "euLawNote": "Directiva (UE) 2018/958 privind testul de proporționalitate pentru profesii reglementate și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente, proiectul nereglementând accesul la profesii sau servicii ale societății informaționale/AI și neafectând piața unică ori concurența. În schimb, proiectul intră sub incidența directă a Regulamentului (UE) 2016/679 (GDPR): art. I art. 3 alin. (3)-(4) autorizează prelucrarea de către ORAPO a datelor privind infracțiuni și condamnări penale fără garanțiile legale cerute de art. 10 și art. 89 alin. (1) GDPR (pseudonimizare, limitarea stocării, măsuri de securitate). În rest, obiectivele se aliniază cu Regulamentul (UE) nr. 606/2013, Directiva (UE) 2024/1385 și Convenția de la Istanbul.",
+      "senatForm": {
+        "articleRef": "Art. II pct. 2, 7 și 11 (Codul penal)",
+        "proposalContent": "La art. 189(1) lit. j) eliminați «pretinde că este îndreptățit» și ancorați obiectiv noțiunea de relație asimilată căsătoriei. La art. 199(1) interziceți cumulul majorării cu art. 189 lit. j)/l) și art. 195¹(1). Eliminați art. 224(2¹)-(2²) pentru a evita concursul artificial cu nerespectarea ordinului de protecție.",
+        "argumentation": "Normele penale pedepsite până la detențiune pe viață trebuie să fie clare și previzibile (art. 1 alin. 5 și art. 23 alin. 12 Constituție). Cumularea agravantei de cuplu din art. 189 lit. j)/l) sau art. 195¹ cu art. 199(1) și concursul din art. 224(2¹)-(2²) riscă încălcarea ne bis in idem și respingerea legii la CCR.",
+        "otherComments": "Corectați și trimiterea eronată din art. I art. 1 alin. (4) (de la «alin. (2)» la «alin. (3)») și completați art. I art. 3 alin. (3)-(4) cu garanții explicite cerute de art. 10 GDPR (pseudonimizare, durată de stocare, acces restricționat) pentru datele penale prelucrate de ORAPO."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +178,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:38:15.751Z",
+      "replacedAt": "2026-11-30T21:17:35.143Z",
       "reasons": [
         "metoda"
       ]

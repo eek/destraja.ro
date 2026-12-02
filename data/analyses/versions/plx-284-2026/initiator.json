@@ -2,7 +2,7 @@
   "billId": "Pl-x 284/2026",
   "slug": "plx-284-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:27:28.043Z",
+  "updatedAt": "2026-12-01T00:13:35.776Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "47e6afd9dec12d90"
   },
   "consensus": {
-    "riskScore": 1.5,
+    "riskScore": 1.7,
     "riskLevel": "green",
     "plainTitle": "Comuna Bira din Neamț redevine oficial Bâra",
     "summaryTlDr": "Lege tehnică și benignă: corectează o greșeală apărută la republicarea din 1981, care a transformat «Bîra» în «Bira», și aliniază legea cu actele de identitate și de stare civilă, care scriu deja «Bâra». Nu creează obligații, taxe sau sancțiuni.",
     "initiatorClaim": "Inițiatorii PNL, la cererea primarului, spun că denumirea «BIRA» din anexa Legii nr. 2/1968 e o eroare materială apărută la republicarea din 1981 (în loc de «BÎRA»). Vor să o corecteze în forma «BÂRA», cum cere Legea nr. 290/2018 pentru trecerea de la «î» la «â» în denumirile unităților administrativ-teritoriale.",
     "realityCheck": "Articolul unic rescrie punctul 7 de la comunele județului Neamț: comuna și satul de reședință devin «BÂRA», iar satele Negrești și Rediu rămân neschimbate. Efectul ține strict de denumire, fără schimbări de limite, de sate sau de statut, și pune capăt situației în care cartea de identitate scrie «Bâra», iar alte acte administrative «Bira». Singurele chichițe sunt de redactare: formula introductivă vorbește de modificarea întregii anexe, iar legea nu are o normă tranzitorie pentru actele emise cu vechea denumire.",
     "affectedGroups": [
-      "Proprietari & Imobiliare",
-      "Justiție & Drepturi Civile",
       "Toți cetățenii",
-      "IMM & Antreprenori"
+      "Proprietari & Imobiliare",
+      "IMM & Antreprenori",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Articol unic + articol nou (Art. II)",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 53632,
+      "sourceEndMarker": "SF-4A827A32",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Corectarea numelui comunei Bâra (Neamț) în legea administrativă",
+      "verdictShort": "Proiect tehnic, benign și util: repară o eroare de tipar din 1981 prin care comuna Bâra din județul Neamț a ajuns scrisă «Bira» în lege. Nu introduce taxe, restricții sau abuzuri, dar are mici scăpări de redactare și omite dispoziții tranzitorii pentru actele vechi.",
+      "initiatorClaim": "Inițiatorii vor să îndrepte eroarea materială apărută la republicarea Legii nr. 2/1968 în 1981 (când «BÎRA» a fost tipărit greșit «BIRA») și să aplice ortografia actuală cu «â» (BÂRA) conform Legii nr. 290/2018, eliminând confuziile administrative dintre documentele oficiale.",
+      "realityCheck": "În realitate, articolul unic modifică exclusiv punctul 7 din secțiunea comunelor județului Neamț din anexa Legii nr. 2/1968, stabilind denumirea «BÂRA» (cu satele BÂRA, NEGREȘTI, REDIU), fără nicio altă prevedere ascunsă. Singurele chichițe sunt o stângăcie de tehnică legislativă în partea introductivă (care formulează ca și cum ar înlocui întreaga anexă a legii), lipsa unei norme tranzitorii care să confirme gratuitatea și valabilitatea actelor emise deja cu «Bira» și absența unui referendum local.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Articol unic – Modificare strict punctuală: înlocuiește în anexa Legii nr. 2/1968 (județul Neamț, lit. C. Comune, pct. 7) denumirea eronată «BIRA» cu «BÂRA», păstrând aceleași sate componente (BÂRA, NEGREȘTI, REDIU).",
+        "Articol unic – Stângăcie de redactare: partea introductivă spune «Anexa la Legea nr. 2/1968 ... se modifică și va avea următorul cuprins: 1. ...», formulare defectuoasă conform Legii nr. 24/2000 (sugerează literal rescrierea întregii anexe și numerotează inutil cu «1.» o intervenție unică).",
+        "Lipsa dispozițiilor tranzitorii: legea nu prevede expres că actele de proprietate, cărțile funciare, mențiunile ONRC sau documentele fiscale care conțin forma «Bira» rămân valabile și se actualizează gratuit, lăsând loc unor posibile fricțiuni birocratice locale.",
+        "Evitarea referendumului local: Expunerea de motive invocă o «derogare» de la OG nr. 63/2002 (și scrisoarea primarului admite costul ridicat al referendumului din Legea nr. 3/2000), dar în textul efectiv al articolului unic nu există nicio normă expresă de derogare."
+      ],
+      "blindSpotsCaught": "Există o neconcordanță procedurală subtilă între Expunerea de motive și textul legii: motivarea vorbește explicit despre o «derogare de la prevederile Legii nr. 279/2007 privind modificarea OG nr. 63/2002» (care cere consultarea populației prin referendum pentru schimbarea denumirii unei localități), însă articolul unic nu conține nicio clauză de derogare și nici mențiunea expresă că este vorba de o îndreptare de eroare materială. De asemenea, lipsa unei norme tranzitorii privind valabilitatea și actualizarea fără taxe a documentelor existente (cărți funciare, firme la ONRC, registre fiscale) este o omisiune practică ușor de remediat.",
+      "constitutionalityNote": "Modificarea anexei la Legea nr. 2/1968 privește organizarea administrativă a teritoriului și necesită adoptarea ca lege organică (Art. 73 alin. 3 lit. o din Constituție). Sub aspectul Art. 1 alin. (5) (calitatea legii și respectarea procedurilor legale), lipsa referendumului local cerut de Legea nr. 3/2000 și OG nr. 63/2002 ar fi vulnerabilă la o redenumire propriu-zisă (conform jurisprudenței CCR privind modificarea UAT), însă este defensibilă aici întrucât proiectul îndreaptă o eroare materială de tipar din 1981 și aplică regula ortografică a Legii nr. 290/2018. Formularea părții introductive a articolului unic încalcă minor rigorile Legii nr. 24/2000.",
+      "euLawNote": "Fără impact negativ asupra dreptului UE. Organizarea administrativ-teritorială și denumirea localităților intră în competența exclusivă a statelor membre (Art. 4 alin. 2 TUE). Nu reglementează profesii sau activități economice, deci Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă; nu vizează servicii digitale, produse sau sisteme AI, deci nu necesită notificare TRIS conform Directivei (UE) 2015/1535; nu afectează concurența sau piața unică. Indirect, uniformizarea denumirii poate reduce blocajele birocratice în accesarea fondurilor europene.",
+      "senatForm": {
+        "articleRef": "Articol unic (și introducerea unui art. II)",
+        "proposalContent": "Art. I: „La anexa la Legea nr. 2/1968, județul Neamț, lit. C. Comune, pct. 7 se modifică: 7. BÂRA | BÂRA, NEGREȘTI, REDIU.” Art. II: „Actele emise anterior cu denumirea «Bira» își păstrează valabilitatea; actualizarea evidențelor publice (ANCPI, ONRC, ANAF, stare civilă) se realizează din oficiu și fără taxe.”",
+        "argumentation": "Formula actuală («Anexa ... va avea următorul cuprins») sugerează eronat înlocuirea întregii anexe a Legii 2/1968. În plus, lipsa unei norme tranzitorii riscă să oblige cetățenii și firmele locale să plătească taxe pentru actualizarea actelor, cărților funciare sau mențiunilor ONRC unde apare forma «Bira».",
+        "otherComments": "Inițiativa este utilă și repară o eroare materială din 1981. Recomandăm consemnarea expresă în text a caracterului de îndreptare a erorii materiale (în baza Legii nr. 290/2018), pentru a evita eventuale obiecții de neconstituționalitate privind lipsa referendumului local cerut de OG nr. 63/2002 și Legea nr. 3/2000."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +168,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:27:28.043Z",
+      "replacedAt": "2026-12-01T00:13:35.776Z",
       "reasons": [
         "reluare"
       ]

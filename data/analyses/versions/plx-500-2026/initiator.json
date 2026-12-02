@@ -2,7 +2,7 @@
   "billId": "PL-x 500/2026",
   "slug": "plx-500-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:47:38.894Z",
+  "updatedAt": "2026-11-30T21:35:09.262Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "feb183b01b2b111f"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Portalul e-SănătateaMea și programările la medic prin portalul CNAS, obligatorii pentru furnizori",
     "summaryTlDr": "E o lege de digitalizare utilă și deja în vigoare (Legea 157/2026), dar e scrisă în grabă. Obligă «toți furnizorii» să folosească portalul de programări al CNAS din trimestrul IV 2026, fără să spună cine anume, pentru ce servicii, după ce norme și ce se întâmplă cu pacienții fără internet.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Sănătate & Educație",
       "Toți cetățenii",
-      "IT & AI",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "IT & AI"
     ],
     "senatForm": {
       "articleRef": "Art. 280 alin. (2^3) din Legea nr. 95/2006",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 69341,
+      "sourceEndMarker": "SF-04D4F8F6",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Portalul „e-SănătateaMea” și programări obligatorii la medic prin CNAS",
+      "verdictShort": "O lege cu intenție pozitivă pentru digitalizarea sănătății, dar redactată mult prea laconic pentru o obligație națională: impune „tuturor furnizorilor” un portal de programări în doar câteva luni, fără să clarifice cine intră sub obligație, cum se integrează softurile existente și ce garanții concrete de protecție a datelor se aplică.",
+      "initiatorClaim": "Inițiatorul urmărește consolidarea digitalizării sistemului de asigurări sociale de sănătate, prin proiectul PIAS finanțat din PNRR, oferind asiguraților acces online securizat la informațiile medicale personale și un portal unic de programări gestionat de CNAS.",
+      "realityCheck": "Anterior acestei completări (adoptate ca Legea nr. 157/2026), art. 280 din Legea nr. 95/2006 reglementa doar componentele clasice ale PIAS (SIUI, cardul, rețeta electronică, dosarul electronic de sănătate). Noile alin. (2^1)–(2^4) creează portalul „e-SănătateaMea” și obligă „toți furnizorii” să folosească modulul de programări din trimestrul IV 2026, dar lasă neclar dacă obligația vizează doar furnizorii de servicii medicale aflați în contract cu CNAS, nu prevede integrare tehnică (API) cu aplicațiile cabinetelor și nu include norme privind protecția datelor sau blocajele PIAS.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "IT & AI"
+      ],
+      "keyFindings": [
+        "Sferă vagă a obligației la art. 280 alin. (2^3): legea obligă „toți furnizorii” să utilizeze portalul de programări al CNAS, fără a limita expres obligația la furnizorii de servicii medicale aflați în contract cu casele de asigurări; raportat la alin. (2^2), formula poate crea confuzie privind clinicile strict private, farmaciile sau furnizorii de dispozitive medicale.",
+        "Lipsa normelor de aplicare și a cerințelor de interoperabilitate: textul nu trimite la legislație secundară (HG sau ordin CNAS), nu obligă CNAS să asigure interfețe API pentru softurile cabinetelor și nu reglementează proceduri de rezervă pentru perioadele de indisponibilitate ale PIAS, creând risc de dublă introducere a datelor pentru medici și IMM-uri medicale.",
+        "Absența garanțiilor de protecție a datelor în corpul legii (art. 280 alin. (2^2)): respectarea GDPR și confidențialitatea datelor medicale sensibile sunt menționate doar în Expunerea de motive (fără forță juridică), nu și prin reguli concrete în articol privind drepturile de acces, stocarea și responsabilitățile de prelucrare.",
+        "Termen de implementare extrem de comprimat (art. 280 alin. (2^3)–(2^4)): legea prevede un proiect-pilot urmat de obligativitate generală din trimestrul IV 2026 (la circa două luni de la intrarea în vigoare a Legii nr. 157/2026), fără sancțiuni clare, dar și fără derogări tranzitorii dacă sistemul nu este stabil."
+      ],
+      "blindSpotsCaught": "Există o discrepanță subtilă între Expunerea de motive (care restrânge portalul de programări la „sistemul de asigurări sociale de sănătate”) și textul normativ efectiv al alin. (2^3) („toți furnizorii”). În plus, lipsa unei obligații legale de interoperabilitate prin API deschis riscă fie să impună birocrație dublă cabinetelor medicale, fie să dezavantajeze platformele private existente de programări medicale, iar legea nu clarifică accesul pacienților nealfabetizați digital (programări telefonice/la ghișeu).",
+      "constitutionalityNote": "Vulnerabilitate moderată pe art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), întrucât alin. (2^3) instituie o obligație generală pentru „toți furnizorii” fără delimitarea destinatarilor, fără norme tehnice delegate și fără regim de sancționare sau excepții în caz de avarie tehnică. De asemenea, în raport cu art. 26 (viața intimă, familială și privată), accesul și schimbul de date medicale sensibile prin noul portal necesită garanții stabilite la nivel normativ, nu doar declarate în expunerea de motive.",
+      "euLawNote": "Obiectivul se aliniază cu direcția Regulamentului privind Spațiul European al Datelor privind Sănătatea (EHDS, Reg. UE 2025/327) și cu jaloanele PNRR. Totuși, sub GDPR (Reg. UE 2016/679, art. 6 alin. (3) și art. 9 alin. (2) lit. h), prelucrarea datelor de sănătate în baza unei obligații legale impune garanții specifice în dreptul intern. Directiva (UE) 2018/958 nu este direct incidentă (nu reglementează accesul la o profesie), iar Directiva (UE) 2015/1535 (TRIS) nu vizează în principiu serviciile publice de asigurări sociale, însă o interpretare extinsă a obligației către clinici necontractate, fără interoperabilitate API, poate ridica probleme de concurență pentru furnizorii privați de soluții digitale de programare.",
+      "senatForm": {
+        "articleRef": "Art. 280 alin. (2^3)-(2^4), Legea nr. 95/2006",
+        "proposalContent": "La alin. (2^3) se limitează obligația la furnizorii de servicii medicale aflați în contract cu casele de asigurări, cu integrare gratuită prin API cu softurile cabinetelor. Se adaugă alin. (2^5) pentru aprobarea prin HG a normelor tehnice, garanțiilor GDPR și regulilor aplicabile în caz de indisponibilitate a PIAS.",
+        "argumentation": "Sintagma „toți furnizorii” este vagă (art. 1 alin. 5 Constituție), riscând să includă farmacii sau clinici private necontractate. Fără integrare API și reguli pentru căderile PIAS, cabinetele suportă muncă dublă. Prelucrarea datelor medicale necesită garanții GDPR în norme obligatorii, nu doar în expunerea de motive.",
+        "otherComments": "Inițiativa de digitalizare prin PNRR este utilă pacienților, dar termenul de obligativitate (trim. IV 2026) este foarte strâns. Recomandăm păstrarea alternativelor telefonice/la ghișeu pentru pacienții fără acces digital, publicarea documentației API înainte de pilot și corelarea cu normele europene EHDS."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +175,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:47:38.894Z",
+      "replacedAt": "2026-11-30T21:35:09.262Z",
       "reasons": [
         "reluare"
       ]

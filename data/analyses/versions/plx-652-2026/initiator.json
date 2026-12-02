@@ -2,7 +2,7 @@
   "billId": "PL-x 652/2026",
   "slug": "plx-652-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:44:07.585Z",
+  "updatedAt": "2026-11-30T20:20:29.579Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Un ghișeu unic, online și la consulate, pentru românii care vor să se întoarcă acasă",
     "summaryTlDr": "Idee utilă și gratuită pentru diaspora, fără taxe sau sarcini noi pentru cetățeni ori firme. Textul e însă scris în grabă: amenda pentru șefii de instituții trimite la un articol inexistent, iar costurile cad pe ADR, deși munca o fac DRP, prefecturile și consulatele. Riscul pentru oameni e mic, dar multe trebuie reparate ca legea să funcționeze.",
     "initiatorClaim": "Inițiatorii spun că mulți români din diaspora renunță la întoarcere pentru că nu găsesc informații coerente într-un singur loc. Ei propun un ghișeu unic: platforma diaspora.gov.ro, puncte de contact la consulate și prefecturi și amenzi pentru instituțiile care nu își actualizează informațiile.",
     "realityCheck": "Legea creează o platformă publică gratuită, coordonată de Departamentul pentru Românii de Pretutindeni (DRP). Obligă autoritățile centrale să publice și să actualizeze informații despre serviciile utile la revenire și îi amendează pe conducătorii lor cu 10.000–50.000 lei. Mecanismul are goluri: art. 10 trimite la «art. 7 alin. (1)», care nu există, lipsește termenul pentru prima înregistrare, iar lista autorităților obligate rămâne deschisă. Art. 11 pune toate costurile pe ADR, deși administrarea, consilierea și cele minimum 3 posturi din fiecare prefectură țin de alte instituții. Platforma primește documente de la cetățeni fără nicio regulă despre protecția datelor.",
     "affectedGroups": [
-      "Sănătate & Educație",
-      "Angajați & HR",
+      "Toți cetățenii",
       "IMM & Antreprenori",
-      "Justiție & Drepturi Civile"
+      "Angajați & HR",
+      "Sănătate & Educație"
     ],
     "senatForm": {
       "articleRef": "Art. 10 alin. (1) – regimul contravențional",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76270,
+      "sourceEndMarker": "SF-488FA5BE",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Portal gratuit de repatriere pentru diaspora, dar cu sancțiuni scrise greșit și finanțare haotică",
+      "verdictShort": "Scopul proiectului este util și benign pentru cetățeni (informare și consiliere gratuită pentru diaspora), însă textul legii conține vicii grave de constituționalitate și redactare care o fac parțial inaplicabilă. Fără corecturi în comisii privind sancțiunile, autonomia locală, GDPR și finanțarea, legea riscă respingerea la CCR sau blocajul administrativ.",
+      "initiatorClaim": "Inițiatorii propun crearea Ghișeului Unic pentru Diaspora (diaspora.gov.ro) și a unor puncte fizice de consiliere pentru a elimina birocrația și a sprijini reîntoarcerea și reintegrarea cetățenilor români din străinătate.",
+      "realityCheck": "Legea nu creează taxe, monopoluri sau obligații pentru cetățeni și firme, ci pune sarcini noi pe stat: un portal gestionat de DRP, cel puțin 3 posturi obligatorii în fiecare prefectură (minim 126 posturi) și puncte locale la primării. În practică, mecanismul de aplicare este stricat din redactare: amenzile pentru miniștri fac trimitere la un alineat inexistent, toate costurile legii sunt aruncate pe bugetul ADR fără calcul financiar, iar normele metodologice și garanțiile GDPR lipsesc din text.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. 10 alin. (1) sancționează cu amendă de 10.000–50.000 lei încălcarea obligațiilor de la «art. 7 alin. (1)», însă art. 7 nu are alineate și nu instituie obligații (acestea sunt la art. 6 alin. 1–2); în plus, nu există un termen concret de actualizare și personalul DRP ajunge să amendeze conducători de ministere.",
+        "Art. 11 pune absolut toate cheltuielile «necesare punerii în aplicare a prezentei legi» în bugetul ADR (deși ADR nu apare la art. 4, care atribuie dezvoltarea platformei către DRP), contrazicând Expunerea de Motive și neavând fișă financiară pentru minim 3 posturi/prefectură impuse la art. 3 alin. (4) bis.",
+        "Art. 5 alin. (3) obligă autoritățile administrației publice locale să organizeze puncte GUD «în coordonare cu instituția prefectului» în localitățile cu «un număr semnificativ» (nedefinit) de cetățeni reîntorși, creând tensiuni cu autonomia locală și rolul constituțional al prefectului.",
+        "Art. 2 alin. (2) prevede un termen de 60 de zile pentru soluționarea cererilor de sprijin în redactarea și transmiterea documentelor (dublu față de termenul general de 30 de zile al petițiilor), fără a clarifica dacă se referă doar la asistența GUD sau la soluționarea pe fond.",
+        "Textul legii omite complet articolul privind intrarea în vigoare (30 de zile apare doar în Expunerea de Motive), temeiul legal pentru normele metodologice citate la art. 8 alin. (2) și dublarea numerotării alin. (4) la art. 3."
+      ],
+      "blindSpotsCaught": "Expunerea de Motive promite lucruri absente din lege: un termen de intrare în vigoare de 30 de zile, un ordin comun DRP–ADR de metodologie în 180 de zile, rapoarte anuale către Parlament și finanțare separată din bugetele DRP/MAE/MDLPA. Totodată, art. 3 alin. (3) permite transmiterea de documente personale și ale minorilor prin platformă fără niciun articol despre operatorul de date sau garanțiile GDPR, iar proiectul ignoră integrarea tehnică cu Portalul Digital Unic european (Regulamentul UE 2018/1724).",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe trei paliere: (1) Art. 1 alin. (5) (claritatea și previzibilitatea legii) — art. 10 alin. (1) stabilește contravenții prin trimitere la un alineat inexistent («art. 7 alin. 1») și fără termen de actualizare, iar art. 8 alin. (2) trimite la norme metodologice neprevăzute în lege; (2) Art. 138 alin. (5) (stabilirea sursei de finanțare) — impune cheltuieli obligatorii noi (platformă IT, minim 3 posturi per prefectură, servicii centrale/locale) fără estimarea impactului și cu alocare contradictorie pe bugetul ADR; (3) Art. 120 și Art. 123 alin. (5) — obligarea UAT-urilor de a organiza structuri locale sub «coordonarea» prefectului, în condițiile în care prefectul nu are raport de subordonare/coordonare asupra autorităților locale, ci doar control de legalitate.",
+      "euLawNote": "Proiectul nu încalcă piața unică și nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii, oferă doar informare) sau a Directivei (UE) 2015/1535 TRIS (este un portal public gratuit, nu impune reguli furnizorilor privați). Totuși, prezintă deficiențe față de Regulamentul (UE) 2016/679 (GDPR), deoarece permite transmiterea de documente sensibile (identitate, stare civilă, școlarizare minori, fiscalitate) fără a stabili în lege operatorul de date, temeiul prelucrării și durata stocării, și se suprapune necoordonat cu infrastructura Portalului Digital Unic reglementat de Regulamentul (UE) 2018/1724.",
+      "senatForm": {
+        "articleRef": "Art. 10 alin. (1) și (2)",
+        "proposalContent": "Modificarea art. 10 alin. (1): trimiterea corectă la art. 6 alin. (1)-(2), stabilirea unui termen concret de actualizare (15 zile) și sancționarea persoanei desemnate conform art. 6 alin. (3), nu a miniștrilor. La alin. (2), stabilirea unui mecanism administrativ de verificare prin Secretariatul General al Guvernului.",
+        "argumentation": "Art. 10 alin. (1) trimite la un inexistent «art. 7 alin. (1)» și omite termenul de actualizare, încălcând art. 1 alin. (5) din Constituție (previzibilitatea sancțiunii). În plus, sancționarea miniștrilor de către personalul DRP cu până la 50.000 lei creează o anomalie gravă în raporturile guvernamentale.",
+        "otherComments": "Corectați și: dublarea art. 3 alin. (4); subordonarea UAT-urilor față de prefect (art. 5 alin. 3, risc art. 120/123 Constituție); art. 11 care trece toate costurile legii pe bugetul ADR fără fișă financiară (art. 138 alin. 5); lipsa regulilor GDPR pentru documente și a temeiului pentru normele metodologice (art. 8 alin. 2)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +180,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:44:07.585Z",
+      "replacedAt": "2026-11-30T20:20:29.579Z",
       "reasons": [
         "reluare"
       ]

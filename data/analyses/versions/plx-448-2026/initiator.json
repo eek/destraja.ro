@@ -2,7 +2,7 @@
   "billId": "PL-x 448/2026",
   "slug": "plx-448-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:57:30.780Z",
+  "updatedAt": "2026-11-30T19:32:10.803Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,8 +31,8 @@
     "key": "a14869b56cb36fe6"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Pedepse speciale pentru cine amenință sau lovește personalul din spitale și clinici",
     "summaryTlDr": "Scopul e legitim și a fost susținut de toate partidele, dar pedepsele sunt așezate lângă Codul penal fără să fie corelate cu el. O amenințare sau o îmbrânceală se pedepsește mai aspru decât contra unui polițist, iar o vătămare gravă intenționată sau o lovire cauzatoare de moarte poate ajunge să fie pedepsită mai blând decât contra oricui.",
     "initiatorClaim": "Inițiatorii vor ca agresiunile contra personalului medical și auxiliar să fie pedepsite la fel, indiferent dacă victima lucrează la stat sau la privat, după modelul polițiștilor și al personalului silvic. Mai vor să pună capăt practicii neunitare a instanțelor privind calitatea victimei.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 74241,
+      "sourceEndMarker": "SF-38F2E3C7",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Pedepse de tip ultraj pentru agresiuni asupra personalului medical public și privat",
+      "verdictShort": "Scopul de protejare a personalului din sănătate împotriva violențelor este legitim, însă textul penal este redactat deficitar, cu infracțiuni abrogate în forma inițiatorului, limite de pedeapsă necorelate cu Codul penal și un paralelism riscant cu infracțiunea de ultraj. Deși proiectul a fost deja adoptat ca Legea nr. 166/2026 cu unele corecții, necorelările de fond cu Codul penal au rămas în vigoare.",
+      "initiatorClaim": "Inițiatorii susțin că vor să extindă protecția penală specifică ultrajului asupra întregului personal medical și auxiliar din unitățile publice și private, eliminând inegalitatea generată de Decizia ICCJ nr. 26/2014 (care recunoaște calitatea de funcționar public doar medicilor din spitalele de stat).",
+      "realityCheck": "Art. 652 rescris creează o infracțiune autonomă cu urmărire din oficiu pentru agresiunile contra personalului din unități publice și private, însă nu majorează efectiv toate pedepsele față de Codul penal (la vătămare corporală păstrează 2-7 ani, iar la lovirile cauzatoare de moarte coboară minimul la 5 ani față de 6 ani în art. 195 CP). În plus, forma inițiatorului folosea noțiunea abrogată de „vătămare corporală gravă” și extindea neclar sancțiunile la membrii de familie fără condiția scopului de intimidare sau răzbunare. Forma finală promulgată (Legea nr. 166/2026) a eliminat sintagma abrogată și a inclus și personalul nemedical, dar a păstrat limitele necorelate și ambiguitatea de la alin. (6).",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 652 alin. (4) din forma inițiatorului incrimina „vătămarea corporală gravă”, infracțiune care nu mai există în Codul penal român din 2014; deși eliminată ulterior în forma finală a Legii nr. 166/2026, limita minimă de 5 ani rămasă pentru lovirile sau vătămările cauzatoare de moarte este mai mică decât minimul de 6 ani din dreptul comun (art. 195 Cod penal).",
+        "Art. 652 alin. (3) stabilește pentru vătămarea corporală pedeapsa de 2 la 7 ani, identică cu art. 194 Cod penal (fără nicio agravare), ceea ce intră în conflict cu regimul ultrajului (art. 257 CP, unde limitele se majorează cu o treime) aplicabil deja medicilor din spitalele publice.",
+        "Art. 652 alin. (6) sancționează faptele comise „în condițiile alin. (1)-(5)” asupra unui membru de familie, omițând condiția esențială din art. 257 alin. (2) Cod penal („în scop de intimidare sau de răzbunare, în legătură cu exercitarea atribuțiilor de serviciu”), deși membrul de familie nu se află el însuși „în exercițiul funcțiunii”.",
+        "Spre deosebire de art. 193 și art. 206 Cod penal, art. 652 nu prevede condiția plângerii prealabile și elimină amenda la lovirea sau alte violențe (alin. 2, 1-5 ani închisoare), ceea ce înseamnă urmărire penală obligatorie din oficiu și fără posibilitate de împăcare chiar pentru altercații minore în clinici publice sau private."
+      ],
+      "blindSpotsCaught": "Paradox legislativ major: intenționând să aplice regimul agravat al ultrajului, textul stabilește pedepse parțial identice sau cu minim mai blând decât Codul penal (2-7 ani la art. 652 alin. 3 vs. 2-7 ani la art. 194 CP; minim 5 ani la art. 652 alin. 4 vs. minim 6 ani la art. 195 CP). Astfel, dacă instanțele aplică art. 652 ca normă specială în locul art. 257 CP, medicii din spitalele de stat ar putea beneficia paradoxal de o protecție penală mai redusă decât aveau anterior prin ultraj. De asemenea, Expunerea de Motive încadrează eronat asistenții medicali în categoria „personal auxiliar”, iar forma finală (Legea nr. 166/2026) a extins brusc sfera și la „personalul nemedical” din unitățile sanitare.",
+      "constitutionalityNote": "Textul prezintă vulnerabilități serioase față de art. 1 alin. (5) (claritatea, precizia și previzibilitatea legii) și art. 23 alin. (12) din Constituție (principiul legalității incriminării și a pedepsei). Forma inițiatorului făcea trimitere la o infracțiune inexistentă („vătămarea corporală gravă”), iar atât forma inițială, cât și Legea nr. 166/2026 păstrează necorelări evidente ale limitelor de pedeapsă cu Codul penal, un paralelism neclar cu infracțiunea de ultraj (art. 257 CP) pentru personalul din sistemul public și o formulare ilogică la alin. (6) privind membrii de familie, care nu delimitează legătura faptei cu atribuțiile de serviciu ale cadrului medical.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 privind testul de proporționalitate (nu instituie cerințe de acces sau restricții privind exercitarea profesiilor medicale) și nici a Directivei (UE) 2015/1535 (TRIS), nevizând reglementări tehnice sau servicii ale societății informaționale/AI. Stabilirea incriminărilor interne ține de competența națională, însă cerințele de claritate și previzibilitate a legii penale impuse de art. 7 CEDO sunt afectate de necorelările cu Codul penal și de formularea vagă a alin. (6).",
+      "senatForm": {
+        "articleRef": "Art. 652 alin. (3)-(6) din Legea nr. 95/2006",
+        "proposalContent": "Corelarea alin. (3)-(4) cu Codul penal: eliminarea noțiunii abrogate «vătămare corporală gravă» și majorarea cu 1/3 a limitelor din art. 194-195 CP (inclusiv peste minimul de 6 ani din art. 195 CP). La alin. (6), adăugarea condiției «în scop de intimidare sau răzbunare, în legătură cu exercitarea funcțiunii», similar art. 257 alin. (2) CP.",
+        "argumentation": "«Vătămarea corporală gravă» nu există în Codul penal din 2014 (încalcă art. 1 alin. 5 și art. 23 alin. 12 Constituție). Alin. (3) copiază pedeapsa din art. 194 CP (2-7 ani), iar alin. (4) coboară minimul la 5 ani față de 6 ani în art. 195 CP. Alin. (6) cere imposibil ca ruda să fie în exercițiul funcțiunii, fără scopul de intimidare.",
+        "otherComments": "Proiectul a devenit Legea 166/2026 (M.Of. 647/05.08.2026), care a eliminat «vătămarea corporală gravă», dar a păstrat necorelările cu Codul penal (2-7 ani la alin. 3; minim 5 ani la alin. 4), ambiguitatea alin. (6) și paralelismul cu ultrajul (art. 257 CP) pentru medicii de stat. E necesară o intervenție legislativă de corelare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +172,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:57:30.780Z",
+      "replacedAt": "2026-11-30T19:32:10.803Z",
       "reasons": [
         "reluare"
       ]

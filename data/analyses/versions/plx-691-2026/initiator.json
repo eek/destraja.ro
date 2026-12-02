@@ -2,7 +2,7 @@
   "billId": "PL-x 691/2026",
   "slug": "plx-691-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:46:53.733Z",
+  "updatedAt": "2026-11-30T20:24:23.016Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "8189703e6bb5c94f"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Amenzi pentru funcționarii care cer dosar cu șină sau acte pe care statul le are deja",
     "summaryTlDr": "Ideea e bună și așteptată de ani de zile: regulile anti-birocrație din OUG 41/2016 primesc în sfârșit sancțiuni. Dar textul amendează personal funcționarul de la ghișeu și pe șef pentru obligații vagi („să-și informatizeze procesele”), dă prefectului o pârghie nouă asupra primarilor și are greșeli de redactare care trebuie reparate la comisii.",
@@ -40,7 +40,7 @@
     "affectedGroups": [
       "Toți cetățenii",
       "IMM & Antreprenori",
-      "Justiție & Drepturi Civile",
+      "Contabili & Fiscalitate",
       "IT & AI"
     ],
     "senatForm": {
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76360,
+      "sourceEndMarker": "SF-A51014D5",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Amenzi pentru dosarul cu șină și fără copii de avize la controale",
+      "verdictShort": "Intenție foarte bună pentru cetățeni și firme, pentru că dă în sfârșit sancțiuni legii anti-birocrație, dar redactarea are vicii de claritate constituțională și lasă loc de amenzi arbitrare din partea prefecților pe criterii vagi.",
+      "initiatorClaim": "Inițiatorii susțin că OUG nr. 41/2016 a rămas o lege fără sancțiuni („lex imperfecta”), iar instituțiile continuă să ceară dosare cu șină și copii de pe acte emise de stat. Prin proiect vor să extindă interdicția și la controale și să introducă amenzi graduale aplicate de ADR și prefecți.",
+      "realityCheck": "În practică, proiectul rezolvă real refuzul de la ghișeu (amenzi de 1.000–5.000 lei pentru funcționarii care cer dosar cu șină, refuză copia CI pe e-mail sau semnătura electronică) și interzice organelor de control să mai ceară copii după avize emise de alte instituții. Totuși, introduce amenzi personale mari (5.000–25.000 lei) pentru șefii de instituții pe obligații extrem de vagi („să-și informatizeze procesele”), fără criterii măsurabile sau garanții bugetare, și lasă necorelat mecanismul de obținere a actelor în timpul controalelor.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "IT & AI",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Extinderea art. 2^1 alin. (1) interzice solicitarea de copii după avize/documente emise de alte instituții și în activitățile de control, însă alin. (2) rămâne nemodificat și condiționează schimbul electronic de acte de „consimțământul expres al beneficiarului serviciului public” — formulare neadaptată pentru o firmă sau un cetățean supus unui control.",
+        "Art. 14^1 alin. (1) lit. C lit. b) și c) sancționează personal conducătorul instituției cu 5.000–25.000 lei pentru obligații programatice fără indicatori obiectivi („obligația de a-și informatiza procesele și procedurile” de la art. 5 și „de a-și dezvolta capacitatea de furnizare a serviciilor publice electronice” de la art. 9), indiferent dacă are sau nu alocare bugetară.",
+        "Art. 14^2 alin. (1) conferă competență concurentă nedelimitată Autorității pentru Digitalizarea României (ADR) și Prefectului, fără a limita prefectul la autoritățile locale/deconcentrate din județ; cumulată cu criteriile vagi din art. 14^1 lit. B-C, această putere poate deveni instrument de presiune politică asupra primarilor.",
+        "Art. 14^1 alin. (1) lit. A lit. d) sancționează doar „personalul entităților prevăzute la art. 1 alin. (1)”, deși interdicția din art. 2^1 alin. (1) vizează expres și persoanele juridice de drept privat de utilitate publică sau autorizate să presteze un serviciu public."
+      ],
+      "blindSpotsCaught": "Prefecții au fost introduși în textul art. 14^2 și art. 14^6 fără a fi corelați cu Expunerea de motive (care la pct. 3.3, 5 și 6 vorbește exclusiv de ADR) și fără delimitarea competenței teritoriale/materiale față de autoritățile centrale. De asemenea, textul conține erori materiale vizibile: introduce „capitolul II^1”, dar în ghilimele îl intitulează „Capitolul III”, numerotează primul articol „Art. 14I.”, iar termenul de 30 de zile invocat în Expunerea de motive pentru obligațiile de transparență de la art. 14^6 lipsește complet din lege.",
+      "constitutionalityNote": "Există un risc real de neconstituționalitate pe art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii în materie contravențională) privind sancțiunile de 5.000–25.000 lei din art. 14^1 alin. (1) lit. C lit. b)–c) și 2.000–10.000 lei din lit. B lit. e) („a folosi cu precădere mijloace electronice”), deoarece descriu obligații generale de rezultat fără praguri obiective. De asemenea, lipsa delimitării competenței prefectului la art. 14^2 poate crea tensiuni cu art. 123 (rolul prefectului) și art. 120 (autonomia locală). Formula de adoptare invocă art. 76 alin. (1) (lege organică), deși regimul contravențiilor ține de regulă de legea ordinară.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează accesul sau exercitarea profesiilor) și nici nu necesită notificare TRIS conform Directivei (UE) 2015/1535, întrucât vizează exclusiv conduita și sancționarea administrației publice, nu impune reglementări tehnice serviciilor digitale private. Pe fond, susține implementarea efectivă a Regulamentului (UE) nr. 910/2014 (eIDAS) privind acceptarea semnăturii electronice și a Regulamentului (UE) 2024/903 (Interoperable Europe Act).",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1-2 (art. 2^1, art. 14^1-14^2)",
+        "proposalContent": "La art. 2^1 alin. (2), exceptați activitățile de control de la cerința consimțământului expres. La art. 14^1 alin. (1) lit. C, eliminați lit. b) și c) sau definiți criterii obiective și termene de conformare, condiționate de existența bugetului. La art. 14^2 alin. (1), delimitați competența prefectului doar la autoritățile locale/deconcentrate din județ.",
+        "argumentation": "Obligațiile vagi de informatizare (art. 5, 9) nu au criterii obiective; amenzile personale de 5.000-25.000 lei încalcă art. 1 alin. (5) din Constituție și riscă aplicări arbitrare de către prefect. În plus, la controale, persoana verificată nu e beneficiar de serviciu public, iar condiția consimțământului expres din art. 2^1 alin. (2) face norma inaplicabilă.",
+        "otherComments": "Corectați erorile materiale: numerotarea „Capitolul III” (în loc de II^1) și „Art. 14I.” (în loc de 14^1), acordurile gramaticale („a săvârșit fapt”, „personalul de cu atribuții”) și extindeți subiectul contravenției din art. 14^1 lit. A d) și la persoanele juridice de utilitate publică din art. 2^1. Clarificați termenul de conformare pentru art. 14^6."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +182,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:46:53.733Z",
+      "replacedAt": "2026-11-30T20:24:23.016Z",
       "reasons": [
         "reluare"
       ]

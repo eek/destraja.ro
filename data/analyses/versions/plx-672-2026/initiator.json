@@ -2,7 +2,7 @@
   "billId": "PL-x 672/2026",
   "slug": "plx-672-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:39:07.236Z",
+  "updatedAt": "2026-11-30T19:05:31.373Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "fcea64b704eda542"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Fără permis, trotineta electrică doar cu curs plătit la școala de șoferi",
     "summaryTlDr": "Scopul e bun, dar soluția e prost construită. Oricine nu are permis, inclusiv copiii de 14 ani, ar trebui să plătească un curs la școala de șoferi ca să meargă cu trotineta, iar legea nu spune cât durează cursul, ce conține, dacă are examen sau cât costă. Bicicletele electrice, invocate în motivare, rămân în afara regulii.",
     "initiatorClaim": "Inițiatorii spun că trotinetele și bicicletele electrice sunt un pericol, cu 2 decese și 32 de răniți grav în primele opt luni din 2025, și că cei care le conduc nu dau niciun test de cunoștințe rutiere. Ei propun o obligație pe care o numesc „proporțională”, mai ușoară decât un permis.",
     "realityCheck": "Azi art. 70 alin. (2) cere doar vârsta de 14 ani. După 90 de zile de la publicare, proiectul ar permite conducerea trotinetei pe drum public doar celor cu permis de orice categorie sau celor care au absolvit un curs de legislație rutieră la o școală de șoferi autorizată, curs înscris într-un registru al ARR. Programa, durata, examenul, prețul, actul doveditor și autoritatea care le aprobă lipsesc din text, iar expunerea afirmă că nu e nevoie de norme de aplicare. Efectul practic e o piață nouă și captivă pentru școlile de șoferi, plus o barieră pentru turiști și pentru utilizatorii ocazionali de trotinete partajate.",
     "affectedGroups": [
-      "Toți cetățenii",
       "Șoferi & Auto",
       "IMM & Antreprenori",
+      "Toți cetățenii",
       "Sănătate & Educație"
     ],
     "senatForm": {
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 74894,
+      "sourceEndMarker": "SF-54A2205D",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Curs obligatoriu la școala de șoferi pentru trotinete electrice, dar fără norme și reguli clare",
+      "verdictShort": "Intenția de a crește siguranța rutieră e legitimă, dar proiectul este redactat superficial: trimite forțat toți utilizatorii fără permis la școlile de șoferi private, fără să stabilească programa, examenul, costurile sau normele de aplicare. După 90 de zile de la publicare, legea riscă să fie imposibil de aplicat, expunând cetățenii la amenzi.",
+      "initiatorClaim": "Inițiatorii susțin că vor să reducă accidentele cu trotinete și biciclete electrice (citând 2 decese și 32 de răniți grav în primele 8 luni din 2025) introducând o măsură proporțională prin care conducătorii de trotinete electrice să cunoască legislația rutieră.",
+      "realityCheck": "Acum, art. 70 alin. (2) din OUG 195/2002 permite conducerea trotinetelor și bicicletelor electrice de la 14 ani fără niciun curs. Proiectul introduce art. 70 alin. (2¹) și obligă toate persoanele fără permis auto să facă un curs de legislație rutieră exclusiv la școli de șoferi autorizate, cu înregistrare în Registrul național al cursanților (ARR), și intră în vigoare în 90 de zile fără nicio normă metodologică sau buget pentru adaptarea sistemului IT. În practică, creează o piață captivă plătită pentru școlile de șoferi, blochează turiștii fără permis și lasă neclar dacă este suficientă prezența la curs sau trebuie promovat un examen.",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Vid de reglementare și termen nerealist (Art. I pct. 1 și Art. II): legea intră în vigoare în 90 de zile, dar nu deleagă nicio autoritate să emită norme secundare privind durata cursului, programa, examenul, vârsta/acordul parental pentru minori (14-18 ani) sau tarifele.",
+        "Contradicție terminologică internă la art. 70 alin. (2¹): prima teză cere „absolvirea” unui curs, dar tezele următoare se referă la obligația și verificarea „promovării” cursului, fără a preciza cine examinează și după ce criterii.",
+        "Piață captivă fără alternativă publică sau online: obligativitatea efectuării cursului exclusiv în „unități autorizate de pregătire a conducătorilor de vehicule” transferă o sarcină financiară către cetățeni și familii, fără nicio evaluare de impact socio-economic.",
+        "Impact bugetar și IT ignorat: deși impune înscrierea în Registrul național al cursanților (ARR) și interogarea electronică a acestuia (de către poliție), Secțiunea 4.7 din Expunerea de motive susține eronat că nu există efecte asupra bugetului de stat, iar Secțiunea 5.1 afirmă că nu sunt necesare măsuri normative de aplicare.",
+        "Sancțiuni aplicate prin trimitere indirectă: Expunerea de motive indică art. 100 alin. (1) pct. 14 din OUG 195/2002 (clasa a II-a de sancțiuni) ca temei de amendare, deși obligația nou introdusă este insuficient definită în lege."
+      ],
+      "blindSpotsCaught": "În Expunerea de motive, inițiatorii justifică legea cu statistici cumulate pentru trotinete și biciclete electrice, dar art. 70 alin. (2¹) vizează exclusiv trotinetele electrice, ignorând bicicletele electrice (care circulă cu viteze similare). Totodată, tabelul bugetar din Expunerea de motive este copiat dintr-un model vechi (cu anii 2022–2026), iar toate rubricile de impact (social, concurențial, IMM-uri, digitalizare) sunt completate cu „Nu este cazul”, omițând complet impactul asupra operatorilor de închiriere trotinete (ride-sharing), curierilor și turiștilor fără permis. De remarcat și o mică neconcordanță de tehnică legislativă: titlul din forma inițiatorului și Art. I vorbesc despre „modificarea și completarea” OUG 195/2002, deși proiectul conține doar o completare.",
+      "constitutionalityNote": "Proiectul prezintă vicii serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): folosește alternativ termenii „absolvire” și „promovare” fără a reglementa structura cursului, examinarea sau condițiile de înscriere ale minorilor de 14–18 ani și intră în vigoare în 90 de zile fără norme de aplicare, deși nerespectarea sa atrage răspundere contravențională. De asemenea, tratamentul diferențiat față de bicicletele electrice (invocate în aceeași statistică de risc) și restrângerea accesului fără alternativă gratuită pot ridica probleme de proporționalitate și egalitate (art. 16 și art. 53 din Constituție).",
+      "euLawNote": "Proiectul nu instituie reguli tehnice directe privind produsul sau serviciile societății informaționale, neintrând strict sub incidența obligației de notificare TRIS (Directiva (UE) 2015/1535), și nici nu reglementează o profesie nouă în sensul strict al Directivei (UE) 2018/958. Totuși, rezervarea exclusivă a furnizării cursurilor către școlile de șoferi autorizate național, fără analiză de proporționalitate și concurență, ridică riscuri în raport cu art. 56 TFUE și Directiva Servicii (2006/123/CE). În plus, cerința înscrierii în registrul național ARR fără recunoașterea unor cursuri echivalente creează un obstacol disproporționat pentru turiștii și studenții din alte state membre UE care nu dețin permis de conducere și doresc să închirieze trotinete electrice în România.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 (art. 70 alin. (2¹)) și Art. II",
+        "proposalContent": "Modificarea art. 70 alin. (2¹) pentru a permite absolvirea gratuită a cursului și online (platformă ARR/MAI) sau în școli, cu test standardizat, și completarea Art. II cu termen de 60 zile pentru emiterea normelor metodologice MTI-MAI (programă, tarife plafonate, interoperabilitate ARR-Poliție, regim turiști UE), legea intrând în vigoare la 180 zile.",
+        "argumentation": "Textul actual încalcă previzibilitatea legii (art. 1 alin. 5 Constituție): nu definește programa, durata sau examenul și nu prevede norme de aplicare, deși intră în vigoare în 90 de zile. Obligarea cetățenilor la cursuri exclusiv în școli de șoferi creează o piață captivă și costuri nejustificate, iar lipsa adaptării registrului ARR blochează aplicarea.",
+        "otherComments": "Expunerea de motive susține eronat că nu există impact bugetar, social sau economic și nu sunt necesare norme secundare. Deși invocă statistici cumulate pentru trotinete și biciclete electrice, textul vizează doar trotinetele și ignoră turiștii UE fără permis și operatorii de închiriere. Cerem consultare publică cu MAI, ARR și asociațiile de mobilitate."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +179,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:39:07.236Z",
+      "replacedAt": "2026-11-30T19:05:31.373Z",
       "reasons": [
         "reluare"
       ]

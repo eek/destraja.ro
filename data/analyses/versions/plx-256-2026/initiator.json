@@ -2,7 +2,7 @@
   "billId": "PL-x 256/2026",
   "slug": "plx-256-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:40:44.734Z",
+  "updatedAt": "2026-11-30T21:24:54.484Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "b6ccc80726de4010"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Firmele străine pot datora impozit în România când un intermediar local face practic vânzarea, chiar fără să semneze",
     "summaryTlDr": "Este o aliniere utilă și în mare corectă la standardul OCDE din 2017 împotriva evitării artificiale a sediului permanent, iar textul votat a reparat varianta vagă a inițiatorilor. Riscurile vin din trei surse: o teză prost tradusă, termenul scurt până la 1 ianuarie 2027 și tratatele fiscale, care pot anula mare parte din efect.",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 96083,
+      "sourceEndMarker": "SF-80AF4E15",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Firmele străine cu agenți locali, încadrate mai ușor la sediu permanent în România",
+      "verdictShort": "Forma inițiatorului era periculos de vagă și risca să transforme orice prestator local în sediu permanent fiscal, dar Parlamentul a rescris-o în Legea nr. 213/2026 după standardul OCDE. Rămân însă riscuri reale de predictibilitate: intrarea în vigoare la 1 ianuarie 2027 (la doar ~50 de zile de la publicare) și posibile reclasificări subiective ale ANAF în lipsa normelor metodologice.",
+      "initiatorClaim": "Inițiatorii susțin că definesc expres „agentul dependent” după modelul OCDE pentru a impozita în România profiturile firmelor străine (exemplificând cu recuperatorii de creanțe) care operează local prin entități afiliate sau mandatate fără a semna formal contracte în țară.",
+      "realityCheck": "În legea în vigoare până la 31.12.2026, art. 8 alin. (5) lit. a) cere ca agentul să aibă și să exercite în România autoritatea de a încheia contracte. Textul depus de inițiatori adăuga formula extrem de largă «ori joacă rolul principal în activitatea care duce la încheierea contractelor sau la realizarea veniturilor», fără filtrele OCDE. În forma adoptată ca Legea nr. 213/2026 (în vigoare la 01.01.2027), Parlamentul a eliminat «realizarea veniturilor» și a preluat criteriile OCDE 2017 (rol principal curent în contracte semnate fără modificări semnificative), dar legea se aplică grăbit, nu prinde automat recuperarea de creanțe și cedează în fața convențiilor de evitare a dublei impuneri neactualizate.",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Divergență majoră între forma inițiatorului și legea adoptată: proiectul depus extindea art. 8 alin. (5) lit. a) Cod fiscal la orice persoană care joacă rolul principal în «realizarea veniturilor», dar Legea nr. 213/2026 (M.Of. nr. 945/12.11.2026, în vigoare de la 01.01.2027) a înlocuit textul cu formula Modelului OCDE 2017 («are în mod curent rolul principal în procesul de încheiere a contractelor care se semnează în mod obișnuit, fără modificări semnificative», pentru contractele de la pct. (i)-(iii)).",
+        "Încălcarea regulii de stabilitate fiscală: publicată la 12 noiembrie 2026 cu aplicare de la 1 ianuarie 2027, Legea nr. 213/2026 acordă ~50 de zile pentru conformare, mult sub termenul de 6 luni prevăzut de art. 4 alin. (1) din Codul fiscal.",
+        "Efect practic limitat de tratatele internaționale și decuplat de exemplul recuperatorilor: conform art. 1 alin. (3) și art. 230 Cod fiscal, convențiile de evitare a dublei impuneri (CDI) prevalează față de Codul fiscal (deci noua regulă operează deplin doar față de state fără CDI sau cu tratate actualizate prin MLI), iar testul adoptat vizează încheierea de contracte, nu simpla colectare a creanțelor invocată în expunerea de motive.",
+        "Risc de interpretări extensive în controalele ANAF: forma adoptată introduce și teza că «încheie contracte» vizează situațiile în care contractul este încheiat «fără nicio negociere activă a termenilor», noțiune preluată din Comentariile OCDE care, fără actualizarea Normelor metodologice, poate genera litigii pentru subsidiare de vânzări, suport sau comisionari."
+      ],
+      "blindSpotsCaught": "Textul inițiatorului (auditat mai sus) a fost rescris radical în Parlament în Legea nr. 213/2026, eliminând sintagma abuzivă «sau la realizarea veniturilor», dar lăsând în vigoare o aplicare grăbită de la 01.01.2027 (~50 de zile vacatio legis) și formula sensibilă «fără nicio negociere activă» fără norme metodologice. Suplimentar, fișa Camerei Deputaților inversează sensul normei, vorbind eronat despre activități ale «persoanei nerezidente în numele rezidentului».",
+      "constitutionalityNote": "Forma inițiatorului prezenta vicii serioase de claritate și previzibilitate (art. 1 alin. (5) din Constituție) prin sintagma nedefinită «activitatea care duce... la realizarea veniturilor». Forma finală din Legea nr. 213/2026 remediază în mare măsură vaguitatea prin alinierea la standardul OCDE (completat de Comentariile OCDE invocate la art. 8 alin. (1) Cod fiscal), însă intrarea în vigoare în sub 2 luni tensionează exigența de predictibilitate fiscală (art. 1 alin. (5) și art. 56). Prioritatea tratatelor internaționale (art. 11) rămâne protejată prin regulile generale ale Codului fiscal. Art. 23 alin. (12) nu este incident, fiind o normă fiscală.",
+      "euLawNote": "Impozitarea directă ține de competența statelor membre, iar alinierea art. 8 alin. (5) lit. a) la standardul OCDE BEPS Acțiunea 7 este compatibilă cu politica anti-eroziune a bazei impozabile a UE. Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS, reglementări tehnice/servicii ale societății informaționale) nu sunt aplicabile. În aplicare, autoritățile fiscale trebuie să respecte libertatea de stabilire și libera prestare a serviciilor (art. 49 și 56 TFUE) și să evite dubla impunere disproporționată a operatorilor din piața unică, inclusiv prin mecanismele Directivei (UE) 2017/1852.",
+      "senatForm": {
+        "articleRef": "Art. 8 alin. (5) lit. a) din Legea nr. 227/2015",
+        "proposalContent": "Se menține strict formula OCDE (rol principal exercitat în mod curent pentru contracte încheiate fără modificări semnificative), se clarifică expresia «fără nicio negociere activă» prin norme metodologice emise anterior aplicării și se amână intrarea în vigoare cu cel puțin 6 luni de la publicare, conform art. 4 alin. (1) din Codul fiscal.",
+        "argumentation": "Formula inițiatorului («sau la realizarea veniturilor») era neconstituțional de vagă. Deși Legea 213/2026 adoptă standardul OCDE, termenul de ~50 de zile până la 01.01.2027 încalcă regula predictibilității de 6 luni din art. 4 Cod fiscal și expune firmele locale la reclasificări arbitrare ANAF în lipsa normelor metodologice.",
+        "otherComments": "Întrucât PL-x 256/2026 a fost deja adoptat ca Legea nr. 213/2026 (M.Of. 945/12.11.2026, în vigoare la 01.01.2027), propunerea nu mai poate fi depusă ca amendament la acest proiect; ea necesită o inițiativă de modificare a Codului fiscal sau actualizarea urgentă de către Ministerul Finanțelor a Normelor metodologice și ghidurilor ANAF."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +167,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:40:44.734Z",
+      "replacedAt": "2026-11-30T21:24:54.484Z",
       "reasons": [
         "reluare"
       ]

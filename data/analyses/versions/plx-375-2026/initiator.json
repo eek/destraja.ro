@@ -2,7 +2,7 @@
   "billId": "PL-x 375/2026",
   "slug": "plx-375-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:02:50.363Z",
+  "updatedAt": "2026-11-30T17:30:25.265Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Rentă de până la 10 ani pentru olimpicii internaționali și profesorii lor",
     "summaryTlDr": "Ideea e bună, dar textul e scris în grabă: renta profesorilor nu are durată și nici plafon, iar costul nu e calculat nicăieri. Condiția de a nu avea contract cu un angajator străin îi taie și pe olimpicii care stau în țară și lucrează la distanță.",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 62524,
+      "sourceEndMarker": "SF-D22B7BDA",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Rente de merit și scutiri fiscale pentru olimpicii internaționali și profesorii lor",
+      "verdictShort": "Intenția de a recompensa excelența școlară este lăudabilă, dar proiectul este redactat atât de defectuos încât încalcă piața unică europeană și este vulnerabil la neconstituționalitate din cauza lipsei de claritate și a vidului de finanțare.",
+      "initiatorClaim": "Inițiatorul susține că legea va opri exodul tinerelor elite și va motiva profesorii performanți, instituind o rentă de merit limitată în timp sau facilități fiscale pentru olimpicii internaționali și cadrele didactice coordonatoare.",
+      "realityCheck": "În realitate, legea lasă cuantumul rentei la discreția guvernului (prin sintagma „până la X%”), omite durata rentei și facilitățile fiscale pentru profesori și taie impozite locale fără a compensa primăriile. Mai grav, interzice olimpicilor să lucreze pentru orice angajator din afara României, penalizând munca transfrontalieră sau remote în UE.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Proprietari & Imobiliare"
+      ],
+      "keyFindings": [
+        "Art. 3 alin. (1) lit. e) exclude de la beneficii olimpicii care au un contract de muncă cu un angajator din afara României (chiar lucrând de acasă, din țară), încălcând libera circulație a lucrătorilor în UE.",
+        "Art. 5 alin. (2) stabilește renta „până la” 50%, 35% sau 20% din salariul mediu brut, fără niciun criteriu legal de diferențiere, creând un arbitrar administrativ contrar Art. 1 alin. (5) din Constituție.",
+        "Art. 7 trimite doar la art. 5 alin. (2) și (3) pentru profesori, omițând art. 5 alin. (1) (durata maximă de 10 ani) și art. 6 (facilitățile fiscale promise în Expunerea de Motive) și nelămurind cumulul dacă un profesor pregătește mai mulți olimpici.",
+        "Art. 6 alin. (1) lit. a) acordă scutiri neplafonate la impozitele locale (locuință și autoturism) în afara Codului fiscal și fără compensarea bugetelor locale, contrar Art. 9 care indică doar bugetul Ministerului Educației.",
+        "Legea nu precizează dacă se aplică doar pentru medaliile viitoare sau și retroactiv pentru foștii olimpici și nu are o estimare a impactului bugetar."
+      ],
+      "blindSpotsCaught": "Există multiple fracturi de redactare cu efect juridic direct: legea intră în vigoare la 30 de zile (Art. 10), deși normele metodologice esențiale pentru calculul rentei apar abia la 60 de zile (Art. 8), creând un vid de aplicare de o lună; Art. 3 alin. (1) sare direct de la lit. c) la lit. e); Art. 6 alin. (1) se oprește brusc cu virgulă după lit. a); iar profesorii pensionari par excluși de condiția de la Art. 3 alin. (2) („își desfășoară activitatea”).",
+      "constitutionalityNote": "Proiectul prezintă riscuri majore de neconstituționalitate: (1) Art. 1 alin. (5) – lipsă severă de claritate și previzibilitate (cuantumuri „până la”, absența duratei rentei la Art. 7, lipsa regulilor privind cumulul și aplicarea în timp); (2) Art. 138 alin. (5) – lipsa sursei reale de finanțare și a fișei financiare; (3) Art. 120 – afectarea autonomiei financiare locale prin scutirile de la Art. 6 fără compensare din bugetul de stat.",
+      "euLawNote": "Art. 3 alin. (1) lit. e) încalcă direct Art. 45 TFUE (libera circulație a lucrătorilor), descurajând angajarea la firme din alte state membre UE. Condițiile cumulative de cetățenie română și domiciliu permanent în România (Art. 3 alin. 1 lit. a-b, Art. 5 alin. 3) ridică probleme de compatibilitate cu Art. 18 și Art. 21 TFUE (nediscriminare și libera circulație a studenților/cetățenilor UE). Directivele (UE) 2018/958 și 2015/1535 (TRIS) nu sunt incidente, proiectul nereglementând accesul la profesii sau servicii digitale.",
+      "senatForm": {
+        "articleRef": "Art. 3 alin. (1), Art. 5 alin. (2) și Art. 7",
+        "proposalContent": "La art. 3 alin. (1), se elimină lit. e) și se corectează numerotarea. La art. 5 alin. (2), sintagma „până la” se înlocuiește cu cuantumuri fixe (50%, 35%, 20%) și se reglementează cumulul medaliilor. La art. 7, se introduce trimiterea la art. 5 alin. (1) pentru durata rentei, reguli clare de cumul pentru profesori și aplicarea exclusiv pentru viitor.",
+        "argumentation": "Interdicția muncii pentru angajatori străini (art. 3 lit. e) încalcă art. 45 TFUE (libera circulație a lucrătorilor). Expresia „până la” (art. 5) și lipsa duratei rentei profesorilor (art. 7) încalcă art. 1 alin. (5) din Constituție privind claritatea legii, creând risc de neconstituționalitate și arbitrar administrativ.",
+        "otherComments": "Este necesară corelarea art. 8 și art. 10 (intrarea în vigoare după adoptarea normelor, nu la 30 de zile înaintea lor), solicitarea fișei financiare conform art. 138 alin. (5) din Constituție și includerea scutirilor locale de la art. 6 în Codul fiscal, cu plafonare și compensarea bugetelor locale."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +176,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:02:50.363Z",
+      "replacedAt": "2026-11-30T17:30:25.265Z",
       "reasons": [
         "reluare"
       ]

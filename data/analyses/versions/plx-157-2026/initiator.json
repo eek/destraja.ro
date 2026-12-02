@@ -2,7 +2,7 @@
   "billId": "PL-x 157/2026",
   "slug": "plx-157-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:16:07.182Z",
+  "updatedAt": "2026-11-30T18:51:36.372Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Gata cu Gmail la primărie: instituțiile trec pe adrese oficiale de e-mail",
     "summaryTlDr": "Ideea e bună și necesară: instituțiile n-ar trebui să umble cu actele cetățenilor pe Gmail sau Yahoo, iar registrul public de adrese oficiale ajută împotriva fraudelor. Textul e însă prea larg și prea vag: poate fi citit ca interdicție de a scrie la Gmail-ul cetățeanului, prinde Parlamentul, instanțele și companiile de stat și dă amenzi fără ca statul să fie obligat să aibă gata platforma.",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 90110,
+      "sourceEndMarker": "SF-EF9C23C8",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "E-mail oficial obligatoriu pentru stat și interzicerea Gmail/Yahoo în instituții",
+      "verdictShort": "Intenția este necesară și utilă — scoaterea primăriilor și instituțiilor de pe Gmail/Yahoo — dar redactarea grăbită creează riscuri de confidențialitate prin arhivare centralizată, ambiguități privind e-mailurile cetățenilor și erori de tehnică legislativă la sancțiuni.",
+      "initiatorClaim": "Inițiatorii vor să elimine vulnerabilitățile de securitate cibernetică și de protecție a datelor generate de faptul că peste 67% dintre primării și numeroase instituții publice folosesc adrese comerciale (Gmail, Yahoo, Outlook) pentru corespondența oficială.",
+      "realityCheck": "Legea creează Serviciul Național de Comunicare Electronică (SNCE), găzduit în Cloudul Privat Guvernamental, administrat de ADR și operat tehnic de STS, cu arhivare automată a corespondenței și un registru public (RNAEO). Deși obiectivul este corect, aria de aplicare include neclar instanțe și autorități autonome, formularea art. 7 alin. (2) poate fi interpretată greșit împotriva e-mailurilor cetățenilor, iar sistemul de avizare conformă și migrare forțată în 30 de zile închide piața pentru furnizorii privați de cloud și e-mail.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IT & AI",
+        "Angajați & HR",
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. 7 alin. (2) interzice instituțiilor «să solicite sau să furnizeze cetățenilor documente sau informații prin intermediul adreselor de poștă electronică comercială» fără a preciza «proprii», riscând blocarea răspunsurilor către adresele Gmail/Yahoo ale cetățenilor.",
+        "Art. 4 lit. c) și art. 3 prevăd arhivarea automată și trasabilitatea completă a comunicațiilor în infrastructura ADR/STS fără garanții legale privind accesul la date, durata de stocare sau exceptarea instanțelor judecătorești (art. 1 alin. 5 exceptează doar apărarea, ordinea publică și securitatea națională).",
+        "Art. 8 alin. (3) face trimitere la sancțiunile din art. 9 pentru folosirea domeniilor radiate din RNAEO, dar art. 9 alin. (1) omite să incrimineze această faptă drept contravenție; totodată, instituțiile cu sisteme proprii nu au termen de remediere și sunt obligate să migreze în SNCE în doar 30 de zile.",
+        "Art. 6 alin. (3) face RNAEO public online cu evidența tuturor adreselor oficiale active, fără a distinge între adresele de rol (ex. registratură) și cele nominale ale angajaților, expunând date personale și facilitând atacurile de tip spear-phishing."
+      ],
+      "blindSpotsCaught": "Protecția valabilității actului administrativ față de destinatarul de bună-credință — promisă general în Expunerea de motive — este scrisă doar la art. 8 alin. (3) (pentru domenii radiate), nu și la art. 7 (pentru adrese comerciale). În plus, art. 2 lit. d) încadrează ca «adresă comercială» orice serviciu furnizat de terți în afara SNCE sau a infrastructurii proprii, ceea ce intră în coliziune cu sistemele cloud de tip Microsoft 365/Exchange Online deja folosite cu domeniu instituțional de universități, spitale sau primării.",
+      "constitutionalityNote": "Ridică probleme de claritate și previzibilitate (art. 1 alin. 5 Constituție) din cauza trimiterii defectuoase la sancțiuni (art. 8 alin. 3 raportat la art. 9), a lipsei garanțiilor privind viața privată/secretul corespondenței la arhivarea centralizată (art. 26 și 28) și a potențialei ingerințe a Executivului (ADR/STS) în comunicațiile puterii judecătorești sau ale autorităților autonome (art. 1 alin. 4). De asemenea, obligația de finanțare integrală a UAT-urilor sub 10.000 de locuitori (art. 1 alin. 7) și a SNCE (art. 10 alin. 3) indică generic bugetul de stat, fără fișă financiară și sursă concretă, riscând obiecții pe art. 138 alin. (5) din Constituție.",
+      "euLawNote": "Centralizarea implicită în Cloudul Privat Guvernamental (art. 5 alin. 2) și condiționarea sistemelor independente de «avizul conform» al ADR, fără criterii legale de proporționalitate și cu migrare forțată în 30 de zile, pot restrânge concurența furnizorilor europeni de servicii cloud/e-mail și trebuie evaluate din perspectiva pieței interne și a achizițiilor publice. Normele tehnice de interoperabilitate și securitate impuse prin hotărâre de Guvern (art. 8 alin. 2, art. 10 alin. 2) pot necesita notificare preventivă la Comisia Europeană în baza Directivei (UE) 2015/1535 (TRIS). Publicarea integrală a adreselor nominale în RNAEO (art. 6 alin. 3) și lipsa definirii rolurilor de operator/împuternicit și a termenelor de retenție pentru arhivarea automată (art. 4 lit. c) creează riscuri directe de neconformitate cu GDPR (Regulamentul UE 2016/679).",
+      "senatForm": {
+        "articleRef": "Art. 7 alin. (2)",
+        "proposalContent": "Art. 7 alin. (2) se modifică: «(2) Este interzis entităților publice să utilizeze adrese comerciale proprii pentru a solicita sau furniza documente. Cetățenii și firmele pot comunica cu instituțiile de pe orice adresă de e-mail validă, iar încălcarea legii de către instituție nu afectează valabilitatea actului față de destinatarul de bună-credință.»",
+        "argumentation": "Formularea actuală a art. 7 alin. (2) este ambiguă și poate fi interpretată ca interzicând instituțiilor să răspundă pe adresele Gmail/Yahoo ale cetățenilor. Totodată, protecția valabilității actului pentru destinatarul de bună-credință, promisă în Expunerea de motive, apare doar la art. 8 alin. (3), nu și la art. 7.",
+        "otherComments": "Vă rog să corectați și: 1) limitarea datelor publice din RNAEO (art. 6 alin. 3) la adrese instituționale, pentru conformitate GDPR; 2) definirea garanțiilor de confidențialitate pentru arhivarea centralizată ADR/STS (art. 4 lit. c) și exceptarea instanțelor; 3) un termen de remediere înainte de radiere (art. 8 alin. 3) și corelarea cu art. 9."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -152,7 +183,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:16:07.182Z",
+      "replacedAt": "2026-11-30T18:51:36.372Z",
       "reasons": [
         "reluare"
       ]

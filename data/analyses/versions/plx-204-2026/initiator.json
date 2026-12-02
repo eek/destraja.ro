@@ -2,7 +2,7 @@
   "billId": "PL-x 204/2026",
   "slug": "plx-204-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:01:23.546Z",
+  "updatedAt": "2026-11-30T20:39:05.739Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Login unic ROeID pe toate platformele statului, obligatoriu pentru instituții",
     "summaryTlDr": "Ideea e bună și utilă: un singur login la stat, opțional pentru cetățeni și deschis portofelelor europene. Execuția are găuri: amenzi personale pentru șefi de instituții fără bani alocați, ADR jucător și arbitru la acreditare și biometrie fără garanții.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Toți cetățenii",
       "IT & AI",
-      "Justiție & Drepturi Civile",
-      "Angajați & HR"
+      "IMM & Antreprenori",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. 8 – alin. nou (biometrie și jurnale)",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79716,
+      "sourceEndMarker": "SF-27710BC8",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Autentificare unică prin ROeID la stat, dar cu monopol ADR și norme confuze",
+      "verdictShort": "Scopul legii este util și garantează păstrarea accesului ne-digital pentru cetățeni, însă textul suferă de defecte serioase de tehnică legislativă și creează un conflict de interese pentru ADR. În forma actuală, legea riscă să blocheze concurența, să genereze amenzi neconstituționale și să rateze termenele europene pentru portofelul digital.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul elimină fragmentarea IT din administrația publică, scade costurile bugetare, crește securitatea cibernetică și aliniază România la Regulamentul european eIDAS 2.0 printr-un mecanism unic de autentificare (Single Sign-On).",
+      "realityCheck": "Legea obligă toate instituțiile și entitățile subordonate să integreze ROeID sau un serviciu acreditat, păstrând însă utilizarea voluntară pentru cetățeni (Art. 3 alin. 4). În practică, ADR devine simultan administrator al ROeID, autoritate care acreditează discreționar concurenții anual (Art. 3 alin. 2) și organ care amendează conducătorii instituțiilor (Art. 10), fără finanțare alocată și cu o exclusivitate de facto a ROeID pentru platformele noi (Art. 5).",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IT & AI",
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Conflict de interese și monopol de facto (Art. 3 alin. 2 și Art. 5): ADR administrează ROeID, dar președintele ADR „poate acredita” anual serviciile alternative eIDAS fără criterii obiective în lege; în plus, Art. 5 impune proiectarea nativă exclusiv pentru ROeID la platformele noi, eliminând alternativa serviciilor acreditate.",
+        "Normă contravențională viciată (Art. 10 alin. 1-2): conducătorii entităților publice sunt sancționați cu amendă de 5.000-10.000 lei de către ADR inclusiv pentru nerespectarea Art. 3 alin. (2), deși acel alineat reglementează atribuția ADR de acreditare, nu o obligație a instituțiilor.",
+        "Protecție pozitivă pentru cetățeni, dar garanții slabe pe biometrie (Art. 3 alin. 4 și Art. 8): legea interzice clar condiționarea accesului la servicii publice de deținerea ROeID, însă Art. 8 autorizează generic „validarea biometrică” la înrolare fără garanții legale exprese privind stocarea, retenția sau opțiunea non-biometrică.",
+        "Calendar contradictoriu și decuplat de UE (Art. 6 alin. 2 și Art. 11): legea intră în vigoare la 12 luni de la publicare, normele tehnice (HG) se adoptă abia la 60 de zile după intrarea în vigoare, iar adaptarea ROeID la EUDI Wallet are încă 18 luni (30 de luni total), depășind termenele directe din Regulamentul (UE) 2024/1183."
+      ],
+      "blindSpotsCaught": "Trei capcane subtile scapă la prima lectură: (1) Art. 10 alin. (1) trimite eronat la Art. 3 alin. (2), amendând șefii de instituții pentru o atribuție a ADR; (2) Art. 11 alin. (2) prevede adoptarea normelor metodologice la 60 de zile DUPĂ intrarea în vigoare, lăsând Art. 5 fără standarde tehnice aplicabile imediat, deși există un an întreg de vacatio legis; (3) definiția extinsă a „entității publice” (Art. 2 lit. e) include școli, spitale și entități subordonate fără nicio fișă financiară pentru costurile de integrare IT.",
+      "constitutionalityNote": "Proiectul prezintă vulnerabilități reale față de Art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii) prin sancționarea contravențională a Art. 3 alin. (2) în sarcina altor instituții și prin lipsa criteriilor legale de acreditare anuală la ADR. De asemenea, autorizarea generică a prelucrării biometrice (Art. 8) ridică probleme din perspectiva Art. 26 (viața privată), dublul rol al ADR afectează libertatea economică și concurența loială (Art. 45 și Art. 135), iar absența fișei financiare pentru obligațiile IT impuse UAT-urilor și instituțiilor vulnerabilizează proiectul pe Art. 138 alin. (5).",
+      "euLawNote": "Deși Art. 3 alin. (6) transpune corect recunoașterea portofelelor și mijloacelor notificate conform Regulamentului (UE) 2024/1183 (eIDAS 2.0), termenul cumulat de 30 de luni până la conformarea ROeID cu EUDI Wallet (Art. 11 alin. 1 + Art. 6 alin. 2) contravine calendarului direct aplicabil al regulamentului. Cerința de acreditare anuală națională la ADR (Art. 3 alin. 2) și exclusivitatea ROeID la Art. 5 pot constitui bariere disproporționate pe piața unică și impun verificarea obligației de notificare prealabilă la Comisia Europeană conform Directivei (UE) 2015/1535 (TRIS); Directiva (UE) 2018/958 nu se aplică direct (nefiind profesii reglementate), iar prelucrarea biometrică (Art. 8) necesită garanții stricte conform Art. 9 GDPR.",
+      "senatForm": {
+        "articleRef": "Art. 3 alin. (2) și Art. 5",
+        "proposalContent": "Art. 3 alin. (2): «ADR acreditează, pe baza unor criterii obiective și transparente stabilite prin lege și fără reînnoire anuală arbitrară, orice serviciu conform eIDAS.» Art. 5: după «ROeID» se introduce «sau a unui serviciu de identificare electronică acreditat conform art. 3 alin. (2), cu respectarea neutralității tehnologice».",
+        "argumentation": "ADR administrează ROeID, deci nu poate decide discreționar («poate acredita» anual) asupra furnizorilor eIDAS fără conflict de interese. În plus, Art. 5 elimină nejustificat alternativa serviciilor acreditate din Art. 3 alin. (1), afectând concurența, neutralitatea tehnologică și claritatea legii (Art. 1 alin. 5 Constituție).",
+        "otherComments": "Corectați și Art. 10 alin. (1), care amendează conducătorii instituțiilor pentru Art. 3 alin. (2) — atribuție exclusivă a ADR. Adăugați garanții exprese pentru datele biometrice (Art. 8), adoptați HG-ul (Art. 11 alin. 2) înainte de intrarea în vigoare și corelați termenul EUDI Wallet (Art. 6 alin. 2) cu Regulamentul (UE) 2024/1183."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -150,7 +181,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:01:23.546Z",
+      "replacedAt": "2026-11-30T20:39:05.739Z",
       "reasons": [
         "reluare"
       ]

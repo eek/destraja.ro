@@ -2,7 +2,7 @@
   "billId": "Pl-x 350/2026",
   "slug": "plx-350-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:08:10.784Z",
+  "updatedAt": "2026-11-30T20:48:37.426Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "2f7107fc7804acb5"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Cine găsește și raportează breșe informatice la DNSC nu mai răspunde penal, în condiții stricte",
     "summaryTlDr": "O protecție penală binevenită pentru hackerii etici, dar mai îngustă decât pare. Acoperă practic doar sondări neinvazive, raportate la DNSC în 48 de ore, după care cercetătorul nu poate vorbi public despre breșă, niciodată, fără acordul DNSC. Comitetul nou nu costă nimic, dar aduce autoritățile de securitate în fluxul raportărilor fără reguli publice.",
@@ -52,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 70091,
+      "sourceEndMarker": "SF-A841C93E",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Protecție penală cu capcane pentru hackerii etici și comitet cu serviciile la DNSC",
+      "verdictShort": "Intenția de a proteja cercetătorii de securitate cibernetică de dosare penale este utilă, dar mecanismul ales are defecte constituționale și capcane procedurale care o pot face ineficientă. În plus, introduce structurile de informații și apărare în gestionarea civilă a vulnerabilităților pe baza unui simplu statut intern.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul instituie o protecție legală de tip „safe harbour” pentru cercetătorii IT de bună-credință care raportează vulnerabilități și creează un comitet de consultare între DNSC și autoritățile de securitate cibernetică pentru o reacție mai rapidă și coordonată.",
+      "realityCheck": "Art. II introduce art. 365¹ în Codul penal, dar leagă dezincriminarea de îndeplinirea cumulativă a condițiilor deja existente în art. 36 alin. (5)-(6) din OUG 155/2024 — condiții atât de stricte și deschise („cel puțin următoarele”, termen fix de 48h, interdicție nelimitată de divulgare fără acordul DNSC) încât protecția poate fi pierdută foarte ușor. Art. I obligă DNSC să consulte în spațiul cibernetic civil un comitet al structurilor de apărare și informații (art. 11-12 și 14-17 din Legea 58/2023), funcționând după un statut intern nepublicat obligatoriu prin lege.",
+      "affectedGroups": [
+        "IT & AI",
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Normă penală cu trimitere la o OUG și condiții deschise (Art. II / art. 365¹ CP): Codul penal nu enumeră condițiile exonerării de răspundere, ci trimite la art. 36 alin. (5)-(6) din OUG 155/2024, care începe cu formula «respectă cel puțin următoarele», afectând previzibilitatea legii penale și permițând modificarea indirectă a sferei infracționale prin ordonanțe de urgență.",
+        "„Safe harbour” extrem de îngust și vulnerabil (Art. II coroborat cu art. 36 alin. (5)-(6) OUG 155/2024): Condițiile cumulative impun raportarea în maximum 48 de ore, interzic orice divulgare publică fără acordul DNSC (fără un termen-limită legal pentru remediere) și exclud orice atingere de date sau bariere tehnice, ceea ce intră în tensiune logică cu însăși trimiterea la infracțiunile de la art. 360-365 CP.",
+        "Implicarea structurilor de informații și apărare în spațiul civil fără reguli legale clare (Art. I / art. 36 alin. (1)¹ OUG 155/2024): DNSC trebuie să consulte un comitet format din autoritățile din Legea 58/2023 (inclusiv servicii de informații și structuri militare) în baza unui simplu «statut» elaborat de DNSC și avizat de membri, fără ca legea să clarifice transparența, gestionarea conflictului dintre remediere și exploatare informativă sau natura actului."
+      ],
+      "blindSpotsCaught": "Trimiterea din art. 365¹ CP la art. 36 alin. (5) lit. g) din OUG 155/2024 creează un veto administrativ nelimitat în timp al DNSC asupra dezvăluirii publice a vulnerabilităților sub amenințarea răspunderii penale, spre deosebire de standardul internațional de 90 de zile. Separat, art. 36 alin. (5) lit. a) cere desfășurarea cercetării «cu respectarea prevederilor legale», o circularitate care poate bloca aplicarea cauzei de neincriminare. De asemenea, formula finală a proiectului invocă eronat art. 74 alin. (1) din Constituție (inițiativa legislativă) în loc de art. 75 și art. 76 alin. (1) (adoptarea legii organice).",
+      "constitutionalityNote": "Art. II prezintă riscuri serioase în raport cu art. 1 alin. (5) și art. 23 alin. (12) din Constituție (principiul legalității și previzibilității legii penale), deoarece condiționează caracterul penal al unor fapte din Codul penal (lege organică, art. 73 alin. (3) lit. h)) de o listă neexhaustivă («cel puțin») dintr-o ordonanță de urgență. Interdicția nedefinită în timp de a face publică o vulnerabilitate fără acordul DNSC, sancționată prin pierderea imunității penale, ridică și o problemă de proporționalitate în raport cu libertatea de exprimare (art. 30 și art. 53 Constituție). La Art. I, lipsa definirii naturii juridice a statutului comitetului afectează claritatea normativă.",
+      "euLawNote": "Proiectul se înscrie în cadrul transpunerii Directivei (UE) 2022/2555 (NIS 2), care la art. 12 prevede divulgarea coordonată a vulnerabilităților prin CSIRT-ul național ca «intermediar de încredere». Totuși, integrarea autorităților de securitate națională și apărare în consultarea CSIRT-ului civil fără garanții transparente poate diminua încrederea raportorilor urmărită de NIS 2. Nu instituie reglementări tehnice noi privind produse sau servicii digitale care să necesite notificare TRIS (Directiva (UE) 2015/1535) și nu vizează profesii reglementate sub Directiva (UE) 2018/958.",
+      "senatForm": {
+        "articleRef": "Art. II (art. 365¹ CP) și Art. I (art. 36 OUG)",
+        "proposalContent": "La Art. II, art. 365¹ CP să enumere direct și exhaustiv condițiile de neimputabilitate, fără trimitere la formula deschisă «cel puțin» din OUG 155/2024, cu termen de raportare de 72 ore și divulgare permisă după 90 zile. La Art. I, statutul comitetului să fie publicat în Monitorul Oficial și să garanteze anonimatul raportorilor.",
+        "argumentation": "Trimițând din Codul penal la o OUG cu formula deschisă «cel puțin», textul încalcă previzibilitatea penală (art. 1 alin. 5, art. 23 alin. 12 Constituție). Termenul de 48h și veto-ul nelimitat al DNSC la divulgare golesc de efect protecția cercetătorilor, iar consultarea serviciilor de informații cere garanții publice în lege.",
+        "otherComments": "Intenția de a proteja cercetătorii etici (safe harbour) este binevenită și aliniată practicilor europene, dar necesită reguli penale clare, autonome și un termen-limită de remediere/divulgare (ex. 90 zile) conform standardelor NIS2. Totodată, formula finală trebuie corectată din art. 74 alin. (1) în art. 75 și art. 76 alin. (1) din Constituție."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +170,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:08:10.784Z",
+      "replacedAt": "2026-11-30T20:48:37.426Z",
       "reasons": [
         "reluare"
       ]

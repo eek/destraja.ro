@@ -2,7 +2,7 @@
   "billId": "PL-x 289/2026",
   "slug": "plx-289-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:10:27.451Z",
+  "updatedAt": "2026-11-30T23:07:40.792Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "17842b3ca58704aa"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "Plăți instant în euro: BNR primește atribuții, iar fintech-urile primesc acces la sistemele de plăți",
     "summaryTlDr": "Lege tehnică și utilă. Aprobă fără modificări o ordonanță în vigoare din martie 2026, care pune în aplicare regulile UE pentru plățile instant în euro și deschide sistemele de plăți către instituțiile nebancare. Punctul slab este derogarea pentru băncile fără lichiditate în euro: e formulată confuz și clienții nu au de unde afla de ea.",
     "initiatorClaim": "Guvernul spune că trebuia aplicat urgent Regulamentul (UE) 2024/886 privind transferurile instant în euro, al cărui termen a expirat la 9 aprilie 2025. Scopul declarat este evitarea trimiterii României la Curtea de Justiție în cauza 2025/2145, cu o sumă forfetară de minimum 1,636 milioane euro și penalități de până la 105.264 euro pe zi.",
     "realityCheck": "Proiectul aprobă fără modificări OUG 5/2026, în vigoare din 5 martie 2026. Obligațiile pe care le simt clienții vin direct din Regulamentul UE: plata instant în euro în 10 secunde, comision egal cu transferul obișnuit și verificarea numelui beneficiarului. OUG face altceva: desemnează BNR ca autoritate, inclusiv pentru verificarea sancțiunilor internaționale, îi permite să scutească pe câte un an băncile fără acces la lichiditate în euro, deschide sistemele de plăți desemnate către instituțiile de plată și emitenții de monedă electronică și permite ca banii clienților acestora să fie ținuți la BNR. Chichițele: derogarea e confuză și invizibilă pentru clienți, iar cuantumul amenzii din OUG 99/2006 nu e justificat nicăieri.",
     "affectedGroups": [
+      "Toți cetățenii",
       "IMM & Antreprenori",
-      "IT & AI",
-      "Toți cetățenii"
+      "IT & AI"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 4 OUG 5/2026 (art. 4¹ L. 231/2015)",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 78745,
+      "sourceEndMarker": "SF-FB279F39",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Cadrul legal pentru plăți instant în euro și accesul fintech-urilor la sistemele de plăți",
+      "verdictShort": "Este o lege tehnică, necesară și pro-concurențială, care aprobă OUG nr. 5/2026 pentru aplicarea Regulamentului UE privind plățile instant în euro și evitarea amenzilor europene. Prezintă doar mici imperfecțiuni de redactare și o procedură de avizare fără termen clar pentru BNR.",
+      "initiatorClaim": "Guvernul arată că adoptarea în regim de urgență este necesară pentru a pune în aplicare Regulamentul (UE) 2024/886 privind transferurile credit instant în euro și pentru a evita faza contencioasă a procedurii de infringement (Cauza 2025/2145), unde România riscă amenzi de minimum 1,63 milioane euro și penalități zilnice.",
+      "realityCheck": "OUG nr. 5/2026 (deja în vigoare din 5 martie 2026, pe care acest proiect o aprobă în Parlament) aliniază efectiv legislația națională la Regulamentul UE 2024/886: extinde supravegherea BNR la plățile instant în euro, deschide accesul direct al instituțiilor de plată și al emitenților de monedă electronică (fintech-uri) la sistemele de plăți desemnate și le permite, la discreția BNR, să își protejeze fondurile în conturi la banca centrală. Pe lângă obligațiile UE, actul include neanunțat în expunerea de motive și Banca de Investiții și Dezvoltare – S.A. în lista participanților eligibili la sistemele de decontare și majorează amenzile din OUG nr. 99/2006 între 50.000 și 500.000 lei.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "IT & AI"
+      ],
+      "keyFindings": [
+        "Acces pro-concurențial la infrastructura de plăți (Art. IV și Art. V): instituțiile de plată și instituțiile emitente de monedă electronică devin eligibile ca participanți direcți în sistemele de plăți reglementate de Legea nr. 253/2004, eliminându-se excepția din art. 404¹ OUG nr. 99/2006 care permitea restricționarea accesului acestora și obligând la motivarea oricărei respingeri.",
+        "Conturi de protecție la BNR lăsate la discreția băncii centrale (Art. II și III): art. 38 alin. (3)-(4) din Legea nr. 209/2019 și art. 34 alin. (1) din Legea nr. 210/2019 permit protejarea fondurilor clienților la BNR doar dacă BNR decide să deschidă astfel de conturi și stabilește condițiile prin reglementări proprii.",
+        "Cerințe stricte de guvernanță și sancțiuni actualizate (Art. I și V): BNR capătă atribuții de control IT și de verificare a respectării sancțiunilor internaționale (art. 3 alin. 1¹ și art. 4 din Legea nr. 231/2015), participanții non-bancari trebuie să respecte cerințe de reziliență DORA și planuri de lichidare (art. 404² OUG nr. 99/2006), iar amenzile pentru sistemele de plăți se stabilesc între 50.000 și 500.000 lei (art. 408 alin. 1 lit. b).",
+        "Derogare și excepție de la sancțiuni pentru mentenanță (Art. I pct. 4-5): BNR poate acorda derogări anuale de la obligația plăților instant în euro din conturi în lei în anumite condiții (art. 4¹ Legea nr. 231/2015), iar perioadele scurte și anunțate de întreținere planificată sunt exceptate de la sancțiuni (art. 7 alin. 5)."
+      ],
+      "blindSpotsCaught": "Trei detalii subtile scapă la o primă lectură: (1) Art. V pct. 2 (art. 404² alin. 5 din OUG 99/2006) pasează administratorului sistemului de plăți alegerea între auto-evaluarea participantului și o decizie explicită a BNR, fără a impune un termen de răspuns pentru BNR, ceea ce poate întârzia accesul fintech-urilor; (2) Art. I pct. 4 (art. 4¹ alin. 3 din Legea 231/2015) formulează ambiguu plafonul de 25.000 euro („în limita unui plafon de minim 25000 de euro”), deși în Regulamentul UE derogarea vizează operațiunile ce depășesc un prag de minimum 25.000 euro; (3) Preambulul și Expunerea de motive omit complet să menționeze modificarea Legii nr. 210/2019 (Art. III) și includerea Băncii de Investiții și Dezvoltare – S.A. în Legea nr. 253/2004 (Art. IV).",
+      "constitutionalityNote": "În ansamblu compatibil cu Constituția. Recurgerea la OUG (art. 115 alin. 4) este justificată formal prin riscul iminent al fazei contencioase de infringement (Cauza 2025/2145), deși întârzierea față de termenul UE din 9 aprilie 2025 rezultă din pasivitatea Executivului. Există o vulnerabilitate punctuală de claritate și previzibilitate (art. 1 alin. 5) la formularea plafonului de derogare din art. 4¹ alin. (3) al Legii nr. 231/2015 și la trimiterea trunchiată „art. 11 alin. (1) (1b)” din art. 3 alin. (1¹).",
+      "euLawNote": "Proiectul asigură punerea în aplicare a Regulamentului (UE) 2024/886 și transpunerea modificărilor aduse Directivelor 98/26/CE (SFD) și (UE) 2015/2366 (PSD2), fiind esențial pentru închiderea procedurii de infringement și consolidarea pieței unice SEPA. Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) nu este incidentă, iar obligația de notificare TRIS (Directiva (UE) 2015/1535) nu se aplică, fiind vorba despre conformarea la acte obligatorii ale UE (art. 7 alin. 1 lit. a). Rămâne de corectat în Parlament lipsa unui termen legal pentru decizia BNR la art. 404² alin. (5) din OUG 99/2006, pentru a nu submina accesul nediscriminatoriu cerut de PSD2.",
+      "senatForm": {
+        "articleRef": "Art. V pct. 2 OUG 5/2026 (art. 404² alin. 5)",
+        "proposalContent": "La Art. V pct. 2, art. 404² alin. (5) lit. a) din OUG 99/2006 se modifică: «a) decizie explicită emisă în maximum 60 de zile de la depunerea documentației complete de către autoritatea competentă cu supravegherea entităților respective; sau». La Art. I pct. 4, art. 4¹ alin. (3) se reformulează clar: derogarea operează peste un plafon de minimum 25.000 euro.",
+        "argumentation": "Lăsarea alegerii unei decizii explicite a BNR fără termen de emitere poate întârzia accesul instituțiilor de plată și de monedă electronică la sistemele desemnate, afectând concurența. Totodată, reformularea plafonului de 25.000 euro la art. 4¹ alin. (3) elimină ambiguitatea față de Regulamentul (UE) 2024/886 și art. 1 alin. (5) din Constituție.",
+        "otherComments": "Proiectul este necesar pentru închiderea procedurii de infringement (Cauza 2025/2145) și implementarea plăților instant în euro. Recomandăm completarea raportului comisiei cu justificarea modificării Legii nr. 210/2019 (Art. III) și a includerii Băncii de Investiții și Dezvoltare – S.A. în Legea nr. 253/2004 (Art. IV), omise din Expunerea de motive."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:10:27.451Z",
+      "replacedAt": "2026-11-30T23:07:40.792Z",
       "reasons": [
         "metoda"
       ]

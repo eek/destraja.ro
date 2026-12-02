@@ -2,7 +2,7 @@
   "billId": "PL-x 5/2026",
   "slug": "plx-5-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:23:00.352Z",
+  "updatedAt": "2026-11-30T22:50:09.380Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "România aderă la regula OCDE care îi permite să taxeze suplimentar plățile intragrup trimise în paradisuri fiscale",
     "summaryTlDr": "Lege tehnică și în general favorabilă României. Ca stat considerat „în curs de dezvoltare”, România capătă dreptul de a impozita suplimentar dobânzile, redevențele și serviciile plătite companiilor afiliate din state care le taxează cu mai puțin de 9%. Riscul pentru firmele mici românești este practic teoretic.",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 54201,
+      "sourceEndMarker": "SF-230BB2EE",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Ratificarea tratatului OCDE pentru impozitarea minimă de 9% a plăților mari intragrup",
+      "verdictShort": "Lege tehnică de ratificare a unui tratat internațional OCDE (Pilonul 2 – STTR), per ansamblu utilă pentru protejarea bazei fiscale a României împotriva transferului de profituri. Principalul neajuns nu ține de scopul legii, ci de redactarea „în alb” a notificărilor de la Art. 2, care lasă la discreția Guvernului lista concretă a tratatelor modificate.",
+      "initiatorClaim": "Guvernul propune ratificarea Convenției multilaterale OCDE privind regula de supunere la impozitare (STTR) pentru a implementa rapid și coordonat, în acordurile bilaterale de evitare a dublei impuneri, un impozit suplimentar până la cota minimă de 9% pe anumite plăți intragrup (dobânzi, redevențe, servicii, comisioane) impozitate prea jos în statul beneficiar.",
+      "realityCheck": "În practică, legea are două articole și funcționează ca un protocol multilateral care modifică direct tratatele bilaterale existente. România, încadrată ca țară în curs de dezvoltare pe baza PIB/locuitor din 2020, câștigă dreptul de a colecta impozit adițional de la 38 de state (inclusiv Olanda, Luxemburg, Elveția, Belgia, Singapore), dar 31 de state i-ar putea solicita același lucru din cauza impozitului românesc pe microîntreprinderi (<9%). Totuși, aplicarea vizează doar plăți intragrup de mare valoare (peste 1 mil. EUR/an sau 250.000 EUR pentru state cu PIB sub 40 mld. EUR), iar Art. 2 include două clauze de salvgardare utile (Anexa V de suspendare și rezerva procedurilor interne de la art. 12 par. 6).",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. 2 alin. (1)-(3) formulează notificările României „în alb” („indicând titlul acordului...”, „indicând denumirea impozitului...”), fără a include în lege sau într-o anexă lista concretă a tratatelor bilaterale vizate și menționarea expresă a impozitului pe microîntreprinderi.",
+        "Art. 2 alin. (4) și (5) introduc garanții procedurale prudente: includerea Anexei V (suspendarea aplicării STTR dacă România este reclasificată ca țară dezvoltată) și amânarea producerii efectelor până la 30 de zile după notificarea îndeplinirii procedurilor interne.",
+        "Expunerea de motive completează formal cu „nu se referă la acest subiect” secțiunile privind impactul financiar, asupra mediului de afaceri și asupra legislației în vigoare, deși la Secțiunea 2.3 recunoaște explicit nevoia de noi declarații fiscale, proceduri de colectare și efecte asupra veniturilor bugetare."
+      ],
+      "blindSpotsCaught": "Deși Convenția modifică efectiv tratate bilaterale anterioare ratificate prin legi ale Parlamentului, proiectul nu anexează lista acordurilor fiscale notificate (depusă preliminar de Guvern la OCDE la 18 septembrie 2024 doar pentru țările dezvoltate). Astfel, delimitarea exactă a statelor față de care se aplică noul impozit adițional rămâne un act administrativ ulterior al Executivului, nepublicat în legea de ratificare. În plus, interacțiunea impozitului suplimentar STTR cu Directiva UE 2003/49/CE (dobânzi și redevențe) în relația cu cele 12 state membre UE vizate nu este analizată deloc în Expunerea de motive.",
+      "constitutionalityNote": "Legea se înscrie în cadrul art. 11 și art. 91 alin. (1) din Constituție privind ratificarea tratatelor internaționale. Există însă o vulnerabilitate de calitate și previzibilitate a legii (art. 1 alin. 5 Constituție) la Art. 2 alin. (1)-(3): întrucât Convenția modifică direct acorduri bilaterale ratificate prin lege și generează obligații fiscale (art. 56 și art. 139 Constituție), omiterea listei concrete a acordurilor vizate și a impozitului intern notificat din textul votat de Parlament transferă nejustificat către Executiv delimitarea sferei de aplicare.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente, actul vizând exclusiv fiscalitatea directă internațională. Convenția este complementară Pilonului 2 OCDE transpus în UE prin Directiva (UE) 2022/2523, însă aplicarea unui impozit suplimentar la sursă pe dobânzi și redevențe către state membre UE (precum Belgia, Olanda, Luxemburg, Ungaria, Spania sau Polonia) va trebui corelată riguros cu scutirile din Directiva 2003/49/CE și cu libertățile pieței unice.",
+      "senatForm": {
+        "articleRef": "Art. 2 alin. (1)-(3)",
+        "proposalContent": "Completarea Art. 2 alin. (1)-(3) prin includerea în anexă a listei concrete a acordurilor fiscale vizate de România, a denumirii și referințelor exacte ale impozitului intern notificat (impozitul pe microîntreprinderi) și a statelor pentru care se include Anexa IV, eliminând notificările în alb.",
+        "argumentation": "Potrivit art. 1 alin. (5) și art. 91 din Constituție, Parlamentul trebuie să aprobe expres sfera acordurilor bilaterale modificate prin ratificare. Formulările generice („indicând...”) deleagă informal Guvernului alegerea tratatelor și a impozitelor notificate la OCDE, reducând previzibilitatea fiscală.",
+        "otherComments": "Recomandăm ca Ministerul Finanțelor să clarifice procedurile de declarare și colectare STTR înainte de depunerea notificării finale de la art. 12 par. 6 și să verifice corelarea cu Directiva 2003/49/CE (dobânzi și redevențe) pentru statele membre UE listate."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +166,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:23:00.352Z",
+      "replacedAt": "2026-11-30T22:50:09.380Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "Pl-x 334/2026",
   "slug": "plx-334-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:59:53.577Z",
+  "updatedAt": "2026-11-30T23:13:41.780Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,16 @@
     "key": "14dcd47ecacc9c95"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "Tinerii săraci care locuiesc înghesuit sau în locuințe degradate intră oficial printre grupurile vulnerabile",
     "summaryTlDr": "Lege socială bine intenționată și în mare parte declarativă, cu risc real mic. Slăbiciunile ei sunt două: definiții vagi pentru „tineri” și „locuire precară” și accesul fără niciun criteriu la „alte locuințe” publice.",
     "initiatorClaim": "Deputații PSD spun că România are printre cele mai proaste condiții de locuire din UE (după Eurostat, peste 40% din populație trăiește în locuințe supraaglomerate). Ei vor ca tinerii cu venituri mici care locuiesc înghesuit sau în locuințe degradate să fie protejați ca grup vulnerabil și să poată primi și alte locuințe publice, nu doar locuințe sociale.",
     "realityCheck": "Legea e deja în vigoare (Legea nr. 217/2026, aplicabilă din 16.11.2026), iar efectul ei concret e mai mic decât sună. Includerea în definiția „grupului vulnerabil” nu aduce, singură, niciun beneficiu, iar accesul la „alte locuințe” ale autorităților vine fără criterii, fără procedură și fără buget. Singura obligație mai concretă apare la art. 54: serviciul public de asistență socială al primăriei trebuie să asigure pachetul minim de asistență și tinerilor în risc de marginalizare, fără ca nimeni să fi estimat costul.",
     "affectedGroups": [
+      "Justiție & Drepturi Civile",
       "Proprietari & Imobiliare",
-      "Justiție & Drepturi Civile"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. 53 alin. (2) lit. d) din Legea nr. 292/2011",
@@ -51,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 68776,
+      "sourceEndMarker": "SF-71AE87B8",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Tinerii din locuințe precare devin grup vulnerabil, dar legea nu stabilește reguli concrete de atribuire",
+      "verdictShort": "O lege cu intenție socială benignă, fără taxe, sancțiuni sau capcane pentru mediul privat, dar redactată declarativ și necorelat cu legislația locuințelor. Deși a fost deja adoptată ca Legea nr. 217/2026 (în vigoare din 16.11.2026), impactul practic rămâne incert în lipsa definițiilor și a procedurilor clare de repartizare.",
+      "initiatorClaim": "Inițiatorii susțin că vor să combată supraaglomerarea și locuirea precară în rândul tinerilor vulnerabili, recunoscându-le statutul de grup vulnerabil și permițând autorităților să le ofere și alte locuințe în afara celor sociale.",
+      "realityCheck": "Față de forma anterioară a Legii nr. 292/2011, proiectul adaugă expres tinerii în risc de marginalizare socială și condițiile de locuire la art. 6 lit. p), art. 53 și art. 54 alin. (1), extinzând referirea de la art. 53 alin. (2) lit. d) și la „alte locuințe” ale autorităților. În realitate, nu modifică Legea locuinței nr. 114/1996, nu alocă fonduri și nu definește „locuirea precară” sau criteriile de atribuire pentru aceste alte locuințe, ceea ce face norma fie greu de aplicat, fie vulnerabilă la decizii locale discreționare.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Proprietari & Imobiliare",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. unic pct. 1 (art. 6 lit. p)): include în grupul vulnerabil tinerii în risc de marginalizare care trăiesc în condiții de locuire precare sau supraaglomerate și au venit personal sub nivelul minim de trai, dar fără a defini legal vârsta, „locuirea precară” sau „supraaglomerarea” și fără trimitere la Legea nr. 116/2002 ori la standardele Legii nr. 114/1996.",
+        "Art. unic pct. 3 (art. 53 alin. (2) lit. d)): adaugă accesul la „alte locuințe aflate în proprietatea autorităților publice centrale sau locale” fără criterii de eligibilitate, plafoane de chirie sau corelare cu Legea nr. 114/1996 și Codul administrativ; în tabelul de motivare, inițiatorii recunosc explicit că vor ocolirea procedurii de definire a acestora drept locuințe sociale.",
+        "Art. unic pct. 4 (art. 54 alin. (1)): include tinerii în risc de marginalizare și menționează „dreptul la o locuință decentă” în scopul pachetului minim de asistență socială oferit de SPAS, însă pachetul minim vizează servicii de evaluare/informare/consiliere și nu creează un mecanism bugetat de asigurare efectivă a unei locuințe."
+      ],
+      "blindSpotsCaught": "În forma inițiatorului, art. 6 lit. p) făcea o trimitere greșită pentru definiția nivelului minim de trai la „art. 53 alin. (3)” (care reglementează mecanismul național de incluziune), în loc de „art. 54 alin. (3)” — eroare corectată la adoptarea Legii nr. 217/2026. A rămas însă în legea promulgată formularea juridic improprie „proprietatea autorităților administrației publice centrale sau locale” (proprietatea aparține statului/UAT, nu autorităților) și lipsa totală a procedurii de atribuire pentru „alte locuințe”, în pofida intenției din expunerea de motive de a evita regimul locuințelor sociale.",
+      "constitutionalityNote": "Ridică rezerve moderate față de art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), din cauza noțiunilor nedefinite („condiții de locuire precare sau supraaglomerate”, „tineri aflați în risc de marginalizare”) și a absenței criteriilor de atribuire pentru „alte locuințe”. De asemenea, art. 53 alin. (2) lit. d) folosește o terminologie improprie în raport cu art. 136 din Constituție (bunurile sunt în proprietatea statului sau a unităților administrativ-teritoriale, autoritățile având doar drept de administrare), iar extinderea declarativă a atribuțiilor SPAS la art. 54 alin. (1) nu este însoțită de fișă financiară (art. 138 alin. (5)).",
+      "euLawNote": "Nu încalcă dreptul UE: Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (procedura TRIS pentru reglementări tehnice/servicii digitale) nu sunt aplicabile, iar proiectul nu distorsionează piața unică sau concurența. La nivel de politici sociale europene, obiectivele declarate sunt compatibile cu Principiul 19 al Pilonului european al drepturilor sociale (locuințe și asistență pentru persoanele vulnerabile), deși implementarea efectivă rămâne nereglementată.",
+      "senatForm": {
+        "articleRef": "Art. unic, pct. 3 (art. 53 alin. 2 lit. d)",
+        "proposalContent": "„d) accesul la locuințe sociale și, după caz, adaptate, potrivit Legii nr. 114/1996, precum și la alte locuințe din proprietatea publică sau privată a statului ori a UAT, atribuite prin criterii transparente stabilite prin hotărâre a Guvernului sau a consiliului local, cu respectarea Codului administrativ.”",
+        "argumentation": "Textul actual atribuie impropriu dreptul de proprietate „autorităților” (nu statului sau UAT, conform art. 136 Constituție) și permite alocarea altor locuințe fără procedură sau criterii legale. Fără reguli clare și corelare cu Legea nr. 114/1996 și Codul administrativ, măsura riscă să rămână inaplicabilă ori să genereze atribuiri discreționare.",
+        "otherComments": "La art. 6 lit. p) trebuie definite „locuirea precară sau supraaglomerată” și „tinerii în risc de marginalizare” (prin trimitere la Legile nr. 116/2002 și nr. 114/1996) și clarificată finanțarea. Notă: trimiterea eronată din proiect la art. 53 alin. (3) a fost deja corectată la art. 54 alin. (3) în forma adoptată (Legea nr. 217/2026)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -137,7 +166,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:59:53.577Z",
+      "replacedAt": "2026-11-30T23:13:41.780Z",
       "reasons": [
         "reluare"
       ]

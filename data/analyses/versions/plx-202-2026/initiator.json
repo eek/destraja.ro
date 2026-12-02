@@ -2,7 +2,7 @@
   "billId": "PL-x 202/2026",
   "slug": "plx-202-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:25:51.315Z",
+  "updatedAt": "2026-11-30T23:01:03.925Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "România își mărește partea la Banca Mării Negre: 34,6 mil. euro plătiți în 8 ani",
     "summaryTlDr": "Lege tehnică și fără capcane. Aprobă o majorare de capital deja negociată, plătită în rate mici din bugetul Ministerului Finanțelor. Problemele sunt doar de transparență: restul de 80,7 mil. euro, capital apelabil, nu apare nicăieri în lege, iar fișa financiară e goală.",
@@ -50,8 +50,34 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 55393,
+      "sourceEndMarker": "SF-38AA7891",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "România își majorează participația la Banca Mării Negre cu 115,3 mil. EUR",
+      "verdictShort": "Proiect tehnic și benign de politică financiară externă, fără impact direct asupra cetățenilor sau firmelor. Deși justificat strategic, necesită mai multă transparență privind anexa cu Rezoluția nr. 220, tabelul bugetar necompletat și guvernanța băncii în raport cu co-acționariatul Rusiei.",
+      "initiatorClaim": "Guvernul urmărește să consolideze poziția și puterea de vot a României în Banca pentru Comerț și Dezvoltare a Mării Negre (BCDMN), să mențină ratingul „investment grade” al instituției și să sprijine „europenizarea” acesteia alături de alte state membre.",
+      "realityCheck": "În doar două articole, legea aprobă subscrierea a 100.256 de acțiuni noi (115,29 mil. EUR), din care statul va plăti efectiv 34,59 mil. EUR (30%) în 8 tranșe anuale de câte 4,32 mil. EUR începând din 2027, prin bugetul Ministerului Finanțelor. Restul de 70% (80,71 mil. EUR) reprezintă capital apelabil, adică o obligație financiară contingentă a statului, iar mecanismul concret al biletului la ordin (cu termen 31.12.2026) nu este prevăzut expres în Art. 2, ci lăsat în seama anexei cu Rezoluția nr. 220.",
+      "affectedGroups": [
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 1 și Art. 2 aprobă o majorare totală de 115.294.400 EUR, cu plăți efective de 34.588.320 EUR (4.323.540 EUR/an între 2027–2034) de la bugetul de stat, în timp ce diferența de 80.706.080 EUR (70%) rămâne capital apelabil (obligație contingentă).",
+        "Secțiunea a 4-a a Expunerii de motive lasă tabelul de impact financiar complet gol, invocând neutralitatea operațiunii în metodologia ESA, deși plățile anuale cresc necesarul real de finanțare cash al bugetului de stat.",
+        "Art. 2 nu autorizează expres emiterea biletului la ordin (menționat în Expunerea de motive ca metodă uzuală a României cu termen 31.12.2026) și conține o mică eroare de redactare („successive”), iar anexa cu Rezoluția nr. 220 lipsește din textul extras."
+      ],
+      "blindSpotsCaught": "Expunerea de motive (pct. 2.3) dezvăluie că, după această majorare, Federația Rusă rămâne cel mai mare acționar al BCDMN la egalitate cu Grecia și Turcia (447.774 de acțiuni fiecare), iar alocarea acțiunilor către Rusia a necesitat o derogare de la regimul sancțiunilor acordată de autoritatea competentă elenă. Deși preia parte din acțiunile nesubscrise de Albania, România (380.256 de acțiuni, la egalitate cu Ucraina) rămâne sub pragul acestui bloc.",
+      "constitutionalityNote": "Proiectul respectă în esență Constituția României: Art. 2 indică sursa de finanțare conform Art. 138 alin. (5) (bugetul de stat, prin Ministerul Finanțelor), iar legea nu instituie sancțiuni sau restrângeri de drepturi (Art. 23 alin. 12 nu este incident). Sub aspectul clarității normei (Art. 1 alin. 5), ar fi utilă precizarea expresă în Art. 2 a mecanismului biletului la ordin, pentru a nu depinde exclusiv de o anexă externă.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii), nici a Directivei (UE) 2015/1535 (TRIS, nu vizează servicii digitale/AI sau standarde tehnice) și nu distorsionează piața internă a UE. Singurul punct sensibil de drept european îl reprezintă conformitatea operațiunilor BCDMN cu regimul sancțiunilor UE împotriva Federației Ruse, în contextul derogării obținute în Grecia.",
+      "senatForm": {
+        "articleRef": "Art. 2",
+        "proposalContent": "Art. 2. - (1) Plata capitalului vărsat de 34.588.320 EUR (30%) se face în opt tranșe anuale succesive de 4.323.540 EUR din 2027, de la bugetul de stat, prin Ministerul Finanțelor, inclusiv prin emiterea de bilete la ordin. (2) Ministerul Finanțelor transmite anual Parlamentului un raport privind finanțările BCDMN în România și respectarea sancțiunilor UE.",
+        "argumentation": "Corectează eroarea de redactare („successive”) și aliniază textul la Expunerea de motive privind emiterea biletului la ordin. Raportarea anuală asigură transparența fondurilor publice, având în vedere obligația contingentă de 80,7 mil. EUR (capital apelabil) și prezența Federației Ruse printre principalii acționari ai BCDMN.",
+        "otherComments": "Recomandăm anexarea publică a textului integral al Rezoluției nr. 220 și completarea tabelului de impact financiar din Secțiunea 4 a Expunerii de motive (lăsat necompletat), incluzând echivalentul în lei al tranșelor pe 2027-2034 și riscul aferent capitalului apelabil de 70%."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -131,7 +157,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:25:51.315Z",
+      "replacedAt": "2026-11-30T23:01:03.925Z",
       "reasons": [
         "reluare"
       ]

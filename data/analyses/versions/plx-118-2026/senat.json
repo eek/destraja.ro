@@ -2,7 +2,7 @@
   "billId": "PL-x 118/2026",
   "slug": "plx-118-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T14:18:28.829Z",
+  "updatedAt": "2026-11-30T16:32:31.249Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,16 +31,16 @@
     "key": "bf401c40a4397825"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Bani din profit pentru angajați, fără contribuții la pensie și sănătate",
     "summaryTlDr": "Ideea de a împărți profitul cu angajații e bună, dar textul are scăpări serioase. Abrogă general contribuțiile pe orice participare la profit, nu are plafon pe angajat și nu dă nicio cifră despre gaura din bugetele de pensii și sănătate. Câștigă mai ales firmele mari, auditate, și angajații bine plătiți.",
     "initiatorClaim": "Inițiatorii vor ca firmele românești să rețină mai ușor specialiștii, lăsându-le să împartă cu angajații până la 15% din profitul brut, cu deductibilitate pentru firmă și fără contribuții sociale pentru angajat.",
     "realityCheck": "Participarea salariaților la profit există deja în Codul fiscal, ca venit asimilat salariului (art. 76 alin. 2 lit. e), și e deja cheltuială deductibilă prin regula generală de la art. 25 alin. (2). Noutatea reală e alta: suma devine „venit din alte surse”, impozitat cu 10%, fără CAS, CASS și CAM. Abrogările de la pct. 3, 5, 8 și 9 sunt însă generale și scot din salarii și din baza contribuțiilor orice participare la profit, inclusiv la angajatorii care nu intră în noul regim. Lipsa unui plafon pe angajat face din facilitate o cale de a plăti bonusuri mari fără contribuții, iar angajații nu mai acumulează stagiu de pensie pentru aceste sume.",
     "affectedGroups": [
-      "Angajați & HR",
-      "Contabili & Fiscalitate",
       "IMM & Antreprenori",
+      "Contabili & Fiscalitate",
+      "Angajați & HR",
       "Toți cetățenii"
     ],
     "senatForm": {
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 92486,
+      "sourceEndMarker": "SF-4F9C45C5",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Participare la profit scutită de contribuții, dar scrisă cu erori și blocată pentru IMM-uri",
+      "verdictShort": "Deși ideea de a stimula participarea angajaților la profit este atractivă, proiectul adoptat tacit de Senat conține erori grave de redactare care îl fac parțial inaplicabil, exclude de facto majoritatea IMM-urilor prin cerința de audit financiar și deschide o portiță majoră de evitare a CAS/CASS fără niciun calcul bugetar.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul oprește migrația forței de muncă calificate și crește productivitatea, permițând firmelor să acorde angajaților până la 15% din profitul brut cu deductibilitate fiscală și fără contribuții sociale.",
+      "realityCheck": "În realitate, facilitatea se aplică doar firmelor plătitoare de impozit pe profit care au situațiile financiare anuale auditate (excluzând microîntreprinderile și majoritatea IMM-urilor) și nu prevede niciun plafon individual per angajat, permițând direcționarea celor 15% din profitul brut către bonusuri de top management cu doar 10% impozit și 0% CAS/CASS/CAM. În plus, proiectul conține trimiteri la texte inexistente în Codul fiscal și abrogă regimul general al participării salariaților la profit, creând un vid fiscal pentru restul angajatorilor.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Eroare de redactare care face norma inaplicabilă (Art. I pct. 1): proiectul introduce litera n) după «art. 25 alin. (1) lit. m)», însă art. 25 alin. (1) din Codul fiscal în vigoare este un alineat continuu, fără nicio literă. De asemenea, pct. 6 și 7 fac trimitere incompletă la «art. 114 lit. n)» în loc de art. 114 alin. (2) lit. n).",
+        "Barieră ascunsă pentru IMM-uri (Art. 25¹ alin. 1 și 2): facilitatea este limitată la plătitorii de impozit pe profit și impune ca profitul brut să rezulte din situații financiare anuale «auditate», ceea ce exclude microîntreprinderile și forțează IMM-urile neobligate legal la audit fie să suporte costuri mari de auditare, fie să renunțe la facilitate.",
+        "Portiță de arbitraj fiscal și gaură bugetară necalculată (Art. 25¹ alin. 4-6, Art. I pct. 4-9): fără un plafon per angajat, firmele pot acorda grosul celor 15% din profitul brut unor manageri cu CIM (non-administratori), deductibil la impozitul pe profit (16%), cu 10% impozit pe venit și 0% CAS/CASS/CAM — mai avantajos chiar decât dividendele. Expunerea de motive nu conține nicio cifră privind pierderile la bugetele de pensii și sănătate.",
+        "Vid legislativ prin abrogări colaterale (Art. I pct. 3, 5, 8, 9): abrogarea completă a art. 76 alin. (2) lit. e), art. 139 alin. (1) lit. h), art. 157 alin. (1) lit. j) și art. 220⁴ alin. (1) lit. f) elimină baza fiscală expresă pentru participarea la profit acordată în afara art. 25¹ (de ex. microîntreprinderi sau companii de stat/regii autonome).",
+        "Condiții rigide și sancțiuni neclare (Art. 25¹ alin. 3 și 8): cerința ca angajatul să fi «lucrat efectiv cel puțin 12 luni consecutive» riscă să penalizeze salariații cu concedii medicale sau de maternitate, iar alin. (8) recalifică în salarii doar sumele «în plus față de limite», lăsând neclară sancțiunea când sunt încălcate condițiile (restanțe fiscale, lipsă audit sau vechime)."
+      ],
+      "blindSpotsCaught": "Proiectul a trecut tacit de Senat (art. 75 alin. 2 teza a III-a Constituție), fără dezbatere reală, conservând două capcane tehnice majore: (1) cerința de auditare a situațiilor financiare din art. 25¹ alin. (2), trecută sub tăcere în Expunerea de motive, care transformă măsura într-un privilegiu al companiilor mari, și (2) abrogarea totală a literelor privind participarea salariaților la profit din regimul salarial (art. 76, 139, 157, 220⁴), combinată cu introducerea lit. z³) în art. 142 (articol rezervat exclusiv veniturilor salariale, nu veniturilor din alte surse).",
+      "constitutionalityNote": "Există riscuri serioase de neconstituționalitate: (1) Art. 138 alin. (5) — proiectul reduce substanțial veniturile bugetului de stat, ale bugetului de pensii și ale FNUASS fără fișă financiară și fără indicarea sursei de finanțare/compensare în Expunerea de motive; (2) Art. 1 alin. (5) privind calitatea și previzibilitatea legii — trimitere la o literă m) inexistentă în art. 25 alin. (1), trimiteri trunchiate, lipsa precizării momentului verificării obligațiilor fiscale și delegarea către Ministerul Finanțelor (art. II alin. 2) a unor condiții esențiale ale facilității fiscale; (3) Art. 16 alin. (1) și art. 56 alin. (2) — tratament fiscal discriminatoriu între salariații companiilor mari auditate și cei ai IMM-urilor neauditate/microîntreprinderilor, precum și potențială discriminare a salariaților cu concedii medicale sau de maternitate.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS) și nici a Directivei (UE) 2018/958 privind testul de proporționalitate pentru profesii reglementate. Totuși, condiționarea facilității fiscale de auditarea situațiilor financiare și excluderea microîntreprinderilor pot ridica semne de întrebare privind selectivitatea de facto în lumina normelor UE privind ajutorul de stat (art. 107 TFUE), iar sintagma «lucrat efectiv 12 luni consecutive» poate intra în tensiune cu protecția împotriva discriminării lucrătorilor în concediu de maternitate sau parental (Directivele 2006/54/CE și (UE) 2019/1158).",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1-2 (art. 25 alin. 1 și art. 25¹)",
+        "proposalContent": "Corectarea trimiterii greșite din art. I pct. 1 (art. 25 alin. (1) nu are lit. m). La art. 25¹: eliminarea cerinței de audit financiar pentru firmele neobligate legal la audit (alin. 2), includerea concediilor legale în stagiul de 12 luni (alin. 3 lit. c) și instituirea unui plafon individual per angajat (ex. 3 salarii medii brute/an).",
+        "argumentation": "Art. 25 alin. (1) din Codul fiscal nu conține litere, făcând pct. 1 inaplicabil. Cerința situațiilor financiare auditate exclude de facto IMM-urile. Lipsa unui plafon individual permite mascarea bonusurilor de top management fără CAS/CASS, erodând bugetele sociale, iar sintagma «lucrat efectiv» penalizează angajații cu concedii medicale sau de maternitate.",
+        "otherComments": "Solicităm și păstrarea textelor abrogate la pct. 3, 5, 8 și 9 (cu excepția sumelor de la art. 25¹) pentru a nu crea vid fiscal la microîntreprinderi și companii de stat, corectarea trimiterilor la «art. 114 alin. (2) lit. n)» și solicitarea fișei financiare obligatorii conform art. 138 alin. (5) din Constituție."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +179,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:18:28.829Z",
+      "replacedAt": "2026-11-30T16:32:31.249Z",
       "reasons": [
         "reluare"
       ]

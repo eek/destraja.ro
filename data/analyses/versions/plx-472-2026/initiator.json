@@ -2,7 +2,7 @@
   "billId": "PL-x 472/2026",
   "slug": "plx-472-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:33:24.949Z",
+  "updatedAt": "2026-11-30T16:54:29.103Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,17 @@
     "key": "6be32f6abf1e233b"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Depozitele industriale închise pot fi redeschise ca să se recupereze materialele din ele",
     "summaryTlDr": "Ideea e utilă: metalele și materialele din depozitele industriale închise pot fi recuperate pe banii unui operator, cu acord și autorizație de mediu. Textul e însă mai lax decât promite expunerea de motive. Nu cere nicio garanție financiară și deschide nu doar depozitele cu materii prime critice, ci orice depozit cu „materiale valorificabile”.",
     "initiatorClaim": "Inițiatorii spun că OUG 61/2025 a omis depozitele închise și că, fără o bază legală expresă, România nu poate recupera materiile prime critice din depozite, halde și iazuri, cum cere Regulamentul (UE) 2024/1252. Ei promit acord și autorizație de mediu, garanții financiare constituite dinainte și refacerea siturilor pe cheltuiala operatorului.",
     "realityCheck": "Noul art. 30¹ din OG 2/2021 permite redeschiderea depozitelor de deșeuri industriale închise definitiv care conțin materii prime critice „și/sau alte materiale valorificabile”. Redeschiderea se face la cererea titularului sau a proprietarului, prin derogare de la regulile de închidere și monitorizare post-închidere, pe baza acordului și autorizației de mediu. Garanțiile financiare și fondul de închidere descrise în expunerea de motive nu apar în text. Haldele și iazurile miniere invocate de inițiatori nu sunt acoperite, pentru că textul vorbește doar de depozite de deșeuri industriale. Art. VI din OUG 61/2025 cere o metodologie pentru un „studiu preliminar de evaluare economică” pe care niciun articol nu îl impune.",
     "affectedGroups": [
-      "IMM & Antreprenori",
       "Agricultură & Mediu",
-      "Proprietari & Imobiliare"
+      "IMM & Antreprenori",
+      "Proprietari & Imobiliare",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. I – art. 30¹ alin. (7) nou, OG nr. 2/2021",
@@ -52,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 74858,
+      "sourceEndMarker": "SF-1942FA57",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Redeschiderea depozitelor industriale închise, fără garanții financiare explicite și fără redevențe miniere",
+      "verdictShort": "Scopul de recuperare a materiilor prime critice este legitim, dar textul omite exact garanțiile financiare prealabile promise în Expunerea de motive și scoate exploatarea din regimul minier fără redevențe sau licitații.",
+      "initiatorClaim": "Inițiatorii susțin că aliniază România la Regulamentul (UE) 2024/1252 (CRMA), permițând redeschiderea controlată a depozitelor industriale și extractive închise pentru a recupera materii prime critice, cu garanții financiare prealabile și fără riscuri pentru stat.",
+      "realityCheck": "În realitate, art. 30¹ introdus în OG 2/2021 permite redeschiderea prin derogare de la regimul de închidere/post-închidere pentru orice „alte materiale valorificabile”, nu doar materii prime critice, și nu impune în text constituirea prealabilă a garanțiilor financiare sau a fondului de închidere. În plus, Art. II califică operațiunile exclusiv ca „valorificare a deșeurilor”, scoțându-le din regimul Legii minelor (fără aviz ANRMPSG, fără redevențe și fără proceduri competitive pentru depozitele statului), iar legea conține norme trunchiate și necorelate.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Proprietari & Imobiliare",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Discrepanță majoră față de Expunerea de motive (Art. I -> art. 30¹ alin. 6): deși motivarea promite constituirea prealabilă a garanțiilor financiare și a fondului de închidere, textul legii impune doar obligația de refacere „pe propria cheltuială” după finalizare — dacă operatorul intră în insolvență după extragerea materialelor valoroase, costul ecologizării cade în sarcina statului.",
+        "Ocolirea regimului minier și a redevențelor (Art. II -> art. VI alin. 1 teza II din OUG 61/2025): încadrarea recuperării exclusiv ca „activitate de valorificare a deșeurilor” exclude aplicarea Legii minelor, a redevențelor și a controlului ANRMPSG, fără a reglementa licitații sau concesiuni pentru siturile deținute de stat sau autorități locale.",
+        "Derogare prea largă și risc de poluare (Art. I -> art. 30¹ alin. 1 și alin. 6 lit. b): redeschiderea se permite și pentru „alte materiale valorificabile” (formulă nedefinită), fără durată maximă de exploatare, iar deșeurile rămase pot fi gestionate prin „alte soluții tehnice aprobate prin actele de reglementare de mediu”, o portiță vagă față de standardul unui depozit conform.",
+        "Viciu grav de tehnică legislativă și norme necorelate: Art. II -> art. VI alin. (3) se termină brusc în mijlocul propoziției („...aplicării prevederilor Regulamentului”); studiul preliminar de evaluare economică (Art. VI alin. 2, termen 60 zile) lipsește complet din lista documentelor necesare acordului de mediu de la art. 30¹ alin. (2), iar Art. III fixează un termen incompatibil de 30 de zile pentru legislația subsecventă."
+      ],
+      "blindSpotsCaught": "Expunerea de motive pretinde că proiectul reglementează și depozitele extractive (halde, iazuri de decantare) aflate în foste perimetre miniere ale statului, însă OG 2/2021 (Directiva 1999/31/CE) vizează depozitele de deșeuri generale/industriale, nu deșeurile extractive (reglementate separat prin Directiva 2006/21/CE și HG 856/2008). Mai grav, redeschiderea unor depozite industriale închise în urma condamnării României de către CJUE în cauza C-301/17, printr-o derogare națională de la obligațiile de post-închidere, riscă reactivarea procedurilor de infringement fără un acord prealabil privind conformitatea cu Directiva 1999/31/CE.",
+      "constitutionalityNote": "Vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): textul cuprinde o normă literalmente incompletă (art. VI alin. 3), structură greșită („Articol unic” urmat de Art. I–III), erori de redactare („materii prime critic pe”) și sintagme excesiv de vagi („alte materiale valorificabile”, „alte soluții tehnice”). Lipsa garanției financiare prealabile și a duratei maxime de redeschidere ridică riscuri și față de art. 35 (dreptul la un mediu sănătos), iar lipsa regulilor transparente pentru valorificarea depozitelor aflate în proprietatea publică poate afecta art. 136.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/reglementări tehnice de produs) nu sunt incidente direct. În schimb, derogarea națională de la regimul de închidere și monitorizare post-închidere din OG 2/2021 tensionează art. 13 din Directiva 1999/31/CE privind depozitele de deșeuri (pe care România are deja condamnări CJUE în C-301/17 și C-109/22). De asemenea, atribuirea valorificării unor depozite ale statului/UAT fără licitație și fără redevențe poate ridica probleme de concurență și ajutor de stat (art. 107 TFUE).",
+      "senatForm": {
+        "articleRef": "Art. I (art. 30¹ alin. 1, 4, 6) și Art. II",
+        "proposalContent": "La art. 30¹: (1) limitați derogarea la materii prime critice și excludeți depozitele vizate de CJUE C-301/17; (4) impuneți garanție financiară prealabilă (escrow) pentru re-închidere și monitorizare, plus durata maximă; (6) eliminați «alte soluții tehnice». La Art. II, completați alin. (3) trunchiat și reglementați licitația/redevențele pentru situri publice.",
+        "argumentation": "Expunerea de motive promite garanții financiare prealabile, dar textul legii le omite, creând riscul abandonării siturilor redeschise pe costul statului. Scoaterea din regimul minier elimină redevențele și licitația pentru siturile publice, iar derogarea vagă de la OG 2/2021 riscă infringement pe Directiva 1999/31/CE și încalcă art. 1(5) din Constituție.",
+        "otherComments": "Corectați erorile grave de redactare (Articol unic urmat de Art. I-III, «materii prime critic pe», fraza tăiată la Art. VI alin. 3), corelați termenul de 30 zile (Art. III) cu cel de 60 zile (Art. VI alin. 2) și introduceți studiul preliminar de evaluare economică ca cerință obligatorie în documentația de la art. 30¹ alin. (2) și consultarea ANRMPSG."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +175,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:33:24.949Z",
+      "replacedAt": "2026-11-30T16:54:29.103Z",
       "reasons": [
         "reluare"
       ]

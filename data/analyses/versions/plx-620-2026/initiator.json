@@ -2,7 +2,7 @@
   "billId": "PL-x 620/2026",
   "slug": "plx-620-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:12:35.882Z",
+  "updatedAt": "2026-11-30T23:25:45.531Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "d2c6ae4ed8be3719"
   },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "Părinții care își cresc singuri copiii primesc cel puțin 3 zile de concediu în plus pe an",
     "summaryTlDr": "Este o măsură socială mică, clară ca intenție și ieftină, care adaugă părinții monoparentali pe lista celor cu concediu de odihnă suplimentar. Problemele sunt de aplicare: textul nu spune cum se dovedește calitatea de părinte monoparental și ce se întâmplă dacă situația se schimbă în cursul anului.",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 59752,
+      "sourceEndMarker": "SF-8D6BB725",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Cel puțin 3 zile de concediu de odihnă în plus pe an pentru părinții singuri",
+      "verdictShort": "Măsură socială legitimă și proporțională, fără riscuri majore sau capcane ascunse, dar redactată sumar: lasă nerezolvat modul în care angajatorul verifică statutul de părinte singur fără a încălca viața privată.",
+      "initiatorClaim": "Inițiatorii susțin că aproximativ 160.000 de gospodării monoparentale suportă singure povara creșterii copiilor și propun 3 zile de concediu suplimentar anual pentru a sprijini echilibrul dintre muncă și familie, cu impact bugetar redus.",
+      "realityCheck": "Legea modifică un singur alineat din Codul muncii (art. 147 alin. 1), adăugând părinții singuri alături de salariații cu handicap, minori sau din condiții vătămătoare, cu intrare în vigoare la 1 ianuarie anul următor. În practică, costul celor minimum 3 zile plătite este preluat integral de angajatori (inclusiv IMM-uri și instituții publice), iar textul nu stabilește ce documente dovedesc calitatea de părinte singur și nici dacă aceste zile se cumulează cu alte concedii suplimentare.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. I extinde art. 147 alin. (1) din Codul muncii (care azi acoperă doar munca în condiții grele/vătămătoare, persoanele cu handicap, nevăzătorii și tinerii sub 18 ani) la «salariații care au calitatea de părinte monoparental», garantând minimum 3 zile lucrătoare de concediu suplimentar anual.",
+        "Definiția este preluată prin trimitere la art. 22 alin. (5) și (6) din Legea asistenței sociale nr. 292/2011, dar lipsește orice mecanism procedural de dovadă în relația cu angajatorul (acte necesare, obligația de notificare la schimbarea statutului, prevenirea verificărilor intruzive privind viața personală).",
+        "Art. II stabilește intrarea în vigoare la 1 ianuarie a anului următor publicării în Monitorul Oficial, o soluție predictibilă pentru planificarea concediilor și bugetelor de personal, însă textul nu clarifică regula de cumul dacă un salariat intră simultan în două categorii de la art. 147 alin. (1)."
+      ],
+      "blindSpotsCaught": "Importul mecanic al unei definiții de asistență socială (Legea nr. 292/2011) în Codul muncii creează o problemă practică și de GDPR: în asistența socială statutul monoparental depinde de structura gospodăriei și absența unui partener, aspecte pe care un angajator privat nu are nici competența, nici temeiul proporțional să le investigheze. În plus, lipsește prepoziția «pentru» din titlul formei inițiatorului, expresia «părinte monoparental» este improprie (familia este monoparentală), iar cumulul zilelor suplimentare rămâne neclar.",
+      "constitutionalityNote": "Obiectivul respectă art. 16 din Constituție (tratamentul diferențiat al părinților singuri are o justificare obiectivă și rezonabilă) și caracterul de lege organică (art. 73 alin. 3 lit. p) și art. 76 alin. 1). Există însă vulnerabilități punctuale pe art. 1 alin. (5) (claritate și previzibilitate: lipsa procedurii de dovadă, a momentului încetării dreptului și a regulii de cumul) și pe art. 26 (viață privată, dacă angajatorii cer dovezi excesive despre conviețuire). De asemenea, deși impactul bugetar direct este mic, aplicarea la angajatorii publici (inclusiv compensarea în bani a concediului neefectuat) ar necesita cel puțin o estimare în spiritul art. 138 alin. (5).",
+      "euLawNote": "Proiectul este compatibil cu Directiva (UE) 2019/1158 privind echilibrul dintre viața profesională și cea privată, care încurajează statele membre să adopte standarde mai favorabile. Nu intră sub incidența Directivei (UE) 2018/958 (nu restricționează accesul la profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS, nu privește servicii digitale sau reglementări tehnice). La implementare, colectarea documentelor de stare civilă trebuie calibrată strict cu principiul minimizării datelor din GDPR (Regulamentul UE 2016/679).",
+      "senatForm": {
+        "articleRef": "Art. I (art. 147 alin. (1) Codul muncii)",
+        "proposalContent": "Propunem reformularea sintagmei «părinte monoparental» în «părinte singur din familia monoparentală», precizarea expresă a documentelor doveditoare (acte de stare civilă/hotărâre și declarație pe propria răspundere) și clarificarea regimului de cumul când salariatul se încadrează simultan în mai multe categorii de la art. 147 alin. (1).",
+        "argumentation": "Trimiterea simplă la Legea nr. 292/2011 lasă angajatorii privați fără procedură legală de verificare a statutului familial, riscând intruziuni în viața privată (GDPR) sau interpretări neunitare la controalele ITM. Clarificarea documentelor justificative și a regulii de cumul asigură previzibilitatea legii (art. 1 alin. 5 din Constituție).",
+        "otherComments": "Susținem obiectivul social al inițiativei și data predictibilă de intrare în vigoare (1 ianuarie anul următor). Recomandăm corectarea titlului formei inițiatorului (lipsă prepoziție «pentru») și verificarea exactității trimiterii la art. 22 alin. (5) și (6) din Legea nr. 292/2011 în forma consolidată actuală."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +167,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:12:35.882Z",
+      "replacedAt": "2026-11-30T23:25:45.531Z",
       "reasons": [
         "reluare"
       ]

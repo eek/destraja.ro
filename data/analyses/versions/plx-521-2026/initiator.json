@@ -2,7 +2,7 @@
   "billId": "Pl-x 521/2026",
   "slug": "plx-521-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T13:53:55.204Z",
+  "updatedAt": "2026-11-30T16:10:04.323Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,17 +31,17 @@
     "key": "1d50957e3180f699"
   },
   "consensus": {
-    "riskScore": 6,
+    "riskScore": 6.3,
     "riskLevel": "yellow",
     "plainTitle": "Reguli noi pentru ANI, averi și conflicte de interese: proiect respins, în mare parte deja lege",
     "summaryTlDr": "Proiect respins și în mare parte depășit: cea mai mare parte a textului e deja în lege, aproape identic. Ce îl deosebește de legea de acum sunt mai ales relaxări: actul unui organ colegial devine nul doar dacă votul celui în conflict a fost decisiv, aleșii locali sunt scutiți la orice act normativ, inspectorul poate renunța la interdicție, iar declarațiile nu mai sunt publice, nici cele ale candidaților.",
     "initiatorClaim": "Inițiatorul vrea să îndeplinească jalonul PNRR 431 (legislație consolidată privind integritatea) și să pună Legea 176/2010 în acord cu Decizia CCR nr. 297/2025: fără averea soțului și fără publicarea declarațiilor. Mai urmărește trecerea pe e-DAI, etape clare ale evaluării la ANI, o interdicție de 3 ani aplicată proporțional (CJUE C-40/21), amenzi actualizate și închiderea golurilor din sistemul PREVENT.",
     "realityCheck": "Proiectul a fost respins, iar o mare parte din conținut se regăsește deja, aproape cuvânt cu cuvânt, în legea în vigoare: e-DAI și comunicarea electronică, etapele evaluării și nulitatea raportului fără invitarea persoanei, amenzile de 2.000–10.000 și 3.000–30.000 lei, art. 13 și 61 din Legea 144/2007. Ce rămâne specific proiectului înclină spre relaxare: nulitatea actelor organelor colegiale doar la vot decisiv (art. 23 alin. 1¹), scutirea aleșilor locali la bugete și la orice act normativ (art. V), renunțarea excepțională la interdicție și ștergerea oricărei publicități a declarațiilor, inclusiv pentru candidați. Are și înăspriri reale, precum interdicția pentru membrii Consiliului Național de Integritate (art. 35²) și incompatibilitățile consilierilor locali care sunt și consilieri personali ai primarului sau administratori publici.",
     "affectedGroups": [
-      "Justiție & Drepturi Civile",
       "Toți cetățenii",
-      "Angajați & HR",
-      "IMM & Antreprenori"
+      "Justiție & Drepturi Civile",
+      "IMM & Antreprenori",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. V – art. 228 alin. (1³) Codul administrativ",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 130302,
+      "sourceEndMarker": "SF-72CB673E",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Secretizare totală a averilor demnitarilor și portițe majore la conflictele de interese",
+      "verdictShort": "Sub pretextul Jalonului 431 din PNRR și al Deciziei CCR nr. 297/2025, proiectul (între timp respins) ar fi secretizat complet declarațiile de avere și interese și ar fi slăbit grav sancțiunile pentru conflicte de interese, mai ales pentru aleșii locali. Deși include câteva măsuri utile, portițele introduse subminează controlul public și independența ANI.",
+      "initiatorClaim": "Inițiatorul susține că proiectul îndeplinește Jalonul 431 din PNRR, pune legislația în acord cu Decizia CCR nr. 297/2025 și cu hotărârea CJUE din cauza C-40/21, elimină fragmentarea legilor de integritate și digitalizează procedurile ANI prin platforma e-DAI.",
+      "realityCheck": "O mare parte din actualizările tehnice propuse sunt deja în vigoare prin Legea nr. 180/2026 (din 31 august 2026), însă acest proiect merge mult mai departe în direcția slăbirii integrității: elimină complet inclusiv fișa publică privind interesele financiare păstrată de legea în vigoare, scoate din sfera conflictului de interese toate actele normative locale (ex. PUG-uri, regulamente de urbanism/taxe), salvează de la nulitate actele organelor colegiale dacă votul viciat nu a schimbat majoritatea și permite inspectorilor ANI să anuleze discret interdicția de 3 ani sau să fie numiți prin transfer fără concurs timp de 3 ani.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Secretizare absolută a averilor și intereselor (Art. II pct. 2 și pct. 5): art. 2 alin. (4)-(5) și abrogarea art. 3 alin. (4)-(7) din Legea 176/2010 interzic orice publicare a declarațiilor — inclusiv ale candidaților la alegeri — și elimină fișa publică a intereselor financiare existentă în forma actuală a legii (introdusă prin Legea nr. 180/2026).",
+        "Scutire de conflict de interese pentru acte normative și lucrări edilitare locale (Art. V): noile alin. (1¹) și (1³) la art. 228 din Codul administrativ exclud din conflictul de interese orice act administrativ normativ local (PUG-uri, zonări, taxe locale) și votarea studiilor de fezabilitate/bugetelor pentru lucrări edilitare, cu excepții incomplete care nu acoperă profesiile liberale sau plusvaloarea imobiliară directă.",
+        "Salvarea actelor colegiale viciate și blocarea acțiunilor ANI (Art. II pct. 17-18): art. 23 alin. (1¹) din Legea 176/2010 înlătură nulitatea absolută a actelor adoptate de consilii/organe colegiale dacă exista majoritate și fără votul celui aflat în conflict de interese, iar alin. (2¹) condiționează acțiunea ANI de o notificare prealabilă a beneficiarului.",
+        "Îmblânzirea și posibila eliminare a interdicției de 3 ani (Art. II pct. 19-20): art. 25 alin. (2⁴)-(2⁶) permite reducerea interdicției cu până la 50% (față de legea actuală, adaugă -20% la impact sub 2 salarii minime) și chiar neaplicarea completă a interdicției, la latitudinea inspectorului, pentru conflicte de interese sub un salariu minim brut.",
+        "Vulnerabilizarea ANI prin angajări fără concurs (Art. IX): timp de 36 de luni, inspectorii de integritate pot fi numiți prin transfer din alte instituții publice fără concurs; în contrapondere, proiectul conține și câteva măsuri pozitive necuprinse încă în legea în vigoare, precum incompatibilitățile pentru administratorul public (art. 93¹ Legea 161/2003), pentru membrii Curții de Conturi (art. 99¹) și amenzile din sistemul PREVENT (art. 9¹ Legea 184/2016)."
+      ],
+      "blindSpotsCaught": "Proiectul conține mai multe capcane și erori majore ascunse în articolele finale și de trimitere: (1) Art. II pct. 23 (art. 29 alin. 6) trimite greșit la alin. (4) în loc de alin. (5) pentru nulitatea actelor încheiate cu încălcarea interdicției; (2) Art. II pct. 1 pct. 3 elimină tacit „consilierii de stat” ai Președintelui României din lista deponenților față de legea în vigoare; (3) Art. IX citează „O.U.G. nr. 57/209”, confundă Monitorul Oficial al Legii 144/2007 cu cel al Legii 176/2010 și trimite la art. 18 alin. (2) (concurs) în loc de art. 19 alin. (2) (condiții de numire); (4) contradicție internă între termenul de 30 de zile (Art. III pct. 14, art. 91 alin. 3) și cel de 90 de zile (Art. VI) pentru renunțarea la incompatibilități; (5) Art. VIII stabilea termen limită „31 august 2026”, deja consumat prin adoptarea Legii nr. 180/2026.",
+      "constitutionalityNote": "Multiple vulnerabilități raportat la art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): noțiunea nedefinită „incidente de integritate” (Art. X), interdicția extrem de vagă „legătură directă sau indirectă” sancționată cu revocarea membrilor CNI (art. 35² și 37 alin. 3 Legea 144/2007), trimiterea eronată de la art. 29 alin. (6) și contradicția de termene (30 vs. 90 de zile). Totodată, Art. X (aplicare exclusiv faptelor ulterioare) intră în tensiune cu art. 15 alin. (2) (retroactivitatea legii contravenționale mai favorabile), iar secretizarea absolută a declarațiilor (Art. II pct. 2 și 5) depășește testul de proporționalitate dintre art. 26 (viață privată) și art. 31 (dreptul la informație), dincolo de cerințele Deciziei CCR nr. 297/2025.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS) — e-DAI și PREVENT fiind sisteme administrative interne, nu servicii ale societății informaționale — și nici a Directivei (UE) 2018/958 privind profesiile reglementate. În schimb, vizează direct Jalonul 431 din PNRR (Regulamentul UE 2021/241), RGPD (Regulamentul UE 2016/679) și jurisprudența CJUE (cauza C-40/21 privind proporționalitatea interdicției de 3 ani și cauza C-184/20 privind publicitatea datelor). Deși întărește sistemul PREVENT în achizițiile publice (Legea 184/2016), eliminarea completă a transparenței publice și scutirea actelor normative/colegiale locale de sancțiunile conflictului de interese contravin standardelor europene anticorupție și riscă să afecteze evaluarea Comisiei Europene pe statul de drept și concurența loială la nivel local.",
+      "senatForm": {
+        "articleRef": "Art. V (art. 228 alin. 1¹ și 1³ Cod admin.)",
+        "proposalContent": "Se elimină alin. (1¹) și alin. (1³) propuse la art. 228 din OUG nr. 57/2019. Se menține exclusiv alin. (1²), privind actele emise fără marjă de apreciere și cu cuantum determinat legal.",
+        "argumentation": "Alin. (1³) scoate din sfera conflictului de interese orice act normativ local (PUG-uri, regulamente de urbanism sau taxe), permițând votarea de norme cu dedicație pentru interese proprii. Alin. (1¹) lasă neacoperite studiile edilitare cu impact imobiliar direct și profesiile liberale necuprinse în OUG 44/2008.",
+        "otherComments": "Recomandăm și eliminarea: (1) art. 23 alin. (1¹) din Legea 176/2010, care salvează de la nulitate actele organelor colegiale viciate de conflict de interese; (2) art. 25 alin. (2⁶), ce permite eliminarea interdicției; (3) art. IX, ce permite transferul inspectorilor ANI fără concurs 3 ani. Păstrați fișa publică din Legea 180/2026."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +182,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:53:55.204Z",
+      "replacedAt": "2026-11-30T16:10:04.323Z",
       "reasons": [
         "metoda"
       ]

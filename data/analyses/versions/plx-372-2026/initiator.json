@@ -2,7 +2,7 @@
   "billId": "PL-x 372/2026",
   "slug": "plx-372-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:04:50.959Z",
+  "updatedAt": "2026-11-30T19:08:39.708Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Furnizorii de internet și aplicații își numesc un „ghișeu” în UE pentru cererile de probe din dosarele penale",
     "summaryTlDr": "Este o transpunere obligatorie și în mare parte tehnică a unei directive UE, adoptată după termenul din 18 februarie 2026. Problemele sunt la sancțiuni: o amendă judiciară cu minim 100.000 lei, care poate lovi și un reprezentant persoană fizică, și o obligație de raportare către ANCOM pe care directiva nu o cere.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76811,
+      "sourceEndMarker": "SF-D6EF710C",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Reprezentanți obligatorii pentru firmele IT și telecom la cererile de probe penale din UE",
+      "verdictShort": "Legea transpune o directivă europeană obligatorie și necesară, dar introduce suprareglementare birocratică (gold-plating) și un regim de amenzi defectuos construit, cu praguri minime fixe care pot depăși plafonul legal pentru firmele mici.",
+      "initiatorClaim": "Guvernul și ANCOM susțin că proiectul doar transpune Directiva (UE) 2023/1544 pentru a crea un mecanism rapid și previzibil prin care autoritățile penale pot obține probe electronice de la furnizorii de servicii care activează în UE, declarând totodată în expunerea de motive că legea nu are niciun impact asupra drepturilor fundamentale sau mediului de afaceri.",
+      "realityCheck": "Pe lângă obligația europeană de bază, legea impune tuturor furnizorilor care oferă servicii în România și au desemnat un reprezentant în alt stat UE să notifice suplimentar și ANCOM în 30 de zile (inclusiv la orice modificare), sub sancțiunea amenzii. În plus, introduce amenzi judiciare de minimum 100.000 lei și până la 2% din cifra de afaceri mondială aplicate prin procedura sumară a art. 284 din Codul de procedură penală, fără a rezolva paradoxul firmelor mici la care 2% din cifra de afaceri este sub minimul amenzii, și mută toate procesele contra ANCOM exclusiv la București.",
+      "affectedGroups": [
+        "IT & AI",
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Paradox matematic și disproporționalitate la amenzi (Art. 15 alin. 2-3 și Art. 16 alin. 2): amenzile au un prag minim fix de 100.000 lei (amenda judiciară), respectiv 10.000 lei (amenda ANCOM), și un maxim de 2% din cifra de afaceri mondială. Pentru un IMM, un PFA sau un reprezentant legal persoană fizică cu venituri sub 5 milioane lei (respectiv 500.000 lei), minimul legal depășește efectiv maximul legal; iar firmele în primul an de activitate riscă amenzi judiciare între 100.000 și 200.000 lei.",
+        "Sancțiuni cvasi-penale uriașe aplicate prin procedură sumară (Art. 15 alin. 2 și Art. 17 alin. 2): nerespectarea unor obligații inclusiv vag formulate („obligația de a coopera” - art. 15 alin. 2 lit. c) se sancționează cu până la 2% din cifra de afaceri mondială prin procedura amenzii judiciare din art. 284 Cod procedură penală (gândită pentru amenzi de până la 5.000 lei, fără dublu grad de jurisdicție).",
+        "Suprareglementare (gold-plating) la notificarea ANCOM (Art. 8 alin. 6-7 și Art. 15 alin. 1 lit. d-e): deși Directiva creează un ghișeu unic de notificare în statul unde se află reprezentantul și publicarea datelor prin Rețeaua Judiciară Europeană (art. 11), România obligă orice furnizor din UE sau din afara UE care oferă servicii în România să trimită în 30 de zile către ANCOM dovada notificării din celălalt stat membru și a fiecărei modificări ulterioare, sub amenințarea unei amenzi de 10.000–100.000 lei.",
+        "Derogări procedurale defavorabile operatorilor (Art. 18 și Art. 20): prin derogare de la OG nr. 2/2001, plângerile împotriva amenzilor ANCOM se judecă exclusiv la judecătoria în a cărei rază se află sediul ANCOM (București), îngreunând apărarea firmelor din restul țării, iar termenul de prescripție a aplicării sancțiunilor crește de 6 ori, de la 6 luni la 3 ani."
+      ],
+      "blindSpotsCaught": "Capcana calendarului fix (Art. 10 alin. 1 raportat la Art. 8 alin. 3-4 și Art. 21): legea preia mecanic data din directivă — 18 august 2026 — ca termen-limită de desemnare și notificare, fără o dispoziție tranzitorie legată de intrarea în vigoare (30 de zile de la publicare) sau de adoptarea deciziei normative a ANCOM care stabilește formatul notificării (ce necesită consultare publică conform art. 135 din OUG 111/2011). În plus, Expunerea de motive (Secțiunea 3) bifează mecanic „nu se referă la acest subiect” la impactul asupra drepturilor fundamentale și asupra mediului de afaceri, ignorând obligațiile de fundamentare din Legea nr. 24/2000.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de Art. 1 alin. (5) și Art. 23 alin. (12) din Constituție (calitatea, claritatea și previzibilitatea legii): pragurile minime fixe de 100.000 lei și 10.000 lei intră în contradicție logică cu plafonul de 2% din cifra de afaceri pentru operatorii mici, iar fapta de „nerespectare a obligației de a coopera” (Art. 15 alin. 2 lit. c) este lipsită de criterii obiective. Aplicarea unei amenzi de până la 2% din cifra de afaceri mondială prin procedura sumară a art. 284 CPP (fără calea de atac a apelului) ridică probleme majore de acces liber la justiție și drept la apărare (Art. 21 și Art. 24), iar concentrarea tuturor plângerilor contravenționale la judecătoria sediului ANCOM (Art. 18) afectează proporționalitatea accesului la instanță.",
+      "euLawNote": "Proiectul transpune Directiva (UE) 2023/1544 (termen de transpunere 18 februarie 2026) și se corelează cu Regulamentul (UE) 2023/1543. Totuși, obligația suplimentară din Art. 8 alin. (6)-(7) impusă furnizorilor stabiliți în alte state membre care au notificat deja autoritatea centrală din alt stat UE reprezintă gold-plating contrar obiectivului de armonizare al pieței unice (dublând portalul Rețelei Judiciare Europene de la Art. 11) și, fiind o cerință națională nouă asupra serviciilor societății informaționale neimpusă de directivă, poate ridica probleme de notificare în temeiul Directivei (UE) 2015/1535 (TRIS). Directiva (UE) 2018/958 nu este direct incidentă (nu reglementează profesii reglementate), însă principiul proporționalității din dreptul UE (Art. 49 alin. 3 Carta DFUE) este tensionat de pragul minim fix de 100.000 lei.",
+      "senatForm": {
+        "articleRef": "Art. 8 alin. (6)-(7) și Art. 15 alin. (2)-(3)",
+        "proposalContent": "Abrogarea art. 8 alin. (6)-(7) și art. 15 alin. (1) lit. d)-e) (dubla notificare la ANCOM). La art. 15 alin. (2)-(3) și art. 16 alin. (2), plafonarea amenzii la max. 2% din cifra de afaceri (eliminând pragul minim fix care depășește maximul la IMM-uri), clarificarea noțiunii de «cooperare» și garantarea căii de atac depline.",
+        "argumentation": "Art. 8 alin. (6)-(7) impune suprareglementare contrară Directivei (UE) 2023/1544, dublând portalul Rețelei Judiciare Europene. Pragurile fixe de 100.000/10.000 lei depășesc matematic maximul de 2% la IMM-uri (încălcând art. 1 alin. 5 Constituție), iar amenda de 2% prin procedura sumară a art. 284 CPP restrânge accesul la justiție (art. 21).",
+        "otherComments": "Solicităm și corelarea termenului fix din art. 10 alin. (1) (18 august 2026) cu data adoptării deciziei ANCOM de la art. 8 alin. (3), pentru a evita sancționarea retroactivă, precum și eliminarea derogării de la art. 18 (care obligă toate firmele din țară să conteste amenzile doar la judecătoria sediului ANCOM din București)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +173,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:04:50.959Z",
+      "replacedAt": "2026-11-30T19:08:39.708Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 562/2026",
   "slug": "plx-562-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:38:56.134Z",
+  "updatedAt": "2026-11-30T20:15:57.458Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "6050dd00346cb13e"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Facturi în lei la cursul BNR, fără adaos, pentru contractele în euro",
     "summaryTlDr": "Lege utilă pentru cine plătește leasing, avans la apartament sau abonamente cu preț în euro, pentru că interzice adaosul peste cursul BNR. Redactarea are însă găuri care o pot goli de efect: nu prevede nicio amendă, excepția «cu acordul expres al consumatorului» poate intra în contractul-tip, iar regula tranzitorie e lipită greșit în ordonanță.",
@@ -39,9 +39,9 @@
     "realityCheck": "Pentru contractele cu preț în valută, factura către consumator trebuie emisă în lei, la cursul BNR din ziua lucrătoare anterioară, fără niciun adaos. Contractele în curs trebuie aliniate în 90 de zile, altfel regula li se aplică de drept. Câștigul real apare în leasing, la dezvoltatorii imobiliari și la dealerii auto care facturează la cursuri proprii sau la «BNR + x%». Costul de conversie nu dispare însă: se mută în preț sau, prin excepția cu «acord expres», în spreadul băncii consumatorului. Ratele la creditele bancare, pentru care de regulă nu se emit facturi, rămân practic în afara regulii, iar lipsa unei amenzi lasă aplicarea pe seama instanțelor.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Șoferi & Auto",
-      "Proprietari & Imobiliare",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Contabili & Fiscalitate",
+      "Șoferi & Auto"
     ],
     "senatForm": {
       "articleRef": "Art. unic pct. 1, art. 18^1 alin. (3) și (5)",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 74202,
+      "sourceEndMarker": "SF-043F71B2",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Facturare obligatorie în lei la cursul BNR, fără marjă, pentru contractele în valută",
+      "verdictShort": "Intenția de a elimina adaosurile ascunse la cursul valutar este legitimă, dar proiectul este redactat defectuos: uită să prevadă amenzi, impune o birocrație inutilă pentru contractele vechi și ignoră faptul că firmele nu pot cumpăra valută la cursul BNR.",
+      "initiatorClaim": "Inițiatorii susțin că elimină costurile ascunse aplicate unilateral de profesioniști (în special în leasing, abonamente și servicii financiare) atunci când prețul este în euro, dar factura se emite în lei la un curs umflat. Ei afirmă că măsura aduce transparență fără impact bugetar, sub controlul ANPC.",
+      "realityCheck": "În practică, proiectul nu modifică art. 50 din OG nr. 21/1992, deci ANPC nu primește o bază expresă pentru a da amenzi pentru încălcarea noilor reguli. În plus, interzicerea totală a oricărei marje față de cursul BNR (care este un curs mediu, nu unul la care băncile vând valută) va împinge companiile să își mărească prețurile de bază sau să folosească excepția de la art. 18¹ alin. (5) prin clauze de „acord expres”, în timp ce art. 70 creează o obligație masivă și inutilă de a semna acte adiționale pentru toate contractele în derulare în 90 de zile.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Șoferi & Auto",
+        "Proprietari & Imobiliare"
+      ],
+      "keyFindings": [
+        "Lege „fără dinți”: proiectul introduce art. 18¹ și art. 70 în OG nr. 21/1992, dar omite să modifice art. 50 din aceeași ordonanță (unde sunt listate contravențiile), astfel încât nerespectarea noilor obligații nu este sancționată contravențional direct.",
+        "Birocrație inutilă și aplicare forțată pe contractele vechi (art. 70): obligă toți comercianții să modifice prin act adițional contractele în derulare în 90 de zile, deși alin. (4) prevede oricum că noile reguli se aplică „de drept” dacă nu se face act adițional.",
+        "Efect economic de bumerang (art. 18¹ alin. 2–3): cursul BNR este un curs de referință, nu unul de tranzacționare interbancară; interzicerea absolută a marjei de conversie forțează firmele de leasing sau telecom cu costuri în valută fie să suporte pierderi pe contractele vechi, fie să scumpească prețurile de bază.",
+        "Lacună pentru valutele necotate și portiță de ocolire (art. 18¹ alin. 2 și 5): textul nu prevede cum se face conversia pentru monede străine necotate de BNR, iar alin. (5) permite facturarea și plata direct în valută „cu acordul expres al consumatorului” acolo unde legea o permite."
+      ],
+      "blindSpotsCaught": "Trei erori tehnice majore au scăpat inițiatorilor: (1) lipsa corelării cu art. 50 din OG 21/1992 lasă ANPC fără sancțiune expresă; (2) art. 70 (o normă tranzitorie) este introdus permanent în corpul OG 21/1992 în loc să fie Art. II al legii de completare, făcând ca trimiterea la „intrarea în vigoare a prezentei legi” să devină juridic ambiguă; (3) formula de adoptare invocă eronat art. 76 alin. (1) din Constituție (lege organică), deși protecția consumatorilor ține de legea ordinară (alin. 2).",
+      "constitutionalityNote": "Proiectul prezintă vicii serioase față de art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): folosește termeni neunitari („profesioniști” în art. 18¹, „comercianții” în art. 70, deși OG 21/1992 folosește „operatori economici”), introduce o normă tranzitorie cu trimitere ambiguă în corpul ordonanței de bază și lasă neacoperite valutele necotate de BNR. Modificarea forțată prin art. 70 a echilibrului economic al contractelor aflate în derulare (eliminând marja de curs convenită în leasing sau servicii) ridică riscuri de neconstituționalitate și prin prisma libertății economice (art. 45), a dreptului de proprietate (art. 44) și a securității juridice (art. 15 alin. 2 raportat la efectele contractelor în curs). În plus, calificarea ca lege organică (art. 76 alin. 1) este eronată.",
+      "euLawNote": "Directiva (UE) 2018/958 privind testul de proporționalitate nu este direct aplicabilă, nefiind vizate profesii reglementate, iar Directiva (UE) 2015/1535 (TRIS) nu impune notificare pentru reguli generale de facturare B2C, deși efectul asupra furnizorilor transfrontalieri de servicii digitale exprimate în euro trebuie analizat. Totuși, obligarea emiterii facturii exclusiv în lei (art. 18¹ alin. 1) trebuie corelată cu art. 230 din Directiva 2006/112/CE privind TVA (care permite facturarea în orice monedă, cu exprimarea TVA în moneda națională), iar interdicția absolută a recuperării costului real de schimb bancar poate ridica probleme de proporționalitate în raport cu libertatea de a desfășura o activitate comercială (art. 16 Carta DFUE) și libera prestare a serviciilor în Piața Unică (art. 56 TFUE).",
+      "senatForm": {
+        "articleRef": "Articol unic, pct. 1 și 2 (art. 18¹ și art. 70)",
+        "proposalContent": "Se mută art. 70 ca Art. II al legii, eliminând obligația actelor adiționale în 90 de zile, aplicând norma contractelor noi și prin simplă notificare celor în curs. La art. 18¹ se înlocuiește «profesioniști» cu «operatori economici», se reglementează valutele necotate BNR și se completează art. 50 din OG 21/1992 cu sancțiunea aplicabilă.",
+        "argumentation": "Proiectul omite modificarea art. 50 din OG 21/1992, lăsând norma fără sancțiune ANPC. Introducerea art. 70 în OG 21/1992 încalcă tehnica legislativă (Legea 24/2000), iar obligarea la acte adiționale în 90 de zile produce birocrație inutilă (alin. 4 impune oricum aplicarea de drept) și afectează securitatea contractelor aflate în derulare.",
+        "otherComments": "Formula de adoptare invocă eronat art. 76 alin. (1) din Constituție (lege organică), deși materia ține de legea ordinară (alin. 2). De asemenea, întrucât cursul BNR nu este un curs real de tranzacționare bancară, interdicția totală a marjei ar putea determina creșterea prețurilor de bază sau pierderi pe contractele de leasing în derulare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +177,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:38:56.134Z",
+      "replacedAt": "2026-11-30T20:15:57.458Z",
       "reasons": [
         "reluare"
       ]

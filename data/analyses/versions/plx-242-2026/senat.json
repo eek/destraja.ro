@@ -2,7 +2,7 @@
   "billId": "PL-x 242/2026",
   "slug": "plx-242-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T16:20:49.699Z",
+  "updatedAt": "2026-11-30T18:54:19.384Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,15 +31,15 @@
     "key": "d80bef898f164f68"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Stațiile de încărcare pentru mașini electrice: cine răspunde și ce amenzi riscă operatorii",
     "summaryTlDr": "Lege tehnică și întârziată, care stabilește în sfârșit cine răspunde în România de stațiile de încărcare și de hidrogen cerute de UE. E utilă pentru șoferi, dar capitolul de amenzi e scris neglijent și amânat fără termen.",
     "initiatorClaim": "Guvernul spune că România trebuie să aplice urgent Regulamentul (UE) 2023/1804, în vigoare din aprilie 2024, ca să evite o procedură de infringement și să poată accesa fonduri europene. Legea 34/2017 ar fi depășită și trebuie înlocuită cu un cadru instituțional nou.",
     "realityCheck": "Ordonanța nu stabilește ținte naționale proprii și nici bani. Împarte sarcinile Regulamentului între ministere și companii de stat, repetă (uneori greșit) obligațiile operatorilor și adaugă amenzi de 5.000–40.000 lei. Amenzile sunt însă suspendate până la o HG fără termen, iar regimul lor e prost scris: aceeași faptă are două plaje de amendă, contravenientul nu e numit, iar controlul se împarte între ANPC și ANAF după cum clientul e persoană fizică sau juridică.",
     "affectedGroups": [
-      "Șoferi & Auto",
       "IMM & Antreprenori",
+      "Șoferi & Auto",
       "Agricultură & Mediu",
       "IT & AI"
     ],
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79911,
+      "sourceEndMarker": "SF-2EFCB193",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Cadrul instituțional și amenzile pentru stațiile de încărcare electrică și combustibili alternativi (AFIR)",
+      "verdictShort": "O lege tehnică necesară pentru aplicarea regulamentului european privind stațiile electrice și pe hidrogen, dar adoptată tacit de Senat cu erori grave de redactare. Textul sancționează de două ori aceeași faptă cu amenzi diferite, cere cabluri electrice la stațiile de hidrogen și amână sancțiunile pe termen nedefinit.",
+      "initiatorClaim": "Guvernul susține că OUG nr. 4/2026 creează urgent cadrul instituțional, desemnează autoritățile competente și instituie sancțiuni pentru aplicarea Regulamentului (UE) 2023/1804 (AFIR), pentru a evita procedura de infringement și a atrage fonduri europene.",
+      "realityCheck": "Pe fond, actul abrogă vechea Lege nr. 34/2017 (rămasă cu ținte depășite din 2020–2025 și fără sancțiuni proprii) și împarte atribuțiile între ministere, ANRE, CNAIR, ICI București, ANPC și ANAF. În realitate însă, urgența este contrazisă de art. 12 alin. (4), care amână intrarea în vigoare a amenzilor până la 30 de zile după adoptarea unui viitor HG cu termen incert, iar textul conține suprapuneri de amenzi și obligații imposibile prin copy-paste.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Șoferi & Auto",
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Dublă sancționare contradictorie (Art. 10 alin. 1 lit. a și lit. e): nerespectarea art. 7 din Regulamentul (UE) 2023/1804 este sancționată simultan cu amendă de 10.000–15.000 lei (lit. a) și de 7.000–20.000 lei (lit. e), lăsând alegerea plafonului la discreția ANPC/ANAF.",
+        "Obligație fizic imposibilă prin eroare de redactare (Art. 9 alin. 2): operatorii stațiilor de realimentare cu hidrogen sunt obligați să monteze «cablu fix de reîncărcare» pentru puncte cu curent continuu și să respecte articolul destinat stațiilor electrice (art. 5 AFIR).",
+        "Amenzi amânate pe termen incert (Art. 12 alin. 2 și 4): deși OUG invocă urgența extraordinară și abrogă Legea nr. 34/2017 în 30 de zile (alin. 1), regimul contravențional intră în vigoare abia la 30 de zile după adoptarea prin HG a Cadrului național de politică, care depinde de finalizarea evaluării de mediu (fără termen-limită).",
+        "Împărțire neclară a controlului și extindere birocratică (Art. 10 alin. 2–3 și Art. 12 alin. 5): ANPC sancționează relația cu persoanele fizice, iar ANAF pe cea cu «consumatorii persoane juridice» (fără a acoperi clar încălcările fără relație directă cu un utilizator final, ex. relația cu furnizorii de mobilitate), în timp ce toate instituțiile vizate au 90 de zile să inițieze modificări de organigramă și personal."
+      ],
+      "blindSpotsCaught": "În Art. 9 alin. (1) lit. k), operatorii sunt obligați să pună la dispoziție gratuit «date statistice și dinamice» (eroare de traducere/redactare pentru «date statice și dinamice» din art. 20 alin. 2 AFIR), obligație care nici nu este sancționată la art. 10. Totodată, Art. 7 alin. (16) desemnează ICI București drept unic registru de coduri (IDRO) fără a clarifica dacă înregistrarea e gratuită sau contra cost, iar Art. 6 alin. (2) face trimitere circulară la «alin. (2)» în loc de «alin. (1)».",
+      "constitutionalityNote": "Textul prezintă vulnerabilități clare față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii): sancționarea aceleiași fapte (art. 7 AFIR) cu două plafoane diferite de amendă în art. 10 alin. (1) lit. a) și e), obligațiile imposibile pentru stațiile de hidrogen din art. 9 alin. (2) și condiționarea intrării în vigoare a sancțiunilor de un HG viitor fără termen fix (art. 12 alin. 4). În plus, invocarea «situației extraordinare» (art. 115 alin. 4) la aproape doi ani de la aplicarea Regulamentului UE, combinată cu amânarea sancțiunilor și adoptarea tacită la Senat (art. 115 alin. 5), slăbește justificarea urgenței.",
+      "euLawNote": "Proiectul pune în aplicare Regulamentul (UE) 2023/1804 (direct aplicabil din 13 aprilie 2024) și abrogă justificat Legea nr. 34/2017 (care transpunea Directiva 2014/94/UE, abrogată). Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și, ca măsură de aplicare a unui regulament UE, este în principiu exceptat de la notificarea TRIS (Directiva 2015/1535), însă cerințele naționale defectuoase (art. 9 alin. 2) riscă bariere tehnice neconforme, iar amânarea sine die a sancțiunilor (art. 12 alin. 4) și nesancționarea nefurnizării datelor din art. 20 alin. (2) afectează obligația de sancțiuni eficace din art. 26 AFIR.",
+      "senatForm": {
+        "articleRef": "Art. 10 alin. (1) lit. a) și e) din OUG 4/2026",
+        "proposalContent": "La art. 10 alin. (1), lit. a) și e) se modifică astfel: „a) nerespectarea prevederilor art. 5 alin. (1) și (2) din Regulamentul (UE) 2023/1804, cu amendă de la 10.000 lei la 15.000 lei;” și „e) nerespectarea prevederilor art. 5 alin. (10) și art. 7 din Regulamentul (UE) 2023/1804, cu amendă de la 7.000 lei la 20.000 lei;”.",
+        "argumentation": "Forma actuală sancționează nerespectarea art. 7 din Regulamentul (UE) 2023/1804 de două ori, cu plafoane diferite de amendă (10.000-15.000 lei la lit. a și 7.000-20.000 lei la lit. e). Această suprapunere încalcă art. 1 alin. (5) din Constituție privind claritatea legii și lasă sancțiunea la discreția agenților ANPC și ANAF.",
+        "otherComments": "Se impun și alte corecții: eliminarea obligației absurde ca stațiile de hidrogen să aibă cablu fix de curent continuu (art. 9 alin. 2), corectarea trimiterii din art. 6 alin. (2) și stabilirea unui termen fix pentru intrarea în vigoare a sancțiunilor (art. 12 alin. 4), acum condiționată de un HG viitor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +180,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:20:49.699Z",
+      "replacedAt": "2026-11-30T18:54:19.384Z",
       "reasons": [
         "metoda"
       ]

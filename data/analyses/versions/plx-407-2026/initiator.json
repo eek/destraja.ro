@@ -2,7 +2,7 @@
   "billId": "PL-x 407/2026",
   "slug": "plx-407-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:36:46.699Z",
+  "updatedAt": "2026-11-30T18:59:27.765Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "528c86f0d032b7d0"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Autoritatea activelor statului: bani de la buget pentru bunurile sancționate, buget «estimat» și firme noi de stat",
     "summaryTlDr": "Ordonanța e în vigoare din 21 aprilie 2026. Rezolvă o problemă reală: cine plătește paza bunurilor înghețate prin sancțiuni internaționale. Odată cu ea vin însă o derogare permanentă de la o regulă de prudență bugetară și o abilitare vagă și prost redactată pentru firme noi de stat, fără cifre și fără analiză de ajutor de stat.",
@@ -39,8 +39,8 @@
     "realityCheck": "Toate modificările se aplică deja. Personalul e declarat funcționari publici și contractuali. Statul plătește integral administrarea bunurilor sancționate și participarea la înființarea de societăți. Banii din vânzarea bunurilor sancționate stau într-un cont blocat, fără dobândă. AAAS își planifică veniturile «la nivelul estimat», fără plafon și fără criterii. Lărgirea art. 3 alin. (1) extinde automat, prin art. 3 alin. (3¹), conturile scutite de executare silită. Noua lit. h) e incompletă gramatical și nu spune după ce criterii înființează statul firme.",
     "affectedGroups": [
       "IMM & Antreprenori",
-      "Justiție & Drepturi Civile",
       "Toți cetățenii",
+      "Justiție & Drepturi Civile",
       "Angajați & HR"
     ],
     "senatForm": {
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 88127,
+      "sourceEndMarker": "SF-1E694ED9",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "AAAS primește derogare bugetară permanentă și undă verde să propună firme de stat finanțate de la buget",
+      "verdictShort": "Sub pretextul urgent al administrării bunurilor supuse sancțiunilor internaționale, Guvernul strecoară în lege un cec în alb pentru înființarea și finanțarea funcționării unor firme de stat prin simplă HG și o derogare permanentă de la disciplina bugetară, fără fișă financiară și fără avizul Consiliului Concurenței.",
+      "initiatorClaim": "Guvernul susține că modificarea OUG nr. 23/2004 este urgentă pentru ca AAAS să poată administra și valorifica bunurile supuse sancțiunilor internaționale (având conturile proprii poprite), pentru a debloca aprobarea bugetului instituției și pentru a permite intervenția statului în sectoare economice strategice.",
+      "realityCheck": "Pe lângă măsurile tehnice necesare pentru aplicarea sancțiunilor internaționale și actualizarea statutului personalului, OUG nr. 30/2026 instituie o derogare permanentă de la regula prudenței bugetare (art. 28^2 din Legea nr. 500/2002) pentru a neutraliza măsurile Curții de Conturi și permite finanțarea de la bugetul de stat a înființării și funcționării de societăți comerciale aprobate prin HG, omițând din textul legii toate limitele promise în expunerea de motive (sectoare strategice, guvernanță corporativă). În plus, prin mutarea acestor cheltuieli la art. 3 alin. (1), fondurile aferente devin automat insesizabile în fața creditorilor AAAS conform art. 3 alin. (3^1) în vigoare.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. unic pct. 5 (art. 5 lit. h din OUG nr. 23/2004): Permite finanțarea de la bugetul de stat atât a înființării, cât și a «funcționării» unor societăți comerciale aprobate prin simplă HG, fără să introducă în lege garanțiile din expunerea de motive (sectoare strategice, absența pieței private, aplicarea OUG nr. 109/2011) și cu un viciu de redactare («poate propune... precum și la dobândirea»).",
+        "Art. unic pct. 3 (art. 3 alin. 3^2 din OUG nr. 23/2004): Instituie o derogare permanentă de la art. 28^2 din Legea nr. 500/2002 (care plafonează bugetarea veniturilor proprii când gradul de realizare este sub 97%), ocolind pe cale legislativă măsurile dispuse de Curtea de Conturi pentru anii 2021–2023.",
+        "Art. unic pct. 2 (art. 3 alin. 1) coroborat cu art. 3 alin. (3^1) în vigoare: Trece integral pe bugetul de stat cheltuielile pentru bunurile sancționate și participarea la înființarea de societăți, fără fișă financiară (tabelul din expunerea de motive este gol) și scoțând automat aceste conturi de sub executarea silită a creditorilor AAAS.",
+        "Art. unic pct. 5 (art. 5 lit. f) și pct. 4 (art. 4 alin. 4): Extinde administrarea bunurilor statului în baza unor vagi «acte juridice» (față de «acte normative» din expunerea de motive) și prevede că sumele din valorificarea bunurilor supuse sancțiunilor internaționale, virate în contul 50.85.03, nu sunt purtătoare de dobândă."
+      ],
+      "blindSpotsCaught": "Există o ruptură clară între Expunerea de motive și textul efectiv al ordonanței: Expunerea de motive promite că noile societăți vor opera doar în sectoare strategice și sub regimul OUG nr. 109/2011, dar art. 5 lit. h) nu preia nicio astfel de limită, iar la art. 5 lit. f) «acte normative» devine «acte juridice». Totodată, corelarea tacită dintre noul art. 3 alin. (1) și art. 3 alin. (3^1) în vigoare extinde imunitatea la executare silită asupra fondurilor pentru noi societăți comerciale, în timp ce impactul concurențial și fișa financiară lipsesc complet.",
+      "constitutionalityNote": "Probleme serioase pe trei direcții: (1) Art. 115 alin. (4) — lipsa justificării situației extraordinare pentru măsuri permanente structurale (derogarea de la Legea finanțelor publice și înființarea de firme prin HG), în timp ce termenul de 120 de zile din OUG nr. 135/2024 invocat ca urgență era oricum depășit; (2) Art. 138 alin. (5) — instituirea de noi cheltuieli de la bugetul de stat fără stabilirea sursei reale și fără fișa financiară cerută de art. 15 din Legea nr. 500/2002; (3) Art. 1 alin. (5) — lipsă de claritate și previzibilitate la art. 5 lit. f) («acte juridice») și lit. h) (dezacord sintactic și lipsa criteriilor legale pentru constituirea și finanțarea societăților prin HG).",
+      "euLawNote": "Risc major pe dreptul concurenței și ajutorul de stat (art. 107–108 TFUE): art. 5 lit. h) permite finanțarea de la bugetul de stat inclusiv a «funcționării» unor societăți comerciale prin simplă HG, fără testul operatorului economic privat și fără avizul Consiliului Concurenței (declarat eronat «nu este cazul» în expunerea de motive) sau notificarea Comisiei Europene. Contul special pentru activele sancționate (art. 4 alin. 4) susține aplicarea sancțiunilor UE, însă lipsa totală a dobânzii poate ridica obiecții de proporționalitate (art. 17 Carta UE) dacă sancțiunile sunt anulate sau ridicate. Nu intră sub incidența Directivei (UE) 2015/1535 (TRIS) sau a Directivei (UE) 2018/958 (profesii reglementate).",
+      "senatForm": {
+        "articleRef": "Art. unic, pct. 5 (art. 5 lit. h OUG 23/2004)",
+        "proposalContent": "h) poate propune ministerului de resort constituirea de societăți în sectoare strategice, cu avizul Consiliului Concurenței și respectarea normelor privind ajutorul de stat și guvernanța corporativă (OUG nr. 109/2011). Aportul statului la capital se aprobă prin HG; se elimină finanțarea de la bugetul de stat a funcționării curente a societăților.",
+        "argumentation": "Textul actual are vicii de redactare («precum și la dobândirea»), omite garanțiile din expunerea de motive (sectoare strategice, OUG 109/2011) și permite finanțarea funcționării societăților comerciale de la buget prin simplă HG, fără avizul Consiliului Concurenței, generând riscuri de ajutor de stat ilegal (art. 107 TFUE) și cheltuieli necontrolate.",
+        "otherComments": "Solicităm și corelarea art. 5 lit. f) cu expunerea de motive (înlocuirea «acte juridice» cu «acte normative»), prezentarea fișei financiare obligatorii (art. 15 Legea 500/2002) și limitarea în timp a derogării de la art. 28^2 din Legea 500/2002, pentru a nu permanentiza ocolirea disciplinei bugetare și a măsurilor Curții de Conturi."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +176,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:36:46.699Z",
+      "replacedAt": "2026-11-30T18:59:27.765Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 369/2026",
   "slug": "plx-369-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:51:00.846Z",
+  "updatedAt": "2026-11-30T19:24:38.435Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "12 euro pe familie de albine pentru apicultori, în fiecare an din 2026–2028",
     "summaryTlDr": "Este un sprijin util și fără capcane pentru cetățeni, dar textul e scris în grabă: nu spune dacă plafonul de 93,5 milioane lei e pe an sau pe trei ani și nici ce se întâmplă când banii nu ajung. În plus, trimite la un regulament UE expirat, iar banii depind în întregime de aprobarea Comisiei Europene.",
@@ -52,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 69574,
+      "sourceEndMarker": "SF-D822C2B7",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Ajutor de stat de 12 euro/stup pentru apicultori (2026–2028), cu lacune juridice și risc de blocaj la Bruxelles",
+      "verdictShort": "Intenția de a sprijini apicultorii este legitimă și fără sarcini noi pentru cetățeni, însă textul are defecte serioase de tehnică legislativă și de compatibilitate cu normele UE privind ajutoarele de stat. Fără corecturi, schema riscă să fie blocată la Comisia Europeană sau să genereze inechități prin plafonul neclar și excluderea noilor apicultori.",
+      "initiatorClaim": "Inițiatorii susțin că apicultorii suferă din cauza mortalității albinelor, secetei, importurilor ieftine extracomunitare și a lipsei finanțării prin PNS pentru hrana albinelor, propunând un sprijin predictibil pentru menținerea stupinelor, modernizare și creșterea competitivității.",
+      "realityCheck": "În realitate, legea nu impune cheltuirea banilor pe hrană sau investiții, ci instituie o plată forfetară de 12 euro/familie pe 3 ani (2026–2028), nu pe „cel puțin 5 ani” cum se afirmă în expunerea de motive. Plafonul de 93,5 milioane lei nu precizează dacă este anual sau total pe 3 ani, nu ajunge pentru cele 2,38 milioane de familii menționate de inițiatori (ar acoperi ~1,53 mil. familii/an) și nu prevede o regulă de reducere proporțională, iar eligibilitatea este înghețată la situația din 31 decembrie 2025.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Plafon bugetar ambiguu și insuficient (Art. 8 și Art. 9): se acordă 12 euro/familie (61,08 lei la cursul fix de 5,09 lei/euro din 17.02.2026), cu limita de 93.501,94 mii lei, fără a preciza dacă suma e anuală sau pe toți cei 3 ani, dacă e plafon global al schemei și cum se împart banii în caz de suprasubscriere.",
+        "Excluderea noilor intrați pe piață (Art. 5 lit. b): obligativitatea deținerii familiilor de albine la 31 decembrie 2025 exclude automat toți apicultorii care își înființează stupine în 2026, 2027 sau 2028 și nu clarifică dacă plata se raportează la efectivul din 2025 sau la cel anual.",
+        "Risc major de respingere ca ajutor de stat incompatibil (Art. 7 și Art. 11): legea acordă sprijinul forfetar „pentru producția autohtonă” (fără a defini costuri eligibile) și permite cumulul nelimitat cu alte forme de sprijin (cu o eroare de redactare la trimiterea „art. I” în loc de „art. 1”).",
+        "Imunitate la poprire și mecanism neclar de modificare (Art. 6 și Art. 13 alin. 2): sumele sunt scoase de sub executarea silită prin poprire, iar eventualele condiții diferite impuse de Comisia Europeană ar modifica schema fără a se preciza prin ce tip de act normativ."
+      ],
+      "blindSpotsCaught": "Proiectul citează acte europene abrogate sau eronate: Art. 4 lit. d) face trimitere la Regulamentul (UE) nr. 702/2014, abrogat și înlocuit încă din 2023 de Regulamentul (UE) 2022/2472, iar Art. 2 invocă Orientările UE privind ajutoarele de stat în agricultură pentru „perioada 2026-2029” (cadrul aplicabil fiind Orientările 2023–2027). În plus, în timp ce Expunerea de motive promite implicarea Direcțiilor Agricole Județene și programe pe minimum 5 ani, textul legii implică exclusiv APIA (Art. 12) și limitează schema la 3 ani (Art. 1 și Art. 7).",
+      "constitutionalityNote": "Există vulnerabilități privind art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii), din cauza ambiguității plafonului din art. 8, a lipsei mecanismului de ajustare în caz de depășire a bugetului și a normei vagi din art. 13 alin. (2) privind modificarea legii după decizia Comisiei Europene (cu impact și asupra art. 61 alin. 1 – rolul Parlamentului). De asemenea, art. 10 indică doar generic „bugetul de stat, prin bugetul MADR”, riscând critici pe art. 138 alin. (5) privind stabilirea concretă a sursei de finanțare, iar pragul fix din art. 5 lit. b) (31 decembrie 2025) ridică întrebări pe art. 16 (egalitatea în drepturi) față de noii apicultori.",
+      "euLawNote": "Art. 2 condiționează corect aplicarea de autorizarea Comisiei Europene (art. 108 alin. 3 TFUE), dar conținutul schemei riscă obiecții serioase pe art. 107 TFUE: o plată anuală forfetară per stup fără costuri eligibile concrete seamănă cu un ajutor de exploatare, în principiu incompatibil cu piața internă; sintagma „pentru producția autohtonă” (art. 7) poate intra în conflict cu libera circulație a mărfurilor (art. 34 TFUE); cumulul nelimitat din art. 11 ignoră interdicția dublei finanțări; iar trimiterea la Regulamentul (UE) 702/2014 este perimată. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Art. 4, Art. 5, Art. 8 și Art. 11",
+        "proposalContent": "Art. 4 lit. d): se actualizează trimiterea la Regulamentul (UE) 2022/2472. Art. 5 lit. b): se permite eligibilitatea anuală a noilor apicultori. Art. 8: se clarifică dacă plafonul de 93.501,94 mii lei este anual sau pe 3 ani și mecanismul de reducere proporțională. Art. 11: se corectează „art. 1” și se interzice dubla finanțare conform normelor UE.",
+        "argumentation": "Fără aceste corecții, schema riscă respingerea de către Comisia Europeană (art. 107 TFUE) din cauza trimiterii la un regulament UE abrogat și a cumulului nelimitat. Totodată, ambiguitatea plafonului încalcă claritatea legii (art. 1 alin. 5 Constituție), iar data fixă 31.12.2025 discriminează apicultorii care intră în sector în 2026–2028.",
+        "otherComments": "Se impune eliminarea sintagmei „pentru producția autohtonă” (art. 7), definirea costurilor eligibile în lege pentru a evita calificarea ca ajutor de exploatare incompatibil cu piața internă, indicarea sursei bugetare concrete (art. 138 alin. 5 Constituție) și clarificarea procedurii de modificare a legii după decizia Comisiei Europene (art. 13 alin. 2)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +168,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:51:00.846Z",
+      "replacedAt": "2026-11-30T19:24:38.435Z",
       "reasons": [
         "reluare"
       ]

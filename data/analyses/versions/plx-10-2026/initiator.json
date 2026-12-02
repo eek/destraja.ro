@@ -2,7 +2,7 @@
   "billId": "PL-x 10/2026",
   "slug": "plx-10-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:48:00.356Z",
+  "updatedAt": "2026-11-30T20:25:49.876Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "c0d54a117ec20c16"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Terenul de sub casele construite înainte de 1990 poate fi cerut și fără cetățenie română",
     "summaryTlDr": "Corectură utilă și îngustă: confirmă că terenul de sub casele vechi poate fi cerut și de proprietarii care nu sunt cetățeni români. Riscul e în formulare, pentru că „orice persoană interesată” spune mai mult decât voiau inițiatorii.",
@@ -39,8 +39,8 @@
     "realityCheck": "Proiectul păstrează neschimbat textul actual al art. 48, care devine alin. (1), și adaugă un alin. (2). Potrivit acestuia, pentru terenurile de la art. 27 alin. (2³) cererea poate fi făcută de „orice persoană interesată”. Textul nu spune că e vorba de proprietarii construcțiilor, cum afirmă expunerea de motive. Nu spune nici dacă derogarea înlătură termenul și procedura din art. 9 alin. (3)-(9), la care trimite alin. (1). Dobândirea efectivă a terenului de către străini rămâne supusă art. 44 alin. (2) din Constituție și Legii nr. 312/2005, pe care proiectul nu le înlătură.",
     "affectedGroups": [
       "Proprietari & Imobiliare",
-      "Agricultură & Mediu",
-      "Justiție & Drepturi Civile"
+      "Justiție & Drepturi Civile",
+      "Agricultură & Mediu"
     ],
     "senatForm": {
       "articleRef": "Art. unic – art. 48 alin. (2) din Legea 18/1991",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 86851,
+      "sourceEndMarker": "SF-C4E1A54D",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Terenurile de sub casele vechi, deschise „oricărei persoane interesate”, dar cu vicii de neconstituționalitate",
+      "verdictShort": "Intenția de a debloca emiterea titlurilor de proprietate pentru terenurile aferente caselor construite înainte de 1990 este legitimă, dar redactarea este periculos de vagă și vulnerabilă la CCR. Formula „orice persoană interesată” și adoptarea ca lege ordinară ignoră limitele constituționale privind dobândirea terenurilor de către cetățenii străini.",
+      "initiatorClaim": "Inițiatorii susțin că vor să coreleze art. 48 cu art. 27 alin. (2³) din Legea nr. 18/1991, pentru a opri practica neunitară a comisiilor locale care resping cererile de atribuire a terenurilor aferente caselor vechi (curte și grădină) formulate de proprietari care nu au cetățenie română.",
+      "realityCheck": "În prezent, art. 48 permite doar cetățenilor români din străinătate și foștilor cetățeni care și-au redobândit cetățenia să ceară reconstituirea pentru terenuri agricole și forestiere (art. 45). Proiectul păstrează neschimbat acest text ca alin. (1) și adaugă un alin. (2) care spune că, prin derogare, pentru terenurile de la art. 27 alin. (2³) cererea poate fi făcută de „orice persoană interesată” — fără a limita dreptul la proprietarii construcțiilor, fără a exclude persoanele juridice și fără a respecta condițiile constituționale pentru cetățenii non-UE și apatrizi. Mai mult, introducerea excepției în art. 48 creează confuzie legislativă (inclusiv fișa Camerei Deputaților interpretează greșit că se liberalizează reconstituirea terenurilor agricole și forestiere).",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Art. 48 alin. (2) folosește formula nedefinită „orice persoană interesată”, mult mai largă decât obiectivul din expunerea de motive (proprietarii construcțiilor edificate anterior anului 1990), deschizând ușa unor cereri din partea terților, firmelor sau altor persoane fără calitate clară și generând noi litigii.",
+        "Derogarea elimină condiția cetățeniei fără nicio trimitere la restricțiile din art. 44 alin. (2) din Constituție și Legea nr. 312/2005, permițând teoretic dobândirea de terenuri de către cetățeni străini non-UE sau apatrizi în lipsa reciprocității prin tratate internaționale ori a moștenirii legale.",
+        "Formula finală de adoptare invocă art. 76 alin. (2) din Constituție (lege ordinară), deși regimul juridic general al proprietății și condițiile dobândirii terenurilor de către cetățeni străini țin strict de domeniul legii organice (art. 76 alin. (1)).",
+        "Așezarea derogării pentru art. 27 alin. (2³) (curți și grădini aferente caselor) în interiorul art. 48 (reconstituirea terenurilor agricole/forestiere de la art. 45) este defectuoasă sistemic și lasă neclar dacă derogarea vizează doar cetățenia sau și termenele/procedura din art. 9 alin. (3)-(9)."
+      ],
+      "blindSpotsCaught": "Chiar rezumatul oficial al Camerei Deputaților a picat în capcana redactării defectuoase: descrie proiectul ca permițând „oricărei persoane interesate” să ceară reconstituirea pentru terenuri agricole și forestiere prevăzute la art. 45, deși textul vizează art. 27 alin. (2³). În plus, proiectul trece neobservat sub formula de lege ordinară (art. 76 alin. 2) o intervenție care necesită obligatoriu vot de lege organică (art. 76 alin. 1), viciu care ar duce direct la neconstituționalitate extrinsecă la CCR.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe trei paliere: (1) extrinsec, prin invocarea art. 76 alin. (2) (lege ordinară) în locul art. 76 alin. (1) (lege organică), contrar art. 73 alin. (3) lit. m) și art. 44 alin. (2); (2) intrinsec, prin încălcarea art. 44 alin. (2), întrucât cetățenii străini non-UE și apatrizii nu pot dobândi dreptul de proprietate asupra terenurilor decât prin tratate cu reciprocitate stabilite prin lege organică sau prin moștenire legală; (3) lipsa de claritate și previzibilitate (art. 1 alin. 5) a sintagmei „orice persoană interesată” și a plasării derogării în art. 48.",
+      "euLawNote": "Pe fond, eliminarea discriminării pe criteriu de cetățenie față de cetățenii UE/SEE care dețin construcții în România este conformă cu libertatea de circulație a capitalurilor (art. 63 TFUE), principiul nediscriminării (art. 18 TFUE) și Legea nr. 312/2005 (perioadele tranzitorii după aderare au expirat). Totuși, dreptul UE nu impune liberalizarea necondiționată a dobândirii terenurilor pentru resortisanții statelor terțe (non-UE) în detrimentul art. 44 alin. (2) din Constituție. Directivele (UE) 2018/958 (profesii reglementate) și (UE) 2015/1535 (TRIS) nu sunt incidente, iar proiectul nu creează bariere concurențiale sau sarcini birocratice noi pentru IMM-uri.",
+      "senatForm": {
+        "articleRef": "Articol unic – art. 48 alin. (2)",
+        "proposalContent": "(2) Prin derogare de la condiția cetățeniei prevăzută la alin. (1), pentru terenurile de la art. 27 alin. (2³), cererea poate fi formulată de proprietarii construcțiilor sau moștenitorii acestora, cu respectarea art. 44 alin. (2) din Constituție și a Legii nr. 312/2005.",
+        "argumentation": "Sintagma „orice persoană interesată” este vagă (art. 1 alin. 5 Constituție), putând include terți fără calitate sau firme. În plus, dobândirea terenurilor de străini non-UE ori apatrizi fără reciprocitate sau moștenire legală încalcă art. 44 alin. (2) din Constituție. Textul propus restrânge clar legitimarea la titularii art. 27 alin. (2³).",
+        "otherComments": "Corectați formula de adoptare: regimul proprietății și dobândirea terenurilor de către străini cer lege organică (art. 76 alin. 1, nu alin. 2, conform art. 44 alin. 2 și art. 73 alin. 3 lit. m Constituție). Ideal, regula ar trebui mutată direct în art. 27 alin. (2³), nu în art. 48, care reglementează terenurile agricole/forestiere."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +168,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:48:00.356Z",
+      "replacedAt": "2026-11-30T20:25:49.876Z",
       "reasons": [
         "reluare"
       ]

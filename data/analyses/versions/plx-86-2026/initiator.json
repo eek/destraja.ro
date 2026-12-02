@@ -2,7 +2,7 @@
   "billId": "PL-x 86/2026",
   "slug": "plx-86-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:06:28.066Z",
+  "updatedAt": "2026-11-30T18:37:26.830Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "b05ee11a22dacdd8"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 5,
     "riskLevel": "yellow",
     "plainTitle": "Firmele pot pune bani în plus la Pilonul II al angajaților, cu reducere de impozit",
     "summaryTlDr": "Idee utilă, text nefinisat: stimulentul opțional pentru Pilonul II e binevenit, dar nu se știe dacă statul renunță la 16% sau la 100% din suma virată, iar impozitarea angajatului e ignorată. Fără modificarea Codului fiscal și fără cifre de impact, riscă să rămână inaplicabil sau să coste mult mai mult decât pare.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 65725,
+      "sourceEndMarker": "SF-EBCFA4F5",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Contribuții opționale ale firmelor la Pilonul II, cu deducere fiscală neclară",
+      "verdictShort": "Intenția de a stimula economisirea pentru pensie este bună, dar textul este redactat grav defectuos: creează o facilitate fiscală masivă fără a modifica Codul fiscal și fără fișă financiară. În forma actuală, legea este neconstituțională și neaplicabilă în practică.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul le oferă firmelor un instrument opțional de fidelizare a angajaților prin contribuții suplimentare la Pilonul II (până la 150 euro/lună), crescând pensiile viitoare și finanțând economia națională cu impact bugetar pozitiv pe termen lung.",
+      "realityCheck": "În prezent, art. 43 din Legea nr. 411/2004 reglementează doar contribuția obligatorie de 4,75% reținută din CAS. Proiectul introduce două alineate noi care permit deducerea a 150 euro/lună direct «din impozitul pe profit sau din impozitul pe venitul microîntreprinderilor» (ceea ce sugerează un credit fiscal suportat 100% de buget, nu o cheltuială deductibilă), dar omite să modifice Codul fiscal, lasă contribuția impozabilă ca avantaj salarial la angajat și pasează regulile fiscale unei simple Hotărâri de Guvern.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Ambiguitate fiscală majoră în noul art. 43 alin. (5): formularea «deductibile [...] din impozitul pe profit sau din impozitul pe venitul microîntreprinderilor» indică o scădere directă din impozitul datorat (credit fiscal de până la 1.800 euro/an/salariat, suportat integral de stat), fără a modifica însă Codul fiscal (Legea nr. 227/2015), ceea ce face trimiterea «potrivit legislației fiscale în vigoare» lipsită de obiect.",
+        "Capcană fiscală pentru salariați și firme: nemodificând art. 76 și art. 142 din Codul fiscal, contribuția suplimentară plătită de angajator nu este scutită de taxe salariale și riscă să fie reîncadrată de ANAF ca avantaj în natură, impozitat cu impozit pe venit (10%) și contribuții sociale (CAS 25%, CASS 10%, CAM 2,25%).",
+        "Delegare neconstituțională în noul art. 43 alin. (6): stabilirea prin Hotărâre de Guvern (în 60 de zile) a mecanismului prin care «se deduc» contribuțiile încalcă principiul legalității impozitelor, regulile de deducere, plafonul în lei și cursul valutar trebuind stabilite prin lege.",
+        "Lipsă totală a estimării impactului bugetar și a sursei de finanțare: deși scăderea a până la 1.800 euro/an/participant din impozitul pe profit sau micro poate reduce veniturile bugetare cu miliarde de lei, expunerea de motive nu prezintă fișa financiară, invocând doar efecte pozitive ipotetice."
+      ],
+      "blindSpotsCaught": "Proiectul ignoră complet arhitectura tehnică a Pilonului II: potrivit art. 43 alin. (1) în vigoare, contribuțiile sunt colectate de ANAF și virate prin CNPP, iar angajatorul NU cunoaște la ce fond privat este afiliat angajatul (informație confidențială și protejată de GDPR). Fără un canal prin CNPP, angajatorul nu poate «să vireze sume suplimentare [...] în contul angajatului» fără să ceară angajatului date despre fondul său. În plus, plafonul de 150 euro/lună (1.800 euro/an) zdrobește plafonul de doar 400 euro/an (deductibil din bază, nu din impozit) aplicabil Pilonului III.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate din trei motive: (1) Art. 138 alin. (5) – aprobarea unei facilități ce diminuează masiv veniturile bugetare fără fișă financiară și fără indicarea sursei reale de finanțare; (2) Art. 1 alin. (5) și art. 139 alin. (1) – lipsă de claritate/previzibilitate (confuzie între credit fiscal și cheltuială deductibilă, necorelare cu Codul fiscal) și delegarea regimului de deducere fiscală către Guvern prin HG; (3) Art. 16 alin. (1) – potențial tratament inegal față de angajatorii care nu plătesc impozit pe profit/micro (ONG-uri, PFA, instituții) și angajații care nu au cont de Pilon II.",
+      "euLawNote": "Directiva (UE) 2018/958 (profesiile reglementate) și Directiva (UE) 2015/1535 (TRIS, servicii digitale/standarde tehnice) nu sunt incidente. Totuși, acordarea unui avantaj fiscal disproporționat exclusiv celor 7 fonduri de Pilon II (1.800 euro/an din impozit), față de Pilonul III (400 euro/an din bază) și față de produsul paneuropean de pensii personale (PEPP – Regulamentul UE 2019/1238), distorsionează concurența pe piața pensiilor private și ridică semne de întrebare privind neutralitatea fiscală și art. 107 TFUE. De asemenea, virarea directă de către angajator ridică riscuri GDPR privind divulgarea afilierii la un fond privat.",
+      "senatForm": {
+        "articleRef": "Articol unic - art. 43 alin. (5) și (6)",
+        "proposalContent": "Alin. (5): Angajatorul poate vira opțional contribuții suplimentare prin mecanismul CNPP, în limitele și condițiile stabilite expres prin modificarea Codului fiscal (cheltuială deductibilă și scutire la angajat, corelat cu Pilonul III). Alin. (6): Prin HG se stabilesc doar normele tehnice de plată și evidență, nu deducerea fiscală.",
+        "argumentation": "Textul actual încalcă art. 1 alin. (5) și art. 139 alin. (1) din Constituție: trimite deducerea fiscală la o HG și nu modifică Codul fiscal. Formula „deductibile din impozit” creează un credit fiscal masiv fără fișă financiară (art. 138 alin. 5) și lasă contribuția impozabilă ca avantaj salarial. Angajatorii nu cunosc fondul Pilon II al salariaților.",
+        "otherComments": "Solicitați avizul Consiliului Fiscal și fișa financiară din partea Guvernului (art. 15 din Legea 500/2002). Corelați plafonul cu cel al Pilonului III (400 euro/an în prezent) și cu produsele PEPP pentru a evita distorsionarea concurenței între fondurile de pensii private și asigurați respectarea GDPR privind afilierea la fond."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +170,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:06:28.066Z",
+      "replacedAt": "2026-11-30T18:37:26.830Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 466/2026",
   "slug": "plx-466-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T17:34:01.864Z",
+  "updatedAt": "2026-11-30T20:06:58.468Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "d504e81eb95fe980"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Voucherul de 1.500 lei pentru profesori: încă un an, mai ales pe cursuri, apoi gata",
     "summaryTlDr": "Deblochează voucherul de 1.500 lei pe 2025-2026 aliniindu-l la condițiile Comisiei Europene, dar desființează pe tăcute anul 2026-2027 promis prin lege și lasă fără primă personalul administrativ. Partea care îi poate lovi pe profesori mai târziu e recuperarea «sumelor necuvenite», lăsată fără definiție și fără procedură.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 88190,
+      "sourceEndMarker": "SF-EB0EFFB2",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Prima de 1.500 lei pentru profesori în 2025-2026: reguli mai stricte, fără 2026-2027 și 844 mil. lei trecuți pe bugetul de stat",
+      "verdictShort": "Legea deblochează prima didactică de 1.500 lei din fonduri UE pentru 2025-2026, dar taie pe tăcute anul 2026-2027 promis anterior prin lege, exclude personalul administrativ și lasă un termen de cheltuire nerealist de scurt în vacanța de vară. În plus, oficializează trecerea pe bugetul de stat a 844 mil. lei plătiți anterior și conține vicii grave de redactare, inclusiv un articol neterminat.",
+      "initiatorClaim": "Guvernul susține că adaptează OUG nr. 58/2023 la cerințele Comisiei Europene (Programul Educație și Ocupare 2021-2027) pentru a continua acordarea primei de carieră didactică de 1.500 lei în 2025-2026, fără impact bugetar suplimentar și cu o pistă de audit digitalizată prin STS.",
+      "realityCheck": "În realitate, OUG nr. 39/2026 aprobă schema pentru 2025-2026 doar cu prețul amputării perioadei promise anterior prin Legea nr. 249/2024 (anul 2026-2027 este eliminat fără explicații în expunerea de motive) și al excluderii personalului administrativ. Beneficiarii sunt obligați să cheltuie minimum 65% din sumă pe cursuri acreditate de MEC într-o fereastră extrem de strânsă (până la 31 august 2026 pentru preuniversitar, în plină vacanță de vară), în timp ce art. 20 recunoaște că primele plătite anterior anului 2025-2026 (844,48 mil. lei) și eventualele cheltuieli neeligibile rămân definitiv pe bugetul de stat.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Eliminarea anului școlar/universitar 2026-2027 și excluderea personalului administrativ: prin art. I pct. 19, art. III alin. (1) și art. IV alin. (1), schema prevăzută anterior până în 2026-2027 (Legea 249/2024) este oprită definitiv la 2025-2026, iar art. III alin. (2) exclude personalul administrativ pentru 2025-2026, fără ca expunerea de motive să justifice tăierea ultimului an.",
+        "Termen de utilizare comprimat și birocrație nouă pentru profesori și școli: prin derogare de la regula de 1 an (art. 3 alin. 4), art. 6¹ alin. (14)-(15) prevede acordarea din mai 2026 și expirarea la 31 august 2026 (preuniversitar) / 30 septembrie 2026 (universitar), cu alimentare permisă până la 1 august; profesorii trebuie să încarce certificatele de curs în aplicația STS în 5 luni (alin. 22), iar școlile verifică lunar și răspund pentru recuperarea și returnarea sumelor necuvenite (alin. 23, 28-29).",
+        "Modificarea regulilor de cheltuire și nota de plată pe bugetul de stat: față de forma anterioară a art. 3 alin. (3) (care permitea achiziția de echipamente IT și 30% nevoi individuale fără prag de cursuri), art. 3 alin. (3¹) impune minimum 65% pentru cursuri acreditate/avizate de MEC și elimină mențiunea expresă a echipamentelor IT; art. 20 alin. (1)-(2) trece definitiv pe bugetul de stat cheltuielile neeligibile și toate primele plătite anterior anului 2025-2026 (844,48 mil. lei), contrazicând afirmația de impact bugetar zero din expunerea de motive.",
+        "Vicii evidente de tehnică legislativă: art. IV alin. (2) se întrerupe brusc fără predicat în textul transmis spre aprobare; art. 5 lit. k) face trimitere greșită la lit. h) (unități afiliate) în loc de lit. j) (unitate de implementare); art. I pct. 19 trimite la un „alin. (4)” inexistent în art. 5, iar art. III alin. (2) menționează „prima pentru carieră didactică” pentru personalul administrativ (care beneficia de prima de carieră profesională)."
+      ],
+      "blindSpotsCaught": "Pe lângă fraza trunchiată a art. IV alin. (2) și adoptarea tacită la Senat, art. 7 alin. (5) impune prin ordonanță încheierea de acte adiționale la contractul de achiziție publică existent cu unitatea emitentă fără a condiționa modificarea de limitele Legii nr. 98/2016 (în condițiile în care ANAP și Autoritatea de Audit au formulat observații, menționate sumar în Secțiunea 6.6). De asemenea, Secțiunile 3 (impact socioeconomic) și 5 (efecte asupra legislației / conformitate UE) din expunerea de motive sunt complet necompletate, deși actul operează cu 413,78 mil. lei din FSE+ și schimbă regimul a 844,48 mil. lei din bugetul de stat.",
+      "constitutionalityNote": "Proiectul ridică vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): art. IV alin. (2) este incomplet din punct de vedere sintactic și normativ, există trimiteri interne eronate (art. 5 lit. k, art. I pct. 19), iar obligația unităților de învățământ de a recupera sumele necuvenite (art. 6¹ alin. 28-29) nu reglementează titlul de creanță, procedura sau sancțiunea în caz de neîncărcare a certificatului de curs în 5 luni. Deși urgența (art. 115 alin. 4) poate fi susținută prin riscul dezangajării fondurilor FSE+, eliminarea prin OUG a unui drept legal prevăzut pentru 2026-2027, trecută tacit prin Senat (art. 115 alin. 5 teza a III-a), și contradicția dintre art. 20 alin. (1)-(2) și lipsa fișei financiare (art. 138 alin. 5) slăbesc rigoarea constituțională.",
+      "euLawNote": "Actul transpune operațional condiționalitățile Deciziei Comisiei Europene C(2026) 1491 final din 27.02.2026 pentru Programul Educație și Ocupare 2021-2027 (FSE+, Regulamentul (UE) 2021/1057). Directiva (UE) 2015/1535 (TRIS) nu este incidentă (aplicația STS fiind un instrument guvernamental intern), iar Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) nu se aplică direct. Totuși, două aspecte țin de dreptul UE: (1) impunerea prin OUG a unor acte adiționale la contractul de achiziție publică cu unitatea emitentă (art. 7 alin. 5) și la convenția cu Poșta Română (art. 8 alin. 3¹) trebuie să respecte strict art. 72 din Directiva 2014/24/UE privind modificarea contractelor fără o nouă procedură; (2) interogarea automată a bazelor DGEP/IGI/REGES-ONLINE de către STS și schimbul de date personale cu unitatea emitentă (art. 6¹) necesită garanții clare de retenție și roluri de operatori conform GDPR (Regulamentul (UE) 2016/679).",
+      "senatForm": {
+        "articleRef": "Art. I pct. 6 (art. 6^1 alin. 14)",
+        "proposalContent": "La art. I pct. 6, art. 6^1 alin. (14) se modifică: „(14) Prin excepție de la art. 3 alin. (4), pentru anul școlar/universitar 2025-2026, prima de carieră didactică se acordă din mai 2026 și poate fi utilizată timp de 6 luni de la data alimentării suportului electronic, dar nu mai târziu de 31 decembrie 2026.”",
+        "argumentation": "Validările STS, ordinele de aplicare și livrarea Poștei consumă 1-2 luni, iar alimentarea se poate face până la 1 august. Termenul de 31 august 2026 lasă profesorilor doar câteva săptămâni în vacanța de vară pentru cursuri acreditate (min. 65%), riscând neutilizarea fondurilor UE sau trecerea cheltuielilor pe bugetul de stat.",
+        "otherComments": "Corectați și viciile de redactare: art. IV alin. (2) este incomplet (fără predicat), art. 5 lit. k) trimite greșit la lit. h) în loc de lit. j), iar art. I pct. 19 face trimitere la un „alin. (4)” neclar. Clarificați procedura de recuperare de la art. 6^1 alin. (28)-(29) și justificarea tăierii anului 2026-2027."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -150,7 +179,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:34:01.864Z",
+      "replacedAt": "2026-11-30T20:06:58.468Z",
       "reasons": [
         "metoda"
       ]

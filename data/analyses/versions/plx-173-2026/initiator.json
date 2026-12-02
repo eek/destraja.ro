@@ -2,7 +2,7 @@
   "billId": "PL-x 173/2026",
   "slug": "plx-173-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:23:57.400Z",
+  "updatedAt": "2026-11-30T23:41:43.420Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 64669,
+      "sourceEndMarker": "SF-4936D7DA",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Schimb automat de informații fiscale pentru multinaționale (DAC9)",
+      "verdictShort": "Este o lege tehnică și obligatorie care transpune directiva europeană DAC9 privind impozitul minim global pentru marile grupuri de companii, fără impact direct asupra cetățenilor sau IMM-urilor. Riscul este redus, singurele vulnerabilități fiind birocrația delegată către ordine ANAF ulterioare și lipsa totală a estimării costurilor IT din expunerea de motive.",
+      "initiatorClaim": "Guvernul susține că aprobarea OG nr. 1/2026 transpune Directiva (UE) 2025/872 (DAC9) pentru a asigura schimbul automat de informații privind impozitul suplimentar, a combate evitarea impozitării și a reduce povara administrativă prin depunerea centralizată a declarației de către marile grupuri.",
+      "realityCheck": "Textul proiectului de lege conține doar un Articol unic de aprobare a OG nr. 1/2026 (textul integral al ordonanței nefiind inclus în forma extrasă, ci descris în expunerea de motive). Mecanismul vizează exclusiv grupurile multinaționale și grupurile naționale de mari dimensiuni aflate sub incidența Legii nr. 431/2023 (impozitul minim global), simplificându-le raportarea și completând schimbul automat de conturi financiare, dar lasă formatul efectiv al declarației în sarcina unui ordin ulterior al președintelui ANAF, deși neutilizarea formularului devine contravenție.",
+      "affectedGroups": [
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Articolul unic aprobă OG nr. 1/2026 emisă în temeiul Legii de abilitare nr. 244/2025 (art. 1 pct. I poz. 1); modificările de fond ale Codului de procedură fiscală (Legea nr. 207/2015) nu apar în textul legii de aprobare, fiind rezumate doar în expunerea de motive.",
+        "Se introduc art. 291^7 – 291^9 și Anexa nr. 7 în Codul de procedură fiscală pentru depunerea standardizată, termenele de schimb automat (primul an fiscal de raportare începând de la 31 decembrie 2023, cu primul schimb cel mai devreme la 1 decembrie 2026) și procedura de corectare a erorilor între administrațiile fiscale UE (termen de răspuns de maximum 90 de zile).",
+        "Se modifică art. 291 alin. (4) și art. 291^2 (pentru a acoperi schimbul automat, nu doar raportarea noilor tipuri de conturi financiare din DAC2), art. 301 alin. (4) (valorificarea datelor de către ANAF) și art. 305 lit. d) (păstrarea evidențelor între 5 și 10 ani).",
+        "Art. 336 introduce o nouă contravenție (al cărei cuantum nu este precizat în expunerea de motive) pentru marile grupuri care folosesc alt formular decât modelul standard, deși modelul standard din Secțiunea IV a Anexei DAC9 nu este transpus în ordonanță, ci delegat unui ordin ANAF ce urmează a fi emis în 60 de zile."
+      ],
+      "blindSpotsCaught": "Trei detalii procedurale relevante: (1) Secțiunile 3 și 4 ale expunerii de motive (impact socioeconomic și bugetar) sunt lăsate complet goale, fără nicio estimare a costurilor informatice pentru ANAF; (2) Secțiunea 5.3.2 menționează un ordin ANAF pentru art. 305^1 alin. (1) privind raportarea NIF, articol care nu este deloc explicat în Secțiunea 2.3; (3) termenul european de transpunere (31.12.2025) a fost depășit, motiv pentru care consultarea publică din 23.01.2026 s-a făcut accelerat pe art. 7 alin. (13) din Legea nr. 52/2003.",
+      "constitutionalityNote": "Procedura respectă art. 115 alin. (1)–(3) și (7) din Constituție (ordonanță simplă emisă în baza Legii de abilitare nr. 244/2025 și supusă aprobării Parlamentului). Există o sensibilitate minoră pe art. 1 alin. (5) privind calitatea și previzibilitatea legii: sancționarea contravențională de la art. 336 depinde de un formular aprobat ulterior prin act administrativ (OPANAF), iar intervalul de păstrare a datelor de 5–10 ani (art. 305 lit. d)) necesită criterii clare de diferențiere. Art. 23 alin. (12) nu este afectat direct, nefiind reglementate infracțiuni.",
+      "euLawNote": "Proiectul este pe deplin aliniat dreptului UE, asigurând transpunerea obligatorie a Directivei (UE) 2025/872 (DAC9) în completarea Directivei (UE) 2022/2523 (Pilonul 2) și prevenind declanșarea procedurii de infringement după depășirea termenului din 31.12.2025. Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (notificare TRIS pentru servicii ale societății informaționale) nu sunt incidente, fiind vorba despre cooperare administrativă fiscală impusă printr-o directivă europeană.",
+      "senatForm": {
+        "articleRef": "Articol unic (modificare OG nr. 1/2026)",
+        "proposalContent": "Completarea Articolului unic astfel încât contravenția de la art. 336 din Codul de procedură fiscală pentru neutilizarea modelului standard să se aplice doar după publicarea OPANAF prevăzut la art. II din OG 1/2026 și operaționalizarea sistemului IT de raportare, cu o perioadă de conformare de 30 de zile.",
+        "argumentation": "OG 1/2026 transpune obligatoriu Directiva (UE) 2025/872 (DAC9), însă modelul standard al declarației a fost delegat unui OPANAF ulterior (termen 60 de zile). Pentru previzibilitate (art. 1 alin. 5 din Constituție), contribuabilii nu trebuie expuși riscului de sancționare dacă emiterea ordinului sau infrastructura IT a ANAF întârzie.",
+        "otherComments": "Proiectul este tehnic și util (evită infringementul UE și simplifică raportarea marilor grupuri). Recomand și completarea Secțiunii a 4-a din expunerea de motive cu estimarea costurilor IT ale ANAF, precum și clarificarea criteriilor pentru păstrarea datelor între 5 și 10 ani (art. 305 lit. d) CPF)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +165,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:23:57.400Z",
+      "replacedAt": "2026-11-30T23:41:43.420Z",
       "reasons": [
         "reluare"
       ]

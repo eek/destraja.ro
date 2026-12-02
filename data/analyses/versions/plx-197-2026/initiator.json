@@ -2,7 +2,7 @@
   "billId": "PL-x 197/2026",
   "slug": "plx-197-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:33:26.378Z",
+  "updatedAt": "2026-11-30T18:03:42.318Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "d77a5f833bf5dc5d"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Cosmetice: avertismentele în română mutate într-un cod QR",
     "summaryTlDr": "Ideea de a scăpa de stickerele lipite manual pe cosmeticele importate e rezonabilă. Textul permite însă ca precauțiile de utilizare, funcția și ingredientele să ajungă doar online, deși Regulamentul UE, direct aplicabil, le cere pe ambalaj. Rezultatul ar fi o normă națională care nu poate fi aplicată și care poate lăsa avertismentele în română accesibile doar prin telefon.",
     "initiatorClaim": "Inițiatorii vor să reducă costurile și erorile etichetării manuale în limba română a cosmeticelor importate. Prin codul QR, consumatorii ar primi informații lizibile și actualizate, cu mai puține materiale consumate.",
     "realityCheck": "Noul art. 20¹ păstrează fizic pe ambalaj doar persoana responsabilă, cantitatea, data sau termenul după deschidere și lotul. Precauțiile (lit. d), funcția (lit. f) și ingredientele (lit. g) pot fi date prin cod QR. Lista de ingrediente are oricum denumiri INCI, comune în UE, așa că efectul practic e că traducerea în română a avertismentelor și a funcției poate dispărea de pe ambalaj. Expunerea de motive spune că Regulamentul permite mijloace electronice pentru informații suplimentare, dar proiectul le folosește în locul informațiilor obligatorii. Un importator care se bazează pe legea română rămâne expus sancțiunilor date în baza Regulamentului, care prevalează.",
     "affectedGroups": [
+      "Toți cetățenii",
       "IMM & Antreprenori",
-      "Sănătate & Educație",
-      "Toți cetățenii"
+      "Sănătate & Educație"
     ],
     "senatForm": {
       "articleRef": "Art. unic, art. 20¹ din Legea 296/2004",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 77996,
+      "sourceEndMarker": "SF-1AF7CBCA",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Cod QR în locul etichetei fizice cu ingrediente și avertismente la cosmetice",
+      "verdictShort": "Deși urmărește reducerea costurilor de etichetare manuală, proiectul intră în coliziune directă cu Regulamentul european al cosmeticelor și riscă să lase consumatorii vulnerabili fără avertismente de siguranță și lista de ingrediente pe produs. În forma actuală, textul conține erori flagrante de redactare (citează o literă inexistentă din regulamentul UE) și creează o capcană juridică pentru firmele care l-ar aplica.",
+      "initiatorClaim": "Inițiatorii susțin că vor să elimine aplicarea manuală a etichetelor (stickerelor) în limba română pe cosmeticele importate, reducând costurile operaționale și deșeurile de ambalaje, oferind totodată consumatorilor informații actualizate și mai ușor de citit prin cod QR.",
+      "realityCheck": "Art. 20^1 introdus în Codul consumului permite implicit scoaterea de pe ambalajul fizic a precauțiilor de utilizare, a funcției produsului și a listei de ingrediente, păstrând obligatorii fizic doar celelalte elemente. Astfel, legea națională acordă o derogare pe care România nu o poate da de la un regulament UE direct aplicabil, expunând firmele la sancțiuni și privând consumatorii fără smartphone sau internet la raft de informații critice de siguranță. În plus, pagina web trebuie păstrată doar 12 luni de la punerea pe piață a ultimei unități din lot, mult sub termenul real de valabilitate al cosmeticelor.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. 20^1 alin. (1) intră în conflict direct cu art. 19 alin. (1) și (2) din Regulamentul (CE) nr. 1223/2009, care impune inscripționarea fizică pe recipient, ambalaj sau prospect atașat a precauțiilor (lit. d), funcției (lit. f) și ingredientelor (lit. g), fără a permite substituirea lor printr-un cod QR.",
+        "Art. 20^1 alin. (1) lit. c) face trimitere la o normă inexistentă — art. 19 alin. (1) lit. (h) din Regulamentul (CE) nr. 1223/2009 (articolul se oprește la lit. g) — și contrazice formularea «și prin mijloace electronice» din introducere, creând confuzie dacă QR-ul este suplimentar sau înlocuitor.",
+        "Art. 20^1 alin. (2) impune menținerea paginii web doar 12 luni după punerea pe piață a ultimei unități din lot, deși produsele cosmetice au frecvent termene de valabilitate de 24–36 de luni, lăsând utilizatorii fără avertismente cât timp produsul este încă folosit legal.",
+        "Art. 20^1 alin. (1) lit. d) permite ca, la indisponibilitatea codului QR, informațiile vitale să fie oferite prin site-ul general al firmei sau serviciul de relații cu clienții, blocând verificarea imediată a alergenilor și a precauțiilor la momentul cumpărării sau utilizării."
+      ],
+      "blindSpotsCaught": "Textul citează la art. 20^1 alin. (1) lit. c) o literă inexistentă — lit. (h) a art. 19 alin. (1) din Regulamentul (CE) nr. 1223/2009 — și omite complet corelarea cu HG nr. 147/2015, actul care reglementează concret aplicarea și sancțiunile pentru produsele cosmetice în România. De asemenea, proiectul instituie reguli tehnice de etichetare și cerințe privind servicii ale societății informaționale fără dovada notificării obligatorii la Comisia Europeană prin sistemul TRIS (Directiva (UE) 2015/1535).",
+      "constitutionalityNote": "Proiectul ridică probleme serioase în raport cu art. 148 alin. (2) din Constituție (prioritatea dreptului UE obligatoriu), deoarece Parlamentul național nu poate institui derogări de la obligațiile fizice de etichetare stabilite printr-un regulament european direct aplicabil. De asemenea, încalcă art. 1 alin. (5) privind calitatea și previzibilitatea legii prin referirea la o literă inexistentă (lit. h), contradicția internă dintre caracterul aparent suplimentar («și prin mijloace electronice») și eliminarea obligației fizice de la lit. c), precum și necorelarea cu regimul sancționator existent.",
+      "euLawNote": "Regulamentul (CE) nr. 1223/2009 realizează o armonizare completă și este direct aplicabil (art. 288 TFUE); art. 19 alin. (5) permite statelor membre să stabilească limba etichetei, dar nu le permite să elimine cerința suportului fizic prevăzută la art. 19 alin. (1)-(2), ceea ce expune România la procedură de infringement și afectează piața unică (art. 9 din Regulament). Totodată, instituirea unor cerințe naționale privind etichetarea digitală și menținerea paginilor web intră sub incidența obligației de notificare prealabilă TRIS conform Directivei (UE) 2015/1535 (lipsa notificării atrage inopozabilitatea normei). Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă, nefiind vizate profesii reglementate.",
+      "senatForm": {
+        "articleRef": "Articol unic, pct. 1 (art. 20^1)",
+        "proposalContent": "Modificarea art. 20^1 alin. (1) pentru a preciza că mijloacele electronice (cod QR) sunt exclusiv suplimentare etichetării fizice obligatorii conform Regulamentului (CE) nr. 1223/2009, eliminarea referinței la lit. (h) inexistentă și extinderea termenului de la alin. (2) la cel puțin 36 de luni sau pe toată durata de valabilitate a produsului.",
+        "argumentation": "Art. 19 alin. (1)-(2) din Reg. (CE) nr. 1223/2009 impune inscripționarea fizică a precauțiilor, funcției și ingredientelor; legea națională nu poate deroga (art. 148 alin. 2 Constituție). Art. 19 alin. (1) nu conține lit. (h), iar termenul de 12 luni online este sub valabilitatea uzuală a cosmeticelor (24-36 luni), expunând consumatorii.",
+        "otherComments": "Solicităm notificarea proiectului la Comisia Europeană în sistemul TRIS conform Directivei (UE) 2015/1535, corelarea cu HG nr. 147/2015 (cadrul național pentru cosmetice) și corectarea tehnicii legislative (titlul și partea introductivă vizează completarea, nu modificarea legii). Firmele nu trebuie expuse la sancțiuni UE printr-o derogare nelegală."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:33:26.378Z",
+      "replacedAt": "2026-11-30T18:03:42.318Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 51/2026",
   "slug": "plx-51-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:43:53.789Z",
+  "updatedAt": "2026-11-30T19:12:46.250Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "8b09c785b6a9192a"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4.3,
+    "riskLevel": "yellow",
     "plainTitle": "DNSC primește dreptul să scrie reguli de securitate cibernetică pentru centralele verzi și panourile solare",
     "summaryTlDr": "Scopul e legitim: invertoarele și centralele comandate de la distanță sunt o vulnerabilitate reală. Legea este însă un cec în alb, pentru că DNSC poate impune prin ordin orice condiții de securitate pentru accesul la rețea, fără destinatari, criterii, termene sau sancțiuni. În plus, textul e construit pe noțiuni care au dispărut din lege în 2021.",
     "initiatorClaim": "Inițiatorii vor să protejeze sistemul energetic de atacuri cibernetice care ar folosi echipamentele conectate ale centralelor din surse regenerabile: invertoare, dispozitive IoT și furnizori din țări terțe. Proiectul ar crea temeiul legal pentru viitoare reguli minime, în spiritul NIS2 și al Net Zero Industry Act.",
     "realityCheck": "Legea are un singur articol. Acesta îi permite directorului DNSC să emită prin ordin „reguli tehnice de securitate cibernetică” pentru accesul la rețea și dispecerizarea prioritară a energiei verzi și din cogenerare. Nu spune cui se aplică, ce obligații pot fi impuse, cine verifică și ce se întâmplă cu cei care nu le respectă. Tot conținutul real e lăsat pentru un ordin viitor, care poate să nu apară deloc sau poate condiționa racordarea micilor producători și a prosumatorilor. Măsurile descrise în expunere (date stocate doar în SEE, control operațional din SEE, criterii în licitații) nu apar în text.",
     "affectedGroups": [
+      "Proprietari & Imobiliare",
       "IMM & Antreprenori",
       "IT & AI",
-      "Proprietari & Imobiliare",
       "Agricultură & Mediu"
     ],
     "senatForm": {
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 65835,
+      "sourceEndMarker": "SF-05AF56EF",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Cec în alb pentru DNSC să impună reguli de securitate cibernetică tuturor panourilor și centralelor verzi, inclusiv prosumatorilor",
+      "verdictShort": "Scopul — protejarea rețelei electrice de atacuri prin invertoare și dispozitive inteligente — este legitim, dar textul legii este un cec în alb periculos. Directorul DNSC primește puterea de a condiționa accesul la rețea prin simplu ordin, fără criterii legale, fără acordul ANRE și fără scutiri pentru prosumatorii casnici sau instalațiile deja montate.",
+      "initiatorClaim": "Inițiatorii susțin că vor să protejeze Sistemul Energetic Național de riscurile cibernetice generate de echipamentele din energia regenerabilă (invertoare, senzori IoT, lanțuri de aprovizionare din afara UE) și să alinieze România la NIS2 și Net-Zero Industry Act.",
+      "realityCheck": "În realitate, articolul unic (art. 70¹) nu transpune niciun criteriu din legislația UE menționată în expunerea de motive, ci deleagă în alb Directorului DNSC să emită prin ordin reguli tehnice de securitate cibernetică pentru accesul la rețea și dispecerizarea prioritară, inclusiv pentru centralele de cel mult 1 MW. Lipsesc complet limitele competenței, scutirea gospodăriilor prosumatoare, normele tranzitorii pentru investițiile existente și orice coordonare cu ANRE, autoritatea de reglementare în energie.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Delegare legislativă în alb (Art. 70¹): legea nu definește ce obligații poate impune DNSC (audituri, interzicerea unor invertoare, localizarea datelor), lăsând la latitudinea unui ordin administrativ condiții care pot bloca accesul la rețea.",
+        "Impact nediferențiat asupra micilor prosumatori: textul vizează expres și centralele <= 1 MW (unde intră toți prosumatorii casnici și IMM-urile cu panouri fotovoltaice), fără prag minim de scutire și fără clauză de neretroactivitate pentru instalațiile deja racordate.",
+        "Ocolirea ANRE și paralelism instituțional: în timp ce art. 70 în vigoare atribuie ANRE regulile tehnice pentru dispecerizarea prioritară, art. 70¹ conferă DNSC atribuții unilaterale asupra accesului la rețea și dispecerizării, fără ordin comun sau aviz ANRE."
+      ],
+      "blindSpotsCaught": "Art. 70¹ folosește concepte abrogate încă din 2021: în textul în vigoare al art. 70 (modificat prin OUG 143/2021 pentru alinierea la Regulamentul UE 2019/943), noțiunile vechi de «acces garantat», «acces prioritar» și pragul de 1 MW au fost eliminate. În plus, Expunerea de Motive conține o eroare flagrantă de redactare/traducere (afirmă inversul intenției: că «este necesară stocarea... datelor în jurisdicții din afara SEE care pot genera amenințări») și tratează Net-Zero Industry Act ca simplu «proiect», ignorând legislația UE deja în vigoare.",
+      "constitutionalityNote": "Proiectul prezintă vicii serioase de neconstituționalitate raportat la art. 1 alin. (5) (calitatea, claritatea și previzibilitatea legii), deoarece transferă reglementarea primară a condițiilor de acces la rețea către un ordin administrativ fără criterii, principii sau limite stabilite în lege. În măsura în care ordinul DNSC poate restrânge accesul la rețea sau impune costuri/înlocuiri pentru instalații deja finanțate, sunt afectate art. 44 (dreptul de proprietate), art. 45 (libertatea economică) și art. 53 (restrângerea drepturilor se face numai prin lege, nu prin ordin al unui conducător de autoritate).",
+      "euLawNote": "Regulile tehnice de securitate cibernetică pentru echipamente (invertoare, IoT) ca condiție de acces la rețea reprezintă reglementări tehnice ce necesită notificare prealabilă obligatorie către Comisia Europeană conform Directivei (UE) 2015/1535 (TRIS), sub sancțiunea inopozabilității. Textul riscă conflicte cu piața internă (art. 34-36 TFUE) și cu acte UE direct aplicabile — Regulamentul delegat (UE) 2024/1366 (Codul de rețea pentru securitate cibernetică), Cyber Resilience Act (UE 2024/2847) și art. 12 din Regulamentul (UE) 2019/943 — și afectează independența ANRE garantată de Directiva (UE) 2019/944. Directiva (UE) 2018/958 nu este direct incidentă (nu reglementează accesul la profesii), dar testul general de proporționalitate pe piața unică este încălcat.",
+      "senatForm": {
+        "articleRef": "Articol unic (Art. 70¹ din Legea nr. 123/2012)",
+        "proposalContent": "Regulile de securitate cibernetică se stabilesc prin ordin comun DNSC–ANRE, corelat cu Regulamentul (UE) 2024/1366 și NIS2, numai pentru instalații noi peste praguri de putere stabilite în lege, cu scutirea prosumatorilor casnici și a centralelor existente, după consultare publică și notificare TRIS.",
+        "argumentation": "Forma actuală dă un cec în alb Directorului DNSC fără criterii legale, încălcând art. 1 alin. (5) și art. 53 din Constituție. Ea folosește noțiuni eliminate din art. 70 în 2021, ocolește independența ANRE (Directiva 2019/944) și riscă să impună costuri disproporționate micilor prosumatori și IMM-urilor fără norme tranzitorii.",
+        "otherComments": "Solicităm corelarea textului cu art. 70 în vigoare, art. 12 din Regulamentul (UE) 2019/943 și Cyber Resilience Act (UE 2024/2847), precum și solicitarea punctelor de vedere ale ANRE, Consiliului Concurenței și asociațiilor de prosumatori înainte de raportul comisiilor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +174,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:43:53.789Z",
+      "replacedAt": "2026-11-30T19:12:46.250Z",
       "reasons": [
         "reluare"
       ]

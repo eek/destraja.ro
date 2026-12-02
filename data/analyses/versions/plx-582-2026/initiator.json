@@ -2,7 +2,7 @@
   "billId": "PL-x 582/2026",
   "slug": "plx-582-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:54:12.432Z",
+  "updatedAt": "2026-11-30T21:42:22.082Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "d8187605f7556879"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Medicul verifică online dacă ești asigurat, fără să-ți mai ceară adeverință",
     "summaryTlDr": "E o lege bună de debirocratizare. Medicul, farmacia sau casa verifică electronic dacă ești asigurat și nu mai au voie să-ți ceară adeverință când sistemul funcționează. Textul e însă scris neglijent: are numerotări duble, o frază ambiguă tocmai la plata serviciilor și un termen decalat pentru ordinul CNAS, așa că trebuie curățat în comisie.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Toți cetățenii",
       "Sănătate & Educație",
-      "IMM & Antreprenori",
-      "Angajați & HR"
+      "Angajați & HR",
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 9 (art. 343 alin. (3))",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 82001,
+      "sourceEndMarker": "SF-17434164",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Verificarea online a calității de asigurat medical devine regulă, dar legea are erori tehnice majore",
+      "verdictShort": "Intenția este bună și utilă cetățenilor (eliminarea drumurilor după adeverința de asigurat), dar redactarea neglijentă creează un vid normativ de 90 de zile, dublează un alineat și rupe trimiteri active din lege. Fără amendamente tehnice în comisie, proiectul riscă blocaje în sistemul medical și neconstituționalitate.",
+      "initiatorClaim": "Inițiatorii vor să transforme verificarea electronică a calității de asigurat din opțiune în regulă generală și să interzică solicitarea adeverinței fizice atunci când statutul poate fi verificat online în sistemul CNAS. În plus, rezultatul verificării ar deveni un înscris electronic cu sigiliu calificat și marcă temporală calificată.",
+      "realityCheck": "Legea nr. 95/2006 recunoaște deja verificarea electronică (art. 223 alin. 1), dar proiectul o face obligatorie pentru furnizori și oprește taxarea pacienților fără card dacă pot fi verificați online (art. 343 alin. 3). În schimb, textul conține defecte structurale serioase: creează o fereastră de 90 de zile în care legea e în vigoare fără ordinul CNAS (Art. II vs. Art. III), suprimă temeiul legal al normelor privind documentele justificative (art. 222 alin. 6) și rupe trimiterea din art. 322 alin. (7) referitoare la noii angajați.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Vid normativ de 90 de zile (Art. II și Art. III): legea intră în vigoare la 120 de zile de la publicare, însă președintele CNAS are termen să emită ordinul de aplicare în 90 de zile DUPĂ intrarea în vigoare, timp în care vechiul temei din art. 222 alin. (6) este deja eliminat.",
+        "Haos de numerotare și trimiteri greșite (Art. I pct. 2, 3 și 5): proiectul creează două alineate (1^3) diferite la art. 223, face trimitere eronată la alin. (1) în loc de alin. (1^1) în noul art. 223 alin. (1^4), iar la pct. 5 modifică art. 232 alin. (1) numerotându-l greșit „(2)” (alineat abrogat din 2017) și cu dezacord gramatical („Persoanelor... beneficiază”).",
+        "Trimitere ruptă pentru noii salariați (art. 322 alin. 7, nemodificat): acesta face trimitere la art. 223 alin. (1^2) pentru intrarea în vigoare a calității de asigurat de la începerea muncii, însă proiectul mută acea regulă la alin. (1^7) și înlocuiește alin. (1^2) cu prevederea despre înscrisul electronic.",
+        "Eliminări neexplicate față de legea în vigoare: modificarea art. 222 alin. (6) șterge temeiul pentru stabilirea documentelor justificative privind dobândirea calității de asigurat, iar rescrierea art. 223 elimină referirile exprese la persoanele private de libertate și la adeverința pentru refuzul cardului din motive religioase sau de conștiință.",
+        "Efect benefic real: art. 223 alin. (1^4) interzice solicitarea adeverinței fizice când verificarea online e posibilă, iar art. 343 alin. (3) clarifică faptul că neprezentarea cardului nu atrage plata serviciilor dacă statutul de asigurat se confirmă electronic."
+      ],
+      "blindSpotsCaught": "În tabelul comparativ din expunerea de motive, inițiatorii au lucrat pe o versiune veche, neactualizată a Legii nr. 95/2006 (anterioară modificărilor din 2017-2018 la art. 223 și 322), motiv pentru care au omis corelarea cu art. 322 alin. (7) și au șters involuntar mențiunea privind deținuții. În plus, proiectul nu delimitează clar rolul cardului național pentru validarea/decontarea serviciului medical (anti-fraudă) față de simpla verificare a calității de asigurat și nu estimează costurile recurente ale aplicării mărcii temporale electronice calificate pe milioane de verificări anuale.",
+      "constitutionalityNote": "Proiectul încalcă exigențele de claritate, precizie și previzibilitate a legii impuse de art. 1 alin. (5) din Constituție (dublarea art. 223 alin. 1^3, numerotarea greșită „(2)” pentru art. 232 alin. 1, trimiteri eronate și un vid normativ de 90 de zile între intrarea în vigoare și emiterea ordinului CNAS). De asemenea, poate ridica probleme sub art. 138 alin. (5) din Constituție, deoarece impune sigiliu electronic calificat și marcă temporală electronică calificată pentru fiecare verificare fără fișă financiară și fără indicarea sursei de finanțare.",
+      "euLawNote": "Nu încalcă Directiva (UE) 2018/958 privind testul de proporționalitate (nu reglementează accesul la profesii) și nu declanșează notificarea TRIS conform Directivei (UE) 2015/1535 (vizează organizarea sistemului public de sănătate, nu servicii ale societății informaționale impuse pieței). Regimul înscrisului electronic cu sigiliu electronic calificat și marcă temporală calificată intră sub incidența Regulamentului eIDAS (UE) nr. 910/2014 (modificat prin Reg. UE 2024/1183), iar limitarea datelor fără informații privind starea de sănătate (art. 223 alin. 1^3 și art. 322 alin. 9) este aliniată principiului minimizării datelor din GDPR (Reg. UE 2016/679).",
+      "senatForm": {
+        "articleRef": "Art. II",
+        "proposalContent": "Art. II – În termen de 90 de zile de la data publicării prezentei legi în Monitorul Oficial al României, Partea I, președintele CNAS emite ordinul privind verificarea electronică a calității de asigurat și actualizează normele privind documentele justificative.",
+        "argumentation": "Legea intră în vigoare la 120 de zile de la publicare (Art. III), dar ordinul CNAS ar urma să fie emis în 90 de zile DUPĂ intrarea în vigoare (Art. II). Acest decalaj creează un vid normativ de 90 de zile în care legea e obligatorie fără norme de aplicare. Emiterea ordinului în 90 de zile de la publicare previne blocajele în sistemul medical.",
+        "otherComments": "Corectați în comisie și erorile critice din Art. I: 1) dublarea art. 223 alin. (1^3) și trimiterea eronată la alin. (1) în alin. (1^4); 2) numerotarea „(2)” și dezacordul din art. 232 alin. (1); 3) corelarea art. 322 alin. (7) (trimite la vechiul art. 223 alin. 1^2); 4) păstrarea temeiului din art. 222 alin. (6) pentru documentele justificative."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +178,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:54:12.432Z",
+      "replacedAt": "2026-11-30T21:42:22.082Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 709/2026",
   "slug": "plx-709-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:40:33.102Z",
+  "updatedAt": "2026-11-30T23:59:36.993Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,15 @@
     "key": "8ed6d1c7e68e0775"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 3,
     "riskLevel": "green",
     "plainTitle": "Parcuri științifice: pot fi mai multe universități fondatoare, iar administratorul poate face mai mult decât să administreze spații",
     "summaryTlDr": "Este o actualizare tehnică utilă pentru o ordonanță din 2002 rămasă aproape neschimbată. Nu introduce taxe, sancțiuni sau poveri noi. Punctele slabe sunt două: „votul majorității” nu e definit și lipsesc reguli care să împiedice administratorul, acum cu activitate lărgită, să-și favorizeze propriile afaceri față de firmele găzduite.",
     "initiatorClaim": "Inițiatorii, în majoritate de la PNL, spun că vor să elimine trei bariere. Prima: formularea la singular care ar limita parcul la o singură universitate sau un singur institut fondator. A doua: restricția ca firma administrator să aibă „activitate exclusivă” de administrare. A treia: regula consensului la desemnarea administratorului.",
     "realityCheck": "Modificările de la art. 1 alin. (4) și art. 6 alin. (2) lit. b) clarifică textul, dar nu schimbă mult: nici formula actuală „o instituție … și/sau o unitate” nu interzicea expres mai mulți fondatori. Schimbarea reală privește administratorul. Activitatea lui trece de la „exclusivă” la „principală”, plus „orice activitate necesară” obiectivelor parcului, iar desemnarea lui trece de la consens la „votul majorității”. Textul nu spune însă majoritatea cui, nu reglementează revocarea și nu prevede nicio protecție împotriva conflictului de interese față de firmele din parc.",
     "affectedGroups": [
-      "IMM & Antreprenori",
       "Sănătate & Educație",
+      "IMM & Antreprenori",
       "IT & AI"
     ],
     "senatForm": {
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 61550,
+      "sourceEndMarker": "SF-C46241A3",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Mai multe universități într-un parc științific, dar administratorii scapă de consens și de restricția de activitate",
+      "verdictShort": "Intenția de modernizare a parcurilor științifice este utilă și în mare parte tehnică, dar proiectul strecoară o schimbare riscantă de guvernanță: elimină consensul la desemnarea administratorului fără să definească ce „majoritate” decide și deschide larg ușa activităților comerciale secundare fără garanții contabile.",
+      "initiatorClaim": "Inițiatorii susțin că elimină ambiguitatea privind participarea mai multor universități sau institute de cercetare la fondarea unui parc științific și relaxează restricția rigidă care bloca societatea-administrator la activități pur imobiliare.",
+      "realityCheck": "Pe lângă clarificarea binevenită privind co-fondarea de către mai multe universități și eliminarea trimiterii desuete la Codul comercial, proiectul schimbă pe tăcute regula de desemnare a administratorului din „prin consens” în „cu votul majorității” (fără a preciza dacă e majoritate de membri sau de cote). În plus, permite administratorului „orice activitate necesară” atingerii obiectivelor parcului fără obligația de evidență contabilă separată și impune un termen arbitrar de 12 luni pentru o actualizare opțională a obiectului de activitate.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "IMM & Antreprenori",
+        "IT & AI"
+      ],
+      "keyFindings": [
+        "Art. I pct. 2 (modifică Art. 1 alin. 5): Înlocuiește desemnarea administratorului „prin consens” cu „votul majorității”, deși Expunerea de Motive prezintă fals această prevedere ca pe o regulă nou-introdusă. Legea nu definește tipul majorității (per membru vs. după aport), permițând teoretic partenerilor comerciali sau locali să impună administratorul peste voința universității fondatoare.",
+        "Art. I pct. 2 (Art. 1 alin. 5): Schimbă obiectul administratorului din „activitate exclusivă” în „activitate principală (...) precum și orice activitate necesară atingerii obiectivelor prevăzute la art. 2”. Formularea contrazice structura CAEN (un singur obiect principal) și nu impune separare contabilă, creând risc de concurență neloială cu firmele rezidente.",
+        "Art. I pct. 1 și 3 (Art. 1 alin. 4 și Art. 6 alin. 2 lit. b): Clarificare pozitivă și utilă care permite explicit participarea a „una sau mai multe” instituții de învățământ superior acreditate și/sau unități de cercetare-dezvoltare și elimină trimiterea la Codul comercial abrogat în 2011.",
+        "Art. II alin. (1): Impune un termen de 12 luni administratorilor existenți „care doresc” să își actualizeze obiectul de activitate la Registrul Comerțului fără reautorizare, creând incertitudine juridică pentru cei care ar decide această actualizare după expirarea celor 12 luni."
+      ],
+      "blindSpotsCaught": "Expunerea de Motive ascunde eliminarea dreptului de veto (consensul) al universităților și institutelor de cercetare, afirmând că „se introduce o reglementare expresă” a modului de desemnare, când textul în vigoare cerea deja expres desemnarea „prin consens”. În plus, sintagma „cu votul majorității, în cadrul actului de constituire” este contradictorie juridic (un contract de asociere necesită consimțământul tuturor semnatarilor la constituire), iar Art. I declară eronat că ordonanța „se completează”, deși toate cele 3 puncte sunt modificări.",
+      "constitutionalityNote": "Vulnerabilitate moderată față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): sintagma „cu votul majorității, în cadrul actului de constituire” (Art. 1 alin. 5) este echivocă privind calculul majorității și contradictorie cu natura contractuală a actului constitutiv; de asemenea, încadrarea „oricărei activități necesare” la „activitate principală” este incompatibilă cu regimul Registrului Comerțului, iar necorelarea formulei „se completează” cu modificările efective încalcă normele de tehnică legislativă (Legea nr. 24/2000).",
+      "euLawNote": "Nu declanșează notificarea TRIS (Directiva (UE) 2015/1535), nevizând servicii digitale sau standarde tehnice, și nu contravine Directivei (UE) 2018/958 privind testul de proporționalitate (dimpotrivă, elimină o restricție de exclusivitate). Totuși, din perspectiva art. 107 TFUE (ajutor de stat și concurență), permiterea de activități economice suplimentare pentru un administrator care gestionează adesea terenuri/infrastructură de la UAT-uri sau universități publice, fără cerința evidenței contabile separate, poate genera riscuri de subvenționare încrucișată.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 2 (art. 1 alin. 5) și Art. II",
+        "proposalContent": "La art. 1 alin. (5): administrarea ca obiect principal, activitățile conexe ca obiecte secundare cu evidență contabilă separată; păstrarea consensului la constituire (sau definirea clară a majorității cu acordul instituțiilor academice/C-D pentru modificări). La Art. II alin. (1): eliminarea limitei arbitrare de 12 luni.",
+        "argumentation": "Înlocuirea consensului cu „votul majorității” fără definirea tipului de majoritate încalcă art. 1 alin. (5) din Constituție și poate marginaliza universitățile fondatoare. În CAEN există un singur obiect principal, iar activitățile comerciale cer evidență separată (art. 107 TFUE). Termenul de 12 luni pentru o actualizare opțională e arbitrar.",
+        "otherComments": "Corectați tehnica legislativă (Legea 24/2000): Art. I indică „se completează”, deși toate cele 3 puncte sunt modificări; actualizați termenii „societate comercială” și „asociere în participațiune” conform Codului civil („societate”, „asociere în participație”). Corelați și titlul legii cu intervențiile reale (exclusiv modificări)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +169,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:40:33.102Z",
+      "replacedAt": "2026-11-30T23:59:36.993Z",
       "reasons": [
         "reluare"
       ]

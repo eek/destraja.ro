@@ -2,7 +2,7 @@
   "billId": "PL-x 243/2026",
   "slug": "plx-243-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:56:22.100Z",
+  "updatedAt": "2026-11-30T17:23:55.082Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "fb7e17c6c854a213"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Pachetul de relansare: facilități fiscale utile, ajutoare de stat de miliarde și bani din Pilonul II spre firme cu stat",
     "summaryTlDr": "Partea fiscală e în mare benefică și se aplică deja: TVA la încasare până la 5–5,5 mil. lei, credit fiscal de 10% pentru cercetare, pragul de 100.000 € la micro calculat pe cifra de afaceri și bonificații de 3%. Riscul real e în rest: ajutoare ad-hoc de peste 1 mld. lei acordate discreționar de Ministerul Finanțelor, scheme de circa 4 mld. € în plină procedură de deficit excesiv și deschiderea economiilor obligatorii din Pilonul II spre entități cu stat sau BID, fără un plafon cumulat clar.",
@@ -53,8 +53,40 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 155997,
+      "sourceEndMarker": "SF-ECCEFEFA",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Pachetul fiscal de relansare: facilități utile pentru firme, dar miliarde alocate discreționar și riscuri pe Pilonul II",
+      "verdictShort": "Partea fiscală a ordonanței aduce relaxări reale și așteptate de IMM-uri și contribuabili, însă pachetul de ajutoare de stat și modificarea Pilonului II conțin riscuri serioase de guvernanță, cheltuieli bugetare fără acoperire clară și potențiale încălcări ale dreptului UE.",
+      "initiatorClaim": "Guvernul susține că OUG nr. 8/2026 relansează economia și investițiile productive prin scheme de ajutor de stat, finanțări prin BID și Exim, stimulente fiscale pentru cercetare, piața de capital și IMM-uri, bonificații de 3% pentru bun-platnici și o facilitate de pregătire a parteneriatelor public-private.",
+      "realityCheck": "În practică, legea combină măsuri fiscale benefice (prag 5.000 lei la mijloace fixe, TVA la încasare la 5–5,5 mil. lei, reguli mai flexibile la microîntreprinderi, credit fiscal de 10% pentru cercetare-dezvoltare, bonificație de 3%) cu angajamente financiare masive (~3,95 mld. euro în scheme de ajutor de stat, 2 mld. lei la BID și Exim, 25 mil. euro pentru PPP) lăsate la discreția Guvernului și alocate în mare parte pe principiul „primul venit, primul servit”. În plus, art. 5 deschide ușa expunerii fondurilor de pensii Pilonul II la până la 10% (5% + 5%) în investiții private ilichide legate de stat/BID, iar textul conține trimiteri eronate și derogări directe de la stabilitatea fiscală.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR",
+        "IT & AI",
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Expunere cumulată riscantă a Pilonului II (Art. 5): modificarea art. 25 alin. (1) lit. h³) și introducerea lit. h⁴) în Legea nr. 411/2004 creează două plafoane distincte de câte 5% (potențial 10% cumulat) pentru investiții private de capital în entități unde statul sau BID dețin participații directe ori indirecte, fără un plafon comun explicit și fără aprobarea ASF/MIPE menționată în expunerea de motive.",
+        "Ajutoare de stat de 3,95 miliarde euro și ajutoare ad-hoc discreționare (Art. 2–3): schemele de la art. 3 lit. b)–f), în valoare totală de 2,9 miliarde euro, se acordă în ordine cronologică („primul venit, primul servit”, art. 3 alin. 12), nu pe bază competitivă de punctaj; la art. 2, proiectele de peste 1 miliard lei pot primi ajutoare ad-hoc, inclusiv aport de capital până la 20% și vagi „alte măsuri de sprijin” (art. 2 alin. 10 lit. f), cu condițiile delegate integral la hotărâri de Guvern.",
+        "Relaxări fiscale reale pentru IMM-uri și contribuabili (Art. 6–9): pragul mijloacelor fixe urcă de la 2.500 la 5.000 lei (art. 28 alin. 2 lit. b); TVA la încasare crește la 5 mil. lei (2026) și 5,5 mil. lei (2027); microîntreprinderile noi au 90 de zile să angajeze, revine posibilitatea de reintrare în regim, plafonul de 100.000 euro se calculează la cifra de afaceri contabilă și concediul medical de până la 30 de zile/an nu anulează statutul; se introduce credit fiscal rambursabil de 10% pentru C&D (art. 20¹), amortizare superaccelerată de 65% în 2026 (art. 28 alin. 8¹) și bonificație de 3% pentru impozitele pe 2025 (art. 7–8).",
+        "Birocrație și distorsiuni ascunse în Codul fiscal (Art. 6 pct. 6, 11, 34 și Art. 10): plata anticipată pe trimestrul I la impozitul pe profit se calculează pe profitul contabil, nu fiscal (art. 41 alin. 10¹), putând genera plăți în plus; rezervele din profit reinvestit anterioare lui 2026 sunt resetate la 31.12.2025 pentru noul blocaj de 5 ani (art. 26 alin. 9¹); deducerea de 400 euro/an la bursă pentru salariați (economie maximă 40 euro/an) transferă lunar verificarea documentelor de decontare în sarcina departamentelor HR/salarizare."
+      ],
+      "blindSpotsCaught": "Textul conține contradicții și erori materiale care afectează aplicarea: art. 2 alin. (13)–(14) trimit la „documentele de la alin. (1)” în loc de alin. (12); art. 3 alin. (11) trimite la „alin. (2)” (lista ministerelor) în loc de alin. (3) (valorile minime); art. 3 alin. (4) trimite la „art. IV” în loc de art. 4; art. 11 lit. a) cere ordin al ministrului finanțelor pentru art. 6 pct. 2, dar art. 20¹ alin. (11) prevede ordin al președintelui ANAF; art. 6 pct. 28 are formulări corupte („ETE”, „art. 961 în (1)”, „fără a nuolare”). În plus, art. 14 autorizează plăți de până la 25 mil. euro către instituții financiare internaționale pe baza unor acorduri-cadru, fără trimitere la proceduri concurențiale de selecție.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de: (1) Art. 115 alin. (4) din Constituție — utilizarea OUG pentru politici multianuale (2026–2032), scheme de ajutor de stat de aproape 4 miliarde euro și restructurarea Pilonului II, fără o urgență reală care să împiedice legiferarea parlamentară; (2) Art. 1 alin. (5) privind calitatea și previzibilitatea legii — derogare expresă de la art. 4 Cod fiscal (art. 10 alin. 1), aplicare în cursul anului fiscal deja început (inclusiv obligația de redepunere a declarațiilor la microîntreprinderi, art. 10 alin. 4) și multiple trimiteri normative eronate; (3) Art. 138 alin. (5) — angajarea a miliarde de euro și lei din buget fără indicarea clară a surselor de finanțare multianuale.",
+      "euLawNote": "Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente direct. Însă există două riscuri clare față de tratatele UE: (1) Art. 3 alin. (1) lit. f) limitează schema de minimis de 100 mil. euro exclusiv la cetățeni români din diaspora, riscând încălcarea art. 18 TFUE (nediscriminarea pe cetățenie) și art. 49 TFUE (libertatea de stabilire); (2) Art. 6 pct. 28 și 34 restrâng deducerea de 400 euro/an pentru investiții în acțiuni/ETF-uri doar la intermediarii rezidenți/cu sediu permanent în România (art. 96¹ alin. 1), potențial contrar liberei circulații a capitalurilor și serviciilor (art. 56 și 63 TFUE). Pozitiv: creditul fiscal C&D (art. 20¹) se aliniază Directivei (UE) 2022/2523 (Pilonul 2 OCDE), plafoanele TVA respectă art. 167a din Directiva 2006/112/CE, iar PEPP se aliniază Regulamentului (UE) 2019/1238.",
+      "senatForm": {
+        "articleRef": "Art. 5 (Legea 411/2004, art. 25 alin. 1)",
+        "proposalContent": "Se introduce un plafon cumulat de maximum 5% din activele fondului de pensii pentru investițiile prevăzute la lit. h³) și h⁴) împreună, condiționat de avizul prudențial al ASF, guvernanță independentă a fondurilor de capital privat și co-investire majoritară privată sau a instituțiilor financiare internaționale.",
+        "argumentation": "Textul actual permite cumularea plafoanelor de câte 5% (lit. h³ și h⁴), expunând până la 10% din activele Pilonului II în investiții private ilichide asociate statului/BID, fără aviz ASF. Plafonul unic de 5% și co-investirea privată protejează economiile obligatorii și dreptul de proprietate al cetățenilor (art. 44 Constituție).",
+        "otherComments": "Cerem și: înlocuirea ordinii cronologice cu grile de punctaj la art. 3(12); eliminarea discriminării pe cetățenie/intermediar UE la art. 3(1) lit. f) și art. 6 pct. 28, 34; corectarea trimiterilor eronate (art. 2(13)-(14), art. 3(11), art. 11) și a bazei de calcul pentru plata anticipată T1 (art. 41 alin. 10¹)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -152,7 +184,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:56:22.100Z",
+      "replacedAt": "2026-11-30T17:23:55.082Z",
       "reasons": [
         "metoda"
       ]

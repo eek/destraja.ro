@@ -2,7 +2,7 @@
   "billId": "PL-x 430/2026",
   "slug": "plx-430-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:53:29.175Z",
+  "updatedAt": "2026-11-30T19:29:31.925Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Împrumuturi de la stat pentru primăriile care nu-și pot termina proiectele europene",
     "summaryTlDr": "Măsura e utilă: deblochează proiecte europene din 2014-2020 rămase neterminate și reduce riscul ca primăriile să returneze banii UE. Are însă găuri de guvernanță: comunele și orașele pot lua sume nelimitate, împrumuturile sunt scoase de sub plafonul de îndatorare, iar textul nu spune după ce criterii se împart cele 2 miliarde și nu calculează impactul bugetar.",
@@ -52,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 70979,
+      "sourceEndMarker": "SF-DC9D0FCC",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Împrumuturi de 2 miliarde lei din Trezorerie pentru primării, fără limită de îndatorare",
+      "verdictShort": "Scopul este legitim — salvarea proiectelor europene blocate și evitarea returnării fondurilor UE — dar ordonanța suspendă plafoanele de îndatorare fără analiză de impact fiscal și contrazice flagrant propria expunere de motive, lăsând marile orașe să acceseze banii promiși comunelor și orașelor mici.",
+      "initiatorClaim": "Guvernul susține că vrea să ajute comunitățile locale — în special comunele și orașele mici, cu acces redus la credite bancare, excluzând municipiile reședință de județ — să finalizeze proiectele europene 2014–2020 nefuncționale și să asigure cofinanțarea altor investiții UE, pentru a preveni dezangajarea fondurilor.",
+      "realityCheck": "În realitate, art. 1 alin. (2) lit. e) include explicit municipiile reședință de județ și sectoarele Bucureștiului (până la 30 mil. lei) și județele/Bucureștiul (până la 35 mil. lei), permițându-le să consume plafonul total de 2 miliarde lei. Totodată, ordonanța derogă de la plafonul legal de îndatorare de 30% (Legea 273/2006) și de la plafoanele fiscal-bugetare pe 2026 (Legea 42/2026), fără limită per comună/oraș și fără niciun calcul al impactului asupra deficitului.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Contradicție majoră între expunerea de motive și lege: Secțiunea 2.3 (și fișa Camerei) afirmă că sunt excluse municipiile reședință de județ, dar art. 1 alin. (2) lit. e) pct. iv)-v) le acordă plafoane de 30 mil. lei (la fel ca sectoarelor Bucureștiului) și 35 mil. lei pentru județe și Municipiul București.",
+        "Derogare totală de la disciplina fiscală (art. 1 alin. 1 și alin. 2 lit. c-d): împrumuturile de până la 2 mld. lei sunt exceptate de la limita de îndatorare din art. 63 alin. (4) din Legea 273/2006 și de la plafoanele Legii 42/2026, iar comunele și orașele nu au niciun plafon maxim individual, riscând supraîndatorarea și blocarea ulterioară a cotelor defalcate (art. 1 alin. 10).",
+        "Lipsa criteriilor de prioritizare și delegare excesivă (art. 1 alin. 12 și 16): legea nu stabilește prioritate pentru proiectele 2014–2020 cu risc iminent de corecții față de alte cofinanțări, lăsând mecanismul de selecție și documentația pe seama unui ordin al ministrului finanțelor, iar Secțiunea a 4-a privind impactul bugetar este complet goală."
+      ],
+      "blindSpotsCaught": "Secțiunea a 4-a din Expunerea de motive (impactul financiar pe 5 ani și fișa financiară) nu conține nicio cifră, deși cheltuirea a 2 mld. lei de către UAT-uri din venituri din privatizare crește direct deficitul bugetului general consolidat. În plus, art. 1 alin. (5) permite transferul împrumuturilor către ADI (asociații de dezvoltare intercomunitară) fără verificarea regulilor de ajutor de stat, iar în Secțiunea 7.1 transparența decizională indică o adresă de e-mail (publicinfo@mfinante.gov.ro) drept „pagina de web” a publicării.",
+      "constitutionalityNote": "Vulnerabilități privind art. 1 alin. (5) (calitatea și previzibilitatea legii), din cauza contradicției directe dintre expunerea de motive și art. 1 alin. (2) lit. e), a delegării mecanismului de acordare către un ordin de ministru (art. 1 alin. 16) și a unor formulări trunchiate (art. 1 alin. 4, art. 3). Respectarea art. 115 alin. (4) (urgența) este parțial justificată de termenul de 31.12.2026 pentru proiectele 2014–2020, dar mai slabă pentru cofinanțările generale (lit. b), iar absența totală a fișei financiare ridică probleme față de rigorile bugetare (art. 138 alin. 5 și Legea 500/2002).",
+      "euLawNote": "Directivele (UE) 2018/958 (profesii reglementate) și 2015/1535 (TRIS) nu sunt incidente. Măsura urmărește prevenirea dezangajării fondurilor europene (Reg. UE 1303/2013), însă cheltuirea a 2 mld. lei în afara plafoanelor fiscal-bugetare impactează deficitul guvernamental consolidat (ESA 2010) în contextul guvernanței economice a UE. De asemenea, creditarea la dobândă fixă (ROBOR 3M + 1%/1,5%) către mari municipalități sau transferul spre ADI care operează servicii economice (art. 1 alin. 5) necesită atenție privind art. 107 TFUE (ajutor de stat) și efectul de excludere a finanțării bancare.",
+      "senatForm": {
+        "articleRef": "Art. 1 alin. (2) lit. c) și e) din OUG 35/2026",
+        "proposalContent": "Alinierea art. 1 alin. (2) lit. e) la expunerea de motive prin excluderea municipiilor reședință de județ și introducerea unor plafoane maxime pentru comune și orașe; stabilirea în lege a priorității proiectelor 2014-2020 cu risc de dezangajare și a unui plafon prudențial de îndatorare la lit. c).",
+        "argumentation": "Textul OUG contrazice expunerea de motive, lăsând marile orașe (cu acces bancar) să consume plafonul de 2 mld. lei necesar comunelor și orașelor mici. Derogarea totală de la limita de îndatorare (Legea 273/2006) și absența unui plafon per comună/oraș riscă supraîndatorarea și blocarea bugetelor locale.",
+        "otherComments": "Solicităm completarea Secțiunii a 4-a (fișa financiară privind impactul asupra deficitului consolidat), corectarea erorilor de redactare din art. 1 alin. (1) lit. b), alin. (4) și art. 3, precum și clarificarea regulilor de ajutor de stat pentru fondurile transferate către ADI conform art. 1 alin. (5)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +172,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:53:29.175Z",
+      "replacedAt": "2026-11-30T19:29:31.925Z",
       "reasons": [
         "metoda"
       ]

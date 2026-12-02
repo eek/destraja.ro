@@ -2,7 +2,7 @@
   "billId": "PL-x 428/2026",
   "slug": "plx-428-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T13:53:44.987Z",
+  "updatedAt": "2026-11-30T16:07:54.001Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,16 +31,16 @@
     "key": "f7114458e7bcb5cb"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Cine organizează și cine poate plăti evenimentele olimpice găzduite de România",
     "summaryTlDr": "Lege în mare parte tehnică și utilă: dă bază legală comitetului care organizează Festivalul Olimpic al Tineretului European de iarnă 2027 și altor evenimente olimpice. Problema reală este că o asociație privată care poate cheltui bani publici nu primește nicio regulă proprie de transparență.",
     "initiatorClaim": "Guvernul spune că România trebuie să înființeze rapid, cum cere Carta FOTE, un comitet de organizare cu personalitate juridică pentru FOTE 2027. Mai spune că Legea 69/2000 nu stabilea cine răspunde de evenimentele organizate sub egida Mișcării Olimpice.",
     "realityCheck": "Ordonanța se aplică deja din 27 aprilie 2026, iar legea o aprobă fără nicio modificare. Ea permite ANS, consiliilor locale și Guvernului să finanțeze evenimente olimpice, iar COSR primește acest sprijin cu prioritate. Pentru fiecare eveniment se înființează o asociație privată temporară (COSR, ANS, orașul gazdă, UAT unde au loc probele), care poate coopta și parteneri privați. Legea nu fixează bugete, plafoane, reguli de transparență și nici soarta bunurilor la dizolvare, iar fișa financiară declară impact bugetar zero.",
     "affectedGroups": [
+      "Toți cetățenii",
       "Sănătate & Educație",
-      "IMM & Antreprenori",
-      "Toți cetățenii"
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "OUG 33/2026 pct. 5, art. 20³ alin. (6) nou",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 87693,
+      "sourceEndMarker": "SF-2537EA38",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "ONG-uri cu bani publici pentru organizarea competițiilor olimpice în România",
+      "verdictShort": "Scopul legii este legitim și necesar pentru găzduirea FOTE 2027, însă mecanismul ales lasă portițe serioase de transparență și guvernanță. Banii publici pot curge spre un ONG de drept privat cu parteneri privați, fără obligațiile de transparență ale COSR și fără reguli privind returnarea bunurilor la dizolvare.",
+      "initiatorClaim": "Guvernul susține că OUG nr. 33/2026 instituie de urgență un cadru clar și predictibil pentru organizarea evenimentelor sub egida Mișcării Olimpice (în special FOTE iarnă 2027), repartizând responsabilitățile între COSR, ANS și autoritățile locale conform Cartei Olimpice.",
+      "realityCheck": "În realitate, ordonanța extinde finanțarea din bugetul de stat și bugetele locale către evenimentele olimpice (art. 18, art. 18^1 și art. 20^2) și introduce art. 20^3, care înființează comitete de organizare ca ONG-uri de drept privat (OG 26/2000) în care pot fi cooptați parteneri privați. Deși expunerea de motive promite o repartizare clară a responsabilităților pe tot ciclul evenimentului, textul normativ nu stabilește niciun rol concret și trimite totul la actul privat de înființare, omițând regulile de transparență, achiziții publice și lichidare a patrimoniului public.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Sănătate & Educație",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. 20^3 alin. (2)-(5) creează Comitetul de organizare ca persoană juridică de drept privat (OG 26/2000), formată din reprezentanți ai COSR, ANS și UAT-urilor, cu dreptul de a coopta parteneri privați, dar fără a-i extinde obligațiile de transparență financiară și de publicare a cheltuielilor pe care legea le impune deja COSR la art. 20^2 alin. (8)-(9).",
+        "Art. 18 alin. (1) lit. e^1), art. 18^1 alin. (2) lit. e) și art. 20^2 alin. (5) deschid finanțarea de la bugetul de stat (cu prioritate pentru COSR) și de la bugetele locale pentru evenimentele Mișcării Olimpice, însă Secțiunea a 4-a a expunerii de motive declară impact bugetar zero („-” și „Nu este cazul” pentru fișa financiară).",
+        "Există un decalaj direct între expunerea de motive (care promite repartizarea clară a atribuțiilor și un comitet „unic la nivelul fiecărui eveniment”) și textul art. 20^3, care lasă complet atribuțiile, componența nominală și funcționarea la latitudinea actului de înființare.",
+        "Art. 20^2 alin. (1^1) are o deficiență de tehnică legislativă (lipsește subiectul gramatical, formularea fiind „organizează sau tutelează...”), iar art. 18 alin. (1) păstrează denumirea veche „Ministerul Tineretului și Sportului”, în timp ce art. 20^3 se referă la Agenția Națională pentru Sport."
+      ],
+      "blindSpotsCaught": "Capcana juridică majoră stă în intersecția dintre art. 20^3 alin. (2) și art. 60 din OG nr. 26/2000: la dizolvarea unui ONG constituit pe durată determinată, legea asociațiilor interzice restituirea activului rămas către fondatori, obligând transferul către alte persoane juridice de drept privat cu scop similar. Fără o derogare expresă în Legea 69/2000, bunurile și sumele rămase din finanțări publice după FOTE 2027 nu s-ar întoarce automat la bugetele publice. În plus, legea nu clarifică mandatul legal prin care ANS (autoritate centrală) devine membru într-un ONG privat și nici regimul de autoritate contractantă al comitetului.",
+      "constitutionalityNote": "Ridică vulnerabilități pe art. 1 alin. (5) din Constituție (claritate și previzibilitate) deoarece art. 20^3 nu stabilește criteriile de desemnare/cooptare a partenerilor privați, atribuțiile instituțiilor publice implicate, răspunderea juridică și regimul patrimoniului la dizolvare, iar raportul dintre normele interne imperative și cerințele organismelor sportive internaționale rămâne neclar. De asemenea, urgența invocată în temeiul art. 115 alin. (4) este discutabilă pentru un calendar competițional (FOTE 2027) cunoscut din timp, în condițiile în care proiectul a stat 45 de zile în consultare publică (06.03–20.04.2026), iar lipsa evaluării impactului financiar contrastează cu exigențele art. 138 alin. (5) și ale Legii nr. 500/2002.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS, servicii digitale/reglementări tehnice) nu sunt incidente. În schimb, expunerea de motive greșește declarând lipsa impactului pe achiziții publice și ajutoare de stat: un ONG înființat pentru un scop de interes general și finanțat/controlat de autorități publice (ANS, UAT-uri, COSR) se califică drept „organism de drept public” conform Directivei 2014/24/UE (Legea 98/2016), având obligația aplicării procedurilor de achiziții publice; totodată, cooptarea discreționară de parteneri privați (art. 20^3 alin. 5) necesită garanții împotriva avantajelor selective/ajutorului de stat (art. 107 TFUE).",
+      "senatForm": {
+        "articleRef": "Art. unic pct. 5 din OUG 33/2026 (Art. 20^3)",
+        "proposalContent": "Completarea art. 20^3 cu alin. (6)-(7): „(6) Comitetul de organizare aplică normele de transparență prevăzute la art. 20^2 alin. (8)-(9) și legislația achizițiilor publice pentru fondurile publice gestionate. (7) La dizolvare, fondurile publice neutilizate și bunurile dobândite din bani publici revin proporțional bugetelor publice finanțatoare.”",
+        "argumentation": "Art. 20^3 creează un ONG privat (OG 26/2000) cu parteneri privați și fonduri publice, fără obligațiile de transparență aplicabile deja COSR. În plus, art. 60 din OG 26/2000 interzice restituirea activului rămas către fondatori la dizolvare; fără derogare expresă, bunurile din bani publici ajung la alte ONG-uri private.",
+        "otherComments": "Se recomandă și corectarea art. 20^2 alin. (1^1), care nu are subiect gramatical („organizează sau tutelează...”), precum și clarificarea în art. 20^3 alin. (3) a calității de membru asociat al Agenției Naționale pentru Sport și a criteriilor transparente pentru cooptarea partenerilor privați de la alin. (5)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -140,7 +169,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T13:53:44.987Z",
+      "replacedAt": "2026-11-30T16:07:54.001Z",
       "reasons": [
         "reluare"
       ]

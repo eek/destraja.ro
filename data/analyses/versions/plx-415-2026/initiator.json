@@ -2,7 +2,7 @@
   "billId": "PL-x 415/2026",
   "slug": "plx-415-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:08:02.419Z",
+  "updatedAt": "2026-11-30T22:01:46.576Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "b71f74dc6ef55674"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 3,
     "riskLevel": "green",
     "plainTitle": "Facturile telecom în euro se convertesc la cursul BNR, fără adaos",
     "summaryTlDr": "Lege mică și utilă pentru abonați: operatorii nu mai pot converti tarifele în euro la cursul de vânzare al unei bănci, ci doar la cursul BNR, fără marje. Are însă un domeniu prea larg (orice contract, nu doar cu abonații), nicio perioadă de tranziție și câteva scăpări de redactare, toate ușor de reparat în comisie.",
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 100854,
+      "sourceEndMarker": "SF-768737F9",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Facturile telecom în euro, calculate obligatoriu la cursul BNR",
+      "verdictShort": "Intenția este benefică pentru consumatori, eliminând adaosurile ascunse de 1–2% din cursurile bancare comerciale, dar textul are defecte juridice serioase care trebuie reparate în comisii. Cea mai gravă eroare rescrie accidental competențele de sancționare ale ANCOM, iar lipsa normelor tranzitorii lasă în aer milioane de contracte deja în derulare.",
+      "initiatorClaim": "Inițiatorii vor să elimine costurile suplimentare de 1–2% suportate de utilizatori atunci când operatorii telecom convertesc abonamentele din euro în lei la cursul de vânzare al unor bănci comerciale, impunând utilizarea unitară a cursului oficial BNR.",
+      "realityCheck": "Legea obligă furnizorii telecom să informeze precontractual și să emită facturile în lei la cursul BNR, fără marje sau comisioane, sub sancțiune contravențională constatată de ANCOM. Totuși, nu stabilește dacă regula se aplică și milioanelor de abonamente deja în derulare (intrând în vigoare în 3 zile, fără termen de conformare), lovește nediferențiat și contractele B2B sau cu nerezidenți, iar o eroare de redactare la art. 144 alin. (1) modifică greșit procedura de sancționare pentru alte contravenții din lege.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Eroare gravă de tehnică legislativă la pct. 4 (art. 144 alin. 1): exponentul din legea în vigoare «1-2²» a fost transcris eronat ca intervalul «1-22», ceea ce include accidental contravențiile de la art. 142 pct. 3, 6, 6¹, 10 și 10¹ și creează conflict direct cu art. 144 alin. (3) (interferențe radio și utilizarea spectrului guvernamental).",
+        "Lipsă totală de norme tranzitorii și vacatio legis: art. 84¹ folosește formularea «care încheie contracte», lăsând neclar dacă obligația vizează și contractele în derulare sau doar pe cele noi; fără termen de grație, legea intră în vigoare în 3 zile de la publicare (art. 78 Constituție), insuficient pentru reconfigurarea sistemelor de facturare.",
+        "Sferă excesiv de largă și necorelare între obligație și sancțiune: art. 84¹ obligă la facturarea în lei fără excepție (afectând potențial și contracte B2B negociate sau cu nerezidenți) și face trimitere la cursul BNR comunicat «pentru» ziua lucrătoare precedentă, în timp ce art. 142 pct. 46² sancționează nerespectarea cursului comunicat «în» ziua lucrătoare precedentă."
+      ],
+      "blindSpotsCaught": "În art. 144 alin. (1), pierderea superscriptului la «1-2²» (devenit «1-22») produce efecte juridice reale asupra competențelor de sancționare ale ANCOM, intrând în coliziune cu art. 144 alin. (3). În plus, Expunerea de motive justifică doar introducerea art. 84¹, ignorând complet completările ulterioare privind art. 50³ alin. (7), art. 142 pct. 46² și art. 144 alin. (1), iar textul introdus în art. 50³ intră în zona de armonizare maximă a Codului european al comunicațiilor electronice.",
+      "constitutionalityNote": "Există vulnerabilități clare față de art. 1 alin. (5) (calitatea și previzibilitatea legii): eroarea «1-22» din art. 144 alin. (1) generează norme contradictorii în același articol, necorelarea între «pentru ziua lucrătoare precedentă» (art. 84¹) și «în ziua lucrătoare precedentă» (art. 142 pct. 46²) afectează claritatea faptei contravenționale, iar absența normelor tranzitorii lasă incert regimul contractelor în derulare (cu impact asupra securității juridice și art. 15 alin. 2). De asemenea, formula de adoptare invocă art. 76 alin. (1) (lege organică), deși materia comercială și contravențională reglementată ține de legea ordinară (art. 76 alin. 2). Pe fond, reglementarea cursului de conversie în scopul protecției consumatorilor nu încalcă în sine libertatea economică (art. 45 / art. 135), operatorii rămânând liberi să își stabilească tarifele de bază.",
+      "euLawNote": "Principalul risc pe dreptul UE privește art. 101 din Directiva (UE) 2018/1972 (Codul european al comunicațiilor electronice), care impune armonizarea maximă pentru drepturile utilizatorilor finali (art. 102–115, transpuse în OUG nr. 111/2011 prin art. 50³ ș.u.): introducerea unei obligații naționale suplimentare de informare precontractuală direct în art. 50³ alin. (7) poate contraveni interdicției de a adopta cerințe mai stricte în domeniul armonizat. Interzicerea absolută a facturării în valută la art. 84¹ poate afecta și contracte B2B transfrontaliere (art. 56 TFUE). Directiva (UE) 2018/958 (profesii reglementate) nu este incidentă, iar Directiva (UE) 2015/1535 (TRIS) nu se aplică în principiu serviciilor de comunicații electronice.",
+      "senatForm": {
+        "articleRef": "Art. unic pct. 2, 3 și 4 (art. 84¹, 142, 144)",
+        "proposalContent": "La art. 144 alin. (1), corectați «1-22» în «1-2²». La art. 84¹ și 142 pct. 46², uniformizați formula «cursul comunicat de BNR în ziua lucrătoare precedentă datei emiterii facturii» și exceptați contractele B2B negociate/cu nerezidenți. Introduceți art. II cu termen de intrare în vigoare de 60 zile și clarificare pentru contractele în derulare.",
+        "argumentation": "Scopul proiectului (eliminarea adaosurilor ascunse de curs valutar) este benefic, dar forma actuală conține o eroare gravă în art. 144 alin. (1) («1-22» în loc de «1-2²» creează conflict cu alin. 3), ambiguități între art. 84¹ și 142 pct. 46² și omite normele tranzitorii pentru milioanele de contracte în derulare și adaptarea sistemelor de facturare.",
+        "otherComments": "Verificați compatibilitatea art. 50³ alin. (7) cu principiul armonizării maxime din art. 101 al Directivei (UE) 2018/1972 (Codul european al comunicațiilor electronice), care restrânge adăugarea de cerințe naționale de informare precontractuală. Corectați și greșelile de redactare («emitterii», dublu punct) și formula de adoptare (lege ordinară, art. 76 alin. 2)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +174,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:08:02.419Z",
+      "replacedAt": "2026-11-30T22:01:46.576Z",
       "reasons": [
         "reluare"
       ]

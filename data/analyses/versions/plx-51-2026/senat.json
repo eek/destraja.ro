@@ -2,7 +2,7 @@
   "billId": "PL-x 51/2026",
   "slug": "plx-51-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T16:46:31.885Z",
+  "updatedAt": "2026-11-30T19:13:49.414Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,16 +31,16 @@
     "key": "01b4101cd6e8718c"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Securitatea cibernetică a centralelor solare, eoliene și de cogenerare, lăsată pe seama unui ordin DNSC",
     "summaryTlDr": "Scopul e legitim: invertoarele și sistemele de control conectate la internet sunt o vulnerabilitate reală a rețelei. Textul este însă un cec în alb. DNSC poate condiționa accesul la rețea printr-un ordin, fără criterii, termene, consultare sau vreun rol pentru ANRE, iar noțiunile folosite par preluate din forma veche a art. 70.",
     "initiatorClaim": "Inițiatorii vor un temei legal pentru viitoare reguli minime de securitate cibernetică pentru instalațiile și dispozitivele din energia regenerabilă (invertoare, senzori, sisteme de control). Scopul declarat este prevenirea accesului neautorizat și a controlului de la distanță de către actori ostili, în linie cu NIS2 și cu Regulamentul NZIA.",
     "realityCheck": "Articolul unic introduce art. 70¹. Potrivit lui, directorul DNSC stabilește prin ordin «reguli tehnice de securitate cibernetică» pentru accesul la rețea și dispecerizarea prioritară a energiei din surse regenerabile și din cogenerare de înaltă eficiență, inclusiv pentru centralele de până la 1 MW. Legea nu spune cine trebuie să respecte regulile, ce pot cuprinde, ce se întâmplă cu instalațiile deja racordate și ce sancțiuni se aplică, așa că tot conținutul real se decide prin ordin. Formularea («acces garantat», «acces prioritar» sub 1 MW, «în măsura în care nu este afectat nivelul de siguranță a SEN») pare copiată din forma anterioară a art. 70. Art. 70 în vigoare nu mai folosește aceste noțiuni și trimite la art. 12 din Regulamentul (UE) 2019/943.",
     "affectedGroups": [
+      "Proprietari & Imobiliare",
       "IMM & Antreprenori",
       "IT & AI",
-      "Proprietari & Imobiliare",
       "Agricultură & Mediu"
     ],
     "senatForm": {
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 63161,
+      "sourceEndMarker": "SF-F4614313",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Reguli cibernetice stabilite de DNSC pentru energia verde și prosumatori",
+      "verdictShort": "Intenția de a proteja rețeaua electrică de atacuri cibernetice este legitimă, dar legea oferă DNSC un cec în alb prin ordin administrativ, fără criterii legale, fără avizul ANRE și fără protecție pentru prosumatorii casnici. Textul este redactat superficial, folosește noțiuni deja abrogate din lege și riscă să creeze blocaje și costuri neașteptate la racordare.",
+      "initiatorClaim": "Inițiatorii susțin că vor să creeze baza legală pentru ca DNSC să stabilească reguli minime de securitate cibernetică pentru instalațiile de energie regenerabilă și dispozitivele smart conectate la rețea (ex. invertoare), aliniind România la direcțiile UE (NIS2 și Net-Zero Industry Act) și prevenind controlul ostil din afara SEE.",
+      "realityCheck": "În realitate, articolul unic introduce un art. 70¹ care îi permite directorului DNSC să impună unilateral, prin simplu ordin, condiții tehnice de securitate cibernetică pentru accesul la rețea și dispecerizarea tuturor centralelor regenerabile și în cogenerare, inclusiv a celor de până la 1 MW (categorie care cuprinde toți prosumatorii casnici și IMM-urile). Legea nu stabilește nicio limită, niciun standard minim, nicio obligație de coordonare cu ANRE și nicio normă tranzitorie pentru panourile și invertoarele deja instalate.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Cec în alb administrativ (Art. 70¹): Directorul DNSC primește competența de a stabili prin ordin reguli tehnice care condiționează accesul la rețea și dispecerizarea, fără ca legea să fixeze criterii de proporționalitate, proceduri, termene, sancțiuni sau distincții între un parc fotovoltaic de 50 MW și un prosumator casnic de 5 kW.",
+        "Confuzie juridică și lipsă de coordonare cu ANRE (Art. 70 vs. Art. 70¹): Art. 70 în vigoare atribuie ANRE regulile tehnice și comerciale privind dispecerizarea prioritară, însă noul art. 70¹ creează o reglementare paralelă a DNSC fără obligația de aviz conform sau ordin comun cu ANRE, generând risc de norme contradictorii la racordare.",
+        "Lipsa normelor tranzitorii și impactul asupra echipamentelor existente: Deși expunerea de motive vizează explicit invertoarele și stocarea datelor în SEE, textul legii nu precizează dacă regulile se aplică doar noilor racordări sau și instalațiilor existente, lăsând deschis riscul unor costuri forțate de conformare sau înlocuire pentru prosumatori și IMM-uri.",
+        "Suprapunere neclară cu OUG nr. 155/2024 (NIS2): Cadrul NIS2 deja transpus reglementează entitățile medii și mari din energie, dar art. 70¹ coboară potențial cerințele cibernetice la centrale <= 1 MW, fără a corela obligațiile cu regimul de exceptare al microîntreprinderilor și cetățenilor."
+      ],
+      "blindSpotsCaught": "Proiectul a fost adoptat tacit de Senat (art. 75 alin. 2 teza a III-a din Constituție), fără dezbatere, și conține o eroare tehnică majoră: art. 70¹ face referire la „accesul garantat la rețelele electrice” și „accesul prioritar ... în centrale <= 1 MW”, noțiuni care au fost deja eliminate din art. 70 al Legii 123/2012 prin OUG nr. 143/2021 tocmai pentru conformarea cu Regulamentul (UE) 2019/943. În plus, viitoarele ordine DNSC care impun cerințe tehnice produselor (invertoare, echipamente IoT) riscă să fie inaplicabile în instanță dacă nu sunt notificate Comisiei Europene prin procedura TRIS (Directiva 2015/1535).",
+      "constitutionalityNote": "Proiectul prezintă vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), întrucât operează o delegare legislativă „în alb” către un act infralegal (ordin al directorului DNSC) într-un domeniu care afectează direct libertatea economică (art. 45) și dreptul de proprietate (art. 44) ale producătorilor și prosumatorilor. Fără ca legea primară să stabilească elementele esențiale (aria exactă a obligațiilor, pragurile de aplicare, consecințele nerespectării și regimul tranzitoriu), ordinul DNSC ar ajunge să legifereze primar. De asemenea, necorelarea terminologică cu art. 70 afectează coerența internă a actului normativ.",
+      "euLawNote": "Textul intră în tensiune cu mai multe instrumente UE: (1) Regulamentul (UE) 2019/943 (art. 12), care nu mai recunoaște accesul garantat și limitează dispecerizarea prioritară la praguri sub 400 kW/200 kW (nu 1 MW); (2) Directiva (UE) 2015/1535 (TRIS), deoarece orice regulă tehnică națională privind invertoarele sau serviciile digitale de monitorizare trebuie notificată prealabil Comisiei Europene sub sancțiunea inaplicabilității; (3) Regulamentul (UE) 2024/2847 (Cyber Resilience Act) și Regulamentul delegat (UE) 2024/1366 (Codul de rețea privind securitatea cibernetică), care armonizează cerințele la nivelul pieței unice și limitează barierele naționale unilaterale. Directiva (UE) 2018/958 nu este direct incidentă (nu reglementează profesii), însă restricțiile tehnice naționale trebuie să respecte principiul proporționalității din art. 34-36 TFUE.",
+      "senatForm": {
+        "articleRef": "Articolul unic (introducerea art. 70¹)",
+        "proposalContent": "Art. 70¹ se modifică: DNSC elaborează reguli de securitate cibernetică împreună cu ANRE, prin ordin comun, cu respectarea legislației UE (NIS2, CRA, Reg. 2019/943), proporțional cu puterea instalată, exceptând prosumatorii casnici sub pragurile NIS2 și stabilind norme tranzitorii pentru instalațiile existente, fără efect retroactiv.",
+        "argumentation": "Forma actuală oferă DNSC un cec în alb prin ordin unilateral, fără avizul ANRE și fără criterii legale, încălcând previzibilitatea legii (art. 1 alin. 5 Constituție). Textul folosește noțiuni abrogate din vechiul art. 70 și riscă să impună prosumatorilor și IMM-urilor costuri disproporționate sau blocaje la racordare, contrar Regulamentului (UE) 2019/943.",
+        "otherComments": "Proiectul a trecut tacit de Senat fără dezbatere. Solicităm consultare publică cu ANRE, operatorii de rețea și asociațiile de prosumatori, corelarea cu OUG 155/2024 (NIS2) și notificarea viitoarelor reguli tehnice către Comisia Europeană conform Directivei (UE) 2015/1535 (TRIS), pentru a evita inaplicabilitatea normelor și infringementul."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +174,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:46:31.885Z",
+      "replacedAt": "2026-11-30T19:13:49.414Z",
       "reasons": [
         "reluare"
       ]

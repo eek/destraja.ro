@@ -2,7 +2,7 @@
   "billId": "PL-x 489/2026",
   "slug": "plx-489-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:32:18.386Z",
+  "updatedAt": "2026-11-30T20:08:14.440Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "6441beb0e1f6f364"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Abuzul sexual asupra copiilor în Codul penal: pedepse pe trepte, alt nume și obligația de a denunța",
     "summaryTlDr": "Reformă utilă, intrată deja în vigoare ca Legea 201/2026, dar forma inițiatorului avea scăpări serioase: excepta trimiterea unei poze proprii între adolescenți, dar pedepsea cu 5–12 ani fotografierea ei, iar art. 266 era numerotat greșit. Legea adoptată a reparat o parte, însă cererea urmată de un schimb consimțit și apelurile video între minori rămân fapte penale fără nicio excepție.",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 75962,
+      "sourceEndMarker": "SF-804E33E1",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Reforma penală împotriva abuzului sexual asupra minorilor și materialelor AI",
+      "verdictShort": "O lege necesară și în esență benefică, deja adoptată ca Legea nr. 201/2026, care aliniază Codul penal la standardele europene, acoperă conținutul generat cu AI și protejează adolescenții de penalizarea sextingului consensual. Rămân însă câteva imperfecțiuni tehnice de previzibilitate la tentativă și la obligația de denunțare.",
+      "initiatorClaim": "Inițiatorii susțin că vor să înlocuiască termenul impropriu de «pornografie infantilă» cu «operațiuni cu materiale ce conțin abuzuri sexuale asupra minorilor», să corecteze pedepsele dezechilibrate, să includă conținutul generat prin AI și ghidurile de comitere și să extindă obligația de denunțare.",
+      "realityCheck": "Legea chiar realizează această reformă: ierarhizează pedepsele (2-7 ani pentru deținere/distribuire, 3-10 ani pentru promovare, 5-12 ani pentru producere/spectacole), incriminează explicit materialele generate cu AI și «manualele» dedicate, introduce excepții pentru minori cu diferență de cel mult 3 ani și adaugă fapta la infracțiunea de nedenunțare (art. 266 C. pen.). Forma finală (Legea nr. 201/2026, în vigoare din 18.10.2026) a corectat mai multe greșeli de redactare din forma inițiatorului, dar lasă deschise riscuri punctuale privind sancționarea tentativei la infracțiuni-obstacol și corelarea obligației de denunțare cu faptele nepedepsite între minori.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "IT & AI",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Reconfigurare completă a art. 374 C. pen.: redenumește infracțiunea (CSAM), corectează anomalia sancționatorie anterioară (unde solicitarea era pedepsită mai grav decât producerea), adaugă confiscarea specială/prin echivalent (alin. 11/12) și include explicit materialele generate cu sisteme de inteligență artificială (alin. 12/13).",
+        "Incriminări noi pentru prevenție și excepții pentru minori: sancționează cu 1-5 ani programele informatice, manualele și ghidurile adaptate comiterii faptelor (art. 374 alin. 9), dar protejează autoproducerea și sextingul consensual între minori cu diferență de vârstă de cel mult 3 ani (alin. 10 în proiect; alin. 10-11 în Legea 201/2026).",
+        "Extinderea obligației de denunțare (art. 266 alin. 1^1 C. pen.): oricine ia cunoștință de operațiuni cu materiale de abuz sexual asupra minorilor și nu anunță de îndată autoritățile riscă închisoare de la 6 luni la 2 ani (membrii de familie rămân nepedepsiți).",
+        "Diferențe între forma inițiatorului și Legea nr. 201/2026 deja în vigoare: varianta finală a remediat erorile grave de numerotare de la art. 266 (unde alin. 1^1-3 deveniseră 2-4), a corectat trimiterile viciate de la art. 374 alin. (2)-(3), a ridicat pedeapsa pentru solicitare (alin. 7) de la 2-7 ani la 3-10 ani și a transformat autoproducerea din cauză de nepedepsire în lipsă de infracțiune («nu constituie infracțiune»)."
+      ],
+      "blindSpotsCaught": "Art. 266 alin. (1^1) sancționează nedenunțarea unei «fapte prevăzute de legea penală». Or, la art. 374 alin. (10) lit. b)-d) din proiect (devenit alin. 11 în Legea 201/2026), sextingul consensual și solicitarea între minori cu diferență de max. 3 ani sunt reglementate doar ca «cauze de nepedepsire» («nu se pedepsesc»), nu ca lipsă de tipicitate — ceea ce înseamnă tehnic că rămân fapte prevăzute de legea penală, creând o obligație paradoxală de denunțare pentru adulți (profesori, consilieri, terți). În plus, sancționarea nediferențiată a tentativei (art. 374 alin. 14/15) ajunge să acopere inclusiv tentative la infracțiuni-obstacol precum solicitarea sau procurarea de manuale.",
+      "constitutionalityNote": "Obiectivul respectă obligațiile pozitive ale statului privind protecția copiilor (art. 49 Constituție). Totuși, sub aspectul clarității și previzibilității legii penale (art. 1 alin. 5 și art. 23 alin. 12 Constituție), există trei zone sensibile: (1) pedepsirea nediferențiată a tentativei inclusiv la acte preparatorii incriminate autonom (alin. 7 și 9); (2) sintagma nedefinită «simulează, în mod credibil, un minor» aplicată conținutului generat de AI; (3) lipsa unei precizări exprese privind caracterul licit («cu drept») al accesării/analizei de către moderatori de conținut sau cercetători de securitate, aceștia rămânând la mâna interpretării art. 21 C. pen.",
+      "euLawNote": "Proiectul este pe deplin aliniat cu Directiva 2011/93/UE privind combaterea abuzului sexual asupra copiilor, cu Convenția de la Lanzarote și cu recomandările Comitetului de la Lanzarote (2022 și 2024). Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează accesul la profesii) și nu impune notificare TRIS conform Directivei (UE) 2015/1535, fiind norme generale de drept penal, nu reglementări tehnice pentru servicii ale societății informaționale. Totuși, obligația penală de denunțare (art. 266) și sintagma «fără drept» (art. 374 alin. 6 și 9) ar beneficia de o corelare clară cu mecanismele de moderare și raportare din Regulamentul (UE) 2022/2065 (DSA) și cu regulile privind sistemele generative din AI Act.",
+      "senatForm": {
+        "articleRef": "Art. 374 și Art. 266 din Codul penal",
+        "proposalContent": "La art. 374, tentativa să se pedepsească doar pentru alin. (1)-(6), excluzând solicitarea și manualele; să se precizeze că acțiunile de detectare și raportare legală (DSA) nu sunt «fără drept». La art. 266 alin. (1^1), obligația de denunțare să nu vizeze faptele nepedepsite între minori de la art. 374 alin. (11).",
+        "argumentation": "Tentativa la infracțiuni-obstacol (solicitare, ghiduri) împinge sancțiunea spre acte preparatorii, afectând previzibilitatea (art. 1 alin. 5 Constituție). Deoarece cauzele de nepedepsire între minori mențin fapta ca «prevăzută de legea penală», art. 266 ar obliga paradoxal la denunțarea acestora. Moderatorii DSA necesită protecție clară.",
+        "otherComments": "Proiectul a fost deja adoptat ca Legea nr. 201/2026 (în vigoare din 18.10.2026), remediind erorile de numerotare din forma inițiatorului (art. 266) și calificând autoproducerea ca neconstituind infracțiune. Recomandările rămân utile pentru o corecție legislativă ulterioară sau pentru practica judiciară unitară."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +179,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:32:18.386Z",
+      "replacedAt": "2026-11-30T20:08:14.440Z",
       "reasons": [
         "reluare"
       ]

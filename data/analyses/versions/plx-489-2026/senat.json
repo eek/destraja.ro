@@ -2,7 +2,7 @@
   "billId": "PL-x 489/2026",
   "slug": "plx-489-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T17:36:38.097Z",
+  "updatedAt": "2026-11-30T20:09:55.582Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 101138,
+      "sourceEndMarker": "SF-104A70A7",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Rescrierea infracțiunii de abuz sexual asupra minorilor (CSAM), inclusiv cu AI, și obligația de denunțare",
+      "verdictShort": "O reformă penală necesară și aliniată standardelor europene pentru combaterea abuzului sexual asupra minorilor în mediul digital și AI, însă afectată de câteva defecte serioase de redactare. Cel mai grav: o contradicție internă la art. 374 alin. (11) poate lăsa adolescenții pasibili de 3–10 ani de închisoare pentru sexting consensual, exact invers față de ce promit inițiatorii.",
+      "initiatorClaim": "Inițiatorii susțin că redenumesc și modernizează art. 374 Cod penal (din „pornografie infantilă” în „operațiuni cu materiale ce conțin abuzuri sexuale asupra minorilor”), corectează dezechilibrele de pedepse, acoperă conținutul generat cu AI și manualele de abuz, introduc obligația de denunțare și protejează minorii de pedepsirea excesivă în interacțiuni consensuale între apropiați de vârstă.",
+      "realityCheck": "Legea (deja adoptată și intrată în vigoare ca Legea nr. 201/2026) reface integral art. 374 și extinde art. 266 alin. (1¹) Cod penal, ierarhizând coerent pedepsele (2–7 ani pentru deținere/distribuire, 3–10 ani pentru promovare/solicitare, 5–12 ani pentru producere/spectacole) și incriminând explicit materialele generate cu AI și software-ul/manualele dedicate. În practică însă, formulările prea largi și necorelate creează efecte secundare serioase: cauza de nepedepsire pentru solicitările între minori cu diferență de vârstă de cel mult 3 ani pică tocmai dacă solicitarea are succes și duce la producerea pozei consensuale, tentativa se pedepsește nediferențiat chiar și la acte preparatorii, iar confiscarea echipamentelor nu menționează expres protecția terților de bună-credință.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "IT & AI",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Capcană penală pentru adolescenți (art. 374 alin. 11 lit. a vs lit. b): dacă un minor cere consensual o poză intimă altui minor (diferență ≤ 3 ani) și acesta o realizează și o trimite, producerea și deținerea nu se pedepsesc (lit. b–c), dar solicitarea inițială (alin. 7, 3–10 ani) rămâne pedepsibilă fiindcă lit. a) cere să nu fi fost urmată de „producerea” materialului.",
+        "Incriminare nouă pentru software și ghiduri (art. 374 alin. 9) și includerea AI (alin. 13): sunt pedepsite cu 1–5 ani deținerea, stocarea sau distribuirea de programe informatice, manuale ori ghiduri concepute/adaptate pentru comiterea faptelor, iar definiția CSAM acoperă expres materialele generate prin sisteme AI și reprezentarea unui major „drept un minor”.",
+        "Tentativă pedepsită inclusiv la acte preparatorii (art. 374 alin. 15): formula generală „Tentativa se pedepsește” nu exclude alin. (7) (solicitarea) și alin. (9) (deținerea de programe/ghiduri), creând sancționarea tentativei la infracțiuni-obstacol.",
+        "Confiscare obligatorie fără rezerva terților de bună-credință (art. 374 alin. 12): echipamentele și mijloacele folosite sunt supuse confiscării sau confiscării prin echivalent, fără trimitere expresă la condițiile art. 112 Cod penal privind bunurile terților (ex. dispozitive de serviciu, ale școlii sau ale familiei).",
+        "Extinderea nedenunțării (art. 266 alin. 1¹): neînștiințarea de îndată a autorităților despre operațiuni cu CSAM devine infracțiune (6 luni–2 ani închisoare), rămânând aplicabilă scutirea pentru membrii de familie (alin. 2). Notă procedurală: proiectul a devenit deja Legea nr. 201/2026 (în vigoare din 18.10.2026), forma Senatului conținând doar mici erori materiale corectate la publicare."
+      ],
+      "blindSpotsCaught": "Cel mai subtil defect tehnic este ruptura logică dintre art. 374 alin. (11) lit. a) și lit. b): deși Expunerea de Motive invocă recomandările Comitetului de la Lanzarote pentru a nu criminaliza sextingul consensual între minori apropiați ca vârstă, lit. a) exclude nepedepsirea solicitării dacă aceasta a fost urmată de „producere”, fără să excepteze producerea consensuală licită de la lit. b). În plus, art. 266 alin. (1¹) incriminează nedenunțarea unei „fapte prevăzute de legea penală”, iar cauzele de la alin. (11) sunt cauze de nepedepsire (nu înlătură caracterul penal al faptei, spre deosebire de alin. 10), ceea ce teoretic menține obligația de denunțare chiar și pentru situații nepedepsite între minori. De asemenea, alin. (8) lit. e) majorează pedepsele cu o treime pentru cine „a mai comis anterior o infracțiune”, fără a cere explicit o hotărâre definitivă de condamnare sau a exclude condamnările reabilitate.",
+      "constitutionalityNote": "Scopul protecției minorilor este pe deplin constituțional (art. 49 Constituție), însă textul prezintă vulnerabilități pe principiul legalității și previzibilității legii penale (art. 1 alin. 5 și art. 23 alin. 12 Constituție): contradicția normativă din art. 374 alin. (11) lit. a) vs lit. b), imprecizia sintagmei „o persoană majoră drept un minor” (alin. 13) și lipsa definirii limitelor expresiei „fără drept” (alin. 6 și 9) pentru moderatori de conținut, cercetători sau specialiști în securitate cibernetică. De asemenea, alin. (8) lit. e) („a mai comis anterior o infracțiune”) riscă tensiuni cu prezumția de nevinovăție (art. 23 alin. 11) dacă este interpretat în absența unei condamnări definitive, iar confiscarea imperativă din alin. (12) fără rezerva expresă a terților de bună-credință poate ridica probleme pe dreptul de proprietate (art. 44 Constituție) dacă nu este temperată judiciar prin art. 112 Cod penal.",
+      "euLawNote": "Proiectul este în substanță aliniat cu Directiva 2011/93/UE privind combaterea abuzului sexual asupra copiilor (inclusiv considerentul 20 privind interacțiunile consensuale între minori), cu Convenția de la Lanzarote și cu recomandările Comitetului de la Lanzarote (2022 și 2024) privind terminologia CSAM, materialele generate cu AI și manualele de abuz. Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) nu este incidentă. Fiind o normă de drept penal care nu impune cerințe tehnice ori obligații specifice de furnizare pentru servicii digitale, nu declanșează obligația de notificare TRIS (Directiva UE 2015/1535), deși afectează indirect ecosistemul IT & AI prin incriminarea programelor informatice concepute sau adaptate în scop ilicit (alin. 9) și a conținutului generat cu AI (alin. 13).",
+      "senatForm": {
+        "articleRef": "Art. 374 alin. (11) lit. a) Cod penal",
+        "proposalContent": "a) fapta prevăzută la alin. (7), săvârșită de un minor, dacă diferența de vârstă dintre făptuitor și minorul căruia i se adresează solicitarea nu depășește 3 ani, iar aceasta nu a fost urmată de producerea, cu excepția cazului de la lit. b), ori de distribuirea, expunerea, promovarea sau punerea materialelor la dispoziția altor persoane;",
+        "argumentation": "Textul creează o contradicție: dacă un minor cere consensual o poză altui minor (diferență ≤ 3 ani) și acesta o face, producerea și deținerea nu se pedepsesc (lit. b-c), dar solicitarea rămâne pedepsită cu 3-10 ani tocmai fiindcă a fost urmată de producere. Excepția corelează lit. a) cu lit. b) și previne sancționarea absurdă a adolescenților.",
+        "otherComments": "Proiectul fiind deja în vigoare (Legea 201/2026), corecția cere o nouă modificare legislativă. Recomandăm și: trimitere expresă la art. 112 C.pen. pentru terții de bună-credință la alin. (12), excluderea tentativei (alin. 15) pentru alin. (7) și (9) și precizarea cerinței condamnării definitive la alin. (8) lit. e)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +178,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:36:38.097Z",
+      "replacedAt": "2026-11-30T20:09:55.582Z",
       "reasons": [
         "reluare"
       ]

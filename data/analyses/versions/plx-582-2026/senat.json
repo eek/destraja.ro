@@ -2,7 +2,7 @@
   "billId": "PL-x 582/2026",
   "slug": "plx-582-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T18:58:23.952Z",
+  "updatedAt": "2026-11-30T21:43:50.003Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,17 +31,17 @@
     "key": "cb20c2ef8fb6235f"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Asigurarea de sănătate se verifică online, fără adeverință de la casă",
     "summaryTlDr": "Lege utilă de debirocratizare: dacă verificarea online te găsește asigurat, adeverința nu-ți mai poate fi cerută și nu poți fi pus să plătești pentru lipsa ei. Textul Senatului are însă scăpări reparabile: șterge temeiul ordinului cu documentele justificative și regimul explicit al deținuților, rupe o trimitere privind angajații noi și intră în vigoare fără timp de pregătire.",
     "initiatorClaim": "Inițiatorii spun că oamenii sunt încă trimiși după adeverința de asigurat, deși furnizorii pot verifica online. Ei vor ca verificarea electronică să devină regula, iar hârtia să rămână o excepție pentru situațiile în care sistemul nu funcționează.",
     "realityCheck": "Proiectul face verificarea online regula. Adeverința devine excepție pentru pene de sistem, imposibilitate de identificare sau date lipsă temporar, iar cine e găsit asigurat electronic nu mai poate fi pus să plătească pentru că nu are card ori adeverință (art. 343 alin. (3)). Cardul rămâne totuși important prin regulile de validare și decontare, pe care art. 342 alin. (1) le lasă neatinse, iar Senatul a adăugat o derogare care permite folosirea cardului alături de buletinul electronic până la 31.12.2027. Pe drum, textul șterge temeiul ordinului privind documentele justificative și regimul explicit pentru deținuți și rupe trimiterea din art. 322 alin. (7) privind angajații noi.",
     "affectedGroups": [
-      "Toți cetățenii",
       "Sănătate & Educație",
-      "IMM & Antreprenori",
-      "Justiție & Drepturi Civile"
+      "Toți cetățenii",
+      "Angajați & HR",
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 1 (art. 222 alin. (6) L. 95/2006)",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 87915,
+      "sourceEndMarker": "SF-EC7CF703",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Verificarea electronică a calității de asigurat devine regulă, iar cartea electronică de identitate poate dubla cardul de sănătate până în 2027",
+      "verdictShort": "Proiect util de debirocratizare, care oprește cererea inutilă a adeverinței de asigurat și rezolvă tranzitoriu blocajul cardului de sănătate la emiterea noii cărți electronice de identitate. Totuși, forma adoptată de Senat conține câteva erori serioase de tehnică legislativă și elimină termenul de tranziție de 120 de zile, riscând un blocaj operațional de 90 de zile la intrarea în vigoare.",
+      "initiatorClaim": "Inițiatorii vor să transforme verificarea electronică a calității de asigurat din simplă opțiune în regulă generală, interzicând solicitarea adeverinței fizice când sistemul CNAS funcționează și oferind rezultatului verificării valoare probatorie prin sigiliu electronic calificat și marcă temporală calificată.",
+      "realityCheck": "Legea chiar face ce promite și adaugă la Senat o derogare practică (art. 338 alin. 6) care permite folosirea alternativă a cardului de sănătate și a cărții electronice de identitate până la 31 decembrie 2027. În schimb, Senatul a eliminat articolul de intrare în vigoare la 120 de zile, obligând PIAS să emită înscrisuri sigilate calificat în 3 zile de la publicare, deși normele CNAS au termen de 90 de zile. În plus, rescrierea art. 222 alin. (6) și art. 223 lasă în urmă trimiteri rupte (art. 322 alin. 7), elimină temeiul legal al documentelor de dobândire a calității de asigurat și omite categoria persoanelor private de libertate.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Toți cetățenii",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Vid operațional de 90 de zile: față de forma inițiatorilor (care prevedea intrarea în vigoare la 120 de zile), forma adoptată de Senat nu mai are termen de amânare, intrând în vigoare în 3 zile, deși Art. II și Art. III dau CNAS și MAI 90 de zile pentru emiterea ordinelor de aplicare (inclusiv procedura verificării electronice, sigiliul electronic calificat și utilizarea CEI).",
+        "Corelări legislative rupte: Art. I pct. 1 înlocuiește complet art. 222 alin. (6), abrogând implicit temeiul legal pentru stabilirea prin ordin CNAS a documentelor justificative privind dobândirea calității de asigurat; iar mutarea noilor angajați de la art. 223 alin. (1^2) la alin. (1^8) lasă art. 322 alin. (7) nemodificat, cu o trimitere greșită către înscrisul electronic.",
+        "Derogare benefică la Senat pentru CEI (art. 338 alin. 6-7): prin excepție de la alin. (5) care anulează automat cardul de sănătate la eliberarea cărții electronice de identitate, ambele pot fi folosite alternativ până la 31 decembrie 2027 pentru autentificare și validarea serviciilor.",
+        "Tensiune practică pentru furnizori: art. 343 alin. (3) interzice taxarea pacientului fără card dacă este verificat electronic, dar teza a II-a a art. 342 alin. (1) menține neschimbate regulile de validare și decontare din contractul-cadru; fără actualizarea contractului-cadru, furnizorii riscă nedecontarea serviciilor prestate fără card fizic."
+      ],
+      "blindSpotsCaught": "Rescriind art. 223 alin. (1^1) după un text învechit citat în Expunerea de motive (anterior OUG nr. 88/2017), proiectul a șters fără nicio justificare mențiunea expresă din legea în vigoare pentru persoanele aflate în executarea unei pedepse, în arest preventiv ori în executarea unei măsuri educative/de siguranță privative de libertate. De asemenea, dispare din textul legii valabilitatea de 3 luni a adeverinței pentru obiectorii de conștiință (rămași ca excepție în art. 223 alin. 1^5), iar textul conține numeroase scăpări de redactare («dispositive», «aggregate» fără prepoziția «privind» la art. 322 alin. 10, «întrării» la Art. III).",
+      "constitutionalityNote": "Obiectivul legii sprijină art. 34 din Constituție (dreptul la ocrotirea sănătății) și respectă art. 26 (viața privată), excluzând expres datele privind starea de sănătate din înscrisul electronic (art. 223 alin. 1^3). Există însă vulnerabilități punctuale față de art. 1 alin. (5) (calitatea, claritatea și previzibilitatea legii): intrarea în vigoare în 3 zile fără norme și fără infrastructura de sigilare calificată gata (termen 90 zile la Art. II-III), eliminarea temeiului pentru documentele de dobândire a calității de asigurat (art. 222 alin. 6) și trimiterea eronată rămasă în art. 322 alin. (7).",
+      "euLawNote": "Proiectul nu impune restricții de acces sau exercitare a profesiilor reglementate (Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă) și nu instituie reglementări tehnice pentru servicii comerciale ale societății informaționale (nu necesită notificare TRIS conform Directivei (UE) 2015/1535). Este aliniat la Regulamentul (UE) nr. 910/2014 (eIDAS) prin cerința de sigiliu electronic calificat și marcă temporală electronică calificată (art. 223 alin. 1^2) și la principiile GDPR (minimizarea datelor, limitarea la scop, auditare și trasabilitate la art. 223 alin. 1^3 și art. 322 alin. 8-9).",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 (art. 222 alin. 6) și Art. IV nou",
+        "proposalContent": "La art. 222 alin. (6): «Documentele justificative privind dobândirea calității de asigurat și normele metodologice de verificare electronică se stabilesc prin ordin al președintelui CNAS.» Se adaugă Art. IV: «Prezenta lege intră în vigoare la 120 de zile de la publicare, cu excepția Art. II și III care intră în vigoare la 3 zile.»",
+        "argumentation": "Forma Senatului elimină temeiul legal pentru documentele de dobândire a calității de asigurat (art. 222 alin. 6) și termenul de 120 de zile al intrării în vigoare. Fără Art. IV, obligațiile tehnice (sigiliu și marcă calificate) se aplică la 3 zile, înaintea emiterii normelor (90 de zile), creând vid normativ contrar art. 1 alin. (5) din Constituție.",
+        "otherComments": "Corelați și: (1) art. 322 alin. (7), unde trimiterea la art. 223 alin. (1^2) trebuie actualizată la alin. (1^8); (2) art. 223 alin. (1^7), reintroducând persoanele private de libertate din forma în vigoare; (3) art. 342 alin. (1), privind decontarea fără card fizic; (4) erorile redacționale («dispositive», «aggregate», «întrării»)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -152,7 +181,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:58:23.952Z",
+      "replacedAt": "2026-11-30T21:43:50.003Z",
       "reasons": [
         "reluare"
       ]

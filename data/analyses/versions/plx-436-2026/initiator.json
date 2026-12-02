@@ -2,7 +2,7 @@
   "billId": "PL-x 436/2026",
   "slug": "plx-436-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:55:39.836Z",
+  "updatedAt": "2026-11-30T19:30:56.553Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "ac3c1743336a9dd1"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Telemedicină mai sigură și un număr gratuit non-stop, 116117, pentru sfat medical",
     "summaryTlDr": "Proiectul e util și bine orientat: adaugă garanții reale pentru pacient în telemedicină și pornește serviciul 116117, rezervat de UE pentru sfat medical non-urgent. Riscurile țin de execuție: costul nu e estimat, textul se contrazice privind cine contractează cu farmaciile, iar măsurile contra „abuzului” sunt lăsate la latitudinea ministerului.",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 84616,
+      "sourceEndMarker": "SF-E2447654",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Numărul gratuit 116117 pentru telemedicină non-stop, dar fără buget și cu norme necorelate",
+      "verdictShort": "Intenție publică utilă și aliniată la practica europeană (numărul 116117 și garanții noi pentru pacienți), dar textul suferă de lipsa totală a finanțării calculate, delegări prea largi la acte secundare și necorelări instituționale care îi pot bloca aplicarea.",
+      "initiatorClaim": "Inițiatorii susțin că vor să acopere lacunele cadrului legal al telemedicinei și să lanseze numărul european gratuit 116117 (24/7) pentru triaj și consultații non-critice, degrevând camerele de gardă și ajutând pacienții din mediul rural.",
+      "realityCheck": "Legea introduce garanții reale pentru pacienți (rezumat electronic, trasabilitate, interdicția deciziilor clinice 100% automatizate) și creează pe hârtie sistemul APS 116117 în 24 de luni, fără a calcula însă costurile de operare 24/7. În plus, lasă peste zece reguli cheie (inclusiv restricționarea „utilizării abuzive” și certificarea aplicațiilor private) la norme metodologice pentru care omite să dea termen de adoptare, iar Expunerea de motive invocă lipsa diferențierii pe specialități ignorând că OG nr. 2/2026 a introdus deja alin. (7) la art. 30^1 exact în acest scop.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Toți cetățenii",
+        "IT & AI",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Finanțare nefundamentată (Art. 30^30): serviciul național 24/7, centrele regionale, platforma IT și apelurile gratuite 116117 sunt puse în sarcina bugetului Ministerului Sănătății și a FNUASS fără nicio estimare de cost sau fișă financiară în Expunerea de motive.",
+        "Restricții nedefinite în lege (Art. 30^31): „utilizarea abuzivă” a serviciului 116117 și „măsurile proporționale de prevenție” nu sunt definite în lege, fiind delegate integral la norme metodologice, cu risc de restrângere arbitrară a accesului la un serviciu public de sănătate.",
+        "Barieră neclară pentru furnizorii IT și personalul medical (Art. 30^17 alin. 3, Art. 30^16 alin. 3 și Art. II alin. 1 lit. c): integrarea soluțiilor tehnologice private cere o „certificare” fără criterii legale, iar pentru medici/asistenți/farmaciști se introduc norme de „certificare a competenței în telemedicină” prin ordin al ministrului sănătății.",
+        "Garanții utile față de legea în vigoare (Art. 30^1 alin. 2^1–2^6, Art. 30^8, Art. 30^9 lit. h–i): se adaugă explicit interdicția deciziilor clinice cu impact semnificativ exclusiv automatizate, obligația rezumatului electronic clar, mecanismul de reclamații și cerințe concrete de criptare și jurnalizare.",
+        "Necorelare instituțională la farmacii și decontare (Art. 30^23 vs. Art. II alin. 2): farmaciile comunitare participă prin contracte încheiate cu Ministerul Sănătății, însă contractul-tip cu farmaciile și „contractul-cadru” al APS 116117 sunt date în sarcina CNAS (deși contractul-cadru din Legea 95/2006 se aprobă prin HG)."
+      ],
+      "blindSpotsCaught": "Art. I face peste zece trimiteri decisive la „normele metodologice” (aprobate prin HG nr. 1133/2022), însă Art. II stabilește termene de 90 de zile doar pentru ordine ale Ministerului Sănătății și acte ale CNAS, omițând complet un termen pentru modificarea HG nr. 1133/2022 — o lacună care poate bloca aplicarea articolelor. În plus, art. 30^18 sare direct de la alin. (1) la alin. (3) (alin. 2 lipsește din text), iar art. 30^1 introduce greșit numeric „(25)” și „(26)” în loc de „(2^5)” și „(2^6)”.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe art. 138 alin. (5) coroborat cu art. 111 alin. (1) din Constituție: crearea unei structuri naționale 24/7 cu costuri majore de personal, IT și telecomunicații fără fișă financiară și fără identificarea reală a sursei de acoperire (FNUASS fiind deja deficitar). Art. 30^31 ridică probleme de claritate și previzibilitate (art. 1 alin. 5 și art. 53) prin delegarea totală a restricțiilor pentru „utilizare abuzivă” la norme secundare. De asemenea, formula finală califică legea drept organică (art. 76 alin. 1), deși conținutul nu intră în domeniile art. 73 alin. (3), Legea nr. 95/2006 fiind în esență ordinară.",
+      "euLawNote": "Operaționalizarea numărului 116117 este conformă cu Deciziile Comisiei 2007/116/CE și 2009/884/CE (citate ușor inexact în Expunerea de motive). Totuși, impunerea unei certificări obligatorii pentru soluțiile tehnologice private (art. 30^17 alin. 3) și a unor reguli tehnice de securitate/interdicție de decizii automatizate (art. 30^1 alin. 2^5, art. 30^8) poate necesita notificare prealabilă la Comisia Europeană conform Directivei (UE) 2015/1535 (TRIS) și corelare cu Regulamentul AI Act (UE 2024/1689) și NIS 2. Introducerea unei „certificări a competenței în telemedicină” pentru profesioniștii medicali (Art. II alin. 1 lit. c) intră sub incidența Directivei (UE) 2018/958 și necesită un test de proporționalitate.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 4 (art. 30^31)",
+        "proposalContent": "Art. 30^31 - (1) Constituie utilizare abuzivă apelarea repetată și cu rea-credință a APS 116117 în scopuri străine actului medical. (2) Măsurile de prevenție constau exclusiv în avertizare și prioritizarea triajului, fără blocarea accesului la îngrijiri reale. (3) La Art. II se adaugă termen de 90 de zile pentru actualizarea HG nr. 1133/2022.",
+        "argumentation": "În forma actuală, art. 30^31 lasă la norme metodologice definirea abuzului și a măsurilor restrictive, încălcând previzibilitatea legii (art. 1 alin. 5 și art. 53 Constituție). Totodată, Art. I trimite repetat la norme metodologice, dar Art. II omite să dea termen Guvernului pentru modificarea HG nr. 1133/2022, riscând blocarea aplicării legii.",
+        "otherComments": "Solicităm comisiei să ceară Guvernului fișa financiară (art. 138 alin. 5 Constituție), să coreleze contractarea farmaciilor între MS (art. 30^23) și CNAS (Art. II), să corecteze numerotarea art. 30^18 (lipsește alin. 2) și să asigure criterii transparente, notificate UE (TRIS), pentru certificarea soluțiilor IT private."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -153,7 +184,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:55:39.836Z",
+      "replacedAt": "2026-11-30T19:30:56.553Z",
       "reasons": [
         "metoda"
       ]

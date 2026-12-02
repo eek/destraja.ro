@@ -2,7 +2,7 @@
   "billId": "PL-x 310/2026",
   "slug": "plx-310-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:59:23.367Z",
+  "updatedAt": "2026-11-30T17:28:20.578Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "06462ae3984a234c"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Victimele dezastrelor: despăgubiri la prețul pieței și locuință refăcută de primărie într-un an",
     "summaryTlDr": "Scopul e corect: oamenii rămași fără casă după un dezastru să nu primească sume derizorii. Textul e însă scris ca o promisiune, nu ca o lege. Cumulează plata la prețul pieței, reconstrucția și cazarea, fără plafon, fără scăderea asigurărilor și fără sursă de bani, așa că riscă respingerea la CCR sau obligații pe care primăriile mici nu le pot duce.",
@@ -52,8 +52,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 84534,
+      "sourceEndMarker": "SF-4D813323",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Despăgubiri la prețul pieței și blocuri reconstruite în 1 an după dezastre, pe un text juridic neaplicabil",
+      "verdictShort": "Intenția socială de a proteja victimele dezastrelor este legitimă, dar proiectul este redactat atât de defectuos încât creează obligații financiare neplafonate, dublă despăgubire și termene imposibile pentru primării. În forma actuală, legea riscă să pice la CCR sau să rămână o promisiune blocată în litigii.",
+      "initiatorClaim": "Invocând explozia din octombrie 2025 din cartierul Rahova și cutremurul din 2023 din Gorj/Aninoasa, inițiatorii susțin că vor să garanteze despăgubiri la valoarea reală de piață, reconstrucția locuințelor cu păstrarea dreptului de proprietate și finanțare rapidă din fondul de urgență al Guvernului.",
+      "realityCheck": "Legea nr. 481/2004 prevede deja (art. 18 în vigoare) ajutoare de urgență și despăgubiri din bugetul local sau prin HG, dar fără criteriu de valoare de piață, termene sau obligație de reconstrucție. Textul propus introduce însă cumulativ plata valorii de piață în 90 de zile ȘI reconstrucția imobilului în maximum 1 an plus plata cazării (fără a scădea asigurările), pune aceste obligații pe «primărie» (structură fără personalitate juridică) și angajează cheltuieli bugetare nelimitate — inclusiv pentru conflicte armate — fără fișă financiară și fără a se putea aplica retroactiv cazului Rahova.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Risc de dublă despăgubire (art. 18 alin. 1-3): textul nu pune «sau» între despăgubirea în bani la valoarea reală de piață în 90 de zile (alin. 1-2) și obligația primăriei de a reconstrui imobilul în 1 an plus plata cazării (alin. 3), neprevăzând nici deducerea despăgubirilor din asigurări obligatorii (PAD) sau facultative.",
+        "Obligații imposibile puse pe o entitate fără personalitate juridică (art. 18 alin. 3): textul obligă «primăria» (nu UAT-ul) să demoleze, proiecteze, liciteze, reconstruiască și racordeze la utilități imobile private în «maxim un an», ignorând procedurile de achiziții publice, acordul coproprietarilor, ipotecile bancare și cazurile de distrugeri în masă (cutremure majore sau conflict armat).",
+        "Expunere bugetară nelimitată fără sursă reală de finanțare (art. 18 alin. 1-4): proiectul obligă bugetele locale și, în subsidiar, Guvernul («din fondul de urgență») să acopere integral orice pagube din dezastre sau conflicte armate, fără plafon, metodologie de evaluare și fără fișă financiară, putând paraliza bugetele locale și submina sistemul asigurărilor obligatorii de locuințe (Legea 260/2008).",
+        "Recuperarea sumelor în baza «anchetei», nu a instanței (art. 18 alin. 4): recuperarea banilor de la cei «care, în urma anchetei autorităților, se dovedesc vinovate pentru tragedie» ignoră faptul că vinovăția se stabilește doar prin hotărâre judecătorească definitivă; în plus, textul uită să acorde drept de regres și primăriilor care au plătit din bugetul local.",
+        "Lipsă de tehnică legislativă și inaplicabilitate pentru cazurile invocate: formula introductivă se contrazice («se completează… Articolul 18 se modifică»), apar greșeli precum «prețului pieții» sau «tragedie», iar proiectul nu conține dispoziții tranzitorii și nu se poate aplica retroactiv tragediei din Rahova (octombrie 2025)."
+      ],
+      "blindSpotsCaught": "Trei capcane subtile trec ușor neobservate: (1) Expunerea de motive invocă explozia de gaze din Rahova (2025), dar legea nu poate acționa retroactiv (art. 15 alin. 2 Constituție), iar o deflagrație punctiformă într-un bloc riscă să nu se încadreze automat în definiția legală a «dezastrului» din Legea 481/2004; (2) alin. (3) impune păstrarea statutului de «chiriași» și după reconstrucție, afectând contracte private de locațiune fără temei civil; (3) prin garantarea 100% de către stat fără a cere poliță PAD și fără a scădea indemnizația de asigurare, legea creează hazard moral major și descurajează asigurarea locuințelor.",
+      "constitutionalityNote": "Proiectul prezintă riscuri majore de neconstituționalitate: (a) Art. 1 alin. (5) (claritatea și previzibilitatea legii) — termeni nejuridici sau vagi («prețului pieții» fără metodologie de evaluare, «primăria» în loc de UAT, «tragedie», «în cel mai scurt timp posibil», «condiții cel puțin similare») și ambiguitatea cumulului dintre despăgubire și reconstrucție; (b) Art. 138 alin. (5) — stabilirea unor cheltuieli bugetare obligatorii și neplafonate fără sursă concretă de finanțare și fișă financiară; (c) Art. 23 alin. (11) și Art. 126 — stabilirea vinovăției «în urma anchetei autorităților» încalcă prezumția de nevinovăție și monopolul instanțelor; (d) Art. 120-121 și Art. 44 — impunerea de cheltuieli obligatorii autorităților locale fără resurse corelative și intervenția administrativă asupra proprietății private (condominii, ipoteci) fără cadru legal clar.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru reglementări tehnice și servicii digitale) nu sunt incidente. În schimb, textul ridică riscuri pe alte două paliere UE: (1) Art. 107 alin. (2) lit. (b) TFUE (ajutoare de stat pentru calamități) permite compensarea pagubelor doar cu excluderea strictă a supracompensării — cumulul despăgubire + reconstrucție fără deducerea asigurărilor ar încălca regula în cazul proprietarilor cu activități economice/închiriere; (2) Directiva 2014/24/UE privind achizițiile publice face dificil de respectat termenul rigid de 1 an pentru demolarea și reconstrucția unor blocuri de către autorități publice.",
+      "senatForm": {
+        "articleRef": "Art. unic (art. 18 din Legea nr. 481/2004)",
+        "proposalContent": "Reformularea art. 18: despăgubirea la valoare evaluată ANEVAR și reconstrucția prin UAT devin opțiuni alternative, nu cumulative, cu deducerea sumelor încasate din asigurări (PAD/facultative) și acordul proprietarilor. Recuperarea sumelor de către stat/UAT (alin. 4) se va face exclusiv în baza unei hotărâri judecătorești definitive.",
+        "argumentation": "Textul actual permite dubla despăgubire (bani + reconstrucție), nu scade asigurările și obligă «primăria» (fără personalitate juridică) la termene nerealiste de 1 an. Alin. (4) încalcă art. 23 alin. (11) din Constituție, legând vinovăția de «anchetă», nu de instanță, iar lipsa sursei de finanțare încalcă art. 138 alin. (5).",
+        "otherComments": "Solicităm avizul Ministerului Finanțelor (fișă financiară cf. art. 15 din Legea 500/2002), definirea clară a metodologiei de evaluare prin HG în 60 de zile, corelarea cu Legea 260/2008 (asigurarea obligatorie PAD) și precizarea situației ipotecilor/coproprietății. Corectați și erorile de redactare («pieții», «maxim», formula introductivă)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +172,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:59:23.367Z",
+      "replacedAt": "2026-11-30T17:28:20.578Z",
       "reasons": [
         "reluare"
       ]

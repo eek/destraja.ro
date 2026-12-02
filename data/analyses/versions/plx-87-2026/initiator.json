@@ -2,7 +2,7 @@
   "billId": "PL-x 87/2026",
   "slug": "plx-87-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:30:10.440Z",
+  "updatedAt": "2026-11-30T17:59:21.437Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -38,10 +38,10 @@
     "initiatorClaim": "Inițiatorii vor să reducă expunerea copiilor la reclamele pentru jocuri de noroc. Invocă un studiu Salvați Copiii din 2023: 7 din 10 copii văd des astfel de reclame, iar 11% urmăresc influenceri care le promovează.",
     "realityCheck": "Proiectul interzice online, între 06.00 și 24.00, orice conținut audio, video sau imagine care promovează jocurile de noroc. Rămân permise doar 6 ore pe noapte, iar interdicția privește toți utilizatorii, nu doar minorii. Textul nu spune cine răspunde (operatorul, site-ul, platforma sau influencerul) și nu adaugă nicio sancțiune, iar o reclamă postată la ora 1 rămâne vizibilă și a doua zi. Reclamele doar text scapă literal, iar TV-ul și panourile nu sunt atinse, așa că bugetele se pot muta acolo fără ca expunerea copiilor să scadă.",
     "affectedGroups": [
+      "Sănătate & Educație",
       "IMM & Antreprenori",
       "IT & AI",
-      "Sănătate & Educație",
-      "Justiție & Drepturi Civile"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 1, art. 1² alin. (1¹) și (1⁴)",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 111515,
+      "sourceEndMarker": "SF-E7A3BD16",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Fără reclame online la jocuri de noroc între 06:00 și 24:00 și fără influenceri",
+      "verdictShort": "Scopul legii — protejarea minorilor de publicitatea agresivă la jocuri de noroc — este legitim și necesar, însă textul este redactat rudimentar, copiind mecanic modelul TV pe internet. Fără definirea termenilor-cheie, fără sancțiuni proprii și fără notificare europeană (TRIS), proiectul riscă să devină inaplicabil sau să creeze incertitudine juridică pentru media online și creatori.",
+      "initiatorClaim": "Inițiatorii susțin că vor să protejeze sănătatea publică și minorii de dependența de jocuri de noroc, arătând că interdicția actuală de acces este insuficientă cât timp copiii sunt expuși zilnic la reclame online și influenceri. Ei invocă interesul superior al copilului și un studiu Salvați Copiii din 2023 pentru a justifica restrângerea promovării online pe timpul zilei și interzicerea folosirii personalităților publice.",
+      "realityCheck": "În prezent, art. 1² din OUG 77/2009 permite publicitatea online cu afișarea licenței, exceptează paginile de internet proprii ale operatorilor și interzice doar spam-ul electronic și panourile stradale de peste 35 mp. Proiectul adaugă patru alineate care interzic difuzarea online de conținut audio, video și imagini promoționale între 06:00 și 24:00, reclamele în materiale adresate minorilor și prezența persoanelor cu notorietate online, lăsând Guvernului 180 de zile să actualizeze normele. În practică, nu se clarifică cum funcționează un interval orar pe conținutul static/la cerere de pe internet, nu se stabilește cine răspunde și ce sancțiuni se aplică, iar reclamele pur text rămân neacoperite.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. I pct. 1 (art. 1² alin. (1¹)) transpune pe internet un interval orar specific televiziunii (06:00–24:00) fără a defini ce înseamnă „difuzarea” în mediul online (publicarea inițială sau menținerea accesibilă a unui clip/banner), fără a preciza fusul orar și omitând reclamele pur text (ex. anunțuri text în motoare de căutare).",
+        "Art. I pct. 1 (art. 1² alin. (1⁴)) interzice reclamele online în care apar „alte persoane, care, datorită notorietății în mediul online, pot încuraja participarea”, formulare subiectivă și lipsită de praguri obiective, care poate lovi inclusiv transmisiunile online ale competițiilor sportive cu sponsori pe echipamente.",
+        "Proiectul nu modifică regimul contravențional și nu desemnează o autoritate cu instrumente tehnice de control online (ONJN, ANCOM sau CNA), iar Art. II pasează detaliile esențiale către actualizarea normelor metodologice prin hotărâre de Guvern în termen de 180 de zile.",
+        "Noul alin. (1¹) nu este corelat cu teza a III-a din actualul art. 1² alin. (1), care exclude expres din sfera publicității acțiunile desfășurate de organizatori direct pe paginile de internet proprii — lăsând ambiguu dacă site-urile proprii ale operatorilor intră sau nu sub interdicția 06:00–24:00."
+      ],
+      "blindSpotsCaught": "Cea mai mare vulnerabilitate este absența notificării la Comisia Europeană conform Directivei (UE) 2015/1535 (TRIS), care poate face interdicțiile complet inopozabile în instanță. În plus, proiectul intră în coliziune practică cu excepția din art. 1² alin. (2) (promovarea în stadioane și săli de sport) atunci când meciurile sunt difuzate în streaming online, iar în forma inițiatorului titlul conține o eroare materială de redactare („art. 12” în loc de „art. 1²”).",
+      "constitutionalityNote": "Scopul legii este pe deplin legitim constituțional, sprijinindu-se pe art. 34 (dreptul la ocrotirea sănătății) și art. 49 (protecția copiilor și a tinerilor). Totuși, proiectul ridică probleme serioase sub aspectul art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii) și al art. 53 raportat la art. 30 (libertatea de exprimare comercială) și art. 45 (libertatea economică): noțiunile de „difuzare” pe interval orar în mediul online, „materiale online adresate minorilor” și „notorietate în mediul online” nu sunt definite previzibil, subiectul răspunderii (operator, publisher, influencer, platformă) lipsește, iar eventualele restrângeri sau sancțiuni nu pot fi completate valid printr-o simplă hotărâre de Guvern emisă în baza Art. II.",
+      "euLawNote": "Proiectul vizează restricții asupra serviciilor societății informaționale și publicității online, ceea ce impune notificarea prealabilă obligatorie în sistemul TRIS conform Directivei (UE) 2015/1535, cu perioadă de standstill; omiterea procedurii atrage inopozabilitatea legii față de particulari conform jurisprudenței CJUE. Noul alin. (1²) dublează inutil Regulamentul (UE) 2022/2065 (DSA), act direct aplicabil care reglementează platformele online pe principiul țării de origine și interzice obligațiile generale de monitorizare (art. 8 DSA). Sub art. 56 TFUE, restricțiile la publicitatea jocurilor de noroc trebuie să fie proporționale și coerente sistematic, coerență slăbită de faptul că art. 1² menține permise non-stop panourile stradale până la 35 mp și sponsorizările din stadioane. Directiva (UE) 2018/958 nu este direct incidentă, nefiind vizată o profesie reglementată.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 (art. 1² alin. (1¹) și (1⁴))",
+        "proposalContent": "La alin. (1¹), definiți clar „difuzarea” online (reclame plătite vs. conținut arhivat), cine răspunde și raportul cu excepția paginilor proprii din alin. (1). La alin. (1⁴), stabiliți criterii obiective pentru „notorietate online” și exceptați conținutul editorial/sportiv. Stabiliți expres autoritatea de control și sancțiunile.",
+        "argumentation": "Scopul protecției minorilor este legitim, însă transpunerea unui interval orar TV (06:00–24:00) pe internetul la cerere și criteriul vag „notorietate online” încalcă art. 1 alin. (5) din Constituție. Fără reguli clare privind răspunderea, sancțiunile și excepțiile editoriale, norma riscă să fie inaplicabilă sau aplicată arbitrar.",
+        "otherComments": "Notificați obligatoriu proiectul la Comisia Europeană conform Directivei (UE) 2015/1535 (TRIS): lipsa notificării face interdicțiile inopozabile în instanță. Corectați eroarea din titlul formei inițiatorului („art. 12” în loc de „art. 1²”) și evitați dublarea normelor direct aplicabile ale Regulamentului (UE) 2022/2065 (DSA)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +176,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:30:10.440Z",
+      "replacedAt": "2026-11-30T17:59:21.437Z",
       "reasons": [
         "reluare"
       ]

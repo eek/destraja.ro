@@ -2,7 +2,7 @@
   "billId": "PL-x 28/2026",
   "slug": "plx-28-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T18:30:38.786Z",
+  "updatedAt": "2026-11-30T21:05:14.112Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "b885471b60dff78e"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Educație: licee agricole și duale mici păstrate, autorizări din oficiu și voucherele culturale amânate",
     "summaryTlDr": "Ordonanța repară calendarul școlar și salvează înscrierile din 2026-2027, deci e în mare parte utilă și tehnică. Are însă două puncte slabe: dă autorizări prin efectul legii, fără verificare ARACIP, și amână discret voucherele culturale pentru elevi, măsură pe care fișa Camerei nici nu o pomenește.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 67325,
+      "sourceEndMarker": "SF-9866CE60",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Reparații urgente în educație și amânarea ascunsă a voucherelor culturale pentru elevi",
+      "verdictShort": "Legea aprobă nemodificată OUG nr. 1/2026: rezolvă real blocaje de școlarizare pentru anul 2026-2027, dar strecoară la final suspendarea voucherelor culturale de 250 lei pentru elevi până în 2027-2028. Riscul este moderat, derivat din ocolirea evaluării de calitate la liceele tehnologice, termeni impreciși și utilizarea abuzivă a OUG pentru amânări bugetare.",
+      "initiatorClaim": "Guvernul susține că actul previne blocarea înscrierilor din 2026-2027 în învățământul tehnologic, dual, pedagogic și universitar, salvează personalitatea juridică a liceelor agricole/silvice și duale și amână voucherele culturale pentru a pregăti cadrul organizatoric.",
+      "realityCheck": "În mare parte, legea face exact reparațiile tehnice necesare după reorganizările impuse de Legile nr. 198/2023, 199/2023 și 141/2025 (pragul de 500 de elevi). Însă Art. IV suspendă imediat Programul „Vouchere culturale pentru elevi” până în 2027-2028 printr-o derogare de la regula de predictibilitate a Legii educației, iar Art. III acordă autorizări provizorii din oficiu pentru licee tehnologice (nivel 4) școlilor autorizate doar pentru nivel 3, ocolind verificarea prealabilă de calitate (ARACIP).",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Agricultură & Mediu",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. IV alin. (1)-(2) suspendă până în anul școlar 2027-2028 implementarea voucherelor culturale de 250 lei/elev (art. 248 alin. 34 din Legea nr. 198/2023), cu intrare în vigoare imediată prin derogare de la art. 10 alin. (2) din Legea nr. 198/2023 — măsură absentă complet din rezumatul oficial al Camerei Deputaților.",
+        "Art. III alin. (1)-(2) autorizează provizoriu prin efectul legii, prin derogare de la art. 237 din Legea nr. 198/2023, școlile de nivel 3 (profesionale) să predea calificări de nivel 4 (liceu tehnologic) și invers, fără evaluare prealabilă ARACIP și fără a fixa în text un termen special de verificare ulterioară.",
+        "Art. II (art. 16 alin. 4¹ din Legea nr. 198/2023) exceptează de la pragul de 500 de elevi (introdus prin Legea nr. 141/2025) liceele cu peste 75% elevi în sistem dual și pe cele cu «profil preponderent agricol și silvic», fără a defini procentual ce înseamnă «preponderent».",
+        "Art. I (art. 102¹ și art. 264 din Legea nr. 199/2023) permite trecerea programului universitar PIPP la PIP fără reevaluare ARACIS suplimentară și prelungește cu un an (lichidare din 2027-2028) organizarea masteratului didactic după Legea nr. 1/2011."
+      ],
+      "blindSpotsCaught": "Există trei discrepanțe evidente între documente și textul legii: (1) Preambulul OUG recunoaște că voucherele culturale se amână din cauza «constrângerilor bugetare», în timp ce Expunerea de motive invocă lipsa cadrului organizatoric și declară la Secțiunea 4 «Nu are impact financiar»; (2) Fișa Camerei omite total Art. IV (suspendarea voucherelor); (3) Fișa Camerei și Expunerea de motive sugerează echivalarea largă pentru toate cele 5 specializări pedagogice din art. 52 alin. (2), însă textul efectiv al Art. III alin. (3) operează strict 1-la-1 (învățător-educator -> pedagogia învățământului primar; educator-puericultor -> educație timpurie).",
+      "constitutionalityNote": "Vulnerabilitate moderată pe Art. 115 alin. (4) (regimul OUG) și Art. 1 alin. (5) (calitatea legii). Suspendarea prin OUG a voucherelor culturale (Art. IV) cu derogare de la regula de predictibilitate a art. 10 alin. (2) din Legea nr. 198/2023 invocă pasivitatea administrativă și constrângeri bugetare previzibile încă din 2023, ceea ce contravine exigențelor CCR privind caracterul obiectiv al situației extraordinare. Totodată, sintagma «profil preponderent agricol și silvic» din art. 16 alin. (4¹) lipsește norma de previzibilitate, neavând un prag numeric clar precum cel de 75% din aceeași frază.",
+      "euLawNote": "Compatibilă cu dreptul UE. Deși Art. I vizează formarea pentru profesia reglementată de cadru didactic, legea nu impune bariere noi sau disproporționate de acces, ci facilitează tranziția administrativă și menține rutele existente, neîncălcând Directiva (UE) 2018/958 (testul de proporționalitate). Actul nu reglementează servicii digitale sau produse, nefiind supus notificării TRIS conform Directivei (UE) 2015/1535, iar organizarea sistemului de educație și alocările bugetare rămân competențe naționale (art. 165 TFUE).",
+      "senatForm": {
+        "articleRef": "Art. IV din OUG nr. 1/2026",
+        "proposalContent": "Se introduce alin. (3): «(3) În termen de 180 de zile de la intrarea în vigoare a prezentei legi, Ministerul Educației și Ministerul Culturii aprobă prin hotărâre a Guvernului normele metodologice și mecanismul de decontare a voucherelor culturale, pentru aplicarea efectivă din anul școlar 2027-2028.»",
+        "argumentation": "Guvernul motivează amânarea prin lipsa cadrului organizatoric (Expunerea de motive) și constrângeri bugetare (Preambul), dar nu își asumă niciun termen pentru pregătirea normelor. Fără un calendar legal obligatoriu, suspendarea de la Art. IV riscă să devină o prorogare anuală perpetuă a unui drept prevăzut în Legea nr. 198/2023 încă din 2023.",
+        "otherComments": "La Art. II (art. 16 alin. 4¹), sintagma «profil preponderent agricol și silvic» ar trebui definită printr-un prag procentual clar (similar pragului de 75% pentru sistemul dual), pentru a evita decizii arbitrare în rețeaua școlară. La Art. III alin. (1), ar fi util un termen clar de evaluare ARACIP pentru noile calificări de nivel 4."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +174,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:30:38.786Z",
+      "replacedAt": "2026-11-30T21:05:14.112Z",
       "reasons": [
         "reluare"
       ]

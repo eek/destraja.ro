@@ -2,7 +2,7 @@
   "billId": "PL-x 46/2026",
   "slug": "plx-46-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:02:15.335Z",
+  "updatedAt": "2026-11-30T18:35:07.504Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "0396d00253c0d7c9"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Fonduri UE: bani valabili 3 ani, un fond central de cofinanțare și avansuri din Trezorerie",
     "summaryTlDr": "Problema e reală: proiectele cu bani europeni se împotmolesc în bugete anuale și în cofinanțare întârziată. Soluția e însă scrisă vag și contradictoriu, dublează OUG nr. 133/2021 și lasă pe seama unor norme ale ministerului cât poate avansa Trezoreria și pe ce criterii se împart banii. Riscul cade mai ales pe disciplina bugetară, nu direct pe cetățeni.",
     "initiatorClaim": "Inițiatorii spun că regulile bugetare anuale, plafonul de virări și cofinanțarea care vine târziu blochează proiectele cu fonduri UE. Propun un regim special, cu credite valabile 3 ani, virări de până la 25%, un fond central de cofinanțare și avansuri din Trezorerie, care ar crește absorbția fără cheltuieli publice suplimentare.",
     "realityCheck": "Proiectul introduce art. 61¹–61⁵ în Legea finanțelor publice. Creditele nefolosite pentru proiecte UE nu se mai anulează la final de an, ci se reportează automat până la 3 ani. Ordonatorii pot muta până la 25% între articole, cu simpla notificare a Ministerului Finanțelor în 5 zile. Apare un fond nou în bugetul de stat care plătește cofinanțarea și cheltuielile neeligibile, iar Trezoreria poate avansa bani instituțiilor publice și primăriilor până vine rambursarea. Elementele decisive nu sunt în lege, ci în norme ulterioare: plafonul avansurilor, prelungirea lor peste 180 de zile, criteriile de alocare din fond și «procedurile simplificate» de plată. Afirmația că nu există impact bugetar nu e susținută de cifre: cheltuielile neeligibile n-au limită, iar avansurile pentru cheltuieli respinse de UE rămân în sarcina bugetului public.",
     "affectedGroups": [
-      "Toți cetățenii",
+      "Contabili & Fiscalitate",
       "IMM & Antreprenori",
-      "Contabili & Fiscalitate"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 1 – art. 61⁵ alin. (3), ultima teză",
@@ -52,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 87183,
+      "sourceEndMarker": "SF-056DD72C",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Fond centralizat de cofinanțare și reguli derogatorii pentru proiectele cu bani europeni",
+      "verdictShort": "Obiectivul accelerării absorbției fondurilor UE este legitim, dar proiectul este redactat defectuos și creează un fond centralizat fără criterii legale care acoperă inclusiv cheltuielile neeligibile. Suprapunerea necorelată cu legislația existentă a fondurilor europene și erorile grave de tehnică legislativă riscă să producă blocaje și derapaje bugetare, nu deblocare.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul elimină blocajele birocratice și de lichiditate în proiectele europene prin bugetare multianuală pe 3 ani, virări bugetare mai flexibile (25%), un Fond de Cofinanțare Automatizată și avansuri rapide din Trezorerie, fără impact negativ asupra deficitului bugetar.",
+      "realityCheck": "În realitate, proiectul înființează un fond discreționar la Ministerul Finanțelor fără plafon legal și fără criterii de alocare în lege (lăsate integral unei viitoare HG), care va plăti inclusiv cheltuielile neeligibile ale proiectelor, generând hazard moral și presiune pe deficit. În plus, introduce reguli paralele și vagi peste legislația specială a fondurilor UE (OUG nr. 133/2021, OUG nr. 124/2021), conține trimiteri legislative eronate și slăbește controlul parlamentar anual asupra bugetului.",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 61^4 alin. (1) lit. b) și alin. (2)-(5) creează Fondul de Cofinanțare Automatizată pentru a finanța inclusiv cheltuieli neeligibile, cu distribuire «din oficiu» de către Ministerul Finanțelor în 5 zile lucrătoare fără rectificare bugetară, în timp ce criteriile de alocare lipsesc din lege și sunt delegate integral Guvernului prin HG.",
+        "Art. 61^1 alin. (3) și art. 61^3 alin. (2) permit reportarea creditelor bugetare până la 3 ani fără reaprobare anuală, iar art. 61^2 permite virări de până la 25% între articole doar cu notificare ulterioară la Finanțe, diluând controlul bugetar anual.",
+        "Art. 61^5 alin. (1) lit. a)-b) și alin. (3) instituie avansuri din Trezorerie până la 180 de zile (prelungibile nelimitat «în cazuri justificate»), inclusiv pentru autorități locale fără corelare cu Legea nr. 273/2006, și transferuri «automate în maximum o zi lucrătoare, fără alte formalități» care ignoră verificările de conformitate ale autorităților de management."
+      ],
+      "blindSpotsCaught": "Art. I indică fals că Legea nr. 500/2002 ar fi fost «republicată în Monitorul Oficial nr. 461 din 31 iulie 2018» (legea nu are o republicare în 2018), iar art. 61^1 alin. (3) derogă de la art. 47 alin. (2) pentru anualitate/reportare, deși art. 47 vizează virările de credite. Totodată, art. 61^1 alin. (2) autorizează «proceduri simplificate de angajare, lichidare, ordonanțare și plată» fără a le defini nicăieri în text, iar Art. III aplică legea imediat proiectelor în curs deși normele esențiale au termen de 60 de zile (Art. II).",
+      "constitutionalityNote": "Riscuri serioase pe art. 138 alin. (5) din Constituție (înființarea Fondului de Cofinanțare Automatizată și acoperirea cheltuielilor neeligibile implică cheltuieli bugetare fără fișă financiară și fără stabilirea sursei de finanțare) și pe art. 1 alin. (5) privind calitatea și previzibilitatea legii (norme vagi precum «proceduri simplificate» nedefinite, prelungiri nelimitate «în cazuri justificate», trimiteri greșite și delegarea integrală către HG a criteriilor esențiale de alocare a banilor publici). Reportarea automată pe 3 ani fără reaprobare tensionează și principiul anualității bugetului aprobat de Parlament (art. 138 alin. 2).",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS). Totuși, are fricțiuni cu Regulamentul (UE) 2021/1060 (obligația verificărilor de gestiune și a suspendării plăților în caz de nereguli, greu de conciliat cu transferul «automat în 1 zi fără alte formalități» din art. 61^5), cu regulile de disciplină fiscală ale UE (art. 126 TFUE / Procedura de Deficit Excesiv, prin preluarea cheltuielilor neeligibile pe bugetul de stat) și cu normele privind ajutorul de stat (art. 107 TFUE) dacă beneficiarii desfășoară activități economice.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 (art. 61^4 alin. (1), (5))",
+        "proposalContent": "Eliminarea finanțării cheltuielilor neeligibile la art. 61^4 alin. (1) lit. b) sau plafonarea strictă a acestora la cheltuieli conexe impuse legal; stabilirea direct în lege, la alin. (5), a criteriilor obiective de alocare, a plafonului anual și a interdicției alocărilor discreționare, corelat cu OUG nr. 133/2021 și Legea nr. 273/2006.",
+        "argumentation": "Acoperirea nelimitată din bugetul de stat a cheltuielilor neeligibile creează hazard moral și risc de deficit bugetar, fără fișă financiară (art. 138 alin. 5 Constituție). Delegarea integrală către Guvern a criteriilor de repartizare a fondului încalcă previzibilitatea legii (art. 1 alin. 5) și deschide riscul alocărilor politice între ordonatori.",
+        "otherComments": "Corectați trimiterile eronate din Art. I (Legea 500/2002 nu a fost republicată în M.Of. 461/2018; art. 47 alin. 2 nu vizează anularea creditelor la finele anului), eliminați termenul nerealist de 1 zi fără verificări (art. 61^5 alin. 1 lit. b) și corelați cu legislația specială a fondurilor UE (OUG 133/2021, OUG 124/2021)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +175,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:02:15.335Z",
+      "replacedAt": "2026-11-30T18:35:07.504Z",
       "reasons": [
         "metoda"
       ]

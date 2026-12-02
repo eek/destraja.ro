@@ -2,7 +2,7 @@
   "billId": "PL-x 174/2026",
   "slug": "plx-174-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T19:34:27.766Z",
+  "updatedAt": "2026-11-30T22:31:52.522Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "1d78c4059c0f840e"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "Reciclarea electronicelor: producătorii de panouri solare nu mai plătesc pentru cele vândute înainte de august 2012",
     "summaryTlDr": "Este o lege tehnică și necesară. Aplică o hotărâre a Curții UE care a interzis obligarea retroactivă a producătorilor de panouri solare să plătească reciclarea. Riscul e mic, dar textul are câteva scăpări de redactare (art. 37 alin. (2), art. 32 alin. (1), art. 34 alin. (5)) care trebuie corectate.",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 69219,
+      "sourceEndMarker": "SF-BFF52DFA",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Reguli clare pentru reciclarea panourilor fotovoltaice și a electronicelor",
+      "verdictShort": "Este o lege tehnică, necesară și benignă, care elimină obligațiile retroactive pentru panourile fotovoltaice vechi și aliniază România la legislația UE. Singurele puncte slabe sunt trei scăpări de redactare din forma Senatului care merită îndreptate pentru a evita confuzii.",
+      "initiatorClaim": "Guvernul arată că proiectul transpune Directiva (UE) 2024/884, adoptată în urma unei hotărâri CJUE (cauza C-181/20), pentru a clarifica datele de la care producătorii finanțează reciclarea echipamentelor electrice și a panourilor fotovoltaice și pentru a actualiza standardul european de marcaj la versiunea din 2022.",
+      "realityCheck": "În practică, legea face exact ce promite: adaptează OUG nr. 5/2015 fără a introduce taxe, monopoluri sau sancțiuni noi, scutește producătorii de finanțarea retroactivă a panourilor fotovoltaice vândute înainte de 13 august 2012, actualizează standardul de marcaj la EN 50419:2022 (față de versiunea 2006 din legea actuală) și repară o trimitere greșită la registrul producătorilor (art. 38 alin. 2). Totuși, forma adoptată de Senat conține trei erori de redactare care creează ambiguități locale, iar finanțarea deșeurilor de panouri fotovoltaice instalate înainte de 13 august 2012 rămâne în afara sistemului colectiv al producătorilor.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Fără retroactivitate pentru panourile fotovoltaice (Art. 28, 32 și 33): producătorii finanțează gestionarea deșeurilor doar pentru panourile introduse pe piață începând cu 13 august 2012 (când acestea au intrat în legislația DEEE), fiind excluse expres din categoria deșeurilor istorice suportate colectiv de producători. Pentru restul EEE se confirmă pragurile de 31 decembrie 2006 și 15 august 2018 (domeniu extins).",
+        "Actualizarea marcajului și corectarea registrului (Art. 34 alin. 5, Art. 37 și Art. 38 alin. 2): trimiterea la vechiul standard SREN 50419:2006 este înlocuită cu standardul EN 50419:2022 / SREN 50419:2022, iar trimiterea defectuoasă din art. 38 alin. (2) („inclusiv cei prevăzuți la alin. (3)”) este corectată spre definiția producătorului din anexa nr. 5 lit. g).",
+        "Trei erori de redactare strecurate în forma Senatului: la art. 34 alin. (5) s-a scris „deșeuri municipale resortate” în loc de „nesortate” (sens opus textului în vigoare); la art. 37 alin. (2) lipsesc cuvintele „În ceea ce privește panourile fotovoltaice,”, textul părând să limiteze marcajul exclusiv la panouri; la art. 32 alin. (1) apare o suprapunere de o zi (1 ianuarie 2007) cu art. 28 alin. (1) lit. a)."
+      ],
+      "blindSpotsCaught": "În forma adoptată de Senat, la art. 34 alin. (5) cuvântul „nesortate” din legea actuală a devenit „resortate” (eroare de redactare cu sens invers), iar art. 37 alin. (2) spune literal că alin. (1) se aplică „numai panourilor fotovoltaice”, omițând precizarea introductivă din directivă. În plus, art. 32 alin. (1) fixează pragul deșeurilor istorice „la 1 ianuarie 2007 sau înainte”, suprapunându-se cu 1 ianuarie 2007 din art. 28 alin. (1) lit. a) („după 31 decembrie 2006”). De asemenea, excluderea panourilor fotovoltaice pre-13 august 2012 lasă costul eliminării lor în sarcina deținătorilor, după regimul general al deșeurilor, iar Secțiunea 3 din Expunerea de motive susține formal că legea nu are niciun impact asupra mediului sau mediului de afaceri.",
+      "constitutionalityNote": "Pe fond, proiectul respectă Constituția și consolidează principiul neretroactivității legii (art. 15 alin. 2) și securitatea juridică, eliminând sarcini retroactive asupra producătorilor și corelând termenul directivei (2005) cu data aderării României la UE (1 ianuarie 2007). Însă cele trei vicii de redactare (în special art. 37 alin. 2 și „resortate” la art. 34 alin. 5) afectează cerințele de claritate și previzibilitate a legii impuse de art. 1 alin. (5) din Constituție și ar trebui corectate prin tehnică legislativă.",
+      "euLawNote": "Proiectul transpune Directiva (UE) 2024/884 și pune în aplicare hotărârea CJUE din cauza C-181/20, însă cu întârziere față de termenul-limită european (9 octombrie 2025). Adaptarea datei de referință din directivă (13 august 2005) la 31 decembrie 2006 este justificată de data aderării României la UE și menține continuitatea OUG nr. 5/2015. Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) nu este incidentă, iar procedura de notificare TRIS (Directiva (UE) 2015/1535) nu este necesară deoarece se transpun norme obligatorii ale UE și un standard european armonizat (EN 50419:2022), fără bariere naționale suplimentare.",
+      "senatForm": {
+        "articleRef": "Articol unic, pct. 5 (Art. 37 alin. (2))",
+        "proposalContent": "„(2) În ceea ce privește panourile fotovoltaice, prevederile alin. (1) se aplică numai panourilor fotovoltaice introduse pe piață începând cu 13 august 2012.”",
+        "argumentation": "Formularea actuală („Prevederile alin. (1) se aplică numai panourilor fotovoltaice...”) omite premisa din Directiva (UE) 2024/884 și, citită literal, restrânge obligația de marcaj exclusiv la panourile fotovoltaice, contrazicând alin. (1) și (3). Completarea asigură claritatea normei conform art. 1 alin. (5) din Constituție.",
+        "otherComments": "Se impun încă două corecții tehnice: la pct. 2 (art. 32 alin. (1)), înlocuirea „la 1 ianuarie 2007” cu „la 31 decembrie 2006”, pentru a evita suprapunerea de o zi cu art. 28 alin. (1) lit. a); la pct. 4 (art. 34 alin. (5)), corectarea erorii materiale „deșeuri municipale resortate” cu „deșeuri municipale nesortate”."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +168,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:34:27.766Z",
+      "replacedAt": "2026-11-30T22:31:52.522Z",
       "reasons": [
         "reluare"
       ]

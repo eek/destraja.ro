@@ -2,7 +2,7 @@
   "billId": "PL-x 528/2026",
   "slug": "plx-528-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T17:01:16.440Z",
+  "updatedAt": "2026-11-30T19:38:21.653Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,8 +31,8 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4.3,
+    "riskLevel": "yellow",
     "plainTitle": "Statul primește undă verde pentru un contract de gaze de circa 12,8 miliarde lei și amână plata către BID",
     "summaryTlDr": "Legea e scurtă și tehnică, dar permite un angajament de circa 12,8 miliarde lei pe 7 ani fără niciun plafon scris în ea, iar suma o fixează Guvernul. Amânarea plății către BID e benignă, însă vine după ce vechiul termen expirase.",
     "initiatorClaim": "Inițiatorii vor să asigure finanțarea ANRSPS pentru cumpărarea gazelor oferite de OMV Petrom din perimetrele offshore, adică 49,9 TWh în 7 ani, prin dreptul de prioritate al statului. Vor și să mute la 30 septembrie 2026 plata celor 511 milioane lei pentru capitalul Băncii de Investiții și Dezvoltare, bani finanțați din PNRR.",
@@ -52,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 64841,
+      "sourceEndMarker": "SF-585A22C6",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Angajamente bugetare fără plafon pentru gaze offshore (12,8 mld. lei) și amânare plată PNRR",
+      "verdictShort": "Sub paravanul unei legi tehnice de două articole, Parlamentul dă Guvernului un cec în alb pentru angajarea a cca. 2,43 miliarde euro pe 7 ani fără plafon legal și fără avizul prealabil al Finanțelor. Măsura privind Banca de Investiții și Dezvoltare este benignă și necesară pentru PNRR, dar a fost adoptată tardiv, după expirarea termenului inițial.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul asigură securitatea energetică națională prin achiziția de gaze naturale din perimetrul Neptun Deep (prin ANRSPS) și permite respectarea angajamentului PNRR de capitalizare a Băncii de Investiții și Dezvoltare S.A. cu 511 milioane lei.",
+      "realityCheck": "Mecanic, Art. I autorizează ANRSPS să introducă credite de angajament și să semneze contracte multianuale fără nicio limită maximă scrisă în lege, nivelul fiind stabilit ulterior prin simplă Hotărâre de Guvern inițiată de SGG, iar Ministerul Finanțelor fiind doar notificat în 10 zile după modificare. În spate stă o achiziție de 49,9 TWh de gaze de la OMV Petrom în valoare de 12,79 miliarde lei fără TVA și accize (cca. 48,75 euro/MWh), trecută în procedură ultra-rapidă ca inițiativă parlamentară pentru a ocoli avizele interministeriale și dezbaterea publică. Art. II mută pur și simplu termenul de plată a vărsământului de 511 milioane lei către BID S.A. până la 30 septembrie 2026.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. I alin. (1) și (3) delegă în alb Guvernului stabilirea nivelului creditelor de angajament pentru contracte multianuale ale ANRSPS, fără a fixa în textul legii plafonul de ~12,79 mld. lei menționat doar în Expunerea de Motive.",
+        "Art. I alin. (2) marginalizează Ministerul Finanțelor: ordonatorul principal operează modificările bugetare în baza HG inițiate de SGG și doar le comunică Ministerului Finanțelor în termen de 10 zile, fără aviz conform prealabil.",
+        "Art. II fixează data de 30 septembrie 2026 pentru plata vărsămintelor către BID S.A., însă Senatul a adoptat legea pe 30 iulie 2026, la o lună după ce termenul inițial din Legea bugetului nr. 43/2026 (30 iunie 2026) expirase deja.",
+        "Proiectul nu conține nicio dispoziție privind „îmbunătățirea administrării creanțelor fiscale”, deși fișa oficială a Camerei Deputaților menționează acest obiectiv."
+      ],
+      "blindSpotsCaught": "Trei semnale procedurale majore: (1) Măsuri pur guvernamentale (bugetul ANRSPS și PNRR) au fost depuse ca inițiativă parlamentară în procedură de urgență (termen de amendamente la Camera Deputaților pe 31 iulie 2026, a doua zi după votul din Senat), ocolind transparența decizională din Legea nr. 52/2003 și analiza de impact; (2) Senatul a schimbat aprobarea din „memorandum” (cum cerea Expunerea de Motive) în „hotărâre de Guvern”, dar fără a interzice clasificarea ei, ceea ce, în regimul rezervelor de stat, poate ascunde suma și condițiile contractului de public; (3) În Expunerea de Motive, prețul de 48,752 euro/MWh este raportat la un curs de 5,2581 lei/euro fără TVA și accize, ceea ce implică un cost fiscal total semnificativ mai mare decât cele 12,79 miliarde lei declarate.",
+      "constitutionalityNote": "Vulnerabilitate serioasă față de Art. 138 alin. (2) și (5) din Constituție: Parlamentul renunță la prerogativa constituțională de aprobare a plafonului bugetar, delegând printr-o normă neprevizibilă (Art. 1 alin. 5) stabilirea unor angajamente multianuale de miliarde de euro printr-o simplă HG, fără stabilirea sursei de finanțare pentru plățile viitoare din următorii 7 ani. De asemenea, fiind o inițiativă parlamentară cu impact direct asupra bugetului de stat, lipsa informării obligatorii din partea Guvernului și a fișei financiare contravine Art. 111 alin. (1) teza a II-a din Constituție și jurisprudenței constante a CCR.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru servicii digitale/reglementări tehnice) nu sunt incidente. În schimb, achiziția masivă de către stat a 49,9 TWh de gaze offshore prin drept de preempțiune (Art. I) trebuie verificată din perspectiva regulilor pieței unice a energiei (Art. 35-36 TFUE privind proporționalitatea restricțiilor la export și securitatea aprovizionării) și a interdicției ajutorului de stat (Art. 107 TFUE), dacă prețul de 48,752 euro/MWh sau condițiile ulterioare de utilizare a gazului distorsionează piața ori avantajează selectiv producătorul sau anumiți cumpărători. Art. II susține conformarea cu Decizia de punere în aplicare a Consiliului privind PNRR (Investiția 11, Componenta 8).",
+      "senatForm": {
+        "articleRef": "Art. I alin. (1) și (2)",
+        "proposalContent": "La Art. I alin. (1), plafonul maxim al creditelor de angajament se stabilește expres în lege (ex. max. 12,8 mld. lei), iar HG-ul se inițiază cu avizul conform al Ministerului Finanțelor și al Consiliului Fiscal, fără caracter clasificat. La alin. (2), modificările se avizează prealabil de Ministerul Finanțelor, indicând sursa multianuală de finanțare.",
+        "argumentation": "Art. 138 alin. (2) și (5) din Constituție impun aprobarea cheltuielilor de către Parlament și indicarea sursei de finanțare. Stabilirea prin simplă HG a unui angajament de cca. 2,43 mld. euro fără plafon legal și fără avizul prealabil al Finanțelor creează un cec în alb bugetar, vulnerabil la controlul de constituționalitate și netransparent pentru contribuabili.",
+        "otherComments": "Solicităm publicarea fișei financiare conform art. 15 din Legea nr. 500/2002 și a punctului de vedere al Guvernului (art. 111 Constituție), precum și clarificarea juridică la Art. II a perioadei 1 iulie 2026 – intrarea în vigoare, termenul inițial fiind deja expirat la data adoptării în Senat (30 iulie 2026)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +166,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:01:16.440Z",
+      "replacedAt": "2026-11-30T19:38:21.653Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 470/2026",
   "slug": "plx-470-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:54:41.994Z",
+  "updatedAt": "2026-12-01T00:17:30.025Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 1,
+    "riskScore": 1.3,
     "riskLevel": "green",
     "plainTitle": "22 ianuarie devine Ziua Națională Ana Aslan",
     "summaryTlDr": "Lege simbolică și inofensivă: instituie o zi de omagiu pentru Ana Aslan și lasă totul la latitudinea instituțiilor, fără obligații, taxe sau sancțiuni. Singurele probleme sunt de redactare: un minister cu denumire depășită și o formulă finală copiată greșit.",
@@ -51,8 +51,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 38369,
+      "sourceEndMarker": "SF-E7F2E932",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "22 ianuarie devine Ziua Națională Ana Aslan (fără zi liberă)",
+      "verdictShort": "Lege simbolică și neobligatorie, fără taxe, sancțiuni sau zi liberă legală; riscul este minim, dar textul conține erori de tehnică legislativă ce merită corectate în comisii.",
+      "initiatorClaim": "Inițiatorii vor să onoreze contribuția academicianului Ana Aslan la gerontologie, să promoveze cercetarea medicală românească și îmbătrânirea activă prin evenimente anuale pe 22 ianuarie, data înființării Institutului de Geriatrie (1952).",
+      "realityCheck": "În practică, legea este pur permisivă („pot organiza”, „pot sprijini”), nu impune nicio obligație și nu adaugă o zi liberă în Codul Muncii. Singurul efect juridic concret este crearea unui temei legal pentru ca autoritățile centrale, locale și serviciile publice de radio/TV să aloce resurse pentru manifestări tematice; textul indică însă un minister reorganizat și omite limita bugetară la art. 5.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Caracter pur declarativ și facultativ (Art. 1–3): instituie o zi comemorativă pe 22 ianuarie fără a crea o sărbătoare legală nelucrătoare și fără a impune obligații cetățenilor, firmelor sau școlilor.",
+        "Denumire instituțională depășită la Art. 4: textul atribuie competențe „Ministerului Cercetării, Inovării și Digitalizării”, deși ministerul a fost reorganizat, atribuțiile de cercetare trecând la Ministerul Educației și Cercetării.",
+        "Lipsa clauzei de prudență bugetară la Art. 5: spre deosebire de Art. 4 („în limita bugetelor aprobate”), finanțarea din bugetele locale pentru manifestările de la Art. 2 (care includ și unități de învățământ private) nu menționează explicit limita bugetară și respectarea condițiilor legii."
+      ],
+      "blindSpotsCaught": "Două erori discrete de tehnică legislativă: (1) Art. 4 face trimitere la fostul „Minister al Cercetării, Inovării și Digitalizării”; (2) formula de atestare finală citează eronat „art. 77 alin. (2)” din Constituție (reexaminarea prezidențială), indicând o copiere greșită; totodată, Art. 5 permite sprijinirea financiară a manifestărilor de la Art. 2, inclusiv ale unităților private, fără trimitere la regimul finanțărilor nerambursabile.",
+      "constitutionalityNote": "În esență conformă Constituției, neîncălcând drepturi fundamentale și neimpunând cheltuieli obligatorii în sensul art. 138 alin. (5). Totuși, menționarea unui minister reorganizat (Art. 4) și trimiterea eronată la art. 77 alin. (2) în formula finală afectează exigențele de claritate și calitate a legii prevăzute de art. 1 alin. (5) din Constituție.",
+      "euLawNote": "Nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și nici a Directivei (UE) 2015/1535 (TRIS, nu vizează servicii digitale sau standarde tehnice). Singura atenție privește Art. 5: eventualele finanțări acordate de autoritățile locale entităților private menționate la Art. 2 alin. (2) trebuie să respecte normele UE privind ajutoarele de stat și transparența.",
+      "senatForm": {
+        "articleRef": "Art. 4 și Art. 5",
+        "proposalContent": "Art. 4: Înlocuirea sintagmei „Ministerul Cercetării, Inovării și Digitalizării” cu „ministerul cu atribuții în domeniul cercetării”. Art. 5: Adăugarea mențiunii „în limita bugetelor aprobate și în condițiile legii” după „pot sprijini material sau financiar”.",
+        "argumentation": "Denumirea din Art. 4 nu mai corespunde structurii guvernamentale, iar o formulare generică previne caducitatea legii la reorganizări (art. 1 alin. 5 Constituție). La Art. 5, includerea limitei bugetare și a condițiilor legii asigură corelarea cu Art. 4 și transparența alocărilor.",
+        "otherComments": "Se recomandă și corectarea formulei de atestare finale a proiectului prin eliminarea referirii eronate la art. 77 alin. (2) din Constituție (care vizează cererea de reexaminare prezidențială), proiectul aflându-se în procedură legislativă ordinară."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -135,7 +162,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:54:41.994Z",
+      "replacedAt": "2026-12-01T00:17:30.025Z",
       "reasons": [
         "reluare"
       ]

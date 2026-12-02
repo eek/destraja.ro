@@ -2,7 +2,7 @@
   "billId": "PL-x 38/2026",
   "slug": "plx-38-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:28:26.086Z",
+  "updatedAt": "2026-11-30T21:13:39.631Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "3cad1f84c3825111"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Bani pentru aeroporturile statului fără buget aprobat și mai multe împrumuturi pentru căldură (2025)",
     "summaryTlDr": "Ordonanță tehnică de final de an, deja aplicată și în mare parte expirată. A ținut finanțate aeroporturile statului și a lărgit împrumuturile primăriilor pentru căldură. Problemele țin de transparență: sume nespecificate, disciplina financiară suspendată fără condiții și o fișă financiară care declară „zero impact”.",
     "initiatorClaim": "Guvernul spune că aeroporturile statului folosite și pentru misiuni NATO de poliție aeriană riscau să rămână fără bani de salarii și utilități, pentru că nu aveau bugetul pe 2025 aprobat conform legii. Mai spune că primăriile cu termoficare aveau nevoie de mai mulți bani împrumutați pentru iarna 2025-2026.",
     "realityCheck": "Art. I a permis, până la 31.12.2025, finanțarea de la bugetul de stat a tuturor operatorilor de aeroporturi ai administrației centrale care nu îndepliniseră cerințele privind bugetul, nu doar a celor folosiți militar, fără plafon și fără o destinație precisă a banilor. Art. II menține plafonul împrumuturilor din Trezorerie la 1,75 mld. lei, din care 400 mil. lei pentru termoficare, inclusiv pentru facturi restante și pierderi, cu perioadă de grație de 12 luni; art. III–IV relaxează regulile de închidere a anului bugetar 2025. Toate sunt în vigoare din 16.12.2025, iar legea doar le confirmă, după ce termenele au trecut.",
     "affectedGroups": [
-      "Proprietari & Imobiliare",
-      "Contabili & Fiscalitate",
       "Toți cetățenii",
+      "Contabili & Fiscalitate",
+      "Proprietari & Imobiliare",
       "Angajați & HR"
     ],
     "senatForm": {
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76843,
+      "sourceEndMarker": "SF-88D76EEB",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Aprobarea derogărilor bugetare de final de an 2025: bani pentru aeroporturi fără buget, termoficare și mutări de credite",
+      "verdictShort": "OUG 77/2025 rezolvă urgențe reale de final de an (aeroporturi, căldură, cofinanțări UE), dar ocolește patru reguli de disciplină fiscală, ascunde impactul financiar și introduce două derogări din Legea finanțelor publice nemotivate în preambul.",
+      "initiatorClaim": "Guvernul susține că ordonanța de urgență a fost necesară pentru a menține operaționale 24/7 aeroporturile cu rol de suport NATO, pentru a asigura căldura în sezonul rece 2025–2026 și cofinanțarea proiectelor europene ale primăriilor, precum și pentru a evita blocaje salariale la închiderea anului bugetar 2025.",
+      "realityCheck": "OUG 77/2025 este deja în vigoare din 16 decembrie 2025, iar Parlamentul aprobă acum măsuri ale căror termene din 2025 au expirat deja (fapt împlinit). În practică, actul ridică sancțiunea lipsei bugetului aprobat pentru operatorii aeroportuari (Art. I), mărește cu 250 mil. lei plafonul împrumuturilor din Trezorerie pentru primării — până la 1,75 mld. lei total și 400 mil. lei pentru termoficare, cu limită de 150 mil. lei pentru orașele mari și 12 luni grație (Art. II) — și relaxează transferurile de credite salariale (Art. III) și termenul de anulare a creditelor către Fondul de rezervă al Guvernului (Art. IV).",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Art. I derogă de la art. 4 alin. (9) din OG 26/2013 și permite finanțarea de la bugetul de stat, până la 31 decembrie 2025, a operatorilor aeroportuari din subordinea administrației centrale chiar dacă nu și-au aprobat bugetul de venituri și cheltuieli (BVC) în 2025; textul nu limitează expres sumele la activitățile militare/NATO invocate în preambul.",
+        "Art. II modifică OUG 25/2025 (deja reflectat în forma consolidată): crește plafonul împrumuturilor din venituri din privatizare la 1,75 mld. lei (+100 mil. lei cofinanțări UE, +150 mil. lei termoficare, până la 400 mil. lei), introduce perioada de grație de 12 luni inclusiv pentru termoficare (alin. 2 lit. c) și stabilește plafonul de 150 mil. lei pentru UAT-urile cu peste 80.001 locuințe racordate (alin. 2 lit. f pct. vi), prin derogare de la limitele de îndatorare din Legea 273/2006 și legile plafoanelor fiscale.",
+        "Art. III și Art. IV derogă de la art. 47 alin. (3) și art. 54 alin. (2) din Legea 500/2002, permițând în 2025 virări de credite la „Cheltuieli de personal” între capitole și prelungind până la 19 decembrie 2025 termenul de anulare a creditelor neutilizate (pentru transferul lor la Fondul de rezervă al Guvernului, conform secțiunii 2.3 din expunerea de motive).",
+        "Secțiunea 4 a expunerii de motive declară eronat zero influențe financiare asupra bugetului general consolidat și lasă necompletate tabelele de impact, deși mărește împrumuturile din Trezorerie cu 250 mil. lei și deblochează plăți bugetare pentru operatori fără BVC aprobat."
+      ],
+      "blindSpotsCaught": "Preambulul OUG 77/2025 justifică urgența exclusiv pentru aeroporturi, cofinanțări UE și termoficare, fără a menționa absolut deloc necesitatea Art. III și Art. IV (derogările din Legea finanțelor publice nr. 500/2002 și alimentarea Fondului de rezervă). În plus, proiectul nu a avut avizul Consiliului Fiscal sau consultări cu structurile asociative ale autorităților locale (secțiunea 6.3 menționează „Nu este cazul”), deși modifică masiv împrumuturile UAT-urilor; la finalul textului OUG apare și o eroare materială/OCR de datare („11.12.2026” în loc de „11.12.2025”, data reală din M.Of. 1165/16.12.2025).",
+      "constitutionalityNote": "Vulnerabilitate punctuală față de art. 115 alin. (4) din Constituție: jurisprudența CCR cere motivarea situației extraordinare și a urgenței în preambul pentru fiecare măsură adoptată prin OUG, ori Art. III și Art. IV nu sunt deloc motivate în preambul. De asemenea, derogările ad-hoc succesive de la OG 26/2013, Legea 273/2006 și Legea 500/2002 afectează previzibilitatea cadrului fiscal-bugetar (art. 1 alin. 5 și art. 138 din Constituție). Art. 23 alin. (12) nu este incident, nefiind instituite sancțiuni penale sau contravenționale.",
+      "euLawNote": "Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS / servicii digitale) nu sunt aplicabile. În schimb, expunerea de motive bifează formal „Nu este cazul” la secțiunea 3.4.2 privind concurența și ajutoarele de stat, fără o analiză pe art. 106–107 TFUE privind compatibilitatea finanțărilor publice pentru operatori aeroportuari fără BVC aprobat (Art. I) și acoperirea pierderilor/facturilor restante din termoficare (Art. II lit. f), aspect sensibil și în contextul regulilor UE privind deficitul excesiv.",
+      "senatForm": {
+        "articleRef": "Articol unic (completare cu art. II)",
+        "proposalContent": "Se completează legea de aprobare cu obligația ca, în 60 de zile de la intrarea în vigoare, Ministerul Finanțelor și Ministerul Transporturilor să publice raportul complet privind sumele alocate în baza art. I, împrumuturile acordate pe art. II, virările pe art. III și sumele anulate și trecute la Fondul de rezervă pe art. IV.",
+        "argumentation": "OUG 77/2025 derogă de la 4 legi de disciplină bugetară (OG 26/2013, Legea 273/2006, plafoanele fiscale și Legea 500/2002), deși nota de fundamentare declară impact bugetar zero și nu motivează urgența art. III–IV. Cum termenele din 2025 au expirat deja, raportarea publică ex-post este esențială pentru controlul parlamentar.",
+        "otherComments": "Solicităm comisiei să ceară avizul Consiliului Fiscal și o analiză privind incidența regulilor UE de ajutor de stat (art. 107 TFUE) pentru finanțarea aeroporturilor fără BVC aprobat (art. I) și acoperirea pierderilor din termoficare (art. II), precum și verificarea lipsei de motivare din preambul pentru art. III–IV."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +170,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:28:26.086Z",
+      "replacedAt": "2026-11-30T21:13:39.631Z",
       "reasons": [
         "reluare"
       ]

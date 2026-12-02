@@ -2,7 +2,7 @@
   "billId": "Pl-x 298/2026",
   "slug": "plx-298-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:04:49.683Z",
+  "updatedAt": "2026-11-30T21:57:46.213Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "f46558af7f513afe"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 3,
     "riskLevel": "green",
     "plainTitle": "Dreptul de a folosi limba maternă la primărie nu se mai pierde dacă scade populația minorității",
     "summaryTlDr": "Modificare scurtă și în esență benignă: localitățile unde minoritatea a trecut de pragul de 20% după 2019 păstrează pentru totdeauna obligațiile lingvistice, chiar dacă ponderea scade ulterior. Problema reală e de redactare: termenul șters pare deja împlinit, iar textul nu spune clar dacă și de când revin drepturile pierdute după recensământul din 2021.",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 66718,
+      "sourceEndMarker": "SF-1992591C",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Limba minorităților în primării rămâne obligatorie pe termen nelimitat, chiar dacă ponderea scade sub 20%",
+      "verdictShort": "Deși urmărește un scop legitim de protecție a minorităților naționale și nu afectează mediul privat, proiectul transformă o regulă tranzitorie într-o obligație permanentă fără niciun prag minim. Lipsa unui plafon inferior și ambiguitatea față de recensământul deja validat creează vulnerabilități constituționale și contradicții interne în Codul administrativ.",
+      "initiatorClaim": "Inițiatorii susțin că eliminarea termenului-limită din art. 604 alin. (1) consacră principiul „dreptului câștigat” și protejează comunitățile minoritare împotriva pierderii drepturilor lingvistice în administrația locală din cauza fluctuațiilor demografice temporare, fără niciun impact bugetar.",
+      "realityCheck": "În prezent, art. 604 alin. (1) din OUG nr. 57/2019 prevede că dacă ponderea unei minorități scade sub pragul de 20% prevăzut la art. 94, obligațiile administrative bilingve (traduceri, acte, funcționari, inscripționări) continuă doar „până la data validării rezultatelor următorului recensământ”. Proiectul taie această limită temporală, făcând obligația perpetuă indiferent cât de mult scade ponderea în viitor (teoretic chiar spre 0%), fără a modifica regula generală a pragului de 20% din art. 94 și fără a clarifica dacă se reactivează drepturile în UAT-urile deja scăzute sub prag la recensământul din 2021.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Obligație administrativă perpetuă fără prag minim (Art. 604 alin. 1): prin eliminarea sintagmei „până la data validării rezultatelor următorului recensământ”, primăriile și consiliile locale rămân obligate pe termen nedeterminat să aplice art. 94, 135 alin. (5), 138 alin. (3), 195 alin. (2)-(6), 198 alin. (3) și 199 alin. (3), chiar dacă minoritatea ajunge la o pondere simbolică sau dispare demografic.",
+        "Contradicție internă și tratament inegal între UAT-uri: norma generală din art. 94 leagă obligația de pragul de 20% la ultimul recensământ, dar art. 604 modificat face ca două localități cu aceeași pondere actuală (de ex. 12%) să aibă obligații legale complet diferite doar în funcție de situația demografică din 2019.",
+        "Ambiguitate privind aplicarea în timp: proiectul nu precizează ce se întâmplă cu UAT-urile în care ponderea a scăzut sub 20% la recensământul din 2021 (ale cărui rezultate au fost deja validate, stingând aplicarea vechiului art. 604), generând risc de interpretări neunitare sau aplicare retroactivă.",
+        "Impact bugetar local ignorat: deși expunerea de motive declară zero impact bugetar, menținerea obligatorie pe termen nelimitat a personalului bilingv, a traducerilor oficiale și a inscripționărilor blochează flexibilizarea cheltuielilor locale pe termen lung, fără o evaluare financiară."
+      ],
+      "blindSpotsCaught": "Proiectul modifică un articol aflat în Partea a IX-a („Dispoziții tranzitorii și finale”) pentru a introduce o regulă permanentă care golește de conținut regula generală de la art. 94 — un viciu clasic de sistematizare legislativă. În plus, titlul anunță „modificarea și completarea” OUG nr. 57/2019, deși articolul unic face o singură modificare (încălcând Legea nr. 24/2000). Totodată, expunerea de motive invocă exemple precum Cluj-Napoca, Sighișoara sau Mediaș, care sunt însă cazuri de aplicare voluntară/locală (deja permisă de lege sub pragul de 20%), nu de obligație legală perpetuă impusă de la centru.",
+      "constitutionalityNote": "Există o vulnerabilitate serioasă față de art. 120 alin. (2) din Constituție, care leagă folosirea limbii minorității în administrația locală de existența unei „ponderi semnificative”; o obligație perpetuă fără niciun prag minim ulterior rupe legătura cu criteriul constituțional. De asemenea, necorelarea cu art. 94 și neclaritatea efectelor asupra UAT-urilor deja afectate de recensământul din 2021 ridică probleme privind claritatea și previzibilitatea legii (art. 1 alin. 5), neretroactivitatea (art. 15 alin. 2) și egalitatea de tratament între comunități aflate azi în situații identice (art. 16 alin. 1). Pe de altă parte, scopul protecției identității minorităților este în acord cu art. 6 din Constituție.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS), nevizând servicii digitale sau reglementări tehnice, și nici a Directivei (UE) 2018/958 privind testul de proporționalitate pentru profesii reglementate, neafectând concurența sau piața unică. Protecția lingvistică a minorităților ține de competența națională, dar este compatibilă în spirit cu valorile art. 2 TUE și cu angajamentele României din cadrul Consiliului Europei (Carta europeană a limbilor regionale sau minoritare).",
+      "senatForm": {
+        "articleRef": "Articolul unic (art. 604 alin. 1 OUG 57/2019)",
+        "proposalContent": "Menținerea aplicării art. 94 și a articolelor conexe și sub pragul de 20% doar atât timp cât ponderea minorității rămâne la un prag minim legal (ex. 10%) ori prin hotărâre a consiliului local, corelat cu art. 94 și cu precizarea expresă a regimului UAT-urilor scăzute sub 20% la recensământul din 2021.",
+        "argumentation": "Art. 120 alin. (2) din Constituție leagă obligația folosirii limbii minorității de o „pondere semnificativă”. Eliminarea limitei din art. 604 alin. (1) perpetuează obligația chiar și la 0%, contrazice art. 94 și creează inegalități între UAT-uri cu aceeași pondere azi. Un prag minim sau decizia consiliului local asigură constituționalitatea.",
+        "otherComments": "Se impune și corectarea titlului proiectului prin eliminarea sintagmei „și completarea” (întrucât articolul unic operează doar o modificare), mutarea regulii permanente din dispozițiile tranzitorii (art. 604) la art. 94 și prezentarea unei evaluări a impactului bugetar local pe termen lung, conform Legii nr. 24/2000."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -136,7 +164,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:04:49.683Z",
+      "replacedAt": "2026-11-30T21:57:46.213Z",
       "reasons": [
         "reluare"
       ]

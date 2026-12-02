@@ -2,7 +2,7 @@
   "billId": "PL-x 65/2026",
   "slug": "plx-65-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:30:12.635Z",
+  "updatedAt": "2026-11-30T17:57:29.914Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "a5c64c563a1bc549"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Închiderea a 710 MW pe cărbune, amânată până în august 2026",
     "summaryTlDr": "Legea aprobă o ordonanță care a amânat cu opt luni închiderea a 710 MW pe cărbune, cu acordul Comisiei Europene, pentru motive de siguranță energetică ce pot fi susținute. Riscul real e juridic: o bună parte din ordonanță a fost deja abrogată în martie 2026, iar ce a rămas îi permite Guvernului să schimbe prin hotărâre termene stabilite prin lege.",
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 87172,
+      "sourceEndMarker": "SF-55DD342C",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Amânarea închiderii centralelor pe cărbune, cu eroare de număr și norme deja abrogate",
+      "verdictShort": "Obiectivul de fond — decalarea închiderii centralelor pe cărbune pentru stabilitatea sistemului energetic și evitarea penalităților PNRR — este legitim, însă forma actuală a legii aprobă din greșeală alt număr de OUG (80/2025 în loc de 88/2025) și ignoră că majoritatea prevederilor au fost deja abrogate sau modificate prin OUG nr. 20/2026. În plus, rămâne în vigoare o portiță neconstituțională care permite Guvernului să modifice prin simplă HG termene stabilite prin lege.",
+      "initiatorClaim": "Guvernul susține că modifică OUG nr. 108/2022 pentru a transpune noul calendar PNRR renegociat cu Comisia Europeană (Decizia Consiliului 14452/25 din 13.11.2025), amânând închiderea a 710 MW pe cărbune până la 31 august 2026. Scopul declarat este prevenirea unui deficit de energie electrică, menținerea încălzirii în Craiova și Râmnicu Vâlcea și evitarea unor penalități PNRR de până la 1,8 miliarde euro.",
+      "realityCheck": "OUG nr. 88/2025 a reușit să actualizeze calendarul de retragere din art. 3 și art. 4 (1.045 MW până la finalul lui 2025, 710 MW până la 31 august 2026 și 1.140 MW până în 2030), însă 7 din cele 9 puncte ale sale — inclusiv întregul mecanism de reducere a puterii prin licența ANRE și amenda de 5% — au fost deja abrogate sau rescrise la 27 martie 2026 prin OUG nr. 20/2026 (care a ridicat amenda la 7%). Mai grav, Articolul unic al proiectului de lege aprobă greșit „OUG nr. 80/2025”, iar art. 4 alin. (9¹) — încă în vigoare — permite schimbarea prin simplă hotărâre de Guvern a termenelor legale pentru noile centrale pe gaze și solare ale CE Oltenia, fără a menționa în text condiția aprobării Comisiei Europene.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Eroare materială gravă în Articolul unic al proiectului de lege: titlul vizează aprobarea OUG nr. 88/2025, dar textul dispozitiv aprobă „Ordonanța de urgență a Guvernului nr. 80/2025”, riscând blocaj juridic și invalidarea scopului legii.",
+        "Confuzie legislativă prin suprapunere cu OUG nr. 20/2026 (MO nr. 241/27.03.2026): aceasta a abrogat deja art. 1 alin. (3)-(4), art. 4 alin. (1¹) și art. 6 alin. (1¹) introduse de OUG nr. 88/2025 și a rescris art. 4 alin. (1)-(2), art. 5 și art. 20 alin. (2) (eliminând reducerea de putere din licență și crescând amenda contravențională la până la 7% din cifra de afaceri netă).",
+        "Delegare neconstituțională rămasă în vigoare la art. 4 alin. (9¹): permite modificarea prin hotărâre de Guvern (act administrativ inferior) a termenelor de punere în funcțiune a capacităților pe gaze și fotovoltaice stabilite direct în lege la art. 4 alin. (9), fără ca textul normativ să impună aprobarea prealabilă a Comisiei Europene invocată în Expunerea de motive.",
+        "Neconcordanță internă și erori de redactare: art. 3 alin. (1) prevede scoaterea completă din exploatare până la 31 decembrie 2030, în timp ce art. 4 alin. (5) rămas nemodificat prevede termenul de 31 decembrie 2032; textul OUG conține și greșeli gramaticale și de numerotare (ex. „vor fi scoasă”, „alin. (91)”, „ANRE și emite”, iar Expunerea de motive citează un „alin. (12)” inexistent la art. 6)."
+      ],
+      "blindSpotsCaught": "În afara erorii flagrante din Articolul unic („nr. 80/2025” în loc de „nr. 88/2025”) și a faptului că OUG nr. 20/2026 a golit deja de conținut mare parte din OUG nr. 88/2025, există o ruptură subtilă între Expunerea de motive și textul normativ al art. 4 alin. (9¹): motivarea susține că termenele Planului de restructurare al CE Oltenia se pot modifica prin HG „în cazul în care acesta va fi actualizat și aprobat de către Comisia Europeană”, dar în textul efectiv al articolului această condiție lipsește cu desăvârșire, lăsând Guvernului libertate neîngrădită să amâne investițiile pe gaze și regenerabile.",
+      "constitutionalityNote": "Proiectul încalcă art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii) prin trimiterea eronată la OUG nr. 80/2025 în Articolul unic și prin necorelarea cu abrogările/modificările operate ulterior de OUG nr. 20/2026. De asemenea, art. 4 alin. (9¹) (și art. 6 alin. (1¹) în forma inițială) contravine art. 1 alin. (5) și art. 108 alin. (2) din Constituție, întrucât o hotărâre de Guvern se emite exclusiv pentru organizarea executării legilor și nu poate modifica termene prevăzute într-un act cu putere de lege. Urgența invocată în decembrie 2025 în temeiul art. 115 alin. (4) a fost plauzibilă pentru calendarul PNRR și siguranța SEN, însă nu justifică delegarea permanentă a modificării legii prin HG.",
+      "euLawNote": "Actul derivă din Decizia de punere în aplicare a Consiliului nr. 14452/25 din 13.11.2025 (PNRR, Regulamentul (UE) 2021/241) și interacționează cu Regulamentul (UE) 2019/943 privind piața internă de energie electrică și evaluările de adecvanță. Totuși, art. 4 alin. (9¹) creează un risc concret față de art. 107–108 alin. (3) TFUE (regimul ajutoarelor de stat), deoarece permite modificarea prin HG a termenelor din Planul de restructurare al CE Oltenia (aprobat prin Decizia C(2022) 553 final) fără condiția expresă a aprobării prealabile a Comisiei Europene. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS — reglementări tehnice/servicii digitale) nu sunt incidente, proiectul vizând exclusiv decarbonizarea producției de energie pe cărbune.",
+      "senatForm": {
+        "articleRef": "Art. unic și Art. I pct. 6 (art. 4 alin. 9¹)",
+        "proposalContent": "La Articol unic se corectează „nr. 80/2025” cu „nr. 88/2025”, cu mențiunea modificărilor aduse ulterior prin OUG nr. 20/2026. La art. 4 alin. (9¹) se elimină modificarea prin HG a termenelor din lege sau se condiționează expres de aprobarea prealabilă a Planului de restructurare de către Comisia Europeană, urmând modificarea prin lege.",
+        "argumentation": "Articolul unic aprobă din eroare OUG nr. 80/2025 în loc de nr. 88/2025, încălcând art. 1 alin. (5) din Constituție. De asemenea, modificarea prin HG a termenelor stabilite în lege (art. 4 alin. 9) încalcă ierarhia actelor normative (art. 108 alin. 2 Constituție) și riscă încălcarea art. 108 alin. (3) TFUE privind ajutoarele de stat.",
+        "otherComments": "OUG nr. 20/2026 (MO nr. 241/27.03.2026) a abrogat deja art. 1 alin. (3)-(4), art. 4 alin. (1¹) și art. 6 alin. (1¹) și a modificat art. 4 alin. (1)-(2), art. 5 și art. 20 alin. (2) (majorând amenda la 7%). Legea de aprobare trebuie corelată cu OUG nr. 20/2026 și cu termenul din art. 4 alin. (5) (2032 vs. 2030 în art. 3 alin. 1)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +173,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:30:12.635Z",
+      "replacedAt": "2026-11-30T17:57:29.914Z",
       "reasons": [
         "reluare"
       ]

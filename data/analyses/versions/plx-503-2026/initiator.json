@@ -2,7 +2,7 @@
   "billId": "PL-x 503/2026",
   "slug": "plx-503-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:17:59.231Z",
+  "updatedAt": "2026-11-30T20:58:15.493Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "68 de euro pe vacă sau bivoliță pentru crescătorii loviți de scumpirile din 2026",
     "summaryTlDr": "O schemă de sprijin utilă, construită pe șablonul obișnuit al APIA, fără capcane grave. Totuși, îi lasă pe dinafară pe cei mai mici crescători (sub 10 capete, sub 5 la munte), le cere fermierilor hârtii pe care statul le are deja și nu leagă explicit plata de autorizarea Comisiei Europene.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 102785,
+      "sourceEndMarker": "SF-A13E1637",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Ajutor de stat de 68 euro/cap pentru crescătorii de bovine și bivolițe în 2026",
+      "verdictShort": "Schemă de sprijin legitimă și plafonată bugetar pentru fermierii din sectorul bovin, dar redactată cu vulnerabilități juridice serioase. Lipsa clauzei de suspendare a plății până la autorizarea Comisiei Europene (art. 108 TFUE) și erorile de redactare riscă să genereze blocaje administrative, litigii și recuperări forțate.",
+      "initiatorClaim": "Inițiatorii (39 de parlamentari din toate grupurile parlamentare) afirmă că schema compensează parțial pierderile crescătorilor de bovine din perioada 1 martie – 31 decembrie 2026, cauzate de scumpirea îngrășămintelor, combustibililor și furajelor în contextul crizei din Orientul Mijlociu, pentru a preveni decapitalizarea fermelor și creșterea prețurilor la alimente.",
+      "realityCheck": "Legea acordă 68 euro/cap de bovină sau bubalină (de minimum 22 de luni) crescătorilor cu cel puțin 10 capete (5 în zona montană), în limita a 50.000 euro/beneficiar și a unui buget total de 277,18 mil. lei (cu reducere proporțională la depășire), sumele fiind protejate de poprire (art. 1 alin. 8). În practică, exclude gospodăriile mici sub prag, nu interzice explicit plata înainte de decizia de autorizare a Comisiei Europene și conține vicii de tehnică legislativă (criterii definite printr-un link .xlsx, contradicție logică la art. 4 alin. 3 și reguli contradictorii de contestare la art. 13).",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Lipsa clauzei de standstill (art. 1 alin. 5 vs. art. 6 alin. 3-4): legea prevede notificarea la Comisia Europeană, dar declanșează depunerea cererilor din ziua următoare intrării în vigoare fără a interzice explicit acordarea sau plata ajutorului înainte de decizia de autorizare a Comisiei (risc de ajutor de stat ilegal conform art. 108 alin. 3 TFUE).",
+        "Contradicție logică la calculul efectivului (art. 4 alin. 3) și trimitere la un fișier Excel extern (art. 4 alin. 1 lit. a): textul permite solicitarea pentru un număr «mai mic sau cel puțin egal» (în loc de «cel mult egal») cu efectivul de referință, anulând matematic plafonul, iar încadrarea în zona montană (prag de 5 capete) trimite direct la un URL .xlsx, nu la un act normativ publicat în Monitorul Oficial.",
+        "Capcană procedurală la recuperarea sumelor (art. 13): procesele-verbale APIA sunt definite ca acte administrativ-fiscale potrivit Legii nr. 207/2015 (care prevede contestație fiscală în 45 de zile), dar alin. (4) impune plângere prealabilă de 30 de zile în condițiile Legii nr. 554/2004, creând incertitudine privind calea de atac.",
+        "Impact bugetar de 277,18 mil. lei (54,4 mil. euro) și insesizabilitate (art. 1 alin. 8, art. 5 alin. 3): expunerea de motive nu prezintă fișa financiară și sursa concretă de realocare din bugetul MADR 2026 (deși art. 8 alin. 3 limitează cheltuiala prin reducere proporțională), iar art. 1 alin. (8) exceptează sumele de la poprire, derogând de la dreptul comun în defavoarea creditorilor."
+      ],
+      "blindSpotsCaught": "Textul omite cuvântul «bubaline» în locuri critice — definiția crescătorului (art. 2 alin. 1 lit. f), transferul PF-PFA (art. 4 alin. 1 lit. b pct. i) și verificarea SNIIA din 5 octombrie 2026 pentru validarea plății (art. 7 alin. 1). În plus, Anexa nr. 1 impune completarea unui cod CAEN (0141/0142/0150) deși persoanele fizice sunt beneficiari eligibili și nu au cod CAEN, omite declarația privind ajutoarele de minimis (menționate la art. 1 alin. 3) și invocă eronat consimțământul și Legea nr. 129/2018 pentru prelucrarea datelor în locul temeiului obligației legale din GDPR.",
+      "constitutionalityNote": "Vulnerabilități privind art. 1 alin. (5) (claritatea și previzibilitatea legii) și art. 78 (publicarea normelor în Monitorul Oficial): contradicția «mai mic sau cel puțin egal» din art. 4 alin. (3), definirea zonei montane printr-un link web extern la un fișier Excel (art. 4 alin. 1 lit. a), omisiunea bubalinelor la art. 7 alin. (1) și suprapunerea procedurilor de contestare din art. 13 (Legea nr. 207/2015 vs. Legea nr. 554/2004). Pe art. 138 alin. (5) (sursa de finanțare), inițiativa parlamentară de 277,18 mil. lei nu are o fundamentare financiară în expunerea de motive, invocând generic bugetul MADR aprobat pe 2026 (risc atenuat parțial de plafonarea proporțională din art. 8 alin. 3). Formula de adoptare invocă art. 76 alin. (1) (lege organică), deși obiectul este specific legii ordinare.",
+      "euLawNote": "Schema urmărește alinierea la secțiunea 2.1 din Comunicarea Comisiei Europene C(2026) 2947 final (plafon 50.000 euro/întreprindere, termen 31.12.2026, transparență peste 10.000 euro), dar omite clauza obligatorie de suspendare (standstill) din art. 108 alin. (3) TFUE: orice plată efectuată înainte de decizia de autorizare a Comisiei devine ajutor de stat ilegal, supus recuperării cu dobândă compusă (Regulamentul UE 2015/1589). Formularea cumulului cu regulamentele de minimis (art. 1 alin. 3-4) este ambiguă. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente. Anexa nr. 1 pct. III.2.d) tratează impropriu temeiul GDPR.",
+      "senatForm": {
+        "articleRef": "Art. 1 alin. (5) și Art. 4 alin. (3)",
+        "proposalContent": "La art. 1 alin. (5) se adaugă teza: «Acordarea și plata ajutorului de stat se efectuează numai după emiterea deciziei de autorizare de către Comisia Europeană.» La art. 4 alin. (3), sintagma «mai mic sau cel puțin egal» se înlocuiește cu «mai mic sau cel mult egal».",
+        "argumentation": "Fără clauza de standstill (art. 108 alin. 3 TFUE), plățile făcute înainte de autorizarea CE devin ajutor ilegal, supus recuperării forțate de la fermieri. La art. 4 alin. (3), formula «mai mic sau cel puțin egal» este o contradicție logică ce anulează plafonul de capete eligibile și încalcă art. 1 alin. (5) din Constituție.",
+        "otherComments": "Corelați și: (1) art. 4 alin. (1) lit. a) — înlocuiți linkul .xlsx cu actul normativ publicat în Monitorul Oficial; (2) art. 7 alin. (1) — includeți expres «sau bubaline»; (3) art. 13 — armonizați calea de atac (Codul de procedură fiscală vs. Legea 554/2004); (4) Anexa nr. 1 — exceptați persoanele fizice de la completarea codului CAEN."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +174,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:17:59.231Z",
+      "replacedAt": "2026-11-30T20:58:15.493Z",
       "reasons": [
         "metoda"
       ]

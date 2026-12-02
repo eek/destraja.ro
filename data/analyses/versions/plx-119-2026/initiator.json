@@ -2,7 +2,7 @@
   "billId": "PL-x 119/2026",
   "slug": "plx-119-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:16:08.307Z",
+  "updatedAt": "2026-11-30T16:34:01.809Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "239ea6796ca29050"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 5,
     "riskLevel": "yellow",
     "plainTitle": "Firme micro: plafon de 250.000 € până în 2028, part-time cu studenți și pensionari, fără CAS minim",
     "summaryTlDr": "Proiectul aduce relaxare fiscală pentru firmele micro, dar e scris în grabă. Amânarea plafonului riscă să expire înainte să se aplice, iar textul adaugă o interdicție nouă de revenire la regimul micro. Rămân neclare și „minim 4 ore” și soarta firmelor noi fără angajat, iar costul pentru buget și pentru pensiile salariaților part-time nu e calculat nicăieri.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 90552,
+      "sourceEndMarker": "SF-00D38D21",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Relaxări pentru microîntreprinderi și munca part-time, dar cu erori grave de redactare și texte depășite",
+      "verdictShort": "Deși vizează măsuri favorabile micilor firme și eliminarea supraimpozitării muncii part-time, proiectul este depășit de modificările fiscale din 2026 și conține contradicții grave. Adoptat în această formă, ar reintroduce involuntar interdicții eliminate recent, ar lăsa neatinsă supraimpozitarea CASS la part-time și ar crea blocaje fiscale și constituționale.",
+      "initiatorClaim": "Inițiatorii propun extinderea de la 30 la 90 de zile a perioadei fără angajați pentru microîntreprinderi, acceptarea unui angajat part-time (student sau pensionar), amânarea reducerii plafonului micro până în 2028 și calculul proporțional al contribuțiilor sociale pentru munca part-time.",
+      "realityCheck": "În realitate, termenul de 90 de zile pentru firmele nou-înființate este deja în vigoare (iar pentru firmele existente termenul de 30 de zile din art. 52 alin. 3 nu e modificat). Proiectul ridică plafonul la 250.000 euro doar la regula de ieșire (art. 52), fără a modifica pragul de intrare din art. 47, reintroduce interdicția definitivă de revenire la micro și abrogă supraimpozitarea part-time doar la CAS (pensii), nu și la CASS (sănătate).",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Capcană inversă și text depășit la art. 52 alin. (1) și art. 48 alin. (3): proiectul reintroduce interdicția definitivă de a mai reveni la regimul micro după depășirea plafonului (deși OUG 8/2026 a eliminat-o), șterge regula de calcul al veniturilor întreprinderilor legate din art. 52 alin. (5^1) și elimină teza a II-a din art. 48 alin. (3) privind momentul trecerii la impozit pe profit.",
+        "Fractură legislativă pe plafonul microîntreprinderilor: art. 52 alin. (1) urcă plafonul de ieșire în cursul anului la 250.000 euro până în 2028, însă proiectul omite să modifice art. 47 alin. (1) lit. c), lăsând pragul de încadrare la 100.000 euro.",
+        "Eliminare incompletă și defectuoasă a supraimpozitării part-time: art. 146 alin. (5^6)–(5^9) se abrogă doar pentru CAS (pensii), lăsând intactă supraimpozitarea la CASS (sănătate) din art. 168 alin. (6^1), iar noul art. 146 alin. (8^1) prevede confuz calculul «proporțional cu fracțiunea de normă» în loc de raportarea la venitul brut realizat.",
+        "Ambiguitate la angajarea studenților și pensionarilor (art. 51 alin. 4 lit. a^1): textul cere un contract part-time de «minim 4 ore» fără a preciza unitatea de timp (pe zi/săptămână) și fără reguli de tranziție dacă angajatul își pierde calitatea de student în cursul anului."
+      ],
+      "blindSpotsCaught": "Proiectul a fost redactat pe forma Codului fiscal din 2025 și a rămas desincronizat de OUG 89/2025 și OUG 8/2026: pe lângă reintroducerea involuntară a interdicției permanente de revenire la micro în art. 52 alin. (1) și ștergerea tezei tranzitorii pentru 2026 din art. 48 alin. (2), abrogarea din art. 146 lovește doar CAS și creează un conflict direct între noul art. 146 alin. (8^1) (care menționează generic «contribuțiile sociale obligatorii») și art. 168 alin. (6^1) privind CASS, rămas în vigoare.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe două paliere: (1) art. 138 alin. (5) și art. 111 alin. (1) din Constituție — proiectul produce o diminuare substanțială a veniturilor bugetare (plafon micro majorat, eliminarea CAS minim la part-time), dar expunerea de motive nu conține fișă financiară, estimări cifrice sau surse reale de compensare; (2) art. 1 alin. (5) privind calitatea și previzibilitatea legii — necorelarea art. 52 cu art. 47, conflictul cu art. 168 (CASS) și expresiile ambigue («minim 4 ore», «proporțional cu fracțiunea de normă»).",
+      "euLawNote": "Directivele (UE) 2018/958 (profesii reglementate) și 2015/1535 (TRIS – servicii digitale/AI) nu sunt incidente, iar eliminarea supraimpozitării muncii part-time este în principiu aliniată cu Directiva 97/81/CE privind munca pe fracțiune de normă. Totuși, revenirea la plafonul de 250.000 euro pentru microîntreprinderi până în 2028 intră în coliziune directă cu angajamentele asumate de România în PNRR (Jalonul 206 privind restrângerea regimului micro) și cu traiectoria fiscală din procedura de deficit excesiv (art. 126 TFUE), generând risc de suspendare a fondurilor europene.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 4 și 8 (art. 52 și art. 146 CF)",
+        "proposalContent": "La pct. 4 (art. 52 alin. 1) eliminați interdicția «fără posibilitatea de a mai opta» și corelați plafonul cu art. 47 alin. (1) lit. c). La pct. 8 (art. 146 alin. 8^1) înlocuiți «proporțional cu fracțiunea de normă» cu «la nivelul venitului brut realizat» și abrogați corelativ art. 168 alin. (6^1) (CASS part-time).",
+        "argumentation": "Forma actuală reintroduce involuntar interdicția definitivă de revenire la micro (eliminată prin OUG 8/2026), lasă plafonul din art. 47 la 100.000 euro și menține supraimpozitarea CASS la part-time (art. 168 alin. 6^1). Formula «proporțional cu fracțiunea de normă» contravine bazei reale de calcul și încalcă art. 1 alin. (5) din Constituție.",
+        "otherComments": "Solicitați Guvernului fișa financiară (art. 138 alin. 5 Constituție) și analiza impactului asupra PNRR (Jalonul 206). Precizați «minim 4 ore/zi» la art. 51 alin. (4) lit. a^1) și actualizați art. 48 alin. (2)-(3) și art. 52 alin. (5^1) la textul în vigoare modificat prin OUG 8/2026, pentru a nu șterge reguli utile existente."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -148,7 +177,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:16:08.307Z",
+      "replacedAt": "2026-11-30T16:34:01.809Z",
       "reasons": [
         "reluare"
       ]

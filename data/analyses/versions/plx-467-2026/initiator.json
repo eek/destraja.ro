@@ -2,7 +2,7 @@
   "billId": "PL-x 467/2026",
   "slug": "plx-467-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:07:37.421Z",
+  "updatedAt": "2026-11-30T17:33:59.782Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Date de la Google, Meta & co. pentru dosare penale: cine le cere, cum le contești și ce amenzi iau furnizorii",
     "summaryTlDr": "Este o lege tehnică și necesară, care pune un judecător înaintea accesului la mesaje și date de trafic. Are însă trei scăpări serioase: o clauză de urgență confuză, o contestație de 3 zile fără efect clar și o procedură pentru conflicte cu legi din afara UE care contrazice Regulamentul. Trebuie reparată, nu respinsă.",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 111768,
+      "sourceEndMarker": "SF-E6AA4DC0",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Acces rapid la probe digitale în UE, dar cu amenzi absurde pentru firmele IT mici și erori grave de procedură",
+      "verdictShort": "Legea este necesară pentru aplicarea unui regulament UE obligatoriu din august 2026, dar are defecte majore de redactare care pot falimenta firme IT mici și creează breșe procedurale în accesul de urgență la datele de trafic și conținut. Necesită amendamente serioase în Comisia juridică înainte de adoptare.",
+      "initiatorClaim": "Guvernul susține că proiectul doar desemnează autoritățile române și procedurile necesare aplicării Regulamentului (UE) 2023/1543 (e-evidence) pentru obținerea rapidă a probelor electronice în anchetele penale, afirmând că legea nu are niciun impact asupra mediului de afaceri, IMM-urilor sau bugetului de stat.",
+      "realityCheck": "În realitate, art. 8 alin. (8) introduce o amendă judiciară cu prag minim fix de 100.000 lei și maxim de 2% din cifra de afaceri globală, aplicabilă inclusiv de procuror și contestabilă doar prin procedura sumară a art. 284 CPP — ceea ce face ca, pentru orice firmă IT/hosting cu afaceri sub 5 milioane de lei, amenda minimă să depășească plafonul maxim legal. În plus, art. 4 alin. (2) greșește trimiterea normativă chiar la emiterea de urgență a ordinelor fără judecător, iar art. 7 oferă cetățeanului doar 3 zile pentru contestație, fără efect suspensiv și fără a reglementa ștergerea datelor dacă o câștigă.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "IT & AI",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Incoerență matematică și sancțiune disproporționată pentru IMM-uri (Art. 8 alin. 8): Pragul minim de 100.000 lei depășește plafonul de 2% din cifra de afaceri pentru orice furnizor digital cu venituri sub 5.000.000 lei/an; în plus, amenda poate fi aplicată de procuror în faza de urmărire penală fără criterii legale de individualizare, fiind trimisă la procedura art. 284 CPP (concepută pentru amenzi de 250–5.000 lei).",
+        "Eroare gravă de trimitere la accesul de urgență fără judecător (Art. 4 alin. 2): Articolul reglementează accesul la date de trafic și conținut, dar alineatul privind emiterea de urgență de către procuror fără autorizarea judecătorului trimite eronat la „art. 2, respectiv art. 3” (care sunt deja emise de procuror), în loc de „art. 4 alin. (1)”; totodată, art. 4 alin. (1) lit. a) face trimitere exclusiv la art. 152 CPP (date de trafic/localizare), nu și la garanțiile pentru datele de conținut.",
+        "Cale de atac fragilă pentru persoana vizată (Art. 7): Persoana ale cărei date sunt divulgate are doar 3 zile de la informare pentru a depune contestație, aceasta nu suspendă executarea, iar legea nu precizează ce se întâmplă cu datele deja transmise dacă judecătorul admite contestația (spre deosebire de art. 4 alin. 6, care impune expres ștergerea sau restricționarea).",
+        "Termen imposibil în conflictele cu legi din state terțe (Art. 9 alin. 5): Instanța română trebuie să pronunțe o încheiere definitivă în 48 de ore în procedura obligațiilor contradictorii, deși art. 17 alin. (7)-(8) din Regulamentul (UE) 2023/1543 impune consultarea autorității statului terț într-un interval de 15 până la 45 de zile.",
+        "Contradicție în Expunerea de Motive privind impactul bugetar și de afaceri: Deși secțiunile 3 și 4 declară „Nu este cazul” la impactul asupra IMM-urilor și zero impact bugetar, legea obligă furnizorii la conformare în 48 de ore sub amenințarea amenzii de minim 100.000 lei (art. 8 alin. 4 și 8) și pune costurile traducerilor în sarcina autorităților emitente (art. 5 alin. 3-4)."
+      ],
+      "blindSpotsCaught": "Două chichițe subtile au scăpat complet inițiatorului: (1) Art. 4 alin. (2) a ratat obiectul reglementării de urgență — citând art. 2 și art. 3 (deja în competența procurorului) în locul art. 4 alin. (1) (date de trafic și conținut), lăsând fără temei clar procedura de urgență din art. 4 alin. (5) al Regulamentului UE; (2) Termenul rigid de 48 de ore pentru decizie definitivă din art. 9 alin. (5) blochează aplicarea art. 17 alin. (7)-(8) din Regulament, care obligă instanța să aștepte răspunsul autorității centrale a statului terț (15 zile, prelungibile cu 30 de zile). Există și greșeli materiale minore în text („să invoice”, „consultârilor” la art. 5 alin. 6; „Executarea ordinele” la art. 11).",
+      "constitutionalityNote": "Proiectul prezintă vicii serioase de neconstituționalitate raportat la art. 1 alin. (5) (claritatea și previzibilitatea legii), art. 21 (accesul liber la justiție), art. 23 alin. (12) (legalitatea sancțiunilor) și art. 53 (proporționalitatea). Art. 8 alin. (8) creează o normă intern contradictorie pentru firmele cu cifră de afaceri sub 5 mil. lei (minim > maxim) și permite aplicarea unei sancțiuni cu caracter penal (în sensul jurisprudenței CEDO) de către procuror, fără criterii de individualizare și cu o cale de atac limitată la art. 284 CPP. De asemenea, eroarea de trimitere din art. 4 alin. (2) și referirea insuficientă la art. 152 CPP pentru datele de conținut afectează garanțiile constituționale ale vieții private și secretului corespondenței (art. 26 și art. 28).",
+      "euLawNote": "Proiectul pune în aplicare Regulamentul (UE) 2023/1543 (direct aplicabil din 18 august 2026), însă încalcă art. 15 alin. (1) din Regulament prin pragul minim fix de 100.000 lei din art. 8 alin. (8), care depășește plafonul european de 2% din cifra de afaceri globală pentru furnizorii mici și contravine principiului proporționalității, distorsionând concurența în defavoarea IMM-urilor digitale. Art. 9 alin. (5) contravine mecanismului de consultare a statelor terțe din art. 17 alin. (7)-(8) al Regulamentului. Nu se aplică Directiva (UE) 2018/958 (nu vizează profesii reglementate) și nu necesită notificare TRIS conform Directivei (UE) 2015/1535, fiind o măsură de implementare a unui regulament UE în cooperarea judiciară penală.",
+      "senatForm": {
+        "articleRef": "Art. 8 alin. (8) și Art. 4 alin. (2)",
+        "proposalContent": "La art. 8 alin. (8), eliminați pragul minim de 100.000 lei, stabilind amenda până la 2% din cifra de afaceri mondială, aplicată de judecător pe baza unor criterii de proporționalitate și cu drept de contestație. La art. 4 alin. (2), corectați trimiterea de la „art. 2, respectiv art. 3” la „alin. (1)”.",
+        "argumentation": "Pentru firmele IT cu cifră de afaceri sub 5 mil. lei, minimul de 100.000 lei depășește plafonul de 2%, încălcând art. 1 alin. (5) din Constituție și art. 15 din Regulamentul (UE) 2023/1543. Art. 284 CPP nu asigură control judiciar adecvat. La art. 4 alin. (2), trimiterea la art. 2 și 3 e eronată, acestea fiind deja emise de procuror.",
+        "otherComments": "Corelați art. 9 alin. (5) (termen de 48 ore pt. decizie definitivă) cu consultarea statelor terțe din art. 17 alin. (7)-(8) al Regulamentului (15-45 zile). La art. 7, extindeți termenul de 3 zile și prevedeți expres ștergerea/excluderea datelor la admitere. Corectați și erorile materiale din art. 5 alin. (6) și art. 11."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +176,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:07:37.421Z",
+      "replacedAt": "2026-11-30T17:33:59.782Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 104/2026",
   "slug": "plx-104-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:51:46.055Z",
+  "updatedAt": "2026-11-30T20:30:24.860Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "163c27fe82142902"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Comunele mici pot gestiona câinii fără stăpân împreună sau printr-un operator",
     "summaryTlDr": "Lege benignă și în mare parte declarativă: asocierea primăriilor și delegarea serviciului erau deja posibile. Problemele țin de redactare: condiția vagă „lipsă de fonduri”, un „operator” nedefinit și un termen de 24 de luni care amână chiar facilitatea promisă.",
@@ -39,8 +39,8 @@
     "realityCheck": "Proiectul adaugă două alineate: dacă o UAT „nu dispune de fonduri” sau de capacitate, poate îndeplini obligația printr-o ADI sau o poate externaliza către „un operator al serviciilor specializate... de pe teritoriul național”. Ambele căi existau deja. Asocierea e permisă de Codul administrativ, iar gestiunea delegată și concesiunea de art. 2 alin. (4) din OUG 155/2001, însă doar către entități din protecția animalelor, cu medici veterinari de liberă practică. Noul text nu trimite la aceste condiții și nu spune cine constată lipsa fondurilor. Comuna săracă tot plătește (cotizație la ADI sau preț de contract), iar Art. II amână cu 24 de luni „punerea în aplicare” chiar a acestei facilități.",
     "affectedGroups": [
       "Agricultură & Mediu",
-      "Toți cetățenii",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 1 – art. 1 alin. (1²) OUG 155/2001",
@@ -52,8 +52,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 66798,
+      "sourceEndMarker": "SF-E5DC0EFB",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Primăriile fără bani pot asocia adăposturile de câini sau pot externaliza serviciul oriunde în țară",
+      "verdictShort": "Intenția de a lăsa comunele mici să facă adăposturi comune prin ADI este utilă, dar redactarea este neglijentă și deschide o portiță periculoasă: externalizarea necorelată a câinilor către operatori de oriunde din țară, fără garanțiile deja existente în lege.",
+      "initiatorClaim": "Inițiatorii susțin că multe comune și orașe mici nu au bani sau personal pentru adăposturi proprii și riscă amenzi, motiv pentru care propun un cadru flexibil de asociere în ADI sau externalizare a serviciului.",
+      "realityCheck": "OUG 155/2001 permite deja delegarea și concesionarea serviciului (art. 2 alin. 4), însă doar către entități din domeniul protecției animalelor și cu servicii medical-veterinare obligatorii. Proiectul adaugă util opțiunea asocierii în ADI, dar introduce și sintagma vagă „externalizat către un operator... de pe teritoriul național” fără a o corela cu art. 2 alin. (4) și adaugă un termen neclar de 24 de luni în art. II.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. I pct. 1 și 2 (art. 1 alin. 1² și art. 2 alin. 1¹) introduc „externalizarea” către un „operator al serviciilor specializate” fără a corela textul cu art. 2 alin. (4) în vigoare, care restrânge delegarea/concesiunea la entități din domeniul protecției animalelor cu asistență veterinară asigurată.",
+        "Sintagma „de pe teritoriul național” permite unei primării să trimită câinii la un adăpost privat aflat la sute de kilometri distanță, golind de conținut dreptul cetățenilor de a revendica sau adopta câinii (art. 2 alin. 5) și afectând bunăstarea animalelor.",
+        "Art. II stabilește că „prevederile prezentei se vor pune în aplicare în termen de 24 de luni”, o formulare contradictorie pentru o normă opțională, care lasă incert dacă primăriile primesc o amânare a sancțiunilor ANSVSA sau dacă abia după 2 ani pot folosi ADI/externalizarea."
+      ],
+      "blindSpotsCaught": "Deși expunerea de motive invocă Legea serviciilor comunitare de utilități publice nr. 51/2006 ca temei pentru ADI, gestionarea câinilor fără stăpân nu este un serviciu de utilități publice în sensul Legii 51/2006 (cooperarea intercomunitară se face în temeiul Codului administrativ, OUG 57/2019). În plus, art. 2 alin. (1¹) amestecă obligația de a amenaja adăposturi cu externalizarea serviciului, iar lipsa oricărui criteriu pentru „lipsa fondurilor” transformă excepția în regulă.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase pe art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii) și pe normele de tehnică legislativă (Legea nr. 24/2000): nu definește noțiunile de „externalizat” și „operator”, nu clarifică raportul cu art. 2 alin. (4) în vigoare, nu stabilește criterii obiective pentru insuficiența fondurilor, conține un art. II ambiguu („punere în aplicare în 24 de luni” fără normă tranzitorie clară) și erori materiale evidente („territoriul”, „Prevederile prezentei” fără „legi”, lipsa semnelor de punctuație). Pe fond, asocierea intercomunitară respectă autonomia locală (art. 120–121).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente, proiectul nevizând accesul la profesii reglementate sau servicii digitale. În schimb, limitarea expresă la un operator „de pe teritoriul național” poate contraveni art. 56 TFUE (libera prestare a serviciilor în piața unică) și regulilor UE privind achizițiile/concesiunile publice (Directivele 2014/24/UE și 2014/23/UE), dacă exclude operatori stabiliți în alte state membre (de ex., în zonele transfrontaliere); o cerință legitimă ar viza autorizarea sanitar-veterinară și proximitatea adăpostului, nu naționalitatea/sediul național al operatorului.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1 și 2 (art. 1(1²), art. 2(1¹))",
+        "proposalContent": "Corelarea art. 1 alin. (1²) și art. 2 alin. (1¹) cu art. 2 alin. (4): asocierea în ADI conform Codului administrativ și delegarea serviciului doar în condițiile art. 2 alin. (4), către adăposturi aflate în același județ sau județe limitrofe, cu eliminarea sintagmei «de pe teritoriul național» și clarificarea art. II.",
+        "argumentation": "OUG 155/2001 permite deja delegarea la art. 2(4), dar numai către entități din protecția animalelor, cu medici veterinari. Termenii nedefiniți «externalizat» și «operator de pe teritoriul național» pot ocoli aceste garanții, încalcă libera prestare a serviciilor UE și fac imposibilă revendicarea câinilor duși la sute de kilometri distanță.",
+        "otherComments": "Art. II («punere în aplicare în 24 de luni») este neclar pentru o normă permisivă și creează incertitudine privind controalele ANSVSA. Corectați erorile de redactare («territoriul», lipsa punctelor și a substantivului «legi» în art. II) și definiți criterii obiective pentru lipsa fondurilor, conform art. 1 alin. (5) din Constituție."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +169,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:51:46.055Z",
+      "replacedAt": "2026-11-30T20:30:24.860Z",
       "reasons": [
         "reluare"
       ]

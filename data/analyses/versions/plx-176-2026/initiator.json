@@ -2,7 +2,7 @@
   "billId": "PL-x 176/2026",
   "slug": "plx-176-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:19:53.232Z",
+  "updatedAt": "2026-11-30T16:40:00.413Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,8 +39,8 @@
     "realityCheck": "Proiectul mută destinația impozitelor și taxelor locale, a amenzilor și a taxelor judiciare de timbru plătite de bucureșteni de la sectoare la bugetul municipiului. Consiliul General decide apoi singur cât primește fiecare sector, după criterii deschise. Bucureștenii plătesc aceleași sume, dar banii sectoarelor (școli, asistență socială, salubrizare, străzi secundare) depind de o hotărâre fără termen, fără prag minim și fără regim tranzitoriu. Separat, noul art. 32 alin. (3) din Legea 273/2006 urcă la 100% cota din impozitul pe venit, inclusiv cel pe pensii. Față de legea în vigoare, asta ia bani și de la bugetul de stat, deși expunerea vorbește doar de o redistribuire internă.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Proprietari & Imobiliare",
       "Contabili & Fiscalitate",
+      "Proprietari & Imobiliare",
       "IMM & Antreprenori"
     ],
     "senatForm": {
@@ -53,8 +53,41 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 128275,
+      "sourceEndMarker": "SF-A12FE8B5",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Bugetul Bucureștiului la mâna Consiliului General, dar fără reguli clare pentru sectoare",
+      "verdictShort": "Proiectul transpune un referendum local validat și nu introduce taxe noi pentru cetățeni, însă lasă împărțirea miliardelor Bucureștiului la discreția politică a CGMB, fără praguri minime, termene sau mecanism de deblocare. În plus, omite complet normele tranzitorii, scoate hotărârile CGMB de sub sancțiunea nulității absolute și suprascrie accidental un alineat deja existent din legea taxelor judiciare de timbru.",
+      "initiatorClaim": "Inițiatorul (Cătălin Drulă, USR) susține că proiectul pune în aplicare referendumul local din 24 noiembrie 2024 și creează un buget unitar al Capitalei pentru a corecta dezechilibrele dintre PMB și sectoare și a finanța marile proiecte municipale. Expunerea de motive afirmă că sumele vor fi alocate sectoarelor transparent, pe criterii obiective și după consultarea acestora, fără impact bugetar agregat.",
+      "realityCheck": "Mecanic, proiectul mută integral la bugetul PMB impozitele și taxele locale, amenzile și taxele judiciare de timbru din București, dar lasă colectarea și virarea lor în sarcina sectoarelor fără termene de transfer și fără norme tranzitorii pentru exercițiul bugetar în curs. Deși expunerea de motive promite consultarea sectoarelor și criterii obiective, noul art. 32^3 din Legea nr. 273/2006 nu prevede nicio consultare, permite repartizarea «în parte» pe baza unor «alte criterii» stabilite arbitrar de CGMB și nu garantează fonduri minime pentru școli, salubrizare sau credite aflate în derulare. În plus, art. V majorează cota permanentă din impozitul pe venit de la 71,5% (fără pensii) la 100% fără a preciza explicit contul beneficiar și fără fișă financiară pentru impactul asupra bugetului de stat.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Contabili & Fiscalitate",
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. V pct. 2 (art. 32^3 din Legea nr. 273/2006) acordă CGMB o discreție cvasi-nelimitată: veniturile se repartizează «în parte» către sectoare pe criterii pur exemplificative («precum», plus lit. g «alte criterii»), fără ponderi, fără prag minim pentru cheltuielile obligatorii ale sectoarelor (școli, asistență socială, salubrizare, datorii contractate), fără obligația consultării sectoarelor și fără mecanism de deblocare dacă CGMB nu are majoritate.",
+        "Art. V pct. 1 (art. 32 alin. 3 din Legea nr. 273/2006) schimbă cota permanentă din impozitul pe venit aferentă Bucureștiului de la 71,5% fără impozitul pe pensii (azi 44,5% PMB, 20% sectoare, 7% echilibrare) la 100% inclusiv impozitul pe pensii, însă omite să indice expres în text că suma merge la bugetul PMB și creează un impact negativ asupra bugetului de stat neacoperit de o fișă financiară.",
+        "Art. I pct. 1-11 (Codul fiscal) și Art. III (OG nr. 2/2001) redirecționează integral către bugetul PMB impozitele pe clădiri, terenuri, auto (inclusiv vehiculele grele, azi 60% sectoare / 40% PMB), taxele locale și amenzile, dar Art. I pct. 10 (art. 490 alin. 2) păstrează colectarea și virarea la sectoare fără termene de virare, fără sancțiuni și fără reglementarea fluxului de plată pentru contribuabili.",
+        "Art. I pct. 8 (art. 486 alin. 6 Cod fiscal) retrage consiliilor locale ale sectoarelor competența de a institui taxa pentru reabilitare termică, fără norme tranzitorii pentru programele de reabilitare deja derulate de sectoare și recuperarea cotelor de contribuție ale proprietarilor.",
+        "Legea nu conține dispoziții tranzitorii și nu prevede aplicarea de la 1 ianuarie, astfel că ar intra în vigoare la 3 zile de la publicare (deși normele metodologice au termen de 30 de zile la Art. II), bulversând în mijlocul anului execuția a 7 bugete și contractele în curs."
+      ],
+      "blindSpotsCaught": "Două chichițe grave ascunse în text: (1) Art. V pct. 4 modifică art. 33 alin. (7) din Legea nr. 273/2006 și elimină explicit hotărârile CGMB din regimul nulității absolute și al obligației de reemitere în 5 zile lucrătoare, fără a muta această garanție în noul art. 32^3; (2) Art. IV introduce un nou alin. (1^1) la art. 40 din OUG nr. 80/2013, deși alin. (1^1) există deja în vigoare din februarie 2025 (introdus prin Legea nr. 324/2024 privind plata în numerar a taxelor judiciare la ghișeele instanțelor), generând o coliziune normativă directă.",
+      "constitutionalityNote": "Vulnerabilități serioase față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): art. 32^3 nu conține criterii cuantificabile, termene sau soluții de blocaj; art. 32 alin. (3) omite beneficiarul alocării de 100%; art. 490 alin. (2) creează ambiguitate operațională între debitor, sector și PMB; art. IV dublează numerotarea art. 40 alin. (1^1) din OUG nr. 80/2013. De asemenea, majorarea cotei permanente din Legea nr. 273/2006 de la 71,5% (fără pensii) la 100% (inclusiv pensii) fără fișă financiară ridică o problemă directă de art. 138 alin. (5) (indicarea sursei de finanțare). Pe art. 120-121 (autonomia locală), centralizarea la nivelul UAT Municipiul București are suportul referendumului, dar lipsa garanțiilor minime pentru atribuțiile păstrate de sectoare afectează continuitatea serviciilor publice.",
+      "euLawNote": "Proiectul vizează exclusiv arhitectura bugetară internă a Municipiului București, fără a institui taxe noi, bariere comerciale sau reglementări profesionale ori digitale; nu intră sub incidența Directivei (UE) 2018/958 (proporționalitate profesii reglementate), a Directivei (UE) 2015/1535 (notificare TRIS) și nu afectează regulile privind concurența sau ajutoarele de stat (art. 107 TFUE). Singurul reper european relevant este art. 9 din Carta Europeană a Autonomiei Locale (ratificată prin Legea nr. 199/1997), care impune corelarea previzibilă a resurselor financiare cu atribuțiile autorităților locale — standard neîndeplinit de actuala redactare vagă a art. 32^3.",
+      "senatForm": {
+        "articleRef": "Art. V pct. 1-4 (Legea 273/2006) și Art. IV",
+        "proposalContent": "Art. 32^3 (Legea 273/2006): introduceți prag minim pentru funcționarea obligatorie a sectoarelor, consultarea primarilor, termen de adoptare și mecanism provizoriu 1/12 în caz de blocaj. Mențineți nulitatea absolută în art. 33(7) pentru CGMB. La art. IV: numerotați alin. (1^2). Aplicați legea de la 1 ianuarie, cu norme tranzitorii.",
+        "argumentation": "Formulările vagi («în parte», «alte criterii») încalcă art. 1(5) Constituție și pot bloca școlile sau salubrizarea din sectoare în lipsa unei majorități în CGMB. Scoaterea CGMB din art. 33(7) elimină nulitatea absolută. Art. IV dublează alin. (1^1) existent din Legea 324/2024, iar intrarea în vigoare în cursul anului destabilizează 7 bugete.",
+        "otherComments": "Corectați și: (1) art. 32(3) Legea 273/2006 — indicați explicit bugetul PMB ca beneficiar și solicitați fișa financiară cf. art. 138(5) Constituție pt. creșterea de la 71,5% la 100%; (2) art. 490(2) Cod fiscal — stabiliți termene de virare de la DITL sectoare la PMB; (3) art. 486(6) — norme tranzitorii pt. taxele de reabilitare termică aflate în derulare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -152,7 +185,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:19:53.232Z",
+      "replacedAt": "2026-11-30T16:40:00.413Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 431/2026",
   "slug": "plx-431-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:14:22.218Z",
+  "updatedAt": "2026-11-30T20:54:30.514Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -38,9 +38,9 @@
     "initiatorClaim": "Guvernul spune că primăriile nu au bani lichizi să plătească constructorii până sosesc banii PNRR, iar fără o soluție rapidă România riscă să piardă fonduri europene la termenul din 31 august 2026. Soluția propusă: împrumuturi fără dobândă din banii de împrumut PNRR aflați temporar în contul Ministerului Finanțelor la BNR.",
     "realityCheck": "Ministerul Finanțelor poate împrumuta până la 10 mld. lei unităților administrativ-teritoriale, cu dobândă 0, peste limita de îndatorare și plafoanele din Legea 42/2026, cu rambursare integrală până la 15 noiembrie 2026. Comunele și orașele nu au plafon individual. Dacă nu rambursează la timp, plătesc 0,02% pe zi și li se opresc cotele din impozitul pe venit și sumele de echilibrare, cu excepția salariilor și a protecției sociale. Ordonanța e deja în vigoare (Senatul a primit-o la 11 mai 2026), iar termenele de depunere (20 iulie) și de rambursare (15 noiembrie) au trecut, deci legea de aprobare contează acum mai ales pentru restanțe.",
     "affectedGroups": [
+      "Toți cetățenii",
       "Sănătate & Educație",
       "IMM & Antreprenori",
-      "Toți cetățenii",
       "Contabili & Fiscalitate"
     ],
     "senatForm": {
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 84296,
+      "sourceEndMarker": "SF-96745054",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Împrumuturi-punte de 10 miliarde lei fără dobândă pentru primării, din banii PNRR",
+      "verdictShort": "Măsură pragmatică și utilă pentru a evita blocarea șantierelor PNRR înainte de termenul-limită din august 2026, dar redactată cu o capcană severă pentru bugetele locale și cu reguli incomplete de alocare. Statul împrumută primăriile cu dobândă 0%, însă le amenință cu blocarea finanțării în noiembrie chiar dacă întârzierea decontării vine din culpa ministerelor.",
+      "initiatorClaim": "Guvernul susține că autoritățile locale nu au lichidități pentru a plăti constructorii la timp din cauza procesării lente a cererilor de transfer la ministere și propune împrumuturi fără dobândă de până la 10 miliarde lei din disponibilitățile PNRR, astfel încât investițiile să fie terminate până la 31 august 2026 și România să nu piardă fonduri europene.",
+      "realityCheck": "Articolul unic al OUG nr. 36/2026 autorizează Ministerul Finanțelor să convertească temporar în lei până la 10 miliarde lei din componenta de împrumut PNRR aflată la BNR și să acorde primăriilor și consiliilor județene împrumuturi cu dobândă 0%, dar cu rambursare integrală obligatorie până la 15 noiembrie 2026, derogând de la pragul de îndatorare și de la plafoanele fiscal-bugetare pe 2026. Deși mecanismul deblochează plățile către firme, legea lasă criteriile efective de selecție la mâna unui ordin de ministru (într-un program de 10 mld. lei pentru proiecte de 34,4 mld. lei) și prevede sistarea cotelor defalcate din impozitul pe venit dacă banii nu sunt returnați la 15 noiembrie, fără nicio garanție că ministerele vor vira la timp transferurile PNRR.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Sănătate & Educație",
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Capcana rambursării forțate (Art. unic alin. 6 lit. b, alin. 11, 14 și 18): UAT-urile trebuie să returneze integral banii până la 15 noiembrie 2026 și își asumă exclusiv riscurile (inclusiv civil/penal), sub sancțiunea dobânzii de întârziere fiscale și a sistării cotelor defalcate și sumelor de echilibrare, chiar dacă blocajul decontării ar proveni tot de la ministerele coordonatoare.",
+        "Derogare largă de la disciplina fiscală și plafon „nelimitat” pentru comune și orașe (Art. unic alin. 5 și alin. 6 lit. c-e): se suspendă limita de îndatorare de 30% din Legea nr. 273/2006 și plafoanele de împrumut din Legea nr. 42/2026, iar comunele și orașele nu au plafon maxim pe UAT (spre deosebire de municipii – 100 mil. lei și județe/sectoare – 150 mil. lei), condiția de eligibilitate fiind progresul tehnic de minim 60%.",
+        "Criterii de alocare delegate unui ordin de ministru (Art. unic alin. 16-17 și 19): în condițiile unui portofoliu eligibil de 34,4 mld. lei pentru un plafon de doar 10 mld. lei, ordonanța nu stabilește regula de prioritizare în caz de suprasubscriere, delegând integral mecanismul de acordare și documentele către un ordin al ministrului finanțelor emis în 7 zile."
+      ],
+      "blindSpotsCaught": "Secțiunea a 4-a din Expunerea de motive (Impactul financiar asupra bugetului general consolidat) este complet goală, deși operațiunea implică schimbul valutar EUR/RON a până la 10 miliarde lei (cu risc valutar și impact temporar asupra finanțării deficitului, întrucât sumele din contul BNR aveau destinația finanțării deficitului și refinanțării datoriei publice conform OUG nr. 124/2021 și OUG nr. 134/2021). În plus, există scăpări redacționale (titlul legii de aprobare omite „aprobarea unor” față de titlul OUG, la alin. 20 lipsește cuvântul „alin.” înainte de „(5)”), iar în Secțiunea 5.3 Guvernul declară eronat că proiectul „nu se referă” la conformitatea cu dreptul UE, deși realocă temporar fonduri din Mecanismul de Redresare și Reziliență.",
+      "constitutionalityNote": "Urgența prevăzută de art. 115 alin. (4) din Constituție este plauzibil justificată de termenul-limită european din 31 august 2026 pentru PNRR. Există însă vulnerabilități pe art. 1 alin. (5) (claritatea și previzibilitatea legii), deoarece regulile esențiale de repartizare a unui plafon insuficient (10 mld. lei vs. 34,4 mld. lei proiecte) sunt delegate unui act infralegal (ordin de ministru), fără criterii de prioritizare în lege. De asemenea, derogarea de la plafoanele fiscal-bugetare ale Legii nr. 42/2026 fără fișă financiară completată și fără un punct de vedere al Consiliului Fiscal ridică semne de întrebare privind rigoarea procedurii bugetare (art. 138 alin. 5).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS pentru reglementări tehnice/servicii digitale) nu sunt aplicabile. În schimb, proiectul are incidență directă asupra Regulamentului (UE) 2021/241 (Mecanismul de Redresare și Reziliență), întrucât utilizează temporar lichiditatea din componenta de împrumut PNRR pentru prefinanțarea inclusiv a TVA și a proiectelor locale (inclusiv din grant), aspect netratat în Secțiunea 5.3 a Expunerii de motive. Pe zona ajutoarelor de stat (art. 107 TFUE), finanțarea cu dobândă 0% a infrastructurii publice neeconomice nu ridică în principiu probleme, dar în cazul instituțiilor publice locale sau proiectelor cu componentă economică ar fi fost necesară o verificare din partea Consiliului Concurenței, care lipsește.",
+      "senatForm": {
+        "articleRef": "Art. unic alin. (11) și (14) OUG 36/2026",
+        "proposalContent": "Completarea alin. (11) și (14): dacă nerambursarea la 15.11.2026 rezultă din întârzierea procesării cererilor de transfer de către ministere, termenul se prelungește până la decontare, fără dobânzi și fără sistarea cotelor defalcate. Includerea în lege a criteriilor de alocare a plafonului de 10 mld. lei în caz de suprasubscriere.",
+        "argumentation": "Expunerea de motive admite că întârzierile provin din capacitatea redusă a ministerelor de a procesa transferurile PNRR, dar OUG mută integral riscul pe UAT-uri. Sistarea cotelor defalcate în noiembrie poate bloca servicii locale din culpa statului central. Un plafon de 10 mld. lei la proiecte de 34,4 mld. necesită criterii clare de alocare în lege.",
+        "otherComments": "Solicitați și corectarea erorilor redacționale: titlul legii omite „aprobarea unor” față de OUG, la alin. (20) lipsește „alin.” înainte de „(5)”, iar Secțiunea 4 din Expunerea de motive (impact financiar) este goală. Recomandăm avizul Consiliului Fiscal, plafon pentru comune/orașe și publicarea sumelor acordate fiecărui UAT."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +173,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:14:22.218Z",
+      "replacedAt": "2026-11-30T20:54:30.514Z",
       "reasons": [
         "reluare"
       ]

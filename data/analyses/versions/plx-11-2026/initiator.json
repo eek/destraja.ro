@@ -2,7 +2,7 @@
   "billId": "PL-x 11/2026",
   "slug": "plx-11-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:49:17.387Z",
+  "updatedAt": "2026-11-30T20:27:11.820Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,15 +31,15 @@
     "key": "4dbb1a3610a91926"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Terenul de restituit a ajuns în comuna vecină: cele două comisii pot încheia un acord",
     "summaryTlDr": "Lege utilă, cu miză mică. Ar debloca restituiri după Legea 18/1991 care stau de decenii pentru că terenul se află azi pe teritoriul comunei vecine. Redactarea are însă goluri: nu cere verificarea că terenul e liber, nu dă un termen comisiei vecine și trimite la o hotărâre de Guvern înlocuită din 2005.",
     "initiatorClaim": "Inițiatorii spun că multe restituiri nu s-au încheiat din două motive. Cererea a fost aprobată de comisia din localitatea de domiciliu, iar vechiul teren a ajuns, după reorganizarea teritorială din 1968, pe teritoriul localității vecine. Ei vor să readucă practica de la începutul anilor '90, când problema se rezolva printr-un protocol între cele două localități.",
     "realityCheck": "Proiectul înlocuiește integral art. 38. Dispare interdicția generală de a reconstitui proprietatea prin transferul terenurilor de la o localitate la alta. În locul ei, comisia care a aprobat cererea poate finaliza restituirea pentru un teren aflat în altă localitate, dacă cele două comisii locale aprobă un protocol, trimis apoi comisiei județene. Textul nu cere ca protocolul să confirme că terenul e liber și nevalidat altcuiva. Nu dă un termen și nu spune ce se întâmplă dacă vecinii refuză. Nu spune nici care comisie județeană decide când localitățile sunt în județe diferite. Art. II trimite la Regulamentul aprobat prin HG nr. 1.172/2001, act înlocuit de HG nr. 890/2005.",
     "affectedGroups": [
-      "Agricultură & Mediu",
       "Proprietari & Imobiliare",
+      "Agricultură & Mediu",
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 81936,
+      "sourceEndMarker": "SF-D4AC0BEE",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Retrocedări de terenuri între primării diferite, printr-un simplu protocol local",
+      "verdictShort": "Scopul proiectului este legitim (deblocarea unor retrocedări vechi blocate între comune vecine), dar redactarea este defectuoasă și lasă loc arbitrarului și litigiilor. Textul elimină interdicția transferului de terenuri agricole și forestiere între UAT-uri fără garanții contra suprapunerilor, modifică o hotărâre de guvern abrogată din 2005 și invocă greșit procedura de lege ordinară.",
+      "initiatorClaim": "Inițiatorii susțin că modificarea art. 38 din Legea nr. 1/2000 rezolvă blocajul dosarelor vechi de retrocedare a terenurilor preluate de CAP, unde cetățenii au depus cererile la primăria de domiciliu, dar vechiul amplasament a ajuns pe raza unei comune vecine după reorganizarea administrativă din 1968.",
+      "realityCheck": "În realitate, proiectul abrogă complet interdicția din art. 38 privind transferul terenurilor agricole și forestiere între UAT-uri, fără a limita soluția la comune învecinate, la modificările teritoriale din 1968 sau doar la terenuri CAP. Finalizarea procedurii depinde discreționar («se poate») de un protocol între două comisii locale, fără termene, criterii de verificare a suprapunerilor de titluri, validare expresă a comisiei județene sau regulă pentru UAT-uri din județe diferite. În plus, art. II obligă Guvernul să modifice HG nr. 1.172/2001, un act normativ abrogat încă din 2005 prin HG nr. 890/2005.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Agricultură & Mediu",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. I (art. 38 alin. 1–2) elimină interdicția actuală de reconstituire prin transfer între UAT-uri și permite protocolul între orice două UAT-uri, inclusiv pentru terenuri forestiere, depășind cu mult pretextul din expunerea de motive (terenuri CAP din comune vecine).",
+        "Art. I (art. 38 alin. 2–3) creează o procedură discreționară («se poate finaliza») fără termene, criterii obiective, remediu în caz de refuz, verificare a suprapunerilor cu titluri deja emise sau soluție când cele două UAT-uri aparțin de județe diferite (textul menționează la singular «comisia județeană»).",
+        "Art. II dispune modificarea în 60 de zile a HG nr. 1.172/2001, deși acest regulament a fost abrogat expres în 2005 prin HG nr. 890/2005, făcând dispoziția normativă inaplicabilă.",
+        "Formula finală de adoptare invocă art. 76 alin. (2) din Constituție (lege ordinară), deși modificarea Legii nr. 1/2000 vizează regimul general al proprietății și necesită adoptare ca lege organică (art. 76 alin. 1)."
+      ],
+      "blindSpotsCaught": "Două chichițe majore de tehnică legislativă și procedură: (1) art. II trimite la modificarea HG nr. 1.172/2001, abrogată încă din 2005 de HG nr. 890/2005; (2) art. 38 alin. (2) se referă la situația în care «cererea de restituire a fost aprobată de către comisia locală», deși în sistemul Legii nr. 18/1991 și al HG nr. 890/2005 comisia locală doar propune, iar comisia județeană validează dreptul de proprietate; necorelarea creează confuzie privind stadiul juridic al dosarelor vizate și lasă neclar dacă comisia județeană aprobă protocolul sau doar ia act de el.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate extrinsecă și intrinsecă: (1) încălcarea art. 73 alin. (3) lit. m) și art. 76 alin. (1) dacă legea este adoptată ca lege ordinară (conform formulei din proiect care citează art. 76 alin. 2), întrucât Legea nr. 1/2000 reglementează regimul juridic general al proprietății (domeniu rezervat legii organice); (2) încălcarea art. 1 alin. (5) privind calitatea și previzibilitatea legii, prin trimiterea la o HG abrogată (HG nr. 1.172/2001), caracterul pur discreționar al protocolului («se poate») fără criterii/termene și omisiunea situațiilor interjudețene; (3) vulnerabilitate raportat la art. 44 (dreptul de proprietate privată) în lipsa verificării obligatorii a suprapunerilor cu titluri sau drepturi deja constituite.",
+      "euLawNote": "Regimul proprietății ține de competența statelor membre potrivit art. 345 TFUE, astfel că proiectul nu intră în conflict direct cu regulile pieței unice. Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS, reglementări tehnice/servicii ale societății informaționale) nu sunt aplicabile. Totuși, caracterul imprevizibil și discreționar al procedurii de restituire poate genera probleme sub aspectul certitudinii juridice și al standardelor art. 1 din Protocolul nr. 1 la CEDO privind efectivitatea mecanismelor de restituire.",
+      "senatForm": {
+        "articleRef": "Art. I (art. 38 alin. 2–3) și Art. II",
+        "proposalContent": "La art. 38 alin. (2)-(3): condiționarea protocolului de validarea anterioară a cererii de către comisia județeană, dovada absenței suprapunerilor cadastrale, termen de 60 zile pentru răspuns motivat și avizul comisiilor județene implicate (inclusiv interjudețean). La art. II: înlocuirea trimiterii la HG nr. 1.172/2001 (abrogată) cu HG nr. 890/2005.",
+        "argumentation": "Textul elimină interdicția transferului între UAT-uri fără verificarea suprapunerilor de titluri și lasă protocolul la discreția primăriilor («se poate»), fără termen sau cale de atac. Comisiile locale doar propun, nu aprobă definitiv restituirea, iar art. II modifică HG nr. 1.172/2001, abrogată încă din 2005 prin HG nr. 890/2005.",
+        "otherComments": "Atenție la regimul de adoptare: modificarea Legii nr. 1/2000 privește regimul general al proprietății (art. 73 alin. 3 lit. m din Constituție) și trebuie adoptată ca lege organică (art. 76 alin. 1), nu ordinară (art. 76 alin. 2). Clarificați și dacă măsura vizează terenurile forestiere sau doar pe cele agricole preluate de CAP."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +173,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:49:17.387Z",
+      "replacedAt": "2026-11-30T20:27:11.820Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 559/2026",
   "slug": "plx-559-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:38:21.390Z",
+  "updatedAt": "2026-11-30T23:55:58.289Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "52d36e3b3ef9e195"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Poligonul revine la examenul pentru permisul auto (categoria B)",
     "summaryTlDr": "Obiectivul e legitim și dreptul UE permite măsura. Textul face însă poligonul eliminatoriu fără să spună cine îl asigură, cât costă și ce se întâmplă cu candidații aflați deja în procedură, iar normele de aplicare pot apărea abia la 3 luni după ce legea a intrat în vigoare. Riscul real nu e un abuz, ci blocarea sau scumpirea examenului pentru permisul B.",
@@ -39,7 +39,8 @@
     "realityCheck": "Proiectul împarte proba practică pentru permisul B în două etape: întâi poligon (cel puțin plecare din rampă, mers înapoi, parcare laterală și întoarcere în spațiu limitat), apoi trafic. Cine pică poligonul nu mai ajunge la proba din trafic. Manevrele în sine nu sunt o noutate, pentru că azi se verifică în proba din traseu, cum cere și Directiva 2006/126/CE. Noutatea este etapa separată și eliminatorie, care cere poligoane, examinatori și programări la fiecare serviciu de permise. Textul vine fără estimare de cost, fără regim tranzitoriu și cu normele de aplicare amânate după intrarea în vigoare. Efectele probabile sunt cozi mai lungi la examen și cursuri mai scumpe.",
     "affectedGroups": [
       "Șoferi & Auto",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. II-III și art. 23 alin. (9^7) OUG 195/2002",
@@ -51,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 61315,
+      "sourceEndMarker": "SF-D86468B7",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Reintroducerea poligonului obligatoriu la categoria B, cu risc de blocaj și costuri necalculate",
+      "verdictShort": "Intenția de a testa riguros manevrele de bază este legitimă, dar forma inițiatorului creează un blocaj legal de 3 luni la examene prin termene inversate și impune poligon eliminatoriu fără infrastructură sau norme tranzitorii. În plus, fișa Camerei descrie deja o variantă diferită, fără poligon, ceea ce cere vigilență la raportul comisiilor.",
+      "initiatorClaim": "Inițiatorii susțin că reintroducerea probei tehnice de poligon pentru categoria B va reduce numărul mare de accidente produse de șoferii debutanți, testând standardizat manevrele esențiale fără impact bugetar semnificativ.",
+      "realityCheck": "Față de legea în vigoare (unde doar categoria AM și, prin ordin MAI, categoriile moto au poligon, iar categoria B se dă exclusiv în trafic), textul inițiatorului împarte examenul auto de categoria B în două etape obligatorii și eliminatorii (poligon + trafic), fără a stabili cine construiește poligoanele, cine plătește accesul sau dacă proba din poligon rămâne valabilă la reexaminare. Mai grav, Art. II acordă Guvernului 90 de zile după intrarea în vigoare a legii pentru a adopta regulamentul de aplicare, generând un vid normativ cert. De remarcat că fișa Camerei Deputaților descrie o formă diferită (probabil modificată la Senat), în care manevrele sunt verificate tot pe drumurile publice, prin ordin MAI.",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Blocaj procedural garantat (Art. II vs. Art. III): legea intră în vigoare la 6 luni de la publicare (Art. III), dar Guvernul are termen 90 de zile de la intrarea în vigoare (Art. II) să modifice HG nr. 1391/2006 pentru organizarea poligonului, lăsând examinarea de categoria B fără norme aplicabile timp de 3 luni.",
+        "Etapă eliminatorie fără regim tranzitoriu și fără reguli de reexaminare (Art. I pct. 1 – art. 23 alin. (9^6)-(9^7)): promovarea poligonului devine condiție obligatorie pentru accesul în trafic, dar legea tace privind candidații deja înscriși la școală/examen și nu clarifică dacă poligonul promovat trebuie repetat în caz de respingere la proba de traseu.",
+        "Infrastructură inexistentă și risc de monopoluri locale (Expunerea de motive vs. Art. I pct. 2): deși se pretinde impact bugetar nesemnificativ bazat pe infrastructura școlilor de șoferi, legea nu prevede finanțare, standarde de autorizare sau reguli de acces nediscriminatoriu la poligoanele private, riscând scumpirea cursurilor pentru cetățeni și eliminarea școlilor mici (IMM).",
+        "Discrepanță majoră între texte: fișa oficială a Camerei Deputaților menționează doar completarea art. 23 și verificarea manevrelor (marșarier, întoarcere, parcare, oprire) pe drumurile publice, stabilite prin ordin MAI, în timp ce forma inițiatorului analizată aici introduce poligon obligatoriu și modifică și art. 24."
+      ],
+      "blindSpotsCaught": "Trei chichițe tehnice ascunse: (1) Termenul din Art. II curge de la 'data intrării în vigoare', nu de la 'data publicării', creând automat 90 de zile de paralizie a examenelor auto; (2) Art. 23 alin. (9^2) din legea în vigoare exceptează de la filmarea audio-video doar poligonul pentru categoriile AM, A1, A2 și A, lăsând neclară obligația tehnică de înregistrare în poligonul pentru categoria B; (3) Inserarea organizării poligonului la art. 24 alin. (1^4) prin HG contravine sistematizării OUG 195/2002, unde procedura de examinare este la art. 23 alin. (10) și se stabilește prin ordin MAI.",
+      "constitutionalityNote": "Forma inițiatorului vulnerabilizează principiul calității și previzibilității legii (Art. 1 alin. (5) din Constituție) din cauza contradicției dintre Art. II și Art. III, a plasării improprii a normei la art. 24 (care privește competența teritorială și eliberarea permisului), a paralelismului între HG și ordinul MAI prevăzut la art. 23 alin. (10) și a lipsei totale a dispozițiilor tranzitorii. În plus, afirmarea lipsei de impact bugetar fără evaluare financiară pentru dublarea volumului de examinare al SPCRPCIV și amenajarea poligoanelor ridică semne de întrebare raportat la Art. 138 alin. (5) privind indicarea sursei de finanțare.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS, nevizând servicii digitale sau standarde tehnice de produs) și nici nu reglementează direct o profesie în sensul Directivei (UE) 2018/958. În materia permiselor auto, Directiva 2006/126/CE (Anexa II) prevede deja verificarea manevrelor speciale (mers înapoi, întoarcere, parcare, pornire în rampă) și lasă statelor membre marja de a le testa pe drumurile publice sau în zone special amenajate. Totuși, la nivel de concurență, obligarea candidaților să folosească poligoane private fără reguli de acces transparent și nediscriminatoriu poate distorsiona piața locală a școlilor de șoferi.",
+      "senatForm": {
+        "articleRef": "Art. I pct. 1-2, Art. II și Art. III",
+        "proposalContent": "Art. I: mutarea manevrelor obligatorii (rampă, marșarier, parcare, întoarcere) în art. 23, evaluate în trafic sau poligon, fără blocaj logistic, prin ordin MAI cf. art. 23 alin. (10). Art. II: normele de aplicare se emit în 90 de zile de la publicare (nu de la intrarea în vigoare). Introducerea de norme tranzitorii pentru candidații deja înscriși.",
+        "argumentation": "Art. II cere modificarea HG 1391/2006 în 90 de zile de la intrarea în vigoare (Art. III), creând 3 luni de vid normativ și blocaj la examinarea cat. B. În plus, lipsesc normele tranzitorii, regimul reexaminării și infrastructura de poligoane în multe județe, ceea ce ar dubla cozile și costurile. Procedura de examinare aparține OMAI, cf. art. 23 alin. (10).",
+        "otherComments": "Fișa Camerei descrie deja o variantă fără poligon (manevre verificate în trafic prin ordin MAI), diferită de textul inițiatorului. Recomand menținerea acestei variante în raportul comisiilor, corelarea cu art. 23 alin. (9^2) privind înregistrarea audio-video și publicarea unui studiu de impact privind capacitatea de examinare a SPCRPCIV."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +169,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:38:21.390Z",
+      "replacedAt": "2026-11-30T23:55:58.289Z",
       "reasons": [
         "reluare"
       ]

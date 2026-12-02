@@ -2,7 +2,7 @@
   "billId": "PL-x 410/2026",
   "slug": "plx-410-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T16:55:09.442Z",
+  "updatedAt": "2026-11-30T19:28:20.936Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,8 +31,8 @@
     "key": "b6f249f0b4fbd1ce"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Instituțiile publice datoare primesc 6 luni de răgaz și pentru conturile din bănci",
     "summaryTlDr": "Legea extinde la conturile bancare termenul de 6 luni pe care instituțiile publice îl au deja pentru a plăti datoriile stabilite de instanță. Uniformizarea e rezonabilă. Formula vagă „se aplică în mod corespunzător” mută însă disputa la bănci, executori și instanțe și poate întârzia creditorii chiar când banii există în cont.",
     "initiatorClaim": "Inițiatorii spun că termenul de 6 luni din OG 22/2002 se aplică diferit la Trezorerie și la bănci. Spun și că popririle bancare pot bloca plata salariilor și a cheltuielilor curente. Vor o regulă unitară, care să protejeze funcționarea instituțiilor fără să anuleze dreptul creditorilor la executare.",
@@ -41,7 +41,7 @@
       "Justiție & Drepturi Civile",
       "IMM & Antreprenori",
       "Angajați & HR",
-      "Sănătate & Educație"
+      "Contabili & Fiscalitate"
     ],
     "senatForm": {
       "articleRef": "Art. unic – art. 2¹ din OG nr. 22/2002",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 72278,
+      "sourceEndMarker": "SF-40A223B6",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Scut neclar de 6 luni pentru conturile bancare ale instituțiilor publice la executarea silită",
+      "verdictShort": "Deși scopul de a proteja funcționarea serviciilor publice este legitim, forma adoptată de Senat este redactată atât de vag încât creează haos juridic pentru bănci și executori. În practică, legea riscă să întârzie cu cel puțin 6 luni recuperarea banilor de către firme și cetățeni care au câștigat procese definitive împotriva statului.",
+      "initiatorClaim": "Inițiatorii susțin că instituțiile publice au conturile bancare comerciale (pentru salarii, POS sau plăți curente) blocate brusc prin popriri, spre deosebire de conturile din Trezorerie, și cer o procedură clară de suspendare a popririlor pe durata termenului de grație de 6 luni din OG nr. 22/2002.",
+      "realityCheck": "În prezent, art. 2 din OG nr. 22/2002 obligă instituția publică debitoare ca, dacă executarea nu poate începe sau continua din lipsă de fonduri, să facă demersuri bugetare în 6 luni de la somație. Senatul a eliminat însă tot mecanismul procedural descris în Expunerea de motive (notificarea de 15 zile, suspendarea de drept, derogarea de la Codul de procedură civilă) și a lăsat o singură frază ambiguă (art. 2¹) care extinde „în mod corespunzător” art. 2 la conturile din băncile comerciale, fără să spună cum trebuie să procedeze băncile sau ce sume sunt efectiv protejate.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Rupere totală între Expunerea de motive și textul adoptat: motivarea și fișa Camerei descriu o suspendare de drept, o notificare în 15 zile privind lipsa fondurilor și o derogare expresă de la art. 781-794 din Codul de procedură civilă, însă art. 2¹ votat de Senat nu conține niciuna dintre aceste reguli.",
+        "Blocaj operațional pentru bănci (terți popriți): art. 2 din OG nr. 22/2002 vizează doar situația lipsei de fonduri, iar băncile comerciale nu au acces la execuția bugetară a instituției; formula „se aplică în mod corespunzător” lasă băncile prinse între obligația de a popri sumele sub sancțiunea validării popririi (art. 790 CPC) și riscul de a încălca noul art. 2¹.",
+        "Slăbirea poziției creditorilor privați: fără a delimita strict sumele cu destinație specială (salarii, fonduri dedicate) de lichiditățile disponibile din conturile bancare, instituțiile publice rău-platnice pot folosi art. 2¹ pentru a amâna plata titlurilor executorii către furnizori, IMM-uri sau angajați și pentru a genera noi contestații la executare."
+      ],
+      "blindSpotsCaught": "Cea mai mare chichiță este dispariția completă a normelor de procedură în trecerea prin Senat: deși proiectul are 49 de inițiatori din aproape toate grupurile parlamentare și procedură de urgență, forma trimisă la Camera Deputaților nu modifică și nu derogă expres de la art. 781-794 CPC. Astfel, paradoxal, legea nu „reduce litigiile”, ci obligă părțile să tranșeze în instanță dacă art. 2¹ suspendă poprirea de drept sau doar după dovada lipsei de fonduri.",
+      "constitutionalityNote": "Art. 2¹ din forma adoptată de Senat prezintă un risc serios de neconstituționalitate raportat la art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii), întrucât trimiterea generică „se aplică în mod corespunzător” nu definește conduita obligatorie a băncilor și executorilor, condițiile suspendării sau dovada lipsei fondurilor. De asemenea, în lumina art. 21 (accesul la justiție) și art. 44 (dreptul de proprietate), precum și a Deciziei CCR nr. 598/2021, amânarea executării hotărârilor împotriva statului este constituțională doar dacă este strict limitată, previzibilă și nu protejează abuziv lichidități disponibile.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (procedura TRIS pentru servicii digitale/norme tehnice) nu sunt incidente. Totuși, o blocare nediferențiată timp de 6 luni a popririlor pe conturile bancare ale autorităților publice poate intra în tensiune cu Directiva 2011/7/UE privind combaterea întârzierii în efectuarea plăților în tranzacțiile comerciale (afectând lichiditatea IMM-urilor furnizoare ale statului) și cu standardele art. 6 CEDO / art. 47 din Carta DFUE privind executarea efectivă și într-un termen rezonabil a hotărârilor judecătorești.",
+      "senatForm": {
+        "articleRef": "Articol unic (Art. 2¹ din OG nr. 22/2002)",
+        "proposalContent": "Art. 2¹.- (1) Termenul de 6 luni prevăzut la art. 2 suspendă poprirea conturilor bancare ale instituțiilor publice doar pentru sumele cu destinație specială sau necesare funcționării esențiale, dacă debitorul comunică executorului și băncii, în 15 zile de la somație, dovada lipsei fondurilor bugetare. (2) La expirarea termenului, poprirea operează de drept.",
+        "argumentation": "Forma Senatului („se aplică în mod corespunzător”) încalcă art. 1 alin. (5) din Constituție: nu stabilește dacă poprirea se suspendă de drept, ce obligații au băncile ca terți popriți și cum se dovedește lipsa fondurilor. Fără criterii clare și limite stricte, textul întârzie abuziv plata creditorilor și generează litigii.",
+        "otherComments": "Expunerea de motive descrie o suspendare de drept, un mecanism de notificare și derogări de la art. 781-794 CPC, dar Senatul a eliminat toate aceste norme, lăsând o frază vagă. Recomandăm consultarea BNR, ARB și UNEJ, plus corelarea cu art. 781-794 CPC, pentru a evita blocaje bancare, litigii și afectarea plăților către IMM-uri (Directiva 2011/7/UE)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -142,7 +171,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:55:09.442Z",
+      "replacedAt": "2026-11-30T19:28:20.936Z",
       "reasons": [
         "reluare"
       ]

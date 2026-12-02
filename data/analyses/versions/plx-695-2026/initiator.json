@@ -2,7 +2,7 @@
   "billId": "PL-x 695/2026",
   "slug": "plx-695-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:23:29.722Z",
+  "updatedAt": "2026-11-30T22:25:03.521Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "d54c1cb251c0453b"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "Premiile mici de la concursuri sportive, culturale și școlare, scutite de impozit",
     "summaryTlDr": "Măsura e mică și bine intenționată: scutește de impozit premiile modeste din sport, cultură și concursuri educaționale, cu un plafon legat de salariul minim. O excepție prost scrisă („altele decât cele supuse art. 110”) poate însă să golească scutirea de conținut sau să o mute pe premii la care nu s-a gândit nimeni.",
@@ -40,6 +40,7 @@
     "affectedGroups": [
       "Contabili & Fiscalitate",
       "Sănătate & Educație",
+      "Toți cetățenii",
       "IMM & Antreprenori"
     ],
     "senatForm": {
@@ -52,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 98365,
+      "sourceEndMarker": "SF-D01B3350",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Premii mici fără impozit la sport, cultură și educație, dar cu redactare confuză",
+      "verdictShort": "Intenția de a corela plafonul neimpozabil al premiilor mici cu salariul minim este benignă și utilă, însă redactarea proiectului conține erori tehnice majore care îl pot bloca în practică. Trimiterea la un alineat inexistent și excluderea premiilor impozitate la art. 110 creează o contradicție juridică ce trebuie corectată în comisie.",
+      "initiatorClaim": "Inițiatorul susține că plafoanele fixe de neimpozitare din Codul fiscal pentru premii nu au fost actualizate cu inflația și descurajează participarea la competiții. Propune un plafon dinamic de până la o șesime din salariul minim brut pentru premii sportive, culturale și educaționale.",
+      "realityCheck": "În realitate, premiile din concursuri beneficiază deja de un plafon neimpozabil de 600 lei/premiu la art. 110 din Codul fiscal, astfel că o șesime din salariul minim reprezintă o ajustare modestă, dar indexată automat. Problema reală este redactarea: proiectul completează un „art. 62 alin. (1)” inexistent (art. 62 nu are alineate) și exclude tocmai premiile supuse art. 110, creând o normă circulară și un posibil efect de prag neclar la depășirea plafonului.",
+      "affectedGroups": [
+        "Contabili & Fiscalitate",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Eroare de tehnică legislativă în Articolul unic: proiectul vizează completarea „art. 62 alin. (1)” din Legea nr. 227/2015, deși art. 62 în vigoare nu este structurat pe alineate, enumerând direct literele a)–w).",
+        "Contradicție circulară cu art. 110 din Codul fiscal: noua lit. w¹) exclude premiile „supuse regimului de impunere prevăzut la art. 110”, deși tocmai art. 108–110 reglementează impozitarea premiilor din concursuri (cu plafonul actual neimpozabil de 600 lei/premiu), ceea ce riscă să golească de conținut scutirea.",
+        "Efect de prag neclar: expresia „în cuantum de până la o șesime din salariul de bază minim brut” nu precizează dacă pentru un premiu peste acest prag se impozitează doar diferența sau se pierde integral scutirea de la art. 62 lit. w¹).",
+        "Neconcordanță între expunerea de motive și articolul propus: motivarea argumentează scutirea până la nivelul întregului salariu minim și menționează știința, arta și competițiile pe profesii, dar textul legii limitează pragul la o șesime și acoperă doar sportul, cultura și educația."
+      ],
+      "blindSpotsCaught": "Proiectul nu prevede o dată clară de intrare în vigoare raportată la regula de predictibilitate fiscală din art. 4 al Codului fiscal și nu prezintă o evaluare a impactului bugetar. Totodată, simpla indexare a pragului de 600 lei direct în art. 110 alin. (4) lit. a) ar fi rezolvat problema fără a crea un regim paralel și contradictoriu la art. 62.",
+      "constitutionalityNote": "Ridică vulnerabilități privind claritatea și previzibilitatea legii (art. 1 alin. 5 din Constituția României) din cauza trimiterii la un alineat inexistent (art. 62 alin. 1), a contradicției circulare cu art. 110 din Codul fiscal și a noțiunilor nedefinite („manifestări culturale”, „alte surse similare”). În plus, expunerea de motive nu evaluează impactul financiar și nu indică sursa de acoperire a eventualei diminuări a veniturilor bugetare (art. 138 alin. 5 din Constituție).",
+      "euLawNote": "Nu contravine dreptului Uniunii Europene: impozitarea directă a veniturilor persoanelor fizice rămâne în competența statelor membre. Proiectul nu restricționează accesul la profesii reglementate (Directiva (UE) 2018/958 nu este aplicabilă), nu reglementează servicii ale societății informaționale sau norme tehnice (Directiva (UE) 2015/1535 – TRIS nu este incidentă) și nu generează discriminări pe piața unică ori ajutoare de stat.",
+      "senatForm": {
+        "articleRef": "Articol unic (art. 62 și art. 110 Cod fiscal)",
+        "proposalContent": "Corectarea trimiterii la art. 62 (care nu are alin. 1) și înlocuirea excluderii art. 110 cu „altele decât jocurile de noroc”, precizând impozitarea doar a sumei ce depășește plafonul. Alternativ, indexarea directă a pragului de 600 lei din art. 110 alin. (4) lit. a) la o șesime din salariul minim brut.",
+        "argumentation": "Art. 62 din Codul fiscal nu are alineate, iar excluderea premiilor supuse art. 110 creează o circularitate ce poate face scutirea inaplicabilă, întrucât premiile din concursuri sunt reglementate la art. 108–110. Formularea actuală nu clarifică nici dacă depășirea pragului anulează scutirea, generând incertitudine fiscală.",
+        "otherComments": "Recomandăm introducerea unui termen clar de intrare în vigoare, în acord cu art. 4 din Codul fiscal, solicitarea fișei financiare conform art. 138 alin. (5) din Constituție și clarificarea noțiunilor de „manifestări culturale” și „concursuri cu caracter educațional” pentru aplicare unitară de către organizatori și contabili."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +168,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:23:29.722Z",
+      "replacedAt": "2026-11-30T22:25:03.521Z",
       "reasons": [
         "reluare"
       ]

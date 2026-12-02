@@ -2,7 +2,7 @@
   "billId": "PL-x 568/2026",
   "slug": "plx-568-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:08:08.750Z",
+  "updatedAt": "2026-11-30T19:46:14.369Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "f65e140252a6c280"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "Procesele cu ANC pentru cetățenie, judecate și în afara Bucureștiului",
     "summaryTlDr": "Măsură tehnică și utilă. Cine dă în judecată Autoritatea Națională pentru Cetățenie (ANC) pentru că nu-i rezolvă dosarul ar putea alege și tribunalul de acasă sau pe cel de lângă un birou teritorial ANC, nu doar Bucureștiul. Textul e însă scris neglijent și nu spune care birou teritorial contează.",
@@ -50,8 +50,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 75115,
+      "sourceEndMarker": "SF-1B96737E",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Procesele pentru întârzierea cetățeniei române ar putea fi judecate și în afara Bucureștiului",
+      "verdictShort": "O inițiativă benignă, cu scop legitim — degrevarea Tribunalului București de miile de procese contra Autorității Naționale pentru Cetățenie —, dar redactată stângaci. Proiectul conține o eroare constituțională în formula de adoptare (lege ordinară în loc de organică) și ambiguități care permit alegerea arbitrară a instanței, însă acestea pot fi corectate ușor la comisie.",
+      "initiatorClaim": "Inițiatorii susțin că supraîncărcarea Tribunalului București (peste 14.600 de dosare privind refuzul soluționării cererilor de cetățenie între 2021 și 2026) lungește procesele peste un an și propun o competență teritorială alternativă pentru a asigura accesul efectiv la justiție și judecarea într-un termen rezonabil.",
+      "realityCheck": "În prezent, art. 37^1 din Legea nr. 21/1991 stabilește competența tribunalului fără a preciza criteriul teritorial, completându-se cu art. 10 alin. (3) din Legea nr. 554/2004 (domiciliul reclamantului din țară sau sediul autorității din București); cum majoritatea solicitanților locuiesc în străinătate, dosarele ajung la București. Proiectul adaugă explicit reședința legală, permisul de ședere și circumscripția biroului teritorial al ANC, dar nu rezolvă cauza blocajului (întârzierile ANC) și riscă să mute aglomerația către tribunalele din orașele cu birouri teritoriale, cu costuri administrative suplimentare de reprezentare pentru ANC.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Formula de adoptare din finalul proiectului trimite la art. 76 alin. (2) din Constituție (lege ordinară), deși modificarea Legii cetățeniei nr. 21/1991 (art. 5 alin. 1) și a regulilor de contencios administrativ (art. 73 alin. 3 lit. k) impune adoptarea ca lege organică (art. 76 alin. 1).",
+        "Viciu de tehnică legislativă la articolul unic: proiectul introduce „alin. (2)” după „alin. (1)” al art. 37^1, deși în legea în vigoare art. 37^1 are un singur alineat nenumerotat; în plus, noul text nu se corelează cu excepțiile deja prevăzute în art. 37^1 (art. 19 alin. 4, art. 31 alin. 6, art. 32 alin. 7).",
+        "Sintagma „în a cărui circumscripție se află biroul teritorial din subordinea ANC” nu precizează că este vorba de biroul unde a fost depusă cererea, permițând alegerea discreționară a instanței („forum shopping”) de către reclamanții din străinătate.",
+        "Expresia „domiciliul/reședința legală/permisul de ședere” folosește bare oblice (contrare Legii nr. 24/2000) și tratează permisul de ședere (un document) drept criteriu geografic, în loc să se refere la adresa de reședință înscrisă în acesta."
+      ],
+      "blindSpotsCaught": "Dincolo de eroarea gravă de procedură (menționarea art. 76 alin. 2 în loc de lege organică) și de lipsa alin. (1) în textul actual al art. 37^1, există și o discrepanță în fișa oficială a Camerei Deputaților, care rezumă eronat obiectul proiectului ca vizând „condițiile emiterii ordinului de respingere”, deși textul reglementează exclusiv competența instanțelor de contencios administrativ. De asemenea, nelegarea competenței de biroul teritorial unde a fost depus dosarul lasă deschisă ușa pentru forum shopping.",
+      "constitutionalityNote": "Pe fond, extinderea competenței teritoriale alternative servește art. 21 (accesul liber la justiție și termenul rezonabil) și respectă art. 126 alin. (2) din Constituție. Există însă două vulnerabilități serioase: (1) adoptarea cu majoritatea de lege ordinară (art. 76 alin. 2) ar atrage neconstituționalitatea extrinsecă, deoarece atât regimul cetățeniei (art. 5 alin. 1), cât și contenciosul administrativ (art. 73 alin. 3 lit. k) aparțin domeniului legii organice (art. 76 alin. 1); (2) sintagmele „permisul de ședere” și „biroul teritorial” (fără legătură cu depunerea cererii) afectează cerința de claritate și previzibilitate din art. 1 alin. (5).",
+      "euLawNote": "Proiectul nu are impact asupra pieței interne, concurenței sau profesiilor reglementate (Directiva UE 2018/958 nu este aplicabilă) și nu reglementează servicii digitale sau norme tehnice (Directiva UE 2015/1535 – TRIS nu este incidentă). Materia cetățeniei intră în competența statelor membre, iar degrevarea instanțelor și scurtarea duratei proceselor sunt compatibile cu dreptul la o cale de atac efectivă și la soluționarea într-un termen rezonabil (art. 47 din Carta drepturilor fundamentale a UE și art. 6 CEDO).",
+      "senatForm": {
+        "articleRef": "Articol unic (art. 37^1 din Legea nr. 21/1991)",
+        "proposalContent": "Textul actual al art. 37^1 devine alin. (1). Alin. (2): „Litigiile privind refuzul nejustificat sau nesoluționarea în termen a cererilor sunt și de competența tribunalului de la domiciliul ori reședința din România a reclamantului sau de la sediul biroului teritorial al ANC unde s-a depus cererea. Recursul revine curții de apel corespunzătoare.”",
+        "argumentation": "Art. 37^1 în vigoare nu are alin. (1), deci trebuie renumerotat. Formularea „permisul de ședere” nu desemnează o adresă, iar „biroul teritorial” neprecizat permite alegerea arbitrară a instanței (forum shopping) și riscă blocarea unor tribunale regionale. Legarea de biroul unde s-a depus cererea asigură previzibilitate (art. 1 alin. 5 Constituție).",
+        "otherComments": "Corectați formula de adoptare la art. 76 alin. (1) din Constituție: atât cetățenia (art. 5 alin. 1), cât și contenciosul administrativ (art. 73 alin. 3 lit. k) cer lege organică, nu ordinară. Evaluați și impactul asupra tribunalelor regionale cu birouri ANC și corelați noul alineat cu excepțiile din actualul art. 37^1."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -136,7 +163,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:08:08.750Z",
+      "replacedAt": "2026-11-30T19:46:14.369Z",
       "reasons": [
         "reluare"
       ]

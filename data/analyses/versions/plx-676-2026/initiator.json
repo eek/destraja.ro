@@ -2,7 +2,7 @@
   "billId": "PL-x 676/2026",
   "slug": "plx-676-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:22:24.039Z",
+  "updatedAt": "2026-11-30T21:02:48.689Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "O cutie poștală digitală oficială de la stat pentru fiecare cetățean",
     "summaryTlDr": "Ideea e bună și are garanții reale pentru cetățean. Căsuța digitală nu îți pornește niciun termen decât dacă alegi tu asta, iar nimeni nu poate fi obligat s-o folosească. Textul pare însă scris în grabă: are o sancțiune de nulitate fără sens clar, creează un registru central al tuturor comunicărilor legat de CNP fără termen de păstrare și nu prevede niciun ban pentru implementare.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 67839,
+      "sourceEndMarker": "SF-7C45AA5F",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Cutie poștală digitală unică de la stat, cu intenții bune dar cu erori grave de redactare",
+      "verdictShort": "Proiectul are un scop util și garanții solide pentru cetățeni (fără obligativitate digitală și fără curgerea automată a termenelor), dar textul conține erori tehnico-juridice serioase care îl pot face neconstituțional și nefuncțional. Trebuie corectat temeinic în comisii înainte de adoptare.",
+      "initiatorClaim": "Inițiatorii vor să elimine fragmentarea comunicării dintre stat și cetățean prin crearea unui spațiu electronic unic securizat și a unei platforme naționale de notificări administrate de ADR. Scopul declarat este creșterea transparenței, reducerea birocrației și a costurilor cu hârtia, cu protejarea datelor prin criptare și audit anual.",
+      "realityCheck": "În practică, legea oferă garanții reale cetățenilor (Art. 7 alin. 4 interzice excluderea digitală, iar Art. 20 cere acordul expres pentru ca actele din spațiu să producă efecte juridice). Totuși, introduce capcane majore: Art. 18 alin. (2) sancționează cu nulitatea comunicarea neîncărcată integral în platformă (deși comunicarea oficială rămâne pe legi speciale), criptarea exclusivă din Art. 23 contrazice stocarea pre-autentificare pe CNP (Art. 6) și accesul altor instituții (Art. 9), iar sancțiunile din Art. 28 trimit eronat la propriul articol și dau Poliției Române controlul standardelor IT.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Justiție & Drepturi Civile",
+        "IT & AI"
+      ],
+      "keyFindings": [
+        "Sancțiune contravențională nefuncțională și competență aberantă: Art. 28 alin. (1) sancționează «contravențiile prevăzute la art. 28» în loc de art. 27, nu clarifică dacă amenda de 5.000-7.000 lei se aplică instituției sau funcționarului, iar alin. (2) pune agenții Poliției Române să constate abateri tehnice de interoperabilitate și jurnalizare IT.",
+        "Capcană de nulitate procedurală: Art. 18 alin. (2) obligă instituțiile să încarce comunicarea oficială integral în spațiul electronic «sub sancțiunea nulității comunicării», deși Art. 20 alin. (3) stabilește că efectele juridice decurg exclusiv din comunicarea făcută după legile speciale, creând risc de anulare în masă a actelor administrative.",
+        "Contradicție tehnică la criptare și protecția datelor: Art. 23 alin. (4)-(6) promite criptare exclusivă accesibilă doar cu cheia titularului, dar Art. 6 obligă încărcarea documentelor pe CNP înainte ca cetățeanul să se autentifice vreodată (când nu există cheie generată), iar Art. 9 alin. (1) lit. b) permite accesul altor instituții la conținut fără acordul titularului.",
+        "Erori grave de tehnică legislativă: proiectul conține două articole numerotate «Art. 20», nu stabilește termene de retenție pentru documentele stocate universal pe baza CNP-ului și păstrează fraze explicative nenormative în corpul legii (tezele finale din Art. 18 alin. 4 și Art. 23 alin. 3)."
+      ],
+      "blindSpotsCaught": "Pe lângă dublarea Art. 20 și auto-trimiterea greșită din Art. 28 alin. (1), în chiar textul legii au rămas fraze de comentariu/expunere de motive (ex. Art. 18 alin. 4: «Cadrul european eIDAS tratează explicit...» și Art. 23 alin. 3: «Ghidul de guvernanță... stabilește tocmai standarde...»). În plus, obligația de la Art. 6 alin. (1) de a înregistra pe CNP și de a notifica persoane care nu și-au activat contul nu indică sursa legală a datelor de contact și nici durata maximă de păstrare a arhivei.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe Art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii) din cauza dublei numerotări a Art. 20, trimiterii eronate din Art. 28 alin. (1), formulărilor nenormative din Art. 18(4) și Art. 23(3), dar și a contradicției dintre Art. 18(2) și Art. 20(3). De asemenea, există un risc major pe Art. 138 alin. (5) din Constituție: legea impune cheltuieli bugetare considerabile tuturor instituțiilor centrale (în 12 luni) și locale (în 36 luni), plus audit anual independent, fără estimare bugetară și fără indicarea sursei concrete de finanțare în expunerea de motive.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate) nu este incidentă, nefiind reglementate profesii. Directiva (UE) 2015/1535 (TRIS) nu impune notificare în forma actuală deoarece vizează infrastructura publică internă și persoane fizice, fără restricții directe asupra furnizorilor privați sau pieței unice. Există însă riscuri pe GDPR (Regulamentul UE 2016/679, art. 5-6) privind stocarea universală din oficiu pe baza CNP-ului fără termene legale de retenție și fără delimitarea clară a calității de operator de date, iar trimiterile la eIDAS (Regulamentul UE 910/2014 / 2024/1183) trebuie corelate precis cu serviciile calificate de distribuție electronică (QERDS) și portofelul EUDI.",
+      "senatForm": {
+        "articleRef": "Art. 18(2), Art. 20 (bis) și Art. 28",
+        "proposalContent": "La art. 18 alin. (2) se elimină «sub sancțiunea nulității comunicării». Al doilea art. 20 se renumerotează. La art. 28 alin. (1), trimiterea «art. 28» devine «art. 27» cu precizarea subiectului contravenției. La art. 28 alin. (2), constatarea trece de la Poliția Română la structura de control a ADR.",
+        "argumentation": "Nulitatea de la art. 18(2) contrazice art. 20(3) și riscă să anuleze comunicări valide făcute după legi speciale. Dublarea art. 20 și trimiterea greșită din art. 28(1) la el însuși încalcă art. 1(5) din Constituție și fac amenda inaplicabilă. Poliția Română nu are competență tehnică pentru a controla standarde IT de interoperabilitate.",
+        "otherComments": "Clarificați cum funcționează criptarea exclusivă (art. 23) pentru comunicările încărcate pe CNP înainte de prima autentificare (art. 6) și pentru accesul altor instituții (art. 9(1)b). Stabiliți termene de retenție GDPR, eliminați frazele explicative din art. 18(4) și art. 23(3) și atașați fișa financiară cerută de art. 138(5) din Constituție."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +174,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:22:24.039Z",
+      "replacedAt": "2026-11-30T21:02:48.689Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 435/2026",
   "slug": "plx-435-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:14:53.051Z",
+  "updatedAt": "2026-11-30T20:55:26.913Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "795a315bc6f57c60"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Fără vape și tutun încălzit în localuri, birouri și transportul public",
     "summaryTlDr": "Proiectul extinde interdicția de fumat la țigări electronice și tutun încălzit, iar măsura e în linie cu politica UE de sănătate publică. Problema e redactarea: textul trimite la o lege greșită (340 în loc de 349/2002) și interzice «a țigaretelor electronice» fără verb. Trebuie reparat la comisii, nu respins.",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 56394,
+      "sourceEndMarker": "SF-44E1A08F",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Interzicerea vapatului și a tutunului încălzit în spațiile închise, scrisă cu erori grave",
+      "verdictShort": "Scopul de sănătate publică este legitim și aliniat tendințelor europene, însă proiectul este redactat atât de neglijent încât modifică greșit o altă lege (340/2002 în loc de 349/2002) și formulează neclar o interdicție sancționată contravențional. Fără amendamente tehnice serioase în comisii, textul riscă blocaje de aplicare și sancțiuni arbitrare.",
+      "initiatorClaim": "Inițiatorii susțin că legislația actuală nu a ținut pasul cu noile dispozitive electronice de fumat și vor să interzică total consumul lor în spațiile închise (inclusiv baruri, cluburi, restaurante) pentru a proteja nefumătorii și tinerii.",
+      "realityCheck": "În practică, proiectul extinde interdicția din art. 3 alin. (1) al Legii 349/2002 de la tutunul clasic la țigarete electronice, dispozitive de încălzire a tutunului și înlocuitori fără ardere în toate spațiile publice închise, la locul de muncă și în locurile de joacă, abrogând alin. (1²) care limita interdicția doar la transportul în comun. Însă textul efectiv indică greșit „Legea nr. 340/2002” (un act despre medicamente) și interzice agramat „fumatul, a flacoanelor de reumplere”, fără a preciza verbul („utilizarea”) și fără a corela modificarea cu sancțiunile din art. 10 (amenzi și suspendarea activității în HoReCa).",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Eroare majoră de identificare a legii: atât titlul proiectului, cât și Articolul unic modifică „Legea nr. 340/2002” (care privește respingerea OG 100/2000 despre medicamente), în loc de Legea nr. 349/2002, deși citează Monitorul Oficial al Legii 349/2002.",
+        "Redactare ambiguă și agramată la Articolul unic pct. 1 (art. 3 alin. 1): formularea „Se interzice fumatul, a țigaretelor electronice, a flacoanelor de reumplere...” omite acțiunea interzisă („utilizarea/consumul”) și include recipientele („flacoanele de reumplere”), putând genera interpretări abuzive privind simpla deținere.",
+        "Lipsă de corelare legislativă și absența unui termen tranzitoriu: proiectul nu corelează extinderea interdicției cu definițiile din art. 2, cu excepțiile din art. 3 alin. (2) (aeroporturi) și cu regimul contravențional sever din art. 10 al Legii 349/2002, iar intrarea în vigoare s-ar face în 3 zile de la publicare."
+      ],
+      "blindSpotsCaught": "Expunerea de motive bifează „Nu este cazul” la absolut toate rubricile de impact (social, drepturi fundamentale, mediul de afaceri, informarea publică) și folosește un tabel bugetar reciclat din 2022–2026, ignorând complet că nerespectarea art. 3 alin. (1) atrage automat pentru operatorii HoReCa amenzi și chiar suspendarea activității sau închiderea unității la abateri repetate, conform art. 10 din Legea nr. 349/2002.",
+      "constitutionalityNote": "Obiectivul de protecție a sănătății publice este conform cu art. 34 și art. 53 din Constituție, restrângerea fiind deja validată de CCR în cazul fumatului clasic (Legea 15/2016). În schimb, forma actuală încalcă art. 1 alin. (5) privind calitatea, claritatea și previzibilitatea legii: indicarea greșită a Legii nr. 340/2002 și formularea sintactic defectuoasă („fumatul, a flacoanelor de reumplere”) fac neclară fapta contravențională.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și nici nu vizează servicii digitale în sensul Directivei (UE) 2015/1535 (TRIS). Reglementarea mediilor fără fum și aerosoli ține de competența statelor membre (art. 168 TFUE și considerentul 48 din Directiva 2014/40/UE) și este în concordanță cu Recomandarea Consiliului UE actualizată în 2024 privind extinderea zonelor fără fum la țigaretele electronice și produsele din tutun încălzit.",
+      "senatForm": {
+        "articleRef": "Articol unic, pct. 1 (art. 3 alin. 1)",
+        "proposalContent": "Corectarea referirii la Legea nr. 349/2002 și reformularea art. 3 alin. (1): „Se interzice fumatul, precum și utilizarea țigaretelor electronice, a dispozitivelor de încălzire a tutunului și a produselor inhalate fără ardere din înlocuitori de tutun, în spațiile publice închise, la locul de muncă, în transportul în comun și la locurile de joacă.”",
+        "argumentation": "Textul inițiatorului indică eronat Legea nr. 340/2002 (act privind medicamentele) și conține o formulare neclară („fumatul, a flacoanelor de reumplere”), vulnerabilă la art. 1 alin. (5) din Constituție. Eliminarea „flacoanelor” și adăugarea verbului „utilizarea” previn sancționarea abuzivă a simplei dețineri și asigură claritatea normei contravenționale.",
+        "otherComments": "Corelați modificarea cu art. 2 (definiții), art. 3 alin. (2) (excepția aeroporturilor) și art. 10 (sancțiuni) din Legea nr. 349/2002. Totodată, includeți un termen tranzitoriu de 30-60 de zile pentru informarea și adaptarea operatorilor HoReCa și a angajatorilor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +174,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:14:53.051Z",
+      "replacedAt": "2026-11-30T20:55:26.913Z",
       "reasons": [
         "reluare"
       ]

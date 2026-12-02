@@ -2,7 +2,7 @@
   "billId": "PL-x 496/2026",
   "slug": "plx-496-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T15:08:46.100Z",
+  "updatedAt": "2026-11-30T17:35:44.810Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "0313af18d7c60540"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Farmaciile și drogheriile se autorizează pe o platformă online, iar cele existente trebuie să se înroleze rapid",
     "summaryTlDr": "Digitalizarea e utilă: statul își ia singur din registre actele pe care le cerea pe hârtie. Capcana e în tranziție. Farmaciile existente au un termen scurt și neclar, normele de aplicare pot veni după expirarea lui, iar cine nu se înrolează la timp pierde de drept contractul cu casa de sănătate.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Sănătate & Educație",
       "IMM & Antreprenori",
-      "Angajați & HR",
-      "Justiție & Drepturi Civile"
+      "Toți cetățenii",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. II alin. (1), (3) și (6) din proiect",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 105021,
+      "sourceEndMarker": "SF-8D7EC0AE",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Digitalizarea autorizării farmaciilor, cu risc de suspendare automată a contractelor CNAS",
+      "verdictShort": "Digitalizarea autorizării farmaciilor prin platforma PNRR este utilă și reduce real birocrația, însă legea conține o capcană procedurală majoră: impune înrolarea obligatorie în 30 de zile lucrătoare înainte chiar să existe normele de aplicare (termen 60 de zile), sub sancțiunea suspendării de drept a contractelor cu CNAS.",
+      "initiatorClaim": "Inițiatorul susține că proiectul elimină dosarele pe hârtie și termenele lungi pentru farmacii și drogherii, operaționalizând platforma informatică MS–STS finanțată prin PNRR (Investiția I3.2, cca. 1 mil. lei) prin preluarea automată a datelor din registrele publice.",
+      "realityCheck": "Pe lângă debirocratizarea reală a depunerii actelor și curățarea autorizațiilor firmelor radiate, textul introduce un calendar imposibil de respectat: legea intră în vigoare în 3 zile, toate unitățile trebuie să finalizeze înrolarea în 30 de zile lucrătoare, dar normele care stabilesc formularele și semnătura electronică au termen 60 de zile. Ratarea înrolării suspendă automat contractele în derulare cu casele de asigurări de sănătate (blocând eliberarea medicamentelor compensate), iar proiectul mai introduce sancțiuni și suspendări de autorizații din interoperabilitate cu proceduri lăsate la ordin de ministru.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Coliziune severă de termene cu efect de blocaj (Art. II alin. 1, 6, Art. IV și Art. V): legea intră în vigoare la 3 zile și obligă toate farmaciile, drogheriile și unitățile sanitare să finalizeze înrolarea în 30 de zile lucrătoare, deși OMS nr. 444/2019 (care stabilește declarațiile și tipul de semnătură electronică) se modifică în 60 de zile; neînrolarea duce la suspendarea de drept a contractelor cu CNAS.",
+        "Control automatizat și suspendarea autorizației cu proceduri delegate la ordin de ministru (Art. 31^1): contravențiile se pot aplica exclusiv pe baza datelor din interoperabilitate (notificare doar în platformă, 10 zile lucrătoare de contestare), iar neconcordanțele neremediate în 30 de zile duc la suspendarea autorizației de funcționare, toate procedurile de contestare și ridicare a suspendării fiind trimise la norme subsecvente.",
+        "Termenele de autorizare pot crește ascuns (Art. 10 alin. 4, 11 și Art. 24): în legea actuală, DSP are 30 de zile de la depunerea dosarului; proiectul mută startul termenului de 30 de zile abia după validarea formularului de către Ministerul Sănătății, fără a fixa un termen legal maxim pentru validarea accesului sau a formularului de către MS.",
+        "Cost nou neclar pentru schița spațiului (Art. 10 alin. 9 lit. b și Art. 24 alin. 5 lit. a): față de legea în vigoare (unde schița era certificată de reprezentantul legal), proiectul impune ca aceasta să fie întocmită și semnată de o „persoană autorizată potrivit legii”, fără a defini ce profesie sau autorizație este cerută.",
+        "Extinderea controlului contravențional și curățarea evidențelor (Art. 22 lit. f–h și Art. 39 alin. 1): DSP primește atribuții de constatare și sancționare contravențională alături de MS și ANMDMR, iar autorizațiile firmelor sau punctelor de lucru radiate ori desființate faptic pot fi anulate."
+      ],
+      "blindSpotsCaught": "Art. II alin. (1) obligă inclusiv „unitățile sanitare” (farmaciile de spital) să se înroleze, dar Art. II alin. (4) lit. a) și alin. (5) impun asocierea fiecărei autorizații cu un punct de lucru activ din evidența ONRC — condiție imposibilă pentru spitalele publice, care nu sunt înregistrate la Registrul Comerțului, expunându-le la procedura de suspendare/anulare. În plus, Art. II alin. (3) face trimitere eronată la „termenul prevăzut la același alineat” (alin. 2, termenul de 5 zile al MS), nu la termenul de 30 de zile din alin. (1), iar la schimbarea firmei unei drogherii (Art. 24 alin. 9) dispare clauza din actualul Art. 24 alin. (8) care permitea funcționarea continuă până la reemiterea autorizației.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de Art. 1 alin. (5) (claritatea și previzibilitatea legii), Art. 45 (libertatea economică), Art. 34 (dreptul la ocrotirea sănătății) și Art. 53 (proporționalitatea restrângerii drepturilor) din Constituție. Impunerea unei obligații cu termen de 30 de zile înainte de adoptarea normelor de aplicare (60 de zile) și sancționarea cu suspendarea de drept a contractelor CNAS — indiferent dacă întârzierea aparține MS, platformei sau registrelor terțe — încalcă securitatea juridică și afectează accesul pacienților la medicamente compensate. De asemenea, delegarea integrală către ordin de ministru a procedurilor de suspendare a autorizației și de contestare a datelor pentru amenzi (Art. 31^1), precum și interogarea continuă a datelor personale (Art. 10 alin. 5) fără garanții privind retenția și responsabilitățile MS/STS în legea primară ridică probleme de calitate a legii și Art. 26 (viața privată).",
+      "euLawNote": "Proiectul servește un obiectiv legitim din PNRR (Regulamentul UE 2021/241, principiul „doar o singură dată”) și nu declanșează obligația de notificare TRIS (Directiva UE 2015/1535), vizând un portal public de autorizare. Mutarea cerinței de normă întreagă de 8 ore pentru farmacistul-șef în Art. 7 și Art. 23 codifică o regulă deja existentă la autorizare, fără a crea bariere noi în sensul Directivei (UE) 2018/958, dar suspendarea automată a contractelor CNAS și a autorizațiilor pentru erori administrative ridică probleme de proporționalitate privind libertatea de stabilire (Art. 49 TFUE). Totodată, trimiterea regulilor privind semnătura electronică exclusiv la norme interne trebuie aliniată expres la Regulamentul eIDAS (UE) 910/2014, iar interogările automate continue ale bazelor DGEP/IGI/ITM (Art. 10 alin. 5, Art. 31^1) necesită garanții explicite GDPR (Regulamentul UE 2016/679) privind rolurile de operator/împuternicit (MS/STS), stocarea și notificarea efectivă.",
+      "senatForm": {
+        "articleRef": "Art. II alin. (1), (5), (6) și Art. V",
+        "proposalContent": "Art. II (1): termenul de înrolare devine 180 de zile de la publicarea normelor (Art. IV), exceptând asocierea ONRC pentru unitățile sanitare publice. Art. II (6): se elimină suspendarea de drept a contractelor CNAS; suspendarea intervine doar după notificare și 30 de zile de remediere. Art. V: legea intră în vigoare la 60 de zile de la publicare.",
+        "argumentation": "Textul actual impune înrolarea în 30 de zile lucrătoare de la intrarea în vigoare (3 zile), deși normele de aplicare au termen de 60 de zile. Farmaciile nu pot respecta o procedură încă nepublicată, iar suspendarea automată a contractelor CNAS ar bloca accesul pacienților la medicamente compensate. În plus, spitalele publice nu au puncte de lucru la ONRC.",
+        "otherComments": "Recomandați și introducerea unui termen maxim (ex. 5-10 zile) pentru validarea accesului și a formularului de către MS (Art. 10 alin. 4 și 11), clarificarea „persoanei autorizate” pentru schița spațiului (Art. 10 alin. 9 lit. b) și reglementarea prin lege, nu prin ordin, a garanțiilor procedurale privind sancțiunile și suspendarea din Art. 31^1."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +179,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T15:08:46.100Z",
+      "replacedAt": "2026-11-30T17:35:44.810Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 20/2026",
   "slug": "plx-20-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:42:34.200Z",
+  "updatedAt": "2026-11-30T23:31:20.324Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -51,8 +51,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 51530,
+      "sourceEndMarker": "SF-D98AA4B6",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Plata cotizațiilor DNSC la două rețele internaționale de securitate cibernetică",
+      "verdictShort": "Un proiect tehnic, benign și necesar, cu un cost bugetar infim (circa 20.000 lei/an), care menține România în rețelele internaționale de răspuns la atacuri cibernetice. Singurele probleme sunt scăpări de redactare și tehnică legislativă ușor de reparat în comisie.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul asigură baza legală pentru plata cotizațiilor anuale ale Directoratului Național de Securitate Cibernetică (DNSC) la organizațiile neguvernamentale FIRST și TF/CSIRT Trusted Introducer, evitând excluderea României din aceste rețele după neplata facturilor din 2024–2025.",
+      "realityCheck": "Legea aprobă în realitate exact aceste două cotizații (2.800 USD/an pentru FIRST și 1.200 EUR/an plus TVA local pentru TI) din bugetul Secretariatului General al Guvernului și permite Guvernului să actualizeze ulterior cuantumurile prin HG. Nu impune nicio taxă, restricție sau obligație cetățenilor sau firmelor, însă are câteva stângăcii de redactare (lipsește un alineat, nu abrogă vechea lege pentru CERT-RO și formulează prea larg delegarea de la Art. 2).",
+      "affectedGroups": [
+        "IT & AI",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 1 stabilește plafoane modeste și transparente (2.800 USD/an și 1.200 EUR/an + TVA), acoperite din bugetul deja aprobat al Secretariatului General al Guvernului (impact estimat: ~19,7 mii lei/an).",
+        "Art. 1 are o eroare vizibilă de numerotare: trece direct de la alin. (2) la alin. (4), fără a exista un alin. (3), iar alin. (4) nu precizează dacă „cursul de schimb” este cel al BNR sau al băncii prin care se face plata.",
+        "Art. 2 are o formulare mai largă decât titlul și Art. 1: autorizează actualizarea prin hotărâre de Guvern a cotizațiilor la „organismele internaționale neguvernamentale la care DNSC este parte”, fără a limita expres delegarea la FIRST și TI.",
+        "Proiectul omite abrogarea Legii nr. 146/2014 (care autoriza aceleași cotizații pentru fostul CERT-RO) și nu conține nicio dispoziție tranzitorie pentru facturile restante din 2024–2025 invocate în Expunerea de motive."
+      ],
+      "blindSpotsCaught": "În textul legii lipsește complet alin. (3) al Art. 1 (numerotarea sare de la (2) la (4)), iar vechea Lege nr. 146/2014 pentru CERT-RO nu este abrogată, creând paralelism legislativ. În plus, deși Expunerea de motive justifică urgența prin facturile deja emise pe 2024–2025, textul nu prevede expres posibilitatea plății restanțelor, ceea ce poate crea blocaje la controlul financiar intern sau al Curții de Conturi.",
+      "constitutionalityNote": "Sursa de finanțare este indicată conform art. 138 alin. (5) din Constituție (bugetul SGG), iar obiectul legii este pe deplin constituțional. Există doar vicii minore de calitate și claritate a legii în sensul art. 1 alin. (5) din Constituție (lipsa alin. (3) la Art. 1, lipsa abrogării Legii nr. 146/2014, neprecizarea cursului BNR și formularea generică a delegării către Guvern la Art. 2), ușor remediabile prin amendamente.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (nu reglementează profesii) și nici a Directivei (UE) 2015/1535 – TRIS (nu instituie reglementări tehnice sau norme pentru servicii ale societății informaționale). Dimpotrivă, susține cooperarea internațională a CSIRT-ului național în linia Directivei NIS2 (UE 2022/2555, transpusă prin OUG nr. 155/2024) și a parteneriatului cu ENISA.",
+      "senatForm": {
+        "articleRef": "Art. 1, Art. 2 și introducere Art. 3",
+        "proposalContent": "La Art. 1, renumerotarea alin. (4) și (5) ca alin. (3) și (4), cu precizarea cursului BNR. La Art. 2, restrângerea actualizării prin HG strict la cotizațiile de la Art. 1. Introducerea unui Art. 3 de abrogare a Legii nr. 146/2014 și, dacă este cazul, o dispoziție tranzitorie pentru facturile restante.",
+        "argumentation": "Proiectul este util securității cibernetice, dar are erori de tehnică legislativă (Legea 24/2000, Art. 1 alin. 5 Constituție): lipsește alin. (3) la Art. 1, nu se abrogă vechea Lege nr. 146/2014 (pentru CERT-RO), iar Art. 2 permite actualizarea prin HG a cotizațiilor către orice ONG fără plafon sau enumerare.",
+        "otherComments": "De verificat în comisie dacă plata facturilor restante din 2024–2025, menționate în Expunerea de motive, necesită o normă tranzitorie expresă pentru a evita blocaje la controlul financiar sau la Curtea de Conturi."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -136,7 +164,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:42:34.200Z",
+      "replacedAt": "2026-11-30T23:31:20.324Z",
       "reasons": [
         "reluare"
       ]

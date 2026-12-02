@@ -2,7 +2,7 @@
   "billId": "PL-x 105/2026",
   "slug": "plx-105-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T16:10:29.812Z",
+  "updatedAt": "2026-11-30T18:42:13.762Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 5.3,
     "riskLevel": "yellow",
     "plainTitle": "Șoferii de marfă nu mai pot fi obligați să încarce sau să descarce camionul",
     "summaryTlDr": "Scopul e legitim: șoferii sunt protejați de munca de hamal impusă. Redactarea e însă grăbită. Excepțiile rămân deschise („fără a se limita la acestea”), legea nu are prag de tonaj, iar amenda minimă de 10.000 lei poate ajunge, după text, și la un client care cere ajutor la o livrare.",
@@ -39,8 +39,8 @@
     "realityCheck": "Legea interzice obligarea oricărui șofer angajat al unui operator de transport rutier să încarce sau să descarce, indiferent de tonaj. Declară nule de drept clauzele contrare, pune obligația pe beneficiar, furnizor sau intermediar și prevede amenzi de 10.000–30.000 lei aplicate de ITM. Excepția pentru transporturile specializate e o listă deschisă și privește doar descărcarea. Textul nu face diferența între un TIR de 40 t și o dubiță de distribuție sau curierat, nici între o firmă și o persoană fizică care primește o livrare. Distribuția și livrările ar putea avea nevoie de un al doilea om pe vehicul.",
     "affectedGroups": [
       "Șoferi & Auto",
-      "Angajați & HR",
       "IMM & Antreprenori",
+      "Angajați & HR",
       "Toți cetățenii"
     ],
     "senatForm": {
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 97534,
+      "sourceEndMarker": "SF-CB9772D4",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Interdicția ca șoferii de marfă să încarce/descarce — intenție legitimă, dar text periculos de vag",
+      "verdictShort": "Legea urmărește o protecție reală a șoferilor de camion, inspirată din Spania și Portugalia, dar forma adoptată tacit de Senat este plină de capcane juridice. Lipsa unui prag de tonaj, omisiunile din excepții și amenda-cadru neconstituțională de până la 30.000 lei riscă să blocheze curieratul, livrările locale și IMM-urile.",
+      "initiatorClaim": "Inițiatorii susțin că vor să protejeze sănătatea șoferilor, timpii de odihnă și siguranța rutieră, eliminând abuzurile prin care conducătorii auto sunt forțați să manipuleze mărfuri în afara fișei postului, după modelul Spaniei și Portugaliei.",
+      "realityCheck": "În lipsa unui prag de tonaj (precum cel de 7,5 tone din Spania, citat chiar în expunerea de motive), interdicția și nulitatea de drept a clauzelor contractuale (Art. 2 și Art. 4) lovesc inclusiv curieratul, livrările urbane și distribuția către magazine mici. În plus, Art. 3 omite operațiunea de „încărcare” din excepții, iar Art. 5 instituie o amendă generică de 10.000–30.000 lei aplicabilă „după caz” chiar și intermediarilor care nu au personal la rampă, cu 90 de zile înainte de apariția normelor metodologice.",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "IMM & Antreprenori",
+        "Angajați & HR"
+      ],
+      "keyFindings": [
+        "Lipsa pragului de tonaj și a excepțiilor pentru curierat/distribuție (Art. 1–2, Art. 4): legea se aplică întregului transport rutier de mărfuri fără limită de masă, declarând nule de drept inclusiv clauzele din contractele de muncă ale șoferilor-livratori, fără dispoziții tranzitorii pentru contractele în derulare.",
+        "Excepție incompletă și imprevizibilă (Art. 3): derogarea pentru transporturile specializate (vrac, combustibili, auto-betoniere, animale vii) menționează doar „descărcarea”, omițând „încărcarea”, și lasă lista deschisă pe baza criteriului subiectiv „impune în mod obiectiv”.",
+        "Contravenție generică și amendă disproporționată (Art. 5): sancționarea în bloc a „încălcării prevederilor prezentei legi” cu 10.000–30.000 lei nu descrie faptele concrete și nu delimitează clar răspunderea între transportator, beneficiar, furnizor și intermediar („după caz”).",
+        "Competențe extinse pentru ITM în zona comercială (Art. 6): inspectorii de muncă primesc dreptul de a cere documente de transport și de a controla beneficiari, furnizori și intermediari, fără corelare cu ISCTR și fără modificarea legii de organizare a Inspecției Muncii.",
+        "Sancțiuni active înainte de norme (Art. 7–8): legea intră în vigoare în 30 de zile de la publicare, dar Ministerul Muncii are 90 de zile de la intrarea în vigoare pentru normele metodologice, lăsând o perioadă de vid normativ sub amenințarea amenzilor."
+      ],
+      "blindSpotsCaught": "Trei vicii subtile, efect al adoptării tacite la Senat (art. 75 alin. 2 teza a III-a): (1) Art. 3 exceptează doar „operațiuni de descărcare”, uitând „încărcarea” interzisă de Art. 2 și Art. 4; (2) decalajul Art. 7 vs. Art. 8 activează amenzile de până la 30.000 lei cu cel puțin 90 de zile înaintea normelor metodologice; (3) modelul spaniol invocat în expunerea de motive vizează vehiculele de peste 7,5 tone, dar acest prag a dispărut complet din textul legii.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate raportat la Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): Art. 5 încriminează contravențional generic „încălcarea prevederilor prezentei legi” fără a individualiza faptele și vinovăția celor patru categorii de actori („după caz”), aspect sancționat constant de CCR; neclaritatea criteriului deschis din Art. 3 agravează viciul. Art. 23 alin. (12) privește strict materia penală, însă exigențele de legalitate se aplică contravențiilor prin Art. 1 alin. (5). Totodată, anularea de drept a clauzelor fără prag de tonaj și fără norme tranzitorii ridică probleme de proporționalitate față de libertatea economică (Art. 45 și Art. 53).",
+      "euLawNote": "Protecția șoferilor și corelarea cu timpii de conducere/odihnă (Regulamentul (CE) nr. 561/2006) sunt compatibile în principiu cu dreptul UE, existând legi similare în Spania și Portugalia. Totuși, lipsa pragului de tonaj, a excepțiilor clare și a corelării cu transportul internațional (Regulamentul (CE) nr. 1072/2009 și Convenția CMR) poate genera restricții disproporționate la libera prestare a serviciilor pe piața internă (Art. 56 TFUE). Directiva (UE) 2018/958 nu este direct incidentă (nu impune bariere noi de acces la o profesie reglementată), iar Directiva (UE) 2015/1535 (TRIS) nu se aplică (nu vizează norme tehnice de produs sau servicii digitale/AI).",
+      "senatForm": {
+        "articleRef": "Art. 2, Art. 3 și Art. 5",
+        "proposalContent": "Limitarea interdicției la vehicule peste 7,5 tone; includerea încărcării și a curieratului/distribuției urbane în excepțiile explicite de la art. 3; reformularea art. 5 prin descrierea exactă a fiecărei fapte contravenționale și a subiectului răspunderii, cu intrarea în vigoare a sancțiunilor după adoptarea normelor metodologice.",
+        "argumentation": "Fără prag de tonaj (ca pragul de 7,5 t din Spania, citat chiar în expunerea de motive), legea blochează curieratul și livrările locale. Art. 3 omite încărcarea și lasă excepțiile vagi. Art. 5 sancționează generic «încălcarea prezentei legi» cu 10.000-30.000 lei, încălcând art. 1 alin. (5) din Constituție privind claritatea legii contravenționale.",
+        "otherComments": "Includeți dispoziții tranzitorii pentru contractele de muncă și de transport în derulare, clarificați excluderea intermediarilor fără prezență fizică la rampă și corelați competențele ITM cu cele ale ISCTR. Evitați aplicarea amenzilor înainte de publicarea normelor metodologice prevăzute la art. 7."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -145,7 +175,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:10:29.812Z",
+      "replacedAt": "2026-11-30T18:42:13.762Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 525/2026",
   "slug": "plx-525-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T19:40:40.874Z",
+  "updatedAt": "2026-11-30T22:43:42.487Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "TVA 9% la locuință: încă două luni pentru cine a dat avans până în august 2025, plus bani înapoi pentru august 2026",
     "summaryTlDr": "Lege de tranziție favorabilă cumpărătorilor. Prelungește TVA 9% până la 30 septembrie 2026 doar pentru cei cu contract de avans dinainte de 1 august 2025 și dă diferența înapoi celor care au plătit cota standard între timp. Expunerea de motive spune că nu costă nimic, dar costul bugetar există, iar prelungirea acoperă și blocurile întârziate, nu doar dosarele blocate de pana ANCPI.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 60309,
+      "sourceEndMarker": "SF-7CD60FFB",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Prelungirea cu 2 luni a termenului pentru locuințe cu TVA 9% după avaria ANCPI",
+      "verdictShort": "O lege reparatorie, echilibrată și necesară, care îi protejează pe cumpărătorii de bună-credință de pierderi de până la 72.000 lei cauzate de blocajul informatic al statului. Singurele puncte slabe țin de mecanismul birocratic de restituire a TVA prin ANAF pentru tranzacțiile prinse în fereastra de tranziție.",
+      "initiatorClaim": "Inițiatorii vor să prelungească cu 60 de zile termenul-limită (de la 31 iulie 2026 la 1 octombrie 2026) pentru cumpărarea de locuințe cu TVA redus de 9%, după ce avaria sistemelor informatice ale ANCPI din 14 iulie 2026 a blocat intabulările și semnarea contractelor la notar.",
+      "realityCheck": "Textul adoptat de Senat nu modifică expres Legea nr. 141/2025, ci creează o reglementare autonomă în doi pași: prelungește cota de 9% până la 30 septembrie 2026 inclusiv pentru antecontractele încheiate până la 1 august 2025 (Art. I) și introduce un mecanism de restituire a diferenței de TVA pentru cei obligați să semneze cu cotă standard între 1 august 2026 și intrarea în vigoare a legii (Art. II). Măsura își atinge scopul benign, dar îi lasă pe cumpărătorii din perioada de vid legislativ cu banii blocați cel puțin până în octombrie 2026, fără un termen legal ferm în care ANAF să facă efectiv plata.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Art. I alin. (1) și (2) mențin integral condițiile restrictive existente (o singură locuință de max. 120 mp utili și 600.000 lei fără TVA, antecontract până la 1 august 2025 și dovada avansului de 20% achitat până la 31 iulie 2025 pentru actele din 3–31 iulie 2025), deci nu deschid portițe pentru speculă.",
+        "Art. II instituie un mecanism util de restituire a diferenței dintre cota standard și 9% pentru achizițiile făcute în intervalul de vid legislativ (1 august 2026 – intrarea în vigoare), inclusiv pentru primăriile care cumpără locuințe cu chirie subvenționată (alin. 4).",
+        "Art. II alin. (5) amână depunerea cererilor de restituire până la 1 octombrie 2026 și deleagă procedura către un ordin al președintelui ANAF (emis în 30 de zile), fără a stabili în lege un termen-limită de plată din partea Fiscului.",
+        "Art. II nu prevede înscrierea în „Registrul achizițiilor de locuințe cu cota redusă de TVA” a persoanelor care obțin restituirea de la ANAF, creând o asimetrie față de obligațiile notarilor de la Art. I alin. (3)."
+      ],
+      "blindSpotsCaught": "Deși Expunerea de Motive susține că se modifică Legea nr. 141/2025 până la 1 octombrie 2026, forma Senatului este o lege de sine stătătoare care fixează „30 septembrie 2026 inclusiv” pentru persoanele fizice (Art. I alin. 1), dar „până la data de 1 octombrie 2026” pentru primării (Art. I alin. 4). În plus, Art. I alin. (3) copiază mecanic obligația notarilor de a verifica și menționa cota redusă inclusiv la autentificarea actelor de „plată în avans”, deși legea se aplică doar antecontractelor deja semnate până la 1 august 2025. Totodată, restituirea directă de către ANAF către cumpărătorul persoană fizică (Art. II) va necesita reguli fiscale clare pentru a nu destabiliza deconturile de TVA ale dezvoltatorilor.",
+      "constitutionalityNote": "Proiectul este în esență constituțional și servește principiului securității juridice și bunei-credințe (cetățenii nu trebuie sancționați fiscal pentru indisponibilitatea sistemului informatic al statului). Nu încalcă neretroactivitatea (Art. 15 alin. 2), deoarece Art. II creează un drept reparatoriu favorabil. Există însă mici carențe de claritate și previzibilitate (Art. 1 alin. 5): lipsa unui termen legal de soluționare a restituirii la Art. II alin. (5), lipsa corelării restituirii cu Registrul TVA și neuniformitatea termenelor între alin. (1) și alin. (4) ale Art. I.",
+      "euLawNote": "Măsura este compatibilă cu Directiva TVA 2006/112/CE (art. 98 și Anexa III pct. 10), care permite cote reduse pentru locuințe în cadrul politicii sociale, fiind limitată strict la 2 luni și la o singură locuință plafonată. Nu intră sub incidența Directivei (UE) 2018/958 (testul de proporționalitate nu se aplică, nefiind reglementat accesul la profesia de notar) și nici sub incidența Directivei (UE) 2015/1535 (TRIS, nevizând reglementări tehnice sau servicii digitale). Nu constituie ajutor de stat ilegal în sensul art. 107 TFUE, fiind aplicabilă general și nediscriminatoriu persoanelor fizice și locuințelor sociale ale primăriilor.",
+      "senatForm": {
+        "articleRef": "Art. II alin. (5)",
+        "proposalContent": "Restituirea sumelor de la alin. (1) și (4) poate fi solicitată de la 1 octombrie 2026 și se efectuează în maximum 45 de zile de la cerere, conform procedurii aprobate prin ordin ANAF în 30 de zile de la intrarea în vigoare. Locuințele pentru care se restituie TVA se înscriu de ANAF în Registrul achizițiilor cu cotă redusă.",
+        "argumentation": "Textul actual nu prevede un termen legal în care ANAF să returneze diferența de TVA, expunând cumpărătorii la blocarea nedeterminată a până la 72.000 lei. De asemenea, neînscrierea în Registrul achizițiilor cu TVA redus a celor care obțin restituirea creează o breșă de control ce poate permite accesarea de două ori a facilității.",
+        "otherComments": "Se recomandă și uniformizarea termenului din Art. I alin. (4) („până la 30 septembrie 2026 inclusiv”, ca la alin. 1) și eliminarea referirilor din Art. I alin. (3) la autentificarea actelor de plată în avans, întrucât facilitatea vizează exclusiv antecontractele încheiate până la 1 august 2025."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +168,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:40:40.874Z",
+      "replacedAt": "2026-11-30T22:43:42.487Z",
       "reasons": [
         "reluare"
       ]

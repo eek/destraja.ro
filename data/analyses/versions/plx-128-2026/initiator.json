@@ -2,7 +2,7 @@
   "billId": "PL-x 128/2026",
   "slug": "plx-128-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:27:52.608Z",
+  "updatedAt": "2026-11-30T18:48:42.046Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,9 +39,9 @@
     "realityCheck": "Legea obligă toate instituțiile civile, centrale și locale, inclusiv școlile și spitalele, să declare în PNIDP orice domeniu, adresă de e-mail, site, aplicație, licență, echipament și proiect IT, cu configurații și dovezi juridice, în 6 luni de la intrarea în vigoare. După termen, resursele nedeclarate nu mai pot fi folosite (art. 7 alin. 3), deși registrele apar treptat, după un calendar stabilit prin norme (art. 6). Munca revine unui angajat existent, fără post nou, care răspunde personal cu amendă de 5.000–10.000 lei. Anexa 1 impune tuturor resurselor publice DNSSEC, MFA, containerizare și interfețe în engleză, fără o sursă de finanțare.",
     "affectedGroups": [
       "IT & AI",
-      "IMM & Antreprenori",
+      "Sănătate & Educație",
       "Angajați & HR",
-      "Sănătate & Educație"
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. 7 alin. (1) și (3)",
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79051,
+      "sourceEndMarker": "SF-F26E2CBC",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Registrul unic al IT-ului de stat: idee necesară, dar cu capcane ce pot bloca instituțiile",
+      "verdictShort": "Legea urmărește un scop legitim și util — inventarierea IT-ului public, reutilizarea software-ului și verificarea site-urilor oficiale pe data.gov.ro —, însă conține termene contradictorii, o interdicție brutală de utilizare a sistemelor neînregistrate și amenzi personale pe definiții vagi care pot paraliza administrația locală.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul aduce ordine, securitate cibernetică (aliniată la NIS2) și transparență în infrastructura digitală fragmentată a statului, fără impact bugetar, reducând risipa prin reutilizarea licențelor și a aplicațiilor finanțate din fonduri publice.",
+      "realityCheck": "Dincolo de inventarierea utilă prin Platforma Națională a Infrastructurii Digitale Publice (PNIDP), legea interzice folosirea oricărei resurse digitale neînregistrate după 6 luni de la intrarea în vigoare (Art. 7 alin. 3), deși platforma se construiește gradual, iar normele apar abia după 60 de zile. Totodată, extinde automat obligațiile NIS2 (OUG 155/2024) asupra tuturor resurselor publice, impune standarde rigide și costisitoare (containerizare, interfețe bilingve, MFA universal) tuturor școlilor, spitalelor și primăriilor, sub sancțiunea amenzilor personale de 5.000–10.000 lei aplicate responsabilului digital sau conducătorului instituției.",
+      "affectedGroups": [
+        "IT & AI",
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Coliziune de termene cu risc de paralizie administrativă (Art. 6 alin. 1, Art. 7 alin. 1 și 3, Art. 26 alin. 2): normele metodologice apar la 60 de zile după intrarea în vigoare, ordinul comun ADR-STS-DNSC la 90 de zile, iar PNIDP se implementează gradual; totuși, la 6 luni de la intrarea în vigoare, orice resursă digitală neînregistrată nu mai poate fi utilizată legal.",
+        "Sancțiuni personale pe noțiuni nedefinite și capcană procedurală (Art. 13 alin. 2 și Art. 25 alin. 1, 6): responsabilul digital sau conducătorul riscă amenzi de 5.000–10.000 lei pentru «duplicarea funcțională a datelor informatice» (termen nedefinit în lege), iar la recidivă în 6 luni se suspendă chiar accesul la PNIDP până la conformare — ceea ce blochează remedierea.",
+        "Extindere tacită a regimului NIS2 (Art. 17 alin. 1): toate resursele digitale publice înregistrate în PNIDP sunt supuse automat OUG nr. 155/2024 (Legea 124/2025), aducând sub obligații grele de securitate cibernetică inclusiv entități locale mici (școli, cămine, primării rurale) aflate în afara pragurilor NIS2.",
+        "Standarde tehnice rigide și impact bugetar nedeclarat (Art. 21 și Anexa nr. 1): deși Expunerea de motive susține «impact bugetar zero», legea obligă toate entitățile publice la virtualizare/containerizare, interfețe în română și engleză, WCAG 2.1 AA, MFA pentru «toți utilizatorii» și backup-uri zilnice/săptămânale în locații separate.",
+        "Elemente pozitive reale (Art. 12 alin. 3, Art. 20, Art. 22): redistribuirea licențelor software neutilizate, partajarea codului sursă finanțat public cu aviz ADR și publicarea datelor pe data.gov.ro cu cod unic persistent ajută concret împotriva risipei și a site-urilor clonă (phishing)."
+      ],
+      "blindSpotsCaught": "Trei chichițe ascunse ies în evidență: (1) Art. 10 alin. (3) interzice înscrierea datelor cu caracter personal în registre, însă Anexa nr. 2 pct. 2 obligă la înregistrarea tuturor «adreselor active» din registrul de email oficiale (care conțin uzual numele funcționarilor — date personale GDPR); (2) Art. 25 alin. (6) creează un blocaj logic (Catch-22) suspendând accesul la PNIDP «până la conformare»; (3) Art. 21 alin. (2) permite ADR să actualizeze anual o «listă» de standarde tehnice obligatorii fără a indica actul normativ sau publicarea în Monitorul Oficial.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de Art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii), coroborat cu exigențele de legalitate a sancțiunilor (Art. 23 alin. 12 aplicat prin analogie contravențiilor): sancționarea «duplicării funcționale» fără definiție legală, contradicția dintre dezvoltarea graduală a PNIDP (Art. 6) și interdicția fixă de la 6 luni (Art. 7 alin. 3), precum și delegarea către ADR a unei «liste» obligatorii fără regim normativ clar (Art. 21 alin. 2). De asemenea, afirmarea «impactului bugetar zero» în pofida costurilor masive impuse autorităților locale, școlilor și spitalelor ridică probleme față de Art. 138 alin. (5) și autonomia financiară locală (Art. 120).",
+      "euLawNote": "Proiectul se aliniază ca intenție la Directiva (UE) 2022/2555 (NIS2), Regulamentul eIDAS, Single Digital Gateway și Actul privind Europa interoperabilă, dar face «gold-plating» prin Art. 17 alin. (1), extinzând OUG 155/2024 la toate entitățile publice fără evaluare de proporționalitate. Există o fricțiune directă cu GDPR (Reg. 2016/679) între Art. 10 alin. (3) și Anexa nr. 2 pct. 2 (adrese email active). Directiva (UE) 2018/958 nu este incidentă (responsabilul digital e o funcție internă, nu profesie reglementată), iar notificarea TRIS (Directiva 2015/1535) nu vizează organizarea internă a administrației, însă impunerea prin lege a unor cerințe tehnologice rigide (containerizare obligatorie) afectează neutralitatea tehnologică în achizițiile publice (Directiva 2014/24/UE).",
+      "senatForm": {
+        "articleRef": "Art. 7 alin. (1), (3) și Art. 25 alin. (1), (6)",
+        "proposalContent": "La art. 7 alin. (1), termenul de 6 luni curge de la operaționalizarea fiecărui registru PNIDP. Art. 7 alin. (3) se abrogă (neînregistrarea nu blochează serviciile publice, ci atrage măsuri de remediere). La art. 25 alin. (1) se elimină trimiterea la art. 13 alin. (2), iar art. 25 alin. (6) se abrogă.",
+        "argumentation": "Art. 6(1) prevede dezvoltarea graduală a PNIDP, iar normele apar la 60 zile de la intrarea în vigoare; interdicția din art. 7(3) riscă blocarea școlilor, spitalelor și primăriilor. «Duplicarea funcțională» e nedefinită (art. 1(5) Constituție), iar suspendarea accesului PNIDP din art. 25(6) blochează tocmai conformarea.",
+        "otherComments": "Clarificați art. 17(1) pentru a nu extinde automat obligațiile NIS2 (OUG 155/2024) la entități locale mici. Eliminați din Anexa 1 cerințe rigide în lege (containerizare obligatorie, engleză pe orice portal local) și armonizați Anexa 2 (adrese email active) cu interdicția datelor personale din art. 10(3)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -149,7 +180,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:27:52.608Z",
+      "replacedAt": "2026-11-30T18:48:42.046Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "Pl-x 74/2026",
   "slug": "plx-74-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T16:04:21.882Z",
+  "updatedAt": "2026-11-30T18:36:21.095Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Institutul Revoluției din 1989 devine agenție sub controlul Parlamentului",
     "summaryTlDr": "Reorganizarea are un scop declarat rezonabil: mai puțini bani pe administrație, mai multă cercetare și educație. Textul are însă termene care se contrazic și o dată de pornire fixă, probabil depășită, așa că Institutul s-ar putea desființa înainte să existe conducerea, regulamentul și evaluarea personalului Agenției. Impactul asupra cetățenilor e mic, dar riscul pentru angajați și pentru independența cercetării e real.",
@@ -39,8 +39,8 @@
     "realityCheck": "Legea mută instituția sub controlul unei comisii parlamentare comune care încă nu există. Parlamentul numește și revocă președintele și aprobă ROF-ul și organigrama, dar finanțarea rămâne în bugetul Guvernului, prin SGG. Personalul actual e preluat doar dacă trece o evaluare ale cărei criterii nu sunt în lege, iar reducerea de posturi promisă în expunere nu apare în text, fiindcă numărul de posturi e lăsat pe seama ROF. Calendarul tranziției e incoerent: pornirea e legată de legea bugetului pe 2026, ROF-ul trebuie scris, avizat și aprobat în aceleași 60 de zile, iar numirea președintelui nu are niciun termen.",
     "affectedGroups": [
       "Angajați & HR",
-      "Justiție & Drepturi Civile",
       "Sănătate & Educație",
+      "Justiție & Drepturi Civile",
       "Toți cetățenii"
     ],
     "senatForm": {
@@ -53,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 73581,
+      "sourceEndMarker": "SF-B0C3E6E9",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Transformarea Institutului Revoluției în Agenție de Memorie: intenție de reformă, dar plină de blocaje juridice",
+      "verdictShort": "Proiectul (respins la Camera Deputaților) nu introduce taxe sau restricții pentru cetățeni și firme, dar conține contradicții bugetare, constituționale și procedurale majore care l-ar face practic inaplicabil.",
+      "initiatorClaim": "Inițiatorul susține în Expunerea de motive că transformarea Institutului Revoluției în Agenția pentru Memoria Revoluției va eficientiza cheltuielile bugetare, va reduce aparatul administrativ și va moderniza cercetarea și educația istorică după modele europene.",
+      "realityCheck": "În realitate, legea nu impune niciun plafon maxim de posturi și nicio reducere reală a costurilor (lăsând schema de personal la latitudinea unui viitor ROF). În plus, creează un blocaj bugetar prin combinarea finanțării prin bugetul SGG cu calitatea de ordonator principal de credite, greșește chiar denumirea institutului pe care îl reorganizează și nu prevede proceduri funcționale pentru desemnarea Consiliului Științific sau evaluarea angajaților.",
+      "affectedGroups": [
+        "Angajați & HR",
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Contradicție bugetară majoră (Art. 5, Art. 7 alin. 4, Art. 15–16): Agenția este declarată autonomă sub control parlamentar, dar finanțată prin bugetul Secretariatului General al Guvernului (SGG), deși președintele ei este desemnat «ordonator principal de credite», incompatibil cu Legea finanțelor publice nr. 500/2002.",
+        "Denumirea greșită a instituției reorganizate și termene contradictorii (Art. 1, Art. 11, Art. 25–29): textul vizează «Institutul pentru Studierea Revoluției Române», deși Legea nr. 556/2004 a înființat «Institutul Revoluției Române»; totodată, ROF are trei termene diferite (60 de zile de la numirea președintelui, 60 de zile de la intrarea în vigoare pentru elaborare, respectiv pentru aprobare), iar pornirea Agenției este legată de intrarea în vigoare a bugetului pe 2026.",
+        "Proceduri inaplicabile și criterii vagi (Art. 7 alin. 6 lit. d, Art. 20 alin. 2, Art. 25): nu se stabilește cum își desemnează cei câte 2 membri zecile de universități publice acreditate și asociații de revoluționari, evaluarea personalului (care decide concedierea) este delegată integral unui act subsecvent (ROF), iar președintele poate fi revocat pe un criteriu subiectiv («afectarea reputației instituției»)."
+      ],
+      "blindSpotsCaught": "Expunerea de motive afirmă că legea interzice expres activitățile comerciale generatoare de profit și reduce numărul de posturi, însă nici interdicția (la Art. 17), nici plafonul de posturi (la Art. 10) nu apar în textul legii. De asemenea, Art. 3 pct. 1 îngustează prin lege definiția Revoluției strict la 16–25 decembrie 1989, iar Art. 25 alin. (3) face trimitere la «funcționari publici», contrazicând Art. 9 alin. (1) care prevede exclusiv personal contractual.",
+      "constitutionalityNote": "Proiectul ridică vulnerabilități serioase pe Art. 1 alin. (5) din Constituție (calitatea, claritatea și previzibilitatea legii) din cauza contradicțiilor bugetare, termenelor suprapuse, denumirii incorecte a instituției și lipsei criteriilor legale pentru evaluarea personalului (Art. 41) sau revocarea președintelui. În plus, stabilirea prin lege a componenței și atribuțiilor unei comisii parlamentare permanente comune (Art. 3 pct. 5, Art. 14) contravine autonomiei regulamentare a Parlamentului (Art. 64), iar Expunerea de motive invocă eronat art. 73 alin. (3) lit. t) în locul art. 117 alin. (3) pentru înființarea unei autorități autonome prin lege organică.",
+      "euLawNote": "Proiectul vizează exclusiv organizarea internă a unei instituții publice de memorie și cercetare istorică și nu are incidență directă asupra pieței unice. Nu reglementează profesii reglementate în sensul Directivei (UE) 2018/958 (testul de proporționalitate) și nu introduce norme tehnice privind servicii digitale sau AI care să necesite notificare conform Directivei (UE) 2015/1535 (TRIS); achizițiile publice și protecția datelor trimit generic la legislația în vigoare.",
+      "senatForm": {
+        "articleRef": "Art. 15 alin. (1) și Art. 16 alin. (1)-(2)",
+        "proposalContent": "La Art. 15 alin. (1) se elimină sintagma «prin bugetul Secretariatului General al Guvernului» dacă președintele rămâne ordonator principal de credite (Art. 16 alin. 1), iar la Art. 16 alin. (2) proiectul de buget se transmite direct Ministerului Finanțelor; alternativ, finanțarea prin SGG implică statut de ordonator secundar/terțiar.",
+        "argumentation": "Potrivit Legii nr. 500/2002 privind finanțele publice, o instituție finanțată prin bugetul altei autorități (SGG) nu poate avea ordonator principal de credite propriu. Contradicția dintre Art. 5, Art. 15 și Art. 16 încalcă art. 1 alin. (5) din Constituție privind claritatea legii și creează blocaj bugetar, afectând autonomia sub control parlamentar.",
+        "otherComments": "Corectați și denumirea instituției reorganizate (Legea 556/2004 a înființat «Institutul Revoluției Române din Decembrie 1989»), stabiliți procedura de selecție pentru Art. 20 alin. (2) lit. b)-c), corelați termenele contradictorii ale ROF (Art. 11, 26, 29) cu Art. 27 și includeți în lege criteriile de evaluare a personalului (Art. 25)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -150,7 +178,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T16:04:21.882Z",
+      "replacedAt": "2026-11-30T18:36:21.095Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 296/2026",
   "slug": "plx-296-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T18:06:05.745Z",
+  "updatedAt": "2026-11-30T20:41:40.935Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -40,6 +40,7 @@
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "Justiție & Drepturi Civile",
+      "Toți cetățenii",
       "IMM & Antreprenori"
     ],
     "senatForm": {
@@ -52,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 80565,
+      "sourceEndMarker": "SF-6418C23E",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Programul „Lift pentru viață”: lifturi finanțate public în blocuri fără ascensor, cu derogări de urbanism și cadastru",
+      "verdictShort": "Scopul social este real și util, iar înscrierea asociațiilor de proprietari rămâne voluntară, dar textul adoptat de Senat are necorelări majore de prag, o derogare riscantă de la verificarea cadastrului/cărții funciare și finanțare incertă pentru etapa extinsă.",
+      "initiatorClaim": "Inițiatorii susțin că instituie un program național (începând cu un pilot de 100 de blocuri și extins apoi prin fonduri UE 2028–2034) pentru a monta lifturi, rampe și platforme în cele circa 88.000 de blocuri vechi fără ascensor, redând autonomia persoanelor vârstnice și cu dizabilități.",
+      "realityCheck": "Legea lansează un proiect-pilot finanțat de MDLPA și executat de primării (fără CNI și fără distribuția pe județe promisă în expunerea de motive), iar extinderea națională depinde de o linie de finanțare europeană 2028–2034 încă neaprobată. În plan juridic, primăria devine proprietara liftului montat pe terenul adiacent (sau în pilot), dar asociația de proprietari suportă integral cheltuielile de exploatare, întreținere și revizie, iar autorizația de construire se poate emite fără titlu de proprietate, plan cadastral și extras de carte funciară. În plus, legea permite util integrarea lifturilor în lucrările de consolidare seismică (Legea 212/2022) și reabilitare termică (OUG 18/2009), cu scutire de taxe de autorizare.",
+      "affectedGroups": [
+        "Proprietari & Imobiliare",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Derogare riscantă de la Legea nr. 50/1991 (Art. 13 alin. 2): autorizația de construire pe părțile comune și pe domeniul public adiacent se emite fără titlu asupra imobilului, fără extras de plan cadastral și fără extras de carte funciară, creând riscul suprapunerii cu terenuri private vecine sau rețele edilitare.",
+        "Necorelare gravă între aria programului și derogarea de urbanism (Art. 1 alin. 2 vs. Art. 14): programul vizează condominii cu „3 sau mai multe niveluri supraterane” (de la P+2 în sus, fără limita anului 1989 din fișa inițială), dar noul alin. (5) introdus în art. 2 din Legea nr. 50/1991 exceptează de la documentația de urbanism (PUZ/PUD) doar condominiile existente cu „mai mult de 3 etaje supraterane” (P+4 în sus), excluzând exact blocurile P+2 și P+3.",
+        "Proprietate publică, dar costuri private și fiscalitate neclară (Art. 12): în pilot și pe terenul adiacent, liftul aparține primăriei (asociația primește doar folosința), însă toate cheltuielile de exploatare, întreținere și revizie cad în sarcina proprietarilor conform art. 75 din Legea 196/2018; textul nu clarifică cine plătește reparațiile capitale, cine deține liftul interior în etapa a doua și dacă actualizarea evidențelor fiscale (alin. 5) majorează impozitul locatarilor.",
+        "Criterii de selecție imprecise și finanțare neacoperită (Art. 4, Art. 5, Art. 10): proiectul-pilot merge pe principiul „primul venit, primul servit”, prioritizat printr-un prag îndeplinit de aproape orice bloc („cel puțin o persoană vârstnică” la etaj, fără ierarhie față de persoanele cu dizabilități locomotorii), iar etapa a doua se bazează pe viitoare demersuri ale MIPE pentru bugetul UE 2028–2034.",
+        "Măsuri pozitive de corelare (Art. 13 alin. 1, Art. 15, Art. 16): lucrările sunt scutite de taxele de autorizare din Codul fiscal și pot fi integrate direct în programele de consolidare seismică (noul art. 7¹ din Legea 212/2022) și reabilitare termică (noul art. 4² din OUG 18/2009)."
+      ],
+      "blindSpotsCaught": "Cea mai subtilă capcană tehnică este ruptura dintre Art. 1 alin. (2) („3 sau mai multe niveluri supraterane”) și Art. 14 („mai mult de 3 etaje supraterane” la noul art. 2 alin. 5 din Legea 50/1991): blocurile P+3 (4 niveluri, dar 3 etaje) și P+2 intră în program, dar nu beneficiază de exceptarea de la PUZ/PUD. De asemenea, în timp ce art. 2 alin. (4) lit. a¹ din Legea 50/1991 exclude expres zonele construite protejate de la derogări fără urbanism, noul alin. (5) nu include o asemenea rezervă expresă (deși Legea 422/2001 rămâne aplicabilă ca lege specială), iar Art. 12 alin. (5) deschide neclar ușa recalculării impozitelor locale după montarea unui bun aflat în proprietatea primăriei.",
+      "constitutionalityNote": "Există trei vulnerabilități constituționale moderate: (1) Art. 138 alin. (5) – programul-pilot obligă bugetul de stat (MDLPA) la finanțare în 18 luni și impune primăriilor inventarierea în 6 luni fără a indica sursa concretă de finanțare în lege; (2) Art. 44 (dreptul de proprietate privată) – emiterea autorizației de construire pe terenul „adiacent” fără extras de plan cadastral și extras CF (Art. 13 alin. 2) poate afecta terenuri private învecinate fără verificare juridică prealabilă; (3) Art. 1 alin. (5) (calitatea și previzibilitatea legii) – necorelarea „3 niveluri” vs. „peste 3 etaje”, lipsa ierarhiei criteriilor din Art. 5 și absența regimului juridic al reparațiilor capitale și al proprietății lifturilor interioare în etapa a doua.",
+      "euLawNote": "Proiectul nu încalcă dreptul UE: nu reglementează accesul la profesii (Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă) și nu vizează servicii ale societății informaționale sau AI (Directiva (UE) 2015/1535 – TRIS nu este incidentă). Sprijinul este aliniat Convenției ONU privind drepturile persoanelor cu dizabilități (ratificată de UE și România), iar finanțarea destinată asociațiilor de proprietari fără scop lucrativ nu ridică probleme de ajutor de stat. Totuși, contractarea proiectării „pe grupări de condominii” (Art. 8 alin. 3) trebuie aplicată cu respectarea regulilor de achiziții publice (Directiva 2014/24/UE / Legea 98/2016) pentru a nu restrânge artificial participarea IMM-urilor prin loturi supradimensionate.",
+      "senatForm": {
+        "articleRef": "Art. 13 alin. (2)",
+        "proposalContent": "Pentru lucrările pe părțile comune și/sau pe domeniul public adiacent condominiului, autorizația de construire se emite fără titlul individual de proprietate al locatarilor, dar pe baza extrasului de plan cadastral și a adeverinței UAT privind apartenența terenului adiacent la domeniul public, pentru a evita suprapunerea cu terenuri private.",
+        "argumentation": "Eliminarea completă a planului cadastral și a verificării cărții funciare riscă ocuparea fără drept a unor terenuri private vecine sau retrocedate și încălcarea art. 44 din Constituție. Verificarea statutului juridic al terenului de către UAT protejează proprietarii și previne blocarea lucrărilor în litigii ulterioare.",
+        "otherComments": "Corelați pragul din Art. 14 („mai mult de 3 etaje supraterane”) cu Art. 1 („3 sau mai multe niveluri supraterane”), altfel blocurile P+2 și P+3 pierd scutirea de PUZ. Clarificați în Art. 12 cine suportă reparațiile capitale ale liftului aflat în proprietatea primăriei și dacă alin. (5) majorează impozitul locatarilor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +177,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:06:05.745Z",
+      "replacedAt": "2026-11-30T20:41:40.935Z",
       "reasons": [
         "metoda"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 448/2026",
   "slug": "plx-448-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T17:01:06.529Z",
+  "updatedAt": "2026-11-30T19:33:36.201Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,8 +31,8 @@
     "key": "a14869b56cb36fe6"
   },
   "consensus": {
-    "riskScore": 3.5,
-    "riskLevel": "green",
+    "riskScore": 4,
+    "riskLevel": "yellow",
     "plainTitle": "Agresarea personalului medical, pedepsită mai aspru și în clinicile private",
     "summaryTlDr": "Lege utilă și deja în vigoare (Legea nr. 166/2026). Extinde protecția penală specială la medicii, asistentele și restul personalului din clinicile private și din cabinete. Pedepsele sunt însă prost calibrate: mai aspre decât ultrajul contra unui polițist pentru o îmbrâncire, mai blânde decât Codul penal pentru vătămarea intenționată sau omorul calificat.",
     "initiatorClaim": "Inițiatorii spun că agresiunile asupra personalului medico-sanitar sunt tot mai dese. Spun și că protecția penală diferă după cum unitatea e publică sau privată, așa că vor ca tot personalul medical, auxiliar și nemedical să fie protejat la fel, «ca polițiștii, militarii sau personalul silvic».",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Sănătate & Educație",
       "Justiție & Drepturi Civile",
-      "Angajați & HR",
-      "IMM & Antreprenori"
+      "Toți cetățenii",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. 652 alin. (2) și (4) din Legea nr. 95/2006",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 85392,
+      "sourceEndMarker": "SF-9E5F0AFD",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Protecție penală tip ultraj extinsă și la personalul nemedical din clinici private, cu erori de corelare a pedepselor",
+      "verdictShort": "Intenția de a proteja cadrele medicale și auxiliare din spitale publice și private este legitimă, dar textul adoptat (devenit deja Legea nr. 166/2026) suferă de defecte serioase de tehnică penală. Include nejustificat personalul nemedical din orice unitate privată și conține paradoxuri de pedeapsă, inclusiv o limită minimă mai mică decât în Codul penal.",
+      "initiatorClaim": "Inițiatorii susțin că vor să protejeze uniform personalul medical și auxiliar (medici, asistente, infirmieri, brancardieri) împotriva agresiunilor, indiferent dacă lucrează în unități publice sau private, prin transpunerea regimului infracțiunii de ultraj.",
+      "realityCheck": "Dincolo de personalul medical și auxiliar sanitar, art. 652 alin. (1) introduce pe tăcute și «personalul nemedical» din unități publice sau private (recepționeri, contabili, IT, administrativ, curățenie), fără nicio justificare în expunerea de motive. În plus, legea nu transpune mecanismul ultrajului (majorarea cu o treime a pedepselor), ci fixează pedepse autonome prost corelate cu Codul penal: la loviri cauzatoare de moarte (alin. 4) scade minimul sub dreptul comun (5 ani față de 6 ani la art. 195 C. pen.), iar la vătămarea corporală (alin. 3) copiază exact pedeapsa obișnuită (2-7 ani). Textul evaluat este deja în vigoare, proiectul fiind promulgat ca Legea nr. 166/2026 din 8 august 2026.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Extindere nejustificată la «personalul nemedical» (art. 652 alin. 1): deși expunerea de motive vizează doar cadrele medicale și personalul auxiliar implicat în actul medical, textul legal acordă protecție penală specială și angajaților nemedicali din clinici private (recepție, contabilitate, IT, administrativ), inclusiv cu închisoare obligatorie de la 1 la 5 ani fără alternativă de amendă pentru o simplă lovire sau îmbrâncire (alin. 2), urmărită din oficiu.",
+        "Paradox penal la art. 652 alin. (4) și (3): deși scopul declarat este sancționarea mai severă, lovirile sau vătămările cauzatoare de moarte primesc 5-15 ani închisoare — cu o limită minimă mai blândă decât dreptul comun din art. 195 Cod penal (6-12 ani) — iar vătămarea corporală (alin. 3) are 2-7 ani, identic cu art. 194 alin. (1) Cod penal și mai blând decât forma agravată de la art. 194 alin. (2) (3-10 ani).",
+        "Formulare defectuoasă pentru membrii de familie (art. 652 alin. 6): spre deosebire de ultrajul din art. 257 alin. (2) Cod penal, textul nu cere ca fapta asupra unui membru de familie să fie comisă «în scop de intimidare sau de răzbunare, în legătură cu exercitarea atribuțiilor de serviciu», ci trimite mecanic la «condițiile alin. (1)-(5)» (care presupun exercitarea funcțiunii de către victimă).",
+        "Premisă juridică inexactă în expunerea de motive: inițiatorii afirmă eronat că Decizia ÎCCJ nr. 26/2014 ar fi permis încadrarea agresiunilor asupra medicilor din spitalele de stat ca ultraj (art. 257 C. pen.); în realitate, acea decizie viza calitatea de funcționar public (art. 175 C. pen., relevantă pentru corupție), nu exercițiul autorității de stat cerut de infracțiunea de ultraj."
+      ],
+      "blindSpotsCaught": "Art. 652 alin. (5) sancționează omorul cu închisoare de la 15 la 25 de ani, fără alternativa detențiunii pe viață și fără trimitere la art. 189 Cod penal (omorul calificat), ceea ce poate genera controverse judiciare privind încadrarea atunci când fapta este comisă cu premeditare ori cruzimi. Totodată, pe baza textului consolidat de pe legislatie.just.ro, proiectul a fost deja adoptat identic și a intrat în vigoare ca Legea nr. 166/2026 la 8 august 2026.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de art. 1 alin. (5) (calitatea și coerența legii) și art. 23 alin. (12) din Constituție (legalitatea și previzibilitatea incriminării): noțiunea de «personal nemedical» aflat «în exercițiul funcțiunii» într-o unitate privată «indiferent de forma de exercitare a profesiei» este imprecisă, alin. (6) este redactat defectuos fără cerința scopului de intimidare/răzbunare, iar limitele de pedeapsă sunt necorelate cu Codul penal. Extinderea unui regim penal privilegiat la personalul administrativ din firme private ridică și întrebări de proporționalitate sub art. 16 alin. (1) (egalitatea în fața legii). Procedura de lege organică (art. 76 alin. 1 raportat la art. 73 alin. 3 lit. h) a fost respectată.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 privind testul de proporționalitate (nu restricționează accesul la profesii reglementate) și nici sub incidența Directivei (UE) 2015/1535 (TRIS), nevizând standarde tehnice, servicii digitale sau AI. Politica penală internă privind protecția personalului medical ține de competența națională, cu respectarea standardelor CEDO (art. 7) privind claritatea și previzibilitatea legii penale.",
+      "senatForm": {
+        "articleRef": "Articol unic (Art. 652 alin. 1, 3, 4 și 6)",
+        "proposalContent": "Eliminarea «personalului nemedical» din alin. (1); corelarea pedepselor de la alin. (3)-(5) cu Codul penal prin majorarea cu o treime a limitelor speciale (după modelul art. 257 C. pen.) și completarea alin. (6) cu cerința ca fapta asupra membrului de familie să fie comisă în scop de intimidare sau răzbunare, în legătură cu actul medical.",
+        "argumentation": "Expunerea de motive nu justifică includerea personalului nemedical. Forma actuală încalcă previzibilitatea legii penale (art. 1 alin. 5 și art. 23 alin. 12 Constituție): alin. (4) scade minimul sub Codul penal (5 vs. 6 ani la art. 195), alin. (3) nu agravează pedeapsa (2-7 ani), iar alin. (6) omite scopul de intimidare/răzbunare.",
+        "otherComments": "Deși proiectul a devenit deja Legea nr. 166/2026 (în vigoare din 8 august 2026), aceste vicii de tehnică penală și necorelări cu Codul penal impun o intervenție legislativă corectivă rapidă, pentru a evita excepții de neconstituționalitate și practică judiciară neunitară."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -143,7 +172,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:01:06.529Z",
+      "replacedAt": "2026-11-30T19:33:36.201Z",
       "reasons": [
         "reluare"
       ]

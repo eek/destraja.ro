@@ -2,7 +2,7 @@
   "billId": "PL-x 647/2026",
   "slug": "plx-647-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:53:50.263Z",
+  "updatedAt": "2026-11-30T21:47:06.508Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,16 +31,16 @@
     "key": "c82bf2dee9dea0ed"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Panourile publicitare, permise explicit pe terenurile agricole din afara localităților",
     "summaryTlDr": "Corecție tehnică cu risc mic, utilă firmelor de publicitate și proprietarilor de teren agricol de lângă drumuri. Problema e alta: garanțiile promise de inițiatori (doar scoatere temporară, doar suprafața de la sol, redarea terenului) nu apar în textul legii.",
     "initiatorClaim": "Inițiatorii spun că direcțiile agricole județene refuză scoaterea din circuitul agricol pentru panouri publicitare în extravilan, deși Legea nr. 185/2013 și OG nr. 43/1997 permit amplasarea lor acolo. Motivul invocat este că art. 92 alin. (2) din Legea fondului funciar nu le menționează. Vor să corecteze această necorelare.",
     "realityCheck": "Articolul unic adaugă mijloacele de publicitate autorizate potrivit Legii nr. 185/2013 la lit. i), lângă antene și drumuri. Le face astfel obiective permise explicit pe terenurile agricole din extravilan de clasa III–V, în condițiile deja existente: autorizație de construire și aprobarea scoaterii definitive sau temporare din circuitul agricol. Limitările anunțate în expunerea de motive nu sunt preluate în text. Scoaterea poate fi și definitivă, nu există plafon de suprafață sau număr de panouri pe amplasament și nicio obligație specială de redare a terenului. Efectul practic previzibil: mai multe panouri de-a lungul drumurilor prin câmp, pe arabil, pășuni, vii și livezi, cu impact peisagistic și asupra atenției șoferilor. Acest impact rămâne reglementat doar prin Legea nr. 185/2013 și OG nr. 43/1997, pe care proiectul nu le modifică.",
     "affectedGroups": [
-      "IMM & Antreprenori",
-      "Proprietari & Imobiliare",
       "Agricultură & Mediu",
+      "Proprietari & Imobiliare",
+      "IMM & Antreprenori",
       "Șoferi & Auto"
     ],
     "senatForm": {
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 81095,
+      "sourceEndMarker": "SF-516320E2",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Panouri publicitare pe terenurile agricole din extravilan, cu portiță pentru scoaterea definitivă din circuitul agricol",
+      "verdictShort": "Intenția de a corela Legea fondului funciar cu legislația publicității este rezonabilă, dar textul legii nu include niciuna dintre limitele promise în expunerea de motive. În forma actuală, proiectul permite scoaterea definitivă din circuitul agricol, fără plafon de suprafață, inclusiv a terenurilor cu îmbunătățiri funciare.",
+      "initiatorClaim": "Inițiatorii susțin că vor să elimine un blocaj administrativ și refuzurile direcțiilor agricole județene, permițând amplasarea panourilor publicitare în extravilan doar temporar, strict pe suprafața ocupată la sol și cu obligația redării terenului în circuitul agricol.",
+      "realityCheck": "În realitate, art. 92 alin. (2) lit. i) din Legea nr. 18/1991 intră sub incidența părții introductive a alin. (2), care permite atât scoaterea temporară, cât și scoaterea DEFINITIVĂ din circuitul agricol, fără nicio limită de suprafață și fără obligația redării terenului în caz de scoatere definitivă. Mai mult, excepția se aplică și terenurilor amenajate cu lucrări de îmbunătățiri funciare (de ex. irigații sau desecări), unde amplasarea unui panou comercial poate fragmenta exploatarea agricolă.",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Proprietari & Imobiliare",
+        "IMM & Antreprenori",
+        "Șoferi & Auto"
+      ],
+      "keyFindings": [
+        "Discrepanță majoră între expunerea de motive și articolul unic: deși motivarea promite „doar scoatere temporară”, „doar suprafața efectiv ocupată la sol” și „obligația redării în circuitul agricol”, textul introdus la art. 92 alin. (2) lit. i) nu conține niciuna dintre aceste condiții, aplicându-se regula generală din alin. (2) care permite scoaterea definitivă.",
+        "Lipsa unui plafon de suprafață și expunerea terenurilor cu îmbunătățiri funciare: spre deosebire de alte excepții din art. 92 alin. (2) (de ex. lit. j), plafonată la 50 ha), pentru mijloacele de publicitate nu se stabilește o suprafață maximă, iar amplasarea rămâne posibilă și pe terenuri agricole amenajate cu lucrări de îmbunătățiri funciare.",
+        "Stimulent invers creat de durata scurtă a scoaterii temporare: întrucât scoaterea temporară din circuitul agricol are durată limitată (prelungibilă cu cel mult 2 ani), iar structurile publicitare au durate comerciale mai lungi, beneficiarii vor fi încurajați să ceară direct scoaterea definitivă din circuitul agricol.",
+        "Risc procedural la adoptare: formula de atestare din proiect trimite la art. 76 alin. (2) din Constituție (lege ordinară), deși proiectul modifică Legea fondului funciar nr. 18/1991 în materia regimului de folosință a terenurilor agricole, modificată tradițional prin lege organică (art. 76 alin. (1))."
+      ],
+      "blindSpotsCaught": "Chichița ascunsă este combinarea formulării generale din partea introductivă a art. 92 alin. (2) („scoaterii definitive sau temporare”) cu lipsa oricărei restricții în lit. i): pentru că scoaterea temporară este limitată ca durată (prelungibilă cu încă 2 ani), panourile publicitare ar putea fi folosite legal ca pretext pentru a scoate definitiv din circuitul agricol parcele extravilane situate la șosea, chiar mai mari decât amprenta panoului. În plus, deși expunerea de motive cere adoptarea în procedură de urgență, proiectul parcurge în fapt procedura obișnuită.",
+      "constitutionalityNote": "Două vulnerabilități principale: (1) Procedura de adoptare — proiectul prevede adoptarea ca lege ordinară (art. 76 alin. (2)), deși modifică art. 92 din Legea nr. 18/1991, care vizează regimul juridic al proprietății funciare și restricțiile privind destinația terenurilor agricole (domeniu conex art. 73 alin. (3) lit. m) și art. 76 alin. (1) din Constituție); (2) Calitatea și previzibilitatea legii (art. 1 alin. (5)) — trimiterea generică la „mijloace de publicitate” (categorie largă în Legea nr. 185/2013, care include și mijloace nepermanente) fără a delimita tipurile eligibile, suprafața și caracterul temporar poate genera practici administrative divergente la direcțiile agricole.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (nu vizează profesii reglementate) și nu necesită notificare TRIS conform Directivei (UE) 2015/1535 (nu reglementează standarde tehnice de produs sau servicii ale societății informaționale). Pe piața internă, măsura nu creează monopoluri, ci elimină un obstacol administrativ pentru piața de publicitate outdoor; totuși, lipsa unei limite de suprafață și permiterea scoaterii definitive a terenurilor agricole (inclusiv irigate) pot afecta eligibilitatea parcelelor pentru subvențiile PAC/APIA și obiectivele UE de protecție a solului agricol.",
+      "senatForm": {
+        "articleRef": "Art. unic (art. 92 alin. (2) lit. i)",
+        "proposalContent": "Introducerea lit. k) la art. 92 alin. (2): „k) mijloace de publicitate autorizate potrivit Legii nr. 185/2013, cu respectarea OG nr. 43/1997, doar prin scoatere temporară din circuitul agricol, strict pentru amprenta la sol (max. 50 mp), fără afectarea terenurilor cu îmbunătățiri funciare și cu obligația redării în circuitul agricol.”",
+        "argumentation": "Expunerea de motive promite scoatere doar temporară, strict pe amprenta la sol și redare în circuitul agricol, însă textul legii permite scoaterea definitivă, fără plafon de suprafață, chiar pe terenuri cu îmbunătățiri funciare. Amendamentul previne folosirea panourilor ca portiță pentru scoaterea definitivă a terenurilor agricole.",
+        "otherComments": "Verificați caracterul legii (organică cf. art. 76 alin. 1 vs ordinară cf. alin. 2 Constituție), deoarece modifică regimul funciar din Legea nr. 18/1991. Corelați și durata scoaterii temporare din circuitul agricol (prelungibilă cu cel mult 2 ani) cu durata autorizării din Legea nr. 185/2013, pentru a evita noi blocaje în practică."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -144,7 +174,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:53:50.263Z",
+      "replacedAt": "2026-11-30T21:47:06.508Z",
       "reasons": [
         "reluare"
       ]

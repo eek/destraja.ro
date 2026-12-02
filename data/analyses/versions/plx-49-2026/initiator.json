@@ -2,7 +2,7 @@
   "billId": "Pl-x 49/2026",
   "slug": "plx-49-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:50:21.983Z",
+  "updatedAt": "2026-11-30T20:29:18.054Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,13 +31,14 @@
     "key": "aef22d3ac79a4361"
   },
   "consensus": {
-    "riskScore": 3,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Comuna Cociuba Mare (Bihor) intră pe lista zonelor turistice datorită Băilor Tinca, care sunt în altă comună",
     "summaryTlDr": "Este o lege făcută pentru o singură comună. Efectul general e mic, dar premisa juridică e șubredă: aceeași resursă turistică ar fi numărată pentru două comune, fără nicio evaluare tehnică. Textul are și greșeli de redactare care pot crea confuzie în anexe.",
     "initiatorClaim": "Inițiatorii spun că legea actuală acordă statutul de UAT cu resurse turistice doar după locul în care se află resursa. Asta ar nedreptăți comunele care dețin un obiectiv turistic pe teritoriul altei comune, cum e Cociuba Mare, acționar majoritar la SC Turism Crișul SA (Băile Tinca), și le-ar limita accesul la finanțări și la strategii de dezvoltare turistică.",
     "realityCheck": "Articolul unic nu creează mecanismul general descris în expunerea de motive, cu derogare de la criteriul teritorial și aviz al Comisiei interinstituționale. Doar trece nominal Cociuba Mare în anexele 1, 3, 5 și 7, deci comuna capătă statut de UAT cu resurse turistice și cu probleme de infrastructură. Resursa invocată se află în comuna Tinca, care e deja pe listă, așa că același complex balnear e numărat de două ori. Cociuba Mare ar putea astfel concura la finanțări pentru turism și infrastructură pe teritoriul ei, unde resursa nu se află. Pe lângă asta, deținerea majorității acțiunilor unei societăți comerciale nu face din complex proprietate publică a comunei, cum susține expunerea.",
     "affectedGroups": [
+      "Toți cetățenii",
       "IMM & Antreprenori",
       "Proprietari & Imobiliare"
     ],
@@ -51,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 59367,
+      "sourceEndMarker": "SF-589781ED",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Lege cu dedicație pentru a declara comuna Cociuba Mare zonă turistică pe baza Băilor Tinca",
+      "verdictShort": "Deși inițiatorii pretind că creează un mecanism echitabil pentru toate comunele, textul legii introduce direct prin excepție o singură comună din Bihor în lista zonelor turistice prioritare la finanțare, folosind o resursă aflată pe teritoriul altei comune și deținută printr-o firmă privată. Proiectul conține totodată erori grosolane de redactare care lasă neclară chiar modificarea adusă anexelor.",
+      "initiatorClaim": "Inițiatorii susțin că vor să creeze un mecanism general și echitabil care să permită comunelor ce dețin în proprietate publică resurse turistice situate pe teritoriul altor localități să primească statutul de UAT cu resurse turistice, cu avizul Comisiei interinstituționale, pentru a putea accesa finanțări.",
+      "realityCheck": "În realitate, proiectul nu introduce nicio regulă generală și niciun aviz tehnic în OUG nr. 142/2008, ci modifică direct anexele nr. 1, 3, 5 și 7 pentru a adăuga exclusiv comuna Cociuba Mare (Bihor). Motivul real este că această comună deține pachetul majoritar de acțiuni la SC Turism Crișul SA (Băile Tinca), un complex situat fizic în comuna Tinca — resursă deja folosită pentru includerea comunei Tinca în lege. Astfel, o participație la un S.A. privat ajunge să dubleze eligibilitatea la fonduri publice pentru același obiectiv turistic, fără ca legea să prevadă ce se întâmplă dacă acțiunile sunt vândute ulterior.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Discrepanță majoră față de Expunerea de motive (Articol unic, pct. 1-4): proiectul nu adaugă niciun criteriu general de eligibilitate și nu cere avizul Comisiei interinstituționale, ci legiferează nominal pentru o singură comună (Cociuba Mare), ocolind metodologia tehnică din Ordinul nr. 518/549/2016.",
+        "Confuzie juridică și dublă contabilizare a resursei: Expunerea de motive invocă „proprietatea publică”, însă comuna Cociuba Mare este acționar majoritar la o societate pe acțiuni (SC Turism Crișul SA), al cărei patrimoniu este proprietate privată; mai mult, Băile Tinca au stat deja la baza includerii comunei Tinca în PATN prin Legea nr. 190/2009.",
+        "Erori grave de tehnică legislativă în tabelele propuse: la Articolul unic pct. 3 (Anexa nr. 5 — probleme ale infrastructurii tehnice), capul de tabel copiază greșit „Probleme ale infrastructurii turistice” și lipsește complet marcajul „x” pe rândul comunei Cociuba Mare; la pct. 1 (Anexa nr. 1), poziționarea marcajului „x” este ambiguă între coloana resurselor naturale și cea a resurselor antropice."
+      ],
+      "blindSpotsCaught": "Textul legii conține nu doar greșeli materiale vizibile („răsurse turistice” în Articolul unic), ci și două chichițe procedurale majore: (1) formula de atestare de la final califică proiectul drept lege organică (art. 76 alin. 1 din Constituție), deși OUG nr. 142/2008 și completările la anexele PATN țin de domeniul legii ordinare (art. 76 alin. 2); (2) dacă Cociuba Mare își vinde ulterior acțiunile la SC Turism Crișul SA, comuna rămâne definitiv în lege cu statut prioritar de zonă turistică, deoarece nu există o normă generală de condiționare sau retragere a statutului.",
+      "constitutionalityNote": "Proiectul ridică serioase probleme sub aspectul art. 1 alin. (5) (calitatea, claritatea și previzibilitatea legii — din cauza erorilor din Anexele 1 și 5 și a lipsei marcajului la pct. 3), al art. 16 alin. (1) (egalitatea în drepturi) și al jurisprudenței CCR privind interzicerea legilor cu caracter individual (*intuitu personae*): în loc să adopte o normă generală aplicabilă tuturor UAT-urilor în situații similare, Parlamentul acordă prin lege un privilegiu punctual unei singure comune. De asemenea, invocarea art. 76 alin. (1) pentru o materie de lege ordinară reprezintă o încadrare constituțională eronată.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2015/1535 (TRIS, privind servicii digitale/produse) și nici a Directivei (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate). Există însă un risc indirect pe regulile UE privind ajutorul de stat (art. 107 TFUE) și buna gestiune a fondurilor europene: includerea în OUG nr. 142/2008 conferă prioritate la finanțări publice pentru infrastructură turistică, iar direcționarea acestora spre valorificarea unui activ deținut de o societate comercială (SC Turism Crișul SA) fără o evaluare tehnică obiectivă poate genera riscuri de ajutor de stat incompatibil sau de neeligibilitate la finanțări UE.",
+      "senatForm": {
+        "articleRef": "Articol unic (pct. 1-4) - respingere/refacere",
+        "proposalContent": "Propun respingerea proiectului sau înlocuirea Articolului unic cu o normă generală în OUG 142/2008 care să stabilească criterii obiective și avizul obligatoriu al Comisiei interinstituționale pentru toate UAT-urile. Subsidiar, corectarea pct. 1 (coloana resursei), pct. 3 (titlul coloanei „tehnice” și marcajul lipsă) și a art. 76 alin. (2).",
+        "argumentation": "Încalcă egalitatea și calitatea legii (art. 16, art. 1 alin. 5 Constituție): acordă statut privilegiat unei singure comune fără criterii generale și fără aviz tehnic. Expunerea confundă proprietatea publică cu acțiunile la un S.A. privat (Băile Tinca, deja bază pentru comuna Tinca), riscând dubla finanțare publică a aceleiași resurse.",
+        "otherComments": "Erori grave de tehnică legislativă: la pct. 3 (Anexa 5 - infrastructură tehnică), tabelul scrie greșit „infrastructură turistică” și nu are niciun „x”; la pct. 1 nu e clar dacă „x” e pe resurse naturale sau antropice; în text apare „răsurse turistice”, iar formula de adoptare invocă greșit legea organică (art. 76 alin. 1)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -138,7 +166,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:50:21.983Z",
+      "replacedAt": "2026-11-30T20:29:18.054Z",
       "reasons": [
         "reluare"
       ]

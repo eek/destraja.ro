@@ -2,7 +2,7 @@
   "billId": "PL-x 226/2026",
   "slug": "plx-226-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T14:51:05.191Z",
+  "updatedAt": "2026-11-30T17:17:13.350Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Transport rutier: casă de marcat în autocar, atestat pentru șoferii de dube și licență pentru aplicațiile de bilete",
     "summaryTlDr": "Ordonanța este în mare parte o curățenie tehnică după liberalizarea curselor interjudețene. Trei măsuri cer totuși atenție: atestat obligatoriu pentru șoferii cu permis B care conduc dube peste 2,5 t în transport internațional, reținerea plăcuțelor de înmatriculare pentru lipsa casei de marcat și licențierea aplicațiilor care vând bilete, posibil fără notificare TRIS.",
@@ -40,8 +40,8 @@
     "affectedGroups": [
       "Șoferi & Auto",
       "IMM & Antreprenori",
-      "Contabili & Fiscalitate",
-      "IT & AI"
+      "IT & AI",
+      "Contabili & Fiscalitate"
     ],
     "senatForm": {
       "articleRef": "Art. unic – OG 5/2026, art. 12¹ OUG 28/1999",
@@ -53,8 +53,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 82172,
+      "sourceEndMarker": "SF-1AD67080",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Licențe pentru aplicațiile de bilete, atestat nou pentru șoferii de dube și blocarea autobuzelor fără casă de marcat",
+      "verdictShort": "Proiectul conține actualizări utile privind fiscalizarea și corelarea legislației rutiere, dar introduce obligații noi fără analiză de impact: atestat profesional pentru șoferii cat. B/BE (>2,5 t), licențierea aplicațiilor de bilete, bariere concurențiale la autogări și imobilizarea vehiculelor de către ISCTR printr-o procedură lăsată la ordin de ministru.",
+      "initiatorClaim": "Guvernul susține că aprobarea OG nr. 5/2026 corelează OG nr. 27/2011 cu noile reguli ale rețelei de mobilitate rutieră, combate evaziunea prin bonul fiscal și biletele online, protejează traseele locale/județene și clarifică atribuțiile ISCTR pentru suspendarea punctuală a vehiculelor fără casă de marcat.",
+      "realityCheck": "Textul proiectului depus la Parlament conține doar Articolul unic de aprobare, fără textul efectiv al OG nr. 5/2026, astfel că efectele reale rezultă din Expunerea de motive: extinderea licențierii de intermediere asupra aplicațiilor digitale de vânzare de bilete, introducerea unui certificat național de pregătire profesională (CPP) pentru șoferii de cat. B/BE peste 2,5 t, interdicția de a avea două licențe de autogară la aceeași adresă și imobilizarea vehiculelor prin reținerea plăcuțelor de către ISCTR (art. 12^1 din OUG nr. 28/1999). Deși limitarea suspendării la un singur vehicul (nu la întreaga flotă) este o corecție proporțională, procedura de imobilizare este delegată unui ordin MTI, iar evaluarea de impact socio-economic și concurențial este complet absentă.",
+      "affectedGroups": [
+        "Șoferi & Auto",
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Articol unic aprobă în bloc OG nr. 5/2026, dar textul ordonanței nu este anexat în forma extrasă a inițiatorului; analiza mecanică se bazează pe Expunerea de motive, iar deputații trebuie să verifice exact formularea articolelor din OG nr. 5/2026 în raportul comisiilor.",
+        "Imobilizarea vehiculelor de persoane prin reținerea plăcuțelor de înmatriculare de către ISCTR (completare OUG nr. 28/1999, art. 12^1) are procedura de aplicare delegată unui ordin MTI în 60 de zile (Secțiunea 8.1), fără garanții vizibile în lege privind protecția pasagerilor aflați deja în cursă.",
+        "Impunerea unui nou Certificat de pregătire profesională (CPP) pentru conducătorii auto cu permis cat. B și BE pe vehicule >2,5 t în transport internațional/cabotaj adaugă birocrație și costuri suplimentare peste cerințele Regulamentului (CE) nr. 561/2006, fără evaluare de impact (Secțiunea 3 este goală).",
+        "Extinderea licențierii activităților de intermediere la aplicațiile informatice care vând bilete pentru transportul regulat de persoane, interdicția emiterii mai multor licențe de autogară pentru aceeași adresă și restricția îmbarcării pe rute locale/județene din curse interjudețene creează bariere de piață neavizate de Consiliul Concurenței (Secțiunea 6.5)."
+      ],
+      "blindSpotsCaught": "Există patru scăpări procedurale și de fond majore în Expunerea de motive: (1) Secțiunea 5.3 declară „Nu este cazul” la conformitatea cu dreptul UE, deși actul reglementează aplicații digitale (posibilă obligație de notificare TRIS) și un nou atestat profesional pentru cat. B/BE (test obligatoriu de proporționalitate); (2) Secțiunea 3 (impact socio-economic, concurențial și asupra IMM-urilor) este lăsată goală sau „Nu este cazul”; (3) nu figurează avizul Consiliului Concurenței și nici al CES; (4) paragraful final al Expunerii de motive menționează eronat aprobarea unei „Ordonanțe de urgență”, deși OG nr. 5/2026 este o ordonanță simplă emisă în baza Legii de abilitare nr. 244/2025.",
+      "constitutionalityNote": "Apar trei vulnerabilități constituționale: (1) Art. 115 alin. (1)-(2) — OG nr. 5/2026 a fost emisă în baza abilitării pentru domeniul „Transporturi” (art. 1 pct. V din Legea nr. 244/2025), dar modifică și legislația fiscală (OUG nr. 28/1999), existând riscul depășirii limitelor abilitării; (2) Art. 1 alin. (5) privind claritatea și previzibilitatea legii — procedura concretă pentru măsura coercitivă a reținerii plăcuțelor de înmatriculare de către ISCTR (art. 12^1 OUG nr. 28/1999) este trimisă la un ordin de ministru ulterior, deși regulile esențiale ale sancțiunii complementare trebuie stabilite prin lege; (3) Art. 45 și Art. 53 — restrângerea libertății economice prin regula unei singure licențe de autogară pe adresă și licențierea aplicațiilor digitale nu este justificată printr-o analiză reală de proporționalitate.",
+      "euLawNote": "Regulamentul (CE) nr. 561/2006 (art. 2 alin. 1 lit. aa) extinde de la 1 iulie 2026 regulile privind timpii de conducere/odihnă și tahograful la vehiculele >2,5 t în transport internațional/cabotaj, dar nu impune un atestat profesional național (CPP) pentru șoferii cat. B/BE (Directiva 2022/2561 vizează doar categoriile C/D). Introducerea acestui CPP constituie o nouă cerință de calificare profesională ce impunea ex-ante testul de proporționalitate din Directiva (UE) 2018/958. Totodată, supunerea aplicațiilor informatice de vânzare de bilete unei licențe de intermediere poate constitui o reglementare privind serviciile societății informaționale, necesitând notificare prealabilă TRIS conform Directivei (UE) 2015/1535, iar interdicția de a acorda mai multe licențe de autogară la aceeași adresă ridică probleme de compatibilitate cu art. 15 din Directiva Servicii 2006/123/CE.",
+      "senatForm": {
+        "articleRef": "Articol unic (aprobare OG 5/2026)",
+        "proposalContent": "Se aprobă OG nr. 5/2026 cu modificări: 1) la art. 12^1 OUG 28/1999, reținerea plăcuțelor se face doar după finalizarea cursei/transbordarea pasagerilor; 2) exceptarea platformelor pur digitale de ticketing de la licența de intermediere; 3) amânarea CPP pentru cat. B/BE până la testul de proporționalitate (Dir. 2018/958).",
+        "argumentation": "Delegarea procedurii de imobilizare la ordin MTI afectează previzibilitatea legii (art. 1 alin. 5 Constituție) și riscă blocarea pasagerilor pe traseu. Licențierea aplicațiilor de bilete necesită notificare TRIS (Dir. 2015/1535), iar noul CPP pentru șoferii B/BE depășește Reg. 561/2006 fără testul obligatoriu din Dir. 2018/958.",
+        "otherComments": "Solicităm avizul Consiliului Concurenței pentru regula unei singure licențe de autogară pe adresă și restricția îmbarcării locale, completarea evaluării de impact socio-economic (lăsată goală în Expunerea de motive) și verificarea dacă Legea de abilitare 244/2025 permitea modificarea OUG 28/1999."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -147,7 +177,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:51:05.191Z",
+      "replacedAt": "2026-11-30T17:17:13.350Z",
       "reasons": [
         "reluare"
       ]

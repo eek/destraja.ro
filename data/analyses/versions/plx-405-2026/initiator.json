@@ -2,7 +2,7 @@
   "billId": "PL-x 405/2026",
   "slug": "plx-405-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:44:40.537Z",
+  "updatedAt": "2026-11-30T21:31:42.289Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 2.7,
     "riskLevel": "green",
     "plainTitle": "SPP poate cumpăra mașini noi în 2026, deși restul instituțiilor statului au interdicție",
     "summaryTlDr": "Excepție mică, temporară și clar delimitată de la interdicția de a cumpăra mașini de stat, pentru serviciul care păzește demnitarii. Risc scăzut. Minusurile sunt două: legea nu fixează un plafon propriu, iar urgența e argumentată generic.",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 54378,
+      "sourceEndMarker": "SF-4E5A0F44",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Derogare de la austeritate: SPP primește voie să cumpere mașini de 8,67 mil. lei în 2026",
+      "verdictShort": "O derogare punctuală prin OUG care exceptează SPP de la interdicția generală de achiziție de autoturisme din 2026, fără a stabili în textul legii plafonul financiar sau numărul de vehicule. Impactul direct asupra cetățenilor și economiei este redus, dar actul slăbește disciplina bugetară și folosește o justificare de urgență discutabilă.",
+      "initiatorClaim": "Guvernul susține că mediul de securitate tensionat (războiul din Ucraina, conflictul din Orientul Mijlociu, amenințări hibride la Marea Neagră) și parcul auto uzat al SPP (inclusiv vehicule Euro 4) impun înlocuirea de urgență a mașinilor pentru protecția demnitarilor, fără cheltuieli suplimentare față de bugetul pe 2026.",
+      "realityCheck": "În realitate, Articolul unic al OUG nr. 27/2026 ridică exclusiv pentru SPP, până la 31 decembrie 2026, interdicția de achiziție de autoturisme impusă tuturor instituțiilor publice prin OUG nr. 34/2023 și prelungită prin Legea nr. 141/2025. Textul normativ nu fixează însă suma maximă (estimarea de 8.670 mii lei apare doar în Expunerea de motive), numărul de mașini, prețul unitar sau norme de poluare, lăsând instituției libertatea de a cheltui în limita bugetului aprobat prin Legea nr. 43/2026.",
+      "affectedGroups": [
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Articolul unic al OUG nr. 27/2026 creează o excepție selectivă de la art. III alin. (1) lit. a) din OUG nr. 34/2023 și art. XXVIII din Legea nr. 141/2025, permițând SPP achiziția de autoturisme până la 31 decembrie 2026, în timp ce restul instituțiilor publice rămân sub interdicție.",
+        "Cheltuiala estimată de 8.670 mii lei (aprox. 8,67 milioane lei) nu este inclusă ca plafon obligatoriu în textul ordonanței, ci apare doar informativ la Secțiunea 4.8 din Expunerea de motive, în timp ce secțiunile 4.1–4.7 privind impactul financiar sunt lăsate necompletate.",
+        "Deși preambulul invocă înlocuirea vehiculelor vechi (Euro 4 sau inferioare) și standardele actuale de mediu, Articolul unic nu impune nicio condiție tehnică, ecologică (emisii reduse/vehicule curate) și niciun plafon numeric sau valoric per autoturism.",
+        "Motivarea urgenței recunoaște că deficitul de autoturisme al SPP este o problemă cronică („deficitele înregistrate perpetuându-se de la un an la altul”), ceea ce contrazice ideea unei situații extraordinare imprevizibile care nu ar fi putut fi reglementată ordinar, inclusiv la adoptarea Legii bugetului pe 2026 nr. 43/2026."
+      ],
+      "blindSpotsCaught": "Suma de 8.670 mii lei este „ascunsă” la pct. 4.8 (Alte informații) din Expunerea de motive și nu are forță juridică în Articolul unic al OUG; astfel, dacă SPP realocă fonduri în interiorul bugetului propriu aprobat prin Legea nr. 43/2026, textul legii nu îl limitează la cele 8,67 mil. lei. În plus, interdicția de achiziție pe 2026 era cunoscută din 2025 (Legea nr. 141/2025), iar bugetul pe 2026 tocmai fusese votat, ceea ce arată că folosirea unei OUG ocolește dezbaterea parlamentară prealabilă fără un motiv cu adevărat imprevizibil.",
+      "constitutionalityNote": "Principala vulnerabilitate privește art. 115 alin. (4) din Constituție (situația extraordinară a cărei reglementare nu poate fi amânată): conform jurisprudenței CCR, neajunsurile cronice și previzibile (uzura multianuală a flotei auto și o interdicție bugetară cunoscută din anul anterior) nu justifică legiferarea prin OUG, iar invocarea conflictelor din Ucraina și Orientul Mijlociu rămâne generică. Pe art. 1 alin. (5) (calitatea și previzibilitatea legii), lipsa unui plafon valoric sau numeric în textul normativ scade precizia derogării bugetare.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și nici a Directivei (UE) 2015/1535 (TRIS, reglementări tehnice/servicii digitale). Din perspectiva pieței unice, OUG derogă strict de la interdicția bugetară națională (OUG nr. 34/2023), deci achizițiile efective ale SPP rămân supuse normelor UE de achiziții publice (Directivele 2014/24/UE sau 2009/81/CE, transpuse prin Legea nr. 98/2016 / OUG nr. 114/2011) și cerințelor Directivei (UE) 2019/1161 privind vehiculele de transport rutier nepoluante.",
+      "senatForm": {
+        "articleRef": "Articol unic (aprobare OUG nr. 27/2026)",
+        "proposalContent": "La Articolul unic din OUG nr. 27/2026 se adaugă precizarea expresă a plafonului maxim de 8.670 mii lei, a numărului maxim de autoturisme ce pot fi achiziționate și obligația ca vehiculele achiziționate să respecte standardul minim Euro 6 sau propulsie hibrid/electrică, cu publicarea raportului de execuție a achiziției până la 31 ianuarie 2027.",
+        "argumentation": "Suma de 8.670 mii lei apare doar ca estimare în Expunerea de motive (pct. 4.8), fără valoare juridică obligatorie. Fără plafon expres, număr maxim de vehicule și cerințe de emisii în textul legii, derogarea de la austeritate (OUG 34/2023) devine un cec în alb în limita bugetului SPP, contrar cerinței de previzibilitate (art. 1 alin. 5 Constituție).",
+        "otherComments": "În plus, comisiile ar trebui să solicite SPP justificarea necesității reale față de parcul auto existent și confirmarea că achizițiile respectă procedura competitivă (Legea 98/2016 / OUG 114/2011) și obiectivele UE privind vehiculele nepoluante, precum și să verifice temeinicia urgenței conform art. 115 alin. (4) din Constituție."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -136,7 +163,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:44:40.537Z",
+      "replacedAt": "2026-11-30T21:31:42.289Z",
       "reasons": [
         "reluare"
       ]

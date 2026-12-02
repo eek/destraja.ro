@@ -2,7 +2,7 @@
   "billId": "PL-x 103/2026",
   "slug": "plx-103-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T18:34:02.314Z",
+  "updatedAt": "2026-11-30T21:21:00.019Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -39,8 +39,9 @@
     "realityCheck": "Proiectul nu trimite automat jandarmi în UPU. Pct. 1 adaugă „sănătate” la domeniile în care obiectivele de importanță deosebită sunt păzite obligatoriu de jandarmi, dar care spitale intră decide tot Guvernul, prin HG (art. 6 alin. 5, deja în vigoare). Pct. 2 permite UPU și CPU din spitalele de urgență să ceară pază cu jandarmi, contra cost, „stabilită prin HG”, fără tarif, criterii sau termen. Costul cade pe bugetul spitalului, iar capacitatea Jandarmeriei nu e evaluată.",
     "affectedGroups": [
       "Sănătate & Educație",
-      "Angajați & HR",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "Toți cetățenii",
+      "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Art. unic pct. 2 (art. 6 alin. (3¹) nou)",
@@ -52,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79016,
+      "sourceEndMarker": "SF-C2B2117F",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Pază cu jandarmi, la cerere și contra cost, în camerele de gardă ale spitalelor de urgență",
+      "verdictShort": "Proiectul urmărește un obiectiv legitim și opțional — protejarea personalului medical și a pacienților din UPU/CPU — fără a introduce sancțiuni abuzive sau restrângeri de drepturi. Riscurile nu țin de intenție, ci de redactarea necorelată și de faptul că paza este impusă «contra cost» unor spitale publice deja subfinanțate, fără o analiză bugetară sau de personal.",
+      "initiatorClaim": "Inițiatorii susțin, invocând studii ale mediului universitar și ale Colegiului Medicilor din România, precum și incidente violente recente, că agresiunile din UPU cresc, iar firmele private de pază nu au competențele legale necesare pentru a interveni eficient. Aceștia propun ca Jandarmeria Română să poată asigura protecția unităților de primiri urgențe pentru siguranța cadrelor medicale, a pacienților și a infrastructurii sanitare.",
+      "realityCheck": "În realitate, legea face doar două modificări la art. 6 din Legea nr. 333/2003: adaugă domeniul «sănătate» pe lista obiectivelor de importanță deosebită (alin. 1) și permite ca UPU și CPU din spitalele de urgență să solicite pază cu jandarmi, însă «contra cost», prin hotărâre a Guvernului (alin. 3¹). Măsura nu introduce automat jandarmi în spitale și riscă să rămână greu aplicabilă în unitățile fără buget, în timp ce formulele neclare intră în tensiune cu scutirea de plată deja posibilă pentru unitățile bugetare la alin. (3).",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "IMM & Antreprenori",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Contradicție internă privind plata (Art. 6 alin. 3 vs. alin. 3¹): Legea în vigoare permite deja la alin. (3) scutirea de plată prin HG pentru unitățile bugetare care primesc pază cu jandarmi (incluse pe lista de la alin. 1, unde proiectul adaugă «sănătate»), dar noul alin. (3¹) prevede expres pază «contra cost» pentru UPU și CPU, împovărând bugetele spitalelor publice.",
+        "Risc de excludere a unor camere de gardă (Art. 6 alin. 3¹): Formularea «În cadrul spitalelor de urgență, unitățile de primiri urgențe (UPU) și compartimentele de primiri urgențe (CPU)» riscă să lase în afara legii CPU-urile din spitalele municipale sau orășenești care nu au statut formal de «spital de urgență».",
+        "Lipsa corelării cu restul articolului 6 (alin. 5 și alin. 9): Modalitățile de pază, alocarea resurselor (alin. 5) și procedura de ridicare a pazei (alin. 9) din legea în vigoare fac trimitere exclusiv la «alin. (1) și (2)», nefiind actualizate pentru a acoperi noul alin. (3¹).",
+        "Erori materiale și lipsa evaluării resurselor: Textul conține greșeala de redactare «effective» (în loc de «efective») în ambele puncte ale articolului unic, iar expunerea de motive nu estimează costurile pentru spitale și nici necesarul de efective al Jandarmeriei Române."
+      ],
+      "blindSpotsCaught": "Pe lângă ambiguitatea dintre regimul gratuit al unităților bugetare (alin. 3) și regimul «contra cost» (alin. 3¹), textul preluat în forma inițiatorului/Senatului include în formula de atestare trimiterea eronată la art. 77 alin. (2) din Constituție (reexaminarea cerută de Președinte), precum și exprimarea neclară «contra cost, stabilită prin hotărâre a Guvernului», fără a preciza cine formulează cererea (spitalul, Ministerul Sănătății sau autoritatea locală) și cum se calculează tariful.",
+      "constitutionalityNote": "Proiectul ridică vulnerabilități moderate sub aspectul calității și previzibilității legii (art. 1 alin. 5 din Constituție), din cauza tensiunii dintre alin. (3) și alin. (3¹), a lipsei de corelare cu alin. (5) și (9), a delimitării neclare a beneficiarilor (CPU din afara spitalelor de urgență) și a absenței criteriilor de tarifare. De asemenea, extinderea atribuțiilor Jandarmeriei și obligația de plată a spitalelor publice fără fișă financiară pot fi criticate în raport cu art. 138 alin. (5) din Constituție (stabilirea sursei de finanțare).",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS, servicii ale societății informaționale/reglementări tehnice) nu sunt incidente. Pe piața internă și în materia concurenței, transferul opțional al pazei UPU/CPU dinspre firmele private de pază (preponderent IMM-uri) către Jandarmerie «contra cost», fără licitație, trebuie să respecte limitele excepției privind exercitarea autorității publice și ordinea publică (art. 51 TFUE) și regulile privind cooperarea public-public (Directiva 2014/24/UE), evitând subvenționarea încrucișată sau distorsionarea pieței de securitate privată.",
+      "senatForm": {
+        "articleRef": "Art. unic pct. 1-2 (Art. 6 alin. 1 și 3^1)",
+        "proposalContent": "Corectarea erorii «effective» în «efective» la alin. (1) și (3^1). Reformularea alin. (3^1): «Unitățile de primiri urgențe (UPU) și compartimentele de primiri urgențe (CPU) din spitalele publice pot beneficia, la cererea unității sanitare, de pază cu efective de jandarmi, în condițiile alin. (3) și (5), stabilite prin hotărâre a Guvernului.»",
+        "argumentation": "Impunerea pazei «contra cost» pentru UPU/CPU contrazice alin. (3), care permite scutirea unităților bugetare, și împovărează spitalele subfinanțate. Limitarea la «spitalele de urgență» poate exclude CPU din spitale municipale sau orășenești. Trimiterea la alin. (5) corelează textul cu normele privind resursele și modalitățile de pază.",
+        "otherComments": "Solicităm actualizarea alin. (9) din art. 6 pentru a include și alin. (3^1), clarificarea impactului bugetar și a capacității de personal a Jandarmeriei (art. 138 alin. 5 din Constituție), precum și corectarea formulei de atestare (trimiterea eronată la art. 77 alin. 2 din Constituție)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +171,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T18:34:02.314Z",
+      "replacedAt": "2026-11-30T21:21:00.019Z",
       "reasons": [
         "reluare"
       ]

@@ -2,7 +2,7 @@
   "billId": "PL-x 482/2026",
   "slug": "plx-482-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:10:55.250Z",
+  "updatedAt": "2026-11-30T22:07:39.322Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "429cd3a7bc13ec26"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Agresarea unui notar, pedepsită mai aspru, ca în cazul judecătorilor și executorilor",
     "summaryTlDr": "Este o completare scurtă și previzibilă: notarii primesc aceeași protecție penală sporită pe care executorii judecătorești o au din iulie 2026. Riscul e mic. Problemele țin de redactare: textul inițiatorului folosește numărul unui alineat care există deja, iar formula finală trimite la procedura legii ordinare.",
@@ -39,8 +39,8 @@
     "realityCheck": "Legea extinde la notari art. 279 alin. (1)-(3). Amenințarea, lovirea, vătămarea sau omorul împotriva unui notar aflat în exercitarea atribuțiilor ori în legătură cu ele se pedepsesc doar cu închisoare, cu limitele speciale majorate cu jumătate. La fel se pedepsesc infracțiunile comise din intimidare sau răzbunare împotriva notarului, a bunurilor ori a familiei lui. De exemplu, amenințarea (art. 206: 3 luni–1 an sau amendă) devine 4 luni și 15 zile–1 an și 6 luni închisoare, fără opțiunea amenzii. Textul inițiatorului introduce un „alin. (5)” care există deja din 6 iulie 2026 (executorii judecătorești, Legea nr. 125/2026).",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
-      "Proprietari & Imobiliare",
-      "Toți cetățenii"
+      "Toți cetățenii",
+      "Proprietari & Imobiliare"
     ],
     "senatForm": {
       "articleRef": "Articol unic (art. 279 alin. nou, Cod penal)",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79725,
+      "sourceEndMarker": "SF-4CD72E09",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Includerea notarilor publici la infracțiunea de ultraj judiciar (închisoare majorată cu 50%)",
+      "verdictShort": "Proiectul extinde pedepsele severe ale ultrajului judiciar la notarii publici fără date care să justifice eliminarea amenzii, iar forma inițiatorului conține două vicii majore: suprapune noul alin. (5) peste cel adoptat în iulie 2026 pentru executorii judecătorești și indică eronat procedura legii ordinare în locul legii organice.",
+      "initiatorClaim": "Inițiatorii susțin că notarii publici îndeplinesc acte de autoritate publică, participă la „justiția în sens larg” și se confruntă cu situații conflictuale (succesiuni, partaje, prevenirea spălării banilor), motiv pentru care au nevoie de aceeași protecție penală ca judecătorii, procurorii, avocații și executorii judecătorești.",
+      "realityCheck": "În prezent, art. 279 C. pen. protejează judecătorii, procurorii, avocații și (din 6 iulie 2026) executorii judecătorești; extinderea la notari înseamnă că inclusiv amenințarea, lovirea sau orice infracțiune contra bunurilor ori familiei notarului (în scop de intimidare/răzbunare) devine sancționabilă exclusiv cu închisoare (fără alternativa amenzii), cu limitele speciale majorate cu 50% și urmărire din oficiu. În plus, textul inițiatorului introduce un nou alin. (5) într-o poziție deja ocupată din iulie 2026 prin Legea nr. 125/2026 și invocă greșit art. 76 alin. (2) din Constituție (lege ordinară).",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Coliziune directă de numerotare la Articolul unic: proiectul introduce după alin. (4) un nou alin. (5) pentru notari, dar art. 279 C. pen. conține deja din 06.07.2026 un alin. (5) (introdus prin Legea nr. 125/2026 pentru executorii judecătorești); fără renumerotare la alin. (6) în forma finală adoptată, se creează suprapunere sau risc de înlocuire involuntară a normei privind executorii.",
+        "Viciu de procedură constituțională în textul propus: formula finală de adoptare din forma inițiatorului citează art. 76 alin. (2) din Constituție (legi ordinare), deși completarea Codului penal (infracțiuni și pedepse) ține obligatoriu de domeniul legii organice conform art. 73 alin. (3) lit. h) și necesită adoptarea după art. 76 alin. (1).",
+        "Înăsprire penală severă și inflație a ultrajului judiciar: prin trimiterea la art. 279 alin. (1)-(3) (modificat prin Legea nr. 248/2023), se elimină alternativa amenzii penale și se majorează cu jumătate limitele închisorii, inclusiv pentru infracțiuni non-violente asupra bunurilor sau membrilor de familie ai notarului, deși activitatea notarială este necontencioasă, iar expunerea de motive nu prezintă nicio statistică privind agresiunile asupra notarilor."
+      ],
+      "blindSpotsCaught": "Deși proiectul a fost depus înainte de iulie 2026 și este inspirat din extinderea către executorii judecătorești, între timp Legea nr. 125/2026 a ocupat deja alin. (5) al art. 279 C. pen.; de asemenea, efectul combinat al Legii nr. 248/2023 face ca o simplă amenințare verbală într-un conflict succesoral la notariat să nu mai poată fi sancționată cu amendă penală și să nu mai depindă de plângerea prealabilă, atrăgând obligatoriu pedeapsa închisorii cu limitele majorate cu 50%.",
+      "constitutionalityNote": "Două riscuri constituționale majore dacă nu au fost remediate în forma finală adoptată de Camera Deputaților: (1) Neconstituționalitate extrinsecă în raport cu art. 73 alin. (3) lit. h) și art. 76 alin. (1) dacă legea a fost adoptată cu majoritate de lege ordinară (art. 76 alin. 2, cum apare în forma inițiatorului); (2) Încălcarea art. 1 alin. (5) privind calitatea, claritatea și coerența legii prin suprapunerea alin. (5) peste norma deja în vigoare din Legea nr. 125/2026. Pe fond, politica penală este în marja de apreciere a legiuitorului (art. 61 alin. 1), dar extinderea unui regim penal excepțional fără fundamentare empirică ridică discuții de proporționalitate și coerență sistemică.",
+      "euLawNote": "Fără incompatibilități cu dreptul UE. Directiva (UE) 2018/958 (testul de proporționalitate pentru reglementarea profesiilor) nu se aplică: proiectul nu introduce restricții de acces sau exercitare a profesiei, iar notarii numiți prin act oficial de autoritate publică sunt excluși din domeniul directivei. Directiva (UE) 2015/1535 (TRIS) nu este incidentă (nu privește servicii digitale sau standarde tehnice). Nu afectează concurența, piața unică sau obligațiile fiscale/birocratice ale IMM-urilor.",
+      "senatForm": {
+        "articleRef": "Articol unic (art. 279 Cod penal)",
+        "proposalContent": "Menținerea alin. (5) actual (Legea 125/2026) și respingerea extinderii art. 279 C. pen. la notari; în subsidiar, introducerea ca alin. (6), cu păstrarea pedepselor proporționale și corectarea formulei de adoptare la art. 76 alin. (1) din Constituție (lege organică).",
+        "argumentation": "Art. 279 are deja alin. (5) din 06.07.2026 (executorii judecătorești), deci textul creează coliziune legislativă (art. 1 alin. 5 Constituție). Modificarea Codului penal cere lege organică (art. 76 alin. 1), nu ordinară. Activitatea notarială este necontencioasă, iar înăsprirea pedepselor (doar închisoare +50%) nu este susținută de date statistice.",
+        "otherComments": "Întrucât proiectul figurează adoptat, se impune verificarea formei finale trimise la promulgare privind renumerotarea corectă la alin. (6) și adoptarea cu majoritate de lege organică; în caz contrar, legea este vulnerabilă la sesizare de neconstituționalitate (art. 146 lit. a Constituție) sau cerere de reexaminare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +166,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:10:55.250Z",
+      "replacedAt": "2026-11-30T22:07:39.322Z",
       "reasons": [
         "reluare"
       ]

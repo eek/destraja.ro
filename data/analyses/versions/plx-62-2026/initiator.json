@@ -2,7 +2,7 @@
   "billId": "PL-x 62/2026",
   "slug": "plx-62-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T20:17:44.612Z",
+  "updatedAt": "2026-11-30T23:35:06.366Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 2.5,
+    "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "Statul plătește TVA-ul de 1,1 milioane lei pentru programul anti-tuberculoză finanțat de Fondul Global",
     "summaryTlDr": "Lege tehnică și benignă: statul acoperă din bugetul Sănătății TVA-ul de 1,12 mil. lei pe care Fondul Global nu îl finanțează, ca grantul anti-TBC să nu fie tăiat. Problemele sunt doar de execuție: plata e legată de bugetul pe 2025, iar urgența e motivată cu un risc medical pentru un program încheiat în 2024.",
@@ -52,8 +52,35 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 57609,
+      "sourceEndMarker": "SF-4E7E79EE",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Decontarea TVA de 1,12 milioane lei pentru un grant internațional anti-tuberculoză",
+      "verdictShort": "Lege tehnică, benignă și necesară, care aprobă regularizarea TVA pentru un grant nerambursabil de 10,3 milioane EUR dedicat combaterii tuberculozei. Nu aduce taxe, sarcini sau restricții pentru cetățeni și firme, având doar mici scăpări de tehnică legislativă și o motivare formală a urgenței.",
+      "initiatorClaim": "Guvernul susține că acoperirea de la bugetul de stat a TVA aferente achizițiilor din Programul ROU-T-MOH (1 aprilie 2022 – 30 iunie 2024) este o obligație din acordul cu Fondul Global și previne reducerea finanțării sau întreruperea tratamentelor pentru pacienții cu tuberculoză multidrog-rezistentă.",
+      "realityCheck": "În realitate, proiectul aprobă o ordonanță tehnică prin care Ministerul Sănătății plătește 1.118.317,97 lei (din bugetul aprobat pe 2025) pentru TVA-ul unor achiziții deja încheiate până la 30 iunie 2024, pe bază de documente justificative depuse de MS, INSP, DSP-uri, spitale și Fundația Romanian Angel Appeal. Efectul pe bugetul general consolidat este practic neutru (banii de TVA ajung tot la stat), iar singurele vulnerabilități sunt redactarea neglijentă a suprapunerii cu OUG nr. 37/2022 și aprobarea în 2026 a unei norme care trimite exclusiv la bugetul din 2025.",
+      "affectedGroups": [
+        "Sănătate & Educație"
+      ],
+      "keyFindings": [
+        "Art. 1 din OUG nr. 81/2025 aprobă plata a exact 1.118.317,97 lei din bugetul Ministerului Sănătății pe 2025 pentru TVA aferentă anilor 2022 (700.425,18 lei), 2023 (417.500,68 lei) și 2024 (392,11 lei); suma totală corespunde aritmetic defalcării.",
+        "Perioada vizată (1 aprilie 2022 – 30 iunie 2024) se suprapune timp de un an cu OUG nr. 37/2022 (1 octombrie 2018 – 31 martie 2023), însă interdicția dublei decontări lipsește din textul normativ, fiind menționată parțial doar în Expunerea de motive (Secțiunea 2.3, strict pentru 2022).",
+        "Art. 2 alin. (2) prevede suportarea de la bugetul de stat a „eventualelor diferențe de curs valutar” fără plafon și cu o omisiune de redactare („de la bugetul de stat, Ministerului Sănătății”), deși sumele din Art. 1 sunt deja exprimate în lei pentru cheltuieli istorice încheiate în iunie 2024.",
+        "Proiectul ajunge la votul decisiv din Camera Deputaților în 2026 (PL-x 62/2026), dar Art. 1 alin. (2) limitează plata la „bugetul aprobat pentru anul 2025”, ceea ce ar bloca eventuale plăți rămase neefectuate."
+      ],
+      "blindSpotsCaught": "Expunerea de motive conține dovezi clare de redactare prin copy-paste din acte anterioare: preambulul OUG invocă riscul „întreruperii tratamentului” pentru a justifica urgența, deși programul s-a încheiat la 30 iunie 2024 și raportul financiar s-a depus la 30 septembrie 2024; tabelul de impact financiar din Secțiunea 4 este complet gol, iar Secțiunea 5.1 face trimitere la ordine privind protocolul medical TB și indemnizația de hrană (Ordinul nr. 2.087/1822/2020), care nu au nicio legătură cu textul OUG.",
+      "constitutionalityNote": "Motivarea situației extraordinare cerute de art. 115 alin. (4) din Constituție este vulnerabilă și formală, întrucât cheltuielile vizate erau cunoscute și încheiate din 2024, astfel încât reglementarea putea fi promovată prin lege ordinară. De asemenea, lipsa unei clauze exprese de corelare cu OUG nr. 37/2022 și redactarea eliptică a art. 2 alin. (2) ating marginal exigențele de claritate și previzibilitate ale art. 1 alin. (5), fără a constitui însă vicii grave de neconstituționalitate odată ce OUG este aprobată prin lege.",
+      "euLawNote": "Mecanismul este compatibil cu Directiva TVA 2006/112/CE: în loc să introducă o scutire ad-hoc de TVA nepermisă de dreptul UE, statul român lasă TVA-ul să se aplice normal și acoperă contravaloarea lui din bugetul de stat pentru a respecta condiția de neimpozitare a grantului Fondului Global. Includerea Fundației Romanian Angel Appeal (subprimitor principal) nu constituie ajutor de stat (art. 107 TFUE), vizând activități neeconomice de sănătate publică. Directivele (UE) 2018/958 și 2015/1535 (TRIS) nu sunt incidente.",
+      "senatForm": {
+        "articleRef": "Articol unic (ref. Art. 1 alin. 2 OUG 81/2025)",
+        "proposalContent": "Se aprobă OUG nr. 81/2025 cu completarea art. 1 alin. (2): sumele se decontează doar dacă nu au fost deja acoperite prin OUG nr. 37/2022, iar eventualele sume rămase nedecontate la finalul anului 2025 se pot plăti din bugetul Ministerului Sănătății aprobat pentru anul 2026.",
+        "argumentation": "Intervalul 1 aprilie 2022 - 31 martie 2023 se suprapune cu OUG nr. 37/2022; excluderea dublei decontări lipsește din normă, apărând parțial doar în expunerea de motive. Cum legea intră la vot în 2026, trimiterea exclusivă la bugetul pe 2025 poate bloca plăți restante.",
+        "otherComments": "Se recomandă și corectarea art. 2 alin. (2) („prin bugetul Ministerului Sănătății”) și clarificarea motivului pentru care se acoperă diferențe de curs la cheltuieli deja stabilite în lei. Pe fond, legea este benignă și necesară pentru închiderea grantului de tuberculoză."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -137,7 +164,7 @@
         "codex": 2
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T20:17:44.612Z",
+      "replacedAt": "2026-11-30T23:35:06.366Z",
       "reasons": [
         "reluare"
       ]

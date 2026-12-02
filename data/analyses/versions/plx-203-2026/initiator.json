@@ -2,7 +2,7 @@
   "billId": "PL-x 203/2026",
   "slug": "plx-203-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:57:03.960Z",
+  "updatedAt": "2026-11-30T20:37:46.017Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "8788aa9f626dde7e"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Rezervarea numelui pentru ONG-uri trece online, dar numai cu semnătură electronică calificată",
     "summaryTlDr": "Mutarea online a rezervării denumirii pentru asociații și fundații e utilă. Textul face însă calea online obligatorie și o condiționează de semnătura electronică calificată, fără variantă pe hârtie și fără o regulă pentru cazul în care platforma nu e gata în 6 luni. Scopul e bun, dar trebuie păstrată o cale pentru cei fără semnătură calificată.",
@@ -52,8 +52,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 77186,
+      "sourceEndMarker": "SF-3D2EFF32",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Rezervarea numelui de ONG exclusiv online, doar cu semnătură electronică calificată",
+      "verdictShort": "Digitalizarea rezervării denumirilor de ONG-uri este utilă, dar proiectul impune depunerea exclusiv online cu semnătură electronică calificată (contra cost) și nu prevede nicio variantă de rezervă dacă platforma întârzie peste 6 luni. În forma actuală, reforma riscă să excludă cetățeni de la dreptul de asociere și să blocheze temporar înființarea asociațiilor.",
+      "initiatorClaim": "Inițiatorii susțin că elimină birocrația pe hârtie și decalajul față de registrul firmelor, oferind tinerilor, mediului rural și diasporei o procedură online rapidă, transparentă și gratuită pentru verificarea și rezervarea numelor de asociații, fundații și federații.",
+      "realityCheck": "În prezent, art. 7 din OG nr. 26/2000 reglementează dovada disponibilității denumirii și interdicțiile de confuzie fără a impune un canal exclusiv digital. Proiectul obligă solicitanții să depună cererile și actele exclusiv online și exclusiv cu semnătură electronică calificată, eliminând varianta fizică și creând un cost ascuns la furnizori privați. În plus, legea intră în vigoare în 6 luni fără normă tranzitorie și limitează valabilitatea rezervării la 90 de zile fără posibilitate de prelungire.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Exclusivitate digitală și cost ascuns (art. 7 alin. (5¹)): cererea și actele se depun exclusiv online și cu semnătură electronică calificată, ceea ce forțează cetățenii să cumpere certificate private (contrazicând gratuitatea și referirea la ROeID din Expunerea de motive) și îi exclude pe cei fără competențe digitale.",
+        "Risc de blocaj administrativ după 6 luni (Art. II): legea intră în vigoare în 6 luni de la publicare fără nicio normă tranzitorie; dacă Ministerul Justiției nu finalizează platforma și interconectarea cu OSIM la timp, depunerea pe hârtie devine nelegală, iar înființarea ONG-urilor se blochează.",
+        "Eroare eIDAS și absența termenului de răspuns (art. 7 alin. (5³)): textul cere «semnătura electronică calificată a Ministerului Justiției», deși instituțiile utilizează legal sigiliu electronic calificat; totodată, nu există niciun termen legal pentru emiterea dovezii sau a refuzului motivat.",
+        "Valabilitate rigidă și gratuitate neclară (art. 7 alin. (5) și (5³)): rezervarea expiră în 90 de zile fără opțiune de prelungire (strâns când sunt necesare acordul SGG sau avizul Cultelor), iar formularea «accesibilă... gratuit» nu clarifică dacă elimină taxa administrativă de eliberare.",
+        "Verificare parțială a mărcilor și vicii de tehnică legislativă (art. 7 alin. (5²), Art. I): interconectarea vizează doar OSIM (omițând mărcile UE/EUIPO valabile în România), iar numerotarea noilor alineate după alin. (4) ca (5), (5¹)–(5³) în loc de (5)–(8) încalcă Legea nr. 24/2000."
+      ],
+      "blindSpotsCaught": "Două capcane subtile: (1) Expunerea de motive invocă integrarea cu ROeID și sprijinirea mediului rural, însă textul normativ impune exclusiv «semnătură electronică calificată», ceea ce exclude autentificarea gratuită de stat și orice depunere alternativă; (2) potrivit Regulamentului eIDAS, o autoritate publică (persoană juridică) nu poate deține «semnătură electronică calificată», ci doar «sigiliu electronic calificat», ceea ce creează un blocaj juridico-tehnic la emiterea dovezilor prevăzute la alin. (5³).",
+      "constitutionalityNote": "Vulnerabilități pe trei paliere: (1) Art. 138 alin. (5) — obligă la realizarea și interconectarea unei platforme IT naționale fără a indica sursa de finanțare; (2) Art. 40 (dreptul de asociere) coroborat cu Art. 16 (egalitatea) — eliminarea oricărei alternative la semnătura electronică calificată contra cost restrânge disproporționat accesul cetățenilor fără resurse sau abilități digitale; (3) Art. 1 alin. (5) — lipsă de claritate și previzibilitate privind termenul de emitere, tranziția în caz de întârziere și numerotarea alineatelor.",
+      "euLawNote": "Neconformitate directă cu Regulamentul (UE) nr. 910/2014 (eIDAS), modificat prin Regulamentul (UE) 2024/1183: art. 7 alin. (5³) cere «semnătura electronică calificată a Ministerului Justiției», deși eIDAS rezervă semnătura persoanelor fizice și prevede «sigiliul electronic calificat» pentru persoanele juridice. Verificarea riscului de confuzie doar cu OSIM omite mărcile Uniunii Europene (EUIPO) protejate pe piața unică. Directivele 2018/958 și 2015/1535 (TRIS) nu sunt incidente, fiind vizat un serviciu public de e-guvernare.",
+      "senatForm": {
+        "articleRef": "Art. I, art. 7 alin. (5¹), (5³) și Art. II",
+        "proposalContent": "La alin. (5¹), înlocuiți «exclusiv» cu posibilitatea autentificării prin ROeID sau a depunerii fizice/poștale ca alternativă. La alin. (5³), înlocuiți «semnătura electronică calificată a MJ» cu «sigiliul electronic calificat al MJ» și permiteți prelungirea rezervării. La Art. II, mențineți procedura actuală până la operaționalizarea efectivă a platformei.",
+        "argumentation": "Impunerea exclusivă a semnăturii electronice calificate aduce costuri private și exclude cetățenii fără acces digital, afectând dreptul de asociere (art. 40 Constituție). Conform eIDAS, instituțiile folosesc sigiliu electronic, nu semnătură. Fără normă tranzitorie, întârzierea platformei peste 6 luni ar bloca complet înființarea de ONG-uri.",
+        "otherComments": "Corectați numerotarea alineatelor din (5), (5¹)-(5³) în (5)-(8) conform Legii 24/2000. Stabiliți un termen maxim de emitere a dovezii, clarificați eliminarea taxei de rezervare, includerea mărcilor UE (EUIPO) în verificare și indicați sursa de finanțare a platformei, conform art. 138 alin. (5) din Constituție."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +168,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:57:03.960Z",
+      "replacedAt": "2026-11-30T20:37:46.017Z",
       "reasons": [
         "reluare"
       ]

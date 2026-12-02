@@ -2,7 +2,7 @@
   "billId": "PL-x 594/2026",
   "slug": "plx-594-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T17:10:21.039Z",
+  "updatedAt": "2026-11-30T19:47:24.328Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -31,7 +31,7 @@
     "key": "2c16d43f1a1917bc"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Reducerile la transport pentru pensionari se acordă pe talonul de pensie cu cod QR, nu pe card",
     "summaryTlDr": "Ideea e utilă și nu ascunde nicio capcană: pensionarii își dovedesc dreptul la transport redus cu talonul de pensie, iar veteranii cu legitimația de veteran, ambele verificabile electronic, în locul cardului anual. Riscul ține de punerea în practică: în forma inițiatorului, codul devine „mijlocul unic de validare” de la 1 ianuarie 2027, fără perioadă de tranziție și fără soluție de rezervă, iar textul are greșeli de numerotare și de trimitere.",
@@ -39,9 +39,9 @@
     "realityCheck": "Legea înlocuiește legitimația tip card din Legea 147/2000 cu talonul de pensie cu cod QR sau de bare. La veterani, cardul CNAS e înlocuit cu legitimația de veteran „cu elemente de securizare și/sau cod QR”, deci la ei codul rămâne opțional. Numărarea călătoriilor trece într-o evidență centrală, la care ARF și ARR primesc acces în timp real prin protocoale, dar textul nu spune cine înregistrează călătoriile făcute și cum ajung operatorii la date. Art. I și II intră în vigoare la 1 ianuarie 2027, iar normele se adoptă abia în 30 de zile de la intrarea în vigoare a legii, așa că codul poate deveni singura dovadă acceptată înainte ca sistemul să existe.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Justiție & Drepturi Civile",
       "IMM & Antreprenori",
-      "Șoferi & Auto"
+      "Șoferi & Auto",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
       "articleRef": "Art. I – art. 1¹ din Legea nr. 147/2000",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 69950,
+      "sourceEndMarker": "SF-009A711F",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Reduceri la transport pentru pensionari și veterani pe baza talonului cu cod QR",
+      "verdictShort": "Intenție utilă de a înlocui cardurile de transport neimplementate din 2011 cu talonul de pensie cu cod QR, dar textul este redactat neglijent și impune termene nerealiste. Intrarea în vigoare la 1 ianuarie 2027, înaintea normelor și a infrastructurii IT, riscă să blocheze reducerile pentru milioane de beneficiari.",
+      "initiatorClaim": "Inițiatorii susțin că simplifică accesul pensionarilor, veteranilor și văduvelor de război la facilitățile de transport prin transformarea talonului de pensie cu cod QR sau cod de bare în document unic, reducând birocrația, frauda și litigiile la decontare.",
+      "realityCheck": "Legea elimină din legislație vechile legitimații de transport tip card (neimplementate în practică) și impune verificarea electronică în timp real prin cod QR sau cod de bare. Însă Art. I și II intră în vigoare pe 1 ianuarie 2027, posibil înaintea restului legii și a normelor metodologice, fără o soluție de rezervă offline și fără a reglementa cum au acces operatorii privați de transport la bazele de date sau cum se scad călătoriile efectuate.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IMM & Antreprenori",
+        "Șoferi & Auto",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Calendar imposibil (Art. V și Art. VI): art. I și II intră în vigoare la 1 ianuarie 2027, în timp ce restul legii intră în vigoare la 30 de zile de la publicare, iar normele metodologice au termen încă 30 de zile după aceea — risc real de vid operațional și blocare a reducerilor.",
+        "Vicii grave de redactare la Art. I (art. 1¹ din Legea 147/2000): apar două alineate numerotate (2), al doilea făcând o trimitere greșită la alin. (1) și menționând doar codul QR (deși primul alin. (2) permite și cod de bare), iar alin. (3) face din elementul automat mijlocul unic de validare, fără alternativă în zone fără semnal.",
+        "Arhitectură IT incompletă la Art. IV: prevede doar accesul unilateral al ARF și ARR la bazele CNPP și ale caselor sectoriale, omițând Autoritatea Navală Română (deși există reduceri fluviale), sistemele proprii de pensii (ex. avocați, culte) incluse în Art. I, precum și mecanismul prin care operatorii raportează călătoriile efectuate."
+      ],
+      "blindSpotsCaught": "Art. IV alin. (3) lasă stabilirea categoriilor de date personale, a modalității de acces și a măsurilor de securitate exclusiv pe seama unor protocoale interinstituționale nepublicate, iar Art. II pct. 3 (art. 23 din Legea 44/1994) reintroduce prin copiere neglijentă denumiri expirate de ministere (ex. Ministerul Administrației și Internelor; Ministerul Muncii, Familiei și Protecției Sociale). În plus, nu se clarifică situația pensionarilor care primesc pensia pe card și au talon electronic.",
+      "constitutionalityNote": "Vulnerabilități clare față de art. 1 alin. (5) (claritatea și previzibilitatea legii) din cauza dublării alin. (2) la art. 1¹, a trimiterilor eronate, a denumirilor expirate de ministere și a incoerenței termenelor de intrare în vigoare. Delegarea regulilor esențiale privind prelucrarea datelor personale către protocoale interne (Art. IV alin. 3) ridică probleme din perspectiva art. 26 (viața privată), iar lipsa unei fișe financiare pentru infrastructura IT în timp real contravine art. 138 alin. (5) din Constituție.",
+      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) nu este aplicabilă, iar Directiva (UE) 2015/1535 (TRIS) nu pare incidentă direct asupra documentelor publice de protecție socială, cu condiția ca normele metodologice să nu impună specificații tehnice restrictive pentru echipamentele operatorilor. Totuși, Art. IV alin. (3) este tensionat față de Regulamentul (UE) 2016/679 (GDPR, art. 6 alin. 3), care cere ca elementele esențiale ale prelucrării datelor în interes public să rezulte din dreptul intern previzibil, nu din protocoale interne.",
+      "senatForm": {
+        "articleRef": "Art. I, Art. IV și Art. VI",
+        "proposalContent": "La Art. I se elimină al doilea alin. (2) și se prevede validarea alternativă offline dacă sistemul nu funcționează. La Art. IV se includ Autoritatea Navală Română, sistemele proprii de pensii și categoriile exacte de date prelucrate, cu flux bidirecțional. La Art. VI, art. I și II intră în vigoare la 12 luni de la publicarea normelor metodologice.",
+        "argumentation": "Intrarea în vigoare la 1 ianuarie 2027 precede normele metodologice și protocoalele IT, riscând blocarea reducerilor pentru pensionari și veterani. Dublarea alin. (2) la art. 1^1 încalcă art. 1 alin. (5) din Constituție. Lipsa ANR, a sistemelor proprii și delegarea regulilor GDPR către protocoale interne creează blocaje operaționale și vulnerabilități legale.",
+        "otherComments": "Corectați denumirile expirate ale ministerelor din Art. II pct. 3 (art. 23 din Legea 44/1994), greșelile gramaticale din Art. IV alin. (1) și clarificați cum dovedesc dreptul pensionarii care primesc talonul electronic. Estimați impactul bugetar pentru infrastructura IT conform art. 138 alin. (5) din Constituție și asigurați sprijin tehnic operatorilor de transport."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -146,7 +175,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:10:21.039Z",
+      "replacedAt": "2026-11-30T19:47:24.328Z",
       "reasons": [
         "reluare"
       ]

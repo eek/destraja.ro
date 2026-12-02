@@ -2,7 +2,7 @@
   "billId": "PL-x 16/2026",
   "slug": "plx-16-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T17:18:50.041Z",
+  "updatedAt": "2026-11-30T19:52:19.752Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "77b2efeff8178853"
   },
   "consensus": {
-    "riskScore": 3.5,
+    "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Ordinul de protecție: victima anunțată înainte de expirare, până la 24 de luni pentru agresorii recidiviști, consiliere obligatorie",
     "summaryTlDr": "Lege utilă și deja în vigoare (Legea nr. 36/2026): victimele află la timp că pot cere un nou ordin, pot depune cererea și unde au fost agresate, iar recidiviștii pot primi ordine de până la 24 de luni. Problemele sunt de aplicare: consiliere impusă fără să spună cine plătește, o amendă cu sferă neclară și reguli mai stricte pentru violența din afara familiei decât pentru cea domestică.",
@@ -39,7 +39,8 @@
     "realityCheck": "Autoritatea locală (DAS/DGASPC) trebuie să contacteze victima în 3 zile de la emiterea ordinului, cu cel puțin 14 zile înainte de expirare și din nou la expirare. Cererea poate fi depusă și la judecătoria locului faptelor, iar un ordin nou emis în 5 ani de la expirarea celui vechi poate dura până la 24 de luni, oricine ar fi victima. Consilierea agresorului e impusă în orice ordin, dar minimul de o ședință pe lună, raportarea lunară la poliție și amenda de 5.000–10.000 lei apar doar în Legea 26/2024, nu și în Legea 217/2003 pentru violența domestică. Textul vorbește de «prelungirea» ordinului, deși legea prevede doar un nou ordin cerut la expirare, și nu spune cine plătește ședințele.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
-      "Sănătate & Educație"
+      "Sănătate & Educație",
+      "Toți cetățenii"
     ],
     "senatForm": {
       "articleRef": "Art. II pct. 7 – art. 18 alin. (4) L. 26/2024",
@@ -51,8 +52,38 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 94148,
+      "sourceEndMarker": "SF-A4C66AB2",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Ordine de protecție de până la 2 ani și consiliere obligatorie pentru agresori, cu sancțiuni neclare",
+      "verdictShort": "Proiectul aduce îmbunătățiri reale pentru protecția victimelor, dar conține o sancțiune contravențională neconstituțională (amendă fără agent constatator) și o asimetrie majoră între legea violenței domestice și legea ordinului de protecție general. În forma adoptată de Senat, necesită corecții tehnice și de corelare în Camera Deputaților.",
+      "initiatorClaim": "Inițiatorii susțin că modifică corelat și unitar Legea nr. 217/2003 și Legea nr. 26/2024 pentru a preveni discontinuitățile în protecția victimelor, a responsabiliza primăriile, a combate recidiva prin consiliere obligatorie și a garanta asistența juridică gratuită la contestarea ordinului provizoriu.",
+      "realityCheck": "În realitate, textul adoptat de Senat extinde util durata ordinului de protecție la 24 de luni pentru agresorii recidiviști, adaugă competența instanței de la locul faptei și obligă primăriile să contacteze victimele, dar o parte dintre promisiunile din expunerea de motive (precum asistența juridică gratuită la art. 9 din Legea 26/2024) au dispărut din text. Mai grav, obligativitatea consilierii lunare și amenda de 5.000–10.000 lei au fost introduse doar în Legea 26/2024 (fără a preciza cine constată contravenția și cine plătește ședințele), lipsind din Legea 217/2003 privind violența domestică.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Contravenție inaplicabilă și neclară (Art. II pct. 7 — art. 18 alin. (4) din Legea 26/2024): sancționează cu amendă de 5.000–10.000 lei încălcarea măsurilor din art. 12 alin. (3) și (3¹), fără a indica agentul constatator, fără trimitere la OG nr. 2/2001 și cuprinzând global chiar și măsuri voluntare/recomandate (internare voluntară, programe antidrog cu acordul agresorului).",
+        "Asimetrie severă între cele două legi: frecvența minimă de o ședință/lună (art. 12 alin. 3¹), obligația de raportare lunară la poliție (art. 12 alin. 4 lit. d), caracterul obligatoriu al măsurilor de control și amenda contravențională există doar în Legea 26/2024, lipsind din Legea 217/2003 (violență domestică); invers, obligația primăriei de a contacta victima în 3 zile și cu 14 zile înainte de expirare există doar în Legea 217/2003 (Art. I pct. 1).",
+        "Consiliere psihologică obligatorie fără finanțare clară (Art. I pct. 2; Art. II pct. 1–2): instanța este obligată să dispună consiliere psihologică/psihoterapie pe lângă orice măsură de protecție, dar proiectul nu reglementează decontarea sau gratuitatea ședințelor, expunând agresorii fără venituri la amenzi de până la 10.000 lei.",
+        "Prelungirea duratei maxime de la 12 la 24 de luni pentru recidiviști în termen de 5 ani, indiferent de victimă (Art. I pct. 3; Art. II pct. 5): măsură utilă, însă formularea „un ordin de protecție care a expirat prin ajungere la termen” riscă să excludă cazurile în care un nou ordin se emite înainte de expirarea celui anterior.",
+        "Discrepanțe față de Expunerea de Motive și erori de tehnică legislativă: din textul Senatului lipsesc modificarea art. 9 din Legea 26/2024 (asistență juridică obligatorie la contestarea ordinului provizoriu) și abilitarea furnizorilor de servicii sociale la art. 24; Art. II pct. 6 numerotează greșit „Art. 4” în loc de „Art. 14”, iar Art. II pct. 3 conține eroarea „dispune luare”."
+      ],
+      "blindSpotsCaught": "Cea mai gravă chichiță este introducerea în Art. II pct. 7 (art. 18 alin. 4 din Legea 26/2024) a unei contravenții cu amendă de 5.000–10.000 lei într-un articol dedicat infracțiunilor, fără desemnarea organului constatator și fără trimitere la OG nr. 2/2001 — ceea ce o face vulnerabilă la nulitate/neconstituționalitate. În plus, în Legea 217/2003, transformarea consilierii psihologice din facultativă în obligatorie (art. 38 alin. 4), fără o contravenție dedicată, poate genera practică neunitară în raport cu art. 38 alin. (6) și art. 47 alin. (1) privind infracțiunea de încălcare a ordinului de protecție. De asemenea, obligarea primăriilor (inclusiv rurale) să contacteze victimele în 3 zile și cu 14 zile înainte de expirare nu are nici buget dedicat, nici sancțiune pentru neîndeplinire.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): art. 18 alin. (4) din Legea 26/2024 stabilește o amendă ridicată fără agent constatator și fără regimul OG nr. 2/2001, sancționând indistinct și măsuri recomandate/bazate pe acord din art. 12 alin. (3). Lipsa prevederii accesului gratuit la psihoterapia lunară obligatorie poate contraveni principiului proporționalității (art. 53) pentru persoanele lipsite de venituri, iar regimul diferit al consilierii și sancționării între victimele/agresorii din Legea 217/2003 și cei din Legea 26/2024 creează tensiuni cu art. 16 (egalitate în drepturi). În schimb, competența teritorială alternativă consolidă accesul liber la justiție (art. 21).",
+      "euLawNote": "Proiectul nu reglementează profesii reglementate și nu introduce servicii digitale sau norme tehnice, deci nu intră sub incidența Directivei (UE) 2018/958 (testul de proporționalitate) și nici a Directivei (UE) 2015/1535 (procedura de notificare TRIS), neavând impact negativ asupra pieței unice sau concurenței. Obiectivele sale sunt aliniate cu Directiva 2012/29/UE privind drepturile victimelor, Directiva (UE) 2024/1385 privind combaterea violenței împotriva femeilor și a violenței domestice și Convenția de la Istanbul, însă lacunele de aplicabilitate (sancțiune fără agent constatator și lipsa finanțării programelor pentru agresori) afectează cerința europeană de eficacitate reală a măsurilor.",
+      "senatForm": {
+        "articleRef": "Art. II pct. 7 (art. 18 alin. 4, Legea 26/2024)",
+        "proposalContent": "Art. 18 alin. (4): „(4) Nerespectarea obligației de consiliere psihologică și/sau psihoterapie dispuse potrivit art. 12 alin. (3) și (3^1) constituie contravenție și se sancționează cu amendă de la 5.000 la 10.000 lei. Constatarea și sancționarea se fac de polițiști, conform OG nr. 2/2001. Consilierea obligatorie se asigură gratuit prin servicii publice.”",
+        "argumentation": "Forma Senatului instituie o amendă de 5.000-10.000 lei fără a indica agentul constatator și fără trimitere la OG 2/2001, încălcând art. 1 alin. (5) din Constituție și făcând sancțiunea inaplicabilă. Totodată, trimiterea generală la art. 12 alin. (3) acoperă eronat și recomandări voluntare, iar lipsa gratuității riscă sancționarea agresorilor fără venituri.",
+        "otherComments": "Corelați Legea 217/2003 cu Legea 26/2024 (frecvența consilierii, controlul și sancțiunea lipsesc din Legea 217/2003; informarea victimei de către primărie lipsește din Legea 26/2024). Corectați eroarea de numerotare „Art. 4” în loc de „Art. 14” la Art. II pct. 6 și „luare” la pct. 3. Clarificați aplicarea duratei de 24 luni și pentru ordinele încă în vigoare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +172,7 @@
         "codex": 4
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T17:18:50.041Z",
+      "replacedAt": "2026-11-30T19:52:19.752Z",
       "reasons": [
         "reluare"
       ]

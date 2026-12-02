@@ -2,7 +2,7 @@
   "billId": "PL-x 218/2026",
   "slug": "plx-218-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T14:24:53.102Z",
+  "updatedAt": "2026-11-30T16:43:25.735Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "key": "5bef4c7178f08f49"
   },
   "consensus": {
-    "riskScore": 5.5,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "859 de urși pe an la vânătoare, în 2026 și 2027, stabiliți direct prin lege",
     "summaryTlDr": "Nu e o lege tehnică: reia vânătoarea de urs la scară mare (859 + 110 exemplare pe an, doi ani la rând) printr-o cotă fixată în lege, nu prin ordin. Datele de populație o pot susține, dar reluarea automată în 2027 și forma de lege, greu de atacat în instanță, o expun la un conflict cu Directiva Habitate.",
@@ -39,9 +39,9 @@
     "realityCheck": "Legea fixează pentru 2026 o cotă de 859 de urși, împărțită pe 528 de fonduri cinegetice din 25 de județe și vânată de vânători sub coordonarea gestionarului, plus 110 urși pentru intervenție. Cota se reia automat în 2027 cu aceeași anexă, iar ordinul anual bazat pe studiul genetic vine abia din 2028. Cota se vânează în fondurile de vânătoare, nu e legată de urșii-problemă din sate, iar restricțiile de mărime lipsesc în peste jumătate din fonduri. Legea e în vigoare din 8 octombrie 2026, deci cota pe 2026 a avut doar circa 12 săptămâni până la 31 decembrie, chiar înainte de hibernare.",
     "affectedGroups": [
       "Agricultură & Mediu",
+      "Toți cetățenii",
       "Justiție & Drepturi Civile",
-      "IMM & Antreprenori",
-      "Toți cetățenii"
+      "IMM & Antreprenori"
     ],
     "senatForm": {
       "articleRef": "Art. unic pct. 6 – art. 22¹ din OUG 81/2021",
@@ -53,8 +53,37 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 112821,
+      "sourceEndMarker": "SF-B8BB7BE2",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Cote de aproape 2.000 de urși în doi ani, cu portițe pentru vânătoarea de trofee",
+      "verdictShort": "Deși răspunde unei probleme reale de siguranță publică și pagube, proiectul dublează discret cota pentru doi ani (1.938 de exemplare în 2026–2027), lasă liberă vânătoarea de trofee pe majoritatea fondurilor și expune România la risc serios de infringement pe Directiva Habitate.",
+      "initiatorClaim": "Inițiatorii susțin că suprapopularea de urs brun (estimată genetic la 10.419–12.770 de exemplare față de un optim de ~4.000) impune reducerea efectivului cu 859 de exemplare pentru a scădea atacurile asupra oamenilor, pagubele agricole și fluxul de urși către localități.",
+      "realityCheck": "În realitate, proiectul aprobă 859 de exemplare de prevenție plus 110 de intervenție (969/an), iar art. 22¹ extinde automat aceleași cote și pentru anul 2027, ajungând la 1.938 de urși în doi ani fără reevaluare intermediară. Recoltarea de prevenție se face de către vânători pe fonduri cinegetice (extravilan), nu țintit pe urșii habituați din intravilan, iar peste jumătate dintre cele 528 de fonduri din Anexa nr. 5 au cota 1, unde legea nu impune nicio limită C.I.C., permițând vânătoarea exemplarelor dominante. În plus, interdicția uciderii femelelor cu pui sub 2 ani nu are sancțiune corelată în text (notă: forma evaluată este cea adoptată de Senat; proiectul a devenit deja Legea nr. 190/2026, în vigoare din 8 octombrie 2026, unde s-a adăugat ulterior interdicția recoltării în ariile fără vânătoare).",
+      "affectedGroups": [
+        "Agricultură & Mediu",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Dublarea discretă a cotei prin art. 22¹: expunerea de motive și fișa oficială evidențiază „859 de exemplare”, însă art. 3¹ aprobă 859 (prevenție) + 110 (intervenție) = 969 de exemplare în 2026, iar art. 22¹ aplică aceleași prevederi și în 2027 (total 1.938 de exemplare în 2 ani).",
+        "Portiță majoră pentru vânătoarea de trofee la art. 3² alin. (4): pragul de cel mult 400 de puncte C.I.C. (pentru protejarea exemplarelor dominante) se aplică doar fondurilor cu cotă de 2–3 exemplare (cel puțin 1 sub 400 C.I.C.) și 4–5 exemplare (cel puțin 2 sub 400 C.I.C.), omițând complet cele 296 de fonduri din Anexa nr. 5 (peste 56%) care au cota de 1 exemplar.",
+        "Interdicție fără sancțiune și paradox financiar la art. 3² alin. (4¹), alin. (5) și art. 3³ alin. (5): uciderea femelelor cu pui sub 2 ani este interzisă, dar alin. (5) sancționează exclusiv încălcarea regulii C.I.C. din alin. (4); mai mult, la încălcarea limitei C.I.C., gestionarul predă trofeul statului și este scutit de tariful de 300–700 euro/craniu, fără o amendă contravențională suplimentară în acest articol.",
+        "Delegare largă începând cu 2028 la art. 22²: cotele anuale de prevenție și repartiția lor vor fi stabilite până la 15 mai prin simplu ordin al conducătorului autorității centrale pentru vânătoare, fără obligația expresă a actualizării periodice a studiului genetic și fără cerința unui aviz științific sau de mediu distinct.",
+        "Lipsa protecției ariilor ne-cinegetice în forma Senatului: textul adoptat de Senat omite interdicția recoltării cotei de prevenție pe teritoriile unde vânătoarea este interzisă (scăpare corectată abia ulterior la promulgarea Legii nr. 190/2026 prin art. 3² alin. 4²)."
+      ],
+      "blindSpotsCaught": "Trei detalii subtile trec ușor neobservate: (1) Art. 3² alin. (1) permite vânătorilor recoltarea prin toate „metodele de vânătoare admise” din Legea nr. 407/2006 (nu doar „la pândă” și „la dibuit”, care rămân obligatorii doar pentru intervenția de la alin. 2), lărgind practic vânătoarea comercială/sportivă; (2) Sintagma „valorificate în condițiile legii” de la art. 3² alin. (5) și art. 3³ alin. (5) lasă neclar regimul juridic al comercializării de către stat a blănurilor și craniilor confiscate ale unei specii strict protejate (incidența Regulamentului UE 338/97 – CITES); (3) Art. 22² omite complet reglementarea nivelului de intervenție după anul 2027, referindu-se exclusiv la nivelul de prevenție.",
+      "constitutionalityNote": "Textul prezintă vulnerabilități pe art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): art. 3² alin. (4¹) instituie o interdicție (femele cu pui sub 2 ani) fără sancțiune corelată în alin. (5) și fără criterii obiective de stabilire a vârstei în teren; art. 22¹ trimite „în mod corespunzător” pentru anul 2027 la texte cu date fixe pentru 2026 („până la data de 31 decembrie 2026”); art. 22² delegă din 2028 stabilirea cotelor prin ordin ministerial fără plafoane, metodologie sau obligație de actualizare periodică a studiului genetic. În plus, modul de echilibrare între art. 22/art. 44 (viață, proprietate) și art. 35 (dreptul la un mediu sănătos), coroborat cu art. 148 alin. (2) și (4) privind prioritatea dreptului UE, este vulnerabil prin lipsa unei legături stricte între cota de extravilan și exemplarele periculoase.",
+      "euLawNote": "Risc ridicat de încălcare a Directivei Habitate 92/43/CEE (art. 12 și art. 16) și de procedură de infringement (art. 258 TFUE). Ursul brun este specie strict protejată (Anexele II și IV), iar jurisprudența CJUE (ex. C-674/17 Tapiola, C-601/22 WWF Österreich) impune cumulativ dovedirea punctuală a lipsei unei alte soluții satisfăcătoare și menținerea stării favorabile de conservare; o cotă legală fixă pe doi ani (1.938 exemplare), recoltată inclusiv de vânători în extravilan fără selecția exemplarelor-problemă și fără evaluare adecvată pentru siturile Natura 2000 (art. 6 alin. 3), contravine standardului de derogare strictă. Valorificarea de către stat a trofeelor confiscate (art. 3² alin. 5) trebuie de asemenea aliniată Regulamentului (CE) nr. 338/97 (CITES). Directiva (UE) 2018/958 (testul de proporționalitate pentru profesii reglementate) și Directiva (UE) 2015/1535 (TRIS) nu sunt incidente, proiectul nereglementând accesul la profesii sau servicii digitale/standarde tehnice.",
+      "senatForm": {
+        "articleRef": "Art. unic, pct. 2 și 4 (art. 3^2 alin. 4 și 5)",
+        "proposalContent": "La art. 3^2 alin. (4) se introduce lit. c): pentru fondurile cu cota de 1 exemplar, blana nu depășește 400 puncte C.I.C. La alin. (5) se sancționează expres și încălcarea alin. (4^1) (femele cu pui), adăugând amendă contravențională pe lângă predarea trofeului, și se interzice explicit recoltarea în ariile unde vânătoarea este interzisă.",
+        "argumentation": "Peste jumătate din cele 528 fonduri au cota 1, unde lipsa pragului de 400 puncte C.I.C. permite vânătoarea de trofee dominante, contrar scopului legii. Interdicția uciderii femelelor cu pui (alin. 4^1) nu are sancțiune în alin. (5), iar predarea trofeului scutește gestionarul de tarif fără amendă. Corecția reduce riscul de infringement pe Directiva Habitate.",
+        "otherComments": "Recomandăm și revizuirea art. 22^1 și 22^2: aplicarea automată a cotei de 969 exemplare și în 2027 (total 1.938) necesită reevaluare științifică intermediară, iar ordinul anual din 2028 trebuie să impună actualizarea periodică a studiului genetic, avizul autorității de mediu și dovada lipsei alternativelor neletale conform art. 16 din Directiva Habitate."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -141,7 +170,7 @@
         "codex": 6
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:24:53.102Z",
+      "replacedAt": "2026-11-30T16:43:25.735Z",
       "reasons": [
         "metoda"
       ]

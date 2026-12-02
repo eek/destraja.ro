@@ -2,7 +2,7 @@
   "billId": "PL-x 578/2026",
   "slug": "plx-578-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-26T19:17:32.383Z",
+  "updatedAt": "2026-11-30T22:18:33.062Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -38,8 +38,9 @@
     "initiatorClaim": "Inițiatorii PNL spun că limita pentru onorariile plătite din bani publici în contractele sportive se aplică azi doar cluburilor publice ale primăriilor și județelor. Consideră această situație discriminatorie și o sursă de dezechilibre competiționale, așa că vor același regim pentru cluburile departamentale și universitare.",
     "realityCheck": "Proiectul adaugă un singur alineat la art. XXVIII din Legea 296/2023. Alin. (2) prevede că onorariul plătit din bani publici printr-un contract de activitate sportivă nu poate depăși două indemnizații brute de președinte de consiliu județean, iar alin. (3) permite plata peste această limită din donații și sponsorizări; noul alin. (4) extinde ambele reguli la cluburile sportive de drept public ale ministerelor și ale universităților de stat. Limita privește doar contractele de activitate sportivă, nu și salariile personalului angajat, iar textul nu spune dacă vizează contractele semnate după 2023 sau doar pe cele de după noua lege. Echipele de top ale cluburilor departamentale care plătesc acum peste limită vor trebui să acopere diferența din sponsorizări sau riscă să piardă sportivi.",
     "affectedGroups": [
-      "Angajați & HR",
       "Sănătate & Educație",
+      "Angajați & HR",
+      "Contabili & Fiscalitate",
       "Toți cetățenii"
     ],
     "senatForm": {
@@ -52,8 +53,36 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 69288,
+      "sourceEndMarker": "SF-DBAF98C7",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Plafonarea remunerațiilor din bani publici și la cluburile ministerelor și universităților",
+      "verdictShort": "Proiectul este în esență echitabil și util pentru disciplina bugetară, eliminând diferența de tratament dintre cluburile publice locale și cele centrale sau universitare. Totuși, are o scăpare tehnică importantă: lipsa unei norme tranzitorii riscă să creeze litigii privind aplicarea retroactivă asupra contractelor semnate între 2023 și 2026.",
+      "initiatorClaim": "Inițiatorii susțin în expunerea de motive că forma actuală a Legii nr. 296/2023 limitează remunerațiile din bani publici doar la cluburile autorităților locale, generând discriminare și dezechilibre competiționale față de cluburile departamentale și universitare. Ei afirmă că extinderea plafonului va asigura egalitate de tratament, concurență loială și utilizarea transparentă a fondurilor publice.",
+      "realityCheck": "În prezent, art. XXVIII alin. (2) și (3) din Legea nr. 296/2023 plafonează onorariile din bani publici plătite prin contracte de activitate sportivă la două indemnizații brute de președinte de consiliu județean, permițând suplimentarea lor doar din surse private (donații, sponsorizări). Noul alin. (4) extinde expres aceste reguli la cluburile departamentale ale ministerelor și la cluburile universitare de stat, fără a introduce taxe sau restricții pentru mediul privat, dar omite să precizeze că măsura vizează doar contractele încheiate după intrarea în vigoare a noii legi.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "Contabili & Fiscalitate"
+      ],
+      "keyFindings": [
+        "Articolul unic (noul alin. (4) al art. XXVIII din Legea nr. 296/2023) extinde plafonul de două indemnizații brute ale președintelui consiliului județean și dreptul de suplimentare din sponsorizări/donații la cluburile departamentale ale ministerelor și la cluburile sportive universitare de stat.",
+        "Trimițând mecanic la art. XXVIII alin. (2), care se aplică contractelor de activitate sportivă încheiate „după data intrării în vigoare a prezentei legi” (octombrie 2023), textul propus nu conține o dispoziție tranzitorie proprie pentru contractele încheiate între 2023 și 2026 de cluburile nou incluse.",
+        "Proiectul nu extinde și art. XXVIII alin. (1) (obligația aprobării grilelor de salarizare prin hotărâre a autorității locale), rămânând aplicabile regimurile bugetare specifice ministerelor și universităților, însă folosește o trimitere imprecisă („Legea sportului nr. 69/2000” în loc de „Legea educației fizice și sportului nr. 69/2000”)."
+      ],
+      "blindSpotsCaught": "Pe lângă riscul de retroactivitate aparentă generat de trimiterea la data intrării în vigoare a Legii nr. 296/2023, menționarea limitativă în alin. (4) doar a cluburilor de drept public departamentale și universitare poate genera interpretarea per a contrario că cluburile sportive de drept privat care primesc finanțări din bani publici nu ar intra sub incidența plafonului din alin. (2). De asemenea, utilizarea barei oblice („cluburile / structurile sportive”) încalcă normele de tehnică legislativă din Legea nr. 24/2000 și creează ambiguitate cu privire la alte structuri sportive decât cluburile.",
+      "constitutionalityNote": "Pe fond, măsura este aliniată cu principiul egalității în fața legii (art. 16 din Constituție), aplicând același plafon tuturor cluburilor finanțate din fonduri publice. Există însă vulnerabilități punctuale față de art. 1 alin. (5) (claritatea și previzibilitatea legii) și art. 15 alin. (2) (neretroactivitatea legii civile), deoarece lipsa unei norme tranzitorii poate expune contractele de activitate sportivă în derulare (2023-2026) la interpretări retroactive sau blocaje la plata onorariilor.",
+      "euLawNote": "Proiectul nu intră sub incidența Directivei (UE) 2018/958 privind testul de proporționalitate (nu restricționează accesul la o profesie reglementată) și nici a Directivei (UE) 2015/1535 (TRIS), nevizând reglementări tehnice sau servicii ale societății informaționale. Din perspectiva pieței interne și a normelor privind ajutorul de stat (art. 107 TFUE), plafonarea cheltuielilor salariale din fonduri publice la cluburile de stat — cu menținerea libertății de finanțare din sponsorizări private — are un efect compatibil cu concurența loială, reducând riscul subvenționării excesive.",
+      "senatForm": {
+        "articleRef": "Articol unic - Art. XXVIII alin. (4)",
+        "proposalContent": "„(4) Prevederile alin. (2) și (3) se aplică și cluburilor sportive de drept public din subordinea administrației centrale și a instituțiilor de învățământ superior de stat, definite de Legea educației fizice și sportului nr. 69/2000, pentru contractele de activitate sportivă încheiate după intrarea în vigoare a prezentei legi de completare.”",
+        "argumentation": "Trimiterea la alin. (2), care vizează contractele încheiate după intrarea în vigoare a Legii 296/2023, riscă aplicarea retroactivă (art. 15 alin. 2 Constituție) asupra contractelor din 2023-2026 ale cluburilor departamentale și universitare. Se clarifică aplicarea pentru viitor, se corectează titlul Legii 69/2000 și se elimină bara oblică.",
+        "otherComments": "Recomandăm comisiilor să clarifice, printr-o mențiune expresă, dacă plafonul din alin. (2) se aplică și remunerațiilor plătite din fonduri publice de către cluburile sportive de drept privat finanțate de la buget, pentru a evita interpretarea per a contrario că alin. (4) le exclude. A se corecta și eroarea de redactare „CAMERA DPUTAȚILOR” din antet."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -139,7 +168,7 @@
         "codex": 3
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T19:17:32.383Z",
+      "replacedAt": "2026-11-30T22:18:33.062Z",
       "reasons": [
         "reluare"
       ]

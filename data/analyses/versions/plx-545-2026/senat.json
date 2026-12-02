@@ -2,7 +2,7 @@
   "billId": "PL-x 545/2026",
   "slug": "plx-545-2026",
   "version": "senat",
-  "updatedAt": "2026-11-26T14:43:48.271Z",
+  "updatedAt": "2026-11-30T17:03:46.423Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -31,7 +31,7 @@
     "reason": "proiectul nu modifică un act numit în text"
   },
   "consensus": {
-    "riskScore": 4.5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "Conturi de investiții fără impozit, cu banii blocați până la pensie sau 65 de ani",
     "summaryTlDr": "Ideea e bună și voluntară, în linia conturilor de economii recomandate de Comisia Europeană, dar textul e scris în grabă. Nu are niciun plafon de contribuții, scutirea de impozit e nelimitată și pe viață, costul pentru buget nu e estimat, iar trimiterile fiscale ambigue și excluderea brokerilor din alte state UE pot bloca aplicarea.",
@@ -39,8 +39,8 @@
     "realityCheck": "Legea creează conturi deschise la SSIF-uri și bănci, în care dividendele și câștigurile nu se impozitează și nu plătesc CASS, iar banii sunt blocați până la pensie sau la 65 de ani. La tipul S retragerea e scutită complet; la tipul D contribuțiile se deduc acum, iar la retragere se impozitează tot ce se scoate. Expunerea de motive citează plafoanele ISA și IRA, dar legea nu are niciunul, așa că CIIV-S devine un adăpost fiscal nelimitat: după 65 de ani poate rămâne investit fără termen și poate trece la moștenitori, cu un cost bugetar necuantificat.",
     "affectedGroups": [
       "Toți cetățenii",
-      "Contabili & Fiscalitate",
       "Angajați & HR",
+      "Contabili & Fiscalitate",
       "IMM & Antreprenori"
     ],
     "senatForm": {
@@ -53,8 +53,39 @@
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 97639,
+      "sourceEndMarker": "SF-EDB0D586",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Conturi de investiții scutite de taxe până la 65 de ani, dar cu blocare totală a banilor și lacune fiscale majore",
+      "verdictShort": "O inițiativă utilă ca principiu pentru stimularea economisirii voluntare și a pieței de capital, dar redactată deficitar în forma Senatului. Lipsa plafoanelor de contribuție, blocarea absolută a fondurilor fără opțiune de retragere anticipată și ambiguitățile fiscale riscă atât pierderi bugetare imprevizibile, cât și blocaje practice la aplicare.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul creează un instrument voluntar modern de economisire pe termen lung (inspirat de modelele IRA/ISA), menit să completeze pensiile viitoare, să dezvolte piața de capital și să alinieze România la Recomandarea Comisiei Europene privind conturile de economii și investiții (SIU).",
+      "realityCheck": "În forma adoptată de Senat, legea introduce două conturi voluntare (CIIV-S scutit la retragere și CIIV-D deductibil la intrare), însă omite complet plafoanele de contribuție la CIIV-S și face trimiteri neclare la Codul fiscal pentru CIIV-D fără a-l modifica. În plus, banii sunt blocați absolut până la pensionare sau 65 de ani (fără nicio cale legală de retragere anticipată, nici măcar cu penalitate fiscală), iar normele fiscale sunt lăsate exclusiv în seama președintelui ASF, fără Ministerul Finanțelor.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Angajați & HR",
+        "Contabili & Fiscalitate",
+        "IMM & Antreprenori"
+      ],
+      "keyFindings": [
+        "Blocare absolută a economiilor fără supapă de siguranță (Art. 5 alin. 3): fondurile nu pot fi retrase înainte de pensionare sau împlinirea vârstei de 65 de ani în nicio situație (nici la urgențe medicale, nici cu restituirea facilităților fiscale), inclusiv pentru banii deja impozitați depuși în CIIV-S, și fără reglementarea executării silite.",
+        "Lipsa plafoanelor și ambiguitate fiscală severă (Art. 8): CIIV-S nu are niciun plafon anual de depunere (permițând scutirea nelimitată de impozit și CASS pentru averi mari); la CIIV-D, alin. (2)-(3) trimit la art. 68 și art. 78 alin. (2) lit. a) din Codul fiscal fără a modifica Codul fiscal și fără a stabili un plafon clar, iar alin. (4) scutește contribuția angajatorului de impozit pe venit (în plafonul de 33%) fără derogare expresă de la CAS/CASS.",
+        "Competență legislativă și operațională defectuoasă (Art. 17 și Art. 7 alin. 1 lit. c): deși Expunerea de Motive prevedea ordin comun ASF–Ministerul Finanțelor, Art. 17 lasă normele exclusiv în sarcina președintelui ASF (care nu are competență fiscală), iar scutirea dividendelor prin notificarea Depozitarului Central român nu poate bloca reținerea la sursă pentru acțiunile de pe piețele OCDE/UE permise de Art. 6.",
+        "Restrângerea nejustificată a administratorilor eligibili (Art. 1 alin. 3): doar SSIF-urile și băncile pot administra conturi CIIV, fiind excluse Societățile de Administrare a Investițiilor (SAI) autorizate legal pentru administrarea de portofolii individuale potrivit OUG nr. 32/2012.",
+        "Erori evidente de tehnică legislativă în textul Senatului: titlurile Capitolelor V (Regimul fiscal) și VI (Transferul și portabilitatea) sunt decalate față de articolele corespunzătoare (Art. 8 a rămas la Cap. IV, Art. 9 e la Cap. V, Art. 10 la Cap. VI), iar în Art. 7 alin. (1) lit. c) apare acronimul eronat «CIIIV»."
+      ],
+      "blindSpotsCaught": "Trei capcane subtile în textul Senatului: (1) eliminarea Ministerului Finanțelor din Art. 17 lasă fără temei normativ aplicarea deductibilităților și a reținerii la sursă; (2) în Art. 8 alin. (6), impozitarea integrală la retragerea din CIIV-D poate produce dublă impozitare dacă titularul a depus sume care nu au beneficiat efectiv de deducere; (3) Art. 12 alin. (2) impune aplicarea Regulamentului (UE) nr. 1286/2014 (PRIIP) unui cont de portofoliu cu instrumente individuale, deși PRIIP vizează produse ambalate, creând suprapunere cu regimul MiFID II.",
+      "constitutionalityNote": "Textul prezintă vulnerabilități serioase față de art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii): trimiterile din Art. 8 la articole nemodificate ale Codului fiscal, absența regimului CAS/CASS la contribuția angajatorului, delegarea exclusivă către ASF a normelor cu impact fiscal (Art. 17) și decalarea capitolelor afectează securitatea juridică. Blocarea absolută a economiilor proprii până la 65 de ani fără mecanism de retragere anticipată (Art. 5 alin. 3) ridică semne de întrebare privind proporționalitatea restrângerii dreptului de proprietate (art. 44 și art. 53). De asemenea, lipsa unei fișe financiare pentru facilități fiscale fără plafon încalcă exigențele Legii nr. 69/2010 și spiritul art. 138 din Constituție.",
+      "euLawNote": "Proiectul este aliniat ca obiectiv Strategiei UE privind Uniunea Economiilor și Investițiilor (SIU) și nu intră sub incidența obligației de notificare TRIS (Directiva 2015/1535) sau a testului pentru profesii reglementate (Directiva 2018/958). Totuși, limitarea administratorilor exclusiv la SSIF și bănci reglementate național (Art. 1 alin. 3) — cu excluderea SAI (Directiva UCITS 2009/65/CE) și fără clarificarea accesului firmelor UE cu pașaport european MiFID II — creează riscuri de restricționare a concurenței și a liberei prestări a serviciilor (art. 49 și art. 56 TFUE). Trimiterea din Art. 12 alin. (2) la Regulamentul PRIIP (UE) 1286/2014 este improprie pentru administrarea individuală de portofolii reglementată de MiFID II.",
+      "senatForm": {
+        "articleRef": "Art. 5 alin. (3) și Art. 8",
+        "proposalContent": "Completarea Art. 5 cu posibilitatea retragerii anticipate (cu plata impozitului pe câștig, respectiv a impozitului și contribuțiilor aferente deducerii la CIIV-D) și completarea Art. 8 cu plafoane anuale clare de contribuție pentru CIIV-S și CIIV-D, plus clarificarea expresă a regimului CAS/CASS pentru contribuția angajatorului.",
+        "argumentation": "Blocarea absolută a economiilor proprii până la 65 de ani fără opțiune de retragere anticipată afectează disproporționat dreptul de proprietate (art. 44 Constituție). Lipsa plafoanelor la CIIV-S creează o portiță fiscală nelimitată, iar trimiterile vagi din Art. 8 la Codul fiscal încalcă previzibilitatea legii (art. 1 alin. 5) și riscă blocaje la aplicare.",
+        "otherComments": "Corectați și: 1) Art. 17 – normele de aplicare fiscală necesită ordin comun ASF–Ministerul Finanțelor; 2) Art. 1 alin. (3) – includeți SAI și clarificați accesul firmelor UE cu pașaport MiFID II; 3) aliniați titlurile Capitolelor V–VI (decalate în textul Senatului) și corectați acronimul eronat «CIIIV» din Art. 7 alin. (1) lit. c)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
@@ -151,7 +182,7 @@
         "codex": 5
       },
       "corrections": 0,
-      "replacedAt": "2026-11-26T14:43:48.271Z",
+      "replacedAt": "2026-11-30T17:03:46.423Z",
       "reasons": [
         "metoda"
       ]

@@ -1,138 +1,183 @@
 {
   "slug": "b620-2026",
   "billId": "B620/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-09T09:34:20.541Z",
-  "inputHash": "16c7ba5da193",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:01:30.627Z",
+  "inputHash": "a312db868406",
   "riskScore": 4,
-  "summary": "Un ajutor de iarnă binevenit pentru persoanele vulnerabile, dar îngreunat de birocrație paralelă la primării, lipsa sursei de finanțare și reguli de calcul neclare sau contradictorii.",
+  "input": {
+    "textChars": 20123,
+    "memoChars": 14271,
+    "baseline": "no-acts"
+  },
+  "summary": "Un sprijin social util, cu protecții reale pentru beneficiari și mai multe lacune importante de finanțare, acces și aplicare.",
   "good": [
     {
-      "text": "Acordă un ajutor anual între 600 și 1.200 lei pentru vârstnici cu venituri mici, familii monoparentale, persoane cu dizabilități și beneficiari de venit minim, ușurând cheltuielile de iarnă.",
-      "article": "art. 1 alin. (1) și art. 4 alin. (1)",
-      "quote": "acordarea unui beneficiu de asistență socială sub forma unui sprijin financiar suplimentar destinat persoanelor vârstnice și persoanelor aparținând grupurilor vulnerabile, denumit în continuare sprijin financiar sezonier",
+      "text": "Ajutorul anual de 300–1.200 lei oferă bani pentru nevoile proprii vârstnicilor cu venituri mici, familiilor monoparentale, persoanelor cu dizabilități și beneficiarilor venitului minim de incluziune.",
+      "article": "art. 2 lit. a), c)–e); art. 3 alin. (1); art. 4",
+      "quote": "1200 lei pentru familiile monoparentale al căror venit net lunar pe membru de familie nu depășește 1000 lei;",
       "weight": 3
     },
     {
-      "text": "Sprijinul este neimpozabil și nu se ia în calcul la stabilirea altor ajutoare sociale, astfel încât beneficiarii nu riscă să piardă venitul minim de incluziune sau alte drepturi.",
-      "article": "art. 1 alin. (2) și (3)",
+      "text": "Sprijinul este neimpozabil și exclus din calculul altor ajutoare și al obligațiilor de întreținere, astfel încât beneficiarul păstrează avantajul financiar.",
+      "article": "art. 1 alin. (2)–(3)",
       "quote": "nu se ia în calcul la stabilirea altor drepturi de natură socială și nici la stabilirea obligațiilor legale de întreținere.",
       "weight": 3
     },
     {
-      "text": "Persoanele cu handicap grav sau accentuat primesc ajutorul individual, chiar dacă locuiesc cu alți beneficiari, recunoscând cheltuielile suplimentare impuse de dizabilitate.",
-      "article": "art. 3 alin. (4)",
+      "text": "Ajutorul pentru încălzire nu poate fi redus din cauza noului sprijin. Persoanele eligibile primesc minimum 300 lei, inclusiv când totalul celor două ajutoare depășește 1.500 lei.",
+      "article": "art. 4 alin. (3) și (5)",
+      "quote": "Depășirea plafonului prevăzut la alin. (2), nu afectează dreptul la ajutorul pentru încălzirea locuinței stabilit potrivit Legii nr. 226/2021",
+      "weight": 3
+    },
+    {
+      "text": "Fiecare persoană eligibilă cu handicap grav sau accentuat primește sprijin individual, chiar dacă alți membri ai gospodăriei primesc ajutor sezonier.",
+      "article": "art. 2 lit. d); art. 3 alin. (4)",
       "quote": "Sprijinul financiar sezonier se acordă individual fiecărei persoane prevăzute la alin. (1) lit. c), independent de acordarea acestuia altor membri ai aceleiași familii sau gospodării",
+      "weight": 3
+    },
+    {
+      "text": "Deciziile privind acordarea, respingerea, modificarea sau încetarea ajutorului pot fi contestate în instanță, ceea ce permite corectarea erorilor și a abuzurilor.",
+      "article": "art. 5 alin. (8); art. 8 alin. (3); art. 11",
+      "quote": "Dispozițiile primarului privind acordarea, respingerea, modificarea sau încetarea dreptului la sprijinul financiar sezonier pot fi contestate potrivit prevederilor Legii nr. 554/2004",
+      "weight": 3
+    },
+    {
+      "text": "Verificarea datelor, evidența plăților și recuperarea sumelor necuvenite protejează banii publici împotriva fraudei și plăților repetate. Indiciile de infracțiuni trebuie sesizate organelor penale.",
+      "article": "art. 5 alin. (3), (5)–(6) și (11); art. 6 alin. (5); art. 7 alin. (2)–(3); art. ",
+      "quote": "identificarea eventualelor plăți necuvenite și prevenirea acordării multiple a sprijinului financiar sezonier pentru aceeași perioadă.",
       "weight": 2
     },
     {
-      "text": "Limitarea la un singur ajutor pe gospodărie previne cumulul excesiv, dar garantează acordarea sumei celei mai mari dacă membrii familiei se încadrează în mai multe categorii.",
-      "article": "art. 3 alin. (2) și (3)",
+      "text": "Termenele pentru soluționare, comunicare și plată limitează amânările. Amenzile pentru întârzieri, netransmiterea listelor și refuzul cooperării la control susțin respectarea obligațiilor administrative.",
+      "article": "art. 5 alin. (7)–(8) și (10); art. 10",
+      "quote": "Cererea pentru acordarea sprijinului financiar sezonier se soluționează prin dispoziție a primarului, în termen de cel mult 30 de zile de la data înregistrării acesteia.",
+      "weight": 2
+    },
+    {
+      "text": "Un singur sprijin pentru familie sau gospodărie limitează cumulul pentru categoriile neindividuale, iar alegerea cuantumului maxim protejează membrii care aparțin unor categorii diferite.",
+      "article": "art. 3 alin. (2)–(3)",
       "quote": "sprijinul financiar sezonier se acordă în cuantumul cel mai mare dintre cele prevăzute pentru categoriile respective.",
       "weight": 2
     },
     {
-      "text": "Asigură un sprijin minim de 300 lei chiar și atunci când ajutorul de încălzire se apropie de plafonul de 1.500 lei și interzice tăierea ajutorului de încălzire deja stabilit.",
-      "article": "art. 4 alin. (3) și (5)",
-      "quote": "în cazul în care diferența prevăzută la alin. (4) este mai mică de 300 lei, sprijinul financiar sezonier se acordă în cuantum de 300 lei.",
+      "text": "Eligibilitatea se raportează la venitul după taxe, iar încasările agricole de cel mult 2.000 lei anual nu sunt luate în calcul, protejând gospodăriile cu venituri agricole mici.",
+      "article": "art. 2 lit. f)",
+      "quote": "Veniturile provenite din activități agricole și din valorificarea produselor agroalimentare se iau în calcul numai dacă depășesc 2000 lei anual",
       "weight": 2
     },
     {
-      "text": "Exclude de la plată persoanele care obțin peste 2.000 lei lunar din chirii, arende sau dividende, precum și pe cei sancționați în ultimii 3 ani pentru declarații false la ajutoare sociale.",
+      "text": "Depunerea și comunicările pot fi electronice. Refuzul de a furniza acte justifică respingerea numai dacă acestea sunt necesare și nu pot fi obținute de la alte autorități, reducând drumurile inutile.",
+      "article": "art. 5 alin. (5); art. 8 alin. (1); art. 12 alin. (1)",
+      "quote": "necesare verificării condițiilor de eligibilitate și care nu pot fi obținute de la autoritățile și instituțiile publice competente",
+      "weight": 2
+    },
+    {
+      "text": "În primul sezon de aplicare, cererile pot fi depuse până la sfârșitul iernii, evitând excluderea celor care nu mai puteau respecta termenul obișnuit de 1 decembrie.",
+      "article": "art. 14",
+      "quote": "cererile pentru acordarea sprijinului financiar sezonier se pot depune până la data încheierii sezonului rece respectiv.",
+      "weight": 2
+    },
+    {
+      "text": "Raportul anual public despre beneficiari, sume și controale permite verificarea modului în care sunt folosiți banii și identificarea problemelor de aplicare.",
+      "article": "art. 9 alin. (4)–(5)",
+      "quote": "întocmește anual un raport privind aplicarea prezentei legi, pe baza datelor prevăzute la alin. (4), pe care îl publică pe pagina proprie de internet.",
+      "weight": 2
+    },
+    {
+      "text": "Datele folosite pentru acordarea și verificarea ajutorului sunt supuse expres regulilor europene și naționale de protecție a datelor personale.",
+      "article": "art. 12 alin. (2)",
+      "quote": "Prelucrarea datelor cu caracter personal necesare stabilirii, acordării, plății și verificării dreptului la sprijinul financiar sezonier se realizează cu respectarea prevederilor Regulamentului (UE) 2016/679",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Se instituie o cheltuială anuală fără estimarea costului și a sumelor disponibile pentru acoperirea lui. Indicarea bugetului de stat identifică sursa generală, dar nu demonstrează sustenabilitatea finanțării.",
+      "article": "art. 6 alin. (1)–(2); expunerea de motive",
+      "quote": "Fondurile necesare acordării sprijinului financiar sezonier se asigură de la bugetul de stat, prin bugetul Ministerului Muncii, Familiei, Tineretului și Solidarității Sociale.",
+      "weight": 3
+    },
+    {
+      "text": "Plafonul cere totalul ajutorului de încălzire pentru toată iarna înainte de încheierea sezonului; lipsesc regulile pentru modificări ulterioare și pentru repartizarea între gospodărie și beneficiarii individuali.",
+      "article": "art. 3 alin. (2)–(4); art. 4 alin. (2)–(5); art. 5 alin. (7)–(8)",
+      "quote": "suma dintre cuantumul total al ajutorului pentru încălzire aferent tuturor lunilor sezonului rece și cuantumul sprijinului financiar sezonier nu poate depăși 1500 lei.",
+      "weight": 3
+    },
+    {
+      "text": "Termenul de plată de 15 zile trimite la un alineat despre răspundere, care nu definește situațiile de aplicare. Nerespectarea acestui termen neclar este totuși sancționată cu amendă de 500–2.000 lei.",
+      "article": "art. 5 alin. (9)–(10); art. 10 alin. (1) lit. d) și alin. (2)",
+      "quote": "în situațiile prevăzute la alin. (10), plata sprijinului financiar sezonier se efectuează în termen de cel mult 15 zile",
+      "weight": 3
+    },
+    {
+      "text": "Toate cheltuielile administrative sunt impuse bugetelor locale, fără transferuri prevăzute pentru aceste sarcini. Primăriile cu resurse mici pot întâmpina dificultăți la verificarea și soluționarea cererilor.",
+      "article": "art. 5 alin. (5)–(6) și (11); art. 6 alin. (6)",
+      "quote": "inclusiv cele privind verificarea îndeplinirii condițiilor de eligibilitate și tipărirea formularelor necesare acordării acestuia, se suportă din bugetele locale.",
+      "weight": 3
+    },
+    {
+      "text": "Domiciliul condiționează eligibilitatea vârstnicilor și locul depunerii cererii. Lipsesc alternative pentru persoanele cu simplă reședință și cele fără adăpost, care pot fi excluse deși au nevoie de ajutor.",
+      "article": "art. 2 lit. c); art. 5 alin. (4)",
+      "quote": "în a cărei rază teritorială solicitantul își are domiciliul.",
+      "weight": 3
+    },
+    {
+      "text": "Termenul de 1 decembrie exclude persoanele devenite eligibile ulterior în sezon. Procedura poate dura 65 de zile, împingând plata în februarie sau, pentru cererile târzii din primul sezon, după iarnă.",
+      "article": "art. 5 alin. (1) și (7)–(8); art. 14",
+      "quote": "Cererea împreună cu documentele necesare pentru stabilirea dreptului se depun până la data de 1 decembrie a fiecărui an.",
+      "weight": 2
+    },
+    {
+      "text": "Ajutorul pentru încălzire reduce suplimentul pentru celelalte nevoi până la minimum 300 lei. Gospodăriile cu necesar mai mare de încălzire pot rămâne cu mai puțini bani sezonieri pentru hrană sau medicamente.",
+      "article": "art. 4 alin. (2), (4)–(5)",
+      "quote": "cuantumul sprijinului financiar sezonier se stabilește la nivelul diferenței dintre suma de 1500 lei și cuantumul total al ajutorului pentru încălzirea locuinței",
+      "weight": 2
+    },
+    {
+      "text": "Excluderea pentru declarații false sancționate în ultimii trei ani nu distinge gravitatea faptei ori nevoia actuală. Persoana poate pierde integral ajutorul chiar dacă acum declară corect și îndeplinește condițiile.",
       "article": "art. 3 alin. (5)",
       "quote": "precum și cei sancționați, în ultimii 3 ani, pentru furnizarea de declarații false în vederea obținerii unor beneficii de asistență socială.",
       "weight": 2
     },
     {
-      "text": "Permite depunerea cererilor și a actelor în format electronic, reducând drumurile la primărie pentru persoanele vârstnice sau greu deplasabile.",
-      "article": "art. 12 alin. (1)",
-      "quote": "Depunerea cererilor și a documentelor justificative, comunicarea dispozițiilor primarului, precum și transmiterea situațiilor centralizatoare și a celorlalte informații necesare aplicării prezentei legi se pot realiza prin mijloace electronice",
-      "weight": 1
-    },
-    {
-      "text": "Obligă Ministerul Muncii să publice anual pe internet numărul beneficiarilor, sumele plătite și rezultatele controalelor, oferind transparență asupra folosirii banilor publici.",
-      "article": "art. 9 alin. (4) și (5)",
-      "quote": "Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale întocmește anual un raport privind aplicarea prezentei legi, pe baza datelor prevăzute la alin. (4), pe care îl publică pe pagina proprie de internet.",
-      "weight": 1
-    }
-  ],
-  "bad": [
-    {
-      "text": "Angajează cheltuieli de miliarde de lei de la bugetul de stat fără a indica sursa de finanțare și obligă primăriile să suporte din bugetele locale toate costurile de verificare și tipărire.",
-      "article": "art. 6 alin. (1) și (6)",
-      "quote": "Cheltuielile administrative aferente stabilirii, modificării sau încetării dreptului la sprijinul financiar sezonier, inclusiv cele privind verificarea îndeplinirii condițiilor de eligibilitate și tipărirea formularelor necesare acordării acestuia, se suportă din bugetele locale.",
-      "weight": 3
-    },
-    {
-      "text": "Obligă oamenii să depună dosare noi la primărie până la 1 decembrie, deși statul are deja datele lor, blocând asistența socială exact când se procesează și cererile pentru ajutorul de încălzire.",
-      "article": "art. 5 alin. (1) și (4)",
-      "quote": "Sprijinul financiar sezonier se acordă pe bază de cerere și declarație pe propria răspundere privind componența gospodăriei ori familiei, veniturile realizate și bunurile deținute de solicitant",
-      "weight": 3
-    },
-    {
-      "text": "Plafonează cumulul cu ajutorul de încălzire pe tot sezonul rece la 1.500 lei, dar această sumă nu se cunoaște în decembrie dacă ajutorul de încălzire e cerut sau modificat ulterior în timpul iernii.",
-      "article": "art. 4 alin. (2) și (4)",
-      "quote": "suma dintre cuantumul total al ajutorului pentru încălzire aferent tuturor lunilor sezonului rece și cuantumul sprijinului financiar sezonier nu poate depăși 1500 lei.",
-      "weight": 3
-    },
-    {
-      "text": "Prevede plata rapidă în 15 zile „în situațiile prevăzute la alin. (10)”, dar alin. (10) nu descrie nicio situație de urgență, ci doar sancționează întârzierile, făcând excepția inaplicabilă.",
-      "article": "art. 5 alin. (9) și (10)",
-      "quote": "Prin excepție de la prevederile alin. (8), în situațiile prevăzute la alin. (10), plata sprijinului financiar sezonier se efectuează în termen de cel mult 15 zile de la data emiterii dispoziției de acordare.",
+      "text": "Regula cuantumului maxim privește membri diferiți, fără să rezolve expres încadrarea aceleiași persoane în mai multe categorii. Nici alegerea între familie și gospodărie ca unitate de acordare nu este clarificată.",
+      "article": "art. 3 alin. (2)–(3); art. 4 alin. (1)",
+      "quote": "În situația în care doi sau mai mulți membri ai aceleiași familii ori gospodării aparțin unor categorii diferite de beneficiari",
       "weight": 2
     },
     {
-      "text": "Nu clarifică cum se aplică plafonul de 1.500 lei când ajutorul de încălzire este acordat pe gospodărie, iar sprijinul sezonier se acordă individual mai multor persoane cu dizabilități din casă.",
-      "article": "art. 4 alin. (2) și art. 3 alin. (4)",
-      "quote": "În situația prevăzută la alin. (2), cuantumul sprijinului financiar sezonier se stabilește la nivelul diferenței dintre suma de 1500 lei și cuantumul total al ajutorului pentru încălzirea locuinței",
+      "text": "Normele sunt indispensabile pentru acte, transmiterea listelor și plată, dar termenul de 30 de zile privește doar elaborarea lor. Lipsa unui termen pentru aprobarea de către Guvern poate bloca aplicarea.",
+      "article": "art. 5 alin. (2); art. 6 alin. (7); art. 7 alin. (4); art. 13",
+      "quote": "elaborază normele metodologice de aplicare a acesteia, care se aprobă prin hotărâre a Guvernului.",
       "weight": 2
     },
     {
-      "text": "Vorbește despre controale „pe parcursul perioadei de acordare” și despre „încetarea dreptului”, deși ajutorul se plătește într-o singură tranșă, preluând mecanic texte din legile cu plăți lunare.",
-      "article": "art. 5 alin. (11) și art. 8 alin. (2)",
-      "quote": "Pe parcursul perioadei de acordare a sprijinului financiar sezonier, serviciul public de asistență socială poate efectua anchete sociale, din oficiu, la sesizarea terților sau la solicitarea agențiilor",
+      "text": "Amenzile pentru întârzierea plății vizează agențiile, deși textul invocă vina personalului. Răspunderea individuală nu este delimitată clar, iar sancțiunea poate apăsa pe bugetul instituției.",
+      "article": "art. 10 alin. (1) lit. d) și alin. (2)",
+      "quote": "nerespectarea de către agențiile territoriale a termenelor de plată prevăzute la art. 5 alin. (8) și (9), din motive imputabile personalului responsabil.",
       "weight": 2
     },
     {
-      "text": "Acordă beneficiarilor de venit minim de incluziune doar 600 lei pe gospodărie, cel mai mic cuantum din lege, deși sunt cei mai săraci, în timp ce o persoană cu venit de 1.750 lei primește 800 lei.",
-      "article": "art. 4 alin. (1) lit. b) și f)",
-      "quote": "600 lei pentru persoanele beneficiare ale venitului minim de incluziune, acordat potrivit Legii nr. 196/2016, cu modificările și completările ulterioare.",
+      "text": "Pragurile fixe produc pierderi bruște ale ajutorului la creșteri minime ale venitului și nu se indexează. Pot exclude persoane fără o îmbunătățire reală a puterii de cumpărare.",
+      "article": "art. 2 lit. c)–e); art. 4 alin. (1) lit. a)–d)",
+      "quote": "800 lei pentru persoanele vârstnice vulnerabile al căror venit net lunar individual sau pe membru de gospodărie, după caz, depășește 1300 lei;",
       "weight": 2
     },
     {
-      "text": "Calculează venitul ca medie pe ultimele 3 luni dinaintea cererii din toamnă, astfel că arenda anuală încasată toamna intră integral în calcul și poate exclude nejustificat vârstnicii de la sate.",
-      "article": "art. 2 lit. f)",
-      "quote": "Venit net lunar – media lunară a veniturilor realizate de persoana solicitantă sau, după caz, de membrii gospodăriei, în cele 3 luni calendaristice anterioare lunii depunerii cererii",
-      "weight": 2
-    },
-    {
-      "text": "Obligă solicitanții să declare toate bunurile mobile și imobile sub sancțiunea pierderii banilor, deși legea nu prevede nicio listă de bunuri care ar duce la pierderea eligibilității.",
-      "article": "art. 5 alin. (3) și art. 8 alin. (2)",
-      "quote": "Solicitantul are obligația de a declara, în mod complet și corespunzător realității, veniturile realizate, bunurile mobile și imobile deținute, precum și componența gospodăriei ori familiei",
-      "weight": 2
-    },
-    {
-      "text": "Termenul de 30 de zile în care agenția județeană trebuie să facă plata curge de când primarul îi comunică cetățeanului dispoziția, nu de când primarul trimite tabelul centralizator către agenție.",
-      "article": "art. 5 alin. (8) și art. 6 alin. (4)",
-      "quote": "Dispoziția prevăzută la alin. (7) se comunică solicitantului în termen de cel mult 5 zile de la data emiterii, iar plata sprijinului financiar sezonier se efectuează în termen de cel mult 30 de zile de la data comunicării dispoziției",
+      "text": "Declararea tuturor bunurilor mobile și imobile, fără precizarea celor relevante pentru eligibilitate, poate încărca inutil cererile și duce la colectarea unor date fără legătură cu dreptul la ajutor.",
+      "article": "art. 5 alin. (1)–(3), raportat la art. 2 lit. c)–f) și art. 3 alin. (5)",
+      "quote": "veniturile realizate, bunurile mobile și imobile deținute, precum și componența gospodăriei ori familiei",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Acordarea din oficiu pe baza bazelor de date existente, acoperirea costurilor administrative de la bugetul de stat și corectarea regulilor privind plafonul de 1.500 lei și plata în 15 zile.",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      4
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 2
-  },
+  "fix": null,
   "quotes": {
-    "checked": 18,
-    "verified": 18
+    "checked": 26,
+    "verified": 26,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

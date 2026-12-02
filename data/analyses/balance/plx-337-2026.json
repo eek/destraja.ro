@@ -1,45 +1,50 @@
 {
   "slug": "plx-337-2026",
   "billId": "Pl-x 337/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:53:55.837Z",
-  "inputHash": "f98be8ef93c7",
-  "riskScore": 3,
-  "summary": "O lege bună și necesară, cu garanții reale, dar cu goluri de redactare la art. 30 care îi pot slăbi efectul în instanță.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:25:01.494Z",
+  "inputHash": "4bee949b37f8",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 1711,
+    "memoChars": 9511,
+    "baseline": {
+      "file": "data/baseline/plx-337-2026.json",
+      "key": "a19875d0088f75a7",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul introduce garanții utile împotriva deciziilor arbitrare, dar elimină o condiție distinctă de acces la secrete de stat și lasă neclarități privind apărarea și aplicarea garanțiilor.",
   "good": [
     {
-      "text": "Autoritatea e obligată să explice concret de ce refuză sau retrage autorizația de securitate, nu doar să invoce legea. Persoana află ce i se reproșează.",
-      "article": "art. I pct. 1 (art. 28¹ alin. (1))",
-      "quote": "Decizia de refuz sau de retragere a autorizației de securitate se motivează în fapt și în drept.",
-      "weight": 3
-    },
-    {
-      "text": "Când motivele sunt secrete, persoana primește totuși un rezumat nesecret. Așa se poate apăra fără să fie dezvăluite surse, în linia cerută de instanțele europene.",
-      "article": "art. I pct. 1 (art. 28¹ alin. (2))",
-      "quote": "Dacă motivele conțin informații clasificate, autoritatea furnizează persoanei un rezumat neclasificat al acestora, care să permită exercitarea dreptului la apărare fără a periclita siguranța națională.",
-      "weight": 3
-    },
-    {
-      "text": "Judecătorul vede tot dosarul și trebuie să verifice dacă probele chiar susțin decizia, nu doar forma ei. Asta face controlul în instanță unul real.",
-      "article": "art. I pct. 2 (art. 30)",
+      "text": "Instanța trebuie să verifice efectiv probele care susțin avizul negativ și primește acces la întregul dosar, ceea ce ajută la depistarea deciziilor bazate pe erori sau suspiciuni neîntemeiate.",
+      "article": "art. I pct. 2 — noul art. 30",
       "quote": "Instanța are obligația de a verifica temeinicia probelor care au fundamentat avizul negativ, având acces la dosarul complet în regim de confidențialitate.",
       "weight": 3
     },
     {
-      "text": "Legea spune explicit că decizia poate fi atacată în instanță, ceea ce întărește accesul la justiție.",
-      "article": "art. I pct. 2 (art. 30)",
-      "quote": "Persoana vătămată poate ataca decizia la instanța de contencios administrativ.",
+      "text": "Autoritatea trebuie să explice atât faptele, cât și temeiurile legale ale refuzului sau retragerii autorizației, oferind persoanei posibilitatea de a identifica și combate motivele măsurii.",
+      "article": "art. I pct. 1 — art. 28¹ alin. (1)",
+      "quote": "Decizia de refuz sau de retragere a autorizației de securitate se motivează în fapt și în drept.",
+      "weight": 3
+    },
+    {
+      "text": "Secretul informațiilor nu înlătură obligația de a comunica motive utile apărării: persoana primește un rezumat neclasificat, iar siguranța națională trebuie protejată.",
+      "article": "art. I pct. 1 — art. 28¹ alin. (2)",
+      "quote": "autoritatea furnizează persoanei un rezumat neclasificat al acestora, care să permită exercitarea dreptului la apărare fără a periclita siguranța națională.",
+      "weight": 3
+    },
+    {
+      "text": "Lipsa motivării este sancționată expres cu nulitatea absolută, oferind un temei puternic pentru desființarea deciziei. Sancțiunea nu acordă automat autorizația de securitate.",
+      "article": "art. I pct. 1 — art. 28¹ alin. (3)",
+      "quote": "Nerespectarea obligației de motivare atrage nulitatea absolută a deciziei.",
       "weight": 2
     },
     {
-      "text": "O decizie nemotivată este nulă, deci autoritatea are un motiv clar să respecte obligația de motivare.",
-      "article": "art. I pct. 1 (art. 28¹ alin. (3))",
-      "quote": "(3) Nerespectarea obligației de motivare atrage nulitatea absolută a deciziei.",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul are un termen de 60 de zile pentru a pune de acord normele de aplicare cu noile reguli.",
+      "text": "Guvernul primește obligația și un termen concret pentru adaptarea standardelor de protecție a informațiilor clasificate la noile garanții.",
       "article": "art. II",
       "quote": "În 60 de zile de la intrare în vigoare a prezentei legi, Guvernul va actualiza Hotărârea nr. 585/2002",
       "weight": 1
@@ -47,72 +52,52 @@
   ],
   "bad": [
     {
-      "text": "Doar judecătorul vede dosarul, avocatul persoanei nu. Legea nu spune nici dacă instanța poate decide pe probe nevăzute de reclamant. E chiar lipsa sancționată în cauza Corneschi.",
-      "article": "art. I pct. 2 (art. 30)",
-      "quote": "având acces la dosarul complet în regim de confidențialitate",
-      "weight": 3
-    },
-    {
-      "text": "Legea contenciosului permite atacarea actelor de securitate națională doar pentru exces de putere. Fără o excepție scrisă, instanțele pot refuza totuși verificarea pe fond.",
-      "article": "art. I pct. 2 (art. 30)",
-      "quote": "Persoana vătămată poate ataca decizia la instanța de contencios administrativ.",
-      "weight": 3
-    },
-    {
-      "text": "Cât de detaliat e rezumatul decide tot autoritatea. Nu există un termen, un conținut minim sau o sancțiune clară dacă rezumatul e gol sau prea vag.",
-      "article": "art. I pct. 1 (art. 28¹ alin. (2))",
-      "quote": "care să permită exercitarea dreptului la apărare fără a periclita siguranța națională",
-      "weight": 2
-    },
-    {
-      "text": "Art. 30 actual e înlocuit complet, deci regula pe care o conține acum dispare fără să fie mutată în altă parte. Noile reguli trebuiau puse într-un articol separat.",
-      "article": "art. I pct. 2",
+      "text": "Dispare condiția specială care permite accesul străinilor, românilor cu dublă cetățenie și apatrizilor la secrete de stat și locurile aferente numai în condițiile tratatelor sau ale unei hotărâri de Guvern.",
+      "article": "art. I pct. 2 — înlocuirea art. 30",
       "quote": "Articolul 30 se modifică și va avea următorul cuprins:",
+      "lawQuote": "este permis numai în situațiile și în condițiile stabilite prin tratatele internaționale la care România este parte sau prin hotărâre a Guvernului.",
+      "weight": 3
+    },
+    {
+      "text": "Motivarea privește autorizația, iar verificarea probelor privește avizul negativ, fără corelarea acestor acte cu certificatul de securitate. Rămâne loc de dispute asupra actelor protejate și contestabile.",
+      "article": "art. I pct. 1–2 — art. 28¹ alin. (1) și noul art. 30",
+      "quote": "Instanța are obligația de a verifica temeinicia probelor care au fundamentat avizul negativ",
+      "weight": 3
+    },
+    {
+      "text": "Când apărarea nu poate vedea probele secrete, simplul acces al instanței poate fi insuficient; noul art. 30 nu prevede acces pentru avocat ori garanții compensatorii specifice.",
+      "article": "art. I pct. 2 — noul art. 30",
+      "quote": "având acces la dosarul complet în regim de confidențialitate.",
       "weight": 2
     },
     {
-      "text": "Textul folosește pe rând autorizație, decizie și aviz negativ, fără să spună ce act anume se atacă și cine îl emite. Nu e clar dacă intră și certificatele ORNIS.",
-      "article": "art. I pct. 1–2 (art. 28¹ și art. 30)",
-      "quote": "Persoana vătămată poate ataca decizia la instanța de contencios administrativ. Instanța are obligația de a verifica temeinicia probelor care au fundamentat avizul negativ",
+      "text": "Nu este stabilit un termen expres pentru comunicarea rezumatului și nici dacă lipsa ori insuficiența lui atrage nulitatea absolută. Aceste neclarități pot întârzia apărarea și genera litigii suplimentare.",
+      "article": "art. I pct. 1 — art. 28¹ alin. (2)–(3)",
+      "quote": "autoritatea furnizează persoanei un rezumat neclasificat al acestora, care să permită exercitarea dreptului la apărare",
       "weight": 2
     },
     {
-      "text": "Nulitatea nu ajută practic la un refuz: persoana tot nu primește accesul. Autoritatea poate reemite decizia oricând, pentru că nu are un termen în care să decidă din nou.",
-      "article": "art. I pct. 1 (art. 28¹ alin. (3))",
-      "quote": "(3) Nerespectarea obligației de motivare atrage nulitatea absolută a deciziei.",
-      "weight": 2
-    },
-    {
-      "text": "Nu există termene scurte de judecată și nici suspendarea deciziei. Până la final, persoana își poate pierde postul sau cariera.",
-      "article": "art. I pct. 2 (art. 30)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu e clar dacă noile garanții se aplică și accesului la secrete de serviciu, deoarece lipsește trimiterea la regulile pentru acestea (art. 31).",
-      "article": "art. I pct. 1 (art. 28¹)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Guvernul trebuie să actualizeze normele fără nicio indicație despre conținut. Lipsesc și reguli pentru dosarele aflate deja în curs.",
+      "text": "Normele Guvernului pot fi actualizate după intrarea legii în vigoare, fără reguli speciale pentru procedurile în curs. Nepotrivirile temporare dintre lege și norme pot produce practici diferite.",
       "article": "art. II",
       "quote": "În 60 de zile de la intrare în vigoare a prezentei legi, Guvernul va actualiza Hotărârea nr. 585/2002",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Controlul judiciar trebuie mutat într-un articol nou, cu excepție expresă de la art. 5 alin. (3) din Legea 554/2004, acces al avocatului cu certificat la dosar și păstrarea actualului art. 30.",
+    "text": "Păstrați actualul art. 30 și introduceți controlul judiciar într-un articol distinct, corelat cu art. 28¹ prin identificarea actelor acoperite, garanții pentru apărare și precizarea termenului rezumatului și a sancțiunii pentru lipsa ori insuficiența acestuia.",
     "removes": [
       0,
       1,
+      2,
       3
     ],
-    "levelAfter": "green",
+    "levelAfter": "yellow",
     "scoreAfter": 2
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

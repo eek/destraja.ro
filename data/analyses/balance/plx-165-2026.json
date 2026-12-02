@@ -1,173 +1,135 @@
 {
   "slug": "plx-165-2026",
   "billId": "Pl-x 165/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:01:56.726Z",
-  "inputHash": "ea09db11cf4f",
-  "riskScore": 5,
-  "summary": "O lege cu scop bun și nucleu util (plan, alertă în 60 de minute, apă în 6 ore), stricată de finanțarea imposibilă și de sancțiuni scrise neglijent.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:22:37.018Z",
+  "inputHash": "b62fd6b56d79",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 3378,
+    "memoChars": 4393,
+    "baseline": "no-acts"
+  },
+  "summary": "Proiectul conține măsuri utile pentru alimentarea cu apă în criză, dar finanțarea, calendarul, sancțiunile și coordonarea necesită corectarea mai multor articole.",
   "good": [
     {
-      "text": "Operatorii de apă sunt obligați să aibă, în fiecare an, un plan pentru criză, cu surse de rezervă, stocuri de apă și pași clari de intervenție.",
-      "article": "art. 3 alin. (1), art. 5 alin. (1)",
-      "quote": "Operatorii elaborează anual un Plan de Continuitate, stabilind surse alternative, rezerve operaționale și proceduri de intervenție.",
-      "weight": 3
-    },
-    {
-      "text": "Oamenii trebuie să primească apă la puncte de distribuție în cel mult 6 ore de la începutul crizei, nu după zile, cum s-a întâmplat la Paltinu.",
+      "text": "Operatorii trebuie să organizeze distribuirea apei în maximum șase ore, prin puncte mobile sau fixe, oferind populației o soluție când alimentarea obișnuită devine imposibilă.",
       "article": "art. 3 alin. (5)",
       "quote": "Operatorii asigură, în maximum 6 ore de la apariția situației de criză, distribuirea apei în puncte mobile sau fixe.",
       "weight": 3
     },
     {
-      "text": "Operatorul trebuie să anunțe DSP, ISU și primăria într-o oră, ca autoritățile să poată reacționa repede.",
-      "article": "art. 6",
+      "text": "Planificarea anuală a surselor alternative, rezervelor și intervențiilor obligă operatorii să pregătească răspunsul înaintea crizei.",
+      "article": "art. 3 alin. (1) și art. 5 alin. (1)",
+      "quote": "Operatorii elaborează anual un Plan de Continuitate, stabilind surse alternative, rezerve operaționale și proceduri de intervenție.",
+      "weight": 3
+    },
+    {
+      "text": "Anunțarea DSP, ISU și UAT în maximum o oră și punerea la dispoziție a spațiilor pentru distribuție pot grăbi mobilizarea autorităților și accesul populației la apă.",
+      "article": "art. 4 alin. (2)–(3) și art. 6",
       "quote": "Operatorul informează DSP, ISU și UAT în maximum 60 de minute de la apariția situației de criză.",
       "weight": 2
     },
     {
-      "text": "Amenzi mari pentru lipsa planului (20.000–50.000 lei) și pentru neasigurarea apei în 6 ore (30.000–80.000 lei) dau obligațiilor principale greutate reală.",
-      "article": "art. 8 lit. a) și c)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Facturile la apă nu pot crește în primii 3 ani din cauza acestei legi, ceea ce protejează populația de scumpiri imediate.",
-      "article": "art. 3 alin. (4)",
+      "text": "Costurile noilor obligații nu pot fi adăugate în tarifele populației timp de trei ani, iar UAT și CJ nu sunt obligate să finanțeze implementarea.",
+      "article": "art. 1, art. 3 alin. (4), art. 4 alin. (1) și art. 5 alin. (3)",
       "quote": "Operatorii nu pot include costurile generate de prezenta lege în tarifele percepute populației în primii 3 ani.",
       "weight": 2
     },
     {
-      "text": "Primăriile trebuie să dea spații pentru rezervoare sau puncte de distribuție, ceea ce rezolvă o piedică practică în criză.",
-      "article": "art. 4 alin. (2)",
-      "quote": "La solicitarea operatorului, UAT pun la dispoziție spații pentru rezervoare sau puncte de distribuție.",
-      "weight": 1
+      "text": "Amenzile pentru lipsa planului și nedistribuirea apei creează un instrument de răspundere financiară pentru operatorii care nu își îndeplinesc obligațiile.",
+      "article": "art. 8 lit. a) și c)",
+      "quote": "Sancțiunile vizează exclusiv operatorii:\n\na) neelaborarea Planului de Continuitate – 20.000–50.000 lei;",
+      "weight": 2
     },
     {
-      "text": "Legea spune concret ce înseamnă sursă de rezervă: captare secundară, rezervoare sau cisterne autorizate.",
-      "article": "art. 2 lit. b)",
-      "quote": "sursă alternativă – captare secundară, rezervoare tampon, rezervoare supraterane, cisterne autorizate;",
-      "weight": 1
-    },
-    {
-      "text": "Operatorul nu e amendat pentru situații pe care nu le putea controla, ceea ce evită sancțiuni nedrepte.",
+      "text": "Exonerarea pentru imposibilitatea furnizării din forță majoră protejează operatorul de sancțiuni pentru situații inevitabile. Ea privește răspunderea contravențională și nu instituie imunitate civilă generală.",
       "article": "art. 7",
       "quote": "Operatorul nu răspunde contravențional în cazurile în care furnizarea apei este imposibilă din motive de forță majoră certificată de ISU.",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Ministerele și autoritățile au un termen fix, de 90 de zile, pentru regulile detaliate de aplicare.",
-      "article": "art. 9",
-      "quote": "Ministerul Mediului, ANRSC și DSP emit norme metodologice în 90 de zile.",
+      "text": "Autoritățile pot cere planul operatorului, fără ca acesta să fie obligat să transmită raportări periodice; se păstrează accesul pentru control și se limitează birocrația.",
+      "article": "art. 5 alin. (2)",
+      "quote": "ISU și UAT exclusiv la cerere, fără obligații de raportare periodică.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Investițiile pot fi plătite doar din fonduri europene sau programe externe. Operatorii nu pot folosi legal banii proprii, deși art. 1 spune doar „prioritar”.",
-      "article": "art. 3 alin. (2), art. 1",
+      "text": "Finanțarea este când „prioritară”, când „exclusivă”, dar implementarea este cerută și fără fonduri externe. Fără sursă de rezervă și cu aceste costuri excluse din tarife trei ani, operatorii pot rămâne fără bani.",
+      "article": "art. 1, art. 3 alin. (2)–(4), art. 4 alin. (1) și art. 5 alin. (3)",
       "quote": "Implementarea obligațiilor prevăzute de prezenta lege se realizează exclusiv din fonduri europene nerambursabile, programe de mediu și programe de reziliență climatică.",
       "weight": 3
     },
     {
-      "text": "Dacă nu vin bani europeni, lucrările tot sunt obligatorii în 36 de luni, dar tarifele sunt blocate și primăriile scutite. Nu rămâne nicio sursă legală de bani.",
-      "article": "art. 3 alin. (3)-(4), art. 4 alin. (1)",
+      "text": "Distribuirea în șase ore și amenda devin aplicabile după 30 de zile, normele vin în 90 de zile, iar implementarea poate dura 36 de luni. Nu există o tranziție clară care să evite sancționarea înaintea realizării dotărilor.",
+      "article": "art. 3 alin. (3) și (5), art. 8 lit. c), art. 9 și art. 10",
       "quote": "în lipsa finanțărilor externe, implementarea se face etapizat, în termen de maximum 36 de luni.",
       "weight": 3
     },
     {
-      "text": "Legea dă amendă pentru „neinformarea populației”, dar nu obligă nicăieri operatorul să informeze populația și nu spune când sau cum. Amenda e greu de aplicat corect.",
-      "article": "art. 8 lit. b), art. 6",
-      "quote": null,
+      "text": "Nu sunt stabilite capacități minime pentru surse și rezerve, cantități distribuite sau reguli de acces pentru persoanele vulnerabile. Distribuirea în șase ore poate fi bifată fără acoperirea nevoilor reale.",
+      "article": "art. 1, art. 2 lit. b)–c) și art. 3 alin. (1) și (5)",
+      "quote": "Operatorii asigură, în maximum 6 ore de la apariția situației de criză, distribuirea apei în puncte mobile sau fixe.",
       "weight": 3
     },
     {
-      "text": "Legea nu spune cine constată și aplică amenzile și nu trimite la legea generală a contravențiilor (OG nr. 2/2001). Sancțiunile riscă să rămână doar pe hârtie.",
+      "text": "Neinformarea populației este amendată, dar legea nu stabilește această obligație, termenul sau modalitatea. Informarea DSP, ISU și UAT nu înlocuiește avertizarea oamenilor despre apă și punctele de distribuție.",
+      "article": "art. 6 și art. 8 lit. b)",
+      "quote": "Operatorul informează DSP, ISU și UAT în maximum 60 de minute de la apariția situației de criză.",
+      "weight": 3
+    },
+    {
+      "text": "Legea nu desemnează agenții care constată faptele și aplică amenzile, lăsând aplicarea lor incertă. Simpla lipsă a unei trimiteri la OG nr. 2/2001 nu le face automat inaplicabile.",
       "article": "art. 8",
-      "quote": null,
+      "quote": "Sancțiunile vizează exclusiv operatorii:\n\na) neelaborarea Planului de Continuitate – 20.000–50.000 lei;",
       "weight": 3
     },
     {
-      "text": "Orice oprire a apei, chiar pe o stradă și pentru două ore, intră la „criză”. Asta declanșează alerta la ISU și obligația de apă în 6 ore, cu riscul de amenzi disproporționate.",
-      "article": "art. 2 lit. a)",
+      "text": "Orice imposibilitate de furnizare în parametri legali declanșează același termen și aceleași amenzi, fără prag de gravitate sau durată. Avariile obișnuite pot fi tratate ca o criză majoră.",
+      "article": "art. 2 lit. a), art. 3 alin. (5) și art. 8 lit. c)",
       "quote": "situație de criză – orice eveniment care face imposibilă furnizarea apei în parametri legali;",
       "weight": 2
     },
     {
-      "text": "Planul stă la operator și e arătat ISU, DSP sau primăriei doar dacă îl cer. Nimeni nu-l avizează sau verifică, deci autoritățile nu-l cunosc înainte de criză.",
-      "article": "art. 5 alin. (2)",
-      "quote": "ISU și UAT exclusiv la cerere, fără obligații de raportare periodică.",
+      "text": "Normele naționale sunt date și în sarcina „DSP”, fără a preciza care direcții decid, forma actului sau cine îl aprobă. Ministerul Sănătății nu este inclus, deși reglementarea privește și siguranța sanitară.",
+      "article": "art. 9",
+      "quote": "Ministerul Mediului, ANRSC și DSP emit norme metodologice în 90 de zile.",
       "weight": 2
     },
     {
-      "text": "Nu e clar dacă apa în 6 ore e obligatorie de la 30 de zile sau după cei 36 de luni de etapizare. Operatorii pot fi amendați până să aibă cisterne și rezervoare.",
-      "article": "art. 3 alin. (5), art. 8 lit. c), art. 10",
-      "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicare.",
+      "text": "Cooperarea nu are un coordonator desemnat, procedură de activare sau sarcini concrete pentru DSP și ISU. Informarea instituțiilor și invocarea responsabilității partajate nu asigură singure intervenția comună.",
+      "article": "art. 2 lit. d), art. 4 alin. (3) și art. 6",
+      "quote": "responsabilitate partajată – mecanism prin care operatorul, DSP, ISU și UAT cooperează pentru continuitatea alimentării cu apă.",
       "weight": 2
     },
     {
-      "text": "Nu se spune câtă apă primește un om, ce parte din populație trebuie acoperită și nici că spitalele sau persoanele vulnerabile au prioritate. Un singur punct poate bifa obligația.",
-      "article": "art. 3 alin. (5)",
-      "quote": null,
+      "text": "Planul rămâne la operator și este transmis doar la cerere, fără verificare obligatorie sau exerciții de testare. Lipsurile pregătirii pot rămâne nedetectate până la întreruperea apei.",
+      "article": "art. 3 alin. (1) și art. 5",
+      "quote": "Planul se păstrează la sediul operatorului și se pune la dispoziția ANRSC, DSP,\n\nISU și UAT exclusiv la cerere, fără obligații de raportare periodică.",
       "weight": 2
     },
     {
-      "text": "Forța majoră e „certificată de ISU”, deși ISU nu are o astfel de procedură. Nici nu e clar dacă scutirea acoperă și obligația de apă în 6 ore.",
+      "text": "ISU trebuie să certifice forța majoră, dar legea nu stabilește criterii, procedură sau termen. Recunoașterea exonerării poate întârzia ori varia între județe.",
       "article": "art. 7",
       "quote": "Operatorul nu răspunde contravențional în cazurile în care furnizarea apei este imposibilă din motive de forță majoră certificată de ISU.",
       "weight": 2
     },
     {
-      "text": "Scutirea primăriilor e mai mult aparentă: majoritatea operatorilor sunt firme sau servicii ale primăriilor, deci costurile și amenzile ajung tot la bugetele locale.",
-      "article": "art. 4 alin. (1), art. 5 alin. (3)",
-      "quote": "Unitățile administrativ-teritoriale și consiliile județene nu sunt obligate la finanțare.",
+      "text": "UAT trebuie să ofere spații la solicitarea operatorului, fără limite privind disponibilitatea, durata și condițiile folosirii. Obligația poate afecta utilizarea bunurilor locale și presupune sarcini administrative.",
+      "article": "art. 4 alin. (2)–(3)",
+      "quote": "La solicitarea operatorului, UAT pun la dispoziție spații pentru rezervoare sau puncte de distribuție.",
       "weight": 2
-    },
-    {
-      "text": "Planul nu are conținut minim: nu cere măcar o sursă de rezervă (cum promite expunerea) și nu fixează cantitatea minimă a stocurilor de apă.",
-      "article": "art. 2 lit. c), art. 3 alin. (1)",
-      "quote": "rezerve operaționale – cantitate de apă disponibilă pentru utilizare în situații de criză;",
-      "weight": 2
-    },
-    {
-      "text": "Legea intră în vigoare după 30 de zile, dar regulile de aplicare vin abia în 90 de zile. Timp de două luni, obligațiile și amenzile se aplică fără detalii.",
-      "article": "art. 9, art. 10",
-      "quote": "Ministerul Mediului, ANRSC și DSP emit norme metodologice în 90 de zile.",
-      "weight": 1
-    },
-    {
-      "text": "Banii din programe naționale sunt tot bani publici, deci legea nu e „fără impact bugetar”. Totuși nu indică sursa de finanțare cerută de Constituție (art. 138 alin. (5)).",
-      "article": "art. 1, art. 3 alin. (2)",
-      "quote": "Obligațiile prevăzute de prezenta lege se implementează prioritar prin fonduri europene și programe naționale nerambursabile.",
-      "weight": 1
-    },
-    {
-      "text": "Legea spune că primăriile nu au „obligații administrative suplimentare”, deși le cere să ofere spații și să coopereze. Formularea e contradictorie.",
-      "article": "art. 4 alin. (2)-(3)",
-      "quote": "UAT cooperează cu operatorul în cadrul Comitetelor pentru Situații de Urgență, fără obligații administrative suplimentare.",
-      "weight": 1
-    },
-    {
-      "text": "„Operatorul” nu e definit și nu există legătură cu Legea nr. 241/2006. „Responsabilitatea partajată” e definită, dar fără obligații concrete pentru DSP și ISU.",
-      "article": "art. 2 lit. d), art. 3",
-      "quote": "responsabilitate partajată – mecanism prin care operatorul, DSP, ISU și UAT cooperează pentru continuitatea alimentării cu apă.",
-      "weight": 1
     }
   ],
-  "fix": {
-    "text": "În art. 3 alin. (2), „exclusiv” trebuie înlocuit cu permisiunea de a folosi și fonduri proprii sau publice. Art. 8 trebuie completat cu obligația de informare a populației, agentul constatator și trimiterea la OG nr. 2/2001.",
-    "removes": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 20,
-    "verified": 20
+    "checked": 18,
+    "verified": 18,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

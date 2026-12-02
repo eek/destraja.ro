@@ -1,55 +1,67 @@
 {
   "slug": "b621-2026",
   "billId": "B621/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:33:19.834Z",
-  "inputHash": "288d3663203e",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:58:57.813Z",
+  "inputHash": "920adee06031",
   "riskScore": 6.7,
-  "summary": "Problematică în întregime: are un singur articol care scutește distribuitorii și farmaciile de regulile contra abuzurilor comerciale, fără niciun beneficiu concret.",
+  "input": {
+    "textChars": 1175,
+    "memoChars": 2056,
+    "baseline": {
+      "file": "data/baseline/b621-2026.json",
+      "key": "7639946940363fd0",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul are o singură măsură de fond, problematică: retrage protecția comercială specială pentru suplimentele alimentare din circuitul farmaceutic, fără beneficii publice concrete demonstrate.",
   "good": [],
   "bad": [
     {
-      "text": "Elimină protecția furnizorilor de suplimente în fața distribuitorilor și farmaciilor, fără o lege alternativă, expunându-i la întârzieri de plată și condiții abuzive.",
-      "article": "art. unic, art. 1 alin. (6)",
+      "text": "Pentru tranzacțiile astăzi protejate, excluderea elimină întregul regim special, inclusiv interdicțiile privind plățile întârziate și modificările unilaterale ale contractelor, fără protecții comerciale înlocuitoare.",
+      "article": "articol unic, noul art. 1 alin. (6)",
       "quote": "Prevederile prezentei legi nu se aplică produselor agricole și/sau alimentare reglementate de Legea nr. 56/2021 privind suplimentele alimentare, în cadrul lanțului de distribuție farmaceutic.",
       "weight": 3
     },
     {
-      "text": "Suplimentele sunt legal produse alimentare, iar excluderea lor totală scade protecția sub minimul impus de Directiva UE 2019/633, riscând sancțiuni europene pentru România.",
-      "article": "art. unic, art. 1 alin. (6)",
+      "text": "Excluderea riscă să încalce protecția minimă impusă de Directiva (UE) 2019/633 pentru produsele și tranzacțiile acoperite de aceasta. Vânzarea prin farmacii nu constituie, singură, o excepție admisă de directivă.",
+      "article": "articol unic, noul art. 1 alin. (6)",
       "quote": "Prevederile prezentei legi nu se aplică produselor agricole și/sau alimentare reglementate de Legea nr. 56/2021 privind suplimentele alimentare",
       "weight": 3
     },
     {
-      "text": "Același supliment alimentar rămâne protejat în supermarketuri și magazine naturiste, dar e scutit în farmacii, creând un avantaj incorect pentru lanțurile farmaceutice.",
-      "article": "art. unic, art. 1 alin. (6)",
-      "quote": "produselor agricole și/sau alimentare reglementate de Legea nr. 56/2021 privind suplimentele alimentare, în cadrul lanțului de distribuție farmaceutic.",
-      "weight": 2
-    },
-    {
-      "text": "Expresia «lanț de distribuție farmaceutic» nu e definită în lege, deci nu e clar dacă scutirea acoperă drogheriile, farmaciile online sau distribuitorii cu activitate mixtă.",
-      "article": "art. unic, art. 1 alin. (6)",
+      "text": "Proiectul nu definește circuitul farmaceutic și nu precizează tratamentul distribuitorilor cu activități mixte, magazinelor online sau livrărilor către mai multe canale. Limitele excluderii permit interpretări divergente.",
+      "article": "articol unic, noul art. 1 alin. (6)",
       "quote": "reglementate de Legea nr. 56/2021 privind suplimentele alimentare, în cadrul lanțului de distribuție farmaceutic.",
       "weight": 2
     },
     {
-      "text": "Expunerea de motive invocă sprijinirea fermierilor și cere procedură de urgență, dar legea doar scutește cumpărătorii din farma, fără analiză de impact sau reguli alternative.",
-      "article": "Expunerea de motive",
+      "text": "Același supliment poate pierde protecția în circuitul farmaceutic și o poate păstra în supermarketuri sau magazine naturiste. Diferența favorizează cumpărătorii din circuitul exceptat și poate distorsiona concurența.",
+      "article": "articol unic, noul art. 1 alin. (6)",
+      "quote": "Prevederile prezentei legi nu se aplică produselor agricole și/sau alimentare reglementate de Legea nr. 56/2021 privind suplimentele alimentare, în cadrul lanțului de distribuție farmaceutic.",
+      "weight": 2
+    },
+    {
+      "text": "Motivarea invocă sprijinirea fermierilor, dar nu explică de ce retragerea protecției i-ar ajuta, nu evaluează impactul asupra furnizorilor și nu justifică urgența solicitată.",
+      "article": "articol unic; expunerea de motive",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Formula introductivă conține o greșeală de redactare («articolul din 1 Legea»), iar titlul vorbește despre o «completare», deși legea de fapt restrânge protecția existentă.",
-      "article": "art. unic",
-      "quote": "La articolul din 1 Legea 81/2022 privind practicile comerciale neloiale dintre întreprinderi în cadrul lanțului de aprovizionare agricol și alimentar",
+      "text": "Formula introductivă „La articolul din 1 Legea 81/2022” este greșită și trebuie corectată pentru a indica limpede articolul completat.",
+      "article": "articol unic, fraza introductivă",
+      "quote": "La articolul din 1 Legea 81/2022 privind practicile comerciale neloiale",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
     "checked": 5,
-    "verified": 5
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

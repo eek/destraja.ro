@@ -1,187 +1,95 @@
 {
   "slug": "plx-412-2026",
   "billId": "Pl-x 412/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:37:33.438Z",
-  "inputHash": "2bcfe60f8b30",
-  "riskScore": 6.3,
-  "summary": "Un scop social legitim, dar cu mecanismul central (TVA redus la carburanți, aplicat provizoriu) incompatibil cu dreptul UE și redactat neclar în aproape toate prevederile.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-01T09:05:54.316Z",
+  "inputHash": "5a3d62acda72",
+  "riskScore": 7,
+  "input": {
+    "textChars": 4034,
+    "memoChars": 10273,
+    "baseline": {
+      "file": "data/baseline/plx-412-2026.json",
+      "key": "a717c30b0bd78e0f",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Scop util de a ieftini carburanții în criză, dar proiectul încalcă direct dreptul UE și are defecte fiscale grave de la un capăt la altul.",
   "good": [
     {
-      "text": "Scade TVA la carburanți la 5%, apoi la 9%, ceea ce poate reduce rapid prețul la pompă pentru gospodării, transportatori și fermieri.",
-      "article": "art. I, art. 291¹ alin. (1) lit. a)",
-      "quote": "Treapta I – cota de 5%, aplicabilă în primele 3 luni calendaristice de la data intrării în vigoare a prezentului articol",
+      "text": "Reduce temporar TVA la benzină, motorină și GPL auto de la cota standard actuală de 21% la 5% în primele 3 luni și apoi la 9%, ceea ce poate scădea direct costul carburantului la pompă și presiunea inflaționistă.",
+      "article": "art. I (art. 291¹ alin. (1) și (2))",
+      "quote": "Pe perioada desfășurării crizei din Orientul Mijlociu, pentru livrările de combustibili prevăzute la alin. (2) se aplică următoarele cote de TVA:",
+      "lawQuote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
       "weight": 2
     },
     {
-      "text": "Măsura are o limită de durată de 24 de luni, deci nu e gândită ca reducere permanentă.",
-      "article": "art. I, art. 291¹ alin. (4) lit. c)",
-      "quote": "Cota redusă nu poate fi aplicată mai mult de 24 de luni consecutive.",
-      "weight": 2
-    },
-    {
-      "text": "Reducerea e în trepte: cota de 5% durează doar 3 luni, apoi crește la 9%, iar cota de 5% nu mai revine. Asta limitează costul pentru buget.",
-      "article": "art. I, art. 291¹ alin. (1) lit. b) și alin. (4) lit. b)",
-      "quote": "Treapta II – cota de 9%, aplicabilă începând cu prima zi a celei de-a patra luni calendaristice de la data intrării în vigoare",
-      "weight": 2
-    },
-    {
-      "text": "Leagă oprirea reducerii de un reper extern măsurabil, prețul petrolului dinainte de criză. În principiu, asta reduce deciziile arbitrare.",
-      "article": "art. I, art. 291¹ alin. (4)",
-      "quote": "media aritmetică a prețurilor de închidere ICE Brent Crude pe 30 de zile anterioare datei de 28 februarie 2026",
-      "weight": 2
-    },
-    {
-      "text": "Obligă benzinăriile să treacă scăderea TVA în preț în maximum 10 zile lucrătoare și să afișeze noul preț și motivul. Consiliul Concurenței supraveghează.",
-      "article": "art. I, art. 291¹ alin. (7)",
-      "quote": "Consiliul Concurenței monitorizează transferul fiecărei modificări de cotă TVA în prețurile de vânzare către consumatorul final",
-      "weight": 2
-    },
-    {
-      "text": "Exclude de la cota redusă carburantul revândut în străinătate sau folosit la rafinare. Astfel, reducerea nu se scurge în afara țării.",
-      "article": "art. I, art. 291¹ alin. (3) teza a II-a",
+      "text": "Prevede revenirea treptată la cota normală (5%, apoi 9%, apoi 21% când scade petrolul) și exclude exportul și rafinarea, încercând să limiteze impactul bugetar și abuzurile comerciale.",
+      "article": "art. I (art. 291¹ alin. (1), (3) și (4))",
       "quote": "Prevederile nu se aplică livrărilor destinate revânzării în afara României sau utilizării în scopuri de rafinare.",
       "weight": 2
     },
     {
-      "text": "Reducerea se limitează la trei carburanți auto: benzină, motorină și GPL auto. Nu se extinde la alte produse petroliere.",
-      "article": "art. I, art. 291¹ alin. (2)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Ministerul Finanțelor publică săptămânal evoluția prețului petrolului, ceea ce aduce un minim de transparență.",
-      "article": "art. I, art. 291¹ alin. (6)",
+      "text": "Introduce măsuri de transparență pentru public: Ministerul Finanțelor publică săptămânal evoluția petrolului Brent, iar benzinăriile trebuie să afișeze vizibil noul preț și motivul scumpirii la trecerea de la 5% la 9%.",
+      "article": "art. I (art. 291¹ alin. (6) și (7))",
       "quote": "Ministerul Finanțelor monitorizează săptămânal prețurile ICE Brent și publică buletine informative.",
-      "weight": 1
-    },
-    {
-      "text": "Dacă criza se încheie devreme, se poate renunța la a doua treaptă, ceea ce evită o cheltuială inutilă.",
-      "article": "art. I, art. 291¹ alin. (8)",
-      "quote": "trecerea la Trepata II nu mai are loc",
-      "weight": 1
-    },
-    {
-      "text": "Guvernul are un termen scurt, de 15 zile, pentru regulile de aplicare, deci implementarea poate fi rapidă.",
-      "article": "art. III",
-      "quote": "Guvernul va aproba, prin hotărâre, normele metodologice de aplicare a prevederilor prezentei legi",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Aplică reducerea TVA înainte de acordul UE. Dreptul UE nu permite aplicarea provizorie, deci România riscă procedură de infringement, iar firmele riscă recalculări.",
-      "article": "art. II teza a II-a",
-      "quote": "Până la finalizarea procedurii cotele reduse se aplică cu titlu provizoriu.",
+      "text": "Încalcă direct dreptul UE: Directiva TVA nu permite cote reduse la carburanți, art. 395 nu acoperă reduceri anticriză, iar aplicarea provizorie fără acordul UE atrage infringement; azi Codul fiscal are doar 21% și cota redusă de 11%.",
+      "article": "art. II și art. I (art. 291¹ alin. (1))",
+      "quote": "Aplicarea cotelor reduse prevăzute de prezenta lege se realizează cu respectarea procedurii prevăzute la art. 395 din Directiva 2006/112/CE privind sistemul comun al taxei pe valoarea adăugată. Până la finalizarea procedurii cotele reduse se aplică cu titlu provizoriu.",
+      "lawQuote": "Cota redusă de 11% se aplică asupra bazei de impozitare pentru următoarele prestări de servicii și/sau livrări de bunuri:",
       "weight": 3
     },
     {
-      "text": "Temeiul invocat e greșit: art. 395 permite doar simplificări sau măsuri antifraudă, nu cote reduse. Carburanții nu apar în lista UE de bunuri cu TVA redus.",
-      "article": "art. II teza I",
-      "quote": "se realizează cu respectarea procedurii prevăzute la art. 395 din Directiva 2006/112/CE privind sistemul comun al taxei pe valoarea adăugată",
+      "text": "Rupe lanțul de TVA și discriminează: benzinăriile cumpără en-gros cu 21% și vând cu 5%–9%, blocându-și bani în rambursări, iar fermierii neplătitori de TVA și firmele din afara celor 4 sectoare sunt excluși de la livrările directe.",
+      "article": "art. I (art. 291¹ alin. (3))",
+      "quote": "Cotele prevăzute la alin. (1) se aplică numai livrărilor către consumatorii finali prin stații de distribuție autorizate, precum și livrărilor directe către operatori economici înregistrați în scopuri de TVA care utilizează combustibilii în transport, agricultură, construcții și producție industrială.",
       "weight": 3
     },
     {
-      "text": "Guvernul poate schimba anual prin HG prețul de referință, fără formulă sau limite. Practic, decide singur dacă TVA e 9% sau standard și contrazice reperul fix din alin. (4).",
-      "article": "art. I, art. 291¹ alin. (5)",
+      "text": "Confundă TVA cu controlul prețurilor: obligă benzinăriile să reflecte noua TVA în preț în 10 zile lucrătoare sub sancțiuni pentru «practici abuzive», deși TVA se aplică din ziua 1, iar prețul la pompă depinde și de cotația petrolului.",
+      "article": "art. I (art. 291¹ alin. (7))",
+      "quote": "Distribuitorii au obligația de a reflecta modificarea cotei TVA în prețurile finale într-un termen rezonabil, care nu poate depăși 10 zile lucrătoare.",
+      "weight": 3
+    },
+    {
+      "text": "Lasă Guvernul să schimbe anual prin hotărâre pragul de preț al petrolului fără nicio formulă sau limită în lege, oferind executivului putere discreționară să activeze sau să oprească cota redusă de TVA.",
+      "article": "art. I (art. 291¹ alin. (5))",
       "quote": "Valoarea de referință prevăzută la alin. (4) se actualizează anual prin Hotărâre de Guvern, pe baza propunerii Ministerului Finanțelor.",
       "weight": 3
     },
     {
-      "text": "Cota se schimbă automat, fără niciun act oficial care să constate pragul. Buletinele sunt doar informative, iar benzinăriile își calculează singure TVA pe riscul lor.",
-      "article": "art. I, art. 291¹ alin. (4) și (6)",
-      "quote": "Ministerul Finanțelor monitorizează săptămânal prețurile ICE Brent și publică buletine informative.",
-      "weight": 3
-    },
-    {
-      "text": "Durata măsurii e legată de „criza din Orientul Mijlociu”, care nu e definită. Nicio autoritate nu spune când începe sau când se termină criza.",
-      "article": "art. I, art. 291¹ titlu și alin. (1)",
-      "quote": "Pe perioada desfășurării crizei din Orientul Mijlociu, pentru livrările de combustibili prevăzute la alin. (2) se aplică următoarele cote de TVA",
+      "text": "Folosește condiții neclare de aplicare și oprire: «criza din Orientul Mijlociu» și soluționarea conflictului nu sunt definite și nu au o autoritate care să le constate, regulile pe 30 de zile diferă, iar limita de 24 luni se poate reseta.",
+      "article": "art. I (art. 291¹ alin. (1), (4) și (8))",
+      "quote": "Dacă, pe parcursul aplicării Treptei I, conflictul din Orientul Mijlociu se soluționează diplomatic sau militar și prețul ICE Brent scade sub valoarea de referință, trecerea la Trepata II nu mai are loc",
       "weight": 2
     },
     {
-      "text": "Cota de TVA depinde de „soluționarea diplomatică sau militară” a conflictului, dar nimeni nu are rolul să constate oficial acest fapt.",
-      "article": "art. I, art. 291¹ alin. (8)",
-      "quote": "conflictul din Orientul Mijlociu se soluționează diplomatic sau militar și prețul ICE Brent scade sub valoarea de referință",
+      "text": "Taie o sursă majoră de venit bugetar (TVA la carburanți scade de la 21% la 5% și 9%) fără a indica în lege sursa de finanțare pentru acoperirea golului de încasări, riscând adâncirea deficitului și neconstituționalitatea.",
+      "article": "art. I (art. 291¹ alin. (1))",
+      "quote": "Treapta I – cota de 5%, aplicabilă în primele 3 luni calendaristice de la data intrării în vigoare a prezentului articol;",
+      "lawQuote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
       "weight": 2
     },
     {
-      "text": "Trimitere greșită: alin. (5) nu are litera a). Regula de dezactivare e la alin. (4) lit. a), deci textul lasă loc de interpretări.",
-      "article": "art. I, art. 291¹ alin. (8)",
-      "quote": "iar cota redusă se dezactivează conform alin. (5) lit. a)",
-      "weight": 2
-    },
-    {
-      "text": "Calculele folosesc pe rând „30 de zile”, „30 zile de tranzacționare” și iar „30 zile”. Nu e precizat contractul Brent urmărit și nici data de la care se aplică reactivarea.",
-      "article": "art. I, art. 291¹ alin. (4) lit. a) și b)",
-      "quote": "dacă media ICE Brent pe 30 zile depășește cu 15% valoarea de referință, se reactivează Treapta II",
-      "weight": 2
-    },
-    {
-      "text": "Limita e de 24 de luni „consecutive”, fără dată finală. După o întrerupere și o reactivare, termenul ar putea reîncepe, deci expirarea automată promisă nu e sigură.",
-      "article": "art. I, art. 291¹ alin. (4) lit. b) și c)",
-      "quote": "Cota redusă nu poate fi aplicată mai mult de 24 de luni consecutive.",
-      "weight": 2
-    },
-    {
-      "text": "Nu cifrează cât pierde bugetul din TVA și nu arată din ce se acoperă pierderea. Invocă doar câștiguri indirecte, neargumentate.",
-      "article": "expunerea de motive; art. I",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "La vânzările directe către firme, distribuitorul trebuie să verifice la ce folosește clientul carburantul. Firmele își deduc oricum TVA, deci câștigul e mic, iar riscul de fraudă crește.",
-      "article": "art. I, art. 291¹ alin. (3)",
-      "quote": "livrărilor directe către operatori economici înregistrați în scopuri de TVA care utilizează combustibilii în transport, agricultură, construcții și producție industrială",
-      "weight": 2
-    },
-    {
-      "text": "Obligația de a reduce prețul în 10 zile e greu de verificat când prețul petrolului se schimbă zilnic. Legea concurenței sancționează înțelegeri, nu lipsa scăderii de preț.",
-      "article": "art. I, art. 291¹ alin. (7)",
-      "quote": "Distribuitorii au obligația de a reflecta modificarea cotei TVA în prețurile finale într-un termen rezonabil, care nu poate depăși 10 zile lucrătoare.",
-      "weight": 2
-    },
-    {
-      "text": "Reducerea se oprește doar când petrolul revine sub nivelul dinainte de criză, calculat în dolari, fără efectul cursului leu-dolar. Pragul poate să nu fie atins niciodată.",
-      "article": "art. I, art. 291¹ alin. (4) lit. a)",
-      "quote": "Treapta II se dezactivează când media ICE Brent pe 30 zile consecutive de tranzacționare scade sub valoarea de referință",
-      "weight": 1
-    },
-    {
-      "text": "Cota de 5% se aplică 3 luni indiferent de prețul petrolului. Excepția din alin. (8) cere și încheierea conflictului, deci bugetul pierde chiar dacă prețul scade.",
-      "article": "art. I, art. 291¹ alin. (1) lit. a)",
-      "quote": "Treapta I – cota de 5%, aplicabilă în primele 3 luni calendaristice de la data intrării în vigoare a prezentului articol",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu fixează data aplicării. Codul fiscal cere ca modificările să intră în vigoare după cel puțin 6 luni de la publicare, deci previzibilitatea are de suferit.",
-      "article": "art. I – art. III",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Cotele ar putea fi aplicabile înainte ca regulile de aplicare să existe, iar 15 zile e un termen nerealist pentru un mecanism atât de complicat.",
-      "article": "art. III",
-      "quote": "În termen de 15 zile de la data intrării în vigoare a prezentei legi",
-      "weight": 1
-    },
-    {
-      "text": "Reducerea e generală, nu țintită: cei care consumă mai mult câștigă mai mult. În plus, ieftinește combustibilii fosili, contrar obiectivelor de mediu.",
-      "article": "art. I, art. 291¹ alin. (3)",
-      "quote": "Cotele prevăzute la alin. (1) se aplică numai livrărilor către consumatorii finali prin stații de distribuție autorizate",
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare („Trepta”, „Trepata”), care arată o pregătire superficială a unei legi fiscale.",
-      "article": "art. I, art. 291¹ alin. (7) și (8)",
-      "quote": "La trecerea de la Trepta I la Trepta II, distribuitorii au obligația de a afișa vizibil la stațiile de distribuție noul preț și cauza modificării.",
+      "text": "Redactare neglijentă și aplicare grăbită: alin. (8) trimite la un inexistent «alin. (5) lit. a)», apar greșeli de tipar («Trepta», «Trepata»), iar normele vin abia în 15 zile după ce cota de 5% începe deja să se aplice.",
+      "article": "art. I (art. 291¹ alin. (7) și (8)) și art. III",
+      "quote": "trecerea la Trepata II nu mai are loc, iar cota redusă se dezactivează conform alin. (5) lit. a).",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 26,
-    "verified": 25
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

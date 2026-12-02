@@ -91,16 +91,32 @@ inițiator: Murariu Oana - deputat/USR
 </tbody>
 </table>
 
-Propunere legislativă pentru completarea Legii nr. 95/2006 privind reforma în domeniul
+Propunere legislativă pentru completarea Legii nr. 95/2006 privind reforma în domeniul sănătății
 
-sănătății ș
-
-Nr. crt. | Deputat/Senator Grup Semnătura Parlamentar A BET E E re vEn VU GinmA- GIMoOR 6 JLR birou comit USI S |Ituu SToi use L |Eagoteniv iber | VS R\_ + |POTECE pdteiaad USE A | GDURAN ALLEN UCR AC trascharegcu Ovdin USe W\_| /lorr REEL, IL pă NE) \_\_VUSP\_
-
-n, | VÂNVAC BUnVUL URL lu |PiGuN CIPRIAN USR
-
-IS“ ZRT | SZ. lb [3072 myw-cszân | VS
-
-IT SEND ROI VimD-om USR
-
-R | Măcoăccu ore] UCP IA ICR tem SR
+<table>
+<tbody>
+<tr><td>Nr. crt.</td><td>Deputat/Senator</td><td>GrupParlamentar</td><td rowspan="20">Semnătura</td></tr>
+<tr><td>1</td><td>DimițmiACRXANDM</td><td>VSR</td></tr>
+<tr><td>2</td><td>GIMA GOORG6</td><td>USR</td></tr>
+<tr><td>3</td><td>TAWASA STEPAK</td><td>USR</td></tr>
+<tr><td>4</td><td>ATAHATU ORINH</td><td>USR</td></tr>
+<tr><td>5</td><td>JUH STOICA</td><td>USR</td></tr>
+<tr><td>6</td><td>GHEORCHIV ANADEI</td><td>USR</td></tr>
+<tr><td>7</td><td>ECHERT ADEIAN</td><td>USR</td></tr>
+<tr><td>8</td><td>BLASA DANIEL</td><td>USR</td></tr>
+<tr><td>9</td><td>COLIBAN ALLEN</td><td>USR</td></tr>
+<tr><td>10</td><td>Pocaschirescu Ovidin</td><td>USR</td></tr>
+<tr><td>11</td><td>Morussi George</td><td>VSR</td></tr>
+<tr><td>12</td><td>ALECSANARU MARCHUSNICOLAE</td><td>USR</td></tr>
+<tr><td>13</td><td>VAKNUVA BUNITRU</td><td>USR</td></tr>
+<tr><td>14</td><td>RIGHAN CIPRIAN</td><td>USR</td></tr>
+<tr><td>15</td><td>LAFAR TEODOR</td><td>USR</td></tr>
+<tr><td>16</td><td>BOTEZ MIHAI-CATAŁIM</td><td>VSR</td></tr>
+<tr><td>17</td><td>SENOROIO VLAD-104N</td><td>USR</td></tr>
+<tr><td>18</td><td>JPAGOES CU CFEAR</td><td>USR</td></tr>
+<tr><td>19</td><td>CRISTJAX BEIAN</td><td>VSR</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>

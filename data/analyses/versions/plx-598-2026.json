@@ -9,6 +9,23 @@
   ],
   "versions": [
     {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L426FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Indemnizație de merit prin lege pentru campionii Steaua '86 și senatori/deputați de la sport în comisia care o acordă",
+      "summaryTlDr": "Este un gest simbolic cu cost bugetar mic, dar scris prost din punct de vedere juridic. Art. 4^2 acordă un beneficiu nominal unui grup închis, ocolind Comisia și criteriile ei. Așa creează un precedent de „indemnizații prin lege” pentru grupuri alese politic.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/90/8/se680.pdf",
@@ -44,6 +61,69 @@
     }
   ],
   "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat neschimbată indemnizația de merit automată pentru echipa Steaua 1986",
+      "summary": "Forma adoptată de Senat diferă doar ca formă: antet, numerotare, diacritice și o greșeală de scriere corectată. Fondul rămâne același: indemnizația se acordă direct prin lege echipei Steaua din 1986, iar cine anume intră în această echipă tot nu este definit.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "„Personalitățile care au făcut parte din echipa” nu precizează rezerve, antrenori sau staff",
+            "major": true,
+            "article": "art. 4²"
+          },
+          {
+            "text": "Indemnizația se acordă automat, fără evaluarea și criteriile Comisiei naționale",
+            "major": true,
+            "article": "art. 4²"
+          },
+          {
+            "text": "Regim derogatoriu pentru un singur grup, fără corelare cu restul Legii 118/2002",
+            "major": true,
+            "article": "art. 4²"
+          },
+          {
+            "text": "Lipsesc estimarea impactului financiar și sursa de finanțare cerute de Constituție",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Denumiri depășite de ministere, necorelate cu structura actuală a Guvernului",
+            "major": false,
+            "article": "art. 4 alin. (1)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Costul bugetar este redus, beneficiarii fiind câteva zeci de persoane cel mult",
+            "major": false,
+            "article": "art. 4²"
+          },
+          {
+            "text": "Comisia păstrează în componență președinții comisiilor de sport din Parlament",
+            "major": false,
+            "article": "art. 4 alin. (1)"
+          },
+          {
+            "text": "Greșeala de scriere „uniunilor de creatorii” a fost corectată",
+            "major": false,
+            "article": "art. 4 alin. (1)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 6,
+        "removed": 6,
+        "same": 0.33
+      },
+      "model": "claude",
+      "schema": 4,
+      "updatedAt": "2026-11-26T10:28:55.223Z"
+    },
     {
       "from": "senat",
       "to": "camera",

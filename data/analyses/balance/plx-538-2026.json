@@ -1,256 +1,229 @@
 {
   "slug": "plx-538-2026",
   "billId": "PL-x 538/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T20:10:21.906Z",
-  "inputHash": "8944a218a1a1",
-  "riskScore": 3,
-  "summary": "O lege în mare parte bine construită (trasabilitate, amenzi clare, protecția facturilor), slăbită de calculul doar pe transportul rutier și de cotele industriale impuse fiecărei firme.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:33:01.745Z",
+  "inputHash": "dfef5915d05c",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 35702,
+    "memoChars": 16772,
+    "baseline": {
+      "file": "data/baseline/plx-538-2026.json",
+      "key": "bd67ee975e5932e2",
+      "articlesShown": 19,
+      "truncated": false
+    }
+  },
+  "summary": "Un cadru util, în mare parte deja în vigoare, care păstrează o eroare gravă la calculul amenzilor și mai multe neclarități de aplicare.",
   "good": [
     {
-      "text": "Statul poate sprijini producția de hidrogen verde doar prin licitații deschise, în limita bugetului anual, și fără să pună costul în facturile de curent ale oamenilor.",
-      "article": "art. I pct. 14 (art. 13¹ alin. (1)–(2))",
-      "quote": "schemele prevăzute la alin. (1) nu se finanțează prin contribuții colectate în facturile consumatorilor finali de energie electrică",
+      "text": "Interzice finanțarea sprijinului pentru hidrogen prin contribuții în facturile de electricitate, protejând direct consumatorii de acest cost.",
+      "article": "art. I pct. 14 – art. 13¹ alin. (2)–(3)",
+      "quote": "schemele prevăzute la alin. (1) nu se finanțează prin contribuții colectate în facturile consumatorilor finali de energie electrică.",
       "weight": 3
     },
     {
-      "text": "Aceeași cantitate de hidrogen verde nu poate fi declarată de două firme, în doi ani sau în două sectoare. Asta împiedică umflarea pe hârtie a cifrelor.",
-      "article": "art. I pct. 6 (art. 6 alin. (4))",
-      "quote": "Aceeași cantitate de energie nu poate fi revendicată de mai multe persoane, pentru mai multe perioade de conformitate ori pentru mai multe sectoare de utilizare finală.",
-      "weight": 3
-    },
-    {
-      "text": "Valoarea garanțiilor de origine ale centralelor care primesc sprijin public se scade din sprijin, iar banii în plus se recuperează. Protejează banii publici de plata dublă.",
-      "article": "art. II pct. 6 și 9 (art. 19 alin. (9²), art. 19⁴ alin. (12¹) din OUG 163/2022)",
-      "quote": "valoarea de piață a garanțiilor de origine emise ori transferate potrivit alin. (7) – (9) se ia în considerare în schema de sprijin relevantă",
-      "weight": 3
-    },
-    {
-      "text": "Dispar cotele obligatorii pentru hidrogenul «cu emisii reduse», pe care UE nu le cere. Firmele nu mai suportă costuri peste ce impune Directiva.",
-      "article": "art. I pct. 1 și 4",
-      "quote": "LEGE privind integrarea hidrogenului din surse regenerabile în sectoarele industriei și transporturilor",
-      "weight": 2
-    },
-    {
-      "text": "Din 2030, fiecare furnizor de carburanți trebuie să aibă cel puțin 1% combustibili verzi pe bază de hidrogen. Cota nu poate fi înlocuită cu electricitate, deci ținta UE rămâne.",
-      "article": "art. I pct. 3 (art. 3 alin. (2))",
-      "quote": "Începând cu anul 2030, fiecare furnizor de combustibili asigură ponderea minimă de cel puțin 1% combustibili din surse regenerabile de origine nebiologică",
-      "weight": 2
-    },
-    {
-      "text": "Garanția de origine arată doar de unde vine energia și nu poate înlocui dovada de sustenabilitate. Asta limitează «spălarea» pe hârtie a hidrogenului neconform.",
-      "article": "art. I pct. 6 (art. 6 alin. (2))",
+      "text": "Menține certificarea, auditul independent și interdicția revendicării repetate a aceleiași energii. O simplă garanție de origine nu poate înlocui dovada reducerii emisiilor.",
+      "article": "art. I pct. 2, 6 și 12; art. II pct. 1",
       "quote": "Garanția de origine poate fi utilizată numai pentru dovedirea originii energiei. Aceasta nu înlocuiește documentele prevăzute la alin. (1)",
+      "lawQuote": "Aceeași cantitate de energie nu poate fi revendicată de mai multe persoane, pentru mai multe perioade de conformitate ori pentru mai multe sectoare de utilizare finală.",
+      "weight": 3
+    },
+    {
+      "text": "Menține țintele de combustibili regenerabili în transport și cotele industriale de 42% din 2030 și 60% din 2035, oferind o obligație concretă de reducere a dependenței de combustibili fosili.",
+      "article": "art. I pct. 3–4 – art. 3 alin. (2)–(3) și art. 4 alin. (2)",
+      "quote": "începând cu anul 2035, minimum 60% este reprezentat de combustibili din surse regenerabile de origine nebiologică.",
+      "lawQuote": "începând cu anul 2030, minimum 42% este reprezentat de combustibili din surse regenerabile de origine nebiologică;",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează drepturile prosumatorilor colectivi, inclusiv pentru chiriași și consumatori vulnerabili din aceeași clădire. Acest acces există deja în lege, nu este o extindere nouă.",
+      "article": "art. II pct. 11 – art. 22 alin. (1¹)",
+      "quote": "se aplică în mod proporțional și nediscriminatoriu prosumatorilor care acționează în mod colectiv",
+      "lawQuote": "asociații de proprietari, chiriași și consumatori vulnerabili care dețin, utilizează ori beneficiază de proprietăți imobiliare în cadrul aceleiași clădiri.",
+      "weight": 3
+    },
+    {
+      "text": "Permite sprijin pentru hidrogen numai prin selecție concurențială, transparentă și nediscriminatorie, în limitele bugetelor anuale și ale regulilor privind ajutoarele de stat.",
+      "article": "art. I pct. 14 – art. 13¹ alin. (1)–(2)",
+      "quote": "exclusiv pe baza unor proceduri de ofertare concurențiale, transparente și nediscriminatorii.",
+      "weight": 3
+    },
+    {
+      "text": "Menține luarea în calcul a valorii garanțiilor de origine la acordarea sprijinului și schimbul de informații pentru recuperări, reducând riscul plății unor subvenții excesive.",
+      "article": "art. II pct. 6 și 9 – art. 19 alin. (9²) și art. 19⁴ alin. (12¹)",
+      "quote": "autoritatea care acordă ori administrează schema aplică măsurile de regularizare sau recuperare prevăzute de cadrul juridic al schemei.",
+      "lawQuote": "Autoritățile respective informează ANRE cu privire la măsurile de regularizare sau recuperare dispuse.",
       "weight": 2
     },
     {
-      "text": "Ce nu se îndeplinește într-un an se adaugă la obligația anului următor. Amenda nu șterge datoria față de mediu.",
-      "article": "art. I pct. 9 (art. 9 alin. (6))",
-      "quote": "Deficitul se adaugă obligației aferente anului următor și se evidențiază separat.",
+      "text": "Menține plafonul amenzilor pentru deficit la 1% din cifra de afaceri și dreptul de contestare în instanță. Valoarea pe MJ nu dovedește, singură, că sancțiunile sunt disproporționate.",
+      "article": "art. I pct. 9, 11 și 13 – art. 9 alin. (3), art. 11 alin. (3), art. 13 alin. (1)",
+      "quote": "Valoarea amenzii nu poate depăși 1% din cifra de afaceri netă realizată în exercițiul financiar anterior.",
+      "lawQuote": "Dreptul de a formula plângere contravențională potrivit art. 31 din aceeași ordonanță rămâne neafectat.",
       "weight": 2
     },
     {
-      "text": "Amenzile sunt fixate direct în lege, pe MJ lipsă, cu plafoane și criterii de individualizare, în locul unei hotărâri de Guvern ulterioare. Sunt mai previzibile și mai proporționale.",
-      "article": "art. I pct. 9 (art. 9 alin. (3)–(5))",
-      "quote": "La individualizarea sanctiunii se au în vedere proporția deficitului, durata și repetarea faptei, avantajul obținut, dimensiunea operatorului",
+      "text": "Menține absența unei cote separate pentru hidrogenul cu emisii reduse de carbon și interzice cumularea obligațiilor industriale cu cele din OUG 163/2022; nu introduce acum această relaxare.",
+      "article": "art. I pct. 1 și 4 – art. 4 alin. (2)–(4)",
+      "quote": "cu modificările și completările ulterioare, și nu se cumulează cu acestea.",
+      "lawQuote": "cu modificările și completările ulterioare, și nu se cumulează cu acestea.",
       "weight": 2
     },
     {
-      "text": "Cotele industriale din lege înlocuiesc obligația din OUG 163/2022 și nu se adună peste ea, așa că firmele nu plătesc de două ori pentru același lucru.",
-      "article": "art. I pct. 4 (art. 4 alin. (4))",
-      "quote": "constituie modalitatea de îndeplinire a obligațiilor prevăzute la art. 22⁷ alin. (8) din Ordonanța de urgență",
+      "text": "Păstrează mai multe căi de conformare: achiziții, importuri, producție proprie și transferuri interne, cu aceleași verificări. În 2027–2029 permite și electricitate regenerabilă.",
+      "article": "art. I pct. 3–4 – art. 3 alin. (1), (3)–(4) și art. 4 alin. (1)",
+      "quote": "prin achiziție, import, producție proprie ori transfer intern de la o unitate proprie, cu respectarea acelorași condiții de certificare și trasabilitate.",
+      "lawQuote": "prin achiziție, import, producție proprie ori transfer intern de la o unitate proprie, cu respectarea acelorași condiții de certificare și trasabilitate.",
       "weight": 2
     },
     {
-      "text": "Hidrogenul importat din afara UE contează doar dacă are certificare recunoscută de UE și poate fi urmărit până la consumatorul din România.",
-      "article": "art. I pct. 6 (art. 6 alin. (5))",
-      "quote": "Documentele aferente importurilor din state terțe se acceptă numai dacă provin din scheme ori sisteme recunoscute potrivit dreptului Uniunii",
+      "text": "Menține delimitarea obligațiilor rutiere față de regimurile europene pentru aviație și transport maritim, reducând suprapunerile de raportare și control fără a elimina obligațiile europene.",
+      "article": "art. I pct. 2 și 5 – art. 2 pct. 7 și art. 5 alin. (2)",
+      "quote": "Sunt excluse transportul aerian și transportul maritim, supuse Regulamentului (UE) 2023/2405",
+      "lawQuote": "Numitorul cuprinde conținutul energetic al tuturor combustibililor și al energiei electrice furnizate transportului rutier, potrivit art. 2 pct. 7.",
       "weight": 2
     },
     {
-      "text": "Raportările cer date pe fiecare lot, cifre înainte și după bonusurile de calcul, iar ANRE verifică până la 30 septembrie. Asta crește transparența și controlul.",
-      "article": "art. I pct. 8 (art. 8 alin. (2) și (4))",
-      "quote": "numitorul și numărătorul înainte și după multiplicatori, producția proprie, importurile și transferurile interne, identificatorul unic al fiecărui lot",
+      "text": "Menține reguli comune de calcul, includerea electricității rutiere și raportarea separată înainte și după multiplicatori, astfel încât rezultatele să poată fi verificate.",
+      "article": "art. I pct. 5 – art. 5",
+      "quote": "Raportarea evidențiază separat valorile înainte și după aplicarea multiplicatorilor.",
+      "lawQuote": "Conversia se realizează la raportul 1 MWh = 3.600 MJ; valoarea de 120 MJ/kg se utilizează numai pentru conversia masei hidrogenului, dacă este aplicabilă.",
       "weight": 2
     },
     {
-      "text": "Se adoptă până în 2027 un Cod tehnic al hidrogenului, cu reguli de siguranță elaborate împreună cu ISCIR, INSEMEX și alți specialiști. Normele rețelelor primesc aviz ANRE.",
-      "article": "art. II pct. 3 și 10 (art. 15 alin. (7⁴), art. 20² din OUG 163/2022)",
-      "quote": "Autoritatea Națională de Reglementare în Domeniul Energiei aprobă, prin ordin al președintelui, Codul tehnic al hidrogenului",
+      "text": "Păstrează raportările anuale detaliate și verificarea datelor furnizorilor de către ANRE până la 30 septembrie, cu comunicarea rezultatului, oferind un control concret al cotelor.",
+      "article": "art. I pct. 8, 10 și 15 – art. 8, 10 și 14",
+      "quote": "Autoritatea Națională de Reglementare în Domeniul Energiei verifică și reconciliază datele până la data de 30 septembrie",
+      "lawQuote": "inclusiv prin acces la UDB, și comunică rezultatul furnizorului și Ministerului Energiei.",
       "weight": 2
     },
     {
-      "text": "Noile centrale sprijinite primesc contracte pentru diferență în ambele sensuri: dacă prețul pieței e mare, câștigul în plus revine statului, nu rămâne producătorului.",
-      "article": "art. II pct. 2 (art. 4 alin. (1¹) din OUG 163/2022)",
-      "quote": "inclusiv prin asigurarea unui tratament echivalent al veniturilor obținute peste prețul de exercitare",
+      "text": "Adaugă un Cod tehnic al hidrogenului, elaborat cu consultarea instituțiilor de specialitate, peste normele de siguranță deja obligatorii. Acesta poate reduce riscurile de accidente.",
+      "article": "art. II pct. 3 și 10 – art. 15 alin. (7⁴) și art. 20²",
+      "quote": "normele tehnice și de siguranță aplicabile producerii, transportului, distribuției, stocării, precum și utilizării hidrogenului în instalațiile consumatorilor finali",
+      "lawQuote": "În vederea publicării acestor norme, operatorii solicită un aviz prealabil obligatoriu din partea ANRE.",
       "weight": 2
     },
     {
-      "text": "Asociațiile de proprietari, chiriașii și consumatorii vulnerabili din același bloc pot produce și folosi împreună energie, ca prosumatori colectivi.",
-      "article": "art. II pct. 11 (art. 22 alin. (1¹) din OUG 163/2022)",
-      "quote": "inclusiv, dar fără a se limita la asociații de proprietari, chiriași și consumatori vulnerabili care dețin, utilizează ori beneficiază de proprietăți imobiliare",
+      "text": "Cere consultarea Transelectrica înaintea instituirii sprijinului pentru hidrogen, astfel încât consumul electric suplimentar să fie analizat în raport cu siguranța alimentării.",
+      "article": "art. I pct. 14 – art. 13¹ alin. (4)",
+      "quote": "privind impactul asupra adecvanței Sistemului electroenergetic național, emis în termen de cel mult 90 de zile.",
       "weight": 2
     },
     {
-      "text": "Firmele pot respecta cotele cumpărând, importând sau producând singure hidrogen, cu aceleași reguli de certificare pentru toate variantele.",
-      "article": "art. I pct. 3 și 4 (art. 3 alin. (1), art. 4 alin. (1))",
-      "quote": "își pot îndeplini obligațiile prevăzute de prezentul articol prin achiziție, import, producție proprie ori transfer intern de la o unitate proprie, cu respectarea acelorași condiții de certificare și trasabilitate",
-      "weight": 1
-    },
-    {
-      "text": "Amenzile noi se aplică abia la 30 de zile după publicare, ca firmele să aibă timp să se pregătească.",
-      "article": "art. IV alin. (4)",
-      "quote": "Dispozițiile contravenționale introduse sau modificate prin prezenta lege intră în vigoare la 30 de zile de la publicarea legii",
-      "weight": 1
-    },
-    {
-      "text": "Înainte de sprijinul pentru hidrogen se cere avizul Transelectrica privind efectul electrolizoarelor asupra rețelei, cu termen de 90 de zile ca procedura să nu fie blocată.",
-      "article": "art. I pct. 14 (art. 13¹ alin. (4))",
-      "quote": "Instituirea schemelor prevăzute la alin. (1) este condiționată de obținerea avizului consultativ al Companiei Naționale de Transport a Energiei Electrice",
-      "weight": 1
-    },
-    {
-      "text": "Amenzile se actualizează anual cu inflația, după o formulă din lege, ca să nu-și piardă efectul descurajant în timp.",
-      "article": "art. I pct. 13 (art. 13 alin. (3))",
-      "quote": "valorile unitare pe MJ și limitele absolute ale amenzilor, prevăzute la art. 9 și 11, se actualizează anual cu indicele prețurilor de consum",
-      "weight": 1
-    },
-    {
-      "text": "Deși unele reguli generale despre amenzi nu se aplică, dreptul firmei de a contesta amenda în instanță este păstrat expres.",
-      "article": "art. I pct. 13 (art. 13 alin. (2))",
-      "quote": "Dreptul de a formula plângere contravențională potrivit art. 31 din aceeași ordonanță rămâne neafectat.",
-      "weight": 1
+      "text": "Confirmă valabilitatea transferurilor de garanții de origine deja efectuate, protejând operațiunile finalizate de schimbarea regulilor pentru tranzacțiile viitoare.",
+      "article": "art. III alin. (2)",
+      "quote": "Transferurile de garanții de origine efectuate anterior intrării în vigoare a prezentei legi rămân valabile.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Obligația se calculează doar pe transportul rutier, fără trenuri, avioane și nave. Volumul cerut scade și poate contrazice metoda UE pentru ținta națională.",
-      "article": "art. I pct. 2 și 5 (art. 2 pct. 7, art. 5 alin. (2))",
-      "quote": "Numitorul cuprinde conținutul energetic al tuturor combustibililor și al energiei electrice furnizate transportului rutier, potrivit art. 2 pct. 7.",
+      "text": "Păstrează rotunjirea la leu a tarifelor de 0,25 și 0,17 lei/MJ: la inflație obișnuită acestea devin zero, anulând amenzile pentru deficit. Nici anul indicelui folosit la publicarea din decembrie nu este clar.",
+      "article": "art. I pct. 13 – art. 13 alin. (3)",
+      "quote": "publică până la data de 15 decembrie valorile aplicabile anului următor, rotunjite la un leu.",
+      "lawQuote": "Începând cu data de 1 ianuarie 2028, valorile unitare pe MJ și limitele absolute ale amenzilor",
       "weight": 3
     },
     {
-      "text": "Fiecare firmă care folosește hidrogen trebuie să atingă singură 42% (2030) și 60% (2035), deși UE fixează ținta la nivel de țară. Povara poate fi disproporționată.",
-      "article": "art. I pct. 4 (art. 4 alin. (2))",
-      "quote": "începând cu anul 2030, minimum 42% este reprezentat de combustibili din surse regenerabile de origine nebiologică",
-      "weight": 3
-    },
-    {
-      "text": "Din calcul se scade doar hidrogenul folosit la producerea carburanților, nu și hidrogenul rezultat ca produs secundar, exclus în Directivă. Firmele ar avea obligații mai mari decât cere UE.",
-      "article": "art. I pct. 4 (art. 4 alin. (2))",
-      "quote": "cu excepția hidrogenului utilizat drept produs intermediar pentru producția combustibililor convenționali și a biocombustibililor pentru transport",
+      "text": "Păstrează electricitatea ca opțiune de conformare, dar nu precizează cum o revendică furnizorul fără stații de încărcare și ce documente o dovedesc; accesul efectiv la această opțiune rămâne neclar.",
+      "article": "art. I pct. 3, 5, 6 și 8 – art. 3 alin. (3), art. 5, art. 6 și art. 8 alin. (3)",
+      "quote": "și/sau din energia electrică din surse regenerabile furnizată sectorului transporturilor",
+      "lawQuote": "Îndeplinirea cotelor prevăzute la art. 3 alin. (2) și (3) se dovedește prin documentele prevăzute la art. 6",
       "weight": 2
     },
     {
-      "text": "Reducerea cu 20% a cotelor depinde de situația României la nivel național, pe care o firmă nu o controlează. Firma nu știe din timp ce cotă are de atins.",
-      "article": "art. I pct. 4 (art. 4 alin. (3))",
-      "quote": "Contribuțiile prevăzute la alin. (2) se reduc cu 20% în condițiile art. 22⁸ din Ordonanța de urgență a Guvernului nr. 163/2022",
+      "text": "Menține amenda fixă pe MJ și exclude plata redusă, dar cere adaptarea sancțiunii la cooperare și remediere fără să spună cum se modifică suma; aplicarea poate deveni neunitară.",
+      "article": "art. I pct. 9, 11 și 13 – art. 9 alin. (3), (5), art. 11 alin. (3)–(4), art. 13 ",
+      "quote": "La individualizarea sanctiunii se au în vedere proporția deficitului, durata și repetarea faptei, avantajul obținut, dimensiunea operatorului, cooperarea și măsurile de remediere.",
+      "lawQuote": "Pentru sancțiunile calculate în funcție de deficit nu sunt aplicabile dispozițiile art. 8 alin. (2) lit. a), art. 28 și 29",
       "weight": 2
     },
     {
-      "text": "Lista firmelor obligate trimite la CAEN Rev. 3 «aprobată prin Ordinul 337/2007», dar acel ordin aprobă Rev. 2; Rev. 3 vine din Ordinul 377/2024. Nu e clar cine intră sub lege.",
-      "article": "art. I pct. 2 (art. 2 pct. 6)",
-      "quote": "diviziunea 63 din CAEN Rev.3, aprobată prin Ordinul președintelui Institutului Național de Statistică nr.337/2007 privind actualizarea Clasificării activităților din economia națională",
+      "text": "Menține reportarea deficitului, care poate atrage amenzi în ani succesivi. Nu explică separarea restanței deja amendate de noul deficit; aceasta este o ambiguitate, nu dovada automată a dublei sancționări nelegale.",
+      "article": "art. I pct. 9 și 11 – art. 9 alin. (6) și art. 11 alin. (4)",
+      "quote": "Aceeași cantitate de deficit nu poate fi sancționată de două ori pentru aceeași perioadă de conformitate.",
+      "lawQuote": "Deficitul se adaugă obligației aferente anului următor și se evidențiază separat.",
       "weight": 2
     },
     {
-      "text": "Amenda pentru cote neîndeplinite are plafon de 1% din cifra de afaceri. La marii consumatori industriali, plata amenzii poate ieși mai ieftină decât cumpărarea hidrogenului verde.",
-      "article": "art. I pct. 9 și 11 (art. 9 alin. (3), art. 11 alin. (3))",
-      "quote": "Valoarea amenzii nu poate depăși 1% din cifra de afaceri netă realizată în exercițiul financiar anterior.",
-      "weight": 2
-    },
-    {
-      "text": "Cotele pentru 2027–2029 pot fi atinse cu electricitate verde pentru mașini electrice, dar legea nu spune cum o obține un furnizor care vinde doar benzină și motorină.",
-      "article": "art. I pct. 3 (art. 3 alin. (3))",
-      "quote": "din combustibili din surse regenerabile de origine nebiologică și/sau din energia electrică din surse regenerabile furnizată sectorului transporturilor",
-      "weight": 2
-    },
-    {
-      "text": "Cotele 2027–2029 se pot acoperi fără hidrogen, deci cantitatea de hidrogen nu crește treptat. În 2030 apare brusc cota de 1%, cu risc de nerespectare pe scară largă.",
-      "article": "art. I pct. 3 (art. 3 alin. (3))",
-      "quote": "este de cel puțin 0,2% în anul 2027, 0,5% în anul 2028 și 0,8% în anul 2029 din conținutul energetic stabilit potrivit art. 5",
-      "weight": 2
-    },
-    {
-      "text": "Înregistrarea în baza de date UE e cerută doar cât timp aceasta e «operațională», fără să se spună cine constată asta. Contrazice art. 14 și slăbește urmărirea loturilor.",
-      "article": "art. I pct. 6 (art. 6 alin. (1)) vs. art. I pct. 15 (art. 14 alin. (2))",
+      "text": "Menține excepția pentru indisponibilitatea bazei europene, dar nu stabilește o procedură alternativă clară pentru termenele de revendicare; operatorii pot avea dificultăți în dovedirea conformării.",
+      "article": "art. I pct. 6, 8, 10 și 15 – art. 6 alin. (1), art. 8 alin. (3), art. 10 alin. (",
       "quote": "Condiția de înregistrare și revendicare în UDB este aplicabilă atâta timp cât baza de date a Uniunii Europene este operațională și accesibilă utilizatorilor din România.",
+      "lawQuote": "Documentele justificative trebuie să fie valabile și revendicate până la data de 31 martie a anului de raportare.",
       "weight": 2
     },
     {
-      "text": "Garanțiile de origine ale producătorilor de hidrogen sprijiniți de stat par scoase de la regula de compensare, deci aceștia ar putea încasa și sprijinul, și valoarea garanțiilor.",
-      "article": "art. II pct. 5 (art. 19 alin. (7) din OUG 163/2022)",
-      "quote": "cu excepția garanțiilor aferente producției de hidrogen din surse regenerabile, care au beneficiat sau beneficiază de scheme de sprijin",
+      "text": "Păstrează raportul industrial de planificare obligatoriu și sancționat, fără conținut minim stabilit prin lege. ANRE primește astfel prea multă libertate în definirea unei obligații care atrage amendă.",
+      "article": "art. I pct. 7, 11 și 15 – art. 7, art. 11 alin. (1) lit. a) și alin. (2), art. 1",
+      "quote": "raportul de planificare prevăzut de prezentul articol, în formatul comun stabilit potrivit art. 14.",
+      "lawQuote": "nerespectarea obligațiilor de raportare prevăzute la art. 7 și 10;",
       "weight": 2
     },
     {
-      "text": "Firmele sunt amendate dacă nu trimit «raportul de planificare», dar articolul nu spune ce trebuie să conțină. O amendă pentru o obligație nedefinită e greu de aplicat corect.",
-      "article": "art. I pct. 7 (art. 7 alin. (1)) coroborat cu art. 11 alin. (1) lit. a)",
-      "quote": "raportul de planificare prevăzut de prezentul articol, în formatul comun stabilit potrivit art. 14",
+      "text": "Permite instituirea sprijinului pentru hidrogen fără evaluarea Transelectrica dacă trec 90 de zile și nu cere măsuri pentru riscurile identificate; consultarea nu garantează protejarea alimentării cu energie.",
+      "article": "art. I pct. 14 – art. 13¹ alin. (4)",
+      "quote": "emis în termen de cel mult 90 de zile. Neemiterea în termen permite continuarea procedurii.",
       "weight": 2
     },
     {
-      "text": "Calculul trimite la metoda din OUG, gândită pentru tot transportul, iar raportarea cere date «pe mod de transport», deși legea acoperă doar drumurile. Textele se contrazic.",
-      "article": "art. I pct. 5 și 8 (art. 5 alin. (1), art. 8 alin. (2))",
-      "quote": "Cotele prevăzute la art. 3 se calculează potrivit art. 25 alin. (3) și art. 27 alin. (3) din Ordonanța de urgență",
-      "weight": 1
+      "text": "Menține pentru operatorii fără cifră de afaceri anterioară plafonul de 100.000 lei, indiferent de deficit. Pentru operațiuni mari desfășurate prin firme noi, sancțiunea poate avea un efect redus de descurajare.",
+      "article": "art. I pct. 9 și 11 – art. 9 alin. (3) și art. 11 alin. (3)",
+      "quote": "Pentru operatorii care nu au realizat cifră de afaceri în exercițiul financiar anterior, valoarea amenzii nu poate depăși 100.000 lei.",
+      "lawQuote": "Pentru operatorii care nu au realizat cifră de afaceri în exercițiul financiar anterior, valoarea amenzii nu poate depăși 100.000 lei.",
+      "weight": 2
     },
     {
-      "text": "Numărătorul include «după caz» și combustibili verzi, și electricitate, fără să separe clar ce contează la cota de 1% din 2030. Art. 9 alin. (4) lămurește doar parțial.",
-      "article": "art. I pct. 5 (art. 5 alin. (3))",
-      "quote": "Numărătorul cuprinde, după caz, conținutul energetic al combustibililor din surse regenerabile de origine nebiologică",
-      "weight": 1
+      "text": "Păstrează ministerul ca vânzător unic al garanțiilor și îi lasă stabilirea prețului de pornire fără criterii legale de evaluare; un preț prea mic poate reduce veniturile publice.",
+      "article": "art. II pct. 8 – art. 19⁴ alin. (10)–(11)",
+      "quote": "Prețul de pornire al licitației corespunde prețului de vânzare stabilit de ministerul de resort, în calitate de vânzător unic",
+      "lawQuote": "Prețul minim de licitație [lei/garanție de origine] este stabilit prin ordin al ministrului energiei.",
+      "weight": 2
     },
     {
-      "text": "ANRE are termen 31 octombrie 2026 pentru reglementări, dată deja trecută, și doar 30 de zile pentru corelări. Termenele nerealiste pot întârzia aplicarea legii.",
-      "article": "art. II pct. 4 (art. 19 alin. (3) din OUG 163/2022), art. IV alin. (1)",
-      "quote": "Până la data de 31 octombrie 2026, ANRE elaborează și aprobă prin ordin al președintelui ANRE următoarele:",
-      "weight": 1
+      "text": "Limitarea la rutier lasă în afara acestor cote și transportul feroviar și navigația interioară, fără explicația oferită pentru aviație și maritim; contribuția lor la țintele europene rămâne neclară.",
+      "article": "art. I pct. 2 și 5 – art. 2 pct. 7 și art. 5 alin. (2)",
+      "quote": "sectorul transporturilor – ansamblul activităților de transport rutier de persoane și de mărfuri.",
+      "lawQuote": "Numitorul cuprinde conținutul energetic al tuturor combustibililor și al energiei electrice furnizate transportului rutier, potrivit art. 2 pct. 7.",
+      "weight": 2
     },
     {
-      "text": "Prețul de pornire la licitația garanțiilor de origine e fixat de minister, fără criterii în lege. Lasă loc unei decizii arbitrare asupra unor venituri publice.",
-      "article": "art. II pct. 8 (art. 19⁴ alin. (10) din OUG 163/2022)",
-      "quote": "Prețul de pornire al licitației corespunde prețului de vânzare stabilit de ministerul de resort, în calitate de vânzător unic al garanțiilor de origine",
-      "weight": 1
-    },
-    {
-      "text": "Definiția furnizorului de hidrogen trimite la «combustibili de la pct. 1–3», dar pct. 3 definește furnizorul, nu un combustibil. Termenul și «stația publică» nu mai sunt folosite apoi.",
-      "article": "art. I pct. 2 (art. 2 pct. 4 și 11)",
-      "quote": "introduce pentru prima dată pe piața din România combustibili prevăzuți la pct. 1 – 3 ori îi transferă către o unitate proprie pentru consum",
-      "weight": 1
-    },
-    {
-      "text": "Legea spune că transpune regulile UE de autorizare a instalațiilor de hidrogen verde, dar nu conține nicio prevedere despre autorizare. Transpunerea poate fi raportată greșit la UE.",
-      "article": "art. VI",
-      "quote": "transpune art. 16 alin. (1) din Directiva (UE) 2023/2413",
-      "weight": 1
-    },
-    {
-      "text": "Certificatele deja emise rămân valabile doar dacă au și noile documente. Deținătorii pot pierde valoarea unor titluri obținute legal, fără compensare.",
+      "text": "Condiționează folosirea certificatelor vechi de documentele actuale, fără procedură de conversie sau termen de adaptare; deținătorii unor certificate încă valabile pot rămâne fără o cale clară de utilizare.",
       "article": "art. III alin. (1)",
-      "quote": "acestea rămân utilizabile până la expirare numai dacă sunt susținute de documentele de conformitate prevăzute la art. 6",
-      "weight": 1
+      "quote": "acestea rămân utilizabile până la expirare numai dacă sunt susținute de documentele de conformitate",
+      "weight": 2
     },
     {
-      "text": "O lege despre hidrogen schimbă și reguli despre prosumatori și contracte pentru centrale, inclusiv nucleare. Formula «în mod proporțional» e vagă și permite interpretări.",
-      "article": "art. II pct. 2 și 11",
-      "quote": "se aplică în mod proporțional și nediscriminatoriu prosumatorilor care acționează în mod colectiv",
+      "text": "Declară transpunerea regulilor europene de autorizare, dar nu indică modificarea concretă a procedurii; normele de siguranță și Codul tehnic nu clarifică singure autorizarea instalațiilor industriale.",
+      "article": "art. VI; art. II pct. 3 și 10",
+      "quote": "în ceea ce privește includerea instalațiilor de producere a combustibililor din surse regenerabile de origine nebiologică în procedura de autorizare.",
+      "lawQuote": "precum și combustibililor din surse regenerabile de origine nebiologică utilizați în transporturi",
+      "weight": 2
+    },
+    {
+      "text": "Dispune introducerea unor alineate care există deja în lege, inclusiv cele despre sprijinul electricității și prosumatori. Fără corelare, apar conflicte de numerotare și incertitudine asupra textului aplicabil.",
+      "article": "art. II pct. 2, 6, 9 și 11",
+      "quote": "La articolul 22, după alineatul (1) se introduce un nou alineat, alineatul (1¹), cu următorul cuprins:",
+      "lawQuote": "Prevederile art. 73^1 din Legea nr. 123/2012, cu modificările și completările ulterioare, se aplică în mod proporțional și nediscriminatoriu prosumatorilor care acționează în mod colectiv",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează trimiteri defectuoase: definiția combustibililor include un punct despre furnizori, termenul ANRE din octombrie 2026 este depășit, iar scutirea pentru 2026 trimite la un articol care începe cotele în 2027.",
+      "article": "art. I pct. 2 – art. 2 pct. 4; art. II pct. 4; art. IV alin. (3)",
+      "quote": "combustibili prevăzuți la pct. 1 – 3 ori îi transferă către o unitate proprie pentru consum;",
+      "lawQuote": "cel puțin 0,2% în anul 2027, 0,5% în anul 2028 și 0,8% în anul 2029",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Calculul transportului ar trebui să includă toate modurile cerute de metodologia UE, iar cotele industriale de 42%/60% să preia toate excluderile din Directivă și să permită ajustare individuală.",
-    "removes": [
-      0,
-      1,
-      2
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 2.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 38,
-    "verified": 38
+    "checked": 29,
+    "verified": 29,
+    "lawChecked": 23,
+    "lawVerified": 23
   }
 }

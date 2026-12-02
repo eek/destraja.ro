@@ -1,21 +1,32 @@
 {
   "slug": "plx-10-2023",
   "billId": "PL-x 10/2023",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-12T10:24:56.758Z",
-  "inputHash": "d99634f895ff",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:08:35.788Z",
+  "inputHash": "452920ff4ef3",
   "riskScore": 5,
-  "summary": "O măsură justificată de egalizare salarială în teritoriu pentru APIA, viciată de un articol care extinde prin derogare sporul de condiții vătămătoare la tot ministerul și la AFIR.",
+  "input": {
+    "textChars": 3498,
+    "memoChars": 8340,
+    "baseline": {
+      "file": "data/baseline/plx-10-2023.json",
+      "key": "cc7591d87ae07eb3",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Scop legitim pentru personalul APIA, dar stricat de o extindere nemotivată la alte instituții, retroactivitate și erori grave de redactare.",
   "good": [
     {
-      "text": "Egalizează grila de salarizare a funcționarilor din centrele județene și locale APIA cu cea din aparatul central, reducând riscul plecării specialiștilor în fonduri europene.",
+      "text": "Trece funcționarii din centrele județene și locale APIA în grila funcțiilor publice de stat, reducând decalajul salarial față de aparatul central și ajutând la păstrarea angajaților care gestionează fonduri europene.",
       "article": "Art. I",
-      "quote": "al Agenției Naționale pentru Reformă Fiscală și unităților subordonate, al Agenției de Plăți și Intervenție pentru Agricultură și unităților subordonate, al celorlalte organe de specialitate ale administrației publice centrale",
+      "quote": "al Agenției de Plăți și Intervenție pentru Agricultură și unităților subordonate, al celorlalte organe de specialitate ale administrației publice centrale",
       "weight": 2
     },
     {
-      "text": "Aliniază salariile personalului contractual din unitățile teritoriale APIA la nivelul funcțiilor similare din aparatul central, eliminând inechitățile salariale interne.",
+      "text": "Aliniază salariile personalului contractual din unitățile subordonate APIA la funcțiile similare din aparatul central, evitând inechitățile interne față de funcționarii publici care primesc creșteri prin art. I.",
       "article": "Art. II",
       "quote": "salarizarea personalului contractual din cadrul unităților subordonate ale Agenției de Plăți și Intervenție pentru Agricultură se face la nivelul de salarizare pentru funcții similare din cadrul Agenției de Plăți și Intervenție pentru Agricultură - aparat central.",
       "weight": 2
@@ -23,49 +34,57 @@
   ],
   "bad": [
     {
-      "text": "Acordă sporuri majorate pentru condiții vătămătoare, prin derogare de la plafonarea bugetară, și pentru angajații MADR și AFIR, depășind titlul și scopul legii (care vizau doar APIA).",
+      "text": "Deși titlul și motivarea vizează doar APIA, art. III acordă sporul pentru condiții vătămătoare și aparatului Ministerului Agriculturii, AFIR și tuturor unităților lor subordonate, fără nicio justificare.",
       "article": "Art. III",
       "quote": "funcționarii publici și personalul contractual din cadrul aparatului Ministerului Agriculturii și Dezvoltării Rurale, al Agenției pentru Finanțarea Investițiilor Rurale și al Agenției de Plăți și Intervenție pentru Agricultură, precum și al unităților subordonate acestora",
       "weight": 3
     },
     {
-      "text": "Impune acordarea sporului de condiții vătămătoare „în cuantum similar” tuturor angajaților, deși legea cere ca acest spor să depindă strict de riscurile reale de la fiecare loc de muncă.",
-      "article": "Art. III",
-      "quote": "beneficiază în mod nediscriminatoriu și în cuantum similar, începând cu data de 1 ianuarie 2023, de spor pentru condiții vătămătoare în cuantumul stabilit potrivit prevederilor din anexa nr.VIII",
+      "text": "Modificarea notei de subsol din Legea 153/2017 include instituția inexistentă «Agenția Națională pentru Reformă Fiscală» în locul ANAF, riscând excluderea angajaților ANAF din grila funcțiilor publice de stat și blocaje juridice.",
+      "article": "Art. I",
+      "quote": "al Autorității pentru Reformă Feroviară, al Agenției Naționale pentru Reformă Fiscală și unităților subordonate, al Agenției de Plăți și Intervenție pentru Agricultură și unităților subordonate",
       "weight": 3
     },
     {
-      "text": "Stabilește aplicarea creșterilor salariale și a sporurilor de la 1 ianuarie 2023, termen deja depășit, ceea ce încalcă principiul neretroactivității legii și creează plăți restante la buget.",
-      "article": "Art. II și Art. III",
-      "quote": "Începând cu data de 1 ianuarie 2023, salarizarea personalului contractual din cadrul unităților subordonate ale Agenției de Plăți și Intervenție pentru Agricultură se face la nivelul de salarizare",
-      "weight": 2
+      "text": "Data fixă de 1 ianuarie 2023 duce la aplicare retroactivă neconstituțională, iar derogarea de la OUG 130/2021 (valabilă pentru 2022) ignoră plafonările ulterioare și poate face sporul inaplicabil.",
+      "article": "Art. II, Art. III",
+      "quote": "Prin derogare de la prevederile art.1 alin.(5) din Ordonanța de urgență a Guvernului nr.130/2021 privind unele măsuri fiscal-bugetare, prorogarea unor termene, precum și pentru modificarea și completarea unor acte normative",
+      "weight": 3
     },
     {
-      "text": "Trimite la „salariul de bază stabilit potrivit alin.(1)”, deși articolul nu are alineate, și conține o referință confuză („lit.A, lit.I”), îngreunând aplicarea clară a legii.",
+      "text": "Art. III leagă sporul de salariul stabilit potrivit «alin.(1)», deși articolul nu are alineate, și nu clarifică dacă «în cuantum similar» înseamnă același procent sau aceeași sumă de bani, lăsând loc de interpretări.",
       "article": "Art. III",
-      "quote": "Capitolul II, lit.A, lit.I, art.1 alin.(1) la Legea-cadru nr.153/2017 privind salarizarea personalului plătit din fonduri publice, cu modificările și completările ulterioare, respectiv prin raportare la salariul de bază stabilit potrivit alin.(1).",
+      "quote": "la Legea-cadru nr.153/2017 privind salarizarea personalului plătit din fonduri publice, cu modificările și completările ulterioare, respectiv prin raportare la salariul de bază stabilit potrivit alin.(1).",
       "weight": 2
     },
     {
-      "text": "Încadrează posturile din unitățile teritoriale APIA ca „funcții publice de stat” într-o notă salarială, fără corelare cu regimul funcțiilor publice teritoriale din Codul administrativ.",
-      "article": "Art. I",
-      "quote": "Funcții publice de stat, stabilite și avizate potrivit legii în cadrul aparatului Administrației Prezidențiale, al Parlamentului, al Guvernului, al ministerelor, al Academiei Române, al Avocatului Poporului",
+      "text": "Proiectul crește permanent salariile și deblochează sporuri pentru mii de bugetari fără a calcula impactul financiar și fără a indica sursa de finanțare, creând risc bugetar și un posibil conflict cu Constituția.",
+      "article": "Art. I–III",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Art. II nu stabilește criterii pentru a determina «funcțiile similare» ale personalului contractual, art. III conține trimiterea greșită «lit.A, lit.I», iar data din text contrazice data de 1 decembrie 2022 din motivare.",
+      "article": "Art. II, Art. III",
+      "quote": "în cuantumul stabilit potrivit prevederilor din anexa nr.VIII, Capitolul I, lit.B, art.1 alin.(1) și Capitolul II, lit.A, lit.I, art.1 alin.(1) la Legea-cadru nr.153/2017",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea Art. III (care extinde prin derogare sporurile la MADR și AFIR peste obiectul legii) și actualizarea datei de intrare în vigoare din Art. II.",
+    "text": "Eliminarea art. III, corectarea denumirii ANAF la art. I și înlocuirea datei de 1 ianuarie 2023 cu data intrării în vigoare ar înlătura problemele majore, rămânând nevoia de fundamentare bugetară.",
     "removes": [
       0,
       1,
       2,
       3
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
   },
   "quotes": {
     "checked": 7,
-    "verified": 7
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

@@ -1,178 +1,123 @@
 {
   "slug": "plx-686-2026",
   "billId": "Pl-x 686/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:11:46.662Z",
-  "inputHash": "f54fc07525e2",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:15:43.576Z",
+  "inputHash": "4e76dd1c84f1",
   "riskScore": 5.3,
-  "summary": "Un cadru de analiză de risc cu garanții bune, stricat de o obligație de raportare scrisă neclar și de amenzi mari care se aplică fără reguli limpezi.",
+  "input": {
+    "textChars": 6452,
+    "memoChars": 10404,
+    "baseline": "no-acts"
+  },
+  "summary": "Un mecanism util de combatere a evaziunii, cu garanții reale pentru contribuabili, dar cu probleme importante în definirea raportării, aplicarea amenzilor și calendarul de implementare.",
   "good": [
     {
-      "text": "ANAF nu poate da amenzi doar pentru că un program informatic a semnalat o tranzacție ca riscantă. E nevoie de o decizie bazată pe fapte.",
-      "article": "art. 5 alin. (2)",
-      "quote": "Analiza de risc fiscal nu poate constitui, prin ea însăși, temei pentru aplicarea automată a unor sancțiuni",
+      "text": "Interzice sancțiunile automate bazate numai pe analiza de risc și permite verificări doar dacă există indicii rezonabile de încălcare a obligațiilor fiscale.",
+      "article": "art. 5 alin. (2)–(3)",
+      "quote": "Analiza de risc fiscal nu poate constitui, prin ea însăși, temei pentru aplicarea automată a unor sancțiuni.",
       "weight": 3
     },
     {
-      "text": "Controalele pot începe doar dacă există indicii rezonabile de încălcare a legii. Asta limitează controalele făcute la întâmplare sau din șicană.",
-      "article": "art. 5 alin. (3)",
-      "quote": "Declanșarea verificărilor fiscale se realizează exclusiv în baza existenței unor indicii rezonabile privind încălcarea obligațiilor fiscale",
+      "text": "Obligă ANAF să analizeze tranzacțiile raportate folosind indicatori obiectivi, inclusiv operațiuni fictive și fragmentări artificiale, ceea ce poate ajuta la identificarea evaziunii.",
+      "article": "art. 5 alin. (1) și art. 6",
+      "quote": "Agenția Națională de Administrare Fiscală efectuează analiza de risc fiscal asupra tranzacțiilor raportate, utilizând indicatori obiectivi și criterii de selecție stabilite potrivit legii.",
       "weight": 3
     },
     {
-      "text": "Datele strânse pot fi folosite doar în scop fiscal, cu respectarea protecției datelor personale. Este interzisă folosirea lor în alte scopuri.",
-      "article": "art. 7 alin. (2)-(3)",
-      "quote": "Este interzisă utilizarea informațiilor obținute în temeiul prezentei legi în alte scopuri decât cele prevăzute expres de lege",
+      "text": "Garantează informarea contribuabilului despre măsurile dispuse, contestarea actelor fiscale, dreptul la apărare și accesul la justiție.",
+      "article": "art. 8",
+      "quote": "Actele administrative fiscale emise în aplicarea prezentei legi pot fi contestate în condițiile Codului de procedură fiscală.",
+      "weight": 3
+    },
+    {
+      "text": "Limitează colectarea și prelucrarea datelor la scopuri fiscale și interzice folosirea informațiilor în alte scopuri decât cele prevăzute expres de lege.",
+      "article": "art. 7 alin. (2)–(3)",
+      "quote": "Colectarea și prelucrarea datelor se realizează exclusiv în scop fiscal și cu respectarea legislației privind protecția datelor cu caracter personal.",
       "weight": 2
     },
     {
-      "text": "Semnalele de risc vizează scheme reale de fraudă: prețuri mult diferite de piață, firme-fantomă, parteneri inactivi fiscal, tranzacții fără rost economic.",
-      "article": "art. 6",
-      "quote": "relații comerciale cu contribuabili declarați inactivi fiscal sau cu risc fiscal ridicat",
+      "text": "Impune prezumția de bună-credință și proporționalitatea măsurilor; la sancționare trebuie evaluate gravitatea faptei, consecințele și comportamentul fiscal anterior.",
+      "article": "art. 7 alin. (1) și art. 9 alin. (3)",
+      "quote": "Aplicarea sancțiunilor se face cu respectarea principiului proporționalității și ținând cont de gravitatea faptei, consecințele produse și comportamentul fiscal anterior al contribuabilului.",
       "weight": 2
     },
     {
-      "text": "Legea definește împărțirea artificială a unei tranzacții mari în mai multe mici. Ocolirea pragului devine astfel un semnal de risc.",
-      "article": "art. 3 lit. c), art. 6 lit. d)",
-      "quote": "divizarea unei operațiuni economice în mai multe tranzacții distincte, realizată cu scopul evitării obligațiilor fiscale sau de raportare",
+      "text": "Folosește sistemele electronice existente și exclude raportarea tranzacțiilor deja comunicate prin sistemele indicate, reducând în principiu raportările duble și costurile administrative.",
+      "article": "art. 4 alin. (1)–(2)",
+      "quote": "Raportarea se realizează exclusiv pentru tranzacțiile care nu sunt deja comunicate prin sisteme informatice integrate ale instituțiilor publice, notarilor publici sau instituțiilor de credit.",
       "weight": 2
     },
     {
-      "text": "Intenția de a nu cere raportarea de două ori a unei tranzacții deja cunoscute de stat e bună, chiar dacă formularea e neclară.",
-      "article": "art. 4 alin. (2)",
-      "quote": "Raportarea se realizează exclusiv pentru tranzacțiile care nu sunt deja comunicate prin sisteme informatice integrate ale instituțiilor publice, notarilor publici sau instituțiilor de credit",
+      "text": "Limitează raportarea la operațiuni de peste 200.000 euro și stabilește conversia la cursul BNR, reducând povara pentru operațiunile mici și oferind un reper monetar comun.",
+      "article": "art. 3 lit. a) și art. 4 alin. (1)",
+      "quote": "operațiunea economică a cărei valoare depășește echivalentul în lei al sumei de 200.000 euro, calculată la cursul oficial al Băncii Naționale a României din ziua efectuării operațiunii",
       "weight": 2
     },
     {
-      "text": "Pragul mare, de peste 200.000 euro, lasă în afara legii marea majoritate a oamenilor și a firmelor mici.",
-      "article": "art. 3 lit. a)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Amenda trebuie stabilită după gravitatea faptei, după urmări și după comportamentul anterior al contribuabilului, nu automat la maxim.",
-      "article": "art. 9 alin. (3)",
-      "quote": "ținând cont de gravitatea faptei, consecințele produse și comportamentul fiscal anterior al contribuabilului",
-      "weight": 2
-    },
-    {
-      "text": "Cele 6 luni până la intrarea în vigoare și normele cerute în 90 de zile de la publicare lasă timp de pregătire.",
-      "article": "art. 10, art. 11",
-      "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I",
-      "weight": 1
-    },
-    {
-      "text": "Raportarea se face prin sistemele electronice existente, fără platforme noi care să coste statul sau firmele.",
-      "article": "art. 4 alin. (1)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea reamintește dreptul de contestare, dreptul la apărare și buna-credință a contribuabilului. Acestea există deja în Codul de procedură fiscală, dar sunt confirmate.",
-      "article": "art. 7 alin. (1), art. 8",
-      "quote": "Actele administrative fiscale emise în aplicarea prezentei legi pot fi contestate în condițiile Codului de procedură fiscală",
+      "text": "Amână intrarea în vigoare cu șase luni, oferind contribuabililor și administrației un interval de pregătire, deși calendarul procedurii tehnice îi reduce utilitatea.",
+      "article": "art. 11",
+      "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea nu spune cine trebuie să raporteze: vânzătorul, cumpărătorul sau amândoi. Totuși, amenda de până la 50.000 lei se aplică pentru neraportare.",
-      "article": "art. 4 alin. (1), art. 9 alin. (1) lit. a)",
-      "quote": "Tranzacțiile prevăzute la art. 3 lit. a) se raportează către Agenția Națională de Administrare Fiscală prin intermediul sistemelor electronice existente",
+      "text": "Nu spune cine raportează, ce date transmite, dacă valoarea include TVA sau dacă termenul curge de la contract, factură ori plată; obligația sancționată rămâne neclară, iar ordinul ANAF poate ajunge să-i stabilească elementele esențiale.",
+      "article": "art. 3 lit. a), art. 4 alin. (1), (3)–(4) și art. 9 alin. (1) lit. a)",
+      "quote": "Tranzacțiile prevăzute la art. 3 lit. a) se raportează către Agenția Națională de Administrare Fiscală prin intermediul sistemelor electronice existente, potrivit legislației fiscale în vigoare.",
       "weight": 3
     },
     {
-      "text": "Ordinul ANAF cu procedura de raportare poate apărea la 3 luni după ce legea intră în vigoare. Obligația și amenzile ar exista înainte să existe un canal de raportare.",
-      "article": "art. 4 alin. (4) și art. 11",
-      "quote": "Procedura tehnică de raportare se aprobă prin ordin al președintelui Agenției Naționale de Administrare Fiscală, în termen de 90 de zile de la intrarea în vigoare a prezentei legi",
+      "text": "Procedura tehnică poate fi aprobată până la 90 de zile după intrarea în vigoare, când obligația și amenzile sunt deja aplicabile; termenul anterior pentru elaborarea normelor nu garantează existența acestei proceduri.",
+      "article": "art. 4 alin. (4), art. 9, art. 10 și art. 11",
+      "quote": "Procedura tehnică de raportare se aprobă prin ordin al președintelui Agenției Naționale de Administrare Fiscală, în termen de 90 de zile de la intrarea în vigoare a prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Omul nu poate ști dacă tranzacția lui e „deja comunicată” prin bancă, notar sau e-Factura. Dacă ghicește greșit, riscă cel puțin 10.000 lei amendă.",
-      "article": "art. 4 alin. (2)",
-      "quote": "Raportarea se realizează exclusiv pentru tranzacțiile care nu sunt deja comunicate prin sisteme informatice integrate ale instituțiilor publice, notarilor publici sau instituțiilor de credit",
+      "text": "Scutirea de raportare depinde de transmiterile băncilor, notarilor sau instituțiilor, fără confirmare accesibilă contribuabilului; acesta riscă amendă fără să poată stabili sigur dacă mai trebuie să raporteze.",
+      "article": "art. 4 alin. (2)–(3) și art. 9 alin. (1) lit. a)",
+      "quote": "Raportarea se realizează exclusiv pentru tranzacțiile care nu sunt deja comunicate prin sisteme informatice integrate ale instituțiilor publice, notarilor publici sau instituțiilor de credit.",
       "weight": 3
     },
     {
-      "text": "O simplă greșeală în raportare se amendează la fel ca neraportarea, de la minimum 10.000 lei. Nu există un termen în care eroarea să poată fi corectată fără amendă.",
-      "article": "art. 9 alin. (1) lit. b)",
-      "quote": "cu amendă de la 10.000 lei la 50.000 lei pentru persoanele juridice",
+      "text": "Persoanele fizice pot intra sub lege prin indicii sau risc fiscal insuficient precizate, fără să știe când trebuie să raporteze; amenzile acoperă însă doar persoanele fizice cu activități economice.",
+      "article": "art. 2 alin. (2), art. 3 lit. d) și art. 9 alin. (2) lit. b)",
+      "quote": "exclusiv în situațiile în care există indicii privind desfășurarea unei activități economice cu caracter de continuitate sau existența unui risc fiscal semnificativ.",
       "weight": 3
     },
     {
-      "text": "Nu e clar de când curg cele 5 zile: de la semnarea contractului, livrare, factură sau plată. Problema e mai mare la contractele plătite în tranșe.",
-      "article": "art. 4 alin. (3), art. 3 lit. a)",
-      "quote": "Termenul de raportare este de 5 zile lucrătoare de la data efectuării tranzacției",
+      "text": "Prevede amenzi de minimum 10.000 lei pentru firme și 5.000 lei pentru persoane fizice inclusiv pentru informații greșite sau incomplete, fără procedură de corectare; erorile minore pot primi sancțiuni excesive.",
+      "article": "art. 9 alin. (1) lit. b) și alin. (2)–(3)",
+      "quote": "cu amendă de la 10.000 lei la 50.000 lei pentru persoanele juridice;",
       "weight": 2
     },
     {
-      "text": "Persoanele fizice intră sub lege dacă există „risc fiscal semnificativ”, lucru stabilit doar de ANAF și doar ulterior. Omul nu poate ști dinainte dacă trebuie să raporteze.",
-      "article": "art. 2 alin. (2)",
-      "quote": "Dispozițiile prezentei legi se aplică persoanelor fizice exclusiv în situațiile în care există indicii privind desfășurarea unei activități economice cu caracter de continuitate sau existența unui risc fiscal semnificativ",
-      "weight": 2
-    },
-    {
-      "text": "Amenzile vizează doar persoanele fizice cu activitate economică. Pentru cele incluse doar pe criteriul riscului fiscal nu e stabilită nicio sancțiune, deci legea nu se leagă.",
-      "article": "art. 9 alin. (2) lit. b) și art. 2 alin. (2)",
-      "quote": "cu amendă de la 5.000 lei la 20.000 lei pentru persoanele fizice care desfășoară activități economice",
-      "weight": 2
-    },
-    {
-      "text": "Nu se spune dacă pragul de 200.000 euro include TVA. De asta depinde direct dacă obligația de raportare există sau nu.",
-      "article": "art. 3 lit. a)",
-      "quote": "operațiunea economică a cărei valoare depășește echivalentul în lei al sumei de 200.000 euro",
-      "weight": 2
-    },
-    {
-      "text": "Neraportarea, eroarea și refuzul de a da documente au aceeași amendă, cu un minim ridicat. Fapte de gravitate diferită sunt tratate la fel.",
-      "article": "art. 9 alin. (2)",
+      "text": "Nu desemnează cine constată contravențiile și cine aplică amenzile, lăsând neclară competența de sancționare și favorizând contestarea proceselor-verbale.",
+      "article": "art. 9",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Conținutul raportării (ce date, în ce format, prin ce sistem) e lăsat integral pe seama ANAF. Elemente care atrag amenzi ar trebui stabilite prin lege.",
-      "article": "art. 4 alin. (1) și (4)",
-      "quote": null,
+      "text": "Lista indicatorilor rămâne deschisă, iar abaterile de la piață și riscul ridicat al partenerilor nu au repere concrete; selecția pentru verificări poate varia mult între contribuabili aflați în situații similare.",
+      "article": "art. 3 lit. d), art. 5 alin. (1) și art. 6",
+      "quote": "relații comerciale cu contribuabili declarați inactivi fiscal sau cu risc fiscal ridicat.",
       "weight": 2
     },
     {
-      "text": "Refuzul de a da documente „solicitate potrivit legii” nu e legat de această lege. Fapta poate suprapune sancțiuni deja prevăzute în Codul de procedură fiscală.",
-      "article": "art. 9 alin. (1) lit. c)",
-      "quote": "refuzul nejustificat de furnizare a documentelor solicitate potrivit legii",
-      "weight": 1
-    },
-    {
-      "text": "„Risc fiscal semnificativ” e definit circular, iar lista semnalelor de risc e deschisă („pot include”). ANAF are astfel o marjă largă de apreciere.",
-      "article": "art. 3 lit. d), art. 6",
-      "quote": "risc fiscal semnificativ – existența unor indicatori obiectivi care justifică efectuarea unei verificări fiscale suplimentare",
-      "weight": 1
-    },
-    {
-      "text": "Dreptul de a fi informat nu are termen și nu are conținut minim. Nu se spune nici cât timp păstrează ANAF datele raportate.",
-      "article": "art. 8 alin. (1), art. 7",
-      "quote": "Contribuabili au dreptul de a fi informați cu privire la măsurile dispuse de organul fiscal",
-      "weight": 1
+      "text": "Recunoaște fragmentarea artificială ca risc, dar nu stabilește cumularea operațiunilor legate pentru pragul de raportare; împărțirea sumelor sub prag poate slăbi tocmai detectarea evaziunii urmărite de lege.",
+      "article": "art. 3 lit. a) și c), art. 4 alin. (1) și art. 6 lit. d)",
+      "quote": "divizarea unei operațiuni economice în mai multe tranzacții distincte, realizată cu scopul evitării obligațiilor fiscale sau de raportare;",
+      "weight": 2
     }
   ],
-  "fix": {
-    "text": "Art. 4 să stabilească cine raportează, de la ce dată curge termenul, ce date se transmit și când o tranzacție e „deja comunicată”, cu procedura ANAF gata la intrarea în vigoare. Art. 9 să permită corectarea erorilor fără amendă și să gradeze amenzile.",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      6,
-      8,
-      9,
-      10
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 20,
-    "verified": 20
+    "checked": 15,
+    "verified": 15,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

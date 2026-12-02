@@ -1,193 +1,165 @@
 {
   "slug": "plx-433-2026",
   "billId": "PL-x 433/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:41:57.388Z",
-  "inputHash": "e507d42f622d",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:57:25.577Z",
+  "inputHash": "a1ca6ba31bf6",
   "riskScore": 5.7,
-  "summary": "Un sprijin legitim pentru crescătorii de scrofițe, dar scris neglijent: mai multe erori de redactare și de încadrare în regulile UE pot bloca aplicarea sau pot atrage recuperarea banilor.",
+  "input": {
+    "textChars": 21111,
+    "memoChars": 6964,
+    "baseline": "no-acts"
+  },
+  "summary": "Un sprijin util pentru crescători, cu limite bugetare și mecanisme de control, dar cu mai multe probleme majore de calcul, eligibilitate și compatibilitate europeană.",
   "good": [
     {
-      "text": "Fermierii primesc o sumă fixă și clară pe fiecare scrofiță vândută, așa că fiecare își poate calcula dinainte cât primește.",
-      "article": "art. 5 alin. (1)",
+      "text": "Instituie un sprijin de bază de 150 euro pentru fiecare scrofiță eligibilă vândută unei ferme de reproducție, contribuind concret la acoperirea cheltuielilor crescătorilor.",
+      "article": "art. 1 alin. (1), art. 3 alin. (1), art. 5 alin. (1)",
       "quote": "Cuantumul ajutorului de stat acordat beneficiarilor este de 150 euro/scrofiță.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Bugetul total are un plafon fix. Dacă cererile îl depășesc, toți primesc proporțional mai puțin, deci cheltuiala publică nu poate scăpa de sub control.",
+      "text": "Limitează cheltuiala totală la 25 milioane lei și la bugetul aprobat, iar când cererile depășesc fondurile reduce proporțional ajutorul tuturor beneficiarilor.",
       "article": "art. 5 alin. (3), art. 6 alin. (3)",
-      "quote": "În situația în care sumele depășesc prevederile bugetare aprobate cu această destinație, respectiv plafonul prevăzut la art.5 alin.(3), valoarea ajutorului de stat se reduce proporțional pentru toți beneficiarii.",
+      "quote": "valoarea ajutorului de stat se reduce proporțional pentru toți beneficiarii.",
+      "weight": 3
+    },
+    {
+      "text": "Înregistrările sanitare și ANZ, raportările trimestriale, facturile și identificarea animalelor permit verificări, susținute de păstrarea actelor zece ani și de obligația anunțării modificărilor.",
+      "article": "art. 3 alin. (2) lit. a), c), f), art. 4 alin. (1), art. 6 alin. (1), art. 9 ali",
+      "quote": "documentul emis de către organizația de ameliorare sau compania genetică din care să reiasă numerele de identificare ale animalelor care fac obiectul vânzării, conform modelului prevăzut în anexa nr. 2;",
       "weight": 2
     },
     {
-      "text": "Schema trebuie notificată la Comisia Europeană, deci o autoritate independentă verifică dacă ajutorul e compatibil cu regulile pieței unice.",
+      "text": "Exclude firmele în dificultate, lichidare, faliment ori reorganizare și solicitanții cu ajutoare nerecuperate, interzicând și solicitarea altor ajutoare de stat pentru aceleași cheltuieli.",
+      "article": "art. 3 alin. (2) lit. d)–e) și alin. (3)",
+      "quote": "solicitantul face obiectul unei decizii de recuperare a unui ajutor de stat, dacă această decizie de recuperare nu a fost deja executată, conform prevederilor legale;",
+      "weight": 2
+    },
+    {
+      "text": "Ajutoarele necuvenite se recuperează cu dobânzi și penalități, inclusiv prin executare de către ANAF, iar sumele recuperate revin integral bugetului de stat.",
+      "article": "art. 11 alin. (1)–(3) și (5)–(10)",
+      "quote": "Creanțele bugetare principale și accesorii se recuperează în conturile indicate în titlurile de creanță și se constituie venit integral la bugetul de stat.",
+      "weight": 2
+    },
+    {
+      "text": "Prevede posibilitatea solicitării revocării actului și accesul la instanță, precum și transmiterea dovezii comunicării titlului executoriu înaintea recuperării prin ANAF.",
+      "article": "art. 11 alin. (4) și (6)",
+      "quote": "Titlurile executorii, împreună cu dovada comunicării acestora către debitor, se transmit organelor fiscale competente subordonate Agenției Naționale de Administrare Fiscală",
+      "weight": 2
+    },
+    {
+      "text": "Impune notificarea schemei către Comisia Europeană, introducând obligația de a supune sprijinul examinării europene privind ajutoarele de stat.",
       "article": "art. 1 alin. (3)",
       "quote": "Prezenta schemă se notifică la Comisia Europeană în temeiul art. 108 alin.(3) din Tratatul privind funcționarea Uniunii Europene.",
       "weight": 2
     },
     {
-      "text": "Nu primesc bani firmele care n-au returnat un ajutor de stat ilegal și nici cele aflate în dificultate financiară. Banii publici sunt astfel protejați.",
-      "article": "art. 3 alin. (3)",
-      "quote": "solicitantul face obiectul unei decizii de recuperare a unui ajutor de stat, dacă această decizie de recuperare nu a fost deja executată",
-      "weight": 2
-    },
-    {
-      "text": "Aceeași cheltuială nu poate fi finanțată de două ori din ajutoare de stat diferite.",
-      "article": "art. 3 alin. (2) lit. d)",
-      "quote": "nu au solicitat alte tipuri de ajutor de stat pentru aceleași cheltuieli eligibile",
-      "weight": 2
-    },
-    {
-      "text": "Fiecare scrofiță trebuie dovedită cu factura de vânzare și cu numărul de crotalie confirmat de organizația de ameliorare, ceea ce face frauda mai grea.",
-      "article": "art. 4 alin. (1) lit. e)-f)",
-      "quote": "documentul emis de către organizația de ameliorare sau compania genetică din care să reiasă numerele de identificare ale animalelor care fac obiectul vânzării",
-      "weight": 2
-    },
-    {
-      "text": "Banii luați fără drept se recuperează cu dobânzi și penalități, prin executare fiscală.",
-      "article": "art. 11 alin. (1)-(10)",
-      "quote": "acesta este obligat la restituirea contravalorii ajutorului de stat, la care se adaugă dobânzi și penalități de întârziere calculate de la data încasării acestuia",
-      "weight": 2
-    },
-    {
-      "text": "Beneficiarii care primesc peste 10.000 euro sunt făcuți publici, deci oricine poate vedea cine a luat bani.",
+      "text": "Impune publicarea schemei și a informațiilor despre beneficiarii care primesc peste 10.000 euro, oferind o bază pentru controlul public al subvențiilor.",
       "article": "art. 9 alin. (3)",
       "quote": "Textul prezentei scheme și informațiile aferente fiecărui beneficiar al cărui sprijin financiar depășește valoarea de 10.000 euro se publică pe site-ul DAJ",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Dosarele se păstrează 10 ani, așa că plățile pot fi verificate și recuperate ulterior.",
-      "article": "art. 9 alin. (1)-(2)",
-      "quote": "se păstrează la DAJ pe o perioadă de 10 ani fiscali de la data la care a fost acordat ajutorul",
-      "weight": 1
-    },
-    {
-      "text": "Fermierul cu mai multe ferme depune o singură cerere, la DAJ-ul din județul sediului, ceea ce reduce birocrația.",
-      "article": "art. 4 alin. (2)",
-      "quote": "acesta depune o singură cerere la DAJ în raza teritorială a căreia își are sediul social sau domiciliul, după caz",
-      "weight": 1
-    },
-    {
-      "text": "Fermierul nemulțumit de o decizie poate cere revocarea ei și apoi se poate adresa instanței de contencios administrativ.",
-      "article": "art. 11 alin. (4)",
-      "quote": "trebuie să solicite autorității publice emitente, în termen de 30 de zile de la data comunicării actului, revocarea, în tot sau în parte",
-      "weight": 1
-    },
-    {
-      "text": "Ministerul are obligația să publice ghidul solicitantului în 10 zile, deci aplicarea nu poate fi amânată la nesfârșit.",
-      "article": "art. 12",
-      "quote": "În termen de 10 zile de la data publicării prezentei legi în Monitorul Oficial al României, Partea I, MADR publică Ghidul solicitantului.",
+      "text": "O singură cerere acoperă toate exploatațiile solicitantului, iar formularul permite inclusiv depunerea electronică sau prin poștă, reducând dosarele repetate și deplasările.",
+      "article": "art. 4 alin. (2), anexa nr. 1, antet și secțiunea III pct. 1 lit. b)",
+      "quote": "acesta depune o singură cerere la DAJ în raza teritorială a căreia își are sediul social sau domiciliul, după caz.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Ajutorul se acordă celor de la art. 2 lit. g), adică „întreprinderilor în dificultate”, exact cele excluse la art. 3 alin. (3). Luată literal, legea nu are beneficiari.",
-      "article": "art. 3 alin. (1)",
-      "quote": "se acordă crescătorilor de animale prevăzuți la art.2 lit.g), care dețin și cresc scrofițe, născute în România",
+      "text": "Distribuie automat banii rămași peste cuantumul de 150 euro/scrofiță, fără limită suplimentară pe animal sau raportare la costurile reale, astfel că puține animale pot atrage plăți foarte mari.",
+      "article": "art. 5 alin. (1), art. 6 alin. (4)",
+      "quote": "acestea se împart beneficiarilor proporțional la numărul de scrofițe pentru care s-a solicitat ajutorul de stat.",
       "weight": 3
     },
     {
-      "text": "Schema e numită „de minimis”, deși restul legii o tratează ca ajutor notificat la Comisie. Cele două regimuri au plafoane și reguli diferite, deci nu e clar care se aplică.",
-      "article": "art. 1 alin. (5)",
-      "quote": "Autoritatea responsabilă cu implementarea schemei de ajutor de minimis prevăzută la art.1 alin.(1) este Ministerul Agriculturii și Dezvoltării Rurale",
+      "text": "Finanțează hrana și întreținerea, deși secțiunea UE citată privește registre genealogice și testarea animalelor; numirea schemei și «de minimis» face contradictoriu regimul de autorizare și control.",
+      "article": "art. 1 alin. (1)–(3) și (5)",
+      "quote": "Schema prevăzută la alin.(1) respectă prevederile secțiunii 1.3.3 - Ajutoare pentru sectorul creșterii animalelor din Orientările Uniunii Europene",
       "weight": 3
     },
     {
-      "text": "Banii rămași necheltuiți se împart între beneficiari peste cei 150 euro/scrofiță, fără plafon individual. Asta poate duce la supracompensare și la sume peste cele aprobate de UE.",
-      "article": "art. 6 alin. (4)",
-      "quote": "în cazul în care după expirarea termenului de depunere a solicitărilor rămân sume nefolosite din valoarea totală prevăzută la art. 5 alin. (3), acestea se împart beneficiarilor proporțional",
+      "text": "Trimite la firmele în dificultate ca beneficiari, apoi le exclude; definiția crescătorului admite doar persoane juridice, criteriile includ PFA/ÎI/ÎF, iar formularul și persoane fizice, făcând accesul contradictoriu.",
+      "article": "art. 2 lit. d), g), art. 3 alin. (1), alin. (2) lit. a), alin. (3) lit. b), anex",
+      "quote": "Ajutorul de stat prevăzut la art.1 alin.(1) se acordă crescătorilor de animale prevăzuți la art.2 lit.g),",
       "weight": 3
     },
     {
-      "text": "Ajutorul compensează costuri curente cu hrana și întreținerea. Regulile UE acceptă greu astfel de ajutoare de funcționare, deci Comisia ar putea respinge schema.",
-      "article": "art. 1 alin. (1)",
-      "quote": "pentru compensarea cheltuielilor efectuate de crescători cu întreținerea și hrănirea exemplarelor până la vânzare",
-      "weight": 2
+      "text": "Plata nu este condiționată expres de autorizarea UE și, dacă o precedă, poate fi recuperată cu dobândă; publicarea ghidului și primirea cererilor nu încalcă singure obligația de a aștepta autorizarea.",
+      "article": "art. 1 alin. (3), art. 4 alin. (3), art. 7–8, art. 12",
+      "quote": "DAJ virează sumele cuvenite în conturile beneficiarilor, conform legislației în vigoare.",
+      "weight": 3
     },
     {
-      "text": "Perioada schemei e neterminată în text și nu se înțelege dacă cele 25 mil. lei sunt anuale sau pe 5 ani. Pentru 2026-2030 e prevăzută o singură sesiune de depunere.",
-      "article": "art. 1 alin. (1) și (4), art. 4 alin. (3)",
-      "quote": "Schema se aplică pe întreg territoriul României în perioada 2026 -",
-      "weight": 2
+      "text": "Anunță un program pentru 2026–2030, dar lasă durata necompletată într-un alineat, deschide o singură sesiune și nu stabilește perioada vânzărilor eligibile, făcând neclar ce operațiuni și ani sunt finanțați.",
+      "article": "art. 1 alin. (1) și (4), art. 4 alin. (1) lit. d) și alin. (3), art. 12",
+      "quote": "Perioada de depunere a solicitărilor ajutorului de stat și a documentelor justificative prevăzute la alin. (1) este de 30 zile lucrătoare de la data publicării ghidului solicitantului elaborat în aplicarea prevederilor prezentei legi.",
+      "weight": 3
     },
     {
-      "text": "Nu e stabilit în ce perioadă trebuie să fi avut loc vânzările. Pot fi cerute bani și pentru scrofițe vândute cu mult timp în urmă.",
-      "article": "art. 4 alin. (1) lit. d)",
-      "quote": "documentul emis de ANZ după ultima raportare, din care să rezulte numărul scrofițelor valorificate la data depunerii cererii",
-      "weight": 2
-    },
-    {
-      "text": "Depunerea cererilor începe la scurt timp după publicarea legii, iar plata nu e condiționată expres de aprobarea UE. O plată prematură ar trebui recuperată de la fermieri.",
-      "article": "art. 4 alin. (3), art. 12",
-      "quote": "este de 30 zile lucrătoare de la data publicării ghidului solicitantului elaborat în aplicarea prevederilor prezentei legi",
-      "weight": 2
-    },
-    {
-      "text": "Sunt finanțate doar scrofițele născute în România. Condiția favorizează originea națională și poate contraveni regulilor pieței unice UE.",
+      "text": "Rezervă sprijinul animalelor născute în România, excluzând animale similare aduse din alte state UE, ceea ce creează un risc de discriminare după origine și de restrângere a comerțului european.",
       "article": "art. 3 alin. (1)",
       "quote": "care dețin și cresc scrofițe, născute în România, de la stadiul de înțărcare până la momentul vânzării către o altă fermă de reproducție",
       "weight": 2
     },
     {
-      "text": "Definiția crescătorului cuprinde doar firmele, dar condițiile de eligibilitate și cererea includ și PFA, întreprinderile individuale și familiale. Nu e clar dacă acestea pot primi bani.",
-      "article": "art. 2 lit. d), art. 3 alin. (2) lit. a)",
-      "quote": "crescător de animale - persoană juridică, în calitate de proprietar de animale și/sau proprietar de exploatație",
+      "text": "Nu delimitează datele care pot fi publicate, deși cererea include CNP, acte de identitate și IBAN, iar acordul general privind publicarea datelor și anexelor creează risc pentru viața privată.",
+      "article": "art. 9 alin. (3), anexa nr. 1 secțiunile I și III pct. 2 lit. d)",
+      "quote": "și făcute publice cu respectarea prevederilor Legii nr.129/2018 pentru modificarea și completarea Legii nr.102/2005",
       "weight": 2
     },
     {
-      "text": "Se cere înregistrarea ca „fermă de multiplicare”, termen pe care legea nu îl definește. Funcționarii pot decide arbitrar cine se califică.",
-      "article": "art. 3 alin. (2) lit. f)",
-      "quote": "sunt înregistrați în ANZ ca fermă de multiplicare și raportează trimestrial",
+      "text": "Interzice doar solicitarea «altor tipuri» de ajutor de stat pentru aceleași cheltuieli, fără să clarifice ajutoarele de minimis și alte finanțări publice, lăsând risc de dublă finanțare.",
+      "article": "art. 3 alin. (2) lit. d), anexa nr. 1 secțiunea III",
+      "quote": "nu au solicitat alte tipuri de ajutor de stat pentru aceleași cheltuieli eligibile;",
       "weight": 2
     },
     {
-      "text": "Nu există termene pentru verificare și plată și nici reguli despre respingerea cererilor și comunicarea motivelor. Fermierii pot aștepta oricât.",
-      "article": "art. 6 alin. (1)-(2), art. 8",
-      "quote": "DAJ verifică, aprobă sumele și transmit MADR situația centralizatoare cu beneficiarii și sumele cuvenite.",
+      "text": "Nu precizează cum se verifică creșterea de la înțărcare și destinația către o fermă de reproducție, iar adeverința bazată pe registrul genealogic nu explică certificarea hibrizilor, lăsând loc verificărilor diferite.",
+      "article": "art. 3 alin. (1), art. 4 alin. (1) lit. d)–f), anexa nr. 2",
+      "quote": "documentul emis de ANZ după ultima raportare, din care să rezulte numărul scrofițelor valorificate la data depunerii cererii;",
       "weight": 2
     },
     {
-      "text": "Condițiile includ și fermele de îngrășare, dar ajutorul cere vânzarea către o fermă de reproducție. Nu e clar dacă fermele de îngrășare sunt eligibile.",
-      "article": "art. 3 alin. (2) lit. b)",
-      "quote": "la data depunerii cererii să dețină exploatații în care desfășoară activități de reproducție sau creșterea porcinelor pentru selecție și îngrășare",
-      "weight": 1
+      "text": "DAJ poate cere documente suplimentare oricând și stabilește termenele pentru ele, fără limite clare sau procedură de completare, iar lipsa termenelor pentru aprobare și plată favorizează întârzieri și tratamente diferite.",
+      "article": "art. 6–8, anexa nr. 1 secțiunea III pct. 1 lit. d) și pct. 2 lit. b)",
+      "quote": "Să prezint documente suplimentare solicitate de DAJ în legătură cu cererea de ajutor de stat, în termenele stabilite de aceasta;",
+      "weight": 2
     },
     {
-      "text": "Recuperarea e prevăzută doar pentru încălcarea eligibilității, nu și pentru declarații false sau decizii negative ale UE. Controalele la fața locului nu sunt reglementate.",
-      "article": "art. 11 alin. (1), art. 2 lit. c)",
-      "quote": "în cazul nerespectării de către beneficiar a criteriilor de eligibilitate prevăzute la art.3, acesta este obligat la restituirea contravalorii ajutorului de stat",
-      "weight": 1
+      "text": "Nu clarifică durata obligațiilor beneficiarului sau recuperarea parțială când numai unele animale sunt neeligibile, deși regula generală cere restituirea ajutorului cu dobânzi și penalități de la încasare.",
+      "article": "art. 3, art. 11 alin. (1)",
+      "quote": "în cazul nerespectării de către beneficiar a criteriilor de eligibilitate prevăzute la art.3, acesta este obligat la restituirea contravalorii ajutorului de stat,",
+      "weight": 2
     },
     {
-      "text": "Ajutorul se calculează la cursul din ziua cererii, dar bugetul e fixat simultan în lei și în euro. Cele două valori nu vor coincide.",
-      "article": "art. 5 alin. (2)-(3)",
-      "quote": "Cursul de schimb valutar euro/lei pentru calcularea valorii totale maxime/cuantumului este cel comunicat de Banca Națională a României la data depunerii cererii.",
-      "weight": 1
+      "text": "Tratează actele de recuperare ca acte administrative fiscale, dar indică plângerea prealabilă din contenciosul administrativ, fără să clarifice raportul dintre proceduri, creând risc de contestare greșită.",
+      "article": "art. 11 alin. (2)–(4)",
+      "quote": "trebuie să solicite autorității publice emitente, în termen de 30 de zile de la data comunicării actului, revocarea, în tot sau în parte",
+      "weight": 2
     },
     {
-      "text": "Firma în dificultate e definită prin regulamentul general UE, nu prin regulile pentru agricultură invocate chiar de lege, ceea ce creează incoerență.",
-      "article": "art. 2 lit. g)",
-      "quote": "întreprindere definită la art. 2 pct.18 din Regulamentul (UE) nr.651/2014 al Comisiei din 17 iunie 2014",
-      "weight": 1
-    },
-    {
-      "text": "Publicarea se face pe o adresă generică „DAJ”, deși există câte o DAJ în fiecare județ, deci transparența promisă poate rămâne fără efect.",
+      "text": "Indică www.DAJ.org.ro fără să identifice clar instituția care administrează portalul și fără termen ori durată de publicare, astfel că transparența poate rămâne formală sau poate fi aplicată neuniform.",
       "article": "art. 9 alin. (3)",
-      "quote": "se publică pe site-ul DAJ la adresa www.DAJ.org.ro",
-      "weight": 1
+      "quote": "Textul prezentei scheme și informațiile aferente fiecărui beneficiar al cărui sprijin financiar depășește valoarea de 10.000 euro se publică pe site-ul DAJ la adresa www.DAJ.org.ro.",
+      "weight": 2
     },
     {
-      "text": "Formularul de cerere conține erori: include persoane fizice excluse de lege, o instituție „ANARZ” inexistentă în lege și un articol de referință necompletat.",
-      "article": "anexa nr. 1",
-      "quote": null,
+      "text": "Anexele folosesc ANARZ în loc de ANZ, lasă trimiteri la articole necompletate și diferă de lista actelor din art. 4, ceea ce poate produce dosare incomplete și solicitări inutile.",
+      "article": "art. 4 alin. (1), anexa nr. 1 secțiunile II și IV",
+      "quote": "Document emis de ANARZ privind numărul deanimale vândute",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 28,
-    "verified": 28
+    "checked": 23,
+    "verified": 23,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

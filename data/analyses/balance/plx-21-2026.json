@@ -1,114 +1,86 @@
 {
   "slug": "plx-21-2026",
   "billId": "PL-x 21/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:40:45.367Z",
-  "inputHash": "21466db70745",
-  "riskScore": 6.3,
-  "summary": "Un scop legitim, protejarea sănătății publice față de dezinformarea medicală, stricat de o sancțiune automată și rigidă și de o definiție vagă care poate pedepsi și dezbaterea științifică.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:37:55.122Z",
+  "inputHash": "f14aeb731f2c",
+  "riskScore": 6,
+  "input": {
+    "textChars": 1928,
+    "memoChars": 6464,
+    "baseline": {
+      "file": "data/baseline/plx-21-2026.json",
+      "key": "ce30895bebb8e2a9",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O protecție utilă a sănătății publice, compromisă de definirea neclară a abaterii și de sancțiuni obligatorii prea rigide.",
   "good": [
     {
-      "text": "Medicii care răspândesc public informații false despre sănătate, de exemplu împotriva vaccinării, pot fi trași la răspundere disciplinară, cu temei explicit în lege.",
-      "article": "art. unic pct. 1 (art. 450 alin. (1))",
+      "text": "Adaugă un temei disciplinar explicit pentru informațiile medicale publice false și periculoase, care poate ajuta la protejarea oamenilor împotriva recomandărilor dăunătoare.",
+      "article": "art. unic – art. 450 alin. (1)",
       "quote": "pentru răspândirea în spațiul public, prin orice mijloace, a unor informații false sau contrare dovezilor științifice recunoscute la nivel național și internațional, care pot pune în pericol sănătatea publică",
-      "weight": 3
-    },
-    {
-      "text": "Nu orice afirmație greșită e pedepsită: trebuie să existe și un risc pentru sănătatea publică, condiție cerută atât pentru informațiile false, cât și pentru cele contrare dovezilor.",
-      "article": "art. unic pct. 1 (art. 450 alin. (1)); art. unic pct. 2 (art. 455 alin. (4))",
-      "quote": "a unor informații false sau contrare dovezilor științifice recunoscute la nivel național și internațional, care pot pune în pericol sănătatea publică",
       "weight": 2
     },
     {
-      "text": "Fapta rămâne abatere disciplinară judecată de breasla medicală, nu infracțiune. Căile de contestare existente în lege se aplică în continuare.",
-      "article": "art. unic pct. 1 (art. 450 alin. (1))",
-      "quote": "Medicul răspunde disciplinar pentru nerespectarea legilor și regulamentelor profesiei medicale, a Codului de deontologie medicală",
+      "text": "Noua abatere privește comunicarea publică și cere un posibil pericol pentru sănătatea publică; o afirmație greșită fără acest risc nu justifică, singură, noile sancțiuni obligatorii.",
+      "article": "art. unic – art. 450 alin. (1); pct. 2 – art. 455 alin. (4)",
+      "quote": "care pot pune în pericol sănătatea publică, se sancționează cu interdicția",
       "weight": 2
-    },
-    {
-      "text": "Regula privește doar medicii, care au autoritate profesională în ochii publicului, nu pe orice cetățean care își exprimă o opinie.",
-      "article": "art. unic pct. 2 (art. 455 alin. (4))",
-      "quote": "Răspândirea, de către un medic, în spațiul public, prin orice mijloace, a unor informații false",
-      "weight": 1
-    },
-    {
-      "text": "Interdicția poate varia între o lună și un an și poate privi doar anumite activități, deci rămâne o marjă de adaptare la gravitatea faptei.",
-      "article": "art. unic pct. 2 (art. 455 alin. (4))",
-      "quote": "se sancționează cu interdicția de a exercita profesia ori anumite activități medicale pe o perioadă de la o lună la un an",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Sancțiunea e obligatorie: de la prima abatere urmează suspendarea, fără posibilitatea unei mustrări sau a unui avertisment, oricât de mică ar fi fapta. Asta contrazice chiar promisiunea de proporționalitate din motivare.",
-      "article": "art. unic pct. 2 (art. 455 alin. (4))",
-      "quote": "potrivit prevederilor alin.(1) lit.e), la prima abatere, și cu retragerea calității de membru al CMR",
+      "text": "Exclude mustrarea, avertismentul, votul de blam și amenda de 100–1.500 lei: impune interdicția profesiei sau a unor activități pentru 1–12 luni la prima abatere și retragerea calității CMR la a doua, fără alternative mai ușoare.",
+      "article": "art. unic pct. 2 – art. 455 alin. (4)",
+      "quote": "pe o perioadă de la o lună la un an, potrivit prevederilor alin.(1) lit.e), la prima abatere, și cu retragerea calității de membru al CMR, potrivit prevederilor alin.(1) lit.f), la a doua abatere.",
+      "lawQuote": "a) mustrare;\nb) avertisment;\nc) vot de blam;\nd) amendă de la 100 lei la 1.500 lei.",
       "weight": 3
     },
     {
-      "text": "Nu se spune cine stabilește ce sunt „dovezile științifice recunoscute”, nici ce se întâmplă când recomandările naționale și internaționale diferă sau se schimbă în timp.",
-      "article": "art. unic pct. 1 (art. 450 alin. (1)); art. unic pct. 2 (art. 455 alin. (4))",
-      "quote": "a unor informații false sau contrare dovezilor științifice recunoscute la nivel național și internațional, care pot pune în pericol sănătatea publică",
+      "text": "Permite sancționarea contradicției cu dovezile fără demonstrarea distinctă a falsității; nu definește cine recunoaște dovezile, cum se rezolvă divergențele sau cât de probabil și grav trebuie să fie pericolul.",
+      "article": "art. unic – art. 450 alin. (1); pct. 2 – art. 455 alin. (4)",
+      "quote": "informații false sau contrare dovezilor științifice recunoscute la nivel național și internațional, care pot pune în pericol sănătatea publică",
       "weight": 3
     },
     {
-      "text": "Lipsește excepția pentru dezbaterile din comunitatea medicală, deși Codul deontologic citat în motivare o prevede. Pot fi sancționate opinii divergente din conferințe sau articole.",
-      "article": "art. unic pct. 1 (art. 450 alin. (1))",
-      "quote": "răspândirea în spațiul public, prin orice mijloace, a unor informații false sau contrare dovezilor științifice",
+      "text": "Nu protejează expres dezbaterea științifică și critica argumentată și nu cere intenție ori rea-credință; poate descuraja opinii minoritare de bună-credință dacă sunt considerate contrare dovezilor și periculoase.",
+      "article": "art. unic – art. 450 alin. (1); pct. 2 – art. 455 alin. (4)",
+      "quote": "pentru răspândirea în spațiul public, prin orice mijloace, a unor informații false sau contrare dovezilor științifice recunoscute la nivel național și internațional",
       "weight": 3
     },
     {
-      "text": "Legea nu cere intenție sau cunoașterea falsității. O greșeală făcută cu bună-credință, de exemplu într-un interviu, poate aduce direct suspendarea.",
-      "article": "art. unic pct. 2 (art. 455 alin. (4))",
-      "quote": "Răspândirea, de către un medic, în spațiul public, prin orice mijloace, a unor informații false",
+      "text": "Nu precizează intervalul pentru „a doua abatere” sau relația cu regulile generale privind radierea sancțiunilor; rămâne neclar când o abatere veche poate declanșa retragerea obligatorie a calității CMR.",
+      "article": "art. unic pct. 2 – art. 455 alin. (4)",
+      "quote": "și cu retragerea calității de membru al CMR, potrivit prevederilor alin.(1) lit.f), la a doua abatere.",
       "weight": 2
     },
     {
-      "text": "Ajunge un pericol doar posibil („pot pune în pericol”), fără să se ceară dovada unui risc real. Aplicarea devine foarte largă și greu de verificat.",
-      "article": "art. unic pct. 1 (art. 450 alin. (1))",
-      "quote": "recunoscute la nivel național și internațional, care pot pune în pericol sănătatea publică, precum și pentru orice fapte săvârșite în legătură cu profesia",
-      "weight": 2
-    },
-    {
-      "text": "La a doua abatere, retragerea calității de membru CMR e automată. Nu contează cât timp a trecut de la prima abatere și nu există nicio regulă de ștergere a sancțiunii anterioare.",
-      "article": "art. unic pct. 2 (art. 455 alin. (4))",
-      "quote": "și cu retragerea calității de membru al CMR, potrivit prevederilor alin.(1) lit.f), la a doua abatere",
-      "weight": 2
-    },
-    {
-      "text": "Combinația dintre un criteriu vag și o pedeapsă automată poate descuraja exprimarea medicilor. Există riscul unui conflict cu libertatea de exprimare (art. 30 și 53 din Constituție, art. 10 CEDO).",
-      "article": "art. unic pct. 1 și pct. 2",
-      "quote": "se sancționează cu interdicția de a exercita profesia ori anumite activități medicale pe o perioadă de la o lună la un an",
-      "weight": 2
-    },
-    {
-      "text": "„Spațiul public” nu e definit. Nu e clar dacă intră grupurile profesionale închise, cursurile sau mesajele cu public restrâns.",
-      "article": "art. unic pct. 1 (art. 450 alin. (1))",
-      "quote": "pentru răspândirea în spațiul public, prin orice mijloace, a unor informații false sau contrare dovezilor științifice",
-      "weight": 1
-    },
-    {
-      "text": "Eroare de redactare: punctului 1 îi lipsește formula introductivă („La articolul 450, alineatul (1) se modifică...”), iar ghilimelele textului nu sunt închise.",
-      "article": "art. unic pct. 1",
-      "quote": "2. La articolul 455, după alineatul (3) se introduce un nou alineat, alin.(4), cu următorul cuprins:",
+      "text": "Lipsesc punctul 1 cu dispoziția de înlocuire a art. 450 alin. (1) și ghilimelele de închidere; modificarea articolului este formulată defectuos și trebuie corectată.",
+      "article": "art. unic – introducerea art. 450 alin. (1) și trecerea la pct. 2",
+      "quote": "prestigiul profesiei sau ale CMR.\n\n2. La articolul 455, după alineatul (3) se introduce un nou alineat, alin.(4), cu următorul cuprins:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Sancțiunea obligatorie de la art. 455 alin. (4) ar trebui înlocuită cu una graduală, care să permită și mustrarea sau avertismentul. La art. 450 alin. (1) ar trebui adăugate excepția pentru dezbaterile științifice și condiția intenției sau a neglijenței grave.",
+    "text": "Definiți dovezile, riscul și vinovăția, protejați dezbaterea în art. 450, permiteți sancțiuni proporționale și limitați recidiva în art. 455, corectând redactarea; rămâne riscul erorilor de apreciere în cazuri concrete.",
     "removes": [
       0,
+      1,
       2,
       3,
-      5,
-      6
+      4
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
+    "levelAfter": "green",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

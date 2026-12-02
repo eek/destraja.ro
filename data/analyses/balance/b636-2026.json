@@ -1,70 +1,81 @@
 {
   "slug": "b636-2026",
   "billId": "B636/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:40:01.236Z",
-  "inputHash": "4a45339b6fb7",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:35:44.995Z",
+  "inputHash": "c6f358d3ee7b",
   "riskScore": 2.3,
-  "summary": "O lege benefică pentru eliminarea supraimpozitării muncii part-time, dar căreia îi lipsesc data clară de aplicare și evaluarea impactului bugetar.",
+  "input": {
+    "textChars": 1098,
+    "memoChars": 4654,
+    "baseline": {
+      "file": "data/baseline/b636-2026.json",
+      "key": "1578159c086899ba",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O reducere a costului angajării, cu beneficii concrete, dar fără o tranziție clară și cu riscuri pentru încasările publice.",
   "good": [
     {
-      "text": "Elimină pragul minim al contribuției la pensii (CAS), astfel încât taxele se plătesc pe venitul real, iar angajatorii nu mai acoperă diferența pentru contractele part-time.",
-      "article": "art. unic pct. 1",
-      "quote": "1. La articolul 146. alineatele (5⁶) - (5⁹) se abrogă.",
+      "text": "Elimină pragurile minime de CAS și CASS, ajustate azi după zilele active, și diferența plătită de angajator. Scade costul contractelor part-time și al celor cu normă întreagă pentru care se aplica pragul.",
+      "article": "art. unic pct. 1 și 3",
+      "quote": "La articolul 146. alineatele (5⁶) - (5⁹) se abrogă.",
+      "lawQuote": "în baza unui contract individual de muncă cu normă întreagă sau cu timp parțial, calculată potrivit alin. (5), nu poate fi mai mică decât nivelul contribuției de asigurări sociale",
       "weight": 3
     },
     {
-      "text": "Elimină supraimpozitarea contribuției la sănătate (CASS), calculând-o strict la salariul real, în timp ce angajații part-time își păstrează calitatea de asigurat.",
-      "article": "art. unic pct. 3",
-      "quote": null,
-      "weight": 3
+      "text": "Eliminarea pragurilor înlătură calculul separat al contribuțiilor suplimentare și verificarea excepțiilor aferente, simplificând salarizarea.",
+      "article": "art. unic pct. 1 și 3",
+      "quote": "La articolul 146. alineatele (5⁶) - (5⁹) se abrogă.",
+      "lawQuote": "În cazul în care contribuția de asigurări sociale calculată potrivit alin. (5) este mai mică decât contribuția de asigurări sociale stabilită potrivit alin. (5^6)",
+      "weight": 2
     },
     {
-      "text": "Corelează textul pentru angajații firmelor din afara UE fără acorduri sociale, scoțând trimiterile abrogate și păstrând termenul clar de plată la data de 25 a lunii următoare.",
+      "text": "Elimină și trimiterea la pragurile abrogate din regulile pentru salariații cu angajatori străini vizați de lege, evitând contradicții. Termenul de plată pe 25 este păstrat, nu introdus acum.",
       "article": "art. unic pct. 2",
       "quote": "Calculul contribuției de asigurări sociale datorate de persoanele prevăzute la alin. (2) se realizează de către acestea conform prevederilor alin. (5) și (7), după caz.",
+      "lawQuote": "se realizează de către acestea conform prevederilor alin. (5), (5^6)-(5^8) și (7), după caz.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu prevede o dată clară de aplicare, putând intra în vigoare la 3 zile de la publicare, în mijlocul lunii, contrar regulilor Codului fiscal și încurcând raportarea salariilor.",
-      "article": "întregul proiect",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Nu are fișă financiară și nu arată cum se acoperă scăderea pe termen scurt a încasărilor la pensii și sănătate, deși expunerea de motive recunoaște acest impact negativ.",
-      "article": "întregul proiect",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Scoate complet pragul minim fără măsuri alternative contra muncii la gri și se aplică inclusiv contractelor cu normă întreagă care au venituri lunare sub salariul minim.",
+      "text": "Dispar încasările suplimentare din CAS și CASS pentru contractele supuse pragului. Pierderea nu este cuantificată, iar recuperarea ei prin noi angajări, invocată în motivare, nu este garantată de lege.",
       "article": "art. unic pct. 1 și 3",
+      "quote": "La articolul 146. alineatele (5⁶) - (5⁹) se abrogă.",
+      "lawQuote": "diferența se suportă de către angajator/plătitorul de venit în numele angajatului/beneficiarului de venit.",
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește prima lună de venit vizată. Intrarea în vigoare la trei zile de la publicare poate surveni în mijlocul lunii, lăsând neclar cum se calculează și se declară contribuțiile acelei luni.",
+      "article": "art. unic, în ansamblu",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Partea introductivă anunță și completarea Codului fiscal, deși legea doar modifică și abrogă articole, iar la pct. 1 există o greșeală de punctuație după numărul articolului.",
-      "article": "art. unic",
-      "quote": "cu modificările și completările ulterioare, se modifică și se completează după cum urmează",
-      "weight": 1
+      "text": "Crește avantajul financiar al declarării fictive a muncii cu normă întreagă drept part-time: contribuțiile pot scădea odată cu salariul declarat. Frauda rămâne ilegală, dar proiectul nu adaugă măsuri de control.",
+      "article": "art. unic pct. 1 și 3",
+      "quote": "La articolul 146. alineatele (5⁶) - (5⁹) se abrogă.",
+      "lawQuote": "nu poate fi mai mică decât nivelul contribuției de asigurări sociale calculate prin aplicarea cotei prevăzute la art. 138 lit. a) asupra salariului de bază minim brut pe țară",
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Ar trebui adăugat un articol care să stabilească aplicarea de la începutul unei luni viitoare sau de la 1 ianuarie și atașată fișa financiară cu impactul bugetar estimat.",
+    "text": "Precizați prima lună de venit pentru aplicare, cu timp pentru adaptarea salarizării, și fundamentați pierderea de încasări printr-o fișă financiară și măsuri bugetare concrete; rămâne riscul stimulării declarării fictive a muncii part-time.",
     "removes": [
       0,
       1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.2
+    "levelAfter": "yellow",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 3,
-    "verified": 3
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

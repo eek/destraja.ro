@@ -9,7 +9,7 @@ import { track } from '@/lib/analytics';
 import { ALERTS_LIVE } from '@/lib/site';
 import { TURNSTILE_LOAD_ERROR, useTurnstile, useTurnstileEnabled } from '@/lib/turnstile';
 import { btnPrimary, inputCls, linkCls } from '@/components/ui';
-import LevelPicker from './LevelPicker';
+import LevelPicker, { LevelSegments } from './LevelPicker';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -21,7 +21,12 @@ const ERRORS: Record<string, string> = {
   mail: 'Nu am putut trimite e-mailul de confirmare. Încearcă din nou peste câteva minute.',
 };
 
-export default function SubscribeForm({ initialLevel = 'yellow' }: { initialLevel?: AlertLevel }) {
+/**
+ * Formularul de abonare: pe /abonare (`full`, nivelurile ca butoane mari) și pe prima pagină (`compact`: adresa și
+ * butonul pe un rând, nivelurile ca un control segmentat). Aceeași cerere (POST /api/subscribe), aceeași confirmare prin
+ * e-mail (double opt-in) și același Turnstile, încărcat abia când cineva începe să completeze.
+ */
+export default function SubscribeForm({ initialLevel = 'yellow', variant = 'full', from = 'abonare' }: { initialLevel?: AlertLevel; variant?: 'full' | 'compact'; from?: string }) {
   const turnstileReady = useTurnstileEnabled();
   // Local, cu wrangler dev, formularul merge și înainte de lansare, ca să-l putem testa.
   const [local, setLocal] = useState(false);
@@ -59,7 +64,7 @@ export default function SubscribeForm({ initialLevel = 'yellow' }: { initialLeve
         const body = (await r.json().catch(() => ({}))) as { queued?: boolean };
         setQueued(!!body.queued);
         setStatus('sent');
-        track('subscribe_sent', { level });
+        track('subscribe_sent', { level, from });
         return;
       }
       const body = (await r.json().catch(() => ({}))) as { error?: string };
@@ -73,7 +78,7 @@ export default function SubscribeForm({ initialLevel = 'yellow' }: { initialLeve
 
   if (status === 'sent') {
     return (
-      <div role="status" className="flex items-start gap-3 rounded-2xl bg-brand-soft p-5 text-[15px] leading-7 text-ink sm:p-6">
+      <div role="status" className={`flex items-start gap-3 rounded-2xl bg-brand-soft text-[15px] leading-7 text-ink ${variant === 'compact' ? 'p-4' : 'p-5 sm:p-6'}`}>
         <MailCheck className="mt-1 h-5 w-5 shrink-0" aria-hidden />
         <div>
           <p className="font-semibold">Verifică-ți căsuța de e-mail.</p>
@@ -92,6 +97,78 @@ export default function SubscribeForm({ initialLevel = 'yellow' }: { initialLeve
           </p>
         </div>
       </div>
+    );
+  }
+
+  const errorLine = error && (
+    <p role="alert" className="text-sm font-semibold text-ink">
+      {error}
+    </p>
+  );
+
+  if (variant === 'compact') {
+    // Butonul nu stă gri cât se încarcă verificarea: la apăsare spunem ce lipsește.
+    const submit = () => {
+      setTouched(true);
+      if (!valid) {
+        setStatus('error');
+        setError(email.trim() ? ERRORS.email : 'Scrie adresa de e-mail la care vrei să primești noutățile.');
+      } else if (!token) {
+        setStatus('error');
+        setError('Mai e un pas: verificarea anti-roboți de mai jos. Apoi apasă din nou „Abonează-mă”.');
+      } else void send();
+    };
+    return (
+      <form
+        className="grid gap-3"
+        noValidate
+        onFocus={() => setTouched(true)}
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+      >
+        <div className="flex gap-2">
+          <label htmlFor={`${ids}-email`} className="sr-only">
+            Adresa ta de e-mail
+          </label>
+          <input
+            id={`${ids}-email`}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            spellCheck={false}
+            required
+            maxLength={254}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="adresa ta de e-mail"
+            className={`${inputCls} min-w-0 flex-1 px-3.5`}
+            aria-describedby={suggestion ? `${ids}-typo` : undefined}
+          />
+          <button type="submit" disabled={!enabled || status === 'sending'} className={`${btnPrimary} h-12 shrink-0 whitespace-nowrap px-4 text-[15px] sm:px-5`}>
+            {status === 'sending' ? 'Se trimite…' : 'Abonează-mă'}
+          </button>
+        </div>
+        {suggestion && (
+          <p id={`${ids}-typo`} className="text-sm text-body">
+            Ai vrut să scrii{' '}
+            <button type="button" onClick={() => setEmail(suggestion)} className={`${linkCls} font-semibold`}>
+              {suggestion}
+            </button>
+            ?
+          </p>
+        )}
+        <LevelSegments value={level} onChange={setLevel} />
+        {enabled ? (
+          <>
+            {touched && <div ref={el} className="min-h-[65px]" />}
+            {errorLine}
+          </>
+        ) : (
+          <p className="text-sm font-semibold text-ink">Alertele pornesc în câteva zile. Revino curând.</p>
+        )}
+      </form>
     );
   }
 
@@ -136,11 +213,7 @@ export default function SubscribeForm({ initialLevel = 'yellow' }: { initialLeve
       {enabled ? (
         <>
           {touched && <div ref={el} className="min-h-[65px]" />}
-          {error && (
-            <p role="alert" className="text-sm font-semibold text-ink">
-              {error}
-            </p>
-          )}
+          {errorLine}
           <div className="grid gap-3 sm:flex sm:items-center sm:justify-between">
             <button type="submit" disabled={!canSend} className={`${btnPrimary} min-h-12 shrink-0 whitespace-nowrap px-6 text-[15px]`}>
               {status === 'sending' ? 'Se trimite…' : 'Abonează-mă'}

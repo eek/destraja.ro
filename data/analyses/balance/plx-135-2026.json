@@ -1,61 +1,73 @@
 {
   "slug": "plx-135-2026",
   "billId": "Pl-x 135/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:57:34.578Z",
-  "inputHash": "de0ad0fdad76",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:12:48.923Z",
+  "inputHash": "3517dbb073d8",
   "riskScore": 4.3,
-  "summary": "O lege fără câștig real pentru public: dă pașapoarte diplomatice pe tot mandatul unui grup restrâns de aleși locali și, din greșeală de redactare, îi lasă pe alți primari fără temei pentru pașaport de serviciu.",
+  "input": {
+    "textChars": 1306,
+    "memoChars": 13607,
+    "baseline": {
+      "file": "data/baseline/plx-135-2026.json",
+      "key": "aa0f32490eee8465",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un beneficiu administrativ pentru viceprimari, însoțit de avantaje diplomatice extinse, costuri neclarificate și excluderea unor primari de la accesul direct la pașaport oficial.",
   "good": [
     {
-      "text": "Lista noilor beneficiari este închisă și clar delimitată: 41 de președinți de CJ, primarii reședințelor de județ și cei 7 primari din București. Nu permite extinderea prin interpretare la alte funcții.",
-      "article": "art. unic pct. 1",
-      "quote": "președinților consiliilor județene, primarilor municipiilor reședință de județ, primarilor sectoarelor municipiului București precum și primarului general al municipiului București",
-      "weight": 1
+      "text": "Viceprimarii municipiilor, orașelor și sectoarelor primesc acces expres la pașaport de serviciu pentru misiuni oficiale, fără să depindă de aprobarea ministrului prevăzută pentru persoanele neincluse în listă.",
+      "article": "art. unic pct. 3",
+      "quote": "Prefecților, subprefecților, vicepreședinților consiliilor județene, viceprimarilor municipiilor, primarilor și viceprimarilor orașelor și viceprimarilor sectoarelor municipiului București, când călătoresc în misiuni oficiale;",
+      "lawQuote": "altor persoane, cu aprobarea ministrului afacerilor externe, când călătoresc în străinătate în misiuni oficiale.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Circa 89 de aleși locali primesc pașaport diplomatic, deși au deja drept la pașaport de serviciu pentru misiuni oficiale. Textul nu arată de ce ar fi nevoie de mai mult, deci creează un privilegiu de statut.",
-      "article": "art. unic pct. 1 (art. 8 alin. (1) lit. d¹))",
-      "quote": "d¹) președinților consiliilor județene, primarilor municipiilor reședință de județ, primarilor sectoarelor municipiului București precum și primarului general al municipiului București.",
+      "text": "Primarii municipiilor care nu sunt reședință de județ pierd includerea expresă la pașaportul de serviciu, fără să primească unul diplomatic; accesul pentru misiuni oficiale depinde de aprobarea ministrului de externe.",
+      "article": "art. unic pct. 1 și 3",
+      "quote": "Prefecților, subprefecților, vicepreședinților consiliilor județene, viceprimarilor municipiilor, primarilor și viceprimarilor orașelor și viceprimarilor sectoarelor municipiului București, când călătoresc în misiuni oficiale;",
+      "lawQuote": "prefecților și subprefecților, președinților și vicepreședinților consiliilor județene, primarilor municipiilor, orașelor și sectoarelor municipiului București, când călătoresc în misiuni oficiale;",
       "weight": 3
     },
     {
-      "text": "Pașaportul diplomatic se eliberează la începutul mandatului și nu e legat de misiuni oficiale. Titularul îl păstrează tot mandatul, cu risc de folosire în călătorii private.",
-      "article": "art. unic pct. 2 (art. 8 alin. (2) lit. a))",
-      "quote": "a) la începutul mandatului cu care au fost investiți, în cazul celor prevăzute la alin. (1) lit. a), b), d), d¹), e), g), i), j), l) și m);",
-      "weight": 3
-    },
-    {
-      "text": "Noua formă a art. 12 nu mai menționează primarii municipiilor. Cei din municipii care nu sunt reședință de județ (ex. Turda, Mediaș) pierd temeiul expres pentru pașaportul de serviciu, deși viceprimarii lor și primarii de orașe îl păstrează.",
-      "article": "art. unic pct. 3 (art. 12 lit. b))",
-      "quote": "Prefecților, subprefecților, vicepreședinților consiliilor județene, viceprimarilor municipiilor, primarilor și viceprimarilor orașelor și viceprimarilor sectoarelor municipiului București, când călătoresc în misiuni oficiale",
-      "weight": 3
-    },
-    {
-      "text": "Titlul anunță că se modifică doar art. 8, dar proiectul modifică și art. 12. Cine citește titlul nu află de schimbarea la pașapoartele de serviciu, contrar regulilor de redactare din Legea nr. 24/2000.",
-      "article": "titlul și art. unic pct. 3",
-      "quote": "pentru modificarea și completarea art.8 din Legea nr.248/2005 privind regimul liberei circulații a cetățenilor români în străinătate",
+      "text": "Soțul/soția și copiii minori ai aleșilor incluși devin eligibili pentru pașaport diplomatic, fără condiția expresă de a-i însoți în misiune. Avantajul funcției se extinde astfel la familie.",
+      "article": "art. unic pct. 1, prin efectul art. 8 alin. (1) lit. t)",
+      "quote": "președinților consiliilor județene, primarilor municipiilor reședință de județ, primarilor sectoarelor municipiului București precum și primarului general al municipiului București.",
+      "lawQuote": "soțul, soția și copiii minori ai persoanelor prevăzute la lit. a)-p), r) și s);",
       "weight": 2
     },
     {
-      "text": "Formula de început spune că art. 8 „va avea următorul cuprins”, ca și cum ar fi înlocuit integral, apoi enumeră doar modificări punctuale. Nu e clar ce rămâne în vigoare din articol.",
-      "article": "art. unic, partea introductivă",
-      "quote": "Articolul 8 din Legea nr.248/2005 privind regimul liberei circulații a cetățenilor români în străinătate, publicată în Monitorul Oficial al României, Partea I, nr.682 din 29 iulie 2005, cu modificările și completările, se modifică și se completează și va avea următorul cuprins:",
+      "text": "Aleșii trec de la accesul la pașaport de serviciu pentru misiuni oficiale la unul diplomatic emis la începutul mandatului, chiar fără o deplasare necesară. Costul extinderii și finanțarea nu sunt precizate.",
+      "article": "art. unic pct. 1–3",
+      "quote": "la începutul mandatului cu care au fost investiți, în cazul celor prevăzute la alin. (1) lit. a), b), d), d¹), e), g), i), j), l) și m);",
+      "lawQuote": "prefecților și subprefecților, președinților și vicepreședinților consiliilor județene, primarilor municipiilor, orașelor și sectoarelor municipiului București, când călătoresc în misiuni oficiale;",
       "weight": 2
     },
     {
-      "text": "Trimiterea la actul de bază omite cuvântul „ulterioare” din formula standard „cu modificările și completările ulterioare”. E o greșeală minoră de tehnică legislativă.",
-      "article": "art. unic, partea introductivă",
-      "quote": "nr.682 din 29 iulie 2005, cu modificările și completările, se modifică și se completează",
+      "text": "Pentru aleșii deja în funcție, nu este precizat momentul eliberării pașaportului diplomatic: regula „la începutul mandatului” nu explică dacă îl primesc imediat sau abia într-un mandat viitor.",
+      "article": "art. unic pct. 2",
+      "quote": "la începutul mandatului cu care au fost investiți, în cazul celor prevăzute la alin. (1) lit. a), b), d), d¹), e), g), i), j), l) și m);",
+      "weight": 1
+    },
+    {
+      "text": "Titlul și introducerea omit modificarea art. 12, iar introducerea anunță înlocuirea integrală a art. 8. Noua literă folosește alt caz gramatical decât enumerarea existentă, făcând redactarea neunitară.",
+      "article": "titlul, partea introductivă și art. unic pct. 1 și 3",
+      "quote": "se modifică și se completează și va avea următorul cuprins:",
+      "lawQuote": "a) președintele României;\nb) președintele Senatului și președintele Camerei Deputaților;",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

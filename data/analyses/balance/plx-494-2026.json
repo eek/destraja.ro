@@ -1,57 +1,59 @@
 {
   "slug": "plx-494-2026",
   "billId": "Pl-x 494/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:48:58.108Z",
-  "inputHash": "b15f477768e3",
-  "riskScore": 5.3,
-  "summary": "Un scop bun (tratarea deșeurilor înainte de groapă), dar cu probleme răspândite în aproape toate articolele: amenzi prost calibrate, o derogare riscantă față de dreptul UE și redactare neglijentă.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:13:19.615Z",
+  "inputHash": "e63af7214701",
+  "riskScore": 6,
+  "input": {
+    "textChars": 5186,
+    "memoChars": 12949,
+    "baseline": {
+      "file": "data/baseline/plx-494-2026.json",
+      "key": "f02acf2c8be649b6",
+      "articlesShown": 6,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul întărește util protecția mediului, dar are mai multe defecte majore în sancțiuni, tranziție și aplicare, care cer corecții în mai multe articole.",
   "good": [
     {
-      "text": "Operatorul gropii devine explicit răspunzător să refuze deșeurile netratate, deci e clar cine trebuie să oprească depozitarea ilegală.",
-      "article": "art. I pct. 1 (art. 8 alin. (6¹) din OG 2/2021)",
-      "quote": "Se interzice operatorii depozitelor de deșeuri să primească deșeurile care nu îndeplinesc condițiile de la alin. (6).",
-      "weight": 2
+      "text": "Tratarea este deja obligatorie, iar operatorii sunt deja sancționabili; interdicția expresă de primire întărește controlul la intrarea în depozit și poate preveni depozitarea neconformă.",
+      "article": "art. I pct. 1",
+      "quote": "să primească deșeurile care nu îndeplinesc condițiile de la alin. (6)",
+      "lawQuote": "Depozitarea deșeurilor, conform prevederilor alin. (1) și (2), este permisă numai dacă deșeurile sunt supuse în prealabil unor operații de tratare fezabile tehnic",
+      "weight": 3
     },
     {
-      "text": "La intrarea în groapă se verifică actele de transport, codul deșeului și dovada tratării, ceea ce face deșeurile mai ușor de urmărit și controlat.",
-      "article": "art. I pct. 2 (art. 19 alin. (1) lit. b) din OG 2/2021)",
-      "quote": "include formularul de încărcare–descărcare a deșeurilor, codul de deșeu atribuit în conformitate cu reglementările în vigoare și documentația privind tratamentul aplicat",
-      "weight": 2
+      "text": "Controlul vizual și documentar există deja; verificarea conformității devine obligatorie și include explicit actele de transport, codul deșeului și dovada tratării, ajutând depistarea încărcăturilor neconforme.",
+      "article": "art. I pct. 2",
+      "quote": "formularul de încărcare–descărcare a deșeurilor, codul de deșeu atribuit în conformitate cu reglementările în vigoare și documentația privind tratamentul aplicat",
+      "lawQuote": "inspecția vizuală a deșeurilor la intrare și la punctul de depozitare și, după caz, verificarea conformității cu descrierea prezentată în documentația înaintată de deținător",
+      "weight": 3
     },
     {
-      "text": "Amenda crește cu cantitatea depozitată ilegal, deci cine încalcă mult plătește mult, iar încălcarea nu mai e mai ieftină decât respectarea legii.",
-      "article": "art. I pct. 3 (art. 33 alin. (1) lit. g¹) din OG 2/2021)",
-      "quote": "multiplicat cu cantitatea de deșeuri depozitate neconform, exprimată în tone",
-      "weight": 2
-    },
-    {
-      "text": "Cantitatea se stabilește din cântarul gropii și din actele de trasabilitate, adică pe date măsurabile, nu după aprecierea controlorului.",
-      "article": "art. I pct. 3 (art. 33 alin. (1) lit. g¹) din OG 2/2021)",
-      "quote": "determinată pe baza înregistrărilor sistemului de cântărire al depozitului și a documentelor de trasabilitate",
-      "weight": 1
-    },
-    {
-      "text": "Autoritățile locale primesc obligația legală de a investi în colectare separată și tratare, legată de planurile de gestionare a deșeurilor.",
-      "article": "art. III pct. 1 (art. 2 alin. (5) lit. f) din Legea 101/2006)",
+      "text": "Obligațiile existente de organizare a sistemelor sunt completate cu cerința expresă de a asigura investițiile prevăzute în planurile de deșeuri, susținând colectarea separată, tratarea și reciclarea.",
+      "article": "art. III pct. 1",
       "quote": "să asigure realizarea investițiilor necesare pentru creșterea gradului de colectare separată și a capacității de tratare a deșeurilor înaintea depozitării",
+      "lawQuote": "să implementeze un sistem de gestionare a deșeurilor reziduale din deșeurile municipale, format din stații de transfer, instalații de tratare mecanobiologice",
+      "weight": 3
+    },
+    {
+      "text": "Legarea amenzii de tonaj și tarif poate descuraja încălcările la scară mare; cântărirea și documentele de trasabilitate oferă probe verificabile pentru calcularea cantității sancționate.",
+      "article": "art. I pct. 3 și art. II",
+      "quote": "determinată pe baza înregistrărilor sistemului de cântărire al depozitului și a documentelor de trasabilitate",
       "weight": 2
     },
     {
-      "text": "Perioada de tranziție evită o criză a gunoiului în zonele fără stații de tratare și o condiționează de un calendar de investiții.",
-      "article": "art. IV pct. 2",
-      "quote": "condiționată de prezentarea de către autoritatea administrației publice locale către Administrația Fondului pentru Mediu a unui calendar ferm",
+      "text": "Tranziția de maximum 24 de luni poate menține funcționarea serviciului unde lipsesc instalațiile; folosirea ei este condiționată de prezentarea unui calendar de investiții sau de contractare a tratării.",
+      "article": "art. IV alin. (1)–(2)",
+      "quote": "este condiționată de prezentarea de către autoritatea administrației publice locale către Administrația Fondului pentru Mediu a unui calendar ferm de implementare a investițiilor",
       "weight": 2
     },
     {
-      "text": "În tranziție, localitățile plătesc o contribuție dublă pentru deșeurile netratate, ceea ce le împinge financiar să construiască stații de tratare.",
-      "article": "art. IV pct. 3",
-      "quote": "unitățile administrativ-teritoriale sunt obligate să achite o contribuție suplimentară",
-      "weight": 1
-    },
-    {
-      "text": "Cele 6 luni până la intrarea în vigoare dau timp operatorilor și primăriilor să se pregătească.",
+      "text": "Amânarea intrării în vigoare cu șase luni oferă operatorilor și autorităților timp pentru adaptarea procedurilor, documentelor și contractelor la noile cerințe.",
       "article": "art. V",
       "quote": "Prezenta lege intră în vigoare la 6 luni de la promulgarea în Monitorul Oficial al României.",
       "weight": 1
@@ -59,105 +61,76 @@
   ],
   "bad": [
     {
-      "text": "Gropile pot primi legal deșeuri netratate încă până la 30 de luni (6 + 24), deși dreptul UE cere tratare înainte de depozitare; risc pentru mediu și de procedură de infringement.",
-      "article": "art. IV pct. 1 coroborat cu art. V",
-      "quote": "pot accepta deșeuri municipale care nu au fost supuse operațiilor de tratare prealabilă pentru o perioadă de maximum 24 de luni de la data intrării în vigoare a prezentei legi",
+      "text": "Derogarea permite 24 de luni de depozitare fără tratare pentru lipsa instalațiilor, slăbind regula actuală. Acest motiv nu este o excepție admisă de Directiva 1999/31/CE, cu riscuri de poluare și sancțiuni europene.",
+      "article": "art. IV alin. (1)–(2)",
+      "quote": "pot accepta deșeuri municipale care nu au fost supuse operațiilor de tratare prealabilă pentru o perioadă de maximum 24 de luni",
+      "lawQuote": "Depozitarea deșeurilor, conform prevederilor alin. (1) și (2), este permisă numai dacă deșeurile sunt supuse în prealabil unor operații de tratare fezabile tehnic",
       "weight": 3
     },
     {
-      "text": "Amenda nu are minim sau maxim și depinde de tariful fixat chiar de operatorul amendat; nu se precizează ce tarif sau la ce dată, iar agentul nu o poate adapta gravității faptei.",
-      "article": "art. I pct. 3 (art. 33 alin. (1) lit. g¹) din OG 2/2021)",
-      "quote": "amendă în cuantum egal cu dublul tarifului de depozitare practicat de către operator pentru deșeurile respective",
+      "text": "Noua amendă depășește plafonul actual de 100.000 lei fără un maxim propriu. Formula nu clarifică tariful, perioada și delimitarea faptelor, putând produce sume excesive, greu de adaptat gravității concrete.",
+      "article": "art. I pct. 3 și art. II",
+      "quote": "amendă în cuantum egal cu dublul tarifului de depozitare practicat de către operator pentru deșeurile respective, multiplicat cu cantitatea de deșeuri depozitate neconform",
+      "lawQuote": "100.000 lei*), în cazul contravențiilor stabilite prin lege și ordonanța;",
       "weight": 3
     },
     {
-      "text": "Excepția de la plafonul general al amenzilor se aplică tuturor amenzilor din OG 2/2021, pentru orice persoană, nu doar firmelor din domeniu cum spune expunerea; „pot fi” o lasă la arbitrar.",
-      "article": "art. II (art. 8 alin. (2¹) din OG 2/2001)",
-      "quote": "amenzile aplicate în temeiul Ordonanței nr. 2/2021 privind depozitarea deșeurilor, pot fi stabilite proporțional cu cantitatea de deșeuri, gestionate neconform, exprimată în tone",
+      "text": "Tranziția nu acoperă clar instalațiile insuficiente sau inaccesibile și folosește criterii neclare de deținere și județ/regiune. Surplusul poate rămâne fără soluție legală, cu risc de blocaj și abandon al deșeurilor.",
+      "article": "art. IV alin. (1)",
+      "quote": "unitățile administrativ territoriale care nu dețin instalații de tratare autorizate pe raza județului sau a regiunii de dezvoltare respective",
       "weight": 3
     },
     {
-      "text": "Amenda de 50.000–70.000 lei lovește orice nerespectare a lit. a)–f), inclusiv obligații vechi și vagi; aceeași sumă pentru o comună mică și București, plătită tot din bani publici.",
-      "article": "art. III pct. 2 (art. 62 alin. (1¹) din Legea 101/2006)",
-      "quote": "Constituie contravenție și se sancționează cu amendă de la 50.000 lei la 70.000 lei nerespectarea de către asociația de dezvoltare intercomunitară",
-      "weight": 3
-    },
-    {
-      "text": "Obligația de „investiții necesare” nu are termen, indicator măsurabil sau sursă de bani, deci nu se poate dovedi clar când e încălcată, dar e sancționată cu amendă.",
-      "article": "art. III pct. 1 (art. 2 alin. (5) lit. f) din Legea 101/2006)",
-      "quote": "în vederea atingerii țintelor de reciclare și reutilizare, în conformitate cu prevederile Planului Național de Gestionare a Deșeurilor (PNGD)",
-      "weight": 2
-    },
-    {
-      "text": "Nu e clar cine răspunde: asociația intercomunitară sau autoritatea locală, și ce înseamnă „titular al planului”; se poate amenda cine nu are de fapt atribuția.",
-      "article": "art. III pct. 2 (art. 62 alin. (1¹) din Legea 101/2006)",
-      "quote": "sau după caz, de către autoritățile administrației publice locale care au calitatea de titular al planului",
-      "weight": 2
-    },
-    {
-      "text": "Derogarea se obține prin simpla depunere a unui calendar la AFM, fără verificare, monitorizare, sancțiune pentru nerespectarea lui sau încetare anticipată.",
-      "article": "art. IV pct. 2",
-      "quote": "unui calendar ferm de implementare a investițiilor prevăzute la Art. III pct. I, care să includă termenele de finalizare",
-      "weight": 2
-    },
-    {
-      "text": "Nu e clar dacă derogarea depinde de existența stațiilor sau de deținerea lor de către localitate, nici cum se combină județul cu regiunea sau capacitatea reală disponibilă.",
-      "article": "art. IV pct. 1",
-      "quote": "din unitățile administrativ territoriale care nu dețin instalații de tratare autorizate pe raza județului sau a regiunii de dezvoltare respective",
-      "weight": 2
-    },
-    {
-      "text": "Contribuția dublă nu spune cui se plătește, cum și când; vorbește de deșeuri „depozitate neconform” deși sunt permise legal în tranziție; costul ajunge la contribuabili.",
-      "article": "art. IV pct. 3",
+      "text": "Contribuția suplimentară nu identifică precis contribuția dublată și nu stabilește calculul, declararea și colectarea. Costul revine UAT-urilor și poate apăsa bugetele locale sau taxele de salubrizare.",
+      "article": "art. IV alin. (3)",
       "quote": "o contribuție suplimentară, în cuantum dublu față de contribuția la fondul pentru mediu aferentă cantității de deșeuri depozitate neconform",
       "weight": 2
     },
     {
-      "text": "Nimic nu spune ce se întâmplă după cele 24 de luni dacă stațiile nu sunt gata: gropile trebuie să refuze gunoiul, cu risc de gunoi necolectat sau aruncat ilegal.",
-      "article": "art. IV",
-      "quote": null,
+      "text": "Amenda actuală de 20.000–40.000 lei pentru încălcarea obligației de tratare rămâne lângă noua amendă pentru primire. Încadrările se pot suprapune, provocând litigii; două sancțiuni pentru aceeași faptă nu devin automat legale.",
+      "article": "art. I pct. 1 și 3",
+      "quote": "nerespectarea prevederilor art. 8 alin. (6¹) se sancționează cu amendă",
+      "lawQuote": "și a oricăreia dintre prevederile art. 8 alin. (1)-(4) și (6) de către operatorii depozitelor de deșeuri, cu amendă de la 20.000 lei la 40.000 lei;",
       "weight": 2
     },
     {
-      "text": "Operatorul gropii e amendat dacă primește deșeuri care nu îndeplinesc alin. (6), adică trebuie să judece dacă tratarea era „fezabilă tehnic”, o evaluare tehnică ce nu-i revine.",
-      "article": "art. I pct. 1 (art. 8 alin. (6¹) din OG 2/2021)",
-      "quote": null,
+      "text": "Amenda pentru ADI sau titularii planurilor nu se corelează cu obligațiile autorităților UAT și nici cu competențele de control din art. 63. Instituția responsabilă și aplicarea sancțiunii pot deveni contestabile.",
+      "article": "art. III pct. 2",
+      "quote": "nerespectarea de către asociația de dezvoltare intercomunitară, sau după caz, de către autoritățile administrației publice locale care au calitatea de titular al planului",
+      "lawQuote": "Autoritățile administrației publice locale ale unităților administrativ-teritoriale/sectoarelor municipiului București au obligația:",
       "weight": 2
     },
     {
-      "text": "Data intrării în vigoare e neclară: promulgarea nu are loc „în Monitorul Oficial”; de ea depind și amenzile, și termenul derogării.",
-      "article": "art. V",
+      "text": "Obligația de a asigura investițiile nu are criterii proprii clare de realizare, termene sau finanțare identificată. Amenda poate lovi bugetele locale chiar când lucrările depind de alte instituții ori de fonduri indisponibile.",
+      "article": "art. III pct. 1–2",
+      "quote": "să asigure realizarea investițiilor necesare pentru creșterea gradului de colectare separată și a capacității de tratare a deșeurilor înaintea depozitării",
+      "weight": 2
+    },
+    {
+      "text": "Pentru derogare se cere un calendar, dar lipsesc verificarea progresului și retragerea beneficiului la ratarea etapelor. Calendarul poate viza doar atribuirea contractelor, fără capacități funcționale în perioada de tranziție.",
+      "article": "art. IV alin. (2)",
+      "quote": "care să includă termenele de finalizare a acestora în capacități de tratare și/ sau de atribuire a contractelor de delegare a gestiunii activității de tratare",
+      "weight": 2
+    },
+    {
+      "text": "Excepțiile actuale de la tratare rămân, dar interdicția de primire și cerința generală a documentației tratării nu explică aplicarea lor. Pot apărea refuzuri sau costuri inutile inclusiv pentru deșeurile industriale.",
+      "article": "art. I pct. 1–2",
+      "quote": "codul de deșeu atribuit în conformitate cu reglementările în vigoare și documentația privind tratamentul aplicat",
+      "lawQuote": "Prevederile alin. (6) nu se aplică în cazul deșeurilor inerte pentru care tratarea nu este posibilă din punct de vedere tehnic",
+      "weight": 2
+    },
+    {
+      "text": "Intrarea în vigoare este legată de „promulgarea în Monitorul Oficial”, confundând promulgarea cu publicarea și făcând nesigur începutul termenelor. Greșelile gramaticale și trimiterile neuniforme necesită corectare.",
+      "article": "art. V; art. I pct. 1–3; art. IV alin. (2)",
       "quote": "Prezenta lege intră în vigoare la 6 luni de la promulgarea în Monitorul Oficial al României.",
-      "weight": 2
-    },
-    {
-      "text": "Operatorul primește deșeuri din mai multe localități, dar calendarul îl depune primăria; legea nu spune cum află operatorul dacă poate accepta legal deșeurile netratate.",
-      "article": "art. IV pct. 1–2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Fapta sancționată este „primirea”, dar amenda se calculează pe tone „depozitate”, iar art. II vorbește de deșeuri „gestionate” neconform; termeni diferiți pentru aceeași faptă.",
-      "article": "art. I pct. 3 și art. II",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Greșeli de redactare: „are va avea”, „Se interzice operatorii”, virgulă dublă, „Ordonanței nr. 2/2021” fără „Guvernului”, „Art. III pct. I” în loc de pct. 1.",
-      "article": "art. I pct. 1 și 3, art. II, art. IV pct. 2",
-      "quote": "se introduce un nou alineat (6¹) are va avea următorul cuprins",
-      "weight": 1
-    },
-    {
-      "text": "Excepția pentru amenzile dintr-un singur domeniu este pusă în legea generală a contravențiilor, nu în actul despre deșeuri, ceea ce încarcă inutil legea generală.",
-      "article": "art. II",
-      "quote": null,
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 19
+    "checked": 16,
+    "verified": 16,
+    "lawChecked": 8,
+    "lawVerified": 8
   }
 }

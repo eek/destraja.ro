@@ -1,61 +1,99 @@
 {
   "slug": "b604-2026",
   "billId": "B604/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:20:19.891Z",
-  "inputHash": "d839a7e8333c",
-  "riskScore": 7,
-  "summary": "Un proiect problematic în ansamblu, care slăbește masiv regulile de integritate din administrația locală și șterge retroactiv răspunderea, având o singură corecție utilă pentru funcționarii suspendați.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:25:52.591Z",
+  "inputHash": "d639d6750520",
+  "riskScore": 7.7,
+  "input": {
+    "textChars": 2062,
+    "memoChars": 16398,
+    "baseline": {
+      "file": "data/baseline/b604-2026.json",
+      "key": "dd09d794cc570ca8",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Conține corecții utile pentru cariere, dar slăbește mai multe protecții de integritate și introduce o exonerare retroactivă prea largă.",
   "good": [
     {
-      "text": "Permite funcționarilor publici cu activitatea suspendată să lucreze în organizații internaționale, deblocând mobilitatea externă fără costuri pentru bugetul de stat.",
-      "article": "Art. I pct. 3",
-      "quote": "La articolul 94, alineatul (2⁴) va avea următorul cuprins: „(2⁴) Prevederile alin. (2) lit.a), c) și d) se aplică și în situația în care raportul de serviciu al funcționarului public este suspendat conform legii.”",
+      "text": "Elimină interdicția expresă de a lucra în organizații internaționale pe durata suspendării funcției publice; facilitează dezvoltarea profesională și acumularea de experiență utilă administrației.",
+      "article": "art. I pct. 3",
+      "quote": "Prevederile alin. (2) lit.a), c) și d) se aplică și în situația în care raportul de serviciu al funcționarului public este suspendat conform legii.",
+      "lawQuote": "Prevederile alin. (2) lit. a) și c)-e) se aplică și în situația în care raportul de serviciu al funcționarului public este suspendat conform legii.",
+      "weight": 2
+    },
+    {
+      "text": "Înlătură interdicția specială de cumul pentru orice salariat ADR, inclusiv unul fără atribuții decizionale; permite păstrarea profesiei și a mandatului în situații în care interdicția era excesivă.",
+      "article": "art. I pct. 1",
+      "quote": "La articolul 88 alineatul (1), literele i) – k) se abrogă.",
+      "lawQuote": "calitatea de angajat cu contract individual de muncă în cadrul agenției pentru dezvoltare regională al cărei membru este unitatea administrativ-teritorială în care alesul local își exercită mandatul.",
+      "weight": 2
+    },
+    {
+      "text": "Înlăturarea răspunderii poate proteja și persoane care începuseră legal cumulurile înaintea noilor interdicții, evitând sancțiuni pentru continuarea unor cariere și mandate afectate de schimbarea regulilor.",
+      "article": "art. II",
+      "quote": "nu constituie incompatibilități sau conflicte de interese și nu atrag răspunderea juridică aferentă acestora.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite consilierilor locali și județeni să fie simultan consilieri personali sau administratori publici ai executivului ori angajați la ADR, subordonându-i celor pe care îi controlează.",
-      "article": "Art. I pct. 1",
-      "quote": "1. La articolul 88 alineatul (1), literele i) – k) se abrogă.",
-      "weight": 3
-    },
-    {
-      "text": "Abrogă integral articolul 93¹ privind regimul de integritate al administratorului public în mod netransparent, fără ca măsura să fie măcar menționată sau motivată în expunerea de motive.",
-      "article": "Art. I pct. 2",
+      "text": "Elimină pentru toți administratorii publici aplicarea art. 76 privind conflictele de interese și a incompatibilităților primarilor, inclusiv când gestionează bugete; expunerea nu justifică această eliminare generală.",
+      "article": "art. I pct. 2",
       "quote": null,
+      "lawQuote": "Administratorului public i se aplică dispozițiile art. 76 și regimul incompatibilităților prevăzut în prezentul titlu pentru primari și viceprimari.",
       "weight": 3
     },
     {
-      "text": "Șterge retroactiv incompatibilitățile și conflictele de interese apărute sub Legea 180/2026, premiindu-i pe cei care au încălcat legea în dauna celor care au demisionat la timp.",
-      "article": "Art. II",
-      "quote": "ar fi fost de natură să genereze o stare de incompatibilitate sau un conflict de interese, după caz, nu constituie incompatibilități sau conflicte de interese și nu atrag răspunderea juridică aferentă acestora.",
+      "text": "Șterge inclusiv „conflictele de interese”, deși articolele indicate stabilesc incompatibilități; formularea neclară poate fi invocată pentru evitarea răspunderii pentru acte sau voturi concrete.",
+      "article": "art. II",
+      "quote": "ar fi fost de natură să genereze o stare de incompatibilitate sau un conflict de interese, după caz, nu constituie incompatibilități sau conflicte de interese",
+      "lawQuote": "Funcția de consilier local sau consilier județean este incompatibilă cu exercitarea următoarelor funcții sau calități:",
       "weight": 3
     },
     {
-      "text": "Scutește retroactiv de răspundere toate încălcările art. 94 alin. (2) lit. e), inclusiv pentru funcționarii activi, deși legea dezincriminează situația doar pentru cei cu raportul suspendat.",
-      "article": "Art. II",
-      "quote": "potrivit art.88 alin.(1) lit.i)-k) și art.94 alin.(2) lit.e) din Legea nr.161/2003 privind unele măsuri pentru asigurarea transparente în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corupției",
-      "weight": 2
+      "text": "Elimină interdicțiile pentru consilierii care sunt și consilieri personali, administratori publici ori salariați ADR; creează riscuri de dependență față de executiv și de influențare a finanțărilor, dincolo de voturile cu interes personal.",
+      "article": "art. I pct. 1",
+      "quote": "La articolul 88 alineatul (1), literele i) – k) se abrogă.",
+      "lawQuote": "calitatea de consilier personal al primarului, în cazul consilierului local, respectiv calitatea de consilier personal al președintelui sau vicepreședintelui consiliului județean, în cazul consilierului județean;",
+      "weight": 3
     },
     {
-      "text": "Nu clarifică ce se întâmplă cu mandatele deja încetate, demisiile depuse sau sancțiunile aplicate până la intrarea în vigoare a noii legi, generând blocaje și litigii în administrație.",
-      "article": "Art. II",
-      "quote": "Situațiile intervenite în perioada cuprinsă între data intrării în vigoare a Legii nr. 180/2026 pentru modificarea și completarea unor acte normative în domeniul integrității și data intrării în vigoare a prezentei legi",
-      "weight": 2
+      "text": "Exonerează și funcționarii activi cu activități internaționale fără mandat, deși pentru ei interdicția rămâne; scutirea acoperă și cumuluri începute după reformă, nu doar situații anterior legale.",
+      "article": "art. II, raportat la art. I pct. 3",
+      "quote": "care, potrivit art.88 alin.(1) lit.i)-k) și art.94 alin.(2) lit.e) din Legea nr.161/2003",
+      "lawQuote": "în cadrul organizațiilor internaționale, cu excepția situației în care funcționarul public exercită un mandat de reprezentare, pe baza desemnării de către o autoritate sau instituție publică, în condițiile expres prevăzute de actele normative în vigoare.",
+      "weight": 3
     },
     {
-      "text": "Extinde interdicția de la art. 94 alin. (2) lit. d) și asupra funcționarilor cu raportul de serviciu suspendat, fără nicio explicație sau justificare în expunerea de motive.",
-      "article": "Art. I pct. 3",
-      "quote": "„(2⁴) Prevederile alin. (2) lit.a), c) și d) se aplică și în situația în care raportul de serviciu al funcționarului public este suspendat conform legii.”",
+      "text": "Înlătură răspunderea pentru trecut fără să distingă între sancțiunile penale sau contravenționale și celelalte consecințe juridice; există risc de retroactivitate nepermisă de art. 15 alin. (2) din Constituție.",
+      "article": "art. II",
+      "quote": "nu constituie incompatibilități sau conflicte de interese și nu atrag răspunderea juridică aferentă acestora.",
+      "weight": 3
+    },
+    {
+      "text": "Indică adoptarea cu majoritatea legilor ordinare, deși modifică materii organice privind funcționarii și administrația locală; adoptarea fără majoritatea organică ar încălca art. 73 și 76 din Constituție.",
+      "article": "formula finală de adoptare",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art.75 și ale art.76 alin.(2) din Constituția României, republicată.",
+      "weight": 3
+    },
+    {
+      "text": "Pentru funcționarii suspendați, elimină doar trimiterea la interdicția activității internaționale, fără o excepție expresă de la interdicția generală rămasă; formularea lasă loc unor interpretări diferite.",
+      "article": "art. I pct. 3",
+      "quote": "Prevederile alin. (2) lit.a), c) și d) se aplică și în situația în care raportul de serviciu al funcționarului public este suspendat conform legii.",
+      "lawQuote": "Funcționarii publici nu pot exercita alte funcții și nu pot desfășura alte activități, remunerate sau neremunerate, după cum urmează:",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 6,
-    "verified": 6
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 7,
+    "lawVerified": 7
   }
 }

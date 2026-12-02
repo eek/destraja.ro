@@ -288,12 +288,9 @@ Propunere legislativă pentru modificarea și completarea Legii nr.286/2009 priv
 
 Lege pentru modificarea și completarea Legii nr. 286/2009 privind Codul penal și pentru completarea Legii audiovizualului nr. 504/2002
 
-Nr. Parlamentar Partid Semnătură
-
-1 Diana Stoica USR
-
 | Nr. | Parlamentar | Partid | Semnătură |
 | --- | --- | --- | --- |
+| 1 | Diana Stoica | USR |  |
 | 1 | CRISTIAN BRIAN | USR |  |
 |  | Corina Atanasiu | USR |  |
 | 1 | Monica – Elena BERESCU | USR |  |

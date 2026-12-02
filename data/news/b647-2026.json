@@ -1,13 +1,12 @@
 {
   "slug": "b647-2026",
   "billId": "B647/2026",
-  "checkedAt": "2026-11-23T11:29:16.934Z",
+  "checkedAt": "2026-11-30T11:41:56.127Z",
   "indexCheckedAt": "2026-11-24T11:29:18.339Z",
   "models": {
-    "agy": "error: cod 3: error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 10m19s. AGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 10m19s.\",\"status\":\"RESOURCE_EXHAUSTED\",",
+    "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "ok"
+    "codex": "ok"
   },
   "articles": [
     {
@@ -65,7 +64,7 @@
       "foundBy": [
         "claude"
       ],
-      "quote": "Deputata PSD de Mureș Dumitrița Gliga a depus în Parlament o propunere legislativă prin care anul 2027 să fie declarat",
+      "quote": "a depus în Parlament o propunere legislativă prin care anul 2027 să fie declarat „Anul Alexandru Papiu Ilarian”",
       "match": "quote",
       "firstSeenAt": "2026-11-23",
       "decision": {
@@ -96,6 +95,50 @@
             "sourceP": 0.94,
             "about": 0.99,
             "release": 0.28
+          }
+        }
+      }
+    },
+    {
+      "url": "https://punctul.ro/dumitrita-gliga-anul-2027-anul-alexandru-papiu-ilarian-prin-lege",
+      "title": "Dumitrița Gliga: Anul 2027 - „Anul Alexandru Papiu Ilarian”, prin lege",
+      "outlet": "Punctul",
+      "domain": "punctul.ro",
+      "publishedAt": "2026-11-19",
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "Am depus în Parlament, în calitate de inițiator, propunerea legislativă privind declararea anului 2027 drept „Anul Alexandru Papiu Ilarian”, la împlinirea a 200 de ani de la nașterea sa.",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-01",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "supportive",
+            "stanceP": 0.93,
+            "source": "party_or_politician",
+            "sourceP": 0.675,
+            "about": 0.991,
+            "release": 0.984
+          },
+          "d1": {
+            "stance": "supportive",
+            "stanceP": 0.744,
+            "source": "party_or_politician",
+            "sourceP": 0.284,
+            "about": 0.852,
+            "release": 0.731
+          },
+          "luna": {
+            "stance": "supportive",
+            "stanceP": 0.99,
+            "source": "party_or_politician",
+            "sourceP": 0.97,
+            "about": 0.99,
+            "release": 0.99
           }
         }
       }

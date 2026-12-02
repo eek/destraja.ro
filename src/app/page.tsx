@@ -4,7 +4,13 @@ import { STAGES } from '@/lib/cdep-text';
 import { computeMpStats } from '@/lib/stats';
 import { formatDateRo, todayISO } from '@/lib/format';
 import type { RiskLevel } from '@/lib/types';
+import type { Metadata } from 'next';
 import HomeClient, { type HomeCamItem, type HomePress } from '@/components/home/HomeClient';
+import { getTodayItems } from '@/lib/azi-data';
+import { forPage } from '@/lib/azi';
+
+// Titlul și descrierea vin din layout; adresa canonică o punem aici, nu în layout, unde ar moșteni-o toate paginile.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const AT_CHAMBER = new Set(STAGES.filter((s) => s.atChamber).map((s) => s.key));
 
@@ -53,8 +59,12 @@ export default async function HomePage() {
     )
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 
+  // Ce e nou azi: pașii din ultimele două săptămâni și termenele deschise, la ambele camere; ordinea o face pagina.
+  const azi = forPage(await getTodayItems(builtOn), builtOn);
+
   return (
     <HomeClient
+      azi={azi}
       bills={bills}
       builtOn={builtOn}
       syncedLabel={syncedAt ? formatDateRo(syncedAt) : null}

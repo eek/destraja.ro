@@ -9,6 +9,23 @@
   ],
   "versions": [
     {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L557FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Firmele (SRL/SA) care cresc porci pot primi și ele ajutorul de stat pentru criza din Orientul Mijlociu",
+      "summaryTlDr": "Este o corectură tehnică utilă: repară o scăpare care excludea din schemă tocmai majoritatea fermelor de porci. Riscul real nu este abuzul, ci inutilitatea practică. Termenul de depunere a cererilor pare expirat, iar bugetul schemei rămâne același.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/90/5/se681.pdf",
@@ -44,6 +61,140 @@
     }
   ],
   "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Senatul redeschide depunerea cererilor până la 15 octombrie și modifică și schema pentru bovine",
+      "summary": "Acum termenul de depunere este redeschis până la 15 octombrie 2026, ca noii beneficiari să poată cere efectiv ajutorul. Proiectul modifică și schema pentru bovine (efectiv raportat la 1 martie, verificare SNIIA de către APIA), dar scutește firmele în faliment sau lichidare de o condiție.",
+      "changes": [
+        {
+          "title": "Termen redeschis pentru cererile crescătorilor de porci",
+          "text": "Art. I pct. 3 redeschide depunerea cererilor până la 15 octombrie 2026. Inițial nu exista un termen nou, iar societățile adăugate ca beneficiari nu mai puteau depune.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. I pct. 3",
+          "before": null,
+          "after": "Perioada de depunere a cererilor de solicitare a ajutorului de stat pentru sectorul suin și a documentelor justificative prevăzute la art.6 alin.(1) este cuprinsă între data intrării în vigoare a prezentei legi și data de 15 octombrie 2026, inclusiv.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Firmele în faliment sau lichidare, scutite de o condiție",
+          "text": "Art. II pct. 1 lit. c) scutește de condiția celor 75% din efectiv și firmele în faliment sau lichidare. Ajutorul ar putea ajunge la întreprinderi în dificultate, contrar regulilor UE.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. II pct. 1",
+          "before": null,
+          "after": "cu excepția celor care s-au aflat în una dintre următoarele situații: faliment, lichidare, forță majoră sau dețin exploatații supuse restricțiilor sanitare veterinare privind mișcarea animalelor",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Ajutorul pentru bovine, calculat după efectivul de la 1 martie",
+          "text": "Art. II pct. 1, 2 și 5 leagă eligibilitatea și numărul maxim de animale de efectivul deținut la 1 martie 2026. Din cerere se elimină efectivul „la data solicitării”.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. II pct. 2",
+          "before": null,
+          "after": "(3) Beneficiarul poate solicita ajutor de stat pentru un număr maxim de animale echivalent cu efectivul de animale deținut la 1 martie 2026.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Termen nou de depunere și pentru crescătorii de bovine",
+          "text": "Art. II pct. 4 stabilește că cererile pentru bovine se depun de a doua zi după intrarea în vigoare a legii până la 15 octombrie 2026.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. II pct. 4",
+          "before": null,
+          "after": "(3) Perioada de depunere a cererilor de solicitare a ajutorului de stat și a documentelor justificative prevăzute la alin.(1) este cuprinsă între ziua următoare intrării în vigoare a prezentei legi și 15 octombrie 2026, inclusiv.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "APIA verifică singură efectivul în SNIIA",
+          "text": "Art. II pct. 3 și 6: dacă fermierul nu are extrasul din SNIIA, APIA interoghează sistemul la depunerea cererii. Fermierul are mai puține acte de adus.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. II pct. 3",
+          "before": null,
+          "after": "în lipsa acestuia, reprezentanții centrelor județene/locale APIA, respectiv al municipiului București, interoghează SNIIA, la data depunerii cererii de solicitare a ajutorului",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Bugetul pentru suine rămâne același deși intră multe societăți; reducerile nu sunt reglementate",
+            "major": true,
+            "article": "art. 5 alin. (3) din Legea nr. 175/2026"
+          },
+          {
+            "text": "Condiția de activitate până la 31 decembrie nu poate fi verificată la depunere",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Firmele în faliment sau lichidare, scutite de condiția de 75%: risc de ajutor ilegal",
+            "major": true,
+            "article": "art. II pct. 1"
+          },
+          {
+            "text": "Termene formulate diferit la suine și bovine; „prezenta lege” poate trimite la legea de bază",
+            "major": false,
+            "article": "art. I pct. 3, art. II pct. 4"
+          }
+        ],
+        "good": [
+          {
+            "text": "Societățile din Legea nr. 31/1990 devin beneficiari, în acord cu anexa nr. 1",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Dispare factura de livrare la abator, cerință incoerentă cu sprijinul pe loc de cazare",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Efectivul de bovine se raportează unitar la 1 martie 2026",
+            "major": true,
+            "article": "art. II pct. 1, 2, 5"
+          },
+          {
+            "text": "În zona montană sunt suficiente minimum 5 capete bovine sau bubaline",
+            "major": true,
+            "article": "art. II pct. 1"
+          },
+          {
+            "text": "Forța majoră și restricțiile sanitar-veterinare scutesc de condiția menținerii efectivului",
+            "major": true,
+            "article": "art. II pct. 1"
+          },
+          {
+            "text": "Termene de depunere redeschise până la 15 octombrie 2026 pentru suine și bovine",
+            "major": false,
+            "article": "art. I pct. 3, art. II pct. 4"
+          },
+          {
+            "text": "APIA interoghează SNIIA dacă fermierul nu are extrasul",
+            "major": false,
+            "article": "art. II pct. 3, 6"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 26,
+        "removed": 4,
+        "same": 0.16
+      },
+      "model": "claude",
+      "schema": 4,
+      "updatedAt": "2026-11-26T10:26:25.793Z"
+    },
     {
       "from": "senat",
       "to": "camera",

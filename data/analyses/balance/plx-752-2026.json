@@ -1,112 +1,155 @@
 {
   "slug": "plx-752-2026",
   "billId": "Pl-x 752/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-18T11:05:32.228Z",
-  "inputHash": "0ac20132882b",
-  "riskScore": 3.3,
-  "summary": "Un proiect util pentru persoanele fizice care își construiesc propria locuință, dar slăbit de lipsa unei limite de înălțime și a unor garanții verificabile pentru scutirea de asigurare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:36:40.583Z",
+  "inputHash": "40120d03adf9",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 25441,
+    "memoChars": 27098,
+    "baseline": {
+      "file": "data/baseline/plx-752-2026.json",
+      "key": "37c19b1bc919a05a",
+      "articlesShown": 27,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă utilă a regiei proprii, care cere mai multe corecturi privind asigurarea, controlul tehnic și birocrația.",
   "good": [
     {
-      "text": "Permite persoanelor fizice să își construiască sau să își renoveze singure locuința unifamilială și în mediul urban, reducând costurile cu un antreprenor general.",
-      "article": "art. I pct. 2 și 3 (art. 279 alin. (2) lit. b) și art. 285 alin. (2) lit. b))",
-      "quote": "locuințe individuale sau unifamiliale, de către beneficiarul persoană fizică, titular al dreptului de execuție a lucrărilor potrivit art. 245 și utilizator final al construcției",
+      "text": "Extinde regia proprie de la case parter rurale și reparații curente la locuințe urbane sau cu etaje și alte intervenții permise tehnic; proprietarul poate economisi prin muncă proprie.",
+      "article": "art. I pct. 2 și 3 — art. 279 alin. (2) și art. 285 alin. (2)",
+      "quote": "indiferent de amplasarea acesteia în mediul urban sau rural și de regimul de înălțime, cu respectarea cerințelor fundamentale aplicabile și a clasei de consecințe a construcției.",
+      "lawQuote": "Se pot realiza în regie proprie numai locuințe parter în mediul rural, garaje, terase și anexe gospodărești parter",
       "weight": 3
     },
     {
-      "text": "Menține obligativitatea firmelor sau meșterilor autorizați pentru lucrări specializate și păstrează controlul calității prin diriginte de șantier, verificatori și responsabil tehnic.",
-      "article": "art. I pct. 9 (art. 450¹ alin. (2)-(3) și (6)-(7))",
-      "quote": "Beneficiarul-executant poate executa nemijlocit activitățile pentru care legislația aplicabilă nu impune o calificare, o autorizare, o atestare ori un drept de practică profesională.",
+      "text": "Păstrează autorizația sau notificarea, proiectul verificat și expertizele cerute; activitățile cu calificări obligatorii rămân rezervate persoanelor competente, iar obligațiile specialiștilor continuă să se aplice.",
+      "article": "art. I pct. 2, 3 și 9 — art. 279 alin. (3), art. 285 alin. (1), (3), (5) și art.",
+      "quote": "Activitățile pentru care este impusă o asemenea condiție pot fi executate nemijlocit de beneficiar numai dacă acesta îndeplinește condiția legală și numai în limitele competenței conferite de lege.",
+      "lawQuote": "Lucrările de intervenție se realizează de către antreprenori sau în regie proprie pe baza unui proiect tehnic verificat în condițiile legii pentru cerințele fundamentale de calitate.",
       "weight": 3
     },
     {
-      "text": "Interzice construirea sau renovarea în regie proprie a altor clădiri în afara locuințelor unifamiliale și anexelor, blocând folosirea acestui mecanism pentru blocuri sau proiecte comerciale.",
-      "article": "art. I pct. 2 și 3 (art. 279 alin. (4) și art. 285 alin. (4))",
-      "quote": "Este interzisă realizarea în regie proprie a altor categorii de clădiri decât cele prevăzute la alin. (2) lit. a) și b), indiferent de clasa de consecințe.",
+      "text": "Păstrează recepția obligatorie înainte de folosirea construcției și condițiile privind utilitățile; include expres beneficiarul-executant în contravenția pentru permiterea utilizării fără îndeplinirea acestora.",
+      "article": "art. I pct. 5, 7, 24 și 29 — art. 420 alin. (8) lit. h), art. 422 alin. (5) lit.",
+      "quote": "Construcția poate fi dată în folosință numai în cazul admiterii recepției la terminarea lucrărilor, al preluării construcției de către beneficiar, dacă este cazul, și al obținerii de către acesta a autorizațiilor necesare utilizării construcției.",
+      "lawQuote": "Construcția poate fi dată în folosință doar în cazul admiterii de către dezvoltator a recepției la terminarea lucrărilor, preluării construcției de către beneficiar și obținerii de către acesta a autorizațiilor necesare utilizării construcției.",
+      "weight": 3
+    },
+    {
+      "text": "Proprietarul trebuie să repare pe cheltuiala sa defectele imputabile execuției proprii, iar garanția se prelungește pe durata remedierii; răspunderea de 10 ani și cea pentru structură rămân aplicabile.",
+      "article": "art. I pct. 8, 9, 26 și 28 — art. 450 alin. (2) lit. d), art. 450¹, art. 531 și ",
+      "quote": "durata prevăzută la alin. (6) constituie perioada minimă în care beneficiarul-executant are obligația de a remedia, pe propria cheltuială, deficiențele imputabile modului de executare a lucrărilor realizate nemijlocit în regie proprie",
+      "lawQuote": "Executanții răspund potrivit obligațiilor ce le revin pentru viciile ascunse ale construcției, ivite într-un interval de 10 ani de la recepția la terminarea lucrării",
+      "weight": 3
+    },
+    {
+      "text": "Permite proprietarului să autorizeze organizarea șantierului și să contracteze direct specialiști și RTE, fără un antreprenor general intermediar; adaptează procedurile care acum presupun existența acestuia.",
+      "article": "art. I pct. 1, 4, 7, 9 și 11-17 — art. 250, 291, 422, 450¹, 453, 457, 459 și 513",
+      "quote": "Autorizația de amenajare a organizării execuției poate fi solicitată fie împreună cu autorizația de construire, fie în mod separat, de către antreprenorul general sau de către beneficiarul-executant prevăzut la art. 450¹.",
+      "lawQuote": "Autorizația de amenajare a organizării execuției poate fi solicitată fie împreună cu autorizația de construire, fie în mod separat, de către antreprenorul general.",
       "weight": 2
     },
     {
-      "text": "Păstrează obligativitatea proiectului tehnic verificat și a expertizei tehnice la renovări, precum și interdicția de a locui în clădire înainte de recepție și branșarea la utilități.",
-      "article": "art. I pct. 3, 5 și 29 (art. 285 alin. (1), (5), art. 420 alin. (8) lit. h) și a",
-      "quote": "Lucrările de intervenție se realizează în baza unor expertize tehnice întocmite de experți tehnici atestați pentru cerințele fundamentale de calitate relevante",
+      "text": "Impune documentarea lucrărilor proprii în cartea tehnică și predarea informațiilor către antreprenorul care continuă lucrarea; înlocuirea executantului se consemnează în scris, păstrând răspunderea pentru lucrările anterioare.",
+      "article": "art. I pct. 9, 10, 15 și 25 — art. 450¹ alin. (5), (9)-(10), art. 451 alin. (4),",
+      "quote": "beneficiarul-executant are obligația de a asigura predarea către acesta a documentelor și informațiilor privind lucrările executate până la acel moment",
+      "lawQuote": "Preluarea responsabilității de către noul executant se face în formă scrisă.",
       "weight": 2
     },
     {
-      "text": "Permite persoanei fizice să ceară autorizarea organizării de șantier și să preia amplasamentul fără un contract cu un antreprenor general, prevenind blocajele administrative.",
-      "article": "art. I pct. 1, 4 și 15 (art. 250 alin. (4), art. 291 alin. (3) și art. 515 alin.",
-      "quote": "Autorizarea lucrărilor de organizare a execuției se poate solicita în mod separat de către antreprenorul în construcții, în baza contractului de execuție a lucrărilor aferente investiției de bază, precum și de către beneficiarul-executant prevăzut la art. 450¹.",
+      "text": "Păstrează planurile de sănătate, securitate în muncă și eliminare a deșeurilor și atribuie organizarea șantierului inclusiv beneficiarului-executant; regia proprie nu dispensează de protejarea oamenilor și a mediului.",
+      "article": "art. I pct. 16-18 — art. 516 alin. (2), art. 517 alin. (1) și art. 518",
+      "quote": "iar executantul lucrărilor de construire asigură elaborarea planului de sănătate, a planului de securitate în muncă și a planului de eliminare a deșeurilor",
+      "lawQuote": "planul de sănătate, planul de securitate în muncă și planul de eliminare a deșeurilor.",
       "weight": 2
     },
     {
-      "text": "Păstrează obligația de asigurare a șantierului și a firmelor contractate pe specialități, precum și obligația proprietarului de a remedia pe cheltuiala sa eventualele defecte de execuție.",
-      "article": "art. I pct. 26 și 28 (art. 531 alin. (7) și art. 556 alin. (9))",
+      "text": "Extinde scutirea existentă pentru beneficiar și îl scutește expres ca executant al lucrărilor proprii, reducând costul asigurării; păstrează asigurarea șantierului și obligațiile de asigurare ale specialiștilor și firmelor contractate.",
+      "article": "art. I pct. 2, 3, 9 și 28 — art. 279 alin. (6), art. 285 alin. (7), art. 450¹ al",
       "quote": "Excepția nu se aplică antreprenorilor de specialitate sau altor executanți contractați de beneficiarul-executant, nu aduce atingere obligației privind asigurarea șantierului prevăzute la art. 519",
+      "lawQuote": "asigurarea pentru beneficiar nu este obligatorie în situația în care beneficiarul este și utilizatorul final al construcției realizate cu destinația de locuință individuală/unifamilială.",
       "weight": 2
     },
     {
-      "text": "Obligă primăriile, ministerul și Inspectoratul de Stat în Construcții să își actualizeze formularele în 60 de zile și oferă un termen de 90 de zile până la intrarea în vigoare.",
-      "article": "art. II și art. IV",
-      "quote": "autoritățile administrației publice locale cu atribuții în autorizarea executării lucrărilor de construcții își revizuiesc și, după caz, își actualizează procedurile operaționale și formularele necesare aplicării dispozițiilor art. I",
-      "weight": 1
+      "text": "Pentru munca proprie, înlocuiește prețul contractual cu cheltuielile efective și exclude regulile contractuale privind întârzierile între beneficiar și executant; acestea rămân aplicabile firmelor contractate.",
+      "article": "art. I pct. 20-23 și 27 — art. 523-526 și art. 549 alin. (2)",
+      "quote": "Prevederile alin. (5) și (6) nu se aplică părții de lucrări executate nemijlocit în regie proprie de beneficiarul-executant.",
+      "lawQuote": "executantul lucrărilor de construire fiind îndreptățit la plata costurilor suplimentare aferente, conform contractului dintre părți.",
+      "weight": 2
+    },
+    {
+      "text": "Stabilește repere pentru aplicarea noilor reguli, după înștiințare, notificare sau începerea lucrărilor, și acordă 90 de zile până la intrarea în vigoare; limitează schimbarea regulilor pentru șantierele deja începute.",
+      "article": "art. III și art. IV",
+      "quote": "Pentru lucrările pentru care Legea nr. 169/2026 nu impune autorizarea sau procedura simplificată a notificării, dispozițiile art. I se aplică lucrărilor începute după data intrării în vigoare a art. I.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Elimină orice limită de înălțime pentru casele făcute în regie proprie și la oraș, permițând ridicarea unor clădiri cu multe etaje fără antreprenor general, inclusiv în zone seismice.",
-      "article": "art. I pct. 2 (art. 279 alin. (2) lit. b))",
-      "quote": "indiferent de amplasarea acesteia în mediul urban sau rural și de regimul de înălțime, cu respectarea cerințelor fundamentale aplicabile și a clasei de consecințe a construcției.",
+      "text": "Dispar limitele de o locuință și o intervenție; scutirea de asigurare pe 10 ani acoperă și cumulul cu rolul de dezvoltator, fără condiții privind revânzarea. Cumpărătorii pot depinde de solvabilitatea vânzătorului.",
+      "article": "art. I pct. 2, 3 și 28 — art. 279 alin. (6), art. 285 alin. (7) și art. 556 alin",
+      "quote": "obligația de asigurare prevăzută la alin. (7) nu se aplică, indiferent de cumulul cu alte calități prevăzute de prezentul cod, beneficiarului-executant",
+      "lawQuote": "Excepția prevăzută la alin. (3) se aplică pentru o singură locuință individuală/unifamilială a beneficiarului, o singură dată.",
       "weight": 3
     },
     {
-      "text": "Scutește beneficiarul-executant de asigurare fără a-i interzice vânzarea casei ulterior, putând lăsa vecinii sau viitorii cumpărători fără acoperire financiară dacă apar daune grave.",
-      "article": "art. I pct. 2, 3, 6 și 28 (art. 279 alin. (6), art. 285 alin. (7), art. 420 alin",
-      "quote": "obligația de asigurare prevăzută la alin. (7) nu se aplică, indiferent de cumulul cu alte calități prevăzute de prezentul cod, beneficiarului-executant, în ceea ce privește lucrările pe care acesta le execută nemijlocit",
+      "text": "Extinde regia proprie la case urbane sau cu etaje, fără praguri proprii de înălțime ori complexitate; pentru activitățile fără calificare legală nu cere dovada competenței, chiar dacă execuția poate afecta structura.",
+      "article": "art. I pct. 2 și 9 — art. 279 alin. (2) lit. b) și art. 450¹ alin. (2)",
+      "quote": "Beneficiarul-executant poate executa nemijlocit activitățile pentru care legislația aplicabilă nu impune o calificare, o autorizare, o atestare ori un drept de practică profesională.",
+      "lawQuote": "Se pot realiza în regie proprie numai locuințe parter în mediul rural, garaje, terase și anexe gospodărești parter",
       "weight": 3
     },
     {
-      "text": "Aplică regimul de excepție pentru fiecare locuință deținută de beneficiar fără limită numerică sau de durată, deschizând ușa construirii repetate de case sub pretextul uzului propriu.",
-      "article": "art. I pct. 6 (art. 420 alin. (11))",
-      "quote": "Excepția prevăzută la alin. (10) se aplică pentru fiecare construcție cu destinația de locuință individuală sau unifamilială care este proprietatea beneficiarului și al cărei utilizator final este beneficiarul.",
+      "text": "Înlocuiește formularea care cere acum control permanent prin RTE cu participarea doar când Codul o impune; eliminarea caracterului permanent poate slăbi interpretarea obligației inclusiv pentru constructorii profesioniști.",
+      "article": "art. I pct. 19 — art. 520 alin. (3) lit. a), corelat cu art. I pct. 9 — art. 450",
+      "quote": "de către antreprenor sau constructor ori, în cazul beneficiarului-executant, de către acesta, prin responsabilul tehnic cu execuția, în cazurile în care participarea acestuia este obligatorie potrivit prezentului cod;",
+      "lawQuote": "de către antreprenor/constructor în mod permanent prin responsabilul tehnic cu execuția;",
+      "weight": 3
+    },
+    {
+      "text": "Transferă familiei controlul intern, marja de buget și rapoartele de cost și durată concepute pentru antreprize, fără simplificare după mărimea lucrării; verificarea cheltuielilor și raportarea pot crește costurile.",
+      "article": "art. I pct. 18 și 20-23 — art. 518 și art. 523-526, corelate cu art. 524 alin. (",
+      "quote": "Pentru partea de lucrări executată nemijlocit în regie proprie, beneficiarul-executant stabilește o marjă de buget aferentă costurilor estimate, care se evidențiază distinct în deviz.",
+      "lawQuote": "Urmărirea costurilor în numele și pe seama beneficiarului/dezvoltatorului se realizează prin dirigintele de șantier sau/și managerul de proiect.",
       "weight": 2
     },
     {
-      "text": "Permite renovări în regie proprie doar dacă natura lucrărilor și normele tehnice o permit, dar nu spune cine decide acest lucru (primăria, expertul sau ISC), creând blocaje la autorizare.",
-      "article": "art. I pct. 3 (art. 285 alin. (2) lit. b))",
+      "text": "Scutirea actuală acoperă și proprietarul care angajează un antreprenor; trimiterea nouă la art. 556 alin. (9), dedicat celui care execută personal, poate obliga acest proprietar la asigurare sau produce aplicări diferite.",
+      "article": "art. I pct. 2 și 3 — art. 279 alin. (6) și art. 285 alin. (7)",
+      "quote": "în situația în care beneficiarul este și utilizatorul final al construcției realizate cu destinația de locuință individuală sau unifamilială, în condițiile art. 556 alin. (9).",
+      "lawQuote": "asigurarea pentru beneficiar nu este obligatorie în situația în care beneficiarul este și utilizatorul final al construcției realizate cu destinația de locuință individuală/unifamilială.",
+      "weight": 2
+    },
+    {
+      "text": "În locul listei limitate la întreținere și reparații curente, admite intervenții dacă natura lucrărilor le permite, fără să precizeze cine stabilește această eligibilitate; aceeași lucrare poate primi interpretări diferite.",
+      "article": "art. I pct. 3 — art. 285 alin. (2) lit. b)",
       "quote": "în măsura în care natura lucrărilor și reglementările tehnice aplicabile permit executarea acestora în regie proprie.",
+      "lawQuote": "Se pot realiza în regie proprie numai lucrările de întreținere și reparații curente, fiind interzisă realizarea în regie proprie a altor tipuri de intervenții la clădiri existente, indiferent de clasa lor de consecință.",
       "weight": 2
     },
     {
-      "text": "Obligă noul constructor care preia un șantier început în regie proprie să își asume responsabilitatea integrală, fără a delimita răspunderea pentru defectele ascunse ale lucrărilor anterioare.",
-      "article": "art. I pct. 10 (art. 451 alin. (4))",
-      "quote": "noul executant preia responsabilitatea integrală, își asumă lucrarea și ducerea la bun sfârșit a misiunii sale numai după ce raporturile contractuale dintre beneficiar și executantul înlocuit s-au încheiat",
+      "text": "Procedurile și formularele pot fi actualizate abia la 60 de zile după intrarea în vigoare, nu înainte; noile drepturi se aplică între timp prin proceduri vechi, cu risc de blocaje și practici diferite.",
+      "article": "art. II alin. (1)-(2), corelat cu art. IV",
+      "quote": "În termen de 60 de zile de la data intrării în vigoare a art. I",
       "weight": 2
     },
     {
-      "text": "Impune persoanei fizice obligații administrative gândite pentru firme, precum sistem de control intern al șantierului, planuri de securitate, devize cu marjă de buget și rapoarte de costuri.",
-      "article": "art. I pct. 16, 18, 20 și 21 (art. 516 alin. (2), art. 518, art. 523 alin. (4) ș",
-      "quote": "Administrarea șantierului presupune instituirea de către antreprenorul general sau, în cazul beneficiarului-executant, de către acesta, a sistemului de control intern al obiectivului de investiții, de calitate a execuției",
-      "weight": 2
-    },
-    {
-      "text": "Prezintă greșeli evidente de redactare și tehnică legislativă în textul oficial, inclusiv fraze corupte la introducerea definiției din anexă și termeni scriși greșit.",
-      "article": "art. I pct. 21 și 30 (art. 524 alin. (5)-(6) și anexa nr. 1)",
-      "quote": "lucrări – se întroduce o noua noțiune, cu urinatorul cuprins. Beneficiar-executant – beneficiarul persoană fizică, utilizator final al construcției",
+      "text": "Definiția din anexă conține resturi de instrucțiuni și greșeli de redactare, iar dispozițiile despre cheltuieli folosesc „costuri effective”; aceste formulări trebuie corectate înainte de adoptare.",
+      "article": "art. I pct. 21 și 30 — art. 524 alin. (5)-(6) și anexa nr. 1",
+      "quote": "lucrări – se întroduce o noua noțiune, cu urinatorul cuprins.",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Ar trebui introdus un plafon clar al regimului de înălțime pentru construcțiile în regie proprie și o perioadă minimă de interdicție de vânzare pentru a justifica scutirea de asigurare a utilizatorului final.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 1.8
-  },
+  "fix": null,
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 18,
+    "verified": 18,
+    "lawChecked": 15,
+    "lawVerified": 15
   }
 }

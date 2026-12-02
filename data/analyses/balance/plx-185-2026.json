@@ -1,129 +1,105 @@
 {
   "slug": "plx-185-2026",
   "billId": "PL-x 185/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:04:35.721Z",
-  "inputHash": "8634ca3c1ffc",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:26:56.020Z",
+  "inputHash": "f00d5e24ef47",
   "riskScore": 4,
-  "summary": "Un buget anual obișnuit, cu prea multă libertate pentru Guvern în mutarea banilor, construit pe pensii neindexate prin altă lege; textul primit conține mai ales sesizarea AUR, nu articolele legii.",
+  "input": {
+    "textChars": 110123,
+    "memoChars": 20738,
+    "baseline": "no-acts"
+  },
+  "summary": "Un buget cu finanțări sociale utile și riscuri de execuție, dar lipsa articolelor și anexelor integrale împiedică un verdict complet asupra legii.",
   "good": [
     {
-      "text": "Bugetul alocă banii pentru plata pensiilor, a ajutoarelor pentru accidente de muncă și boli profesionale și pentru tratamentul balnear al pensionarilor și asiguraților.",
-      "article": "Expunerea de motive, secț. 2.2; anexele bugetului",
+      "text": "Alocă 154,755 miliarde lei pentru pensiile publice, iar subvenția de echilibrare acoperă diferența dintre veniturile proprii și cheltuielile sistemului.",
+      "article": "Alocările pentru pensii și subvenția de echilibrare — expunerea de motive, secți",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Bugetul alocă bani pentru ajutoarele de șomaj, pentru sprijinirea șomerilor să-și găsească de lucru și pentru salariile restante ale angajaților firmelor aflate în insolvență.",
-      "article": "Expunerea de motive, secț. 2.2; bugetul asigurărilor pentru șomaj",
+      "text": "Finanțează indemnizațiile de șomaj, angajarea absolvenților și a persoanelor defavorizate, mobilitatea și formarea profesională, sprijinind atât veniturile, cât și revenirea la muncă.",
+      "article": "Alocările sistemului asigurărilor pentru șomaj — expunerea de motive, secțiunea ",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Legea stabilește cum se asigură banii pentru reformele și investițiile finanțate prin PNRR, ceea ce ajută la folosirea fondurilor europene.",
-      "article": "Expunerea de motive, secț. 2.3 (dispoziții PNRR)",
+      "text": "Prevede 387,307 milioane lei pentru Fondul de garantare, din care 99,5% pentru creanțe salariale, protejând salariații angajatorilor aflați în insolvență.",
+      "article": "Alocările Fondului de garantare pentru plata creanțelor salariale — expunerea de",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Proiectele noi cu fonduri europene trebuie să încapă în totalul cheltuielilor aprobate de Parlament, deci nu cresc bugetul total.",
-      "article": "Expunerea de motive, secț. 2.3 (titlul 56)",
+      "text": "Prevede 165,866 milioane lei pentru asigurarea de accidente de muncă și boli profesionale, cu 90,4% pentru prestații sociale, susținând persoanele afectate.",
+      "article": "Alocările pentru accidente de muncă și boli profesionale — expunerea de motive, ",
       "quote": null,
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Legea fixează pentru 2026 cât primesc familiile ca ajutor de deces, atât pentru asigurat sau pensionar, cât și pentru un membru al familiei.",
-      "article": "Expunerea de motive, secț. 2.3 (reglementări specifice)",
+      "text": "Dacă au întinderea descrisă în sesizare, interdicțiile de virare protejează banii fiecărui sistem de asigurări și transferurile rezervate împotriva folosirii pentru alte cheltuieli.",
+      "article": "Art. 7–9, potrivit descrierii din sesizare",
       "quote": null,
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Salariul mediu brut folosit la calculul bugetului este actualizat la 9.192 lei, față de 8.709 lei în 2025, deci calculele pornesc de la o bază recentă.",
-      "article": "art. 19 (potrivit sesizării); Expunerea de motive, secț. 2.2",
+      "text": "Permite introducerea proiectelor europene și mutarea creditelor neutilizate între finanțările europene și PNRR, în limitele aprobate, facilitând adaptarea finanțării la implementare.",
+      "article": "Art. 11–18, identificate în sesizare; mecanisme prezentate în expunerea de motiv",
       "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea stabilește cât costă trimiterea taloanelor de plată pentru cei care își primesc banii pe card sau în cont, deci costul e transparent.",
-      "article": "Expunerea de motive, secț. 2.3 (reglementări specifice)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea stabilește cât plătesc cei care vor să se asigure voluntar pentru șomaj, deci au acces clar la această protecție.",
-      "article": "Expunerea de motive, secț. 2.3 (reglementări specifice)",
-      "quote": null,
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Bugetul pornește de la un punct de referință de 81 lei, nemajorat cu inflația, deci pensiile pierd din valoare. Înghețarea vine din Legea 141/2025, iar acest buget doar o finanțează.",
-      "article": "Expunerea de motive, secț. 2.2; art. 19 (potrivit sesizării)",
+      "text": "Bugetează pensiile cu punctul de referință de 81 lei, fără indexare în 2026, lăsând veniturile expuse scumpirilor. Înghețarea este decisă prin Legea nr. 141/2025, nu instituită de acest buget.",
+      "article": "Alocările pentru pensii — expunerea de motive, secțiunile 2.2 și a 4-a; măsura f",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Guvernul poate muta bani între programe, ocolind limitele din Legea 500/2002, și poate schimba indicatorii din anexe. În textul primit nu apare nicio obligație de raportare publică.",
-      "article": "art. 10 alin. (1) (potrivit sesizării); Expunerea de motive, secț. 2.3",
+      "text": "Dacă art. 26 are forma descrisă în sesizare, limitele lunare fără criterii explicite și fără protecția plăților sociale scadente creează risc de amânare discreționară a acestora.",
+      "article": "Art. 26 alin. (1)–(2), potrivit descrierii din sesizare",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Ministrul finanțelor decide în fiecare lună câți bani din bugetul aprobat de Parlament pot fi cheltuiți. Astfel poate amâna sau limita plăți aprobate prin lege.",
-      "article": "art. 26 alin. (1) (potrivit sesizării)",
-      "quote": "ministrul finanțelor aprobă lunar, până la finele lunii în curs pentru luna următoare, limite lunare de credite de angajament și credite bugetare",
-      "weight": 2
+      "text": "Restituirea deschiderilor de credite pentru întârzierea raportării de personal poate afecta beneficiarii dacă include și plățile sociale. Abilitarea ministerului nu înseamnă aplicare automată.",
+      "article": "Art. 25 alin. (2), în fragmentul citat în sesizare",
+      "quote": "Ministerul Finanțelor este abilitat să restituie ordonatorului principal de credite deschiderile de credite bugetare.",
+      "weight": 3
     },
     {
-      "text": "Un buget de aproape 160 de miliarde de lei a fost adoptat în 7 zile, iar parlamentarii au avut doar 3 zile pentru amendamente. Dezbaterea reală a fost foarte limitată.",
-      "article": "procedura de adoptare (nu un articol)",
-      "quote": "Termenul pentru depunerea amendamentelor a fost fixat la 16.03.2026 (ora 13:00), adică la numai 3 zile de la depunere",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul poate adăuga singur proiecte noi în anexe și poate muta bani între fondurile europene și PNRR. Parlamentul aprobă astfel sume mai puțin precise.",
-      "article": "art. 11 (potrivit sesizării); Expunerea de motive, secț. 2.3",
+      "text": "Proiectele europene și PNRR reprezintă 41,7% din cheltuielile sistemului de șomaj. Întârzierile de implementare sau rambursare pot amâna măsurile și presa lichiditățile, fără a dovedi neplata indemnizațiilor.",
+      "article": "Alocările sistemului asigurărilor pentru șomaj — expunerea de motive, secțiunea ",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Peste 31 de miliarde de lei vin de la bugetul de stat ca să echilibreze bugetul. Dacă statul încasează mai puțin, plata unor drepturi poate întârzia.",
-      "article": "anexele de venituri (date din avizul CES citat în sesizare)",
-      "quote": "subvenția de echilibrare de la bugetul de stat este dimensionată la 31.419.238 mii lei, iar veniturile BASS sunt diminuate cu 23.799.529 mii lei aferente Pilonului II",
+      "text": "Subvenția de echilibrare reprezintă 19,7% din veniturile BASS: finanțarea depinde semnificativ de bugetul de stat și devine vulnerabilă dacă transferurile întârzie sau veniturile publice sunt sub așteptări.",
+      "article": "Veniturile bugetului asigurărilor sociale de stat — expunerea de motive, secțiun",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "Potrivit CES, aproape 42% din cheltuielile pentru șomaj depind de fonduri europene, un nivel neatins până acum. Dacă banii nu vin, bugetul va trebui ajustat în timpul anului.",
-      "article": "bugetul asigurărilor pentru șomaj (potrivit sesizării)",
-      "quote": "Bugetul asigurărilor pentru somaj prevede că aproape 41,7% din totalul cheltuielilor programate provin din fonduri europene, inclusiv PNRR",
-      "weight": 1
+      "text": "Permite virări între programe și modificarea costurilor și indicatorilor aferenți, prin derogare de la regulile generale. Păstrarea totalului aprobat nu garantează păstrarea priorităților votate.",
+      "article": "Art. 10, identificat în sesizare; mecanism confirmat de expunerea de motive, sec",
+      "quote": null,
+      "weight": 2
     },
     {
-      "text": "Legea face mai multe excepții de la regulile generale ale finanțelor publice. Repetate an de an, ele fac regulile mai greu de prevăzut. Sesizarea doar presupune că s-ar încălca o lege organică.",
-      "article": "art. 11 alin. (2), art. 18 alin. (2) (potrivit sesizării)",
-      "quote": "Art. 11 alin. (2) din Lege derogă de la art. 47 alin. (16) din Legea nr. 500/2002, autorizând ordonatorul principal de credite să introducă titlul 56",
-      "weight": 1
-    },
-    {
-      "text": "Consiliul Economic și Social a dat aviz negativ, iar procedura grăbită nu a lăsat timp ca obiecțiile lui să fie analizate. Avizul este doar consultativ.",
-      "article": "procedura de adoptare (aviz CES nr. 1874/12.03.2026)",
-      "quote": "Avizul CES nr. 1874/12.03.2026 semnalează disfuncționalități grave ale bugetului propus, în special în ceea ce privește înghețarea drepturilor sociale",
-      "weight": 1
+      "text": "Dacă se confirmă calendarul relatat, depunerea în martie, trei zile pentru amendamente și adoptarea în șapte zile reduc timpul de analiză și corectare; nu dovedesc singure neconstituționalitatea.",
+      "article": "Procedura de adoptare, potrivit cronologiei din sesizare, secțiunea III.A.1",
+      "quote": null,
+      "weight": 2
     }
   ],
-  "fix": {
-    "text": "Mutarea banilor între programe și limitele lunare ale ministrului finanțelor ar trebui plafonate (procent maxim, aviz al comisiilor de buget) și însoțite de raportare publică.",
-    "removes": [
-      1,
-      2
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 17,
-    "verified": 6
+    "checked": 1,
+    "verified": 1,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

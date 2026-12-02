@@ -1,119 +1,98 @@
 {
   "slug": "plx-269-2026",
   "billId": "Pl-x 269/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:28:45.211Z",
-  "inputHash": "5d9dbdd80760",
-  "riskScore": 5.7,
-  "summary": "O lege cu un nucleu bun (banii publici nu mai merg pe cuști, ci pe sisteme fără cuști), stricată de o obligație generală de conversie în 6 ani și de o excludere care lovește chiar fermele care ar vrea să se convertească.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:00:53.849Z",
+  "inputHash": "f2a44cea78f2",
+  "riskScore": 6,
+  "input": {
+    "textChars": 3395,
+    "memoChars": 21231,
+    "baseline": {
+      "file": "data/baseline/plx-269-2026.json",
+      "key": "e48274ba9a47bfe9",
+      "articlesShown": 6,
+      "truncated": false
+    }
+  },
+  "summary": "Orientează util finanțarea spre sisteme fără cuști, dar are mai multe probleme distincte: conversie obligatorie neclară, blocarea sprijinului pentru tranziție și obligații insuficient definite.",
   "good": [
     {
-      "text": "Banii schemei nu mai pot fi folosiți pentru cuști noi pentru găini ouătoare sau pentru întreținerea cuștilor îmbunătățite. Fondurile publice merg spre sisteme mai bune pentru animale.",
-      "article": "art. I, art. 6¹ alin. (1)",
+      "text": "Sprijinul pentru echipamente, deja permis, este orientat explicit spre sisteme fără cuști; fondurile nu pot finanța cuști noi pentru ouătoare ori întreținerea cuștilor îmbunătățite existente.",
+      "article": "art. 6 alin. (1) lit. b) și art. 6¹ alin. (1)",
       "quote": "Se interzice utilizarea fondurilor pentru achiziționarea de noi cuști pentru creșterea păsărilor ouătoare sau pentru mentenanța cuștilor îmbunătățite existente.",
+      "lawQuote": "achiziționarea sau achiziționarea prin leasing de utilaje și echipamente, respectiv echipamentele pentru furajare și adăpare, microclimat, depozitarea, evacuarea și tratarea dejecțiilor;",
       "weight": 3
     },
     {
-      "text": "Echipamentele pentru creșterea fără cuști devin cheltuieli eligibile. Fermierii pot primi bani concret pentru modernizare spre bunăstare mai mare.",
-      "article": "art. I, art. 6 alin. (1) lit. b)",
-      "quote": "precum și echipamente specifice sistemelor de creștere fără cuști, care cresc bunăstarea păsărilor",
-      "weight": 3
-    },
-    {
-      "text": "Definește clar ce înseamnă sistem alternativ (la sol, aer liber, ecologic, fără cuști), ceea ce reduce disputele la evaluarea cererilor de finanțare.",
-      "article": "art. I, art. 3 lit. s¹)",
-      "quote": "orice sistem de creștere a păsărilor care nu implică utilizarea cuștilor, cum ar fi sistemele la sol, creșterea în aer liber sau ecologice",
+      "text": "Introduce un termen de șase ani pentru eliminarea cuștilor, oferind o perioadă de adaptare și urmărind mai multă libertate de mișcare pentru păsări.",
+      "article": "art. 6¹ alin. (2)",
+      "quote": "fermele de păsări ouătoare vor finaliza tranziția completă la sisteme de creștere fără cuști.",
       "weight": 2
     },
     {
-      "text": "Bunăstarea păsărilor intră în scopul oficial al schemei, deci ajutorul de stat trebuie interpretat și în sensul îmbunătățirii condițiilor animalelor.",
-      "article": "art. I, art. 2 alin. (1)",
-      "quote": "precum și de creștere a nivelului de bunăstare al păsărilor",
-      "weight": 1
-    },
-    {
-      "text": "Introduce o definiție a bunăstării animale în lege, util ca punct de referință pentru aplicare și control.",
-      "article": "art. I, art. 3 lit. „§¹)”",
-      "quote": "bunăstare animală - starea fizică și mentală a unui animal în raport cu condițiile în care trăiește și moare",
+      "text": "Definește sistemele alternative prin absența cuștilor și recunoaște mai multe variante de investiții: creștere la sol, în aer liber sau ecologică.",
+      "article": "art. 3 lit. s¹)",
+      "quote": "orice sistem de creștere a păsărilor care nu implică utilizarea cuștilor, cum ar fi sistemele la sol, creșterea în aer liber sau ecologice;",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Obligă fermele de găini ouătoare să renunțe complet la cuști în 6 ani, deși expunerea de motive promite că fermele existente nu vor fi afectate. Afectează proprietatea și investițiile făcute.",
-      "article": "art. I, art. 6¹ alin. (2)",
+      "text": "Conversia poate obliga toate fermele să suporte investiții costisitoare, fără sprijin garantat ori reguli proprii de control și sancționare; art. 5 poate însă exclude tocmai fermele cu cuști de la această obligație.",
+      "article": "art. 6¹ alin. (2), în raport cu art. 5",
       "quote": "În termen de maximum 6 ani de la intrarea în vigoare a prezentei legi, fermele de păsări ouătoare vor finaliza tranziția completă la sisteme de creștere fără cuști.",
+      "lawQuote": "Prevederile prezentei legi nu se aplică beneficiarilor prevăzuți la art. 4 alin. (1), dacă se află în una dintre următoarele situații:",
       "weight": 3
     },
     {
-      "text": "Exclude de la ajutor orice fermă care folosește acum cuști. Chiar fermele care ar cere bani pentru a scăpa de cuști nu mai pot primi sprijin, iar textul nu prevede nicio excepție.",
-      "article": "art. I, art. 5 lit. c)",
-      "quote": "utilizează sau intenționează să utilizeze cuști pentru creșterea păsărilor ouătoare în cadrul fermelor de reproducție sau de creștere pentru ouă de consum",
+      "text": "La excluderile pentru ajutoare nerecuperate și dificultăți financiare adaugă folosirea cuștilor, blocând inclusiv sprijinul conversiei; intenția de utilizare, fără criterii de probare, permite refuzuri arbitrare.",
+      "article": "art. 5 lit. c)",
+      "quote": "utilizează sau intenționează să utilizeze cuști pentru creșterea păsărilor ouătoare în cadrul fermelor de reproducție sau de creștere pentru ouă de consum.",
+      "lawQuote": "dacă această decizie de recuperare nu a fost deja executată, conform prevederilor legale;\nb) sunt considerate întreprinderi aflate în dificultate financiară, așa cum sunt definite la art. 3 lit. t).",
       "weight": 3
     },
     {
-      "text": "Obligația de conversie nu spune dacă se aplică tuturor fermelor sau doar beneficiarilor. Nu are etape, finanțare, autoritate de control sau sancțiune, așa că e greu de aplicat corect.",
-      "article": "art. I, art. 6¹ alin. (2)",
-      "quote": null,
+      "text": "Nu precizează dacă cei șase ani curg de la legea din 2018 sau de la modificare și nici regimul proiectelor deja aprobate; sunt posibile interpretări retroactive și litigii privind finanțarea.",
+      "article": "art. 6¹ alin. (2) și art. I, privind aplicarea noilor condiții",
+      "quote": "În termen de maximum 6 ani de la intrarea în vigoare a prezentei legi",
       "weight": 2
     },
     {
-      "text": "Beneficiarii trebuie să mențină „standarde înalte” fără ca legea să spună care sunt. Obligația ține pe toată durata investiției, deci poate duce arbitrar la cererea de returnare a banilor.",
-      "article": "art. I, art. 15 alin. (4)",
+      "text": "Pe lângă activitatea obligatorie de minimum zece ani, cere standarde înalte nedefinite pe întreaga funcționare a investiției; anexele nu enumeră măsurile asumate, lăsând loc cerințelor arbitrare.",
+      "article": "art. 15 alin. (4) și lit. d) din anexele nr. 1 și nr. 3",
       "quote": "Beneficiarii se angajează să mențină standarde înalte de bunăstare pentru păsările ouătoare pe toată perioada de funcționare a investiției.",
+      "lawQuote": "trebuie să desfășoare activitate de reproducție sau de creștere în sectorul avicol pe o perioadă de minimum 10 ani de la finalizarea investiției.",
       "weight": 2
     },
     {
-      "text": "Declarațiile din anexe îl obligă pe fermier să aplice „următoarele măsuri de bunăstare”, dar lista lipsește. Fermierul semnează un angajament gol.",
-      "article": "art. I, Anexa nr. 1 și Anexa nr. 3, lit. d)",
-      "quote": "Să implementez următoarele măsuri de bunăstare pentru păsările ouătoare",
+      "text": "Păstrează plafoanele de 200.000, 350.000 și 150.000 de locuri, dar adaugă condiția fără cuști inclusiv pentru pui și curci de carne, fără să precizeze dacă privește întreaga fermă sau investiția finanțată.",
+      "article": "art. 4 alin. (4) lit. c) pct. (i)–(iii)",
+      "quote": "pui de găină pentru carne 350.000 de locuri de cazare/producție, fără utilizarea cuștilor;",
+      "lawQuote": "(ii) pui de găină pentru carne 350.000 de locuri de cazare/producție;\n(iii) pui de curcă pentru carne 150.000 de locuri de cazare/producție.",
       "weight": 2
     },
     {
-      "text": "Excluderea pentru simpla „intenție” de a folosi cuști nu are niciun criteriu de verificare, ceea ce lasă loc la respingeri arbitrare.",
-      "article": "art. I, art. 5 lit. c)",
-      "quote": "sau intenționează să utilizeze cuști pentru creșterea păsărilor ouătoare",
-      "weight": 2
-    },
-    {
-      "text": "Termenul „fondurilor” nu este legat expres de schema de ajutor. Textul poate fi citit ca interdicție și pentru întreținerea cuștilor din bani proprii.",
-      "article": "art. I, art. 6¹ alin. (1)",
-      "quote": "Se interzice utilizarea fondurilor pentru achiziționarea de noi cuști",
-      "weight": 1
-    },
-    {
-      "text": "Condiția „fără cuști” este extinsă și la puii de carne și la curci, deși restul proiectului vizează ouătoarele. Nu e clar dacă e plafon de capacitate sau condiție de eligibilitate.",
-      "article": "art. I, art. 4 alin. (4) pct. (i)-(iii)",
-      "quote": "pui de găină pentru carne 350.000 de locuri de cazare/producție, fără utilizarea cuștilor",
-      "weight": 1
-    },
-    {
-      "text": "Titlul din expunerea de motive anunță și modificarea legii protecției consumatorilor, dar în textul legii nu există niciun articol pe această temă.",
-      "article": "Expunerea de motive, pct. 1 (titlul proiectului)",
+      "text": "Nu introduce afișarea codului ouălor în restaurante și patiserii: informarea consumatorilor promisă în expunerea de motive nu primește nicio regulă aplicabilă.",
+      "article": "art. I; lipsește modificarea art. 20 din OG nr. 21/1992",
       "quote": null,
       "weight": 1
     },
     {
-      "text": "Numerotare greșită a noilor litere („s¹)” și simbolul „§¹)”), care încurcă trimiterile la aceste definiții.",
-      "article": "art. I, art. 3",
-      "quote": "La articolul 3, după litera „r)” se introduc două noi litere, „s¹)” și „§¹)”",
+      "text": "Formula de înlocuire integrală a legii contrazice modificările parțiale; indicii greșiți ai definițiilor și omiterea lit. c) la modificarea art. 4 îngreunează identificarea exactă a regulilor schimbate.",
+      "article": "art. I, formula introductivă și modificările art. 3 și art. 4",
+      "quote": "se modifică și se completează și va avea următorul cuprins:",
+      "lawQuote": "c) creștere:\n(i) găini ouă consum 200.000 de locuri de cazare/producție;",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Scoaterea sau reformularea art. 6¹ alin. (2) ca obiectiv voluntar, sprijinit cu bani și etape. Modificarea art. 5 lit. c) ca să excludă doar investițiile care păstrează cuștile, fără criteriul „intenției”.",
-    "removes": [
-      0,
-      1,
-      2,
-      5
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 14,
-    "verified": 13
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

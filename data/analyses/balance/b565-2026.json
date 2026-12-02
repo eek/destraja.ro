@@ -1,95 +1,95 @@
 {
   "slug": "b565-2026",
   "billId": "B565/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:34:24.719Z",
-  "inputHash": "15295a0b6102",
-  "riskScore": 6.4,
-  "summary": "O corectură rezonabilă împotriva plății duble, stricată de limitarea despăgubirii la inflație, care îl dezavantajează pe angajatul găsit nevinovat.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:20:01.714Z",
+  "inputHash": "3d9fa18e6d42",
+  "riskScore": 5.7,
+  "input": {
+    "textChars": 1955,
+    "memoChars": 4126,
+    "baseline": {
+      "file": "data/baseline/b565-2026.json",
+      "key": "7483184266c56345",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul explicitează protecția împotriva inflației și reduce unele plăți bugetare, dar riscă să restrângă despăgubirile și lasă deducerile insuficient delimitate.",
   "good": [
     {
-      "text": "Funcționarul suspendat care a lucrat între timp la o instituție publică nu mai primește de două ori banii pentru aceeași perioadă. Se evită plata dublă din bani publici.",
-      "article": "art. I (art. 513 alin. (5) Cod administrativ)",
-      "quote": "drepturile salariale aferente perioadei de suspendare, acordate în condițiile prevederilor alin. (4), vor fi diminuate cu salariile și alte drepturi încasate",
-      "weight": 3
-    },
-    {
-      "text": "Legea scrie clar că despăgubirea pentru cel găsit nevinovat se actualizează cu inflația, deci banii nu își pierd valoarea în timpul procesului.",
-      "article": "art. I (art. 513 alin. (6)) și art. II (art. 52 alin. (2¹) Codul muncii)",
-      "quote": "Despăgubirea acordată conform prevederilor alin. (2) pentru cazurile prevăzute la alin. (1) lit. a) și b), va fi actualizată",
+      "text": "Prevede expres actualizarea despăgubirilor cu inflația la plată, protejând puterea de cumpărare; despăgubirea și posibilitatea actualizării există deja în cadrul regulilor generale.",
+      "article": "art. I, noul art. 513 alin. (6); art. II, noul art. 52 alin. (2¹)",
+      "quote": "vor fi actualizate exclusiv cu indicele prețurilor de consum comunicat de Institutul Național de Statistică la data plății.",
+      "lawQuote": "i se plătește, în temeiul normelor și principiilor răspunderii civile contractuale, o despăgubire egală cu salariul și celelalte drepturi de care a fost lipsit pe perioada suspendării contractului.",
       "weight": 2
     },
     {
-      "text": "Aceeași metodă de calcul pentru toți poate reduce diferențele dintre instanțe în procesele de acest tip.",
-      "article": "art. I (art. 513 alin. (6)) și art. II (art. 52 alin. (2¹))",
-      "quote": null,
-      "weight": 1
+      "text": "Introduce expres deducerea veniturilor obținute prin angajarea la o instituție publică din salariile restante ale funcționarului, reducând cheltuiala bugetară pentru aceeași perioadă.",
+      "article": "art. I, noul art. 513 alin. (5)",
+      "quote": "drepturile salariale aferente perioadei de suspendare, acordate în condițiile prevederilor alin. (4), vor fi diminuate cu salariile și alte drepturi încasate.",
+      "lawQuote": "și îi vor fi achitate drepturile salariale aferente perioadei de suspendare.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Cuvântul „exclusiv” lasă doar actualizarea cu inflația și exclude dobânda legală. Cine e găsit nevinovat după ani de proces nu mai primește nimic pentru că a stat atâta timp fără bani.",
-      "article": "art. I (art. 513 alin. (6)) și art. II (art. 52 alin. (2¹))",
-      "quote": "va fi actualizată exclusiv cu indicele prețurilor de consum comunicat de Institutul Național de Statistică la data plății",
+      "text": "Cuvântul „exclusiv” poate fi interpretat ca excludere a dobânzii pentru întârziere, reducând despăgubirea funcționarilor și salariaților vizați; inflația și dobânda compensează pierderi diferite.",
+      "article": "art. I, noul art. 513 alin. (6); art. II, noul art. 52 alin. (2¹)",
+      "quote": "va fi actualizată exclusiv cu indicele prețurilor de consum comunicat de Institutul Național de Statistică la data plății.",
+      "lawQuote": "i se plătește, în temeiul normelor și principiilor răspunderii civile contractuale, o despăgubire egală cu salariul și celelalte drepturi de care a fost lipsit pe perioada suspendării contractului.",
       "weight": 3
     },
     {
-      "text": "Omul nevinovat primește mai puțin decât orice alt păgubit, care are dreptul la dobândă. Asta poate încălca egalitatea în fața legii, dreptul de proprietate și Convenția Europeană a Drepturilor Omului.",
-      "article": "art. I (art. 513 alin. (6)) și art. II (art. 52 alin. (2¹))",
-      "quote": null,
+      "text": "Formula indică majoritatea pentru legi ordinare, deși sunt modificate drepturi din statutul funcționarilor și regimul raporturilor de muncă; adoptarea fără majoritatea organică riscă neconstituționalitatea.",
+      "article": "formulele finale de adoptare de către Camera Deputaților și Senat",
+      "quote": "cu respectarea prevederilor art. 76 alin (2) din Constituția României",
+      "weight": 3
+    },
+    {
+      "text": "Plata salarială prevăzută acum este redusă prin deduceri fără delimitarea „altor drepturi”, a perioadelor, a calculului brut/net sau a plafonului; pot fi scăzute inclusiv sume care nu înlocuiesc salariul.",
+      "article": "art. I, noul art. 513 alin. (5)",
+      "quote": "drepturile salariale aferente perioadei de suspendare, acordate în condițiile prevederilor alin. (4), vor fi diminuate cu salariile și alte drepturi încasate.",
+      "lawQuote": "și îi vor fi achitate drepturile salariale aferente perioadei de suspendare.",
       "weight": 2
     },
     {
-      "text": "Nu sunt scrise cazurile vechi. Nu se știe dacă regulile noi se aplică suspendărilor și proceselor deja începute. Aplicarea lor în trecut poate încălca interzicerea retroactivității.",
-      "article": "art. I și art. II (lipsa dispozițiilor tranzitorii)",
-      "quote": null,
+      "text": "Funcționarului care a lucrat la stat i se reduc restanțele, celui care a lucrat în privat nu; diferența cere o justificare obiectivă, fără să constituie automat discriminare.",
+      "article": "art. I, noul art. 513 alin. (5)",
+      "quote": "funcționarul public a fost angajat pe perioada suspendării la aceeași sau la o altă autoritate sau instituție publică",
+      "lawQuote": "și îi vor fi achitate drepturile salariale aferente perioadei de suspendare.",
       "weight": 2
     },
     {
-      "text": "Fără dobândă, angajatorul sau statul nu are niciun motiv să plătească repede după hotărâre. Întârzierea îl costă doar inflația.",
-      "article": "art. I (art. 513 alin. (6)) și art. II (art. 52 alin. (2¹))",
-      "quote": null,
+      "text": "Referirea la indicele comunicat „la data plății” nu stabilește perioada inflației și calculul pentru fiecare sumă restantă; permite rezultate diferite pentru aceeași întârziere.",
+      "article": "art. I, noul art. 513 alin. (6); art. II, noul art. 52 alin. (2¹)",
+      "quote": "cu indicele prețurilor de consum comunicat de Institutul Național de Statistică la data plății.",
       "weight": 2
     },
     {
-      "text": "„Alte drepturi încasate” e vag. Nu se spune dacă se scade suma brută sau netă, nici ce venituri intră la socoteală. Fiecare instituție poate calcula altfel.",
-      "article": "art. I (art. 513 alin. (5))",
-      "quote": "vor fi diminuate cu salariile și alte drepturi încasate",
-      "weight": 1
-    },
-    {
-      "text": "Se scad doar veniturile luate de la instituții publice, nu și cele din sectorul privat. Funcționarii aflați în situații asemănătoare sunt tratați diferit.",
-      "article": "art. I (art. 513 alin. (5))",
-      "quote": "Pentru situația în care funcționarul public a fost angajat pe perioada suspendării la aceeași sau la o altă autoritate sau instituție publică",
-      "weight": 1
-    },
-    {
-      "text": "Textul nu spune cum se calculează inflația: lună de lună sau de la ce dată. Aplicarea poate diferi de la caz la caz.",
-      "article": "art. I (art. 513 alin. (6))",
-      "quote": "vor fi actualizate exclusiv cu indicele prețurilor de consum comunicat de Institutul Național de Statistică la data plății",
-      "weight": 1
-    },
-    {
-      "text": "Se cere procedură de urgență pentru o lege care reduce drepturile angajaților, fără să se explice de ce e urgentă. Asta scurtează dezbaterea.",
-      "article": "expunerea de motive",
-      "quote": null,
+      "text": "Repetă trimiterea deja depășită la suspendarea de la art. 52 alin. (1) lit. a), fără efecte din 22 august 2016; întreține confuzia asupra cazurilor vizate, fără să reactiveze acea suspendare.",
+      "article": "art. II, noul art. 52 alin. (2¹)",
+      "quote": "Despăgubirea acordată conform prevederilor alin. (2) pentru cazurile prevăzute la alin. (1) lit. a) și b)",
+      "lawQuote": "încetându-și efectele juridice, în data de 22 august 2016, întrucât legiuitorul nu a intervenit pentru modificarea prevederilor atacate.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Scoateți cuvântul „exclusiv”, ca inflația să se poată cumula cu dobânda legală, și adăugați o regulă care să spună clar că legea nu se aplică suspendărilor deja începute.",
+    "text": "Rescrieți regula actualizării din art. I alin. (6) și art. II cu perioade de calcul precise și păstrarea distinctă a dobânzii datorate potrivit legii, corectați formula și respectați majoritatea organică la adoptare; rămân riscurile privind deducerile și trimiterea depășită.",
     "removes": [
       0,
       1,
-      2,
-      3
+      4
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 3
+    "scoreAfter": 3.5
   },
   "quotes": {
-    "checked": 7,
-    "verified": 6
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

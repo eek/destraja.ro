@@ -1,126 +1,234 @@
 {
   "slug": "plx-33-2026",
   "billId": "PL-x 33/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:43:25.233Z",
-  "inputHash": "f447f62c051e",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:45:01.228Z",
+  "inputHash": "6b0611a97b77",
   "riskScore": 5.7,
-  "summary": "O ordonanță necesară pentru salvarea și reorganizarea proiectelor PNRR, dar agravată serios de derogările bugetare și transferurile neclare introduse de deputați în legea de aprobare.",
+  "input": {
+    "textChars": 79632,
+    "memoChars": 50824,
+    "baseline": {
+      "file": "data/baseline/plx-33-2026.json",
+      "key": "375477af0a26526c",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O lege care ajută la continuarea unor investiții utile, dar slăbește controlul cheltuielilor și păstrează mai multe riscuri bugetare și procedurale distincte.",
   "good": [
     {
-      "text": "Salvează proiectele de transport rutier și metrou scoase din PNRR mutându-le în Programul Transport 2021–2027, cu reguli explicite contra dublei finanțări și recuperarea sumelor la buget.",
-      "article": "art. V alin. (1)-(3) și (7) din OUG nr. 72/2025",
-      "quote": "să încheie cu beneficiarii acte adiționale la contractele de finanțare ale proiectelor pentru care sursa de finanțare a fost modificată, fiind eliminate de la finanțare din PNRR și care sunt eligibile în Programul Transport 2021-2027.",
+      "text": "Permite continuarea investițiilor în transport și spitale prin schimbarea finanțării și păstrează contribuția deja virată pentru spitalul «Gerota», reducând riscul abandonării lucrărilor.",
+      "article": "OUG: art. V, art. VI și art. XIX",
+      "quote": "să încheie cu beneficiarii acte adiționale la contractele de finanțare ale proiectelor pentru care sursa de finanțare a fost modificată",
       "weight": 3
     },
     {
-      "text": "Continuă proiectele de apă, canalizare și gestionare a deșeurilor scoase din PNRR prin Fondul pentru mediu, cu surse clare, reguli de TVA și preluarea ordonată a contractelor de AFM.",
-      "article": "art. VII și art. VIII din OUG nr. 72/2025",
-      "quote": "Administrația Fondului pentru Mediu se subrogă în drepturile și obligațiile Ministerului Mediului Apelor și Pădurilor și încheie acte adiționale la contractele de finanțare pentru modificarea sursei de finanțare, precizarea sumei rămase de plată, durata de implementare",
+      "text": "Asigură o alternativă de finanțare pentru apă, canalizare, conectarea persoanelor cu venituri mici și gestionarea deșeurilor, inclusiv continuarea instalațiilor de reciclare până în 2029.",
+      "article": "OUG: art. VII, art. X și art. XI",
+      "quote": "sursa de finanțare o reprezintă bugetul Fondului pentru mediu",
       "weight": 3
     },
     {
-      "text": "Permite continuarea investițiilor în spitale transferate din PNRR în Programul Sănătate 2021–2027, păstrând explicit regulile de verificare a neregulilor și a dublei finanțări.",
-      "article": "art. VI alin. (1)-(2) și (10) din OUG nr. 72/2025",
-      "quote": "Aprobare prealabilă a Guvernului privind transferul proiectelor finanțate din PNRR în finanțare din Programul Sănătate și autorizarea Ministerului Investițiilor și Proiectelor Europene pentru încheierea contractelor de finanțare",
+      "text": "Creșele care nu pot fi terminate prin PNRR primesc o cale de continuare din bugetul de stat, iar alte creșe pot înlocui proiectele întârziate, ajutând la păstrarea investițiilor pentru copii.",
+      "article": "Legea de aprobare: art. II alin. (1), (3) și (4)",
+      "quote": "Creșele eliminate din Planul național de redresare și reziliență al României potrivit prezentei legi se preiau în Programul guvernamental construire creșe „Sfânta Ana”",
       "weight": 3
     },
     {
-      "text": "Oprește finanțarea PNRR pentru proiectele publice neîncepute sau fără licitații finalizate și interzice reutilizarea creditelor de angajament dezangajate pentru alte cheltuieli noi.",
-      "article": "art. IV alin. (1)-(2), (5)-(6) din OUG nr. 72/2025",
+      "text": "Proiectele suspendate pot fi selectate pentru continuare, în loc să fie abandonate automat, dacă sunt aprobate prin noul mecanism.",
+      "article": "OUG: art. I",
+      "quote": "pot constitui liste alcătuite din proiectele aferente contractelor, deciziilor/ ordinelor de finanțare suspendate",
+      "weight": 3
+    },
+    {
+      "text": "Reluarea proiectelor cere justificări, analiză bugetară, surse, calendar și avize ministeriale. Limita de 10% privește indicatorii țintelor, nu un plafon general al cheltuielilor.",
+      "article": "OUG: art. I alin. (2)-(5)",
+      "quote": "analiza impactului bugetar al includerii proiectelor din lista, cu detalierea surselor de finanțare",
+      "weight": 3
+    },
+    {
+      "text": "Oprește finanțările unor proiecte rămase în urmă și interzice folosirea angajamentelor eliberate pentru cheltuieli noi, limitând perpetuarea obligațiilor fără perspective de finalizare.",
+      "article": "OUG: art. II alin. (1), art. III, art. IV alin. (1)-(2), (5)-(6), art. V alin. (",
       "quote": "Creditele de angajament rezultate în urma dezangajărilor efectuate conform alin. (5) nu pot fi utilizate pentru angajarea de noi cheltuieli.",
+      "weight": 3
+    },
+    {
+      "text": "Beneficiarii pot cere decontarea cheltuielilor angajate sau plătite, exceptând facturile de avans, și nu trebuie să restituie automat plățile doar pentru că finanțarea încetează.",
+      "article": "OUG: art. II alin. (2) și art. IV alin. (3)-(4)",
+      "quote": "pot solicita prin cereri de transfer cheltuielile angajate sau plătite",
+      "weight": 3
+    },
+    {
+      "text": "Menține expres regulile de verificare a neregulilor și dublei finanțări pentru proiectele reluate și spitalele transferate; schimbarea finanțării nu le scoate automat de sub control.",
+      "article": "OUG: art. I alin. (6) și art. VI alin. (10)",
+      "quote": "privind prevenirea, verificarea și constatarea neregulilor/dublei finanțări, a neregulilor grave apărute în obținerea și utilizarea fondurilor externe nerambursabile/rambursabile",
+      "weight": 3
+    },
+    {
+      "text": "Menține acoperirea națională a reducerilor de fonduri UE pentru cogenerarea păstrată în PNRR, permițând continuarea investițiilor energetice și îndeplinirea țintelor.",
+      "article": "OUG: art. XVI",
+      "quote": "fără eliminarea investiției, sumele aferente fondurilor europene diminuate se suportă din bugetul de stat",
+      "lawQuote": "fără eliminarea investiției, sumele aferente fondurilor europene diminuate se suportă din bugetul de stat",
       "weight": 2
     },
     {
-      "text": "Permite continuarea unor proiecte PNRR suspendate necesare atingerii țintelor, dar doar în limita a 10% din ținte și pe baza unui memorandum avizat de MIPE și Finanțe, cu analiză bugetară.",
-      "article": "art. I alin. (3)-(5) din OUG nr. 72/2025",
-      "quote": "Listele prevăzute la alin. (1) se aprobă de către Guvern prin memorandum inițiat de coordonatorul de reformă și/sau investiție și avizat de Ministerul Investițiilor și Proiectelor Europene și Ministerul Finanțelor.",
+      "text": "Permite finanțarea suplimentară a ajustărilor de preț și a activităților necesare proiectelor, ceea ce poate evita oprirea unor investiții din cauza scumpirilor.",
+      "article": "Legea de aprobare: art. III alin. (1)-(2)",
+      "quote": "cu sumele necesare pentru ajustarea/majorarea prețurilor contractelor de achiziție publică",
       "weight": 2
     },
     {
-      "text": "Oferă o soluție pentru a nu abandona construcția creșelor care întârzie în PNRR, mutându-le la programul național «Sfânta Ana» și înlocuindu-le cu alte creșe pentru atingerea țintelor UE.",
-      "article": "art. II alin. (3)-(4) din lege",
-      "quote": "creșele preluate potrivit alin. (1) se introduc în Planul național de redresare și reziliență al României în locul celor pentru care beneficiarii nu pot asigura finalizarea în termenul asumat pentru atingerea țintelor și jaloanelor.",
+      "text": "Stabilește surse publice pentru TVA aferentă apei, canalizării și infrastructurii publice de deșeuri, reducând presiunea asupra beneficiarilor; TVA pentru instalațiile de reciclare revine beneficiarilor.",
+      "article": "OUG: art. VII alin. (4)",
+      "quote": "din Fondul pentru mediu, pentru proiectele prevăzute la lit. a) - c) și h)",
       "weight": 2
     },
     {
-      "text": "Oprește inițierea și aprobarea de noi memorandumuri de excepție în baza OUG nr. 41/2025, limitând extinderea necontrolată a contractelor PNRR.",
-      "article": "art. III din OUG nr. 72/2025",
-      "quote": "Începând cu data intrării în vigoare a prezentei ordonanțe de urgență nu se mai pot iniția și aproba memorandumuri în conformitate cu prevederile art 1-8 din Ordonanța de urgență a Guvernului nr. 41/2025",
-      "weight": 1
+      "text": "Transferul proiectelor de mediu către AFM are termen, protocol și preluare expresă a drepturilor și obligațiilor, reducând riscul ca beneficiarii să rămână fără instituție responsabilă.",
+      "article": "OUG: art. VIII și art. X alin. (5)",
+      "quote": "Administrația Fondului pentru Mediu se subrogă în drepturile și obligațiile Ministerului Mediului Apelor și Pădurilor",
+      "weight": 2
+    },
+    {
+      "text": "Impune raportarea și regularizarea sumelor, evidențe distincte și restituirea banilor neutilizați după încheierea contractelor de mediu, făcând transferurile mai ușor de urmărit.",
+      "article": "OUG: art. V alin. (7), art. IX și art. XIII-XIV",
+      "quote": "În termen de 5 zile lucrătoare de la finalizarea contractelor de finanțare, Ministerul Mediului, Apelor și Pădurilor restituie sumele neutilizate",
+      "weight": 2
+    },
+    {
+      "text": "Permite mutarea creditelor între ministere și programe în 2025, inclusiv folosirea economiilor, pentru a acoperi nevoile proiectelor care pot continua.",
+      "article": "OUG: art. XXI",
+      "quote": "redistribuiri de credite de angajament și credite bugetare între ordonatorii principali de credite ai bugetului de stat",
+      "weight": 2
+    },
+    {
+      "text": "Oprește contractarea unor împrumuturi pentru proiecte suspendate și cere transmiterea notificării privind proiectul, reducând riscul îndatorării locale pentru investiții blocate.",
+      "article": "OUG: art. XX",
+      "quote": "și nu a fost semnată convenția de împrumut din motive neimputabile beneficiarilor, hotărârea Comisiei se revocă de îndată",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite majorarea bugetelor PNRR pentru scumpiri și vagi «activități necesare» fără documentații aprobate prealabil și fără plafon; reaprobarea poate veni abia la recepție, după cheltuirea banilor.",
-      "article": "art. III alin. (1)-(3) din lege",
-      "quote": "cu sumele necesare pentru ajustarea/majorarea prețurilor contractelor de achiziție publică, precum și cu sumele aferente unor activități necesare implementării proiectelor, se face fără a fi necesară aprobarea/reaprobarea documentațiilor tehnico-economice",
+      "text": "Finanțarea poate preceda actualizarea documentațiilor până la finalizare sau recepție; art. III mută și aprobarea la ordonatorii de credite, reducând controlul prealabil al Guvernului ori consiliilor locale.",
+      "article": "Legea de aprobare: art. III alin. (1)-(3); OUG: art. V alin. (9)-(10)",
+      "quote": "se face de către ordonatorii principali de credite cel târziu până la efectuarea recepției la terminarea lucrărilor",
       "weight": 3
     },
     {
-      "text": "Mută aprobarea indicatorilor tehnico-economici la ordonatorii principali (primari sau miniștri), ocolind prin derogare controlul consiliilor locale și al Guvernului la investițiile scumpite.",
-      "article": "art. III alin. (3) din lege",
-      "quote": "aprobarea/reaprobarea documentațiilor tehnico-economice aferente investițiilor care fac obiectul autorizărilor prevăzute la alin. (1) se face de către ordonatorii principali de credite cel târziu până la efectuarea recepției la terminarea lucrărilor",
+      "text": "Creșele scoase din PNRR și diferențele pentru cogenerare trec la finanțare națională; împreună cu suplimentările pentru prețuri și activități vag definite, cresc obligațiile fără un plafon total propriu.",
+      "article": "Legea de aprobare: art. II alin. (4) și art. III; OUG: art. XVI",
+      "quote": "precum și cu sumele aferente unor activități necesare implementării proiectelor",
       "weight": 3
     },
     {
-      "text": "Transformă banii plătiți pe contracte PNRR denunțate și neîncepute în pierdere definitivă a bugetului, interzicând recuperarea lor fără a separa cazurile de culpă sau cheltuieli neeligibile.",
-      "article": "art. II alin. (2) și art. IV alin. (4) din OUG nr. 72/2025",
-      "quote": "Plățile efectuate anterior denunțării unilaterale, precum și plățile efectuate în condițiile alin. (3), rămân cheltuieli definitive ale bugetelor din care s-a realizat plata, nefiind supuse recuperării de la beneficiari.",
+      "text": "Finanțarea încetează obligatoriu pentru categorii întregi de proiecte, inclusiv lucrări contractate fără ordin de începere; obligațiile față de constructori nu dispar și pot genera litigii și costuri locale.",
+      "article": "OUG: art. II alin. (1) și art. IV alin. (1)-(2)",
+      "quote": "dacă beneficiarii au finalizat procedurile de achiziție publică de lucrări dar nu au emis ordinul de începere a lucrărilor",
       "weight": 3
     },
     {
-      "text": "Mută creșe «Sfânta Ana» în PNRR indiferent de stadiul execuției, fără criterii de selecție, autoritate responsabilă sau regulă contra dublei finanțări, riscând neîncadrarea în termenul PNRR.",
-      "article": "art. II alin. (1) și (3) din lege",
-      "quote": "creșele care se realizează în cadrul Programului guvernamental construire creșe „Sfânta Ana”, finanțat de la bugetul de stat prin Programul național de construcții de interes public sau social, indiferent de stadiul fizic de execuție, pot fi preluate",
+      "text": "Termenul de decontare este de numai 10 zile; la art. IV curge chiar de la intrarea în vigoare, deși încetarea poate interveni în 60 de zile. Beneficiarii riscă să nu poată pregăti la timp cererile.",
+      "article": "OUG: art. II alin. (2) și art. IV alin. (1)-(3)",
+      "quote": "în termen de 10 zile de la data intrării în vigoare a prezentei ordonanțe de urgență",
       "weight": 3
     },
     {
-      "text": "Mută la bugetul de stat creșele scoase din PNRR și exceptează creșele sub 50% execuție de la restricțiile OUG 87/2025, fără sursă de finanțare și fără a spune cine preia contractele primăriilor.",
-      "article": "art. II alin. (2) și (4) din lege",
-      "quote": "al căror stadiu fizic de execuție este mai mic de 50%, sunt exceptate de la aplicarea prevederilor art. IV alin. (2) din Ordonanța de urgență a Guvernului nr. 87/2025",
+      "text": "Declararea plăților drept definitive nu distinge expres cheltuielile legale de cele afectate de nereguli; poate genera dispute asupra recuperărilor, fără să elimine automat controalele generale.",
+      "article": "OUG: art. II alin. (2) și art. IV alin. (4)",
+      "quote": "rămân cheltuieli definitive ale bugetelor din care s-a realizat plata, nefiind supuse recuperării de la beneficiari",
+      "weight": 3
+    },
+    {
+      "text": "CNI poate fi aleasă ca partener pentru spitalele transferate fără selecție, prin excepție de la regula care cere transparență și nediscriminare; dispare comparația dintre alternative pentru acest parteneriat.",
+      "article": "OUG: art. XVII și art. XVIII",
+      "quote": "poate fi partener în implementarea proiectelor de investiții în infrastructura spitalicească fără aplicarea unei proceduri de selecție",
+      "lawQuote": "numai prin aplicarea unei proceduri de selecție a acestora, care respectă cel puțin principiile transparenței, tratamentului legal, nediscriminării și utilizării eficiente a fondurilor publice",
+      "weight": 3
+    },
+    {
+      "text": "CNI primește o cotă de 4%, aplicată plăților către antreprenor și suportată național. Remunerația crește odată cu valoarea lucrărilor, fără o limită legată explicit de costurile proprii justificate.",
+      "article": "OUG: art. XVII și art. XVIII",
+      "quote": "pentru acoperirea cheltuielilor realizate de C.N.I., se prevede o cotă în cuantum de 4% din valoarea devizului",
+      "weight": 3
+    },
+    {
+      "text": "Selecția proiectelor salvate este lăsată administrației, fără criterii minime de departajare în lege și fără termen pentru aprobarea listelor de către Guvern; decizia poate întârzia sau favoriza anumite proiecte.",
+      "article": "OUG: art. I alin. (1)-(5), art. II alin. (1) și art. III",
+      "quote": "coordonatorii de reforme și/sau investiții aprobă criteriile de selecție a proiectelor prin act administrativ al conducătorului",
+      "weight": 3
+    },
+    {
+      "text": "Creșele pot intra în PNRR indiferent de execuție, fără criterii comparative ori o procedură proprie de verificare a finalizării până la 31 august 2026; înlocuirea nu garantează eligibilitatea sau respectarea termenului.",
+      "article": "Legea de aprobare: art. II alin. (1) și (3)",
+      "quote": "indiferent de stadiul fizic de execuție, pot fi preluate în Planul național de redresare și reziliență al României – componenta de împrumut",
+      "weight": 3
+    },
+    {
+      "text": "Schimbul de creșe nu precizează preluarea contractelor și regularizarea plăților deja făcute; lipsa procedurii poate produce blocaje și duble decontări, deși interdicția generală a dublei finanțări rămâne aplicabilă.",
+      "article": "Legea de aprobare: art. II alin. (1), (3) și (4)",
+      "quote": "Creșele eliminate din Planul național de redresare și reziliență al României potrivit prezentei legi se preiau în Programul guvernamental construire creșe „Sfânta Ana”",
+      "weight": 3
+    },
+    {
+      "text": "Art. 34 alin. (1¹) este deja abrogat, iar art. 193 alin. (2⁶) finanțează acum contribuția națională și TVA; aprobarea nu clarifică raportul cu aceste norme și nu echivalează sigur cu reintroducerea excepției CNI.",
+      "article": "Legea de aprobare: art. I; OUG: art. XVII-XVIII; OUG nr. 133/2021: art. 34; Lege",
+      "quote": "după alineatul (2⁵) se introduce un nou alineat, alin. (2⁶), cu următorul cuprins",
+      "lawQuote": "sumele aferente contribuției naționale necesare implementării proiectelor, inclusiv cota de până la 5% din valoarea eligibilă a acestora, precum și valoarea taxei pe valoarea adăugată",
       "weight": 2
     },
     {
-      "text": "Dă beneficiarilor doar 10 zile pentru a cere decontarea cheltuielilor la contractele denunțate, exclude facturile de avans și lasă primăriile și instituțiile expuse litigiilor cu constructorii.",
-      "article": "art. II alin. (2) și art. IV alin. (2)-(3) din OUG nr. 72/2025",
-      "quote": "Beneficiarii prevăzuți la alin. (1) și (2) pot solicita prin cereri de transfer cheltuielile angajate sau plătite, din cadrul contractelor/deciziilor/ordinelor de finanțare respective, cu excepția celor aferente facturilor de avans, în termen de 10 zile",
+      "text": "Exceptarea în bloc a creșelor «Sfânta Ana» sub 50% de la măsura bugetară a OUG nr. 87/2025 relaxează disciplina cheltuielilor fără condiții suplimentare de prioritate sau capacitate de finanțare.",
+      "article": "Legea de aprobare: art. II alin. (2)",
+      "quote": "al căror stadiu fizic de execuție este mai mic de 50%, sunt exceptate de la aplicarea prevederilor art. IV alin. (2)",
       "weight": 2
     },
     {
-      "text": "Lasă miniștrii să fixeze prin act administrativ criteriile de salvare a proiectelor suspendate, fără repere în lege și fără termen pentru memorandumuri, creând risc de selecție discreționară.",
-      "article": "art. I alin. (2) și (4) din OUG nr. 72/2025",
-      "quote": "coordonatorii de reforme și/sau investiții aprobă criteriile de selecție a proiectelor prin act administrativ al conducătorului, cu avizul Ministerului Investițiilor și Proiectelor Europene, în termen de maximum 60 de zile",
+      "text": "Menține suspendarea, deja în vigoare, a sesiunii pentru eficiența energetică a clădirilor publice până la sfârșitul lui 2026, amânând investiții care pot reduce consumul și facturile.",
+      "article": "OUG: art. XV; OUG nr. 41/2025: art. 12 alin. (6)",
+      "quote": "aprobată prin Dispoziția președintelui Administrației Fondului pentru Mediu nr. 719 din 20 octombrie 2023, se suspendă până la 31 decembrie 2026",
+      "lawQuote": "aprobată prin Dispoziția președintelui Administrației Fondului pentru Mediu nr. 719 din 20 octombrie 2023, se suspendă până la 31 decembrie 2026",
       "weight": 2
     },
     {
-      "text": "Permite includerea în buget și semnarea contractelor de finanțare pentru proiectele de transport înainte de actualizarea indicatorilor tehnico-economici, amânând această obligație până la finalizare.",
-      "article": "art. V alin. (9)-(10) din OUG nr. 72/2025",
-      "quote": "Includerea în buget și încheierea contractelor de finanțare din Programul Transport 2021-2027 pentru proiectele eligibile prevăzute la alin. (1) nu este condiționată de îndeplinirea obligațiilor prevăzute la alin.(9).",
+      "text": "Proiectele noi de reciclare nu primesc plăți în primul an și trebuie să suporte TVA. Plafoanele pentru anii doi și trei nu sunt completate de un calendar explicit pentru restul finanțării, ceea ce poate bloca investițiile.",
+      "article": "OUG: art. VII alin. (4) lit. c) și art. X alin. (2)-(4)",
+      "quote": "Pentru proiectele prevăzute la alin. (2), plățile se vor efectua începând cu cel de-al doilea an de implementare a proiectului",
       "weight": 2
     },
     {
-      "text": "Trimite la liste de proiecte din memorandumuri guvernamentale nepublicate în Monitorul Oficial pentru transferul spitalelor și al proiectelor de mediu, afectând transparența și claritatea.",
-      "article": "art. VI alin. (1) și art. VII alin. (1) din OUG nr. 72/2025",
-      "quote": "să încheie cu beneficiarii acte adiționale la contractele de finanțare ale proiectelor prevăzute la alin. (3), care se regăsesc în anexele la Memorandumul",
+      "text": "Ministerul Finanțelor poate muta credite între ministere și programe în 2025 fără criterii de prioritate stabilite în acest articol; distribuția alocărilor votate poate fi schimbată prin decizii administrative.",
+      "article": "OUG: art. XXI alin. (1)-(4)",
+      "quote": "Se autorizează Ministerul Finanțelor să efectueze, în anul 2025, redistribuiri de credite de angajament și credite bugetare",
+      "weight": 2
+    },
+    {
+      "text": "Avizele de împrumut sunt revocate imediat chiar pentru proiecte doar suspendate și fără vina beneficiarului; reluarea investiției poate necesita o nouă autorizare și poate întârzia accesul la bani.",
+      "article": "OUG: art. XX alin. (1)",
+      "quote": "și nu a fost semnată convenția de împrumut din motive neimputabile beneficiarilor, hotărârea Comisiei se revocă de îndată",
+      "weight": 2
+    },
+    {
+      "text": "În 2026, finanțările afectate de renegociere pot fi adaptate și prin notificare; articolul nu delimitează ce modificări necesită act adițional și acordul beneficiarului, ceea ce poate alimenta dispute.",
+      "article": "OUG: art. XII",
+      "quote": "sunt autorizați să încheie acte adiționale sau notificări, după caz, cu beneficiarii",
+      "weight": 2
+    },
+    {
+      "text": "Referința «până la această dată» pentru stadiul achizițiilor și transferul în primele zile ale «anului respectiv» sunt neclare; pot produce interpretări diferite ale termenelor de încetare și transfer.",
+      "article": "OUG: art. IV alin. (1) și art. IX alin. (8)",
+      "quote": "Sumele virate în contul prevăzut la alin. (7) se transferă în primele 5 zile lucrătoare ale anului respectiv",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Eliminarea art. II și art. III din legea de aprobare, pentru ca majorările de preț să rămână sub controlul Guvernului și consiliilor locale, iar transferul creșelor să aibă criterii, finanțare și reguli contra dublei finanțări.",
-    "removes": [
-      0,
-      1,
-      3,
-      4
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.8
-  },
+  "fix": null,
   "quotes": {
-    "checked": 16,
-    "verified": 16
+    "checked": 33,
+    "verified": 33,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

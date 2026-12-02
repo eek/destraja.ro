@@ -1,125 +1,107 @@
 {
   "slug": "plx-515-2026",
   "billId": "Pl-x 515/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:54:26.501Z",
-  "inputHash": "f7b7bd96878a",
-  "riskScore": 3,
-  "summary": "O lege utilă de reducere a birocrației pentru firmele mici, cu greșeli de redactare care se pot repara, nu o lege rea.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:19:22.364Z",
+  "inputHash": "71c96d6fac87",
+  "riskScore": 4,
+  "input": {
+    "textChars": 1796,
+    "memoChars": 16859,
+    "baseline": {
+      "file": "data/baseline/plx-515-2026.json",
+      "key": "6ee94fd719c2de08",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O simplificare utilă pentru firmele mici, dar cu o scutire prea largă și reguli insuficient de clare și corelate.",
   "good": [
     {
-      "text": "Firmele mici, cu cifra de afaceri sub 500.000 lei, nu mai plătesc o analiză de risc de 2.000–10.000 lei. Economia contează pentru o afacere mică.",
-      "article": "art. I (art. 5¹ alin. (1))",
-      "quote": "nu au obligația de a efectua analiza de risc la securitatea fizică în vederea adoptării măsurilor de securitate prevăzute de lege",
+      "text": "Pentru firmele eligibile care trebuie acum să facă analiza de securitate fizică, scutirea sub 500.000 lei reduce costurile și formalitățile.",
+      "article": "art. I, art. 5¹ alin. (1)",
+      "quote": "nu au obligația de a efectua analiza de risc la securitatea fizică în vederea adoptării măsurilor de securitate prevăzute de lege.",
+      "lawQuote": "planul de pază și analiza de risc la securitate fizică ori fișa de securitate, după caz, precum și modificările ulterioare ale acestora.",
       "weight": 3
     },
     {
-      "text": "Firmele care lucrează cu informații secrete sau au activități strategice rămân obligate să facă analiza, oricât de mici ar fi.",
-      "article": "art. I (art. 5¹ alin. (3))",
-      "quote": "Prevederile alin. (1) nu se aplică unităților care lucrează cu informații clasificate ori care desfășoară activități de interes strategic",
+      "text": "Unitățile care lucrează cu informații clasificate sau desfășoară activități strategice stabilite de Guvern nu primesc scutirea, păstrând obligația analizei inclusiv când au afaceri mici.",
+      "article": "art. I, art. 5¹ alin. (3)",
+      "quote": "Prevederile alin. (1) nu se aplică unităților care lucrează cu informații clasificate ori care desfășoară activități de interes strategic, stabilite prin hotărâre a Guvernului.",
       "weight": 2
     },
     {
-      "text": "Criteriul este cifra de afaceri din situațiile financiare, un număr public și ușor de verificat. Controlul nu depinde de aprecierea cuiva.",
-      "article": "art. I (art. 5¹ alin. (1))",
-      "quote": "au realizat în anul financiar anterior o cifră de afaceri anuală mai mică decât 500.000 de lei",
-      "weight": 1
-    },
-    {
-      "text": "Firma care crește peste prag primește un timp de pregătire înainte să facă analiza. Nu e sancționată pe loc.",
-      "article": "art. I (art. 5¹ alin. (2))",
-      "quote": "obligația de efectuare a analizei de risc la securitatea fizică se naște în termen de 3 luni de la data aprobării situațiilor financiare anuale",
+      "text": "Republicarea legii cu o nouă numerotare facilitează consultarea regulilor într-un singur text actualizat.",
+      "article": "art. II",
+      "quote": "va fi republicată, dându-se textelor o nouă numerotare.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Scutirea ține doar de cifra de afaceri, nu de risc. Casele de amanet, schimburile valutare sau magazinele de bijuterii mici, cu mult numerar, scapă de analiză.",
-      "article": "art. I (art. 5¹ alin. (1))",
-      "quote": "care au realizat în anul financiar anterior o cifră de afaceri anuală mai mică decât 500.000 de lei nu au obligația",
+      "text": "Cifra de afaceri a firmei nu măsoară riscul fiecărui obiectiv; scutirea poate acoperi sedii cu numerar ori bunuri valoroase, slăbind prevenirea furturilor și protecția angajaților și clienților.",
+      "article": "art. I, art. 5¹ alin. (1) și (3)",
+      "quote": "care au realizat în anul financiar anterior o cifră de afaceri anuală mai mică decât 500.000 de lei",
+      "weight": 3
+    },
+    {
+      "text": "Scutirea nu explică raportul cu planul de pază bazat pe evaluarea riscului și cu fișa de securitate deja admisă; rămâne neclar ce document întocmesc și transmit poliției firmele exceptate.",
+      "article": "art. I, art. 5¹ alin. (1), în raport cu art. 5 alin. (1), (3) și (4) în vigoare",
+      "quote": "nu au obligația de a efectua analiza de risc la securitatea fizică în vederea adoptării măsurilor de securitate prevăzute de lege.",
+      "lawQuote": "planul de pază și analiza de risc la securitate fizică ori fișa de securitate, după caz, precum și modificările ulterioare ale acestora.",
       "weight": 2
     },
     {
-      "text": "Legea spune 500.000 lei, dar expunerea de motive spune de două ori 250.000 lei. Pragul real dorit și numărul de firme scutite rămân nejustificate.",
-      "article": "art. I (art. 5¹ alin. (1))",
-      "quote": "o cifră de afaceri anuală mai mică decât 500.000 de lei",
+      "text": "Analiza poate fi amânată până la trei luni după aprobarea bilanțului anului depășirii; formularea despre nașterea obligației nu fixează clar termenul până la care analiza trebuie efectuată.",
+      "article": "art. I, art. 5¹ alin. (2)",
+      "quote": "se naște în termen de 3 luni de la data aprobării situațiilor financiare anuale aferente anului în care plafonul a fost depășit.",
       "weight": 2
     },
     {
-      "text": "Firmele nou-înființate nu au încă un an financiar încheiat, deci nu știu dacă sunt scutite sau trebuie să facă analiza.",
-      "article": "art. I (art. 5¹ alin. (1))",
-      "quote": "care au realizat în anul financiar anterior o cifră de afaceri anuală",
-      "weight": 2
-    },
-    {
-      "text": "Formula „se naște în termen de 3 luni” e neclară. Nu reiese dacă obligația apare după 3 luni sau dacă analiza trebuie terminată în 3 luni.",
-      "article": "art. I (art. 5¹ alin. (2))",
-      "quote": "obligația de efectuare a analizei de risc la securitatea fizică se naște în termen de 3 luni",
-      "weight": 2
-    },
-    {
-      "text": "Scutirea e doar pentru societăți comerciale. PFA, întreprinderile individuale și familiale, ONG-urile și cooperativele la fel de mici rămân obligate, fără motiv.",
-      "article": "art. I (art. 5¹ alin. (1))",
+      "text": "Scutirea este rezervată societăților din Legea nr. 31/1990; PFA-urile și alte forme de organizare supuse analizei nu beneficiază de ea, chiar dacă au venituri și riscuri similare.",
+      "article": "art. I, art. 5¹ alin. (1)",
       "quote": "Societățile reglementate de Legea nr. 31/1990, republicată, cu modificările și completările ulterioare",
       "weight": 2
     },
     {
-      "text": "Activitățile strategice se stabilesc prin hotărâre de Guvern, fără termen de adoptare. Până atunci, firmele strategice mici ar putea fi scutite.",
-      "article": "art. I (art. 5¹ alin. (3))",
-      "quote": "care desfășoară activități de interes strategic, stabilite prin hotărâre a Guvernului",
+      "text": "Textul aplicabil stabilește 500.000 lei, dar motivarea justifică repetat 250.000 lei; extinderea scutirii la firmele dintre aceste valori nu are fundamentarea economică invocată de inițiator.",
+      "article": "art. I, art. 5¹ alin. (1); expunerea de motive, secțiunile a), b) și e)",
+      "quote": "o cifră de afaceri anuală mai mică decât 500.000 de lei",
       "weight": 2
     },
     {
-      "text": "Nu e clar ce măsuri de pază mai trebuie să ia firma scutită, dacă analiza care le stabilea nu mai e obligatorie.",
-      "article": "art. I (art. 5¹ alin. (1))",
-      "quote": "nu au obligația de a efectua analiza de risc la securitatea fizică în vederea adoptării măsurilor de securitate prevăzute de lege",
-      "weight": 1
-    },
-    {
-      "text": "Termenul curge de la aprobarea situațiilor financiare, care poate întârzia. Firma care trece pragul devreme poate ajunge la analiză după peste un an și jumătate.",
-      "article": "art. I (art. 5¹ alin. (2))",
-      "quote": "de la data aprobării situațiilor financiare anuale aferente anului în care plafonul a fost depășit",
-      "weight": 1
-    },
-    {
-      "text": "La exact 500.000 lei firma pierde scutirea, dar termenul de 3 luni e prevăzut doar pentru „depășirea” pragului. Cazul acesta rămâne neacoperit.",
-      "article": "art. I (art. 5¹ alin. (2))",
+      "text": "Lipsesc reguli explicite pentru firmele fără an financiar anterior și pentru trecerea între regimuri; exact 500.000 lei exclude scutirea, dar termenul de trei luni privește numai depășirea plafonului.",
+      "article": "art. I, art. 5¹ alin. (1) și (2)",
       "quote": "În cazul în care, în cursul unui an financiar, unitatea depășește plafonul prevăzut la alin. (1)",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Alin. (1) vorbește de „societăți”, alin. (2) de „unitatea”, care în Legea 333/2003 are alt sens. Poate apărea confuzie la aplicare.",
-      "article": "art. I (art. 5¹ alin. (2))",
-      "quote": "unitatea depășește plafonul prevăzut la alin. (1), obligația de efectuare a analizei",
-      "weight": 1
-    },
-    {
-      "text": "Nu se spune ce se întâmplă cu firma care scade din nou sub prag, nici dacă analiza deja făcută trebuie păstrată sau actualizată.",
-      "article": "art. I (art. 5¹ alin. (1)–(2))",
-      "quote": null,
-      "weight": 1
+      "text": "Guvernul stabilește activitățile strategice fără criterii de delimitare prevăzute în proiect; această marjă largă permite diferențe insuficient justificate între firmele scutite și cele obligate.",
+      "article": "art. I, art. 5¹ alin. (3)",
+      "quote": "care desfășoară activități de interes strategic, stabilite prin hotărâre a Guvernului.",
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Rescrieți alin. (1) și (2): confirmați pragul și corectați expunerea, includeți firmele noi și PFA/II/IF/ONG, excludeți activitățile cu numerar sau valori mari și fixați un termen clar de finalizare a analizei.",
+    "text": "Rescrie art. 5¹ pentru a scuti numai obiective cu risc redus, indiferent de forma juridică, cu un prag fundamentat unitar, termene și reguli clare pentru schimbarea regimului, criterii pentru activitățile strategice și corelare cu planul de pază și fișa de securitate, rămânând riscul unor încadrări greșite ale obiectivelor.",
     "removes": [
       0,
       1,
       2,
       3,
       4,
-      6,
-      7,
-      8,
-      9,
-      10
+      5,
+      6
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
+    "levelAfter": "yellow",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

@@ -1,128 +1,212 @@
 {
   "slug": "plx-186-2026",
   "billId": "Pl-x 186/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-23T09:48:10.570Z",
-  "inputHash": "9f19a680ff10",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:29:42.292Z",
+  "inputHash": "b4d7df0baa76",
   "riskScore": 6.7,
-  "summary": "Scopuri bune de transparență și reprezentare, dar textul conține două încălcări ale Constituției și numeroase erori care ar bloca alegerile și revocarea în CSM.",
+  "input": {
+    "textChars": 30621,
+    "memoChars": 8510,
+    "baseline": {
+      "file": "data/baseline/plx-186-2026.json",
+      "key": "fab3f468ca2cb41f",
+      "articlesShown": 17,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă cu beneficii concrete de reprezentare și integritate, dar cu două conflicte constituționale și mai multe probleme independente de coerență, care cer corectarea substanțială a proiectului.",
   "good": [
     {
-      "text": "Toți judecătorii votează toți membrii judecători ai CSM, iar toți procurorii pe cei procurori, în aceeași zi, crescând reprezentativitatea Consiliului.",
-      "article": "Art. I pct. 5 (art. 11 alin. (1), (5)-(6))",
-      "quote": "Judecătorii fiecărei instanțe aleg, în adunarea generală, prin vot secret, direct și personal, membrii judecători ai Consiliului Superior al Magistraturii dintre judecătorii care și-au depus candidatura.",
+      "text": "Membrii CSM nu pot decide cariera persoanelor cu care au avut raporturi directe de subordonare în ultimii cinci ani, reducând posibilitatea favorurilor sau răzbunărilor profesionale.",
+      "article": "art. I pct. 20, art. 56¹ alin. (1)",
+      "quote": "Membrul Consiliului Superior al Magistraturii nu poate participa, direct sau indirect, la proceduri de numire, promovare, delegare, detașare, transfer sau evaluare profesională",
       "weight": 3
     },
     {
-      "text": "Obligă CSM să transmită live, să înregistreze și să publice pe site ședințele publice și să motiveze și publice toate hotărârile plenului și secțiilor.",
-      "article": "Art. I pct. 17 și 19 (art. 29 alin. (9) lit. a) și d))",
-      "quote": "ședințele publice de plen și de secții se transmit în direct, audiovideo, pe pagina de internet a Consiliului, se înregistrează și se publică pe pagina de internet a Consiliului, cu excepția deliberărilor și a audierilor în materie disciplinară;",
-      "weight": 3
+      "text": "Interdicția avantajelor din deciziile adoptate în propriul mandat și pauza de doi ani până la ocuparea unei funcții de conducere descurajează folosirea CSM pentru recompense personale.",
+      "article": "art. I pct. 20, art. 56¹ alin. (2)-(3)",
+      "quote": "nu pot ocupa funcții de conducere în cadrul instanțelor judecătorești sau parchetelor pe o perioadă de 2 ani de la încetarea mandatului.",
+      "weight": 2
     },
     {
-      "text": "Interzice membrilor CSM să decidă în cariera foștilor subordonați direcți din ultimii 5 ani și să ocupe funcții de conducere timp de 2 ani după mandat.",
-      "article": "Art. I pct. 20 (art. 56¹ alin. (1) și (3))",
-      "quote": "Judecătorii și procurorii care au exercitat un mandat de membru al Consiliului Superior al Magistraturii nu pot ocupa funcții de conducere în cadrul instanțelor judecătorești sau parchetelor pe o perioadă de 2 ani de la încetarea mandatului.",
-      "weight": 3
+      "text": "Elimină selecția preliminară teritorială: candidații eligibili ajung direct la votul național al judecătorilor sau procurorilor, lărgind competiția pentru locurile din CSM.",
+      "article": "art. I pct. 2-7, art. 8-13",
+      "quote": "Consiliul Superior al Magistraturii întocmește listele cu judecătorii și procurorii care și-au depus candidatura la funcția de membru al Consiliului Superior al Magistraturii, pe categorii de instanțe și parchete.",
+      "lawQuote": "desemnează, prin vot secret, direct și personal, câte un candidat pentru funcția de membru al Consiliului Superior al Magistraturii",
+      "weight": 2
     },
     {
-      "text": "Crește reprezentarea judecătoriilor de la 2 la 3 locuri și urmărește diversitatea geografică, limitând aleșii la unul din aceeași circumscripție de curte de apel.",
-      "article": "Art. I pct. 7 (art. 13 alin. (2) lit. e) și alin. (3))",
+      "text": "Judecătoriile primesc trei locuri în loc de două, crescând reprezentarea instanțelor apropiate de cetățeni. Totalul rămâne de nouă judecători și cinci procurori; tribunalele păstrează două locuri.",
+      "article": "art. I pct. 7, art. 13 alin. (2)",
       "quote": "3 judecători de la judecătorii, care au obținut numărul cel mai mare de voturi la nivel național;",
+      "lawQuote": "2 judecători de la judecătorii, care au obținut numărul cel mai mare de voturi la nivel național;",
       "weight": 2
     },
     {
-      "text": "Protejează independența membrilor CSM interzicând cererile de revocare legate de modul cum au votat și asigurând contestarea revocării la Înalta Curte cu suspendare automată.",
-      "article": "Art. I pct. 21 (art. 57 alin. (3) lit. b) și alin. (10))",
-      "quote": "Solicitarea este inadmisibilă atunci când vizează modul în care membrul ales și-a exercitat dreptul de vot;",
+      "text": "Orice judecător sau procuror poate contesta admiterea unei candidaturi, fără limitarea actuală la nivelul reprezentat. Publicarea soluției CSM permite verificarea tratamentului egal al candidaților.",
+      "article": "art. I pct. 1, art. 7 alin. (7)-(9)",
+      "quote": "se soluționează prin hotărâre a plenului, în termen de 7 zile de la înregistrare și se publică pe site-ul Consiliului Superior al Magistraturii.",
+      "lawQuote": "judecătorii sau procurorii de la nivelul instanțelor sau parchetelor pentru care a fost depusă candidatura.",
       "weight": 2
     },
     {
-      "text": "Acoperă interimatul și ultimul an al unui mandat vacant cu următorul candidat clasat la alegeri, evitând blocajele și cheltuielile cu alegeri parțiale.",
-      "article": "Art. I pct. 22 (art. 59 alin. (2)-(3))",
-      "quote": "Până la alegerea unui nou membru, interimatul va fi asigurat de persoana care a obținut numărul următor de voturi în cadrul alegerilor desfășurate potrivit art. 13 ori, după caz, art. 16.",
-      "weight": 1
+      "text": "Revocarea poate fi inițiată de zece adunări generale, în loc de două treimi dintre cele ale nivelului reprezentat. Sesizarea abaterilor grave devine mai accesibilă, fără a permite revocarea pentru votul exprimat.",
+      "article": "art. I pct. 21, art. 57 alin. (3) lit. a)-b)",
+      "quote": "solicitarea de revocare poate fi inițiată de un număr minim de 10 adunări generale ale judecătorilor sau procurorilor",
+      "lawQuote": "solicitarea de revocare poate fi inițiată de cel puțin două treimi din numărul adunărilor generale",
+      "weight": 2
     },
     {
-      "text": "Stabilește termene scurte de 5–7 zile și control judecătoresc definitiv la Înalta Curte pentru opozițiile și contestațiile privind candidaturile la CSM.",
-      "article": "Art. I pct. 1 (art. 7 alin. (7)-(9))",
-      "quote": "Contestația se soluționează în termen de 7 zile de la înregistrare, cu citarea părților.",
-      "weight": 1
+      "text": "Introduce o limită împotriva concentrării teritoriale a reprezentării judecătorilor și procurorilor de tribunal. Beneficiul depinde de corectarea regulilor care stabilesc înlocuitorii candidaților excluși.",
+      "article": "art. I pct. 7, art. 13 alin. (3)-(6)",
+      "quote": "dintre acești candidați, este ales ca membru al Consiliului Superior al Magistraturii judecătorul care a obținut numărul cel mai mare de voturi la nivel național.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează durata mandatelor actuale și amână noul sistem electoral până la următoarea reînnoire, protejând stabilitatea CSM împotriva înlocuirii anticipate prin schimbarea legii.",
+      "article": "art. II alin. (1)-(2)",
+      "quote": "continuă până la expirarea duratei pentru care au fost acordate, cu excepția cazurilor de încetare a mandatului prevăzute de lege.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Înlocuiește votul secret cu vot nominal și publicarea opțiunii fiecărui membru CSM, încălcând direct art. 133 alin. (5) din Constituție, care impune votul secret.",
-      "article": "Art. I pct. 16 și 18 (art. 29 alin. (4) și alin. (9) lit. c))",
+      "text": "Înlocuiește votul secret cu vot nominal pentru hotărârile care nu privesc persoane. Publicarea opțiunii fiecărui membru încalcă art. 133 alin. (5) din Constituție, care impune votul secret.",
+      "article": "art. I pct. 16 și 18, art. 29 alin. (4) și alin. (9) lit. c)",
       "quote": "Hotărârile Consiliului Superior al Magistraturii, în plen și în secții, se iau prin vot direct, nominal și se motivează, cu excepția voturilor privitoare la persoane care sunt secrete.",
+      "lawQuote": "Hotărârile Consiliului Superior al Magistraturii, în plen și în secții, se iau prin vot direct și secret și se motivează.",
       "weight": 3
     },
     {
-      "text": "Permite stabilirea prin regulament a unor mandate cu durate diferite la primele alegeri, încălcând frontal art. 133 alin. (4) din Constituție, care fixează mandatul la 6 ani.",
-      "article": "Art. II alin. (4)",
-      "quote": "durata mandatelor unor membri reprezentanți ai judecătorilor și procurorilor se stabilește în mod diferențiat, prin regulamentul de organizare a alegerilor, în vederea realizării reînnoirii periodice și etapizate",
+      "text": "Lasă regulamentului stabilirea unor mandate de durate diferite, fără criterii legale. Contrazice durata de șase ani din art. 133 alin. (4) din Constituție și permite alegerea discreționară a mandatelor scurte.",
+      "article": "art. II alin. (4)",
+      "quote": "durata mandatelor unor membri reprezentanți ai judecătorilor și procurorilor se stabilește în mod diferențiat, prin regulamentul de organizare a alegerilor",
       "weight": 3
     },
     {
-      "text": "Trimite la litere greșite și la un „alin. (3) lit. d)” inexistent și elimină departajarea la egalitate de voturi, făcând imposibilă stabilirea legală a aleșilor.",
-      "article": "Art. I pct. 7 (art. 13 alin. (4) și (6))",
+      "text": "Repartizarea locurilor contrazice art. 4, rămas nemodificat: curțile de apel primesc două locuri în loc de trei, iar judecătoriile trei în loc de două. Alegătorii sunt obligați să respecte ambele reguli incompatibile.",
+      "article": "art. I pct. 5 și 7, art. 11 alin. (7) și art. 13 alin. (2) lit. c), e)",
+      "quote": "fiecare judecător și procuror votează, cu respectarea art. 4 și 5, un număr maxim de candidați egal cu numărul membrilor Consiliului Superior al Magistraturii.",
+      "lawQuote": "3 judecători de la curțile de apel și un procuror de la parchetele de pe lângă acestea.",
+      "weight": 3
+    },
+    {
+      "text": "Regula diversității teritoriale nu permite stabilirea sigură a tuturor câștigătorilor: înlocuitorii judecătorilor sunt căutați la litere greșite, iar pentru procurori se invocă o literă inexistentă.",
+      "article": "art. I pct. 7, art. 13 alin. (3)-(6)",
       "quote": "ceilalți membri ai Consiliului Superior al Magistraturii sunt aleși conform alin. (3) lit. d) procurorul, care au obținut numărul cel mai mare de voturi la nivel național",
       "weight": 3
     },
     {
-      "text": "Modifică numărul de locuri pentru judecătorii și curți de apel fără să modifice și art. 4 din Legea nr. 305/2022, generând un conflict direct în interiorul aceleiași legi.",
-      "article": "Art. I pct. 5 și 7 (art. 11 alin. (7) și art. 13 alin. (2) lit. c) și e))",
-      "quote": "În procedura de alegere a membrilor Consiliului Superior al Magistraturii, fiecare judecător și procuror votează, cu respectarea art. 4 și 5, un număr maxim de candidați egal cu numărul membrilor Consiliului Superior al Magistraturii.",
+      "text": "Interdicția oricărui beneficiu direct sau indirect nu are termen și nu distinge avantajele personale de regulile generale. Poate împiedica pe termen nelimitat cariera foștilor membri, inclusiv prin regulamente de concurs.",
+      "article": "art. I pct. 20, art. 56¹ alin. (2)",
+      "quote": "nu poate beneficia, direct sau indirect, de efectele unei decizii referitoare la procedura de numire, promovare, delegare, detașare sau transfer adoptate de Consiliu în perioada exercitării mandatului său.",
       "weight": 3
     },
     {
-      "text": "Interzice vag foștilor membri CSM să „beneficieze, direct sau indirect” de decizii de carieră din mandatul lor, riscând să le blocheze promovarea sau transferul pe termen nelimitat.",
-      "article": "Art. I pct. 20 (art. 56¹ alin. (2))",
-      "quote": "Nicio persoană care a exercitat un mandat de membru al Consiliului Superior al Magistraturii nu poate beneficia, direct sau indirect, de efectele unei decizii referitoare la procedura de numire, promovare, delegare, detașare sau transfer",
-      "weight": 3
-    },
-    {
-      "text": "Elimină regula încetării de drept a funcțiilor de conducere pentru membrii CSM și spune vag că aceștia „pot reveni” pe funcții de execuție, slăbind regimul incompatibilităților.",
-      "article": "Art. I pct. 14 (art. 23 alin. (3))",
-      "quote": "membri aleși ai Consiliului Superior al Magistraturii care îndeplinesc o funcție de conducere în cadrul unei instanțe sau unui parchet pot reveni pe o funcție de execuție la încetarea mandatului",
+      "text": "Elimină încetarea automată a funcțiilor de conducere la intrarea în CSM și lasă neclar dacă postul se păstrează. Interdicția exercitării activității de magistrat rămâne, dar situația funcției de conducere devine ambiguă.",
+      "article": "art. I pct. 14, art. 23 alin. (3)",
+      "quote": "pot reveni pe o funcție de execuție la încetarea mandatului de membru al Consiliului Superior al Magistraturii, la instanța sau parchetul de unde provin.",
+      "lawQuote": "Funcțiile de conducere deținute de judecătorii sau procurorii aleși ca membri ai Consiliului Superior al Magistraturii încetează de drept la data publicării hotărârii Senatului în Monitorul Oficial al României, Partea I.",
       "weight": 2
     },
     {
-      "text": "Scutește membrii CSM aflați în funcție de noile reguli de conflict de interese, incompatibilități și revocare, amânând reforma cu ani de zile și creând un privilegiu nejustificat.",
-      "article": "Art. II alin. (5)-(6)",
+      "text": "Revocarea trece la plen, dar constatarea abaterii rămâne la secție, fără etapă clară. Raportorul care verifică legalitatea poate participa apoi la decizie, slăbind separarea dintre verificare și hotărâre.",
+      "article": "art. I pct. 21, art. 57 alin. (1) lit. c), alin. (3)-(6)",
+      "quote": "Raportorul desemnat de către Plen nu devine incompatibil.",
+      "lawQuote": "secția corespunzătoare a Consiliului Superior al Magistraturii a constatat, pe baza raportului întocmit de Inspecția Judiciară",
+      "weight": 2
+    },
+    {
+      "text": "Pentru reprezentanții societății civile dispare motivul expres de revocare pentru pierderea condițiilor legale de eligibilitate. Înlăturarea unui membru devenit incompatibil rămâne fără această procedură explicită.",
+      "article": "art. I pct. 21, art. 57 alin. (8)",
+      "quote": "persoana în cauză nu și-a îndeplinit sau și-a îndeplinit în mod necorespunzător, în mod grav și repetat, atribuțiile în cadrul Consiliului Superior al Magistraturii",
+      "lawQuote": "pot fi revocați din funcție în cazul în care nu mai îndeplinesc condițiile legale pentru a fi membru ales al Consiliului Superior al Magistraturii",
+      "weight": 2
+    },
+    {
+      "text": "Scutește integral membrii actuali de noile interdicții, inclusiv pentru decizii viitoare și beneficii după mandat. Regulile împotriva favorurilor nu vor proteja imediat instituția și se vor aplica diferit între generații.",
+      "article": "art. II alin. (6)",
       "quote": "Interdicțiile și incompatibilitățile instituite prin prezenta lege pentru membrii Consiliului Superior al Magistraturii nu se aplică și membrilor aflați în funcție la data intrării în vigoare a acesteia.",
       "weight": 2
     },
     {
-      "text": "Procedura de revocare se contrazice între atribuțiile secției, ale adunărilor generale și ale Plenului, care poate respinge revocarea pe raportul unui membru nedeclarat incompatibil.",
-      "article": "Art. I pct. 21 (art. 57 alin. (1) lit. c), alin. (4) și (6))",
-      "quote": "să respingă cererea de revocare în cazul în care nu sunt întrunite condițiile prevăzute de lege pentru revocarea din funcție.",
+      "text": "Completarea locurilor vacante devine nesigură: alegerile parțiale din mandatele actuale nu au reguli tranzitorii clare, iar pentru supleanții societății civile se trimite la candidaturi, nu la alegerea din Senat.",
+      "article": "art. I pct. 22, art. 59 alin. (2)-(3); art. II alin. (2)",
+      "quote": "interimatul va fi asigurat de persoana care a obținut numărul următor de voturi în cadrul alegerilor desfășurate potrivit art. 13 ori, după caz, art. 16.",
+      "lawQuote": "pentru locul rămas vacant se organizează noi alegeri, potrivit procedurii prevăzute de lege, în termen de 60 de zile de la vacantare",
       "weight": 2
     },
     {
-      "text": "Anulează votul dacă magistratul alege mai puțini candidați decât „numărul maxim”, formulare contradictorie care forțează votarea unor candidați nedoriți și favorizează listele în bloc.",
-      "article": "Art. I pct. 5 (art. 11 alin. (7)-(8))",
+      "text": "Votul național pentru alegere și revocare permite unei majorități organizate să controleze și reprezentanții nivelurilor mai mici. Locurile rezervate nu garantează susținerea reprezentantului de către propria categorie.",
+      "article": "art. I pct. 5 și 21, art. 11 alin. (5)-(7) și art. 57 alin. (3) lit. h)",
+      "quote": "hotărârea de revocare se ia cu votul majorității judecătorilor sau procurorilor în funcție, exprimat la nivel național.",
+      "lawQuote": "care reprezintă categoria de instanțe sau parchete la nivelul cărora judecătorul sau, după caz, procurorul își desfășoară activitatea.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează anularea votului pentru alegerea prea puținor candidați, deși numărul este numit maxim. Extinderea votului la toate nivelurile mărește lista obligatorie și riscul anulării unor opțiuni electorale clare.",
+      "article": "art. I pct. 5, art. 11 alin. (7)-(8)",
       "quote": "în cazul în care au fost votate mai puține ori mai multe persoane decât cele prevăzute la alin. (7), votul este nul.",
+      "lawQuote": "În cazul în care au fost votate mai puține sau mai multe persoane decât cele prevăzute la alin. (3), votul este nul.",
       "weight": 2
     },
     {
-      "text": "Creează un conflict de competență privind repetarea alegerilor viciate: art. 14 alin. (5) o dă secției corespunzătoare, iar art. 17 alin. (5) o dă Plenului CSM.",
-      "article": "Art. I pct. 8 și 12 (art. 14 alin. (5) și art. 17 alin. (5))",
-      "quote": "În cazul în care se constată încălcări ale legii în procedurile de desemnare și de alegere, Plenul Consiliului Superior al Magistraturii dispune măsurile necesare pentru înlăturarea acestora, inclusiv repetarea alegerilor",
+      "text": "La alegeri, reconvocarea fără cvorum se face în aceeași zi, în locul săptămânii următoare. Absenții au mai puțin timp să participe, iar un grup restrâns poate desfășura votarea locală.",
+      "article": "art. I pct. 5, art. 11 alin. (3)",
+      "quote": "procedează la convocarea, în cursul aceleiași zile, a unei noi adunări generale, declarând că la acea dată se va vota, indiferent de numărul celor prezenți.",
+      "lawQuote": "pentru o dată ulterioară, fixată între a 3-a și a 5-a zi lucrătoare a săptămânii următoare",
       "weight": 2
     },
     {
-      "text": "Conține greșeli de redactare: art. 10 dublează art. 9, trimite greșit la alin. (5) și omite instanțele la buletine, iar Art. II alin. (3) invocă fals creșterea locurilor pentru tribunale.",
-      "article": "Art. I pct. 4 (art. 10 alin. (3), (6)-(7)) și Art. II alin. (3)",
+      "text": "Aceleași nereguli electorale pot fi remediate de secție potrivit noului art. 14 și de plen potrivit art. 17 păstrat. Competențele contradictorii permit soluții diferite și contestarea procedurii.",
+      "article": "art. I pct. 8 și 12, art. 14 alin. (5) și art. 17 alin. (5)",
+      "quote": "secția corespunzătoare a Consiliului Superior al Magistraturii dispune măsurile necesare pentru înlăturarea acestora, inclusiv repetarea alegerilor",
+      "lawQuote": "Plenul Consiliului Superior al Magistraturii dispune măsurile necesare pentru înlăturarea acestora, inclusiv repetarea alegerilor",
+      "weight": 2
+    },
+    {
+      "text": "Alegerea conducerii are două praguri incompatibile: art. 24 alin. (1) păstrează majoritatea celor prezenți, iar noul alin. (2) cere majoritatea tuturor membrilor. Rezultatul poate fi contestat.",
+      "article": "art. I pct. 15, art. 24 alin. (2)",
+      "quote": "în prezența a cel puțin 15 membri ai Consiliului, cu votul majorității membrilor acestuia.",
+      "lawQuote": "în prezența a cel puțin 15 membri ai Consiliului Superior al Magistraturii, cu votul majorității membrilor prezenți",
+      "weight": 2
+    },
+    {
+      "text": "Pentru hotărârile rămase secrete elimină obligația expresă de a publica totalurile voturilor. Publicul pierde informația despre susținerea deciziilor privind persoane, deși totalurile nu identifică votanții.",
+      "article": "art. I pct. 18, art. 29 alin. (9) lit. c)",
+      "quote": "cu excepția hotărârilor care se iau prin vot secret, în finalul hotărârilor adoptate de plen sau secții se vor menționa numărul de voturi",
+      "lawQuote": "se vor menționa, fără a afecta secretul votului, numărul de voturi „pentru“, numărul de voturi „împotrivă“ și numărul de voturi „abținere“, după caz.",
+      "weight": 2
+    },
+    {
+      "text": "Dispare regula care încadra explicit candidații militari pe listele corespunzătoare curților de apel și tribunalelor. Integrarea lor în noile liste naționale rămâne fără precizarea existentă acum.",
+      "article": "art. I pct. 4, înlocuirea art. 10",
+      "quote": null,
+      "lawQuote": "Tribunalele militare, precum și parchetele de pe lângă acestea desemnează câte un candidat care va fi inclus pe listele prevăzute la art. 11 alin. (1) lit. c), respectiv lit. d).",
+      "weight": 2
+    },
+    {
+      "text": "Extinde revocarea conducerii de la neîndeplinirea atribuțiilor legale la cele stabilite prin regulamente. Majoritatea CSM poate astfel defini intern obligații suplimentare care justifică înlăturarea conducerii.",
+      "article": "art. I pct. 21, art. 57 alin. (7)",
+      "quote": "Revocarea din funcția de președinte sau vicepreședinte, în caz de neîndeplinire sau îndeplinire defectuosă a atribuțiilor prevăzute de lege sau de regulamente",
+      "lawQuote": "Revocarea din funcția de președinte sau vicepreședinte, în caz de neîndeplinire sau îndeplinire defectuoasă a atribuțiilor prevăzute de lege",
+      "weight": 2
+    },
+    {
+      "text": "Rămân trimiteri și formulări necorelate: publicarea listelor indică alineatul despre tipărire, revocarea invocă neclar o teză finală, iar dispoziția tranzitorie anunță locuri suplimentare la tribunale fără să le acorde.",
+      "article": "art. I pct. 4, art. 10 alin. (7); pct. 21, art. 57 alin. (6); art. II alin. (3)",
       "quote": "Începând cu același proces electoral, se aplică și dispozițiile privind majorarea normei de reprezentare a judecătorilor din cadrul judecătoriilor și tribunalelor.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 18,
-    "verified": 18
+    "checked": 26,
+    "verified": 26,
+    "lawChecked": 18,
+    "lawVerified": 18
   }
 }

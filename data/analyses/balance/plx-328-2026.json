@@ -1,164 +1,183 @@
 {
   "slug": "plx-328-2026",
   "billId": "PL-x 328/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-24T11:20:52.735Z",
-  "inputHash": "7257cc7dc36e",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:23:39.796Z",
+  "inputHash": "ed328557eaf6",
   "riskScore": 5.7,
-  "summary": "O măsură de tranziție utilă pentru facturile populației și stocurile de iarnă, dar afectată pe scară largă de delegări neconstituționale, scutiri fiscale neplafonate, sancțiuni contradictorii și erori tehnice.",
+  "input": {
+    "textChars": 41257,
+    "memoChars": 23547,
+    "baseline": "no-acts"
+  },
+  "summary": "O protecție temporară utilă pentru populație, dar cu probleme importante de predictibilitate, fiscalitate, sancțiuni și aplicare, care necesită corecții în mai multe articole.",
   "good": [
     {
-      "text": "Obligă producătorii interni să vândă gaz la 110 lei/MWh pentru populație și încălzirea centralizată, protejând gospodăriile de scumpirile bruște de pe piața internațională.",
-      "article": "art. 6 alin. (1)",
+      "text": "Clienții din afara furnizării de ultimă instanță plătesc minimul dintre contract și formula legală; furnizarea este limitată la 15 lei/MWh, iar dezechilibrele la costul efectiv, cel mult 10% din costul mediu al gazelor.",
+      "article": "art. 1 alin. (1)–(2), art. 2 alin. (1) lit. b) și art. 3",
+      "quote": "Componenta de furnizare a gazelor naturale este de maximum 15 lei/MWh.",
+      "weight": 3
+    },
+    {
+      "text": "Gazele interne alocate populației au prețul de 110 lei/MWh. Protecția include încălzirea centralizată și locuințele facturate colectiv, iar formula legală se aplică și furnizării de ultimă instanță.",
+      "article": "art. 1 alin. (1) și (3), art. 6 alin. (1) și (4)",
       "quote": "au obligația să livreze, cu prețul de 110 lei/MWh, cantitățile necesare de gaze naturale rezultate din activitatea de producție internă către furnizori și PET client direct",
       "weight": 3
     },
     {
-      "text": "Impune umplerea depozitelor de gaze la cel puțin 90% din capacitate până la iarnă, cu praguri clare de verificare în mai, iulie și septembrie, pentru siguranța aprovizionării.",
-      "article": "art. 5 alin. (1)",
-      "quote": "stocul minim va reprezenta minimum 90% din capacitatea de înmagazinare a depozitelor subterane la nivel național, conform anexei care face parte integrantă din prezenta ordonanță de urgență.",
+      "text": "Stocul minim de 90%, etapele și raportarea reduc riscul lipsei gazelor iarna. Sunt permise folosirea stocurilor vechi și depozitarea prin mandat, iar capacitatea necesară are prioritate.",
+      "article": "art. 5 și anexa pct. 5, 14–16",
+      "quote": "stocul minim va reprezenta minimum 90% din capacitatea de înmagazinare a depozitelor subterane la nivel național",
       "weight": 3
     },
     {
-      "text": "Garantează că oamenii plătesc cel mai mic preț dintre tariful din contract și formula din ordonanță, astfel încât nimeni cu un contract mai bun nu plătește în plus.",
-      "article": "art. 1 alin. (2)",
-      "quote": "Pentru clienții prevăzuți la alin. (1), cu excepția celor preluați în regim de ultimă instanță, prețul final facturat de către fiecare furnizor de gaze naturale este valoarea cea mai mică dintre:",
-      "weight": 3
-    },
-    {
-      "text": "Limitează adaosul furnizorului la cel mult 15 lei/MWh și costul dezechilibrelor la cel mult 10% din achiziție, oprind umflarea artificială a facturilor.",
-      "article": "art. 3",
-      "quote": "Componenta de furnizare a gazelor naturale este de maximum 15 lei/MWh.",
+      "text": "Gazele alocate, contractele și capacitatea de depozitare urmează clientul care schimbă furnizorul, inclusiv la trecerea în ultimă instanță; termenele de transfer ajută continuitatea aprovizionării.",
+      "article": "anexa pct. 6–9",
+      "quote": "Capacitatea rezervată și neutilizată, aferentă clienților finali care și-au schimbat furnizorul, se transferă obligatoriu noului furnizor.",
       "weight": 2
     },
     {
-      "text": "Dacă un client își schimbă furnizorul, cantitățile de gaz la 110 lei/MWh, stocurile și capacitatea rezervată se transferă noului furnizor, păstrând libertatea de alegere.",
-      "article": "Anexa pct. 6",
-      "quote": "În cazul în care clienții CC și PETCC ai unui furnizor se transferă către un alt furnizor, cantitățile de gaze naturale aferente acestora și, implicit, contractele cu producătorii pentru aceste cantități se transferă către respectivul furnizor.",
+      "text": "Contractele anterioare sunt scăzute la calculul producției disponibile, iar garanția sau plata anticipată protejează producătorii de neplată pentru livrările obligatorii.",
+      "article": "anexa pct. 4 și 9",
+      "quote": "cantitățile de gaze naturale din producția internă curentă contractată pentru vânzare de către fiecare producător, anterior intrării în vigoare a prezentei ordonanțe de urgență",
       "weight": 2
     },
     {
-      "text": "Include explicit locuințele din blocuri și cartiere rezidențiale cu contracte comune în categoria clienților casnici, ca să nu piardă protecția la preț.",
-      "article": "art. 6 alin. (4)",
-      "quote": "În categoria CC, prevăzuți la alin. (1), sunt cuprinși și CC din condominii și cartiere de tip rezidențial.",
+      "text": "Raportările, răspunderea pentru date și obligația respectării destinației gazelor permit verificarea alocărilor; ANPC și ANRE pot sancționa încălcările din competența lor.",
+      "article": "art. 8 alin. (1)–(6) și anexa pct. 1–3, 10 și 16",
+      "quote": "Producătorii de gaze naturale, furnizorii și PET client direct, sunt direct răspunzători de corectitudinea informațiilor transmise conform prevederilor pct. 1.",
       "weight": 2
     },
     {
-      "text": "Obligă cumpărătorii să respecte destinația gazului ieftin și să dea declarație pe propria răspundere, descurajând revânzarea lui în scop comercial.",
-      "article": "Anexa pct. 10",
-      "quote": "La sfârșitul perioadei de livrare, furnizorul/PET client direct completează o declarație pe propria răspundere referitoare la destinația gazelor naturale achiziționate în baza prezentei ordonanțe de urgență.",
+      "text": "Regulile speciale pentru prețul facturat și livrările obligatorii sunt limitate la un an, ceea ce restrânge durata intervenției în piață și în contracte.",
+      "article": "art. 1 alin. (1) și art. 6 alin. (1)",
+      "quote": "pentru consumul realizat în perioada 1 aprilie 2026 - 31 martie 2027",
       "weight": 2
     },
     {
-      "text": "Exclude de la vânzarea obligatorie cu 110 lei/MWh gazele deja contractate înainte de intrarea în vigoare a ordonanței, protejând stabilitatea contractelor existente.",
-      "article": "Anexa pct. 4",
-      "quote": "și cantitățile de gaze naturale din producția internă curentă contractată pentru vânzare de către fiecare producător, anterior intrării în vigoare a prezentei ordonanțe de urgență, cu livrare în perioada respectivă.",
-      "weight": 2
-    },
-    {
-      "text": "Acordă prioritate la depozitele de înmagazinare pentru stocurile populației și permite constituirea acestora flexibil, inclusiv din stocuri vechi sau prin mandat.",
-      "article": "Anexa pct. 14",
-      "quote": "Accesul la capacitatea de înmagazinare se asigură cu prioritate titularilor licențelor de furnizare a gazelor naturale și PET client direct, în limita cantităților reprezentând stocul minim",
-      "weight": 1
-    },
-    {
-      "text": "Obligă furnizorii să anunțe clienții, încă de la prima factură, ce schimbări aduce ordonanța, sporind transparența față de consumatori.",
+      "text": "Furnizorii trebuie să informeze clienții despre schimbările aduse de ordonanță, odată cu prima factură transmisă după intrarea ei în vigoare.",
       "article": "art. 9",
-      "quote": "Furnizorii de gaze naturale notifică clienții prevăzuți la art. 1, odată cu prima factură transmisă după intrarea în vigoare a prezentei ordonanțe de urgență, cu privire la modificările care decurg din aplicarea prevederilor acesteia.",
-      "weight": 1
+      "quote": "odată cu prima factură transmisă după intrarea în vigoare a prezentei ordonanțe de urgență, cu privire la modificările care decurg din aplicarea prevederilor acesteia.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite Guvernului să schimbe prețul de 110 lei/MWh prin simplă hotărâre, invocând vag „evoluția geopolitică”, fără formulă sau plafon, afectând predictibilitatea și ierarhia legilor.",
-      "article": "art. 6 alin. (2)",
-      "quote": "Prețul gazelor naturale prevăzut la alin. (1) aferent perioadei 1 aprilie 2026 - 31 martie 2027 va putea fi modificat prin hotărâre a Guvernului",
-      "weight": 3
-    },
-    {
-      "text": "Autorizează ANRE să schimbe modul de calcul din Anexă, deși Anexa face parte integrantă din ordonanță, permițând unei instituții administrative să modifice un act cu putere de lege.",
-      "article": "art. 6 alin. (7)",
+      "text": "Guvernul poate schimba prețul, iar ANRE calculul anexei cu putere de lege, fără limite suficient de precise. Delegările slăbesc predictibilitatea contractelor și controlul Parlamentului asupra regulilor esențiale.",
+      "article": "art. 6 alin. (2)–(3) și (7), art. 5 alin. (1)",
       "quote": "va actualiza modul de calcul al cantităților de gaze naturale destinate consumului CC și PET pentru perioada 1 aprilie 2026 - 31 martie 2027, astfel cum este stabilit în anexă.",
       "weight": 3
     },
     {
-      "text": "Scutește integral cantitățile din art. 6 de supraimpozitarea onshore și offshore, reducând veniturile bugetului fără nicio limită, chiar dacă Guvernul mărește ulterior prețul de 110 lei/MWh.",
-      "article": "art. 7",
-      "quote": "Cantitățile de gaze naturale prevăzute la art. 6 sunt exceptate de la aplicarea prevederilor Ordonanței Guvernului nr. 7/2013 privind instituirea impozitului asupra veniturilor suplimentare obținute ca urmare a dereglementării prețurilor din sectorul gazelor naturale",
+      "text": "Scutirile fiscale și redevența raportată la 110 lei/MWh nu au impactul bugetar cuantificat. Expunerea oferă explicații generale, fără calculul veniturilor pierdute sau al compensărilor.",
+      "article": "art. 6 alin. (6), art. 7 și expunerea de motive, secțiunea a 4-a",
+      "quote": "Cantitățile de gaze naturale prevăzute la art. 6 sunt exceptate de la aplicarea prevederilor Ordonanței Guvernului nr. 7/2013",
       "weight": 3
     },
     {
-      "text": "Două alineate se bat cap în cap: pentru firmele fără cifră de afaceri în anul anterior, alin. (3) aplică 1%-5% dintr-un an precedent, dar alin. (7) dă amenzi fixe de 1-10 milioane lei.",
-      "article": "art. 8 alin. (7)",
-      "quote": "care nu a înregistrat cifră de afaceri în anul anterior sancționării, pentru nerespectarea obligațiilor prevăzute la alin. (1) se aplică sancțiunea amenzii contravenționale cuprinsă 1.000.000 de lei la 10.000.000 de lei.",
+      "text": "Amenzile de 1–5% sau până la 10 milioane lei pot depăși gravitatea faptei; plata redusă este exclusă, iar regulile pentru firmele fără cifră de afaceri se contrazic. Prescripția este de doi ani.",
+      "article": "art. 8 alin. (1), (3)–(4) și (7)–(9)",
+      "quote": "În cazul în care contravenientul este persoană juridică nou-înființată și/sau care nu a înregistrat cifră de afaceri în anul anterior sancționării",
       "weight": 3
     },
     {
-      "text": "Nu pune un plafon numeric pe factura finală; dacă producția internă nu ajunge, prețul urcă spre piața liberă, iar producătorii-furnizori își pot include propriul „preț de transfer” fără limite.",
-      "article": "art. 2 alin. (2)",
-      "quote": "în situația în care cantitățile de gaze naturale achiziționate la Pr nu sunt suficiente la nivel zilnic și/sau lunar;",
-      "weight": 2
+      "text": "Data intrării în vigoare a sancțiunilor este necompletată: apare doar anul 2026. Momentul de la care se aplică amenzile nu este stabilit clar.",
+      "article": "art. 10",
+      "quote": "Prevederile art. 8 intră în vigoare la data\n\n2026.",
+      "weight": 3
     },
     {
-      "text": "Ajustarea facturii în luna n+1 este doar opțională („poate conține”), are sensul diferenței neclar și nu obligă furnizorii să restituie sumele încasate în plus sau să regleze clienții plecați.",
+      "text": "Prețul obligatoriu și partenerii impuși de OTS restrâng libertatea contractelor. Lipsa unei analize a costurilor și proporționalității lasă riscuri pentru producție, concurență și compatibilitatea cu dreptul UE.",
+      "article": "art. 6 alin. (1) și anexa pct. 13",
+      "quote": "primii furnizori cu cota de piață cea mai mare vor achiziționa toate cantitățile pe care producătorii cu cota de piață cea mai mică au obligația să le vândă",
+      "weight": 3
+    },
+    {
+      "text": "Factura nu are plafon numeric și poate crește prin achiziții scumpe, tarife și taxe. Nu sunt prevăzute criterii explicite pentru verificarea prudenței achizițiilor sau a prețurilor transferate între producție și furnizare.",
+      "article": "art. 1 alin. (1), art. 2 alin. (1)–(2)",
+      "quote": "prețul de transfer între activitatea de producție și activitatea de furnizare în cazul producătorilor care furnizează gaze naturale clienților finali.",
+      "weight": 3
+    },
+    {
+      "text": "Regularizarea este opțională și nu precizează clar sensul diferenței, restituirea sumelor încasate în plus sau situația clientului care schimbă furnizorul; facturile pot rămâne incorecte.",
       "article": "art. 2 alin. (3)",
-      "quote": "Componenta de achiziție pentru luna de facturare n+1 poate conține și o componentă de ajustare calculată pentru luna n+1 ca diferență între componenta de achiziție calculată și inclusă în prețul final facturat pentru luna n-1",
+      "quote": "Componenta de achiziție pentru luna de facturare n+1 poate conține și o componentă de ajustare",
+      "weight": 3
+    },
+    {
+      "text": "Formulele folosesc producția fără scăderea contractelor vechi, nu limitează explicit rezultatele negative și împart stocurile proporțional între categorii, deși art. 6 le ordonează. Ajustarea ulterioară nu rezolvă clar aceste diferențe.",
+      "article": "art. 6 alin. (1) și anexa pct. 4, 5 lit. e), 12",
+      "quote": "Defalcarea cantităților destinate înmagazinării pentru CC și PET se realizează proporțional cu ponderea consumului CC și PETCC în necesarul de consum.",
       "weight": 2
     },
     {
-      "text": "Impune amenzi uriașe (1%-5% din cifra de afaceri) cu trimitere la bloc („art. 1-6”), elimină dreptul de a plăti jumătate din minim și prelungește prescripția la 2 ani, favorizând abuzuri.",
-      "article": "art. 8 alin. (1)",
-      "quote": "Nerespectarea de către furnizorii de gaze naturale și producătorii de gaze naturale a obligațiilor prevăzute la art. 1-6 și la pct.10 din anexă constituie contravenție și se sancționează cu amendă contravențională cuprinsă între 1% și 5% din cifra de afaceri",
+      "text": "Furnizorii și CET-urile trebuie să ofere garanții fără limite precizate sau să achite gazele cu cel puțin două zile lucrătoare înaintea livrării; cerința poate bloca lichidități și îngreuna accesul firmelor mici.",
+      "article": "anexa pct. 9",
+      "quote": "sau de a plăti în avans contravaloarea gazelor naturale livrate, cu cel puțin două zile lucrătoare înainte de data începerii livrărilor.",
       "weight": 2
     },
     {
-      "text": "Deși alin. (5) declară că nu schimbă regimul acordurilor petroliere, alin. (6) cere stabilirea redevenței prin ordin în funcție de prețul de 110 lei/MWh, generând confuzie și încasări mai mici.",
-      "article": "art. 6 alin. (6)",
-      "quote": "luând în considerare prețul de vânzare al gazelor naturale de 110 lei/MWh conform alin. (1), un ordin pentru stabilirea și plata redeventei petroliere datorată de către producătorii de gaze naturale",
+      "text": "Consumul colectiv se împarte egal pe locuințe, fără raportare la consumul individual sau mărimea lor și fără excepție pentru contoare individuale; gospodăriile economicoase pot suporta consumul altora.",
+      "article": "art. 4 alin. (1)–(2)",
+      "quote": "consumul de gaze naturale se determină prin împărțirea consumului total anual al asociației de proprietari/locatari la numărul de spații locative",
       "weight": 2
     },
     {
-      "text": "Elimină libertatea de alegere a partenerilor: OTS obligă furnizorii mari să cumpere de la producătorii mici și invers, fără a defini clar pragurile de cotă de piață.",
-      "article": "Anexa pct. 13",
-      "quote": "primii furnizori cu cota de piață cea mai mare vor achiziționa toate cantitățile pe care producătorii cu cota de piață cea mai mică au obligația să le vândă, după caz, conform alocării OTS;",
+      "text": "Scutirile fiscale sunt declarate compensatorii, dar nu se demonstrează că evită supracompensarea și avantajele selective; compatibilitatea cu regulile UE privind ajutorul de stat rămâne insuficient fundamentată.",
+      "article": "art. 7 și expunerea de motive, secțiunile 2.3 și 3.4.2",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "Obligă furnizorii și centralele termice să depună garanții financiare (fără plafon legal) sau să plătească în avans cu 2 zile lucrătoare, sub amenințarea amenzii de până la 1 milion lei.",
-      "article": "Anexa pct. 9",
-      "quote": "Cumpărătorul are obligația de a constitui în favoarea producătorului o garanție financiară de plată pentru acoperirea riscului de neachitare a facturilor emise de producător sau de a plăti în avans contravaloarea gazelor naturale livrate",
+      "text": "Regimul acordurilor petroliere este declarat neschimbat, dar un ordin trebuie să stabilească redevența ținând seama de 110 lei/MWh. Nu se precizează ce regulă prevalează dacă rezultatele diferă.",
+      "article": "art. 6 alin. (5)–(6)",
+      "quote": "nu modifică și nu afectează regimul juridic, fiscal și economic stabilit prin acordurile petroliere",
       "weight": 2
     },
     {
-      "text": "Termenul de 5 zile al OTS pentru calculul stocurilor pornește greșit de la datele de la pct. 2 (participanți noi) în loc de pct. 1, deși nerespectarea pct. 5 aduce amenzi de 100.000-1.000.000 lei.",
-      "article": "Anexa pct. 5",
-      "quote": "În termen de cinci zile lucrătoare de la data primirii informațiilor complete prevăzute la pct. 2, operatorul de transport și sistem desfășoară următoarele activități:",
+      "text": "Ordonanța nu sancționează expres neconstituirea stocului de către PET client direct sau netransmiterea datelor inițiale de către operatorii de depozitare; unele obligații importante au astfel un control incomplet.",
+      "article": "art. 5, art. 8 alin. (1) și (4), anexa pct. 1 lit. d)",
+      "quote": "Nerespectarea de către furnizorii de gaze naturale și producătorii de gaze naturale a obligațiilor prevăzute la art. 1-6 și la pct.10 din anexă",
       "weight": 2
     },
     {
-      "text": "Obligarea tuturor producătorilor interni (onshore și offshore) să vândă la preț fix de 110 lei/MWh restrânge libertatea economică și poate intra în conflict cu normele UE privind piața de gaze.",
-      "article": "art. 6 alin. (1)",
-      "quote": "producătorii de gaze naturale care desfășoară atât activități de extracție onshore și/sau offshore, indiferent de data începerii acestei activități, cât și activități de vânzare a gazelor naturale au obligația să livreze, cu prețul de 110 lei/MWh",
+      "text": "Încălzirea centralizată intră în formula de preț tot anul, dar gazele pentru consumul curent la 110 lei/MWh sunt asigurate doar din noiembrie până în martie; costul apei calde poate rămâne expus vara.",
+      "article": "art. 1 alin. (1), art. 6 alin. (1) lit. b) și d), anexa pct. 5 lit. e) subpct. i",
+      "quote": "în perioada 1 noiembrie 2026 - 31 martie 2027, necesarul de gaze pentru consumul curent al PET și PET client direct",
       "weight": 2
     },
     {
-      "text": "Conține prevederi rămase fără obiect (împărțirea consumului pe apartamente, fără tranșe de preț), o regulă copiată identic la pct. 9 și pct. 11 și atribuții pentru ANPC față de distribuitori.",
-      "article": "Anexa pct. 11",
-      "quote": "În situația transferului între furnizori, respectiv între PET client direct (componenta PETCC) și furnizor a cantităților alocate în baza prezentei ordonanțe de urgență, la determinarea acestor cantități se utilizează media zilnică aferentă intervalului",
-      "weight": 1
+      "text": "Protecția nu este diferențiată după venit sau nevoie. Sprijinul suplimentar promis celor afectați de sărăcia energetică nu primește reguli, termene obligatorii ori o soluție pentru expirarea schemei.",
+      "article": "art. 1 alin. (1) și expunerea de motive, secțiunile 2.1 și 3.2",
+      "quote": null,
+      "weight": 2
     },
     {
-      "text": "Proiectul de aprobare a ordonanței a trecut tacit de Senat, fără dezbatere și fără corectarea numeroaselor erori și contradicții din text.",
-      "article": "formula de adoptare",
-      "quote": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 115 alineatul (5) teza a III-a din Constituția României, republicată.",
+      "text": "Transferul stocurilor folosește prețul din art. 6 plus tarife, fără a clarifica gazele cumpărate mai scump, costurile financiare și garanțiile existente; schimbarea furnizorului poate genera pierderi și litigii.",
+      "article": "anexa pct. 6 și 9",
+      "quote": "Costul unitar al gazelor naturale este cel prevăzut la art. 6 la care se adaugă tarifele reglementate.",
+      "weight": 2
+    },
+    {
+      "text": "Notificarea poate veni odată cu factura, fără un conținut minim despre calculul prețului și regularizări; ordonanța nu îi asigură clientului explicațiile necesare pentru verificarea sumelor.",
+      "article": "art. 9, corelat cu art. 1–2",
+      "quote": "cu privire la modificările care decurg din aplicarea prevederilor acesteia.",
+      "weight": 2
+    },
+    {
+      "text": "Anexa trimite la pct. 2 în locul datelor generale de la pct. 1 și la pct. 1 pentru livrări. Formula CMP este scrisă neclar, iar art. 1 alin. (3) denumește incomplet beneficiarii, ceea ce îngreunează aplicarea.",
+      "article": "art. 1 alin. (3), art. 2 alin. (2), anexa pct. 5 și 9",
+      "quote": "În termen de cinci zile lucrătoare de la data primirii informațiilor complete prevăzute la pct. 2",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 24,
-    "verified": 24
+    "checked": 26,
+    "verified": 24,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

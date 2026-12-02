@@ -1,9 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import type { BillAnalysis, EnrichedBill } from './types';
-import { getAllBills, getBillBySlug } from './bills';
+import type { BillAnalysis, EnrichedBill, RiskLevel } from './types';
+import { getPairwise, PAIRWISE_MODEL } from './pairwise';
+import { getAllBills, getBillBySlug, getDataSyncedAt } from './bills';
 import { getCdepAnalysis, getCdepBill, getCdepIndex, getCommittees, type CdepBill, type CdepRow } from './cdep';
 import { resolveStatus } from './bill-status';
+import { AT_CHAMBER_STAGES, daysBetween, lastProceduralStep } from './uitate';
 import { CONTENT_LICENSE, SITE_URL } from './site';
 import { todayISO } from './format';
 import { isStale, staleness } from './fresh';
@@ -61,7 +63,19 @@ export interface BillDossier extends BillSummary {
   schema_version: string;
   title_official: string;
   official_url: string;
-  status_detail: { title: string; detail: string | null; next: string | null; note: string | null; overdue: string | null; source: 'senat.ro' | 'cdep.ro' };
+  status_detail: {
+    title: string;
+    detail: string | null;
+    next: string | null;
+    note: string | null;
+    overdue: string | null;
+    source: 'senat.ro' | 'cdep.ro';
+    /** Ultimul pas procedural la Cameră (ca pe /uitate: avizele, termenele și ordinea de zi nu sunt pași), cât e acolo în dezbatere. */
+    last_step_on: string | null;
+    days_since_last_step: number | null;
+    /** Ziua în care am citit ultima dată fișa din `source` (YYYY-MM-DD). */
+    last_checked: string | null;
+  };
   analysis: {
     /** Analiza e generată cu AI: dată de citit, nu verdict juridic. */
     source_kind: 'ai_analysis';
@@ -86,6 +100,16 @@ export interface BillDossier extends BillSummary {
       eu_law: string | null;
     }[];
     corrections: number;
+    /** Comparația pe perechi, făcută cu d3-ultra: locul proiectului printre cele analizate (src/lib/pairwise.ts). Nu schimbă scorul. */
+    pairwise_comparison: {
+      method: 'pairwise';
+      model: string;
+      riskier_than_pct: number;
+      range_pct: [number, number];
+      bills_compared: number;
+      between: [string | null, string | null];
+      disagrees: 'higher' | 'lower' | null;
+    } | null;
   } | null;
   submission: {
     window: SubmissionWindow;
@@ -150,6 +174,20 @@ async function memoUrl(id: string): Promise<string | null> {
   }
 }
 
+function pairwiseComparison(slug: string | undefined, level: RiskLevel): NonNullable<BillDossier['analysis']>['pairwise_comparison'] {
+  const p = slug ? getPairwise(slug, level) : null;
+  if (!p) return null;
+  return {
+    method: 'pairwise',
+    model: PAIRWISE_MODEL,
+    riskier_than_pct: p.pct,
+    range_pct: [p.lo, p.hi],
+    bills_compared: p.total,
+    between: [p.below?.id ?? null, p.above?.id ?? null],
+    disagrees: p.disagreement,
+  };
+}
+
 function analysisOf(a: BillAnalysis | null, defaultForm: string): BillDossier['analysis'] {
   if (!a?.consensus) return null;
   const c = a.consensus;
@@ -180,6 +218,7 @@ function analysisOf(a: BillAnalysis | null, defaultForm: string): BillDossier['a
     models_completed: models.filter((m) => m.score !== null).length,
     models,
     corrections: a.corrections?.length ?? 0,
+    pairwise_comparison: pairwiseComparison(a.slug, c.riskLevel),
   };
 }
 
@@ -388,14 +427,30 @@ async function senateDossier(b: EnrichedBill, today: string): Promise<BillDossie
     title_official: b.officialTitle,
     official_url: chamber?.row.url ?? b.sheetUrl,
     status_detail: st
-      ? { title: st.title, detail: st.detail, next: st.next, note: st.note, overdue: st.overdue, source: 'cdep.ro' }
-      : { title: stage.status, detail: `Stadiul oficial la Senat: ${b.stage}`, next: null, note: null, overdue: null, source: 'senat.ro' },
+      ? { title: st.title, detail: st.detail, next: st.next, note: st.note, overdue: st.overdue, source: 'cdep.ro', ...chamberStillness(chamber!.bill, st, today) }
+      : {
+          title: stage.status,
+          detail: `Stadiul oficial la Senat: ${b.stage}`,
+          next: null,
+          note: null,
+          overdue: null,
+          source: 'senat.ro',
+          last_step_on: null,
+          days_since_last_step: null,
+          last_checked: (await getDataSyncedAt())?.slice(0, 10) ?? null,
+        },
     analysis,
     submission: { window: stage.window, how: stage.guidance, recipients, ...(stage.in_debate ? formFields(b.analysis, analysis, outdated) : NO_FORM), memo_url: stage.in_debate ? await memoUrl(b.id) : null },
     links: { page: s.url, official: chamber?.row.url ?? b.sheetUrl, senate: b.sheetUrl, chamber: chamber?.row.url ?? null },
     licence: LICENCE,
     built_at: builtAt,
   };
+}
+
+/** Câmpurile de prospețime din status_detail pentru o fișă a Camerei: ultimul pas (doar cât e la Cameră) și citirea fișei. */
+function chamberStillness(bill: CdepBill, st: ReturnType<typeof resolveStatus>, today: string) {
+  const last = AT_CHAMBER_STAGES.includes(st.stage) ? lastProceduralStep(bill.fisa.timeline, bill.inregistrat) : null;
+  return { last_step_on: last?.date ?? null, days_since_last_step: last ? daysBetween(last.date, today) : null, last_checked: bill.cititLa.slice(0, 10) };
 }
 
 // ─── Camera Deputaților ──────────────────────────────────────────────────────────────────────────────────────────
@@ -434,7 +489,7 @@ async function chamberDossier(bill: CdepBill, a: BillAnalysis | null, today: str
     schema_version: SCHEMA_VERSION,
     title_official: bill.titlu,
     official_url: bill.url,
-    status_detail: { title: st.title, detail: st.detail, next: st.next, note: st.note, overdue: st.overdue, source: 'cdep.ro' },
+    status_detail: { title: st.title, detail: st.detail, next: st.next, note: st.note, overdue: st.overdue, source: 'cdep.ro', ...chamberStillness(bill, st, today) },
     analysis,
     submission: {
       window: stage.window,

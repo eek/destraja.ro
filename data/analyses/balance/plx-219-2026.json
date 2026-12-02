@@ -1,115 +1,120 @@
 {
   "slug": "plx-219-2026",
   "billId": "Pl-x 219/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:08:14.185Z",
-  "inputHash": "4176b92840a9",
-  "riskScore": 4.7,
-  "summary": "Un scop legitim, recunoașterea pensiei țăranilor din zonele necooperativizate, compromis de o redactare neglijentă, plăți retroactive nelimitate și probe slabe.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:38:42.343Z",
+  "inputHash": "0e1cda4373d1",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 3409,
+    "memoChars": 11473,
+    "baseline": {
+      "file": "data/baseline/plx-219-2026.json",
+      "key": "17f5ef139f8a56e0",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă utilă pentru valorificarea contribuțiilor unor agricultori, dar cu mai multe defecte care fac nesigure accesul la pensie, calculul și plata restanțelor.",
   "good": [
     {
-      "text": "Permite depunerea cererii de pensie oricând și acceptă dovezi alternative (adeverință de la primărie, registrul agricol) pentru cei ale căror acte s-au pierdut după 1990.",
-      "article": "art. I pct. 3 (art. 89 alin. (6) nou)",
-      "quote": "cererea de pensionare se poate depune cu depășirea termenului 30 zile de către persoanele prevăzute la art. 46 alin. (3)",
+      "text": "Prevede recunoașterea contribuțiilor agricultorilor din zonele necooperativizate și ale membrilor familiei care au muncit în gospodărie, oferind o bază expresă pentru valorificarea lor la pensie.",
+      "article": "art. I pct. 1, art. 13 lit. d)",
+      "quote": "pentru persoanele cu gospodărie individuală din zonele necooperativizate, precum și membrilor de familie care au desfășurat activitate agricolă în gospodărie, în condițiile reglementate de Legea 5/1977",
       "weight": 3
     },
     {
-      "text": "Spune explicit că au dreptul la pensie și cei care au îndeplinit condițiile, dar nu au cerut pensia până acum.",
-      "article": "art. I pct. 2 (art. 46 alin. (3) nou)",
-      "quote": "care deși au îndeplinit condițiile privind vârsta și stagiul minim de cotizare nu și-au valorificat aceste drepturi până la data intrării în vigoare a prezentei legi",
+      "text": "Pentru persoanele care îndeplinesc condițiile speciale, permite recuperarea pensiei de la îndeplinirea condițiilor, în locul acordării numai de la cererea tardivă, cum prevede regula actuală.",
+      "article": "art. I pct. 4, art. 90 alin. (4), litera propusă",
+      "quote": "de la data îndeplinirii effective a condițiilor de vârstă și stagiu de cotizare.",
+      "lawQuote": "În situația în care cererea este înregistrată cu depășirea termenului prevăzut la art. 89 alin. (2), drepturile se acordă începând cu data înregistrării cererii.",
+      "weight": 3
+    },
+    {
+      "text": "Permite dovedirea livrărilor prin declarație pe propria răspundere, alături de acte locale, ceea ce poate ajuta solicitanții care nu mai au documentele vechi privind produsele livrate.",
+      "article": "art. I pct. 3, art. 89 alin. (6)",
+      "quote": "declarația pe propria răspundere a titularului cererii din care rezultă îndeplinirea obligației de livrare a produselor la fondul de stat potrivit Legii 5/1977.",
       "weight": 2
     },
     {
-      "text": "Trece explicit perioada de contribuție a țăranilor necooperativizați, făcută după Legea 5/1977, între perioadele care contează la pensie.",
-      "article": "art. I pct. 1 (art. 13 lit. d) nou)",
-      "quote": "perioada de contribuție la fondul de pensie și valoarea produselor stabilite anual la fondul de stat pentru persoanele cu gospodărie individuală din zonele necooperativizate",
-      "weight": 2
-    },
-    {
-      "text": "Interzice cumulul acestei pensii cu venitul minim garantat și cu alte ajutoare sociale speciale, ceea ce limitează plățile duble din bani publici.",
-      "article": "art. I pct. 2 (art. 46 alin. (4) nou)",
-      "quote": "nu poate fi cumulată cu alte forme de sprijin financiar prin care se asigură venitul minim garantat sau cu veniturile sociale stabilite prin legi speciale",
-      "weight": 2
-    },
-    {
-      "text": "Obligă Guvernul să adopte rapid normele de aplicare și modelele de adeverință și declarație, ca legea să nu rămână nefolosită.",
+      "text": "Cere norme de aplicare și modele comune de adeverință și declarație în 30 de zile, pentru pregătirea și soluționarea dosarelor după reguli unitare.",
       "article": "art. II alin. (1)",
-      "quote": "prin hotărâre a Guvernului se aprobă normele metodologice de aplicare a legii, modelul adeverinței și declarației pe propria răspundere prevăzute la art. 89 alin. 6",
+      "quote": "se aprobă normele metodologice de aplicare a legii, modelul adeverinței și declarației pe propria răspundere prevăzute la art. 89 alin. 6.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Pensia se plătește de la data la care s-au îndeplinit condițiile, fără limită în timp. Pot rezulta restanțe pe zeci de ani, cu cost mare și neestimat pentru buget.",
-      "article": "art. I pct. 4 (art. 90 alin. (4) lit. e) nou)",
-      "quote": "de la data îndeplinirii effective a condițiilor de vârstă și stagiu de cotizare",
-      "weight": 3
-    },
-    {
-      "text": "Livrarea cotelor la stat se dovedește printr-o simplă declarație a solicitantului. Asta nu arată că a plătit contribuția personală și deschide calea abuzurilor.",
-      "article": "art. I pct. 3 (art. 89 alin. (6) nou)",
-      "quote": "declarația pe propria răspundere a titularului cererii din care rezultă îndeplinirea obligației de livrare a produselor la fondul de stat potrivit Legii 5/1977",
-      "weight": 3
-    },
-    {
-      "text": "Nu spune cum se transformă cotele livrate în puncte de pensie. Calculul rămâne de facto la Guvern, prin HG, deși ar trebui stabilit prin lege.",
-      "article": "art. I pct. 1 (art. 13 lit. d) nou) și art. II alin. (1)",
-      "quote": "valoarea produselor stabilite anual la fondul de stat pentru persoanele cu gospodărie individuală din zonele necooperativizate",
-      "weight": 3
-    },
-    {
-      "text": "Nu precizează dacă stagiul minim este de 10 ani (Legea 5/1977) sau de 15 ani (Legea 360/2023). De această alegere depinde dacă legea ajută efectiv pe cineva.",
-      "article": "art. I pct. 2 (art. 46 alin. (3) nou)",
-      "quote": "care deși au îndeplinit condițiile privind vârsta și stagiul minim de cotizare nu și-au valorificat aceste drepturi",
-      "weight": 3
-    },
-    {
-      "text": "Textul trimite la „Legea 5/1997” în loc de Legea nr. 5/1977. Greșeala din chiar norma care dă dreptul îl face contestabil până la corectare.",
-      "article": "art. I pct. 2 (art. 46 alin. (3) nou)",
+      "text": "Trimiterea la Legea 5/1997, diferită de Legea 5/1977 vizată în restul proiectului, face incert cine primește pensia și afectează procedura și restanțele care depind de acest articol.",
+      "article": "art. I pct. 2–4, art. 46 alin. (3), art. 89 alin. (6) și art. 90 alin. (4)",
       "quote": "Pensia pentru limită de vârstă se cuvine și persoanelor prevăzute de Legea 5/1997",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Potrivit avizului Consiliului Legislativ, lit. d) de la art. 13 și lit. e) de la art. 90 alin. (4) există deja. Completarea le-ar suprapune peste norme în vigoare, inclusiv pensia de urmaș.",
-      "article": "art. I pct. 1 și pct. 4",
+      "text": "Adaugă încă o literă e), deși aceasta stabilește deja data pensiei de urmaș când vârsta necesară este atinsă după deces. Dublura creează incertitudine pentru aplicarea ambelor reguli.",
+      "article": "art. I pct. 4, art. 90 alin. (4)",
       "quote": "La articolul 90 alineatul 4 se completează cu lit. e) cu următorul conținut",
+      "lawQuote": "în situația pensiei de urmaș acordate persoanei care îndeplinește, ulterior decesului susținătorului, condițiile prevăzute de lege, referitoare la vârsta standard de pensionare.",
+      "weight": 3
+    },
+    {
+      "text": "Nu introduce pragul de 10 ani promis în motivare și nu derogă clar de la condițiile generale din anexa nr. 5. Persoanele care îndeplinesc numai condițiile vechi pot rămâne fără pensie.",
+      "article": "art. I pct. 2, art. 46 alin. (3)",
+      "quote": "care deși au îndeplinit condițiile privind vârsta și stagiul minim de cotizare nu și-au valorificat aceste drepturi",
+      "lawQuote": "Pensia pentru limită de vârstă se cuvine persoanelor care îndeplinesc, cumulativ, la data pensionării, condițiile privind vârsta standard de pensionare și stagiul minim de cotizare prevăzute în anexa nr. 5.",
+      "weight": 3
+    },
+    {
+      "text": "Restanțele pot acoperi perioade foarte vechi, fără limită temporală expresă sau cost estimat; raportul cu prescripția rămâne neclar, putând produce litigii și cheltuieli bugetare greu de prevăzut.",
+      "article": "art. I pct. 4, art. 90 alin. (4), litera propusă",
+      "quote": "de la data îndeplinirii effective a condițiilor de vârstă și stagiu de cotizare.",
+      "lawQuote": "În situația în care cererea este înregistrată cu depășirea termenului prevăzut la art. 89 alin. (2), drepturile se acordă începând cu data înregistrării cererii.",
+      "weight": 3
+    },
+    {
+      "text": "Interzice cumulul cu prestații sociale nedefinite, fără să precizeze ce plăți se opresc și prin ce procedură; pot fi afectate inclusiv ajutoare pentru nevoi distincte de lipsa veniturilor.",
+      "article": "art. I pct. 2, art. 46 alin. (4)",
+      "quote": "nu poate fi cumulată cu alte forme de sprijin financiar prin care se asigură venitul minim garantat sau cu veniturile sociale stabilite prin legi speciale",
       "weight": 2
     },
     {
-      "text": "Plata retroactivă se refuză celor care au mai cerut pensia înainte sau au primit ajutor social, deși au aceleași drepturi. Este un tratament inegal.",
-      "article": "art. I pct. 4 (art. 90 alin. (4) lit. e) nou)",
+      "text": "Condiționează restanțele de lipsa cererilor anterioare și a ajutoarelor sociale, fără perioadă de referință; poate dezavantaja chiar persoanele care au încercat să-și obțină drepturile.",
+      "article": "art. I pct. 4, art. 90 alin. (4), litera propusă",
       "quote": "care nu au formulat solicitări în baza legilor anterioare și nu au beneficiat de forme de sprijin financiar prin care se asigură venitul minim garantat",
       "weight": 2
     },
     {
-      "text": "Textul disponibil nu estimează nici câți oameni beneficiază, nici cât costă, deși proiectul creează cheltuieli noi și plăți retroactive.",
-      "article": "proiectul în ansamblu",
-      "quote": null,
+      "text": "Amestecă durata contribuției cu valoarea produselor și nu precizează cum se folosește această valoare în calculul existent al pensiei, ceea ce poate produce interpretări și cuantumuri diferite.",
+      "article": "art. I pct. 1, art. 13 lit. d)",
+      "quote": "perioada de contribuție la fondul de pensie și valoarea produselor stabilite anual la fondul de stat",
       "weight": 2
     },
     {
-      "text": "Legea 360/2023 (art. 137 alin. 2) și normele din HG 181/2024 tratează deja acești ani de contribuție. Proiectul dublează reglementarea în loc să rezolve doar actele pierdute.",
-      "article": "art. I pct. 1 și pct. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Termenul de 30 de zile pentru norme complexe de calcul și dovadă e nerealist, iar intrarea în vigoare la 3 zile nu lasă timp caselor de pensii.",
-      "article": "art. II",
-      "quote": "În termen de 30 zile de la intrarea în vigoare a legii, prin hotărâre a Guvernului se aprobă normele metodologice",
-      "weight": 1
-    },
-    {
-      "text": "Redactarea are greșeli („effective”, „gospodărăria”, „membrilor de familie”, „Legea 5/1977” fără „nr.”) care scad claritatea și siguranța aplicării.",
-      "article": "art. I pct. 1, 3 și 4",
+      "text": "Actele cerute nu dovedesc neapărat anii și contribuțiile fiecărui membru, iar lipsa arhivelor nu are o soluție expresă; dosarele pot fi respinse sau admise pe dovezi insuficiente.",
+      "article": "art. I pct. 3, art. 89 alin. (6)",
       "quote": "adeverință eliberată de către primăria pe raza căreia persoana solicitantă figurează sau a figurat înscrisă ca membru în gospodărăria individuală situată în zona necooperativizată",
+      "weight": 2
+    },
+    {
+      "text": "Formulele de adoptare indică majoritatea legilor ordinare, deși regimul general al pensiilor ține de legea organică; dacă se votează astfel, legea riscă să fie neconstituțională.",
+      "article": "formulele de adoptare ale Senatului și Camerei Deputaților",
+      "quote": "cu respectarea prevederilor art. 75 și art. 76 alin. (2) din Constituția României republicată.",
+      "weight": 2
+    },
+    {
+      "text": "Legea intră în vigoare înaintea termenului pentru norme și formulare; în primele 30 de zile, solicitanții și casele de pensii pot aplica diferit noua procedură.",
+      "article": "art. II alin. (1) și (2)",
+      "quote": "Prezenta lege intră în vigoare la 3 zile de la publicare în Monitorul Oficial al României",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
     "checked": 14,
-    "verified": 14
+    "verified": 14,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

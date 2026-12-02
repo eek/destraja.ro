@@ -9,6 +9,23 @@
   ],
   "versions": [
     {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L564FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.3,
+      "riskLevel": "green",
+      "plainTitle": "Primăriile mai primesc un an, până la 31 decembrie 2027, să semneze contractele «Anghel Saligny»",
+      "summaryTlDr": "Este o lege tehnică, de un singur articol, care mută un termen administrativ și nu creează obligații, taxe sau sancțiuni noi. Riscul real este politic-bugetar: prorogarea vine fără condiții, deci poate deveni prima dintr-un șir de amânări.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/10/2/se723.pdf",
@@ -44,6 +61,69 @@
     }
   ],
   "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Doar modificări de redactare: termenul pentru contractele „Anghel Saligny” rămâne prorogat până la 31.12.2027",
+      "summary": "Acum textul diferă doar prin tehnică legislativă: „prevăzut la” în loc de „prevăzut de”, titlul „Articol unic”, data adoptării completată și semnătura mutată. Fondul e identic: termenul de încheiere a contractelor de finanțare se prelungește până la 31 decembrie 2027.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Prorogarea nu e condiționată de termene intermediare; riscul unei noi amânări rămâne",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Fișa financiară poartă titlul altui act normativ, eroare de copiere",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Fișa raportează impact de -5,26 mld. lei, dar afirmă lipsa impactului negativ",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Cifrele din expunerea de motive nu se potrivesc: număr contracte și valori anuale",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Necesarul de 11,25 mld. lei nereconciliat cu cele 5,26 mld. lei din fișă",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Nu introduce obligații, taxe sau sancțiuni noi pentru cetățeni ori firme",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Formulare clară și previzibilă: termen prorogat până la 31 decembrie 2027 inclusiv",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Adoptată înainte de expirarea termenului inițial, fără probleme de retroactivitate",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "updatedAt": "2026-11-26T10:31:04.834Z"
+    },
     {
       "from": "senat",
       "to": "camera",

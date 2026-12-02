@@ -1,193 +1,154 @@
 {
   "slug": "plx-420-2026",
   "billId": "Pl-x 420/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:39:40.237Z",
-  "inputHash": "db46aa117a87",
-  "riskScore": 6.3,
-  "summary": "Are o direcție bună: se uită la faptele adultului și pune penalitățile în contul copilului. Dar definiția vagă, penalitățile fără plafon și plasamentul de urgență pentru sabotaj o fac riscantă în ansamblu.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:51:46.038Z",
+  "inputHash": "7b071452a9a8",
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 15869,
+    "memoChars": 29155,
+    "baseline": {
+      "file": "data/baseline/plx-420-2026.json",
+      "key": "4960a7e7a0ce00ad",
+      "articlesShown": 18,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă cu beneficii pentru copil, afectată de extinderea excesivă a intervențiilor și de mai multe probleme distincte privind penalitățile, transportul și administrarea banilor.",
   "good": [
     {
-      "text": "Sabotajul se judecă după fapte deliberate și repetate ale adultului, nu după emoțiile copilului. Copilul nu mai este folosit ca probă împotriva unui părinte.",
-      "article": "art. unic pct. 2 – art. 4 lit. h)",
-      "quote": "formă a violenței psihologice constând în orice acțiune deliberată și sistematică prin care un părinte ori o altă persoană împiedică, perturbă sau subminează nejustificat relația copilului",
+      "text": "Constatarea se bazează pe acțiuni deliberate, sistematice și nejustificate, fără să mai necesite ostilitatea copilului. Astfel, protecția poate interveni înainte ca acesta să manifeste asemenea reacții.",
+      "article": "art. unic pct. 2 — art. 4 lit. h)-i)",
+      "quote": "orice acțiune deliberată și sistematică prin care un părinte ori o altă persoană împiedică, perturbă sau subminează nejustificat relația copilului",
+      "lawQuote": "generează, acceptă sau folosește o situație în care copilul ajunge să manifeste reținere sau ostilitate, nejustificată sau disproporționată față de oricare dintre părinți;",
       "weight": 3
     },
     {
-      "text": "Penalitățile nu mai ajung la părintele care a făcut plângerea, ci într-un cont pe numele copilului. Astfel dispare interesul de a câștiga bani din conflict.",
-      "article": "art. unic pct. 8 – art. 20 alin. (3)",
-      "quote": "Penalitățile stabilite în temeiul alin. (2) lit. a) se consemnează integral într-un cont deschis pe numele copilului la o instituție de credit, la dispoziția exclusivă a acestuia.",
-      "weight": 3
-    },
-    {
-      "text": "Sunt protejate și relațiile reale ale copilului cu bunicii, frații sau alte persoane apropiate, nu doar relația cu părinții.",
-      "article": "art. unic pct. 2 – art. 4 lit. h)",
-      "quote": "relația copilului cu un alt părinte ori cu orice persoană față de care acesta a dezvoltat sau poate dezvolta relații stabile de atașament",
+      "text": "Relațiile existente cu bunicii, frații și alte persoane apropiate, deja protejate de lege, primesc mecanisme specifice împotriva sabotajului. Consilierea este extinsă și la persoana afectată.",
+      "article": "art. 4 lit. h)-j), art. 18 alin. (4), art. 40 alin. (4), art. 140¹ alin. (3) lit",
+      "quote": "copilului, părinților săi și, după caz, persoanei ale cărei relații cu copilul au fost sabotate",
+      "lawQuote": "Copilul are dreptul de a menține relații personale și contacte directe cu părinții, rudele, precum și cu alte persoane față de care copilul a dezvoltat legături de atașament.",
       "weight": 2
     },
     {
-      "text": "Cuvântul „nejustificat” permite apărarea părintelui care limitează contactul pentru un motiv legitim, de exemplu ca să protejeze copilul.",
-      "article": "art. unic pct. 2 – art. 4 lit. h)",
-      "quote": "un părinte ori o altă persoană împiedică, perturbă sau subminează nejustificat relația copilului cu un alt părinte",
+      "text": "Penalitățile sunt rezervate copilului, reducând avantajul financiar direct al adultului din litigiu. Instanța poate autoriza cheltuieli necesare copilului înainte de majorat și controlează retragerile.",
+      "article": "art. unic pct. 8 — art. 20 alin. (3)-(7)",
+      "quote": "instanța de tutelă poate încuviința, prin încheiere executorie, utilizarea unor sume din contul prevăzut la alin. (3) pentru cheltuieli necesare în interesul copilului.",
       "weight": 2
     },
     {
-      "text": "Ambii părinți au obligația să ducă și să aducă copilul. Niciunul nu poate refuza pe motiv că nici celălalt nu și-a respectat obligația.",
-      "article": "art. unic pct. 6 – art. 20 lit. a)",
+      "text": "Dacă trimiterea greșită de la pct. 6 este corectată, ambii părinți trebuie să asigure transportul copilului, fără să poată invoca neexecutarea celuilalt drept scuză; se pot reduce blocajele reciproce.",
+      "article": "art. unic pct. 6 — textul propus pentru art. 20 lit. a)",
       "quote": "ducerea și aducerea copilului la începutul și la sfârșitul perioadelor programului de relații personale reprezintă o obligație comună și reciprocă a ambilor părinți",
+      "lawQuote": "atunci când instanța de judecată constată existența unei situații de înstrăinare părintească, sarcina revine întotdeauna părintelui care înstrăinează;",
       "weight": 2
-    },
-    {
-      "text": "Banii din cont pot fi folosiți înainte de 18 ani pentru nevoile copilului, cu aprobarea instanței.",
-      "article": "art. unic pct. 8 – art. 20 alin. (7)",
-      "quote": "instanța de tutelă poate încuviința, prin încheiere executorie, utilizarea unor sume din contul prevăzut la alin. (3) pentru cheltuieli necesare în interesul copilului",
-      "weight": 2
-    },
-    {
-      "text": "Prezumția împotriva autorului sabotajului poate fi răsturnată cu probe. Locuința copilului nu se schimbă automat.",
-      "article": "art. unic pct. 20 – art. 140¹ alin. (2)",
-      "quote": "Sabotajul relațiilor de atașament ale copilului creează prezumția relativă că exercitarea autorității părintești de către autorul sabotajului",
-      "weight": 2
-    },
-    {
-      "text": "Când sabotajul este constatat, consilierea psihologică devine obligatorie pentru copil, pentru autor și pentru persoana afectată. Se încearcă repararea relației, nu doar sancționarea.",
-      "article": "art. unic pct. 20 – art. 140¹ alin. (3) lit. b)",
-      "quote": "consilierea psihologică a copilului, a autorului sabotajului și a persoanei ale cărei relații cu copilul au fost sabotate",
-      "weight": 2
-    },
-    {
-      "text": "La suspiciune de sabotaj, serviciile sociale trebuie să ceară o expertiză. Astfel decizia se sprijină pe o evaluare de specialitate.",
-      "article": "art. unic pct. 5 – art. 18 alin. (4)",
-      "quote": "au obligația să solicite acesteia efectuarea unei expertize",
-      "weight": 1
-    },
-    {
-      "text": "Contul se deschide direct pe baza hotărârii judecătorești. Părintele la care stă copilul nu poate bloca deschiderea lui.",
-      "article": "art. unic pct. 8 – art. 20 alin. (4)",
-      "quote": "fără a fi necesară îndeplinirea niciunei formalități privind reprezentarea legală a minorului",
-      "weight": 1
-    },
-    {
-      "text": "Procurorul și protecția copilului pot cere și ele constatarea sabotajului, nu doar părintele implicat în conflict.",
-      "article": "art. unic pct. 20 – art. 140¹ alin. (1)",
-      "quote": "la cererea procurorului sau la cererea direcției generale de asistență socială și protecția copilului, pe cale principală sau în orice litigiu pendinte",
-      "weight": 1
-    },
-    {
-      "text": "Instanța trebuie să țină cont de sabotaj atunci când stabilește programul de vizită.",
-      "article": "art. unic pct. 4 – art. 17 alin. (4)",
-      "quote": "de existența unui sabotaj al relațiilor de atașament ale copilului, în sensul art. 4 lit. h), precum și de alte aspecte relevante",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Sabotajul poate duce la scoaterea de urgență a copilului din familie, la asistent maternal sau într-un centru. Astfel se rup chiar legăturile pe care legea spune că le protejează.",
-      "article": "art. unic pct. 17 – art. 100 alin. (2)-(3)",
-      "quote": "solicitând emiterea unei ordonanțe președințiale de plasare a copilului în regim de urgență la o persoană, la o familie, la un asistent maternal sau într-un serviciu de tip rezidențial",
+      "text": "Violența psihologică poate privi și împiedicarea unei relații doar posibile cu un terț. Lipsesc criterii pentru identificarea acestuia și a atașamentului viitor, ceea ce permite contestarea unor decizii parentale legitime.",
+      "article": "art. unic pct. 2 — art. 4 lit. h)-j); art. 17 alin. (1)-(3) nemodificate",
+      "quote": "cu orice persoană față de care acesta a dezvoltat sau poate dezvolta relații stabile de atașament.",
+      "lawQuote": "precum și cu alte persoane alături de care copilul s-a bucurat de viața de familie, în măsura în care acest lucru nu contravine interesului său superior.",
       "weight": 3
     },
     {
-      "text": "La sabotaj, penalitatea devine obligatorie și ajunge la 20–30% din venitul lunar pe fiecare zi, fără plafon. În 4–5 zile poate depăși un salariu întreg.",
-      "article": "art. unic pct. 6 – art. 20 lit. a)",
-      "quote": "stabilirea penalității este obligatorie, iar limitele minime și maxime ale penalității se dublează",
+      "text": "Găzduirea obligatorie, existentă pentru părintele înstrăinat, este extinsă la terți când copilul locuiește la autor. Interesul superior și supravegherea rămân aplicabile, dar instanței i se impune această formă de contact.",
+      "article": "art. unic pct. 20 — art. 140¹ alin. (3) lit. a); art. 18 alin. (1) lit. c) și g)",
+      "quote": "stabilirea în favoarea persoanei ale cărui relații cu copilul au fost sabotate a unui program de relații personale cu copilul, care va include, în mod obligatoriu, modalitățile prevăzute de art. 18 alin. (1) lit. c) și g);",
+      "lawQuote": "stabilirea în favoarea părintelui înstrăinat a unui program de relații personale cu copilul, care va include, în mod obligatoriu, modalitățile prevăzute de art. 18 alin. (1) lit. c) și g);",
       "weight": 3
     },
     {
-      "text": "Formularea „poate dezvolta” acoperă relații care încă nu există, cu orice persoană (de exemplu un partener nou). Aproape orice refuz poate fi numit sabotaj.",
-      "article": "art. unic pct. 2 – art. 4 lit. h)",
-      "quote": "cu orice persoană față de care acesta a dezvoltat sau poate dezvolta relații stabile de atașament",
+      "text": "Un terț poate cere constatarea sabotajului și activa prezumția împotriva locuinței ori îngrijirii la autor. Relația cu terțul poate afecta și autoritatea părintească; aceasta nu se pierde automat, dar părintele trebuie să combată prezumția.",
+      "article": "art. unic pct. 9 și 20 — art. 36 alin. (7), art. 140¹ alin. (1)-(2)",
+      "quote": "la cererea persoanei ale cărei relații cu copilul au fost sabotate, în sensul art. 4 lit. j)",
+      "lawQuote": "Înstrăinarea părintească creează prezumția relativă că exercitarea autorității părintești de către părintele care înstrăinează, precum și stabilirea locuinței copilului la domiciliul acestui părinte nu sunt în interesul superior al copilului.",
       "weight": 3
     },
     {
-      "text": "Lipsește o excepție clară pentru părintele care limitează contactul din cauza violenței. Un agresor ar putea folosi legea împotriva părintelui care protejează copilul.",
-      "article": "art. unic pct. 2 – art. 4 lit. h)",
-      "quote": null,
+      "text": "Controalele la domiciliu, sprijinul poliției, îndepărtarea profesională și plasamentul urgent se extind la relații cu terți. Plasamentul cere în continuare pericol iminent, dar definiția largă crește riscul intervențiilor excesive.",
+      "article": "art. unic pct. 16-17 și 19 — art. 99, art. 100 alin. (2)-(3), art. 102",
+      "quote": "existența unei situații de pericol iminent pentru copil, cauzată de abuz, neglijare sau sabotaj al relațiilor de atașament ale copilului",
+      "lawQuote": "existența unei situații de pericol iminent pentru copil, cauzată de abuz, neglijare sau înstrăinare părintească",
       "weight": 3
     },
     {
-      "text": "Minimul fix de 300 lei, respectiv 600 lei pe zi, nu ține cont de venit. Penalitatea poate sărăci casa în care trăiește chiar copilul, iar banii lui rămân blocați până la 18 ani.",
-      "article": "art. unic pct. 6 – art. 20 lit. a)",
-      "quote": "penalitatea se poate stabili între 10% și 15% din venitul net lunar al celui obligat la plata acesteia, dar nu mai puțin de 300 lei",
+      "text": "Pct. 6 modifică o literă inexistentă: art. 20 alin. (1) nu are litere. Penalitățile sunt la alin. (2) lit. a), care riscă să rămână cu vechea terminologie și fără noua regulă de transport.",
+      "article": "art. unic pct. 6 și 8 — art. 20",
+      "quote": "La articolul 20, alineatul (1) litera a) se modifică și va avea următorul conținut:",
+      "lawQuote": "în cazul în care instanța constată existența unei situații de înstrăinare părintească, stabilirea penalității este obligatorie, iar limitele minime și maxime ale penalității se dublează;",
       "weight": 3
     },
     {
-      "text": "Termenii „sistematic” și „nejustificat” nu au criterii, de exemplu câte fapte sau în ce interval. Fiecare judecător îi poate interpreta diferit.",
-      "article": "art. unic pct. 2 – art. 4 lit. h) și i)",
-      "quote": "părintele sau persoana care săvârșește în mod deliberat și sistematic acțiunile prevăzute la lit. h)",
+      "text": "Dispare prevederea expresă privind garanția reală sau personală pentru predarea și înapoierea copilului. Alin. (1) permite încă garanții, iar depunerea pașaportului rămâne, dar instrumentul concret este slăbit.",
+      "article": "art. unic pct. 7 — abrogarea art. 20 alin. (2) lit. b)",
+      "quote": "La articolul 20 alineatul (2), litera b) se abrogă",
+      "lawQuote": "depunerea unei garanții reale sau personale de către părintele sau persoana de la care urmează să fie preluat copilul, în vederea menținerii relațiilor personale sau, după caz, la încetarea programului de vizitare;",
       "weight": 2
     },
     {
-      "text": "Definiția vagă, combinată cu prezumția împotriva autorului, poate muta locuința copilului. Părintele acuzat trebuie să dovedească el că nu a făcut sabotaj.",
-      "article": "art. unic pct. 20 – art. 140¹ alin. (2)",
-      "quote": "stabilirea locuinței copilului la domiciliul sau în îngrijirea ori sub supravegherea acestuia nu sunt în interesul superior al copilului",
-      "weight": 2
-    },
-    {
-      "text": "Sabotajul devine motiv pentru a da autoritatea părintească unui singur părinte, cu aceeași definiție neclară.",
-      "article": "art. unic pct. 9 – art. 36 alin. (7)",
-      "quote": "violența față de copil sau față de celălalt părinte, sabotajul relațiilor de atașament ale copilului, în sensul art. 4 lit. h)",
-      "weight": 2
-    },
-    {
-      "text": "Poliția primește sarcina neclară de a „preveni sabotajul”, iar asistenții sociali pot intra în casă. Asta deschide calea unor intervenții abuzive în conflictele de familie.",
-      "article": "art. unic pct. 16 – art. 99",
-      "quote": "pentru prevenirea sabotajului relațiilor de atașament ale copilului, organele de poliție au obligația să sprijine reprezentanții direcției generale",
-      "weight": 2
-    },
-    {
-      "text": "Profesorii, medicii și alți angajați sunt obligați să raporteze orice bănuială de sabotaj. Ei ajung prinși în certurile de custodie, iar serviciile sociale se aglomerează.",
-      "article": "art. unic pct. 13 și 15 – art. 89 alin. (3), art. 96 alin. (1)",
-      "quote": "are suspiciuni în legătură cu existența unei situații de abuz, de neglijare sau de sabotaj al relațiilor de atașament ale copilului este obligată să sesizeze",
-      "weight": 2
-    },
-    {
-      "text": "Angajatorii trebuie să sesizeze procurorii pentru sabotaj, deși sabotajul nu este infracțiune. Obligația este incoerentă.",
-      "article": "art. unic pct. 19 – art. 102",
-      "quote": "angajatorii au obligația să sesizeze de îndată organele de urmărire penală și să dispună îndepărtarea persoanei respective de copiii aflați în grija sa",
-      "weight": 2
-    },
-    {
-      "text": "Orice operațiune în contul copilului cere hotărâre judecătorească. Nu se spune la ce bancă se deschide, cine plătește comisioanele și cum rămâne unic dacă există mai multe hotărâri.",
-      "article": "art. unic pct. 8 – art. 20 alin. (4)-(5)",
+      "text": "Nu se stabilește cine alege banca, verifică unicitatea contului și transmite hotărârile sau cum se gestionează virările, dobânzile și comisioanele. Cerința aprobării oricărei operațiuni poate bloca inclusiv alimentarea contului.",
+      "article": "art. unic pct. 8 — art. 20 alin. (3)-(5)",
       "quote": "Orice operațiune ulterioară asupra contului se realizează exclusiv în baza încheierilor executorii emise de instanța de tutelă competentă.",
       "weight": 2
     },
     {
-      "text": "Banii devin accesibili doar cu 18 ani împliniți și capacitate deplină, ambele condiții. Expresia „dacă instanța nu dispune altfel” poate prelungi blocarea și după majorat.",
-      "article": "art. unic pct. 8 – art. 20 alin. (6)",
-      "quote": "Sumele devin accesibile titularului, de drept, la data împlinirii vârstei de 18 ani și dobândirii capacității depline de exercițiu, dacă instanța de tutelă nu dispune altfel",
+      "text": "Accesul la 18 ani este declarat automat, dar orice operațiune cere instanță, care poate dispune și altfel. Nu se clarifică durata unei blocări după majorat sau accesul celui care dobândește capacitate deplină înainte de 18 ani.",
+      "article": "art. unic pct. 8 — art. 20 alin. (4) și (6)",
+      "quote": "Sumele devin accesibile titularului, de drept, la data împlinirii vârstei de 18 ani și dobândirii capacității depline de exercițiu, dacă instanța de tutelă nu dispune altfel, pentru motive temeinice și în interesul copilului.",
       "weight": 2
     },
     {
-      "text": "Pct. 6 modifică art. 20 alin. (1) lit. a), dar pct. 8 trimite la alin. (2) lit. a). Trimiterea greșită poate bloca aplicarea mecanismului contului.",
-      "article": "art. unic pct. 6 și 8 – art. 20",
-      "quote": "Penalitățile stabilite în temeiul alin. (2) lit. a) se consemnează integral",
+      "text": "Alin. (3) vizează toate penalitățile, dar alin. (5) numai hotărârile privind sabotajul. Nu se clarifică raportul cu penalitățile din art. 906 CPC, cine cere executarea în folosul copilului și regimul sumelor deja stabilite.",
+      "article": "art. unic pct. 6 și 8 — art. 20 alin. (3)-(5)",
+      "quote": "se alimentează cumulativ din toate sumele rezultate din hotărârile judecătorești privind sabotajul relațiilor de atașament ale aceluiași copil.",
       "weight": 2
     },
     {
-      "text": "Comitetul ONU a cerut renunțarea la acest concept, conform expunerii de motive. Proiectul doar îl redenumește și îl lărgește, așa că riscul de abuz în procesele de custodie rămâne.",
-      "article": "expunerea de motive; art. unic pct. 2",
-      "quote": null,
+      "text": "Dacă trimiterea este corectată, simpla nerespectare înlocuiește refuzul ca temei al penalităților, fără clarificarea impedimentelor obiective. Procentele zilnice, pragul de 300 lei și dublarea obligatorie există deja.",
+      "article": "art. unic pct. 6 — textul propus pentru art. 20 lit. a)",
+      "quote": "penalități pe ziua de întârziere impuse persoanei care nu respectă dispozițiile privitoare la stabilirea locuinței copilului sau la programul de menținere a relațiilor personale ale copilului;",
+      "lawQuote": "penalități pe ziua de întârziere impuse persoanei care refuză punerea în aplicare sau respectarea dispozițiilor privitoare la stabilirea locuinței copilului sau a programului de menținere a relațiilor personale ale copilului;",
       "weight": 2
     },
     {
-      "text": "Se abrogă art. 20 alin. (2) lit. b), dar textul nu arată ce prevedea. Efectul eliminării nu poate fi evaluat.",
-      "article": "art. unic pct. 7",
-      "quote": "La articolul 20 alineatul (2), litera b) se abrogă",
-      "weight": 1
+      "text": "Dispare stabilirea de către instanță a celui care transportă copilul. Obligația devine comună părinților, fără repartizarea drumurilor și costurilor, excepții pentru impedimente sau reguli pentru terții care primesc copilul.",
+      "article": "art. unic pct. 5-6 — art. 18 alin. (3¹) lit. a) și textul propus pentru art. 20 ",
+      "quote": "niciun părinte neputând invoca neexecutarea obligației celuilalt pentru a justifica propria neexecutare;",
+      "lawQuote": "stabilește dacă sarcina de a duce și a aduce copilul la începutul și, respectiv, la sfârșitul perioadelor programului de relații personale îi revine părintelui sau persoanei în favoarea căreia se stabilește programul de relații personale",
+      "weight": 2
     },
     {
-      "text": "Textul are greșeli de redactare: „exploatații”, „sitizeze”, „ale cărui”. Formula introductivă spune doar „se modifică”, deși proiectul adaugă și alineate noi.",
-      "article": "art. unic pct. 3, 10, 11, 20; partea introductivă",
-      "quote": "serviciul public de asistență socială este obligat să sitizeze în termen de 24 de ore direcția generală",
+      "text": "Cerința acțiunilor sistematice poate lăsa în afara mecanismului un act izolat foarte grav sau acceptarea deliberată a ostilității, prevăzută expres acum. Protecția generală împotriva abuzului rămâne aplicabilă.",
+      "article": "art. unic pct. 2 — art. 4 lit. h)-i)",
+      "quote": "părintele sau persoana care săvârșește în mod deliberat și sistematic acțiunile prevăzute la lit. h);",
+      "lawQuote": "în mod intenționat, urmărit sau asumat și apropriat, generează, acceptă sau folosește o situație",
+      "weight": 2
+    },
+    {
+      "text": "Extinderea consilierii, expertizelor și intervențiilor, plus aprobările judiciare pentru cont, mărește sarcinile serviciilor și instanțelor. Lipsesc resursele și o perioadă de pregătire, cu risc de întârzieri și aplicare inegală.",
+      "article": "art. unic pct. 5, 8, 13-17 și 20",
+      "quote": "au obligația să solicite acesteia efectuarea unei expertize.",
+      "lawQuote": "au obligația să solicite acesteia efectuarea unei expertize.",
+      "weight": 2
+    },
+    {
+      "text": "Redactarea introduce greșeli precum «sitizeze» și «exploatații» și formule gramaticale defectuoase. Ele trebuie corectate pentru claritate, fără a fi confundate cu problemele de fond.",
+      "article": "art. unic pct. 3, 5, 10-11 și 20",
+      "quote": "serviciul public de asistență socială este obligat să sitizeze în termen de 24 de ore",
+      "lawQuote": "serviciul public de asistență socială este obligat să sesizeze în termen de 24 de ore",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 28,
-    "verified": 27
+    "checked": 18,
+    "verified": 18,
+    "lawChecked": 14,
+    "lawVerified": 14
   }
 }

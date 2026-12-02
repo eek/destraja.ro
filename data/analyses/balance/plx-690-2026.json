@@ -1,145 +1,114 @@
 {
   "slug": "plx-690-2026",
   "billId": "PL-x 690/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:12:41.047Z",
-  "inputHash": "c898d65bcecb",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:19:47.589Z",
+  "inputHash": "d275c6291e62",
   "riskScore": 4.3,
-  "summary": "O lege de organizare internă a Guvernului care adaugă funcții politice fără plafon și fără cost estimat și slăbește profesionalizarea înalților funcționari; câștigurile sunt puține și mărunte.",
+  "input": {
+    "textChars": 12031,
+    "memoChars": 13988,
+    "baseline": {
+      "file": "data/baseline/plx-690-2026.json",
+      "key": "b06667ace37bcc4a",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "Legea aprobă o reorganizare deja aplicată prin OUG, cu limite bugetare utile, dar cu posturi suplimentare fără costuri calculate și excepții discutabile pentru înalții funcționari.",
   "good": [
     {
-      "text": "Costurile noilor structuri trebuie acoperite din bugetele deja aprobate, nu din bani noi. Limitează, cel puțin formal, cheltuielile suplimentare.",
+      "text": "Cheltuielile reorganizării trebuie acoperite în limita sumelor deja aprobate în bugete; această regulă limitează creșterea cheltuielilor autorizată prin ordonanță.",
       "article": "art. 6 alin. (3)",
       "quote": "Cheltuielile rezultate din aplicarea prezentei ordonanțe de urgență se asigură în limita creditelor bugetare și de angajament aprobate potrivit legii pentru ordonatorii principali de credite implicați.",
       "weight": 2
     },
     {
-      "text": "Persoanele numite temporar în funcții de înalt funcționar sunt obligate să absolve formarea INA într-un an. Introduce o cerință minimă de pregătire.",
-      "article": "art. 7 pct. 4 (art. 509 alin. (3⁴) Cod administrativ)",
-      "quote": "Persoanele prevăzute la alin. (3) au obligația de a prezenta dovada absolvirii programelor de formare specializată prevăzute la art. 395 alin. (1) în termen de maximum un an",
+      "text": "Persoanele numite temporar în funcții înalte trebuie să dovedească absolvirea formării în maximum un an; condițiile existente de studii, vechime, competențe și notificarea ANFP rămân aplicabile.",
+      "article": "art. 7 pct. 4 și art. 9; art. 509 alin. (2)–(3³) din Codul administrativ",
+      "quote": "Persoanele prevăzute la alin. (3) au obligația de a prezenta dovada absolvirii programelor de formare specializată prevăzute la art. 395 alin. (1)",
+      "lawQuote": "inclusiv de personalul prevăzut la art. 382 lit. c), h) și i), care îndeplinesc condițiile prevăzute la alin. (2), cu notificare prealabilă a Agenției Naționale a Funcționarilor Publici,",
       "weight": 2
     },
     {
-      "text": "Indemnizația vicepremierului se plătește o singură dată, de la minister, iar aparatul său de la SGG. Sursele sunt separate clar și se evită plata dublă.",
-      "article": "art. 1 alin. (6)",
-      "quote": "Indemnizația aferentă funcției de membru al Guvernului și cheltuielile cabinetului organizat în cadrul ministerului pe care îl conduce se asigură prin bugetul ministerului respectiv, în condițiile legii.",
+      "text": "Organizarea formării include comisii de concurs și de soluționare a contestațiilor, tematică, calendar și tarif; candidații beneficiază astfel de o procedură de selecție și de posibilitatea contestării.",
+      "article": "art. 8",
+      "quote": "numărul comisiilor de concurs și al comisiilor de soluționare a contestațiilor, componența nominală a acestora, tematica pentru concurs, calendarul de desfășurare a concursului, tariful",
+      "weight": 2
+    },
+    {
+      "text": "Finanțarea structurilor este atribuită explicit bugetului SGG sau ministerelor, iar adaptarea bugetelor revine Ministerului Finanțelor; este clar cine trebuie să asigure plățile necesare funcționării.",
+      "article": "art. 1 alin. (6), art. 2 alin. (4), art. 3 alin. (4) și art. 6 alin. (1)–(2)",
+      "quote": "Cheltuielile necesare desfășurării activității aparatului propriu de lucru și a cabinetului prevăzute la alin. (4) și (5) se asigură de la bugetul de stat, prin bugetul Secretariatului General al Guvernului.",
+      "weight": 2
+    },
+    {
+      "text": "Numirea secretarilor de stat ai miniștrilor delegați necesită avizul ministrului de resort, iar actele Guvernului din domeniul lor se semnează împreună; ministrul de resort rămâne implicat în decizii.",
+      "article": "art. 2 alin. (3), art. 3 alin. (3) și art. 4 alin. (2)",
+      "quote": null,
       "weight": 1
     },
     {
-      "text": "Se spune clar cine coordonează Autoritatea pentru Digitalizarea României. Știm cine răspunde pentru digitalizare.",
-      "article": "art. 2 alin. (5)",
-      "quote": "Autoritatea pentru Digitalizarea României, instituție publică cu personalitate juridică în subordinea Ministerului Economiei, Digitalizării, Antreprenoriatului și Turismului, se află în coordonarea ministrului delegat pentru digitalizare și inteligență artificială.",
-      "weight": 1
-    },
-    {
-      "text": "Actele de aplicare (hotărârile de organizare și regulile programelor INA) au un termen de 30 de zile. Se reduce perioada de incertitudine.",
-      "article": "art. 5 și art. 8",
-      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei ordonanțe de urgență, președintele Institutului Național de Administrație propune spre adoptare",
-      "weight": 1
-    },
-    {
-      "text": "Miniștrii delegați semnează actele împreună cu ministrul de resort. Răspunderea rămâne comună, iar un singur om nu decide singur.",
-      "article": "art. 4 alin. (2)",
-      "quote": "Miniștrii delegați inițiază și avizează proiecte de acte normative și contrăsemnează actele normative adoptate de Guvern, potrivit legii, corespunzător domeniilor pentru care au fost învestiți, împreună cu ministrul de resort.",
+      "text": "Se păstrează delegarea prin ordin a atribuțiilor viceprim-ministrului temporar indisponibil către secretarii și consilierii de stat din aparatul propriu, ceea ce permite continuarea activității.",
+      "article": "art. 7 pct. 2; art. 21 alin. (3) din Codul administrativ",
+      "quote": "În situațiile în care nu își poate îndeplini temporar atribuțiile, cu excepția situațiilor prevăzute la art. 46, viceprim-ministrul poate delega, prin ordin,",
+      "lawQuote": "viceprim-ministrul poate delega, prin ordin, atribuțiile stabilite prin decizie a prim-ministrului secretarilor de stat sau, după caz, consilierilor de stat din aparatul propriu de lucru.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Fiecare ministru delegat primește 2 secretari de stat peste limita legală. Sunt 4 posturi politice în plus, care ocolesc expres plafonul din lege.",
-      "article": "art. 2 alin. (3) și art. 3 alin. (3)",
-      "quote": "este ajutat de doi secretari de stat, numiți și eliberați din funcție prin decizie a prim-ministrului, la propunerea ministrului delegat, cu avizul ministrului educației și cercetării, suplimentar fata de numărul reglementat conform legii.",
+      "text": "Sunt prevăzuți șase secretari de stat, un consilier și cabinete, iar art. 20 păstrează numărul deschis la SGG. Lipsesc costurile estimate și fișa financiară; finanțarea poate restrânge banii altor activități.",
+      "article": "art. 1 alin. (4)–(6), art. 2–3, art. 6 și art. 7 pct. 1; secțiunea a 4-a a expun",
+      "quote": "doi secretari de stat, numiți și eliberați din funcție prin decizie a prim-ministrului, la propunerea ministrului delegat, cu avizul ministrului educației și cercetării, suplimentar fata de numărul reglementat conform legii.",
+      "lawQuote": "Secretarul general al Guvernului este ajutat de unul sau mai mulți secretari generali adjuncți, care au rangul de secretar de stat",
       "weight": 3
     },
     {
-      "text": "Vicepremierul, deja ministru de interne, primește un al doilea aparat: un consilier de stat, 2 secretari de stat și 3 posturi de cabinet, separat de cel al ministerului.",
-      "article": "art. 1 alin. (4)-(5)",
-      "quote": "formată dintr-un consilier de stat și 2 secretari de stat, numiți și eliberați din funcție prin decizie a prim-ministrului, la propunerea viceprim-ministrului.",
+      "text": "Aprobarea păstrează accesul la formare pentru anumite persoane fără experiență de funcționar public, după numirea temporară, și numiri în alte instituții; această cale poate favoriza persoanele deja selectate de conducere.",
+      "article": "art. 7 pct. 3–4",
+      "quote": "poate participa și personalul prevăzut la art. 382 lit. c), h) și i) căruia i s-a dispus exercitarea cu caracter temporar a unei funcții publice din categoria înalților funcționari publici,",
+      "lawQuote": "La programele prevăzute la alin. (1) pot participa doar persoane care au calitatea de funcționar public la data începerii acestora sau care au avut această calitate pentru cel puțin un an.",
       "weight": 3
     },
     {
-      "text": "La SGG pot fi numiți oricâți secretari de stat și adjuncți. Nu există nicio limită, iar premierul poate crea posturi politice după voie.",
-      "article": "art. 7 pct. 1 (art. 20 alin. (2) Cod administrativ)",
-      "quote": "precum și, după caz, de unul sau mai mulți secretari de stat, numiți, respectiv eliberați din funcție prin decizie a prim-ministrului.",
-      "weight": 3
-    },
-    {
-      "text": "Persoane numite temporar, prin decizie a premierului, pot intra în corpul înalților funcționari prin formarea INA, fără cariera și concursul obișnuite.",
-      "article": "art. 7 pct. 3 (art. 395 alin. (3) Cod administrativ)",
-      "quote": "poate participa și personalul prevăzut la art. 382 lit. c), h) și i) căruia i s-a dispus exercitarea cu caracter temporar a unei funcții publice din categoria înalților funcționari publici",
-      "weight": 3
-    },
-    {
-      "text": "Proiectul nu estimează nicio sumă pentru cele 7 posturi noi de conducere și cabinetele lor, dar autorizează Finanțele să mute bani între bugete.",
-      "article": "art. 6 alin. (1)",
-      "quote": "Se autorizează Ministerul Finanțelor să introducă modificările în structura bugetului de stat și în volumul și structura bugetelor ordonatorilor principali de credite pentru anul 2026",
+      "text": "Termenul pentru absolvirea formării începe fie la exercitarea funcției, fie la publicarea numirii; lipsesc consecința expresă a neabsolvirii și regula pentru numiri succesive, ceea ce poate permite amânarea obligației.",
+      "article": "art. 7 pct. 4 și art. 9",
+      "quote": "în termen de maximum un an de la data exercitării cu caracter temporar a unei funcții din categoria înalților funcționari publici.",
       "weight": 2
     },
     {
-      "text": "Șeful SGG și adjuncții pot fi politicieni sau funcționari de carieră „după caz”. Nu există niciun criteriu, așa că premierul alege singur.",
-      "article": "art. 7 pct. 1 (art. 20 alin. (1)-(2) Cod administrativ)",
-      "quote": "condus de secretarul general al Guvernului, care are rangul de ministru sau, după caz, calitatea de înalt funcționar public, și este numit prin decizie a prim-ministrului",
+      "text": "Urgența reorganizării nu explică necesitatea imediată a derogărilor pentru înalții funcționari; această lacună fragilizează justificarea constituțională a OUG și folosirea excepției de la consultarea publică obișnuită.",
+      "article": "preambulul OUG și art. 7 pct. 3–4; secțiunea 7.1 a expunerii de motive",
+      "quote": "elementele prezentate vizează interesul public și constituie o situație extraordinară a cărei reglementare nu poate fi amânată",
       "weight": 2
     },
     {
-      "text": "Cei numiți temporar pot conduce un an fără pregătire. Nu se spune ce se întâmplă dacă nu prezintă dovada, deci obligația poate rămâne fără efect.",
-      "article": "art. 7 pct. 4 (art. 509 alin. (3⁴) Cod administrativ)",
-      "quote": "în termen de maximum un an de la data exercitării cu caracter temporar a unei funcții din categoria înalților funcționari publici",
+      "text": "Atribuțiile de coordonare sunt largi sau lăsate unor acte ulterioare; dubla coordonare a ADR și semnarea comună pot bloca decizii. Termenul de 30 de zile cere doar propunerea actelor, fără termen pentru adoptare.",
+      "article": "art. 1 alin. (2)–(3), art. 2–5",
+      "quote": "Delimitarea atribuțiilor miniștrilor delegați față de cele ale miniștrilor de resort, precum și structurile și instituțiile prin care se exercită aceste atribuții se stabilese prin hotărârile Guvernului prevăzute la art. 5.",
       "weight": 2
     },
     {
-      "text": "Cei numiți temporar pot fi mutați să conducă și în alte instituții decât a lor. Crește puterea discreționară de a plasa oameni în funcții-cheie.",
-      "article": "art. 7 pct. 4 (art. 509 alin. (3⁴) teza a II-a)",
-      "quote": "Pentru aceste persoane poate fi dispusă exercitarea temporară a funcției și în cadrul altor autorități sau instituții publice decât autoritatea sau instituția publică în cadrul căreia își desfășoară activitatea, în condițiile legii.",
+      "text": "Proiectul finanțează cabinetele miniștrilor delegați fără să fixeze limita de trei posturi anunțată în motivare; acea limită nu devine obligatorie prin simpla ei menționare în motivare.",
+      "article": "art. 2 alin. (4) și art. 3 alin. (4)",
+      "quote": "Cheltuielile necesare desfășurării activității ministrului delegat pentru învățământ preuniversitar, a secretarilor de stat și a cabinetului acestuia",
       "weight": 2
     },
     {
-      "text": "Ministrul de interne coordonează tot aparatul Guvernului, fără o listă de instituții. Atribuțiile reale depind doar de o decizie a premierului.",
-      "article": "art. 1 alin. (2)-(3)",
-      "quote": "Viceprim-ministrul, ministrul afacerilor interne coordonează instituțiile publice și structurile din cadrul aparatului de lucru al Guvernului.",
-      "weight": 2
-    },
-    {
-      "text": "Justificarea urgenței e generală, aplicarea programului de guvernare. Modificarea pe calea OUG a regulilor pentru înalții funcționari riscă să fie neconstituțională.",
-      "article": "preambul; art. 115 alin. (4) Constituție",
-      "quote": "elemente care vîzează interesul public și constituie situații de urgență și extraordinare",
-      "weight": 2
-    },
-    {
-      "text": "Împărțirea atribuțiilor între miniștrii delegați și miniștrii de resort se amână pentru hotărâri ulterioare. Până atunci pot apărea suprapuneri și blocaje.",
-      "article": "art. 4 alin. (3)",
-      "quote": "Delimitarea atribuțiilor miniștrilor delegați față de cele ale miniștrilor de resort, precum și structurile și instituțiile prin care se exercită aceste atribuții",
-      "weight": 1
-    },
-    {
-      "text": "Vicepremierul își poate delega atribuțiile, prin ordin, unor oameni numiți politic în aparatul său. Puterea ajunge la persoane fără legitimitate proprie.",
-      "article": "art. 7 pct. 2 (art. 21 alin. (3) Cod administrativ)",
-      "quote": "decizie a prim-ministrului secretarilor de stat sau, după caz, consilierilor de stat din aparatul propriu de lucru.",
-      "weight": 1
-    },
-    {
-      "text": "Art. 9 e trunchiat, iar data de start a termenului diferă de art. 509 (publicarea deciziei față de exercitarea funcției). Neclaritatea permite interpretări.",
-      "article": "art. 9",
-      "quote": "persoanele în cauză având obligația de a face dovada absolvirii programelor de formare specializată în termen de maximum un an de la data publicării respectivei",
-      "weight": 1
-    },
-    {
-      "text": "Componența nominală a comisiilor de concurs INA și taxa de participare se stabilesc prin ordin de ministru. Controlul politic asupra selecției crește.",
-      "article": "art. 8",
-      "quote": "componența nominală a acestora, tematica pentru concurs, calendarul de desfășurare a concursului, tariful și modalitățile pentru plata tarifului de participare la program",
-      "weight": 1
-    },
-    {
-      "text": "Textul are erori de redactare: titlul spune „nr. 410” în loc de 40, iar apar formulări ca „doț secretari” și „stabilite/porie”. Calitatea legii și certitudinea juridică au de suferit.",
-      "article": "titlul legii; art. 2 alin. (3); art. 7 pct. 2",
-      "quote": null,
+      "text": "Titlul trimite la OUG nr. 410/2026, iar articolul unic la nr. 40/2026; art. 9 se încheie cu o frază neterminată. Acestea și cuvintele deformate creează neclarități care trebuie corectate înainte de adoptare.",
+      "article": "titlul legii, articolul unic, art. 2 alin. (3), art. 7 pct. 2 și art. 9",
+      "quote": "pentru aprobarea Ordonanței de urgență a Guvernului nr. 410 /2026 privind stabilirea unor măsuri la nivelul administrației publice centrale",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 20,
-    "verified": 20
+    "checked": 13,
+    "verified": 12,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

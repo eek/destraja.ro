@@ -1,131 +1,165 @@
 {
   "slug": "b552-2026",
   "billId": "B552/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:35:10.945Z",
-  "inputHash": "4cc359251d87",
-  "riskScore": 2.7,
-  "summary": "O lege bine construită pentru olimpici, cu garanții procedurale solide, dar fără sursă de finanțare și cu două omisiuni care exclud unii absolvenți.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:45:09.931Z",
+  "inputHash": "04192f395375",
+  "riskScore": 3,
+  "input": {
+    "textChars": 14453,
+    "memoChars": 19452,
+    "baseline": {
+      "file": "data/baseline/b552-2026.json",
+      "key": "1bc5694f2a27f07f",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege de sprijin pentru performanță, cu garanții solide pentru elevi, dar cu finanțare insuficient fundamentată și criterii internaționale neclare.",
   "good": [
     {
-      "text": "Reintroduce bursele olimpice pentru elevii de gimnaziu, liceu, profesional și dual (stat, privat, confesional), fără plafon de elevi pe clasă și fără condiția mediei generale.",
-      "article": "art. I pct. 5 (art. 108² alin. (1))",
+      "text": "Reintroduce bursele pentru performanțe olimpice și sportive: 25%–100% din salariul minim sau 700 lei lunar, fără cotă pe clasă ori prag de medie generală. Recunoaște individual și rezultatele de echipă.",
+      "article": "Art. I pct. 2 și 5, art. 108² alin. (1)–(6)",
       "quote": "Dreptul se acordă tuturor elevilor care îndeplinesc condițiile legale, fără limitarea numărului de beneficiari printr-un procent al elevilor clasei și fără condiționarea de media generală anuală.",
+      "lawQuote": "a) bursă de merit;\nb) bursă socială;\nc) bursa tehnologică, pentru elevii care frecventează învățământul profesional.",
       "weight": 3
     },
     {
-      "text": "Fixează sume minime direct în lege pe care Guvernul nu le poate reduce, iar întârzierea normelor sau blocajele informatice nu pot opri acordarea și plata burselor.",
-      "article": "art. I pct. 5 (art. 108² alin. (20)) și art. II alin. (3)",
-      "quote": "fără a restrânge beneficiarii, criteriile, cuantumurile, durata sau garanțiile stabilite prin prezentul articol. Aplicarea drepturilor nu este condiționată de funcționarea unei platforme informatice",
+      "text": "Adaugă excelența în lista burselor finanțate public pentru școlile particulare și confesionale, care cuprinde acum bursele sociale și tehnologice. Accesul la excelență nu depinde de școlarizarea fără taxe.",
+      "article": "Art. I pct. 3 și 5, art. 108² alin. (1) și (18)",
+      "quote": "organizat în unități de stat, particulare sau confesionale, beneficiază de burse de excelență olimpică, în condițiile prezentului articol.",
+      "lawQuote": "a) burse sociale, dacă sunt școlarizați fără taxe;\nb) burse tehnologice, pentru elevii care frecventează învățământul profesional, dacă se încadrează în specializările și condițiile stabilite prin metodologia-cadru.",
       "weight": 3
     },
     {
-      "text": "Oferă absolvenților de liceu premiați în ultimul an un premiu unic egal cu 12 burse lunare, cumulabil cu bursa anterioară și cu stimulentele de concurs, ca să nu piardă sprijinul.",
-      "article": "art. I pct. 5 (art. 108² alin. (8))",
-      "quote": "elevii care obțin distincțiile prevăzute la alin. (2) sau (3) în ultimul an de studii liceale beneficiază de un premiu egal cu valoarea a 12 cuantumuri lunare ale bursei corespunzătoare.",
+      "text": "Asigură sprijin pe întregul an școlar următor performanței, inclusiv în vacanțe. Pentru rezultatele din ultimul an de liceu acordă echivalentul a 12 burse lunare, iar absolvirea nu stinge premiul.",
+      "article": "Art. I pct. 5, art. 108² alin. (4) și (8)",
+      "quote": "Bursele de excelență olimpică se acordă lunar, pe întreaga durată a anului școlar următor celui în care a fost obținută distincția, inclusiv în vacanțele școlare",
+      "weight": 3
+    },
+    {
+      "text": "Față de regula actuală care lasă cuantumurile Guvernului, fixează în lege sumele excelenței și interzice restrângerea drepturilor prin metodologie. Lipsa normelor sau a platformei informatice nu poate bloca aplicarea.",
+      "article": "Art. I pct. 1 și 5, art. 108² alin. (5), (6) și (20); art. II alin. (3)",
+      "quote": "fără a restrânge beneficiarii, criteriile, cuantumurile, durata sau garanțiile stabilite prin prezentul articol.",
+      "lawQuote": "Metodologia-cadru de acordare a burselor și cuantumul acestora se aprobă prin hotărâre a Guvernului, inițiată de Ministerul Educației și Cercetării, la propunerea Consiliului Național pentru Finanțarea Învățământului Preuniversitar.",
       "weight": 2
     },
     {
-      "text": "Evită plata dublă necumulând cu bursa de merit (acordă suma mai mare), dar permite cumulul cu bursele sociale, tehnologice, pentru mame minore și include elevii din «Școala din Spital».",
-      "article": "art. I pct. 4 și pct. 5 (art. 108² alin. (7))",
-      "quote": "Bursa de excelență olimpică se poate cumula cu bursa socială, cu bursa tehnologică, cu bursa pentru mamele minore și cu bursele prevăzute la art. 108¹ alin. (10)",
+      "text": "Permite cumulul cu bursele sociale, tehnologice și pentru mamele minore. Scutirea fiscală și protecția altor beneficii, deja existente pentru burse, sunt extinse expres premiului terminal.",
+      "article": "Art. I pct. 5, art. 108² alin. (7) și (19)",
+      "quote": "Bursele de excelență olimpică și premiul prevăzut la alin. (8) beneficiază de regimul fiscal și de tratamentul la stabilirea beneficiilor sociale prevăzute la art. 108¹ alin. (9).",
+      "lawQuote": "Sumele alocate pentru bursele elevilor sunt neimpozabile și nu sunt luate în considerare la calculul venitului mediu net lunar pe membru de familie",
       "weight": 2
     },
     {
-      "text": "Elimină hârtiile inutile: fără notar și fără obligația unei bănci, depunere fizică sau online, plus repunere în termen dacă diploma întârzie sau elevul e spitalizat.",
-      "article": "art. I pct. 5 (art. 108² alin. (9), (10) și (15))",
-      "quote": "Cererile și documentele se pot depune în format fizic sau electronic. Plata se face prin transfer bancar ori în numerar, în condițiile legii; acordarea dreptului nu se condiționează de deschiderea unui cont la o anumită bancă.",
+      "text": "Impune soluționarea dosarului complet în 15 zile lucrătoare și comunicarea unei hotărâri motivate, cu indicarea contestării. Menționează expres accesul la instanță inclusiv pentru refuz și nesoluționare.",
+      "article": "Art. I pct. 5, art. 108² alin. (11)",
+      "quote": "Hotărârea, refuzul nejustificat și nesoluționarea în termen pot fi contestate în condițiile Legii contenciosului administrativ nr. 554/2004, cu modificările și completările ulterioare.",
       "weight": 2
     },
     {
-      "text": "Impune termene clare de aprobare (15 zile lucrătoare) și plată lunară (până pe 20, inclusiv în vacanțe), cu decizii motivate care pot fi contestate în instanță.",
-      "article": "art. I pct. 5 (art. 108² alin. (4), (11) și (14))",
-      "quote": "Cererea completă se soluționează în termen de 15 zile lucrătoare de la înregistrare sau de la completare, după caz. Directorul comunică hotărârea solicitantului în termen de 5 zile lucrătoare de la adoptare",
+      "text": "Reduce barierele administrative: informare prealabilă, dovezi alternative, fără notar, cereri fizice sau electronice și plată în numerar ori prin transfer, fără obligația unui cont la o anumită bancă.",
+      "article": "Art. I pct. 5, art. 108² alin. (9), (15) și (16)",
+      "quote": "Plata se face prin transfer bancar ori în numerar, în condițiile legii; acordarea dreptului nu se condiționează de deschiderea unui cont la o anumită bancă.",
       "weight": 2
     },
     {
-      "text": "Păstrează bursa fără cerere nouă la transfer, în mobilitate internațională ori școlarizare în spital/la domiciliu și reia plata lunii suspendate dacă absențele se motivează ulterior.",
-      "article": "art. I pct. 5 (art. 108² alin. (12) și (13))",
-      "quote": "Transferul între unitățile de învățământ prevăzute la alin. (1) nu întrerupe dreptul și nu necesită o nouă cerere de acordare.",
+      "text": "Permite completarea cererii și recuperarea termenului ratat din motive obiective. Absențele motivate ulterior readuc plata, iar suspendarea pentru absențe nemotivate afectează numai luna respectivă.",
+      "article": "Art. I pct. 5, art. 108² alin. (10) și (12)",
+      "quote": "Depășirea termenului din motivele prevăzute în prezentul alineat nu înlătură dreptul pentru perioada eligibilă.",
       "weight": 2
     },
     {
-      "text": "Protejează datele personale: interzice publicarea numelor, CNP-urilor și conturilor bancare ale elevilor și elimină obligația depunerii din nou a scutirilor medicale.",
-      "article": "art. I pct. 5 (art. 108² alin. (17))",
-      "quote": "În scopul administrării burselor nu se publică liste nominale ale beneficiarilor, coduri numerice personale sau date bancare. Raportările publice privind beneficiarii și cheltuielile se realizează în formă agregată.",
+      "text": "Adaugă excelența burselor accesibile în «Școala din Spital». Transferul, mobilitatea internațională și școlarizarea la domiciliu nu întrerup dreptul dacă se păstrează calitatea de elev; transferul nu cere o nouă cerere.",
+      "article": "Art. I pct. 4 și 5, art. 108² alin. (13)",
+      "quote": "Mobilitatea internațională și școlarizarea în «Școala din Spital» sau la domiciliu, cu păstrarea calității de elev, nu suspendă dreptul.",
+      "lawQuote": "și pot beneficia și de burse de merit sau de burse tehnologice.",
       "weight": 2
     },
     {
-      "text": "Recunoaște performanțele sportivilor olimpici și paralimpici și clarifică acordarea bursei pentru fiecare elev premiat în echipă, pe baza nominalizării oficiale.",
-      "article": "art. I pct. 5 (art. 108² alin. (2) și (3))",
-      "quote": "Pentru rezultatele prevăzute la alin. (2) și la prezentul alineat, obținute în echipă, dreptul fiecărui elev se stabilește în baza nominalizării sale în documentele oficiale ale organizatorului.",
-      "weight": 1
+      "text": "Interzice publicarea listelor nominale, CNP-urilor și datelor bancare, păstrând raportarea publică agregată. Evită colectarea repetată a documentelor medicale în dosarul de bursă.",
+      "article": "Art. I pct. 5, art. 108² alin. (17)",
+      "quote": "În scopul administrării burselor nu se publică liste nominale ale beneficiarilor, coduri numerice personale sau date bancare.",
+      "weight": 2
     },
     {
-      "text": "Obligă Ministerul să publice din timp listele competițiilor și școlile să informeze părinții, fără ca întârzierea publicării să anuleze dreptul elevului.",
-      "article": "art. I pct. 5 (art. 108² alin. (16))",
-      "quote": "Publicarea cu întârziere a listei nu înlătură dreptul pentru o competiție care îndeplinește condițiile prezentului articol.",
-      "weight": 1
+      "text": "O singură bursă de excelență și un singur premiu terminal evită plățile repetate pentru distincții multiple. Meritului și excelenței li se aplică suma mai mare, fără cumul; transferul nu permite dublarea plății.",
+      "article": "Art. I pct. 5, art. 108² alin. (7), (8) și (13)",
+      "quote": "Pentru mai multe distincții obținute în același an se acordă un singur premiu, în cuantumul cel mai mare; dacă acesta a fost deja plătit, se achită numai diferența.",
+      "weight": 2
+    },
+    {
+      "text": "Stabilește scadențe clare pentru burse, premiul terminal și restanțe. Zilele nelucrătoare devansează plata, iar drepturile recunoscute ulterior trebuie achitate în cel mult 30 de zile.",
+      "article": "Art. I pct. 5, art. 108² alin. (14)",
+      "quote": "Drepturile stabilite ulterior pentru perioade anterioare se plătesc în cel mult 30 de zile calendaristice de la hotărârea de acordare sau de restabilire.",
+      "weight": 2
+    },
+    {
+      "text": "Lasă cel puțin 90 de zile pentru pregătire, cere actualizarea metodologiei în 30 de zile și bugetarea distinctă a burselor, premiilor și administrării. Exclude plata burselor pentru luni anterioare aplicării.",
+      "article": "Art. II alin. (1)–(2); art. III alin. (1)–(2)",
+      "quote": "Necesarul de fonduri se fundamentează distinct pentru burse, premiile aferente anului terminal și cheltuielile administrative și se include în proiectele de buget",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Creează cheltuieli publice permanente fără a calcula costul și fără a indica sursa de finanțare, riscând blocarea la Curtea Constituțională și presiune neacoperită pe buget.",
-      "article": "art. I pct. 5 (art. 108² alin. (18)) și art. II alin. (2)",
+      "text": "Impune cheltuieli fără cost estimat și fără resurse concrete de acoperire demonstrate: beneficiarii nu sunt plafonați, categoria I urmează salariul minim între ani, iar premiul terminal poate ajunge la 12 salarii minime, cumulabil.",
+      "article": "Art. I pct. 5, art. 108² alin. (1), (5), (8) și (18); art. II alin. (2); expuner",
       "quote": "Finanțarea burselor și a premiului prevăzut la alin. (8) se asigură de la bugetul de stat",
       "weight": 3
     },
     {
-      "text": "Exclude complet o generație de absolvenți: elevii de clasa a XII-a premiați în anul anterior aplicării legii nu iau nici bursă (au terminat liceul), nici premiul de 12 burse.",
-      "article": "art. III alin. (2) și (3)",
-      "quote": "Premiul prevăzut la art. 108² alin. (8) din Legea nr. 198/2023, cu modificările și completările ulterioare, se acordă pentru distincțiile obținute în anul școlar prevăzut la alin. (1) și în anii școlari următori.",
+      "text": "Nu definește olimpiada școlară internațională și nu îi cere expres recunoașterea ministerului. Școlile pot accepta diferit competiții, inclusiv când lista oficială întârzie, cu risc de plăți nejustificate.",
+      "article": "Art. I pct. 5, art. 108² alin. (2) și (16)",
+      "quote": "Publicarea cu întârziere a listei nu înlătură dreptul pentru o competiție care îndeplinește condițiile prezentului articol.",
       "weight": 2
     },
     {
-      "text": "Discriminează absolvenții școlilor profesionale și duale: deși pot lua bursă, premiul de 12 burse se dă doar pentru ultimul an de liceu, lăsându-i fără recompensă la absolvire.",
-      "article": "art. I pct. 5 (art. 108² alin. (1) și (8))",
-      "quote": "elevii care obțin distincțiile prevăzute la alin. (2) sau (3) în ultimul an de studii liceale beneficiază de un premiu egal cu valoarea a 12 cuantumuri lunare",
+      "text": "Media la purtare sub 10 sau o disciplină nepromovată exclude bursa pentru întregul an, fără gradație. Premiul terminal verifică însă anul de dinaintea performanței, lăsând necontrolată conduita din anul rezultatului.",
+      "article": "Art. I pct. 5, art. 108² alin. (4) și (8)",
+      "quote": "Elevii trebuie să fie promovați la toate disciplinele și să fi obținut media 10 sau calificativul «foarte bine» la purtare la finalul anului școlar anterior acordării bursei.",
       "weight": 2
     },
     {
-      "text": "Nu cere recunoașterea de către Minister a olimpiadelor internaționale (cum cere la sport), lăsând loc de dispute și procese pentru concursuri private numite «olimpiade».",
-      "article": "art. I pct. 5 (art. 108² alin. (2) și (16))",
-      "quote": "au obținut premii I, II sau III, mențiuni ori medalii asimilate acestor distincții la olimpiadele școlare internaționale, precum și celor care au obținut locurile I, II sau III",
+      "text": "Premiul terminal nu acoperă explicit absolvirea profesionalei. Nici absolvenții anului anterior primei aplicări nu primesc echivalentul, deși rezultatele celorlalți elevi din acel an pot genera burse.",
+      "article": "Art. I pct. 5, art. 108² alin. (1), (4) și (8); art. III alin. (2)–(3)",
+      "quote": "elevii care obțin distincțiile prevăzute la alin. (2) sau (3) în ultimul an de studii liceale beneficiază de un premiu egal cu valoarea a 12 cuantumuri lunare ale bursei corespunzătoare.",
       "weight": 2
     },
     {
-      "text": "Tratează inegal cele două categorii: bursa I crește automat cu salariul minim (mărind costul statului), iar bursa II rămâne fixă la 700 lei și se devalorizează prin inflație.",
-      "article": "art. I pct. 5 (art. 108² alin. (5) și (6))",
-      "quote": "Cuantumul lunar al bursei de excelență olimpică II este de 700 de lei. Acest cuantum poate fi majorat anual prin hotărâre a Guvernului",
-      "weight": 2
-    },
-    {
-      "text": "Permite intrarea în vigoare la doar 90 de zile înaintea anului școlar, ceea ce poate obliga statul la plăți în mijlocul unui an bugetar fără bani prevăzuți în buget.",
-      "article": "art. III alin. (1)",
-      "quote": "art. I intră în vigoare în prima zi a primului an școlar care începe la cel puțin 90 de zile de la publicarea prezentei legi în Monitorul Oficial al României",
+      "text": "Elevii pot aștepta până la 20 noiembrie pentru bursele din septembrie și octombrie. Sprijinul ajunge astfel după cheltuielile de început de școală, afectând mai ales familiile fără economii.",
+      "article": "Art. I pct. 5, art. 108² alin. (14)",
+      "quote": "Bursele aferente lunilor septembrie și octombrie se plătesc până la 20 noiembrie.",
       "weight": 1
     },
     {
-      "text": "Conține o greșeală de redactare în textul propus, trimițând la un articol inexistent («art. 1082» în loc de «art. 108²»), ce trebuie corectată pentru a nu lăsa o trimitere în gol.",
-      "article": "art. I pct. 3",
-      "quote": "c) burse de excelență olimpică I și II, în condițiile art. 1082.",
+      "text": "Bursa II rămâne la 700 lei dacă Guvernul nu decide majorarea. Spre deosebire de reperul salarial al categoriei I, nu are un mecanism obligatoriu de actualizare, astfel că inflația îi poate reduce valoarea reală.",
+      "article": "Art. I pct. 5, art. 108² alin. (5)–(6)",
+      "quote": "Cuantumul lunar al bursei de excelență olimpică II este de 700 de lei. Acest cuantum poate fi majorat anual prin hotărâre a Guvernului",
+      "weight": 1
+    },
+    {
+      "text": "Formularea celor 10 zile pentru completarea dosarului nu separă clar termenul familiei de obligația școlii de a semnala lipsurile. Cum soluționarea depinde de dosarul complet, neclaritatea poate întârzia plata.",
+      "article": "Art. I pct. 5, art. 108² alin. (10)–(11)",
+      "quote": "Dacă documentele sunt incomplete, unitatea de învățământ solicită completarea lor în termen de 10 zile lucrătoare de la comunicare.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Indicarea sursei de finanțare cu fișă financiară și extinderea premiului terminal la absolvenții din învățământul profesional/dual și la generația din anul anterior aplicării ar rezolva principalele probleme.",
+    "text": "Fundamentați finanțarea prevăzută la art. 108² alin. (18) printr-o evaluare multianuală și resurse concrete de acoperire confirmate și definiți la alin. (2) criterii verificabile pentru olimpiadele internaționale, păstrând protecția elevilor când lista ministerului întârzie.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.3
+    "levelAfter": "yellow",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 17,
-    "verified": 17
+    "checked": 20,
+    "verified": 20,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

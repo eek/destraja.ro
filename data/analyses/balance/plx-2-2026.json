@@ -1,146 +1,209 @@
 {
   "slug": "plx-2-2026",
   "billId": "Pl-x 2/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:40:32.881Z",
-  "inputHash": "b33777c01f16",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:29:27.234Z",
+  "inputHash": "f5bb1bc8f64c",
   "riskScore": 7,
-  "summary": "O nevoie reală de apărare cibernetică în energie, compromisă de derogări salariale, control ministerial discreționar, atribuții intruzive și reguli abuzive pentru angajați.",
+  "input": {
+    "textChars": 76948,
+    "memoChars": 60000,
+    "baseline": {
+      "file": "data/baseline/plx-2-2026.json",
+      "key": "fb62d1d9b575b9c6",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu măsuri utile pentru protejarea energiei, dar cu probleme distincte de achiziții, cheltuieli, acces la date și drepturi ale angajaților, care cer modificări ample.",
   "good": [
     {
-      "text": "Desemnează autoritatea cerută obligatoriu de UE pentru securitatea rețelelor electrice transfrontaliere, evitând sancțiuni europene și asigurând raportarea și cooperarea cu statele membre.",
-      "article": "art. 1 alin. (4)",
-      "quote": "Ministerul Energiei, prin CRISCE, îndeplinește funcția de autoritate competență responsabilă cu îndeplinirea sarcinilor care îi sunt atribuite prin Regulamentul delegat (UE) 2024/1366",
-      "weight": 3
-    },
-    {
-      "text": "Creează o echipă tehnică dedicată energiei care monitorizează și răspunde non-stop la atacuri informatice asupra centralelor, rețelelor electrice, de gaze și sistemelor de facturare.",
-      "article": "art. 5 alin. (2) lit. f) și q)",
+      "text": "Creează o echipă specializată care monitorizează permanent atacurile, intervine și ajută la refacerea sistemelor energetice, reducând riscul întreruperii serviciilor pentru populație.",
+      "article": "art. 1 alin. (3); art. 5, blocul privind atribuțiile, alin. (2) și (4)",
       "quote": "monitorizarea și asigurarea răspunsului continuu la incidente, prin organizarea de echipe de permanență, asigurând astfel permanența operațională în regim 24/7.",
       "weight": 3
     },
     {
-      "text": "Obligă la organizarea unui test național de rezistență informatică cel puțin o dată la 4 ani cu toți administratorii de infrastructuri energetice critice, după reguli stabilite împreună cu DNSC.",
-      "article": "art. 5 alin. (1) lit. d)",
-      "quote": "organizarea, monitorizarea și finalizarea, cel puțin o dată la 4 ani, a unui test de reziliență cibernetică împreună cu toți administratorii infrastructurilor critic din sectorul energetic",
+      "text": "Impune testarea rezilienței cel puțin o dată la patru ani și prevede evaluări de risc, exerciții, instruire și verificarea furnizorilor, pentru descoperirea vulnerabilităților înaintea atacurilor.",
+      "article": "art. 5, blocul privind atribuțiile, alin. (1) lit. d), alin. (4) și (5)",
+      "quote": "organizarea, monitorizarea și finalizarea, cel puțin o dată la 4 ani, a unui test de reziliență cibernetică",
+      "weight": 3
+    },
+    {
+      "text": "Cere autorizarea prealabilă de către DNSC, sisteme compatibile, ordine comune și cooperare europeană, pentru ca intervențiile în energie să fie coordonate cu răspunsul național și transfrontalier.",
+      "article": "art. 1 alin. (4)–(5); art. 5, blocul privind atribuțiile, alin. (2), (3), (5), (",
+      "quote": "CRISCE are obligația de a solicita și obține prealabil autorizarea de către Directoratul Național de Securitate Cibernetică",
+      "weight": 3
+    },
+    {
+      "text": "Obligă centrul să protejeze datele personale și secretele comerciale și să transmită informații numai pentru atribuțiile legale. Raportarea către CRISCE nu înlocuiește notificările obligatorii privind datele personale.",
+      "article": "art. 10–11; art. 5, blocul privind atribuțiile, alin. (4) lit. g)",
+      "quote": "poate fi efectuată numai pentru îndeplinirea atribuțiilor legale ale CRISCE care obține aceste date și informații",
+      "weight": 3
+    },
+    {
+      "text": "Cere comunicații redundante, amplasamente securizate, protecția datelor, audituri interne și planuri de recuperare, reducând riscul ca un atac asupra centrului să paralizeze apărarea sectorului.",
+      "article": "art. 5, blocul privind atribuțiile, alin. (4) lit. a)–g), nn)–qq) și alin. (9)",
+      "quote": "asigurarea disponibilității ridicate a canalelor de comunicații proprii, evitând punctele unice de defecțiune",
       "weight": 2
     },
     {
-      "text": "Interzice centrului să facă audituri de securitate la companiile energetice în care Ministerul Energiei deține acțiuni, reducând un conflict evident de interese.",
-      "article": "art. 5 alin. (7)",
-      "quote": "CRISCE nu efectuează auditul de securitate la un operator de servicii esențiale sau furnizor de servicii digitale în care Ministerul Energiei deține o participare la capitalul social al acestuia.",
+      "text": "Interzice CRISCE să auditeze operatorii de servicii esențiale și furnizorii de servicii digitale în care Ministerul Energiei este acționar, limitând verificarea propriilor interese economice.",
+      "article": "art. 5, blocul privind atribuțiile, alin. (7)",
+      "quote": "CRISCE nu efectuează auditul de securitate la un operator de servicii esențiale sau furnizor de servicii digitale",
       "weight": 2
     },
     {
-      "text": "Obligă centrul să obțină autorizarea prealabilă a autorității naționale de securitate cibernetică (DNSC), să îi respecte deciziile și să emită împreună cu aceasta regulile tehnice principale.",
-      "article": "art. 1 alin. (5), art. 5 alin. (6) și (8)",
-      "quote": "CRISCE are obligația de a solicita și obține prealabil autorizarea de către Directoratul Național de Securitate Cibernetică, denumit în continuare DNSC",
+      "text": "Tarifele serviciilor trebuie fundamentate pe costuri, publicate și aprobate cu avizul obligatoriu al DNSC și al Consiliului Concurenței, ceea ce limitează stabilirea lor arbitrară.",
+      "article": "art. 8 alin. (2)",
+      "quote": "cu avizul prealabil și conform al DNSC și al Consiliului Concurenței, care se publică în Monitorul Oficial al României, Partea I.",
       "weight": 2
     },
     {
-      "text": "Impune centrului măsuri stricte de protecție, criptare și audit intern pentru a preveni accesul neautorizat, furtul sau distrugerea datelor sensibile ale companiilor energetice.",
-      "article": "art. 5 alin. (4) lit. g) și nn)",
-      "quote": "protejarea datelor confidențiale și sensibile ale beneficiarilor serviciilor lor de accesul neautorizat, sustragerea, alterarea sau distrugerea lor, prin măsuri tehnice și procedurale suficiente, adecvate și proporționale",
-      "weight": 1
+      "text": "Rezervă finanțarea CRISCE dobânzilor Fondului și veniturilor proprii. Cere buget distinct, operațiuni prin Trezorerie și folosirea excedentului pentru aceleași destinații, facilitând urmărirea banilor.",
+      "article": "art. 6 alin. (2); art. 8 alin. (4); art. 9 alin. (1)–(6); art. 13 pct. 2",
+      "quote": "Excedentul anual rezultat din execuția bugetului de venituri și cheltuieli se reportează în anul următor și se utilizează cu aceleași destinații.",
+      "weight": 2
     },
     {
-      "text": "Permite formarea rapidă de echipe mixte cu specialiști din alte instituții sau din mediul privat la atacuri majore, cu reguli de confidențialitate și doar cu acordul părților implicate.",
-      "article": "art. 5 alin. (10)",
-      "quote": "CRISCE poate dezvolta parteneriate și alcătui echipe mixte compuse din specialiști proprii și specialiști proveniți de la alte instituții ori entități din mediul privat",
-      "weight": 1
+      "text": "Prevede cerințe de studii, evaluare anuală prin comisie și indicatori de performanță. Salarizarea trebuie raportată la date de piață și experiență, oferind repere pentru recrutarea specialiștilor.",
+      "article": "art. 2 alin. (2)–(4); art. 3 alin. (2); art. 4, blocul privind evaluarea, alin. ",
+      "quote": "Criteriile de evaluare au la bază deținerea certificatelor de calificare prevăzute, indicatori de performanță, indicatori de impact",
+      "weight": 2
     },
     {
-      "text": "Prevede cursuri de pregătire și simulări periodice pentru angajații din energie, reducând riscul atacurilor care profită de greșeli umane și îmbunătățind reacția în crize.",
-      "article": "art. 5 alin. (4) lit. gg) și hh)",
-      "quote": "organizarea de simulări și exerciții periodice de răspuns la incidente pentru a testa și îmbunătăți capacitatea de răspuns și coordonarea în cadrul sectorului energetic",
-      "weight": 1
+      "text": "Oferă servicii gratuite operatorilor naționali de transport, beneficiarilor Fondului și altor instituții și unități publice, înlăturând plata directă ca obstacol pentru accesul lor la protecție.",
+      "article": "art. 8 alin. (5)",
+      "quote": "precum și către operatorii naționali de transport al energiei electrice și al gazelor naturale se realizează cu titlu gratuit.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Scoate salariile centrului de sub Legea salarizării unitare, legile anuale de salarizare și OUG 156/2024, și îl exceptează de la regulile de economisire din OUG 34/2023, fără un plafon în lege.",
-      "article": "art. 7, art. 6 alin. (3)",
-      "quote": "de la prevederile art. 1 alin. (3) și art. 39 din Legea-cadru nr. 153/2017, cu modificările și completările ulterioare, precum și de la legile anuale de salarizare a personalului plătit din fonduri publice",
+      "text": "Desemnează Rasirom ca integrator prin lege, restrângând competiția pentru acest rol. Trimiterea la legislația achizițiilor de securitate nu justifică singură alegerea și nici atribuirea fără competiție.",
+      "article": "art. 9 alin. (7)",
+      "quote": "Ministerul Energiei implementează și operaționalizează CRISCE, care reprezintă infrastructură de securitate națională, prin Regia Autonomă „Rasirom”, care are rolul de contractor-integrator",
       "weight": 3
     },
     {
-      "text": "Obligă angajatul care își dă demisia să plătească statului 12 salarii medii brute, indiferent cât a lucrat sau dacă a primit cursuri de pregătire, ceea ce îi îngrădește libertatea muncii.",
+      "text": "Ministrul stabilește salariile și celelalte drepturi, fără grilă sau plafon propriu în lege. Vechimea, experiența și datele de piață sunt repere, dar nu stabilesc limite verificabile ale cuantumurilor.",
+      "article": "art. 7",
+      "quote": "se stabilesc prin ordin al ministrului energiei, prin utilizarea de date și informații asigurate de Inspectția Muncii, Institutul Național de Statistică",
+      "weight": 3
+    },
+    {
+      "text": "Adaugă salariilor deja eligibile stimulente pentru personalul care gestionează Fondul, inclusiv din Transporturi și Agricultură, fără cuantum sau plafon propriu în lege; metodologia se aprobă în 10 zile.",
+      "article": "art. 13 pct. 1 lit. d) și pct. 3; art. 16",
+      "quote": "la nivelul Ministerului Energiei/organismelor delegate se acordă stimulente financiare personalului implicat în gestionarea, coordonarea și controlul fondurilor puse la dispoziție României prin Fondul pentru modernizare.",
+      "lawQuote": "cheltuieli cu personalul, inclusiv salariile și alte drepturi asimilate salariilor, sporuri, indemnizații, cheltuieli cu selecția și evaluarea personalului",
+      "weight": 3
+    },
+    {
+      "text": "Accesul continuu la date și trafic are o întindere neclară: legea nu delimitează datele colectate, durata stocării sau accesul personalului. Regulile generale de protecție a datelor rămân aplicabile.",
+      "article": "art. 5, blocul privind atribuțiile, alin. (1) lit. e)–f), alin. (4) lit. j), l),",
+      "quote": "asigurarea accesului continuu și integrat la datele și telemetria operatorilor economici din sectorul energetic",
+      "weight": 3
+    },
+    {
+      "text": "Nu delimitează clar cine aprobă izolarea sistemelor și testele de atac, în ce condiții și cine răspunde pentru întreruperi; aceste intervenții pot afecta direct furnizarea energiei.",
+      "article": "art. 5, blocul privind atribuțiile, alin. (4) lit. m)–n), t), mm) și alin. (10)",
+      "quote": "aplicarea de măsuri în timp real de izolare, pentru a limita răspândirea atacurilor și pentru a proteja activele critice",
+      "weight": 3
+    },
+    {
+      "text": "CRISCE stabilește reguli, verifică operatori și le poate vinde servicii. Interdicția auditării firmelor în care ministerul este acționar nu acoperă și ceilalți clienți, lăsând un conflict între control și venituri.",
+      "article": "art. 1 alin. (4); art. 5, blocul privind atribuțiile, alin. (3), alin. (4) lit. ",
+      "quote": "Ministerul Energiei, prin CRISCE, poate realiza venituri din prestații de servicii de securitate cibernetică",
+      "weight": 3
+    },
+    {
+      "text": "Angajatul care denunță angajamentul datorează 12 câștiguri salariale medii brute, fără raportare la costul pregătirii, timpul lucrat sau motivele plecării. Povara poate descuraja demisia.",
       "article": "art. 3 alin. (5)",
-      "quote": "în situația în care persoana angajată nu respectă condițiile contractului de angajament în sensul denunțării acestuia, CRISCE are dreptul la plata de către persoana în cauză a unei despăgubiri în cuantum de 12 câștiguri salariale medii brute",
+      "quote": "unei despăgubiri în cuantum de 12 câștiguri salariale medii brute utilizate la fundamentarea bugetului asigurărilor sociale de stat pe anul respectiv",
       "weight": 3
     },
     {
-      "text": "Dă unei structuri de minister acces continuu la datele operatorilor și dreptul la «manevre cibernetice», «atacuri» și «inginerie socială», inclusiv față de persoane fizice, fără limite clare.",
-      "article": "art. 5 alin. (1) lit. e), alin. (4) lit. m), t) și mm)",
-      "quote": "desfășurarea de operațiuni și manevre cibernetice proactive și reactive, pentru a preveni și combate atacuri, amenințări, riscuri și vulnerabilități cibernetice la adresa sectorului energetic",
+      "text": "Extinde la CRISCE excepția de la disciplina financiară de care ministerul nu beneficia și prevede alte derogări fiscal-bugetare. Art. XXIV, XXVI și XXVII din Legea 296/2023 rămân aplicabile.",
+      "article": "art. 6 alin. (3); art. 14; art. 17–18",
+      "quote": "Ministerul Energiei, numai pentru înființarea, organizarea și funcționarea Centrului de Răspuns la Incidente de Securitate Cibernetică în Energie, nu aplică prevederile din capitolul III",
+      "lawQuote": "Consiliul Economic și Social, Consiliul Legislativ nu aplică prevederile din capitolul III - Măsuri de disciplină economico-financiară, cu excepția art. XXIV, XXVI și XXVII",
       "weight": 3
     },
     {
-      "text": "Lasă ministrului decizia prin ordin pentru organigramă, numărul de posturi, atribuții noi și procedura de angajare, ocolind aprobarea Guvernului și regulile de concurs din Codul muncii.",
-      "article": "art. 3 alin. (1), art. 6 alin. (1)",
-      "quote": "organigrama, statul de funcții, regulamentul de organizare și funcționare al CRISCE se stabilesc prin ordin al ministrului energiei, care se publică în Monitorul Oficial al României, Partea I.",
-      "weight": 3
-    },
-    {
-      "text": "Orice angajat cu notă între 2,51 și 4,50 (chiar 4,50 din 5) este retrogradat obligatoriu, fără zonă de menținere, iar sub 2,50 poate fi concediat după criterii stabilite prin ordin.",
-      "article": "art. 4 alin. (1) și (10)-(11)",
-      "quote": "Personalul CIRSCE care a obținut la evaluarea performanțelor profesionale nota finală cuprinsă între 2.51 și 4,50, inclusiv, este trecut în nivelul profesional imediat inferior celui deținut la propunerea CISO.",
-      "weight": 3
-    },
-    {
-      "text": "Adună într-o structură subordonată direct ministrului rolul de autoritate de control și pe cel de intervenție tehnică, crescând riscul de presiune politică și de suprapuneri cu DNSC.",
-      "article": "art. 1 alin. (1), (3) și (4)",
-      "quote": "în cadrul Ministerului Energiei se înființează Centrul de Răspuns la Incidente de Securitate Cibernetică în Energie, denumit în continuare CRISCE, structură fără personalitate juridică, în directa și nemijlocita subordine a ministrului energiei",
+      "text": "Permite recuperarea costurilor auditului CRISCE prin tarifele de rețea, transferând cheltuiala către consumatori. Proiectul nu adaugă criterii proprii de eficiență sau limite; regulile tarifare generale rămân aplicabile.",
+      "article": "art. 8 alin. (2)–(3)",
+      "quote": "se recuperează prin tarife de rețea sau alte mecanisme similare stabilite de prevederile legale aplicabile",
       "weight": 2
     },
     {
-      "text": "Permite prelungirea nelimitată a contractelor pe durată determinată de până la 3 ani, ocolind limitele din Codul muncii; asta ține angajații în nesiguranță și ușor de presat ierarhic.",
+      "text": "Ministrul controlează numărul posturilor, regulile interne de recrutare și comisiile, prin derogare de la concursul obișnuit. Fără criterii legale detaliate de selecție, crește riscul angajărilor preferențiale.",
+      "article": "art. 1 alin. (1); art. 2 alin. (1); art. 3 alin. (1)–(2); art. 6 alin. (1)",
+      "quote": "ocuparea posturilor se face în baza unei proceduri interne de recrutare și selecție, aprobate prin ordin al ministrului energiei",
+      "weight": 2
+    },
+    {
+      "text": "Permite prelungirea repetată a contractelor pe durată determinată fără o limită totală expresă, derogând de la limitele Codului muncii. Specialiștii pot rămâne permanent dependenți de reînnoirea contractului.",
       "article": "art. 2 alin. (1)",
-      "quote": "posturile structurii prevăzută la art. 1 alin. (1) se ocupă cu specialiști încadrați cu contract individual de muncă pe perioadă determinată încheiat pe o perioadă de maxim 3 ani care pot fi prelungite",
+      "quote": "contract individual de muncă pe perioadă determinată încheiat pe o perioadă de maxim 3 ani care pot fi prelungite",
       "weight": 2
     },
     {
-      "text": "Plătește membrilor comisiilor numite de ministru 50% din salariul minim brut pentru fiecare concurs, fără plafon anual, încurajând împărțirea angajărilor în mai multe proceduri.",
-      "article": "art. 3 alin. (3), art. 4 alin. (5)",
-      "quote": "Membrii comisiei de concurs beneficiază de o indemnizație fixă pentru fiecare procedură de recrutare și selecție desfășurată, în cuantum de 50% din salariul de bază minim brut pe țară garantat în plată.",
+      "text": "Prevede retrogradarea inclusiv la 4,50 din 5, dar lasă neclară nota 2,50 și situația celor aflați la nivelul minim. Derogarea de la sancțiunile disciplinare amestecă evaluarea profesională cu disciplina muncii.",
+      "article": "art. 4, blocul privind evaluarea, alin. (1) și (9)–(11)",
+      "quote": "Personalul CIRSCE care a obținut la evaluarea performanțelor profesionale nota finală cuprinsă între 2.51 și 4,50, inclusiv, este trecut în nivelul profesional imediat inferior",
       "weight": 2
     },
     {
-      "text": "Finanțează o structură permanentă doar din dobânzi temporare ale Fondului pentru Modernizare și «venituri proprii» nedefinite în text, cu risc de lipsă de bani sau conflict de interese.",
-      "article": "art. 6 alin. (2)",
-      "quote": "sunt finanțate exclusiv din dobânzile acumulate în conturile Ministerului Energiei aferente sumelor primite din Fondul pentru modernizare, precum și din venituri proprii.",
+      "text": "Autovehiculele erau deja eligibile, dar numai din dobânzi. Elimină această limită pentru cheltuielile administrative ale Fondului, permițând folosirea și a celorlalte surse administrative.",
+      "article": "art. 13 pct. 1 lit. e) și i), înlocuirea art. 8 alin. (2) din OUG 60/2022",
+      "quote": "cheltuieli pentru achiziția de autovehicule și pentru acoperirea costurilor de funcționare și exploatare a acestora",
+      "lawQuote": "aceste cheltuieli se decontează exclusiv din dobânzile acumulate în conturile Ministerului Energiei și, respectiv, ale organismelor delegate.",
       "weight": 2
     },
     {
-      "text": "Pune activități de analiză comportamentală ale unei structuri civile din minister sub coordonarea directă a SRI, amestecând atribuțiile civile cu cele ale serviciilor de informații.",
-      "article": "art. 5 alin. (4) lit. l)",
-      "quote": "utilizarea de tehnici avansate de analiză comportamentală și de machine learning pentru a detecta activități anormale și a identifica atacurile persistente avansate, denumite în continuare APT, sub coordonarea directă a Serviciului Român de Informații",
+      "text": "Împarte operatorii între beneficiari gratuiți și clienți plătitori după statut și finanțare, fără criterii de risc sau nevoie. Această diferență poate favoriza anumite întreprinderi și afecta concurența.",
+      "article": "art. 8 alin. (1), (2) și (5)",
+      "quote": "Prin excepție de la prevederile alin. (1), prestarea serviciilor către Ministerul Energiei, unitățile din sectorul energetic aflate în subordinea sau sub autoritatea Ministerului Energiei",
       "weight": 2
     },
     {
-      "text": "Impune prin lege un imobil separat și o listă fixă de echipamente și softuri comerciale scumpe fără a indica un buget, blocând legea în denumiri tehnice care se învechesc rapid.",
-      "article": "art. 5 alin. (9)",
-      "quote": "Activitatea CRISCE se desfășoară în cel puțin un imobil special destinat, diferit de sediul Ministerului Energiei, care va avea cel puțin, dar fără a se limita la, următoarele dotări",
+      "text": "Finanțează costuri permanente din dobânzi variabile și servicii, deși mulți beneficiari primesc gratuitate. Nu prevede o soluție dacă veniturile devin insuficiente; dobânzile folosite rămân resurse publice.",
+      "article": "art. 6 alin. (2); art. 8 alin. (5); art. 9 alin. (2)–(3); art. 13 pct. 2",
+      "quote": "Cheltuielile aferente îndeplinirii activității prevăzute la alin. (1) se suportă din veniturile proprii prevăzute la alin. (2).",
+      "weight": 2
+    },
+    {
+      "text": "Permite completarea atribuțiilor și activităților prin regulamentul aprobat de ministru, fără delimitări suficiente. Extinderea administrativă a rolului centrului poate afecta operatorii fără o nouă dezbatere legislativă.",
+      "article": "art. 5, blocul privind atribuțiile, alin. (1) lit. i), alin. (2) lit. aa), alin.",
+      "quote": "orice alte atribuții stabilite prin regulamentul de organizare și funcționare al CRISCE",
+      "weight": 2
+    },
+    {
+      "text": "Atribuie rolul de autoritate de la intrarea în vigoare, dar permite solicitarea autorizării CSIRT în 120 de zile. Lipsesc reguli de predare a sarcinilor și un termen pentru funcționarea efectivă a centrului.",
+      "article": "art. 1 alin. (4)–(5); art. 15",
+      "quote": "CRISCE va solicita autorizarea DNSC în maximum 120 de zile de la data intrării în vigoare a prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Impune un sediu separat și numeroase tehnologii nominalizate, fără corelarea listei obligatorii cu riscurile și costurile. Dotările se pot suprapune și pot genera achiziții inutile sau rapid depășite.",
+      "article": "art. 5, blocul privind atribuțiile, alin. (9)",
+      "quote": "Activitatea CRISCE se desfășoară în cel puțin un imobil special destinat, diferit de sediul Ministerului Energiei",
       "weight": 1
     },
     {
-      "text": "Conține erori grave de redactare: numește posturile cu studii medii «funcții de coordonare», repetă aceleași funcții, face trimiteri greșite și omite numerotarea articolelor 4 și 5.",
-      "article": "art. 1 alin. (5), art. 2 alin. (2) și (4)",
-      "quote": "Funcțiile specifice de coordonare prevăzute la alin. (2) lit. c) pot fi ocupate potrivit alin. (1) de personal care a absolvit studii liceale cu diplomă de bacalaureat.",
-      "weight": 1
-    },
-    {
-      "text": "Nu stabilește condițiile de studii, experiență, procedura de selecție sau durata mandatului pentru directorul CRISCE și adjunctul său, lăsând conducerea la discreția ministrului.",
-      "article": "art. 1 alin. (2)",
-      "quote": "CRISCE este condus de un Director de Securitate Cibernetică, denumit în continuare CISO, ajutat de un Director de Securitate Cibernetică adjunct",
+      "text": "Omite numerele articolelor despre evaluare și atribuții, trimite la alineate inexistente și repetă ori etichetează greșit funcții. Aceste erori fac neclare procedurile și condițiile de ocupare a posturilor.",
+      "article": "art. 1 alin. (5); art. 2 alin. (2)–(5); art. 15; blocurile nenumerotate dintre a",
+      "quote": "În vederea exercitării funcției prevăzute la alin. (2) lit. b), CRISCE are obligația de a solicita",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 21,
-    "verified": 21
+    "checked": 29,
+    "verified": 29,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

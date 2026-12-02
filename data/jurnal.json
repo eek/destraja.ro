@@ -1,6 +1,492 @@
 {
   "items": [
     {
+      "hash": "e9849e996214bc85871525ecab6b96ec0973623a",
+      "date": "2026-12-02",
+      "kind": "intern",
+      "text": "Actualizarea zilnică a datelor nu mai așteaptă autentificare; secțiunea „ce s-a mai întâmplat” verifică acum rețeaua înainte să se oprească, iar lipsa conexiunii e tratată ca amânare, nu ca eșec."
+    },
+    {
+      "hash": "beb18eb600b04db94f2e4b0e791e9e1644d601da",
+      "date": "2026-12-02",
+      "kind": "date",
+      "text": "Am reparat eroarea care a blocat actualizarea din 1 decembrie: când un model omite nivelul de risc (ca la Pl-x 585/2026), consiliul îl deduce din culoare sau scor, iar pagina îl calculează din scor."
+    },
+    {
+      "hash": "4da041f3dea32d0f6f8c8efb1b28cf919e206771",
+      "date": "2026-11-30",
+      "kind": "site",
+      "text": "În pagina „Ce e nou”, anunțul despre comparația pe perechi a fost mutat pe 30 noiembrie, ziua în care apare pe site."
+    },
+    {
+      "hash": "119b44e9093613c98ab614d91e392d7de1aec92f",
+      "date": "2026-11-30",
+      "kind": "intern",
+      "text": "A fost adăugată o setare internă, dezactivată implicit, care permite oprirea completă a apelurilor către modelul Gemini."
+    },
+    {
+      "hash": "5704e2c28b359566b263e87265ec239224c2399a",
+      "date": "2026-11-27",
+      "kind": "site",
+      "text": "A fost adăugată în „Ce e nou” vestea despre remedierea citirii tabelelor de semnături de pe documentele scanate pătate, cu un exemplu de la proiectul B658/2026."
+    },
+    {
+      "hash": "764aac6b9641f25e93d9a54f3a611dd472d8ed62",
+      "date": "2026-11-27",
+      "kind": "date",
+      "text": "S-a corectat citirea automată a documentelor scanate pătate, astfel încât paginile cu tabele de semnături să nu mai fie respinse și înlocuite cu text ilizibil, cum se întâmpla la B658/2026."
+    },
+    {
+      "hash": "ac95d63c4ea1a4856a206697884f8ba19537b1bc",
+      "date": "2026-11-27",
+      "kind": "site",
+      "text": "În „Ce e nou azi” urcă în față și proiectele cu risc ridicat sau moderat cu termen în cel mult 3 zile, cu prioritate pentru cele în consultare publică, iar regula și anunțul din „Ce e nou” au fost actualizate."
+    },
+    {
+      "hash": "6d68775e912f1558e7ebe195fd5b3269a28277e0",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Caseta „A doua părere” a fost redenumită în „Comparație pe perechi, făcută cu d3-ultra” pe paginile proiectelor, în Metodologie, în „Ce e nou” (cu o captură refăcută) și în datele deschise."
+    },
+    {
+      "hash": "94cc39abf6c2d842e3e22bcf4f8ceb11c24ea410",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "Am configurat preluarea automată a listei de pe senat.ro de două ori pe zi, la 07:30 și 12:30, cu reguli stricte pentru transferul datelor."
+    },
+    {
+      "hash": "28943dc09e376ffb8e04d5aba2d25d0d4d8591c5",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Actualizarea zilnică folosește lista preluată în aceeași zi de pe senat.ro și descarcă doar documentele lipsă; dacă lista nu e disponibilă, revine automat la preluarea directă și trimite o alertă."
+    },
+    {
+      "hash": "19a1465783351c546182e22e623188dfd9383b95",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "Am adăugat regulile și verificările pentru combinarea listelor de proiecte de la Senat, păstrând mereu informațiile citite cel mai recent și alegând automat sursa proaspătă."
+    },
+    {
+      "hash": "db38ef38b659a008977a1aa83eba4ca255507a2d",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "A fost adăugat în „Ce e nou” anunțul despre noua primă pagină, care include lista „Ce e nou azi” pentru ambele camere și abonarea pe e-mail, însoțit de o captură."
+    },
+    {
+      "hash": "f5e2d35afbd50b916ed7312114e7e5d5048be0f8",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Prima pagină a fost reorganizată: căutarea, abonarea și noua listă „Ce e nou azi” (cu noutăți din ambele camere, ordonate după risc, atenție publică și termene) sunt direct vizibile pe telefon și calculator."
+    },
+    {
+      "hash": "2684baa8d160fd2c8a6a6e79f2ad4b9382bd13d3",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Formularul de abonare pe e-mail are și o variantă compactă, cu alegerea nivelului de risc și mesaje clare dacă lipsește ceva, iar la finalul fiecărei analize apare un link spre abonarea zilnică."
+    },
+    {
+      "hash": "5f8474d9e6d35fda2fdfe9d354b204e22f13fcd2",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Am adăugat în secțiunea „Ce e nou” prezentarea butonului „Trimite” de pe pagina proiectelor, ilustrată cu exemplul proiectului B660/2026."
+    },
+    {
+      "hash": "a4da0ba3c4b75da61c88c7307e133da74bdaae94",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Fiecare pagină de proiect are acum butonul „Trimite” (pe telefon prin meniul de partajare, pe calculator prin WhatsApp sau copierea linkului), cu un mesaj pregătit din titlu, scor și stadiul consultării."
+    },
+    {
+      "hash": "f6f4849be2b641f090bc1be6adaf2c0554d26925",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "Am ajustat redirecționarea adreselor inexistente, astfel încât trimiterile spre pagini greșite să funcționeze corect, iar paginile lipsă să afișeze eroarea 404."
+    },
+    {
+      "hash": "d8126358c0167bfa914f2ef1fc60060d420e01bd",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Actualizarea proiectelor de la Senat nu se mai întrerupe când calculatorul intră în repaus, iar extragerea textelor din documentele noi se face separat, ca preluarea zilnică să rămână rapidă."
+    },
+    {
+      "hash": "1467e1cb356e1d4dc8a5bc9fb57762b48ad720b4",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "Am introdus un cronometru care măsoară doar timpul efectiv de lucru, fără perioadele de repaus ale calculatorului, astfel încât actualizările zilnice să nu mai fie oprite pe nedrept."
+    },
+    {
+      "hash": "eb074f3af5a7f4689ad462448fe24b960e206bc4",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Am adăugat în „Ce e nou” noutatea despre recunoașterea corectă a numelor și grupurilor parlamentare din listele de semnături ale inițiatorilor, cu exemplul B660/2026."
+    },
+    {
+      "hash": "abba439674abc709322da21ef15c50f65bce5c52",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Pentru rândurile neclare din tabelele de semnături ale inițiatorilor, Gemini citește direct imaginea paginii și le potrivește cu parlamentarii rămași din listă, într-un pas zilnic limitat."
+    },
+    {
+      "hash": "57542ca6958b9a32f1061f6a0f4d729a6e8ea533",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Listele de semnături sunt potrivite acum în ansamblu cu lista oficială a inițiatorilor, corectând confuziile de citire, preluând grupul parlamentar din sursa oficială și arătând pagina din documentul original."
+    },
+    {
+      "hash": "b883257a2fe6753c85e3895809d6fb945d590167",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Am adăugat în secțiunea „Ce e nou” o prezentare ilustrată a copiilor de rezervă pentru documentele oficiale."
+    },
+    {
+      "hash": "12c83e3e5d964457f472631573643149cbe6e214",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Lângă documentele de pe senat.ro și cdep.ro apare acum o copie păstrată de site, semnalând dacă fișierul oficial a fost schimbat și oferind amprente digitale publice pentru verificare, explicate în Metodologie."
+    },
+    {
+      "hash": "71241b05f72eb2053c8ff36717e989d919165b64",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "Copiile PDF ale documentelor parlamentare sunt livrate acum direct pe site pentru deschidere în browser, păstrate eficient și ascunse motoarelor de căutare pentru a prioritiza paginile proiectelor."
+    },
+    {
+      "hash": "07ef7d6498f9b41a147671e2fb55c86fadf842c4",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Documentele parlamentare sunt arhivate zilnic în două copii de siguranță, iar cele ale proiectelor în dezbatere sunt verificate săptămânal pe senat.ro și cdep.ro pentru a observa dacă au fost schimbate."
+    },
+    {
+      "hash": "c876c164308352267a84db7756988d458980c71f",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Am completat secțiunea „Ce e nou” cu noutățile din 25 și 26 noiembrie, ilustrate cu capturi (antetul nou, legile din 1990–1997, căutarea îmbunătățită și noile detalii de pe paginile proiectelor)."
+    },
+    {
+      "hash": "c391ca0338bae50560530a876b14e86e9689002f",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Trimiterile către articolele de lege citate în analize duc acum la noua adresă a arhivei de acte de pe site, iar colectarea citărilor a fost adaptată pentru această mutare."
+    },
+    {
+      "hash": "6b68d6dceda6f5c2d07963a2bc2525cd9ebf4815",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Arhiva de acte normative s-a mutat direct pe site (la secțiunea /acte), cu copii de rezervă pentru situațiile în care sursa nu răspunde și o pagină dedicată de indisponibilitate."
+    },
+    {
+      "hash": "e1c783cf30afaae61873987183d3b9c5356e62c0",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Am adăugat textele articolelor de lege citate pentru 979 de proiecte, împreună cu prezentarea noutății în „Ce e nou” și explicația sursei textelor în pagina de Metodologie."
+    },
+    {
+      "hash": "27c8f40d98386b783567ecabd5fbe121d15d308b",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Proiectele de la Senat sunt salvate pe rând pe măsură ce sunt preluate, iar recitirea celor vechi are o limită de timp, ca proiectele noi să nu mai întârzie dacă actualizarea se oprește pe parcurs."
+    },
+    {
+      "hash": "d8ddc82c7f2526cfa1a6be6f670fb340f9422bdd",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "Uneltele de extragere a textului din PDF-uri sunt acum oprite complet, cu toate procesele pornite de ele, atunci când depășesc limita de timp, pentru a nu bloca prelucrarea celorlalte documente."
+    },
+    {
+      "hash": "908976a5605c7f4d42c5a43fe0398c35e9758665",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Sub titlul fiecărui proiect apare acum cât de proaspătă este analiza: data și sursele folosite, ce secțiuni sunt în curs de actualizare sau dacă analiza este în curs de refacere."
+    },
+    {
+      "hash": "e713ab604e3d675a0bb672f4d20881545c3b545c",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Proiectele de la Camera Deputaților mai vechi de un an sunt reverificate mai des, la 26–33 de zile în loc de 42–56, pentru ca data ultimei verificări de pe pagină să rămână recentă."
+    },
+    {
+      "hash": "8f9c126120220b5ef5938363eff75ed3394248a7",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Am adăugat în „Ce e nou” noutatea care arată pe pagina proiectelor când acestea stagnează, ilustrată cu exemplul PL-x 57/2025."
+    },
+    {
+      "hash": "6236f11c9cb9d0bde55fd4a15a6b886275ef7e1d",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Datele deschise și interogările automate includ acum data ultimului pas, numărul de zile de când un proiect stă pe loc la Camera Deputaților și data ultimei verificări."
+    },
+    {
+      "hash": "7c2b5b016789e04990b0ce4616bcb62ab1c104dc",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Paginile proiectelor blocate de cel puțin șase luni în comisii arată acum din ce dată nu s-a mai făcut niciun pas, data verificării pe cdep.ro, cât timp a trecut și legătura spre pagina de proiecte uitate."
+    },
+    {
+      "hash": "93e3b8d900683c3e2f592f716541e8567e40b420",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Corecție la preluarea comisiilor de raport de la Senat: notele adăugate după termen (precum cele de raport suplimentar) nu mai dublează aceeași comisie în datele proiectului."
+    },
+    {
+      "hash": "5c589eea53662beaec3874adfcf2639b13d47926",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Trimiterile la articole din analize, avize, amendamente și comparații se deschid acum cu textul exact al legii în vigoare sau al articolului modificat și cu legături directe spre legislatie.just.ro."
+    },
+    {
+      "hash": "9f8a06d276e6db7fefec15a003630a3abef8d623",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Mic ajustaj vizual pe scala de scor: când un model are același scor ca media, semnul lui stă acum puțin distanțat de punctul mediei ca să se vadă mai clar."
+    },
+    {
+      "hash": "e8fffc25cef5c6446b75fc590b7863219c6f33f8",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Semnele celor trei modele pe scala de scor nu se mai suprapun și nu mai ies din chenar, indiferent de lățimea ecranului, nici atunci când scorurile sunt foarte apropiate sau la capetele scalei."
+    },
+    {
+      "hash": "c83ca21ace7d5ab7da0e1e82529428b51b583f21",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "Procesul automat care generează secțiunea „Ce e bine și ce strică” se oprește acum singur când nu mai are proiecte în așteptare."
+    },
+    {
+      "hash": "165b3ac4132e67a0929942ecb67c71b69698eec2",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "La generarea în masă a secțiunii „Ce e bine și ce strică”, dacă apar erori repetate de rețea, procesul ia o pauză de 10 minute și reia apoi proiectele rămase."
+    },
+    {
+      "hash": "c3618723c4d65e5c7b7b142c688fd2e0eb83d200",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Scorurile Gemini, Claude și ChatGPT apar din nou pe o singură scală, fiecare cu semnul lui (pătrat, inel, bară) și o legendă dedesubt, ca să fie ușor de citit fără suprapuneri și fără să ocupe prea mult loc."
+    },
+    {
+      "hash": "fcf52fce8871e047f9636ac31461b0749fcd1b4f",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "Actualizarea zilnică poate pune temporar pe pauză refacerea formelor învechite ale proiectelor cât timp se lucrează separat la reînnoirea lor pe etape."
+    },
+    {
+      "hash": "dc6445cb30c9311120024553c9b8c830815acaad",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Au fost refăcute documentele de memorii descărcabile pe baza analizelor actuale (97 din 105 erau din analize mai vechi și 6 lipseau) și se ține acum evidența versiunii din care provine fiecare."
+    },
+    {
+      "hash": "3085f3a98e0b8f861b60a6339f038917a468550e",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Verificare automată a datelor la zi: rezultatele învechite apar cu mențiunea că se actualizează, nu mai intră pe carduri și în statistici, memoriile vechi nu se mai oferă, iar rularea zilnică le reface."
+    },
+    {
+      "hash": "4b211883682fd79fc51ec170a5a930bde637e927",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Secțiunea „Ce e bine și ce strică” grupează acum prevederile cu același efect în liste mai concise (2–8 puncte la proiecte scurte, cel mult 15–20 la cele lungi), fără comentarii despre documentele primite."
+    },
+    {
+      "hash": "89aa1489b884bb18c91fdc9a7932c59d29279ddd",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "A fost adăugată o verificare centralizată a datelor care trebuie refăcute, memoriile păstrează legătura cu analiza din care provin, iar refacerea formelor de proiect se reia automat după întreruperi de rețea."
+    },
+    {
+      "hash": "e536e0219a9bda224e59348deb22192aed982ebf",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Fiecare model (Gemini, Claude, ChatGPT) a primit propriul rând pe scala de scor, cu media dedesubt și scorul comun centrat, ca etichetele să nu se mai suprapună pe telefon la scoruri apropiate."
+    },
+    {
+      "hash": "91249a0e783134e019e7cfcbfb3d9758867eae69",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Sistemul de analiză ține acum evidența textului și a legii în vigoare din care provine fiecare rezultat, astfel încât să refacă automat analizele, formele și comparațiile când legea sau proiectul se schimbă."
+    },
+    {
+      "hash": "c3489740caba64c0ca668d8580a3e17ee09d134a",
+      "date": "2026-11-26",
+      "kind": "date",
+      "text": "Analiza „Ce e bine și ce strică” primește acum textul complet al proiectului, expunerea de motive și legea în vigoare, pentru a explica concret ce se schimbă și a afișa citate verificate din legea actuală."
+    },
+    {
+      "hash": "ebfa572537fb40d1aa973f4f58e0cabc33d5da71",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Proiectele care au pagină atât la Senat, cât și la Camera Deputaților au acum o singură pagină principală pentru motoarele de căutare (cea a primei camere), iar cealaltă afișează sus un link către ea."
+    },
+    {
+      "hash": "3ed3957408b5c10d73ea67373de0da7d4ac1c8e4",
+      "date": "2026-11-26",
+      "kind": "intern",
+      "text": "Îmbunătățiri pentru indexarea în motoarele de căutare: au fost adăugate harta paginilor și reguli clare de indexare, iar adresele duplicate și linkurile spre pagini inexistente au fost eliminate."
+    },
+    {
+      "hash": "13e513352d06a30f102da6cabead1aad9b2480d5",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Afișare mai curată pe telefon pentru verdictele modelelor și ale instituțiilor: etichetele scorurilor nu se mai suprapun, dispare aspectul de casete una într-alta și nu se mai repetă același rezumat."
+    },
+    {
+      "hash": "29f30657155e72fa38104c3bc11002975e5620b3",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Explicațiile de pe telefon (aviz CES, urgență, scor de risc) se deschid acum într-un panou clar în partea de jos, cu fundal întunecat și titlul fix sus, fără să se mai amestece cu textul paginii."
+    },
+    {
+      "hash": "44cf2289dd735ddcc58ccefe94df580497145d54",
+      "date": "2026-11-26",
+      "kind": "site",
+      "text": "Căutarea evidențiază în pasaje doar cuvintele potrivite real termenului căutat (de exemplu, „comunism” nu mai marchează „comunicările”)."
+    },
+    {
+      "hash": "95c0761b28bfc28054b454f52f69bfd42371fae4",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "În pagina „Ce e nou”, a fost refăcută imaginea care arată caseta „A doua părere”, cu antetul nou al site-ului."
+    },
+    {
+      "hash": "9de021cbda3c0f42f79b2c42031a504a1a8f9831",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "A fost adăugat în „Ce e nou” anunțul despre „A doua părere” afișată lângă scorul celor trei modele, însoțit de un exemplu de pe proiectul B597/2026."
+    },
+    {
+      "hash": "36e08e36e12150d0b5243887763428dcbed47c4d",
+      "date": "2026-11-25",
+      "kind": "date",
+      "text": "S-au publicat pozițiile din 25 noiembrie pentru „A doua părere” (1.032 de proiecte, 24.612 comparații) și s-au rafinat calculul intervalului și regula pentru nota de dezacord față de scorul principal."
+    },
+    {
+      "hash": "f2a84e2fd4f36cafac412873cf2b90d727c85ac7",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "Paginile proiectelor au caseta „A doua părere” sub verdicte, care arată poziția proiectului prin comparații pe perechi cu 12 repere (d3-ultra), cu explicații în Metodologie și câmp în datele deschise."
+    },
+    {
+      "hash": "dc41a1a96fe01c469573be0f9b8edc89aac527ce",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "Toate paginile publice — inclusiv ale parlamentarilor, Monitorul Oficial, Proiecte uitate, Caută și Ce e nou — au acum imagini și titluri proprii de previzualizare când sunt distribuite."
+    },
+    {
+      "hash": "718e5f6bfc0b1daa725a13bd6651343e05bc2dbd",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "Imaginea din secțiunea „Ce e nou” despre avizele comisiilor a fost refăcută cu noul antet al site-ului."
+    },
+    {
+      "hash": "08d07282aafeaf74126f2d82e785c92368a83960",
+      "date": "2026-11-25",
+      "kind": "date",
+      "text": "Au fost citite primele 40 de avize ale comisiilor (25 favorabile, 15 negative), restul rămânând marcate „primit, încă necitit” pentru 2.307 proiecte, iar decuparea citatelor a fost îmbunătățită."
+    },
+    {
+      "hash": "7f5a8b228e7146ec9892adfd636dc21e63c34102",
+      "date": "2026-11-25",
+      "kind": "date",
+      "text": "Citirea avizelor comisiilor extrage corect data ședinței, voturile și formulările cu greșeli sau avizele negative, reîncearcă PDF-urile lipsă după două săptămâni și a primit o notă în „Ce e nou”."
+    },
+    {
+      "hash": "84b1c281bb37ef0c408b8487af45d18bbf0cd7f9",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "Capturile de ecran din 25 noiembrie din pagina „Ce e nou” au fost refăcute cu noul antet al site-ului."
+    },
+    {
+      "hash": "5ebd1150f9b09a362a5f41d64cd1a39abdc09252",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "Paginile proiectelor afișează acum verdictul, votul și bilanțul avizelor comisiilor Camerei, extrase zilnic din PDF-urile de pe cdep.ro (cel mult 25 pe zi), fără modele AI."
+    },
+    {
+      "hash": "27523f4ae4240037e5756c8d48cb3b28f09b3394",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "A apărut pagina „Monitorul Oficial – Înainte de 1990”, cu cele 4.572 de acte din 1837–1989 de pe Portalul Legislativ, grupate pe decenii și perioade, plus cele mai vechi și cele mai citate acte."
+    },
+    {
+      "hash": "7c7f3431c22c1acc964688f65f3d220021c73280",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "Pagina fiecărui parlamentar afișează acum toate proiectele semnate, nu doar pe cele analizate, grupate pe ani, fără dubluri între Senat și Cameră, cu filtre după stadiu și existența analizei."
+    },
+    {
+      "hash": "c55d379975c2576bc3833b085c6bc612ab2976ca",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "Site-ul are un antet nou cu patru secțiuni (Parlament, Monitorul Oficial, Date, Despre), buton pentru Alerte și câmp de căutare rapidă accesibil cu tasta „/” sau Ctrl+K."
+    },
+    {
+      "hash": "3a26d3a556fe6ad4e66eec476333aa87a39359b8",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "În antet, Monitorul Oficial are propria legătură distinctă de „Presă și date”, iar butonul „Acasă” a fost scos, deoarece sigla duce deja pe prima pagină."
+    },
+    {
+      "hash": "c0d8016f4fb357c7bef8d0f5189f4fdaa4b984fd",
+      "date": "2026-11-25",
+      "kind": "site",
+      "text": "Paginile actelor primesc formularul „Raportează o greșeală” (cu protecție anti-spam și panou de administrare), plus actualizarea listei de acte contestate."
+    },
+    {
+      "hash": "23069230b3fd0cc7f4ad094974803cd1be93dc28",
+      "date": "2026-11-25",
+      "kind": "intern",
+      "text": "Adresele de sub destraja.ro/acte redirecționează acum automat către subdomeniul dedicat acte.destraja.ro, păstrând pagina exactă cerută."
+    },
+    {
+      "hash": "4606bcc63a3987c0786144d9de29d4b44f5aef4e",
+      "date": "2026-11-25",
+      "kind": "intern",
+      "text": "A fost construit și testat sistemul de pagini pentru viitoarea secțiune de acte legislative (text paginat, modificări, forme consolidate și căutare)."
+    },
+    {
+      "hash": "36d64df4f24d609e16bbd18d6384bdce5411229f",
+      "date": "2026-11-25",
+      "kind": "date",
+      "text": "Datele despre Monitorul Oficial nu mai numără formele consolidate ca acte separate: au fost eliminate 5.778 de forme consolidate și 5.135 suspecte, iar 22.357 de date au fost refăcute."
+    },
+    {
+      "hash": "2a34e92a5b3df10f87c53cdc50fc7a9a83e40479",
+      "date": "2026-11-24",
+      "kind": "date",
+      "text": "Interfața pentru asistenți AI (MCP) listează acum toate comisiile implicate în rapoartele comune la Senat (reparând 20 de proiecte cu comisii lipsă) și include termenele rapoartelor suplimentare."
+    },
+    {
+      "hash": "709c42e774c0c5a3748a26866306db4caa765c0c",
+      "date": "2026-11-24",
+      "kind": "date",
+      "text": "Șase proiecte ale Senatului (B517–B522/2026), dispărute anterior după ieșirea din consultarea publică, au fost recuperate în listă și reanalizate printr-o nouă opțiune de restaurare."
+    },
+    {
+      "hash": "5c4258aed85938e71d7b4f2f406e7dc7cc98e46a",
+      "date": "2026-11-24",
+      "kind": "date",
+      "text": "Datele Monitorului Oficial acoperă acum perioada din 1990 încoace, cu reguli clare pentru anii incompleți (1990–1996 și 2000); 102 din 104 proiecte devenite lege au acum trimitere la Monitor."
+    },
+    {
+      "hash": "326c1cbd0e866c02d9280e7b250b232ff6863c5a",
+      "date": "2026-11-24",
+      "kind": "date",
+      "text": "Actele omise de listele zilnice ale Portalului Legislativ sunt acum recuperate după numărul Monitorului sau al legii, astfel încât 101 din 104 proiecte devenite lege au trimitere la Monitor."
+    },
+    {
+      "hash": "b47fb31c400ef31d611d409a46a5d2ae2f189b23",
+      "date": "2026-11-23",
+      "kind": "site",
+      "text": "A fost lansată pagina „Monitorul Oficial”, cu vizualizarea zilnică a actelor din 2003 încoace, statistici despre legi și ordonanțe, timpul până la publicare și o prezentare în „Ce e nou”."
+    },
+    {
+      "hash": "8b0a89c4ef1ecfc4acd87573a21619dbdb51a9f6",
+      "date": "2026-11-23",
+      "kind": "site",
+      "text": "Paginile proiectelor devenite lege au acum caseta „Publicat în Monitorul Oficial” (pentru 96 din 104 legi), cu legături separate către forma publicată inițial și forma consolidată."
+    },
+    {
       "hash": "e61e57caf0d6029650faced9e30f71d6f0df4517",
       "date": "2026-11-23",
       "kind": "date",
@@ -1423,5 +1909,5 @@
       "text": "Punctul de pornire al site-ului, preluat dintr-o versiune anterioară cu trei variante de pagină."
     }
   ],
-  "updatedAt": "2026-11-24T13:46:44.031Z"
+  "updatedAt": "2026-12-02T10:25:20.160Z"
 }

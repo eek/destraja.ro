@@ -1,0 +1,131 @@
+{
+  "slug": "plx-725-2026",
+  "billId": "PL-x 725/2026",
+  "updatedAt": "2026-11-30T08:17:57.994Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L518FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Contractele de asigurare voluntară contează la pensia militară doar pentru limită de vârstă, iar pensiile deja acordate astfel sunt declarate legale",
+      "summaryTlDr": "Pentru viitor, regula e rezonabilă și chiar restrictivă: stagiile cumpărate prin contract voluntar nu mai pot deschide pensii militare anticipate sau de invaliditate. Miezul sensibil e însă Art. II, care declară «legal stabilite» toate pensiile deja acordate pe baza acestor stagii, inclusiv cele anticipate pe care proiectul le interzice de acum înainte, și blochează orice recuperare de sume.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/20/5/se834.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Anii plătiți voluntar la pensia de stat contează și la pensia militară, dar doar pentru pensionarea la vârsta standard",
+      "summaryTlDr": "Este o clarificare tehnică în mare parte rezonabilă: închide accesul la pensia anticipată și la cea de invaliditate pe baza contribuțiilor voluntare. Totuși, în același timp legalizează explicit o cale de a „completa” prin plată vechimea efectivă cerută pentru o pensie militară avantajoasă și validează prin lege toate deciziile deja emise, fără nicio evaluare bugetară.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul fără modificări de fond; riscurile din forma inițială rămân",
+      "summary": "Textul de fond este identic cu cel inițial. Senatul l-a adoptat tacit, prin depășirea termenului. Rămân validarea prin lege a pensiilor deja acordate, blocarea reverificărilor și fereastra pentru cereri depuse rapid.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Pensiile deja acordate devin legale prin lege, inclusiv pe baza „practicii administrative”",
+            "major": true,
+            "article": "art. II alin. (1)"
+          },
+          {
+            "text": "Interzice revizuirea, încetarea și debitele; poate bloca controale și acțiuni în anulare începute",
+            "major": true,
+            "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Cererile nesoluționate se judecă după regimul vechi: fereastră pentru depuneri rapide",
+            "major": true,
+            "article": "art. II alin. (3)"
+          },
+          {
+            "text": "Contează data contractului, nu perioada acoperită; plata retroactivă poate ocoli pragul 2018",
+            "major": true,
+            "article": "art. 25¹ alin. (1)"
+          },
+          {
+            "text": "Validarea acoperă și pensii anticipate pe care noua normă le exclude pentru viitor",
+            "major": true,
+            "article": "art. II alin. (1)"
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără dezbatere în plen",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Pentru cereri noi, perioadele nu mai contează la pensia anticipată și la invaliditate",
+            "major": true,
+            "article": "art. 25¹ alin. (2)"
+          },
+          {
+            "text": "Precizează expres că aceste perioade nu constituie vechime în serviciu",
+            "major": true,
+            "article": "art. 25¹ alin. (1)"
+          },
+          {
+            "text": "Perioadele contractate contează la vechimea efectivă pentru pensia la limită de vârstă",
+            "major": true,
+            "article": "art. 25¹ alin. (1)"
+          },
+          {
+            "text": "Enumeră exact actele normative în baza cărora se încheie contractele vizate",
+            "major": false,
+            "article": "art. 25¹ alin. (3)"
+          },
+          {
+            "text": "Autoritățile trebuie să actualizeze normele metodologice în 30 de zile",
+            "major": false,
+            "article": "art. III"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0.75
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "e40d0584613e058d",
+        "b": "86455b571cede1b7",
+        "findings": "83f630c23272bf87",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-30T08:17:57.994Z"
+    }
+  ]
+}

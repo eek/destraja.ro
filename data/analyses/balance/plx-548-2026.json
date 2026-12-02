@@ -1,54 +1,89 @@
 {
   "slug": "plx-548-2026",
   "billId": "Pl-x 548/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:47:32.130Z",
-  "inputHash": "0db7ca091de7",
-  "riskScore": 7.3,
-  "summary": "Problematică în întregime: sub pretextul protejării sectorului carbonifer, condiționează deschiderea de noi activități miniere de un aviz politic parlamentar fără termen și fără criterii.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:38:25.720Z",
+  "inputHash": "b589835ff612",
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 1187,
+    "memoChars": 7787,
+    "baseline": {
+      "file": "data/baseline/plx-548-2026.json",
+      "key": "8f4c6a2ab3e79e56",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul introduce un singur mecanism de fond: un veto parlamentar insuficient reglementat, fără beneficii concrete garantate de text.",
   "good": [],
   "bad": [
     {
-      "text": "Condiționează autorizarea tehnică a unei exploatări de cărbune de votul obligatoriu al două comisii parlamentare, politizând o decizie administrativă și încălcând separația puterilor în stat.",
-      "article": "art. I (art. 22 alin. (3) nou)",
-      "quote": "pentru resursele minerale de tip cărbuni autorizarea începerii activităților miniere este condiționată de solicitarea și obținerea de către autoritatea competentă a avizului conform",
+      "text": "Autorizarea pentru cărbuni depinde de acordul obligatoriu al unor comisii parlamentare. Acestea pot bloca o decizie administrativă individuală, ceea ce creează un risc pentru separația puterilor.",
+      "article": "art. I — art. 22 alin. (3), prima teză",
+      "quote": "autorizarea începerii activităților miniere este condiționată de solicitarea și obținerea de către autoritatea competentă a avizului conform",
+      "lawQuote": "Începerea activităților miniere prevăzute în licență se autorizează în scris de către autoritatea competentă și de reglementare,",
       "weight": 3
     },
     {
-      "text": "Termenul de 30 de zile pentru autorizare curge abia după avizul parlamentar, dar comisiile nu au niciun termen de răspuns, putând bloca orice proiect pe durată nedeterminată prin simplă tăcere.",
-      "article": "art. I (art. 22 alin. (3) nou)",
+      "text": "Comisiile primesc puterea de a bloca autorizarea fără criterii de decizie sau garanții specifice de motivare și publicitate; operatorii pot fi tratați diferit fără o justificare verificabilă.",
+      "article": "art. I — art. 22 alin. (3), prima teză",
+      "quote": "avizului conform emis de Comisia pentru energie, infrastructură energetică și resurse minerale și Comisia pentru industrii și servicii, reunite, din cadrul Parlamentului României.",
+      "weight": 3
+    },
+    {
+      "text": "Acum, autorizarea are termen de 30 de zile de la depunerea actelor. Proiectul mută începutul după aviz, fără termene pentru cererea și emiterea lui sau efecte ale tăcerii, permițând blocarea procedurii.",
+      "article": "art. I — art. 22 alin. (3)",
       "quote": "Termenul de 30 de zile prevăzut la alin. (2) curge de la momentul obținerii avizului.",
+      "lawQuote": "Autorizarea începerii activităților miniere se face de către autoritatea competentă și de reglementare, în cel mult 30 de zile de la depunerea documentelor prevăzute la alin. (1).",
       "weight": 3
     },
     {
-      "text": "Nu prevede niciun criteriu pentru acordarea sau refuzul avizului și nicio obligație de motivare, lăsând investitorii la voia unei decizii arbitrare care nu poate fi verificată real în instanță.",
-      "article": "art. I (art. 22 alin. (3) nou)",
-      "quote": "autorizarea începerii activităților miniere este condiționată de solicitarea și obținerea de către autoritatea competentă a avizului conform emis de Comisia pentru energie, infrastructură energetică și resurse minerale",
-      "weight": 3
-    },
-    {
-      "text": "Deși expunerea de motive invocă protejarea producției de cărbune și a minelor în curs de închidere, legea nu oprește închiderile, ci blochează tocmai începerea de noi activități miniere.",
-      "article": "art. I (art. 22 alin. (3) nou)",
-      "quote": "Prin excepție de la prevederile alin. (2), pentru resursele minerale de tip cărbuni autorizarea începerii activităților miniere este condiționată de solicitarea și obținerea de către autoritatea competentă a avizului conform",
+      "text": "Depunerea actelor rămâne obligatorie în 330 de zile, iar autorizarea în 360 de zile de la intrarea în vigoare a licenței. Proiectul nu explică ce se întâmplă dacă avizul împiedică respectarea limitei de 360 de zile.",
+      "article": "art. I — art. 22 alin. (3), în raport cu alin. (1) și (1^1)",
+      "quote": "Prin excepție de la prevederile alin. (2), pentru resursele minerale de tip cărbuni",
+      "lawQuote": "în termen de până la 360 de zile de la intrarea în vigoare a licenței, după prezentarea de către titular, cumulativ, a următoarelor documente:",
       "weight": 2
     },
     {
-      "text": "Reunește o comisie din Senat cu una din Camera Deputaților fără a le identifica apartenența și fără a stabili cvorumul, majoritatea de vot sau procedura după care lucrează și decid împreună.",
-      "article": "art. I (art. 22 alin. (3) nou)",
+      "text": "Nu este clarificată calea de contestare a refuzului sau tăcerii comisiilor parlamentare. Titularul poate întâmpina dificultăți în obținerea unui control judecătoresc efectiv asupra blocajului.",
+      "article": "art. I — art. 22 alin. (3)",
       "quote": "avizului conform emis de Comisia pentru energie, infrastructură energetică și resurse minerale și Comisia pentru industrii și servicii, reunite, din cadrul Parlamentului României.",
       "weight": 2
     },
     {
-      "text": "Titularii care au deja licență și îndeplinesc toate condițiile legale pot fi opriți politic să înceapă exploatarea sau explorarea, fiind dezavantajați față de operatorii deja intrați pe piață.",
-      "article": "art. I (art. 22 alin. (3) nou)",
-      "quote": "pentru resursele minerale de tip cărbuni autorizarea începerii activităților miniere este condiționată de solicitarea și obținerea de către autoritatea competentă a avizului conform emis",
+      "text": "Lipsesc reguli pentru cererile deja depuse și licențele existente încă neautorizate. Nu se clarifică aplicarea noului filtru procedurilor în curs, deși titularii au făcut deja demersuri și cheltuieli.",
+      "article": "art. I și art. II",
+      "quote": null,
       "weight": 2
+    },
+    {
+      "text": "Formula „în termen de 30 de zile” nu fixează clar ziua intrării în vigoare; formularea „la 30 de zile” ar elimina incertitudinea privind momentul aplicării noii condiții.",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Înlocuiți avizul conform cu o consultare fără efect de blocare, cu termen, criterii, motivare, publicitate și reguli pentru ședințele reunite, păstrați termenele actuale de autorizare și controlul judecătoresc, precizați regimul cererilor în curs și stabiliți intrarea în vigoare la 30 de zile de la publicare.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
   "quotes": {
     "checked": 6,
-    "verified": 6
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

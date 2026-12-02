@@ -1,102 +1,89 @@
 {
   "slug": "plx-90-2026",
   "billId": "Pl-x 90/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:16:33.818Z",
-  "inputHash": "63ae0a793ef4",
-  "riskScore": 3.7,
-  "summary": "O măsură de economie simplă și legitimă ca alegere politică, stricată de o dată de intrare în vigoare deja trecută și de o formulare mai largă decât intenția anunțată.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:59:51.216Z",
+  "inputHash": "b181762bd81f",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 1272,
+    "memoChars": 4303,
+    "baseline": "no-acts"
+  },
+  "summary": "O suspendare temporară care poate economisi bani publici, dar are probleme majore privind intrarea în vigoare și întinderea interdicției, fără să garanteze finanțarea priorităților sociale.",
   "good": [
     {
-      "text": "Oprește pe doi ani plata subvențiilor de la stat către partide, ceea ce reduce cheltuielile bugetului cu sume de ordinul sutelor de milioane de lei.",
-      "article": "art. unic alin. (1)",
-      "quote": "pentru exercițiile bugetare aferente anilor 2026 și 2027 nu se alocă și nu se utilizează fonduri de la bugetul de stat pentru finanțarea partidelor politice",
-      "weight": 2
+      "text": "Oprirea alocărilor pentru partide reduce această categorie de cheltuieli publice pe perioada în care suspendarea se aplică legal.",
+      "article": "art. unic, primul paragraf",
+      "quote": "nu se alocă și nu se utilizează fonduri de la bugetul de stat pentru finanțarea partidelor politice.",
+      "weight": 3
     },
     {
-      "text": "Măsura este limitată în timp și are o dată clară de încetare. După 2027, finanțarea revine automat, fără altă lege.",
+      "text": "Suspendarea are un termen final expres, la 31 decembrie 2027, ceea ce limitează durata restricției asupra finanțării publice a partidelor.",
       "article": "art. 2",
-      "quote": "și se aplică până la data de 31 decembrie 2027",
+      "quote": "și se aplică până la data de 31 decembrie 2027.",
       "weight": 2
-    },
-    {
-      "text": "Legea nu abrogă și nu modifică legea finanțării partidelor, ci doar o suspendă temporar. Regulile de bază rămân neatinse.",
-      "article": "art. unic alin. (1)",
-      "quote": "Prin derogare de la prevederile art. 18 din Legea nr. 334/2006 privind finanțarea activității partidelor politice și a campaniilor electorale",
-      "weight": 1
-    },
-    {
-      "text": "Suspendarea se aplică la fel tuturor partidelor, fără excepții sau tratament preferențial pentru vreunul.",
-      "article": "art. unic alin. (1)",
-      "quote": "nu se alocă și nu se utilizează fonduri de la bugetul de stat pentru finanțarea partidelor politice",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea ar intra în vigoare la 1 ianuarie 2026, dată deja trecută, deși proiectul e încă în Parlament. Asta o face retroactivă, contrar art. 15 și art. 78 din Constituție.",
+      "text": "Dacă publicarea are loc după 1 ianuarie 2026, intrarea în vigoare la această dată încalcă art. 78 din Constituție, iar aplicarea pentru trecut contravine neretroactivității prevăzute de art. 15 alin. (2).",
       "article": "art. 2",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie 2026 și se aplică până la data de 31 decembrie 2027.",
+      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie 2026",
       "weight": 3
     },
     {
-      "text": "Interdicția generală de finanțare din bani publici depășește art. 18 și ar putea bloca și rambursarea cheltuielilor de campanie sau folosirea banilor primiți anterior.",
-      "article": "art. unic alin. (1)",
-      "quote": "nu se alocă și nu se utilizează fonduri de la bugetul de stat pentru finanțarea partidelor politice",
+      "text": "Interdicția generică de finanțare și utilizare nu delimitează subvențiile viitoare de soldurile anterioare, plățile deja făcute, creanțele existente și rambursările electorale, permițând blocări contestabile.",
+      "article": "art. unic, primul paragraf",
+      "quote": "nu se alocă și nu se utilizează fonduri de la bugetul de stat pentru finanțarea partidelor politice.",
+      "weight": 3
+    },
+    {
+      "text": "Suspendarea integrală poate dezavantaja partidele cu resurse private reduse și poate spori dependența de donatori; proiectul nu prevede măsuri pentru limitarea acestui risc asupra pluralismului.",
+      "article": "art. unic, primul paragraf",
+      "quote": "pentru exercițiile bugetare aferente anilor 2026 și 2027 nu se alocă și nu se utilizează fonduri de la bugetul de stat pentru finanțarea partidelor politice.",
       "weight": 2
     },
     {
-      "text": "Nu spune ce se întâmplă cu subvențiile deja plătite în 2026 înainte de adoptare. Lipsesc regulile de tranziție, iar partidele ar putea fi obligate să returneze bani.",
-      "article": "art. 2 și art. unic alin. (1)",
-      "quote": "pentru exercițiile bugetare aferente anilor 2026 și 2027 nu se alocă și nu se utilizează fonduri de la bugetul de stat",
+      "text": "Sănătatea, educația și protecția socială sunt doar destinații declarate: proiectul nu stabilește sume, beneficiari sau un mecanism bugetar care să garanteze realocarea economiilor.",
+      "article": "art. unic, al doilea paragraf",
+      "quote": "redirecționării resurselor bugetare către domenii prioritare de interes public, precum sănătatea, educația și protecția socială.",
       "weight": 2
     },
     {
-      "text": "Fără bani publici, partidele depind doar de donatori privați. Asta favorizează partidele cu sponsori bogați și crește riscul de influență ascunsă.",
-      "article": "art. unic alin. (1)",
-      "quote": "Prin derogare de la prevederile art. 18 din Legea nr. 334/2006 privind finanțarea activității partidelor politice și a campaniilor electorale",
-      "weight": 2
-    },
-    {
-      "text": "Fiind suspendat tot art. 18, dispare și bonusul pentru partidele care aleg femei în funcții. Se pierde astfel un stimulent pentru reprezentarea femeilor.",
-      "article": "art. unic alin. (1)",
+      "text": "Economia estimată de 328 milioane lei anual nu este explicată în raport cu cele circa 230 milioane indicate pentru 2025; lipsesc calculul pentru 2026–2027 și ajustarea pentru aplicarea după publicare.",
+      "article": "expunerea de motive, fundamentarea financiară",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Banii pentru sănătate, educație și protecție socială sunt doar o justificare. Textul nu obligă pe nimeni să-i direcționeze acolo.",
-      "article": "art. unic alin. (2)",
-      "quote": "Măsura are caracter excepțional și temporar, fiind justificată de necesitatea consolidării fiscale, protejării cheltuielilor sociale și redirecționării resurselor bugetare către domenii prioritare de interes public",
-      "weight": 2
-    },
-    {
-      "text": "Proiectul are un „Articol unic” urmat de „Articolul 2”. Este o greșeală de redactare contrară normelor de tehnică legislativă.",
-      "article": "art. unic și art. 2",
+      "text": "Expunerea atribuie greșit Constituției alocarea resurselor după priorități la art. 138 alin. (2) și contribuția cetățenilor după posibilități la art. 56 alin. (1), slăbind justificarea juridică.",
+      "article": "expunerea de motive, justificarea constituțională",
       "quote": null,
       "weight": 1
     },
     {
-      "text": "Sumele economisite nu se potrivesc: circa 230 milioane lei pe 2025, dar 328 milioane pe an. În plus, adoptarea târzie face ca economia pe 2026 să fie în mare parte iluzorie.",
-      "article": "expunerea de motive",
-      "quote": null,
+      "text": "Proiectul combină „Articol unic” cu „Articolul 2”, contrar regulilor de numerotare; citarea Legii nr. 334/2006 combină numărul republicării din 2015 cu o dată din 2006.",
+      "article": "art. unic și art. 2",
+      "quote": "publicată în Monitorul Oficial al României, Partea I, nr. 446 din 17 iulie 2006",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. 2 ar trebui să prevadă intrarea în vigoare conform art. 78 din Constituție, cu aplicare de la următorul exercițiu bugetar și reguli de tranziție. Interdicția ar trebui limitată strict la subvențiile din art. 18, iar alineatul declarativ ar trebui eliminat și articolele renumerotate.",
+    "text": "Rescrieți art. 2 pentru o intrare în vigoare conformă art. 78 și limitați art. unic la subvențiile aferente perioadei ulterioare intrării în vigoare, protejând soldurile și creanțele anterioare și excluzând rambursările electorale; rămân riscurile pentru pluralism, realocarea negarantată și deficiențele de fundamentare și redactare.",
     "removes": [
       0,
-      1,
-      2,
-      5,
-      6
+      1
     ],
     "levelAfter": "yellow",
     "scoreAfter": 3
   },
   "quotes": {
-    "checked": 10,
-    "verified": 9
+    "checked": 9,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

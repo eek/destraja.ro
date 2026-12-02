@@ -1,0 +1,238 @@
+{
+  "slug": "plx-729-2026",
+  "billId": "PL-x 729/2026",
+  "updatedAt": "2026-11-30T08:25:53.059Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L593FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Statul poate plăti hackerii etici care găsesc găuri de securitate în sistemele publice",
+      "summaryTlDr": "Proiectul este util și bine gândit în esență: dă DNSC temei legal și bugetar pentru programe Bug Bounty, cu acordul scris al instituției testate și cu cheltuieli plafonate. Problema principală e alta: multe garanții promise în expunerea de motive (metode interzise, pierderea recompensei, hotărâre de Guvern de aplicare) nu apar deloc în textul legii.",
+      "scores": {
+        "agy": 4,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/20/9/se841.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Statul poate plăti hackerii etici care găsesc găuri de securitate în sistemele publice",
+      "summaryTlDr": "Este o lege benignă și utilă: îi dă DNSC temei legal și bugetar pentru programe „bug bounty” pe sistemele publice, cu acordul titularilor și cu plafoane stabilite dinainte. Problema reală este că cercetătorul de bună-credință nu primește o protecție penală clară, ceea ce poate descuraja participarea.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Apar interdicții explicite pentru cercetători, dar protecția legală la testare e formulată mai restrâns",
+      "summary": "Acum legea enumeră metodele interzise, taie recompensa la depășirea limitelor și spune clar că nu dă imunitate. Formula care declara expres că acordul constituie autorizare a dispărut, deci cercetătorii au o protecție mai puțin clară. Instituțiile și furnizorii au garanții mai mari.",
+      "changes": [
+        {
+          "title": "Dispare declarația expresă că acordul înseamnă autorizare",
+          "text": "Inițial, aprobarea DNSC, acordurile și acceptarea regulilor „constituiau” autorizarea. Acum ele sunt doar condiții prealabile pentru testare, deci protecția cercetătorilor e mai puțin explicită (art. 36¹ alin. (5)).",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 36¹ alin. (5)",
+          "before": "(4) Aprobarea de către DNSC a programului și, după caz, acordul prevăzut de dispozițiile alin. (2), împreună cu acceptarea regulilor programului de către participant, constituie o autorizare prealabilă, expresă, limitată și condiționată pentru activitățile de testare permise.",
+          "after": "(5) Activitățile de testare în cadrul programelor prevăzute la alin.(1) pot fi desfășurate numai după aprobarea programului de către DNSC, obținerea acordurilor prevăzute la alin.(2) și acceptarea expresă de către participant a condițiilor programului.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Listă explicită de metode interzise în lege",
+          "text": "Se interzic expres brute-force, phishing, inginerie socială, malware, menținerea sau extinderea accesului și divulgarea publică neregulamentară. Litera f) interzice însă vag „orice altă activitate” ilegală (art. 36¹ alin. (6)).",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 36¹ alin. (6)",
+          "before": null,
+          "after": "b) utilizarea atacurilor de tip brute-force, a tehnicilor de phishing ori a altor tehnici de inginerie socială;",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Fără imunitate la depășirea limitelor autorizării",
+          "text": "Acordurile și aprobarea nu schimbă regimul răspunderii juridice și nu conferă imunitate pentru faptele care depășesc limitele autorizării (art. 36¹ alin. (8)).",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 36¹ alin. (8)",
+          "before": null,
+          "after": "Aprobarea programului, acordurile prevăzute la alin.(2) și acceptarea condițiilor programului nu înlătură și nu modifică regimul răspunderii juridice stabilit prin lege și nu conferă imunitate pentru faptele săvârșite cu depășirea limitelor autorizării.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Pierzi recompensa dacă încalci regulile programului",
+          "text": "Încălcarea condițiilor sau depășirea limitelor duce la încetarea autorizării și la pierderea recompensei, fără să fie înlăturată răspunderea civilă, contravențională sau penală (art. 36¹ alin. (7)).",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 36¹ alin. (7)",
+          "before": null,
+          "after": "(7) Nerespectarea condițiilor programului ori depășirea limitelor autorizării atrage încetarea autorizării pentru activitățile respective și pierderea dreptului la recompensă pentru vulnerabilitatea în cauză, fără a aduce atingere răspunderii civile, contravenționale sau penale, după caz.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "E nevoie de acordul tuturor titularilor sistemului",
+          "text": "Includerea unui sistem cere acordul scris al tuturor titularilor dreptului de a autoriza testarea, iar acordul trebuie să precizeze componentele și limitele. Furnizorii sunt mai protejați, dar programele se pot bloca (art. 36¹ alin. (2)).",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 36¹ alin. (2)",
+          "before": "(2) Pentru rețelele și sistemele informatice care nu sunt deținute sau administrate de DNSC, programul se organizează numai cu acordul prealabil, expres și scris al entității în cauză și, după caz, al oricărui alt titular al dreptului de a autoriza testarea.",
+          "after": "(2) Includerea unei rețele sau a unui sistem informatic într-un program prevăzut la alin. (1) este condiționată de acordul prealabil, expres și scris al tuturor titularilor dreptului de a autoriza testarea asupra rețelei, sistemului informatic sau componentelor vizate.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Guvernul are 90 de zile pentru normele de aplicare",
+          "text": "O hotărâre de Guvern stabilește în 90 de zile procedurile, condițiile de participare, criteriile pentru recompense și protecția datelor (Art. II).",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "Art. II",
+          "before": null,
+          "after": "Art.II.- În termen de 90 de zile de la data intrării în vigoare a prezentei legi, Guvernul aprobă, prin hotărâre, normele metodologice de aplicare a art.36¹",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Legea nu mai spune expres că acordul înseamnă autorizare, deci protecția penală e incertă",
+            "major": true,
+            "article": "art. 36¹ alin. (5)"
+          },
+          {
+            "text": "Eroare de redactare: litera a) a interdicțiilor e trunchiată și trebuie corectată",
+            "major": true,
+            "article": "art. 36¹ alin. (6)"
+          },
+          {
+            "text": "Interdicția generală de la litera f) este vagă și greu de anticipat",
+            "major": true,
+            "article": "art. 36¹ alin. (6) lit. f)"
+          },
+          {
+            "text": "Fără bani alocați efectiv în buget, programele rămân doar pe hârtie",
+            "major": true,
+            "article": "art. 24 alin. (4) lit. h)"
+          },
+          {
+            "text": "Regimul fiscal al recompenselor și participanții străini nu sunt reglementați",
+            "major": true,
+            "article": "art. 36¹ alin. (4)"
+          },
+          {
+            "text": "Acordul tuturor titularilor poate bloca programele pe sisteme cu mulți furnizori",
+            "major": false,
+            "article": "art. 36¹ alin. (2)"
+          },
+          {
+            "text": "Legea nu clarifică raportul recompenselor cu legea achizițiilor publice",
+            "major": false,
+            "article": "art. 36¹ alin. (4)"
+          },
+          {
+            "text": "Multe detalii esențiale sunt lăsate pe seama hotărârii de Guvern",
+            "major": false,
+            "article": "Art. II"
+          }
+        ],
+        "good": [
+          {
+            "text": "Metodele interzise sunt enumerate explicit în lege",
+            "major": true,
+            "article": "art. 36¹ alin. (6)"
+          },
+          {
+            "text": "Autorizarea e limitată la sistemele, metodele și perioada stabilite",
+            "major": true,
+            "article": "art. 36¹ alin. (5)"
+          },
+          {
+            "text": "Condițiile programului trebuie stabilite clar și verificabil",
+            "major": true,
+            "article": "art. 36¹ alin. (5)"
+          },
+          {
+            "text": "Fără acordul scris al titularilor, niciun sistem nu poate fi testat",
+            "major": true,
+            "article": "art. 36¹ alin. (2)"
+          },
+          {
+            "text": "Plafonul pe vulnerabilitate și fondul total se anunță înainte de start",
+            "major": true,
+            "article": "art. 36¹ alin. (4)"
+          },
+          {
+            "text": "Pot primi recompense atât persoanele fizice, cât și cele juridice",
+            "major": true,
+            "article": "art. 36¹ alin. (4)"
+          },
+          {
+            "text": "Consecința încălcării regulilor e clară: se pierde recompensa",
+            "major": true,
+            "article": "art. 36¹ alin. (7)"
+          },
+          {
+            "text": "Legea nu introduce taxe sau obligații noi pentru cetățeni ori firme",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Participarea e voluntară și nu obligă la vreun rezultat",
+            "major": false,
+            "article": "art. 36¹ alin. (9)"
+          },
+          {
+            "text": "Programele se corelează cu divulgarea coordonată a vulnerabilităților de la art. 36",
+            "major": false,
+            "article": "art. 36¹ alin. (3)"
+          },
+          {
+            "text": "Normele de aplicare au termen de 90 de zile și conținut minim stabilit",
+            "major": false,
+            "article": "Art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 26,
+        "removed": 10,
+        "same": 0.16
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "5a2fba6c30079917",
+        "b": "951ab01214023132",
+        "findings": "786f0e37123ba8ff",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-30T08:25:53.059Z"
+    }
+  ]
+}

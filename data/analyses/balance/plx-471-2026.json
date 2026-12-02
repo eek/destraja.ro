@@ -1,85 +1,104 @@
 {
   "slug": "plx-471-2026",
   "billId": "Pl-x 471/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:46:42.678Z",
-  "inputHash": "5abdc03ad254",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:17:47.384Z",
+  "inputHash": "61d3419a383d",
   "riskScore": 7,
-  "summary": "Problematică de la un capăt la altul: blochează programul național de consolidare seismică, exonerează primăriile de răspundere și introduce amenzi inaplicabile și retroactive pentru proprietari.",
+  "input": {
+    "textChars": 4394,
+    "memoChars": 16078,
+    "baseline": {
+      "file": "data/baseline/plx-471-2026.json",
+      "key": "0e28af76ccd51540",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Câteva măsuri utile pentru verificarea asigurărilor, într-un proiect cu probleme majore privind consolidările, răspunderea autorităților și aplicarea sancțiunilor.",
   "good": [
     {
-      "text": "Digitalizează verificarea polițelor obligatorii de locuință (PAD) prin conectarea electronică securizată între baza de date PAID și autorități, reducând birocrația pe hârtie.",
-      "article": "Art. II pct. 2 (art. 29 alin. (3¹)-(3²))",
-      "quote": "Accesul la informațiile prevăzute la alin. (3¹) se realizează prin intermediul unor sisteme informatice securizate, în condițiile stabilite prin protocol încheiat între Ministerul Afacerilor Interne, Autoritatea de Supraveghere Financiară",
+      "text": "Permite verificarea electronică a existenței polițelor PAD, ceea ce poate simplifica identificarea locuințelor neasigurate și reduce solicitarea de acte de la proprietari.",
+      "article": "Art. II pct. 2 — art. 29 alin. (3¹)",
+      "quote": "Pool-ul de Asigurare Împotriva Dezastrelor Naturale (PAID) pune la dispoziția Ministerului Afacerilor Interne, prin mijloace electronice, informații privind existența polițelor de asigurare obligatorie.",
+      "weight": 2
+    },
+    {
+      "text": "Impune folosirea unor sisteme informatice securizate pentru accesul la informațiile despre polițe, oferind o protecție tehnică împotriva accesului neautorizat.",
+      "article": "Art. II pct. 2 — art. 29 alin. (3²)",
+      "quote": "Accesul la informațiile prevăzute la alin. (3¹) se realizează prin intermediul unor sisteme informatice securizate",
+      "weight": 2
+    },
+    {
+      "text": "Mută constatarea lipsei poliței PAD de la primari și împuterniciții lor la personalul Poliției Române și ISU, reducând sarcina administrativă a primăriilor.",
+      "article": "Art. II pct. 1 — art. 29 alin. (3)",
+      "quote": "personalul împuternicit din cadrul Poliției Române, precum și de către personalul desemnat din cadrul Inspectoratului pentru Situații de Urgență",
+      "lawQuote": "Constatarea contravențiilor prevăzute la alin. (1) lit. a) și aplicarea sancțiunilor se fac de către primari și de către persoanele împuternicite în acest scop de către aceștia.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Interzice primăriilor să deruleze consolidări la clădiri private, blocând Programul național din Legea 212/2022 prin care statul și primăriile finanțează și execută aceste lucrări.",
-      "article": "Art. I pct. 1 (art. 3² alin. (3)-(5))",
+      "text": "Rezervă intervențiile proprietarilor și limitează rolul primăriilor, deși păstrează mecanismele de finanțare publică și consiliere. Contradicția poate bloca sprijinul pentru consolidare, inclusiv proiectele în curs.",
+      "article": "Art. I pct. 1 — art. 3² alin. (3)–(5)",
       "quote": "Intervențiile asupra clădirilor aflate în proprietate privată se realizează exclusiv de către proprietari, în condițiile legii.",
+      "lawQuote": "Sumele aferente contractelor de finanțare se transferă beneficiarilor în limita bugetului anual al Ministerului Dezvoltării, Lucrărilor Publice și Administrației aprobat cu această destinație",
       "weight": 3
     },
     {
-      "text": "Scutește primăriile de orice răspundere juridică pentru clădirile neconsolidate, chiar și atunci când autoritatea nu și-a îndeplinit propriile obligații legale de punere în siguranță.",
-      "article": "Art. I pct. 1 (art. 3³)",
+      "text": "Scutește autoritățile locale de răspundere când proprietarii nu își îndeplinesc obligațiile, fără să excludă culpa proprie a autorității. Poate afecta dreptul victimelor la despăgubiri, protejat de art. 52 din Constituție.",
+      "article": "Art. I pct. 1 — art. 3³",
       "quote": "Autoritățile administrației publice locale nu răspund juridic pentru neexecutarea lucrărilor de consolidare a clădirilor aflate în proprietate privată în situația în care proprietarii nu își îndeplinesc obligațiile stabilite prin prezenta lege.",
+      "lawQuote": "vor beneficia de consiliere și asistență din partea compartimentelor de specialitate din cadrul primăriilor.",
       "weight": 3
     },
     {
-      "text": "Obligă la expertizare și consolidare toate clădirile cu clasă de risc seismic, fără a deosebi între RsI (pericol major) și RsIV (clădiri sigure, care nu necesită consolidare).",
-      "article": "Art. I pct. 2 (art. 6 alin. (3))",
-      "quote": "Proprietarii clădirilor încadrate în clase de risc seismic au obligația de a iniția procedura de expertizare tehnică și, după caz, de proiectare și executare a lucrărilor de consolidare structurală",
+      "text": "Cere expertizare după încadrarea rezultată din expertiză și include toate clasele, inclusiv RsIII și RsIV. Nu precizează dacă cere o nouă expertiză, ce înseamnă inițierea procedurii și când sunt necesare lucrările.",
+      "article": "Art. I pct. 2 — art. 6 alin. (3)",
+      "quote": "Proprietarii clădirilor încadrate în clase de risc seismic au obligația de a iniția procedura de expertizare tehnică",
+      "lawQuote": "clădirilor expertizate tehnic și încadrate în clasa de risc seismic RsI",
       "weight": 3
     },
     {
-      "text": "Termenul de 24 de luni curge de la data încadrării, fără reguli tranzitorii, făcând proprietarii clădirilor încadrate în trecut pasibili de amendă chiar din ziua intrării în vigoare.",
-      "article": "Art. I pct. 2 (art. 6 alin. (3))",
+      "text": "În prezent, primarii sancționează doar lipsa PAD. Proiectul atribuie Poliției și ISU întregul alin. (1), inclusiv abaterile asigurătorilor și intermediarilor, suprapunându-se peste regimul ASF, care rămâne în vigoare.",
+      "article": "Art. II pct. 1 — art. 29 alin. (3), în raport cu alin. (1), (4) și (5)",
+      "quote": "Constatarea contravențiilor prevăzute la alin. (1) și aplicarea sancțiunilor se realizează de către personalul împuternicit din cadrul Poliției Române",
+      "lawQuote": "Constatarea contravențiilor prevăzute la alin. (1) lit. a) și aplicarea sancțiunilor se fac de către primari",
+      "weight": 3
+    },
+    {
+      "text": "Introduce amenda într-un articol despre transferuri bugetare, fără să desemneze agentul constatator sau să o coreleze cu atribuțiile existente de control. Aplicarea sancțiunii riscă să fie blocată ori anulată în instanță.",
+      "article": "Art. I pct. 3 — art. 26 alin. (7)",
+      "quote": "Constituie contravenție neîndeplinirea de către proprietarii clădirilor încadrate în clase de risc seismic a obligațiilor prevăzute la art. 6 alin. (3)",
+      "lawQuote": "Sumele aferente contractelor de finanțare se transferă beneficiarilor în limita bugetului anual al Ministerului Dezvoltării, Lucrărilor Publice și Administrației aprobat cu această destinație",
+      "weight": 2
+    },
+    {
+      "text": "Amenda de 5.000–20.000 lei poate împovăra proprietarii fără resurse. Nu clarifică răspunderea coproprietarilor când demersurile depind de decizii comune; regulile generale privind vinovăția și proporționalitatea rămân aplicabile.",
+      "article": "Art. I pct. 2 și 3 — art. 6 alin. (3) și art. 26 alin. (7)",
+      "quote": "și se sancționează cu amendă de la 5.000 lei la 20.000 lei.",
+      "weight": 2
+    },
+    {
+      "text": "Nu prevede reguli tranzitorii pentru clădirile deja încadrate sau procedurile în curs. Termenul privește inițierea demersurilor, nu finalizarea consolidării; lipsa tranziției nu permite sancționarea retroactivă.",
+      "article": "Art. I pct. 2 și 3 — art. 6 alin. (3) și art. 26 alin. (7)",
       "quote": "în termen de 24 de luni de la data încadrării imobilului într-o clasă de risc seismic, în condițiile legii.",
-      "weight": 3
-    },
-    {
-      "text": "Amendează cu 5.000–20.000 lei fiecare proprietar, ignorând că la bloc decizia aparține asociației, iar un proprietar de bună-credință nu poate consolida singur structura imobilului.",
-      "article": "Art. I pct. 3 (art. 26 alin. (7))",
-      "quote": "Constituie contravenție neîndeplinirea de către proprietarii clădirilor încadrate în clase de risc seismic a obligațiilor prevăzute la art. 6 alin. (3) și se sancționează cu amendă de la 5.000 lei la 20.000 lei.",
-      "weight": 3
-    },
-    {
-      "text": "Cere inițierea expertizării după ce clădirea a fost deja încadrată prin expertiză și nu definește ce înseamnă concret „a iniția” proiectarea și execuția pentru a evita amenda.",
-      "article": "Art. I pct. 2 (art. 6 alin. (3))",
-      "quote": "au obligația de a iniția procedura de expertizare tehnică și, după caz, de proiectare și executare a lucrărilor de consolidare structurală în termen de 24 de luni",
       "weight": 2
     },
     {
-      "text": "Introduce amenda în articolul despre decontări financiare (art. 26) în loc de cel pentru sancțiuni (art. 33), fără a stabili cine aplică amenda și dublând sancțiunile deja existente.",
-      "article": "Art. I pct. 3 (art. 26 alin. (7))",
-      "quote": "La art. 26, după alineatul (6) se introduce un nou alineat, alin. (7), cu următorul cuprins:",
+      "text": "Accesul MAI la informațiile despre polițe nu delimitează verificările punctuale de accesul în masă și nu precizează păstrarea datelor. Detaliile sunt lăsate protocolului și ordinului; regulile generale de protecție rămân.",
+      "article": "Art. II pct. 2 — art. 29 alin. (3¹)–(3³)",
+      "quote": "Procedura de acces și utilizare a datelor prevăzute la alin. (3¹) și (3²) se stabilește prin ordin comun",
       "weight": 2
-    },
-    {
-      "text": "Trece amenzile pentru lipsa asigurării PAD de la primari la Poliție și ISU, încărcând polițiștii și pompierii cu verificări birocratice, fără corelare cu evidențele fiscale ale primăriilor.",
-      "article": "Art. II pct. 1 (art. 29 alin. (3))",
-      "quote": "Constatarea contravențiilor prevăzute la alin. (1) și aplicarea sancțiunilor se realizează de către personalul împuternicit din cadrul Poliției Române, precum și de către personalul desemnat din cadrul Inspectoratului pentru Situații de Urgență",
-      "weight": 2
-    },
-    {
-      "text": "Lasă condițiile de acces al MAI la datele personale din baza PAID pe seama unui protocol și ordin comun, fără garanții clare în lege privind protecția datelor și scopul prelucrării.",
-      "article": "Art. II pct. 2 (art. 29 alin. (3²)-(3³))",
-      "quote": "Procedura de acces și utilizare a datelor prevăzute la alin. (3¹) și (3²) se stabilește prin ordin comun al ministrului afacerilor interne și al președintelui Autorității de Supraveghere Financiară.",
-      "weight": 2
-    },
-    {
-      "text": "Lasă în vigoare în Legea 212/2022 toate articolele despre atribuțiile și finanțările prin primării, creând contradicții directe cu noile interdicții în interiorul aceleiași legi.",
-      "article": "Art. I pct. 1 (art. 3² alin. (1)-(5))",
-      "quote": "Autoritățile administrației publice locale exercită exclusiv atribuții de informare, coordonare administrativă și monitorizare a aplicării prevederilor prezentei legi.",
-      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
     "checked": 11,
-    "verified": 11
+    "verified": 11,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

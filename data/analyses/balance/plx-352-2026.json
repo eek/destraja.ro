@@ -1,61 +1,77 @@
 {
   "slug": "plx-352-2026",
   "billId": "Pl-x 352/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:38:59.769Z",
-  "inputHash": "29c74aea075d",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:01:28.422Z",
+  "inputHash": "8d5a84d58652",
   "riskScore": 7.3,
-  "summary": "Un proiect de un singur articol redactat defectuos, care omite tocmai omorul calificat, introduce formule fără valoare juridică în Codul penal și nu este corelat cu normele privind sancțiunile și expertiza minorilor.",
+  "input": {
+    "textChars": 1215,
+    "memoChars": 6823,
+    "baseline": {
+      "file": "data/baseline/plx-352-2026.json",
+      "key": "dfca33015b67f49b",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O extindere restrânsă a răspunderii penale, condiționată de discernământ, dar cu probleme esențiale privind sancțiunile, evaluarea și recuperarea copiilor.",
   "good": [
     {
-      "text": "Limita scăzută la 12 ani nu se aplică tuturor infracțiunilor și nu instituie răspunderea automată a copilului, cerând dovedirea discernământului.",
-      "article": "art. unic (art. 113 alin. (2) și (3))",
-      "quote": "Minorul cu vârsta cuprinsă între 12 și 14 ani răspunde penal numai pentru infracțiunea de omor, prevăzută la art. 188, dacă se dovedește că a săvârșit fapta cu discernământ",
-      "weight": 1
+      "text": "Proiectul extinde la copiii de 12–13 ani condiția deja aplicată celor de 14–15 ani: discernământul trebuie dovedit pentru fapta concretă, nu presupus doar din gravitatea acesteia.",
+      "article": "art. unic – art. 113 alin. (2)–(3)",
+      "quote": "dacă se dovedește că a săvârșit fapta cu discernământ",
+      "lawQuote": "Minorul care are vârsta între 14 și 16 ani răspunde penal numai dacă se dovedește că a săvârșit fapta cu discernământ.",
+      "weight": 3
+    },
+    {
+      "text": "Extinderea răspunderii la 12–13 ani este limitată la omorul din art. 188. Proiectul păstrează lipsa răspunderii pentru celelalte infracțiuni la această vârstă și pentru orice faptă înainte de 12 ani.",
+      "article": "art. unic – art. 113 alin. (1)–(2)",
+      "quote": "Minorul cu vârsta cuprinsă între 12 și 14 ani răspunde penal numai pentru infracțiunea de omor, prevăzută la art. 188,",
+      "lawQuote": "Minorul care nu a împlinit vârsta de 14 ani nu răspunde penal.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Trimite doar la omorul simplu (art. 188), omițând omorul calificat (art. 189); astfel, crima cu premeditare sau prin cruzimi rămâne paradoxal în afara răspunderii penale la 12–14 ani.",
-      "article": "art. unic (art. 113 alin. (2))",
-      "quote": "Minorul cu vârsta cuprinsă între 12 și 14 ani răspunde penal numai pentru infracțiunea de omor, prevăzută la art. 188, dacă se dovedește că a săvârșit fapta cu discernământ",
+      "text": "Art. 114 reglementează măsurile educative pentru vârstele 14–18 ani și rămâne nemodificat. Pentru copiii de 12–13 ani apare un gol privind sancțiunea, care nu poate fi acoperit prin analogie în defavoarea lor.",
+      "article": "art. unic – art. 113 alin. (2), în corelare cu art. 114 Cod penal",
+      "quote": "Minorul cu vârsta cuprinsă între 12 și 14 ani răspunde penal numai pentru infracțiunea de omor, prevăzută la art. 188,",
       "weight": 3
     },
     {
-      "text": "Teza finală („se va face tot posibilul...”) este vagă, scrisă fără diacritice și fără punct, și nu stabilește ce instituție are obligația, prin ce procedură sau cu ce efect juridic.",
-      "article": "art. unic (art. 113 alin. (2))",
-      "quote": "si se va face tot posibilul pentru recuperarea si educarea acestuia din perspectiva medicala, educationala si de reintegrare sociala",
+      "text": "Astăzi, copiii sub 14 ani nu răspund penal. Proiectul expune copiii de 12–13 ani acuzați de omor urmăririi penale și posibilelor măsuri preventive, fără garanții suplimentare adaptate acestei vârste.",
+      "article": "art. unic – art. 113 alin. (1)–(2)",
+      "quote": "Minorul care nu a împlinit vârsta de 12 ani nu răspunde penal.",
+      "lawQuote": "Minorul care nu a împlinit vârsta de 14 ani nu răspunde penal.",
       "weight": 3
     },
     {
-      "text": "Nu modifică art. 114 Cod penal (care permite sancțiuni doar de la 14 ani) și nici regimul detenției, expunând copiii de 12–13 ani la internare în centre de detenție fără spații separate.",
-      "article": "art. unic",
-      "quote": "Articolul 113 din Legea nr. 286/2009 privind Codul penal, republicată în Monitorul Oficial al României, Partea I, cu modificările și completările ulterioare, se modifică și va avea următorul cuprins:",
-      "weight": 3
-    },
-    {
-      "text": "Deși expunerea promite expertiză psihologică și psihiatrică obligatorie, legea nu o prevede și nu modifică art. 184 Cod procedură penală, care o impune automat doar între 14 și 16 ani.",
-      "article": "art. unic (art. 113 alin. (2))",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Invocă lipsa oricărui răspuns juridic sub 14 ani fără date statistice și ignorând măsurile de protecție specială și supraveghere deja prevăzute de Legea nr. 272/2004 pentru acești minori.",
-      "article": "expunerea de motive",
-      "quote": null,
+      "text": "Expertiza medico-legală psihiatrică obligatorie expres pentru minorii de 14–16 ani nu este extinsă la 12–13 ani. Regulile generale rămân aplicabile, dar lipsește aceeași garanție automată de evaluare.",
+      "article": "art. unic – art. 113 alin. (2), în corelare cu art. 184 alin. (1) Cod procedură ",
+      "quote": "dacă se dovedește că a săvârșit fapta cu discernământ",
       "weight": 2
     },
     {
-      "text": "Lista de drept comparat conține date depășite sau eronate, precum vechiul prag de 8 ani din Scoția (ridicat la 12 ani) ori includerea statului Chile (14 ani) la categoria de 12 ani.",
-      "article": "expunerea de motive",
-      "quote": null,
-      "weight": 1
+      "text": "Trimiterea numai la art. 188 nu include expres omorul calificat din art. 189. Apare o incoerență pentru formele cele mai grave, care nu poate fi rezolvată prin extinderea răspunderii prin analogie.",
+      "article": "art. unic – art. 113 alin. (2)",
+      "quote": "răspunde penal numai pentru infracțiunea de omor, prevăzută la art. 188,",
+      "weight": 2
+    },
+    {
+      "text": "Promisiunea recuperării nu stabilește responsabili, servicii, termene sau resurse. Ea nu garantează concret tratamentul, educația și reintegrarea adaptate copiilor nou introduși în sistemul penal.",
+      "article": "art. unic – art. 113 alin. (2), partea finală",
+      "quote": "se va face tot posibilul pentru recuperarea si educarea acestuia din perspectiva medicala, educationala si de reintegrare sociala",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
     "checked": 7,
-    "verified": 4
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

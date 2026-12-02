@@ -1,95 +1,102 @@
 {
   "slug": "plx-63-2026",
   "billId": "PL-x 63/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:45:19.030Z",
-  "inputHash": "41d21084e67a",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:50:36.903Z",
+  "inputHash": "b02e74359188",
   "riskScore": 5,
-  "summary": "Scop necesar pentru protejarea fondurilor europene, dar cu reguli prea vagi care lasă fermierii fără protecție la blocarea și tăierea plăților.",
+  "input": {
+    "textChars": 17096,
+    "memoChars": 20293,
+    "baseline": {
+      "file": "data/baseline/plx-63-2026.json",
+      "key": "88975ab93f998837",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un mecanism util pentru protejarea fondurilor agricole, dar cu garanții insuficiente pentru beneficiarii cărora li se blochează sau li se reduce sprijinul.",
   "good": [
     {
-      "text": "Creează temei legal pentru aplicarea constatărilor de audit europene și naționale, ajutând România să evite pierderea fondurilor europene din agricultură.",
-      "article": "art. 35¹ alin. (1)",
-      "quote": "Constatările și/sau recomandările formulate în cadrul misiunilor de audit ale serviciilor Comisiei Europene, Curții Europene de Conturi și Curții de Conturi a României, referitoare la implementarea intervențiilor finanțate din fonduri europene",
+      "text": "Obligă autoritățile să aplice constatările de audit acceptate și să oprească plățile vizate, reducând riscul continuării cheltuielilor neconforme și al pierderilor pentru buget.",
+      "article": "Art. unic al legii; art. 35¹ alin. (1)–(3) introdus prin ordonanță",
+      "quote": "responsabile de gestionarea, implementarea și controlul acestor intervenții, se pun în aplicare în conformitate cu prevederile alin. (2)-(4).",
       "weight": 3
     },
     {
-      "text": "Recuperarea banilor deja plătiți necuvenit se face după regulile OUG nr. 66/2011, păstrând procedura legală de verificare și dreptul fermierilor de a contesta.",
-      "article": "art. 35¹ alin. (2)",
-      "quote": "iar sumele plătite necuvenit se recuperează, potrivit Ordonanței de urgență a Guvernului nr. 66/2011, aprobată cu modificări și completări prin Legea nr. 142/2012, cu modificările și completările ulterioare.",
+      "text": "Recuperarea privește numai sumele plătite necuvenit și urmează procedura deja existentă din OUG nr. 66/2011; constatarea de audit nu transformă automat orice plată în datorie.",
+      "article": "Art. 35¹ alin. (2)",
+      "quote": "iar sumele plătite necuvenit se recuperează, potrivit Ordonanței de urgență a Guvernului nr. 66/2011, aprobată cu modificări și completări prin Legea nr. 142/2012",
       "weight": 2
     },
     {
-      "text": "Obligă autoritățile să îi informeze pe beneficiari, într-un termen clar de cel mult 15 zile, despre modificările aduse ghidurilor și procedurilor de finanțare.",
-      "article": "art. 35¹ alin. (4)",
+      "text": "Autoritățile trebuie să adapteze regulile de implementare și să informeze beneficiarii în maximum 15 zile de la aprobarea modificărilor, creând o obligație concretă de informare.",
+      "article": "Art. 35¹ alin. (4)",
       "quote": "informează beneficiarii cu privire la modificările intervenite, în termen de 15 zile de la data aprobării acestora.",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Blochează obligatoriu plățile vizate de audit fără termen maxim, fără condiții de reluare și fără o decizie oficială pe care fermierul să o poată contesta.",
-      "article": "art. 35¹ alin. (2)",
+      "text": "Sistarea obligatorie poate lăsa fermele fără bani pe termen nedefinit: nu are termen maxim, reevaluare sau condiții de reluare și nu cere expres o decizie motivată comunicată; căile generale de atac rămân aplicabile.",
+      "article": "Art. 35¹ alin. (2)",
       "quote": "Plățile care fac obiectul constatărilor și/sau recomandărilor misiunilor de audit, acceptate de către autoritățile și instituțiile din cadrul/din subordinea MADR, responsabile de gestionarea, implementarea și controlul acestora, se sistează",
       "weight": 3
     },
     {
-      "text": "Permite agenției să taie banii „după caz”, fără reguli de calcul, fără decizie motivată, fără cale de atac și fără a deosebi greșeala statului de vina fermierului.",
-      "article": "art. 35¹ alin. (3)",
-      "quote": "agenția de plăți diminuează cuantumul sprijinului financiar conform constatărilor și/sau recomandărilor formulate, după caz.",
-      "weight": 3
-    },
-    {
-      "text": "Aplică reducerile tuturor cererilor încă neplătite, schimbând în mers banii promiși pentru investiții și angajamente asumate de fermieri sub regulile vechi.",
-      "article": "art. 35¹ alin. (3)",
+      "text": "Sprijinul pentru cereri deja depuse, inclusiv proiecte aprobate, poate scădea și pentru erori ale statului; nu sunt clarificate drepturile deja stabilite, tranșele restante sau data implementării care determină reducerea.",
+      "article": "Art. 35¹ alin. (3)",
       "quote": "În cazul cererilor de finanțare/cererilor de plată pentru care nu a fost finalizată plata până la data implementării constatărilor și/sau recomandărilor formulate în cadrul misiunilor de audit",
       "weight": 3
     },
     {
-      "text": "Declanșează măsurile doar prin „acceptarea” auditului de către MADR, fără a cere constatări finale, fără publicitate și fără ca fermierul afectat să se poată apăra.",
-      "article": "art. 35¹ alin. (1)",
-      "quote": "acceptate de către autoritățile și instituțiile din cadrul/din subordinea MADR, responsabile de gestionarea, implementarea și controlul acestor intervenții, se pun în aplicare în conformitate cu prevederile alin. (2)-(4).",
+      "text": "Acceptarea auditului de către autoritățile MADR declanșează blocări și reduceri fără reguli despre forma și publicarea acceptării sau etapa auditului; nu se cere o poziție finală și nu se reglementează ascultarea beneficiarilor.",
+      "article": "Art. 35¹ alin. (1)–(3)",
+      "quote": "acceptate de către autoritățile și instituțiile din cadrul/din subordinea MADR, responsabile de gestionarea, implementarea și controlul acestor intervenții",
       "weight": 3
     },
     {
-      "text": "Pune în același coș simplele recomandări de îmbunătățire cu neregulile grave, impunând oprirea și tăierea banilor fără criterii de proporționalitate.",
-      "article": "art. 35¹ alin. (1)–(2)",
-      "quote": "Plățile care fac obiectul constatărilor și/sau recomandărilor misiunilor de audit",
+      "text": "Nu se delimitează ce elemente ale sprijinului pot fi schimbate prin ghiduri sau instrucțiuni; beneficiarii pot fi informați la 15 zile după aprobare, când blocarea ori reducerea banilor a început deja.",
+      "article": "Art. 35¹ alin. (4), raportat la alin. (2)–(3)",
+      "quote": "elaborează, modifică sau completează, după caz, acte normative, ghiduri, proceduri sau instrucțiuni, aferente implementării intervențiilor care fac obiectul constatărilor și recomandărilor",
       "weight": 2
     },
     {
-      "text": "Permite schimbarea regulilor și ghidurilor fără consultare sau perioadă de tranziție, beneficiarii fiind anunțați abia după ce modificările au fost aprobate.",
-      "article": "art. 35¹ alin. (4)",
-      "quote": "elaborează, modifică sau completează, după caz, acte normative, ghiduri, proceduri sau instrucțiuni, aferente implementării intervențiilor care fac obiectul constatărilor și recomandărilor și informează beneficiarii cu privire la modificările intervenite, în termen de 15 zile de la data aprobării acestora.",
+      "text": "Justificarea nu estimează pierderile de lichiditate ale fermierilor, efectele bugetare sau costurile litigiilor și nu analizează compatibilitatea cu dreptul UE, deși mecanismul poate afecta toate intervențiile PAC.",
+      "article": "Expunerea de motive, secțiunile 3–4 și pct. 5.3–5.4",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "Folosește o ordonanță de urgență motivată de un audit pe sectorul vitivinicol pentru a extinde regulile la toate fondurile PAC și la Curtea de Conturi a României.",
-      "article": "art. 35¹ alin. (1)",
-      "quote": "Curții de Conturi a României, referitoare la implementarea intervențiilor finanțate din fonduri europene în cadrul Planului strategic PAC 2023-2027",
+      "text": "Urgența este motivată printr-un audit viticol, dar mecanismul acoperă toate intervențiile PAC și audituri viitoare; nu este demonstrat distinct de ce această extindere generală nu putea aștepta procedura parlamentară.",
+      "article": "Preambulul ordonanței; art. 35¹ alin. (1)",
+      "quote": "Ținând cont că prin norma propusă prin prezentul act normativ se reglementează un cadru legal general valabil, aplicabil situațiilor ulterioare intrării acestuia în vigoare",
       "weight": 2
     },
     {
-      "text": "Atribuie neclar și instituțiilor din subordinea MADR modificarea de „acte normative”, deși doar Guvernul sau ministerul au competență legală să facă acest lucru.",
-      "article": "art. 35¹ alin. (4)",
-      "quote": "autoritățile și instituțiile responsabile de gestionarea, implementarea și controlul intervențiilor din cadrul/din subordinea MADR elaborează, modifică sau completează, după caz, acte normative, ghiduri, proceduri sau instrucțiuni",
+      "text": "Justificarea atribuie obligația protejării intereselor financiare art. 59 din Regulamentul 2021/2115; dispoziția relevantă este art. 59 din Regulamentul 2021/2116, astfel că fundamentarea europeană trebuie corectată.",
+      "article": "Preambulul ordonanței; expunerea de motive, pct. 2.2",
+      "quote": "Luând în considerare faptul că dispozițiile art. 59 din Regulamentul (UE) 2021/2.115 stabilesc obligația statelor membre",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Completarea art. 35¹ alin. (2) și (3) cu un termen maxim și act contestabil pentru sistare, reguli clare de calcul al reducerilor și protecția cererilor deja depuse când vina aparține autorităților.",
+    "text": "Rescrieți art. 35¹ cu acceptare motivată și publicată, sistare limitată și contestabilă, reduceri individual justificate, limite pentru ghiduri și informare prealabilă; rămân lipsurile de fundamentare și trimiterea UE greșită.",
     "removes": [
       0,
       1,
-      2
+      2,
+      3
     ],
     "levelAfter": "yellow",
     "scoreAfter": 3
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 10,
+    "verified": 9,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

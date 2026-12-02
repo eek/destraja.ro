@@ -1,104 +1,88 @@
 {
   "slug": "plx-169-2026",
   "billId": "Pl-x 169/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:02:18.566Z",
-  "inputHash": "a4b17ab724b0",
-  "riskScore": 5.3,
-  "summary": "O idee legitimă, limitarea mandatelor primarilor, scrisă într-un singur rând prea dur, neclar și fără reguli de aplicare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:22:41.410Z",
+  "inputHash": "542cc934b326",
+  "riskScore": 5,
+  "input": {
+    "textChars": 856,
+    "memoChars": 8815,
+    "baseline": {
+      "file": "data/baseline/plx-169-2026.json",
+      "key": "936e3cd953d75017",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O limită care poate reduce concentrarea puterii locale, dar este prea largă și nu stabilește clar cum se aplică.",
   "good": [
     {
-      "text": "Pune o limită clară de mandate pentru primari, ceea ce poate împiedica ocuparea aceleiași funcții timp de decenii și poate aduce rotație la conducerea localităților.",
-      "article": "art. unic (art. 151 alin. (4))",
-      "quote": "(4) Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
+      "text": "Introduce un plafon de două mandate, care împiedică ocuparea nelimitată a funcției de aceeași persoană și impune schimbarea titularului după atingerea limitei.",
+      "article": "art. unic – noul art. 151 alin. (4)",
+      "quote": "Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
       "weight": 2
-    },
-    {
-      "text": "Regula este aceeași pentru toți primarii, indiferent de mărimea localității sau de partid, fără excepții sau scutiri.",
-      "article": "art. unic (art. 151 alin. (4))",
-      "quote": "(4) Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Limita este pe viață: după 2 mandate, chiar nesuccesive, omul nu mai poate fi primar niciodată, oricât l-ar vrea alegătorii. E mai dur decât o pauză obligatorie și greu de justificat ca proporțional.",
-      "article": "art. unic (art. 151 alin. (4))",
-      "quote": "(4) Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
+      "text": "Interzice pe viață un al treilea mandat, chiar după o pauză. Restrânge dreptul de a fi ales și opțiunile alegătorilor, cu risc de disproporționalitate în raport cu art. 37 și 53 din Constituție.",
+      "article": "art. unic – noul art. 151 alin. (4)",
+      "quote": "Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
       "weight": 3
     },
     {
-      "text": "Nu există nicio regulă de tranziție. Nu se spune dacă se numără și mandatele de dinainte, iar dacă se numără, mulți primari în funcție n-ar mai putea candida în 2028.",
-      "article": "art. unic",
-      "quote": "după alineatul (3) se introduce un nou alineat, alin. (4), cu următorul cuprins:",
+      "text": "Nu stabilește dacă numără mandatele anterioare sau dacă afectează mandatul în curs, deși legea îi prevede continuarea până la jurământul succesorului. Numărarea trecutului nu este automat retroactivitate.",
+      "article": "art. unic – noul art. 151 alin. (4); lipsa dispozițiilor tranzitorii",
+      "quote": "Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
+      "lawQuote": "Mandatul primarului prevăzut la alin. (1) se exercită până la depunerea jurământului de către primarul nou-ales.",
       "weight": 3
     },
     {
-      "text": "Legea alegerilor locale (115/2015) nu e modificată. Birourile electorale nu au temei clar să respingă o candidatură, iar disputa poate apărea abia la validare, după vot.",
-      "article": "art. unic",
-      "quote": "La articolul 151 din Ordonanța de urgență a Guvernului nr.57/2019 privind Codul Administrativ",
-      "weight": 3
-    },
-    {
-      "text": "„Nu poate avea” nu spune clar dacă interzice candidatura sau doar exercitarea mandatului, deci un câștigător ar putea pierde funcția după alegeri.",
-      "article": "art. unic (art. 151 alin. (4))",
-      "quote": "(4) Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
+      "text": "Nu precizează dacă limita privește aceeași localitate sau persoana indiferent de localitate. Permite interpretarea că două mandate exclud definitiv candidatura la orice primărie din țară.",
+      "article": "art. unic – noul art. 151 alin. (4)",
+      "quote": "Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
       "weight": 2
     },
     {
-      "text": "Nu se precizează dacă limita privește aceeași localitate sau orice localitate din țară, deci regula poate fi interpretată în ambele feluri.",
-      "article": "art. unic (art. 151 alin. (4))",
-      "quote": "(4) Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
+      "text": "Nu stabilește cum se numără mandatele din alegeri parțiale, cele încetate anticipat sau cele prelungite. Persoane cu durate efective foarte diferite pot atinge același plafon; două mandate nu înseamnă obligatoriu opt ani.",
+      "article": "art. unic – noul art. 151 alin. (4)",
+      "quote": "Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
+      "lawQuote": "Mandatul primarului poate fi prelungit, prin lege organică, în caz de război sau catastrofă ori alte situații expres prevăzute de lege",
       "weight": 2
     },
     {
-      "text": "Nu se spune cum se numără un mandat scurt, câștigat la alegeri parțiale, sau unul încheiat mai devreme prin demisie sau demitere.",
-      "article": "art. unic (art. 151 alin. (4))",
-      "quote": "(4) Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
+      "text": "Nu precizează dacă limita blochează candidatura sau validarea mandatului și nu corelează verificarea cu Legea nr. 115/2015. Regulile electorale generale rămân aplicabile, dar apar riscuri de decizii neuniforme.",
+      "article": "art. unic – noul art. 151 alin. (4); lipsa corelării electorale",
+      "quote": "Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
       "weight": 2
     },
     {
-      "text": "Motivarea afirmă că vechimea în funcție duce la corupție, dar nu dă date sau studii. Nu arată de ce tocmai 2 mandate pe viață ar fi soluția necesară.",
-      "article": "expunerea de motive",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Motivarea invocă Italia, Portugalia și Polonia, unde limitele vizează de regulă mandatele consecutive. Textul propus e mai strict decât aceste modele.",
-      "article": "expunerea de motive",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Limita se aplică doar primarilor, nu și altor aleși locali cu putere executivă, cum sunt președinții consiliilor județene. Asta creează un tratament inegal nejustificat.",
-      "article": "art. unic (art. 151 alin. (4))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Textul are o greșeală de scriere („aveam” în loc de „avea”) și o paranteză explicativă, nepotrivite într-o lege și semn de redactare neglijentă.",
-      "article": "art. unic (art. 151 alin. (4))",
-      "quote": "(4) Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
+      "text": "Eroarea „nu poate aveam” și precizarea esențială pusă între paranteze trebuie corectate pentru o redactare normativă clară; sensul includerii mandatelor neconsecutive rămâne însă inteligibil.",
+      "article": "art. unic – noul art. 151 alin. (4)",
+      "quote": "Primarul nu poate aveam mai mult de 2 mandate (consecutive sau nu).",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Alin. (4) ar trebui rescris ca limită de 2 mandate consecutive în aceeași localitate, cu regulă pentru mandatele parțiale. Ar trebui adăugată o normă tranzitorie pentru mandatele viitoare și introdusă condiția în Legea 115/2015.",
+    "text": "Înlocuiți alin. (4) cu o limită de două mandate consecutive în aceeași localitate, permițând revenirea după o pauză și reglementând tranziția, numărarea mandatelor și verificarea electorală; rămâne de justificat proporționalitatea restrângerii dreptului de a fi ales.",
     "removes": [
       0,
       1,
       2,
       3,
       4,
-      5,
-      9
+      5
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 3
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 11,
-    "verified": 9
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

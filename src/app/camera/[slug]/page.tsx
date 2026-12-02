@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import FollowLine from '@/components/alerts/FollowLine';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowLeft, ExternalLink, FileText, Megaphone } from 'lucide-react';
@@ -17,22 +18,31 @@ import {
 } from '@/lib/cdep';
 import { isStale, staleness } from '@/lib/fresh';
 import StaleNote from '@/components/bills/StaleNote';
+import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { dayDiff, shortCommittee, shortDate } from '@/lib/cdep-text';
 import { resolveStatus } from '@/lib/bill-status';
 import BillStatusCard from '@/components/camera/BillStatusCard';
+import { StuckLine } from '@/components/camera/StuckNote';
+import { stillness } from '@/lib/uitate';
 import MoPublication from '@/components/mo/MoPublication';
 import { getMoLaw } from '@/lib/mo';
 import { RISK } from '@/lib/risk';
 import { formatDateRo, todayISO } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { Container, PartyTag, RiskChip, btnPrimary, linkCls, panel } from '@/components/ui';
+import OtherChamberPage from '@/components/bills/OtherChamberPage';
+import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
 import { RouteSteps, type RouteStep } from '@/components/bills/BillRoute';
 import WriteCommittee from '@/components/camera/WriteCommittee';
 import BillVersions from '@/components/camera/BillVersions';
+import { ChangedDocs, CopyLink } from '@/components/bills/DocumentCopies';
+import { getDocumentCopies } from '@/lib/documente';
 import BillAmendments from '@/components/camera/BillAmendments';
 import { getMpPageSlugs } from '@/lib/mp-pages';
 import BillBalance from '@/components/bills/BillBalance';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
+import PairwiseComparison from '@/components/bills/PairwiseComparison';
+import { getPairwise } from '@/lib/pairwise';
 import ReportIssue from '@/components/bills/ReportIssue';
 import RiskInfo from '@/components/bills/RiskInfo';
 import BillAvize from '@/components/bills/BillAvize';
@@ -51,6 +61,10 @@ import ScoreTrajectory, { ScoreHistory, avizeOpinions } from '@/components/bills
 import { getBillAvize, getCommitteeAvize } from '@/lib/avize';
 import ProcedureTimeline from '@/components/camera/ProcedureTimeline';
 import { chamberHappenings, getBillHistory } from '@/lib/istoric';
+import Cited from '@/components/cite/Cited';
+import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
+import type { ShareInput } from '@/lib/share';
+import { SITE_URL } from '@/lib/site';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -67,8 +81,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const [bill, analysis] = await Promise.all([getCdepBill(slug), getCdepAnalysis(slug)]);
   if (!bill) return { title: 'Proiect negăsit' };
   const title = `${bill.numar}: ${analysis?.consensus.plainTitle ?? bill.titlu.replace(/^(Proiect de Lege|Propunere legislativă) /i, '')}`;
-  const description = analysis?.consensus.summaryTlDr ?? bill.fisa.obiect ?? bill.titlu;
-  return { title, description, openGraph: { title, description } };
+  // Fișa are uneori obiectul gol („”), nu lipsă: cu ?? descrierea ieșea goală.
+  const description = analysis?.consensus.summaryTlDr || bill.fisa.obiect || bill.titlu;
+  return { title, description, alternates: { canonical: await canonicalPath(`/camera/${slug}`) }, openGraph: { title, description } };
 }
 
 // „26.10.2026” → „2026-10-26”.
@@ -94,6 +109,9 @@ export default async function CameraBillPage({ params }: PageProps) {
     getCommitteeAvize(slug),
   ]);
   const mpPages = amendments || votes ? await getMpPageSlugs() : new Set<string>();
+  const otherChamber = await nonCanonicalPair(`/camera/${slug}`);
+  // Copiile noastre ale PDF-urilor de pe cdep.ro (data/documente/manifest.jsonl, servite din R2 la /documente/…).
+  const copies = await getDocumentCopies(slug);
   const comparing = !versions && versionsStatus?.pending.includes(slug);
   if (!bill) notFound();
 
@@ -101,6 +119,7 @@ export default async function CameraBillPage({ params }: PageProps) {
   const c = analysis?.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă; legăturile amendamentelor cu schimbările, deloc.
   const fresh = staleness(slug);
+  const pairwise = c ? getPairwise(slug, c.riskLevel) : null;
   const builtOn = todayISO();
   // Ce s-a întâmplat de la analiză încoace (pașii din fișă, forma nouă comparată, anunțurile din presă); la proiectele încă
   // neanalizate, în ultimele 30 de zile.
@@ -114,6 +133,8 @@ export default async function CameraBillPage({ params }: PageProps) {
   const mo = await getMoLaw(slug);
   const status = mo && (resolved.key === 'lege' || resolved.key === 'promulgat') ? { ...resolved, nextLabel: null, next: null } : resolved;
   const stage = status.stage;
+  // Fără niciun pas procedural de peste șase luni, cu aceeași socoteală ca /uitate: rândul din cap și banda din card.
+  const still = stillness(bill, builtOn, resolved);
   const atChamber = ['comisii', 'raport', 'plen', 'altele'].includes(stage);
   // Proiectele din anii trecuți încă în dezbatere (scripts/straja-cdep-vechi.mjs): anul înregistrării se vede lângă număr.
   const year = registeredYear(bill);
@@ -181,6 +202,17 @@ export default async function CameraBillPage({ params }: PageProps) {
     'Vă rog să o luați în considerare la întocmirea raportului.',
     'Cu stimă,\n[Numele și prenumele]\n[Localitatea]',
   ].join('\n\n');
+  // Mesajul pentru „Trimite” (src/lib/share.ts): fără analiză, titlul oficial și stadiul.
+  const share: ShareInput = {
+    title: c?.plainTitle ?? bill.titlu,
+    number: bill.numar,
+    url: `${SITE_URL}/camera/${slug}`,
+    risk: c ? { level: c.riskLevel, score: c.riskScore } : null,
+    stale: isStale(fresh.analysis),
+    stage: status.title,
+    consultationEnd: f.consultare?.termen ?? null,
+    canAct: atChamber && report.length > 0,
+  };
 
   return (
     <Container className="max-w-[920px] py-8 sm:py-12">
@@ -189,16 +221,19 @@ export default async function CameraBillPage({ params }: PageProps) {
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Toate proiectele de la Cameră
         </Link>
+        <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="flex sm:hidden" />
         <a
           href={bill.url}
           target="_blank"
           rel="noopener noreferrer"
           {...trackAttrs('official_source_open', { bill_id: bill.numar, source: 'cdep_sheet' })}
-          className="inline-flex min-h-11 items-center gap-1 text-muted underline underline-offset-4 hover:text-ink"
+          className="inline-flex min-h-11 w-full items-center gap-1 text-muted underline underline-offset-4 hover:text-ink sm:w-auto"
         >
           Fișa {bill.numar} pe cdep.ro <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
       </div>
+
+      {otherChamber && <OtherChamberPage pair={otherChamber} here="camera" />}
 
       <article className="mt-4">
         <header className={`${panel} overflow-hidden shadow-[var(--shadow-card)]`}>
@@ -219,10 +254,22 @@ export default async function CameraBillPage({ params }: PageProps) {
                 {f.numarSenat && ` · ${f.numarSenat} la Senat`}
                 {older && ` · înregistrat în ${year}`}
               </span>
+              <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="hidden sm:flex" />
             </div>
+            {/* Starea proiectului, sub insignă: întâi „niciun pas din …” (StuckLine), apoi prospețimea analizei. */}
+            {(still || analysis) && (
+              <BillHeaderStatus>
+                {still && <StuckLine still={still} href="#unde-e-acum" />}
+                {analysis && <FreshnessStatus analysis={analysis} fresh={fresh} has={{ versions: Boolean(versions), balance: Boolean(balance) }} />}
+              </BillHeaderStatus>
+            )}
             {analysis && <ScoreTrajectory analysis={analysis} versions={versions} opinions={avizeOpinions(avize?.documents ?? [])} />}
             <h1 className="font-display mt-5 text-[clamp(1.7rem,3.6vw,2.6rem)] font-normal leading-[1.15]">{c?.plainTitle ?? bill.titlu}</h1>
-            {c && <p className="mt-4 text-lg leading-8 text-ink">{c.summaryTlDr}</p>}
+            {c && (
+              <p className="mt-4 text-[17px] leading-7 text-ink sm:text-lg sm:leading-8">
+                <Cited slug={slug} text={c.summaryTlDr} />
+              </p>
+            )}
             {c && <p className="mt-4 text-sm leading-6 text-muted">Titlul oficial: {bill.titlu}</p>}
             {related.length > 0 && (
               <div className="mt-2">
@@ -267,7 +314,7 @@ export default async function CameraBillPage({ params }: PageProps) {
           </div>
         </header>
 
-        <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} />
+        <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} />
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
 
         {f.consultare && (
@@ -277,7 +324,8 @@ export default async function CameraBillPage({ params }: PageProps) {
         <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.numar} />
 
         {c && analysis && (
-          <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council}>
+          <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
+            {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
             <ScoreHistory analysis={analysis} versions={versions} />
             {isStale(fresh.analysis) && <StaleNote text="Legea modificată sau textul proiectului s-a schimbat de la această analiză; se actualizează." />}
             <ReportIssue billId={bill.numar} target="consensus" />
@@ -377,13 +425,19 @@ export default async function CameraBillPage({ params }: PageProps) {
               </h2>
               <div className="rounded-2xl bg-sunken p-6">
                 <h3 className="text-sm font-semibold text-ink">Ce promit inițiatorii</h3>
-                <p className="mt-2 text-[15px] leading-7 text-body">{c.initiatorClaim}</p>
+                <p className="mt-2 text-[15px] leading-7 text-body">
+                  <Cited slug={slug} text={c.initiatorClaim} />
+                </p>
               </div>
               <div className={`rounded-2xl p-6 ${c.riskLevel === 'red' ? 'bg-risk-red-soft' : c.riskLevel === 'yellow' ? 'bg-risk-amber-soft' : 'bg-risk-green-soft'}`}>
                 <h3 className={`text-sm font-semibold ${RISK[c.riskLevel].text}`}>Ce face legea în realitate</h3>
-                <p className="mt-2 text-[15px] leading-7 text-ink">{c.realityCheck}</p>
+                <p className="mt-2 text-[15px] leading-7 text-ink">
+                  <Cited slug={slug} text={c.realityCheck} />
+                </p>
               </div>
             </section>
+            <ShareBill share={share} billId={bill.numar} builtOn={builtOn} className="mt-10" />
+            <FollowLine billId={bill.numar} className="mt-6" />
           </>
         )}
 
@@ -433,20 +487,31 @@ export default async function CameraBillPage({ params }: PageProps) {
               Documente oficiale
             </h2>
             <div className="mt-4 flex flex-wrap gap-2">
-              {f.documente!.map((d) => (
-                <a
-                  key={d.url}
-                  href={d.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  {...trackAttrs('official_source_open', { bill_id: bill.numar, source: 'cdep_pdf', doc: d.eticheta })}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-body transition-colors hover:border-line-strong hover:text-ink"
-                >
-                  <FileText className="h-3.5 w-3.5 text-muted" aria-hidden />
-                  {d.eticheta}
-                </a>
-              ))}
+              {f.documente!.map((d) => {
+                const copy = copies.get(d.url);
+                return (
+                  <span key={d.url} className="inline-flex flex-wrap items-center gap-x-2">
+                    <a
+                      href={d.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      {...trackAttrs('official_source_open', { bill_id: bill.numar, source: 'cdep_pdf', doc: d.eticheta })}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-body transition-colors hover:border-line-strong hover:text-ink"
+                    >
+                      <FileText className="h-3.5 w-3.5 text-muted" aria-hidden />
+                      {d.eticheta}
+                    </a>
+                    {copy && <CopyLink copy={copy} billId={bill.numar} doc={d.eticheta} />}
+                  </span>
+                );
+              })}
             </div>
+            <ChangedDocs
+              items={f.documente!.flatMap((d) => (copies.has(d.url) ? [{ label: d.eticheta, copy: copies.get(d.url)! }] : []))}
+              site="cdep.ro"
+              analyzedAt={analysis?.updatedAt}
+              billId={bill.numar}
+            />
           </section>
         )}
 

@@ -1,237 +1,157 @@
 {
   "slug": "plx-481-2026",
   "billId": "Pl-x 481/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:48:49.155Z",
-  "inputHash": "7b30ea314db2",
-  "riskScore": 6,
-  "summary": "Lege de tranziție scrisă atent în detalii, dar care desființează automat toate polițiile locale fără să asigure oamenii și banii celor care le preiau sarcinile.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-01T09:10:25.030Z",
+  "inputHash": "153c07e24a2b",
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 45698,
+    "memoChars": 28989,
+    "baseline": {
+      "file": "data/baseline/plx-481-2026.json",
+      "key": "972f41731fd5e56e",
+      "articlesShown": 12,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop legitim de separare a atribuțiilor civile de forța publică, dar aplicat haotic, fără calcul bugetar, fără resurse pentru MAI și cu grave lacune legislative.",
   "good": [
     {
-      "text": "Amenzile și procedurile începute înainte de desființare nu se anulează și nu se sting. Procesele aflate pe rol continuă cu primăria, deci nimeni nu scapă și nimeni nu pierde un drept.",
-      "article": "art. 28 alin. (1), (2) și (6)",
+      "text": "Păstrează controlul local în construcții, mediu, comerț și parcări prin funcționari civili, fără arme, uniforme similare poliției ori forță publică, și anulează de drept orice încercare de reînființare mascată sub alt nume.",
+      "article": "art. 8, art. 9, art. 11, art. 31",
+      "quote": "După data desființării, autoritățile administrației publice locale nu pot înființa structuri administrative cu denumiri, atribuții, uniforme, însemne, dotări, regim de intervenție sau competențe care reproduc, direct ori indirect, regimul juridic al poliției locale.",
+      "weight": 3
+    },
+    {
+      "text": "Nu concediază automat personalul și interzice trecerea directă în MAI: angajații pot ocupa posturi civile compatibile (prin examen dacă sunt mai mulți) ori primesc preaviz, redistribuire și toate drepturile salariale scadente.",
+      "article": "art. 16-20",
+      "quote": "Personalul poliției locale nu dobândește, prin efectul prezentei legi, dreptul de încadrare, transfer ori numire automată în structurile Ministerului Afacerilor Interne.",
+      "weight": 3
+    },
+    {
+      "text": "Amenzile, contractele și procesele începute înainte de desființare nu se anulează, ci continuă cu primăria ca succesor, iar foștii angajați pot fi trași în continuare la răspundere disciplinară, civilă sau penală.",
+      "article": "art. 6 alin. (2), art. 27-29",
       "quote": "Nicio dispoziție a prezentei legi nu poate fi interpretată ca motiv de nulitate, anulare, prescripție sau încetare de drept a procedurilor contravenționale legal începute anterior datei desființării.",
-      "weight": 3
-    },
-    {
-      "text": "Armele, muniția și mijloacele de imobilizare se inventariază separat și se predau poliției pe proces-verbal, cu răspundere personală. Asta reduce riscul ca armele să se piardă.",
-      "article": "art. 23 alin. (1), (2) și (4)",
-      "quote": "se inventariază distinct și se predau, după caz, structurilor competente ale Poliției Române ori altor autorități competente potrivit legislației privind regimul armelor și munițiilor",
-      "weight": 3
-    },
-    {
-      "text": "Polițiștii locali care rămân fără post primesc preaviz, redistribuire și celelalte drepturi legale. Eliberarea din funcție nu este considerată sancțiune.",
-      "article": "art. 16 alin. (4)-(5), art. 17 alin. (3)",
-      "quote": "beneficiază de preaviz, de procedurile de redistribuire, de trecerea în corpul de rezervă și de celelalte drepturi prevăzute de Codul administrativ",
-      "weight": 3
-    },
-    {
-      "text": "Funcționarii civili ai primăriei nu pot folosi forța, nu pot percheziționa oamenii și nu le pot controla bagajele. Asta reduce riscul de abuz asupra cetățenilor.",
-      "article": "art. 9 alin. (2)",
-      "quote": "nu poate utiliza forța publică, mijloace de constrângere ori mijloace de intervenție, nu poate exercita atribuții de legitimare, conducere administrativă a persoanelor, control corporal preventiv ori control al bagajelor",
       "weight": 2
     },
     {
-      "text": "Codul administrativ îi dă primarului un temei clar ca să numească funcționarii care constată contravenții. Astfel se acoperă cerința din OG 2/2001 ca agentul constatator să fie stabilit prin lege.",
-      "article": "art. 31",
-      "quote": "desemnează, în condițiile legii, funcționarii publici sau personalul contractual din aparatul de specialitate al primarului ori din instituțiile și serviciile publice de interes local",
+      "text": "Impune predarea cu proces-verbal a armelor și muniției către Poliție sub sancțiune inclusiv penală, retragerea uniformelor și mașinilor inscripționate și tăierea accesului tehnic la bazele de date ale MAI la desființare.",
+      "article": "art. 22-24",
+      "quote": "Persoanele care au avut în dotare armament, muniție sau mijloace de intervenție sunt obligate să le predea la termenul și în condițiile stabilite de comisia de inventariere, sub sancțiunea răspunderii disciplinare, contravenționale, civile sau penale, după caz.",
       "weight": 2
     },
     {
-      "text": "Legea enumeră domeniile de control care rămân la primărie: construcții, afișaj, mediu, comerț, salubritate, parcări. Primăria nu pierde aceste sarcini.",
-      "article": "art. 8 alin. (2)",
-      "quote": "pot privi disciplina în construcții și afișajul stradal, protecția mediului, administrarea domeniului public și privat, activitatea comercială, salubritatea, parcările publice",
+      "text": "Separă arhivele administrative (preluate de primărie sub GDPR) de datele penale și operative (predate MAI sau parchetelor sub Legea nr. 363/2018) și obligă primăriile să facă o analiză de securitate a datelor în 90 de zile.",
+      "article": "art. 25, art. 26",
+      "quote": "Documentele, datele, înregistrările și informațiile privind fapte de natură penală, activități de ordine publică, situații operative, sesizări către organele de urmărire penală sau cooperări operative se transmit, după caz, structurilor competente ale Ministerului Afacerilor Interne ori Ministerului Public.",
       "weight": 2
     },
     {
-      "text": "Datele luate de la poliția locală trebuie analizate și protejate în 90 de zile. Datele cu caracter penal merg la autoritățile competente, după regulile UE.",
-      "article": "art. 25 alin. (3), art. 26 alin. (2) și (4)",
-      "quote": "o analiză a operațiunilor de prelucrare a datelor preluate de la structurile de poliție locală și de a adopta măsurile tehnice și organizatorice necesare pentru protejarea acestora",
+      "text": "Oprește imediat angajările, concursurile pentru șefi, extinderea organigramelor și cumpărarea de arme, mașini sau uniforme, prevenind risipa de bani publici în ultimele 6 luni de funcționare.",
+      "article": "art. 4 alin. (4), art. 5, art. 18 alin. (3)",
+      "quote": "Începând cu data intrării în vigoare a prezentei legi, orice act administrativ local privind înființarea, extinderea, reorganizarea prin suplimentare ori consolidarea operativă a poliției locale este interzis.",
       "weight": 2
     },
     {
-      "text": "Clădirile, mașinile și celelalte bunuri rămân ale comunității locale. Consiliul local hotărăște cum le folosește, deci averea publică nu se pierde.",
-      "article": "art. 21 alin. (1)-(3)",
-      "quote": "rămân în proprietatea acesteia și se redistribuie prin hotărâre a autorității deliberative",
+      "text": "Trece automat bunurile și creditele bugetare necheltuite ale structurilor desființate în patrimoniul și bugetul primăriei, pentru a finanța serviciile civile păstrate, arhivarea și obligațiile restante.",
+      "article": "art. 21, art. 30 alin. (1)-(2)",
+      "quote": "Bunurile aflate în patrimoniul instituțiilor publice de poliție locală cu personalitate juridică trec, la data desființării, în patrimoniul unității sau subdiviziunii administrativ-teritoriale care le-a înființat.",
       "weight": 2
     },
     {
-      "text": "Contractele încheiate legal înainte nu se anulează retroactiv, iar litigiile continuă cu primăria. Furnizorii de bună-credință sunt protejați.",
-      "article": "art. 27 alin. (4)-(5)",
-      "quote": "Prezenta lege nu poate fi interpretată ca temei pentru anularea retroactivă a unor contracte legal încheiate și executate anterior datei desființării.",
-      "weight": 2
-    },
-    {
-      "text": "Salariile și celelalte drepturi bănești datorate până la desființare se plătesc după regulile de la data la care s-au născut.",
-      "article": "art. 19 alin. (1), art. 40 alin. (3)",
-      "quote": "Drepturile salariale, drepturile de natură salarială și alte drepturi patrimoniale scadente până la data desființării se achită potrivit legii",
-      "weight": 2
-    },
-    {
-      "text": "Desființarea nu șterge răspunderea pentru abuzurile sau faptele săvârșite înainte de desființare.",
-      "article": "art. 29 alin. (3)",
-      "quote": "Desființarea structurilor de poliție locală nu împiedică angajarea răspunderii disciplinare, contravenționale, civile sau penale pentru fapte săvârșite anterior datei desființării.",
-      "weight": 2
-    },
-    {
-      "text": "Accesul fostelor polițiilor locale la bazele de date ale MAI se închide. Scade riscul de interogări abuzive asupra datelor oamenilor.",
-      "article": "art. 24 alin. (1), art. 42 alin. (3)",
-      "quote": "conturile, credențialele și protocoalele de acces se închid potrivit art. 24",
-      "weight": 1
-    },
-    {
-      "text": "Raportul de inventariere se publică pe site-ul primăriei, fără datele personale sau secrete. Cetățenii pot vedea ce se întâmplă cu bunurile și posturile.",
-      "article": "art. 13 alin. (4)",
-      "quote": "se publică pe pagina de internet a unității sau subdiviziunii administrativ-teritoriale",
-      "weight": 1
-    },
-    {
-      "text": "Paza obiectivelor primăriei poate continua prin pază proprie, după legea pazei. Textul nu le ia primăriilor paza.",
-      "article": "art. 17 alin. (4), art. 36 pct. 3",
-      "quote": "Personalul contractual care desfășura activități de pază poate fi menținut numai în condițiile legislației speciale privind paza obiectivelor",
-      "weight": 1
-    },
-    {
-      "text": "Mașinile și echipamentele pot fi reinscripționate și folosite mai departe, nu doar casate. Se economisesc bani publici.",
-      "article": "art. 22 alin. (2)",
-      "quote": "se casează, se valorifică, se reinscripționează ori se redistribuie, după caz, în condițiile legii",
-      "weight": 1
-    },
-    {
-      "text": "Banii rămași necheltuiți la poliția locală se redistribuie prin rectificare bugetară, pentru sarcinile care rămân la primărie.",
-      "article": "art. 30 alin. (1)-(2)",
-      "quote": "Creditele bugetare aprobate pentru structurile de poliție locală și rămase neutilizate la data desființării se redistribuie prin rectificare bugetară locală",
-      "weight": 1
-    },
-    {
-      "text": "Guvernul și Parlamentul primesc în 240 de zile un raport despre aplicarea legii și despre impactul bugetar.",
-      "article": "art. 44 alin. (1)-(2)",
-      "quote": "prezintă Guvernului și Parlamentului un raport privind aplicarea prezentei legi",
-      "weight": 1
-    },
-    {
-      "text": "Grupul tehnic al Guvernului dă doar orientări neobligatorii și nu poate schimba competențele prin interpretare.",
-      "article": "art. 12 alin. (3)",
-      "quote": "fără a putea adăuga la lege, restrânge ori extinde competențele autorităților publice",
+      "text": "Obligă primăriile să publice online rapoartele de inventariere (fără date personale sau clasificate) și ministerele să prezinte Parlamentului, în 240 de zile, un bilanț complet al posturilor, bunurilor și impactului bugetar.",
+      "article": "art. 13 alin. (4), art. 44 alin. (1)-(2)",
+      "quote": "Ministerul Dezvoltării, Lucrărilor Publice și Administrației, Ministerul Afacerilor Interne și Agenția Națională a Funcționarilor Publici prezintă Guvernului și Parlamentului un raport privind aplicarea prezentei legi.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Toate polițiile locale dispar automat la 180 de zile, fără nicio verificare că Poliția Română poate prelua sarcinile. Art. 7 cere doar actualizarea planurilor, nu o evaluare a capacității.",
-      "article": "art. 4 alin. (1)-(2), art. 7 alin. (1)",
-      "quote": "La aceeași dată, toate structurile de poliție locală organize la nivelul comunelor, orașelor, municipiilor, sectoarelor municipiului București și municipiului București își încetează existența juridică.",
+      "text": "Elimină poliția locală din OG nr. 2/2001 art. 18 și mută toată ordinea publică și legitimarea contravenienților la Poliție și Jandarmerie, dar interzice transferul de personal și nu alocă niciun post ori leu în plus pentru MAI.",
+      "article": "art. 4, art. 7, art. 10 alin. (3), art. 20, art. 30 alin. (3), art. 32",
+      "quote": "În caz de refuz, pentru legitimarea contravenientului, agentul constatator poate apela la polițiști sau jandarmi.",
+      "lawQuote": "În caz de refuz, pentru legitimarea contravenientului, agentul constatator poate apela la polițiști, jandarmi sau polițiști locali.",
       "weight": 3
     },
     {
-      "text": "Poliția și Jandarmeria preiau ordinea publică și circulația fără posturi sau bani în plus. Legea se aplică din bugetele existente, deci sarcina crește, iar resursele rămân aceleași.",
-      "article": "art. 30 alin. (3), art. 43 alin. (4)",
-      "quote": "Aplicarea prezentei legi se realizează cu încadrarea în bugetele aprobate ale autorităților și instituțiilor publice implicate",
-      "weight": 3
-    },
-    {
-      "text": "Inspectorii primăriei nu pot legitima pe nimeni. La refuz trebuie să cheme poliția, așa că amenzile locale depind de timpul de sosire al unui echipaj care nu primește oameni în plus.",
-      "article": "art. 9 alin. (2)-(3), art. 10 alin. (3)",
-      "quote": "În caz de refuz al legitimării ori în orice situație care excedează controlului administrativ local, agentul constatator solicită sprijinul Poliției Române sau al Jandarmeriei Române, după caz.",
-      "weight": 3
-    },
-    {
-      "text": "Este interzisă orice structură care copiază „direct ori indirect” poliția locală, sub sancțiunea nulității, dar „indirect” nu este definit. Oricine poate ataca în instanță compartimente legitime de control.",
-      "article": "art. 11 alin. (1) și (3), art. 43 alin. (5)",
-      "quote": "nu pot înființa structuri administrative cu denumiri, atribuții, uniforme, însemne, dotări, regim de intervenție sau competențe care reproduc, direct ori indirect, regimul juridic al poliției locale.",
-      "weight": 2
-    },
-    {
-      "text": "Doar polițistul rutier mai poate amenda abaterile de circulație. Primăriile nu mai pot sancționa parcarea ilegală pe drum, iar poliția rutieră primește această sarcină fără oameni în plus.",
-      "article": "art. 33 pct. 5",
+      "text": "Scoate poliția locală din OUG nr. 195/2002: nu mai poate amenda rutier, cere datele șoferului sau dispune relocarea mașinilor pentru lucrări, trecând toată sarcina la Poliția Rutieră, deși primăria tot execută și plătește relocarea.",
+      "article": "art. 33 pct. 1-5",
       "quote": "Constatarea contravențiilor și aplicarea sancțiunilor se fac direct de către polițistul rutier, iar în punctele de trecere a frontierei de stat a României, de către polițiștii de frontieră.",
-      "weight": 2
+      "lawQuote": "Constatarea contravențiilor și aplicarea sancțiunilor se fac direct de către polițistul rutier sau de către polițistul local, iar în punctele de trecere a frontierei de stat a României, de către polițiștii de frontieră.",
+      "weight": 3
     },
     {
-      "text": "Din prima zi nu se mai pot ocupa posturile vacante. Pe măsură ce oamenii pleacă, poliția locală se golește înainte de termen, iar patrularea scade încă din perioada de tranziție.",
-      "article": "art. 5 alin. (1), art. 18 alin. (3)",
-      "quote": "suplimentarea numărului de posturi; ocuparea posturilor vacante; transformarea posturilor în scopul extinderii activităților operative; organizarea de concursuri pentru funcții vacante",
-      "weight": 2
-    },
-    {
-      "text": "Dacă un consiliu local nu adoptă reorganizarea în 120 de zile, legea nu prevede nicio soluție de rezervă. Desființarea are loc oricum și poate lăsa sarcini locale fără responsabil.",
-      "article": "art. 14 alin. (1), art. 15",
-      "quote": "autoritățile deliberative ale unităților și subdiviziunilor administrativ-teritoriale adoptă, la propunerea primarului, primarului general ori primarului de sector, după caz, hotărârile necesare pentru reorganizarea aparatului de specialitate",
-      "weight": 2
-    },
-    {
-      "text": "Corelarea cu celelalte legi este amânată pentru un proiect viitor, care poate să nu apară la timp. Între timp, regulile generale lasă neclar cine constată ce, cum cere OG 2/2001 art. 15.",
-      "article": "art. 43 alin. (3), art. 44 alin. (3)",
-      "quote": "Guvernul identifică actele normative primare care mai conțin trimiteri la poliția locală, polițiști locali sau structuri de poliție locală și înaintează Parlamentului, dacă este cazul, un proiect de lege de corelare legislativă.",
-      "weight": 2
-    },
-    {
-      "text": "Mii de posturi de polițist local dispar, iar personalul instruit nu este preluat de MAI, care primește în schimb sarcinile. Experiența se pierde exact unde e nevoie de ea.",
-      "article": "art. 16 alin. (1), art. 20 alin. (1)",
-      "quote": "Funcțiile publice specifice de polițist local, funcțiile publice de conducere din structurile de poliție locală, precum și funcțiile publice al căror obiect principal constă în exercitarea atribuțiilor prevăzute de Legea nr.155/2010 se desființează la data desființării.",
-      "weight": 2
-    },
-    {
-      "text": "Polițiștii locali sunt scoși din intervențiile la urși, iar primăria poate da doar sprijin logistic. În zonele rurale, reacția poate deveni mai lentă.",
-      "article": "art. 41 alin. (2)",
-      "quote": "iar autoritățile locale pot asigura numai sprijin administrativ și logistic, în condițiile legii",
-      "weight": 2
-    },
-    {
-      "text": "Definiția este foarte largă și include orice entitate dotată pentru atribuțiile Legii 155/2010, care cuprinde și controlul în construcții sau comerț. Interdicțiile pot atinge și compartimente civile.",
-      "article": "art. 3",
-      "quote": "orice entitate administrativă locală constituită, organizată, finanțată sau dotată pentru exercitarea atribuțiilor prevăzute de Legea nr.155/2010",
-      "weight": 1
-    },
-    {
-      "text": "Contractele care încalcă interdicțiile nu se mai plătesc din bugetul local. Nu se spune ce se întâmplă cu bunurile livrate deja sau cu furnizorul de bună-credință, deci pot apărea procese.",
-      "article": "art. 5 alin. (3)",
-      "quote": "Contractele încheiate după intrarea în vigoare a prezentei legi cu încălcarea alin.(1) nu pot produce obligații bugetare în sarcina bugetului local",
-      "weight": 1
-    },
-    {
-      "text": "În tranziție se fac doar activitățile „strict necesare”, fără criterii. Fiecare primar decide singur ce mai face poliția locală.",
-      "article": "art. 4 alin. (3), art. 5 alin. (2)",
-      "quote": "dispozițiile Legii nr.155/2010 se aplică exclusiv pentru asigurarea continuității activităților curente strict necesare",
-      "weight": 1
-    },
-    {
-      "text": "Compartimentele care preiau sarcinile nu primesc niciun acces la bazele de date ale MAI. Le va fi greu să identifice proprietarii mașinilor abandonate sau contravenienții.",
-      "article": "art. 24 alin. (1)",
-      "quote": "La data desființării încetează toate conturile, credențialele, accesurile tehnice, protocoalele informatice și drepturile de interrogare ale structurilor de poliție locală",
-      "weight": 1
-    },
-    {
-      "text": "Ordinea pe stadioane se poate asigura doar cu firme private de pază. Organizatorii, inclusiv cluburile mici, pierd o variantă și pot avea costuri mai mari.",
-      "article": "art. 37 pct. 1 și 3",
+      "text": "Elimină paza cu polițiști locali din Legile nr. 333/2003 și 4/2008, obligând primăriile (pentru școli, parcuri, sedii) și organizatorii sportivi să treacă la pază proprie sau firme private de pază, cu costuri necuantificate.",
+      "article": "art. 36, art. 37",
       "quote": "Serviciul de asigurare a ordinii și siguranței în incinta arenelor sportive se prestează de către societăți specializate de pază și protecție, în condițiile legii.",
-      "weight": 1
+      "lawQuote": "Serviciul de asigurare a ordinii și siguranței în incinta arenelor sportive se prestează de către societățile specializate de pază și protecție sau de către poliția locală.",
+      "weight": 3
     },
     {
-      "text": "Contractele de management ale șefilor încetează de drept. Clauzele de despăgubire din aceste contracte pot duce la procese pe bani publici.",
-      "article": "art. 18 alin. (1)",
-      "quote": "Mandatele, numirile, împuternicirile, contractele de management ori actele administrative privind conducerea structurilor de poliție locală încetează de drept la data desființării.",
-      "weight": 1
+      "text": "Folosește formule globale („trimiterile se elimină”) fără articole exacte și lasă nemodificate ~16 legi (alegeri, urbanism, deșeuri, risc seismic, asociații), pasând corelarea Guvernului și încălcând claritatea legii.",
+      "article": "art. 36 pct. 4, art. 37 pct. 4, art. 40, art. 41, art. 43, art. 44 alin. (3)",
+      "quote": "În tot cuprinsul legii, trimiterile la poliția locală sau la polițiști locali se elimină, cu păstrarea competențelor celorlalte autorități și forme de pază prevăzute de lege.",
+      "weight": 3
     },
     {
-      "text": "Textul are greșeli de redactare: la art. 30 lipsește alin. (4), alineate din art. 21 sunt lipite, apar forme greșite („organize”, „associative”, „effective”). Pot crea confuzii la aplicare.",
-      "article": "art. 30, art. 21, art. 4",
-      "quote": null,
+      "text": "Pune cheltuielile de reorganizare, preavize, litigii și sarcinile preluate de MAI pe „bugetele aprobate”, fără nicio cifră reală privind impactul bugetar, riscând neconstituționalitate (art. 138 alin. 5) și deficite locale.",
+      "article": "art. 30 alin. (3) și (5)",
+      "quote": "Aplicarea prezentei legi se realizează cu încadrarea în bugetele aprobate ale autorităților și instituțiilor publice implicate, cu respectarea legislației finanțelor publice și a finanțelor publice locale.",
+      "weight": 3
+    },
+    {
+      "text": "Art. 45 amână intrarea în vigoare a întregului art. 42 până în ziua 180, dar art. 42 alin. (5) obligă Guvernul și ministerele să modifice actele subsecvente în 60 de zile de la intrarea în vigoare a legii — un termen deja expirat.",
+      "article": "art. 42 alin. (5), art. 45 alin. (2)",
+      "quote": "Dispozițiile art.4 alin.(1) și (2), art.6, art.21 alin.(2) și (3), art.22 alin.(3), art.27 alin.(5), art.28 alin.(7), art.32-43 intră în vigoare la data desființării.",
+      "weight": 2
+    },
+    {
+      "text": "Limitează activitatea poliției locale în perioada de tranziție la „activități curente strict necesare”, fără a defini limita; orice proces-verbal sau amendă din cele 180 de zile poate fi contestat în instanță pe acest motiv.",
+      "article": "art. 4 alin. (3)",
+      "quote": "Până la data desființării, dispozițiile Legii nr.155/2010 se aplică exclusiv pentru asigurarea continuității activităților curente strict necesare, conservarea drepturilor și obligațiilor născute anterior, protejarea patrimoniului și arhivelor",
+      "weight": 2
+    },
+    {
+      "text": "Lasă practic 15 zile (ziua 30–45) pentru inventarierea completă și 180 de zile pentru desființarea tuturor posturilor, fără mecanism de continuitate la întârzieri și fără reconversie profesională, generând risc mare de litigii.",
+      "article": "art. 13, art. 14, art. 16-18",
+      "quote": "Raportul comisiei de inventariere se comunică, în termen de 45 de zile de la data intrării în vigoare a prezentei legi, primarului sau primarului general, autorității deliberative competente, prefectului",
+      "weight": 2
+    },
+    {
+      "text": "La modificarea Legii nr. 333/2003 art. 3 alin. (2), proiectul șterge fără motiv teza care obligă conducătorii unităților cu pază comună să stabilească răspunderile fiecărui beneficiar și planul de pază, creând un vid legal.",
+      "article": "art. 36 pct. 2",
+      "quote": "Unitățile grupate pe un anumit spațiu pot organiza paza în comun cu pază proprie sau prin societățile specializate de pază și protecție, în condițiile legii.",
+      "lawQuote": "Conducătorii acestor unități stabilesc forma de pază, obligațiile și răspunderile fiecărui beneficiar, inclusiv cele privind întocmirea planului de pază.",
+      "weight": 2
+    },
+    {
+      "text": "Lovește de nulitate absolută, atacabilă de oricine, structurile care reproduc „indirect” regimul sau dotările poliției locale, fără criterii obiective, putând bloca în instanță servicii civile legitime de control ori pază.",
+      "article": "art. 11 alin. (1) și (3), art. 43 alin. (5)",
+      "quote": "Actele administrative adoptate cu încălcarea alin.(1) sunt lovite de nulitate absolută și pot fi atacate de prefect, de orice persoană interesată sau de autoritățile competente, în condițiile Legii contenciosului administrativ nr.554/2004.",
+      "weight": 2
+    },
+    {
+      "text": "Contractele încheiate în tranziție cu încălcarea interdicțiilor nu pot genera obligații pentru bugetul local, lăsând neclară despăgubirea furnizorilor de bună-credință, iar încetarea contractelor specifice în curs riscă penalități.",
+      "article": "art. 5 alin. (3), art. 27 alin. (3)",
+      "quote": "Contractele încheiate după intrarea în vigoare a prezentei legi cu încălcarea alin.(1) nu pot produce obligații bugetare în sarcina bugetului local, cu excepția obligațiilor aferente bunurilor sau serviciilor indispensabile conservării patrimoniului și securității arhivelor.",
+      "weight": 2
+    },
+    {
+      "text": "Lipsește art. 30 alin. (4), art. 42 alin. (4) vizează un ordin MAI fără număr ori dată, art. 33 pct. 3–4 șterg trimiterea la art. 39 din OUG nr. 195/2002, iar textul are greșeli de redactare („organize”, „poliții locali”).",
+      "article": "art. 30, art. 33 pct. 3-4, art. 37 pct. 3, art. 42 alin. (4)",
+      "quote": "La aceeași dată, ordinul ministrului afacerilor interne privind locurile de formare inițială pentru polițiștii locali pentru anul în curs își încetează aplicabilitatea în privința locurilor neocupate și a programelor destinate dobândirii calității de polițist local.",
+      "lawQuote": "nerespectarea obligației de a comunica, în termenul indicat în cuprinsul solicitării poliției rutiere sau poliției locale, datele de identificare ale persoanei căreia i-a încredințat vehiculul pentru a-l conduce pe drumurile publice, prevăzute la art. 39;",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Desființarea să intre în vigoare doar după o evaluare a capacității MAI și cu posturi și buget suplimentare pentru Poliție și Jandarmerie, nu automat la 180 de zile din bugetele existente.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 4
-  },
+  "fix": null,
   "quotes": {
-    "checked": 34,
-    "verified": 34
+    "checked": 20,
+    "verified": 20,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

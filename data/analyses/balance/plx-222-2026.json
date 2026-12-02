@@ -1,146 +1,267 @@
 {
   "slug": "plx-222-2026",
   "billId": "Pl-x 222/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-23T09:53:15.955Z",
-  "inputHash": "4b85a8516056",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:49:58.211Z",
+  "inputHash": "0f314bd0ae3f",
   "riskScore": 8,
-  "summary": "O lege-cadru cu intenții bune de mediu, dar redactată neglijent, care pasează regulile esențiale Guvernului și creează contradicții instituționale și neclarități juridice.",
+  "input": {
+    "textChars": 281598,
+    "memoChars": 51667,
+    "baseline": "no-acts"
+  },
+  "summary": "Un proiect cu beneficii concrete pentru mediu și consumatori, dar cu probleme structurale de abrogare, fiscalitate, sancționare și aplicare, care necesită o rescriere amplă.",
   "good": [
     {
-      "text": "Obligă Ministerul Mediului să lanseze în 6 luni o platformă digitală publică și să publice anual Raportul Național, iar ANPM și GNM să afișeze date actualizate la nivel național și local.",
-      "article": "art. 5 alin. (4) și (6), art. 10 alin. (5)",
-      "quote": "Rezultatele monitorizării se includ în Raportul Național privind Economia Circulară, publicat pe platforma digitală de circularitate și transmis Parlamentului.",
+      "text": "Obligă firmele să ofere piese și instrucțiuni, să evite blocarea nejustificată a reparării și să garanteze produsele remanufacturate ca pe cele noi, ajutând oamenii să folosească bunurile mai mult.",
+      "article": "art. 33 alin. (2); art. 34 alin. (1)–(3); art. 41 alin. (2)",
+      "quote": "evite utilizarea tehnicilor sau componentelor care împiedică în mod nejustificat repararea sau reutilizarea;",
       "weight": 3
     },
     {
-      "text": "Obligă Ministerul Mediului să raporteze anual Parlamentului stadiul transpunerii și aplicării legislației UE, ajutând la prevenirea întârzierilor și a sancțiunilor europene.",
-      "article": "art. 7 alin. (5)",
-      "quote": "Ministerul Mediului, Apelor și Pădurilor informează anual Parlamentul României cu privire la stadiul transpunerii și aplicării legislației Uniunii Europene în domeniu, printr-un raport transmis comisiilor parlamentare de specialitate și publicat pe platforma digitală de circularitate",
+      "text": "Obligă autoritățile și firmele să prevină deșeurile și să prefere reutilizarea și reciclarea înaintea valorificării energetice ori eliminării, reducând risipa de resurse.",
+      "article": "art. 3 alin. (1)–(2); art. 32; art. 46 alin. (2)–(3)",
+      "quote": "Autoritățile publice centrale și locale, operatorii economici și instituțiile publice au obligația să integreze ierarhia circulară în planificarea și implementarea programelor și proiectelor de gestionare a deșeurilor",
+      "weight": 3
+    },
+    {
+      "text": "Cere colectarea separată a principalelor deșeuri, puncte accesibile, recipiente distincte și transport separat; interzice amestecarea ulterioară, păstrând materialele potrivite pentru reciclare.",
+      "article": "art. 40 alin. (4); art. 41 alin. (4); art. 47 alin. (1)–(2) și (7); art. 63–67",
+      "quote": "Este interzisă amestecarea fracțiilor reciclabile colectate separat cu alte tipuri de deșeuri",
+      "weight": 3
+    },
+    {
+      "text": "Condiționează tratarea deșeurilor de autorizare, controlul emisiilor și planuri de urgență; centrele auto trebuie să îndepărteze lichidele și substanțele periculoase, reducând poluarea și accidentele.",
+      "article": "art. 43 alin. (4); art. 48 alin. (1), (3) și (5); art. 71 alin. (2)",
+      "quote": "existența unui sistem de monitorizare a emisiilor și a impactului asupra mediului;",
+      "weight": 3
+    },
+    {
+      "text": "Cere verificarea materiilor prime secundare și impune testarea compostului, limite pentru contaminanți, etichete și retragerea loturilor neconforme, protejând utilizatorii, culturile și solul.",
+      "article": "art. 36 alin. (1); art. 68 alin. (3); art. 71–75",
+      "quote": "Este interzisă utilizarea compostului care depășește limitele maxime admise pentru metale grele, contaminanți organici persistenți sau agenți patogeni",
+      "weight": 3
+    },
+    {
+      "text": "Pune colectarea și reciclarea produselor folosite în sarcina producătorilor; schemele REP trebuie să aibă capacitate financiară, infrastructură și audit, reducând costurile lăsate comunității.",
+      "article": "art. 39 alin. (4); art. 40 alin. (5); art. 41 alin. (5); art. 43 alin. (3); art.",
+      "quote": "preluarea, colectarea, transportul, tratarea, valorificarea și reciclarea produselor ajunse la sfârșitul ciclului de viață;",
+      "weight": 3
+    },
+    {
+      "text": "Înregistrează electronic transporturile, originea, destinația și tratarea deșeurilor, cu documente justificative; autoritățile pot depista mai ușor traseele ilegale și reciclarea raportată fictiv.",
+      "article": "art. 49–51; art. 56–58; art. 75; art. 91; art. 94–97",
+      "quote": "păstrarea evidenței electronice privind cantitatea, originea, destinația și modul de tratare;",
+      "weight": 3
+    },
+    {
+      "text": "Permite recuperarea integrală și imediată a garanției SGR fără bon și indiferent de magazinul cumpărării; impune comercianților și operatorului termene pentru remedierea aparatelor defecte.",
+      "article": "art. 60 alin. (2) lit. b), c) și f); art. 61 alin. (2) lit. f); art. 62 alin. (1",
+      "quote": "accepte returnarea ambalajelor supuse SGR de către consumatori, indiferent de locul achiziției inițiale, fără condiționarea restituirii garanției de prezentarea bonului fiscal",
+      "weight": 3
+    },
+    {
+      "text": "Obligă publicarea rapoartelor, finanțărilor, rezultatelor și auditurilor SGR, inclusiv date deschise și dezbateri publice; cetățenii și Parlamentul pot urmări performanța și cheltuirea banilor.",
+      "article": "art. 5 alin. (6); art. 25; art. 31; art. 57 alin. (3); art. 61–62; art. 79; art.",
+      "quote": "Raportul anual se publică pe site-ul Ministerului Mediului, Apelor și Pădurilor și se prezintă în cadrul unei ședințe publice de dezbatere",
+      "weight": 3
+    },
+    {
+      "text": "Instituie reconversie profesională, sprijin financiar pentru lucrătorii afectați și programe pentru comunitățile vulnerabile; prioritizarea regiunilor folosește criterii publice și evaluare independentă.",
+      "article": "art. 17 alin. (2) lit. h); art. 105–108",
+      "quote": "sprijin financiar pe durata participării la programele de reconversie, în condițiile Codului muncii și ale legislației subsecvente;",
+      "weight": 3
+    },
+    {
+      "text": "Cere redistribuirea alimentelor nevândute, dar sigure pentru consum, și recondiționarea, donarea sau reciclarea produselor returnate care nu mai pot fi vândute ca noi, reducând risipa.",
+      "article": "art. 32 alin. (2) lit. e); art. 44 alin. (2) lit. d) și alin. (4); art. 45 alin.",
+      "quote": "sisteme de colectare și redistribuire a produselor alimentare nevândute, dar apte pentru consum, către organizații caritabile sau consumatori finali",
       "weight": 2
     },
     {
-      "text": "Stabilește o regulă clară de interpretare: când principiile legii intră în conflict, primează prevenirea generării deșeurilor și protecția mediului.",
-      "article": "art. 3 alin. (3)",
-      "quote": "În cazul unui conflict între două sau mai multe principii prevăzute la alin. (1), prioritatea se acordă principiului prevenirii și principiului protecției mediului, acestea având caracter preeminent în interpretarea și aplicarea dispozițiilor prezentei legi.",
+      "text": "Cere sortarea deșeurilor de șantier, planuri pentru demolări și predarea către centre autorizate; limitează depozitarea materialelor recuperabile, cu excepții când lipsesc soluțiile de valorificare.",
+      "article": "art. 42 alin. (3), (5) și (7); art. 43 alin. (7); art. 44 alin. (7)",
+      "quote": "direcționarea materialelor recuperate către centre autorizate de reciclare și reutilizare;",
       "weight": 2
     },
     {
-      "text": "Pune Protecția Consumatorilor să verifice siguranța produselor reutilizate, recondiționate sau reciclate și corectitudinea informațiilor oferite cumpărătorilor.",
-      "article": "art. 15 alin. (1) lit. f) pct. 1–3",
-      "quote": "controlează siguranța produselor reutilizate, recondiționate sau reciclate puse pe piață;",
+      "text": "Permite compostarea acasă și în comunitate, sprijin pentru compostiere și reduceri ale taxei de salubrizare; localitățile pot folosi instalații comune, reducând costurile gestionării biodeșeurilor.",
+      "article": "art. 64 alin. (3)–(5); art. 68–70; art. 76–78",
+      "quote": "acordarea de reduceri la taxa de salubrizare pentru gospodăriile care dovedesc practicarea compostării individuale în condiții conforme;",
       "weight": 2
     },
     {
-      "text": "Încurajează primăriile și consiliile județene să sprijine centrele locale și intercomunitare de reutilizare și reparații, inclusiv prin facilități de autorizare și sprijin logistic.",
-      "article": "art. 17 alin. (2) lit. d) și art. 18 alin. (2) lit. d)",
-      "quote": "sprijină, potrivit competențelor legale, crearea și funcționarea centrelor locale de reutilizare și reparații, inclusiv prin facilități de autorizare și sprijin logistic;",
+      "text": "Sprijină centrele de reparații și rețelele de schimb de materiale și energie între firme; bunurile și reziduurile utile pot rămâne în economie, înlocuind materii prime și produse noi.",
+      "article": "art. 12 alin. (2); art. 16–20; art. 35 alin. (1)–(3); art. 36 alin. (3)",
+      "quote": "platforme digitale dedicate conectării cererii și ofertei de materii prime secundare, produse secundare și energie reziduală;",
       "weight": 2
     },
     {
-      "text": "Prevede sprijin financiar și consultanță tehnică pentru IMM-uri și start-up-uri, precum și programe de reconversie profesională pentru lucrătorii afectați de tranziția ecologică.",
-      "article": "art. 12 alin. (2) lit. c) și art. 17 alin. (2) lit. h)",
-      "quote": "acordă, în condițiile legii, sprijin financiar și consultanță tehnică întreprinderilor mici și mijlocii, start-up-urilor și întreprinderilor inovatoare pentru implementarea soluțiilor de economie circulară;",
+      "text": "Cere informații verificabile despre materiale, reparare, garanție și reciclare pe etichete, în pașaportul digital și înaintea cumpărăturilor online, ajutând consumatorii să compare și să întrețină produsele.",
+      "article": "art. 15 alin. (1) lit. f); art. 37–38; art. 40–41; art. 43 alin. (2) lit. d); ar",
+      "quote": "Platformele și comercianții online au obligația de a pune la dispoziția consumatorilor, înainte de cumpărare, informații clare",
       "weight": 2
     },
     {
-      "text": "Introduce module despre reducerea risipei și protecția mediului în școli, programe de formare pentru profesori și un ghid național comun de predare.",
-      "article": "art. 11 alin. (2) lit. b)–c) și alin. (3)",
-      "quote": "introduce, în cadrul curriculumului național, module obligatorii și opționale privind economia circulară, utilizarea eficientă a resurselor, prevenirea risipei și protecția mediului, adaptate fiecărui nivel de studiu;",
-      "weight": 1
+      "text": "Prevede granturi, sprijin pentru certificare și consultanță pentru IMM-uri, proiecte-pilot și cercetare, precum și asistență la accesarea fondurilor, cu respectarea regulilor de ajutor de stat.",
+      "article": "art. 12–13; art. 35 alin. (2); art. 87–90; art. 107",
+      "quote": "granturi nerambursabile și scheme de ajutor de minimis, acordate potrivit legislației naționale și europene în domeniul ajutorului de stat;",
+      "weight": 2
     },
     {
-      "text": "Obligă ministerele, consiliile județene și autoritățile locale să publice anual pe paginile lor de internet datele și rapoartele de progres privind economia circulară.",
-      "article": "art. 12 alin. (2) lit. j), art. 14 alin. (2) lit. g), art. 16 alin. (2) lit. h) ",
-      "quote": "asigură colectarea și transmiterea către autoritățile centrale a datelor și indicatorilor privind performanța circulară la nivel local și județean, publicând aceste informații pe pagina proprie de internet.",
-      "weight": 1
+      "text": "Introduce module despre resurse și deșeuri în învățământ, instruirea profesorilor și personalului și campanii anuale de informare, ajutând oamenii să reducă risipa și să separe corect deșeurile.",
+      "article": "art. 11; art. 28 alin. (1) lit. h); art. 64 alin. (4); art. 66; art. 92–93; art.",
+      "quote": "Ministerul Educației, în colaborare cu Ministerul Mediului, Apelor și Pădurilor, elaborază în termen de 9 luni de la intrarea în vigoare a prezentei legi un plan de acțiune",
+      "weight": 2
     },
     {
-      "text": "Prevede colaborarea Gărzii de Mediu cu autoritățile vamale și poliția pentru combaterea traficului ilegal de deșeuri.",
-      "article": "art. 10 alin. (3) lit. e)",
-      "quote": "colaborează, în condițiile legii, cu autoritățile vamale, poliția și alte instituții cu atribuții de control pentru combaterea traficului ilegal de deșeuri și a altor activități interzise;",
+      "text": "Cere adaptarea amenzilor la gravitate și capacitatea economică, respectarea apărării și răspunsuri motivate la cererile de corectare; obligă autoritățile să conserve probele și să sesizeze rapid procurorii.",
+      "article": "art. 84 alin. (3); art. 100 alin. (2); art. 101 alin. (3); art. 102 alin. (5); a",
+      "quote": "Autoritatea competentă are obligația să analizeze cererea și să comunice o decizie motivată, în scris, în termen de 30 de zile calendaristice",
+      "weight": 2
+    },
+    {
+      "text": "Limitează accesul public la date statistice anonimizate și protejează datele personale și secretele comerciale în raportări, introducând garanții de confidențialitate și securitate pentru digitalizare.",
+      "article": "art. 10 alin. (5); art. 31 alin. (4); art. 50 alin. (3); art. 51 alin. (2); art.",
+      "quote": "publicul – acces la informații statistice anonimizate și aggregate pe tip de deșeu și regiune, fără divulgarea datelor comerciale sensibile.",
+      "weight": 2
+    },
+    {
+      "text": "Reunește autorități, firme, cercetători și ONG-uri în consultări; Comitetul nu poate impune acte obligatorii terților, iar membrii Comitetului și Platformei nu primesc remunerații suplimentare.",
+      "article": "art. 19 alin. (2) lit. h); art. 22 alin. (2) și (5); art. 25 alin. (5); art. 26–",
+      "quote": "Comitetul nu are competența de a emite acte administrative normative sau individuale cu caracter obligatoriu pentru terți;",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Permite Guvernului să modifice sau să completeze prin hotărâre definițiile din lege, ceea ce încalcă ierarhia actelor normative și lasă executivul să schimbe singur sensul obligațiilor.",
-      "article": "art. 4 alin. (4)",
-      "quote": "Actualizarea sau completarea listei prevăzute la alin. (1) se realizează prin hotărâre a Guvernului, la propunerea Ministerului Mediului, Apelor și Pădurilor, fără a aduce atingere principiilor și obiectivelor stabilite de prezenta lege.",
+      "text": "Abrogă OUG 92/2021 și Legea 249/2015 după 90 de zile, fără continuitate completă, dar trimite la OUG abrogată și transpune parțial normele UE; lipsa înlocuirii eventualelor incriminări abrogate poate duce la dezincriminare.",
+      "article": "art. 46–49; art. 104; art. 109–111; art. 113–114",
+      "quote": "La data intrării în vigoare a prezentei legi se abrogă integral:",
       "weight": 3
     },
     {
-      "text": "Nu fixează în lege țintele, indicatorii și termenele, ci le pasează Guvernului și ministerului, contrazicându-se chiar asupra instituției care stabilește țintele naționale.",
-      "article": "art. 3 alin. (5), art. 5 alin. (3) și art. 9 alin. (2) lit. c)",
-      "quote": "Țintele cantitative, indicatorii de performanță și termenele de realizare aferente obiectivelor strategice prevăzute la alin. (2) se stabilesc prin Strategia națională pentru economia circulară și prin planurile naționale multianuale de implementare, aprobate prin hotărâre a Guvernului",
+      "text": "Lasă Guvernului și miniștrilor elemente esențiale ale taxelor, deși acestea cer lege, modificarea definițiilor și unele sancțiuni; art. 111 sugerează inclusiv înlocuirea legilor prin acte de aplicare.",
+      "article": "art. 4 alin. (4); art. 36 alin. (2) lit. c); art. 52 alin. (4); art. 85 alin. (1",
+      "quote": "Modul de calcul, baza de impunere, categoriile de contribuabili, termenele de plată și eventualele scutiri se stabilesc prin hotărâre a Guvernului sau, după caz, prin ordin comun",
       "weight": 3
     },
     {
-      "text": "Folosește principii generale și tratate drept repere obligatorii pentru „situații neprevăzute în mod expres”, ceea ce face legea imprevizibilă și lasă loc interpretărilor abuzive la control.",
-      "article": "art. 3 alin. (4)",
-      "quote": "acestea constituind repere obligatorii pentru soluționarea oricăror neclarități sau situații neprevăzute în mod expres.",
+      "text": "Cerințele, pașapoartele și interdicțiile naționale pot bloca produse conforme regulilor UE armonizate; art. 39 confundă regulamentul de proiectare ecologică cu cel al ambalajelor, iar art. 38 indică un temei nepotrivit.",
+      "article": "art. 7 alin. (3); art. 33 alin. (4) și (6); art. 37–41; art. 43 alin. (2); art. ",
+      "quote": "Regulamentul (UE) 2024/1781 al Parlamentului European și al Consiliului din 13 iunie 2024 privind ambalajele și deșeurile de ambalaje",
       "weight": 3
     },
     {
-      "text": "Extinde reguli naționale la importurile și exporturile din piața internă a UE, riscând bariere comerciale ilegale, și cuprinde vag orice cetățean care doar utilizează produse.",
-      "article": "art. 2 alin. (1) și alin. (4)",
-      "quote": "Prevederile prezentei legi se aplică și produselor și serviciilor importate sau exportate, în măsura în care acestea intră sub incidența regulilor stabilite pentru piața națională, inclusiv în relația cu piața internă a Uniunii Europene și cu statele terțe.",
+      "text": "Adaugă penalități zilnice amenzilor, fără plafon total în lege și fără reguli pentru ținte anuale care nu mai pot fi recuperate; suprapunerea sancțiunilor riscă pedepse duble și costuri disproporționate.",
+      "article": "art. 86 alin. (1)–(3); art. 99–100",
+      "quote": "Penalitățile prevăzute la alin. (1) se calculează pe zi de întârziere, începând cu data constatării neconformității",
       "weight": 3
     },
     {
-      "text": "Se contrazice asupra cine administrează platforma digitală: art. 4 și 5 dau atribuția Ministerului Mediului, art. 10 o dă ANPM, iar art. 4 pct. 14 introduce și un operator public sau privat.",
-      "article": "art. 4 alin. (1) pct. 14 și 19, art. 5 alin. (4) și art. 10 alin. (2) lit. b)",
-      "quote": "platforma digitală de circularitate prevăzută de prezenta lege, pe care o va administra și actualiza permanent, asigurând funcționalitatea și interoperabilitatea acesteia cu sistemele naționale și europene relevante.",
+      "text": "Cere ambalaje reutilizabile și 90% reciclabile, contrazicând SGR pentru ambalaje nereutilizabile, și practici agricole inclusiv comercianților; obligațiile cumulative nu sunt adaptate activității și pot fi imposibil de îndeplinit.",
+      "article": "art. 32 alin. (2); art. 33 alin. (3); art. 39 alin. (2); art. 40–41 alin. (1); a",
+      "quote": "să fie reutilizabile și să aibă o reciclabilitate de minimum 90% în masă și, acolo unde este posibil, să fie compostabile;",
+      "weight": 3
+    },
+    {
+      "text": "Condiționează orice autorizație de construire sau demolare de dezasamblare și materiale reciclate, fără excepții pentru patrimoniu, urgențe ori imposibilitate tehnică; lucrările pot fi blocate de cerințe inaplicabile.",
+      "article": "art. 42 alin. (2) și (4)",
+      "quote": "Autorizațiile de construire și desființare se emit numai dacă proiectele depuse demonstrează, prin documentație tehnică, respectarea cumulativă a următoarelor cerințe:",
+      "weight": 3
+    },
+    {
+      "text": "Unele contravenții sunt vagi sau fără corespondent clar în art. 99; art. 34 sancționează alineatul despre elaborarea normelor, iar art. 75 și 79 trimit neprecis la infracțiuni. Răspunderea devine imprevizibilă.",
+      "article": "art. 31 alin. (6); art. 32–45; art. 34 alin. (4); art. 75 alin. (6); art. 79 ali",
+      "quote": "neîndeplinirea obligațiilor referitoare la finanțarea activităților de prevenire și reducere a deșeurilor.",
+      "weight": 3
+    },
+    {
+      "text": "Pentru amestecarea biodeșeurilor, o persoană fizică poate primi 2.000–10.000 lei; confiscarea și suspendarea sunt prevăzute inclusiv pentru abateri de raportare. Lipsesc limite adaptate faptelor și gospodăriilor.",
+      "article": "art. 64 alin. (6); art. 99 alin. (1)–(2); art. 100 alin. (1)–(3)",
+      "quote": "pentru persoane fizice: amendă de la 2.000 lei la 10.000 lei;",
+      "weight": 3
+    },
+    {
+      "text": "Trimite plângerile contravenționale la două proceduri și nu suspendă automat măsurile complementare; confiscarea sau închiderea pot produce pagube înaintea verificării sancțiunii, dacă instanța nu le suspendă.",
+      "article": "art. 102 alin. (5)–(6); art. 103 alin. (4)",
+      "quote": "Introducerea contestației nu suspendă de drept executarea măsurilor complementare dispuse",
+      "weight": 3
+    },
+    {
+      "text": "Cere obligații din 2026–2027, dar sistemele pot veni după 12–24 de luni și conformarea după 36; sancțiunile pornesc odată cu normele. Țintele uniforme de reciclare nu au etape adaptate capacității localităților.",
+      "article": "art. 38 alin. (5)–(7); art. 40–42; art. 44 alin. (4); art. 46 alin. (5); art. 47",
+      "quote": "Prevederile referitoare la sancțiuni se aplică începând cu data intrării în vigoare a normelor metodologice aferente fiecărui domeniu reglementat",
+      "weight": 3
+    },
+    {
+      "text": "Permite inspecții la compostarea din gospodării, fără garanții specifice pentru accesul în domiciliu; combinată cu sancționarea refuzului de control, neclaritatea poate afecta viața privată și protecția locuinței.",
+      "article": "art. 82 alin. (2) lit. b); art. 99 alin. (1) lit. i) și q); art. 101",
+      "quote": "să efectueze inspecții la fața locului, inclusiv în instalațiile de compostare individuală, comunitară și industrială;",
       "weight": 2
     },
     {
-      "text": "Conține trimiteri necompletate, lăsate goale cu puncte de suspensie („art. ...”), ceea ce arată un proiect redactat neglijent și lasă neclară baza legală a atribuțiilor ANPM și GNM.",
-      "article": "art. 10 alin. (2) lit. b) și alin. (5)",
-      "quote": null,
+      "text": "Permite procesarea în instalații de compostare a deșeurilor periculoase sau toxice printr-o excepție insuficient delimitată; nu precizează cum se dovedește neutralizarea completă, crescând riscul de contaminare.",
+      "article": "art. 4 alin. (1) pct. 1; art. 63 alin. (2); art. 71 alin. (3)",
+      "quote": "cu excepția cazurilor în care instalațiile sunt prevăzute cu tehnologii certificate pentru neutralizarea completă a acestora.",
       "weight": 2
     },
     {
-      "text": "Citează Directiva 2006/66/CE privind bateriile, deși a fost abrogată prin Regulamentul 2023/1542 din același articol, și permite modificarea listei din lege prin hotărâre de Guvern.",
-      "article": "art. 7 alin. (1) lit. d) și lit. i)",
-      "quote": "alte directive și regulamente ale Uniunii Europene în domeniu, aflate în vigoare la data intrării în vigoare a prezentei legi, a căror listă se actualizează prin hotărâre a Guvernului",
+      "text": "Impune investiții, personal și servicii locale fără alocări garantate și un calendar financiar complet; fondurile UE rămân surse posibile, iar sprijinul pentru lucrători începe mai târziu, riscând costuri fără acoperire.",
+      "article": "art. 16–20; art. 24 alin. (7); art. 35; art. 63–70; art. 76–78; art. 87–94; art.",
+      "quote": "Finanțarea activităților prevăzute la prezentul articol se realizează din bugetul local, din fonduri naționale și europene, precum și din alte surse legal constituite",
       "weight": 2
     },
     {
-      "text": "Creează controale suprapuse din partea ministerului, Gărzii de Mediu și autorităților locale și permite Gărzii de Mediu să verifice chiar și obiective „asumate”, fără criterii legale clare.",
-      "article": "art. 9 alin. (4), art. 10 alin. (3) lit. a)–b) și art. 18 alin. (2) lit. i)",
-      "quote": "verifică modul de realizare a obiectivelor și țintelor de economie circulară asumate de operatorii economici și autoritățile publice;",
+      "text": "Creează platforme, registre și raportări cu funcții suprapuse și administratori diferiți; Comitetul aprobă un plan atribuit și Guvernului, deși poate emite doar recomandări. Riscă blocaje și cheltuieli duplicate.",
+      "article": "art. 4; art. 5; art. 10; art. 23 alin. (2) lit. a); art. 25–31; art. 50; art. 55",
+      "quote": "aprobă, în limitele mandatului stabilit, Planul Național Multianual pentru Economia Circulară",
       "weight": 2
     },
     {
-      "text": "Pune Ministerul Cercetării să dezvolte pașaportul digital al produselor și standardele aferente, riscând reguli naționale paralele cu standardele unice ale UE și costuri suplimentare pentru firme.",
-      "article": "art. 13 alin. (2) lit. d)",
-      "quote": "dezvoltă și administrează, în colaborare cu Ministerul Mediului, Apelor și Pădurilor, pașaportul digital al produselor și standardele aferente pentru interoperabilitatea datelor, potrivit legislației specifice;",
+      "text": "Creează un fond în afara bugetului de stat fără un regim bugetar complet precizat; art. 86 permite finanțarea controlului, absentă din destinațiile exclusive ale art. 87, lăsând neclare cheltuielile admise.",
+      "article": "art. 85 alin. (3); art. 86 alin. (4); art. 87",
+      "quote": "ca instrument financiar cu destinație specială, constituit în afara bugetului de stat",
       "weight": 2
     },
     {
-      "text": "Impune tuturor primăriilor și consiliilor județene strategii, infrastructură de reciclare, campanii și raportări plătite din bugetele locale, fără a aloca fonduri dedicate comunităților sărace.",
-      "article": "art. 16 alin. (2) și (4), art. 17 alin. (2) și (4), art. 18 alin. (2)",
-      "quote": "Finanțarea activităților prevăzute la alin. (1)-(3) se realizează din bugetele locale și județene, din fonduri naționale și europene, precum și din alte surse legal constituite, potrivit legislației aplicabile privind finanțele publice.",
+      "text": "Producătorul răspunde integral inclusiv în schema colectivă impusă, fără garanții clare dacă aceasta eșuează; selecția operatorului SGR și regulile tarifelor sunt insuficient definite, crescând dependența firmelor de operatori.",
+      "article": "art. 53 alin. (3)–(4); art. 54–58; art. 60–62",
+      "quote": "producătorul păstrând răspunderea integrală pentru îndeplinirea obligațiilor, indiferent de modalitatea aleasă.",
       "weight": 2
     },
     {
-      "text": "Pentru termenii nedefiniți în lege, trimite la „înțelesul tehnic” sau „consacrat”, ignorând definițiile deja existente în legislația română și europeană, ceea ce sporește neclaritatea.",
-      "article": "art. 4 alin. (3)",
-      "quote": "În cazul în care un termen utilizat în prezenta lege nu este definit la alin. (1), sensul acestuia se stabilește potrivit înțelesului său tehnic sau, după caz, potrivit înțelesului consacrat în domeniul de referință.",
-      "weight": 1
+      "text": "Nu stabilește valoarea garanției SGR, soarta garanțiilor nerevendicate sau compensarea magazinelor; condițiile stricte pentru ambalaje, fără alternativă obligatorie la aparatele defecte, pot împiedica recuperarea banilor.",
+      "article": "art. 59–62, în special art. 60 alin. (2)–(3)",
+      "quote": "predea ambalajele curate, cu integritatea structurală menținută și cu marcajul SGR vizibil și integral",
+      "weight": 2
     },
     {
-      "text": "Definește achizițiile publice verzi prin criterii „obligatorii” pe întreg ciclul de viață fără corelare cu legea achizițiilor și lasă primele două definiții nenumerotate.",
-      "article": "art. 4 alin. (1)",
-      "quote": "achiziții publice verzi – proceduri de achiziție în care autoritățile contractante includ criterii obligatorii de mediu și circularitate, aplicabile pe întreg ciclul de viață al produsului, serviciului sau lucrării;",
+      "text": "Extinde certificările, testele și auditurile fără praguri suficiente după volum sau risc; la compost cere certificat anual și analize pe lot, iar art. 72 nu delimitează clar uzul propriu, împovărând gospodăriile și firmele mici.",
+      "article": "art. 33 alin. (3); art. 36 alin. (1); art. 40 alin. (2); art. 55 și 58; art. 68–",
+      "quote": "Certificatele de conformitate au o valabilitate de maximum 12 luni și pot fi reînnoite numai în urma unei noi evaluări.",
+      "weight": 2
+    },
+    {
+      "text": "Cere numele și adresa fiecărui beneficiar de compost, păstrate minimum cinci ani, fără prag pentru vânzările mici; accesul partenerilor la date și pașaportul digital nu delimitează suficient informațiile comerciale.",
+      "article": "art. 38 alin. (3)–(5); art. 51 alin. (2); art. 75 alin. (2) lit. d) și alin. (4)",
+      "quote": "date privind destinația fiecărui lot livrat, inclusiv numele și adresa beneficiarului;",
+      "weight": 2
+    },
+    {
+      "text": "Trimiterile necompletate, articolele indicate greșit și structurile menționate doar condițional lasă neclar ce se aplică; numerotarea și denumirile trebuie corectate pentru a evita interpretări diferite.",
+      "article": "art. 3 alin. (5); art. 10 alin. (2) și (5); art. 25 alin. (3); art. 35–36; art. ",
+      "quote": "Registrul Național al Performanței Contractuale, dacă a fost integrat în prezenta lege;",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 20,
-    "verified": 20
+    "checked": 40,
+    "verified": 40,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

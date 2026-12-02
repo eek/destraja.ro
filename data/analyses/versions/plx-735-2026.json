@@ -1,0 +1,146 @@
+{
+  "slug": "plx-735-2026",
+  "billId": "PL-x 735/2026",
+  "updatedAt": "2026-12-01T08:28:34.364Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L504FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Cultele nu mai plătesc taxe de judecată în procesele pentru clădirile luate de comuniști, iar ce au plătit primesc înapoi",
+      "summaryTlDr": "Scopul e legitim: taxa de timbru, calculată la valoarea imobilului, poate bloca efectiv accesul la justiție. Textul e însă scris neglijent. Are o trimitere greșită la instanța competentă, nu spune clar dacă anularea operează automat sau prin hotărâre, iar formularea «orice alte cereri» privind aceste imobile e prea largă. Bugetele locale pierd venituri fără nicio sursă de compensare.",
+      "scores": {
+        "agy": 7,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/30/5/se831.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Cultele religioase nu mai plătesc taxe de timbru în procesele pentru imobilele confiscate, iar cele plătite li se dau înapoi",
+      "summaryTlDr": "Scopul reparator e legitim, iar scutirea viitoare e rezonabilă. Însă proiectul este o amnistie fiscală retroactivă, cu restituiri din bugetele locale fără fișă financiară, fără limită în timp și cu o trimitere greșită care lasă neclar la ce instanță se depune cererea.",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio modificare de fond",
+      "summary": "Textul nu s-a schimbat pe fond. S-au modificat doar antetul și formula de adoptare, pentru că proiectul s-a considerat adoptat tacit de Senat. Riscurile rămân aceleași: instanță nedeterminată, restituiri fără termen și scutiri formulate foarte larg.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Executarea încetează de drept, dar se cere și hotărâre; neclar fără cerere",
+            "major": true,
+            "article": "art. 5"
+          },
+          {
+            "text": "Restituiri fără termen-limită, prescripția e neclară, iar costul cade pe bugetele locale",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Perioada preluării abuzive nu e definită, deci pot intra și transferuri după 1989",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Preluarea abuzivă se verifică doar pe baza afirmației reclamantului",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Scutirea viitoare acoperă orice cereri, inclusiv evacuări, chirii, acțiuni contra dobânditorilor",
+            "major": true,
+            "article": "art. 6"
+          },
+          {
+            "text": "Instanța competentă rămâne nedeterminată: art. 2 alin. (2) nu numește nicio instanță",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Termene circulare: comunicarea actelor depinde de un termen care curge de la comunicare",
+            "major": false,
+            "article": "art. 5"
+          },
+          {
+            "text": "Eroare de redactare „alin. (2). și” în textul cererii",
+            "major": false,
+            "article": "art. 3"
+          }
+        ],
+        "good": [
+          {
+            "text": "Anulează taxele de timbru ale cultelor în procesele pentru imobile preluate abuziv",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Scutește de taxă de timbru viitoarele acțiuni ale cultelor privind astfel de imobile",
+            "major": true,
+            "article": "art. 6"
+          },
+          {
+            "text": "Executările silite pentru aceste taxe încetează de drept",
+            "major": true,
+            "article": "art. 5"
+          },
+          {
+            "text": "Sumele deja plătite se restituie prin procedura din Codul de procedură fiscală",
+            "major": true,
+            "article": "art. 4"
+          },
+          {
+            "text": "Cererea de anulare sau restituire este scutită de taxă de timbru",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Cererea se soluționează în cel mult 60 de zile, în camera de consiliu",
+            "major": false,
+            "article": "art. 3"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.83
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "c40761c1b24188e3",
+        "b": "3671f82fe8f044de",
+        "findings": "e26a756950fff6d2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-01T08:28:34.364Z"
+    }
+  ]
+}

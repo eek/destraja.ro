@@ -1,79 +1,101 @@
 {
   "slug": "plx-191-2021",
   "billId": "PL-x 191/2021",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-12T10:30:10.308Z",
-  "inputHash": "44423396d676",
-  "riskScore": 5.5,
-  "summary": "Un proiect construit în jurul unei interdicții geografice generale și formale, care blochează chiar și subcontractarea tehnică fără să impună standardele de calitate promise în motivare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:19:42.913Z",
+  "inputHash": "94f9f067e5e7",
+  "riskScore": 6.3,
+  "input": {
+    "textChars": 16682,
+    "memoChars": 25610,
+    "baseline": {
+      "file": "data/baseline/plx-191-2021.json",
+      "key": "751b9d7623fc84ef",
+      "articlesShown": 6,
+      "truncated": false
+    }
+  },
+  "summary": "Aprobă fără corecții un regim deja aplicabil, cu garanții utile de egalitate, dar cu probleme în mecanismul central de excludere și în regulile de aplicare.",
   "good": [
     {
-      "text": "Transpune expres obligația din directivele UE de a acorda tratament egal firmelor și produselor din statele cu care Uniunea are acorduri internaționale în achiziții.",
-      "article": "Art. I pct. 2 și Art. II pct. 2",
-      "quote": "acordă lucrărilor, produselor, serviciilor și operatorilor economici ai semnatarilor acestor acorduri un tratament egal cu cel acordat lucrărilor, produselor, serviciilor și operatorilor economici din Uniune.",
-      "weight": 2
+      "text": "Menține tratamentul egal, transparența și proporționalitatea, inclusiv protecția prevăzută de acordurile UE; aceste obligații limitează favorizarea ofertanților și sunt deja în vigoare.",
+      "article": "Art. unic; ordonanța, art. I pct. 2 și art. II pct. 2",
+      "quote": "Autoritățile contractante au obligația să acorde operatorilor economici un tratament egal și nediscriminatoriu și să acționeze într-o manieră transparentă și proporțională.",
+      "lawQuote": "Autoritățile contractante au obligația să acorde operatorilor economici un tratament egal și nediscriminatoriu și să acționeze într-o manieră transparentă și proporțională.",
+      "weight": 3
     },
     {
-      "text": "Protejează licitațiile în care ofertele au fost deja depuse, păstrând regulile inițiale pentru a evita anularea procedurilor aflate în faza de evaluare.",
-      "article": "Art. V",
+      "text": "Păstrează regulile inițiale pentru procedurile cu oferte deja depuse la intrarea în vigoare a ordonanței, protejând predictibilitatea acestora; aprobarea parlamentară nu repornește termenul.",
+      "article": "Art. unic; ordonanța, art. V",
       "quote": "Procedurile de atribuire în cadrul cărora operatorii economici au depus oferte la data intrării în vigoare a prezentei ordonanțe de urgență se supun legislației în vigoare la data inițierii acestora.",
       "weight": 2
     },
     {
-      "text": "Obligă autoritățile centrale să publice și să actualizeze oficial lista statelor terțe acoperite de acorduri sau aflate în curs de aderare la UE.",
-      "article": "Art. IV alin. (1) și (2)",
-      "quote": "prin ordin comun al ministrului economiei, antreprenoriatului și turismului și al președintelui Agenției Naționale pentru Achiziții Publice, se aprobă lista țărilor care se încadrează în categoriile prevăzute",
-      "weight": 1
+      "text": "Criteriul privește stabilirea firmei, nu originea capitalului: firmele stabilite în UE nu sunt excluse automat pentru acționari din state neeligibile. Nu se instituie o interdicție generală asupra mărfurilor din acele state.",
+      "article": "Ordonanța, art. I pct. 1, art. II pct. 1 și art. III pct. 1",
+      "quote": "care oferă în mod licit pe piață executarea de lucrări, furnizarea de produse ori prestarea de servicii, și care este/sunt stabilită/stabilite în:",
+      "weight": 2
+    },
+    {
+      "text": "Impune o listă comună a țărilor eligibile și actualizarea ei în 30 de zile de la schimbări, oferind autorităților un reper comun pentru aplicarea criteriilor legale.",
+      "article": "Ordonanța, art. IV alin. (1)–(2)",
+      "quote": "Lista prevăzută la alin. (1) se actualizează anual sau ori de câte ori este necesar, în termen de 30 de zile de la apariția oricărei situații de modificare.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Transformă definiția operatorului economic într-o barieră geografică generală, restrângând concurența și depășind cadrul directivelor UE invocate.",
-      "article": "Art. I pct. 1, Art. II pct. 1 și Art. III pct. 1",
-      "quote": "orice asociere temporară formată între două ori mai multe dintre aceste entități, care oferă în mod licit pe piață executarea de lucrări, furnizarea de produse ori prestarea de servicii, și care este/sunt stabilită/stabilite în:",
+      "text": "Menține o interdicție națională generală pentru firme din anumite țări terțe, în conflict cu competența exclusivă a UE în politica comercială, potrivit hotărârii CJUE în cauza C-266/22.",
+      "article": "Art. unic; ordonanța, art. I pct. 1, 3–4, art. II pct. 1 și 3, art. III pct. 1–2",
+      "quote": "Autoritatea contractantă exclude din procedura de atribuire orice persoană fizică sau juridică,",
+      "lawQuote": "Autoritatea contractantă exclude din procedura de atribuire orice persoană fizică sau juridică,",
       "weight": 3
     },
     {
-      "text": "Exclude automat nu doar ofertanții principali, ci și subcontractanții sau terții susținători din state terțe, blocând firmele din UE care au nevoie de specialiști externi.",
-      "article": "Art. I pct. 3 și 4, Art. II pct. 3 și Art. III pct. 2",
-      "quote": "Autoritatea contractantă exclude din procedura de atribuire orice persoană fizică sau juridică, având calitatea de ofertant individual/ofertant asociat/candidat/terț susținător/subcontractant, care nu se încadrează în definiția de la art. 3 alin. (1) lit. jj)",
+      "text": "Menține excluderea fără excepții, inclusiv pentru subcontractanți și susținători; chiar firme conforme din state AAP pot fi eliminate la contracte neacoperite, cu risc de scumpiri și blocaje când lipsesc alternative.",
+      "article": "Ordonanța, art. I pct. 1, 3–4, art. II pct. 1 și 3, art. III pct. 1–2",
+      "quote": "Autoritatea/entitatea contractantă exclude din procedura de atribuire orice persoană fizică sau juridică, având calitatea de ofertant individual/ofertant asociat/candidat/terț susținător/subcontractant,",
+      "lawQuote": "Autoritatea contractantă exclude din procedura de atribuire orice persoană fizică sau juridică, având calitatea de ofertant individual/ofertant asociat/candidat/terț susținător/subcontractant,",
       "weight": 3
     },
     {
-      "text": "Folosește doar criteriul formal al sediului („stabilită în”), permițând oricărui grup din state terțe să participe printr-un simplu SRL înființat în UE, fără control pe originea produselor.",
-      "article": "Art. I pct. 1, Art. II pct. 1 și Art. III pct. 1",
-      "quote": "care oferă în mod licit pe piață executarea de lucrări, furnizarea de produse ori prestarea de servicii, și care este/sunt stabilită/stabilite în:",
+      "text": "Procedurile deja inițiate fără oferte depuse, inclusiv cele aflate în etapa candidaturilor, nu sunt protejate; schimbarea eligibilității în curs poate produce contestații, reluări și costuri.",
+      "article": "Ordonanța, art. V",
+      "quote": "Procedurile de atribuire în cadrul cărora operatorii economici au depus oferte la data intrării în vigoare a prezentei ordonanțe de urgență",
       "weight": 3
     },
     {
-      "text": "Deși motivarea invocă standarde de calitate, mediu și muncă, legea nu introduce niciun astfel de criteriu, ci doar o excludere geografică fără alte verificări de fond.",
-      "article": "Art. I pct. 4, Art. II pct. 3 și Art. III pct. 2",
-      "quote": "care nu se încadrează în definiția de la art. 3 alin. (1) lit. ii), fără a mai fi necesară verificarea încadrării în prevederile art. 177, 178 și 180.",
+      "text": "Lista poate apărea la 30 de zile după intrarea în vigoare a restricției; rolul ei juridic și efectele actualizărilor asupra procedurilor în curs rămân neprecizate, favorizând aplicări diferite.",
+      "article": "Ordonanța, art. IV alin. (1)–(2)",
+      "quote": "In termen de 30 de zile de la intrarea în vigoare a prezentei ordonanțe de urgență,",
       "weight": 2
     },
     {
-      "text": "Lista țărilor aprobată prin ordin creează confuzie, deoarece acordurile internaționale acoperă doar anumite sectoare, praguri și entități, nu orice contract cu o firmă din acea țară.",
-      "article": "Art. IV alin. (1) și Art. I pct. 1 lit. iii)",
-      "quote": "tări terțe care au ratificat Acordul privind Achizițiile Publice al Organizației Mondiale a Comerțului (AAP), în măsura în care contractul de achiziție publică atribuit intră sub incidența anexelor",
+      "text": "«În proces de aderare» nu este definit, iar pct. v) nu clarifică folosirea altui acord pentru contractele neacoperite ale unui stat AAP; autoritățile pot decide diferit cine are acces.",
+      "article": "Ordonanța, art. I pct. 1, art. II pct. 1 și art. III pct. 1, categoriile iv)–v)",
+      "quote": "țări terțe care nu intră sub incidența lit. iii), dar care sunt semnatare ale altor acorduri internaționale",
       "weight": 2
     },
     {
-      "text": "Schimbă regulile în timpul jocului pentru licitațiile deja lansate, dar la care termenul de depunere a ofertelor nu expirase încă la intrarea în vigoare a ordonanței.",
-      "article": "Art. V",
-      "quote": "Procedurile de atribuire în cadrul cărora operatorii economici au depus oferte la data intrării în vigoare a prezentei ordonanțe de urgență se supun legislației în vigoare la data inițierii acestora.",
+      "text": "Nu estimează efectul restrângerii concurenței asupra prețurilor și IMM-urilor: tabelul bugetar nu conține cifre, iar impactul asupra IMM-urilor și sarcinilor administrative este tratat ca nerelevant.",
+      "article": "Expunerea de motive, secțiunile a 3-a și a 4-a",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "În legea concesiunilor nu sunt indicate anexele exacte din acordul internațional, lăsând neclară aplicarea regulii pentru concesiunile de lucrări și servicii.",
-      "article": "Art. III pct. 1",
-      "quote": "în măsura în care contractul de concesiune de lucrări și contractul de concesiune de servicii atribuit intră sub incidența anexelor la Apendicele I al Uniunii la acordul respectiv;",
-      "weight": 1
+      "text": "Motivarea invocă tendințe vechi și investiții viitoare, fără a demonstra concret de ce erau indispensabile excluderile imediate; există un risc privind justificarea urgenței cerută de art. 115 alin. (4) din Constituție.",
+      "article": "Art. unic; preambulul ordonanței",
+      "quote": "starea de fapt, independentă de voința Guvernului, a circumstanței extraordinare este determinată de situația din ultimii ani,",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 11,
+    "verified": 10,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

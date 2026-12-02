@@ -1,90 +1,88 @@
 {
   "slug": "b526-2026",
   "billId": "B526/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:39:27.637Z",
-  "inputHash": "a1c853e65a00",
-  "riskScore": 1.7,
-  "summary": "Un scop bun și o idee utilă, dar alin. (6) e scris prea vag: nu spune cum se dovedește că locurile rezervate erau ocupate, ce înseamnă „orice loc” și cine suportă costul.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:48:08.382Z",
+  "inputHash": "8bc776eab6ab",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1248,
+    "memoChars": 7705,
+    "baseline": {
+      "file": "data/baseline/b526-2026.json",
+      "key": "ef5f4f439d6f70a2",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O completare utilă pentru mobilitate, dar cu acces prea larg la locurile rezervate și condiții neclare de aplicare; problemele se pot corecta fără abandonarea proiectului.",
   "good": [
     {
-      "text": "Dacă locurile pentru persoane cu handicap sunt ocupate, acestea pot parca gratuit pe alte locuri publice. Dreptul la parcare gratuită devine folosibil și în practică.",
-      "article": "art. unic pct. 1, art. 65 alin. (6)",
-      "quote": "pot utiliza, cu titlu gratuit, orice loc de parcare situat pe domeniul public sau privat al statului ori al unităților administrativ-teritoriale, fără plata tarifelor de parcare",
+      "text": "Prevede expres folosirea gratuită a locurilor obișnuite ale statului sau autorităților locale când cele adaptate sunt ocupate, oferind o alternativă concretă; gratuitatea există deja în lege.",
+      "article": "art. unic pct. 1 — art. 65 alin. (6)",
+      "quote": "pot utiliza, cu titlu gratuit, orice loc de parcare situat pe domeniul public sau privat al statului ori al unităților administrativ-teritoriale, fără plata tarifelor de parcare.",
+      "lawQuote": "Autovehiculul care transportă o persoană cu handicap posesoare de card-legitimație beneficiază de parcare gratuită.",
       "weight": 3
     },
     {
-      "text": "Beneficiul e legat de cardul-legitimație existent. Nu apar beneficiari noi și nici o procedură nouă de eliberare.",
-      "article": "art. unic pct. 1, art. 65 alin. (6)",
-      "quote": "autovehiculele care transportă persoane cu handicap, deținători ai cardului-legitimație prevăzut la alin. (2)",
+      "text": "Păstrează explicit obligația de a respecta siguranța circulației și interdicțiile legale de oprire sau staționare, protejând ceilalți participanți la trafic.",
+      "article": "art. unic pct. 1 — art. 65 alin. (7)",
+      "quote": "Prevederile alin. (6) se aplică fără a aduce atingere siguranței circulației și fără a permite parcarea în locuri unde oprirea sau staționarea este interzisă prin lege",
       "weight": 2
     },
     {
-      "text": "Facilitatea nu permite oprirea în locuri periculoase sau interzise, cum ar fi trecerile de pietoni, intersecțiile sau stațiile de autobuz. Siguranța circulației rămâne protejată.",
-      "article": "art. unic pct. 1, art. 65 alin. (7)",
-      "quote": "se aplică fără a aduce atingere siguranței circulației și fără a permite parcarea în locuri unde oprirea sau staționarea este interzisă prin lege",
+      "text": "Păstrează condiția ca vehiculul să transporte o persoană cu handicap care deține card, limitând folosirea facilității în lipsa beneficiarului; această condiție există deja în lege.",
+      "article": "art. unic pct. 1 — art. 65 alin. (6)",
+      "quote": "autovehiculele care transportă persoane cu handicap, deținători ai cardului-legitimație prevăzut la alin. (2)",
+      "lawQuote": "Autovehiculul care transportă o persoană cu handicap posesoare de card-legitimație beneficiază de parcare gratuită.",
       "weight": 2
+    },
+    {
+      "text": "Noua regulă include numai proprietatea statului sau a autorităților locale. Nu include prin această formulare parcările comerciale aflate în proprietatea firmelor ori a persoanelor fizice.",
+      "article": "art. unic pct. 1 — art. 65 alin. (6)",
+      "quote": "orice loc de parcare situat pe domeniul public sau privat al statului ori al unităților administrativ-teritoriale",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu e clar care locuri rezervate trebuie să fie ocupate: cele din aceeași parcare, de pe stradă sau din tot cartierul. Ocuparea nici nu poate fi dovedită ulterior, deci amenzile sau scutirile vor fi arbitrare.",
-      "article": "art. unic pct. 1, art. 65 alin. (6)",
-      "quote": "În situația în care locurile de parcare adaptate, rezervate și semnalizate conform alin. (1) sunt ocupate",
-      "weight": 3
-    },
-    {
-      "text": "„Orice loc” poate include locurile închiriate de rezidenți cu abonament sau cele pentru ambulanțe, taxiuri ori încărcare electrică. Asta afectează drepturile celor care plătesc pentru acele locuri.",
-      "article": "art. unic pct. 1, art. 65 alin. (6)",
+      "text": "„Orice loc” poate fi interpretat ca acces inclusiv la locuri atribuite altor persoane cu handicap, rezidenților sau unor utilizări speciale. Scutirea de tarif nu este delimitată de dreptul de ocupare.",
+      "article": "art. unic pct. 1 — art. 65 alin. (6) și (7)",
       "quote": "pot utiliza, cu titlu gratuit, orice loc de parcare situat pe domeniul public sau privat al statului ori al unităților administrativ-teritoriale",
+      "lawQuote": "administratorul acestora repartizează locuri de parcare gratuită persoanelor cu handicap care au solicitat și au nevoie de astfel de parcare.",
       "weight": 3
     },
     {
-      "text": "Alin. (2) dă deja parcare gratuită vehiculului cu card. Noul text poate fi citit ca limitare: gratuitate în alte locuri doar când cele rezervate sunt pline. Asta ar restrânge un drept existent.",
-      "article": "art. unic pct. 1, art. 65 alin. (6)",
+      "text": "Nu stabilește raza, momentul sau modul verificării ocupării locurilor adaptate. Dacă un loc se eliberează înaintea controlului ori asemenea locuri lipsesc complet, aplicarea facilității devine disputabilă.",
+      "article": "art. unic pct. 1 — art. 65 alin. (6)",
       "quote": "În situația în care locurile de parcare adaptate, rezervate și semnalizate conform alin. (1) sunt ocupate",
       "weight": 2
     },
     {
-      "text": "Primăriile și operatorii privați de parcări concesionate pierd venituri. Nu există calcul de impact, sursă de finanțare sau mecanism de compensare, deși Constituția cere sursa de finanțare.",
-      "article": "art. unic pct. 1, art. 65 alin. (6)",
-      "quote": "orice loc de parcare situat pe domeniul public sau privat al statului ori al unităților administrativ-teritoriale, fără plata tarifelor de parcare",
+      "text": "Legea acordă deja gratuitate vehiculului care transportă titularul cardului, fără condiția ocupării locurilor adaptate. Noua condiție, necorelată cu regula existentă, poate fi interpretată ca o restrângere.",
+      "article": "art. unic pct. 1 — art. 65 alin. (6), în raport cu alin. (2) nemodificat",
+      "quote": "În situația în care locurile de parcare adaptate, rezervate și semnalizate conform alin. (1) sunt ocupate",
+      "lawQuote": "Autovehiculul care transportă o persoană cu handicap posesoare de card-legitimație beneficiază de parcare gratuită.",
       "weight": 2
     },
     {
-      "text": "Nu există o limită de timp. Un loc plătit poate fi ocupat gratuit o zi întreagă sau mai multe zile, chiar după ce locurile rezervate s-au eliberat.",
-      "article": "art. unic pct. 1, art. 65 alin. (6)",
-      "quote": null,
+      "text": "Nu corelează noua regulă cu suportarea costurilor din bugetele locale și nu clarifică decontarea către operatori. Aplicarea la parcări concesionate poate genera pierderi de venituri și litigii contractuale.",
+      "article": "art. unic pct. 1 — art. 65 alin. (6), în raport cu alin. (4) nemodificat",
+      "quote": "pot utiliza, cu titlu gratuit, orice loc de parcare situat pe domeniul public sau privat al statului ori al unităților administrativ-teritoriale, fără plata tarifelor de parcare.",
+      "lawQuote": "Costurile aferente dreptului prevăzut la alin. (2) se suportă din bugetele locale.",
       "weight": 2
     },
     {
-      "text": "Un beneficiu mai larg crește tentația de a folosi cardul fără ca persoana cu handicap să fie în mașină. Proiectul nu adaugă controale sau sancțiuni noi.",
-      "article": "art. unic pct. 1, art. 65 alin. (6)",
-      "quote": "autovehiculele care transportă persoane cu handicap, deținători ai cardului-legitimație prevăzut la alin. (2)",
-      "weight": 1
-    },
-    {
-      "text": "„Domeniul privat al statului” poate include parcări de instituții cu acces restricționat. Nu e clar dacă și acestea trebuie deschise.",
-      "article": "art. unic pct. 1, art. 65 alin. (6)",
-      "quote": "orice loc de parcare situat pe domeniul public sau privat al statului ori al unităților administrativ-teritoriale",
-      "weight": 1
-    },
-    {
-      "text": "Finalul alin. (7) e formulat confuz. Se poate înțelege că unele locuri cu interdicție de staționare ar fi totuși permise.",
-      "article": "art. unic pct. 1, art. 65 alin. (7)",
-      "quote": "fără a permite parcarea în locuri unde oprirea sau staționarea este interzisă prin lege, altele decât cele destinate parcării",
-      "weight": 1
-    },
-    {
-      "text": "Tabelul comparativ conține greșeli de redactare („deținători al”, „parcăril”) care trebuie corectate înainte de adoptare.",
-      "article": "tabel comparativ",
-      "quote": null,
+      "text": "Finalul alin. (7) face neclară întinderea interdicțiilor de parcare. Titlul și formula introductivă anunță și modificări, deși proiectul doar adaugă două alineate.",
+      "article": "titlul, formula introductivă și art. unic pct. 1 — art. 65 alin. (7)",
+      "quote": "fără a permite parcarea în locuri unde oprirea sau staționarea este interzisă prin lege, altele decât cele destinate parcării.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Alin. (6) ar trebui rescris astfel: să se refere la locurile rezervate din aceeași parcare, să excludă locurile închiriate sau cu altă destinație specială, să prevadă o limită de timp, să precizeze că alin. (2) nu se restrânge și să stabilească compensarea din bugetul local.",
+    "text": "Excludeți din alin. (6) locurile atribuite sau speciale, definiți verificarea și decontarea, păstrați gratuitatea din alin. (2), simplificați alin. (7) și corectați titlul.",
     "removes": [
       0,
       1,
@@ -93,10 +91,12 @@
       4
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

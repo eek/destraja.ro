@@ -1,269 +1,207 @@
 {
   "slug": "plx-526-2026",
   "billId": "PL-x 526/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:53:08.200Z",
-  "inputHash": "443c84a47129",
-  "riskScore": 6.7,
-  "summary": "Măsuri de criză utile (reducerea automată a accizei, taxa pe câștigurile excepționale din țiței), slăbite serios de scutirea rafinorilor și importatorilor și de puteri largi, fără limită clară, date Guvernului.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:26:00.839Z",
+  "inputHash": "64513f35ac7a",
+  "riskScore": 7.7,
+  "input": {
+    "textChars": 46127,
+    "memoChars": 19290,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege cu măsuri utile pentru consumatori și buget, dar cu probleme majore în mai multe mecanisme, care cer schimbări ample, nu eliminarea unei singure prevederi.",
   "good": [
     {
-      "text": "Acciza la motorină scade automat cu 5–25%, după o formulă fixă, publică, legată de creșterea cotațiilor și a prețului la pompă. Ministerul nu poate decide după bunul plac.",
-      "article": "art. 6 alin. (1), art. 7, art. 8 alin. (3), anexa art. 7–8",
+      "text": "În criză, acciza motorinei se reduce cu 5–25% dacă cresc simultan cotațiile și prețul la pompă; pragurile fixe și oprirea reducerii când condițiile dispar limitează costul bugetar.",
+      "article": "art. 5–8; anexă, art. 7–9",
       "quote": "Nivelul diminuării accizei se stabilește gradual, între 5% și 25% din nivelul accizei în vigoare",
       "weight": 3
     },
     {
-      "text": "Producătorii de țiței românesc plătesc 60% doar din partea de preț care trece de 70 USD/baril. Se taxează câștigul excepțional, nu tot venitul.",
-      "article": "art. 9 alin. (4) lit. a)",
-      "quote": "Veniturile se determină prin înmulțirea cantității lunare de țiței, exprimată în barili, vândută din producția proprie, cu diferența dintre prețul de vânzare/baril și valoarea reprezentând echivalentul în lei a cotației de 70 USD/baril",
+      "text": "Pentru vânzările acoperite, adaosul mediu este plafonat la nivelul propriu din 2025, cu o singură ajustare pentru inflație, limitând creșterile provenite din marja comerciantului.",
+      "article": "art. 2 alin. (1)–(7)",
+      "quote": "este limitată la cel mult valoarea medie anuală a adaosului comercial practicat pentru aceste produse în anul 2025",
       "weight": 3
     },
     {
-      "text": "Distribuitorii și benzinăriile nu pot câștiga pe litru mai mult decât în 2025, ajustat cu inflația. Asta limitează scumpirile speculative la pompă.",
-      "article": "art. 2 alin. (1), (5), (6)",
-      "quote": "valoarea medie anuală a adaosului comercial calculată pentru anul 2025 constituie limita maximă pentru adaosul comercial",
+      "text": "Contribuția aduce venituri distincte la buget în lunile cu cotații ridicate; la vânzarea directă a țițeiului, cota de 60% se aplică diferenței dintre preț și pragul de 70 USD/baril.",
+      "article": "art. 9 alin. (2)–(4); art. 14 alin. (1)",
+      "quote": "Contribuția pe venituri excepționale stabilită potrivit prezentei legi constituie venit la bugetul de stat, se evidențiază distinct",
+      "weight": 3
+    },
+    {
+      "text": "Firmele pot formula observații și contesta deciziile Consiliului Concurenței; amenzile pentru adaos și scumpiri se adaptează gravității, iar depășirile plafonului de cel mult 5% se sancționează după exces.",
+      "article": "art. 18 alin. (3), (8)–(9), (11), (13); art. 19 alin. (6)",
+      "quote": "Individualizarea sancțiunilor pentru contravențiile prevăzute la alin. (1) și (4) se face în funcție de gravitatea și durata faptei",
       "weight": 2
     },
     {
-      "text": "Contribuția se plătește doar în lunile cu prețuri mari. Cotele cresc treptat cu prețul, deci taxa dispare singură când piața se calmează.",
-      "article": "art. 9 alin. (2), (5)–(7)",
-      "quote": "se datorează exclusiv pentru lunile în care prețul mediu lunar al țițeiului sortiment/clasă Brent depășește nivelul de 70 USD/baril",
+      "text": "Analizele bilunare ale accizei și evaluările lunare ale efectelor legii sunt obligatorii; rezultatele fiscale se publică, iar calculul corectează influența reducerilor de acciză deja aplicate.",
+      "article": "art. 7; art. 8 alin. (3); art. 16; anexă, art. 4–6",
+      "quote": "Ministerul Finanțelor publică pe pagina proprie de internet rezultatul fiecărei analize efectuate potrivit anexei și nivelul diminuării accizei aplicabil fiecărui segment bilunar.",
       "weight": 2
     },
     {
-      "text": "Benzinăriile pot scumpi carburantul cel mult o dată pe zi, până la ora 12, dar îl pot ieftini oricând. Prețurile devin mai previzibile pentru șoferi.",
-      "article": "art. 2 alin. (10)",
-      "quote": "pot majora prețurile de vânzare cel mult o singură dată într-o zi, până la ora 12:00, inclusiv",
+      "text": "Evidențele distincte, raportările de prețuri, schimbul de date între autorități și evaluarea tranzacțiilor între afiliați la prețul pieței ajută la depistarea ascunderii veniturilor și adaosurilor.",
+      "article": "art. 2 alin. (8)–(9); art. 12; art. 13 alin. (1); art. 15; art. 17",
+      "quote": "Operatorii economici prevăzuți la art. 9 alin. (1) au obligația să organizeze evidențe contabile, fiscale și operaționale distincte",
       "weight": 2
     },
     {
-      "text": "Vânzările de țiței și produse între firmele din același grup se evaluează la preț de piață, ca să nu fie mutat profitul pentru a evita contribuția.",
-      "article": "art. 13 alin. (1)",
-      "quote": "se evaluează la valoarea de piață, potrivit principiului valorii de piață prevăzut la art. 11 alin. (4) din Legea nr. 227/2015",
+      "text": "Contribuția este deductibilă, accizele sunt excluse din baza prevăzută pentru firmele integrate, iar veniturile vizate sunt scoase din baza impozitului indicat de OG nr. 6/2013, limitând suprapunerea taxelor.",
+      "article": "art. 10 alin. (3); art. 11",
+      "quote": "Contribuția pe venituri excepționale este cheltuială deductibilă la determinarea rezultatului fiscal",
       "weight": 2
     },
     {
-      "text": "Firmele amendate de Consiliul Concurenței își pot spune punctul de vedere înainte de decizie și o pot contesta în instanță. Amenda se individualizează după gravitate.",
-      "article": "art. 18 alin. (8), (9), (13)",
-      "quote": "acordă întreprinderilor participante la faptele analizate dreptul de a-și exprima în scris observațiile cu privire la conținutul analizei autorității de concurență",
-      "weight": 2
-    },
-    {
-      "text": "La depășiri mici ale plafonului (sub 5%), amenda este dublul sumei încasate în plus, nu un procent din cifra de afaceri. Sancțiunea e proporțională.",
-      "article": "art. 18 alin. (3)",
-      "quote": "operatorul economic se sancționează cu amendă în cuantum egal cu dublul valorii totale a depășirii",
-      "weight": 1
-    },
-    {
-      "text": "La calculul accizei se scade efectul propriei reduceri. Astfel reducerea nu se anulează singură după o perioadă.",
-      "article": "anexa art. 4 alin. (3), art. 6 alin. (3)",
-      "quote": "Ajustarea asigură că indicatorul VM reflectă exclusiv variația prețului de piață, fără influența măsurilor fiscale adoptate în temeiul prezentei legi",
-      "weight": 1
-    },
-    {
-      "text": "Pentru o nouă declarare a crizei după 2026, legea cere praguri cifrate: creștere de cel puțin 20% a cotațiilor sau a prețului la pompă.",
-      "article": "art. 1 alin. (3) lit. a)–b)",
-      "quote": "creșterea cu cel puțin 20% a prețului mediu la pompă al benzinei standard și/sau al motorinei standard",
-      "weight": 1
-    },
-    {
-      "text": "Guvernul poate opri criza și restricțiile mai devreme, iar reducerea accizei încetează automat odată cu criza.",
-      "article": "art. 1 alin. (4), art. 8 alin. (2)",
+      "text": "Pragurile de scumpire și datele oficiale despre aprovizionare oferă repere pentru redeclararea crizei; Parlamentul trebuie informat în cinci zile, iar măsurile pot înceta anticipat.",
+      "article": "art. 1 alin. (3)–(4), (6)",
       "quote": "Încetarea situației de criză și a măsurilor de protecție se poate dispune, prin hotărâre a Guvernului, înainte de împlinirea termenului.",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Accizele nu intră în baza contribuției, deci statul nu taxează o taxă pe care tot el o încasează.",
-      "article": "art. 10 alin. (3)",
-      "quote": "Veniturile prevăzute la alin. (1) nu includ valoarea accizelor aferente produselor energetice din prelucrarea țițeiului extras din zăcăminte situate pe teritoriul României",
-      "weight": 1
+      "text": "Prețurile la pompă pot fi majorate doar o dată pe zi, până la ora 12:00, dar pot fi reduse oricând; cumpărătorii au mai multă predictibilitate pe parcursul zilei.",
+      "article": "art. 2 alin. (10)",
+      "quote": "Prețurile de vânzare pot fi reduse oricând, de oricâte ori este necesar.",
+      "weight": 2
     },
     {
-      "text": "Contribuția intră la bugetul de stat, se ține separat și e administrată de ANAF după reguli cunoscute. Firmele trebuie să țină evidențe distincte.",
-      "article": "art. 12 alin. (3), art. 14 alin. (1)",
-      "quote": "constituie venit la bugetul de stat, se evidențiază distinct și se administrează de către Agenția Națională de Administrare Fiscală",
-      "weight": 1
-    },
-    {
-      "text": "Pentru amenzile vamale la export, termenul de contestare este de 30 de zile, față de 15 zile în regula generală.",
-      "article": "art. 19 alin. (6)",
-      "quote": "împotriva procesului-verbal de constatare a contravenției și de aplicare a sanctiunii se poate face plângere în termen de 30 de zile",
-      "weight": 1
-    },
-    {
-      "text": "Ministerele trebuie să evalueze lunar efectele măsurilor și să facă schimb de informații. Parlamentul este informat în 5 zile despre hotărârile de criză.",
-      "article": "art. 1 alin. (6), art. 16, art. 17",
-      "quote": "Guvernul informează Parlamentul cu privire la hotărârile adoptate potrivit alin. (1) și (2), în termen de 5 zile",
-      "weight": 1
-    },
-    {
-      "text": "În prima și ultima lună, contribuția se calculează doar pentru zilele din criză.",
-      "article": "art. 9 alin. (3)",
-      "quote": "Pentru prima și ultima lună de aplicare a prezentei legi, contribuția pe venituri excepționale se calculează proporțional cu numărul de zile din luna respectivă.",
-      "weight": 1
+      "text": "Pentru criza inițială, furnizorii pot vinde benzină cu minimum 2% biocarburant; această flexibilitate poate preveni blocarea aprovizionării când componenta biologică este greu de procurat.",
+      "article": "art. 4",
+      "quote": "operatorii economici pot comercializa pe territoriul României benzină cu un conținut de biocarburant de minimum 2% în volum.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Rafinarea, importul și prima vânzare după ele sunt scoase din plafon, deși alin. (1) și (7) le includ. Plafonul cade pe benzinării, nu pe marii jucători unde se formează prețul.",
-      "article": "art. 2 alin. (11) vs. alin. (1) și (7)",
-      "quote": "Activitățile de rafinare și prima vânzare a produselor rezultate din procesarea țițeiului, precum și cele de import și prima vânzare a produselor petroliere importate nu intră în sfera de aplicare a prezentului articol.",
+      "text": "Guvernul poate prelungi sau redeclara criza fără plafon total, reactivând taxe și restricții și mutând reperele de calcul în limitele legii; simpla informare a Parlamentului lasă un control slab asupra duratei măsurilor.",
+      "article": "art. 1 alin. (1)–(6)",
+      "quote": "Durata poate fi prelungită, succesiv, prin hotărâre a Guvernului, pentru perioade de câte cel mult 3 luni",
       "weight": 3
     },
     {
-      "text": "Exportul de motorină și țiței, inclusiv contractele deja semnate, cere acordul a două ministere, fără criterii, termen de răspuns sau aprobare tacită. Riscă să încalce piața unică UE.",
+      "text": "Exportul și livrările în UE, inclusiv executarea contractelor existente, depind de două ministere, fără criterii legale de aprobare sau termen de răspuns; apar riscuri de blocaj, favoritism și conflict cu dreptul UE.",
       "article": "art. 3 alin. (1)–(2)",
       "quote": "încheierea și/sau executarea contractelor de export și/sau de livrare intracomunitară de motorină și țiței se pot realiza de către operatorii economici exclusiv cu acordul prealabil scris",
       "weight": 3
     },
     {
-      "text": "Acciza o plătesc rafinorul sau importatorul, adică exact verigile scoase din plafon. Nimic nu-i obligă să transmită reducerea mai departe, deci banii publici pot rămâne la ei.",
-      "article": "art. 7 alin. (5) coroborat cu art. 2 alin. (11)",
-      "quote": "se aplică exclusiv produselor pentru care exigibilitatea accizei intervine începând cu data prevăzută la alin. (4)",
+      "text": "Rafinarea, importul și prima vânzare sunt excluse din întregul art. 2, deși alte alineate le includ; plafonul lasă o parte a lanțului neacoperită și permite dispute asupra firmelor și activităților sancționabile.",
+      "article": "art. 2 alin. (1), (3)–(4), (7), (11); art. 18 alin. (6)",
+      "quote": "Activitățile de rafinare și prima vânzare a produselor rezultate din procesarea țițeiului, precum și cele de import și prima vânzare a produselor petroliere importate nu intră în sfera de aplicare a prezentului articol.",
       "weight": 3
     },
     {
-      "text": "Criza se poate prelungi prin HG din 3 în 3 luni, fără limită totală. Guvernul o poate redeclara oricând și poate schimba anii de referință, iar Parlamentul doar e informat.",
-      "article": "art. 1 alin. (1), (2), (5), (6)",
-      "quote": "Durata acesteia poate fi prelungită, succesiv, prin hotărâre a Guvernului, pentru perioade de câte cel mult 3 luni, cât timp persistă împrejurările care au determinat instituirea situației de criză.",
+      "text": "La firmele integrate, taxa de până la 11,9% se aplică veniturilor produselor energetice ponderate după 2025, chiar fără profit, și crește în salturi; poate depăși câștigul excepțional ori taxa indirect țiței importat.",
+      "article": "art. 9 alin. (4) lit. b), alin. (5)–(7); art. 10 alin. (1)–(3)",
+      "quote": "R = raportul dintre cantitatea de țiței din producția națională prelucrată în anul 2025 și cantitatea totală de țiței prelucrată în anul 2025",
       "weight": 3
     },
     {
-      "text": "Un rafinor sau importator care vinde direct prin stațiile proprii poate spune că vânzarea la pompă e „prima vânzare”, deci nu e plafonată. Stațiile independente rămân plafonate.",
-      "article": "art. 2 alin. (7) și (11)",
-      "quote": "se aplică pentru fiecare operator economic din circuitul de import, producție, distribuție, comercializare, respectiv la nivelul activităților de comercializare cu ridicata și cu amănuntul",
-      "weight": 2
+      "text": "Două scumpiri într-o zi ori una după ora 12 pot costa 100.000–500.000 lei; amenzile pe cifra de afaceri totală, saltul peste pragul de 5% și confiscarea la export pot depăși gravitatea faptei, inclusiv la abateri formale.",
+      "article": "art. 14 alin. (2), (4); art. 18 alin. (2)–(5), (12); art. 19 alin. (2)–(5); art.",
+      "quote": "cu amendă cuprinsă între 0,5% și 1% din cifra de afaceri anuală realizată în anul anterior sancționării, precum și cu sancțiunea contravențională de confiscare a bunurilor destinate, folosite sau rezultate din contravenție.",
+      "weight": 3
     },
     {
-      "text": "Biocarburantul din benzină poate scădea la 2%, deși lipsa reală e la motorină, nu la benzină. Crește poluarea și există risc de conflict cu directiva UE privind regenerabilele.",
-      "article": "art. 4",
-      "quote": "operatorii economici pot comercializa pe territoriul României benzină cu un conținut de biocarburant de minimum 2% în volum",
-      "weight": 2
-    },
-    {
-      "text": "Exportul fără acord se pedepsește cu amendă din cifra de afaceri plus confiscarea mărfii, care poate fi o încărcătură întreagă de țiței. Sancțiunea e disproporționată față de proprietate.",
-      "article": "art. 19 alin. (2)–(3)",
-      "quote": "amendă cuprinsă între 0,5% și 1% din cifra de afaceri anuală realizată în anul anterior sancționării, precum și cu sancțiunea contravențională de confiscare a bunurilor destinate, folosite sau rezultate din contravenție",
-      "weight": 2
-    },
-    {
-      "text": "Marja plafonată ia în calcul doar costul carburantului, nu salariile, energia sau chiria. Cu o singură ajustare la inflație, stațiile mici își acoperă tot mai greu costurile.",
-      "article": "art. 2 alin. (3)–(6)",
-      "quote": "diferența dintre veniturile înregistrate din vânzarea produselor menționate la alin. (1) și cheltuielile corespunzătoare costului de achiziție, respectiv costului de producție al acestora",
-      "weight": 2
-    },
-    {
-      "text": "Firmele înființate în 2026 nu au un an 2025 de raportare, iar legea nu spune ce plafon li se aplică. Rămân în incertitudine sau pot fi tratate arbitrar.",
-      "article": "art. 2 alin. (1), (2), (5)",
-      "quote": "Pentru operatorii economici prevăzuți la alin. (1), înființați în cursul anului 2025, cu activitate mai mică de 12 luni calendaristice",
-      "weight": 2
-    },
-    {
-      "text": "Țițeiul extras din Marea Neagră este scutit de contribuție, fără nicio justificare în text. Producătorii offshore sunt favorizați față de cei de pe uscat.",
-      "article": "art. 9 alin. (10)",
+      "text": "Contribuția vizează extracția internă, dar exclude expres țițeiul din marea teritorială; diferența de tratament poate distorsiona concurența și restrânge încasările, fără criterii justificative în lege.",
+      "article": "art. 9 alin. (1), (10)",
       "quote": "Nu intră sub incidența prevederilor prezentului capitol țițeiul extras din marea teritorială a României",
       "weight": 2
     },
     {
-      "text": "Pentru producătorii-rafinori, contribuția se aplică pe tot venitul din produse, nu pe câștigul excepțional, chiar la Brent puțin peste 70 USD. Poate lovi și firme fără profit în plus.",
-      "article": "art. 9 alin. (4) lit. b), art. 10 alin. (1)",
-      "quote": "aceasta se calculează prin aplicarea cotei stabilite potrivit alin. (7) asupra veniturilor obținute din comercializarea produselor energetice",
+      "text": "Permiterea benzinei cu numai 2% biocarburant și ieftinirea fiscală a motorinei pot crește folosirea combustibililor fosili; lipsesc compensări pentru mediu și garanții privind țintele de energie regenerabilă.",
+      "article": "art. 4–8",
+      "quote": "operatorii economici pot comercializa pe territoriul României benzină cu un conținut de biocarburant de minimum 2% în volum.",
       "weight": 2
     },
     {
-      "text": "Plafonul se verifică abia la finalul crizei, ca medie. Consumatorii pot plăti luni întregi prețuri peste plafon, iar cu prelungiri nelimitate verificarea se tot amână.",
-      "article": "art. 2 alin. (12), art. 18 alin. (1)",
-      "quote": "Depășirea limitei într-o lună calendaristică nu constituie contravenție dacă media adaosului comercial calculată cumulat de la începutul perioadei de aplicare a prezentei legi până la sfârșitul perioadei de criză",
+      "text": "Reducerea accizei nu este corelată cu încasările contribuției și nu are un plafon al pierderii bugetare; lipsesc estimări de impact și o garanție că noua taxă acoperă veniturile pierdute.",
+      "article": "art. 5–9; art. 14 alin. (1); anexă, art. 8",
+      "quote": "Nivelul diminuării temporare a accizei nu poate depăși 25% din nivelul accizei în vigoare.",
       "weight": 2
     },
     {
-      "text": "Fiscul poate „recalifica” vânzările de țiței către firme neafiliate, fără criterii. Puterea discreționară lasă loc de abuz.",
+      "text": "Media calculată pe întreaga criză permite adaosuri excesive luni întregi, compensate ulterior; prelungirile amână stabilirea definitivă a depășirii și fac momentul sancționării greu de anticipat.",
+      "article": "art. 2 alin. (12); art. 18 alin. (1), (3), (14)",
+      "quote": "Depășirea limitei într-o lună calendaristică nu constituie contravenție dacă media adaosului comercial calculată cumulat de la începutul perioadei de aplicare a prezentei legi până la sfârșitul perioadei de criză se încadrează în limita",
+      "weight": 2
+    },
+    {
+      "text": "Plafonul bazat pe marjele din 2025 și ajustat doar cu inflația acelui an nu urmărește costurile curente; poate favoriza marjele istorice mari și împinge firmele cu costuri crescute să reducă oferta.",
+      "article": "art. 2 alin. (1)–(6)",
+      "quote": "cu rata inflației, respectiv cu variația indicelui prețurilor de consum calculată pentru anul 2025 față de anul 2024",
+      "weight": 2
+    },
+    {
+      "text": "Lipsesc reguli pentru firmele fără istoric: plafonul și ponderea țițeiului intern cer date din 2025, iar amenda pentru raportări nu are soluție pentru firmele fără cifră de afaceri anterioară.",
+      "article": "art. 2 alin. (1)–(2); art. 10 alin. (1); art. 18 alin. (12); art. 20 alin. (2)",
+      "quote": "Pentru operatorii economici prevăzuți la alin. (1), înființați în cursul anului 2025, cu activitate mai mică de 12 luni calendaristice",
+      "weight": 2
+    },
+    {
+      "text": "În grupurile afiliate, legea nu delimitează clar cine plătește pentru produsele rafinate și cum se evită suprapunerea cu contribuția pe vânzarea țițeiului; există risc de impuneri diferite ale aceluiași circuit.",
+      "article": "art. 9 alin. (1) lit. b), alin. (4), (11); art. 10 alin. (1)",
+      "quote": "în vederea declarării și plății contribuției, însumează contribuțiile pe venituri excepționale calculate potrivit alin. (4) lit. a) și b).",
+      "weight": 2
+    },
+    {
+      "text": "Fiscul poate schimba tratamentul fiscal al vânzărilor către clienți independenți după trecerea de la afiliați, fără criterii clare de abuz; pot fi afectate schimbări comerciale reale.",
       "article": "art. 13 alin. (2)",
-      "quote": "organul fiscal competent poate recalifica operațiunea în vederea stabilirii corecte a bazei de impozitare",
+      "quote": "iar anterior comercializarea se realiza preponderent către persoane afiliate, organul fiscal competent poate recalifica operațiunea în vederea stabilirii corecte a bazei de impozitare.",
       "weight": 2
     },
     {
-      "text": "Expunerea de motive anunță plafon la 50% din marja 2025, TVA redus la 19% și o durată de 6 luni. Legea nu conține nimic din acestea, deci parlamentarii pot fi induși în eroare.",
-      "article": "Expunerea de motive, secț. 2.2–2.3",
-      "quote": null,
+      "text": "Reducerea accizei nu obligă vânzătorii să reducă prețul cu aceeași sumă și nu acordă prioritate gospodăriilor vulnerabile; avantajul poate rămâne în marje sau favoriza consumatorii mari.",
+      "article": "art. 5–8; art. 2 alin. (11)–(12)",
+      "quote": "se instituie un mecanism temporar de diminuare a nivelului accizei aplicabil motorinei standard comercializate pe piața internă",
       "weight": 2
     },
     {
-      "text": "Criteriul „riscul întreruperii” aprovizionării nu are niciun prag. Permite redeclararea crizei aproape oricând.",
-      "article": "art. 1 alin. (3) lit. c)",
-      "quote": "riscul întreruperii sau întreruperea aprovizionării cu țiței și/sau produse petroliere a pieței interne, constată pe baza datelor oficiale",
-      "weight": 1
+      "text": "Raportările către patru autorități și cererile repetate, cu termene scurte, cresc costurile firmelor; nu există un canal unic sau o regulă expresă care să împiedice dublarea cererilor și suprapunerea sancțiunilor.",
+      "article": "art. 15; art. 17; art. 20",
+      "quote": "Operatorii economici au obligația de a comunica informațiile solicitate în termen de cel mult 10 zile de la data primirii solicitării.",
+      "weight": 2
     },
     {
-      "text": "Obligația de raportare lunară către patru instituții vizează „operatorii economici” fără limitare la sectorul carburanților. Amenzile sunt din cifra de afaceri, deci sfera e neclară și costisitoare.",
-      "article": "art. 15 alin. (1), art. 20",
-      "quote": "operatorii economici, persoane fizice sau juridice, au obligația de a transmite lunar Consiliului Concurenței, Ministerului Finanțelor, Autorității Naționale pentru Protecția Consumatorilor și Ministerului Energiei",
-      "weight": 1
+      "text": "Amenzile încep după cinci zile de la publicare, iar procedura de export poate apărea la cinci zile de la intrarea în vigoare; termenele necorelate pot expune firmele sancționării înainte de existența regulilor complete.",
+      "article": "art. 3 alin. (2); art. 15 alin. (2); art. 21",
+      "quote": "prevederile art. 18–20 intră în vigoare la 5 zile de la data publicării prezentei legi în Monitorul Oficial al României, Partea I.",
+      "weight": 2
     },
     {
-      "text": "Toți comercianții au doar 5 zile calendaristice de la publicarea ordinului pentru a trimite calculul marjei pe 2025. Termenul e greu de respectat de firmele mici.",
-      "article": "art. 2 alin. (8)",
-      "quote": "În termen de 5 zile de la data publicării ordinului, operatorii economici comunică valoarea medie anuală a adaosului comercial.",
-      "weight": 1
+      "text": "Prima analiză a accizei poate cere date dintr-o perioadă încă neîncheiată, deși acestea trebuie transmise în două zile lucrătoare; necorelarea termenelor poate bloca ori denatura prima reducere.",
+      "article": "art. 8 alin. (4)–(5); anexă, art. 3 alin. (4)–(5)",
+      "quote": "Consiliul Concurenței transmite Ministerului Finanțelor datele oficiale necesare primei analize în termen de două zile lucrătoare de la data intrării în vigoare a prezentei legi",
+      "weight": 2
     },
     {
-      "text": "Contravenția trimite doar la alin. (1) și (6) ale art. 2, nu și la plafonul firmelor înființate în 2025 (alin. 2). Rămâne neclar dacă depășirea lor poate fi sancționată.",
-      "article": "art. 18 alin. (1)",
-      "quote": "Constituie contravenție aplicarea unor adaosuri comerciale peste limita prevăzută la art. 2 alin. (1) și (6)",
-      "weight": 1
+      "text": "Termenul inițial de 31 octombrie 2026 este deja trecut, deci o intrare în vigoare ulterioară lasă prima criză fără durată utilă; derogarea pentru biocarburant nu este corelată cu redeclararea crizei.",
+      "article": "art. 1 alin. (1)–(4); art. 4",
+      "quote": "de la data intrării în vigoare a prezentei legi până la data de 31 octombrie 2026, inclusiv.",
+      "weight": 2
     },
     {
-      "text": "Media verificată acoperă și zilele dinaintea intrării în vigoare a sancțiunilor. Firmele pot fi amendate și pentru acea perioadă, cu efect parțial retroactiv.",
-      "article": "art. 21 coroborat cu art. 18 alin. (1)",
-      "quote": "prevederile art. 18–20 intră în vigoare la 5 zile de la data publicării prezentei legi",
-      "weight": 1
+      "text": "Pentru țițeiul vândut sub 70 USD/baril, formula poate produce o contribuție negativă, inclusiv când activarea vine doar din prețul motorinei; legea nu arată dacă suma se anulează, se compensează sau se restituie.",
+      "article": "art. 9 alin. (2), alin. (4) lit. a)",
+      "quote": "cu diferența dintre prețul de vânzare/baril și valoarea reprezentând echivalentul în lei a cotației de 70 USD/baril",
+      "weight": 2
     },
     {
-      "text": "O greșeală de evidență contabilă se amendează cu minimum 200.000 lei, fără posibilitatea de a plăti jumătate din minim. Amenda e excesivă pentru o abatere formală.",
-      "article": "art. 14 alin. (2), (4)",
-      "quote": "cu amendă de la 200.000 lei până la 1.000.000 lei",
-      "weight": 1
-    },
-    {
-      "text": "Unitatea de măsură („litri, tone”) e lăsată la alegere, iar majorarea cu inflația „se poate” aplica fără să spună cine decide. Ambiguitățile duc la calcule diferite.",
-      "article": "art. 2 alin. (4), (6)",
-      "quote": "cantitatea totală de produse vândute, exprimată în litri, tone, pentru fiecare tip de produs",
-      "weight": 1
-    },
-    {
-      "text": "Plafonul individual păstrează marjele istorice. Firmele care aveau marje mari în 2025 își păstrează avantajul față de cele mai ieftine.",
-      "article": "art. 2 alin. (1)",
-      "quote": "valoarea medie anuală a adaosului comercial practicat pentru aceste produse în anul 2025 de către fiecare operator economic",
-      "weight": 1
-    },
-    {
-      "text": "Veniturile supuse contribuției sunt scoase din baza impozitului pe resurse naturale, ceea ce reduce câștigul real pentru buget. Legea nu estimează efectul.",
-      "article": "art. 11 alin. (2)",
-      "quote": "Veniturile pentru care se datorează contribuția pe venituri excepționale se exclud din baza de calcul al impozitului",
-      "weight": 1
-    },
-    {
-      "text": "Pentru Consiliul Concurenței se face trimitere la legea concurenței neloiale, nu la legea concurenței. Referința greșită poate fi folosită pentru anularea amenzilor.",
-      "article": "art. 20 alin. (3) lit. c)",
-      "quote": "Consiliul Concurenței, prin decizie, în condițiile Legii nr. 11/1991 privind combaterea concurenței neloiale",
+      "text": "Reducerea TVA la 19% rămâne doar în motivare; metodologia nu fixează seria Platts pentru acciză, ponderarea prețurilor la pompă ori rotunjirea cotațiilor fiscale, lăsând loc unor calcule diferite.",
+      "article": "art. 5–8; art. 9 alin. (5)–(6); anexă, art. 2 pct. 1–2",
+      "quote": "situația cotațiilor Platts pentru motorină reprezintă valorile comunicate oficial Ministerului Finanțelor de către Consiliul Concurenței, aferente cotațiilor Platts relevante pentru motorină;",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Eliminarea art. 2 alin. (11), ca plafonul să acopere și rafinarea și importul, plus limitarea art. 3 la motorină și contracte noi, cu criterii publice, termen de răspuns și aprobare tacită.",
-    "removes": [
-      0,
-      1,
-      2,
-      4
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 4.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 40,
-    "verified": 39
+    "checked": 30,
+    "verified": 30,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

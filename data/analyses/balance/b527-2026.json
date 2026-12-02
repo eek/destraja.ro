@@ -1,68 +1,64 @@
 {
   "slug": "b527-2026",
   "billId": "B527/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:39:16.942Z",
-  "inputHash": "c64ab25ea74e",
-  "riskScore": 1.1,
-  "summary": "O lege simbolică și inofensivă, fără obligații sau restricții, cu un singur punct slab: banii publici pot fi cheltuiți fără reguli clare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:47:56.439Z",
+  "inputHash": "8f4ec3f29e5e",
+  "riskScore": 1.3,
+  "input": {
+    "textChars": 1223,
+    "memoChars": 6806,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege comemorativă cu risc redus, care permite susținerea unor evenimente, dar lasă finanțarea fără criterii specifice și nu instituie măsuri directe de conservare.",
   "good": [
     {
-      "text": "Oricine poate marca ziua, de la autorități și școli până la ONG-uri și cetățeni, prin evenimente educative, de voluntariat, științifice, culturale și turistice despre Carpați.",
-      "article": "art. 2 alin. (1)",
-      "quote": "prin organizarea de evenimente educative, de voluntariat, științifice, culturale și turistice care să promoveze conștientizarea importanței Munților Carpați",
-      "weight": 2
-    },
-    {
-      "text": "Marcarea zilei este opțională. Nu impune obligații, interdicții sau costuri nimănui și nu atinge drepturile sau proprietatea oamenilor.",
-      "article": "art. 2 alin. (1)",
-      "quote": "Ziua Munților Carpați poate fi marcată de către autoritățile administrației publice centrale și locale, societatea civilă, unitățile de învățământ",
-      "weight": 2
-    },
-    {
-      "text": "Cheltuielile autorităților sunt limitate la bugetele deja aprobate, deci legea nu cere bani noi de la buget.",
+      "text": "Finanțarea este facultativă și limitată la alocările bugetare aprobate; autoritățile nu sunt obligate să cheltuiască și nu primesc dreptul de a depăși aceste alocări.",
       "article": "art. 2 alin. (2)",
-      "quote": "pot aloca fonduri din bugetele proprii pentru organizarea și desfășurarea evenimentelor dedicate, în limita alocărilor bugetare aprobate",
+      "quote": "pot aloca fonduri din bugetele proprii pentru organizarea și desfășurarea evenimentelor dedicate, în limita alocărilor bugetare aprobate.",
       "weight": 2
     },
     {
-      "text": "Instituie o zi dedicată Carpaților, care nu e zi liberă, deci nu are cost pentru economie sau angajatori.",
-      "article": "art. 1",
-      "quote": "Se instituie ziua de 26 septembrie ca Ziua Munților Carpați.",
-      "weight": 1
+      "text": "Marcarea zilei este voluntară, fără obligații de participare, raportări sau sancțiuni pentru cetățeni și firme. Instituirea zilei nu acordă timp liber angajaților.",
+      "article": "art. 1 și art. 2 alin. (1)",
+      "quote": "Ziua Munților Carpați poate fi marcată de către autoritățile administrației publice centrale și locale",
+      "weight": 2
     },
     {
-      "text": "Printre scopurile evenimentelor se numără dezvoltarea zonelor montane și sprijinirea producătorilor locali, ceea ce poate aduce un mic beneficiu economic comunităților de munte.",
-      "article": "art. 2 alin. (1)",
-      "quote": "dezvoltarea zonelor montane din Carpații României și sprijinirea producătorilor locali",
+      "text": "Permite susținerea cu bani și sprijin logistic a evenimentelor educative și de voluntariat dedicate patrimoniului carpatic și comunităților locale, oferind un mijloc concret de sprijin pentru aceste activități.",
+      "article": "art. 2 alin. (1)–(2)",
+      "quote": "Autoritățile administrației publice centrale și locale pot acorda sprijin logistic și pot aloca fonduri din bugetele proprii",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Autoritățile pot da bani publici și sprijin logistic pentru evenimente fără criterii, plafon sau obligație de transparență, ceea ce lasă loc pentru cheltuieli inutile sau favoritisme.",
+      "text": "Lipsesc criterii specifice pentru alegerea evenimentelor sprijinite și cerințe proprii de publicare a beneficiarilor, sumelor și rezultatelor. Regulile generale rămân aplicabile, dar proiectul nu adaugă garanții de transparență.",
       "article": "art. 2 alin. (2)",
-      "quote": "Autoritățile administrației publice centrale și locale pot acorda sprijin logistic și pot aloca fonduri din bugetele proprii",
-      "weight": 1
+      "quote": "pot acorda sprijin logistic și pot aloca fonduri din bugetele proprii pentru organizarea și desfășurarea evenimentelor dedicate",
+      "weight": 2
     },
     {
-      "text": "Legea este pur declarativă. Nu conține nicio măsură concretă de protecție a naturii sau a biodiversității, așa că efectul real depinde doar de bunăvoința celor care organizează evenimente.",
-      "article": "art. 1 și art. 2",
-      "quote": null,
+      "text": "Protecția mediului rămâne un obiectiv al evenimentelor: lipsesc măsuri directe de conservare și ținte verificabile. Legea nu asigură realizarea angajamentelor ecologice invocate în motivare.",
+      "article": "art. 1–2",
+      "quote": "care să promoveze conștientizarea importanței Munților Carpați, protejarea patrimoniului natural și cultural",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "La art. 2 alin. (2) ar trebui adăugată obligația ca fondurile publice să fie acordate pe criterii transparente și publicate, de exemplu prin finanțare nerambursabilă conform legii.",
+    "text": "Completați art. 2 alin. (2) cu criterii publice de selecție și publicarea beneficiarilor, sprijinului acordat și rezultatelor; ar rămâne caracterul predominant simbolic, fără măsuri directe de conservare.",
     "removes": [
       0
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.5
+    "scoreAfter": 0.8
   },
   "quotes": {
-    "checked": 6,
-    "verified": 6
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

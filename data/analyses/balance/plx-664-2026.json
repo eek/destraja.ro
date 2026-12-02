@@ -1,130 +1,106 @@
 {
   "slug": "plx-664-2026",
   "billId": "Pl-x 664/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:08:41.275Z",
-  "inputHash": "3002cd254926",
-  "riskScore": 4.3,
-  "summary": "O idee bună și simplă, apă gratuită din oficiu la masă, scrisă neîngrijit: contravenția fără amendă și fără autoritate, plus obligația fără destinatar clar, o fac greu de aplicat corect.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:11:13.150Z",
+  "inputHash": "fedf5998728d",
+  "riskScore": 4,
+  "input": {
+    "textChars": 1598,
+    "memoChars": 3333,
+    "baseline": {
+      "file": "data/baseline/plx-664-2026.json",
+      "key": "5d4a517642aea87e",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect cu beneficii concrete pentru consumatori, dar cu două defecte juridice majore: modifică actul greșit și introduce o contravenție fără sancțiune clară.",
   "good": [
     {
-      "text": "Clienții din restaurante, cantine și catering primesc apă potabilă gratuită fără să fie nevoiți s-o ceară, deci nu mai depind de bunăvoința localului.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 1",
+      "text": "Servirea din oficiu ușurează accesul consumatorilor la apă gratuită, fără să trebuiască să o ceară. Noutatea este obligația servirii automate, nu gratuitatea în sine.",
+      "article": "art. unic, pct. 1",
       "quote": "apa potabilă se pune la dispoziția consumatorilor din oficiu, fără a fi necesară solicitarea expresă a acestora",
-      "weight": 3
+      "weight": 2
     },
     {
-      "text": "Apa se reumple la cerere fără plată, deci localul nu poate taxa separat reumplerea și nu poate transforma apa gratuită într-un serviciu plătit.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 2",
+      "text": "Informarea obligatorie la intrare și în meniu îi ajută pe consumatori să afle că pot primi apă gratuită și să evite cumpărarea unei băuturi doar din necunoașterea acestei opțiuni.",
+      "article": "art. unic, pct. 3",
+      "quote": "prin afișare vizibilă la intrarea în unitate, prin înscrierea pe lista de meniu",
+      "weight": 2
+    },
+    {
+      "text": "Precizează că recipientele trebuie reumplute gratuit la cerere, astfel încât servirea apei să continue pe durata mesei, fără taxe suplimentare.",
+      "article": "art. unic, pct. 2",
       "quote": "în cantitate suficientă, și se reîncarcă la cerere, fără costuri suplimentare",
-      "weight": 3
+      "weight": 2
     },
     {
-      "text": "Apa de la rețea servită gratuit poate înlocui o parte din apa îmbuteliată. Asta înseamnă mai puțin plastic și cheltuieli mai mici pentru clienți.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) partea introductivă",
+      "text": "Servirea apei din rețea poate înlocui o parte din apa îmbuteliată cumpărată de clienți, reducând cheltuielile acestora și deșeurile de ambalaje.",
+      "article": "art. unic, lit. d), pct. 1–2",
       "quote": "furnizarea gratuită a apei potabile prin rețeaua de distribuție, pentru consumatorii din restaurante, cantine și servicii de catering",
       "weight": 2
     },
     {
-      "text": "Localul trebuie să afișeze la intrare și să scrie în meniu că apa e gratuită, așa că oamenii își cunosc dreptul și îl pot cere.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 3",
-      "quote": "disponibilitatea gratuită a apei potabile se aduce la cunoștința publicului prin afișare vizibilă la intrarea în unitate, prin înscrierea pe lista de meniu",
-      "weight": 2
-    },
-    {
-      "text": "Măsura merge în direcția Directivei UE 2020/2184, care încurajează apa de la robinet gratuită în restaurante și cantine. Nu apare un conflict cu dreptul UE.",
-      "article": "art. unic, art. 16 alin. (4) lit. d)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Se cere explicit ca apa să fie servită în recipiente curate, o garanție minimă de igienă pentru client.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 2",
-      "quote": "apa potabilă se servește pe masă, în recipiente curate, în cantitate suficientă",
+      "text": "Cerința expresă de a servi apa în recipiente curate stabilește o condiție de igienă pentru acest serviciu și protejează consumatorii.",
+      "article": "art. unic, pct. 2",
+      "quote": "apa potabilă se servește pe masă, în recipiente curate",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Fapta devine contravenție, dar textul nu spune cât e amenda și cine o dă. Rezultatul: sancțiunea e fie imposibil de aplicat, fie aplicată după bunul plac al controlorului.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 4",
-      "quote": "nerespectarea obligațiilor prevăzute la pct. 1–3 constituie contravenție și se sancționează potrivit legii",
+      "text": "Modifică Legea 96/2024, care nu are art. 16, în locul OG 7/2023, unde se află regula vizată. Eroarea compromite introducerea obligațiilor în actul aplicabil și poate bloca aplicarea lor.",
+      "article": "art. unic, formula introductivă și modificarea lit. d)",
+      "quote": "Legea 96/2024 pentru aprobarea Ordonanței Guvernului nr. 7/2023 privind calitatea apei destinate consumului uman",
       "weight": 3
     },
     {
-      "text": "Toate obligațiile sunt formulate impersonal („se pune”, „se servește”). Nu se spune cine răspunde: patronul, firma de catering sau administratorul cantinei. Totuși, cineva poate fi amendat.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 1–3",
-      "quote": "se aduce la cunoștința publicului prin afișare vizibilă la intrarea în unitate, prin înscrierea pe lista de meniu",
+      "text": "Declară o contravenție fără să stabilească sancțiunea sau să indice precis una existentă și fără să clarifice cine o constată. Operatorul nu poate identifica din această regulă ce amendă riscă.",
+      "article": "art. unic, pct. 4",
+      "quote": "nerespectarea obligațiilor prevăzute la pct. 1–3 constituie contravenție și se sancționează potrivit legii.",
       "weight": 3
     },
     {
-      "text": "Proiectul modifică legea de aprobare în locul ordonanței care conține de fapt art. 16. Este o greșeală de tehnică legislativă care încurcă textul în vigoare.",
-      "article": "art. unic, partea introductivă",
-      "quote": "Legea 96/2024 pentru aprobarea Ordonanței Guvernului nr. 7/2023 privind calitatea apei destinate consumului uman, Publicat în Monitorul Oficial",
+      "text": "Nu precizează ce cantitate este suficientă și dacă, pe lângă afiș și meniu, sunt obligatorii alte canale de informare. Sancționarea acestor cerințe permite interpretări diferite la control.",
+      "article": "art. unic, pct. 2–4",
+      "quote": "prin înscrierea pe lista de meniu, precum și prin orice alt mijloc adecvat de informare a consumatorilor",
       "weight": 2
     },
     {
-      "text": "Nu există excepție pentru avarii sau avize că apa din rețea nu e bună de băut. Localul ar fi obligat să servească apă din oficiu chiar și atunci, iar răspunderea rămâne neclară.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 1",
-      "quote": "fără a fi necesară solicitarea expresă a acestora, imediat după așezarea la masă",
+      "text": "Impune servirea automată inclusiv când clientul nu dorește apă, fără să prevadă expres posibilitatea refuzului. Poate produce consum inutil de apă și costuri cu servirea și spălarea recipientelor.",
+      "article": "art. unic, pct. 1–2",
+      "quote": "din oficiu, fără a fi necesară solicitarea expresă a acestora, imediat după așezarea la masă sau la momentul servirii",
       "weight": 2
     },
     {
-      "text": "Obligația privește doar apa „prin rețeaua de distribuție”. Localurile cu fântână, foraj sau filtrare proprie nu se încadrează, iar barurile din Expunerea de motive lipsesc din text.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) partea introductivă",
-      "quote": "furnizarea gratuită a apei potabile prin rețeaua de distribuție, pentru consumatorii din restaurante",
-      "weight": 2
-    },
-    {
-      "text": "Expresiile „imediat” și „cantitate suficientă” nu au o măsură clară, iar fiecare controlor le poate interpreta altfel când decide dacă amendează.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 1–2",
-      "quote": "imediat după așezarea la masă sau la momentul servirii",
-      "weight": 2
-    },
-    {
-      "text": "Aceeași regulă de „pus pe masă” se aplică și cateringului livrat sau cantinelor cu autoservire, unde nu se potrivește. Nici refuzul clientului nu e prevăzut, deci apare risipă.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 1–2",
+      "text": "Include cateringul, dar cere servire pe masă, afiș la intrarea în unitate și înscriere în meniu. Nu adaptează obligațiile pentru livrări sau evenimente fără mese și fără un local accesibil clienților.",
+      "article": "art. unic, lit. d), pct. 1–3",
       "quote": "pentru consumatorii din restaurante, cantine și servicii de catering, cu respectarea următoarelor obligații",
       "weight": 2
     },
     {
-      "text": "Pe lângă afiș și meniu, se cere informare „prin orice alt mijloc adecvat”, o obligație fără margini pentru care un local poate fi sancționat oricând.",
-      "article": "art. unic, art. 16 alin. (4) lit. d) pct. 3",
-      "quote": "precum și prin orice alt mijloc adecvat de informare a consumatorilor",
-      "weight": 1
-    },
-    {
-      "text": "Nu există perioadă de tranziție. Localurile ar trebui să se conformeze, inclusiv cu afișe și meniuri refăcute, imediat după intrarea în vigoare.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Partea furnizată din Expunerea de motive nu estimează costurile pentru localuri mici (vase, spălare, personal) și nu analizează impactul asupra IMM-urilor.",
-      "article": "Expunerea de motive",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Titlul articolului spune că legea „se modifică și se completează”, dar textul doar înlocuiește o literă și nu adaugă nimic nou.",
-      "article": "art. unic, partea introductivă",
-      "quote": "se modifică și se completează după cum urmează",
+      "text": "Nu acordă un termen de adaptare pentru modificarea meniurilor, pregătirea afișelor și organizarea servirii. Obligațiile devin sancționabile de la intrarea în vigoare, deși presupun pregătiri și cheltuieli.",
+      "article": "art. unic, pct. 1–4",
+      "quote": "nerespectarea obligațiilor prevăzute la pct. 1–3 constituie contravenție și se sancționează potrivit legii.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Modificarea trebuie făcută direct în OG nr. 7/2023, cu operatorul localului numit ca obligat, iar pct. 4 trebuie să fixeze limitele amenzii și autoritatea care constată și aplică sancțiunea.",
+    "text": "Modificați expres OG 7/2023 și rescrieți pct. 4 cu sancțiunea și autoritatea competentă; după aceste corecții rămân neclaritățile privind servirea, adaptarea la catering și costurile aplicării fără tranziție.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

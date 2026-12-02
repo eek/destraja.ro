@@ -1,225 +1,171 @@
 {
   "slug": "plx-432-2026",
   "billId": "PL-x 432/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:42:02.637Z",
-  "inputHash": "117ec4f06fe0",
-  "riskScore": 4.3,
-  "summary": "O schemă de compensare a costurilor de biosecuritate construită corect pe hârtie (notificare la Comisie, costuri dovedite, plafoane, recuperare), slăbită de cumulul nelimitat, de banii prinși doar în 2026 și de ruptura față de expunerea de ",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:56:31.367Z",
+  "inputHash": "75bc74f681c2",
+  "riskScore": 5,
+  "input": {
+    "textChars": 32860,
+    "memoChars": 5915,
+    "baseline": "no-acts"
+  },
+  "summary": "O schemă utilă pentru biosecuritatea fermelor, cu limite bugetare și controale, dar cu mai multe lacune privind cumulul ajutoarelor, drepturile creditorilor și modificarea legii.",
   "good": [
     {
-      "text": "Ajutorul se dă doar după aprobarea Comisiei Europene, ceea ce evită plăți ilegale care ar trebui apoi returnate de fermieri.",
-      "article": "art. 1 alin. (4)-(5), art. 13 alin. (1)",
-      "quote": "Schema se aplică pe întreg territoriul României, după autorizarea de către Comisia Europeană a ajutorului de stat.",
+      "text": "Schema compensează cheltuieli concrete de prevenire a pestei porcine africane din 2023–2026, justificate contabil, în limita costurilor eligibile și a plafonului pe animal.",
+      "article": "art. 1 alin. (1); art. 4 alin. (2) și (5)",
+      "quote": "pentru costurile implementării măsurilor de biosecuritate pentru prevenirea și controlul pestei porcine africane",
       "weight": 3
     },
     {
-      "text": "Se plătesc doar costuri reale, dovedite cu acte contabile, nu o sumă fixă pe cap. Plata are și un plafon pe animal, așa că nu se dă mai mult decât s-a cheltuit.",
-      "article": "art. 4 alin. (2) și (5)",
-      "quote": "Cuantumul ajutorului de stat este de până la 100% din costurile eligibile, în limita valorii maxime prevăzute la alin. (2)",
+      "text": "Ajutorul trebuie notificat Comisiei Europene și poate fi aplicat numai după autorizare, ceea ce introduce un control extern înaintea acordării banilor.",
+      "article": "art. 1 alin. (2), (4)–(5); art. 13 alin. (1)",
+      "quote": "după autorizarea de către Comisia Europeană a ajutorului de stat.",
       "weight": 3
     },
     {
-      "text": "Bugetul total are un plafon, iar dacă cererile îl depășesc, toți primesc proporțional mai puțin. Statul nu poate plăti peste suma aprobată.",
-      "article": "art. 4 alin. (7) și (9)",
-      "quote": "În situația în care sumele depășesc prevederile bugetare aprobate cu această destinație, respectiv plafonul prevăzut la alin. (7), valoarea ajutorului de stat se reduce proporțional pentru toți beneficiarii.",
+      "text": "Bugetul este limitat la 304,62 milioane lei, cu maximum 3 milioane euro pe întreprindere; dacă fondurile sunt insuficiente, ajutorul scade proporțional pentru toți.",
+      "article": "art. 4 alin. (6)–(9)",
+      "quote": "valoarea ajutorului de stat se reduce proporțional pentru toți beneficiarii.",
+      "weight": 3
+    },
+    {
+      "text": "Autorizațiile veterinare, înregistrarea APIA, facturile și evidențele animalelor permit verificarea cererilor; firmele în lichidare sau faliment sunt excluse.",
+      "article": "art. 4 alin. (1); art. 5 alin. (1); art. 7; anexa nr. 1 pct. III",
+      "quote": "centrele județene ale APIA verifică, aprobă sumele și transmit la APIA situațiile centralizatoare cu beneficiarii și sumele aprobate",
+      "weight": 3
+    },
+    {
+      "text": "Ajutorul primit fără îndeplinirea condițiilor de eligibilitate se recuperează cu dobânzi și penalități, inclusiv prin compensarea cu plăți viitoare sau prin executare.",
+      "article": "art. 12 alin. (1)–(3) și (5)–(11)",
+      "quote": "aceștia sunt obligați la restituirea contravalorii ajutorului de stat, la care se adaugă dobânzi și penalități de întârziere",
+      "weight": 3
+    },
+    {
+      "text": "Schema și informațiile despre beneficiarii care primesc peste 10.000 euro devin publice; păstrarea documentelor timp de zece ani fiscali permite controale ulterioare.",
+      "article": "art. 10",
+      "quote": "Documentele care atestă ajutorul cuvenit se păstrează de către beneficiarii ajutorului de stat pentru o perioadă de 10 ani fiscali",
       "weight": 2
     },
     {
-      "text": "O singură firmă poate primi cel mult 3 milioane de euro, ceea ce limitează parțial concentrarea banilor la câțiva mari jucători.",
-      "article": "art. 4 alin. (6)",
-      "quote": "Valoarea totală ce poate fi acordată pentru întreprinderea care își desfășoară activitatea în domeniul producției primare de produse agricole nu depășește echivalentul în lei a 3.000 mii euro.",
+      "text": "Fermele care cresc animalele altui proprietar pot cere sprijin și pentru cheltuielile acestuia, cu acordul lui; proprietatea animalelor nu blochează singură accesul la ajutor.",
+      "article": "art. 4 alin. (3); art. 5 alin. (1) lit. e)",
+      "quote": "cu acordul acestuia sunt eligibile la plată și costurile prevăzute la alin. (2), efectuate de către proprietarul animalelor",
       "weight": 2
     },
     {
-      "text": "Banii luați fără drept se recuperează cu dobânzi și penalități, prin titluri executorii și prin ANAF, cu reguli clare.",
-      "article": "art. 12 alin. (1)-(11)",
-      "quote": "aceștia sunt obligați la restituirea contravalorii ajutorului de stat, la care se adaugă dobânzi și penalități de întârziere calculate de la data încasării acestuia până la data recuperării integrale",
+      "text": "Cererile pot fi trimise la distanță, iar beneficiarul cu ferme în mai multe județe depune o singură cerere, reducând deplasările și dosarele paralele.",
+      "article": "art. 5 alin. (2)–(3)",
+      "quote": "pot fi transmise la centrele județene ale APIA și prin fax, poștă sau în format scanat prin e-mail",
       "weight": 2
     },
     {
-      "text": "Beneficiarii care primesc peste 10.000 de euro sunt publicați pe site-ul APIA. Publicul poate vedea cine a primit bani.",
-      "article": "art. 10 alin. (3)",
-      "quote": "Textul prezentei scheme și informațiile aferente fiecărui beneficiar al cărui sprijin financiar depășește valoarea de 10.000 euro se publică pe pagina de internet a APIA",
-      "weight": 2
-    },
-    {
-      "text": "Numărul de animale se verifică după livrările facturate și după evidența oficială a animalelor (SNIIA), nu după declarații pe proprie răspundere.",
-      "article": "art. 4 alin. (4), art. 5 alin. (1) lit. g)",
-      "quote": "în cazul porcilor la îngrășat, de efectivele livrate în perioada 31 august 2023 - 31 august 2026",
-      "weight": 2
-    },
-    {
-      "text": "Pot primi bani doar ferme autorizate sanitar-veterinar și înregistrate la APIA, deci sprijinul ajunge la exploatații controlabile.",
-      "article": "art. 4 alin. (1) lit. a)-c)",
-      "quote": "să fie înregistrați în registrul unic de identificare, denumit în continuare RUI, și să dețină cod unic de înregistrare atribuit de către Agenția de Plăți și Intervenție pentru Agricultură",
-      "weight": 2
-    },
-    {
-      "text": "Legea spune cine face normele de aplicare (Ministerul Agriculturii, prin ordin) și în ce termen (45 de zile).",
-      "article": "art. 14",
-      "quote": "În termen de 45 de zile de la data intrării în vigoare a prezentei legi, Ministerul Agriculturii și Dezvoltării Rurale elaborază normele metodologice de aplicare a acesteia",
-      "weight": 2
-    },
-    {
-      "text": "Documentele se păstrează 10 ani, la APIA și la beneficiar, ceea ce permite controale ulterioare, inclusiv ale Comisiei.",
-      "article": "art. 10 alin. (1)-(2)",
-      "quote": "se păstrează la centrele județene ale APIA, pentru o perioadă de 10 ani fiscali de la data la care a fost acordat ajutorul",
-      "weight": 1
-    },
-    {
-      "text": "Cursul euro/leu este fixat în lege, așa că sumele nu se schimbă după evoluția cursului.",
-      "article": "art. 4 alin. (8)",
-      "quote": "Cursul de schimb valutar euro/lei pentru calcularea valorii totale maxime/cuantumului este cel comunicat de Banca Națională a României la data de 1 august 2025, respectiv de 5,0770 lei/euro.",
-      "weight": 1
-    },
-    {
-      "text": "Firmele aflate în lichidare sau faliment nu pot primi bani, ceea ce reduce riscul ca ajutorul să se piardă.",
-      "article": "art. 4 alin. (1) lit. d)",
-      "quote": "să nu se afle în lichidare sau faliment la data depunerii cererii de solicitare a ajutorului de stat",
-      "weight": 1
-    },
-    {
-      "text": "Cererea se poate trimite și prin poștă, fax sau e-mail, fără drum obligatoriu la ghișeu.",
-      "article": "art. 5 alin. (2)",
-      "quote": "APIA și prin fax, poștă sau în format scanat prin e-mail",
-      "weight": 1
-    },
-    {
-      "text": "Cine are ferme în mai multe județe depune o singură cerere, ceea ce simplifică procedura și ajută la evitarea cererilor duble.",
-      "article": "art. 5 alin. (3)",
-      "quote": "aceștia depun o singură cerere la centrul județean al APIA pe raza căruia își au sediul social",
-      "weight": 1
-    },
-    {
-      "text": "Fermierul nemulțumit poate contesta decizia la APIA și apoi în instanță, după reguli cunoscute.",
+      "text": "Beneficiarul poate cere revocarea actului care îl prejudiciază și se poate adresa instanței, având o cale expresă de contestare a măsurilor administrative.",
       "article": "art. 12 alin. (4)",
-      "quote": "trebuie să solicitate autorității publice emitente, în termen de 30 de zile de la data comunicării actului, revocarea, în tot sau în parte",
+      "quote": "persoana care se consideră vătămată într-un drept al său sau într-un interes legitim printr-un act administrativ individual",
+      "weight": 2
+    },
+    {
+      "text": "Protecția împotriva popririi păstrează lichidități la dispoziția fermelor urmărite silit și poate susține continuarea activității lor.",
+      "article": "art. 1 alin. (7)",
+      "quote": "nu sunt supuse executării silite prin poprire în cazul în care împotriva beneficiarilor acestora a fost pornită procedura de executare silită.",
       "weight": 1
     },
     {
-      "text": "Este clar cine implementează schema: centrele județene APIA.",
-      "article": "art. 1 alin. (6)",
-      "quote": "denumite în continuare centre județene APIA, sunt responsabile cu implementarea prezentei Scheme",
-      "weight": 1
-    },
-    {
-      "text": "Beneficiarii trebuie să anunțe în 5 zile lucrătoare orice schimbare a datelor din cerere, ceea ce ajută la plăți corecte.",
-      "article": "art. 11",
-      "quote": "în termen de 5 zile lucrătoare de la respectiva modificare, dar nu mai târziu de data aprobării plății",
+      "text": "Ministerul are 45 de zile pentru elaborarea normelor, iar ordinul trebuie publicat în Monitorul Oficial, oferind un termen de pregătire și acces public la reguli.",
+      "article": "art. 14",
+      "quote": "se aprobă prin ordin al ministrului agriculturii și dezvoltării rurale și se publică în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Ajutorul se poate cumula cu orice altă schemă de la buget, fără limită pentru aceleași costuri. Aceeași factură poate fi plătită de două ori, contrar regulilor UE. Comisia ar putea bloca schema.",
-      "article": "art. 1 alin. (3)",
+      "text": "Cumulul nu are un plafon expres pentru aceleași costuri, iar cheltuielile proprietarului pot fi cerute de crescător fără verificări încrucișate explicite; există risc de plată dublă, deși regulile UE rămân obligatorii.",
+      "article": "art. 1 alin. (3); art. 4 alin. (3) și (5)",
       "quote": "Schema se cumulează cu orice alte scheme de sprijin finanțate de la bugetul de stat.",
       "weight": 3
     },
     {
-      "text": "Cei 60 mil. euro sunt prevăzuți doar în bugetul pe 2026, deși plata e posibilă abia după aprobarea Comisiei și după norme, deci practic în 2027. Schema poate rămâne fără bani.",
-      "article": "art. 4 alin. (7) și (9), art. 1 alin. (5)",
-      "quote": "se asigură de la bugetul de stat, în limita prevederilor bugetare aprobate Ministerului Agriculturii și Dezvoltării Rurale pe anul 2026",
-      "weight": 3
-    },
-    {
-      "text": "Expunerea invocă gospodăriile țărănești, 27,75 mil. euro și perioada 2025–2026. Legea dă 60 mil. euro pe 3 ani, doar firmelor și PFA-urilor. Gospodăriile nu primesc nimic.",
-      "article": "art. 2 lit. b), art. 4 alin. (1) și (7)",
-      "quote": "crescător din sectorul suin – entitate constituită conform prevederilor Ordonanței de urgență a Guvernului nr. 44/2008",
-      "weight": 3
-    },
-    {
-      "text": "Suma maximă pe animal, modul de calcul al efectivului mediu și termenele de cerere și plată nu sunt în lege, ci în norme. Fermierul nu poate afla din lege cât primește.",
-      "article": "art. 4 alin. (2), (4) lit. b) și (5), art. 6 alin. (1)",
-      "quote": "Valoarea maximă a costurilor care se stabilește pe cap de animal pentru porc gras și/sau, animale de reproducție respectiv, scroafe și scofițe, se calculează de către Institutul de Cercetare",
-      "weight": 3
-    },
-    {
-      "text": "Fermele care cresc porci pentru alt proprietar (integrator) pot cere și costurile acestuia. Lipsește o regulă care să lege totalul de plafonul proprietarului, deci limita de 3 mil. poate fi ocolită.",
-      "article": "art. 4 alin. (3), art. 2 lit. d), art. 4 alin. (6)",
-      "quote": "În cazul în care beneficiarul schemei de ajutor de stat nu este proprietarul animalelor, cu acordul acestuia sunt eligibile la plată și costurile prevăzute la alin. (2), efectuate de către proprietarul animalelor",
-      "weight": 2
-    },
-    {
-      "text": "Dacă decizia Comisiei schimbă ceva, legea s-ar „modifica automat”, fără un nou act al Parlamentului. Nu se știe ce text se aplică, ceea ce e o problemă de claritate a legii.",
+      "text": "Schema ar urma să se modifice potrivit deciziei Comisiei, fără precizarea autorității și a actului intern necesar; formularea nu poate înlocui procedura legală de modificare a unei legi.",
       "article": "art. 13 alin. (2)",
-      "quote": "prevederile Schemei se completează și/sau se modifică în mod corespunzător",
+      "quote": "prevederile Schemei se completează și/sau se modifică în mod corespunzător.",
+      "weight": 3
+    },
+    {
+      "text": "Scutirea integrală de poprire nu depinde de folosirea banilor pentru biosecuritate și afectează recuperarea creanțelor inclusiv la beneficiari cu datorii fiscale sau aflați în reorganizare.",
+      "article": "art. 1 alin. (7); art. 4 alin. (1) lit. d)",
+      "quote": "nu sunt supuse executării silite prin poprire în cazul în care împotriva beneficiarilor acestora a fost pornită procedura de executare silită.",
+      "weight": 3
+    },
+    {
+      "text": "Plafonul pe animal, formula efectivului mediu și termenele sunt lăsate normelor ministeriale, fără repere suficiente în lege; valoarea și accesul efectiv la sprijin depind de decizii ulterioare.",
+      "article": "art. 4 alin. (2) și alin. (4) lit. b); art. 6 alin. (1); art. 14",
+      "quote": "se calculează de către Institutul de Cercetare pentru Economia Agriculturii și Dezvoltare Rurală și se stabilește prin normele metodologice de aplicare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Tot costul peletizării furajului e socotit cost de biosecuritate, deși marile ferme peletizează oricum. Se pot plăti cheltuieli obișnuite de producție.",
-      "article": "art. 4 alin. (2)",
-      "quote": "În cazul furajelor, costurile pentru biosecuritate sunt reprezentate de costurile pentru sterilizarea acestora prin peletizare, expandare sau extrudare.",
+      "text": "Recuperarea expresă privește numai condițiile privind beneficiarul, fără să acopere explicit costurile neeligibile, calculul greșit sau depășirea plafoanelor; procedura pentru aceste plăți rămâne insuficient precizată.",
+      "article": "art. 12 alin. (1)–(2), raportat la art. 4 alin. (2)–(6)",
+      "quote": "În cazul nerespectării de către beneficiari a criteriilor de eligibilitate prevăzute la art. 4 alin. (1)",
       "weight": 2
     },
     {
-      "text": "Ferma trebuie să fie autorizată la data cererii. Cei care au închis din cauza pestei, adică cei mai loviți, pierd dreptul pentru costurile făcute înainte.",
-      "article": "art. 4 alin. (1) lit. a)",
-      "quote": "să dețină exploatație/exploatații autorizată(e) sanitar-veterinar la data depunerii cererii de solicitare a ajutorului de stat",
+      "text": "Gospodăriile fără una dintre formele juridice enumerate nu primesc ajutor. Sunt excluse și fermele fără autorizație la depunere, chiar dacă au suportat costuri în perioada eligibilă.",
+      "article": "art. 2 lit. b); art. 3; art. 4 alin. (1) lit. a)",
+      "quote": "să dețină exploatație/exploatații autorizată(e) sanitar-veterinar la data depunerii cererii de solicitare a ajutorului de stat;",
       "weight": 2
     },
     {
-      "text": "Banii nu pot fi popriți de creditori, deși rambursează cheltuieli deja făcute, poate chiar pe datorie la furnizori. Creditorii pierd o garanție.",
-      "article": "art. 1 alin. (7)",
-      "quote": "Sumele acordate cu titlu de ajutor de stat, în condițiile prezentei legi, nu sunt supuse executării silite prin poprire",
+      "text": "Schema alocă 304,62 milioane lei pentru alte costuri și altă perioadă decât cele fundamentate în expunerea de motive; creșterea bugetului de peste două ori nu este explicată.",
+      "article": "art. 1 alin. (1); art. 4 alin. (7)",
+      "quote": "este de 304.620 mii lei, echivalentul sumei de 60.000 mii euro, și se asigură de la bugetul de stat",
       "weight": 2
     },
     {
-      "text": "Restituirea e prevăzută doar pentru încălcarea criteriilor de la art. 4 alin. (1). Lipsește pentru costuri umflate, documente false sau plată dublă din alte scheme.",
-      "article": "art. 12 alin. (1)",
-      "quote": "În cazul nerespectării de către beneficiari a criteriilor de eligibilitate prevăzute la art. 4 alin. (1), aceștia sunt obligați la restituirea contravalorii ajutorului de stat",
+      "text": "Finanțarea este prevăzută numai pentru 2026, dar autorizarea și termenele de plată pot întârzia; legea nu stabilește finanțarea pentru cazul în care procedura trece în anul următor.",
+      "article": "art. 4 alin. (7); art. 6 alin. (1); art. 13 alin. (1); art. 14",
+      "quote": "în limita prevederilor bugetare aprobate Ministerului Agriculturii și Dezvoltării Rurale pe anul 2026",
       "weight": 2
     },
     {
-      "text": "Costurile încep în august 2023, iar regulile UE cer de regulă plata în 4 ani de la cheltuială. O aprobare întârziată poate face neeligibile primele costuri.",
-      "article": "art. 1 alin. (1), art. 4 alin. (2)",
-      "quote": "în vederea compensării costurilor măsurilor de biosecuritate aplicate în contextul evoluției pestei porcine africane aferente perioadei 31 august 2023 – 31 august 2026",
+      "text": "Pentru livrările din întreaga perioadă începută în 2023 sunt cerute facturi electronice și extrase SPV, fără alternativă expresă pentru livrările dovedite numai prin documente pe hârtie.",
+      "article": "art. 5 alin. (1) lit. f); anexa nr. 1 pct. IV poziția 7",
+      "quote": "pentru livrările de porc gras din perioada 31 august 2023 - 31 august 2026;",
       "weight": 2
     },
     {
-      "text": "Se cer e-Facturi și extrase SPV și pentru livrări din 2023, când e-Factura nu era încă obligatorie între firme. Vânzări legale pot fi excluse.",
-      "article": "art. 5 alin. (1) lit. f)",
-      "quote": "pentru livrările de porc gras din perioada 31 august 2023 - 31 august 2026",
+      "text": "Formularul vorbește despre publicarea datelor și documentelor fără delimitare clară, deși dosarul conține CNP și conturi bancare; întinderea publicării trebuie precizată pentru protejarea vieții private.",
+      "article": "art. 10 alin. (3); anexa nr. 1 pct. I și pct. III subpct. 2 lit. d)",
+      "quote": "și făcute publice cu respectarea prevederilor Legii nr. 102/2005",
       "weight": 2
     },
     {
-      "text": "Se cere certificat ONRC și verificare la ONRC, dar societățile agricole (Legea 36/1991), eligibile prin lege, se înregistrează la judecătorie. Ele pot fi încurcate degeaba.",
-      "article": "art. 5 alin. (1) lit. a), art. 4 alin. (1) lit. d)",
-      "quote": "copia certificatului de înregistrare la Oficiul Național al Registrului Comerțului a beneficiarului",
+      "text": "Actele de recuperare folosesc regulile actelor administrativ-fiscale, dar contestarea trimite la Legea contenciosului administrativ; relația dintre proceduri și termene nu este clarificată.",
+      "article": "art. 12 alin. (2) și (4)",
+      "quote": "cuprind elementele actului administrativ-fiscal prevăzut de Legea nr. 207/2015, cu modificările și completările ulterioare.",
+      "weight": 2
+    },
+    {
+      "text": "Semnarea fiecărei pagini și certificarea copiilor mențin un dosar împovărător chiar și la transmiterea electronică, cu un cost administrativ mai greu de suportat pentru fermele mici.",
+      "article": "art. 5 alin. (2); art. 6 alin. (2)",
+      "quote": "cu condiția asumării prin semnătură olografă sau electronică de către reprezentantul legal al beneficiarului pe fiecare pagină a documentului transmis.",
       "weight": 1
     },
     {
-      "text": "La trimiterea prin poștă, fax sau e-mail trebuie semnată fiecare pagină. Pentru dosare cu sute de facturi, asta e o povară inutilă.",
-      "article": "art. 5 alin. (2)",
-      "quote": "cu condiția asumării prin semnătură olografă sau electronică de către reprezentantul legal al beneficiarului pe fiecare pagină a documentului transmis",
-      "weight": 1
-    },
-    {
-      "text": "Locul depunerii e contradictoriu: art. 5 alin. (1) spune sediul social, alin. (3) permite și județul fermei mari, iar formularul vorbește de domiciliu.",
-      "article": "art. 5 alin. (1) și (3), anexa nr. 1",
-      "quote": "pe raza căruia își au sediul social sau pe raza teritorială a județului unde este exploatația cu capacitatea de producție cea mai mare",
-      "weight": 1
-    },
-    {
-      "text": "Legea definește schema ca act aplicabil fără alte măsuri, dar lasă normelor elemente esențiale. Contradicția creează confuzie.",
-      "article": "art. 2 lit. e)",
-      "quote": "orice act pe baza căruia, fără să mai fie nevoie de măsuri de punere în aplicare suplimentare, pot fi acordate ajutoare individuale întreprinderilor",
+      "text": "Formularul nu reproduce alegerea centrului APIA permisă de lege și restrânge unele rubrici la scrofițe montate, deși articolele spun scrofițe; necorelările pot produce tratamente diferite.",
+      "article": "art. 4 alin. (2) și (5); art. 5 alin. (3); anexa nr. 1 pct. II și pct. III subpc",
+      "quote": "pentru toate exploatațiile de creștere a suinelor cu coduri ANSVSA deținute, pe raza căruia am sediul social sau am domiciliul, după caz",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "La art. 1 alin. (3), cumulul să fie permis doar până la 100% din aceleași costuri eligibile, cu declarație pe proprie răspundere. La art. 4 alin. (7), finanțarea să fie din bugetul anului în care se face plata.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 33,
-    "verified": 33
+    "checked": 24,
+    "verified": 24,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

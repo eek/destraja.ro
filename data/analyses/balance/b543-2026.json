@@ -1,65 +1,114 @@
 {
   "slug": "b543-2026",
   "billId": "B543/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:18:58.251Z",
-  "inputHash": "690a01074857",
-  "riskScore": 8.6,
-  "summary": "O debirocratizare utilă pentru micile lăcașuri de cult rurale, compromisă grav de permisiunea de a construi în arii naturale protejate fără studii de mediu.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:27:23.091Z",
+  "inputHash": "9237e7d55ff6",
+  "riskScore": 7,
+  "input": {
+    "textChars": 1771,
+    "memoChars": 31730,
+    "baseline": {
+      "file": "data/baseline/b543-2026.json",
+      "key": "7d0090098986da52",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O simplificare utilă pentru lăcașuri mici de cult, afectată de o derogare de mediu ambiguă, condiții inegale între culte și garanții insuficient delimitate.",
   "good": [
     {
-      "text": "Simplifică birocrația pentru construirea în mediul rural a lăcașurilor de cult mici, de cel mult 130 mp, reducând costurile și timpul de așteptare pentru comunitățile locale.",
-      "article": "art. unic pct. 1 (art. 294 alin. (2) lit. c))",
+      "text": "Extinde procedura de notificare la lăcașuri mici de cult din mediul rural, reducând sarcina administrativă pentru comunitățile care vor un spațiu de rugăciune.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), prima teză",
       "quote": "realizarea de construcții noi având destinația exclusivă de lăcaș de cult, având o suprafață construită desfășuratată de maximum 130 mp",
+      "lawQuote": "Lucrările de construire care pot fi executate în baza notificării transmise autorităților administrației publice locale competente să emită autorizații de construire clădiri",
       "weight": 2
     },
     {
-      "text": "Impune acordul expres al unui cult recunoscut oficial și destinația exclusivă de lăcaș de cult, prevenind folosirea procedurii simplificate în scopuri imobiliare sau comerciale.",
-      "article": "art. unic pct. 1 (art. 294 alin. (2) lit. c))",
-      "quote": "la solicitarea ori cu acordul expres al unei unități de cult aparținând unui cult recunoscut potrivit Legii nr. 489/2006 privind libertatea religioasă și regimul general al cultelor",
-      "weight": 1
+      "text": "Rezervă facilitatea clădirilor de maximum 130 mp, exclusiv religioase și solicitate ori acceptate expres de o unitate de cult recunoscută; locuințele și spațiile comerciale nu sunt eligibile.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), prima teză",
+      "quote": "destinația exclusivă de lăcaș de cult, având o suprafață construită desfășuratată de maximum 130 mp, la solicitarea ori cu acordul expres al unei unități de cult aparținând unui cult recunoscut",
+      "weight": 2
+    },
+    {
+      "text": "Noile lăcașuri rămân supuse proiectării de specialiști, cerințelor de calitate și regulilor locale de urbanism. Aceste garanții există deja și se aplică și categoriei adăugate.",
+      "article": "art. unic pct. 1, coroborat cu art. 294 alin. (1) și (2)",
+      "quote": null,
+      "lawQuote": "fiecare specialist elaborând proiectul doar potrivit competențelor dobândite în condițiile legii pe domeniile de studii, cu respectarea legislației privind calitatea în construcții și a studiilor absolvite, regulamentelor locale de urbanism",
+      "weight": 2
+    },
+    {
+      "text": "Înlătură obligația repetării avizului bazată numai pe amplasarea într-o arie protejată, reducând formalitățile, costurile și întârzierile administrative.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), teza a doua",
+      "quote": "nu determină obligația obținerii repetate, în fiecare etapă a procedurii, a avizului administratorului ariei naturale protejate",
+      "weight": 2
+    },
+    {
+      "text": "Amplasarea într-o arie protejată nu poate justifica singură respingerea notificării; aceasta permite realizarea proiectelor compatibile cu regulile de conservare, fără o excludere geografică automată.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), teza a doua",
+      "quote": "situarea imobilului în perimetrul unei arii naturale protejate nu constituie, prin ea însăși, motiv de respingere a notificării",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Scutește construcțiile din arii naturale protejate de orice studii și evaluări de mediu, încălcând legislația UE (Directiva Habitate) și Constituția, cu risc direct de sancțiuni europene.",
-      "article": "art. unic pct. 1 (art. 294 alin. (2) lit. c) teza a II-a)",
+      "text": "Derogarea poate fi citită ca scutire de evaluări, deși «prin ea însăși» permite o lectură mai restrânsă; aplicată general siturilor Natura 2000, ar ocoli verificările cerute de dreptul UE.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), teza a doua",
       "quote": "și nici obligația efectuării evaluării adecvate, a evaluării impactului asupra mediului ori a întocmirii altor studii de mediu.",
       "weight": 3
     },
     {
-      "text": "Permite construirea prin simplă notificare în extravilan și în arii naturale protejate, anulând protecția din noul Cod al Urbanismului (Jalon PNRR) și expunând natura la degradare.",
-      "article": "art. unic pct. 1 (art. 294 alin. (2) lit. c) teza a II-a)",
-      "quote": "Prin derogare de la prevederile art. 197 alin. (4), pentru construcțiile prevăzute la prezenta literă, situarea imobilului în perimetrul unei arii naturale protejate nu constituie, prin ea însăși, motiv de respingere a notificării",
+      "text": "Sfințirea de către «înalții ierarhi» avantajează cultele cu asemenea structuri și locurile deja consacrate; lipsesc definiția, dovada și reperul temporal, cu risc de discriminare și aplicare arbitrară.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), prima teză",
+      "quote": "pe locuri deja sfințite de către înalții ierarhi pentru ridicarea lăcașurilor de cult.",
       "weight": 3
     },
     {
-      "text": "Limitează facilitatea la „locuri deja sfințite de către înalții ierarhi”, criteriu vag care discriminează cultele fără ierarhi și sugerează o lege cu dedicație pentru locuri deja alese.",
-      "article": "art. unic pct. 1 (art. 294 alin. (2) lit. c) teza I)",
-      "quote": "amplasate în mediul rural, în intravilan sau extravilan, inclusiv în perimetrul ariilor naturale protejate pe terenuri proprietate privată și/sau de obște, pe locuri deja sfințite de către înalții ierarhi pentru ridicarea lăcașurilor de cult.",
+      "text": "Față de construcțiile noi de la lit. a), notificarea se extinde în extravilan, fără clarificarea raportului cu regimul agricol ori silvic; includerea terenului nu înlătură regulile urbanistice existente.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), prima teză",
+      "quote": "amplasate în mediul rural, în intravilan sau extravilan, inclusiv în perimetrul ariilor naturale protejate pe terenuri proprietate privată și/sau de obște",
+      "lawQuote": "doar în mediul rural, în intravilan și cu respectarea documentațiilor de urbanism aprobate",
       "weight": 2
     },
     {
-      "text": "Scutește vag de obținerea „repetată” a avizului administratorului ariei protejate, neclaritate care poate fi folosită în practică pentru a ocoli complet controlul acestuia.",
-      "article": "art. unic pct. 1 (art. 294 alin. (2) lit. c) teza a II-a)",
+      "text": "Spre deosebire de lit. a), noua categorie nu exclude zonele protejate cultural și zonele de protecție a monumentelor; relația cu procedura specială de patrimoniu devine neclară, fără abrogarea protecțiilor generale.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), în raport cu alin. (2) lit. a) și ",
+      "quote": "realizarea de construcții noi având destinația exclusivă de lăcaș de cult",
+      "lawQuote": "realizarea de construcții noi în afara zonelor protejate și a zonelor de protecție a monumentelor istorice",
+      "weight": 2
+    },
+    {
+      "text": "Derogarea nu precizează ce aviz inițial rămâne necesar și când trebuie actualizat dacă proiectul se schimbă; administratorul și beneficiarul pot interpreta diferit întinderea controlului.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), teza a doua",
       "quote": "nu determină obligația obținerii repetate, în fiecare etapă a procedurii, a avizului administratorului ariei naturale protejate",
+      "weight": 2
+    },
+    {
+      "text": "Cei 130 mp nu plafonează ansamblul, înălțimea sau impactul drumurilor și utilităților; lipsesc garanții proprii contra împărțirii investiției în notificări separate, deși regulile generale rămân aplicabile.",
+      "article": "art. unic pct. 1, art. 294 alin. (2) lit. c), prima teză",
+      "quote": "având o suprafață construită desfășuratată de maximum 130 mp",
       "weight": 2
     }
   ],
   "fix": {
-    "text": "Eliminarea construirii în extravilan și în arii naturale protejate, a scutirii de studii și avize de mediu, precum și a condiției ca locul să fie deja sfințit de înalți ierarhi.",
+    "text": "Eliminați derogarea și sfințirea; limitați notificarea la intravilan, în afara zonelor protejate și de protecție a monumentelor, cu plafon pe ansamblu și controlul lucrărilor conexe; rămâne riscul controalelor slabe.",
     "removes": [
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
+    "levelAfter": "yellow",
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 6,
-    "verified": 6
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

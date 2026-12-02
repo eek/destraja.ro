@@ -1,184 +1,173 @@
 {
   "slug": "b649-2026",
   "billId": "B649/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:40:26.267Z",
-  "inputHash": "49412538926f",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:34:14.203Z",
+  "inputHash": "65dd3db4c953",
   "riskScore": 2.3,
-  "summary": "O lege bine echilibrată pentru securitatea datelor publice și concurență, dar afectată de o birocrație excesivă pentru instituțiile mici și un calendar nerealist.",
+  "input": {
+    "textChars": 12470,
+    "memoChars": 5153,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege în mare parte utilă pentru securitatea datelor publice și concurență, cu probleme de proporționalitate, finanțare și aplicare, fără o singură prevedere care să compromită întregul proiect.",
   "good": [
     {
-      "text": "Interzice stocarea forțată a tuturor datelor publice în România și permite restricții în UE doar cu justificare solidă, evitând conflictele cu dreptul UE.",
-      "article": "art. 7 alin. (1)-(3)",
-      "quote": "Nu se instituie prin prezenta lege o obligație generală de stocare exclusivă a datelor pe teritoriul României.",
+      "text": "Impune garanții contractuale pentru sistemele critice: criptare, copii de siguranță, audit și continuitate. Clarifică accesul furnizorilor, gestionarea cheilor și ștergerea datelor.",
+      "article": "art. 6 alin. (1)–(2) și art. 9 alin. (2)",
+      "quote": "criptare adecvată, controlul accesului, jurnalizare, copii de siguranță, planuri de continuitate, notificarea incidentelor, drepturi de audit, evidența subcontractanților și plan de ieșire din contract.",
       "weight": 3
     },
     {
-      "text": "Protejează concurența liberă și previne licitațiile cu dedicație, interzicând certificările naționale paralele și discriminarea firmelor după sediu sau naționalitate.",
-      "article": "art. 10 alin. (2)-(3)",
+      "text": "Evită localizarea generală în România, certificările naționale paralele și discriminarea furnizorilor. Cerințele trebuie justificate și proporționale, iar probele echivalente sunt acceptate.",
+      "article": "art. 2 alin. (2), art. 4 alin. (1), art. 6 alin. (3), art. 7, art. 10 și art. 19",
       "quote": "Nu se instituie o certificare națională obligatorie paralelă schemelor europene și nici condiții de acces pe piață bazate pe naționalitatea ori sediul furnizorului.",
       "weight": 3
     },
     {
-      "text": "Obligă la clauze clare de criptare, audit, copii de siguranță și ștergere verificabilă a datelor în contractele pentru sisteme critice, protejând datele publice.",
-      "article": "art. 6 alin. (1)-(2)",
-      "quote": "Contractele stabilesc în mod explicit regiunile de prelucrare, condițiile accesului de la distanță, responsabilitățile privind cheile criptografice și procedura de returnare sau ștergere verificabilă a datelor.",
-      "weight": 3
-    },
-    {
-      "text": "Apără datele cetățenilor de accesul abuziv al autorităților din afara UE, obligând furnizorii să anunțe instituția și să respecte regulile stricte ale GDPR.",
-      "article": "art. 8 alin. (1)-(2)",
-      "quote": "Divulgarea datelor cu caracter personal către autorități ale statelor terțe se efectuează numai în condițiile capitolului V din Regulamentul (UE) 2016/679, inclusiv ale art. 48, și ale celorlalte dispoziții aplicabile.",
-      "weight": 3
-    },
-    {
-      "text": "Protejează copiii interzicând folosirea datelor lor din sistemele publice la antrenarea inteligenței artificiale fără temei legal clar și cerând anonimizare reală.",
-      "article": "art. 14 alin. (2)",
-      "quote": "Datele personale ale minorilor nu pot fi reutilizate pentru antrenarea modelelor de inteligență artificială în lipsa unui temei legal valabil și a garanțiilor corespunzătoare; anonimizarea trebuie să fie efectivă, nu doar declarată.",
-      "weight": 3
-    },
-    {
-      "text": "Obligă instituțiile să analizeze riscurile pentru drepturile oamenilor și să stabilească măsuri de control uman înainte de a folosi AI în sisteme critice.",
-      "article": "art. 15 alin. (1)",
-      "quote": "Înaintea utilizării unui sistem de inteligență artificială care prelucrează date personale în cadrul unui sistem critic, autoritatea documentează temeiul prelucrării, fluxurile de date, accesul furnizorului, riscurile pentru drepturile fundamentale și măsurile de control uman aplicabile.",
-      "weight": 3
-    },
-    {
-      "text": "Reduce riscul ca statul să rămână blocat într-un singur furnizor IT, cerând formate documentate și reguli clare de migrare a datelor la schimbarea prestatorului.",
-      "article": "art. 11 alin. (1)-(2)",
-      "quote": "Autoritățile publice includ, după caz, cerințe de interoperabilitate, export în formate documentate și migrare în condiții de securitate.",
-      "weight": 2
-    },
-    {
-      "text": "Împiedică Guvernul să introducă pe ușa din dos, prin norme metodologice, restricții suplimentare privind circulația datelor sau condiții abuzive de acces pe piață.",
-      "article": "art. 19",
-      "quote": "Metodologia nu poate introduce restricții suplimentare asupra circulației datelor ori condiții de acces pe piață neprevăzute de lege.",
-      "weight": 2
-    },
-    {
-      "text": "Crește transparența față de cetățeni, obligând instituțiile să publice pe înțelesul tuturor ce tipuri de furnizori folosesc, unde stochează datele și cum le protejează.",
-      "article": "art. 12 alin. (1)",
-      "quote": "Autoritățile publică, într-un limbaj clar și accesibil, informații despre categoriile de furnizori, regiunile principale de prelucrare și măsurile generale de protecție, în măsura în care divulgarea nu afectează securitatea sistemelor ori alte interese protejate de lege.",
-      "weight": 2
-    },
-    {
-      "text": "Împiedică etichetarea automată și abuzivă a tuturor sistemelor drept critice, obligând instituțiile să motiveze individual fiecare clasificare.",
-      "article": "art. 5 alin. (3)",
+      "text": "Cere identificarea riscurilor privind furnizorii, administratorii, subcontractanții și continuitatea serviciilor. Încadrarea ca sistem critic trebuie justificată individual, limitând clasificările arbitrare.",
+      "article": "art. 3 lit. a) și art. 5 alin. (1)–(3)",
       "quote": "Clasificarea unui sistem ca fiind critic se motivează individual; nu rezultă automat din simpla apartenență a datelor la o categorie administrativă.",
       "weight": 2
     },
     {
-      "text": "Oferă o tranziție predictibilă pentru contractele statului, aplicând noile cerințe doar achizițiilor viitoare și evitând rezilierea forțată a contractelor în derulare.",
-      "article": "art. 20 alin. (2)-(3)",
-      "quote": "Contractele aflate în derulare se adaptează la reînnoire sau la modificarea legal permisă, fără încălcarea legislației achizițiilor publice.",
+      "text": "Cere planuri de ieșire, export în formate documentate și migrare sigură. Acestea pot reduce dependența de un furnizor și costurile schimbării lui.",
+      "article": "art. 6 alin. (1)–(2) și art. 11",
+      "quote": "Autoritățile publice includ, după caz, cerințe de interoperabilitate, export în formate documentate și migrare în condiții de securitate.",
       "weight": 2
     },
     {
-      "text": "Evită înființarea de noi agenții de stat și nu blochează ANSPDCP cu aprobări birocratice, folosind instituțiile existente pentru a oferi modele de contracte.",
-      "article": "art. 16 alin. (1)-(3)",
-      "quote": "prezenta lege nu îi conferă sarcini de certificare a furnizorilor de cloud ori de aprobare a fiecărei cereri de acces.",
+      "text": "Condiționează divulgarea datelor personale către autorități din state terțe de respectarea GDPR, inclusiv art. 48, și cere notificarea solicitărilor când legea permite.",
+      "article": "art. 8 alin. (1)–(2)",
+      "quote": "Divulgarea datelor cu caracter personal către autorități ale statelor terțe se efectuează numai în condițiile capitolului V din Regulamentul (UE) 2016/679, inclusiv ale art. 48, și ale celorlalte dispoziții aplicabile.",
       "weight": 2
     },
     {
-      "text": "Obligă Guvernul să prezinte Parlamentului o analiză cost-beneficiu privind infrastructurile existente și cloudul guvernamental, sprijinind investiții publice mai chibzuite.",
-      "article": "art. 17 alin. (1)-(2)",
-      "quote": "Raportul cuprinde o analiză a costurilor și beneficiilor utilizării infrastructurilor existente, inclusiv a cloudului guvernamental, și recomandări privind investițiile viitoare.",
+      "text": "Condiționează reutilizarea datelor minorilor pentru antrenarea AI de un temei legal valabil și garanții corespunzătoare. Cere anonimizare efectivă, reducând riscul identificării copiilor.",
+      "article": "art. 14",
+      "quote": "Datele personale ale minorilor nu pot fi reutilizate pentru antrenarea modelelor de inteligență artificială în lipsa unui temei legal valabil și a garanțiilor corespunzătoare;",
       "weight": 2
     },
     {
-      "text": "Sprijină accesul online al românilor din străinătate la servicii publice prin conectarea platformelor existente, fără a duplica baze de date și fără a introduce vot electronic.",
-      "article": "art. 13 alin. (1)-(3)",
+      "text": "Înaintea folosirii AI cu date personale într-un sistem critic, cere documentarea riscurilor pentru drepturi și a controlului uman. Limitează folosirea datelor la scopuri justificate și necesare.",
+      "article": "art. 15",
+      "quote": "autoritatea documentează temeiul prelucrării, fluxurile de date, accesul furnizorului, riscurile pentru drepturile fundamentale și măsurile de control uman aplicabile.",
+      "weight": 2
+    },
+    {
+      "text": "Obligă autoritățile să explice accesibil ce categorii de furnizori folosesc, unde sunt prelucrate datele și ce protecții generale există, permițând controlul public asupra acestor alegeri.",
+      "article": "art. 12 alin. (1)",
+      "quote": "Autoritățile publică, într-un limbaj clar și accesibil, informații despre categoriile de furnizori, regiunile principale de prelucrare și măsurile generale de protecție,",
+      "weight": 2
+    },
+    {
+      "text": "Exclude restrângerea drepturilor privind datele doar pe baza cetățeniei și păstrează termenele GDPR pentru soluționarea cererilor persoanelor.",
+      "article": "art. 4 alin. (2) și art. 12 alin. (2)",
+      "quote": "Cetățenia persoanei vizate nu poate constitui, singură, criteriu pentru restrângerea drepturilor acordate de legislația europeană în materia protecției datelor.",
+      "weight": 2
+    },
+    {
+      "text": "Cere facilitarea accesului electronic pentru românii din străinătate și folosirea platformelor existente fără duplicarea registrelor, ceea ce poate reduce deplasările și cheltuielile publice.",
+      "article": "art. 13 alin. (1)–(3)",
       "quote": "Extinderea serviciilor se realizează prioritar prin interoperabilitatea platformelor existente, fără duplicarea registrelor de date.",
       "weight": 2
     },
     {
-      "text": "Cere ca specificațiile tehnice din contracte să fie formulate prin standarde și performanțe verificabile, cu probe echivalente, reducând riscul licitațiilor aranjate.",
-      "article": "art. 6 alin. (3)",
-      "quote": "Cerințele tehnice se formulează prin standarde ori performanțe verificabile, cu acceptarea mijloacelor echivalente de probă, în condițiile legii.",
+      "text": "Păstrează independența ANSPDCP și evită aprobări generale pentru transferuri, certificarea furnizorilor de către aceasta și amenzi suplimentare care dublează sancțiuni pentru aceeași faptă.",
+      "article": "art. 8 alin. (3), art. 16 alin. (3) și art. 18",
+      "quote": "Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal își exercită independent atribuțiile prevăzute de legislația aplicabilă;",
+      "weight": 2
+    },
+    {
+      "text": "Obligă Guvernul să raporteze Parlamentului în 18 luni despre dependențe, securitate și costurile infrastructurilor existente, oferind o bază pentru verificarea investițiilor viitoare.",
+      "article": "art. 17",
+      "quote": "Raportul cuprinde o analiză a costurilor și beneficiilor utilizării infrastructurilor existente, inclusiv a cloudului guvernamental, și recomandări privind investițiile viitoare.",
+      "weight": 2
+    },
+    {
+      "text": "Prevede modele orientative de clauze contractuale și un ghid de interoperabilitate, care pot ajuta instituțiile să contracteze mai bine și să reducă munca repetată.",
+      "article": "art. 16 alin. (1)–(2)",
+      "quote": "Autoritatea pentru Digitalizarea României coordonează elaborarea unor modele orientative de clauze contractuale și a unui ghid de interoperabilitate,",
       "weight": 1
     },
     {
-      "text": "Obligă furnizorii să anunțe rapid instituțiile în caz de incident de securitate, fără a crea termene paralele față de regulile europene GDPR și NIS2.",
-      "article": "art. 9 alin. (2)",
-      "quote": "Contractele trebuie să asigure transmiterea rapidă a informațiilor necesare operatorului pentru îndeplinirea obligațiilor sale legale; prezenta lege nu unifică și nu înlocuiește termenele distincte din regimurile GDPR și NIS2.",
-      "weight": 1
-    },
-    {
-      "text": "Clarifică faptul că o persoană nu poate cere mutarea registrelor publice la un furnizor ales de ea, prevenind blocarea instituțiilor prin interpretări abuzive.",
-      "article": "art. 12 alin. (3)",
-      "quote": "Prezenta lege nu creează un drept de a dispune transferul unor registre publice ori dosare administrative către un furnizor ales de persoana vizată.",
+      "text": "Aplică noile cerințe contractuale treptat și condiționează adaptarea contractelor existente de respectarea regulilor achizițiilor, reducând riscul modificărilor nelegale și al litigiilor.",
+      "article": "art. 20 alin. (2)–(3) și art. 22",
+      "quote": "Contractele aflate în derulare se adaptează la reînnoire sau la modificarea legal permisă, fără încălcarea legislației achizițiilor publice.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Obligă fiecare instituție, inclusiv primăriile mici fără personal IT, la evaluări de risc la doi ani pentru aproape orice sistem cu date personale, dublând birocrația GDPR și NIS2.",
-      "article": "art. 5 alin. (1) și (4)",
+      "text": "Cere evaluări cel puțin bienale inclusiv pentru sisteme cu risc mic, fără reguli de integrare cu analizele deja obligatorii. Instituțiile mici riscă muncă și cheltuieli repetitive.",
+      "article": "art. 5 alin. (1) și (4), art. 15 alin. (1)",
       "quote": "Fiecare autoritate publică realizează și actualizează cel puțin o dată la doi ani o evaluare documentată a riscurilor pentru sistemele care prelucrează date personale ori asigură servicii publice esențiale.",
-      "weight": 3
-    },
-    {
-      "text": "Capcană de calendar: instituțiile au 12 luni de la intrarea în vigoare pentru evaluări, dar Guvernul are 6 luni să aprobe metodologia; orice întârziere comprimă sau blochează conformarea.",
-      "article": "art. 19 și art. 20 alin. (1)",
-      "quote": "Obligațiile privind evaluarea riscurilor se îndeplinesc în termen de 12 luni de la intrarea în vigoare.",
-      "weight": 3
-    },
-    {
-      "text": "Menționează răspunderea contravențională și penală fără a stabili fapte concrete, amenzi sau cine le aplică, lăsând multe obligații noi fără sancțiune reală și fără claritate.",
-      "article": "art. 18",
-      "quote": "Încălcarea obligațiilor stabilite prin prezenta lege atrage răspunderea disciplinară, civilă, contravențională sau penală, după caz, potrivit actelor normative aplicabile.",
       "weight": 2
     },
     {
-      "text": "Aruncă costurile evaluărilor, auditurilor și adaptării contractelor pe bugetele curente ale instituțiilor, fără o estimare de cost și fără fonduri dedicate pentru autoritățile mici.",
-      "article": "art. 21",
+      "text": "Impune evaluări și adaptări tehnice fără costuri estimate ori finanțare dedicată. Limitarea la bugetele existente poate duce la conformare formală sau la reducerea altor servicii.",
+      "article": "art. 5–6, art. 11 și art. 21; expunerea de motive pct. 6",
       "quote": "Măsurile prevăzute de prezenta lege se realizează în limita creditelor bugetare aprobate anual, cu posibilitatea utilizării fondurilor europene eligibile, potrivit regulilor fiecărui program.",
       "weight": 2
     },
     {
-      "text": "Obligația de a documenta riscurile inteligenței artificiale vizează doar sistemele critice și nu cere publicarea analizei sau verificarea ei externă, reducând protecția reală.",
-      "article": "art. 15 alin. (1)",
-      "quote": "Înaintea utilizării unui sistem de inteligență artificială care prelucrează date personale în cadrul unui sistem critic, autoritatea documentează temeiul prelucrării, fluxurile de date, accesul furnizorului, riscurile pentru drepturile fundamentale și măsurile de control uman aplicabile.",
+      "text": "Termenul evaluărilor curge înaintea metodologiei: dacă HG apare la limita legală, rămân circa șase luni. Întârzierea Guvernului reduce timpul disponibil, fără prelungire automată.",
+      "article": "art. 19 și art. 20 alin. (1)",
+      "quote": "Obligațiile privind evaluarea riscurilor se îndeplinesc în termen de 12 luni de la intrarea în vigoare.",
       "weight": 2
     },
     {
-      "text": "Nu stabilește niciun termen pentru ca ADR să publice modelele de clauze contractuale și ghidul de interoperabilitate, deși instituțiile trebuie să le aplice după 12 luni.",
-      "article": "art. 16 alin. (1)",
-      "quote": "Autoritatea pentru Digitalizarea României coordonează elaborarea unor modele orientative de clauze contractuale și a unui ghid de interoperabilitate, în colaborare cu autoritățile competente, în limitele atribuțiilor legale.",
-      "weight": 1
+      "text": "Nu stabilește cine verifică noile obligații și nu definește sancțiuni proprii. Trimiterea la alte legi poate lăsa neacoperite încălcările care nu sunt deja sancționate de acestea.",
+      "article": "art. 16 și art. 18",
+      "quote": "Încălcarea obligațiilor stabilite prin prezenta lege atrage răspunderea disciplinară, civilă, contravențională sau penală, după caz, potrivit actelor normative aplicabile.",
+      "weight": 2
     },
     {
-      "text": "Formularea „după caz” lasă instituțiilor libertatea să omită cerințele de interoperabilitate și migrare din contracte, fără criterii clare privind momentul când sunt obligatorii.",
-      "article": "art. 11 alin. (1)",
-      "quote": "Autoritățile publice includ, după caz, cerințe de interoperabilitate, export în formate documentate și migrare în condiții de securitate.",
-      "weight": 1
+      "text": "Contractele existente nu au un termen final de adaptare. Dacă nu sunt reînnoite ori modificate, aplicarea garanțiilor noi poate întârzia ani, inclusiv la sisteme critice.",
+      "article": "art. 20 alin. (2)–(3)",
+      "quote": "Contractele aflate în derulare se adaptează la reînnoire sau la modificarea legal permisă, fără încălcarea legislației achizițiilor publice.",
+      "weight": 2
     },
     {
-      "text": "Excepția vagă privind „alte interese protejate de lege” poate fi folosită de instituții ca pretext pentru a ascunde informațiile despre furnizorii IT și unde sunt stocate datele.",
+      "text": "Notificarea cererilor străine depinde de contract și de formula neclară «în măsura permisă de lege». Nu precizează legea relevantă și nu cere informarea după încetarea unei interdicții de divulgare.",
+      "article": "art. 2 alin. (2) și art. 8 alin. (1)",
+      "quote": "Furnizorul informează fără întârziere autoritatea contractantă despre solicitările de acces formulate de autorități ale statelor terțe, în măsura permisă de lege.",
+      "weight": 2
+    },
+    {
+      "text": "Excepțiile de securitate și protejare a altor interese nu sunt însoțite de obligația motivării omisiunilor ori publicării parțiale. Informarea despre furnizori și protecții poate deveni prea sumară.",
       "article": "art. 12 alin. (1)",
       "quote": "în măsura în care divulgarea nu afectează securitatea sistemelor ori alte interese protejate de lege.",
       "weight": 1
     },
     {
-      "text": "Permite totuși folosirea datelor minorilor la antrenarea AI cu „garanții corespunzătoare”, fără a defini ce înseamnă concret aceste garanții sau cum se verifică anonimizarea efectivă.",
-      "article": "art. 14 alin. (2)",
-      "quote": "Datele personale ale minorilor nu pot fi reutilizate pentru antrenarea modelelor de inteligență artificială în lipsa unui temei legal valabil și a garanțiilor corespunzătoare; anonimizarea trebuie să fie efectivă, nu doar declarată.",
+      "text": "Accesul digital pentru diaspora și elaborarea ghidului și clauzelor orientative nu au termene. Beneficiile pentru cetățeni și sprijinul practic pentru instituții pot fi amânate.",
+      "article": "art. 13 și art. 16 alin. (1)",
+      "quote": "Serviciile consulare digitale se dezvoltă în limitele competențelor Ministerului Afacerilor Externe și ale legislației speciale;",
+      "weight": 1
+    },
+    {
+      "text": "Art. 2 include autorități și instituții, dar art. 5 numește doar autoritățile; destinatarii evaluărilor pot fi disputați. Cele două paragrafe nenumerotate din art. 18 îngreunează trimiterile precise.",
+      "article": "art. 2 alin. (1), art. 5 alin. (1) și art. 18",
+      "quote": "Legea se aplică autorităților și instituțiilor publice care stabilesc scopurile și mijloacele prelucrării datelor prin sisteme informatice proprii sau contractate.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Restrângerea evaluărilor bienale la sistemele relevante cu corelarea față de evaluările GDPR și NIS2, precum și calcularea termenului de 12 luni abia de la publicarea metodologiei de către Guvern.",
+    "text": "Modificați art. 5 pentru evaluări proporționale cu riscul și reutilizarea analizelor existente, iar art. 20 alin. (1) pentru calcularea termenului de conformare de la publicarea metodologiei; rămân riscurile de finanțare și control al aplicării.",
     "removes": [
       0,
-      1
+      2
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.2
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
   },
   "quotes": {
-    "checked": 26,
-    "verified": 26
+    "checked": 23,
+    "verified": 23,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

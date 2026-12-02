@@ -1,86 +1,119 @@
 {
   "slug": "plx-493-2025",
   "billId": "Pl-x 493/2025",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-18T11:07:07.082Z",
-  "inputHash": "36f38b3aaa52",
-  "riskScore": 4.7,
-  "summary": "Un scop bun de protecție a victimelor, dar slăbit de reguli vagi privind urmărirea continuă, lipsa garanțiilor de confidențialitate, termene nerealiste și erori de redactare.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:02:18.078Z",
+  "inputHash": "a9993a55a5ad",
+  "riskScore": 5,
+  "input": {
+    "textChars": 4445,
+    "memoChars": 20033,
+    "baseline": {
+      "file": "data/baseline/plx-493-2025.json",
+      "key": "b17039971e9a8b0e",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură utilă pentru protecția victimelor, dar cu garanții insuficient definite pentru accesul continuu la localizare și cu obligații de implementare insuficient fundamentate.",
   "good": [
     {
-      "text": "Accesul la localizarea aproximativă nu este automat, ci poate fi decis doar de instanță în funcție de situația concretă, pentru a preveni violențele.",
-      "article": "Art. I pct. 3 (art. 3 alin. (1))",
-      "quote": "instanța poate decide ca, în raport de circumstanțele concrete și în vederea prevenirii unor fapte de violență sau încălcări ale ordinului de protecție, persoana protejata să poată avea acces",
+      "text": "Adaugă localizarea aproximativă în timp real la alertele existente, astfel încât victima să poată evita întâlnirea cu agresorul înainte de încălcarea distanței de protecție.",
+      "article": "art. I pct. 1 și 4; art. II pct. 1",
+      "quote": "precum și transmiterii în timp real a informațiilor de localizare aproximativă ale persoanei supravegheate în cazul în care instanța dispune această măsură.",
+      "lawQuote": "destinat generării unor alerte privind apropierea sub distanța prestabilită a dispozitivului electronic de supraveghere mobil purtat de persoana supravegheată.",
+      "weight": 3
+    },
+    {
+      "text": "Condiționează noul acces de decizia instanței, raportată la circumstanțele cazului și la prevenirea violenței; accesul nu devine automat pentru toate victimele.",
+      "article": "art. I pct. 3–4; art. II pct. 1",
+      "quote": "instanța poate decide ca, în raport de circumstanțele concrete și în vederea prevenirii unor fapte de violență sau încălcări ale ordinului de protecție",
+      "weight": 3
+    },
+    {
+      "text": "Cere afișarea agregată, fără coordonate exacte, și limitează scopul transmiterii la prevenție; acestea reduc expunerea datelor față de comunicarea poziției exacte.",
+      "article": "art. I pct. 2",
+      "quote": "date procesate și afișate într-o formă agregată, fără precizie metricală sau coordonate exacte",
       "weight": 2
     },
     {
-      "text": "Legea interzice transmiterea coordonatelor exacte către victimă și limitează folosirea datelor de localizare aproximativă exclusiv la prevenirea contactului cu agresorul.",
-      "article": "Art. I pct. 2 (art. 2 alin. (1) lit. h¹))",
-      "quote": "date procesate și afișate într-o formă agregată, fără precizie metricală sau coordonate exacte, corespunzătoare unui perimetru de aproximativ 1 kilometru față de poziția reală, transmise persoanei protejate, exclusiv în scop preventiv.",
+      "text": "Extinde instruirea deja obligatorie la accesarea localizării aproximative și păstrează informarea despre limitele dispozitivului, ajutând victima să folosească noua funcție.",
+      "article": "art. I pct. 5",
+      "quote": "cu privire la modul de utilizare a dispozitivelor electronice de supraveghere, inclusiv privind accesarea informațiilor de localizare aproximativă",
+      "lawQuote": "cu privire la modul de utilizare a dispozitivelor electronice de supraveghere și o informează cu privire la limitările acestora",
       "weight": 2
     },
     {
-      "text": "Organul de supraveghere sau operatorul tehnic este obligat să instruiască persoana protejată cum să acceseze datele și să o informeze despre limitările sistemului.",
-      "article": "Art. I pct. 5 (art. 12 alin. (2))",
-      "quote": "instruiesc/instruiește persoana protejată cu privire la modul de utilizare a dispozitivelor electronice de supraveghere, inclusiv privind accesarea informațiilor de localizare aproximativă, și o informează cu privire la limitările acestora",
-      "weight": 1
+      "text": "Prevede adaptarea echipamentelor existente și cumpărarea altora numai dacă adaptarea nu este posibilă, ceea ce poate evita înlocuiri și cheltuieli inutile.",
+      "article": "art. III",
+      "quote": "În măsura în care acestea nu pot fi adaptate, atunci se vor organiza și iniția licitațiile necesare",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permite urmărirea în timp real și în lipsa unei alerte, fără a stabili criterii de risc, durata măsurii, limitele istoricului sau cum poate fi revocată de instanță.",
-      "article": "Art. I pct. 3 (art. 3 alin. (1))",
+      "text": "Adaugă o excepție la principiul existent, inclusiv la interdicția suferințelor intenționate, fără criterii precise de risc sau reguli proprii de limitare și încetare a accesului; întinderea derogării este neclară.",
+      "article": "art. I pct. 3",
+      "quote": "Prin excepție, instanța poate decide ca, în raport de circumstanțele concrete și în vederea prevenirii unor fapte de violență sau încălcări ale ordinului de protecție",
+      "lawQuote": "să nu provoace intenționat daune sau suferințe fizice ori psihice persoanei supravegheate, altele decât cele inerente naturii și conținutului procesului de monitorizare electronică.",
+      "weight": 3
+    },
+    {
+      "text": "Nu stabilește garanții specifice pentru autentificare, evidența accesărilor, stocare și divulgarea către terți, nici obligația adoptării unor norme tehnice; garanțiile generale nu sunt însă eliminate.",
+      "article": "art. I pct. 2–4; art. II pct. 1",
       "quote": "persoana protejata să poată avea acces în timp real la datele privind informațiile de localizarea aproximativă, inclusiv în lipsa unei alerte.",
       "weight": 3
     },
     {
-      "text": "Legea nu impune persoanei protejate nicio obligație de confidențialitate și nu prevede sancțiuni dacă datele de localizare sunt divulgate altora sau folosite pentru provocări.",
-      "article": "Art. I pct. 3 și Art. II pct. 1",
-      "quote": null,
+      "text": "Impune adaptarea în 30 de zile sau inițierea licitațiilor în 60, fără responsabil expres, finanțare ori termen de livrare; achizițiile noi pot depăși costurile minime susținute în motivare și pot întârzia aplicarea.",
+      "article": "art. III",
+      "quote": "se vor organiza și iniția licitațiile necesare pentru achiziționarea unor dispozitive noi în termen de 60 de zile de la intrarea în vigoare a legii.",
       "weight": 3
     },
     {
-      "text": "Formula «aproximativ 1 kilometru» nu spune dacă e rază sau diametru și nici cum se împiedică deducerea poziției exacte prin centrarea cercului sau actualizări dese.",
-      "article": "Art. I pct. 2 (art. 2 alin. (1) lit. h¹))",
-      "quote": "date procesate și afișate într-o formă agregată, fără precizie metricală sau coordonate exacte, corespunzătoare unui perimetru de aproximativ 1 kilometru față de poziția reală",
-      "weight": 3
-    },
-    {
-      "text": "Impune termene nerealiste (30 de zile pentru adaptare sau 60 pentru licitații), fără a indica instituția responsabilă, sursa de finanțare sau termenul de punere în funcțiune.",
-      "article": "Art. III",
-      "quote": "În termen de 30 de zile de la intrarea legii în vigoare se vor adapta dispozitivele de supraveghere actuale pentru ca acestea să fie apte din punct de vedere tehnic",
+      "text": "Nu clarifică dacă kilometrul indică raza, diametrul sau conturul zonei, nici metoda și ritmul afișării; pozițiile succesive pot dezvălui trasee, iar imprecizia poate induce victimei o falsă siguranță.",
+      "article": "art. I pct. 2–4",
+      "quote": "corespunzătoare unui perimetru de aproximativ 1 kilometru față de poziția reală",
       "weight": 2
     },
     {
-      "text": "Textul nu clarifică dacă măsura se aplică și în dosare penale (control judiciar) sau doar la ordine de protecție, iar noua literă d) din Legea 217/2003 nu o delimitează ca facultativă.",
-      "article": "Art. I pct. 3 și Art. II pct. 1",
-      "quote": "d) accesul victimei în timp real la informațiile de localizare aproximativă ale agresorului prin intermediul dispozitivului electronic de supraveghere, inclusiv în lipsa unei alerte.",
+      "text": "Nu leagă expres noul acces de brățara legal dispusă ori de alegerea victimei. Condițiile actuale privind distanța sau zonele interzise și, în cazurile prevăzute, acordul pentru dispozitiv rămân aplicabile.",
+      "article": "art. II pct. 1; art. I pct. 3–4",
+      "quote": "accesul victimei în timp real la informațiile de localizare aproximativă ale agresorului prin intermediul dispozitivului electronic de supraveghere, inclusiv în lipsa unei alerte.",
+      "lawQuote": "persoanele protejate își exprimă acordul de a purta un dispozitiv electronic de supraveghere care să permită verificarea respectării obligației agresorului.",
       "weight": 2
     },
     {
-      "text": "Redefinirea dispozitivului electronic obligă toate echipamentele să poată transmite localizarea aproximativă, putând bloca folosirea brățărilor actuale până la adaptare sau înlocuire.",
-      "article": "Art. I pct. 1 (art. 2 alin. (1) lit. f))",
-      "quote": "echipament hardware și, după caz, software, apt să transmită SIME, automat și sistematic, datele de localizare ale persoanei supravegheate, precum și informații de localizare aproximativă",
+      "text": "Înlocuiește localizarea dispozitivului cu localizarea persoanei supravegheate în definiția comună tuturor dispozitivelor; nu mai descrie clar rolul dispozitivului victimei în transmiterea propriei poziții pentru alerte.",
+      "article": "art. I pct. 1",
+      "quote": "apt să transmită SIME, automat și sistematic, datele de localizare ale persoanei supravegheate",
+      "lawQuote": "dispozitiv hardware și, după caz, software apt să transmită SIME, automat și sistematic, datele de localizare ale acestuia;",
       "weight": 2
     },
     {
-      "text": "Proiectul conține o eroare materială gravă la indicarea datei de republicare a Legii nr. 217/2003 în Monitorul Oficial, menționând anul imposibil «15 octombrie 2029».",
-      "article": "Art. II",
-      "quote": "Legea nr. 217/2003 pentru prevenirea și combaterea violenței domestice, republicată în Monitorul Oficial al României, Partea I, nr. 948 din 15 octombrie 2029, cu modificările ulterioare",
-      "weight": 1
-    },
-    {
-      "text": "Textul are mai multe greșeli de redactare și termeni greșiți în definiții și articole («dispositiv», «precizie metricală», «informațiile de localizarea»), ceea ce scade claritatea legii.",
-      "article": "Art. I pct. 1, 2 și 3",
-      "quote": "f) dispositiv electronic de supraveghere – echipament hardware și, după caz, software, apt să transmită SIME, automat și sistematic, datele de localizare ale persoanei supravegheate",
+      "text": "Indică o republicare din 2029 și lasă alternativă majoritatea constituțională de adoptare; aceste erori trebuie corectate pentru identificarea exactă a legii modificate și finalizarea actului.",
+      "article": "art. II, partea introductivă; formula finală de adoptare",
+      "quote": "cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) sau, după caz, art. 76 alin. (2) din Constituția României, republicată.",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Înlocuiți excepția din art. I pct. 3 cu un acces justificat, limitat și revocabil, ales de victimă, condiționat de monitorizarea legală și însoțit de garanții privind datele, iar în art. III stabiliți responsabilul, finanțarea și un calendar fundamentat.",
+    "removes": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 12,
+    "verified": 12,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

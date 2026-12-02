@@ -82,15 +82,21 @@ Emanuel Ungureanu - deputat USR pentru completarea Legii nr.95/2006 privind refo
 | TOLLYANNA HANGAN |  | USR |
 | GIMA GOORGO |  | USR |
 
-Tabel semnături
+## Tabel semnături
 
 Lege pentru completarea Legii nr. 95/2006 privind reforma în domeniul sănătății
 
-NR. DEPUTAT/SENATOR SEMNĂTURĂ | PARTID | Vao> door. 1 COj78 22, | Zid ZOLTAN stiti 25 | tun \_CSlisutp 8 24 \_\_| CinPi anu INVeEEI-făRuan| SS 23 | MASSAR P-obicA PSD ud ISAC \_ LT LT A LE oR | UDHR EP | Sam Hamad | 7NI
-
-DIGI \_LOBERT
-
-PD.
+| NR. | DEPUTAT/SENATOR | SEMNĂTURĂ | PARTID |
+| --- | --- | --- | --- |
+| 21 | Vass dovuete |  | CO17R |
+| 22. | ZALARIAS 20LTA'N |  | wehbiet |
+| 23 | Tehwia Shoudo | PS |  |
+| 24 | CÎMPIANU ANDREEA-PETRONELA | S.O.S |  |
+| 25 | MASSAR RODICA | PSD |  |
+| 26 | SBÖKE GATERINIL | BFPSI |  |
+| 27. | KELEHEN HUNOR | UDMR |  |
+| 28 | MURARU ALEXANDRA | PNL |  |
+| 29 | SIGHARTAV ROBER | PNL |  |
 
 # Parlamentul României Senat
 

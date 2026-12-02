@@ -1,0 +1,90 @@
+{
+  "slug": "b664-2026",
+  "billId": "B664/2026",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:01:49.759Z",
+  "inputHash": "e1775dbeb9c0",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 1533,
+    "memoChars": 5152,
+    "baseline": {
+      "file": "data/baseline/b664-2026.json",
+      "key": "1559d5a9ceaa561c",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O intenție utilă de a reduce taxarea muncii suplimentare, dar redactată neglijent, cu o eroare critică la CASS și portițe majore de abuz fiscal.",
+  "good": [
+    {
+      "text": "Scutește de impozit și vizează scutirea de CASS pentru până la 32 de ore suplimentare lunar în privat, crescând venitul net al salariaților și stimulând plata la alb, cu păstrarea contribuției la pensie.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "c¹) venituri din salarii aferente orelor suplimentare prestate, în limita a maximum 32 de ore lunar, pentru contractele de muncă cu normă întreagă",
+      "weight": 2
+    },
+    {
+      "text": "Limitează facilitatea fiscală la contractele cu normă întreagă și la un plafon de 32 de ore pe lună, reducând riscul înlocuirii contractelor part-time cu ore suplimentare scutite de taxe.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "în limita a maximum 32 de ore lunar, pentru contractele de muncă cu normă întreagă",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Scutirea de CASS de la art. 154 lit. t) nu se limitează la banii pe ore suplimentare și nu actualizează alin. (2), care vizează doar lit. d)-ș); astfel, textul poate fi citit ca scutire totală de CASS pe întregul salariu.",
+      "article": "art. I pct. 2",
+      "quote": "t) persoanele fizice care realizează venituri din salarii aferente orelor suplimentare prestate, în limita a maximum 32 de ore lunar, pentru contractele de muncă cu normă întreagă",
+      "lawQuote": "Persoanele fizice aflate în situațiile prevăzute la alin. (1) lit. d)-ș), dacă realizează venituri dintre cele prevăzute la art. 155 alin. (1), altele decât cele pentru care sunt exceptate, datorează contribuția de asigurări sociale de sănătate",
+      "weight": 3
+    },
+    {
+      "text": "Plafonează doar orele (32/lună), nu și suma ori procentul sporului, și omite regula «la același angajator»; firmele pot masca bonusuri sau parte din salariu ca ore suplimentare pentru a evita impozitul și CASS.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "venituri din salarii aferente orelor suplimentare prestate, în limita a maximum 32 de ore lunar, pentru contractele de muncă cu normă întreagă",
+      "weight": 3
+    },
+    {
+      "text": "Excluderea «personalului plătit integral sau parțial din fonduri publice» nu e definită și nu trimite la legea salarizării bugetare, putând lovi firme private cu subvenții ANOFM, fonduri europene ori contracte cu CNAS.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "pentru contractele de muncă cu normă întreagă, cu excepția personalului plătit integral sau parțial din fonduri publice",
+      "weight": 2
+    },
+    {
+      "text": "Nu are fișă financiară și mută pierderile spre bugetele locale (impozit pe venit) și sănătate (CASS), fără compensare; eventualele încasări suplimentare din CAS merg exclusiv la pensii și nu acoperă aceste goluri.",
+      "article": "art. I pct. 1 și 2",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Formula «începând cu anul următor publicării» nu precizează o dată exactă și ignoră regula Codului fiscal care cere aplicarea de la 1 ianuarie, la cel puțin 6 luni după adoptare, afectând predictibilitatea pentru firme.",
+      "article": "art. II",
+      "quote": "Prevederile prezentei legi intră în vigoare începând cu anul următor publicării în Monitorul Oficial al României, Partea I.",
+      "weight": 2
+    },
+    {
+      "text": "Conține erori evidente de redactare la art. 154: omite mențiunea «alin. (1)», scrie «litera §)» în loc de «ș)» și «Categori» în loc de «Categorii», creând neclarități de tehnică legislativă.",
+      "article": "art. I pct. 2",
+      "quote": "La articolul 154 „Categori de persoane fizice exceptate de la plata contribuției de asigurări sociale de sănătate” după litera §) se introduce o nouă literă, lit. t)",
+      "lawQuote": "Categorii de persoane fizice exceptate de la plata contribuției de asigurări sociale de sănătate",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Limitarea expresă a scutirii de CASS strict la veniturile din ore suplimentare (cu extinderea art. 154 alin. (2) la lit. t)) și introducerea unui plafon valoric și a regulii «la același angajator» ar elimina principalele riscuri de abuz și pierdere fiscală.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

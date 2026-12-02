@@ -1,184 +1,161 @@
 {
   "slug": "plx-430-2026",
   "billId": "PL-x 430/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:24:30.723Z",
-  "inputHash": "7d3d5de0f46b",
-  "riskScore": 3.7,
-  "summary": "Un mecanism util pentru salvarea proiectelor europene blocate, slăbit de lipsa plafoanelor pentru comune și orașe, de scoaterea din limitele de îndatorare și de lipsa regulilor de împărțire a banilor.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:58:05.353Z",
+  "inputHash": "478459bcc374",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 15633,
+    "memoChars": 20923,
+    "baseline": "no-acts"
+  },
+  "summary": "O schemă utilă de împrumuturi pentru proiecte europene, cu garanții de recuperare, dar cu protecții insuficiente împotriva supraîndatorării și blocării serviciilor locale.",
   "good": [
     {
-      "text": "Primăriile pot lua bani pentru a termina proiectele europene 2014-2020 rămase neterminate, ca să nu fie obligate să returneze fondurile UE deja primite.",
-      "article": "art. 1 alin. (1) lit. a)",
+      "text": "Finanțează cofinanțarea și cheltuielile necesare finalizării proiectelor europene, inclusiv ale celor rămase nefuncționale; poate debloca investiții și reduce riscul restituirii fondurilor.",
+      "article": "art. 1 alin. (1) lit. a)–b)",
       "quote": "în vederea finalizării/operaționalizării și efectuării plăților, după caz, în cadrul proiectelor nefuncționale/nefinalizate derulate în cadrul programelor operaționale finanțate din fonduri externe nerambursabile în perioada de programare 2014 - 2020",
       "weight": 3
     },
     {
-      "text": "Împrumutul se dă doar cu avizul comisiei de autorizare și doar primăriilor care nu au restanțe la împrumuturile anterioare de acest tip.",
-      "article": "art. 1 alin. (11)",
-      "quote": "numai dacă la data depunerii documentației nu înregistrează restanțe la împrumuturile contractate anterior din venituri din privatizare",
-      "weight": 3
-    },
-    {
-      "text": "Banii pentru proiectele vechi se dau doar după ce Ministerul Fondurilor Europene confirmă că lucrările se fac și cât s-a decontat. Asta reduce riscul de împrumuturi fără acoperire.",
-      "article": "art. 1 alin. (1) lit. a)",
-      "quote": "pentru care Ministerul Investițiilor și Proiectelor Europene confirmă implementarea acestora în cadrul proiectelor, precum și valoarea decontată",
+      "text": "Cere avizul comisiei, lipsa restanțelor la împrumuturile din privatizare, cercetarea pieței și bugetarea datoriei; acestea introduc filtre utile pentru asumarea și rambursarea creditelor.",
+      "article": "art. 1 alin. (11), (15) și (17)",
+      "quote": "numai cu avizul Comisiei de autorizare a împrumuturilor locale",
       "weight": 2
     },
     {
-      "text": "Suma totală e limitată la 2 miliarde lei, iar banii vin din veniturile din privatizare aflate deja la Trezorerie, nu din împrumuturi noi ale statului.",
-      "article": "art. 1 alin. (1)",
-      "quote": "a unor împrumuturi din venituri din privatizare, înregistrate în contul curent general al Trezoreriei Statului, în limita sumei de 2.000.000 mii lei",
-      "weight": 2
-    },
-    {
-      "text": "Dobânda e mică (ROBOR plus 1-1,5%) și rămâne fixă până la final, așa că primăriile mici știu exact cât au de plătit.",
-      "article": "art. 1 alin. (2) lit. a)",
-      "quote": "rata dobânzii rezultată rămâne fixă pe toată durata de derulare a împrumutului",
-      "weight": 2
-    },
-    {
-      "text": "Consiliile locale sunt obligate să pună în buget ratele împrumutului. Asta previne restanțele.",
-      "article": "art. 1 alin. (15)",
-      "quote": "au obligația ca la elaborarea și aprobarea bugetelor locale să prevadă plata serviciului datoriei publice locale aferent împrumuturilor acordate de Ministerul Finanțelor",
-      "weight": 2
-    },
-    {
-      "text": "Chiar dacă primăria nu plătește ratele, salariile, asistenții persoanelor cu handicap, protecția copilului și centrele pentru adulți cu handicap rămân finanțate.",
+      "text": "La sistarea transferurilor, protejează salariile și prestațiile ori serviciile sociale enumerate, dacă veniturile proprii nu ajung; aceste plăți pot continua chiar când localitatea întârzie rambursarea.",
       "article": "art. 1 alin. (10)",
       "quote": "cu excepția plăților pentru achitarea drepturilor salariale și a contribuțiilor aferente, inclusiv a drepturilor cuvenite asistenților personali ai persoanelor cu handicap grav",
       "weight": 2
     },
     {
-      "text": "Municipiile, reședințele de județ, sectoarele și județele au plafoane individuale (20-35 milioane lei), așa că marile orașe nu pot lua tot fondul.",
-      "article": "art. 1 alin. (2) lit. e) pct. iii)-v)",
-      "quote": "30.000 mii lei pentru municipiile reședință de județ și pentru sectoarele municipiului București",
-      "weight": 1
+      "text": "Leagă banii de proiecte, cere confirmarea MIPE pentru proiectele vechi vizate și conturi distincte pentru asociații; autoritățile locale răspund pentru documente și folosirea banilor potrivit destinației.",
+      "article": "art. 1 alin. (1) lit. a), alin. (4)–(5) și (13)",
+      "quote": "Ministerul Investițiilor și Proiectelor Europene confirmă implementarea acestora în cadrul proiectelor, precum și valoarea decontată",
+      "weight": 2
     },
     {
-      "text": "Înainte să ceară bani, primăria trebuie să verifice dacă poate lua un credit de la bănci. Împrumutul de stat rămâne astfel o soluție de rezervă.",
-      "article": "art. 1 alin. (17)",
-      "quote": "fac demersurile necesare în vederea identificării posibilității și a condițiilor și termenilor aferenți contractării de împrumuturi din piața financiară",
-      "weight": 1
+      "text": "Limitează totalul împrumuturilor la 2 miliarde lei și stabilește plafoane individuale de 20–35 milioane lei pentru municipii, sectoare și județe; astfel restrânge expunerea Trezoreriei.",
+      "article": "art. 1 alin. (1) și alin. (2) lit. e) pct. iii)–v)",
+      "quote": "înregistrate în contul curent general al Trezoreriei Statului, în limita sumei de 2.000.000 mii lei",
+      "weight": 2
     },
     {
-      "text": "Împrumutul durează cel mult 5 ani și poate fi plătit mai devreme, parțial sau integral, fără să se prevadă penalități.",
-      "article": "art. 1 alin. (2) lit. b)",
-      "quote": "perioadă de rambursare: 1-5 ani, cu posibilitatea rambursării anticipate, parțial sau integral",
-      "weight": 1
+      "text": "Permite finanțarea și pentru instituțiile locale și asociațiile de dezvoltare intercomunitară, proporțional cu obligațiile autorității; sprijinul poate ajunge astfel și la investițiile comune mai multor localități.",
+      "article": "art. 1 alin. (1) și (4)–(5)",
+      "quote": "inclusiv pentru instituțiile publice finanțate integral din bugetul local, și pentru asociațiile de dezvoltare intercomunitară din care fac parte, proporțional cu obligațiile care le revin",
+      "weight": 2
     },
     {
-      "text": "Primăriile pot înlocui ulterior împrumutul de stat cu un credit bancar, dacă obțin condiții mai bune.",
-      "article": "art. 3",
-      "quote": "Împrumuturile contractate din venituri din privatizare de unitățile/subdiviziunile administrativ-teritoriale se pot refinanța prin împrumuturi contractate de la instituții de credit",
-      "weight": 1
+      "text": "Fixează dobânda și o calculează la soldul rămas; permite rambursarea anticipată și refinanțarea bancară, pentru costuri previzibile și posibilitatea obținerii unor condiții mai bune.",
+      "article": "art. 1 alin. (2) lit. a)–b) și alin. (6); art. 3",
+      "quote": "rata dobânzii rezultată rămâne fixă pe toată durata de derulare a împrumutului.",
+      "weight": 2
     },
     {
-      "text": "Banii dați asociațiilor intercomunitare trec prin conturi separate la Trezorerie și pot fi cheltuiți doar pe destinația împrumutului. Așa pot fi urmăriți.",
-      "article": "art. 1 alin. (5)",
-      "quote": "în conturile distincte deschise la Trezoreria Statului pe seama asociațiilor de dezvoltare intercomunitară, nepurtătoare de dobândă, care efectuează plăți pe destinația pentru care a fost contractat împrumutul",
-      "weight": 1
+      "text": "Ratele refac veniturile din privatizare, iar dobânzile ajung la Trezorerie; dobânzile de întârziere și ordinea de stingere a obligațiilor susțin recuperarea banilor publici.",
+      "article": "art. 1 alin. (6), (8)–(9)",
+      "quote": "iar cu sumele rambursate se reîntregesc veniturile din privatizare. Dobânda aferentă se face venit la bugetul Trezoreriei Statului",
+      "weight": 2
     },
     {
-      "text": "Ratele rambursate se întorc în fondul din privatizare, deci banii statului se recuperează.",
-      "article": "art. 1 alin. (6)",
-      "quote": "iar cu sumele rambursate se reîntregesc veniturile din privatizare",
-      "weight": 1
-    },
-    {
-      "text": "Banii plătiți în plus de primării nu se pierd: rămân pentru rata următoare sau se returnează la final.",
-      "article": "art. 1 alin. (9), art. 2",
-      "quote": "Pentru împrumuturile rambursate integral, sumele rămase în conturi se restituie de Ministerul Finanțelor în conturile indicate de titulari",
-      "weight": 1
-    },
-    {
-      "text": "Ministerul are doar 15 zile ca să emită regulile de aplicare. Mecanismul poate porni repede.",
-      "article": "art. 1 alin. (16)",
-      "quote": "se aprobă prin ordinul ministrului finanțelor, în termen de 15 zile de la data intrării în vigoare a prezentei ordonanțe de urgență",
+      "text": "Obligă la restituirea surplusurilor după rambursarea integrală și a sumelor virate în plus în contul prevăzut la art. 2; protejează banii locali plătiți peste obligațiile datorate.",
+      "article": "art. 1 alin. (9); art. 2",
+      "quote": "Pentru împrumuturile rambursate integral, sumele rămase în conturi se restituie de Ministerul Finanțelor în conturile indicate de titulari.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Împrumuturile nu intră în limita legală de îndatorare a primăriilor și nici în plafoanele din cadrul fiscal pe 2026. Și primăriile deja foarte îndatorate se pot împrumuta.",
-      "article": "art. 1 alin. (1) și alin. (2) lit. c)-d)",
-      "quote": "limita de îndatorare: prin derogare de la prevederile art. 63 alin. (4) din Legea nr. 273/2006",
+      "text": "Comunele și orașele nu au plafon individual și beneficiază de derogarea privind îndatorarea; fără un test expres al capacității de plată, pot concentra plafonul comun sau asuma datorii greu de rambursat.",
+      "article": "art. 1 alin. (1) și alin. (2) lit. c)–e)",
+      "quote": "i) fără limită maximă pentru comune;\n\nii) fără limită maximă pentru orașe;",
       "weight": 3
     },
     {
-      "text": "Comunele și orașele nu au niciun plafon individual. O singură comună poate lua mai mult decât un municipiu sau un județ, peste ce poate rambursa.",
-      "article": "art. 1 alin. (2) lit. e) pct. i)-ii)",
-      "quote": "fără limită maximă pentru comune; ii) fără limită maximă pentru orașe",
-      "weight": 3
-    },
-    {
-      "text": "Legea nu spune cum se împart cei 2 miliarde dacă cererile depășesc suma și nu cere publicarea listei de beneficiari. Totul e lăsat unui ordin de ministru.",
-      "article": "art. 1 alin. (12) și (16)",
-      "quote": "Mecanismul de acordare și derulare a împrumuturilor acordate unităților/subdiviziunilor administrativ-teritoriale conform prevederilor prezentului articol",
-      "weight": 3
-    },
-    {
-      "text": "La o singură rată întârziată se opresc banii de la stat pentru buget. Sunt protejate doar salariile și unele plăți sociale, iar celelalte servicii locale și furnizorii pot rămâne neplătiți.",
+      "text": "La neplată, sistarea transferurilor fiscale poate afecta salubritatea, iluminatul sau alte servicii neprotejate de excepții; nu există termen de remediere ori regulă expresă de reluare a transferurilor.",
       "article": "art. 1 alin. (10)",
       "quote": "sistează alimentarea, atât cu cote defalcate din impozitul pe venit, cât și cu sume defalcate din unele venituri ale bugetului de stat pentru echilibrarea bugetelor locale",
+      "weight": 3
+    },
+    {
+      "text": "Nu stabilește priorități între solicitanți când cererile depășesc plafonul; mecanismul și documentele sunt lăsate ordinului ministrului, ceea ce poate face repartizarea imprevizibilă sau discreționară.",
+      "article": "art. 1 alin. (1), (12) și (16)",
+      "quote": "se aprobă prin ordinul ministrului finanțelor, în termen de 15 zile de la data intrării în vigoare a prezentei ordonanțe de urgență.",
       "weight": 2
     },
     {
-      "text": "Ratele încep chiar din trimestrul următor, fără perioadă de grație, deși proiectele finanțate nu aduc încă bani. Primăriile mici pot rămâne rapid fără lichidități.",
-      "article": "art. 1 alin. (6)",
-      "quote": "se efectuează în tranșe trimestriale egale, începând cu trimestrul următor acordării acestora",
+      "text": "Permite împrumuturi de până la 2 miliarde lei fără estimări financiare în expunere privind lichiditatea Trezoreriei, riscul de neplată și povara pentru bugetele locale; costurile și riscurile nu sunt cuantificate.",
+      "article": "art. 1 alin. (1); expunerea de motive, secțiunea a 4-a",
+      "quote": "contractarea, în anii 2026-2027, a unor împrumuturi din venituri din privatizare, înregistrate în contul curent general al Trezoreriei Statului, în limita sumei de 2.000.000 mii lei",
       "weight": 2
     },
     {
-      "text": "A doua destinație (cofinanțarea oricărui proiect european) e formulată larg și vag („după caz”). Nu e limitată la proiectele blocate și nu cere o confirmare similară.",
-      "article": "art. 1 alin. (1) lit. b)",
-      "quote": "asigurarea cofinanțării proiectelor finanțate din fonduri externe nerambursabile de la Uniunea Europeană sau de la donatori europei în cadrul programelor interguvernamentale după caz",
+      "text": "Rambursarea începe în trimestrul următor și durează cel mult cinci ani; dobânzile de întârziere se plătesc înaintea capitalului, putând întârzia reducerea datoriei localităților cu resurse puține.",
+      "article": "art. 1 alin. (2) lit. b), alin. (6), (8)–(9)",
+      "quote": "Obligațiile de plată se sting în următoarea ordine: dobânzile calculate pentru fiecare zi de întârziere, dobânzile și ratele de capital.",
       "weight": 2
     },
     {
-      "text": "Cererile se pot depune până la 31 decembrie 2026 și banii se pot da și în 2027. Proiectele 2014-2020 trebuie însă operaționale până la sfârșitul lui 2026, deci banii pot veni prea târziu.",
-      "article": "art. 1 alin. (1) și alin. (3)",
-      "quote": "până cel târziu la data de 31 decembrie 2026, contractarea, în anii 2026-2027, a unor împrumuturi din venituri din privatizare",
+      "text": "Permite plata cheltuielilor neeligibile de la lit. b) fără delimitare proprie ori confirmarea MIPE cerută la lit. a); nu precizează dacă pot fi acoperite și corecții financiare pentru nereguli.",
+      "article": "art. 1 alin. (1) lit. a)–b)",
+      "quote": "în cadrul programelor interguvernamentale după caz, inclusiv pentru asigurarea finanțării cheltuielilor neeligibile",
       "weight": 2
     },
     {
-      "text": "Articolul despre refinanțare e trunchiat și amestecat, așa că nu se înțelege în ce condiții se poate refinanța împrumutul.",
-      "article": "art. 3",
-      "quote": "se pot refinanța prin împrumuturi contractate de la instituții de credit, în condițiile prevăzute. La art. 61 – 63 din Legea nr. 273/2006",
+      "text": "Permite contractarea și în 2027, deși motivarea indică 31 decembrie 2026 ca termen de finalizare pentru proiectele vechi; fără sincronizarea finanțării, banii pot ajunge prea târziu pentru salvarea acestora.",
+      "article": "art. 1 alin. (1) și (3); expunerea de motive, secțiunea 2.2",
+      "quote": "contractarea, în anii 2026-2027, a unor împrumuturi din venituri din privatizare",
       "weight": 2
     },
     {
-      "text": "Textul e redactat neglijent: lit. b) se contopește cu alin. (2), are greșeli („donatori europei”) și formulări neterminate. Asta lasă loc de interpretări.",
-      "article": "art. 1 alin. (1) lit. b) și alin. (2)",
-      "quote": "inclusiv pentru asigurarea finanțării cheltuielilor neeligibile (2) Împrumuturile prevăzute la alin. (1) se acordă în următoarele condiții",
-      "weight": 1
-    },
-    {
-      "text": "Ordonanța derogă și de la art. 61 alin. (1) și art. 63 alin. (4^1) din legea finanțelor locale, fără să explice ce reguli de contractare se înlătură.",
+      "text": "Derogă și de la alte prevederi privind plafoanele, fără să le identifice; autoritățile și auditorii pot interpreta diferit ce limite legale mai rămân aplicabile.",
       "article": "art. 1 alin. (1)",
-      "quote": "Prin derogare de la prevederile art. 61 alin. (1) și art. 63 alin.(4) și (4^1) din Legea nr.273/2006 privind finanțele publice locale",
+      "quote": "precum și alte prevederi referitoare la plafoanele privind finanțările rambursabile, care pot fi contractate de către unitățile/subdiviziunile administrativ-teritoriale",
+      "weight": 2
+    },
+    {
+      "text": "Cere cercetarea pieței înaintea solicitării, dar nu definește demersurile sau dovezile suficiente; autoritățile și auditorii pot aplica standarde diferite, provocând întârzieri și răspundere incertă.",
+      "article": "art. 1 alin. (17)",
+      "quote": "fac demersurile necesare în vederea identificării posibilității și a condițiilor și termenilor aferenți contractării de împrumuturi din piața financiară",
+      "weight": 2
+    },
+    {
+      "text": "La scadența de exact trei ani, marjele de 1 și 1,5 puncte procentuale se suprapun; aceeași durată poate primi două dobânzi diferite, cu efect direct asupra costului creditului.",
+      "article": "art. 1 alin. (2) lit. a) pct. i)–ii)",
+      "quote": "1 punct procentual pentru scadențe de până la 3 ani, inclusiv;\n\nii) 1,5 puncte procentuale pentru scadențe între 3 și 5 ani, inclusiv;",
+      "weight": 2
+    },
+    {
+      "text": "Motivarea exclude municipiile reședință de județ, dar legea le acordă până la 30 milioane lei; extinderea nu este explicată și poate schimba repartizarea banilor disponibili localităților mici.",
+      "article": "art. 1 alin. (2) lit. e) pct. iv); expunerea de motive, secțiunea 2.3",
+      "quote": "30.000 mii lei pentru municipiile reședință de județ și pentru sectoarele municipiului București;",
       "weight": 1
     },
     {
-      "text": "Toată răspunderea pentru documente și oportunitate cade pe primării. Ministerul și comisia care avizează nu răspund de nimic, deși aprobă împrumuturi fără limite.",
-      "article": "art. 1 alin. (13) și (17)",
-      "quote": "Responsabilitatea cu privire la oportunitatea contractării de împrumuturi conform dispozițiilor alin. (1) revine în totalitate autorităților administrației publice locale",
+      "text": "Art. 3 lasă neterminată trimiterea la regulile refinanțării, iar art. 1 alin. (1) lit. b) nu este încheiat înaintea alin. (2); redactarea trebuie completată pentru aplicare unitară.",
+      "article": "art. 1 alin. (1) lit. b); art. 3",
+      "quote": "în condițiile prevăzute. La art. 61 – 63 din Legea nr. 273/2006, cu modificările și completările",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Introducerea unui plafon individual pentru comune și orașe legat de capacitatea lor de plată, păstrarea unei limite de îndatorare și stabilirea în lege a criteriilor de alocare, cu publicarea listei beneficiarilor.",
+    "text": "Introduceți plafoane individuale și verificarea capacității de plată, iar sistarea transferurilor să protejeze serviciile esențiale și să înceteze după plată; rămân riscuri de alocare, fundamentare și claritate.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 2.8
+    "scoreAfter": 3.5
   },
   "quotes": {
-    "checked": 26,
-    "verified": 26
+    "checked": 21,
+    "verified": 21,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

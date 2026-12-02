@@ -1,132 +1,105 @@
 {
   "slug": "plx-643-2026",
   "billId": "Pl-x 643/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:05:45.690Z",
-  "inputHash": "88ad3dcaa521",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:05:18.730Z",
+  "inputHash": "fce915445328",
   "riskScore": 4,
-  "summary": "O lege de transparență utilă în principiu, slăbită de prevederi neclare privind sursa apei și tratamentele și de riscuri de conflict cu dreptul UE.",
+  "input": {
+    "textChars": 5108,
+    "memoChars": 6420,
+    "baseline": "no-acts"
+  },
+  "summary": "Un proiect util pentru informarea consumatorilor, dar cu mai multe probleme privind originea apei, declararea tratamentelor și aplicarea sancțiunilor.",
   "good": [
     {
-      "text": "Categoria apei (de izvor sau de masă) trebuie scrisă pe fața ambalajului, lângă marcă. Cumpărătorul vede imediat ce fel de apă ia și poate compara produsele mai ușor.",
-      "article": "art. 4 alin. (1)-(2)",
+      "text": "Categoria apei trebuie afișată vizibil lângă marca produsului, iar prezentarea și publicitatea nu pot induce în eroare; consumatorul poate distinge mai ușor ce cumpără.",
+      "article": "art. 4",
       "quote": "Denumirea categoriei produsului se afișează în același câmp vizual cu denumirea comercială, cu respectarea cerințelor de lizibilitate prevăzute de Regulamentul (UE) nr. 1169/2011.",
       "weight": 3
     },
     {
-      "text": "Eticheta trebuie să arate localitatea din care e captată apa. Consumatorul află de unde vine apa, chiar dacă marca nu o spune.",
-      "article": "art. 5 alin. (1)",
-      "quote": "Eticheta produsului cuprinde obligatoriu denumirea localității și a județului în care este situată sursa de captare utilizată pentru fabricarea produsului.",
-      "weight": 3
-    },
-    {
-      "text": "Firmele au 12 luni să schimbe etichetele și pot vinde stocurile vechi până la 18 luni. Asta evită pierderi și risipă de produse.",
-      "article": "art. 10",
-      "quote": "Dispozițiile art. 4 - 6 se aplică după expirarea unui termen de 12 luni de la data intrării în vigoare a prezentei legi.",
+      "text": "Locul captării trebuie înscris pe etichetă și susținut prin documente; consumatorul primește o informație verificabilă despre proveniența apei.",
+      "article": "art. 5",
+      "quote": "Operatorul economic este obligat să poată demonstra exactitatea informației prevăzute la alin. (1) prin documentele și evidențele deținute.",
       "weight": 2
     },
     {
-      "text": "Amenda se stabilește după gravitate, durată, numărul de produse și prejudiciu. Asta reduce riscul de amenzi disproporționate pentru greșeli mărunte.",
-      "article": "art. 9 alin. (2)",
+      "text": "Firmele primesc 12 luni pentru adaptarea etichetelor, iar stocurile introduse anterior pot fi vândute până la limita de 18 luni; tranziția reduce pierderile și risipa de ambalaje.",
+      "article": "art. 10",
+      "quote": "Produsele introduse pe piață anterior datei prevăzute la alin. (1) pot fi comercializate până la epuizarea stocurilor, dar nu mai târziu de 18 luni de la data intrării în vigoare a prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Amenzile susțin respectarea etichetării, iar gravitatea, durata, numărul produselor și prejudiciul trebuie luate în calcul; aplicarea regimului general al contravențiilor oferă garanțiile procedurale comune.",
+      "article": "art. 8 și art. 9",
       "quote": "La individualizarea sancțiunii se au în vedere gravitatea faptei, durata acesteia, numărul produselor afectate și eventualul prejudiciu cauzat consumatorilor.",
       "weight": 2
     },
     {
-      "text": "Se aplică regulile generale ale contravențiilor, deci firmele pot contesta amenda în instanță și pot primi și doar avertisment.",
-      "article": "art. 9 alin. (4)",
-      "quote": "Dispozițiile Ordonanței Guvernului nr. 2/2001 privind regimul juridic al contravențiilor, aprobată cu modificări și completări prin Legea nr. 180/2002",
-      "weight": 1
+      "text": "Omiterea tratamentelor care trebuie declarate poate fi amendată; obligația de informare primește un mecanism concret de control.",
+      "article": "art. 6 alin. (1), art. 8 lit. c) și art. 9 alin. (1) lit. c)",
+      "quote": "În cazul în care asupra apei au fost aplicate tratamente care, potrivit legislației aplicabile, trebuie declarate consumatorilor, acestea se menționează pe etichetă.",
+      "weight": 2
     },
     {
-      "text": "Apa minerală naturală rămâne explicit în afara legii, deci regulile ei stricte existente nu sunt dublate sau încurcate.",
+      "text": "Controlul și sancționarea revin ANPC, o autoritate existentă; responsabilitatea instituțională este identificată fără înființarea unei structuri noi.",
+      "article": "art. 7 și art. 9 alin. (3)",
+      "quote": "Constatarea contravențiilor și aplicarea sancțiunilor se realizează de către personalul împuternicit al Autorității Naționale pentru Protecția Consumatorilor.",
+      "weight": 2
+    },
+    {
+      "text": "Regimul special al apelor minerale naturale este păstrat expres, ceea ce protejează cerințele existente pentru această categorie.",
       "article": "art. 2 alin. (4)",
       "quote": "Prezenta lege nu aduce atingere regimului juridic aplicabil apelor minerale naturale, stabilit prin legislația Uniunii Europene și prin legislația națională.",
-      "weight": 1
-    },
-    {
-      "text": "Controlul îl face Protecția Consumatorilor, o instituție care există deja. Nu se creează structuri noi și nu apar costuri bugetare noi.",
-      "article": "art. 7",
-      "quote": "Controlul respectării prevederilor și constatarea contravențiilor prezentei legi se realizează de către personalul împuternicit al Autorității Naționale pentru Protecția Consumatorilor",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea cere județul sursei și pentru apa importată, unde nu există județe. Nu spune ce se scrie la apa din mai multe surse sau din rețeaua publică, deși greșeala se amendează.",
-      "article": "art. 5 alin. (1) raportat la art. 2 alin. (2)",
-      "quote": "Prezenta lege se aplică produselor comercializate pe territoriul României, indiferent de statul membru sau de țara terță de proveniență.",
+      "text": "Originea obligatorie pentru produse UE nu este justificată prin legătura dintre calități și origine și interesul majorității consumatorilor; notificarea europeană rămâne de analizat, cu risc de incompatibilitate sau neaplicare.",
+      "article": "art. 2 alin. (2)–(3), art. 5 și expunerea de motive",
+      "quote": "în vederea protecției consumatorilor și a prevenirii practicilor susceptibile să inducă în eroare, în condițiile art. 39 din Regulamentul (UE) nr. 1169/2011.",
       "weight": 3
     },
     {
-      "text": "Se amendează cu 5.000-15.000 lei nedeclararea tratamentelor cerute de „legislația aplicabilă”, fără să spună care lege. Firma nu știe sigur ce riscă, iar amenda poate dubla sancțiuni existente.",
-      "article": "art. 6 alin. (1), art. 8 lit. c), art. 9 alin. (1) lit. c)",
-      "quote": "În cazul în care asupra apei au fost aplicate tratamente care, potrivit legislației aplicabile, trebuie declarate consumatorilor",
+      "text": "Localitatea și județul sursei sunt obligatorii, fără reguli pentru străinătate, rețele publice ori surse multiple; firmele riscă interpretări diferite și amenzi de 10.000–25.000 lei.",
+      "article": "art. 2 alin. (2), art. 5, art. 8 lit. b) și art. 9 alin. (1) lit. b)",
+      "quote": "Eticheta produsului cuprinde obligatoriu denumirea localității și a județului în care este situată sursa de captare utilizată pentru fabricarea produsului.",
       "weight": 3
     },
     {
-      "text": "Reguli naționale obligatorii de origine pentru produse din alte state UE cer notificare la Comisia Europeană și dovezi că origina contează pentru consumatori. Expunerea doar promite o analiză.",
-      "article": "art. 2 alin. (2)-(3)",
-      "quote": "Prezenta lege stabilește cerințe naționale suplimentare privind informarea consumatorilor referitoare la originea apei și la tratamentele aplicate acesteia",
-      "weight": 3
-    },
-    {
-      "text": "Apa de izvor și apa de masă sunt definite ca produsele „vândute sub această denumire”. Definiția e circulară: o apă de același tip, vândută sub alt nume, poate scăpa de lege.",
-      "article": "art. 3 alin. (2) lit. a)-b)",
-      "quote": "apă de izvor – produs alimentar comercializat sub această denumire",
-      "weight": 2
-    },
-    {
-      "text": "Legea exclude doar apa minerală și trimite vag la alte acte. Nu se corelează cu regulile existente pentru apa de izvor (Directiva 2009/54/CE, HG 1020/2005), care cer deja indicarea sursei.",
-      "article": "art. 2 alin. (4), art. 3 alin. (1)",
-      "quote": "Termenii și expresiile utilizate în prezenta lege au semnificațiile prevăzute de Regulamentul (UE) nr. 1169/2011, Regulamentul (CE) nr. 178/2002 și de legislația națională aplicabilă apei destinate consumului uman.",
-      "weight": 2
-    },
-    {
-      "text": "Mențiunea „fără tratamente” e permisă deși apa poate fi filtrată legal. Eticheta poate induce chiar ea în eroare și poate intra în conflict cu regula UE care interzice lăudarea unor trăsături comune.",
+      "text": "Mențiunea despre lipsa tratamentelor poate face o apă tratată să pară netratată: condiția verifică doar absența tratamentelor care trebuie declarate, nu absența tuturor tratamentelor.",
       "article": "art. 6 alin. (2)",
-      "quote": "operatorul economic poate utiliza o mențiune corespunzătoare, clară și neechivocă privind lipsa tratamentelor aplicate",
+      "quote": "În cazul în care asupra apei nu au fost aplicate tratamente dintre cele prevăzute la alin. (1), operatorul economic poate utiliza o mențiune corespunzătoare, clară și neechivocă privind lipsa tratamentelor aplicate.",
       "weight": 2
     },
     {
-      "text": "Corectitudinea sursei se verifică după actele firmei însăși, nu după autorizațiile emise de stat. Controlul devine slab, iar firma își poate „dovedi” singură informația.",
-      "article": "art. 5 alin. (2)-(3)",
-      "quote": "Informația prevăzută la alin. (1) trebuie să fie conformă cu documentele deținute de operatorul economic.",
+      "text": "Categoriile sunt definite prin denumirea sub care se vinde produsul, fără criterii tehnice sau trimiteri precise; aplicarea legii poate depinde de eticheta aleasă de firmă.",
+      "article": "art. 3 alin. (1)–(2) lit. a) și b)",
+      "quote": "apă de izvor – produs alimentar comercializat sub această denumire;",
       "weight": 2
     },
     {
-      "text": "Amenzile de 10.000-25.000 lei pentru informații „neconforme” despre sursă sunt mari, iar obligația din art. 5 e neclară. Asta lasă loc de sancțiuni arbitrare.",
-      "article": "art. 8 lit. b), art. 9 alin. (1) lit. b)",
-      "quote": "pentru faptă prevăzută la art. 8 lit. b), amendă de la 10.000 lei la 25.000 lei;",
+      "text": "Originea apei de izvor are deja reguli europene, iar declararea tratamentelor reia obligații existente; lipsa corelării cu regimul special și cu sancțiunile sale poate produce aplicări diferite și amenzi suprapuse.",
+      "article": "art. 2 alin. (4), art. 3 alin. (1), art. 5–6 și art. 8–9",
+      "quote": "tratamente care, potrivit legislației aplicabile, trebuie declarate consumatorilor, acestea se menționează pe etichetă.",
       "weight": 2
     },
     {
-      "text": "Interdicția de a induce în eroare repetă ce spune deja regula UE și nu are nicio sancțiune în art. 8. Prevederea rămâne doar declarativă.",
-      "article": "art. 4 alin. (3)",
-      "quote": "Prezentarea, etichetarea și publicitatea produselor reglementate de prezenta lege nu trebuie să inducă în eroare consumatorii cu privire la categoria produsului.",
-      "weight": 1
-    },
-    {
-      "text": "Competența Protecției Consumatorilor e scrisă de două ori. Legea nu prevede cooperarea cu autoritățile sanitare care dețin datele despre surse, deși controlul depinde de ele.",
-      "article": "art. 7, art. 9 alin. (3)",
-      "quote": "Constatarea contravențiilor și aplicarea sancțiunilor se realizează de către personalul împuternicit al Autorității Naționale pentru Protecția Consumatorilor.",
-      "weight": 1
+      "text": "Deși definește operatorul responsabil de informații, legea nu atribuie expres contravențiile acestuia și nu delimitează răspunderea comerciantului; controalele pot trata diferit aceeași situație.",
+      "article": "art. 3 alin. (2) lit. c), art. 4, art. 6 alin. (1) și art. 8–9",
+      "quote": "operator economic – operatorul din sectorul alimentar responsabil pentru informațiile referitoare la produs, potrivit Regulamentului (UE) nr. 1169/2011.",
+      "weight": 2
     }
   ],
-  "fix": {
-    "text": "Art. 5 ar trebui să permită țara sau regiunea la importuri, să reglementeze sursele multiple și rețeaua și să verifice după autorizații; art. 6 ar trebui să numească actele și să interzică „fără tratamente” dacă apa e filtrată.",
-    "removes": [
-      0,
-      1,
-      5,
-      6,
-      7
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 17,
-    "verified": 17
+    "checked": 13,
+    "verified": 13,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

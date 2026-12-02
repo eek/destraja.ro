@@ -1,117 +1,98 @@
 {
   "slug": "plx-557-2026",
   "billId": "PL-x 557/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:59:35.341Z",
-  "inputHash": "7db6634659e8",
-  "riskScore": 3,
-  "summary": "O lege bună și utilă pentru asistenții personali și primării, cu scăpări de redactare reparabile, mai ales la transferul de clădiri și la data din art. 51.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:34:37.654Z",
+  "inputHash": "e30846597c0a",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 4046,
+    "memoChars": 8936,
+    "baseline": {
+      "file": "data/baseline/plx-557-2026.json",
+      "key": "483c94793b7e6d3d",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect cu scop social util pentru persoanele cu handicap și primării, dar slăbit de lipsa sursei de finanțare și de reguli vagi pentru transferul imobilelor.",
   "good": [
     {
-      "text": "Statul trebuie să dea primăriilor exact 90% din banii pentru salariile asistenților personali, nu „cel mult” 90%. Primăriile pot face bugete previzibile și plata e mai sigură.",
-      "article": "art. I pct. 1 (art. 40 alin. (1) din Legea nr. 448/2006)",
+      "text": "Obligă statul să acopere exact 90% din salariile asistenților personali și din măsurile de protecție, eliminând actualul plafon „cel mult 90%” care permitea subfinanțarea primăriilor.",
+      "article": "art. I pct. 1 și 2",
       "quote": "Sumele se asigură în procent de 90% de la bugetul de stat, din sumele defalcate din taxa pe valoare adăugată, în baza numărului de beneficiari comunicat de unitățile administrative-teritoriale.",
+      "lawQuote": "Sumele se asigură în proporție de cel mult 90% de la bugetul de stat, din sume defalcate din taxa pe valoarea adăugată, în baza numărului de beneficiari comunicat de unitățile administrativ-teritoriale.",
       "weight": 3
     },
     {
-      "text": "Și pentru centrele, serviciile și celelalte sume pentru persoanele cu handicap, statul trebuie să dea o cotă fixă de 90%. Se reduc diferențele dintre județe și sumele tăiate arbitrar.",
-      "article": "art. I pct. 2 (art. 51 alin. (10) și (12) din Legea nr. 448/2006)",
-      "quote": "din sume defalcate din taxa pe valoare adăugată alocate cu această destinație, în procent de 90% din necesarul stabilit anual de Ministerul Muncii și Solidarității Sociale",
-      "weight": 3
-    },
-    {
-      "text": "Salariile asistenților personali nu mai plătesc impozit pe venit. Câștigul net crește puțin, ceea ce poate ajuta la păstrarea oamenilor într-o meserie prost plătită.",
-      "article": "art. II (art. 60 din Codul fiscal)",
+      "text": "Scutește de impozitul pe venit salariile asistenților personali ai persoanelor cu handicap, crescându-le venitul net și ajutând la acoperirea lipsei de personal în îngrijire.",
+      "article": "art. II",
       "quote": "persoanele fizice, pentru veniturile realizate din salarii, ca urmare a desfășurării activității de asistent personal al persoanei cu handicap.",
+      "weight": 3
+    },
+    {
+      "text": "Permite primăriilor să ceară imobile de la stat și să le modernizeze prin programe naționale sau fonduri europene pentru a crea locuințe protejate destinate adulților cu handicap.",
+      "article": "art. IV",
+      "quote": "Autoritățile administrației publice locale reabilitează, modernizează și dotează imobilele prevăzute la alin.(1) din fonduri proprii, prin programele de finanțare de la Ministerul Dezvoltării, Lucrărilor Publice și Administrației și/sau din fonduri externe nerambursabile.",
       "weight": 2
     },
     {
-      "text": "Primăriile pot cere de la stat clădiri pe care să le transforme în locuințe protejate. Asta ajută persoanele cu handicap să iasă din instituții și să trăiască în comunitate.",
-      "article": "art. IV alin. (1)",
-      "quote": "asigură transferul imobilelor care pot fi transformate în locuințe protejate pentru persoane adulte cu handicap.",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul are un termen clar, de 60 de zile, ca să-și actualizeze normele de aplicare. Astfel, legea nu rămâne blocată fără regulile practice necesare.",
+      "text": "Stabilește un termen ferm de 60 de zile pentru ca Guvernul să actualizeze normele de aplicare ale Legii 448/2006 în acord cu modificările adoptate.",
       "article": "art. V",
-      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, la propunerea Ministerului Muncii, Familiei, Tineretului și Solidarității Sociale, Guvernul va actualiza",
+      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, la propunerea Ministerului Muncii, Familiei, Tineretului și Solidarității Sociale, Guvernul va actualiza în mod corespunzător Hotărârea Guvernului nr.268/2007",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu se spune dacă statul dă clădirile în proprietate sau doar în folosință. Nu se spune nici cine alege clădirile, după ce criterii și după ce procedură. Bunurile publice pot fi date fără reguli clare.",
+      "text": "Obligă Guvernul să transfere imobile primăriilor fără a stabili ce bunuri intră, titlul juridic, procedura legală, termenul de amenajare sau sancțiunea dacă primăria le schimbă destinația.",
       "article": "art. IV alin. (1)",
-      "quote": "Guvernul, la propunerea Ministerul Dezvoltării, Lucrărilor Publice și Administrației, asigură transferul imobilelor care pot fi transformate în locuințe protejate",
+      "quote": "la solicitarea autorităților administrației publice locale, Guvernul, la propunerea Ministerul Dezvoltării, Lucrărilor Publice și Administrației, asigură transferul imobilelor care pot fi transformate în locuințe protejate pentru persoane adulte cu handicap.",
       "weight": 3
     },
     {
-      "text": "Procentul de 90% e fix, dar se aplică la un necesar pe care ministerul îl stabilește singur în fiecare an. Dacă necesarul e calculat prea mic, banii reali tot nu ajung.",
-      "article": "art. I pct. 2 (art. 51 alin. (10) și (12))",
-      "quote": "în procent de 90% din necesarul stabilit anual de Ministerul Muncii și Solidarității Sociale la elaborarea bugetului de stat, în baza standardelor de cost",
+      "text": "Transformă plafonul flexibil „cel mult 90%” într-o obligație fixă de 90% și reduce veniturile din impozitul pe salariu fără a calcula impactul bugetar și fără a indica sursa de finanțare cerută de Constituție.",
+      "article": "art. I și art. II",
+      "quote": "din sume defalcate din taxa pe valoare adăugată alocate cu această destinație, în procent de 90% din necesarul stabilit anual de Ministerul Muncii și Solidarității Sociale la elaborarea bugetului de stat",
+      "lawQuote": "din sume defalcate din taxa pe valoarea adăugată alocate cu această destinație, în proporție de cel mult 90% din necesarul stabilit anual de Ministerul Muncii și Solidarității Sociale la elaborarea bugetului de stat",
+      "weight": 3
+    },
+    {
+      "text": "Menționează doar „veniturile realizate din salarii”, omițând veniturile asimilate salariilor din Codul fiscal, și nu clarifică dacă scutirea acoperă și asistenții personali profesioniști, lăsând loc de interpretări la ANAF.",
+      "article": "art. II",
+      "quote": "persoanele fizice, pentru veniturile realizate din salarii, ca urmare a desfășurării activității de asistent personal al persoanei cu handicap.",
+      "lawQuote": "persoanele fizice, pentru veniturile realizate din salarii și asimilate salariilor prevăzute la art. 76 alin. (1)-(3), ca urmare a desfășurării activității de cercetare-dezvoltare și inovare",
       "weight": 2
     },
     {
-      "text": "Textul păstrează data de 1 ianuarie 2026, deși legea intră în vigoare mult mai târziu. Nu e clar dacă procentul fix se aplică și lunilor trecute, deci pot apărea cereri de diferențe.",
-      "article": "art. I pct. 2 (art. 51 alin. (12))",
-      "quote": "Începând cu data de 1 ianuarie 2026, finanțarea sumelor prevăzute la art.47 se asigură de la bugetul de stat, prin bugetul direcțiilor generale",
-      "weight": 2
-    },
-    {
-      "text": "În textul disponibil nu apare cât costă bugetul de stat cota fixă și scutirea de impozit, nici de unde vin banii. Constituția cere ca orice cheltuială nouă să aibă o sursă de finanțare.",
-      "article": "art. I și art. II (expunerea de motive)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Scutirea de impozit intră în vigoare după 30 de zile. Codul fiscal cere cel puțin 6 luni, iar legea nu prevede nicio excepție. Nu se spune nici din ce lună de salariu se aplică scutirea.",
+      "text": "Pune în aplicare scutirea fiscală și noile cote bugetare în doar 30 de zile, fără derogare de la art. 4 din Codul fiscal, care cere minim 6 luni și aplicare de la 1 ianuarie al anului următor.",
       "article": "art. III",
       "quote": "Prezenta lege intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 2
     },
     {
-      "text": "Renovarea clădirilor cade tot în sarcina primăriilor sau a unor programe nesigure. Expunerea promitea finanțare de la Guvern, dar textul nu garantează niciun ban.",
-      "article": "art. IV alin. (2)",
-      "quote": "Autoritățile administrației publice locale reabilitează, modernizează și dotează imobilele prevăzute la alin.(1) din fonduri proprii",
-      "weight": 2
-    },
-    {
-      "text": "Nu e clar dacă scutirea îi include și pe asistenții personali profesioniști, care au alt statut. Fără precizare, vor apărea aplicări diferite de la caz la caz.",
-      "article": "art. II",
-      "quote": "ca urmare a desfășurării activității de asistent personal al persoanei cu handicap.",
-      "weight": 1
-    },
-    {
-      "text": "Proiectul introduce un „nou pct. 2” în art. 60 din Codul fiscal, deși acel număr există deja. Numerotarea corectă ar fi pct. 1^1, altfel apare confuzie în text.",
-      "article": "art. II",
-      "quote": "după punctul 1 se introduce un nou punct, pct.2, cu următorul cuprins",
-      "weight": 1
-    },
-    {
-      "text": "Proiectul folosește două denumiri diferite pentru Ministerul Muncii în articole diferite. Asta poate crea neclarități despre cine are obligația să acționeze.",
-      "article": "art. V (comparat cu art. I pct. 2)",
-      "quote": "la propunerea Ministerului Muncii, Familiei, Tineretului și Solidarității Sociale, Guvernul va actualiza în mod corespunzător Hotărârea Guvernului nr.268/2007",
-      "weight": 1
-    },
-    {
-      "text": "Expunerea de motive vorbește de art. 51 alin. (11), dar textul modifică alin. (12). Nepotrivirea arată o redactare neatentă.",
-      "article": "art. I pct. 2 (față de expunerea de motive)",
-      "quote": null,
+      "text": "Introduce scutirea pe pct. 2 al art. 60 din Codul fiscal, deși acesta e abrogat din 2025 (contrar Legii 24/2000), păstrează vechea denumire a Ministerului Muncii și conține greșeli gramaticale.",
+      "article": "titlu, art. I, art. II și art. IV",
+      "quote": "cu modificările și completările ulterioare, după punctul 1 se introduce un nou punct, pct.2, cu următorul cuprins:",
+      "lawQuote": "Punctul 2., Articolul 60, Capitolul I, Titlul IV a fost abrogat de Punctul 7., Articolul LXIV din ORDONANȚA DE URGENȚĂ nr. 156 din 30 decembrie 2024",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. IV trebuie să spună că imobilele din domeniul statului se dau în administrare, prin hotărâre de Guvern, după procedura din Codul administrativ. Data de 1 ianuarie 2026 trebuie scoasă sau înlocuită cu data intrării în vigoare.",
+    "text": "Să fie eliminat sau rescris art. IV cu procedură clară și interdicție de schimbare a destinației, iar pentru art. I și II să fie stabilită sursa de finanțare.",
     "removes": [
       0,
-      2
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

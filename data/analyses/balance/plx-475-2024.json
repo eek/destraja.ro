@@ -1,0 +1,85 @@
+{
+  "slug": "plx-475-2024",
+  "billId": "PL-x 475/2024",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:33:02.597Z",
+  "inputHash": "3e9bb5bc06f1",
+  "riskScore": 3,
+  "input": {
+    "textChars": 2078,
+    "memoChars": 5086,
+    "baseline": {
+      "file": "data/baseline/plx-475-2024.json",
+      "key": "6af6eb99d2114b75",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O facilitate utilă pentru pensionari, compromisă de modificarea unei legi abrogate și de trimiterea la reguli pentru anul 2024.",
+  "good": [
+    {
+      "text": "Permite depunerea cererilor și ridicarea biletelor la primăria de domiciliu, unde există convenții, reducând deplasările. Facilitează accesul la biletele existente, fără să creeze un drept nou la acestea.",
+      "article": "art. I pct. 1, art. 124 alin. (2) și (3) propuse",
+      "quote": "cu ajutorul caselor territoriale de pensii și al autorităților administrației publice locale/primăria de domiciliu a beneficiarului.",
+      "lawQuote": "Numărul biletelor de odihnă, al biletelor de tratament balnear, inclusiv cele care se acordă gratuit categoriilor de persoane beneficiare ale prevederilor unor legi cu caracter reparatoriu",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Completează Legea nr. 263/2010, abrogată de Legea nr. 360/2023 de la 1 septembrie 2024. Intervenția nu poate introduce facilitatea în cadrul legal actual al pensiilor.",
+      "article": "art. I",
+      "quote": "Legea nr.263/2010 privind sistemul unitar de pensii publice, publicată în Monitorul Oficial al României, Partea I, nr.852 din 20 decembrie 2010",
+      "weight": 3
+    },
+    {
+      "text": "Cere modificarea în 30 de zile a unei hotărâri pentru 2024, fără să asigure aplicarea în anii următori. Hotărârea privește tratamentul balnear, iar proiectul include și bilete de odihnă.",
+      "article": "art. II",
+      "quote": "Hotărârii de Guvern nr.51/2024 privind acordarea prestațiilor sub forma biletelor de tratament balnear, pentru anul 2024",
+      "weight": 2
+    },
+    {
+      "text": "Accesul prin primării depinde de convenții pe care nimeni nu este obligat să le încheie, fără termen sau resurse prevăzute pentru aplicare. Facilitatea poate rămâne indisponibilă în unele localități.",
+      "article": "art. I pct. 1, art. 124 alin. (2) și (3) propuse",
+      "quote": "Aceasta se va face în baza unor convenții încheiate între autoritățile locale și Casa Națională de Pensii Publice, prin casele territoriale de pensii",
+      "weight": 2
+    },
+    {
+      "text": "Nu delimitează clar semnatarii convențiilor și sarcinile CNPP, caselor teritoriale și autorităților locale. Condiționarea eliberării de convenții poate fi interpretată ca afectând și circuitul existent.",
+      "article": "art. I pct. 1, art. 124 alin. (2) și (3) propuse",
+      "quote": "Acest lucru va fi posibil în baza unor convenții încheiate între aceste instituții și Casa Națională de Pensii Publice, precum și casele territoriale de pensii, special pentru acest scop.",
+      "lawQuote": "precum și modul de acordare, de distribuire și de decontare a acestora se stabilesc prin hotărâre a Guvernului.",
+      "weight": 2
+    },
+    {
+      "text": "Extinde preluarea cererilor la primării fără să delimiteze responsabilitățile privind datele personale. Dacă sunt prelucrate și date medicale, neclaritatea este mai sensibilă; obligațiile GDPR rămân aplicabile.",
+      "article": "art. I pct. 1, art. 124 alin. (2) și (3) propuse",
+      "quote": "Cererile pentru obținerea biletelor de odihnă și a biletelor de tratament vor putea fi depuse de către potențialii beneficiari",
+      "weight": 1
+    },
+    {
+      "text": "Trimite la un alin. (1) nenumerotat în articolul existent și repetă forma greșită „territoriale”. Numerotarea și ortografia trebuie corelate pentru un text clar.",
+      "article": "art. I pct. 1",
+      "quote": "La articolul 124, după alineatul (1) se introduc două noi alineate, alineatul (2) și (3), cu următorul cuprins:",
+      "lawQuote": "Numărul biletelor de odihnă, al biletelor de tratament balnear, inclusiv cele care se acordă gratuit categoriilor de persoane beneficiare ale prevederilor unor legi cu caracter reparatoriu",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Introduceți facilitatea în Legea nr. 360/2023 și înlocuiți trimiterea la HG nr. 51/2024 cu reguli aplicabile pentru anii următori ambelor tipuri de bilete; rămân riscurile privind convențiile facultative și responsabilitățile neclare.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

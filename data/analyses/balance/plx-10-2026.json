@@ -1,81 +1,80 @@
 {
   "slug": "plx-10-2026",
   "billId": "PL-x 10/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:53:09.426Z",
-  "inputHash": "d419712e5a16",
-  "riskScore": 3,
-  "summary": "O clarificare utilă și îngustă, slăbită de formula „indiferent de cetățenie”, care nu amintește limitele din Constituție pentru străinii din afara UE.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:44:54.599Z",
+  "inputHash": "98b0a770c995",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 872,
+    "memoChars": 3216,
+    "baseline": {
+      "file": "data/baseline/plx-10-2026.json",
+      "key": "d35335dd4fa17563",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop util de clarificare a legii, dar redactat greșit și în conflict cu limitele constituționale privind dobândirea terenurilor de către cetățenii străini.",
   "good": [
     {
-      "text": "Spune clar cine poate cere terenul de sub casele vechi: proprietarul construcției. Pune capăt practicii în care unele primării refuzau, iar altele acceptau aceleași cereri.",
-      "article": "art. unic, art. 48 alin. (2)",
-      "quote": "cererea poate fi făcută de către orice persoană, care are drept de proprietate asupra construcției aferente terenului în cauză",
-      "weight": 3
-    },
-    {
-      "text": "Proprietarii caselor ridicate înainte de 1990 pot deveni și proprietarii terenului de sub ele, chiar dacă locuiesc în străinătate. Casa și terenul ajung la același proprietar, iar circulația lor devine mai sigură.",
-      "article": "art. unic, art. 48 alin. (2)",
-      "quote": "în cazul terenurilor care fac obiectul art.27 alin.(2³), cererea poate fi făcută de către orice persoană",
+      "text": "Clarifică faptul că proprietarii de construcții care cer terenul aferent după art. 27 alin. (2³) nu sunt blocați de regula cetățeniei române din art. 48, reducând practicile neunitare ale autorităților.",
+      "article": "art. unic (art. 48 alin. (2))",
+      "quote": "Prin derogare de la alin.(1), în cazul terenurilor care fac obiectul art.27 alin.(2³), cererea poate fi făcută de către orice persoană, care are drept de proprietate asupra construcției aferente terenului în cauză",
+      "lawQuote": "Cetățenii români cu domiciliul în străinătate, precum și foștii cetățeni români care și-au redobândit cetățenia română, indiferent dacă și-au stabilit sau nu domiciliul în țară, pot face cerere de reconstituire a dreptului de proprietate",
       "weight": 2
     },
     {
-      "text": "Excepția are un domeniu îngust. Privește doar terenul casei, al anexelor, al curții și al grădinii de la art. 27 alin. (2³), nu și reconstituirea pe terenuri agricole sau forestiere în general.",
-      "article": "art. unic, art. 48 alin. (2)",
-      "quote": "Prin derogare de la alin.(1), în cazul terenurilor care fac obiectul art.27 alin.(2³)",
-      "weight": 2
-    },
-    {
-      "text": "Dreptul de a cere terenul aparține doar celui care deține deja construcția, nu oricărei persoane interesate. Așa se limitează cererile speculative.",
-      "article": "art. unic, art. 48 alin. (2)",
-      "quote": "care are drept de proprietate asupra construcției aferente terenului în cauză, indiferent de cetățenia acesteia",
+      "text": "Limitează excepția strict la terenurile aferente construcțiilor de la art. 27 alin. (2³), fără a schimba regulile actuale de la art. 48 privind terenurile agricole și pădurile (inclusiv limita de 30 ha de pădure).",
+      "article": "art. unic (art. 48 alin. (2))",
+      "quote": "Prin derogare de la alin.(1), în cazul terenurilor care fac obiectul art.27 alin.(2³), cererea poate fi făcută",
+      "lawQuote": "pentru suprafețele de terenuri agricole sau terenuri cu destinație forestieră, prevăzute la art. 45, care le-au aparținut în proprietate",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Formula „indiferent de cetățenie” nu trimite la art. 44 alin. (2) din Constituție și nici la Legea 312/2005. Poate fi citită ca permisiune pentru cetățenii din afara UE să ia teren fără tratat de reciprocitate.",
-      "article": "art. unic, art. 48 alin. (2)",
-      "quote": "care are drept de proprietate asupra construcției aferente terenului în cauză, indiferent de cetățenia acesteia",
+      "text": "Permite cererea „indiferent de cetățenie”, ignorând art. 44 alin. (2) din Constituție, după care cetățenii din afara UE și apatrizii pot dobândi terenuri doar prin tratate internaționale cu reciprocitate sau moștenire legală.",
+      "article": "art. unic (art. 48 alin. (2))",
+      "quote": "cererea poate fi făcută de către orice persoană, care are drept de proprietate asupra construcției aferente terenului în cauză, indiferent de cetățenia acesteia",
       "weight": 3
     },
     {
-      "text": "Prin „orice persoană” intră și persoanele juridice, inclusiv firmele. Textul nu precizează că este vorba doar de persoane fizice, deși scopul îi privește pe proprietarii de locuințe.",
-      "article": "art. unic, art. 48 alin. (2)",
-      "quote": "în cazul terenurilor care fac obiectul art.27 alin.(2³), cererea poate fi făcută de către orice persoană",
+      "text": "Folosește formula „orice persoană”, deși expunerea de motive vizează doar persoane fizice, lăsând loc interpretării că și firmele românești sau străine proprietare de construcții pot cere terenul.",
+      "article": "art. unic (art. 48 alin. (2))",
+      "quote": "cererea poate fi făcută de către orice persoană, care are drept de proprietate asupra construcției aferente terenului în cauză",
       "weight": 2
     },
     {
-      "text": "Mai mulți solicitanți pot cere teren din patrimoniul statului sau al primăriilor. Proiectul nu estimează câte cereri vor fi și ce valoare are terenul care iese din proprietate publică.",
-      "article": "art. unic, art. 48 alin. (2)",
+      "text": "Nu include reguli tranzitorii pentru proprietarii ale căror cereri au fost deja respinse pe motiv de cetățenie, lăsând neclar dacă pot depune o nouă cerere și în ce termen.",
+      "article": "art. unic (art. 48 alin. (2))",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Textul inversează lucrurile: construcția apare ca „aferentă terenului”, deși art. 27 alin. (2³) vorbește despre terenul aferent construcției. Formularea este imprecisă și poate da naștere la dispute.",
-      "article": "art. unic, art. 48 alin. (2)",
-      "quote": "proprietate asupra construcției aferente terenului în cauză, indiferent de cetățenia acesteia",
-      "weight": 1
-    },
-    {
-      "text": "Cuvântul „derogare” de la alin. (1), care reglementează reconstituirea, este folosit greșit. Atribuirea de la art. 27 alin. (2³) este o procedură separată, iar formularea amestecă cele două regimuri.",
-      "article": "art. unic, art. 48 alin. (2)",
-      "quote": "Prin derogare de la alin.(1), în cazul terenurilor care fac obiectul art.27 alin.(2³), cererea poate fi făcută",
+      "text": "Tehnică legislativă slabă: adaugă alin. (2) „prin derogare de la alin. (1)” într-un art. 48 nenumerotat dedicat terenurilor agricole și pădurilor, nu curților de sub case, și are greșeli de punctuație.",
+      "article": "art. unic (art. 48 alin. (2))",
+      "quote": "(2) Prin derogare de la alin.(1), în cazul terenurilor care fac obiectul art.27 alin.(2³), cererea poate fi făcută de către orice persoană, care are drept de proprietate",
+      "lawQuote": "pot face cerere de reconstituire a dreptului de proprietate pentru suprafețele de terenuri agricole sau terenuri cu destinație forestieră, prevăzute la art. 45",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Înlocuirea formulei „indiferent de cetățenia acesteia” cu „cu respectarea art. 44 alin. (2) din Constituție și a Legii nr. 312/2005” și precizarea că solicitantul este persoană fizică.",
+    "text": "Precizarea expresă că se aplică doar persoanelor fizice cu respectarea art. 44 alin. (2) din Constituție și mutarea normei la art. 27 alin. (2³) (sau numerotarea art. 48 alin. 1) ar elimina riscurile principale.",
     "removes": [
       0,
-      1
+      1,
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

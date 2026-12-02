@@ -1,76 +1,78 @@
 {
   "slug": "plx-18-2026",
   "billId": "PL-x 18/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:17:02.255Z",
-  "inputHash": "1f9d8ec12726",
-  "riskScore": 3.7,
-  "summary": "O lege scurtă cu un scop bun și concret, dar scrisă prea sumar: interdicția e clară ca idee, însă nu spune cine o aplică, ce anume acoperă și de când.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:11:31.468Z",
+  "inputHash": "46be3d052315",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 940,
+    "memoChars": 3063,
+    "baseline": {
+      "file": "data/baseline/plx-18-2026.json",
+      "key": "bedb8c43ea81929c",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O intenție bună de protecție a spațiului public, dar redactată incomplet: îi lipsesc sancțiunile, definiția clară și termenul de tranziție.",
   "good": [
     {
-      "text": "Interzice reclamele la jocuri de noroc pe stradă, unde oricine le vede, inclusiv copiii, fără să le poată evita. Reduce expunerea persoanelor vulnerabile la dependență.",
+      "text": "Interzice publicitatea stradală pentru jocurile de noroc, reducând expunerea directă a cetățenilor, mai ales a minorilor și a persoanelor vulnerabile la dependență, la reclame în spațiul public.",
       "article": "art. unic (art. 13²)",
-      "quote": "Publicitatea stradală pentru jocurile de noroc, reglementate potrivit art.10 alin.(1) din Ordonanța de urgență a Guvernului nr.77/2009 privind organizarea și exploatarea jocurilor de noroc",
+      "quote": "Publicitatea stradală pentru jocurile de noroc, reglementate potrivit art.10 alin.(1) din Ordonanța de urgență a Guvernului nr.77/2009 privind organizarea și exploatarea jocurilor de noroc, aprobată cu modificări și completări prin Legea nr.246/2010, cu modificările și completările ulterioare, este interzisă.",
       "weight": 3
     },
     {
-      "text": "Interdicția se aplică tuturor jocurilor de noroc, inclusiv loteriei de stat. Nu există excepții sau favoruri pentru vreun operator, deci regula e egală pentru toți.",
+      "text": "Aplică interdicția în mod egal tuturor operatorilor de jocuri de noroc prevăzuți de art. 10 alin. (1) din OUG nr. 77/2009, fără excepții selective sau privilegii pentru anumite firme.",
       "article": "art. unic (art. 13²)",
-      "quote": "reglementate potrivit art.10 alin.(1) din Ordonanța de urgență a Guvernului nr.77/2009",
+      "quote": "Publicitatea stradală pentru jocurile de noroc, reglementate potrivit art.10 alin.(1) din Ordonanța de urgență a Guvernului nr.77/2009",
       "weight": 2
-    },
-    {
-      "text": "Noul articol e pus între art. 9 și 14, pentru care legea are deja amenzi de 1.500–4.000 lei. Potrivit Consiliului Legislativ, nerespectarea interdicției poate fi amendată.",
-      "article": "art. unic",
-      "quote": "După articolul 13¹ din Legea nr.148/2000 privind publicitatea, publicată în Monitorul Oficial al României, Partea I, nr.359 din 2 august 2000",
-      "weight": 2
-    },
-    {
-      "text": "Regula e simplă, scurtă și folosește legea existentă. Nu creează instituții noi și nu costă bani publici.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea spune pe articole ce autoritate verifică și amendează (art. 24), dar noul articol nu e dat nimănui. Fără asta, interdicția riscă să rămână doar pe hârtie.",
-      "article": "art. unic",
-      "quote": "se introduce un nou articol, art.13², cu următorul cuprins",
-      "weight": 3
-    },
-    {
-      "text": "„Publicitate stradală” nu e definită aici și nu trimite la Legea 185/2013. Nu e clar dacă intră firma sălii de joc, ecranele LED vizibile din stradă, mașinile sau stadioanele.",
+      "text": "Proiectul nu prevede amenzi, nu completează contravențiile din Legea nr. 148/2000 și nu stabilește autoritatea de control, astfel că interdicția riscă să rămână greu sau imposibil de aplicat.",
       "article": "art. unic (art. 13²)",
-      "quote": "Publicitatea stradală pentru jocurile de noroc, reglementate potrivit art.10 alin.(1)",
+      "quote": null,
       "weight": 3
     },
     {
-      "text": "Nu există perioadă de tranziție: legea se aplică la 3 zile de la publicare, inclusiv pentru panouri autorizate și contracte deja plătite. Asta poate duce la procese și cereri de despăgubiri.",
+      "text": "Termenul «publicitate stradală» nu este definit: nu este clar dacă sunt interzise doar panourile și ecranele LED ori și firmele luminoase, vitrinele sau reclamele de pe vehicule, ceea ce lasă loc interpretărilor.",
+      "article": "art. unic (art. 13²)",
+      "quote": "Publicitatea stradală pentru jocurile de noroc, reglementate potrivit art.10 alin.(1) din Ordonanța de urgență a Guvernului nr.77/2009",
+      "weight": 3
+    },
+    {
+      "text": "Lipsesc regulile tranzitorii și un termen de retragere: legea se aplică la 3 zile de la publicare, blocând brusc contractele de afișaj aflate în curs și putând genera litigii comerciale.",
       "article": "art. unic",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Interdicția acoperă doar strada. Reclamele online, TV și sponsorizările rămân, așa că bugetele se pot muta acolo, iar efectul real asupra dependenței poate fi mic.",
+      "text": "Trimiterea la tot art. 10 alin. (1) din OUG nr. 77/2009 include la grămadă toate jocurile (inclusiv loteriile de stat), fără a corela sau abroga regulile paralele despre publicitatea exterioară din acea ordonanță.",
       "article": "art. unic (art. 13²)",
-      "quote": null,
-      "weight": 1
+      "quote": "reglementate potrivit art.10 alin.(1) din Ordonanța de urgență a Guvernului nr.77/2009 privind organizarea și exploatarea jocurilor de noroc, aprobată cu modificări și completări prin Legea nr.246/2010, cu modificările și completările ulterioare, este interzisă.",
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Să se precizeze în art. 24 autoritatea care constată și amendează încălcarea art. 13², să se definească publicitatea stradală prin trimitere la Legea nr. 185/2013 (cu regim clar pentru firmele de identificare) și să se dea un termen de tranziție, de exemplu 6 luni.",
+    "text": "Proiectul trebuie completat cu definirea clară a «publicității stradale», sancțiuni și autoritate de control în Legea nr. 148/2000, un termen tranzitoriu pentru contractele în curs și corelarea cu OUG nr. 77/2009.",
     "removes": [
       0,
       1,
-      2
+      2,
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 5,
-    "verified": 5
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

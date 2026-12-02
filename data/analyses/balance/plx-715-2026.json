@@ -2,111 +2,91 @@
   "slug": "plx-715-2026",
   "billId": "Pl-x 715/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T18:22:52.877Z",
-  "inputHash": "e1d3dbc1bc91",
-  "riskScore": 4.7,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:26:36.200Z",
+  "inputHash": "c6881f32f2fb",
+  "riskScore": 4.3,
   "input": {
     "textChars": 1426,
     "memoChars": 16859,
     "baseline": {
       "file": "data/baseline/plx-715-2026.json",
-      "key": "02048ec2d1e12642",
+      "key": "7870cb3316f9aa23",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O reducere fiscală utilă pentru cumpărători, dar insuficient țintită social, cu pierderi bugetare necuantificate și complicații legislative evitabile.",
+  "summary": "Scop social bun, dar redactat grăbit: permite cumpărarea oricâtor apartamente cu TVA de 9%, nu calculează gaura din buget și cere renumerotarea întregului Cod fiscal.",
   "good": [
     {
-      "text": "Reduce TVA de la 21% la 9% pentru livrările eligibile; dacă prețul fără TVA rămâne neschimbat, cumpărătorul economisește până la 90.000 lei pentru o locuință.",
-      "article": "art. I, art. 291 alin. (2¹) propus",
-      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe",
+      "text": "Scade TVA pentru locuințele noi cumpărate de persoane fizice de la 21% la 9%, reducând prețul final cu până la 90.000 de lei, inclusiv pentru cuplurile sau familiile care cumpără împreună.",
+      "article": "art. I (art. 291 alin. (2¹))",
+      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe care au o suprafață utilă de maximum 120 mp",
       "lawQuote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
       "weight": 3
     },
     {
-      "text": "Limitează facilitatea la persoane fizice și impune cumulativ maximum 120 mp utili și 750.000 lei fără TVA, cu terenul inclus; exclude astfel locuințele care depășesc aceste plafoane.",
-      "article": "art. I, art. 291 alin. (2¹) propus",
-      "quote": "o suprafață utilă de maximum 120 mp, exclusiv anexele gospodărești, și a căror valoare, inclusiv a terenului pe care sunt construite, nu depășește suma de 750.000 lei",
+      "text": "Impune două plafoane cumulative clare — maximum 120 mp utili și 750.000 lei fără TVA, cu tot cu teren — ca să excludă locuințele de lux, păstrând neschimbată cota de 11% pentru cămine de bătrâni și case de copii.",
+      "article": "art. I (art. 291 alin. (2¹))",
+      "quote": "care au o suprafață utilă de maximum 120 mp, exclusiv anexele gospodărești, și a căror valoare, inclusiv a terenului pe care sunt construite, nu depășește suma de 750.000 lei",
+      "lawQuote": "livrarea locuințelor ca parte a politicii sociale, inclusiv a terenului pe care sunt construite.",
       "weight": 2
     },
     {
-      "text": "Permite expres cumpărarea în comun, astfel încât cuplurile și alte persoane care cumpără împreună pot beneficia de reducere fără obligația unui cumpărător unic.",
-      "article": "art. I, art. 291 alin. (2¹) propus",
-      "quote": "achiziționate de persoane fizice în mod individual sau în comun cu altă persoană fizică/alte persoane fizice.",
-      "weight": 2
-    },
-    {
-      "text": "Instituie o facilitate fără termen de expirare și acordă șase luni pentru pregătirea aplicării; cumpărătorii, firmele și administrația își pot planifica tranzacțiile și adaptările.",
-      "article": "art. I și art. III",
+      "text": "Stabilește un termen de 6 luni de la publicare până la intrarea în vigoare, respectând regula de predictibilitate fiscală și oferind timp pentru pregătirea aplicării.",
+      "article": "art. III",
       "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării sale în Monitorul Oficial al României, Partea I.",
-      "weight": 2
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "«Prima livrare» privește locuința, nu prima achiziție a cumpărătorului. Sunt permise achiziții repetate pentru investiții; lipsesc condiția locuirii proprii și verificările notariale anunțate.",
-      "article": "art. I, art. 291 alin. (2¹) propus",
-      "quote": "pentru prima livrare de locuințe care au o suprafață utilă de maximum 120 mp",
+      "text": "Folosește sintagma «prima livrare de locuințe», care vizează clădirea, nu cumpărătorul; legea nu limitează facilitatea la o singură achiziție pe persoană, permițând cumpărarea oricâtor apartamente cu TVA de 9%.",
+      "article": "art. I (art. 291 alin. (2¹))",
+      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe care au o suprafață utilă de maximum 120 mp",
       "weight": 3
     },
     {
-      "text": "Reduce încasările cu 12% din baza impozabilă a tranzacțiilor eligibile, până la 90.000 lei fiecare, fără o estimare bugetară numerică; recuperarea prin tranzacții suplimentare nu este demonstrată.",
-      "article": "art. I, art. 291 alin. (2¹) propus",
-      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe",
-      "lawQuote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
-      "weight": 3
-    },
-    {
-      "text": "Nu precizează sensul «primei livrări», regula de calcul al suprafeței utile sau condiția expresă de locuibilitate la livrare; încadrarea fiscală a imobilelor nefinalizate poate genera dispute.",
-      "article": "art. I, art. 291 alin. (2¹) propus",
-      "quote": "prima livrare de locuințe care au o suprafață utilă de maximum 120 mp, exclusiv anexele gospodărești",
-      "weight": 2
-    },
-    {
-      "text": "Cere renumerotarea întregului Cod fiscal pentru un singur alineat nou. Nu invalidează automat trimiterile existente, dar poate produce erori de corelare și costuri de adaptare disproporționate.",
+      "text": "Cere republicarea întregului Cod fiscal cu o nouă numerotare a articolelor doar pentru adăugarea unui alineat, ceea ce ar rupe mii de trimiteri din legi, contracte și softuri de contabilitate.",
       "article": "art. II",
       "quote": "precum și cu completările aduse prin prezenta lege, va fi republicată, dându-se textelor o nouă numerotare.",
+      "weight": 3
+    },
+    {
+      "text": "Nu calculează pierderea de venituri la buget (12 puncte procentuale din TVA pe tranzacție) și nu indică surse de compensare, deși legea finanțelor publice cere estimarea impactului financiar.",
+      "article": "art. I (art. 291 alin. (2¹))",
+      "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Nu definește «suprafață utilă», «anexe gospodărești», stadiul locuibil ori amprenta la sol (prevăzută acum doar la lit. l) și nu prevede în lege registrul sau rolul notarilor, generând riscuri de blocaj cu ANAF.",
+      "article": "art. I (art. 291 alin. (2¹))",
+      "quote": "locuințe care au o suprafață utilă de maximum 120 mp, exclusiv anexele gospodărești, și a căror valoare, inclusiv a terenului pe care sunt construite, nu depășește suma de 750.000 lei",
+      "lawQuote": "Terenul pe care este construită locuința include și amprenta la sol a locuinței.",
       "weight": 2
     },
     {
-      "text": "Lasă livrarea clădirilor pentru cămine de bătrâni, case de copii și centre pentru minori cu handicap la 11%, peste cei 9% acordați locuințelor private eligibile, inclusiv celor cumpărate pentru investiții.",
-      "article": "art. I, în raport cu art. 291 alin. (2) lit. l) în vigoare",
-      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe",
-      "lawQuote": "livrarea de clădiri, inclusiv a terenului pe care sunt construite, destinate a fi utilizate drept case de copii și centre de recuperare și reabilitare pentru minori cu handicap;",
+      "text": "Nu include o regulă tranzitorie pentru avansurile plătite înainte de intrarea în vigoare a legii pentru locuințe livrate după cele 6 luni, lăsând neclară cota de TVA aplicabilă la regularizare.",
+      "article": "art. III",
+      "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării sale în Monitorul Oficial al României, Partea I.",
       "weight": 2
-    },
-    {
-      "text": "Depășirea oricăruia dintre plafoane atrage TVA de 21% asupra întregului preț. Depășirea cu un leu a limitei de 750.000 lei poate majora prețul final cu circa 90.000 lei.",
-      "article": "art. I, art. 291 alin. (2¹) propus",
-      "quote": "nu depășește suma de 750.000 lei, exclusiv taxa pe valoarea adăugată",
-      "lawQuote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
-      "weight": 2
-    },
-    {
-      "text": "Adaugă o a doua cotă redusă, de 9%, alături de 11%, ceea ce impune adaptarea facturării, evidențelor și declarațiilor fiscale și mărește posibilitatea aplicării unei cote greșite.",
-      "article": "art. I, art. 291 alin. (2¹) propus",
-      "quote": "Cota redusă de 9% se aplică asupra bazei de impozitare pentru prima livrare de locuințe",
-      "lawQuote": "Cota redusă de 11% se aplică asupra bazei de impozitare pentru următoarele prestări de servicii și/sau livrări de bunuri:",
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Rescrieți art. I pentru o singură achiziție destinată locuirii proprii, cu registru și verificări notariale prevăzute legal, criterii clare și locuibilitate la livrare, și eliminați renumerotarea din art. II; rămân costul bugetar necuantificat, diferența față de clădirile sociale și efectele plafoanelor.",
+    "text": "Eliminarea art. II (renumerotarea Codului fiscal) și reformularea art. I pentru a limita cota de 9% la o singură locuință per persoană fizică, cu definiții clare și bază legală pentru registrul notarilor.",
     "removes": [
       0,
-      2,
+      1,
       3
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 4
+    "scoreAfter": 2.5
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11,
-    "lawChecked": 5,
-    "lawVerified": 5
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

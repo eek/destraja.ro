@@ -1,105 +1,82 @@
 {
   "slug": "plx-405-2026",
   "billId": "PL-x 405/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T20:00:43.459Z",
-  "inputHash": "a0b6b7a316d8",
-  "riskScore": 3,
-  "summary": "O derogare îngustă și temporară, rezonabilă ca idee, dar lăsată fără plafoane, fără cifre și fără control.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:26:35.236Z",
+  "inputHash": "bd2a97c65f1b",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 6272,
+    "memoChars": 14409,
+    "baseline": "no-acts"
+  },
+  "summary": "O derogare punctuală și temporară, acceptabilă ca scop, dar lipsită de plafoane obligatorii în lege și slăbită de o fundamentare formală.",
   "good": [
     {
-      "text": "Excepția e temporară: SPP poate cumpăra mașini doar până la 31 decembrie 2026, apoi interdicția generală se aplică din nou automat.",
-      "article": "OUG 27/2026, art. unic",
-      "quote": "de la data intrării în vigoare a prezentei ordonanțe de urgență și până la data de 31 decembrie 2026",
-      "weight": 3
-    },
-    {
-      "text": "Achizițiile se fac din bugetul deja aprobat pentru 2026, deci textul nu alocă bani noi pentru mașini.",
-      "article": "OUG 27/2026, art. unic",
-      "quote": "în limita fondurilor bugetare aprobate prin Legea bugetului de stat pe anul 2026 nr. 43/2026",
+      "text": "Achiziția nu permite suplimentarea bugetului instituției: mașinile pot fi cumpărate doar din fondurile deja aprobate pentru SPP prin legea bugetului de stat pe 2026.",
+      "article": "art. unic OUG nr. 27/2026",
+      "quote": "în limita fondurilor bugetare aprobate prin Legea bugetului de stat pe anul 2026 nr. 43/2026.",
       "weight": 2
     },
     {
-      "text": "Excepția e numai pentru SPP. Interdicția de a cumpăra mașini rămâne în vigoare pentru toate celelalte instituții publice.",
-      "article": "OUG 27/2026, art. unic",
-      "quote": "în vederea asigurării îndeplinirii misiunilor specifice, Serviciul de Protecție și Pază poate achiziționa autoturisme",
+      "text": "Derogarea este limitată strict în timp, până la 31 decembrie 2026, și vizează exclusiv cumpărarea de autoturisme de către SPP, fără a ridica interdicția pentru alte instituții sau pentru leasing și închiriere.",
+      "article": "art. unic OUG nr. 27/2026",
+      "quote": "de la data intrării în vigoare a prezentei ordonanțe de urgență și până la data de 31 decembrie 2026, în vederea asigurării îndeplinirii misiunilor specifice, Serviciul de Protecție și Pază poate achiziționa autoturisme",
       "weight": 2
     },
     {
-      "text": "Textul permite doar cumpărarea de mașini. Leasingul și închirierea rămân interzise, deci excepția e mai îngustă decât interdicția pe care o ridică.",
-      "article": "OUG 27/2026, art. unic",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea nu creează taxe, sancțiuni sau obligații noi pentru cetățeni ori firme.",
-      "article": "OUG 27/2026, art. unic",
+      "text": "Legea nu introduce derogări de la regulile de achiziții publice și nu impune obligații, taxe sau restricții noi pentru cetățeni ori firme.",
+      "article": "art. unic OUG nr. 27/2026",
       "quote": null,
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu există un număr maxim de mașini, o valoare-limită sau o restricție la mașini operative. Se pot cumpăra orice autoturisme, inclusiv mașini de serviciu pentru conducere.",
-      "article": "OUG 27/2026, art. unic",
-      "quote": "poate achiziționa autoturisme, astfel cum sunt acestea definite la art. 3 pct. 2 din Ordonanța Guvernului nr. 27/2011 privind transporturile rutiere",
+      "text": "Ordonanța nu impune un număr maxim de mașini, un plafon valoric obligatoriu și nici condiții de înlocuire a flotei vechi; suma de 8,67 milioane lei apare doar ca estimare neobligatorie în expunerea de motive.",
+      "article": "art. unic OUG nr. 27/2026; Expunerea de motive, Secțiunea 4.8",
+      "quote": null,
       "weight": 3
     },
     {
-      "text": "Expunerea de motive nu spune câte mașini se cumpără, cât costă sau ce economii aduc. Rubricile de impact sunt bifate „nu se referă”, iar secțiunea financiară e trunchiată.",
-      "article": "Expunerea de motive, secț. 3.1–3.6 și secț. 4",
+      "text": "Proiectul a trecut prin Senat prin adoptare tacită, fără dezbatere și vot, eliminând un filtru parlamentar care putea verifica oportunitatea achiziției și introduce plafoane clare.",
+      "article": "Clauza de adoptare a Senatului",
+      "quote": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 115 alineatul (5) teza a III-a din Constituția României, republicată.",
+      "weight": 2
+    },
+    {
+      "text": "Guvernul recurge la ordonanță de urgență (art. 115 alin. 4 din Constituție) pentru o lipsă de vehicule despre care recunoaște că se perpetuează anual, ceea ce șubrezește justificarea unei situații extraordinare.",
+      "article": "Preambul OUG nr. 27/2026",
+      "quote": "măsurile practicate privind realizarea înzestrării asigurând parțial necesarul de mijloace al unităților, iar deficitele înregistrate perpetuându-se de la un an la altul",
+      "weight": 2
+    },
+    {
+      "text": "Impactul financiar pe 5 ani și calculele de fundamentare (Secțiunile 4.1–4.7) sunt necompletate sau marcate «nu se referă», lipsind justificarea sumei estimate și a costurilor ulterioare de exploatare.",
+      "article": "Expunerea de motive, Secțiunile 4.1–4.7",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Plafonul este întregul buget al SPP, nu o sumă dedicată mașinilor. Banii pot fi mutați de la alte cheltuieli, iar o rectificare bugetară poate mări plafonul.",
-      "article": "OUG 27/2026, art. unic",
-      "quote": "în limita fondurilor bugetare aprobate prin Legea bugetului de stat pe anul 2026",
-      "weight": 2
-    },
-    {
-      "text": "SPP nu este obligat să raporteze public sau Parlamentului ce mașini a cumpărat și cu ce sume, așa că cheltuiala nu poate fi verificată ușor.",
-      "article": "OUG 27/2026, art. unic",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Urgența e motivată prin conflicte externe generale, fără o legătură demonstrată cu cumpărarea de mașini. Asta poate fi contestat față de condițiile art. 115 alin. (4) din Constituție.",
-      "article": "OUG 27/2026, preambul",
-      "quote": "întrucât prin raportare la conflictul ruso-ucrainian neadoptarea prin ordonanță de urgență a Guvernului a acestor măsuri imediate este de natură să genereze riscuri și amenințări la adresa securității naționale",
-      "weight": 2
-    },
-    {
-      "text": "Preambulul invocă mașinile poluante Euro 4, dar legea nu cere ca mașinile noi să respecte vreun standard de emisii și nici nu obligă la casarea celor vechi.",
-      "article": "OUG 27/2026, preambul și art. unic",
-      "quote": "unele autovehicule având normă de poluare Euro 4 sau inferioară ceea ce generează costuri ridicate de operare",
-      "weight": 2
-    },
-    {
-      "text": "Senatul a adoptat proiectul tacit, fără dezbatere, după luni de aplicare a ordonanței. Controlul Parlamentului vine după ce achizițiile au putut fi deja făcute.",
-      "article": "Lege de aprobare, formula finală",
-      "quote": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 115 alineatul (5) teza a III-a din Constituția României, republicată",
-      "weight": 1
-    },
-    {
-      "text": "Expunerea de motive descrie derogarea doar de la OUG 34/2023, deși textul ordonanței derogă și de la art. XXVIII din Legea 141/2025. E o neconcordanță de redactare.",
-      "article": "Expunerea de motive, secț. 2.3",
-      "quote": null,
+      "text": "Expunerea de motive conține contradicții și omisiuni: declară că actul nu privește mediul sau achizițiile publice, deși invocă înlocuirea mașinilor Euro 4, iar pct. 2.3 omite derogarea de la Legea nr. 141/2025.",
+      "article": "Preambul OUG nr. 27/2026; Expunerea de motive, Secțiunile 2.3, 3.6 și 5.2",
+      "quote": "unele autovehicule având normă de poluare Euro 4 sau inferioară ceea ce generează costuri ridicate de operare, consumuri mari de combustibil și un nivel neadecvat al emisiilor",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Ar trebui adăugate un număr maxim de mașini și o valoare-limită, restrângerea la vehicule operative de protecție și obligația SPP de a raporta Parlamentului achizițiile făcute.",
+    "text": "Articolul unic din OUG nr. 27/2026 ar trebui completat în Parlament cu plafonul maxim de 8,67 milioane lei, numărul maxim de autoturisme și obligația de a înlocui vehiculele vechi și poluante.",
     "removes": [
-      0,
-      3
+      0
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 10,
-    "verified": 8
+    "checked": 6,
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

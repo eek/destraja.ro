@@ -1,202 +1,101 @@
 {
   "slug": "plx-300-2026",
   "billId": "PL-x 300/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T20:03:51.363Z",
-  "inputHash": "034cf4385c81",
-  "riskScore": 3,
-  "summary": "O lege utilă și transparentă, slăbită de o clauză care face remedierea opțională și de un termen fix cu amenzi, necorelat cu calendarul pentru primării.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:54:52.418Z",
+  "inputHash": "580200fc2d6c",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 11819,
+    "memoChars": 10296,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege utilă și modernă pentru digitalizare, dar afectată de termene contradictorii, amenzi premature și remedieri lăsate la discreția instituțiilor.",
   "good": [
     {
-      "text": "Sistemul de design devine resursă deschisă integral, pe o platformă centrală la care pot contribui instituțiile și cetățenii. Reduce dependența de un singur furnizor privat și costurile repetate.",
-      "article": "art. 6 alin. (2) lit. g)",
+      "text": "Creează un sistem unic de design digital publicat integral open-source, cu biblioteci și șabloane reutilizabile, reducând costurile de dezvoltare duplicată și evitând dependența de firme private.",
+      "article": "art. 1 alin. (5), art. 6 alin. (2) lit. a) și g)",
       "quote": "publică și administrează SUDD ca resursă open-source integrală pe o platformă centrală dedicată, permițând contribuții controlate din partea organismelor din sectorul public și a utilizatorilor",
       "weight": 3
     },
     {
-      "text": "Orice licitație pentru site-uri sau aplicații publice trebuie să ceară respectarea standardului comun. Firmele lucrează după aceleași reguli, iar banii publici nu mai plătesc aceleași lucruri de mai multe ori.",
+      "text": "Obligă instituțiile să ofere site-uri, aplicații și terminale ușor de folosit și accesibile persoanelor cu dizabilități, și le dă cetățenilor un mecanism vizibil pentru a semnala problemele.",
+      "article": "art. 1 alin. (4), art. 3, art. 5 alin. (1)",
+      "quote": "Utilizatorii serviciilor publice digitale au dreptul de a beneficia de canale digitale accesibile și de a sesiza neconformități privind accesibilitatea ori disfuncționalități esențiale ale interfeței digitale publice",
+      "weight": 3
+    },
+    {
+      "text": "Obligă ADR să publice anual lista serviciilor conforme și neconforme pe județe și derogările acordate, iar Guvernul să prezinte după 3 ani o evaluare independentă a costurilor și economiilor.",
+      "article": "art. 4 alin. (6), art. 6 alin. (2) lit. f), art. 11 alin. (4)",
+      "quote": "un raport public detaliat privind gradul de conformitate cu SUDD la nivel național și local, inclusiv lista de servicii conforme/neconforme, procentele de conformare pe județe și planurile de remediere",
+      "weight": 2
+    },
+    {
+      "text": "Impune includerea standardului de design în caietele de sarcini ale achizițiilor IT, prevenind cheltuirea banilor publici pe platforme inconsistente sau greu de folosit de către cetățeni.",
       "article": "art. 8",
       "quote": "În documentațiile de atribuire aferente achizițiilor publice având ca obiect dezvoltarea, modernizarea ori operarea serviciilor publice digitale care furnizează o soluție privind interfețele digitale publice, se includ cerințe de conformitate cu SUDD.",
-      "weight": 3
-    },
-    {
-      "text": "Cetățenii primesc dreptul expres la servicii digitale accesibile și la un buton vizibil prin care pot reclama problemele. Este important mai ales pentru persoanele cu dizabilități.",
-      "article": "art. 5 alin. (1)",
-      "quote": "Utilizatorii serviciilor publice digitale au dreptul de a beneficia de canale digitale accesibile și de a sesiza neconformități privind accesibilitatea",
-      "weight": 3
-    },
-    {
-      "text": "Legea nu acoperă doar site-uri și aplicații, ci și chioșcurile de autoservire și chatbot-urile oficiale. Accesibilitatea se extinde dincolo de regulile actuale.",
-      "article": "art. 2 lit. c)",
-      "quote": "terminalele de autoservire cu interfață digitală utilizate oficial; asistenții conversaționali utilizați oficial ca parte a furnizării serviciilor publice digitale",
       "weight": 2
     },
     {
-      "text": "Serviciile noi și cele modernizate serios trebuie gândite de la început după standard. Așa se evită refacerea costisitoare ulterioară.",
-      "article": "art. 4 alin. (1) lit. a)-b) și alin. (3)",
-      "quote": "Proiectele digitale care sunt dezvoltate pentru a fi utilizate în interacțiunea digitală trebuie, de la inițierea proiectului, să fie concepute astfel încât să asigure conformitatea cu SUDD.",
+      "text": "Prevede formare și certificare gratuită pentru personalul din instituții, suport tehnic și financiar pentru primării și derogări motivate de până la 12 luni pentru sisteme complexe sau sensibile.",
+      "article": "art. 1 alin. (3), art. 4 alin. (5), art. 6 alin. (2) lit. h) și i)",
+      "quote": "sprijină programul național obligatoriu de formare și certificare gratuită a personalului din organismele din sectorul public implicat în dezvoltarea, mentenanța și testarea serviciilor digitale la cerințele SUDD",
       "weight": 2
-    },
-    {
-      "text": "ADR publică anual un raport cu lista serviciilor conforme și neconforme, cu procente pe județe. Oricine poate vedea cine nu respectă legea.",
-      "article": "art. 6 alin. (2) lit. e)-f)",
-      "quote": "inclusiv lista de servicii conforme/neconforme, procentele de conformare pe județe și planurile de remediere",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul trebuie să prezinte, după 3 ani, o evaluare independentă cu costurile reale și economiile realizate. Legea poate fi corectată pe baza datelor.",
-      "article": "art. 11 alin. (4)",
-      "quote": "Guvernul prezintă Parlamentului un raport de evaluare independent a impactului acestuia, incluzând costuri reale, economii realizate și propuneri de ajustare.",
-      "weight": 2
-    },
-    {
-      "text": "Scutirile de la standard sunt limitate la cel mult 12 luni și trebuie publicate. Publicarea limitează favoritismul.",
-      "article": "art. 4 alin. (5)-(6)",
-      "quote": "Autoritatea pentru Digitalizarea României publică pe site-ul propriu cazurile în care a acordat derogări în baza dispozițiilor alin.(5).",
-      "weight": 2
-    },
-    {
-      "text": "Serviciile trebuie verificate înainte de lansare, nu doar după ce cetățenii se lovesc de probleme.",
-      "article": "art. 11 alin. (3) lit. b)",
-      "quote": "procedura de verificare a conformității înainte de punerea la dispoziția utilizatorilor a serviciilor publice digitale",
-      "weight": 2
-    },
-    {
-      "text": "Regulile existente privind accesibilitatea, care transpun directiva UE, rămân în vigoare. Noua lege adaugă protecție, nu o înlocuiește.",
-      "article": "art. 1 alin. (4)",
-      "quote": "Aplicarea prezentei legi se realizează cu respectarea dispozițiilor Ordonanței de urgență a Guvernului nr.112/2018 privind accesibilitatea site-urilor web",
-      "weight": 2
-    },
-    {
-      "text": "ADR trebuie să ofere sprijin tehnic tuturor instituțiilor și sprijin financiar primăriilor. Ajută localitățile mici, dar suma nu e stabilită.",
-      "article": "art. 6 alin. (2) lit. c) și h); art. 11 alin. (3) lit. i)",
-      "quote": "asigură mecanisme concrete de sprijin financiar și tehnic pentru autoritățile administrației publice locale",
-      "weight": 1
-    },
-    {
-      "text": "Funcționarii care lucrează cu servicii digitale au acces la formare gratuită, cu module separate pentru primării.",
-      "article": "art. 6 alin. (2) lit. i)",
-      "quote": "sprijină programul național obligatoriu de formare și certificare gratuită a personalului din organismele din sectorul public",
-      "weight": 1
-    },
-    {
-      "text": "Politica de versiuni a standardului este publică. Instituțiile și firmele știu din timp ce se schimbă.",
-      "article": "art. 6 alin. (2) lit. b)",
-      "quote": "stabilește și publică politica de versiuni și compatibilitate potrivit normelor metodologice de aplicare a legii",
-      "weight": 1
-    },
-    {
-      "text": "Amenzile vizează doar instituțiile, nu cetățenii. Garanțiile generale de contestare a amenzilor rămân aplicabile.",
-      "article": "art. 10 alin. (1) și (3)",
-      "quote": "Contravențiilor prevăzute de prezenta lege le sunt aplicabile dispozițiile Ordonanței Guvernului nr.2/2001 privind regimul juridic al contravențiilor",
-      "weight": 1
-    },
-    {
-      "text": "Principiile de proiectare includ limbaj simplu, accesibilitate și protecția datelor. Sunt însă doar orientative, fără sancțiuni directe.",
-      "article": "art. 3",
-      "quote": "Proiectarea și implementarea serviciilor publice digitale se realizează cu respectarea următoarelor principii:",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Instituția reclamată decide singură dacă repară o problemă semnalată, fără niciun termen. Dreptul de a reclama devine aproape gol, deși motivarea promitea termene și escaladare.",
+      "text": "Legea intră în vigoare în 60 de zile, normele vin după alte 60 și standardul abia va fi creat; totuși, neconformitatea «de la inițiere» se amendează cu 7.500–10.000 lei, fără tranziție.",
+      "article": "art. 4 alin. (3), art. 10 alin. (1), art. 11 alin. (1) și (2)",
+      "quote": "Proiectele digitale care sunt dezvoltate pentru a fi utilizate în interacțiunea digitală trebuie, de la inițierea proiectului, să fie concepute astfel încât să asigure conformitatea cu SUDD.",
+      "weight": 3
+    },
+    {
+      "text": "Deși art. 1 promite primăriilor un calendar etapizat prin HG, art. 4 impune tuturor instituțiilor termenul fix 1 ianuarie 2028 sub sancțiunea amenzii, mult sub cele 24 de luni promise.",
+      "article": "art. 1 alin. (3), art. 4 alin. (4), art. 10 alin. (1)",
+      "quote": "Organismele din sectorul public asigură alinierea interfețelor digitale publice ale serviciilor publice digitale existente la cerințele SUDD, astfel încât, până la data de 1 ianuarie 2028, acestea să fie conforme dispozițiilor legale și normelor metodologice de aplicare a legii.",
+      "weight": 3
+    },
+    {
+      "text": "Instituțiile remediază problemele semnalate doar «dacă consideră» că respectă principiile legii, fără un termen legal de răspuns, obligație de motivare sau cale de escaladare.",
       "article": "art. 5 alin. (2)",
       "quote": "dispun măsuri de remediere pentru a asigura accesibilitatea și funcționalitățile interfeței digitale publice, dacă consideră că acestea se aliniază principiilor prevăzute la art.3.",
-      "weight": 3
-    },
-    {
-      "text": "Termenul fix 1 ianuarie 2028, sancționat cu amendă, înlocuiește cele 24 de luni promise. Cu legea încă în Parlament și 120 de zile până la norme, poate rămâne sub un an.",
-      "article": "art. 4 alin. (4) și art. 10 alin. (1)",
-      "quote": "astfel încât, până la data de 1 ianuarie 2028, acestea să fie conforme dispozițiilor legale și normelor metodologice de aplicare a legii.",
-      "weight": 3
-    },
-    {
-      "text": "Primăriilor li se promite un calendar etapizat prin HG, dar termenul din 2028 vizează toate instituțiile. Nu e clar dacă o comună poate fi amendată din 2028; o HG nu poate amâna un termen din lege.",
-      "article": "art. 1 alin. (3), art. 4 alin. (1) și (4), art. 11 alin. (3) lit. c)",
-      "quote": "potrivit calendarului etapizat stabilit prin hotărârea Guvernului de aprobare a normelor metodologice de aplicare a legii care va ține cont de programele și finanțările publice destinate digitalizării",
-      "weight": 3
-    },
-    {
-      "text": "Costurile cad „pe bugetul de stat” al fiecărei instituții, deși primăriile au bugete proprii. Nu există nicio estimare de cost, ceea ce riscă obligații fără bani.",
-      "article": "art. 9 alin. (2), art. 6 alin. (2) lit. h)",
-      "quote": "Cheltuielile necesare pentru asigurarea conformității cu SUDD se suportă de la bugetul de stat, prin bugetul fiecărei instituții și autorități publice, în limita creditelor bugetare aprobate.",
       "weight": 2
     },
     {
-      "text": "Amenzile mută bani publici dintr-un buget în altul. ADR face standardul, acordă scutirile și dă amenzile, deci prea multă putere într-un singur loc.",
-      "article": "art. 10 alin. (1)-(2), art. 4 alin. (5), art. 6 alin. (1)",
-      "quote": "Constituie contravenție și se sancționează cu amendă de la 7.500 lei la 10.000 lei, nerespectarea de către organismele din sectorul public a dispozițiilor art.4 alin.(3) și (4).",
-      "weight": 2
-    },
-    {
-      "text": "Amenda pedepsește întârzierea față de calendar, dar nu și refuzul de a rezolva o reclamație. Sancțiunile protejează planul administrației, nu cetățeanul.",
-      "article": "art. 10 alin. (1) raportat la art. 5",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Ce înseamnă „conform” se stabilește doar prin HG și versiuni ale standardului care nu există încă. Instituțiile pot fi amendate pentru cerințe neclare sau schimbătoare.",
-      "article": "art. 2 lit. i), art. 4 alin. (3), art. 11 alin. (3)",
-      "quote": "conformitate cu SUDD - îndeplinirea cerințelor SUDD potrivit prezentei legi și normelor metodologice de aplicare a legii;",
-      "weight": 2
-    },
-    {
-      "text": "Există două regimuri paralele de excepții: derogări date de ADR prin lege și excepții stabilite prin HG. Nu e clar care se aplică și cum se leagă.",
-      "article": "art. 4 alin. (5) și art. 11 alin. (3) lit. h)",
-      "quote": "regimul excepțiilor de la conformitatea parțială sau integrală SUDD;",
-      "weight": 2
-    },
-    {
-      "text": "În definiția sistemului lipsește un cuvânt după „cu titlu”, probabil „gratuit”. Nu e clar dacă resursele sunt gratuite pentru instituții.",
-      "article": "art. 2 lit. f)",
-      "quote": "un ansamblu de reguli și resurse reutilizabile puse la dispoziție cu titlu, incluzând cerințe de accesibilitate",
-      "weight": 2
-    },
-    {
-      "text": "Motivele de scutire sunt largi („date sensibile”, „constrângeri tehnice majore”) și fără criterii. Multe servicii pot cere scutire.",
-      "article": "art. 4 alin. (5)",
-      "quote": "servicii publice digitale esențiale de securitate națională sau care gestionează date sensibile;",
-      "weight": 1
-    },
-    {
-      "text": "Legea vorbește de un program „obligatoriu” de formare pe care nu îl înființează. Nu spune cine trebuie să-l urmeze, nici cu ce consecințe.",
-      "article": "art. 6 alin. (2) lit. i)",
-      "quote": "sprijină programul național obligatoriu de formare și certificare gratuită a personalului",
-      "weight": 1
-    },
-    {
-      "text": "Avizul Consiliului Național de Transformare Digitală pentru orice act al ADR adaugă un pas birocratic, fără termen, care poate întârzia actualizările.",
+      "text": "Consiliul Național de Transformare Digitală trebuie să avizeze toate actele și documentele ADR, fără termen-limită și fără a se preciza dacă avizul e consultativ, creând risc de blocaj.",
       "article": "art. 7",
-      "quote": "Consiliul Național de Transformare Digitală avizează documentele și actele care sunt emise de ADR",
-      "weight": 1
+      "quote": "Consiliul Național de Transformare Digitală avizează documentele și actele care sunt emise de ADR în îndeplinirea atribuțiilor prevăzute la art.6 alin.(2).",
+      "weight": 2
     },
     {
-      "text": "Folosirea standardelor deschise este doar „după caz”, deci instituțiile pot alege în continuare soluții închise.",
-      "article": "art. 3 lit. g)",
-      "quote": null,
-      "weight": 1
+      "text": "Achizițiile IT impun automat standardul fără excepție în lege pentru softuri comerciale gata făcute, iar regulile esențiale privind verificarea, excepțiile și sesizările sunt lăsate unei HG.",
+      "article": "art. 8, art. 11 alin. (3)",
+      "quote": "procedura de verificare a conformității înainte de punerea la dispoziția utilizatorilor a serviciilor publice digitale",
+      "weight": 2
     },
     {
-      "text": "Greșeală de scriere „recurrente” în definiție, diferită de forma corectă de la litera următoare.",
-      "article": "art. 2 lit. f)",
-      "quote": "biblioteci de componente și soluții reutilizabile pentru fluxuri recurrente, variabile de design",
+      "text": "Definiția SUDD omite cuvântul «gratuit» după «puse la dispoziție cu titlu», iar art. 9 pune toate costurile în sarcina bugetului de stat, deși primăriile au bugete locale proprii.",
+      "article": "art. 2 lit. f), art. 9 alin. (2)",
+      "quote": "Cheltuielile necesare pentru asigurarea conformității cu SUDD se suportă de la bugetul de stat, prin bugetul fiecărei instituții și autorități publice, în limita creditelor bugetare aprobate.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea condiției „dacă consideră…” și fixarea unui termen de răspuns la art. 5 alin. (2); înlocuirea datei fixe din art. 4 alin. (4) cu 24 de luni de la intrarea în vigoare, cu amânare expresă pentru primării prin calendarul HG.",
+    "text": "Corelarea art. 4 și art. 10 astfel încât amenzile să se aplice abia după publicarea SUDD, termenul de aliniere să fie de 24 de luni de la lansarea standardului, iar primăriile să urmeze calendarul etapizat din art. 1 alin. (3).",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
+    "levelAfter": "green",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 27,
-    "verified": 27
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

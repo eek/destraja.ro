@@ -1,7 +1,7 @@
 {
   "slug": "plx-439-2026",
   "billId": "PL-x 439/2026",
-  "updatedAt": "2026-11-30T16:53:14.240Z",
+  "updatedAt": "2026-12-02T12:21:44.644Z",
   "plan": [
     "initiator",
     "senat"
@@ -29,14 +29,14 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/30/9/se474.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.7,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Micile firme care trec de plafonul TVA primesc 3 zile lucrătoare să se înregistreze, iar TVA se aplică abia după primirea codului",
-      "summaryTlDr": "Problema reală, adică imposibilitatea de a reconfigura casa de marcat chiar în ziua depășirii plafonului, primește o soluție greșită. Proiectul nu oferă doar timp de conformare, ci mută data de la care se datorează TVA la un moment care depinde de ANAF și nu are limită. Probabil contravine Directivei TVA și lasă textele Codului fiscal în contradicție între ele.",
+      "plainTitle": "Micile firme primesc 3 zile lucrătoare ca să se înregistreze în scopuri de TVA după ce depășesc plafonul de 395.000 lei",
+      "summaryTlDr": "Scopul e corect și util pentru IMM-uri: regula actuală, „înregistrare cel târziu în ziua depășirii”, e greu de respectat în practică. Redactarea Senatului are însă o gaură serioasă: la înregistrarea din oficiu, TVA începe abia după comunicarea codului, deci cine nu se înregistrează deloc poate fi avantajat față de cel care se conformează. În plus, amânarea taxării riscă să intre în conflict cu Directiva TVA.",
       "scores": {
-        "agy": 6,
+        "agy": 5,
         "claude": 5,
-        "codex": 6
+        "codex": 5
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -47,35 +47,40 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond la Senat: TVA rămâne datorat abia după primirea codului",
-      "summary": "Senatul a adoptat aceleași reguli ca inițiatorul. S-au corectat doar redactarea și numărul Monitorului Oficial. Rămân problemele: TVA se aplică abia după primirea codului, ANAF nu are termen pentru comunicarea lui, iar datele de înregistrare se contrazic.",
+      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond; TVA se datorează abia de la primirea codului",
+      "summary": "Acum textul are aceleași reguli ca inițial: doar antetul, formula de adoptare și numărul Monitorului Oficial diferă. Rămân problemele de fond: TVA se aplică abia după primirea codului de la ANAF, iar datele de înregistrare se contrazic.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Tranzacția care depășește plafonul și vânzările până la cod rămân fără TVA, nelimitat",
+            "text": "Regimul normal de TVA începe după comunicarea codului, nu la depășirea plafonului",
             "major": true,
-            "article": "art. 310 alin. (6)"
+            "article": "art. 310 alin. (6), art. 316 alin. (1^1) lit. b)"
           },
           {
-            "text": "ANAF nu are termen pentru comunicarea codului, deci scutirea durează nedeterminat",
+            "text": "Termenul ANAF de comunicare a codului nu e limitat; vânzările rămân netaxate",
             "major": true,
-            "article": "art. 310 alin. (6), art. 316 alin. (1¹) lit. b)"
+            "article": "art. 316 alin. (1^1) lit. b)"
           },
           {
-            "text": "Două date diferite de înregistrare se contrazic; neclar câtă taxă se recalculează",
+            "text": "Firma neconformă înregistrată din oficiu datorează TVA doar de la comunicarea codului",
             "major": true,
-            "article": "art. 310 alin. (6¹) și (6²) lit. a), art. 316 alin. (1¹) lit. b) și f)"
+            "article": "art. 316 alin. (1^1) lit. f)"
           },
           {
-            "text": "Firma înregistrată din oficiu datorează TVA abia după cod; întârzierea devine avantajoasă",
+            "text": "Data înregistrării se contrazice: expirarea termenului versus ziua după comunicarea codului",
             "major": true,
-            "article": "art. 316 alin. (1¹) lit. f)"
+            "article": "art. 310 alin. (6^1) și (6^2) lit. a), art. 316 alin. (1^1) lit. b) și f)"
           },
           {
-            "text": "Fraza despre taxarea opțională a operațiunilor anterioare depășirii nu mai are logică",
+            "text": "Taxa pentru perioada cu obligația regimului normal devine practic fără obiect",
+            "major": true,
+            "article": "art. 310 alin. (6^1) lit. b)-c)"
+          },
+          {
+            "text": "Corecția facturilor din ziua depășirii plafonului e formulată greu de aplicat",
             "major": false,
-            "article": "art. 310 alin. (6)"
+            "article": "art. 330 alin. (3^1)"
           }
         ],
         "good": [
@@ -85,9 +90,14 @@
             "article": "art. 310 alin. (6), art. 316 alin. (1) lit. b)"
           },
           {
-            "text": "Beneficiarii pot deduce TVA din facturile de corecție emise de cei întârziați",
+            "text": "Firma poate taxa și operațiunile din ziua depășirii plafonului",
             "major": false,
-            "article": "art. 330 alin. (3¹)"
+            "article": "art. 310 alin. (6)"
+          },
+          {
+            "text": "Facturile de corecție dau beneficiarilor drept de deducere a TVA",
+            "major": false,
+            "article": "art. 330 alin. (3^1)"
           }
         ],
         "partial": false
@@ -102,10 +112,10 @@
       "basis": {
         "a": "db60afd144866192",
         "b": "617bba04d26d0a51",
-        "findings": "6ee2a26fbfc66d9e",
+        "findings": "df3f303a4c9ee436",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T14:34:07.277Z"
+      "updatedAt": "2026-12-02T12:21:44.644Z"
     }
   ]
 }

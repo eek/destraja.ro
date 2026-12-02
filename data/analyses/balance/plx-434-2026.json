@@ -1,94 +1,95 @@
 {
   "slug": "plx-434-2026",
   "billId": "PL-x 434/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-11T11:09:50.729Z",
-  "inputHash": "c9d32891dc2c",
-  "riskScore": 2.7,
-  "summary": "Un proiect benefic pentru siguranța și sănătatea copiilor, dar afectat de termene de aplicare desincronizate și de atribuirea coordonării locale către operatorii bazelor sportive.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:52:27.355Z",
+  "inputHash": "8a5635cbcad0",
+  "riskScore": 3,
+  "input": {
+    "textChars": 6027,
+    "memoChars": 6702,
+    "baseline": "no-acts"
+  },
+  "summary": "O inițiativă utilă, cu garanții bune pentru siguranță și copiii cu dizabilități, dar cu hibe clare la coordonarea locală, datele minorilor, finanțare și calendar.",
   "good": [
     {
-      "text": "Oferă cursuri de înot gratuite și opționale pentru preșcolari și elevi, facilitând învățarea siguranței în apă fără a impune obligații sau costuri de participare familiilor.",
-      "article": "art. 9 alin. (3)",
-      "quote": "Participarea copiilor la Program este opțională și gratuită.",
+      "text": "Programul este gratuit, opțional și necesită acordul scris al părinților, fiind deschis copiilor de la 5 ani până la clasa a VIII-a care nu știu să înoate sau nu au participat anterior.",
+      "article": "art. 2 alin. (1)–(2), art. 9 alin. (3)",
+      "quote": "Participarea la Program se realizează cu acordul scris al părinților sau al reprezentanților legali.",
       "weight": 3
     },
     {
-      "text": "Permite elevilor cu dizabilități sau cerințe educaționale speciale să continue gratuit înotul pe tot parcursul școlar, peste limita de 24 de luni, la recomandarea specialiștilor.",
-      "article": "art. 2 alin. (1) lit. d) și alin. (4)",
+      "text": "Elevii cu dizabilități sau cerințe educaționale speciale pot participa pe tot parcursul școlar și pot continua peste limita de 24 de luni, pe baza unei recomandări medicale, psihologice sau educaționale.",
+      "article": "art. 2 alin. (1) lit. d), art. 2 alin. (4)",
       "quote": "Prin excepție de la prevederile alin.(3), elevii cu dizabilități și/sau cerințe educaționale speciale pot beneficia de continuarea activităților în cadrul Programului, în baza unei recomandări medicale, psihologice sau educaționale.",
       "weight": 3
     },
     {
-      "text": "Protejează copiii impunând desfășurarea lecțiilor doar în bazine autorizate, sub îndrumarea antrenorilor calificați și cu prezența obligatorie a salvamarilor la fiecare activitate.",
-      "article": "art. 6 alin. (1) și art. 7 alin. (1)-(2)",
+      "text": "Legea impune reguli clare de siguranță: bazine autorizate sanitar, instructori calificați, personal de supraveghere și salvare obligatoriu la fiecare ședință, cadre didactice însoțitoare și aviz medical.",
+      "article": "art. 6 alin. (1), art. 7, art. 8 alin. (2)",
       "quote": "La fiecare activitate participă, în mod obligatoriu, personal de supraveghere și salvare, conform normelor legale în vigoare.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Condiționează înscrierea în program de acordul scris al părinților și de un aviz medical prealabil, garantând că minorii participă doar dacă sunt apți fizic și cu știința familiei.",
-      "article": "art. 2 alin. (2) și art. 8 alin. (2)",
-      "quote": "Participarea la Program se realizează cu acordul scris al părinților sau al reprezentanților legali.",
-      "weight": 2
-    },
-    {
-      "text": "Limitează participarea obișnuită la cel mult 24 de luni sau până la învățarea înotului de bază, astfel încât locurile finanțate să poată fi preluate și de alți copii.",
-      "article": "art. 2 alin. (3)",
+      "text": "Participarea încetează odată cu învățarea înotului de bază sau după cel mult 24 de luni, evitând blocarea locurilor și risipa banilor publici, iar finanțarea poate atrage și fonduri europene.",
+      "article": "art. 2 alin. (3), art. 9 alin. (1)",
       "quote": "Participarea beneficiarilor la Program încetează la momentul dobândirii competențelor de bază de înot, evaluate conform normelor metodologice de aplicare, dar nu mai târziu de completarea intervalului de 24 de luni de participare în program.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Coordonarea locală a unui program finanțat public este dată operatorilor bazelor sportive (inclusiv privați), nu autorităților, fără criterii transparente de selecție a partenerilor.",
-      "article": "art. 10 alin. (1)",
+      "text": "Coordonarea locală a programului public revine operatorilor bazelor sportive, inclusiv firmelor private, pe simple protocoale fără reguli de selecție, creând un risc clar de conflict de interese.",
+      "article": "art. 10 alin. (1), art. 6 alin. (2)",
       "quote": "Coordonarea Programului se realizează la nivel local de către operatorii bazelor sportive implicate, pe baza unor protocoale încheiate cu instituțiile de învățământ, autoritatea publică locală și cluburile sportive autorizate cu profil specific.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Permite transmiterea rezultatelor copiilor către cluburi sportive partenere fără a cere acordul separat și explicit al părinților pentru prelucrarea și transferul datelor către terți.",
+      "text": "Rezultatele copiilor pot fi trimise cluburilor sportive partenere fără acordul separat al părinților și fără a preciza ce date personale se transferă, ceea ce creează o breșă privind protecția datelor minorilor.",
       "article": "art. 4 alin. (1)",
       "quote": "rezultatele pot fi transmise cluburilor sportive cu care există protocoale de colaborare, pentru a sprijini dezvoltarea performanței la copiii cu talent deosebit.",
+      "weight": 3
+    },
+    {
+      "text": "Finanțarea per copil depinde de banii disponibili, fără costuri estimate, iar transportul din partea primăriilor e opțional și avizul medical nu e acoperit, riscând să lase pe dinafară copiii din mediul rural.",
+      "article": "art. 9 alin. (2)–(4), art. 8 alin. (2)",
+      "quote": "Standardul minim de finanțare per beneficiar se stabilește anual prin hotărâre a Guvernului, în funcție de resursele bugetare disponibile.",
+      "weight": 3
+    },
+    {
+      "text": "Calendarul se bate cap în cap: pilotul de 3 ani curge de la adoptare, deși legea intră în vigoare abia la 1 septembrie 2027, iar normele pot apărea cu 60 de zile mai târziu, după începerea școlii.",
+      "article": "art. 5 alin. (2), art. 11, art. 12",
+      "quote": "În termen de 60 de zile de la intrarea în vigoare a actului normativ, Ministerul Educației și Cercetării elaborează și aprobă normele metodologice de aplicare a Programului.",
       "weight": 2
     },
     {
-      "text": "Termene desincronizate: pilotul de 3 ani curge de la adoptare, dar legea intră în vigoare la 1 septembrie 2027, iar normele apar în încă 60 de zile, după începerea școlii.",
-      "article": "art. 5 alin. (2), art. 11 și art. 12",
+      "text": "Lipsesc criteriile de alegere a celor minimum 5 județe-pilot, iar un singur minister stabilește prin norme atribuțiile primăriilor și ale celorlalte instituții, raportul copii/personal și evaluarea.",
+      "article": "art. 5 alin. (2), art. 8 alin. (3), art. 10 alin. (2)",
       "quote": "În primii 3 ani de la adoptarea prezentei legi, Programul va funcționa ca program-pilot și se va organiza în cel puțin 5 județe ale României.",
       "weight": 2
     },
     {
-      "text": "Finanțarea depinde de resursele bugetare disponibile, iar decontarea transportului de către primării este doar opțională, riscând să excludă elevii din localitățile fără bazine.",
-      "article": "art. 9 alin. (2) și (4)",
-      "quote": "Standardul minim de finanțare per beneficiar se stabilește anual prin hotărâre a Guvernului, în funcție de resursele bugetare disponibile.",
-      "weight": 2
-    },
-    {
-      "text": "Formulare contradictorie: prevede că activitățile nu afectează curriculumul școlar obligatoriu, dar permite simultan includerea lor în acesta prin ordin al ministrului educației.",
-      "article": "art. 4 alin. (2)",
-      "quote": "Activitățile desfășurate în cadrul Programului nu afectează curriculumul școlar obligatoriu, dar pot fi incluse în acesta sau pot fi complementare acestuia",
-      "weight": 1
-    },
-    {
-      "text": "Condiționează participarea de un aviz medical de aptitudine pentru activități acvatice, fără a preciza dacă eliberarea acestuia este gratuită sau implică cheltuieli pentru părinți.",
-      "article": "art. 8 alin. (2)",
-      "quote": "Participarea copiilor este condiționată de prezentarea avizului medical privind aptitudinea pentru activități acvaticie.",
+      "text": "Textul se contrazice spunând că activitățile opționale pot intra în curriculumul obligatoriu prin ordin de ministru, are greșeli de redactare, iar expunerea de motive descrie alt program, până în clasa a II-a.",
+      "article": "art. 4 alin. (2), art. 2 alin. (1) lit. a), art. 8 alin. (2)",
+      "quote": "Activitățile desfășurate în cadrul Programului nu afectează curriculumul școlar obligatoriu, dar pot fi incluse în acesta sau pot fi complementare acestuia pe baza unor metodologii specifice aprobate prin ordin al ministrului educației și cercetării.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Trecerea coordonării locale la inspectoratele școlare sau autoritățile locale, condiționarea transmiterii datelor către cluburi de acordul scris al părinților și alinierea termenelor de intrare în vigoare și adoptare a normelor înainte de anul școlar 2027/2028.",
+    "text": "Coordonarea locală ar trebui trecută la autoritățile publice, cu selecție transparentă a bazelor, iar transmiterea rezultatelor copiilor către cluburi ar trebui permisă doar cu acordul scris distinct al părinților.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

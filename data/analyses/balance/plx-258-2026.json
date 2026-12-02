@@ -1,93 +1,82 @@
 {
   "slug": "plx-258-2026",
   "billId": "PL-x 258/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:55:00.939Z",
-  "inputHash": "be4e91217c42",
-  "riskScore": 2.7,
-  "summary": "O lege scurtă și bine intenționată, care ajută familiile, dar e scrisă incomplet: nu spune cine plătește evaluările și nu definește audierea online.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:19:47.705Z",
+  "inputHash": "f98ea9ef1d79",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1525,
+    "memoChars": 6788,
+    "baseline": {
+      "file": "data/baseline/plx-258-2026.json",
+      "key": "cedd8ce8ad2fad34",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect cu intenții bune pentru persoanele vulnerabile, dar redactat incomplet: lasă neacoperită sursa de finanțare a evaluărilor și nu pune garanții pentru audierea online.",
   "good": [
     {
-      "text": "Familiile și persoana pentru care se cere ocrotirea nu mai plătesc evaluarea medicală și psihologică, oriunde în țară. Se termină practica diferită de la un județ la altul.",
-      "article": "art. unic pct. 1 (art. 938 alin. (3¹))",
-      "quote": "Cheltuielile ocazionate de efectuarea evaluării medicale și a raportului de evaluare psihologică nu vor fi impuse în sarcina persoanei ocrotite/examinate sau familiei acesteia",
+      "text": "Interzice prin lege punerea costurilor evaluării medicale și psihologice în sarcina persoanei vulnerabile sau a familiei ei, indiferent de venit. Până acum, Codul de procedură civilă nu avea această protecție.",
+      "article": "art. unic pct. 1 (art. 938 alin. 3¹)",
+      "quote": "Cheltuielile ocazionate de efectuarea evaluării medicale și a raportului de evaluare psihologică nu vor fi impuse în sarcina persoanei ocrotite/examinate sau familiei acesteia.",
+      "lawQuote": "Procurorul va face cercetările necesare, va dispune efectuarea unei evaluări medicale și a uneia psihologice, stabilind și termenul în care acestea trebuie realizate.",
       "weight": 3
     },
     {
-      "text": "Audierea persoanei de către judecător rămâne obligatorie. Textul nu preia derogarea anunțată în expunerea de motive, așa că persoana are mereu ocazia să fie auzită.",
-      "article": "art. unic pct. 2 (art. 940 alin. (3))",
-      "quote": "instanța este obligată să îl asculte, în camera de consiliu, pe cel a cărui punere sub ocrotire este cerută",
+      "text": "Adaugă posibilitatea audierii online atunci când este în interesul persoanei, pe lângă locuință sau locul de îngrijire deja prevăzute, fără a elimina obligația ascultării, avocatul din oficiu sau persoana de încredere.",
+      "article": "art. unic pct. 2 (art. 940 alin. 3)",
+      "quote": "Dacă este în interesul celui a cărui punere sub ocrotire este cerută, acesta va fi ascultat la locuința sa, acolo unde este îngrijit, în alt loc sau prin mijloace tehnice online apreciat de instanță ca fiind potrivit.",
+      "lawQuote": "Dacă este în interesul celui a cărui punere sub ocrotire este cerută, acesta va fi ascultat la locuința sa, acolo unde este îngrijit sau în alt loc apreciat de instanță ca fiind potrivit.",
       "weight": 2
-    },
-    {
-      "text": "Judecătorul poate asculta persoana și online, nu doar acasă sau la locul de îngrijire. Asta e util pentru cei care nu se pot deplasa, iar varianta e permisă doar dacă e în interesul persoanei.",
-      "article": "art. unic pct. 2 (art. 940 alin. (3))",
-      "quote": "Dacă este în interesul celui a cărui punere sub ocrotire este cerută, acesta va fi ascultat la locuința sa",
-      "weight": 2
-    },
-    {
-      "text": "Legea nu introduce taxe, amenzi sau obligații noi pentru firme ori cetățeni.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea spune doar cine nu plătește evaluarea, nu și cine plătește. Medicii și psihologii fără contract cu casa de asigurări nu au de la cine încasa, deci evaluările se pot bloca.",
-      "article": "art. unic pct. 1 (art. 938 alin. (3¹))",
-      "quote": "nu vor fi impuse în sarcina persoanei ocrotite/examinate sau familiei acesteia",
+      "text": "Spune doar cine nu plătește evaluările, dar nu stabilește cine le suportă (bugetul statului, CNAS ori un alt reclamant) și cum se decontează. Medicii și psihologii fără contract cu CNAS pot refuza lucrările, blocând cauze urgente.",
+      "article": "art. unic pct. 1 (art. 938 alin. 3¹)",
+      "quote": "Cheltuielile ocazionate de efectuarea evaluării medicale și a raportului de evaluare psihologică nu vor fi impuse în sarcina persoanei ocrotite/examinate sau familiei acesteia.",
+      "lawQuote": "Judecarea cererii se face de urgență și cu precădere.",
       "weight": 3
     },
     {
-      "text": "„Mijloace tehnice online” nu e definit. Nu se știe dacă e obligatorie imaginea, dacă merge telefonul, cine stă lângă persoană, dacă avocatul asistă și cum e ferită de presiuni.",
-      "article": "art. unic pct. 2 (art. 940 alin. (3))",
-      "quote": "în alt loc sau prin mijloace tehnice online apreciat de instanță ca fiind potrivit",
+      "text": "Formula «mijloace tehnice online» nu cere legătură audio-video, motivarea alegerii și nici reguli de verificare a identității, confidențialității ori a lipsei presiunilor din cameră asupra unei persoane vulnerabile.",
+      "article": "art. unic pct. 2 (art. 940 alin. 3)",
+      "quote": "acesta va fi ascultat la locuința sa, acolo unde este îngrijit, în alt loc sau prin mijloace tehnice online apreciat de instanță ca fiind potrivit.",
       "weight": 2
     },
     {
-      "text": "Nu e clar dacă gratuitatea acoperă și reevaluările de la prelungirea, înlocuirea sau ridicarea măsurii, deși aceste reevaluări costă la fel.",
-      "article": "art. unic pct. 1 (art. 938 alin. (3¹))",
-      "quote": "Cheltuielile ocazionate de efectuarea evaluării medicale și a raportului de evaluare psihologică",
+      "text": "Nu definește «familia» și nu clarifică dacă alte rude ori terți reclamanți pot fi puși la plată. Folosește termeni diferiți de restul codului și acoperă neclar doar «evaluarea medicală» și «raportul» celei psihologice.",
+      "article": "art. unic pct. 1 (art. 938 alin. 3¹)",
+      "quote": "Cheltuielile ocazionate de efectuarea evaluării medicale și a raportului de evaluare psihologică nu vor fi impuse în sarcina persoanei ocrotite/examinate sau familiei acesteia.",
+      "lawQuote": "Raportul de evaluare medicală și cel de evaluare psihologică a persoanei a cărei ocrotire se solicită cuprind, după caz, referiri la natura și gradul de severitate al afecțiunii psihice",
       "weight": 2
     },
     {
-      "text": "Costurile pentru stat (evaluările gratuite și echipamentele pentru audieri online) nu sunt calculate și nu au o sursă de finanțare indicată în documentele furnizate.",
-      "article": "art. unic pct. 1 și pct. 2",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Audierea online îl poate împiedica pe judecător să vadă direct starea persoanei. Există riscul ca instanțele s-o aleagă din comoditate, nu pentru binele persoanei.",
-      "article": "art. unic pct. 2 (art. 940 alin. (3))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Cuvântul „familie” nu e definit. Nu se știe dacă include ruda care a cerut ocrotirea, iar formularea „ocrotite/examinate” cu bară oblică e neclară.",
-      "article": "art. unic pct. 1 (art. 938 alin. (3¹))",
-      "quote": "fi impuse în sarcina persoanei ocrotite/examinate sau familiei acesteia",
-      "weight": 1
-    },
-    {
-      "text": "Fraza finală are un dezacord gramatical și amestecă locul audierii cu modul în care se face. Trebuie rescrisă ca să fie clară.",
-      "article": "art. unic pct. 2 (art. 940 alin. (3))",
-      "quote": "acesta va fi ascultat la locuința sa, acolo unde este îngrijit, în alt loc sau prin mijloace tehnice online",
+      "text": "Are dezacord gramatical («mijloace tehnice online apreciat»), iar motivarea promite renunțarea la audiere pe motiv medical, deși legea nu schimbă art. 940 alin. (5), aplicabil doar la prelungirea tutelei peste 5 ani.",
+      "article": "art. unic pct. 2 (art. 940 alin. 3)",
+      "quote": "în alt loc sau prin mijloace tehnice online apreciat de instanță ca fiind potrivit.",
+      "lawQuote": "Prin excepție, prelungirea măsurii tutelei speciale pentru o durată mai mare de 5 ani se poate dispune fără ascultarea persoanei ocrotite",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Să se spună expres că evaluările se plătesc de stat (prin Ministerul Justiției/Ministerul Public), inclusiv la prestatorii fără contract cu casa de asigurări. Audierea online să fie definită ca legătură audio-video în timp real, cu verificarea identității și cu asistența avocatului.",
+    "text": "Stabilirea sursei de finanțare, a modului de decontare și a termenilor exacți la art. 938 alin. (3¹), plus cerințe de legătură audio-video, motivare și confidențialitate pentru audierea online la art. 940 alin. (3).",
     "removes": [
       0,
-      1
+      1,
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

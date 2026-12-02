@@ -1,7 +1,7 @@
 {
   "slug": "plx-533-2026",
   "billId": "PL-x 533/2026",
-  "updatedAt": "2026-11-30T19:42:05.086Z",
+  "updatedAt": "2026-12-02T12:24:25.422Z",
   "plan": [
     "initiator",
     "senat",
@@ -49,8 +49,8 @@
       "source": "cdep.ro",
       "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Mutarea banilor SAFE pe titlul bugetar corect, plus trei măsuri bugetare adăugate pe parcurs",
-      "summaryTlDr": "Nucleul legii e o corecție contabilă inofensivă pentru fondurile SAFE, cu frâne de disciplină bugetară. Problema e că pe drum s-au lipit trei măsuri fără legătură cu SAFE și fără motivare: angajări la companiile de stat cu datorii, mutarea unor fonduri spre injecția de capital în BND și o modificare cosmetică pentru CNI.",
+      "plainTitle": "Mutări de bani în buget pentru SAFE, plus trei măsuri adăugate în ultimul moment: angajări la companiile de stat și bani pentru Banca Națională de Dezvoltare",
+      "summaryTlDr": "Nucleul legii (SAFE) este o corecție contabilă tehnică și bine încadrată. Riscul vine din cele trei articole străine de obiectul inițial (CNI, companii de stat, BND), introduse doar în Camera decizională, sub un titlu generic și fără fișă de impact. Asta ridică probleme de bicameralism și de previzibilitate.",
       "scores": {
         "agy": 6,
         "claude": 4,
@@ -129,23 +129,12 @@
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Camera a adăugat mutări de fonduri spre Banca de Dezvoltare și angajări la firme de stat",
-      "summary": "Reîncadrarea creditelor pentru SAFE a rămas neschimbată. Camera a adăugat însă prevederi fără legătură cu SAFE: bani din bugetul Finanțelor pot fi mutați spre capitalul Băncii Naționale de Dezvoltare, iar firmele de stat care au avut restanțe pot angaja mai ușor. Titlul nu mai pomenește SAFE.",
+      "headline": "Camera a adăugat la legea SAFE reguli despre angajări la firmele de stat și bani mutați spre BND",
+      "summary": "Inițial legea doar muta angajamente bugetare pe titlul SAFE. Acum include și angajări la companiile de stat cu restanțe, bani mutați spre Banca Națională de Dezvoltare și o regulă pentru CNI. Toate au fost adăugate fără motivare, iar unele sunt formulate ambiguu.",
       "changes": [
         {
-          "title": "Bani pentru fonduri europene, mutabili spre Banca de Dezvoltare",
-          "text": "Art. IV nou permite mutarea creditelor pentru fonduri europene nerambursabile din bugetul MF – Acțiuni Generale la injecția de capital în Banca Națională de Dezvoltare. Legea nu precizează nicio sumă.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. IV",
-          "before": null,
-          "after": "Creditele bugetare aferente articolului 01 „Fonduri europene nerambursabile” prevăzute în bugetul Ministerului Finanțelor – Acțiuni Generale pot fi redistribuite și la articolul 16 „Sume aferente investiției 11 „Injectie de capital în Banca Națională de Dezvoltare”",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Firmele de stat care au avut restanțe pot angaja mai ușor",
-          "text": "Art. III nou adaugă lit. c) în OUG 89/2025. Ea acoperă operatorii cu plăți restante, dar fără pierderi la 31.12.2025, dacă nu au restanțe la 30.08.2026. E o cale mai ușoară decât lit. b).",
+          "title": "Firmele de stat cu restanțe pot face angajări",
+          "text": "Art. III, nou: companiile de stat cu plăți restante, dar fără pierderi la 31.12.2025, pot ocupa posturi și pot crește personalul dacă la 30.08.2026 nu mai au restanțe. Formularea condiției e ambiguă.",
           "effect": "neutru",
           "major": true,
           "article": "art. III",
@@ -155,24 +144,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Titlul legii nu mai pomenește SAFE",
-          "text": "Titlul a devenit generic. Din el nu mai reiese că legea privește SAFE și nici ce acte normative modifică.",
+          "title": "Fonduri europene mutate spre capitalul Băncii de Dezvoltare",
+          "text": "Art. IV, nou: banii de la „Fonduri europene nerambursabile” ai MF pot fi redistribuiți pentru injecția de capital în BND (PNRR-împrumut). Mutarea se face în afara unei rectificări, fără fișă financiară.",
           "effect": "mai_rau",
-          "major": false,
-          "article": null,
-          "before": "LEGE pentru completarea Ordonanței de urgență a Guvernului nr.62/2025 privind măsurile de punere în aplicare a Regulamentului (UE) 2025/1.106 al Consiliului din 27 mai 2025",
-          "after": "pentru completarea unor acte normative precum și pentru reglementarea unor măsuri bugetare",
-          "beforeAbsent": false,
+          "major": true,
+          "article": "art. IV",
+          "before": null,
+          "after": "Creditele bugetare aferente articolului 01 „Fonduri europene nerambursabile” prevăzute în bugetul Ministerului Finanțelor – Acțiuni Generale pot fi redistribuite și la articolul 16 „Sume aferente investiției 11 „Injectie de capital în Banca Națională de Dezvoltare”",
+          "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Regula pentru CNI la fonduri europene, rescrisă",
-          "text": "Art. II nou rescrie alin. (1⁴) din OUG 133/2021 despre CNI și Acordul de implementare. Derogarea de la OG 25/2001 exista deja, așa că efectul practic e mic.",
+          "title": "Regula pentru proiectele CNI, rescrisă",
+          "text": "Art. II, nou: pentru CNI, mecanismul de implementare se stabilește prin acordul cu liderul de parteneriat. Regula pare deja în vigoare, așa că efectul real e neclar.",
           "effect": "neutru",
           "major": false,
           "article": "art. II",
           "before": null,
-          "after": "mecanismul de implementare se stabilește prin Acordul de implementare încheiat cu liderul de parteneriat",
+          "after": "mecanismul de implementare se stabilește prin Acordul de implementare încheiat cu liderul de parteneriat.",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -180,42 +169,52 @@
       "remaining": {
         "problems": [
           {
-            "text": "Fonduri pot fi mutate spre capitalul Băncii de Dezvoltare, fără sumă în lege",
+            "text": "Nicio raportare către Parlament despre angajamentele SAFE reîncadrate",
             "major": true,
-            "article": "art. IV"
+            "article": "art. I"
           },
           {
-            "text": "Firmele de stat care au avut restanțe scapă mai ușor de limitele de personal",
+            "text": "Condiția „pierderi și plăți restante” e ambiguă: cumulativă sau alternativă",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "„Noul titlu de cheltuieli” nu e numit în lege, doar în expunerea de motive",
-            "major": false,
-            "article": "art. I, art. 8¹⁰ alin. (1)"
+            "text": "Bani mutați spre BND în afara rectificării, fără fișă financiară și motivare",
+            "major": true,
+            "article": "art. IV"
           },
           {
-            "text": "Fără art. 68 din Legea 43/2026 nu se înțelege ce credite sunt vizate",
+            "text": "Titlul 66 „Cheltuieli aferente Planului SAFE” nu e numit în lege",
             "major": false,
-            "article": "art. I, art. 8¹⁰ alin. (1)"
+            "article": "art. I"
+          },
+          {
+            "text": "Creditele vizate se află doar prin trimitere la art. 68 din Legea 43/2026",
+            "major": false,
+            "article": "art. I"
           },
           {
             "text": "Nu spune ce se întâmplă cu creditele bugetare și plățile deja făcute",
             "major": false,
-            "article": "art. I, art. 8¹⁰ alin. (1)"
+            "article": "art. I"
           },
           {
-            "text": "Nicio raportare către Parlament despre angajamentele mutate la titlul SAFE",
+            "text": "Firmele au avut doar circa două săptămâni să scape de restanțe",
             "major": false,
-            "article": "art. I, art. 8¹⁰"
+            "article": "art. III"
           },
           {
-            "text": "Titlul generic ascunde prevederi fără legătură cu SAFE",
+            "text": "Noua literă c) se suprapune parțial cu litera b)",
             "major": false,
-            "article": null
+            "article": "art. III"
           },
           {
-            "text": "Mențiunea de adoptare la Cameră indică anul 2025, după votul Senatului din 2026",
+            "text": "Efectul real al modificării pentru CNI nu poate fi stabilit",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Data adoptării de Cameră e trecută greșit: 5 august 2025",
             "major": false,
             "article": null
           }
@@ -224,16 +223,11 @@
           {
             "text": "Creditele eliberate nu pot finanța cheltuieli noi, virări sau Fondul de rezervă",
             "major": true,
-            "article": "art. I, art. 8¹⁰ alin. (2)"
+            "article": "art. I"
           },
           {
-            "text": "Reîncadrarea angajamentelor la titlul SAFE e tehnică și nu adaugă cheltuieli",
-            "major": false,
-            "article": "art. I, art. 8¹⁰ alin. (1)"
-          },
-          {
-            "text": "Excepția pentru firmele de stat cere zero restanțe la 30.08.2026 și fără pierderi",
-            "major": false,
+            "text": "Firmele de stat fără pierderi care își achită restanțele pot angaja personal",
+            "major": true,
             "article": "art. III"
           }
         ],
@@ -249,10 +243,10 @@
       "basis": {
         "a": "471aa1fe843ee3c4",
         "b": "4b77bae12763e741",
-        "findings": "8ba0ef395fdc13cd",
+        "findings": "924608c0fe82c4d8",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T17:06:22.553Z"
+      "updatedAt": "2026-12-02T12:24:25.422Z"
     }
   ]
 }

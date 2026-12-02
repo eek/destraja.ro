@@ -1,101 +1,95 @@
 {
   "slug": "plx-700-2026",
   "billId": "Pl-x 700/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:38:16.973Z",
-  "inputHash": "74bf2b2d1ed0",
-  "riskScore": 2.3,
-  "summary": "Un scop bun, dar scris incomplet: le redă pensionarilor dreptul de a redirecționa 3,5% din impozit, fără regulile care să facă dreptul aplicabil.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:39:26.814Z",
+  "inputHash": "4666855f3ab2",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1580,
+    "memoChars": 3204,
+    "baseline": {
+      "file": "data/baseline/plx-700-2026.json",
+      "key": "0956390024031a0e",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop util pentru pensionari și ONG-uri, dar redactat neglijent: suprapune un alineat deja în vigoare și nu oferă procedură de aplicare.",
   "good": [
     {
-      "text": "Pensionarii ar putea din nou să trimită până la 3,5% din impozitul pe pensie către ONG-uri, culte sau burse private, fără să plătească nimic în plus.",
+      "text": "Acordă pensionarilor care plătesc impozit pe pensie dreptul de a redirecționa până la 3,5% din acesta către ONG-uri, unități de cult sau burse private, reducând diferența de tratament față de salariați.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "Contribuabilii care realizează venituri din pensii pot dispune asupra destinației unei sume reprezentând până la 3,5% din impozitul stabilit la alin. (1), pentru susținerea entităților nonprofit",
+      "lawQuote": "Contribuabilii pot dispune asupra destinației unei sume reprezentând până la 3,5% din impozitul stabilit potrivit art. 78 alin. (6) și art. 82 alin. (6) pentru susținerea entităților nonprofit",
+      "weight": 2
+    },
+    {
+      "text": "Integrează facilitatea în mecanismul existent din Codul fiscal, astfel încât redirecționarea se face doar din impozitul efectiv datorat și doar către beneficiari înscriși în Registrul de la ANAF.",
       "article": "art. unic pct. 1",
-      "quote": "Contribuabilii care realizează venituri din pensii pot dispune asupra destinației unei sume reprezentând până la 3,5% din impozitul stabilit la alin. (1)",
-      "weight": 3
-    },
-    {
-      "text": "ONG-urile, unitățile de cult și programele de burse ar primi o sursă suplimentară de bani de la o categorie mare de contribuabili.",
-      "article": "art. unic pct. 1 și pct. 2",
-      "quote": "pentru susținerea entităților nonprofit care se înființează și funcționează în condițiile legii și a unităților de cult, precum și pentru acordarea de burse private",
-      "weight": 2
-    },
-    {
-      "text": "Îi trece pe pensionari în același articol și în aceleași condiții ca pe salariați (aceeași limită de 3,5%, aceiași beneficiari), eliminând o diferență de tratament.",
-      "article": "art. unic pct. 2",
-      "quote": "Contribuabilii pot dispune asupra destinației unei sume reprezentând până la 3,5% din impozitul stabilit potrivit art.78 alin.(6), art 82 alin. (6) și art.101 alin.(1)",
-      "weight": 2
-    },
-    {
-      "text": "Este o opțiune, nu o obligație: nu creează taxe, sancțiuni sau sarcini noi pentru pensionari.",
-      "article": "art. unic",
-      "quote": null,
+      "quote": "pentru susținerea entităților nonprofit care se înființează și funcționează în condițiile legii și a unităților de cult, precum și pentru acordarea de burse private, potrivit legii, în conformitate cu reglementările art.123¹.",
+      "lawQuote": "beneficiază de sumele prevăzute la alin. (1) dacă la momentul plății acestora de către organul fiscal sau angajatorul/plătitorul de venit figurează în Registrul entităților/unităților de cult pentru care se acordă deduceri fiscale",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Modifică doar regula generală din art. 123¹. Cererea, calculul și plata rămân scrise doar pentru salariați și nimeni nu e pus să le aplice la pensii, deci dreptul poate rămâne pe hârtie.",
+      "text": "Dreptul acordat pensionarilor nu poate fi aplicat: proiectul modifică doar alin. (1) al art. 123^1, dar lasă procedurile de cerere, calcul și plată din alin. (3), (3^1), (5) și (6) limitate la salariați și alte venituri.",
       "article": "art. unic pct. 2",
-      "quote": "La articolul 123¹ alineatul (1) se modifică și va avea următorul cuprins",
+      "quote": "Contribuabilii pot dispune asupra destinației unei sume reprezentând până la 3,5% din impozitul stabilit potrivit art.78 alin.(6), art 82 alin. (6) și art.101 alin.(1)",
+      "lawQuote": "Pentru contribuabilii prevăzuți la art. 78 alin. (6) și art. 82 alin. (6) obligația calculării și plății sumei prevăzute la alin. (1) revine organului fiscal competent, pe baza cererii depuse de aceștia",
       "weight": 3
     },
     {
-      "text": "O ordonanță din 2023 spune că impozitul pe pensii rămâne integral la bugetul de stat. Proiectul nu o modifică, așa că cele două legi s-ar contrazice.",
-      "article": "art. unic (lipsă)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Codul fiscal are deja un alin. (6) la art. 101, despre pensiile stabilite de instanțe. Noul text ar trebui numerotat (7), altfel apar confuzii sau suprascrieri.",
+      "text": "Introduce la art. 101 un nou alin. (6), ignorând că există deja un alin. (6) privind impozitarea separată a pensiilor și dobânzilor câștigate în instanță, ceea ce creează un blocaj normativ și riscă să afecteze regula în vigoare.",
       "article": "art. unic pct. 1",
-      "quote": "La articolul 101, după alineatul (5) se introduce un nou alineat, alin.(6), cu următorul cuprins",
-      "weight": 2
+      "quote": "La articolul 101, după alineatul (5) se introduce un nou alineat, alin.(6), cu următorul cuprins:",
+      "lawQuote": "În cazul veniturilor din pensii și/sau al diferențelor de venituri din pensii, dobânzilor acordate în legătură cu acestea, precum și al sumelor reprezentând actualizarea acestora cu indicele de inflație, stabilite în baza hotărârilor judecătorești",
+      "weight": 3
     },
     {
-      "text": "Nu spune de când se aplică. Cererea se face pentru impozitul anului trecut, deci nu e clar ce an acoperă, iar Codul fiscal cere de regulă 6 luni între publicare și aplicare.",
-      "article": "art. unic (lipsă)",
+      "text": "Nu precizează din ce an fiscal se aplică facilitatea și nu include norme tranzitorii; cum cererile se depun în anul următor, intrarea în vigoare în cursul anului ar lăsa neclar ce venituri din pensii sunt acoperite.",
+      "article": "art. unic",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Nu spune câți pensionari plătesc impozit și câți bani ar pleca de la buget. Lipsește calculul de cost cerut de lege pentru măsurile care reduc veniturile statului.",
-      "article": "expunerea de motive",
+      "text": "Nu conține nicio estimare a impactului asupra bugetului de stat și nicio sursă de acoperire a veniturilor fiscale direcționate spre sectorul nonprofit, deși legea reduce încasările bugetare din impozitul pe pensii.",
+      "article": "art. unic, expunerea de motive",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Expunerea de motive dă greșit actul care a eliminat dreptul (o ordonanță din 2023, nu OUG 89/2025) și spune greșit că alte venituri, în general, mai au acest drept.",
-      "article": "expunerea de motive, pct. 1 și 2",
-      "quote": null,
-      "weight": 1
+      "text": "Trimiterea la «impozitul stabilit la alin. (1)» al art. 101 este imprecisă: alin. (1) reglementează doar reținerea și virarea, cota de 10% fiind la alin. (2), și lasă neclar dacă intră în bază și pensiile din hotărâri judecătorești.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "pot dispune asupra destinației unei sume reprezentând până la 3,5% din impozitul stabilit la alin. (1)",
+      "lawQuote": "Orice plătitor de venituri din pensii are obligația de a calcula lunar impozitul, potrivit prevederilor prezentului articol, la data efectuării plății pensiei, de a-l reține și de a-l plăti la bugetul de stat",
+      "weight": 2
     },
     {
-      "text": "Expunerea invocă un articol din Codul fiscal care nu are legătură cu egalitatea de tratament, deci unul dintre argumentele juridice e greșit ales.",
-      "article": "expunerea de motive, pct. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Același drept e scris de două ori, în art. 101 și în art. 123¹, iar cele două articole trimit unul la altul. Dublarea poate crea confuzie la aplicare.",
-      "article": "art. unic pct. 1 și pct. 2",
-      "quote": "burse private, potrivit legii, în conformitate cu reglementările art.123¹",
+      "text": "Erori formale și de documentare: formula finală încadrează greșit proiectul ca lege organică (art. 76 alin. 1) în loc de ordinară, iar expunerea de motive indică OUG nr. 89/2025, deși restrângerea a fost făcută prin OUG nr. 115/2023.",
+      "article": "formula de adoptare, expunerea de motive",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art.75 și ale art.76 alin.(1) din Constituția României, republicată.",
+      "lawQuote": "Alineatul (1), Articolul 123^1, Capitolul XI, Titlul IV a fost modificat de Punctul 80., Articolul LIII, Capitolul II din ORDONANȚA DE URGENȚĂ nr. 115 din 14 decembrie 2023",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Numerotați noul alineat ca (7), extindeți la pensii procedura din art. 123¹, derogați expres de la OUG 115/2023 și stabiliți aplicarea de la 1 ianuarie a anului următor.",
+    "text": "Numerotarea noului text ca alin. (7) la art. 101 cu trimitere clară la impozit și includerea pensionarilor în procedurile din art. 123^1 alin. (3), (3^1) și (6) ar face dreptul aplicabil.",
     "removes": [
       0,
       1,
-      2,
-      3
+      4
     ],
     "levelAfter": "green",
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 6
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

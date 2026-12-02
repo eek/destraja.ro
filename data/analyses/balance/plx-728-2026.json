@@ -1,64 +1,59 @@
 {
   "slug": "plx-728-2026",
   "billId": "PL-x 728/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:31:40.293Z",
-  "inputHash": "4d6670408fac",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:13:15.846Z",
+  "inputHash": "c3872fc8011b",
   "riskScore": 1.7,
-  "summary": "O lege simbolică de comemorare culturală, fără obligații financiare noi, dar cu mici neclarități și greșeli de redactare.",
+  "input": {
+    "textChars": 1337,
+    "memoChars": 12791,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege comemorativă cu mecanisme concrete de sprijin cultural și risc redus, ale cărei probleme țin de responsabilitatea organizării și de claritatea redactării.",
   "good": [
     {
-      "text": "Finanțarea evenimentelor este complet opțională și limitată strict la bugetele deja aprobate ale instituțiilor, fără a impune cheltuieli publice noi.",
-      "article": "art. 2 alin. (2)",
-      "quote": "pot aloca fonduri din bugetele proprii pentru a organiza sau sprijini logistic și/sau financiar manifestările culturale, artistice, educaționale, științifice sau programe de promovare, organizare în vederea respectării prevederilor alin. (1), în limita alocărilor bugetare aprobate.",
+      "text": "Permite sprijinirea financiară și logistică a evenimentelor culturale și educaționale și difuzarea de programe dedicate, oferind mijloace concrete pentru cunoașterea operei lui Kós Kăroly.",
+      "article": "art. 2 alin. (1)–(3)",
+      "quote": "pot aloca fonduri din bugetele proprii pentru a organiza sau sprijini logistic și/sau financiar manifestările culturale, artistice, educaționale, științifice",
       "weight": 2
     },
     {
-      "text": "Radioul și televiziunea publică pot decide singure dacă realizează și difuzează emisiuni tematice, fără a le fi impusă o obligație editorială.",
-      "article": "art. 2 alin. (3)",
-      "quote": "Societatea Română de Radiodifuziune și Societatea Română de Televiziune pot realiza și difuza programe și materiale dedicate „Anului Kós Kăroly”.",
-      "weight": 1
-    },
-    {
-      "text": "Actul are doar rol comemorativ și cultural, fără să impună taxe, amenzi, autorizări sau alte obligații cetățenilor ori firmelor.",
-      "article": "art. 1",
-      "quote": "Se instituie anul 2027 ca „Anul Kós Kăroly”, pentru marcarea împlinirii a 50 de ani de la moartea arhitectului, scriitorului și omului de cultură Kós Kăroly.",
-      "weight": 1
+      "text": "Finanțarea este facultativă și limitată la bugetele proprii aprobate; proiectul nu impune o sumă de cheltuit și nu acordă automat fonduri suplimentare.",
+      "article": "art. 2 alin. (2)",
+      "quote": "organizare în vederea respectării prevederilor alin. (1), în limita alocărilor bugetare aprobate.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Formularea „se organizează” pare obligatorie, dar nu desemnează niciun responsabil și contrazice alineatul (2), unde implicarea este opțională.",
-      "article": "art. 2 alin. (1)",
+      "text": "Cere organizarea de evenimente fără să precizeze cine răspunde, deși finanțarea și programele radiodifuzorilor sunt facultative. Rămâne neclar cine are obligația să pună comemorarea în practică.",
+      "article": "art. 2 alin. (1)–(3)",
       "quote": "Cu prilejul sărbătoririi „Anului Kós Kăroly”, se organizează evenimente culturale, artistice, educaționale sau științifice dedicate vieții, operei și moștenirii lui Kós Kăroly.",
       "weight": 2
     },
     {
-      "text": "Permite instituțiilor să finanțeze sau să sprijine manifestări și promovări fără a preciza criterii clare de acordare a banilor publici.",
+      "text": "Formularea „programe de promovare, organizare” este defectuoasă și face neclară legătura dintre activitățile finanțabile și evenimentele comemorative.",
       "article": "art. 2 alin. (2)",
-      "quote": "pot aloca fonduri din bugetele proprii pentru a organiza sau sprijini logistic și/sau financiar manifestările culturale, artistice, educaționale, științifice sau programe de promovare",
-      "weight": 1
-    },
-    {
-      "text": "Proiectul conține greșeli evidente de redactare: numele „Kós Károly” este scris greșit cu „ă”, iar cuvântul „organizare” apare în loc de „organizate”.",
-      "article": "titlu, art. 1 și art. 2",
-      "quote": "manifestările culturale, artistice, educaționale, științifice sau programe de promovare, organizare în vederea respectării prevederilor alin. (1), în limita alocărilor bugetare aprobate.",
+      "quote": "sau programe de promovare, organizare în vederea respectării prevederilor alin. (1)",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Clarificarea caracterului opțional al organizării la art. 2 alin. (1) și corectarea greșelilor de scriere a numelui și a cuvântului „organizate”.",
+    "text": "Reformulați art. 2 alin. (1) pentru a identifica organizatorii și caracterul facultativ al evenimentelor și corectați în alin. (2) sintagma privind programele finanțabile.",
     "removes": [
       0,
-      2
+      1
     ],
     "levelAfter": "green",
     "scoreAfter": 0.5
   },
   "quotes": {
-    "checked": 6,
-    "verified": 6
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

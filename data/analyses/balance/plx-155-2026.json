@@ -1,86 +1,95 @@
 {
   "slug": "plx-155-2026",
   "billId": "PL-x 155/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:51:42.069Z",
-  "inputHash": "4736331cb747",
-  "riskScore": 3,
-  "summary": "O lege bună, care deblochează depunerea dosarelor de avizare, cu câteva neclarități mărunte și nicio prevedere care să strice tot.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:16:29.725Z",
+  "inputHash": "fcd7381d7799",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 910,
+    "memoChars": 20836,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege utilă pentru deblocarea avizelor în construcții, dar aprobată în bloc fără calcul bugetar și cu riscuri de excludere digitală sau sancțiuni neclare.",
   "good": [
     {
-      "text": "Avizatorii nu mai pot refuza sau limita primirea dosarelor, nici la ghișeu, nici online, invocând lipsa de personal. Oamenii își pot depune actele fără cote zilnice.",
-      "article": "art. unic (OG nr. 7/2026, conform Expunerii de motive)",
+      "text": "Interzice avizatorilor să limiteze numărul de dosare depuse, inclusiv online, definește strict motivele tehnice de refuz și recunoaște dovezile de depunere, blocând refuzurile arbitrare.",
+      "article": "art. unic (Expunere de motive, pct. 2.3)",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Ordonanța vizează respingerile nejustificate ale avizelor și taxarea repetată a aceleiași documentații la revizuire. Asta scade costurile pentru solicitanți.",
-      "article": "art. unic (OG nr. 7/2026, conform Expunerii de motive)",
+      "text": "Consacră analizarea și emiterea gratuită a avizelor pentru lucrările publice și planurile de urbanism ale autorităților, cu criterii clare de încadrare, reducând costurile din bani publici.",
+      "article": "art. unic (Expunere de motive, pct. 2.3)",
+      "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Obligă avizatorii să transmită electronic actele în ziua emiterii, crescând trasabilitatea, și clarifică reluarea procedurii printr-o cerere nouă dacă se depășește termenul de 60 de zile pentru revizuiri.",
+      "article": "art. unic (Expunere de motive, pct. 2.3)",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Clarifică ce se întâmplă dacă solicitantul depășește 60 de zile cu documentația revizuită: procedura se reia cu o înregistrare nouă. Se elimină o confuzie din practică.",
-      "article": "art. unic (OG nr. 7/2026, conform Expunerii de motive)",
+      "text": "Elimină o sintagmă neclară din Legea 350/2001, delimitează clar controlul ISC de cel al autorităților locale și sancționează direct entitățile care blochează sau resping abuziv avizele.",
+      "article": "art. unic (Expunere de motive, pct. 2.2-2.3)",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Scoate din Legea 350/2001 o formulare neclară despre cine constată contravențiile. Controlul devine mai clar și se evită suprapunerile între instituții.",
-      "article": "art. unic (OG nr. 7/2026, conform Expunerii de motive)",
+      "text": "Clarifică regimul juridic al avizelor și acordurilor indiferent de denumirea folosită, împiedicând instituțiile să ocolească termenele legale prin redenumirea documentelor.",
+      "article": "art. unic (Expunere de motive, pct. 2.3)",
       "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Ordonanța e emisă pe baza unei legi de abilitare și trece prin aprobarea Parlamentului, așa cum cere Constituția. Asta asigură controlul parlamentar.",
-      "article": "art. unic",
-      "quote": "adoptată în temeiul art.1 pct.III din Legea nr.244/2025 privind abilitarea Guvernului de a emite ordonanțe",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "La reluarea procedurii după 60 de zile nu se spune dacă solicitantul plătește din nou taxele și pierde termenele deja curse. Rămâne loc de interpretări în defavoarea lui.",
-      "article": "art. unic (OG nr. 7/2026, conform Expunerii de motive)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Avizatorii fără personal sunt obligați să primească toate dosarele, iar la termene depășite avizul se consideră dat tacit. Unele proiecte pot trece fără verificări reale de siguranță sau mediu.",
-      "article": "art. unic (OG nr. 7/2026, în corelare cu OUG nr. 31/2025)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Legea doar aprobă ordonanța, fără amendamente, iar conținutul real nu apare în proiect. Detaliile despre amenzi, comunicarea electronică sau platforme nu se pot verifica din acest text.",
+      "text": "Articolul unic aprobă integral OG 7/2026 fără amendamente și fără a include textul modificărilor; lipsesc din proiect amenzile exacte, garanțiile procedurale și criteriile pentru lucrări publice.",
       "article": "art. unic",
-      "quote": "Se aprobă Ordonanța Guvernului nr.7 din 30 ianuarie 2026 pentru modificarea și completarea unor acte normative din domeniul amenajării teritoriului",
-      "weight": 1
+      "quote": "Se aprobă Ordonanța Guvernului nr.7 din 30 ianuarie 2026 pentru modificarea și completarea unor acte normative din domeniul amenajării teritoriului, urbanismului, construcțiilor și disciplinei în construcții",
+      "weight": 3
     },
     {
-      "text": "Expunerea recunoaște că regulile din OUG 31/2025 nu sunt respectate de toți avizatorii. Fără control real, noile interdicții pot rămâne tot pe hârtie.",
-      "article": "Expunerea de motive, secț. 2.2",
+      "text": "Impactul bugetar nu este calculat deloc, deși gratuitatea avizelor pentru lucrări publice și adaptarea platformelor digitale reduc veniturile avizatorilor publici și cresc costurile operatorilor de utilități.",
+      "article": "Expunere de motive, Secțiunea a 4-a și pct. 8.1",
       "quote": null,
-      "weight": 1
+      "weight": 3
     },
     {
-      "text": "Reprezentanții instituțiilor centrale care dau avize nu mai pot constata contravenții. Rămân mai puțini controlori pentru încălcările de urbanism.",
-      "article": "art. unic (OG nr. 7/2026, modificarea Legii nr. 350/2001)",
+      "text": "Comunicarea exclusiv electronică în ziua emiterii, fără alternativă și fără termen de adaptare, riscă să dezavantajeze cetățenii fără acces digital și primăriile mici, neclarificând căderile platformelor.",
+      "article": "art. unic (Expunere de motive, pct. 2.3 și 8.1)",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Contravenția pentru respingerea nejustificată a avizelor, fără criterii stricte și garanții verificate prin legea de aprobare, riscă să ducă la sancțiuni arbitrare și să blocheze obiecții tehnice legitime.",
+      "article": "art. unic (Expunere de motive, pct. 2.3)",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Consultarea publică a durat doar 10 zile fără reacții din comune și orașe, lipsesc avizele CES și Concurenței, secțiunea privind legile modificate e goală, iar evaluările de impact sunt sumare sau contradictorii.",
+      "article": "Expunere de motive, Secțiunile 3, 5, 6 și 7",
       "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "La aprobare, ar trebui adăugat expres că reluarea procedurii după 60 de zile nu atrage plata din nou a taxelor pentru aceeași documentație.",
+    "text": "Camera Deputaților ar trebui să amendeze OG 7/2026 pentru a introduce o alternativă neelectronică, termen de tranziție și reguli pentru căderile platformelor, plus criterii stricte pentru sancționarea respingerii nejustificate.",
     "removes": [
-      0
+      2,
+      3
     ],
     "levelAfter": "green",
     "scoreAfter": 2
   },
   "quotes": {
-    "checked": 10,
-    "verified": 2
+    "checked": 1,
+    "verified": 1,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

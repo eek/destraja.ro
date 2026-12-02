@@ -1,120 +1,79 @@
 {
   "slug": "plx-560-2026",
   "billId": "PL-x 560/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:57:12.064Z",
-  "inputHash": "847646b944e1",
-  "riskScore": 3,
-  "summary": "O lege utilă și în general proporțională, slăbită de formulări neclare despre ce înseamnă „încărcare efectivă” și de nepotriviri între articole.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:34:56.138Z",
+  "inputHash": "fb7624f50244",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 2514,
+    "memoChars": 10441,
+    "baseline": {
+      "file": "data/baseline/plx-560-2026.json",
+      "key": "43a8cfb32759fb6e",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu scop bun și sancțiuni proporționale, dar scrisă neglijent pe definiții, probe și corelarea cu regulamentul rutier.",
   "good": [
     {
-      "text": "Introduce o regulă națională unică: ocuparea locului de încărcare de către o mașină care nu se încarcă devine contravenție, în locul regulilor diferite de la oraș la oraș.",
-      "article": "art. I pct. 3",
-      "quote": "Staționarea unui vehicul pe un loc destinat încărcării vehiculelor electrice, cu excepția vehiculelor electrice și hibrid plug-in aflate în proces de încărcare;",
+      "text": "Sancționează unitar în toată țara blocarea locurilor de încărcare electrică, cu amendă și 3 puncte de penalizare, exact la nivelul deja prevăzut în lege pentru staționarea neregulamentară.",
+      "article": "Art. I pct. 3 și 4",
+      "quote": "Staționarea pe locurile destinate încărcării vehiculelor electrice, cu excepția vehiculelor electrice aflate în proces de reîncărcare.",
       "weight": 3
     },
     {
-      "text": "Definește legal locul de încărcare ca spațiu cu destinație specială, nu simplă parcare. Astfel, autoritățile au temei clar să intervină.",
-      "article": "art. I pct. 1 (art. 6 pct. 17¹)",
-      "quote": "spațiu special amenajat și semnalizat corespunzător, destinat exclusiv staționării vehiculelor electrice pe durata procesului efectiv de încărcare la o stație autorizată",
-      "weight": 3
-    },
-    {
-      "text": "Sancțiunea se aplică și mașinilor electrice parcate fără să se încarce, nu doar celor pe benzină sau motorină. Asta asigură rotația la stații.",
-      "article": "art. I pct. 3 și 4",
-      "quote": null,
+      "text": "Definește expres vehiculele electrice și asimilează hibridele plug-in acestora, garantând că ambele categorii pot folosi legal stațiile cât timp încarcă.",
+      "article": "Art. I pct. 2",
+      "quote": "Potrivit prezentei legi, un autovehicul hibrid plug-in este considerat ca fiind un vehicul electric;",
       "weight": 2
     },
     {
-      "text": "Hibridele plug-in sunt tratate explicit ca vehicule electrice, deci și ele pot folosi locurile de încărcare fără să fie amendate.",
-      "article": "art. I pct. 2 (art. 6 pct. 37¹)",
-      "quote": "Potrivit prezentei legi, un autovehicul hibrid plug-in este considerat ca fiind un vehicul electric",
-      "weight": 2
-    },
-    {
-      "text": "Definiția vehiculului electric preia formularea din dreptul UE (Regulamentul AFIR), ceea ce reduce riscul de conflict cu normele europene.",
-      "article": "art. I pct. 2 (art. 6 pct. 37¹)",
-      "quote": "autovehiculul dotat cu un grup propulsor care cuprinde cel puțin un dispozitiv electric nonperiferic drept convertor de energie",
-      "weight": 2
-    },
-    {
-      "text": "Sancțiunea intră în sistemul existent de amenzi și puncte din Codul rutier. Nu creează instituții sau proceduri noi și nu presupune costuri suplimentare pentru buget.",
-      "article": "art. I pct. 3 și 4",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Obligă Guvernul să actualizeze regulamentul de aplicare într-un termen scurt, ca regula să poată fi aplicată efectiv.",
-      "article": "art. II",
-      "quote": "În termen de maxim 30 zile de la intrarea în vigoare a prezentei legi, Guvernul va modifica în mod corespunzător, prin hotărâre",
+      "text": "Obligă Guvernul să actualizeze Regulamentul rutier în cel mult 30 de zile, oferind cadrul pentru o semnalizare unitară a locurilor de încărcare în toată țara.",
+      "article": "Art. II",
+      "quote": "În termen de maxim 30 zile de la intrarea în vigoare a prezentei legi, Guvernul va modifica în mod corespunzător, prin hotărâre, Regulamentului de aplicare a Ordonanței de urgență a Guvernului nr.195/2002 privind circulația pe drumurile publice",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu există timp de grație: dacă încărcarea s-a terminat sau a fost oprită de stație, șoferul poate fi amendat imediat, deși mașina e încă la priză.",
-      "article": "art. I pct. 1 (art. 6 pct. 17¹)",
-      "quote": "destinat exclusiv staționării vehiculelor electrice pe durata procesului efectiv de încărcare la o stație autorizată",
-      "weight": 3
-    },
-    {
-      "text": "Legea nu spune cum se dovedește că mașina se încarcă. Agentul nu poate verifica ușor pe loc, deci apare riscul de amenzi arbitrare sau contestate.",
-      "article": "art. I pct. 3 și 4",
-      "quote": "cu excepția vehiculelor electrice și hibrid plug-in aflate în proces de încărcare",
-      "weight": 3
-    },
-    {
-      "text": "Cele două articole cu sancțiuni nu folosesc aceleași cuvinte: unul scutește electricele și hibridele „în încărcare”, celălalt doar electricele „în reîncărcare”.",
-      "article": "art. I pct. 4 (art. 108 alin. (1) lit. b) pct. 12)",
-      "quote": "Staționarea pe locurile destinate încărcării vehiculelor electrice, cu excepția vehiculelor electrice aflate în proces de reîncărcare.",
+      "text": "Cere un «proces efectiv de încărcare» fără criteriu verificabil și fără perioadă de grație: un șofer a cărui baterie ajunge la 100% sau a cărui stație dă eroare riscă instantaneu amendă și 3 puncte.",
+      "article": "Art. I pct. 1, 3 și 4",
+      "quote": "spațiu special amenajat și semnalizat corespunzător, destinat exclusiv staționării vehiculelor electrice pe durata procesului efectiv de încărcare la o stație autorizată.",
       "weight": 2
     },
     {
-      "text": "Nu se explică ce înseamnă „stație autorizată” și cine o autorizează. Pot apărea dispute despre care locuri sunt protejate de lege.",
-      "article": "art. I pct. 1 (art. 6 pct. 17¹)",
-      "quote": "pe durata procesului efectiv de încărcare la o stație autorizată",
+      "text": "Introduce aceeași faptă în două articole cu formulări diferite («încărcare» vs. «reîncărcare»): art. 100 alin. (2) dă deja amenda la faptele cu 3 puncte, deci dublarea permite agenților să dea sau nu puncte arbitrar.",
+      "article": "Art. I pct. 3 și 4",
+      "quote": "Staționarea unui vehicul pe un loc destinat încărcării vehiculelor electrice, cu excepția vehiculelor electrice și hibrid plug-in aflate în proces de încărcare;",
+      "lawQuote": "Amenda contravențională prevăzută la alin. (1) se aplică și conducătorului de autovehicul, tractor agricol sau forestier ori tramvai care săvârșește o faptă pentru care se aplică 3 puncte de penalizare, conform art. 108 alin. (1) lit. b).",
       "weight": 2
     },
     {
-      "text": "Nu se precizează ce indicator sau marcaj face un loc „semnalizat corespunzător”. Asta lasă loc de amenzi acolo unde marcajul e neclar.",
-      "article": "art. I pct. 1 (art. 6 pct. 17¹)",
-      "quote": "spațiu special amenajat și semnalizat corespunzător, destinat exclusiv staționării vehiculelor electrice",
+      "text": "Condiționează protecția locului de existența unei «stații autorizate», dar nu definește ce autorizație este cerută și ce instituție o emite, ceea ce face amenzile ușor de contestat în instanță.",
+      "article": "Art. I pct. 1",
+      "quote": "destinat exclusiv staționării vehiculelor electrice pe durata procesului efectiv de încărcare la o stație autorizată.",
       "weight": 2
     },
     {
-      "text": "Pe lângă amendă se dau și 3 puncte de penalizare, care se adună spre suspendarea permisului, pentru o faptă care nu pune în pericol circulația.",
-      "article": "art. I pct. 4",
-      "quote": null,
-      "weight": 1
+      "text": "Sancțiunile intră în vigoare la 3 zile de la publicare, dar Guvernul are 30 de zile să stabilească semnalizarea oficială în Regulamentul rutier, lăsând un vid temporar în care legea e neaplicabilă sau contestabilă.",
+      "article": "Art. II și Art. I pct. 1",
+      "quote": "În termen de maxim 30 zile de la intrarea în vigoare a prezentei legi, Guvernul va modifica în mod corespunzător, prin hotărâre, Regulamentului de aplicare a Ordonanței de urgență a Guvernului nr.195/2002",
+      "weight": 2
     },
     {
-      "text": "Nu se tratează situația stației defecte: și o mașină electrică parcată acolo, care nu se poate încărca din vina stației, poate fi amendată.",
-      "article": "art. I pct. 3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu e clar dacă regula se aplică și stațiilor din parcările private deschise publicului, cum sunt cele de la mall-uri, unde se află multe încărcătoare.",
-      "article": "art. I pct. 1 și 3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Două definiții diferite sunt înghesuite într-un singur punct de lege, iar a doua e în mare parte redundantă. E o redactare stângace.",
-      "article": "art. I pct. 2 (art. 6 pct. 37¹)",
-      "quote": "care poate fi reîncărcat extern; Vehicul hibrid plug-in - autovehicul care, pentru a-și asigura propulsia mecanică",
-      "weight": 1
-    },
-    {
-      "text": "Termenul de 30 de zile pentru Guvern nu are nicio consecință dacă nu e respectat, iar textul are greșeli gramaticale.",
-      "article": "art. II",
-      "quote": "Guvernul va modifica în mod corespunzător, prin hotărâre, Regulamentului de aplicare a Ordonanței de urgență",
+      "text": "Scăpări de redactare: comasează două definiții la pct. 37¹, scrie «prezentei legi» în loc de «prezentei ordonanțe de urgență» și face un dezacord la art. II («va modifica ... Regulamentului ... prin Hotărârea»).",
+      "article": "Art. I pct. 2 și Art. II",
+      "quote": "Potrivit prezentei legi, un autovehicul hibrid plug-in este considerat ca fiind un vehicul electric;",
+      "lawQuote": "În sensul prezentei ordonanțe de urgență, expresiile și termenii de mai jos au următorul înțeles:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Înlocuirea criteriului „proces efectiv de încărcare” cu „conectat la stație”, plus un timp de grație după încheierea încărcării. Și definirea „stației autorizate” și aceeași formulare a excepției în art. 100 și art. 108.",
+    "text": "Eliminarea dublurii de la art. 100 alin. (1) pct. 15, clarificarea definiției (conectare la stație cu marjă de grație, fără termenul nedefinit «stație autorizată») și amânarea intrării în vigoare până la modificarea regulamentului.",
     "removes": [
       0,
       1,
@@ -122,10 +81,12 @@
       3
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

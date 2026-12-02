@@ -1,0 +1,93 @@
+{
+  "slug": "plx-534-2024",
+  "billId": "Pl-x 534/2024",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:34:22.324Z",
+  "inputHash": "c49a3f6a99db",
+  "riskScore": 3,
+  "input": {
+    "textChars": 3652,
+    "memoChars": 13608,
+    "baseline": {
+      "file": "data/baseline/plx-534-2024.json",
+      "key": "4f804abfa66da139",
+      "articlesShown": 5,
+      "truncated": false
+    }
+  },
+  "summary": "O extindere utilă a asistenței medicale mobile, cu lacune corectabile privind decontarea, accesul egal și definirea spitalelor mobile.",
+  "good": [
+    {
+      "text": "Vârstnicii vulnerabili primesc transport decontat la spital pentru operații recomandate după consultații mobile, la indicația specialistului; finanțarea anuală este prevăzută expres.",
+      "article": "art. I pct. 5–6 — art. 140¹⁸ alin. (3) și art. 140¹⁹ lit. b)",
+      "quote": "li se asigură decontarea transportului intrajudețean sau interjudețean, pentru deplasarea la spital, în vederea realizării intervențiilor chirurgicale recomandate.",
+      "weight": 3
+    },
+    {
+      "text": "Pe lângă cabinete, unități și caravane, proiectul permite spitale mobile cu minimum trei cabinete și spitalizare de zi, care pot aduce îngrijiri mai complexe în zone slab deservite.",
+      "article": "art. I pct. 3–4 — art. 140² lit. d) și art. 140⁴ lit. c)",
+      "quote": "asigurării serviciilor de îngrijiri medicale generale și de specialitate în regim de spitalizare de zi",
+      "lawQuote": "a) cabinete și unități medicale mobile organizate potrivit normelor de aplicare a prezentului titlu, aprobate prin ordin al ministrului sănătății;",
+      "weight": 2
+    },
+    {
+      "text": "Vârstnicii se adaugă gravidelor și copiilor printre beneficiarii prioritari ai serviciilor mobile. Prioritatea celorlalte două categorii există deja și este păstrată.",
+      "article": "art. I pct. 1 — art. 140¹ alin. (5)",
+      "quote": "Serviciile de asistență medicală mobilă sunt furnizate cu prioritate femeilor gravide , copiilor și persoanelor vârstnice.",
+      "lawQuote": "Serviciile de asistență medicală mobilă sunt furnizate cu prioritate femeilor gravide și copiilor.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Finanțarea include și operațiile, deși alineatul invocat acordă doar transport; întinderea acoperirii, inclusiv pentru neasigurați, și împărțirea plăților între MS și CNAS rămân neclare.",
+      "article": "art. I pct. 5–6 — art. 140¹⁸ alin. (3) și art. 140¹⁹ lit. b)",
+      "quote": "decontarea transportului și a cheltuielilor cu intervențiile chirurgicale prescrise conform prevederilor alin. (3) al art. 140¹⁸",
+      "lawQuote": "Serviciile de asistență medicală mobilă sunt furnizate atât persoanelor asigurate, cât și persoanelor neasigurate sau neînscrise pe listele de capitație ale unui medic de familie, celor care nu au documente de identitate.",
+      "weight": 2
+    },
+    {
+      "text": "Noul drept la transport exclude consultațiile din caravane și cabinete fixe, chiar pentru vârstnici la fel de vulnerabili care necesită operații; locul consultației devine o barieră suplimentară.",
+      "article": "art. I pct. 5 — art. 140¹⁸ alin. (3)",
+      "quote": "o intervenție chirurgicală prescrisă ca urmare a unui consult medical realizat într-un cabinet medical mobil/ unitate medicală mobilă/spital mobil",
+      "lawQuote": "b) caravane medicale, organizate conform normelor de aplicare a prezentului titlu, aprobate prin ordin al ministrului sănătății.",
+      "weight": 2
+    },
+    {
+      "text": "Dotările „minime” devin dotări de „calitate”, fără criterii noi verificabile; la spitalul mobil sunt neclare legătura dintre autovehicul și corturi și numărul paturilor, favorizând interpretări neuniforme.",
+      "article": "art. I pct. 2–4 — art. 140² lit. a), b), d) și art. 140⁴ lit. c)",
+      "quote": "cu anumite facilități, organizate pe un autovehicul special amenajat cu dotări corespunzătoare asigurării serviciilor de îngrijiri medicale generale și de specialitate în regim de spitalizare de zi și corturi cu un număr potrivit de paturi.",
+      "lawQuote": "structură medicală mobilă organizată pe un autovehicul special amenajat, cu dotări minime, care se deplasează în teritoriu împreună cu personalul medical",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul nu instituie stimulente pentru furnizori și ONG-uri, obligații noi de sprijin local sau servicii lunare în fiecare județ; aceste instrumente anunțate nu devin obligații legale prin modificare.",
+      "article": "art. I pct. 1–6",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Lipsește termenul pentru adaptarea normelor la spitalele mobile, ceea ce poate întârzia aplicarea; articolul de finanțare este împărțit direct în litere, fără o parte introductivă.",
+      "article": "art. I pct. 4 și 6 — art. 140⁴ lit. c) și art. 140¹⁹",
+      "quote": "spitale mobile organizate potrivit normelor de aplicare a prezentului titlu, aprobate prin ordin al ministrului sănătății.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți art. I pct. 5–6 pentru a lega transportul de vulnerabilitate și necesitatea medicală, indiferent de locul consultației, și pentru a preciza acoperirea operațiilor, inclusiv pentru neasigurați, tarifele, procedura și responsabilitățile MS și CNAS.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "plx-379-2025",
+  "billId": "Pl-x 379/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:20:17.451Z",
+  "inputHash": "6f9285c1aae6",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 3163,
+    "memoChars": 5448,
+    "baseline": {
+      "file": "data/baseline/plx-379-2025.json",
+      "key": "b9c208cc13500b60",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu beneficii pentru alimentația copiilor, dar cu lipsuri corectabile privind aplicarea obligațiilor și finanțarea extinderii programului școlar.",
+  "good": [
+    {
+      "text": "Introduce obligația includerii surselor de vitamina D în meniuri și distribuirea lor prin programul școlar, crescând accesul copiilor la acest nutrient; permite atât alimente naturale, cât și fortificate.",
+      "article": "art. I, art. 11 alin. (2); art. II",
+      "quote": "Meniurile prevăzute la alin. (1) cuprind și alimente bogate în mod natural în vitamina D sau alimente fortificate cu vitamina D.",
+      "weight": 2
+    },
+    {
+      "text": "Introduce o listă comună Sănătate–Educație pentru selectarea alimentelor fortificate admise. Păstrează avizarea medicală a meniurilor și obligația existentă de reglementare a dozei zilnice recomandate.",
+      "article": "art. I, art. 11 alin. (1); art. III",
+      "quote": "Ministerul Sănătății și Ministerul Educației și Cercetării sunt abilitate să adopte, prin ordin comun, lista alimentelor fortificate",
+      "lawQuote": "Această reglementare trebuie să prevadă doza zilnică recomandată de nutrienţi.",
+      "weight": 2
+    },
+    {
+      "text": "Republicarea ordonanței privind programul școlar reunește modificările într-un text cu numerotare actualizată, mai ușor de consultat de autorități și furnizori.",
+      "article": "art. V",
+      "quote": "se va republica în Monitorul Oficial al României, Partea I, dându-se textelor o nouă numerotare.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Extinde programul fără să distingă produsele eligibile pentru bani UE de cele care necesită alte fonduri și fără să precizeze finanțarea extinderii. Includerea în lege nu garantează decontarea europeană.",
+      "article": "art. II",
+      "quote": "distribuirea de alimente bogate în mod natural în vitamina D sau alimente fortificate cu vitamina D;",
+      "lawQuote": "distribuirea de fructe și/sau legume proaspete, lapte natural de consum și/sau produse lactate fără adaos de lapte praf;",
+      "weight": 2
+    },
+    {
+      "text": "Noua obligație nu stabilește frecvența, porțiile sau aportul urmărit pe vârste; lista privește doar alimentele fortificate. Aplicarea poate fi simbolică sau insuficient adaptată copiilor care primesc deja suplimente.",
+      "article": "art. I, art. 11 alin. (2); art. II; art. III",
+      "quote": "Meniurile prevăzute la alin. (1) cuprind și alimente bogate în mod natural în vitamina D sau alimente fortificate cu vitamina D.",
+      "lawQuote": "Această reglementare trebuie să prevadă doza zilnică recomandată de nutrienţi.",
+      "weight": 2
+    },
+    {
+      "text": "Obligațiile încep după 30 de zile, dar lista alimentelor fortificate poate apărea abia după încă șase luni. Lipsesc regulile pentru acest interval și pentru adaptarea contractelor de aprovizionare în derulare.",
+      "article": "art. I–IV și art. VI",
+      "quote": "se adoptă în termen de 6 luni de la intrarea în vigoare a prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Măsurile educative rămân legate numai de fructele, legumele și lactatele deja prevăzute; distribuirea noilor produse cu vitamina D nu este însoțită expres de educație privind consumul lor.",
+      "article": "art. II",
+      "quote": "distribuirea de alimente bogate în mod natural în vitamina D sau alimente fortificate cu vitamina D;",
+      "lawQuote": "măsurile educative care însoțesc distribuția produselor prevăzute la lit. a).",
+      "weight": 1
+    },
+    {
+      "text": "Articolul IV cere „norme metodologice”, deși articolul III prevede un ordin comun cu o listă. Denumirile diferite lasă neclar dacă termenul privește doar lista sau și reguli suplimentare de aplicare.",
+      "article": "art. III–IV",
+      "quote": "Normele metodologice prevăzute la articolul 20, alineatul (3) din Ordonanța de urgență nr. 97/2001",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți art. I–II cu cerințe de servire adaptate vârstei, aplicabile după adoptarea listei și cu tranziție pentru contracte, delimitând produsele eligibile UE și finanțarea celorlalte; rămân de corectat trimiterea măsurilor educative și denumirea actului de aplicare.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

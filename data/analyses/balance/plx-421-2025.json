@@ -1,70 +1,95 @@
 {
   "slug": "plx-421-2025",
   "billId": "PL-x 421/2025",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-18T11:05:42.975Z",
-  "inputHash": "182820fd2a3a",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:00:21.168Z",
+  "inputHash": "7b348b224db0",
   "riskScore": 2,
-  "summary": "Un proiect util pentru transparența în sport, dar cu formulări incomplete privind protecția datelor, termenele și tipurile de sancțiuni.",
+  "input": {
+    "textChars": 985,
+    "memoChars": 5419,
+    "baseline": {
+      "file": "data/baseline/plx-421-2025.json",
+      "key": "5671986ee310d766",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă de transparență, cu lacune de aplicare și claritate care pot fi corectate fără schimbarea scopului ei.",
   "good": [
     {
-      "text": "Obligarea ANS să publice anual rapoartele de control și audit face verificările transparente și ajută la supravegherea banilor din sport.",
-      "article": "art. unic (art. 49 alin. (3))",
+      "text": "ANS trebuie să publice online rapoartele de control și audit pentru toate structurile sportive, indiferent de finanțare; publicul poate urmări neregulile și folosirea banilor publici.",
+      "article": "art. unic — art. 49 alin. (3) nou",
       "quote": "Agenția Națională pentru Sport are obligația de a publica anual, pe pagina de internet proprie, rapoartele de control și audit întocmite la structurile sportive",
+      "lawQuote": "Ministerul Tineretului și Sportului exercită supravegherea și controlul tuturor structurilor sportive, potrivit prevederilor prezentei legi și regulamentului de aplicare a acesteia.",
       "weight": 3
     },
     {
-      "text": "Publicarea listei sancțiunilor cu motivul, data și suma aplicată descurajează abaterile și arată clar cum sunt sancționate neregulile.",
-      "article": "art. unic (art. 49 alin. (3))",
-      "quote": "lista sancțiunilor aplicate, indicând cel puțin denumirea persoanei juridice, motivul sancționării, data aplicării sancțiunii și cuantumul acesteia.",
-      "weight": 3
+      "text": "Lista sancțiunilor trebuie să identifice organizația, abaterea, data și valoarea sancțiunii; aceste informații permit verificarea sancționării și compararea tratamentului aplicat organizațiilor.",
+      "article": "art. unic — art. 49 alin. (3) nou",
+      "quote": "precum și lista sancțiunilor aplicate, indicând cel puțin denumirea persoanei juridice, motivul sancționării, data aplicării sancțiunii și cuantumul acesteia.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Legea cere publicarea rapoartelor de control fără reguli de anonimizare, ceea ce poate expune date personale ale sportivilor, antrenorilor sau angajaților.",
-      "article": "art. unic (art. 49 alin. (3))",
-      "quote": "rapoartele de control și audit întocmite la structurile sportive",
+      "text": "Publicarea anuală nu are o dată-limită în an, o perioadă de raportare precizată sau o sancțiune specială pentru nepublicare; întârzierile și omisiunile sunt mai greu de urmărit.",
+      "article": "art. unic — art. 49 alin. (3) nou",
+      "quote": "Agenția Națională pentru Sport are obligația de a publica anual, pe pagina de internet proprie, rapoartele de control și audit",
       "weight": 2
     },
     {
-      "text": "Publicarea „anual” nu are termen-limită clar, durată minimă de păstrare pe site și nici sancțiune dacă ANS nu respectă obligația.",
-      "article": "art. unic (art. 49 alin. (3))",
-      "quote": "Agenția Națională pentru Sport are obligația de a publica anual, pe pagina de internet proprie",
+      "text": "Controlul poate fi delegat direcțiilor teritoriale și federațiilor, dar nu se stabilește transmiterea rapoartelor către ANS; lipsa acestei legături poate duce la publicarea incompletă.",
+      "article": "art. unic — art. 49 alin. (3) nou, în raport cu alin. (2) în vigoare",
+      "quote": "rapoartele de control și audit întocmite la structurile sportive, precum și lista sancțiunilor aplicate",
+      "lawQuote": "Prin delegare, acțiunea de supraveghere și control se poate exercita și de:",
       "weight": 2
     },
     {
-      "text": "Menționarea doar a „cuantumului” sancțiunii lasă neacoperite măsurile fără valoare în bani, cum sunt avertismentele, suspendările sau retragerile de finanțare.",
-      "article": "art. unic (art. 49 alin. (3))",
-      "quote": "denumirea persoanei juridice, motivul sancționării, data aplicării sancțiunii și cuantumul acesteia.",
+      "text": "Lista trebuie să cuprindă sancțiunile, dar cerința de a indica doar «cuantumul» nu descrie măsurile fără valoare bănească; acestea riscă să fie prezentate incomplet.",
+      "article": "art. unic — art. 49 alin. (3) nou",
+      "quote": "indicând cel puțin denumirea persoanei juridice, motivul sancționării, data aplicării sancțiunii și cuantumul acesteia.",
       "weight": 2
     },
     {
-      "text": "Lista sancțiunilor nu precizează dacă acestea sunt definitive sau contestate în instanță, riscând să afecteze imaginea unor cluburi care câștigă ulterior procesul.",
-      "article": "art. unic (art. 49 alin. (3))",
-      "quote": "lista sancțiunilor aplicate, indicând cel puțin denumirea persoanei juridice, motivul sancționării, data aplicării sancțiunii și cuantumul acesteia.",
+      "text": "Lista nu trebuie să arate dacă sancțiunea este contestată și nici să fie actualizată expres după anularea ei; publicul poate primi o imagine înșelătoare, afectând reputația organizației.",
+      "article": "art. unic — art. 49 alin. (3) nou",
+      "quote": "precum și lista sancțiunilor aplicate, indicând cel puțin denumirea persoanei juridice, motivul sancționării, data aplicării sancțiunii și cuantumul acesteia.",
+      "weight": 2
+    },
+    {
+      "text": "Deși legea prevede deja supravegherea și controlul, proiectul cere numai publicarea rezultatelor, fără o frecvență minimă a verificărilor; eficiența transparenței depinde de controalele efectuate.",
+      "article": "art. unic — art. 49 alin. (3) nou, în raport cu alin. (1) în vigoare",
+      "quote": "rapoartele de control și audit întocmite la structurile sportive, precum și lista sancțiunilor aplicate",
+      "lawQuote": "Ministerul Tineretului și Sportului exercită supravegherea și controlul tuturor structurilor sportive, potrivit prevederilor prezentei legi și regulamentului de aplicare a acesteia.",
       "weight": 1
     },
     {
-      "text": "Obligația de publicare vizează toate structurile sportive, nu doar pe cele finanțate din bani publici, depășind scopul din expunerea de motive.",
-      "article": "art. unic (art. 49 alin. (3))",
-      "quote": "rapoartele de control și audit întocmite la structurile sportive",
+      "text": "Articolul păstrează Ministerul Tineretului și Sportului la atribuția de control, dar numește ANS la publicare; denumirile nearmonizate îngreunează identificarea autorității responsabile.",
+      "article": "art. unic — art. 49 alin. (3) nou, în raport cu alin. (1) în vigoare",
+      "quote": "Agenția Națională pentru Sport are obligația de a publica anual, pe pagina de internet proprie",
+      "lawQuote": "Ministerul Tineretului și Sportului exercită supravegherea și controlul tuturor structurilor sportive",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Ar trebui introdusă obligația de anonimizare a datelor personale din rapoarte și stabilit un termen-limită calendaristic precis, cu durată de păstrare și răspundere pentru nepublicare.",
+    "text": "Completați alin. (3) cu termenul și perioada raportării, consecințe proporționale pentru nepublicare, transmiterea rapoartelor controalelor delegate, descrierea sancțiunilor nemonetare și actualizarea stadiului sancțiunilor, iar la alin. (1) armonizați denumirea autorității; rămâne limita că publicarea nu garantează frecvența verificărilor.",
     "removes": [
       0,
-      1
+      1,
+      2,
+      3,
+      5
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

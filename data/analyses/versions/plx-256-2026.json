@@ -1,7 +1,7 @@
 {
   "slug": "plx-256-2026",
   "billId": "PL-x 256/2026",
-  "updatedAt": "2026-11-30T21:26:48.952Z",
+  "updatedAt": "2026-12-02T12:25:29.200Z",
   "plan": [
     "initiator",
     "senat",
@@ -49,8 +49,8 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Firmele străine care vând în România prin intermediari locali vor plăti impozit pe profit aici",
-      "summaryTlDr": "E o lege tehnică, utilă, care aduce definiția „agentului dependent” mai aproape de standardul OCDE post-BEPS și închide o portiță reală de evitare a impozitului. Riscurile vin din redactare: termeni neclari, o nepotrivire cu alin. (6), care a rămas neschimbat, și un termen scurt până la aplicare.",
+      "plainTitle": "Firmele străine plătesc impozit în România când un intermediar local le face, în fapt, contractele",
+      "summaryTlDr": "Este o aliniere tehnică, în esență pozitivă, a Codului fiscal la standardul OCDE/BEPS privind agentul dependent. Riscurile sunt moderate: are terminologie inconsecventă, o definiție a expresiei „încheie contracte” tradusă stângaci și un efect practic limitat de convențiile fiscale bilaterale.",
       "scores": {
         "agy": 4,
         "claude": 3,
@@ -179,57 +179,52 @@
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat același text ca Senatul; diferă doar antetul, data adoptării și semnătura",
-      "summary": "Camera Deputaților a votat textul Senatului fără nicio schimbare de fond. Diferă doar antetul, data adoptării și semnătura. Regulile despre când o firmă străină are sediu permanent în România prin agent rămân aceleași.",
+      "headline": "Camera a păstrat textul Senatului: noile reguli pentru sediul permanent prin agent rămân neschimbate",
+      "summary": "Între forma adoptată de Senat și cea adoptată de Cameră nu există schimbări de fond. Diferă doar camera, data ședinței și semnătura. Regulile mai stricte despre când o firmă străină are sediu permanent în România prin agent rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Definiția „încheie contracte” e confuză: negocierea pare condiție, iar „conform legii” e vag",
+            "text": "Cerința „în numele nerezidentului” poate lăsa în afara regulii structurile de tip comision",
             "major": true,
-            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
+            "article": "art. I"
           },
           {
-            "text": "Partea introductivă cere încă acțiune „în numele nerezidentului”; comisionarii pot scăpa",
-            "major": true,
-            "article": "art. 8 alin. (5) Cod fiscal"
-          },
-          {
-            "text": "Agentul afiliat, plătit la preț de piață, poate rămâne „independent”; alin. (6) nemodificat",
+            "text": "Agenții afiliați plătiți la preț de piață pot rămâne considerați independenți",
             "major": true,
             "article": "art. 8 alin. (6) Cod fiscal"
           },
           {
-            "text": "„Societate nerezidentă” în loc de „nerezident” poate exclude nerezidenții care nu sunt firme",
+            "text": "„Societate nerezidentă” e nedefinit; neclar dacă se aplică și persoanelor fizice nerezidente",
             "major": true,
-            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
+            "article": "art. I"
           },
           {
-            "text": "Definiția se suprapune cu trimiterea la comentariile OCDE din alin. (1), riscând interpretări divergente",
+            "text": "Definiția „încheie contracte” e confuză și nu spune ce lege se aplică",
             "major": false,
-            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
+            "article": "art. I"
+          },
+          {
+            "text": "Doar circa 7 săptămâni pentru adaptare, sub cele 6 luni recomandate",
+            "major": false,
+            "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Preia criteriul OCDE 2017: contează rolul principal în încheierea contractelor, nu semnătura",
+            "text": "Preia regula OCDE 2017 contra evitării artificiale a statutului de sediu permanent",
             "major": true,
-            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
+            "article": "art. I"
           },
           {
-            "text": "Acoperă și contractele pentru bunurile sau serviciile firmei străine, nu doar în numele ei",
-            "major": true,
-            "article": "art. I (art. 8 alin. (5) lit. a) pct. (ii)-(iii) Cod fiscal)"
-          },
-          {
-            "text": "Cine negociază totul în România a încheiat contractul aici, chiar dacă semnează altcineva",
-            "major": true,
-            "article": "art. I (art. 8 alin. (5) lit. a) Cod fiscal)"
-          },
-          {
-            "text": "Se aplică din 1 ianuarie a anului următor, deci firmele au timp de adaptare",
+            "text": "Aplicarea începe la 1 ianuarie a anului următor intrării în vigoare",
             "major": false,
             "article": "art. II"
+          },
+          {
+            "text": "Trimiterea la comentariile OCDE din alin. (1) reduce confuzia definiției",
+            "major": false,
+            "article": "art. 8 alin. (1) Cod fiscal"
           }
         ],
         "partial": false
@@ -244,10 +239,10 @@
       "basis": {
         "a": "0a26c033fbbb34aa",
         "b": "f56030428fc217e3",
-        "findings": "61ae7674282726cd",
+        "findings": "8f927820cf11a8bb",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T18:47:11.853Z"
+      "updatedAt": "2026-12-02T12:25:29.200Z"
     }
   ]
 }

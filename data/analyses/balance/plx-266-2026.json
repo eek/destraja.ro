@@ -1,93 +1,59 @@
 {
   "slug": "plx-266-2026",
   "billId": "Pl-x 266/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:54:59.170Z",
-  "inputHash": "33c7f50823b2",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:10:55.551Z",
+  "inputHash": "33ca5e16d36e",
   "riskScore": 1.7,
-  "summary": "O lege simbolică, fără obligații pentru nimeni, cu câteva neclarități mărunte privind banii publici și formulări vagi.",
+  "input": {
+    "textChars": 1482,
+    "memoChars": 3819,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege comemorativă cu risc redus, al cărei principal punct vulnerabil este libertatea largă de alegere a activităților sprijinite din resurse publice.",
   "good": [
     {
-      "text": "Legea nu impune nimic cetățenilor, firmelor sau autorităților: evenimentele sunt opționale și nu există sancțiuni.",
-      "article": "art. 1 și art. 2 alin. (1)",
-      "quote": "se pot organiza evenimente menite să consolidateze relația strategică româno-americană",
-      "weight": 2
-    },
-    {
-      "text": "Cheltuielile pot fi făcute doar din bugetele deja aprobate, deci legea nu cere bani noi și nu ocolește regulile cheltuielilor publice.",
+      "text": "Sprijinul material și logistic este limitat la alocările bugetare aprobate. Această limită protejează bugetul, deși activitățile pot consuma resurse publice existente.",
       "article": "art. 2 alin. (2)",
-      "quote": "autoritățile administrației publice centrale și locale pot organiza sau sprijini material ori logistic, în limita alocărilor bugetare aprobate",
+      "quote": "pot organiza sau sprijini material ori logistic, în limita alocărilor bugetare aprobate",
       "weight": 2
     },
     {
-      "text": "Radioul și televiziunea publică pot difuza materiale tematice, dar nu sunt obligate, deci decizia editorială rămâne a lor.",
-      "article": "art. 2 alin. (3)",
-      "quote": "Societatea Română de Radiodifuziune și Societatea Română de Televiziune pot difuza materiale tematice",
+      "text": "Organizarea, sprijinirea și difuzarea sunt facultative. Autoritățile pot decide dacă participă, iar radioului și televiziunii publice nu li se impun materiale obligatorii sau cote de emisie.",
+      "article": "art. 2 alin. (1)-(3)",
+      "quote": "Societatea Română de Radiodifuziune și Societatea Română de Televiziune pot difuza materiale tematice realizate cu ocazia Anului Statelor Unite ale Americii în România.",
       "weight": 2
-    },
-    {
-      "text": "Anul este doar simbolic: nu se creează zile libere sau alte costuri pentru economie.",
-      "article": "art. 1",
-      "quote": "Se instituie anul 2026 ca Anul Statelor Unite ale Americii în România.",
-      "weight": 1
-    },
-    {
-      "text": "Activitățile enumerate (conferințe, evenimente culturale și educaționale) sunt concrete și de interes public.",
-      "article": "art. 2 alin. (2) lit. a)-c)",
-      "quote": "evenimente culturale, academice și educaționale dedicate istoriei și valorilor americane;",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Formula „orice alte activități” lasă ministerelor și primăriilor mână liberă să finanțeze aproape orice sub această etichetă.",
-      "article": "art. 2 alin. (2) lit. d)",
+      "text": "Obiectivele vagi și categoria „orice alte activități” permit alegerea largă a acțiunilor sprijinite public, fără criterii speciale de selecție și transparență. Regulile generale de cheltuire rămân aplicabile.",
+      "article": "art. 2 alin. (1) și alin. (2), în special lit. d)",
       "quote": "orice alte activități de promovare a cooperării româno-americane și a valorilor democratice.",
       "weight": 2
     },
     {
-      "text": "Nu există plafoane, criterii de alegere sau obligația de a raporta cât s-a cheltuit, deci banii publici sunt greu de urmărit.",
-      "article": "art. 2 alin. (2)",
-      "quote": "pot organiza sau sprijini material ori logistic, în limita alocărilor bugetare aprobate, organizarea și desfășurarea de:",
-      "weight": 2
-    },
-    {
-      "text": "Termeni vagi și încărcați politic, ca „democrația autentică”, pot justifica finanțarea din bani publici a unor evenimente partizane.",
+      "text": "Forma greșită „consolidateze” trebuie înlocuită cu „consolideze”; este o eroare de redactare, fără efect juridic substanțial.",
       "article": "art. 2 alin. (1)",
-      "quote": "să reafirme angajamentul României față de valorile lumii libere, libertatea de exprimare și democrația autentică.",
-      "weight": 2
-    },
-    {
-      "text": "Legea aduce puțin nou: autoritățile pot organiza deja astfel de evenimente, deci adaugă mai mult text decât efect.",
-      "article": "art. 1 și art. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Adoptată la jumătatea lui 2026 pentru un an care se termină curând, legea are efect scurt și poate împinge cheltuieli grăbite la final de an.",
-      "article": "formula de adoptare",
-      "quote": "Acest proiect de lege a fost adoptat de Camera Deputaților în ședința din 30 iunie 2026",
-      "weight": 1
-    },
-    {
-      "text": "Greșeală de scriere: „consolidateze” în loc de „consolideze”. Nu schimbă sensul, dar trebuie corectată.",
-      "article": "art. 2 alin. (1)",
-      "quote": "evenimente menite să consolidateze relația strategică româno-americană și să reafirme angajamentul României",
+      "quote": "se pot organiza evenimente menite să consolidateze relația strategică româno-americană",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Scoaterea lit. d) sau înlocuirea ei cu o listă clară și introducerea obligației de a publica sumele cheltuite.",
+    "text": "Clarificați obiectivele și activitățile eligibile, introduceți criterii publice pentru acordarea sprijinului și publicarea beneficiarilor și resurselor acordate și corectați „consolidateze” în „consolideze”.",
     "removes": [
       0,
       1
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 0.5
   },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

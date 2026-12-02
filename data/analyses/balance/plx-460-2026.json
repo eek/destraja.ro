@@ -1,114 +1,72 @@
 {
   "slug": "plx-460-2026",
   "billId": "Pl-x 460/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:54:41.988Z",
-  "inputHash": "7e86530c79eb",
-  "riskScore": 3,
-  "summary": "O desființare cu scop bugetar legitim, dar cu reguli de tranziție incomplete și neclare pentru angajați, bunuri și datorii.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:02:12.572Z",
+  "inputHash": "b8e3503f36ae",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 1881,
+    "memoChars": 6878,
+    "baseline": {
+      "file": "data/baseline/plx-460-2026.json",
+      "key": "b15999d987cffcae",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect scurt cu scop bugetar clar, dar scris cu o procedură de desființare blocată de omisiuni și necorelări juridice.",
   "good": [
     {
-      "text": "Desființează un institut finanțat aproape integral de la buget, ceea ce poate elimina o cheltuială publică anuală de circa 3,4 milioane lei.",
-      "article": "art. 1",
+      "text": "Elimină subvențiile de la bugetul de stat pentru cele maximum 36 de posturi și cheltuielile institutului, finanțate acum prin bugetul Senatului, generând economii publice recurente.",
+      "article": "art. 1 și art. 7",
       "quote": "Institutul de Studii Avansate pentru Cultura și Civilizația Levantului, denumit în continuare ISACCL, înființat prin Legea nr. 117/2017, publicată în Monitorul Oficial al României, Partea I, nr. 404 din 30 mai 2017, cu modificările ulterioare, se desființează.",
-      "weight": 3
-    },
-    {
-      "text": "Bunurile institutului nu sunt abandonate. Guvernul trebuie să decidă prin hotărâre, într-un termen scurt, unde ajung, deci rămân în circuitul public.",
-      "article": "art. 4",
-      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Guvernul prin hotărâre, va stabili destinația patrimoniului",
+      "lawQuote": "Cheltuielile curente și de capital ale Institutului se finanțează din venituri proprii și din subvenții acordate de la bugetul de stat, prin bugetul Senatului României.",
       "weight": 2
     },
     {
-      "text": "Arhiva este preluată de Senat într-un termen fix, deci documentele și urmele activității institutului nu se pierd.",
-      "article": "art. 6",
+      "text": "Stabilește clar că Senatul României preia arhiva instituției în 30 de zile și obligațiile de raportare financiară, reducând riscul pierderii documentelor oficiale și contabile.",
+      "article": "art. 5 și art. 6",
       "quote": "Arhiva ISACCL se preia de către Senatul României, în termen de 30 de zile de la data intrării în vigoare a prezentei legi.",
       "weight": 2
-    },
-    {
-      "text": "Senatul preia raportările financiare, deci banii cheltuiți de institut rămân verificabili și după desființare.",
-      "article": "art. 5",
-      "quote": "Obligațiile privind raportările financiare pentru Institutul de Studii Avansate pentru Cultura și Civilizația Levantului se preiau de către Senatul României.",
-      "weight": 2
-    },
-    {
-      "text": "Angajații primesc un termen de 45 de zile, iar încetarea contractelor se face „în condițiile legii”, adică trimite la protecțiile din Codul muncii.",
-      "article": "art. 3",
-      "quote": "În termen de 45 de zile de la data intrării în vigoare a prezentei legi, în condițiile legii, încetează toate contractele de muncă ale angajaților ISACCL",
-      "weight": 2
-    },
-    {
-      "text": "Legea de înființare este abrogată expres, deci nu rămâne în vigoare o normă moartă care să creeze confuzie.",
-      "article": "art. 7",
-      "quote": "La data intrării în vigoare a prezentei legi, Legea nr. 117/2017 privind înființarea Institutului de Studii Avansate pentru Cultura și Civilizația Levantului",
-      "weight": 1
-    },
-    {
-      "text": "Proiectul nu creează taxe, amenzi, autorizații sau obligații noi pentru cetățeni ori firme.",
-      "article": "întregul proiect",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Institutul își încetează activitatea imediat și pierde temeiul legal, dar angajații rămân încă 45 de zile. Legea nu spune cine îi plătește și cine răspunde de bani în acest timp.",
-      "article": "art. 2, art. 3 și art. 7",
+      "text": "Desființează institutul și abrogă imediat Legea nr. 117/2017, eliminând conducerea și ordonatorul de credite, dar concedierile și predarea arhivei durează 30–45 de zile, fără să spună cine semnează legal și plătește salariile.",
+      "article": "art. 1–3 și art. 7",
       "quote": "Începând cu data intrării în vigoare a prezentei legi, activitatea ISACCL încetează.",
+      "lawQuote": "Conducerea executivă a Institutului este asigurată de Colegiul director și de directorul general.",
       "weight": 3
     },
     {
-      "text": "Nu este numit un succesor pentru contractele în curs, procese, datorii și sume de încasat, nici un responsabil cu lichidarea. Furnizorii și creditorii nu știu cui să se adreseze.",
-      "article": "art. 4–6",
-      "quote": null,
+      "text": "Nu desemnează un succesor pentru contractele în derulare, datorii, creanțe și procese, iar abrogarea art. 9 lasă neclară restituirea spațiilor RA-APPS și regimul eventualelor bunuri din donații ori fonduri.",
+      "article": "art. 4–7",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Guvernul prin hotărâre, va stabili destinația patrimoniului Institutului de Studii Avansate pentru Cultura și Civilizația Levantului.",
+      "lawQuote": "Se autorizează Regia Autonomă „Administrația Patrimoniului Protocolului de Stat“ să asigure spațiul și mijloacele necesare organizării și funcționării Institutului, în condițiile legii.",
       "weight": 3
     },
     {
-      "text": "Formula „plata oricăror indemnizații” poate fi citită ca oprind și sumele deja câștigate de angajați, cum ar fi compensațiile la concediere, nu doar indemnizațiile membrilor consiliului.",
+      "text": "Termenul fix de 45 de zile pentru încetarea contractelor riscă să încalce preavizul și interdicțiile de concediere din Codul muncii, iar oprirea „oricăror indemnizații” poate bloca plăți legale, aducând procese pierdute.",
       "article": "art. 3",
-      "quote": "încetează toate contractele de muncă ale angajaților ISACCL, precum și plata oricăror indemnizații.",
+      "quote": "În termen de 45 de zile de la data intrării în vigoare a prezentei legi, în condițiile legii, încetează toate contractele de muncă ale angajaților ISACCL, precum și plata oricăror indemnizații.",
+      "weight": 3
+    },
+    {
+      "text": "Folosește vechea denumire „ISACCL”, deși art. 1 alin. (1) din Legea nr. 117/2017 în vigoare numește instituția „Institutul Levant de Studii Avansate pentru Cultura Păcii - ILSACP”, riscând contestații în instanță.",
+      "article": "art. 1–6",
+      "quote": "Institutul de Studii Avansate pentru Cultura și Civilizația Levantului, denumit în continuare ISACCL, înființat prin Legea nr. 117/2017, publicată în Monitorul Oficial al României, Partea I, nr. 404 din 30 mai 2017, cu modificările ulterioare, se desființează.",
+      "lawQuote": "Se înființează Institutul Levant de Studii Avansate pentru Cultura Păcii - ILSACP, denumit în continuare Institut, instituție publică de specialitate, autonomă, de interes național, cu personalitate juridică.",
       "weight": 2
-    },
-    {
-      "text": "Nu e clar dacă contractele încetează automat sau prin concediere cu preaviz. Cum angajatorul dispare imediat, cele 45 de zile nu sunt garantate ca preaviz plătit.",
-      "article": "art. 3",
-      "quote": "În termen de 45 de zile de la data intrării în vigoare a prezentei legi, în condițiile legii",
-      "weight": 2
-    },
-    {
-      "text": "Până la hotărârea Guvernului, bunurile institutului nu au un administrator clar. Nu există nicio consecință dacă termenul de 30 de zile nu este respectat.",
-      "article": "art. 4",
-      "quote": "Guvernul prin hotărâre, va stabili destinația patrimoniului Institutului de Studii Avansate pentru Cultura și Civilizația Levantului",
-      "weight": 2
-    },
-    {
-      "text": "Închiderea este împărțită între Guvern (bunuri) și Senat (arhivă, raportări), fără coordonare. Raportările nu au termen și nu se alocă bani pentru operațiunile rămase.",
-      "article": "art. 5",
-      "quote": "Obligațiile privind raportările financiare pentru Institutul de Studii Avansate pentru Cultura și Civilizația Levantului se preiau de către Senatul României.",
-      "weight": 1
-    },
-    {
-      "text": "Economia anunțată ignoră costurile închiderii (compensații, procese), seria de bugete sare peste 2024 și lipsește o evaluare independentă a activității științifice.",
-      "article": "expunerea de motive",
-      "quote": null,
-      "weight": 1
     }
   ],
-  "fix": {
-    "text": "Trebuie desemnat expres Senatul (sau altă instituție) ca succesor și lichidator pentru toate drepturile și obligațiile, inclusiv calitatea de angajator până la încetarea contractelor. Încetarea activității trebuie corelată cu termenul de 45 de zile, iar textul trebuie să precizeze că drepturile salariale și compensațiile deja născute se plătesc.",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      4
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 2
-  },
+  "fix": null,
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

@@ -1,88 +1,82 @@
 {
   "slug": "plx-675-2026",
   "billId": "PL-x 675/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T20:09:04.826Z",
-  "inputHash": "7f450cfdc1d2",
-  "riskScore": 2.7,
-  "summary": "O lege corectă ca idee, dar care ratează exact cazul pentru care a fost scrisă, angajarea, și nu spune cum se face recalcularea.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:00:30.704Z",
+  "inputHash": "7b7b1ebb7942",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1024,
+    "memoChars": 5850,
+    "baseline": {
+      "file": "data/baseline/plx-675-2026.json",
+      "key": "4cdbc05c63b7e194",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop echitabil, dar redus la ștergerea unui singur cuvânt: exclude salariații și lasă recalcularea fără reguli de aplicare.",
   "good": [
     {
-      "text": "Cine plătește voluntar CASS și apoi intră în cursul anului într-o categorie scutită nu mai e obligat să plătească integral; suma datorată se recalculează.",
-      "article": "art. unic (art. 180 alin. (5) Cod fiscal)",
-      "quote": "se încadrează în categoriile de persoane exceptate de la plata contribuției potrivit art. 154 alin. (1), contribuția de asigurări sociale de sănătate datorată potrivit alin. (2) se recalculează",
+      "text": "Elimină interdicția actuală și permite recalcularea CASS voluntare pentru orice persoană eligibilă (alin. (1)) care devine, în același an, exceptată de la plată (art. 154 alin. (1)), evitând plata integrală nejustificată.",
+      "article": "art. unic",
+      "quote": "se încadrează în categoriile de persoane exceptate de la plata contribuției potrivit art. 154 alin. (1), contribuția de asigurări sociale de sănătate datorată potrivit alin. (2) se recalculează.",
+      "lawQuote": "se încadrează în categoriile de persoane exceptate de la plata contribuției potrivit art. 154 alin. (1), contribuția de asigurări sociale de sănătate datorată potrivit alin. (2) nu se recalculează.",
       "weight": 3
-    },
-    {
-      "text": "Recalcularea se aplică doar schimbărilor apărute după alegerea plății voluntare, deci nu poate fi folosită pentru a evita plata de către cine era deja scutit.",
-      "article": "art. unic (art. 180 alin. (5) Cod fiscal)",
-      "quote": "iar în cursul aceluiași an, ulterior exprimării opțiunii, se încadrează în categoriile de persoane exceptate",
-      "weight": 1
-    },
-    {
-      "text": "Scade riscul de a pierde bani dacă te asiguri voluntar, ceea ce poate încuraja mai mulți oameni fără venituri să intre în sistemul de sănătate.",
-      "article": "art. unic (art. 180 alin. (5) Cod fiscal)",
-      "quote": "persoanelor fizice care optează în anul curent pentru plata contribuției de asigurări sociale de sănătate potrivit alin. (1)",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Textul acoperă doar persoanele scutite (art. 154), nu și pe cele care se angajează și plătesc CASS din salariu (art. 155). Plata dublă din motivare rămâne.",
-      "article": "art. unic (art. 180 alin. (5) Cod fiscal)",
-      "quote": "exceptate de la plata contribuției potrivit art. 154 alin. (1)",
+      "text": "Nu rezolvă dubla plată pentru salariați, deși expunerea de motive promite asta: textul vizează doar persoanele exceptate (art. 154 alin. (1)), iar alin. (4) din lege exclude salariile (art. 155 alin. (1) lit. a)).",
+      "article": "art. unic",
+      "quote": "se încadrează în categoriile de persoane exceptate de la plata contribuției potrivit art. 154 alin. (1), contribuția de asigurări sociale de sănătate datorată potrivit alin. (2) se recalculează.",
+      "lawQuote": "În cazul persoanelor fizice care optează în anul curent pentru plata contribuției de asigurări sociale de sănătate potrivit alin. (1) și obțin venituri anuale din cele prevăzute la art. 155 alin. (1) lit. b)-h)",
       "weight": 3
     },
     {
-      "text": "Legea spune doar «se recalculează», fără să spună cum: proporțional cu lunile, ce se întâmplă cu luna începută, de la ce dată. ANAF poate interpreta cum vrea.",
-      "article": "art. unic (art. 180 alin. (5) Cod fiscal)",
-      "quote": "contribuția de asigurări sociale de sănătate datorată potrivit alin. (2) se recalculează",
+      "text": "Nu stabilește cum se recalculează baza fixă de 6 salarii minime (pe luni sau pe zile), cine face calculul și cum se restituie sumele plătite în plus, riscând blocaje sau interpretări diferite ale ANAF.",
+      "article": "art. unic",
+      "quote": "contribuția de asigurări sociale de sănătate datorată potrivit alin. (2) se recalculează.",
+      "lawQuote": "datorează contribuția de asigurări sociale de sănătate pentru anul în care exercită opțiunea, prin aplicarea cotei prevăzute la art. 156 asupra bazei de calcul, reprezentând valoarea a 6 salarii de bază minime brute pe țară",
       "weight": 3
     },
     {
-      "text": "Nu e stabilită procedura: dacă recalcularea e automată sau la cerere, ce acte trebuie, ce termen are ANAF, cum se restituie sau se compensează banii plătiți în plus.",
-      "article": "art. unic (art. 180 alin. (5) Cod fiscal)",
+      "text": "Păstrează condiția ca exceptarea să apară «în cursul aceluiași an»; dacă persoana se asigură spre finalul anului și devine exceptată în anul următor, în interiorul perioadei de asigurare, recalcularea nu se aplică.",
+      "article": "art. unic",
+      "quote": "În cazul persoanelor fizice care optează în anul curent pentru plata contribuției de asigurări sociale de sănătate potrivit alin. (1), iar în cursul aceluiași an, ulterior exprimării opțiunii",
+      "lawQuote": "În cazul persoanelor fizice care optează în anul curent pentru plata contribuției de asigurări sociale de sănătate potrivit alin. (1), iar în cursul aceluiași an, ulterior exprimării opțiunii",
+      "weight": 2
+    },
+    {
+      "text": "Lipsesc dispozițiile tranzitorii și un termen de intrare în vigoare corelat cu regula de predictibilitate din Codul fiscal (art. 4), astfel că nu se știe dacă se aplică opțiunilor deja exprimate în anul curent.",
+      "article": "art. unic",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Motivarea spune că statul nu pierde bani, dar cei scutiți nu mai plătesc deloc CASS după recalculare. Impactul asupra bugetului nu e calculat.",
-      "article": "Expunerea de motive, cap. III",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Limita «în cursul aceluiași an» poate lăsa pe dinafară scutirea apărută după 31 decembrie, dacă obligația voluntară trece în anul următor.",
-      "article": "art. unic (art. 180 alin. (5) Cod fiscal)",
-      "quote": "iar în cursul aceluiași an, ulterior exprimării opțiunii",
-      "weight": 1
-    },
-    {
-      "text": "Formularea «optează în anul curent» e vagă: nu e clar dacă e vorba de anul depunerii declarației sau de anul pentru care se plătește.",
-      "article": "art. unic (art. 180 alin. (5) Cod fiscal)",
-      "quote": "persoanelor fizice care optează în anul curent pentru plata contribuției",
-      "weight": 1
-    },
-    {
-      "text": "Senatul a adoptat proiectul tacit, prin depășirea termenului, așa că textul nu a fost corectat în prima cameră, deși diferă clar de motivare.",
-      "article": "formula de adoptare",
-      "quote": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2)",
+      "text": "A trecut tacit de Senat prin împlinirea termenului constituțional, fără dezbatere parlamentară care să corecteze ruptura dintre expunerea de motive și textul incomplet al legii.",
+      "article": "clauza de adoptare",
+      "quote": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2) teza a III-a din Constituția României, republicată.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Articolul unic ar trebui să includă și persoanele care devin plătitoare obligatorii de CASS (art. 155, de exemplu salariații) și să prevadă recalcularea proporțională pe luni, data de referință și procedura de restituire sau compensare.",
+    "text": "Completarea articolului unic cu includerea salariaților, o formulă clară de recalculare proporțională pe întreaga perioadă de asigurare, procedura de restituire sau compensare și norme tranzitorii.",
     "removes": [
       0,
       1,
-      2
+      2,
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 9,
-    "verified": 8
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

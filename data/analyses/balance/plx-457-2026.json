@@ -1,105 +1,79 @@
 {
   "slug": "plx-457-2026",
   "billId": "Pl-x 457/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:45:39.756Z",
-  "inputHash": "569e2567f418",
-  "riskScore": 4,
-  "summary": "O singură prevedere cu scop legitim, mai multă vreme pentru a judeca infracțiunile grave, dar aplicată la fel tuturor faptelor, inclusiv celor mărunte, și slab argumentată.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:01:35.414Z",
+  "inputHash": "40c95fa04fd7",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 584,
+    "memoChars": 5282,
+    "baseline": {
+      "file": "data/baseline/plx-457-2026.json",
+      "key": "5562e5be3fe5e8d6",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O modificare punctuală cu scop legitim, dar care mărește prescripția la grămadă pentru toate infracțiunile fără să rezolve blocajele reale din justiție.",
   "good": [
     {
-      "text": "Dă procurorilor și instanțelor mai mult timp înainte ca faptele să se prescrie. Scade riscul ca dosarele lungi, de exemplu de corupție, să se închidă fără vinovați.",
-      "article": "art. unic pct. 1 (art. 155 alin. (4) C.pen.)",
-      "quote": "Termenele prevăzute la art. 154, dacă au fost depășite cu încă o dată și jumătate, vor fi socotite îndeplinite oricâte întreruperi ar interveni.",
-      "weight": 3
-    },
-    {
-      "text": "Ajută România să protejeze mai bine banii UE. Curtea UE a cerut ca regulile de prescripție să nu ducă la scăparea sistematică de pedeapsă în fraudele grave.",
-      "article": "art. unic pct. 1 (art. 155 alin. (4) C.pen.)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Schimbarea e mică și clară: se mută doar plafonul final. Termenele de bază, regula întreruperii și momentul de la care curge termenul rămân aceleași.",
+      "text": "Mărește limita maximă a prescripției speciale de la dublul (2×) la de 2,5 ori termenul general, oferind mai mult timp pentru finalizarea dosarelor complexe și reducând riscul închiderii lor fără sentință.",
       "article": "art. unic pct. 1",
-      "quote": "Alin. (4) se modifică după cum urmează:",
+      "quote": "Termenele prevăzute la art. 154, dacă au fost depășite cu încă o dată și jumătate, vor fi socotite îndeplinite oricâte întreruperi ar interveni.",
+      "lawQuote": "Termenele prevăzute la art. 154, dacă au fost depășite cu încă o dată, vor fi socotite îndeplinite oricâte întreruperi ar interveni.",
       "weight": 2
     },
     {
-      "text": "Nu încearcă să se aplice faptelor deja comise. Regula mai aspră va privi doar faptele de după intrarea în vigoare, cum cer Constituția și Codul penal.",
+      "text": "Păstrează neschimbate termenele de bază (art. 154) și regula din legea actuală că întreruperea se face doar prin acte comunicate suspectului sau inculpatului, deci prelungirea operează numai în dosare active.",
       "article": "art. unic",
       "quote": null,
+      "lawQuote": "Cursul termenului prescripției răspunderii penale se întrerupe prin îndeplinirea oricărui act de procedură în cauză care, potrivit legii, trebuie comunicat suspectului sau inculpatului.",
       "weight": 2
-    },
-    {
-      "text": "Nu creează taxe, formulare sau obligații noi pentru cetățeni ori firme.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Prelungirea se aplică la fel tuturor faptelor, inclusiv celor pedepsite doar cu amendă. Plafonul trece de la 10 la 12,5 ani, deși motivarea vorbește doar de cauze complexe.",
-      "article": "art. unic pct. 1 (art. 155 alin. (4) C.pen.)",
+      "text": "Prelungește limita la 2,5× pentru toate infracțiunile, inclusiv fapte minore sau din culpă (până la 7,5–37,5 ani), deși motivarea invocă dosare grele; oamenii pot sta mult mai mult sub anchetă, afectând termenul rezonabil.",
+      "article": "art. unic pct. 1",
       "quote": "Termenele prevăzute la art. 154, dacă au fost depășite cu încă o dată și jumătate, vor fi socotite îndeplinite oricâte întreruperi ar interveni.",
+      "lawQuote": "Termenele prevăzute la art. 154, dacă au fost depășite cu încă o dată, vor fi socotite îndeplinite oricâte întreruperi ar interveni.",
       "weight": 3
     },
     {
-      "text": "Un om poate fi cercetat mult mai mult timp, de exemplu 20 de ani în loc de 16 pentru fapte de 1-5 ani. Crește riscul ca dreptul la un proces într-un termen rezonabil să fie încălcat.",
-      "article": "art. unic pct. 1 (art. 155 alin. (4) C.pen.)",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Prelungirea nu e legată de cât de grav e prejudiciul și nici de cât de repede lucrează anchetatorii. Poate încuraja anchetele lente în loc să le grăbească.",
+      "text": "Nu se aplică dosarelor aflate acum pe rol, deoarece prescripția ține de legea penală mai favorabilă; noul plafon va viza doar faptele viitoare, iar proiectul nu include nicio normă tranzitorie care să clarifice aplicarea în timp.",
       "article": "art. unic pct. 1",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Motivarea cere creșterea termenului general de prescripție, dar textul schimbă doar plafonul special. Nu se înțelege clar ce vor inițiatorii.",
-      "article": "Expunere de motive",
+      "text": "Nu tratează cauza reală a prescripțiilor invocate din 2023–2024 (vidul legislativ din 2018–2022 privind întreruperea) și poate încuraja tărăgănarea anchetelor în lipsa unor măsuri pentru accelerarea justiției.",
+      "article": "art. unic pct. 1",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Cifrele se bat cap în cap: 3.534 de dosare prescrise în 2024 față de circa 100.000 în 2023. Nu au sursă și nu arată că problema e chiar plafonul special.",
-      "article": "Expunere de motive",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Nu rezolvă dosarele care se prescriu acum, inclusiv cele afectate de deciziile CCR din 2018-2022. Pentru faptele vechi rămâne regula de azi.",
+      "text": "Redactare neglijentă și motivare contradictorie: articolul unic omite mențiunea modificărilor anterioare ale Codului penal și numerotează inutil un singur punct, iar motivarea vorbește eronat despre mărirea prescripției generale.",
       "article": "art. unic",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Nu există o estimare a costurilor pentru instanțe și pentru apărare. Nu se arată nici cât ar câștiga statul din dosarele care nu se mai prescriu.",
-      "article": "Expunere de motive",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Cu cât trece mai mult timp, probele se degradează și martorii uită. Procesele foarte târzii pot ajunge mai puțin corecte, mai ales la faptele mici.",
-      "article": "art. unic pct. 1",
-      "quote": null,
+      "quote": "Articolul 155 din Legea nr. 286/2009 privind Codul Penal publicat în Monitorul Oficial, Partea I nr. 510 din 24 iulie 2009 se modifică după cum urmează:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Prelungirea la de 2,5 ori să se aplice doar infracțiunilor grave, de exemplu corupției, fraudelor cu bani publici sau UE ori faptelor cu termen general de cel puțin 10 ani, iar pentru restul să rămână dublul actual.",
+    "text": "Plafonul de 2,5× ar trebui limitat doar la infracțiunile grave, nu aplicat tuturor faptelor, cu corectarea redactării articolului unic și a neconcordanței din motivare.",
     "removes": [
       0,
-      1
+      3
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
+    "levelAfter": "green",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 5,
-    "verified": 3
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

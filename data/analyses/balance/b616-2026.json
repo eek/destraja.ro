@@ -2,106 +2,81 @@
   "slug": "b616-2026",
   "billId": "B616/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T13:59:38.226Z",
-  "inputHash": "1537f848cb3a",
-  "riskScore": 4.7,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:24:07.108Z",
+  "inputHash": "355d864d63c0",
+  "riskScore": 4.3,
   "input": {
     "textChars": 1426,
     "memoChars": 4407,
     "baseline": {
       "file": "data/baseline/b616-2026.json",
-      "key": "b7d078343c395602",
+      "key": "29e4cb6b45ec482f",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "Un sprijin fiscal pentru vacanțele salariaților, cu riscuri pentru sponsorizări, venituri bugetare și aplicarea coerentă a regulilor fiscale.",
+  "summary": "Un scop util pentru turism și angajații din privat, dar redactat confuz, fără impact bugetar și în detrimentul sponsorizărilor.",
   "good": [
     {
-      "text": "Creditul fiscal poate reduce costul voucherelor pentru angajatori și încuraja acordarea lor, crescând accesul salariaților la vacanțe.",
+      "text": "Permite firmelor să își scadă direct din impozitul pe profit cheltuielile cu voucherele de vacanță ale salariaților, cu condiția ca acestea să fie folosite doar pentru turism în România.",
       "article": "art. unic, lit. i³)",
       "quote": "cheltuielile efectuate de contribuabili pentru acordarea voucherelor de vacanță salariaților, utilizabile exclusiv pentru achiziționarea serviciilor turistice pe territoriul României, pot fi scăzute din impozitul pe profit datorat",
       "weight": 2
     },
     {
-      "text": "Noul credit fiscal susține cererea pentru servicii turistice din România, deoarece facilitatea privește exclusiv voucherele utilizabile în țară.",
+      "text": "Nu lasă scăderea din impozit nelimitată, ci o încadrează în plafonul maxim existent din Codul fiscal, astfel încât firmele nu își pot reduce impozitul pe profit la zero prin acordarea de vouchere.",
       "article": "art. unic, lit. i³)",
-      "quote": "utilizabile exclusiv pentru achiziționarea serviciilor turistice pe territoriul României",
-      "weight": 2
-    },
-    {
-      "text": "Plafonul existent limitează creditul cumulat pentru vouchere, sponsorizări și mecenat la valoarea mai mică dintre 0,75% din cifra de afaceri și 20% din impozitul pe profit datorat.",
-      "article": "art. unic, lit. i³)",
-      "quote": "Sumele utilizate în acest scop se cumulează cu cele aferente sponsorizărilor și actelor de mecenat, fără depășirea plafonului fiscal comun.",
-      "lawQuote": "scad sumele aferente din impozitul pe profit datorat la nivelul valorii minime dintre următoarele:\n1. valoarea calculată prin aplicarea a 0,75% la cifra de afaceri;",
-      "weight": 2
+      "quote": "pot fi scăzute din impozitul pe profit datorat, în limita plafonului prevăzut la alin. (4) lit. i).",
+      "lawQuote": "scad sumele aferente din impozitul pe profit datorat la nivelul valorii minime dintre următoarele:",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Voucherele consumă din plafonul fiscal folosit acum pentru sponsorizări și mecenat; firmele care ating plafonul pot reduce finanțarea ONG-urilor, cultelor și altor beneficiari.",
+      "text": "Cumulează voucherele în plafonul actual al sponsorizărilor (minimul dintre 0,75% din cifra de afaceri și 20% din impozit), punând beneficiile angajaților în competiție directă cu finanțarea ONG-urilor și a culturii.",
       "article": "art. unic, lit. i³)",
       "quote": "Sumele utilizate în acest scop se cumulează cu cele aferente sponsorizărilor și actelor de mecenat, fără depășirea plafonului fiscal comun.",
-      "lawQuote": "În cazul sponsorizărilor efectuate către entități persoane juridice fără scop lucrativ, inclusiv unități de cult, sumele aferente acestora se scad din impozitul pe profit datorat, în limitele prevăzute de prezenta literă,",
+      "lawQuote": "cheltuielile de sponsorizare și/sau mecenat, acordate potrivit legii; contribuabilii care efectuează sponsorizări și/sau acte de mecenat",
       "weight": 3
     },
     {
-      "text": "Plasarea voucherelor între cheltuielile nedeductibile nu este corelată cu deducerea de la art. 25 alin. (3) lit. c); sumele peste plafon riscă să piardă deducerea, iar cumularea deducerii cu creditul poate genera dispute.",
-      "article": "art. unic, introducerea lit. i³) la art. 25 alin. (4)",
+      "text": "Introduce facilitățile la alin. (4), lista cheltuielilor nedeductibile, fără să precizeze clar dacă voucherele devin nedeductibile sau cum se tratează sumele peste plafon, creând risc de dublu beneficiu fiscal sau litigii cu ANAF.",
+      "article": "art. unic, lit. i³) și i⁴)",
       "quote": "La alineatul (4), după litera i²) se introduc două noi litere, literele i³) și i⁴), cu următorul cuprins:",
-      "lawQuote": "(4) Următoarele cheltuieli nu sunt deductibile:\na) cheltuielile proprii ale contribuabilului cu impozitul pe profit datorat",
       "weight": 3
     },
     {
-      "text": "Noul credit poate micșora veniturile fiscale când firmele nu folosesc deja integral plafonul; expunerea de motive nu estimează costul și nici veniturile turistice suplimentare invocate.",
-      "article": "art. unic, lit. i³); expunerea de motive",
-      "quote": "pot fi scăzute din impozitul pe profit datorat, în limita plafonului prevăzut la alin. (4) lit. i).",
+      "text": "Scăderea din impozit este o cheltuială suportată integral de bugetul de stat, dar proiectul nu estimează pierderea de venituri, nu indică sursa de compensare și nu prevede o dată de intrare în vigoare corelată cu anul fiscal.",
+      "article": "art. unic și expunerea de motive",
+      "quote": null,
       "weight": 3
     },
     {
-      "text": "Limita de 1.600 lei privește fiecare voucher, nu totalul anual pe salariat; acordarea mai multor vouchere permite depășirea acestei sume anual, cu respectarea celorlalte plafoane legale.",
+      "text": "Limitează la 1.600 de lei doar valoarea unui singur voucher, nu totalul anual pe salariat, astfel că firmele pot emite mai multe vouchere aceluiași angajat; nu reiese nici dacă limita vizează doar creditul fiscal.",
       "article": "art. unic, lit. i⁴)",
       "quote": "valoarea nominală a unui voucher de vacanță nu poate depăși suma de 1.600 de lei.",
       "weight": 2
     },
     {
-      "text": "Facilitatea depinde de impozitul pe profit datorat: microîntreprinderile impozitate pe venit și firmele fără impozit datorat nu primesc un credit echivalent, ceea ce diferențiază sprijinul pentru salariați.",
+      "text": "Nu stabilește ordinea de scădere între sponsorizări și vouchere ori soarta sumelor peste plafon și trimite vag la lege pentru mecanismul de evidență fiscală, fără a crea proceduri concrete.",
       "article": "art. unic, lit. i³)",
-      "quote": "pot fi scăzute din impozitul pe profit datorat, în limita plafonului prevăzut la alin. (4) lit. i).",
-      "weight": 2
-    },
-    {
-      "text": "Proiectul nu stabilește o dată de aplicare sau reguli pentru anul fiscal în curs; lipsa corelării cu art. 4 din Codul fiscal riscă să impună adaptări bruște firmelor și fiscului.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Trimiterea generică la lege nu identifică regulile noului credit fiscal, iar limita nominală este introdusă impropriu într-o listă de cheltuieli nedeductibile; redactarea îngreunează aplicarea unitară.",
-      "article": "art. unic, lit. i³), ultima teză, și lit. i⁴)",
       "quote": "Conditiiile de acordare, mecanismul de evidență fiscală și modalitatea de utilizare a voucherelor de vacanță se stabilesc potrivit legii.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul este redactat neîngrijit: repetă de două ori sintagma „cu modificările și completările ulterioare”, are greșeli de tastare („territoriul”, „Conditiiile”) și formulează plafonul de la lit. i⁴) ca o cheltuială nedeductibilă.",
+      "article": "art. unic",
+      "quote": "Articolul 25 din Legea nr.227/2015 privind Codul fiscal, cu modificările și completările ulterioare, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare, se completează după cum urmează:",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Rescrieți i³) cu plafon separat, regim fiscal unic, cost bugetar acoperit, reguli și termen de aplicare, iar i⁴) ca limită anuală în afara alin. (4); rămân costul public și accesul inegal al salariaților.",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      5,
-      6
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 9,
-    "verified": 9,
-    "lawChecked": 3,
-    "lawVerified": 3
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

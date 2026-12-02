@@ -1,100 +1,79 @@
 {
   "slug": "plx-509-2026",
   "billId": "PL-x 509/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:05:34.159Z",
-  "inputHash": "a403934ac811",
-  "riskScore": 1.7,
-  "summary": "O lege bună și punctuală, cu câteva goluri de redactare, dar fără vreo prevedere care să strice tot.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:02:01.260Z",
+  "inputHash": "246f70c2f2c5",
+  "riskScore": 2,
+  "input": {
+    "textChars": 1384,
+    "memoChars": 6201,
+    "baseline": {
+      "file": "data/baseline/plx-509-2026.json",
+      "key": "5c7a27f172c2b71a",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O completare utilă, cu risc redus, care simplifică extinderea fundațiilor, dar lasă neclarități privind înregistrarea și evidența sucursalelor.",
   "good": [
     {
-      "text": "Fundațiile primesc dreptul clar de a deschide sucursale în alte localități fără să creeze o nouă persoană juridică, ca asociațiile, deci cu costuri mai mici.",
-      "article": "art. unic, art. 18¹ alin. (1)",
+      "text": "Fundațiile pot deschide sucursale fără personalitate juridică, evitând organizarea unei filiale cu patrimoniu alocat și consiliu propriu de minimum 3 membri; extinderea serviciilor locale poate costa mai puțin.",
+      "article": "art. unic – art. 18¹ alin. (1)-(2)",
       "quote": "Fundațiile își pot constitui sucursale, ca structuri teritoriale fără personalitate juridică.",
+      "lawQuote": "(1) Fundația își poate constitui filiale, ca structuri teritoriale, pe baza hotărârii consiliului director, prin care le este alocat patrimoniul.\n(2) Filiala este condusă de un consiliu director propriu, alcătuit din cel puțin 3 membri.",
       "weight": 3
     },
     {
-      "text": "Sucursala apare într-un registru public după decizia unei instanțe. Asta aduce transparență și dă fundației un act oficial pe care îl poate arăta la ANAF.",
-      "article": "art. unic, art. 18¹ alin. (3) teza I",
+      "text": "Înscrierea obligatorie înaintea începerii activității asigură evidența oficială a sucursalelor și dovada existenței lor, utilă inclusiv pentru formalitățile fiscale.",
+      "article": "art. unic – art. 18¹ alin. (3)",
       "quote": "Sucursalele își pot desfășura activitatea numai după înscrierea lor în Registrul asociațiilor și fundațiilor.",
-      "weight": 3
-    },
-    {
-      "text": "Decizia de a înființa o sucursală o ia consiliul director, fără proceduri interne complicate sau costisitoare.",
-      "article": "art. unic, art. 18¹ alin. (2)",
-      "quote": "Sucursalele se constituie prin hotărâre a consiliului director.",
       "weight": 2
     },
     {
-      "text": "Fundația decide ce face sucursala, deci controlul și răspunderea rămân la fundație. Nu apare o structură care să scape de sub control.",
-      "article": "art. unic, art. 18¹ alin. (4)",
+      "text": "Consiliul director aprobă înființarea, iar fundația stabilește activitățile sucursalei; aceste reguli păstrează controlul intern asupra extinderii și repartizării sarcinilor.",
+      "article": "art. unic – art. 18¹ alin. (2) și (4)",
       "quote": "Sucursalele desfășoară activitățile date în competența lor de către fundație.",
-      "weight": 2
-    },
-    {
-      "text": "Fundația depune toate dosarele la o singură instanță, cea de la sediul ei, ca în cazul asociațiilor. Regula e previzibilă și evită hotărâri contradictorii între instanțe.",
-      "article": "art. unic, art. 18¹ alin. (3) teza a II-a",
-      "quote": "se va depune la grefa judecătoriei în a cărei circumscripție își are sediul fundația",
-      "weight": 1
-    },
-    {
-      "text": "Sucursala e o posibilitate, nu o obligație. Legea nu impune taxe, amenzi sau cheltuieli de la buget și nu dă privilegii unor fundații anume.",
-      "article": "art. unic, art. 18¹ alin. (1)",
-      "quote": null,
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Trimiterea vagă la art. 15-17 „în mod corespunzător” poate face instanțe diferite să ceară acte diferite, chiar și un patrimoniu minim, deși sucursala nu e persoană juridică.",
-      "article": "art. unic, art. 18¹ alin. (3) teza a II-a",
-      "quote": "își are sediul fundația, prevederile art. 15-17 aplicându-se în mod corespunzător",
+      "text": "Trimiterea la art. 15-17 include reguli pentru constituirea fundației. Deși art. 17 trimite la procedura judiciară, cerințele aplicabile sucursalei nu sunt delimitate, ceea ce poate produce soluții diferite între instanțe.",
+      "article": "art. unic – art. 18¹ alin. (3)",
+      "quote": "Cererea de înscriere, însoțită de hotărârea consiliului director, se va depune la grefa judecătoriei în a cărei circumscripție își are sediul fundația, prevederile art. 15-17 aplicându-se în mod corespunzător.",
       "weight": 2
     },
     {
-      "text": "Legea nu spune cine conduce sucursala, cine semnează în numele ei și cum se dovedește dreptul de reprezentare, de exemplu față de ANAF, bănci sau parteneri.",
-      "article": "art. unic, art. 18¹ alin. (4)",
-      "quote": "Sucursalele desfășoară activitățile date în competența lor de către fundație.",
-      "weight": 2
-    },
-    {
-      "text": "Legea nu spune cum se înscriu în registru schimbarea adresei, a conducerii sau desființarea sucursalei, așa că registrul poate rămâne neactualizat.",
-      "article": "art. unic, art. 18¹",
-      "quote": null,
+      "text": "Nu precizează datele minime despre sediu și reprezentare care trebuie înscrise, nici procedura de actualizare și radiere a sucursalei; evidența poate rămâne incompletă sau neactualizată.",
+      "article": "art. unic – art. 18¹ alin. (2)-(4)",
+      "quote": "Sucursalele își pot desfășura activitatea numai după înscrierea lor în Registrul asociațiilor și fundațiilor.",
       "weight": 1
     },
     {
-      "text": "Textul cere doar cererea și hotărârea consiliului director. Nu spune ce trebuie să cuprindă hotărârea, de exemplu adresa sucursalei sau dovada spațiului.",
-      "article": "art. unic, art. 18¹ alin. (3) teza a II-a",
-      "quote": "Cererea de înscriere, însoțită de hotărârea consiliului director, se va depune la grefa judecătoriei",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu pomenește înregistrarea fiscală. Rezolvarea blocajului la ANAF depinde de practica ANAF, nu e garantată de text.",
-      "article": "art. unic, art. 18¹",
+      "text": "Comunicarea către Secretariatul de Stat pentru Culte rămâne prevăzută expres pentru filiale; organizarea acelorași activități religioase prin sucursale poate lăsa incompletă această evidență specială.",
+      "article": "art. unic – art. 18¹ alin. (1) și (4), raportat la art. 18 alin. (4)",
       "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Înscrierea costă taxe și uneori avocat și aduce mai multe dosare la instanțe. Lipsește o perioadă de tranziție pentru fundațiile care au deja personal în alte județe.",
-      "article": "art. unic, art. 18¹ alin. (3)",
-      "quote": null,
+      "lawQuote": "Filialele fundațiilor care desfășoară și activități religioase și personalul desemnat pentru oficierea slujbelor religioase se comunică, spre evidență, Secretariatului de Stat pentru Culte.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "În locul trimiterii la art. 15-17 „în mod corespunzător”, legea ar trebui să enumere actele cerute la înscriere. Ar trebui să adauge și reguli despre conducătorul sucursalei, dreptul lui de semnătură și înscrierea modificării sau desființării sucursalei.",
+    "text": "Rescrieți alin. (3) cu reguli clare privind procedura judiciară, datele înscrise, actualizarea și radierea, iar în alin. (4) clarificați aplicarea obligației de evidență religioasă la sucursale.",
     "removes": [
       0,
       1,
       2
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.8
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

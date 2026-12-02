@@ -1,72 +1,70 @@
 {
   "slug": "plx-597-2026",
   "billId": "Pl-x 597/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:10:31.503Z",
-  "inputHash": "7e98aef5b467",
-  "riskScore": 2.3,
-  "summary": "O modificare mică și în mare utilă, care adaptează procesul-verbal la cartea electronică de identitate, dar lasă goluri la comunicarea amenzii și la minori.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:03:20.904Z",
+  "inputHash": "50c8769fd6ed",
+  "riskScore": 2,
+  "input": {
+    "textChars": 1877,
+    "memoChars": 11320,
+    "baseline": {
+      "file": "data/baseline/plx-597-2026.json",
+      "key": "17739eb3206edae1",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O simplificare utilă, cu două lacune punctuale privind comunicarea actelor și identificarea reprezentanților minorilor.",
   "good": [
     {
-      "text": "Agentul nu mai e obligat să treacă în procesul-verbal domiciliul, care nu mai apare tipărit pe cartea electronică. Identificarea se face prin nume, prenume și CNP, iar actul nu mai riscă anularea pentru asta.",
-      "article": "art. unic, art. 16 alin. (1)",
-      "quote": "numele, prenumele și codul numeric personal ale contravenientului, descrierea faptei contravenționale cu indicarea datei, orei și locului în care a fost săvârșită",
-      "weight": 3
-    },
-    {
-      "text": "Dispare un motiv pentru care instanțele dădeau soluții diferite în cazuri identice, anulând sau nu amenda după lipsa domiciliului. Legea devine mai previzibilă.",
-      "article": "art. unic, art. 16 alin. (1)",
-      "quote": null,
+      "text": "Elimină obligația înscrierii domiciliului contravenientului, simplificând întocmirea procesului-verbal; numele, prenumele și CNP-ul rămân obligatorii și permit identificarea unică a persoanei.",
+      "article": "art. unic, modificarea art. 16 alin. (1)",
+      "quote": "numele, prenumele și codul numeric personal ale contravenientului, descrierea faptei contravenționale",
+      "lawQuote": "numele, prenumele, domiciliul și codul numeric personal ale contravenientului",
       "weight": 2
     },
     {
-      "text": "Rămân obligatorii garanțiile pentru om: descrierea faptei, legea încălcată, plata a jumătate din minim în 15 zile, termenul de contestare și instanța.",
-      "article": "art. unic, art. 16 alin. (1)",
-      "quote": "posibilitatea achitării, în termen de 15 zile de la data înmânării sau comunicării procesului-verbal, a jumătate din minimul amenzii prevăzute de actul normativ",
+      "text": "Permite întocmirea procesului-verbal fără înscrierea adreselor contravenientului și reprezentanților minorului, reducând expunerea datelor personale. Nu interzice însă colectarea adresei când este necesară.",
+      "article": "art. unic, modificarea art. 16 alin. (1) și (5)",
+      "quote": "procesul-verbal va cuprinde și numele și prenumele părinților sau ale altor reprezentanți ori ocrotitori legali ai acestuia.",
+      "lawQuote": "procesul-verbal va cuprinde și numele, prenumele și domiciliul părinților sau ale altor reprezentanți ori ocrotitori legali ai acestuia.",
       "weight": 2
     },
     {
-      "text": "Adresa nu mai e scrisă pe un act care poate fi afișat sau văzut de alții, deci se colectează mai puține date personale.",
-      "article": "art. unic, art. 16 alin. (1)",
-      "quote": null,
-      "weight": 1
+      "text": "Păstrează descrierea faptei și informarea despre contestare; dreptul la obiecțiuni rămâne aplicabil. Plata a jumătate din minimul amenzii în 15 zile este o facilitate existentă, nu una nouă.",
+      "article": "art. unic, modificarea art. 16 alin. (1); art. 16 alin. (7), nemodificat",
+      "quote": "termenul de exercitare a căii de atac și instanța la care se depune plângerea.",
+      "lawQuote": "Obiecțiunile sunt consemnate distinct în procesul-verbal la rubrica \"Alte mențiuni\", sub sancțiunea nulității procesului-verbal.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Amenda trimisă prin poștă sau afișată cere tot o adresă, dar legea nu spune de unde o ia instituția fără acces la evidența persoanelor. Omul poate afla târziu și poate rata termenul de contestare.",
-      "article": "art. unic, art. 16 alin. (1), corelat cu art. 27 din OG nr. 2/2001 (nemodificat)",
-      "quote": null,
+      "text": "Domiciliul nu mai este obligatoriu în procesul-verbal, dar proiectul nu stabilește cum obțin adresa agenții fără acces la evidența persoanelor. Comunicarea actelor și executarea pot întârzia, cu costuri suplimentare.",
+      "article": "art. unic, modificarea art. 16 alin. (1)",
+      "quote": "numele, prenumele și codul numeric personal ale contravenientului, descrierea faptei contravenționale",
+      "lawQuote": "numele, prenumele, domiciliul și codul numeric personal ale contravenientului",
       "weight": 2
     },
     {
-      "text": "La minori dispare și domiciliul părinților sau al ocrotitorilor. Rămân doar numele lor, fără CNP, deci găsirea și anunțarea lor poate deveni dificilă.",
-      "article": "art. unic, art. 16 alin. (5)",
-      "quote": "În cazul în care contravenientul este minor procesul-verbal va cuprinde și numele și prenumele părinților sau ale altor reprezentanți ori ocrotitori legali ai acestuia",
+      "text": "Pentru părinții și reprezentanții minorului, domiciliul obligatoriu este înlocuit cu simpla menționare a numelui și prenumelui, fără alt identificator. Pot apărea confuzii între persoane cu același nume.",
+      "article": "art. unic, modificarea art. 16 alin. (5)",
+      "quote": "și numele și prenumele părinților sau ale altor reprezentanți ori ocrotitori legali ai acestuia.",
+      "lawQuote": "și numele, prenumele și domiciliul părinților sau ale altor reprezentanți ori ocrotitori legali ai acestuia.",
       "weight": 2
     },
     {
-      "text": "Cine primește o amendă cu adresa greșită sau lipsă nu mai poate invoca asta în instanță ca motiv de anulare, chiar dacă a fost afectat.",
-      "article": "art. unic, art. 16 alin. (1)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Expunerea de motive vorbește doar de domiciliul contravenientului. Eliminarea domiciliului părinților minorului nu e explicată separat, deci schimbarea e mai puțin transparentă.",
-      "article": "art. unic, art. 16 alin. (5)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Titlul spune „și completarea”, dar proiectul doar modifică. Punctele nu sunt numerotate. Totuși, formula „Alineatul (1) va avea următorul cuprins” nu abrogă celelalte alineate.",
-      "article": "titlu și art. unic",
+      "text": "Titlul anunță modificări și completări, deși articolul unic doar înlocuiește două alineate existente. Este o neconcordanță minoră de redactare, fără efect direct asupra drepturilor.",
+      "article": "titlul proiectului și art. unic",
       "quote": "Lege pentru modificarea și completarea Ordonanței Guvernului nr. 2/2001 privind regimul juridic al contravențiilor",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Să se adauge un mecanism prin care instituția obține adresa din evidența persoanelor pentru comunicare și să se păstreze la minori CNP-ul sau adresa părinților.",
+    "text": "Reglementați obținerea adresei necesare comunicării și executării, inclusiv pentru agenții fără acces direct la evidența persoanelor, și cereți un identificator suplimentar verificabil pentru părinții sau reprezentanții minorului.",
     "removes": [
       0,
       1
@@ -75,7 +73,9 @@
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 4,
-    "verified": 4
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

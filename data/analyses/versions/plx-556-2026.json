@@ -1,7 +1,7 @@
 {
   "slug": "plx-556-2026",
   "billId": "PL-x 556/2026",
-  "updatedAt": "2026-11-30T18:27:49.052Z",
+  "updatedAt": "2026-12-02T12:23:12.082Z",
   "plan": [
     "initiator",
     "senat"
@@ -29,13 +29,13 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/50/6/se636.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Pensionarii caselor de pensii ale cultelor și ai altor sisteme separate primesc aceleași ajutoare ca cei de la stat, iar casele lor primesc facilități fiscale",
-      "summaryTlDr": "Corectează discriminări reale, cum ar fi cumularea stagiilor pentru mame, accesul la EESSI și recuperarea banilor de la bănci. Însă extinde beneficii plătite din bugetul de stat fără sursă de finanțare indicată și adaugă facilități fiscale pentru casele de pensii ale cultelor, cu trimiteri legislative neclare.",
+      "plainTitle": "Pensionarii caselor de pensii ale cultelor și ale altor sisteme separate primesc aceleași ajutoare și facilități ca cei din sistemul public",
+      "summaryTlDr": "Scopul e legitim: proiectul elimină diferențe de tratament reale între pensionari. Textul e însă scris în grabă. Extinde cheltuieli publice fără sursă de finanțare, folosește formule vagi („toate drepturile sociale”) și conține o trimitere fiscală care pare greșită. A trecut de Senat prin adoptare tacită, fără să fie dezbătut.",
       "scores": {
         "agy": 6,
-        "claude": 5,
+        "claude": 4,
         "codex": 4
       },
       "method": "whole-text-v1",
@@ -47,65 +47,60 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat proiectul în forma inițială, fără nicio schimbare de conținut",
-      "summary": "Senatul nu a schimbat nimic de fond: proiectul se consideră adoptat în forma inițială. Diferă doar antetul, formula de adoptare și semnăturile, așa că riscurile și beneficiile rămân aceleași.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără modificări de fond",
+      "summary": "Textul articolelor este identic cu cel inițial. Acum diferă doar antetul, formula de adoptare tacită de către Senat și semnăturile, deci riscurile pentru cetățeni și firme au rămas aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "«Toate drepturile sociale» e o listă deschisă, care poate fi citită extensiv",
+            "text": "„Toate drepturile sociale”: listă deschisă, fără sursă de finanțare precizată",
             "major": true,
             "article": "art. 4¹ alin. (2)"
           },
           {
-            "text": "Plata drepturilor prin casele publice aduce costuri bugetare fără sursă de finanțare",
-            "major": true,
-            "article": "art. 4¹ alin. (2)"
-          },
-          {
-            "text": "Sistemele neintegrate nu sunt definite, deci legea acoperă toate casele, nu doar cultele",
+            "text": "Sistemele neintegrate nu sunt definite; legea acoperă și alte case decât ale cultelor",
             "major": true,
             "article": "art. 4¹ alin. (1)"
           },
           {
-            "text": "Nu se spune care sistem acordă și plătește pensia acordată mai devreme",
+            "text": "Nu se spune ce casă stabilește dreptul și cine suportă pensia anticipată",
             "major": true,
             "article": "art. 51 alin. (3)"
           },
           {
-            "text": "Poștei Române i se impun prin lege tarife față de case private, fără compensare",
+            "text": "Poștei Române i se impune prin lege un preț, fără compensare",
             "major": true,
             "article": "art. 97 alin. (3¹)"
           },
           {
-            "text": "Infrastructura de la sediile caselor neintegrate cade în grija CNPP, din bani publici",
+            "text": "Infrastructura caselor neintegrate cade pe CNPP, fără limită de cost",
             "major": true,
             "article": "art. 152¹"
           },
           {
-            "text": "Casele neintegrate nu sunt obligate să transmită date; lipsesc termen și norme",
+            "text": "Lipsesc obligația caselor neintegrate de a transmite date, termenul și normele de aplicare",
             "major": false,
             "article": "art. 4¹ alin. (2)"
           },
           {
-            "text": "Nu se spune cum se transferă datele despre stagii între sisteme",
+            "text": "Trebuie verificat dacă OUG nr. 6/2009 mai e în vigoare în forma invocată",
             "major": false,
-            "article": "art. 51 alin. (3)"
+            "article": "art. 4¹ alin. (2)"
           },
           {
-            "text": "Textul spune «cote», deși legea folosește «procentul» și «tariful»",
+            "text": "Terminologie neunitară: „cote” în loc de „procent” și „tarif”",
             "major": false,
             "article": "art. 97 alin. (3¹)"
           },
           {
-            "text": "Aplicația «JINA» nu este definită în lege",
+            "text": "Lipsește un protocol legal pentru prelucrarea datelor în EESSI și JINA",
             "major": false,
             "article": "art. 152¹"
           }
         ],
         "good": [
           {
-            "text": "Mamele pot cumula stagiile din sistemul public și cele neintegrate pentru pensionare mai devreme",
+            "text": "Femeile pot cumula stagiile din sisteme diferite pentru pensionare mai devreme",
             "major": true,
             "article": "art. 51 alin. (3)"
           },
@@ -115,9 +110,19 @@
             "article": "art. 4¹ alin. (2)"
           },
           {
-            "text": "Casele neintegrate pot folosi EESSI pentru pensiile cu stagii în alte state UE",
+            "text": "Casele neintegrate primesc acces la EESSI pentru coordonarea pensiilor în UE",
             "major": false,
             "article": "art. 152¹"
+          },
+          {
+            "text": "Casele neintegrate pot recupera de la bănci sumele plătite necuvenit după deces",
+            "major": false,
+            "article": "art. 156 alin. (8)"
+          },
+          {
+            "text": "Casele neintegrate pot cere extrase de stare civilă pentru verificarea drepturilor",
+            "major": false,
+            "article": "art. 100 alin. (4)"
           }
         ],
         "partial": false
@@ -132,10 +137,10 @@
       "basis": {
         "a": "bbe5ac0be85a4bf5",
         "b": "115b044b3005c5e8",
-        "findings": "dcdfc021455eec52",
+        "findings": "8814c5dd3672daae",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T15:55:43.429Z"
+      "updatedAt": "2026-12-02T12:23:12.082Z"
     }
   ]
 }

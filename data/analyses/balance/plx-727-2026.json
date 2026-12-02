@@ -1,56 +1,81 @@
 {
   "slug": "plx-727-2026",
   "billId": "PL-x 727/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:31:33.494Z",
-  "inputHash": "a68702794c17",
-  "riskScore": 3.7,
-  "summary": "Abrogă în bloc un impozit din energie din cauza blocajelor din porturi, dar fără date bugetare și fără reguli de tranziție.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:04:45.957Z",
+  "inputHash": "faf30f7042f4",
+  "riskScore": 3,
+  "input": {
+    "textChars": 570,
+    "memoChars": 19207,
+    "baseline": {
+      "file": "data/baseline/plx-727-2026.json",
+      "key": "3b3ada81f6bc7342",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Scop economic legitim, dar abrogarea integrală fără norme tranzitorii riscă blocaje fiscale și poate ajunge fără obiect.",
   "good": [
     {
-      "text": "Elimină impozitul suplimentar pe cifra de afaceri și garanțiile mari pentru firmele de tranzit, ajutând Portul Constanța să nu piardă marfă.",
+      "text": "Elimină impozitul suplimentar de 0,5% pe cifra de afaceri (ICAS) pentru firmele din petrol și gaze, reducând presiunea fiscală care se propagă în prețul carburanților și afectează competitivitatea pieței.",
       "article": "art. unic",
       "quote": "Articolul 46² din Legea nr. 227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare, se abrogă.",
+      "lawQuote": "datorează suplimentar impozitului pe profit un impozit specific pe cifra de afaceri calculat potrivit alin. (2).",
       "weight": 2
     },
     {
-      "text": "Înlătură o taxă dublă aplicată pe lângă impozitul pe profit în sectorul petrol și gaze, simplificând regulile fiscale pentru companii.",
+      "text": "Înlătură regimul sever pentru firmele străine fără sediu permanent care tranzitează sau scot combustibili din România — garanția de 1 milion de euro, reprezentantul fiscal și blocarea vămii — protejând traficul portuar.",
       "article": "art. unic",
-      "quote": null,
-      "weight": 1
+      "quote": "Articolul 46² din Legea nr. 227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare, se abrogă.",
+      "lawQuote": "În sensul prezentului alineat, livrarea de pe teritoriul României înseamnă orice operațiune care presupune scoaterea bunurilor de pe teritoriul României.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Șterge întregul impozit pentru tot sectorul petrol și gaze, deși argumentele din motivare vizează aproape doar tranzitul și firmele străine.",
+      "text": "Lipsesc normele tranzitorii: nu se clarifică plata ICAS pentru trimestrele scurse și trimestrul IV (scadent în 2027), eliberarea garanțiilor de 1 milion de euro și obligația de a păstra 5 ani activele deduse.",
       "article": "art. unic",
       "quote": "Articolul 46² din Legea nr. 227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare, se abrogă.",
+      "lawQuote": "pentru trimestrul IV, până la data depunerii declarației anuale privind impozitul pe profit.",
       "weight": 3
     },
     {
-      "text": "Nu stabilește data aplicării și nici reguli de tranziție, deci intră în vigoare la 3 zile în plin an fiscal, lăsând neclare declarațiile și garanțiile.",
-      "article": "art. unic (omisiune)",
-      "quote": null,
-      "weight": 3
+      "text": "Abrogarea integrală depășește motivul invocat: expunerea vorbește de tranzit, antrepozitare și nerezidenți, dar textul scutește de ICAS și marii producători, rafinatori și distribuitori interni din petrol și gaze.",
+      "article": "art. unic",
+      "quote": "Articolul 46² din Legea nr. 227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare, se abrogă.",
+      "lawQuote": "Codurile CAEN corespunzătoare activităților, principale sau secundare, desfășurate în sectoarele petrol și gaze naturale sunt următoarele:",
+      "weight": 2
     },
     {
-      "text": "Recunoaște că statul pierde încasări directe, dar nu prezintă nicio cifră, fișă financiară sau sursă de acoperire a găurii din buget, în plin deficit excesiv.",
-      "article": "Expunerea de motive (Impact bugetar)",
-      "quote": null,
-      "weight": 3
+      "text": "Elimină un impozit care merge la bugetul de stat fără nicio estimare cifrică a pierderii pe termen scurt, fără sursă de compensare și fără dovada solicitării fișei financiare de la Guvern.",
+      "article": "art. unic",
+      "quote": "Articolul 46² din Legea nr. 227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare, se abrogă.",
+      "lawQuote": "Impozitul specific pe cifra de afaceri reprezintă venit la bugetul de stat și se administrează de către Agenția Națională de Administrare Fiscală, potrivit Legii nr. 207/2015, cu modificările și completările ulterioare.",
+      "weight": 2
     },
     {
-      "text": "Promite fără dovezi că eliminarea taxei va ieftini carburanții la pompă, fără să pună în lege vreo obligație ca firmele să reducă prețurile.",
-      "article": "Expunerea de motive",
-      "quote": null,
+      "text": "Ignoră termenul de expirare deja prevăzut la alin. (10) — 31 decembrie 2026 sau finalul anului fiscal modificat din 2027 — astfel încât abrogarea riscă să intre în vigoare după ce taxa a încetat deja pentru majoritatea firmelor.",
+      "article": "art. unic",
+      "quote": "Articolul 46² din Legea nr. 227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare, se abrogă.",
       "weight": 2
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Limitarea abrogării la regimul nerezidenților și al tranzitului și adăugarea de norme tranzitorii clare pentru declarațiile pe 2026, eliberarea garanțiilor și activele deduse.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
   "quotes": {
-    "checked": 2,
-    "verified": 2
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

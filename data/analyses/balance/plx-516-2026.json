@@ -1,167 +1,96 @@
 {
   "slug": "plx-516-2026",
   "billId": "Pl-x 516/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T20:01:56.945Z",
-  "inputHash": "b30594cfa7be",
-  "riskScore": 3,
-  "summary": "O lege utilă care anunță din timp populația despre poluarea aerului, cu o amendă prost scrisă și cu finanțarea și termenele lăsate neclare.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:05:03.310Z",
+  "inputHash": "67082fa1be36",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 9073,
+    "memoChars": 14067,
+    "baseline": {
+      "file": "data/baseline/plx-516-2026.json",
+      "key": "46a3690dad04c1c1",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util pentru informarea și protecția cetățenilor împotriva poluării, dar slăbit de o contravenție neclară care dublează amenzi existente și de un decalaj de un an până la normele de aplicare.",
   "good": [
     {
-      "text": "Oricine poate vedea gratuit, pe o platformă națională, pe site-uri și în aplicații de telefon, cum va fi aerul în zilele următoare.",
-      "article": "art. I pct. 2 (art. 66² alin. (3) din Legea 104/2011)",
+      "text": "Legea actuală doar menționează previzionarea ca metodă de evaluare; proiectul impune buletine zilnice gratuite pe 24, 48 și 72 de ore, pe o platformă și în aplicații mobile, plus avertizări transmise rapid populației.",
+      "article": "art. I pct. 1–2 (art. 3 lit. kk)–ll), art. 66¹–66³)",
       "quote": "Buletinele de prognoză a calității aerului se pun la dispoziția publicului cu titlu gratuit, prin intermediul unei platforme electronice naționale dedicate",
+      "lawQuote": "d) evaluare - orice metodă utilizată pentru a măsura, calcula, previziona sau estima niveluri;",
       "weight": 3
     },
     {
-      "text": "Autoritățile de mediu trebuie să facă zilnic prognoze pe 24, 48 și 72 de ore și să le actualizeze când se schimbă vremea sau emisiile, ca oamenii să se poată feri din timp.",
-      "article": "art. I pct. 2 (art. 66² alin. (1)-(2) din Legea 104/2011)",
-      "quote": "Buletinele de prognoză a calității aerului se emit pentru intervale de timp de 24 de ore, 48 de ore și 72 de ore",
+      "text": "Datele folosite și rezultatele prognozelor și avertizărilor se păstrează cel puțin 5 ani și sunt deschise publicului ca informații de mediu, permițând verificarea independentă a acurateței și a măsurilor luate.",
+      "article": "art. I pct. 2 (art. 66⁵ alin. (1)–(2))",
+      "quote": "Datele utilizate pentru elaborarea prognozelor și avertizărilor de poluare, precum și rezultatele acestora, se arhivează și se păstrează pentru o perioadă de cel puțin 5 ani",
       "weight": 3
     },
     {
-      "text": "Avertizările se emit înainte ca poluarea să apară, nu după, când prognoza arată că pragurile vor fi probabil depășite.",
-      "article": "art. I pct. 2 (art. 66³ alin. (1) din Legea 104/2011)",
-      "quote": "se constată o probabilitate ridicată de depășire a valorilor-limită, valorilor-țintă, pragurilor de informare sau pragurilor de alertă pentru unul sau mai mulți poluanți atmosferici",
-      "weight": 3
-    },
-    {
-      "text": "Primăriile trebuie să anunțe populația pe site, prin presa locală și pe panourile existente, fără să fie obligate să cumpere echipamente noi.",
-      "article": "art. I pct. 2 (art. 66³ alin. (4) din Legea 104/2011)",
-      "quote": "Autoritățile administrației publice locale au obligația de a asigura difuzarea avertizărilor de poluare către populație, în mod adecvat și în timp util",
+      "text": "Sistemul este inclus obligatoriu în programul național de control al poluării, cu indicatori măsurabili de performanță (acuratețea prognozelor, timp de reacție, acoperire) și compararea estimărilor cu poluarea reală.",
+      "article": "art. II pct. 2 (art. 12¹)",
+      "quote": "PNCPA stabilește indicatori de performanță pentru Sistemul național de prognoză și avertizare privind calitatea aerului, inclusiv în ceea ce privește acuratețea prognozelor, timpul de reacție și gradul de acoperire teritorială.",
       "weight": 2
     },
     {
-      "text": "Avertizările ajung imediat la primării, la agențiile de mediu și la autoritățile de sănătate publică, ca acestea să poată reacționa.",
-      "article": "art. I pct. 2 (art. 66³ alin. (3) din Legea 104/2011)",
-      "quote": null,
+      "text": "Măsurile temporare rămân strict în limitele competențelor legale și ale planurilor deja aprobate, iar primăriile și agențiile de mediu folosesc canalele și rețelele de monitorizare deja existente, fără cheltuieli forțate.",
+      "article": "art. I pct. 2 (art. 66³ alin. (4), art. 66⁴), art. V alin. (3)",
+      "quote": "În funcție de nivelul de severitate al avertizării de poluare, autoritățile administrației publice locale și autoritățile publice territoriale pentru protecția mediului dispun, potrivit competențelor legale proprii, măsuri temporare de reducere a emisiilor și de protecție a populației.",
       "weight": 2
-    },
-    {
-      "text": "Datele și prognozele sunt informații de mediu publice, deci oricine le poate cere sau consulta, ceea ce aduce transparență.",
-      "article": "art. I pct. 2 (art. 66⁵ alin. (2) din Legea 104/2011)",
-      "quote": "constituie informații de mediu în sensul legislației privind accesul la informația de mediu și se pun la dispoziția publicului",
-      "weight": 2
-    },
-    {
-      "text": "Datele se păstrează cel puțin 5 ani, ca să se poată verifica ulterior dacă prognozele și măsurile au funcționat.",
-      "article": "art. I pct. 2 (art. 66⁵ alin. (1) din Legea 104/2011)",
-      "quote": "se arhivează și se păstrează pentru o perioadă de cel puțin 5 ani, în vederea evaluării ex-post a eficienței măsurilor adoptate",
-      "weight": 2
-    },
-    {
-      "text": "Măsurile temporare se iau doar în limitele puterilor pe care autoritățile le au deja și conform planurilor existente, fără puteri noi de restricționare.",
-      "article": "art. I pct. 2 (art. 66⁴ alin. (1) din Legea 104/2011)",
-      "quote": "dispun, potrivit competențelor legale proprii, măsuri temporare de reducere a emisiilor și de protecție a populației",
-      "weight": 2
-    },
-    {
-      "text": "Programul național anti-poluare trebuie să aibă indicatori de performanță pentru sistem, cum ar fi cât de exacte sunt prognozele și cât de repede se reacționează.",
-      "article": "art. II pct. 2 (art. 12¹ alin. (3) din Legea 293/2018)",
-      "quote": "PNCPA stabilește indicatori de performanță pentru Sistemul național de prognoză și avertizare privind calitatea aerului, inclusiv în ceea ce privește acuratețea prognozelor",
-      "weight": 2
-    },
-    {
-      "text": "Până la finalizarea sistemului se folosesc stațiile de monitorizare și datele meteo existente, deci se pot face prognoze fără să se aștepte investiții noi.",
-      "article": "art. V alin. (3)",
-      "quote": "autoritățile publice pentru protecția mediului utilizează infrastructura existentă de monitorizare a calității aerului și datele meteorologice puse la dispoziție de autoritatea publică centrală pentru meteorologie",
-      "weight": 1
-    },
-    {
-      "text": "Programul național anti-poluare trebuie să prevadă obligatoriu măsuri de dezvoltare, funcționare și finanțare a sistemului.",
-      "article": "art. II pct. 2 (art. 12¹ alin. (1) din Legea 293/2018)",
-      "quote": "PNCPA include, în mod obligatoriu, măsuri privind dezvoltarea, operarea și finanțarea Sistemului național de prognoză și avertizare",
-      "weight": 1
-    },
-    {
-      "text": "Episoadele de poluare prognozate și cele reale trebuie folosite la actualizarea programului național anti-poluare.",
-      "article": "art. II pct. 2 (art. 12¹ alin. (2) din Legea 293/2018)",
-      "quote": "ia în considerare datele și evaluările rezultate din funcționarea Sistemului național de prognoză și avertizare privind calitatea aerului",
-      "weight": 1
-    },
-    {
-      "text": "Termenii „prognoză” și „buletin de prognoză” sunt definiți clar, cu conținutul minim al buletinului, inclusiv recomandări pentru populație.",
-      "article": "art. I pct. 1 (art. 3 lit. kk)-ll) din Legea 104/2011)",
-      "quote": "estimarea, pe baza modelelor de dispersie, a datelor de monitorizare și a informațiilor meteorologice, a evoluției concentrațiilor de poluanți atmosferici",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Amenda leagă cu „și” două fapte diferite (neanunțarea avertizării și neaplicarea măsurilor), deci nu e clar dacă se pedepsește fiecare separat sau doar amândouă împreună.",
-      "article": "art. I pct. 3 (art. 79 alin. (3¹) din Legea 104/2011)",
-      "quote": "nerespectarea obligației de difuzare a avertizărilor de poluare și de aplicare a măsurilor prevăzute în planurile de acțiune pe termen scurt",
+      "text": "Amenda de 10.000–50.000 lei vizează generic „persoane juridice”, nu clarifică dacă faptele sunt cumulative („și”) și dublează amenzi din legea actuală (3.000–10.000 lei pentru firme, 3.000–7.500 lei pentru primari).",
+      "article": "art. I pct. 3 (art. 79 alin. (3¹))",
+      "quote": "Constituie contravenție și se sancționează cu amendă de la 10.000 lei la 50.000 lei, pentru persoane juridice, nerespectarea obligației de difuzare a avertizărilor de poluare și de aplicare a măsurilor prevăzute în planurile de acțiune pe termen scurt.",
+      "lawQuote": "obligațiile ce revin titularilor de activități la declanșarea de către autoritatea publică teritorială pentru protecția mediului a planului de acțiune pe termen scurt, de a lua măsuri urgente și eficiente",
       "weight": 3
     },
     {
-      "text": "Nu se spune cine e amendat. Dacă sunt primăriile sau comunele, amenda se plătește tot din bani publici, adică din banii locuitorilor.",
-      "article": "art. I pct. 3 (art. 79 alin. (3¹) din Legea 104/2011)",
-      "quote": "se sancționează cu amendă de la 10.000 lei la 50.000 lei, pentru persoane juridice",
+      "text": "Legea intră în vigoare în 30 de zile, dar Guvernul are 12 luni să stabilească prin hotărâre zonele, nivelurile de severitate și regulile de funcționare, lăsând aproape un an obligațiile și amenzile fără conținut aplicabil.",
+      "article": "art. V alin. (1)–(2), art. I pct. 2 (art. 66²–66³, art. 66⁵ alin. (3))",
+      "quote": "În termen de 12 luni de la data intrării în vigoare a prezentei legi, Guvernul aprobă, prin hotărâre, la propunerea autorității publice centrale pentru protecția mediului, normele metodologice de punere în aplicare a prevederilor art. I.",
       "weight": 2
     },
     {
-      "text": "Legea intră în vigoare după 30 de zile, dar criteriile de avertizare și zonele vin prin HG, cu norme în până la 12 luni. Se poate amenda pentru obligații încă nedefinite.",
-      "article": "art. V alin. (1)-(2)",
-      "quote": "Prezenta lege intră în vigoare la 30 de zile de la data publicării sale în Monitorul Oficial al României, Partea I",
+      "text": "Autoritățile vor putea dispune măsuri temporare de reducere a emisiilor pe baza unei „probabilități ridicate” din prognoză, fără criterii legale de proporționalitate sau reguli de ridicare rapidă dacă estimarea nu se confirmă.",
+      "article": "art. I pct. 2 (art. 66³ alin. (1)–(2), art. 66⁴)",
+      "quote": "În situația în care, pe baza prognozei, se constată o probabilitate ridicată de depășire a valorilor-limită, valorilor-țintă, pragurilor de informare sau pragurilor de alertă pentru unul sau mai mulți poluanți atmosferici",
       "weight": 2
     },
     {
-      "text": "Elementele-cheie (niveluri de severitate, când se declanșează avertizarea, zonele acoperite, organizarea sistemului) sunt lăsate integral Guvernului, fără repere în lege.",
-      "article": "art. I pct. 2 (art. 66² alin. (1), art. 66³ alin. (2), art. 66⁵ alin. (3) din Le",
-      "quote": "Nivelurile de severitate a avertizărilor de poluare, criteriile de declanșare și conținutul minim al mesajelor de avertizare se stabilesc prin hotărâre a Guvernului",
-      "weight": 2
-    },
-    {
-      "text": "Nu există niciun termen pentru funcționarea completă a sistemului, deci regimul provizoriu poate dura oricât.",
-      "article": "art. V alin. (3)",
-      "quote": "Până la operaționalizarea completă a Sistemului național de prognoză și avertizare privind calitatea aerului",
-      "weight": 2
-    },
-    {
-      "text": "Platforma, aplicațiile, modelarea, personalul și arhivarea costă bani publici, dar textul nu spune cât costă și din ce buget se plătesc. Simpla trimitere la PNCPA nu e o sursă de finanțare.",
-      "article": "art. II pct. 2 (art. 12¹ din Legea 293/2018)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "„Probabilitate ridicată” nu e definită. O prognoză pe 1–3 zile nu poate arăta singură depășirea unor limite anuale, așa că pot apărea avertizări fără temei sau lipsă de avertizări.",
-      "article": "art. I pct. 2 (art. 66³ alin. (1) din Legea 104/2011)",
-      "quote": "autoritatea publică centrală pentru protecția mediului emite avertizări de poluare, diferențiate pe niveluri de severitate",
-      "weight": 2
-    },
-    {
-      "text": "Aceeași amendă de 10.000–50.000 lei se aplică indiferent dacă e o comună mică sau un oraș mare, ceea ce poate fi disproporționat.",
-      "article": "art. I pct. 3 (art. 79 alin. (3¹) din Legea 104/2011)",
-      "quote": null,
+      "text": "Proiectul cere o platformă națională și aplicații mobile, dar nu stabilește un termen-limită pentru operaționalizarea completă și nici surse concrete de finanțare, amânând bugetarea în programul național de control al poluării.",
+      "article": "art. II pct. 2 (art. 12¹ alin. (1)), art. V alin. (3)",
+      "quote": "Până la operaționalizarea completă a Sistemului național de prognoză și avertizare privind calitatea aerului, autoritățile publice pentru protecția mediului utilizează infrastructura existentă de monitorizare a calității aerului",
       "weight": 1
     },
     {
-      "text": "Măsurile temporare nu sunt descrise concret: textul trimite doar la competențele și planurile existente, deci în practică se poate să nu se schimbe nimic.",
-      "article": "art. I pct. 2 (art. 66⁴ din Legea 104/2011)",
-      "quote": "Măsurile prevăzute la alin. (1) se stabilesc și se aplică în concordanță cu planurile de acțiune pe termen scurt",
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare („II)” în loc de „ll)”, „territoriale”, „elaborază”) care trebuie corectate înainte de adoptare.",
-      "article": "art. I pct. 1 și pct. 2 (art. 3 lit. ll), art. 66² alin. (1))",
-      "quote": "prin autoritățile publice territoriale pentru protecția mediului, elaborază zilnic buletine de prognoză",
+      "text": "Scăpări de redactare: litera nouă de la art. 3 apare scrisă „II)” în loc de „ll)”, la art. 66² apare „elaborază” în loc de „elaborează”, iar art. 66²–66⁵ trimit la hotărâri de Guvern necorelate expres cu normele din art. V.",
+      "article": "art. I pct. 1–2 (art. 3, art. 66²–66⁵), art. V alin. (2)",
+      "quote": "Autoritatea publică centrală pentru protecția mediului, prin Centrul de evaluare a calității aerului și prin autoritățile publice territoriale pentru protecția mediului, elaborază zilnic buletine de prognoză a calității aerului",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Rescrieți art. 79 alin. (3¹) ca două contravenții separate, cu subiect numit expres, legate de art. 66³ alin. (4) și art. 66⁴, aplicabile abia după HG-ul cu criteriile de avertizare, cu amenzi proporționale.",
+    "text": "Rescrierea art. 79 alin. (3¹) pentru a preciza exact entitatea sancționată, a separa faptele și a elimina suprapunerea cu amenzile existente, împreună cu corelarea intrării în vigoare a obligațiilor și sancțiunilor cu adoptarea normelor prin HG.",
     "removes": [
       0,
-      1,
-      2,
-      7
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.8
   },
   "quotes": {
-    "checked": 20,
-    "verified": 20
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

@@ -1,95 +1,84 @@
 {
   "slug": "plx-380-2026",
   "billId": "Pl-x 380/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:00:29.520Z",
-  "inputHash": "d7fefbbd0fc6",
-  "riskScore": 2.7,
-  "summary": "O lege utilă și cu scop bun, dar scrisă într-o singură frază prea vagă, fără regulile care să împiedice favoritismul la atribuirea locurilor de veci.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:25:49.060Z",
+  "inputHash": "fe801c2551b0",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1095,
+    "memoChars": 4940,
+    "baseline": {
+      "file": "data/baseline/plx-380-2026.json",
+      "key": "34198b862f9aa070",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop util și justificat, dar formulat prea sumar, fără reguli contra abuzurilor și fără corelare clară cu Codul administrativ.",
   "good": [
     {
-      "text": "Familiile pot primi un loc de veci direct de la primărie, fără licitație publică, o procedură lungă și costisitoare, nepotrivită pentru o înmormântare.",
-      "article": "art. I (art. 14 alin. (3) nou)",
-      "quote": "Statul sau unitățile administrativ-teritoriale pot concesiona prin atribuire directă către persoanele fizice locurile de înhumare",
-      "weight": 3
-    },
-    {
-      "text": "Practica actuală a primăriilor, care dau deja locuri de veci fără licitație, primește bază legală clară, așa că oamenii și funcționarii nu mai riscă contracte contestabile.",
-      "article": "art. I",
-      "quote": "La articolul 14 din Legea nr. 102/2014 privind cimitirele, crematoriile umane și serviciile funerare",
-      "weight": 2
-    },
-    {
-      "text": "Atribuirea directă e permisă doar către persoane fizice, nu către firme, deci nu deschide calea preluării cimitirelor sau a serviciilor funerare de către companii.",
-      "article": "art. I (art. 14 alin. (3) nou)",
-      "quote": "pot concesiona prin atribuire directă către persoanele fizice locurile de înhumare ori de păstrare a urnelor de cenușă",
-      "weight": 2
-    },
-    {
-      "text": "Regula acoperă și nișele pentru urne din crematorii, nu doar mormintele, deci tratează la fel familiile care aleg incinerarea.",
-      "article": "art. I (art. 14 alin. (3) nou)",
-      "quote": "locurile de înhumare ori de păstrare a urnelor de cenușă din cimitirele sau din zonele special amenajate ale crematoriilor",
-      "weight": 1
-    }
-  ],
-  "bad": [
-    {
-      "text": "Legea nu spune după ce criterii se dau locurile, cine are prioritate când mai mulți le cer, nici că atribuirile trebuie publicate. Primăria poate alege după bunul plac.",
-      "article": "art. I (art. 14 alin. (3) nou)",
+      "text": "Permite statului și primăriilor să atribuie direct locuri de veci și de urne, fără licitație publică, eliminând o birocrație absurdă și lentă atunci când familiile au nevoie urgentă de un loc.",
+      "article": "art. I (art. 14 alin. (3))",
       "quote": "Statul sau unitățile administrativ-teritoriale pot concesiona prin atribuire directă către persoanele fizice locurile de înhumare ori de păstrare a urnelor de cenușă",
       "weight": 3
     },
     {
-      "text": "Motivarea promite atribuirea doar după deces, pe baza certificatului de deces, dar textul nu conține această condiție. Se pot da locuri dinainte și oricâte, ceea ce permite acapararea lor.",
-      "article": "art. I (art. 14 alin. (3) nou) / expunerea de motive",
-      "quote": null,
+      "text": "Limitează atribuirea directă strict la persoane fizice, excluzând firmele, și acoperă atât locurile de înhumare, cât și nișele pentru urnele de cenușă din crematoriile publice.",
+      "article": "art. I (art. 14 alin. (3))",
+      "quote": "către persoanele fizice locurile de înhumare ori de păstrare a urnelor de cenușă din cimitirele sau din zonele special amenajate ale crematoriilor",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Legea actuală cere doar corectitudinea atribuirii, iar noul text nu pune condiția decesului, limită de locuri, criterii, durată sau publicarea locurilor libere, deschizând ușa favoritismelor și abuzurilor.",
+      "article": "art. I (art. 14 alin. (3))",
+      "quote": "Statul sau unitățile administrativ-teritoriale pot concesiona prin atribuire directă către persoanele fizice locurile de înhumare ori de păstrare a urnelor de cenușă",
+      "lawQuote": "c) să asigure corectitudinea concesionărilor și a atribuirii locurilor de înhumare, cu respectarea condiției ca locul să fie îngrijit;",
       "weight": 3
     },
     {
-      "text": "Nu se spune expres că se derogă de la Codul administrativ, nici ce reguli rămân valabile: durată, preț (redevență), studiu de oportunitate. Primăriile vor aplica legea diferit.",
-      "article": "art. I (art. 14 alin. (3) nou)",
-      "quote": "pot concesiona prin atribuire directă către persoanele fizice locurile de înhumare ori de păstrare a urnelor de cenușă din cimitirele",
+      "text": "Nu prevede expres derogarea de la Codul administrativ, lăsând neclar pentru primării și Curtea de Conturi dacă mai sunt obligatorii studiul de oportunitate, caietul de sarcini sau regulile de redevență.",
+      "article": "art. I (art. 14 alin. (3))",
+      "quote": "Statul sau unitățile administrativ-teritoriale pot concesiona prin atribuire directă către persoanele fizice locurile de înhumare",
       "weight": 2
     },
     {
-      "text": "Textul permite concesionarea și de către cine doar administrează terenul, deși poate concesiona doar proprietarul. Contractele astfel încheiate pot fi contestate.",
-      "article": "art. I (art. 14 alin. (3) nou)",
-      "quote": "din cimitirele sau din zonele special amenajate ale crematoriilor aflate în proprietatea sau administrarea lor, după caz",
+      "text": "Permite concesionarea cimitirelor aflate doar în «administrarea» statului sau primăriilor, deși legal doar proprietarul poate concesiona bunuri publice, ceea ce creează risc de acte nelegale sau blocate.",
+      "article": "art. I (art. 14 alin. (3))",
+      "quote": "din cimitirele sau din zonele special amenajate ale crematoriilor aflate în proprietatea sau administrarea lor, după caz.",
       "weight": 2
     },
     {
-      "text": "Lipsa unor reguli despre preț poate duce la sume foarte mici sau foarte diferite de la o primărie la alta. Afirmația că bugetele locale nu sunt afectate nu e argumentată.",
-      "article": "expunerea de motive (impact bugetar)",
-      "quote": null,
+      "text": "Formularea «pot concesiona» face atribuirea directă opțională, fără reguli minime naționale, astfel că cetățenii pot avea proceduri și șanse diferite de acces la un loc de veci de la o localitate la alta.",
+      "article": "art. I (art. 14 alin. (3))",
+      "quote": "Statul sau unitățile administrativ-teritoriale pot concesiona prin atribuire directă către persoanele fizice locurile de înhumare",
       "weight": 1
     },
     {
-      "text": "Motivarea vorbește doar de primării, dar textul include și statul, fără nicio explicație de ce și în ce cimitire.",
-      "article": "art. I (art. 14 alin. (3) nou)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Motivarea pare să indice greșit articolul din Codul administrativ care impune licitația, ceea ce sporește riscul unei derogări imprecise.",
-      "article": "expunerea de motive",
-      "quote": null,
+      "text": "Textul conține greșeli grosolane de redactare, precum «PAELAMENTUL ROMĂNIEI» și «Parlamentul Oficial României», semn de redactare grăbită care trebuie corectată înainte de adoptare.",
+      "article": "formula introductivă și formula de atestare",
+      "quote": "Aceasta propunere legislativă a fost adoptată de Parlamentul Oficial României, cu respectarea prevederilor art.75 și ale art. 76 alin (1) din Constituția României republicată.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Textul ar trebui completat cu atribuirea după deces sau pe baza regulamentului consiliului local, criterii de prioritate, limită de locuri pe persoană, publicarea atribuirilor și derogare expresă de la Codul administrativ, iar „sau administrarea” ar trebui scos.",
+    "text": "Art. 14 alin. (3) ar trebui rescris cu derogare expresă de la Codul administrativ, concesionare doar de către proprietar și reguli clare de atribuire și transparență în regulamentele locale.",
     "removes": [
       0,
       1,
-      2,
-      3
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1.2
   },
   "quotes": {
-    "checked": 10,
-    "verified": 7
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

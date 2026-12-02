@@ -1,99 +1,91 @@
 {
   "slug": "plx-321-2026",
   "billId": "Pl-x 321/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:57:55.149Z",
-  "inputHash": "a49182e7bcba",
-  "riskScore": 3,
-  "summary": "O lege în mare parte bună, care extinde accesul gratuit la handbal, dar e slăbită de o excepție prea largă la transmisia în direct și de o formulare neclară.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:15:43.494Z",
+  "inputHash": "cbba6458bab1",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 2489,
+    "memoChars": 5727,
+    "baseline": {
+      "file": "data/baseline/plx-321-2026.json",
+      "key": "e325ebb5d3be3832",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu un scop bun și risc scăzut — protejează accesul gratuit la handbalul de top — dar slăbită de o portiță vagă pentru transmisii decalate și câteva neclarități de redactare.",
   "good": [
     {
-      "text": "Meciurile naționalelor de handbal, feminin și masculin, la Mondiale și Europene trebuie să poată fi văzute gratuit de cel puțin 70% din populație, chiar dacă drepturile sunt exclusive.",
-      "article": "art. I pct. 2 (art. 21 alin. (3) lit. f) și g))",
-      "quote": "meciurile echipelor naționale de handbal feminin și masculin la Campionatul mondial",
+      "text": "Include meciurile naționalelor de handbal feminin și masculin la Campionatul Mondial și European pe lista evenimentelor majore, protejând accesul gratuit al publicului conform regulii deja existente la art. 21 alin. (1).",
+      "article": "art. I pct. 2 (art. 21 alin. (3) lit. f)–g))",
+      "quote": "meciurile echipelor naționale de handbal feminin și masculin la Campionatul mondial;",
+      "lawQuote": "Evenimentele de importanta majoră pot fi difuzate în exclusivitate numai dacă difuzarea nu privează o parte importanta a publicului din România de posibilitatea de a le urmări",
       "weight": 3
     },
     {
-      "text": "Pragul de acces este clar și ușor de verificat: cel puțin 70% din populația recenzată. Este acum fixat direct în lege.",
-      "article": "art. I pct. 2 (art. 21 alin. (2))",
-      "quote": "prin parte importantă a publicului din România se înțelege cel puțin 70% din populația recenzată a României",
+      "text": "Mută pragul de cel puțin 70% din populația recenzată și lista evenimentelor din HG nr. 47/2003 direct în lege, astfel încât Guvernul nu mai poate restrânge accesul publicului printr-o simplă hotărâre, fără dezbatere parlamentară.",
+      "article": "art. I pct. 1–2 (art. 1 pct. 29, art. 21 alin. (2)–(3)) și art. II",
+      "quote": "În sensul alin. (1), prin parte importantă a publicului din România se înțelege cel puțin 70% din populația recenzată a României.",
       "weight": 2
     },
     {
-      "text": "Lista evenimentelor protejate trece din hotărâre de Guvern în lege. Devine mai stabilă și nu mai poate fi restrânsă ușor. Dispare dublarea dintre lege și HG.",
-      "article": "art. I pct. 2 și art. II",
-      "quote": "La data intrării în vigoare a prezentei legi se abrogă Hotărârea Guvernului nr. 47/2003",
-      "weight": 2
-    },
-    {
-      "text": "Legea spune expres că transmisia în direct este regula, iar înregistrarea difuzată mai târziu este excepția.",
+      "text": "Stabilește în lege regula generală a difuzării în direct pentru evenimentele de importanță majoră, nu doar în reluare, întărind protecția telespectatorilor.",
       "article": "art. I pct. 3 (art. 21 alin. (5))",
       "quote": "Difuzarea evenimentelor prevăzute la alin. (3) se face, de regulă, în direct.",
       "weight": 2
     },
     {
-      "text": "Se păstrează obligația de a trimite lista și orice modificare a ei la Comisia Europeană, cum cere dreptul UE. Așa, lista poate fi aplicată și posturilor din alte state.",
+      "text": "Atribuie clar CNA obligația de a comunica Comisiei Europene lista evenimentelor majore și modificările ei, asigurând coordonarea cu dreptul UE fără taxe sau obligații noi pentru cetățeni.",
       "article": "art. I pct. 3 (art. 21 alin. (7))",
       "quote": "Lista evenimentelor de importanță majoră prevăzută la alin. (3), precum și orice modificare sau completare a acesteia, se comunică Comisiei Europene de către Consiliu.",
-      "weight": 2
-    },
-    {
-      "text": "Definiția din lege trimite acum direct la o listă închisă de evenimente, deci se știe exact ce este protejat.",
-      "article": "art. I pct. 1 (art. 1 pct. 29)",
-      "quote": "eveniment care poate prezenta interes pentru o parte importantă a publicului și care este prevăzut la art. 21 alin. (3)",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Transmisia poate fi amânată doar pe baza înțelegerii dintre televiziuni și organizatori. Nu se cere un motiv de interes public și nu există limită de timp sau aviz CNA. Asta contravine Directivei UE.",
+      "text": "Permite difuzarea decalată prin acordul dintre radiodifuzori și organizatori, fără criterii obiective sau limite de timp; un post cu plată poate păstra transmisia live, lăsând publicului gratuit doar reluarea.",
       "article": "art. I pct. 3 (art. 21 alin. (6))",
       "quote": "În funcție de condiții și de înțelegerile dintre radiodifuzori și organizatori, difuzarea evenimentelor de importanță majoră sau a unor părți componente ale acestora se poate face decalat.",
+      "lawQuote": "nu privează o parte importanta a publicului din România de posibilitatea de a le urmări în direct sau în transmisie decalată în cadrul unui serviciu de programe cu acces liber.",
       "weight": 3
     },
     {
-      "text": "La handbal lipsesc cuvintele «ale României». Textul poate fi citit ca acoperind toate meciurile turneului, ceea ce ar fi disproporționat pentru deținătorii de drepturi și riscant în fața Comisiei Europene.",
-      "article": "art. I pct. 2 (art. 21 alin. (3) lit. f) și g))",
-      "quote": "meciurile echipelor naționale de handbal feminin și masculin la Campionatul european",
-      "weight": 3
-    },
-    {
-      "text": "Orice schimbare a listei sau a pragului de 70% va cere o lege votată în Parlament. CNA nu mai are niciun rol de propunere, deci actualizarea devine lentă și rigidă.",
-      "article": "art. I pct. 2 și art. II",
-      "quote": null,
+      "text": "Nu precizează «ale României» la meciurile de handbal, ca la fotbal; citit literal, textul ar acoperi toate meciurile tuturor naționalelor la CM și CE, creând ambiguitate pe piața TV și riscuri la evaluarea Comisiei Europene.",
+      "article": "art. I pct. 2 (art. 21 alin. (3) lit. f)–g))",
+      "quote": "meciurile echipelor naționale de handbal feminin și masculin la Campionatul european.",
       "weight": 2
     },
     {
-      "text": "Hotărârea de Guvern este abrogată imediat, fără reguli de tranziție. Nu se spune ce se întâmplă cu contractele de drepturi la handbal deja încheiate, ceea ce poate crea litigii.",
-      "article": "art. II",
-      "quote": "La data intrării în vigoare a prezentei legi se abrogă Hotărârea Guvernului nr. 47/2003",
+      "text": "Abrogă imediat HG nr. 47/2003 fără reguli tranzitorii pentru contractele de exclusivitate TV deja semnate la handbal, ceea ce poate genera litigii comerciale și probleme legate de securitatea contractelor și regulile europene.",
+      "article": "art. II și art. I pct. 2",
+      "quote": "La data intrării în vigoare a prezentei legi se abrogă Hotărârea Guvernului nr. 47/2003 privind stabilirea evenimentelor de importanță majoră difuzate în cadrul programelor de televiziune",
       "weight": 2
     },
     {
-      "text": "La fotbal sunt protejate și meciurile de calificare ale României, dar la handbal nu. Diferența nu este explicată.",
-      "article": "art. I pct. 2 (art. 21 alin. (3) lit. d)-g))",
-      "quote": "Campionatul mondial de fotbal și jocurile de calificare ale echipei naționale a României la acest campionat",
-      "weight": 1
-    },
-    {
-      "text": "Greșeală de redactare: scrie «importantă» în loc de «importanță» în definiția din lege.",
-      "article": "art. I pct. 1 (art. 1 pct. 29)",
-      "quote": "eveniment de importantă majoră - eveniment care poate prezenta interes pentru o parte importantă a publicului",
+      "text": "Are scăpări mărunte de redactare: omite calificările la handbal (incluse la fotbal), nu stabilește un termen pentru notificarea Comisiei Europene și repetă greșeala «eveniment de importantă majoră» la art. 1 pct. 29.",
+      "article": "art. I pct. 1–3 (art. 1 pct. 29, art. 21 alin. (3) și (7))",
+      "quote": "eveniment de importantă majoră - eveniment care poate prezenta interes pentru o parte importantă a publicului și care este prevăzut la art. 21 alin. (3);",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Amânarea transmisiei să fie permisă doar pentru motive obiective de interes public (de exemplu fusul orar), cu aviz CNA, iar la lit. f) și g) să se adauge «ale României».",
+    "text": "Limitarea transmisiei decalate la motive obiective și termene clare, precizarea expresă «ale României» la meciurile de handbal și adăugarea unei norme tranzitorii pentru contractele deja semnate ar elimina principalele riscuri ale legii.",
     "removes": [
       0,
-      1
+      1,
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 2.5
+    "scoreAfter": 0.5
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

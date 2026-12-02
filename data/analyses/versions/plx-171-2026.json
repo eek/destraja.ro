@@ -1,7 +1,7 @@
 {
   "slug": "plx-171-2026",
   "billId": "PL-x 171/2026",
-  "updatedAt": "2026-11-30T20:36:28.826Z",
+  "updatedAt": "2026-12-02T12:24:48.644Z",
   "plan": [
     "initiator",
     "senat"
@@ -29,14 +29,14 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/70/1/se187.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Comasarea agențiilor din subordinea Ministerului Agriculturii: 73 de instituții desființate, șefii trecuți pe posturi de execuție",
-      "summaryTlDr": "Este o reorganizare administrativă tehnică, deja în vigoare din 31 decembrie 2025, care reduce numărul instituțiilor și al posturilor de conducere fără să impună ceva cetățenilor sau fermierilor. Problemele reale țin de redactare: o agenție (ACMPA) e desființată fără să se spună cine îi preia bunurile, contractele și oamenii, iar mai multe legi speciale trimit în continuare la instituții care nu mai există.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Comasarea agențiilor din subordinea Ministerului Agriculturii: 73 de instituții mai puțin, 216 șefi mai puțin",
+      "summaryTlDr": "Este o lege tehnică de reorganizare administrativă, utilă bugetar și fără taxe, sancțiuni sau obligații noi pentru cetățeni ori fermieri. Riscurile țin de redactare și de punerea în aplicare: legile speciale trimit în continuare la instituții desființate, o agenție este abrogată fără să se spună cine îi preia atribuțiile, iar data efectivă a reorganizării depinde de hotărâri de Guvern.",
       "scores": {
         "agy": 5,
         "claude": 3,
-        "codex": 3
+        "codex": 4
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -47,23 +47,23 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Legea aprobă acum OUG nr. 92/2025, nu din greșeală o altă ordonanță, ca în forma inițială",
-      "summary": "Inițial, articolul unic aproba din eroare OUG nr. 32/2025, un alt act. Acum aprobă corect OUG nr. 92/2025 privind reorganizarea Ministerului Agriculturii. Conținutul ordonanței nu s-a schimbat, iar Senatul a adoptat proiectul tacit.",
+      "headline": "Legea aprobă acum ordonanța corectă, OUG nr. 92/2025, nu din greșeală OUG nr. 32/2025",
+      "summary": "Inițial, articolul unic aproba din eroare alt act, OUG nr. 32/2025. Acum trimite corect la OUG nr. 92/2025 și la Monitorul Oficial în care a fost publicată. Conținutul reorganizării nu s-a schimbat. Proiectul a trecut de Senat prin adoptare tacită.",
       "changes": [
         {
-          "title": "Se aprobă ordonanța corectă, nu un alt act",
-          "text": "Articolul unic aproba inițial, din eroare, OUG nr. 32/2025 pentru completarea OUG nr. 49/2015. Acum aprobă OUG nr. 92/2025, cu data adoptării și publicarea în Monitorul Oficial nr. 1225/2025.",
+          "title": "Se aprobă ordonanța corectă, nu alt act",
+          "text": "Articolul unic aproba inițial OUG nr. 32/2025 privind OUG nr. 49/2015. Acum aprobă OUG nr. 92/2025, cu data și Monitorul Oficial, iar eroarea materială este înlăturată.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. unic",
-          "before": "Se aprobă Ordonanța de urgență a Guvernului nr. 32/2025 pentru completarea Ordonanței de urgență a Guvernului nr. 49/2015 privind modificarea și completarea Ordonanței de urgență a Guvernului nr. 85/2024",
-          "after": "Se aprobă Ordonanța de urgență a Guvernului nr.92 din 30 decembrie 2025 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.85/2024",
+          "article": "articol unic",
+          "before": "Articol unic. – Se aprobă Ordonanța de urgență a Guvernului nr. 32/2025 pentru completarea Ordonanței de urgență a Guvernului nr. 49/2015 privind modificarea și completarea Ordonanței de urgență a Guvernului nr. 85/2024",
+          "after": "Articol unic.- Se aprobă Ordonanța de urgență a Guvernului nr.92 din 30 decembrie 2025 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.85/2024",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Senatul n-a votat: proiectul, adoptat tacit",
-          "text": "Proiectul se consideră adoptat de Senat în forma inițială, prin adoptare tacită, în condițiile art. 115 alin. (5) din Constituție. Senatorii nu au adus amendamente.",
+          "title": "Senatul a adoptat tacit, fără vot efectiv",
+          "text": "Proiectul se consideră adoptat de Senat în forma inițială, conform art. 115 alin. (5) din Constituție, adică fără dezbatere și vot în termen.",
           "effect": "neutru",
           "major": false,
           "article": null,
@@ -76,46 +76,51 @@
       "remaining": {
         "problems": [
           {
-            "text": "Abrogă Legea nr. 133/2019 fără să spună cine preia atribuțiile, personalul și patrimoniul ACMPA",
+            "text": "Legea ACMPA abrogată integral, fără dispoziții tranzitorii pentru atribuții, personal, patrimoniu",
             "major": true,
             "article": "art. IV din OUG nr. 92/2025"
           },
           {
-            "text": "Preluare „integrală” a personalului, dar în limita posturilor: se contrazic dacă posturile sunt puține",
+            "text": "Preluarea „integrală” a personalului e limitată de numărul de posturi aprobate",
             "major": true,
-            "article": "art. I pct. 1 din OUG nr. 92/2025"
+            "article": "art. 4 alin. (1) din OUG nr. 85/2024"
           },
           {
-            "text": "Șefii ale căror posturi dispar trec pe posturi de execuție (216 funcții)",
+            "text": "Șefii ale căror posturi dispar pot fi trecuți pe posturi de execuție",
             "major": true,
-            "article": "art. I pct. 1 din OUG nr. 92/2025"
+            "article": "art. 4 alin. (2) din OUG nr. 85/2024"
           },
           {
-            "text": "Controlul pescuitului trece la ADS, care administrează și terenurile statului",
+            "text": "Zona montană rămâne fără agenție națională; atribuțiile trec la DAJ Suceava",
             "major": false,
-            "article": "art. II din OUG nr. 92/2025"
+            "article": "art. I pct. 2 din OUG nr. 92/2025"
           },
           {
-            "text": "Adoptat tacit „în forma inițială”, deși textul articolului unic diferă de cel inițial",
+            "text": "Neclar dacă funcțiile de conducere din APIA, AFIR, ANIF intră în plafon",
             "major": false,
-            "article": "art. unic"
+            "article": "art. I pct. 6 din OUG nr. 92/2025"
+          },
+          {
+            "text": "Adoptare tacită în Senat, fără dezbatere a reorganizării",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Legea aprobă acum corect OUG nr. 92/2025, publicată în Monitorul Oficial nr. 1225/2025",
+            "text": "Legea trimite acum corect la OUG nr. 92/2025 și publicarea ei",
             "major": true,
-            "article": "art. unic"
+            "article": "articol unic"
           },
           {
-            "text": "Personalul instituțiilor desființate se preia integral; garanțiile Codului administrativ rămân aplicabile",
-            "major": true,
-            "article": "art. I pct. 1 din OUG nr. 92/2025"
-          },
-          {
-            "text": "Plafonul de 8% limitează funcțiile de conducere la cel mult 353",
+            "text": "Plafonul de 8% limitează real funcțiile de conducere la cel mult 353",
             "major": false,
             "article": "art. I pct. 6 din OUG nr. 92/2025"
+          },
+          {
+            "text": "Sunt desființați 73 de ordonatori de credite prin comasare",
+            "major": false,
+            "article": "art. I pct. 2–5 din OUG nr. 92/2025"
           }
         ],
         "partial": false
@@ -130,10 +135,10 @@
       "basis": {
         "a": "85a42a9b9f18cdeb",
         "b": "331d066367a6ebf2",
-        "findings": "005e4723d9a538d8",
+        "findings": "2f1eeefcab3b185a",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T17:58:38.405Z"
+      "updatedAt": "2026-12-02T12:24:48.644Z"
     }
   ]
 }

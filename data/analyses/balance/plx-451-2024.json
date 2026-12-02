@@ -1,0 +1,79 @@
+{
+  "slug": "plx-451-2024",
+  "billId": "Pl-x 451/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:31:31.372Z",
+  "inputHash": "dedb065d5751",
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 1489,
+    "memoChars": 9702,
+    "baseline": {
+      "file": "data/baseline/plx-451-2024.json",
+      "key": "357ff58c2b6229e0",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Scop declarat de aliniere la deciziile Curții Constituționale, dar redactat atât de greșit încât toate cele trei modificări creează riscuri serioase pentru salariați și angajatori.",
+  "good": [
+    {
+      "text": "Clarifică situațiile în care salariatul suspendat primește despăgubiri salariale (doar la achitare sau clasare din lipsa faptei ori a vinovăției), evitând plata lor în cazuri de prescripție sau împăcare.",
+      "article": "art. 1 pct. 2 (art. 52 alin. (2))",
+      "quote": "dacă se pronunță o soluție de clasare în temeiul art. 16 alin. (1) lit. a)-d) din Codul de procedură penală sau achitare, salariatul își reia activitatea anterioară și i se plătește",
+      "lawQuote": "(2) În cazurile prevăzute la alin. (1) lit. a) și b), dacă se constată nevinovăția celui în cauză, salariatul își reia activitatea anterioară și i se plătește",
+      "weight": 2
+    },
+    {
+      "text": "Elimină din art. 52 alin. (2) trimiterea rămasă fără efect la lit. a), declarată neconstituțională în 2016, curățând textul Codului muncii.",
+      "article": "art. 1 pct. 2 (art. 52 alin. (2))",
+      "quote": "În cazul prevăzut la alin. (1) lit. b), dacă se pronunță o soluție de clasare în temeiul art. 16 alin. (1) lit. a)-d)",
+      "lawQuote": "(2) În cazurile prevăzute la alin. (1) lit. a) și b), dacă se constată nevinovăția celui în cauză, salariatul își reia activitatea anterioară și i se plătește",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Elimină încetarea automată a contractului de muncă la condamnarea definitivă la închisoare cu executare; un salariat închis pentru o faptă fără legătură cu postul ar rămâne angajat, blocând angajatorul.",
+      "article": "art. 1 pct. 3 (art. 56 alin. (1) lit. f))",
+      "quote": "f) ca urmare a condamnării pentru fapte penale incompatibile cu funcția deținută sau ca urmare a plângerii formulate de angajator, de la data rămânerii definitive a hotărârii judecătorești.",
+      "lawQuote": "f) ca urmare a condamnării la executarea unei pedepse privative de libertate, de la data rămânerii definitive a hotărârii judecătorești;",
+      "weight": 3
+    },
+    {
+      "text": "Permite încetarea automată a contractului la orice condamnare (chiar amendă ori suspendare) pe aprecierea subiectivă a angajatorului privind incompatibilitatea sau pe plângerea lui, ocolind interdicția dispusă de instanță.",
+      "article": "art. 1 pct. 3 (art. 56 alin. (1) lit. f))",
+      "quote": "f) ca urmare a condamnării pentru fapte penale incompatibile cu funcția deținută sau ca urmare a plângerii formulate de angajator, de la data rămânerii definitive a hotărârii judecătorești.",
+      "lawQuote": "h) ca urmare a interzicerii exercitării unei profesii sau a unei funcții, ca măsură de siguranță ori pedeapsă complementară, de la data rămânerii definitive a hotărârii judecătorești prin care s-a dispus interdicția;",
+      "weight": 3
+    },
+    {
+      "text": "Formularea ambiguă privind suspendarea riscă să reintroducă suspendarea la simpla plângere a angajatorului (deja declarată neconstituțională) sau să o permită pentru orice proces pornit de el, chiar fără legătură cu postul.",
+      "article": "art. 1 pct. 1 (art. 52 alin. (1) lit. b))",
+      "quote": "b) în cazul în care salariatul a fost trimis în judecată pentru fapte penale incompatibile cu funcția deținută sau ca urmare a plângerii formulate de angajator, până la rămânerea definitivă a hotărârii judecătorești;",
+      "lawQuote": "b) în cazul în care angajatorul a formulat plângere penală împotriva salariatului sau acesta a fost trimis în judecată pentru fapte penale incompatibile cu funcția deținută, până la rămânerea definitivă a hotărârii judecătorești*);",
+      "weight": 3
+    },
+    {
+      "text": "Leagă și reluarea muncii, nu doar despăgubirile, de achitare sau clasare pe lipsa faptei ori a vinovăției; dacă procesul încetează prin prescripție sau retragerea plângerii angajatorului, salariatul rămâne într-un vid juridic.",
+      "article": "art. 1 pct. 2 (art. 52 alin. (2))",
+      "quote": "dacă se pronunță o soluție de clasare în temeiul art. 16 alin. (1) lit. a)-d) din Codul de procedură penală sau achitare, salariatul își reia activitatea anterioară",
+      "weight": 2
+    },
+    {
+      "text": "Scăpări de redactare și coerență: menționează „clasarea” deși suspendarea ar porni abia la trimiterea în judecată, titlul anunță o „completare” inexistentă, iar art. 52 alin. (2) se termină cu virgulă în loc de punct.",
+      "article": "titlu, art. 1 pct. 2",
+      "quote": "o despăgubire egală cu salariul și celelalte drepturi de care a fost lipsit pe perioada suspendării contractului,”",
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

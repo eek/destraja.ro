@@ -1,7 +1,7 @@
 {
   "slug": "plx-286-2026",
   "billId": "PL-x 286/2026",
-  "updatedAt": "2026-11-27T10:05:55.165Z",
+  "updatedAt": "2026-12-02T12:16:35.399Z",
   "plan": [
     "initiator",
     "senat"
@@ -29,14 +29,14 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/80/6/se306.pdf",
       "source": "cdep.ro",
-      "riskScore": 8.3,
+      "riskScore": 8,
       "riskLevel": "red",
-      "plainTitle": "Ordonanța „trenuleț” a austerității locale: posturi tăiate cu 30%, permis suspendat pentru amenzi neplătite, popriri pe ajutoarele sociale",
-      "summaryTlDr": "Unele măsuri sunt utile: debirocratizarea transferurilor de bunuri, închirierea fără licitație între instituții, plata a jumătate din amendă și finanțarea consorțiilor. Altele sunt grave: un set de mijloace coercitive de colectare (poprirea indemnizației persoanelor cu handicap grav și a VMI, suspendarea dreptului de a conduce după o grilă automată, nulitatea vânzărilor pentru cumpărătorii cu datorii, publicarea domiciliului debitorilor) adoptate prin OUG, unde atingerea drepturilor fundamentale este interzisă.",
+      "plainTitle": "„Ordonanța-trenuleț” pentru primării: posturi tăiate, taxe colectate mai dur, poprire pe ajutoare sociale și suspendarea permisului pentru amenzi neplătite",
+      "summaryTlDr": "Unele măsuri sunt utile: descentralizarea fără etape inutile, închirierea directă între instituții, interzicerea taxei pe certificatul fiscal. Altele sunt grave și disproporționate: poprirea indemnizației persoanelor cu handicap grav și a venitului minim de incluziune, nulitatea vânzărilor din cauza datoriilor cumpărătorului și suspendarea automată a permisului de către fisc. Unele dintre ele sunt greu de apărat constituțional într-o ordonanță de urgență.",
       "scores": {
         "agy": 8,
         "claude": 8,
-        "codex": 9
+        "codex": 8
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -47,67 +47,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit ordonanța, fără nicio modificare a textului",
-      "summary": "Senatul nu a schimbat nimic de fond: ordonanța a fost adoptată tacit, în forma inițială. Rămân poprirea indemnizației de handicap grav și a venitului minim pentru taxe locale, pierderea permisului pentru amenzi neplătite și nulitatea vânzărilor pentru datorii locale ale cumpărătorului.",
+      "headline": "Senatul a adoptat tacit ordonanța fără nicio modificare de fond; toate problemele inițiale rămân",
+      "summary": "Senatul nu a schimbat conținutul ordonanței: a considerat proiectul adoptat tacit, în forma inițială, și a adăugat doar data și Monitorul Oficial. Interdicția de a conduce pentru amenzi neplătite și poprirea ajutoarelor sociale rămân.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Indemnizația de handicap grav poprită pentru taxe locale, reținută chiar de primăria plătitoare",
-            "major": true,
-            "article": "art. XII (art. 43^1 din Legea nr. 448/2006)"
-          },
-          {
-            "text": "Venitul minim de incluziune poate fi poprit pentru impozite și taxe locale",
-            "major": true,
-            "article": "art. XIII (art. 80^1 din Legea nr. 196/2016)"
-          },
-          {
-            "text": "Pierderea automată a dreptului de a conduce pentru amenzi neplătite, fără plafon",
+            "text": "Interdicție de a conduce pentru amenzi neplătite în 90 zile, fără plafon",
             "major": true,
             "article": "art. XVII"
           },
           {
-            "text": "Nu e clar dacă plângerea contravențională suspendă pierderea dreptului de a conduce",
+            "text": "Interdicția nu exceptează procesele-verbale contestate în instanță",
             "major": true,
             "article": "art. XVII"
           },
           {
-            "text": "Cumpărătorul cu datorii locale nu poate cumpăra casă, teren sau mașină: contract nul",
+            "text": "Durata interdicției o stabilește organul fiscal local, nu o instanță",
             "major": true,
-            "article": "art. VI pct. 4–5 (art. 159 alin. 5^2 și 6 C.proc.fisc.)"
-          },
-          {
-            "text": "Reducerea suspendării permisului cere plata tuturor amenzilor la bugetul local",
-            "major": true,
-            "article": "art. VIII pct. 2 (art. 104 alin. 1 lit. c din OUG nr. 195/2002)"
-          },
-          {
-            "text": "Organul fiscal local, fără competențe rutiere, stabilește perioada fără drept de conducere",
-            "major": false,
             "article": "art. XVII"
           },
           {
-            "text": "Adoptat tacit de Senat, fără amendamente la nicio prevedere",
-            "major": false,
-            "article": "articol unic"
+            "text": "Reducerea suspendării permisului cere plata tuturor amenzilor rutiere la bugetul local",
+            "major": true,
+            "article": "art. VIII pct. 2"
+          },
+          {
+            "text": "Indemnizația persoanelor cu handicap grav poate fi poprită pentru taxe locale",
+            "major": true,
+            "article": "art. XII"
+          },
+          {
+            "text": "Primăria care plătește indemnizația pentru handicap face chiar ea reținerea",
+            "major": true,
+            "article": "art. XII"
+          },
+          {
+            "text": "Venitul minim de incluziune devine popribil pentru impozite și taxe locale",
+            "major": true,
+            "article": "art. XIII"
+          },
+          {
+            "text": "Cumpărătorul cu datorii locale pierde actul: contract nul de drept",
+            "major": true,
+            "article": "art. VI pct. 4-5"
           }
         ],
         "good": [
           {
-            "text": "Pierderea dreptului de a conduce se aplică doar amenzilor date după intrarea în vigoare",
+            "text": "Interdicția de a conduce se aplică doar amenzilor date după intrarea în vigoare",
             "major": true,
             "article": "art. XLIV"
           },
           {
-            "text": "Măsura privind permisul se aplică abia după 6 luni",
+            "text": "La poprirea ajutoarelor se păstrează limitele din art. 729 alin. (1)-(6) C.proc.civ.",
+            "major": true,
+            "article": "art. XII-XIII"
+          },
+          {
+            "text": "Interdicția de a conduce intră în vigoare abia după 6 luni",
             "major": false,
             "article": "art. LX lit. b"
           },
           {
-            "text": "La poprirea indemnizațiilor rămân limitele din art. 729 alin. (1)–(6) C.proc.civ.",
+            "text": "Interdicția depinde de HG și interconectarea PatrimVen cu DGPCI",
             "major": false,
-            "article": "art. XII–XIII"
+            "article": "art. XVII"
           }
         ],
         "partial": false
@@ -122,10 +127,10 @@
       "basis": {
         "a": "11651cdb54388d0d",
         "b": "3a4ff0f7c48644c1",
-        "findings": "d83e6d8e0fa824cd",
+        "findings": "0bb6fbea51e63b57",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T12:19:00.692Z"
+      "updatedAt": "2026-12-02T12:16:35.399Z"
     }
   ]
 }

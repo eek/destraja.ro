@@ -1,114 +1,87 @@
 {
   "slug": "plx-493-2026",
   "billId": "Pl-x 493/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:39:31.877Z",
-  "inputHash": "a7c7e7464131",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:29:29.495Z",
+  "inputHash": "91f508f68142",
   "riskScore": 3.3,
-  "summary": "O lege cu un scop bun, despăgubiri la valoarea reală de piață, slăbită de o metodă de evaluare scrisă vag la art. 11 alin. (8), care pune ofertele de vânzare alături de vânzările reale.",
+  "input": {
+    "textChars": 3613,
+    "memoChars": 3380,
+    "baseline": {
+      "file": "data/baseline/plx-493-2026.json",
+      "key": "3bfc11ef1525d269",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util pentru despăgubiri corecte, dar cu riscuri de speculă și necorelări ușor de reparat.",
   "good": [
     {
-      "text": "Despăgubirea estimată trebuie să urmeze prețurile reale de pe piață pentru imobile asemănătoare, nu valori generale. Proprietarii au mai multe șanse la o despăgubire dreaptă.",
-      "article": "art. I pct. 1 (art. 5 alin. (1))",
+      "text": "Despăgubirile se stabilesc după valoarea reală de piață și caracteristicile imobilului, nu după grila notarială subevaluată, astfel încât proprietarii primesc sume mai corecte și scad litigiile contra statului.",
+      "article": "art. I pct. 1 și 2 (art. 5 alin. (1) și art. 11 alin. (8))",
       "quote": "valoarea de piață a imobilului care trebuie să reflecte prețurile reale practicate pe piața liberă pentru imobile cu caracteristici similare (localizare, suprafață, categorie de folosință, utilități, situație juridică)",
+      "lawQuote": "pe baza unui raport de evaluare întocmit având în vedere expertizele întocmite și actualizate de camerele notarilor publici",
       "weight": 3
     },
     {
-      "text": "Grila notarilor, făcută pentru taxe, nu mai poate fi reperul principal. Asta reduce despăgubirile mult sub piață, care încalcă dreptul la proprietate.",
+      "text": "Elimină trimiterea învechită la Codul fiscal din 2003, abrogat, și interzice ca grila notarilor sau studiile fiscale să mai fie singurul sau principalul reper la stabilirea despăgubirilor.",
       "article": "art. I pct. 2 (art. 11 alin. (8))",
-      "quote": "grila notarilor publici și studiile fiscale neputând constitui singurul sau principalul reper în stabilirea cuantumului despăgubirilor",
-      "weight": 3
-    },
-    {
-      "text": "Evaluarea se bazează pe vânzări recente și reale din zonă. Cifrele se pot verifica și contesta mai ușor, deci pot fi mai puține procese.",
-      "article": "art. I pct. 2 (art. 11 alin. (8))",
-      "quote": "Raportul de evaluare se întocmește avându-se în vedere tranzacțiile înregistrate în ultimele 12 luni în zona imobilului expropriat",
+      "quote": "grila notarilor publici și studiile fiscale neputând constitui singurul sau principalul reper în stabilirea cuantumului despăgubirilor.",
+      "lawQuote": "avându-se în vedere expertizele întocmite și actualizate de camerele notarilor publici, potrivit art. 77^1 alin. (5) din Legea nr. 571/2003 privind Codul fiscal",
       "weight": 2
-    },
-    {
-      "text": "Guvernul are un termen fix, 60 de zile, să adapteze regulile de aplicare. Astfel legea nu rămâne fără efect practic.",
-      "article": "art. II",
-      "quote": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Guvernul va adapta normele metodologice",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Anunțurile de vânzare, adică prețuri cerute, nu încasate, contează la fel ca vânzările reale. Pot umfla sau, uneori, scădea artificial despăgubirile.",
+      "text": "Include ofertele publice din anunțuri alături de tranzacții, fără ajustări de negociere și fără rol subsidiar. După aflarea traseului lucrării, anunțuri umflate artificial pot crește speculativ despăgubirile din bani publici.",
       "article": "art. I pct. 2 (art. 11 alin. (8))",
-      "quote": "precum și pe baza ofertelor publice comparabile, grila notarilor publici și studiile fiscale neputând constitui",
+      "quote": "Raportul de evaluare se întocmește avându-se în vedere tranzacțiile înregistrate în ultimele 12 luni în zona imobilului expropriat, precum și pe baza ofertelor publice comparabile",
       "weight": 3
     },
     {
-      "text": "Nu se spune de când se numără cele 12 luni și nici nu se exclude scumpirea provocată chiar de anunțarea proiectului. Statul poate plăti prețuri speculative.",
-      "article": "art. I pct. 2 (art. 11 alin. (8))",
-      "quote": "Raportul de evaluare se întocmește avându-se în vedere tranzacțiile înregistrate în ultimele 12 luni",
+      "text": "Nu modifică și nu abrogă art. 11 alin. (9), care păstrează întocmirea raportului sub coordonarea Uniunii Naționale a Notarilor Publici, deși reduce rolul grilei notariale, generând blocaje și interpretări contradictorii.",
+      "article": "art. I pct. 2 (necorelat cu art. 11 alin. (9))",
+      "quote": null,
+      "lawQuote": "Raportul de evaluare se întocmește sub coordonarea Uniunii Naționale a Notarilor Publici din România.",
       "weight": 3
     },
     {
-      "text": "Nu se spune cine face raportul de evaluare: un evaluator autorizat și independent sau chiar expropriatorul. Asta lasă loc de evaluări părtinitoare.",
-      "article": "art. I pct. 1 (art. 5 alin. (1))",
-      "quote": "sumele individuale aferente despăgubirilor estimate de către expropriator pe baza unui raport de evaluare întocmit având în vedere valoarea de piață",
+      "text": "Nu reglementează evaluarea în zonele rurale fără tranzacții în ultimele 12 luni, nu trimite la standardele ANEVAR și lasă Guvernului 60 de zile să adapteze normele fără repere legale clare.",
+      "article": "art. I pct. 2 și art. II",
+      "quote": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Guvernul va adapta normele metodologice privind procedura de evaluare și stabilire a despăgubirilor",
       "weight": 2
     },
     {
-      "text": "„Zona” și „studiile fiscale” nu sunt definite. Evaluatorii pot alege comparabile convenabile, iar rezultatele pot diferi mult de la caz la caz.",
-      "article": "art. I pct. 2 (art. 11 alin. (8))",
-      "quote": "în zona imobilului expropriat, precum și pe baza ofertelor publice comparabile, grila notarilor publici și studiile fiscale",
-      "weight": 2
-    },
-    {
-      "text": "Nu există soluție pentru satele sau zonele fără vânzări în ultimele 12 luni. Nici accesul evaluatorului la datele tranzacțiilor nu e reglementat.",
-      "article": "art. I pct. 2 (art. 11 alin. (8))",
-      "quote": "tranzacțiile înregistrate în ultimele 12 luni în zona imobilului expropriat",
-      "weight": 2
-    },
-    {
-      "text": "Despăgubirile mai mari pot crește costul autostrăzilor și al altor lucrări publice. Proiectul nu estimează impactul asupra bugetului și nu arată de unde vin banii.",
-      "article": "art. I (ansamblu)",
+      "text": "Lipsesc normele tranzitorii pentru exproprierile aflate deja în derulare, lăsând neclar dacă evaluările în curs se refac după noile reguli sau continuă după vechea lege și ce reguli se aplică până la apariția normelor Guvernului.",
+      "article": "art. I și art. II (omisiune)",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Suma estimată pomenește doar valoarea imobilului, nu și alte pagube, de pildă terenul rămas depreciat. Textul nu le elimină, dar poate fi citit greșit.",
-      "article": "art. I pct. 1 (art. 5 alin. (1))",
-      "quote": "valoarea de piață a imobilului care trebuie să reflecte prețurile reale practicate pe piața liberă",
-      "weight": 1
-    },
-    {
-      "text": "Alineatul e rescris integral și păstrează obligația de bornare a tuturor punctelor, care poate încetini lucrările. Trebuie verificat dacă textul în vigoare o mai are.",
-      "article": "art. I pct. 1 (art. 5 alin. (1))",
-      "quote": "Amplasamentul va fi materializat prin bornarea tuturor punctelor de coordonate care îl definesc pe acesta.",
-      "weight": 1
-    },
-    {
-      "text": "Art. II nu numește actul care trebuie modificat (normele aprobate prin HG nr. 53/2011). E o imprecizie de redactare.",
-      "article": "art. II",
-      "quote": "Guvernul va adapta normele metodologice privind procedura de evaluare și stabilire a despăgubirilor în cazul exproprierilor",
-      "weight": 1
-    },
-    {
-      "text": "Titlul vorbește de „completare”, dar proiectul doar modifică două alineate. E o eroare minoră de tehnică legislativă.",
-      "article": "titlu",
-      "quote": "privind modificarea și completarea Legii nr. 255/2010 privind exproprierea pentru cauză de utilitate publică",
+      "text": "Erori de redactare: titlul și art. I anunță și „completarea” legii, deși sunt modificate doar două alineate, iar la finalul art. 11 alin. (8) lipsesc ghilimelele de închidere.",
+      "article": "titlu, art. I și art. I pct. 2",
+      "quote": "privind modificarea și completarea Legii nr. 255/2010 privind exproprierea pentru cauză de utilitate publică, necesară realizării unor obiective de interes național, județean și local",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. 11 alin. (8) ar trebui rescris: tranzacțiile reale ca bază, ofertele doar ca reper secundar ajustat, fără scumpirea produsă de proiect, cu «zona», soluția fără comparabile și evaluatorul autorizat independent definite.",
+    "text": "Ofertele publice trebuie folosite doar subsidiar și ajustate după standardele ANEVAR (cu reguli pentru zonele fără tranzacții), art. 11 alin. (9) trebuie abrogat și trebuie introduse norme tranzitorii pentru exproprierile în curs.",
     "removes": [
       0,
       1,
       2,
-      3,
-      4
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

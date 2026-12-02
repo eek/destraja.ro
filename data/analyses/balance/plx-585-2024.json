@@ -1,0 +1,61 @@
+{
+  "slug": "plx-585-2024",
+  "billId": "Pl-x 585/2024",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:40:50.693Z",
+  "inputHash": "7c80ffdc5205",
+  "riskScore": 2,
+  "input": {
+    "textChars": 1297,
+    "memoChars": 5633,
+    "baseline": {
+      "file": "data/baseline/plx-585-2024.json",
+      "key": "e71f95db04f1b218",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege care limitează beneficiile locative suportate de stat, cu două neclarități de aplicare care trebuie corectate.",
+  "good": [
+    {
+      "text": "Locuința și cabinetul se reunesc în maximum 150 mp utili, în locul a două spații fără plafon la lit. a); pentru locuința temporară, limita scade de la 200 la 150 mp. Se limitează patrimoniul public acordat gratuit.",
+      "article": "art. unic – art. 2 lit. a) și d)",
+      "quote": "folosința gratuită a unei locuințe de protocol cu o suprafață utilă de maximum 150 mp, cu destinația de reședință, care cuprinde și un spațiu cu destinația de cabinet de lucru",
+      "lawQuote": "folosința gratuită a unei locuințe de protocol și a unui spațiu pentru organizarea cabinetului de lucru, încadrat cu un post de consilier și un post de secretar, ambele atribuite cu destinația de reședință;",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Lipsesc regulile pentru locuințele și cabinetele deja atribuite: nu este precizat dacă și în ce termen trebuie adaptate noilor limite. Pot apărea aplicări diferite, litigii și relocări fără un termen clar.",
+      "article": "art. unic – aplicarea în timp a art. 2 lit. a) și d)",
+      "quote": null,
+      "lawQuote": "Persoanele care au avut calitatea de șef al statului român beneficiază pe durata vieții de următoarele drepturi:",
+      "weight": 2
+    },
+    {
+      "text": "La locuința temporară, poziția noului plafon permite interpretarea că limitează doar cabinetul. Rămâne neprecizat dacă suprafața este utilă, deși lit. a) o cere expres; pot rezulta locuințe mai mari și măsurători diferite.",
+      "article": "art. unic – art. 2 lit. d), în raport cu lit. a)",
+      "quote": "care cuprinde și un spațiu cu destinația de cabinet de lucru, în suprafață de maximum 150 mp",
+      "lawQuote": "a unei locuințe, cu destinația de reședință, în suprafață de maximum 200 mp",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Stabiliți expres aplicarea la atribuirile existente, cu termen și reguli de adaptare, și precizați la lit. d) că întreaga locuință, inclusiv cabinetul, are maximum 150 mp suprafață utilă.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

@@ -1,52 +1,96 @@
 {
   "slug": "plx-281-2023",
   "billId": "PL-x 281/2023",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-12T10:25:28.053Z",
-  "inputHash": "4c86999773a2",
-  "riskScore": 4,
-  "summary": "Un instrument util pentru înzestrarea apărării, dar formulat prea larg și fără garanții pentru banii publici.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:21:46.291Z",
+  "inputHash": "8b8b10eaa1e6",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 6794,
+    "memoChars": 13330,
+    "baseline": {
+      "file": "data/baseline/plx-281-2023.json",
+      "key": "04da38d965ac0faa",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop util pentru achizițiile armatei, dar depășit legislativ după Legea nr. 319/2023 și formulat prea larg pentru derogări de la finanțele publice.",
   "good": [
     {
-      "text": "Permite plata prin acreditiv sau avans pentru contractele de apărare și securitate care se întind pe mai mulți ani, deblocând achizițiile complexe de tehnică și muniție.",
-      "article": "art. unic din OUG (art. 34 alin. (1))",
-      "quote": "pot angaja și utiliza fonduri publice prin utilizarea acreditivelor sau prin efectuarea de plăți în avans pentru achizițiile de active nefinanciare, bunuri materiale, servicii sau/și lucrări",
+      "text": "Permite MApN să folosească avansuri și acreditive și pentru alte achiziții necesare (ex. muniții, combustibil), nu doar pentru echipamente militare și suportul lor logistic, aliniindu-l la MAI, SRI, SIE, STS și SPP.",
+      "article": "art. unic (OUG nr. 17/2023)",
+      "quote": "pot angaja și utiliza fonduri publice prin utilizarea acreditivelor sau prin efectuarea de plăți în avans pentru achizițiile de active nefinanciare, bunuri materiale, servicii sau/și lucrări, destinate executării misiunilor specifice Ministerului Apărării Naționale",
+      "lawQuote": "pentru achizițiile de active nefinanciare, bunuri materiale, servicii sau/și lucrări destinate realizării sau asigurării suportului logistic aferent echipamentelor militare ale Ministerului Apărării Naționale",
+      "weight": 2
+    },
+    {
+      "text": "Modifică doar art. 34 alin. (1), păstrând plafonul de 30% și obligația garanțiilor bancare pentru avansuri (alin. 2–3), fără a elimina regulile de licitație sau controlul Curții de Conturi.",
+      "article": "art. unic (OUG nr. 17/2023)",
+      "quote": "cu modificările și completările ulterioare, alineatul (1) se modifică și va avea următorul cuprins:",
+      "lawQuote": "Plățile efectuate în avans de către ordonatorii de credite pentru achizițiile prevăzute la alin. (1) nu pot depăși cuantumul de 30% din valoarea produselor/serviciilor/lucrărilor care fac obiectul contractului.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Elimină regulile standard de control al plăților publice pentru șase instituții de forță, fără să impună un plafon maxim al avansului sau garanții obligatorii de returnare.",
-      "article": "art. unic din OUG (art. 34 alin. (1))",
+      "text": "Aprobă nemodificată OUG nr. 17/2023 fără corelare cu Legea nr. 319/2023, care a refixat ulterior art. 34 alin. (1) menținând limita MApN la echipamente militare; adoptarea așa creează conflict asupra regulii aplicabile MApN.",
+      "article": "art. unic (legea de aprobare) și art. unic (OUG nr. 17/2023)",
+      "quote": "Se aprobă Ordonanța de urgență a Guvernului nr.17 din 22 martie 2023 pentru modificarea art.34 alin.(1) din Ordonanța de urgență a Guvernului nr.57/2015",
+      "lawQuote": "destinate realizării sau asigurării suportului logistic aferent echipamentelor militare ale Ministerului Apărării Naționale, precum și cele destinate executării misiunilor specifice Ministerului Afacerilor Interne",
+      "weight": 3
+    },
+    {
+      "text": "Înlocuiește limita MApN la echipamente militare cu sintagma nedefinită „misiuni specifice”, extinzând derogarea de la Legea finanțelor publice și accesul la acreditive, care nu au plafonul de 30% prevăzut doar pentru avansuri.",
+      "article": "art. unic (OUG nr. 17/2023)",
       "quote": "Prin derogare de la prevederile art. 52 alin. (1), (3) - (8) și (10) din Legea nr. 500/2002, cu modificările și completările ulterioare, ordonatorii de credite din Ministerul Apărării Naționale",
-      "weight": 3
-    },
-    {
-      "text": "Permite plăți în avans doar pentru că furnizorul „nu dorește să livreze” altfel, o condiție subiectivă care nu cere dovezi și se aplică și achizițiilor din același an.",
-      "article": "art. unic din OUG (art. 34 alin. (1))",
-      "quote": "pentru care perioada de realizare depășește anul bugetar în care a fost realizat angajamentul legal sau pentru care furnizorii nu doresc să livreze produsele în situația în care plata nu se realizează prin utilizarea unor astfel de instrumente.",
-      "weight": 3
-    },
-    {
-      "text": "Extinde excepția la orice bunuri, servicii sau lucrări pentru „misiunile specifice” ale celor șase instituții, o formulare vagă ce poate acoperi aproape orice achiziție curentă.",
-      "article": "art. unic din OUG (art. 34 alin. (1))",
-      "quote": "pentru achizițiile de active nefinanciare, bunuri materiale, servicii sau/și lucrări, destinate executării misiunilor specifice Ministerului Apărării Naționale, Ministerului Afacerilor Interne, Serviciului Român de Informații",
+      "lawQuote": "Ordonanțarea și transferarea fondurilor în acreditive de către ordonatorii de credite care realizează achiziții conform alin. (1) se desfășoară conform prevederilor documentelor de angajare prin transfer/transferuri bancare succesive.",
       "weight": 2
+    },
+    {
+      "text": "Păstrează și extinde la noile achiziții ale MApN un criteriu subiectiv din legea actuală (refuzul furnizorului fără avans/acreditiv), fără probe obiective, aplicabil și în același an și redactat neclar doar pentru „produsele”.",
+      "article": "art. unic (OUG nr. 17/2023)",
+      "quote": "pentru care perioada de realizare depășește anul bugetar în care a fost realizat angajamentul legal sau pentru care furnizorii nu doresc să livreze produsele",
+      "lawQuote": "sau pentru care furnizorii nu doresc să livreze produsele în situația în care plata nu se realizează prin utilizarea unor astfel de instrumente.",
+      "weight": 2
+    },
+    {
+      "text": "Preambulul OUG justifică situația extraordinară (art. 115 alin. 4 din Constituție) exclusiv prin nevoile MApN, fără nicio motivare a urgenței pentru includerea SIE, STS și SPP.",
+      "article": "preambul și art. unic (OUG nr. 17/2023)",
+      "quote": "în considerarea faptului că elementele mai sus menționate vizează interesul național și constituie o situație extraordinară a cărei reglementare nu poate fi amânată",
+      "weight": 2
+    },
+    {
+      "text": "Deși derogă de la Legea finanțelor publice și vizează inclusiv producători de stat, Guvernul a bifat „Nu este cazul” la avizele Curții de Conturi și Consiliului Concurenței și nu a făcut nicio analiză de impact.",
+      "article": "expunerea de motive (secțiunile 2, 3, 4 și 6)",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Textul OUG conține greșeli de acord gramatical în enumerarea instituțiilor („Serviciul” în loc de „Serviciului” pentru SIE, STS și SPP), corectate între timp în forma în vigoare prin Legea nr. 319/2023.",
+      "article": "art. unic (OUG nr. 17/2023)",
+      "quote": "destinate executării misiunilor specifice Ministerului Apărării Naționale, Ministerului Afacerilor Interne, Serviciului Român de Informații, Serviciul de Informații Externe, Serviciul de Telecomunicații Speciale și Serviciul de Protecție și Pază",
+      "lawQuote": "Serviciului Român de Informații și Serviciului de Telecomunicații Speciale, Serviciului de Informații Externe și Serviciului de Protecție și Pază",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea condiției subiective privind refuzul furnizorilor, restrângerea excepției strict la echipamente și stocuri critice multianuale și impunerea unor garanții de returnare a avansului.",
+    "text": "Articolul unic trebuie modificat pentru a corela expres textul cu Legea nr. 319/2023, a defini concret categoriile suplimentare de achiziții ale MApN (cu limite clare pentru acreditive), a impune dovezi obiective pentru refuzul furnizorilor și a corecta redactarea.",
     "removes": [
       0,
       1,
-      2
+      2,
+      5
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 4,
-    "verified": 4
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

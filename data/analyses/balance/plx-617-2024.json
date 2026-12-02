@@ -1,0 +1,88 @@
+{
+  "slug": "plx-617-2024",
+  "billId": "PL-x 617/2024",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:39:25.775Z",
+  "inputHash": "086dcb181c6e",
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 1463,
+    "memoChars": 12430,
+    "baseline": {
+      "file": "data/baseline/plx-617-2024.json",
+      "key": "e7c476b393bc2a34",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un mecanism util împotriva abuzurilor universitare, cu neclarități privind declanșarea cercetării, care pot fi corectate fără abandonarea proiectului.",
+  "good": [
+    {
+      "text": "Permite cercetarea fără o plângere formală, inclusiv pornind de la presă sau informații anonime. Victimele nu mai trebuie să depună personal o sesizare pentru ca instituția să poată interveni.",
+      "article": "art. I — art. 171 alin. (2), ultima teză",
+      "quote": "Comisia de etică universitară se poate sesiza și din oficiu în situațiile în care a luat la cunoștință, pe orice cale,",
+      "lawQuote": "Sesizarea se face în scris sau online și se înregistrează la registratura instituției de învățământ.",
+      "weight": 3
+    },
+    {
+      "text": "Autosesizarea păstrează garanțiile existente: convocarea scrisă, examinarea imparțială și hotărârea motivată. Inițierea cercetării nu echivalează cu stabilirea vinovăției.",
+      "article": "art. I, raportat la art. 171 alin. (6), (7) și (9)",
+      "quote": null,
+      "lawQuote": "Membrii comisiei de etică universitară au obligația să analizeze cu obiectivitate, în mod imparțial, faptele sesizate.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează dreptul deja existent al oricărei persoane de a sesiza comisia, în scris sau online, cu înregistrare obligatorie. Autosesizarea adaugă o cale de intervenție fără să restrângă accesul oamenilor.",
+      "article": "art. I — art. 171 alin. (2), primele două teze",
+      "quote": "Sesizarea se face în scris sau online și se înregistrează la registratura instituției de învățământ.",
+      "lawQuote": "Sesizarea se face în scris sau online și se înregistrează la registratura instituției de învățământ.",
+      "weight": 1
+    },
+    {
+      "text": "Intrarea în vigoare după trei zile permite folosirea rapidă a autosesizării pentru investigarea posibilelor abuzuri universitare.",
+      "article": "art. II",
+      "quote": "prevederile prezentei legi intră în vigoare în 3 zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Nu spune explicit dacă un membru poate doar propune autosesizarea sau poate declanșa singur cercetarea. Ambiguitatea permite practici diferite și poate favoriza folosirea procedurii în conflicte personale.",
+      "article": "art. I — art. 171 alin. (2), ultima teză",
+      "quote": "chiar și la inițiativa unui singur membru al comisiei.",
+      "weight": 2
+    },
+    {
+      "text": "Nu precizează ce indicii justifică autosesizarea, cum se consemnează și cum se raportează la filtrul existent. Informațiile anonime pot fundamenta o procedură distinctă, dar nu devin automat sesizări admisibile.",
+      "article": "art. I — art. 171 alin. (2), raportat la alin. (4)",
+      "quote": "în situațiile în care a luat la cunoștință, pe orice cale, de săvârșirea unor abateri",
+      "lawQuote": "Orice sesizare primită de comisia de etică universitară va fi supusă unui control al admisibilității, în conformitate cu prevederile Codului de etică și deontologie universitară.",
+      "weight": 2
+    },
+    {
+      "text": "Descrie abaterea ca deja săvârșită, deși cercetarea trebuie să stabilească existența ei. Formularea poate încuraja prejudecarea vinovăției, chiar dacă obligația de imparțialitate rămâne aplicabilă.",
+      "article": "art. I — art. 171 alin. (2), ultima teză",
+      "quote": "de săvârșirea unor abateri de la normele de etică și deontologie universitară",
+      "lawQuote": "Este interzisă exprimarea în spațiul universitar sau în afara lui a oricărei opinii anterior rezoluției finale de stabilire a existenței abaterii, cu privire la vinovăția persoanei cercetate.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți ultima teză din art. I astfel încât orice membru să poată propune autosesizarea, decisă prin hotărâre motivată a comisiei pe baza unor indicii rezonabile privind posibile abateri, precizând raportul cu filtrul de admisibilitate.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

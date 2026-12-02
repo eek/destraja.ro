@@ -1,39 +1,39 @@
 {
   "slug": "plx-350-2026",
   "billId": "Pl-x 350/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:56:38.974Z",
-  "inputHash": "c379b0cd3f7b",
-  "riskScore": 3,
-  "summary": "O lege bună care îi protejează pe cercetătorii de bună-credință, dar protecția e incompletă și comitetul consultativ cu structurile de forță nu are nicio garanție.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:56:38.655Z",
+  "inputHash": "4344bcc70591",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 2313,
+    "memoChars": 8278,
+    "baseline": {
+      "file": "data/baseline/plx-350-2026.json",
+      "key": "6c51539b3c0b8d0e",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O intenție bună de a proteja cercetătorii de securitate cibernetică, dar afectată de condiții penale contradictorii, lipsa unui termen maxim de divulgare și reguli opace de consultare.",
   "good": [
     {
-      "text": "Cine caută și raportează breșe de securitate cu bună-credință nu mai riscă dosar penal pentru acces la sisteme, interceptare sau transfer de date. Așa se încurajează raportarea, nu ascunderea problemelor.",
-      "article": "art. II (art. 365¹ Cod penal)",
-      "quote": "Faptele prevăzute la art. 360 alin. (1) și (3), art. 361 și art. 364 nu constituie infracțiune atunci când sunt săvârșite de o persoană fizică sau juridică",
+      "text": "Cercetătorii și firmele care găsesc și raportează cu bună-credință vulnerabilități IT către DNSC primesc protecție expresă în Codul penal, reducând teama de dosare penale pentru testarea responsabilă.",
+      "article": "art. II (art. 365¹ C.pen.)",
+      "quote": "Faptele prevăzute la art. 360 alin. (1) și (3), art. 361 și art. 364 nu constituie infracțiune atunci când sunt săvârșite de o persoană fizică sau juridică, dacă sunt îndeplinite cumulativ condițiile",
       "weight": 3
     },
     {
-      "text": "Protecția se aplică doar dacă sunt îndeplinite toate condițiile din OUG. Astfel nu poate fi invocată de cine provoacă pagube sau atacă sisteme.",
-      "article": "art. II (art. 365¹ Cod penal)",
-      "quote": "dacă sunt îndeplinite cumulativ condițiile privind cercetarea și raportarea vulnerabilităților unor produse sau servicii ale tehnologiei informațiilor și comunicațiilor",
+      "text": "Protecția penală nu acoperă ștergerea de date, blocarea sistemelor sau accesul pentru furt de date, păstrând sancțiunile pentru atacuri și condiționând scutirea de regulile existente de bună-credință.",
+      "article": "art. II (art. 365¹ C.pen.)",
+      "quote": "dacă sunt îndeplinite cumulativ condițiile privind cercetarea și raportarea vulnerabilităților unor produse sau servicii ale tehnologiei informațiilor și comunicațiilor prevăzute la art. 36 alin. (5) și (6)",
+      "lawQuote": "c) în cadrul activității de cercetare nu sunt șterse sau modificate date din sistemele informatice care fac obiectul activității de cercetare;",
       "weight": 2
     },
     {
-      "text": "Protecția se aplică și firmelor, nu doar persoanelor. Companiile de testare a securității și echipele lor pot lucra cu mai puțin risc juridic.",
-      "article": "art. II (art. 365¹ Cod penal)",
-      "quote": "nu constituie infracțiune atunci când sunt săvârșite de o persoană fizică sau juridică",
-      "weight": 1
-    },
-    {
-      "text": "Scutirea este scrisă direct în Codul penal, unde procurorii și judecătorii o văd imediat, nu ascunsă doar într-o lege specială.",
-      "article": "art. II",
-      "quote": "După articolul 365 din Legea nr. 286/2009 privind Codul penal, publicată în Monitorul Oficial al României",
-      "weight": 1
-    },
-    {
-      "text": "Creează un cadru formal de coordonare între DNSC și celelalte autorități de securitate cibernetică, fără o structură nouă plătită din buget.",
+      "text": "Creează un mecanism formal de consultare între DNSC și autoritățile de securitate cibernetică pentru analiza vulnerabilităților, fără a înființa o instituție nouă cu personalitate juridică și buget separat.",
       "article": "art. I (art. 36 alin. (1¹) OUG 155/2024)",
       "quote": "DNSC se consultă cu un comitet consultativ, fără personalitate juridică, format din autoritățile prevăzute la art. 11, 12, 14 – 17 din Legea nr. 58/2023",
       "weight": 1
@@ -41,73 +41,56 @@
   ],
   "bad": [
     {
-      "text": "Scrierea, deținerea sau trimiterea unui program de test (art. 365) rămâne infracțiune. Un cercetător poate fi urmărit penal pentru unealta folosită, chiar dacă accesul îi este iertat.",
-      "article": "art. II (art. 365¹ Cod penal)",
-      "quote": "Faptele prevăzute la art. 360 alin. (1) și (3), art. 361 și art. 364 nu constituie infracțiune",
+      "text": "Protecția penală dispare dacă cercetătorul face publică vulnerabilitatea oricând după raportare fără acordul DNSC, fără niciun termen maxim; astfel, o faptă legală inițial poate deveni infracțiune după luni de inactivitate.",
+      "article": "art. II (art. 365¹ C.pen.) coroborat cu art. 36 alin. (5) lit. g) OUG 155/2024",
+      "quote": "dacă sunt îndeplinite cumulativ condițiile privind cercetarea și raportarea vulnerabilităților unor produse sau servicii ale tehnologiei informațiilor și comunicațiilor prevăzute la art. 36 alin. (5) și (6)",
+      "lawQuote": "g) nu a dezvăluit public informații cu privire la vulnerabilitatea identificată, anterior sau ulterior momentului raportării, fără acordul DNSC.",
       "weight": 3
     },
     {
-      "text": "Breșele raportate ajung la structuri de apărare și informații. Legea nu interzice păstrarea sau folosirea lor în alte scopuri, ceea ce poate descuraja raportarea.",
+      "text": "Codul penal scutește accesul prin încălcarea securității și transferul de date, dar cere cumulativ regulile din OUG care interzic ocolirea barierelor tehnice, copierea fișierelor și impun circular respectarea legii.",
+      "article": "art. II (art. 365¹ C.pen.) coroborat cu art. 36 alin. (5) lit. a), b) și d) OUG ",
+      "quote": "Faptele prevăzute la art. 360 alin. (1) și (3), art. 361 și art. 364 nu constituie infracțiune atunci când sunt săvârșite de o persoană fizică sau juridică, dacă sunt îndeplinite cumulativ condițiile",
+      "lawQuote": "d) activitatea de cercetare se desfășoară fără încălcarea sau ocolirea unor bariere tehnice precum parole sau detalii de identificare, prin tehnici precum atacuri brute-force, prin phishing sau alte procedee de inginerie socială;",
+      "weight": 3
+    },
+    {
+      "text": "DNSC trebuie să consulte autorități de apărare și securitate pe baza unui statut intern nepublicat, fără garanții exprese în lege care să protejeze anonimatul raportorilor sau să împiedice păstrarea vulnerabilităților neremediate.",
       "article": "art. I (art. 36 alin. (1¹) OUG 155/2024)",
-      "quote": "format din autoritățile prevăzute la art. 11, 12, 14 – 17 din Legea nr. 58/2023, care funcționează în baza unui statut",
+      "quote": "format din autoritățile prevăzute la art. 11, 12, 14 – 17 din Legea nr. 58/2023, care funcționează în baza unui statut elaborat de către DNSC și avizat de autoritățile membre.",
+      "lawQuote": "b) asigură posibilitatea anonimatului persoanei care raportează o vulnerabilitate;",
       "weight": 2
     },
     {
-      "text": "Nu e scutit accesul făcut pentru a obține date (art. 360 alin. 2), deși transferul de date (art. 364) e scutit. Rezultatul e incoerent și depinde de cum califică procurorul scopul.",
-      "article": "art. II (art. 365¹ Cod penal)",
-      "quote": "Faptele prevăzute la art. 360 alin. (1) și (3), art. 361 și art. 364",
+      "text": "Termenul de 48 de ore deja existent în OUG devine condiție obligatorie pentru protecția penală, fără a defini clar momentul identificării și fără flexibilitate pentru vulnerabilități complexe; depășirea lui anulează scutirea.",
+      "article": "art. II (art. 365¹ C.pen.) coroborat cu art. 36 alin. (6) OUG 155/2024",
+      "quote": "dacă sunt îndeplinite cumulativ condițiile privind cercetarea și raportarea vulnerabilităților unor produse sau servicii ale tehnologiei informațiilor și comunicațiilor prevăzute la art. 36 alin. (5) și (6)",
+      "lawQuote": "(6) Raportarea de la alin. (3) se realizează în termen de cel mult 48 de ore de la identificarea vulnerabilității.",
       "weight": 2
     },
     {
-      "text": "Ce e sau nu infracțiune depinde de un text dintr-o ordonanță de urgență. Guvernul îl poate schimba singur, iar cetățeanul trebuie să caute în altă lege.",
-      "article": "art. II (art. 365¹ Cod penal)",
-      "quote": "prevăzute la art. 36 alin. (5) și (6) din Ordonanța de urgență a Guvernului nr. 155/2024",
-      "weight": 2
-    },
-    {
-      "text": "Potrivit expunerii, protecția se pierde dacă publici breșa fără acordul DNSC, chiar și după raportare, fără limită de timp. Răspunderea penală depinde de o aprobare administrativă.",
-      "article": "art. II (trimitere la art. 36 alin. (6) OUG 155/2024)",
-      "quote": "condițiile privind cercetarea și raportarea vulnerabilităților unor produse sau servicii ale tehnologiei informațiilor și comunicațiilor prevăzute la art. 36 alin. (5) și (6)",
-      "weight": 2
-    },
-    {
-      "text": "Statutul comitetului îl scrie DNSC și îl avizează membrii. Legea nu cere publicarea lui, termene de consultare și nici nu spune dacă avizul comitetului e obligatoriu.",
-      "article": "art. I (art. 36 alin. (1¹) OUG 155/2024)",
-      "quote": "care funcționează în baza unui statut elaborat de către DNSC și avizat de autoritățile membre",
-      "weight": 2
-    },
-    {
-      "text": "Scutirea pentru accesul la sisteme protejate (art. 360 alin. 3) e greu de folosit, fiindcă, potrivit expunerii, condițiile interzic ocolirea parolelor și a altor bariere. Rămâne loc de interpretare.",
-      "article": "art. II (art. 365¹ Cod penal)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Potrivit expunerii, raportarea trebuie făcută în 48 de ore de la descoperire. Termenul e foarte scurt, iar o întârziere mică poate face să se piardă protecția penală.",
-      "article": "art. II (trimitere la art. 36 alin. (5)-(6) OUG 155/2024)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Condiții subiective precum „bună-credință” și „exclusiv” pentru securitate lasă procurorului multă libertate să aprecieze intenția cercetătorului.",
-      "article": "art. II (trimitere la art. 36 alin. (5) OUG 155/2024)",
-      "quote": null,
+      "text": "Deși expunerea de motive promite acoperirea art. 360–365 din Codul penal, legea omite art. 365 privind programele de testare; chiar dacă art. 365 cere scop infracțional, rămâne o zonă neclară și o necorelare cu motivarea.",
+      "article": "art. II (art. 365¹ C.pen.)",
+      "quote": "Faptele prevăzute la art. 360 alin. (1) și (3), art. 361 și art. 364 nu constituie infracțiune atunci când sunt săvârșite de o persoană fizică sau juridică",
+      "lawQuote": "dispozitive sau programe informatice concepute sau adaptate în scopul comiterii uneia dintre infracțiunile prevăzute în art. 360-364;",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Adăugați art. 360 alin. (2) și art. 365 în art. 365¹. Completați alin. (1¹) cu publicarea statutului, termene de consultare și interdicția de a folosi breșele raportate în alte scopuri decât remedierea.",
+    "text": "Stabilirea direct în art. 365¹ C.pen. a unor condiții clare, necontradictorii, cu un termen maxim de divulgare și reguli rezonabile de raportare, plus garanții legale de transparență și protecție a anonimatului pentru comitetul din art. I.",
     "removes": [
       0,
-      2,
       1,
-      5
+      2,
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

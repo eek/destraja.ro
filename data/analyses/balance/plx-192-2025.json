@@ -1,0 +1,70 @@
+{
+  "slug": "plx-192-2025",
+  "billId": "PL-x 192/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:38:31.439Z",
+  "inputHash": "806063112ce3",
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 912,
+    "memoChars": 9697,
+    "baseline": {
+      "file": "data/baseline/plx-192-2025.json",
+      "key": "f1f09d5e692f7c85",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un cadru util pentru sprijinirea nou-născuților, cu riscuri limitate legate de regulile locale insuficient precizate și de accesul inegal între localități.",
+  "good": [
+    {
+      "text": "Permite sprijin financiar pentru nou-născuți fără condiția unei crize familiale. Ajutorul se adaugă prestațiilor excepționale acordate de primar, care rămân neschimbate.",
+      "article": "art. unic — art. 130¹ nou",
+      "quote": "Consiliile locale pot hotârî acordarea unui ajutor financiar pentru nou-născuți",
+      "lawQuote": "Primarii acordă prestații financiare excepționale, în situația în care familia care îngrijește copilul se confruntă temporar cu probleme financiare determinate de o situație excepțională",
+      "weight": 3
+    },
+    {
+      "text": "Oferă un temei legal expres pentru programele locale de ajutor și cere respectarea regulilor privind fondurile publice, reducând incertitudinea juridică a acestor cheltuieli.",
+      "article": "art. unic — art. 130¹ nou",
+      "quote": "Consiliile locale pot hotârî acordarea unui ajutor financiar pentru nou-născuți pe baza unor criterii stabilite prin regulamente proprii, cu respectarea reglementărilor privitoare la utilizarea fondurilor publice.",
+      "weight": 2
+    },
+    {
+      "text": "Instituirea ajutorului este opțională: legea nu obligă automat localitățile fără resurse să facă plăți și nu creează taxe sau obligații administrative directe pentru cetățeni ori firme.",
+      "article": "art. unic — art. 130¹ nou",
+      "quote": "Consiliile locale pot hotârî acordarea unui ajutor financiar pentru nou-născuți",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Nu precizează cine încasează ajutorul, legătura cerută cu localitatea sau reperele pentru cuantum și procedură; regulamentele locale pot introduce condiții restrictive și formalități foarte diferite.",
+      "article": "art. unic — art. 130¹ nou",
+      "quote": "acordarea unui ajutor financiar pentru nou-născuți pe baza unor criterii stabilite prin regulamente proprii",
+      "weight": 2
+    },
+    {
+      "text": "Ajutorul depinde de alegerea și resursele localității, fără finanțare națională prevăzută. Familii cu nevoi similare pot primi sume diferite sau nimic, inclusiv în localitățile sărace.",
+      "article": "art. unic — art. 130¹ nou",
+      "quote": "Consiliile locale pot hotârî acordarea unui ajutor financiar pentru nou-născuți",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Completați art. 130¹ cu reguli minime despre persoana care încasează ajutorul, legătura cu localitatea, stabilirea cuantumului și procedura de acordare; ar rămâne diferențele teritoriale inerente unui program local opțional.",
+    "removes": [
+      0
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

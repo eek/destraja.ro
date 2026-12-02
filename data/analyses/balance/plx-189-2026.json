@@ -1,99 +1,93 @@
 {
   "slug": "plx-189-2026",
   "billId": "Pl-x 189/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:49:27.863Z",
-  "inputHash": "efd61b887e34",
-  "riskScore": 2.7,
-  "summary": "O lege cu scop bun și mecanism în mare parte echilibrat, slăbită de prevederea pentru procesul penal, care e prea largă și poate presa spre soluții grăbite.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:49:56.393Z",
+  "inputHash": "250573567d1f",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 2650,
+    "memoChars": 9069,
+    "baseline": {
+      "file": "data/baseline/plx-189-2026.json",
+      "key": "f3a9a1b11d291e12",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util pentru combaterea tergiversării proceselor, dar cu riscuri de presiune în penal și reguli neclare pentru completurile colegiale.",
   "good": [
     {
-      "text": "Când o instanță constată că un proces civil e tergiversat, trebuie să spună exact ce trebuie făcut și până când, nu doar să constate întârzierea.",
-      "article": "art. I (art. 525 alin. (6) C.proc.civ.)",
-      "quote": "arătând care sunt acestea și stabilind un termen pentru îndeplinirea lor",
-      "weight": 3
-    },
-    {
-      "text": "Judecătorul care, din vina lui, nu face actul concret cerut de instanță în termen poate fi sancționat. Hotărârea de deblocare a procesului are astfel efect real și nu atinge soluția dată.",
-      "article": "art. II pct. 1 (art. 271 lit. g¹) din Legea 303/2022)",
+      "text": "Face efective contestațiile pentru tergiversare în civil și penal: nerespectarea din culpă a termenului stabilit de instanță devine abatere disciplinară la prima abatere, față de legea actuală care cere întârzieri repetate.",
+      "article": "art. II pct. 1 (art. 271 lit. g¹ și g²)",
       "quote": "neîndeplinirea actului de procedură ori neluarea măsurii legale necesare de către judecător, din motive imputabile, în termenul stabilit prin hotărârea de admitere a contestației privind tergiversarea procesului",
+      "lawQuote": "nerespectarea în mod repetat și din motive imputabile a dispozițiilor legale privitoare la soluționarea cu celeritate a cauzelor ori întârzierea repetată în efectuarea lucrărilor, din motive imputabile;",
       "weight": 3
     },
     {
-      "text": "Sancțiunea vine doar după ce o instanță a constatat deja întârzierea nejustificată și a dat un termen, deci există un filtru judiciar înaintea oricărei răspunderi.",
-      "article": "art. II pct. 1 (art. 271 lit. g¹) și g²))",
-      "quote": "în termenul stabilit prin încheierea de admitere a contestației privind durata procesului penal",
+      "text": "Obligă instanța superioară să fixeze întotdeauna un termen clar când admite o contestație civilă de tergiversare, eliminând opțiunea «când este cazul» din legea actuală și oferind părților un reper precis.",
+      "article": "art. I (art. 525 alin. (6) CPC)",
+      "quote": "va dispune ca instanța care judecă procesul să îndeplinească actul de procedură sau să ia măsurile legale necesare, arătând care sunt acestea și stabilind un termen pentru îndeplinirea lor.",
+      "lawQuote": "va dispune ca instanța care judecă procesul să îndeplinească actul de procedură sau să ia măsurile legale necesare, arătând care sunt acestea și stabilind, când este cazul, un termen pentru îndeplinirea lor.",
       "weight": 2
     },
     {
-      "text": "În completurile cu mai mulți judecători răspunde doar cel vinovat de întârziere, nu toți automat, ceea ce evită pedepsele colective.",
-      "article": "art. II pct. 2 (art. 271¹ din Legea 303/2022)",
-      "quote": "răspunderea disciplinară se stabilește individual față de judecătorul ori judecătorii a căror conduită, prin acțiuni ori omisiuni imputabile, a determinat atragerea răspunderii disciplinare",
+      "text": "Limitează sancțiunea la situațiile cu motive imputabile, după o hotărâre judecătorească prealabilă de constatare a întârzierii, ferind magistrații de răspundere când tergiversarea are cauze obiective, precum lipsa de resurse.",
+      "article": "art. II pct. 1 (art. 271 lit. g¹ și g²)",
+      "quote": "nerezolvarea cauzei de către procuror sau nesoluționarea de către instanța de judecată a cauzei, din motive imputabile, în termenul stabilit prin încheierea de admitere a contestației privind durata procesului penal",
       "weight": 2
     },
     {
-      "text": "Ancheta disciplinară nu poate afla cine cum a votat în deliberare, deci judecătorii sunt protejați de presiuni asupra modului în care decid.",
-      "article": "art. II pct. 2 (art. 271¹ teza a II-a)",
-      "quote": "Stabilirea răspunderii disciplinare se realizează fără a aduce atingere secretului deliberării.",
+      "text": "Exclude expres răspunderea colectivă în completurile cu mai mulți judecători, stabilind că răspunde doar magistratul a cărui conduită imputabilă a produs întârzierea, cu protejarea de principiu a secretului deliberării.",
+      "article": "art. II pct. 2 (art. 271¹)",
+      "quote": "răspunderea disciplinară se stabilește individual față de judecătorul ori judecătorii a căror conduită, prin acțiuni ori omisiuni imputabile, a determinat atragerea răspunderii disciplinare.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "În penal, termenul privește terminarea întregului dosar, nu un act anume. Asta poate împinge procurori și judecători spre clasări sau soluții grăbite, ca să evite sancțiunea.",
-      "article": "art. II pct. 1 (art. 271 lit. g²) din Legea 303/2022)",
-      "quote": "nerezolvarea cauzei de către procuror sau nesoluționarea de către instanța de judecată a cauzei, din motive imputabile",
+      "text": "În penal sancționează chiar nesoluționarea cauzei în termenul fixat de alt complet, riscând grăbirea sentințelor în dauna probelor și a apărării; formula «de către instanța de judecată» e improprie pentru răspunderea personală.",
+      "article": "art. II pct. 1 (art. 271 lit. g²)",
+      "quote": "nesoluționarea de către instanța de judecată a cauzei, din motive imputabile, în termenul stabilit prin încheierea de admitere a contestației privind durata procesului penal",
       "weight": 3
     },
     {
-      "text": "Procurorii lucrează sub controlul șefilor, dar textul nu spune ce se întâmplă când întârzierea vine din decizii ierarhice. Riscul e ca procurorul de caz să plătească pentru alții.",
-      "article": "art. II pct. 1 (art. 271 lit. g²))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Ajunge o singură depășire a termenului, spre deosebire de abaterea existentă, care cere întârzieri repetate. Pot urma toate sancțiunile legii, inclusiv excluderea din magistratură.",
-      "article": "art. II pct. 1 (art. 271 lit. g¹) și g²))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Legea nu definește „motive imputabile”. Excepțiile precum lipsa de personal sau volumul mare apar doar în expunerea de motive, așa că judecătorii pot răspunde pentru lipsuri ale sistemului.",
-      "article": "art. II pct. 1 (art. 271 lit. g¹) și g²))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Termenul trebuie fixat mereu, dar fără criterii de realism. Un termen prea scurt devine, legat de răspunderea disciplinară, o capcană pentru judecătorul care preia dosarul.",
-      "article": "art. I (art. 525 alin. (6) C.proc.civ.)",
-      "quote": "va dispune ca instanța care judecă procesul să îndeplinească actul de procedură sau să ia măsurile legale necesare",
-      "weight": 1
-    },
-    {
-      "text": "Când întârzierea ține de deliberare sau de redactarea hotărârii, e greu de aflat cine e vinovat fără a încălca secretul deliberării. Regula poate fi greu de aplicat.",
+      "text": "Nu stabilește criterii obiective pentru a separa culpa în completurile colegiale: când întârzierea apare în deliberare sau din divergențe interne, sancțiunea devine fie inaplicabilă, fie o presiune asupra secretului deliberării.",
       "article": "art. II pct. 2 (art. 271¹)",
-      "quote": "în cazul în care cauza se judecă în complet de judecată compus din mai mulți judecători",
-      "weight": 1
+      "quote": "răspunderea disciplinară se stabilește individual față de judecătorul ori judecătorii a căror conduită, prin acțiuni ori omisiuni imputabile, a determinat atragerea răspunderii disciplinare. Stabilirea răspunderii disciplinare se realizează fără a aduce atingere secretului deliberării.",
+      "lawQuote": "nerespectarea secretului deliberării sau a confidențialității lucrărilor care au acest caracter, precum și a altor informații de aceeași natură de care a luat cunoștință în exercitarea funcției",
+      "weight": 2
     },
     {
-      "text": "Inspecția Judiciară și CSM vor avea mai multe cercetări disciplinare, fără nicio estimare a costului sau a resurselor necesare.",
-      "article": "art. II",
-      "quote": null,
+      "text": "Obligă instanța să fixeze mereu un termen în contestația civilă de tergiversare, eliminând «când este cazul»; cum hotărârea nu poate fi atacată (alin. 5), un termen nerealist nu poate fi corectat, deși atrage sancțiuni.",
+      "article": "art. I (art. 525 alin. (6) CPC)",
+      "quote": "va dispune ca instanța care judecă procesul să îndeplinească actul de procedură sau să ia măsurile legale necesare, arătând care sunt acestea și stabilind un termen pentru îndeplinirea lor.",
+      "lawQuote": "Judecata se face în camera de consiliu, cu citarea părților, printr-o hotărâre care nu este supusă niciunei căi de atac, ce trebuie motivată în termen de 5 zile de la pronunțare.",
+      "weight": 2
+    },
+    {
+      "text": "Noile abateri nu sunt corelate cu cele existente (lit. e, g, q, s), riscând suprapuneri de încadrare; există și scăpări de redactare, precum lipsa punctului și virgulei la lit. g²) și repetiția «în cazul» la art. 271¹.",
+      "article": "art. II pct. 1 și 2",
+      "quote": "În cazul abaterilor disciplinare prevăzute la art. 271 lit. g¹) și g²), în cazul în care cauza se judecă în complet de judecată compus din mai mulți judecători",
+      "lawQuote": "nerespectarea în mod repetat și din motive imputabile a dispozițiilor legale privitoare la soluționarea cu celeritate a cauzelor ori întârzierea repetată în efectuarea lucrărilor, din motive imputabile;",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Abaterea penală (lit. g²) ar trebui limitată la acte concrete indicate în încheiere, nu la soluționarea întregii cauze. Trebuie precizat și că procurorul nu răspunde pentru întârzieri cauzate de dispoziții ierarhice.",
+    "text": "La art. 271 lit. g²) ar trebui vizate acte procedurale concrete ale magistratului (nu «nesoluționarea cauzei» de către instanță), iar la art. 271¹ introduse criterii obiective de delimitare a culpei în completurile colegiale.",
     "removes": [
       0,
       1
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
     "checked": 8,
-    "verified": 8
+    "verified": 8,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

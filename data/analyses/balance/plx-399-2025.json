@@ -1,0 +1,116 @@
+{
+  "slug": "plx-399-2025",
+  "billId": "PL-x 399/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:26:35.285Z",
+  "inputHash": "6699afcb9c05",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 2395,
+    "memoChars": 12626,
+    "baseline": {
+      "file": "data/baseline/plx-399-2025.json",
+      "key": "47db4e0303e81621",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru documentarea intervențiilor de pază, cu garanții de bază pentru date, dar cu limite prea vagi ale filmării și reguli de aplicare insuficiente.",
+  "good": [
+    {
+      "text": "Permite documentarea intervențiilor de pază, oferind înregistrări care pot ajuta la dovedirea faptelor împotriva mediului, a agresiunilor și a eventualelor abuzuri ale personalului.",
+      "article": "art. 23¹ alin. (1) și (3)",
+      "quote": "pot fi înregistrate cu mijloacele foto-audio-video din dotare, fără consimțământul persoanelor vizate.",
+      "weight": 3
+    },
+    {
+      "text": "Interzice folosirea datelor în alte scopuri; excepțiile trebuie prevăzute expres de lege și însoțite de garanții pentru persoanele înregistrate.",
+      "article": "art. 23¹ alin. (2)",
+      "quote": "cu excepția situațiilor prevăzute expres de lege și numai dacă sunt asigurate garanțiile necesare pentru protejarea drepturilor persoanelor vizate.",
+      "weight": 3
+    },
+    {
+      "text": "Impune distrugerea ireversibilă după cel mult șase luni, exceptând înregistrările folosite în proceduri judiciare, care urmează regimul probelor. Nu obligă la păstrarea tuturor imaginilor șase luni.",
+      "article": "art. 23¹ alin. (3)",
+      "quote": "La împlinirea acestui termen imaginile și/sau înregistrările se distrug, prin proceduri irreversibile.",
+      "weight": 2
+    },
+    {
+      "text": "Limitează autorizarea la personalul învestit cu autoritate publică și la activitățile legate de atribuțiile de pază enumerate. Nu acordă un drept nou de intrare pe proprietăți private.",
+      "article": "art. 23¹ alin. (1)",
+      "quote": "personalului silvic învestit cu exercițiul autorității publice, aflat în exercitarea atribuțiilor de serviciu specificate",
+      "weight": 2
+    },
+    {
+      "text": "Confirmă respectarea GDPR: înregistrarea fără consimțământ nu înlătură obligațiile existente de informare, limitare a datelor, securitate și respectare a drepturilor persoanelor.",
+      "article": "art. 23¹ alin. (4)",
+      "quote": "Prelucrarea datelor cu caracter personal se realizează cu respectarea prevederilor Regulamentului (UE) 2016/679",
+      "weight": 2
+    },
+    {
+      "text": "Permite folosirea echipamentelor din dotare fără să impună cumpărarea camerelor. Nu introduce taxe sau formalități pentru cetățeni și firme.",
+      "article": "art. 23¹ alin. (1)",
+      "quote": "pot fi înregistrate cu mijloacele foto-audio-video din dotare, fără consimțământul persoanelor vizate.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Formula „în legătură cu exercitarea acestor atribuții” permite interpretări largi, inclusiv filmarea în spații private accesate legal, fără criterii specifice privind împrejurările și necesitatea înregistrării.",
+      "article": "art. 23¹ alin. (1)",
+      "quote": "aflat în exercitarea atribuțiilor de serviciu specificate sau în legătură cu exercitarea acestor atribuții",
+      "weight": 3
+    },
+    {
+      "text": "Înregistrarea este facultativă, fără reguli de pornire și oprire a camerelor. Personalul poate documenta selectiv intervenția, slăbind valoarea probelor și protecția persoanelor împotriva abuzurilor.",
+      "article": "art. 23¹ alin. (1)",
+      "quote": "pot fi înregistrate cu mijloacele foto-audio-video din dotare, fără consimțământul persoanelor vizate.",
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește cum sunt avertizate persoanele că sunt înregistrate și când se justifică excepții. Obligația generală de informare din GDPR rămâne, dar aplicarea ei în intervenții nu este clarificată.",
+      "article": "art. 23¹ alin. (1) și (4)",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Nu clarifică operatorii și responsabilitățile pentru acces, copiere, securitate și integritatea fișierelor. Lipsa regulilor comune poate favoriza scurgeri sau probe contestate, deși obligațiile GDPR rămân aplicabile.",
+      "article": "art. 23¹ alin. (1)-(4)",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Include prin trimitere și structurile care gestionează cabaline, fără să clarifice relevanța lor pentru pază. Pot apărea interpretări diferite privind beneficiarii, chiar dacă învestirea cu autoritate publică rămâne necesară.",
+      "article": "art. 23¹ alin. (1), trimiterea la art. 2 lit. n)",
+      "quote": "prevăzut la art. 2 lit. a) - f) și n) pot fi înregistrate",
+      "weight": 1
+    },
+    {
+      "text": "Cuvântul „irreversibile” trebuie corectat în „ireversibile”. Este o eroare de redactare, fără să anuleze obligația de distrugere.",
+      "article": "art. 23¹ alin. (3)",
+      "quote": "La împlinirea acestui termen imaginile și/sau înregistrările se distrug, prin proceduri irreversibile.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți alin. (1) cu limite clare pentru filmare, beneficiari, informare, activarea camerelor, responsabilități și securitatea fișierelor, justificând includerea lit. n), și corectați „irreversibile” din alin. (3).",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

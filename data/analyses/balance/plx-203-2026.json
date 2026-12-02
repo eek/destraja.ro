@@ -1,129 +1,91 @@
 {
   "slug": "plx-203-2026",
   "billId": "PL-x 203/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:19:44.364Z",
-  "inputHash": "0bde36f57e9b",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:51:41.607Z",
+  "inputHash": "1810b3d32f4c",
   "riskScore": 3.7,
-  "summary": "O digitalizare utilă, stricată de obligația exclusivă a semnăturii electronice calificate și de lipsa oricărei soluții de rezervă dacă platforma nu funcționează.",
+  "input": {
+    "textChars": 2400,
+    "memoChars": 5443,
+    "baseline": {
+      "file": "data/baseline/plx-203-2026.json",
+      "key": "58945c00233467c4",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă utilă de digitalizare pentru ONG-uri, dar riscantă din cauza obligativității exclusive a semnăturii calificate și a lipsei unei soluții de avarie.",
   "good": [
     {
-      "text": "Verificarea și rezervarea denumirii unui ONG și obținerea dovezii se fac pe o platformă online națională și gratuită, fără drum la ghișeu. Ajută diaspora și pe cei departe de București.",
-      "article": "art. I (art. 7 alin. (5) din OG 26/2000)",
-      "quote": "se realizează prin intermediul unei platforme electronice naționale, accesibilă publicului online și gratuit prin intermediul site-ului Ministerului Justiției",
+      "text": "Creează o platformă online gratuită pe site-ul Ministerului Justiției pentru verificarea, rezervarea și emiterea electronică a dovezii de denumire a ONG-urilor, eliminând drumurile la ghișeu, inclusiv pentru diaspora.",
+      "article": "art. I alin. (5) și (8)",
+      "quote": "Verificarea disponibilității și rezervarea denumirilor asociațiilor, fundațiilor și federațiilor, precum și emiterea dovezii disponibilității denumirii, se realizează prin intermediul unei platforme electronice naționale, accesibilă publicului online și gratuit prin intermediul site-ului Ministerului Justiției.",
       "weight": 3
     },
     {
-      "text": "Platforma trebuie legată de registrul ONG-urilor și de OSIM, ca să nu apară două organizații cu același nume sau nume care copiază mărci.",
-      "article": "art. II",
-      "quote": "o va interconecta cu Registrul național al persoanelor juridice fără scop patrimonial gestionat de Ministerul Justiției și cu Oficiul de Stat pentru Invenții și Mărci (OSIM)",
-      "weight": 2
-    },
-    {
-      "text": "Platforma avertizează automat dacă numele ales seamănă cu al altei persoane juridice sau cu o marcă, ceea ce previne conflicte și procese ulterioare.",
-      "article": "art. I (art. 7 alin. (7))",
-      "quote": "În cadrul verificării, platforma indică existența unor riscuri de confuzie cu denumiri de persoane juridice înregistrate sau mărci în vigoare.",
-      "weight": 2
-    },
-    {
-      "text": "Legea spune clar că rezervarea numelui nu înseamnă protecție ca marcă. Fondatorii nu mai pot crede greșit că numele le aparține ca marcă.",
-      "article": "art. I (art. 7 alin. (7))",
+      "text": "Interconectează platforma cu Registrul ONG și cu OSIM și avertizează informativ despre riscul de confuzie cu mărci în vigoare, prevenind litigii fără a adăuga noi motive de refuz față de legea actuală.",
+      "article": "art. I alin. (7) și art. II",
       "quote": "Rezultatele verificării au caracter informativ pentru marcă, iar înregistrarea denumirii nu substituie procedurile Oficiului de Stat pentru Invenții și Mărci.",
-      "weight": 1
+      "lawQuote": "În cazul nerespectării dispozițiilor alin. (3)-(3^3) și alin. (3^5), Ministerul Justiției va refuza motivat eliberarea dovezii disponibilității denumirii.",
+      "weight": 2
     },
     {
-      "text": "Ministerul Justiției are un termen fix, de 6 luni, ca să pună platforma în funcțiune. Obligația nu rămâne fără dată.",
-      "article": "art. II",
-      "quote": "În același termen, Ministerul Justiției va operaționaliza platforma electronică prevăzută la art.I",
-      "weight": 1
-    },
-    {
-      "text": "Dovada electronică semnată de minister poate fi verificată ușor și folosită direct la înscrierea asociației. Riscul de falsuri scade.",
-      "article": "art. I (art. 7 alin. (8))",
-      "quote": "Dovada disponibilității denumirii se emite exclusiv în format electronic",
+      "text": "Stabilește direct în lege o durată fixă de 90 de zile pentru valabilitatea rezervării denumirii, oferind un reper legal clar care lipsește în prezent din articolul 7.",
+      "article": "art. I alin. (8)",
+      "quote": "Rezervarea denumirii este valabilă 90 de ziile de la data emiterii dovezii.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Cererea se poate face doar online și doar cu semnătură electronică calificată, pe care nu o are oricine și care adesea costă. Vârstnicii și cei din mediul rural pot fi excluși.",
-      "article": "art. I (art. 7 alin. (6))",
-      "quote": "solicită verificarea disponibilității denumirii exclusiv prin autentificare și completarea unui formular electronic cu semnătură electronică calificată",
+      "text": "Obligă solicitanții să depună cererea și actele exclusiv online cu semnătură electronică calificată, fără ROeID sau depunere fizică, creând un cost privat și o barieră la dreptul de asociere pentru oamenii fără certificat.",
+      "article": "art. I alin. (6)",
+      "quote": "Persoanele fizice sau juridice solicită verificarea disponibilității denumirii exclusiv prin autentificare și completarea unui formular electronic cu semnătură electronică calificată. Actele doveditoare, aferente procedurii se depun exclusiv în format electronic.",
       "weight": 3
     },
     {
-      "text": "Legea intră în vigoare chiar la termenul dat pentru platformă și nu prevede nicio cale de rezervă. Dacă platforma întârzie sau cade, nimeni nu mai poate obține dovada necesară înființării unui ONG.",
-      "article": "art. II coroborat cu art. I (art. 7 alin. (6) și (8))",
-      "quote": "Prezenta lege intră în vigoare în termen de 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
+      "text": "Intră automat în vigoare la 6 luni și face platforma unică, fără o regulă de avarie care să mențină depunerea actuală dacă sistemul IT sau conexiunea cu OSIM întârzie, riscând blocarea totală a înființării de ONG-uri.",
+      "article": "art. II și art. I alin. (6)",
+      "quote": "Prezenta lege intră în vigoare în termen de 6 luni de la data publicării în Monitorul Oficial al României, Partea I. În același termen, Ministerul Justiției va operaționaliza platforma electronică prevăzută la art.I",
       "weight": 3
     },
     {
-      "text": "Platforma e numită publică și gratuită, dar verificarea cere autentificare și semnătură calificată. Nu e clar dacă simpla căutare a unui nume rămâne liberă și dacă dispar taxele de rezervare.",
-      "article": "art. I (art. 7 alin. (5) și (6))",
-      "quote": "Verificarea disponibilității și rezervarea denumirilor asociațiilor, fundațiilor și federațiilor, precum și emiterea dovezii disponibilității denumirii, se realizează prin intermediul unei platforme electronice naționale",
+      "text": "Verifică confuzia cu orice persoane juridice înregistrate, dar nu conectează platforma la Registrul Comerțului și nu clarifică efectul alertei față de legea actuală, care oprește doar confuzia între ONG-uri.",
+      "article": "art. I alin. (7) și art. II",
+      "quote": "În cadrul verificării, platforma indică existența unor riscuri de confuzie cu denumiri de persoane juridice înregistrate sau mărci în vigoare.",
+      "lawQuote": "Este interzis ca denumirea asociației să fie identică sau asemănătoare până la confuzie cu denumirea altei persoane juridice fără scop patrimonial, constituite potrivit prevederilor prezentei ordonanțe.",
       "weight": 2
     },
     {
-      "text": "Platforma trebuie să semnaleze confuzii cu orice persoană juridică, dar nu e legată de Registrul Comerțului (firme) și nici de mărcile UE, care au efect și în România. Verificarea rămâne incompletă.",
-      "article": "art. II coroborat cu art. I (art. 7 alin. (7))",
-      "quote": "pentru evitarea suprapunerilor de denumiri și protejarea mărcilor și drepturilor de proprietate intelectuală",
+      "text": "Nu fixează un termen de eliberare a dovezii, nu prevede prelungirea rezervării de 90 de zile, nu clarifică dacă emiterea e gratuită și nu explică depunerea exclusiv electronică a traducerilor legalizate cerute la alin. (2^2).",
+      "article": "art. I alin. (5), (6) și (8)",
+      "quote": "Dovada disponibilității denumirii se emite exclusiv în format electronic și semnată cu semnătura electronică calificată a Ministerului Justiției. Rezervarea denumirii este valabilă 90 de ziile de la data emiterii dovezii.",
+      "lawQuote": "la cererea de eliberare a dovezii disponibilității denumirii prevăzute la alin. (2) lit. e) se atașează o traducere legalizată efectuată de un traducător autorizat",
       "weight": 2
     },
     {
-      "text": "Nu se spune ce urmează după o alertă de confuzie: refuz automat sau decizie a unui funcționar, după ce criterii și cum se poate contesta.",
-      "article": "art. I (art. 7 alin. (7))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Rezervarea durează 90 de zile, fără nicio mențiune despre prelungire. Nu se spune ce se întâmplă cu rezervările deja făcute pe vechea procedură.",
-      "article": "art. I (art. 7 alin. (8))",
-      "quote": "Rezervarea denumirii este valabilă 90 de ziile de la data emiterii dovezii.",
-      "weight": 2
-    },
-    {
-      "text": "Erori de redactare: o instituție nu are „semnătură”, ci sigiliu electronic calificat (la fel pentru persoanele juridice solicitante), iar textul scrie „90 de ziile”.",
-      "article": "art. I (art. 7 alin. (6) și (8))",
-      "quote": "semnată cu semnătura electronică calificată a Ministerului Justiției",
-      "weight": 1
-    },
-    {
-      "text": "Nu se precizează ce „acte doveditoare” trebuie depuse. Ministerul poate cere orice, după propria interpretare.",
-      "article": "art. I (art. 7 alin. (6))",
+      "text": "Conține greșeli de redactare și punctuație în textul adoptat de Senat, inclusiv «90 de ziile» și virgule puse între subiect și predicat, și omite forma electronică a refuzului motivat din alin. (4).",
+      "article": "art. I alin. (5), (6) și (8)",
       "quote": "Actele doveditoare, aferente procedurii se depun exclusiv în format electronic.",
-      "weight": 1
-    },
-    {
-      "text": "Textul vorbește de „înregistrarea denumirii”, deși procedura este doar de rezervare. Confuzia de termeni poate naște interpretări diferite.",
-      "article": "art. I (art. 7 alin. (7))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Formula „intră în vigoare în termen de 6 luni” nu fixează o dată precisă. Ar trebui „la 6 luni de la publicare”.",
-      "article": "art. II",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Proiectul cere ministerului o platformă nouă și interconectări, dar nu arată costul și nici sursa banilor.",
-      "article": "art. II",
-      "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Înlocuirea obligației exclusive de semnătură calificată cu autentificare gratuită (de ex. ROeID) plus păstrarea depunerii la ghișeu, și o normă tranzitorie care menține procedura actuală până când platforma funcționează efectiv.",
+    "text": "Acceptarea autentificării gratuite prin ROeID sau a depunerii fizice ca alternativă la semnătura calificată și menținerea procedurii actuale ca soluție de avarie până la funcționarea efectivă a platformei ar elimina riscurile majore.",
     "removes": [
       0,
       1
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "levelAfter": "green",
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

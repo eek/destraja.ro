@@ -1,0 +1,101 @@
+{
+  "slug": "plx-670-2024",
+  "billId": "PL-x 670/2024",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:40:15.384Z",
+  "inputHash": "93e0c0bee2a0",
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 2928,
+    "memoChars": 7386,
+    "baseline": {
+      "file": "data/baseline/plx-670-2024.json",
+      "key": "0e68d68882b36b39",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru raportarea abuzurilor și protecția victimelor, cu lipsuri de aplicare și redactare, fără o prevedere care să o compromită în ansamblu.",
+  "good": [
+    {
+      "text": "Obligă universitățile să prevadă analizarea sesizărilor anonime pentru toate abaterile de etică, inclusiv plagiatul; permite raportarea fără dezvăluirea identității autorului.",
+      "article": "art. I, art. 18 lit. g)",
+      "quote": "mecanisme de raportare și analizare a sesizărilor, inclusiv a celor anonime, față de abaterile de la normele de etică și deontologie universitară",
+      "lawQuote": "stabilirea unor mecanisme de raportare și de protecție a victimelor.",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează obligația de protecție a victimelor și cere explicit acoperirea abuzurilor sexuale și a discriminării de orice fel, pentru fapte imputate oricărui membru al comunității universitare.",
+      "article": "art. I, art. 18 lit. h)",
+      "quote": "mecanisme de protecție a victimelor, în special pentru victimele cazurilor de folosire abuzivă a funcției în scop sexual, agresiune sexuală, hărțuire sexuală, viol, precum și de discriminare de orice fel",
+      "lawQuote": "stabilirea unor mecanisme de raportare și de protecție a victimelor.",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează cerințele privind originalitatea lucrărilor, conflictele de interese, incompatibilitățile și conduita inacceptabilă; instrumentele existente împotriva fraudei și abuzurilor academice rămân obligatorii.",
+      "article": "art. I, art. 18 lit. a)-c)",
+      "quote": "măsurile educaționale, administrative și tehnice care se iau pentru garantarea originalității lucrărilor de licență, de masterat, de doctorat",
+      "lawQuote": "măsurile educaționale, administrative și tehnice care se iau pentru garantarea originalității lucrărilor de licență, de masterat, de doctorat",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează prevenirea abaterilor, educația etică și îndrumarea pentru consiliere și sesizare; aceste forme de sprijin sunt deja obligatorii și nu reprezintă noutăți ale proiectului.",
+      "article": "art. I, art. 18 lit. d)-f)",
+      "quote": "îndrumări pentru solicitarea de consiliere și/sau sesizare a unui comportament neetic, principii privind gestionarea riscurilor etice, respectiv metode de instruire și ajutorare a membrilor comunității universitare",
+      "lawQuote": "îndrumări pentru solicitarea de consiliere și/sau sesizare a unui comportament neetic, principii privind gestionarea riscurilor etice, respectiv metode de instruire și ajutorare a membrilor comunității universitare",
+      "weight": 2
+    },
+    {
+      "text": "Obligă Guvernul să actualizeze Codul-cadru, oferind un instrument expres pentru adaptarea regulilor generale la analizarea sesizărilor anonime și la protecția victimelor.",
+      "article": "art. II",
+      "quote": "Guvernul României adoptă normele de aplicare a prezentei legi și actualizează Codul- cadru de etică și deontologie universitară, prin hotărâre.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Detaliază categoriile de victime protejate, dar nu stabilește măsuri minime comune, precum confidențialitatea, evitarea contactului sau protecția împotriva represaliilor; sprijinul poate varia mult între universități.",
+      "article": "art. I, art. 18 lit. h)",
+      "quote": "mecanisme de protecție a victimelor, în special pentru victimele cazurilor",
+      "lawQuote": "stabilirea unor mecanisme de raportare și de protecție a victimelor.",
+      "weight": 2
+    },
+    {
+      "text": "Termenul de 30 de zile pentru hotărâre este foarte strâns față de procedura obișnuită din Legea nr. 52/2003; fără pregătire prealabilă, poate duce la întârzierea normelor sau presiuni pentru scurtarea consultării.",
+      "article": "art. II",
+      "quote": "În termen de 30 de zile de publicarea prezentei legi în Monitorul Oficial al României, Partea I, Guvernul României adoptă normele de aplicare",
+      "weight": 2
+    },
+    {
+      "text": "Nu fixează termene pentru adaptarea codurilor și cartelor universitare ori a regulamentului comisiilor de etică; obligațiile se aplică de la intrarea în vigoare, dar procedurile pot rămâne necorelate.",
+      "article": "art. II, în legătură cu art. I, art. 18 lit. g)-h)",
+      "quote": "Guvernul României adoptă normele de aplicare a prezentei legi și actualizează Codul- cadru de etică și deontologie universitară, prin hotărâre.",
+      "weight": 2
+    },
+    {
+      "text": "Formele greșite „instituibile”, „instituiților”, „incompatibilității” și expresia „de publicarea” afectează precizia redactării; sunt necesare corecturi materiale, fără schimbarea regulilor.",
+      "article": "art. I, art. 18 partea introductivă și lit. a)-b); art. II",
+      "quote": "În termen de 30 de zile de publicarea prezentei legi",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Completați art. I, art. 18 lit. h) cu măsuri minime de protecție și art. II cu termene realiste și corelate pentru Guvern, minister și universități, corectând erorile materiale; rămâne riscul aplicării slabe în practică.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

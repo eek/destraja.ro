@@ -1,85 +1,79 @@
 {
   "slug": "plx-415-2026",
   "billId": "PL-x 415/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-11T11:09:20.539Z",
-  "inputHash": "bc5c197968fd",
-  "riskScore": 2.7,
-  "summary": "O măsură bună care elimină adaosurile de schimb valutar din facturile telecom, dar redactată imprecis și fără reguli tranzitorii pentru abonamentele în derulare.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:52:11.775Z",
+  "inputHash": "1bc891349525",
+  "riskScore": 3,
+  "input": {
+    "textChars": 2584,
+    "memoChars": 9199,
+    "baseline": {
+      "file": "data/baseline/plx-415-2026.json",
+      "key": "943ccaf57cf0076f",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru clienți, dar cu neclarități tehnice de redactare și aplicare.",
   "good": [
     {
-      "text": "Obligă operatorii telecom cu prețuri în valută să factureze în lei strict la cursul BNR, eliminând costurile ascunse din cursurile băncilor comerciale.",
-      "article": "art. unic pct. 2 (art. 84¹)",
+      "text": "Obligă operatorii telecom cu tarife în valută să factureze în lei, la cursul oficial BNR, fără marje, adaosuri sau comisioane; elimină practica actuală a cursurilor bancare mai mari decât cursul BNR.",
+      "article": "art. unic pct. 2 (art. 84^1)",
       "quote": "au obligația de a emite facturile în lei, la cursul de schimb valutar comunicat de Banca Națională a României pentru ziua lucrătoare precedentă datei emiterii facturii, publicat la ora 13:00, fără aplicarea de marje, adaosuri sau comisioane suplimentare.",
       "weight": 3
     },
     {
-      "text": "Obligă furnizorii să informeze clienții înainte de semnarea contractului că facturarea se va face la cursul BNR fără adaosuri, facilitând compararea ofertelor.",
-      "article": "art. unic pct. 1 (art. 50³ alin. (7))",
-      "quote": "au obligația să informeze utilizatorii finali, anterior încheierii contractului, că facturile vor fi emise în lei, la cursul de schimb valutar comunicat de Banca Națională a României",
+      "text": "Impune operatorilor să informeze clienții, înainte de semnarea contractului, că facturarea se face în lei la cursul BNR fără adaosuri; încălcarea intră automat sub sancțiunea deja existentă la art. 142 pct. 17^4.",
+      "article": "art. unic pct. 1 (art. 50^3 alin. (7))",
+      "quote": "au obligația să informeze utilizatorii finali, anterior încheierii contractului, că facturile vor fi emise în lei, la cursul de schimb valutar comunicat de Banca Națională a României pentru ziua lucrătoare precedentă datei emiterii facturii",
+      "lawQuote": "17^4. nerespectarea obligației de informare precontractuală prevăzute la art. 50^3;",
       "weight": 2
     },
     {
-      "text": "Introduce sancțiuni contravenționale și dă dreptul ANCOM să controleze și să amendeze operatorii care nu aplică cursul oficial BNR la facturare.",
-      "article": "art. unic pct. 3 și 4 (art. 142 pct. 46² și art. 144 alin. (1))",
+      "text": "Transformă nerespectarea cursului BNR în contravenție constatată de inspectorii ANCOM, sancționată de președintele ANCOM potrivit legii în vigoare, astfel încât obligația să nu rămână doar pe hârtie.",
+      "article": "art. unic pct. 3 și 4 (art. 142 pct. 46^2, art. 144 alin. (1))",
       "quote": "nerespectarea obligației de a emite facturile în lei, la cursul de schimb valutar al Băncii Naționale a României comunicat în ziua lucrătoare precedentă emiterii facturii, la ora 13:00, prevăzută la art.84¹;",
+      "lawQuote": "(2) Sancțiunea pentru contravențiile prevăzute la alin. (1) se aplică, prin rezoluție scrisă, de către președintele ANCOM.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Formularea „care încheie contracte” și lipsa normelor tranzitorii permit operatorilor să aplice cursul BNR doar contractelor noi, lăsând abonații vechi pe cursul comercial.",
-      "article": "art. unic pct. 2 (art. 84¹)",
+      "text": "Nu prevede termen de adaptare și nici norme tranzitorii: intră în vigoare în 3 zile și lasă neclar dacă regula vizează doar contractele noi („care încheie contracte”) sau și facturile viitoare ale contractelor în derulare.",
+      "article": "art. unic pct. 2 (art. 84^1)",
       "quote": "Furnizorii de rețele sau de servicii de comunicații electronice destinate publicului care încheie contracte al căror preț este exprimat în euro sau în altă monedă străină au obligația de a emite facturile în lei",
       "weight": 2
     },
     {
-      "text": "Obligă facturarea în lei pentru orice client, interzicând firmelor sau clienților străini să primească și să achite factura direct în valută, deși Codul fiscal permite asta.",
-      "article": "art. unic pct. 2 (art. 84¹)",
-      "quote": "contracte al căror preț este exprimat în euro sau în altă monedă străină au obligația de a emite facturile în lei, la cursul de schimb valutar comunicat de Banca Națională a României",
-      "weight": 2
-    },
-    {
-      "text": "Nu prevede un termen de tranziție, intrând în vigoare la 3 zile de la publicare, timp insuficient pentru adaptarea sistemelor informatice de facturare ale operatorilor.",
-      "article": "ansamblul proiectului",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Fixează rigid în lege „ora 13:00” pentru publicarea cursului BNR; dacă banca centrală schimbă ora ori are o întârziere tehnică, norma devine inaplicabilă.",
-      "article": "art. unic pct. 1, 2 și 3",
-      "quote": "la cursul de schimb valutar comunicat de Banca Națională a României pentru ziua lucrătoare precedentă datei emiterii facturii, publicat la ora 13:00",
-      "weight": 1
-    },
-    {
-      "text": "Descrie neunitar cursul BNR între obligație („pentru ziua lucrătoare precedentă”) și sancțiune („în ziua lucrătoare precedentă”) și nu reia expres în contravenție interdicția marjelor.",
-      "article": "art. unic pct. 2 și 3",
+      "text": "Contravenția descrie cursul altfel decât obligația („comunicat în” vs. „pentru” ziua precedentă) și nu reia interdicția marjelor și comisioanelor, oferind un motiv facil de contestare a amenzilor ANCOM în instanță.",
+      "article": "art. unic pct. 2 și 3 (art. 84^1, art. 142 pct. 46^2)",
       "quote": "la cursul de schimb valutar al Băncii Naționale a României comunicat în ziua lucrătoare precedentă emiterii facturii, la ora 13:00, prevăzută la art.84¹;",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Interdicția de a aplica „marje, adaosuri sau comisioane suplimentare” nu precizează expres că vizează strict conversia valutară, lăsând loc de interpretări.",
-      "article": "art. unic pct. 1 și 2",
-      "quote": "publicat la ora 13:00, fără aplicarea de marje, adaosuri sau comisioane suplimentare.",
+      "text": "Aplică regula tuturor utilizatorilor finali, fără excepție pentru contractele negociate cu firme mari (spre deosebire de restul art. 50^3) și nu spune ce curs se folosește pentru valute străine pe care BNR nu le cotează zilnic.",
+      "article": "art. unic pct. 1 și 2 (art. 50^3 alin. (7), art. 84^1)",
+      "quote": "În cazul contractelor al căror preț este exprimat în euro sau în altă monedă străină, furnizorii de rețele ori servicii de comunicații electronice destinate publicului au obligația să informeze utilizatorii finali",
+      "lawQuote": "(1) Înainte ca un contract sau orice ofertă similară să producă efecte obligatorii asupra utilizatorului final microîntreprindere, întreprindere mică sau organizație nonprofit, furnizorii de servicii de comunicații electronice destinate publicului trebuie să îi furnizeze acestuia informații privind:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Clarificarea aplicării regulii la conversia în lei și pentru contractele în derulare, adăugarea unui termen de tranziție pentru adaptarea sistemelor de facturare și unificarea redactării fără menționarea orei 13:00.",
+    "text": "Adăugarea unui termen clar de intrare în vigoare care să precizeze regimul contractelor aflate în derulare și armonizarea formulării contravenției de la art. 142 pct. 46^2 cu obligația din art. 84^1 (inclusiv interdicția marjelor).",
     "removes": [
       0,
-      1,
-      2,
-      3,
-      4,
-      5
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

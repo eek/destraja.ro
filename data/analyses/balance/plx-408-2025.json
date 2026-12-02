@@ -1,0 +1,68 @@
+{
+  "slug": "plx-408-2025",
+  "billId": "Pl-x 408/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:26:23.756Z",
+  "inputHash": "51e0a6b78c92",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 868,
+    "memoChars": 11332,
+    "baseline": {
+      "file": "data/baseline/plx-408-2025.json",
+      "key": "fade8fe4dc76a624",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O protecție utilă pentru debitori, care necesită limite mai clare pentru contestarea tardivă, precizarea aplicării în timp și corectarea fundamentării.",
+  "good": [
+    {
+      "text": "Permite contestarea executării pentru prescripție și după termenul obișnuit de 15 zile, până la încheierea executării, protejând debitorii care au pierdut termenul scurt.",
+      "article": "art. unic pct. 1 – art. 715 alin. (6)",
+      "quote": "Contestația privind prescripția dreptului de a obține executarea silită poate fi\n\nintrodusă în tot cursul executării silite.",
+      "lawQuote": "Dacă prin lege nu se prevede altfel, contestația privitoare la executarea silită propriu-zisă se poate face în termen de 15 zile",
+      "weight": 3
+    }
+  ],
+  "bad": [
+    {
+      "text": "Permite păstrarea apărării pentru un moment avansat al executării, inclusiv înaintea licitației, sporind incertitudinea, costurile și posibilitatea cererilor tactice de suspendare; suspendarea nu este automată.",
+      "article": "art. unic pct. 1 – art. 715 alin. (6)",
+      "quote": "Contestația privind prescripția dreptului de a obține executarea silită poate fi\n\nintrodusă în tot cursul executării silite.",
+      "lawQuote": "Dacă prin lege nu se prevede altfel, contestația privitoare la executarea silită propriu-zisă se poate face în termen de 15 zile",
+      "weight": 2
+    },
+    {
+      "text": "Nu prevede aplicarea la executările deja începute. Potrivit regulilor generale privind aplicarea legii în timp, acestea rămân sub legea veche, fără protecția suplimentară urmărită.",
+      "article": "art. unic – lipsa dispozițiilor tranzitorii",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Fundamentarea prezintă contradictoriu Decizia ÎCCJ nr. 9/2022 ca RIL și hotărâre prealabilă și descrie termenul actual ca aplicat prin analogie, deși legea reglementează expres contestarea executării însăși.",
+      "article": "Expunerea de motive, secțiunile II, III, VI și Concluzii",
+      "quote": null,
+      "lawQuote": "debitorul care contestă executarea însăși a primit încheierea de încuviințare a executării sau somația",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți alin. (6) cu un termen suplimentar rezonabil pentru prescripția existentă la începutul executării, păstrând posibilitatea invocării celei intervenite ulterior, precizați aplicarea în timp și corectați fundamentarea; rămâne riscul obișnuit al contestațiilor neîntemeiate, fără eliminarea garanțiilor terților sau a interdicției rejudecării.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

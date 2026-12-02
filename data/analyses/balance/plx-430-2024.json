@@ -1,0 +1,91 @@
+{
+  "slug": "plx-430-2024",
+  "billId": "PL-x 430/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:38:33.827Z",
+  "inputHash": "8e2e5c0204ec",
+  "riskScore": 5,
+  "input": {
+    "textChars": 6605,
+    "memoChars": 12306,
+    "baseline": "no-acts"
+  },
+  "summary": "Scop legitim de eliminare a inechităților salariale din MTI, dar implementat printr-un cec în alb dat ministrului, fără plafoane în lege, fără limita hotărârilor definitive și fără fișă financiară.",
+  "good": [
+    {
+      "text": "Restrânge măsura la aparatul central al Ministerului Transporturilor și doar la discrepanțele existente la intrarea în vigoare, prevenind extinderea automată la instituțiile subordonate sau la litigii viitoare.",
+      "article": "art. unic alin. (1) din OUG",
+      "quote": "se elimină inechitățile, discriminările și/sau discrepanțele de ordin salarial existente la data intrării în vigoare a prezentei ordonanțe de urgență din cadrul aparatului central al Ministerului Transporturilor și Infrastructurii",
+      "weight": 2
+    },
+    {
+      "text": "Stabilește un termen scurt de 30 de zile pentru elaborarea metodologiei de aliniere salarială pe baza hotărârilor judecătorești, cu scopul de a opri valul de procese, dobânzi și cheltuieli de executare din buget.",
+      "article": "art. unic alin. (2) din OUG",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei ordonanțe de urgență, se aprobă prin ordin al ministrului transporturilor și infrastructurii, metodologia și criteriile care stau la baza stabilirii drepturilor salariale",
+      "weight": 2
+    },
+    {
+      "text": "Actul normativ este scurt și nu ascunde modificări în alte domenii: legea aprobă ordonanța fără amendamente, iar ordonanța conține doar două alineate, fără abrogări sau derogări ascunse.",
+      "article": "art. unic din proiectul de lege",
+      "quote": "Se aprobă Ordonanța de urgență a Guvernului nr.57 din 6 iunie 2024 pentru stabilirea unor măsuri referitoare la salarizarea personalului din cadrul Ministerului Transporturilor și Infrastructurii",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Derogă de la Legea salarizării și lasă integral la mâna ministrului, printr-un simplu ordin, criteriile și nivelul salariilor, fără plafon sau formule în lege, încălcând principiul că salariile bugetare se stabilesc prin lege.",
+      "article": "art. unic alin. (1)–(2) din OUG",
+      "quote": "se aprobă prin ordin al ministrului transporturilor și infrastructurii, metodologia și criteriile care stau la baza stabilirii drepturilor salariale luând în considerare hotărârile judecătorești potrivit prevederilor alin. (1)",
+      "weight": 3
+    },
+    {
+      "text": "Omite cuvântul «definitive» când trimite la punerea în executare a hotărârilor judecătorești; în litigiile de muncă, sentințele din primă instanță sunt executorii de drept, putând genera majorări înainte de decizia finală.",
+      "article": "art. unic alin. (1) din OUG",
+      "quote": "se elimină inechitățile, discriminările și/sau discrepanțele de ordin salarial existente la data intrării în vigoare a prezentei ordonanțe de urgență din cadrul aparatului central al Ministerului Transporturilor și Infrastructurii ca urmare a punerii în executare a hotărarilor judecătorești.",
+      "weight": 3
+    },
+    {
+      "text": "Creează cheltuieli permanente (8,34 mil. lei/an) fără fișa financiară obligatorie (declarată fals neaplicabilă la pct. 4.7) și propune acoperirea lor nesigură din economii punctuale la despăgubiri civile.",
+      "article": "Expunerea de motive, Secțiunea 4 (pct. 4.2, 4.4 și 4.7)",
+      "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Expunerea de motive deschide ușa majorărilor «și pe verticală» pentru toate funcțiile (estimând ~15%), peste simpla egalizare din sentințe, dar textul legii nu clarifică acest efect, lăsând loc interpretărilor abuzive.",
+      "article": "art. unic alin. (1)–(2) din OUG; Expunerea de motive, Secțiunea 2.3",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Justifică slab caracterul urgent pentru o OUG (invocând blocarea transportului feroviar și a fondurilor UE) și rezolvă salarial un singur minister, creând noi inechități față de alte instituții și risc de noi procese.",
+      "article": "Preambulul și art. unic din OUG",
+      "quote": "constituie o situație urgentă și extraordinară, a cărei reglementare nu poate fi amânată, pentru a nu genera blocaje în implementarea serviciilor publice de transport feroviar de călători, cu impact asupra gradului de absorbție a fondurilor externe nerambursabile",
+      "weight": 2
+    },
+    {
+      "text": "Expunerea de motive conține contradicții și omisiuni: neagă necesitatea actelor subsecvente (deși alin. 2 cere ordin de ministru), omite analiza socioeconomică și amestecă în totalul pe 2024 costurile acestei OUG cu OUG 53/2024.",
+      "article": "Expunerea de motive, Secțiunile 3, 4.6 și 5.1",
+      "quote": null,
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "La aprobarea prin lege, art. unic alin. (1)–(2) ar trebui amendat pentru a limita egalizarea strict la hotărâri judecătorești definitive, a stabili criteriile și plafonul direct în lege (nu prin ordin de ministru) și a prezenta fișa financiară cu sursă sigură de finanțare.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

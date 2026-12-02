@@ -1,99 +1,103 @@
 {
   "slug": "plx-646-2026",
   "billId": "PL 646/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:28:10.499Z",
-  "inputHash": "6ffcb6fc5e6d",
-  "riskScore": 2.3,
-  "summary": "O lege mică și utilă pentru clienți, cu o scăpare: operatorii independenți de ATM-uri pot rămâne în afara obligației și a amenzii.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:22:03.251Z",
+  "inputHash": "57850dc1541b",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 3262,
+    "memoChars": 8543,
+    "baseline": {
+      "file": "data/baseline/plx-646-2026.json",
+      "key": "51ca274d7491badc",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util pentru clienții bancomatelor, slăbit însă de lacune în sancționarea operatorilor independenți de ATM și a limitelor abuzive.",
   "good": [
     {
-      "text": "ATM-ul trebuie să te lase să scrii exact suma pe care o vrei. Butoanele cu sume fixe pot rămâne, dar nu pot fi singura variantă, deci nu mai ești forțat să scoți mai mult.",
+      "text": "Obligă bancomatele să afișeze opțiunea de a introduce exact suma dorită, fără ca butoanele cu sume prestabilite să poată înlocui această opțiune; oamenii nu mai sunt forțați să scoată mai mulți bani decât au nevoie.",
       "article": "art. I pct. 1 (art. 221¹ alin. (1) și (3))",
       "quote": "au obligația de a pune la dispoziția utilizatorilor, prin interfața acestora, opțiunea introducerii unei sume personalizate pentru retragerea de numerar",
       "weight": 3
     },
     {
-      "text": "Regula se aplică și clienților altor bănci, oricare ar fi emitentul cardului, rețeaua (Visa, Mastercard) sau moneda. Se termină cu situația în care doar clienții băncii proprii pot alege suma.",
+      "text": "Asigură acces egal la retragerea unei sume personalizate pentru toți clienții băncilor și prestatorilor care activează în România, indiferent cine a emis cardul, ce schemă de plată folosește sau în ce monedă este contul.",
       "article": "art. I pct. 1 (art. 221¹ alin. (2))",
-      "quote": "indiferent de emitentul cardului, de schema de card utilizată sau de moneda contului ori a retragerii",
-      "weight": 3
-    },
-    {
-      "text": "Băncile nu sunt obligate la imposibil: suma trebuie să poată fi dată cu banii și bancnotele existente în aparat. Asta face regula realistă și ușor de respectat.",
-      "article": "art. I pct. 1 (art. 221¹ alin. (4))",
-      "quote": "se aplică în limitele disponibilului existent în automatul bancar și ale structurii bancnotelor disponibile",
+      "quote": "se aplică în beneficiul tuturor utilizatorilor cardurilor emise de prestatori de servicii de plată care desfășoară activitate pe territoriul României",
       "weight": 2
     },
     {
-      "text": "Limitele tehnice sau de securitate invocate de bancă trebuie să fie obiective, proporționale și aceleași pentru toți clienții aflați în aceeași situație, ceea ce limitează abuzurile.",
+      "text": "Ține cont de numerarul și bancnotele din aparat, dar cere ca limitele tehnice și de securitate să fie obiective, nediscriminatorii și aplicate identic tuturor, prevenind blocarea mascată a cardurilor altor bănci.",
       "article": "art. I pct. 1 (art. 221¹ alin. (4))",
-      "quote": "aceste din urmă limite trebuie să fie obiective, nediscriminatorii, proporționale și aplicate în mod identic utilizatorilor aflați în situații comparabile",
+      "quote": "aceste din urmă limite trebuie să fie obiective, nediscriminatorii, proporționale și aplicate în mod identic utilizatorilor aflați în situații comparabile.",
       "weight": 2
     },
     {
-      "text": "Încălcarea obligației devine contravenție, cu amendă de 50.000–100.000 lei pentru bănci și instituțiile de plată, așa că regula nu rămâne doar pe hârtie.",
+      "text": "Extinde amenda contravențională deja existentă în lege (50.000–100.000 lei) și la încălcarea obligației de a oferi sumă personalizată, fără a introduce sancțiuni noi pentru clienți și fără a elimina contravențiile actuale.",
       "article": "art. I pct. 2 (art. 230)",
-      "quote": "art.221¹ alin.(1) și (2) în situația în care sunt afectate sau pot fi afectate interesele consumatorilor, și se sancționează cu amendă de la 50.000 lei la 100.000 lei",
+      "quote": "art.212 alin.(1) și art.221¹ alin.(1) și (2) în situația în care sunt afectate sau pot fi afectate interesele consumatorilor, și se sancționează cu amendă de la 50.000 lei la 100.000 lei.",
+      "lawQuote": "art. 212 alin. (1), în situația în care sunt afectate sau pot fi afectate interesele consumatorilor, și se sancționează cu amendă de la 50.000 lei la 100.000 lei.",
       "weight": 2
     },
     {
-      "text": "Legea intră în vigoare după 120 de zile, ceea ce lasă operatorilor timp să actualizeze programele ATM-urilor.",
+      "text": "Acordă 120 de zile de la publicare pentru actualizarea programelor de pe bancomate, un termen rezonabil pentru operatori, iar măsura nu implică cheltuieli din bugetul public.",
       "article": "art. II",
-      "quote": "Prezenta lege intră în vigoare în termen de 120 de zile de la data publicării în Monitorul Oficial al României, Partea I",
+      "quote": "Prezenta lege intră în vigoare în termen de 120 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Amenda se aplică doar prestatorilor de la art. 2 (bănci, instituții de plată). Operatorii independenți de ATM-uri, pomeniți în noul articol, pot încălca regula fără să fie amendați.",
-      "article": "art. I pct. 2 (art. 230)",
-      "quote": "Constituie contravenție încălcarea de către prestatorii de servicii de plată prevăzuți la art. 2 a dispozițiilor art. 4 alin. (4)",
+      "text": "Amenda din art. 230 vizează, ca în legea actuală, doar prestatorii de la art. 2, iar art. 221¹ alin. (1) e formulat neclar; operatorii independenți de ATM (art. 4 alin. (1) lit. p)) pot evita astfel obligația și amenda.",
+      "article": "art. I pct. 1 (art. 221¹ alin. (1)) și pct. 2 (art. 230)",
+      "quote": "indiferent dacă terminalul este operat direct de prestatorul emitent al cardului sau de un furnizor de servicii de retragere de numerar prin ATM în sensul art.4 alin.(1) lit.p).",
+      "lawQuote": "Constituie contravenții încălcarea de către prestatorii de servicii de plată prevăzuți la art. 2 a dispozițiilor art. 4 alin. (4)",
       "weight": 3
     },
     {
-      "text": "Obligația e pusă pe „prestatorii de servicii de plată”, dar textul pomenește și operatorii independenți de ATM, pe care legea îi exclude din domeniul ei. Nu e clar dacă ei sunt obligați.",
-      "article": "art. I pct. 1 (art. 221¹ alin. (1))",
-      "quote": "indiferent dacă terminalul este operat direct de prestatorul emitent al cardului sau de un furnizor de servicii de retragere de numerar prin ATM în sensul art.4 alin.(1) lit.p)",
-      "weight": 2
-    },
-    {
-      "text": "Cardurile băncilor străine care nu activează în România (turiști, unii români din diaspora) nu sunt protejate: pentru ele ATM-ul poate oferi în continuare doar sume fixe.",
-      "article": "art. I pct. 1 (art. 221¹ alin. (2))",
-      "quote": "cardurilor emise de prestatori de servicii de plată care desfășoară activitate pe territoriul României",
-      "weight": 2
-    },
-    {
-      "text": "„Limitele tehnice” nu sunt definite: un operator poate invoca un program vechi, iar „situații comparabile” îi permite să susțină că un card al altei bănci nu e în aceeași situație.",
-      "article": "art. I pct. 1 (art. 221¹ alin. (4))",
-      "quote": "precum și ale limitelor tehnice și de securitate aplicabile operațiunii",
-      "weight": 2
-    },
-    {
-      "text": "Amenda se aplică doar când sunt afectați consumatorii. Dacă operatorul refuză suma personalizată pe cardurile firmelor, nu există sancțiune.",
+      "text": "Art. 230 sancționează doar alin. (1) și (2) ale art. 221¹, omițând alin. (3) și (4); operatorii pot ocoli regula impunând «limite tehnice sau de securitate» discriminatorii ori neproporționale fără să riște amenda.",
       "article": "art. I pct. 2 (art. 230)",
-      "quote": "în situația în care sunt afectate sau pot fi afectate interesele consumatorilor",
+      "quote": "art.211 alin.(1), art.212 alin.(1) și art.221¹ alin.(1) și (2) în situația în care sunt afectate sau pot fi afectate interesele consumatorilor",
+      "weight": 2
+    },
+    {
+      "text": "Dreptul la sumă personalizată acoperă doar cardurile prestatorilor care activează în România; turiștii și românii din străinătate cu carduri ale altor bănci pot fi în continuare forțați să retragă sume fixe mari.",
+      "article": "art. I pct. 1 (art. 221¹ alin. (2))",
+      "quote": "cardurilor emise de prestatori de servicii de plată care desfășoară activitate pe territoriul României, fie în temeiul autorizării acordate de Banca Națională a României",
+      "weight": 2
+    },
+    {
+      "text": "Deși noua obligație privește toți utilizatorii, amenda din art. 230 rămâne limitată, ca în legea actuală, la afectarea intereselor consumatorilor, lăsând cardurile firmelor fără protecție contravențională.",
+      "article": "art. I pct. 2 (art. 230)",
+      "quote": "în situația în care sunt afectate sau pot fi afectate interesele consumatorilor, și se sancționează cu amendă de la 50.000 lei la 100.000 lei.",
+      "lawQuote": "în situația în care sunt afectate sau pot fi afectate interesele consumatorilor, și se sancționează cu amendă de la 50.000 lei la 100.000 lei.",
       "weight": 1
     },
     {
-      "text": "Greșeală de redactare: „territoriul” în loc de „teritoriul”. Nu schimbă sensul, dar trebuie corectată.",
-      "article": "art. I pct. 1 (art. 221¹ alin. (2))",
-      "quote": "pe territoriul României, fie în temeiul autorizării acordate de Banca Națională a României, fie în temeiul dreptului de stabilire",
+      "text": "Textul are erori de redactare: alin. (1) amestecă operatorul ATM cu emitentul cardului, iar alin. (2) conține greșeala de ortografie «territoriul», ceea ce poate genera discuții inutile la aplicare.",
+      "article": "art. I pct. 1 (art. 221¹ alin. (1) și (2))",
+      "quote": "care desfășoară activitate pe territoriul României, fie în temeiul autorizării acordate de Banca Națională a României, fie în temeiul dreptului de stabilire",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. 221¹ alin. (1) și art. 230 ar trebui să numească expres și operatorii independenți de ATM de la art. 4 alin. (1) lit. p), ca obligația și amenda să li se aplice și lor.",
+    "text": "Includerea expresă a operatorilor independenți de ATM (art. 4 alin. (1) lit. p)) în subiectul art. 221¹ alin. (1) și art. 230, alături de sancționarea încălcării art. 221¹ alin. (3) și (4), ar închide principalele portițe de ocolire.",
     "removes": [
       0,
       1
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

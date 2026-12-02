@@ -1,55 +1,67 @@
 {
   "slug": "plx-726-2026",
   "billId": "PL-x 726/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:31:15.648Z",
-  "inputHash": "236f86474c35",
-  "riskScore": 3.3,
-  "summary": "Un scop echitabil pentru pensionarii militari de bună-credință, dar redactat neglijent, fără normă tranzitorie și fără calculul impactului bugetar.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:04:17.097Z",
+  "inputHash": "559b0bd48c63",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1316,
+    "memoChars": 7077,
+    "baseline": {
+      "file": "data/baseline/plx-726-2026.json",
+      "key": "dfb564fbbc033218",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop echitabil pentru pensionarii militari de bună-credință, dar redactat grăbit, fără impact bugetar și fără norma tranzitorie promisă.",
   "good": [
     {
-      "text": "Scutește și pensionarii militari de bună-credință de returnarea sumelor plătite în plus din eroarea statului, la fel ca în sistemul public.",
-      "article": "art. unic (art. 1)",
-      "quote": "debitele constituite sau care urmează a fi constituite în sarcina beneficiarilor din sistemul public de pensii/sistemul de pensii militare de stat, reprezentând sume încasate necuvenit",
+      "text": "Extinde scutirea de la plata debitelor din erori ale statului de la pensionarii civili (Legea 360/2023) și la pensionarii militari (Legea 223/2015), asigurând tratament egal pentru beneficiarii de bună-credință.",
+      "article": "art. unic",
+      "quote": "debitele constituite sau care urmează a fi constituite în sarcina beneficiarilor din sistemul public de pensii/sistemul de pensii militare de stat, reprezentând sume încasate necuvenit cu titlu de pensie",
+      "lawQuote": "debitele constituite sau care urmează a fi constituite în sarcina beneficiarilor sistemului public de pensii, reprezentând sume încasate necuvenit cu titlu de pensie",
       "weight": 3
     },
     {
-      "text": "Actualizează legea veche cu trimiterea la noua lege a pensiilor publice, astfel încât scutirea de datorii să rămână aplicabilă fără blocaje.",
-      "article": "art. unic (art. 1)",
-      "quote": "Prin derogare de la prevederile Legii nr. 360/2023 privind sistemul public de pensii, cu modificările și completările ulterioare",
+      "text": "Păstrează nemodificată regula din Legea nr. 125/2014 potrivit căreia banii încasați necuvenit din vina beneficiarului (acte false, date nereale) rămân recuperabili, evitând iertarea fraudelor.",
+      "article": "art. unic",
+      "quote": null,
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Renunță la recuperarea datoriilor militare prezente și viitoare fără fișă financiară și fără nicio estimare a banilor pierduți de buget.",
-      "article": "art. unic (art. 1)",
-      "quote": "debitele constituite sau care urmează a fi constituite în sarcina beneficiarilor din sistemul public de pensii/sistemul de pensii militare de stat",
+      "text": "Lipsește fișa financiară pentru renunțarea la creanțe din bugetul de stat, iar ștergerea permanentă și a debitelor viitoare elimină presiunea de a corecta și sancționa erorile de calcul ale funcționarilor.",
+      "article": "art. unic",
+      "quote": "debitele constituite sau care urmează a fi constituite în sarcina beneficiarilor din sistemul public de pensii/sistemul de pensii militare de stat, reprezentând sume încasate necuvenit",
       "weight": 3
     },
     {
-      "text": "Lipsește norma tranzitorie promisă în motivare, lăsând neclară soarta datoriilor militare deja stabilite și aflate în curs de recuperare.",
+      "text": "Expunerea de motive anunță o normă tranzitorie pentru datoriile militare vechi nerecuperate, dar textul proiectului nu conține nicio dispoziție tranzitorie, lăsând neclar regimul sumelor aflate în curs de recuperare.",
       "article": "art. unic",
-      "quote": null,
+      "quote": "debitele constituite sau care urmează a fi constituite în sarcina beneficiarilor din sistemul public de pensii/sistemul de pensii militare de stat",
       "weight": 2
     },
     {
-      "text": "Folosește bara oblică între sisteme și derogă în bloc de la două legi întregi, nu de la articolele de recuperare, permițând interpretări.",
-      "article": "art. unic (art. 1)",
-      "quote": "Prin derogare de la prevederile Legii nr. 360/2023 privind sistemul public de pensii, cu modificările și completările ulterioare și ale Legii nr. 223/2015",
+      "text": "Derogă generic de la întreaga Lege nr. 223/2015, fără a indica articolul exact (art. 114) și fără a corela restul Legii nr. 125/2014 pentru casele sectoriale militare, creând risc de interpretări neunitare.",
+      "article": "art. unic",
+      "quote": "Prin derogare de la prevederile Legii nr. 360/2023 privind sistemul public de pensii, cu modificările și completările ulterioare și ale Legii nr. 223/2015 privind pensiile militare de stat",
+      "lawQuote": "Prin derogare de la prevederile Legii nr. 360/2023 privind sistemul public de pensii",
       "weight": 2
     },
     {
-      "text": "Are greșeli de redactare: titlul scrie «protecție social» și «completarea», iar textul spune «se modifică și se completează» și repetă «art. 1».",
+      "text": "Redactare neglijentă: titlul citează greșit Legea nr. 125/2014 (inclusiv „protecție social”), partea dispozitivă repetă „Articolul 1 ... art. 1” și folosește bara oblică („/”) în locul unei formulări juridice clare.",
       "article": "titlu și art. unic",
-      "quote": "pentru completarea Legii nr. 125/2014 privind scutirea de la plată a unor debite provenite din pensii și pentru stabilirea unor măsuri de protecție social, cu modificările și completările ulterioare",
+      "quote": "Articolul 1 din Legea nr. 125/2014 privind scutirea de la plată a unor debite provenite din pensii, cu modificările și completările ulterioare, publicată în Monitorul Oficial nr. 700 din 24 septembrie 2014, art. 1 se modifică și se completează",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Trebuie adăugate fișa financiară și norma tranzitorie promisă, iar titlul și articolul unic trebuie rescrise clar, fără erori de redactare, bara oblică și derogarea în bloc.",
+    "text": "Trebuie întocmită fișa financiară cu impactul bugetar, introdusă norma tranzitorie promisă pentru debitele în curs de recuperare, precizată derogarea exactă de la art. 114 din Legea nr. 223/2015 și corectate erorile de redactare.",
     "removes": [
       0,
       1,
@@ -57,10 +69,12 @@
       3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
     "checked": 5,
-    "verified": 5
+    "verified": 5,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

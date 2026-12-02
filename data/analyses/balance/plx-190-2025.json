@@ -1,0 +1,98 @@
+{
+  "slug": "plx-190-2025",
+  "billId": "PL-x 190/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:19:34.279Z",
+  "inputHash": "1bf692856eed",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 1398,
+    "memoChars": 4508,
+    "baseline": {
+      "file": "data/baseline/plx-190-2025.json",
+      "key": "98f6260db76be0c2",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O flexibilizare utilă pentru proiectele multianuale, cu riscuri privind recuperarea banilor și aplicarea la contractele în curs, care pot fi corectate fără abandonarea proiectului.",
+  "good": [
+    {
+      "text": "Extinde termenul contractual de justificare la toate finanțările, inclusiv POS Transport; proiectele multianuale pot continua fără restituirea avansului doar pentru că se încheie anul.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "nejustificate prin bunuri livrate, lucrări executate și servicii prestate până la termenul stabilit pentru plata finală conform contractelor încheiate",
+      "lawQuote": "până la sfârșitul anului, în condițiile prevederilor contractuale, vor fi recuperate de către instituțiile publice care au acordat avansurile",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează recuperarea sumelor nejustificate și prevede expres majorările pentru toate sursele; acestea existau deja la alin. (9²) și (10), deci nu sunt o sancțiune complet nouă.",
+      "article": "art. unic pct. 1",
+      "quote": "vor fi recuperate de către instituțiile publice care au acordat avansurile și se vor restitui bugetului din care au fost avansate, cu perceperea majorărilor de întârziere existente pentru veniturile bugetare",
+      "lawQuote": "recuperarea sumelor de către instituția publică se face cu perceperea majorărilor de întârziere la nivelul celor existente pentru veniturile bugetare",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează respectarea condițiilor finanțatorului și o extinde la toate sursele; termenul contractual nu permite ignorarea cerințelor din actele de finanțare.",
+      "article": "art. unic pct. 1",
+      "quote": "cu respectarea eventualelor prevederi specifice din memorandumuri/acorduri/contracte/decizii/ordine de finanțare",
+      "lawQuote": "cu respectarea eventualelor prevederi specifice din memorandumuri/acorduri/contracte/decizii/ordine de finanțare",
+      "weight": 2
+    },
+    {
+      "text": "Nu mărește plafoanele: rămân 30% în general și 40% pentru PNRR; documentele justificative și controalele financiare prevăzute de lege rămân obligatorii.",
+      "article": "art. unic pct. 1, raportat la art. 54 alin. (5), (6), (8) și art. III din Legea ",
+      "quote": null,
+      "lawQuote": "Pentru anumite categorii de cheltuieli se pot efectua plăți în avans de până la 30%, în condițiile dispozițiilor legale.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Banii pot rămâne la contractant până la plata finală, inclusiv dacă termenul se prelungește; articolul nu adaugă justificări intermediare sau garanții suplimentare pentru expunerea mai lungă a bugetului.",
+      "article": "art. unic pct. 1",
+      "quote": "până la termenul stabilit pentru plata finală conform contractelor încheiate",
+      "lawQuote": "până la sfârșitul anului, în condițiile prevederilor contractuale, vor fi recuperate de către instituțiile publice care au acordat avansurile",
+      "weight": 3
+    },
+    {
+      "text": "Nu stabilește cum se aplică noul termen avansurilor deja acordate și contractelor care cer restituirea la 31 decembrie; instituțiile și contractanții pot disputa obligațiile din contractele în curs.",
+      "article": "art. unic — lipsa dispozițiilor tranzitorii",
+      "quote": null,
+      "lawQuote": "până la sfârșitul anului, în condițiile prevederilor contractuale, vor fi recuperate de către instituțiile publice care au acordat avansurile",
+      "weight": 2
+    },
+    {
+      "text": "Pentru POS Mediu dispare obligația stabilirii prin hotărâre a Guvernului a proiectelor și condițiilor care permit justificarea peste an; se elimină acest filtru suplimentar, deși condițiile finanțatorului rămân.",
+      "article": "art. unic pct. 2 — abrogarea art. 54 alin. (9¹) lit. b)",
+      "quote": null,
+      "lawQuote": "Proiectele și acțiunile, precum și condițiile pentru aplicarea acestor prevederi se stabilesc prin hotărâre a Guvernului.",
+      "weight": 2
+    },
+    {
+      "text": "Mută în alin. (9) majorări deja prevăzute la alin. (9²), dar păstrează suprapunerea cu alin. (10); raportul dintre regulile de recuperare rămâne insuficient clarificat, fără a autoriza majorări duble.",
+      "article": "art. unic pct. 1 și 2, raportat la art. 54 alin. (10)",
+      "quote": "cu perceperea majorărilor de întârziere existente pentru veniturile bugetare",
+      "lawQuote": "recuperarea sumelor de către instituția publică se face cu perceperea majorărilor de întârziere la nivelul celor existente pentru veniturile bugetare",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Completați pct. 1 cu justificarea și deducerea etapizată a avansului, garanții adecvate valabile inclusiv pe durata prelungirilor, reguli tranzitorii și corelarea cu alin. (10), iar la pct. 2 păstrați sau înlocuiți cu criterii legale obiective filtrul pentru POS Mediu; rămâne riscul obișnuit de neexecutare și recuperare dificilă a avansurilor.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 8,
+    "lawVerified": 8
+  }
+}

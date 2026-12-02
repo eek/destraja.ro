@@ -1,7 +1,7 @@
 {
   "slug": "plx-121-2026",
   "billId": "PL-x 121/2026",
-  "updatedAt": "2026-11-30T20:31:58.307Z",
+  "updatedAt": "2026-12-02T12:25:06.395Z",
   "plan": [
     "initiator",
     "senat"
@@ -31,12 +31,12 @@
       "source": "cdep.ro",
       "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "PFA-urile și întreprinderile individuale își pot deduce ochelarii și abonamentele medicale",
-      "summaryTlDr": "Partea din Codul fiscal este o facilitate modestă și în general benignă pentru independenți. Partea care modifică OUG 53/2024 este însă incoerentă juridic: extinde la independenți o „decontare” fără să spună cine plătește și din ce bani.",
+      "plainTitle": "PFA-urile și liber-profesioniștii pot deduce ochelarii, asigurarea medicală privată și abonamentele medicale",
+      "summaryTlDr": "Scopul e corect și bugetul pierde puțin: independenții primesc deduceri pe care salariații le au deja. Art. I e aplicabil, cu câteva imprecizii. Art. II, în schimb, acordă un drept de «decontare» fără să spună cine plătește, deci practic nu se poate aplica.",
       "scores": {
         "agy": 4,
-        "claude": 4,
-        "codex": 3
+        "claude": 3,
+        "codex": 4
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -47,75 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Adoptat tacit de Senat în forma inițială: deducerile pentru ochelari și abonamente medicale, neschimbate",
-      "summary": "Textul nu s-a schimbat: Senatul nu l-a votat, iar proiectul s-a considerat adoptat tacit în forma inițiatorului. Rămân deducerile pentru independenți: ochelari până la 500 lei/an, asigurări și abonamente medicale până la 400 euro/an. Rămân și aceleași neclarități.",
+      "headline": "Senatul a adoptat tacit proiectul, fără nicio modificare de fond față de forma inițiatorului",
+      "summary": "Nu s-a schimbat nimic de fond. Proiectul a fost adoptat tacit de Senat în forma inițială. Diferențele sunt doar de redactare: antetul, formula de adoptare și numerotarea alineatului citită greșit la scanare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Neclar dacă se cer documente justificative și deducerea în anul plății",
+            "text": "Beneficiari limitați la PFA, II și formule vagi; liber-profesioniștii pot fi excluși",
             "major": true,
-            "article": "art. I, alin. (4³)"
+            "article": "art. I (art. 68 alin. 4⁴ Cod fiscal)"
           },
           {
-            "text": "„Alte forme juridice echivalente” e vag: neclar dacă intră avocații, medicii, notarii",
+            "text": "Decontarea pentru independenți nu are plătitor și nici sursă de finanțare",
             "major": true,
-            "article": "art. I, alin. (4⁴)"
+            "article": "art. II (art. V alin. 2¹ OUG 53/2024)"
           },
           {
-            "text": "„/persoană” lasă neclar dacă se pot deduce și cheltuielile membrilor familiei",
+            "text": "Neclar dacă „persoană” înseamnă doar contribuabilul sau și membrii familiei",
             "major": true,
-            "article": "art. I, alin. (4⁵)"
+            "article": "art. I (art. 68 alin. 4⁵ Cod fiscal)"
           },
           {
-            "text": "Decontarea ochelarilor pentru independenți: nu spune cine plătește, din ce buget, cum",
+            "text": "500 lei anual fără recomandare medicală, mai mult decât primesc bugetarii",
             "major": true,
-            "article": "art. II"
+            "article": "art. I (art. 68 alin. 4⁵ Cod fiscal)"
           },
           {
-            "text": "Neclar dacă deducerea și decontarea pentru aceiași ochelari se pot cumula",
-            "major": true,
-            "article": "art. I și art. II"
-          },
-          {
-            "text": "Ochelari fără recomandare medicală, 500 lei anual; salariații primesc o dată, cu examen",
-            "major": true,
-            "article": "art. I, alin. (4⁵)"
-          },
-          {
-            "text": "Nu spune explicit că deducerea cheltuielilor personale e o excepție de la regulă",
+            "text": "Deducerea cheltuielilor personale nu e formulată ca derogare expresă de la regulă",
             "major": false,
-            "article": "art. I, alin. (4³)"
+            "article": "art. I (art. 68 alin. 4³ Cod fiscal)"
           },
           {
-            "text": "Nu se precizează cursul de schimb pentru plafonul de 400 euro",
+            "text": "Neclar dacă se aplică documentele justificative și regula anului plății",
             "major": false,
-            "article": "art. I, alin. (4⁵)"
+            "article": "art. I (art. 68 alin. 4³ Cod fiscal)"
           },
           {
-            "text": "Plafoanele stau lângă cheltuieli deductibile integral, nu la alin. (5)",
+            "text": "Plafonul de 400 euro nu precizează cursul de schimb sau data",
             "major": false,
-            "article": "art. I, alin. (4⁵)"
+            "article": "art. I (art. 68 alin. 4⁵ Cod fiscal)"
+          },
+          {
+            "text": "Câștig real mic: circa 50 lei anual la ochelari, 200 lei la abonamente",
+            "major": false,
+            "article": "art. I (art. 68 alin. 4⁵ Cod fiscal)"
+          },
+          {
+            "text": "Plafoanele sunt așezate printre cheltuielile deductibile integral, nu la alin. (5)",
+            "major": false,
+            "article": "art. I (art. 68 Cod fiscal)"
           }
         ],
         "good": [
           {
-            "text": "Independenții își pot deduce ochelarii, asigurările voluntare și abonamentele medicale",
+            "text": "Independenții își pot deduce ochelarii, asigurările de sănătate și abonamentele medicale",
             "major": true,
-            "article": "art. I, alin. (4³)"
+            "article": "art. I (art. 68 alin. 4³ Cod fiscal)"
           },
           {
-            "text": "Plafoane anuale clare: 500 lei pentru ochelari, 400 euro pentru asigurări",
-            "major": true,
-            "article": "art. I, alin. (4⁵)"
+            "text": "Plafoane anuale clare care limitează costul pentru buget",
+            "major": false,
+            "article": "art. I (art. 68 alin. 4⁵ Cod fiscal)"
           },
           {
-            "text": "Independenții pot primi decontarea ochelarilor de corecție, ca lucrătorii din instituții publice",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Intră în vigoare la 1 ianuarie 2027, la început de an fiscal",
+            "text": "Intrarea în vigoare la 1 ianuarie 2027 lasă timp de pregătire",
             "major": false,
             "article": "art. III"
           }
@@ -132,10 +127,10 @@
       "basis": {
         "a": "e47024a76893e9ec",
         "b": "1f458505b67116f8",
-        "findings": "a0bc33a0c95381d1",
+        "findings": "5ba1b2e4ee31ff7a",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T17:53:33.964Z"
+      "updatedAt": "2026-12-02T12:25:06.395Z"
     }
   ]
 }

@@ -1,106 +1,80 @@
 {
   "slug": "plx-445-2026",
   "billId": "PL-x 445/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:02:54.168Z",
-  "inputHash": "1ec50c7e085b",
-  "riskScore": 2.7,
-  "summary": "O lege bună și proporțională, care limitează viteza bărcilor în zonele locuite din Deltă, dar a cărei singură prevedere nouă e formulată neclar și trebuie corectată.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:52:59.819Z",
+  "inputHash": "7305f955b7be",
+  "riskScore": 3,
+  "input": {
+    "textChars": 2245,
+    "memoChars": 6256,
+    "baseline": {
+      "file": "data/baseline/plx-445-2026.json",
+      "key": "cbb795e1f9450d64",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect mărunt, care elimină confiscarea disproporționată a bărcilor în zonele de 5 km/h, dar creează suprapuneri cu legea actuală și păstrează amenzi prea mici ca să protejeze Delta.",
   "good": [
     {
-      "text": "Bărcile trebuie să meargă cu cel mult 5 km/h prin sate și lângă locurile de acostare. Asta reduce valurile care rod malurile, strică pontoanele și deranjează oamenii și peștii.",
-      "article": "art. I pct. 1 (art. 12 pct. 6¹)",
-      "quote": "în zonele intravilane ale localităților, în zona punctelor permise pentru acostarea/staționarea navelor și ambarcațiunilor",
-      "weight": 3
-    },
-    {
-      "text": "Pentru depășirea vitezei nu se confiscă barca, ci se dă doar amendă. Sancțiunea e pe măsura faptei, iar pentru celelalte contravenții confiscarea rămâne.",
-      "article": "art. I pct. 2 (art. 13 alin. (2))",
-      "quote": "precum și alte bunuri folosite în săvârșirea contravențiilor prevăzute la art.12, cu excepția celei prevăzute la art.12 pct.6¹, se supun confiscării.",
-      "weight": 3
-    },
-    {
-      "text": "Amenzile sunt moderate (250–700 lei pentru persoane, 500–1.000 lei pentru firme). Firmele plătesc mai mult, iar o abatere măruntă nu ruinează pe nimeni.",
-      "article": "art. I pct. 3 (art. 13²)",
-      "quote": "se sancționează cu amendă de la 250 lei la 700 lei pentru persoane fizice și de la 500 lei la 1.000 lei pentru persoane juridice",
+      "text": "Scoate confiscarea obligatorie a bărcii pentru abaterile din zonele de 5 km/h; acum, orice încălcare a regulilor de navigație (pct. 6) duce la confiscarea ambarcațiunii, sancțiune adesea disproporționată pentru localnici.",
+      "article": "Art. I pct. 3",
+      "quote": "Uneltele de pescuit, navele, ambarcațiunile și mijloacele de transport, precum și alte bunuri folosite în săvârșirea contravențiilor prevăzute la art. 12, cu excepția celei prevăzute la art. 12 pct. 6¹, se supun confiscării.",
+      "lawQuote": "Uneltele de pescuit, navele, ambarcațiunile și mijloacele de transport, precum și alte bunuri folosite în săvârșirea contravențiilor prevăzute la art. 12 se supun confiscării.",
       "weight": 2
     },
     {
-      "text": "Brațele Dunării nu intră sub limita de 5 km/h, deci transportul și navigația mare nu sunt blocate. Celelalte reguli de navigație rămân valabile pe brațe.",
-      "article": "art. I pct. 1 (art. 12 pct. 6¹)",
-      "quote": "cu o limită maximă de viteză de 5 km/h pe territoriul Rezervației Biosferei «Delta Dunării», cu excepția brațelor Dunării",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul are 30 de zile ca să pună de acord regulile de navigație din Deltă cu legea. Astfel nu rămân două seturi de reguli care se contrazic.",
-      "article": "art. II",
-      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Guvernul modifică în mod corespunzător Regulile privind accesul și circulația navelor",
+      "text": "Crește amenda minimă pentru firme de la 320 la 500 de lei pentru aceste abateri și obligă Guvernul să actualizeze în 30 de zile hotărârea privind circulația pe canale și lacuri.",
+      "article": "Art. I pct. 2, Art. II",
+      "quote": "cele de la pct. 6¹, cu amendă de la 250 lei la 700 lei, pentru persoane fizice, și de la 500 lei la 1.000 lei, pentru persoane juridice.",
+      "lawQuote": "cele de la pct. 5-7, 18, 19 și 36, cu amendă de la 250 lei la 700 lei pentru persoane fizice și de la 320 lei la 1.000 lei pentru persoane juridice;",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Textul vorbește de „nerespectarea regulilor de navigație” cu limită de 5 km/h. Asta poate fi citit ca pedepsind orice abatere în acele zone, nu doar viteza prea mare.",
-      "article": "art. I pct. 1 (art. 12 pct. 6¹)",
-      "quote": "Nerespectarea regulilor de navigație și circulație cu o limită maximă de viteză de 5 km/h",
+      "text": "Se suprapune cu art. 12 pct. 6, care rămâne nemodificat și atrage confiscarea bărcii; agentul poate încadra arbitrar aceeași faptă cu sau fără confiscare, iar noul punct acoperă orice regulă din acele zone, nu doar viteza.",
+      "article": "Art. I pct. 1, Art. I pct. 3",
+      "quote": "nerespectarea regulilor de navigație și circulație stabilite pentru zonele în care viteza maximă admisă este de 5 km/h, conform reglementărilor în vigoare privind accesul și circulația navelor și ambarcațiunilor pe canalele și lacurile interioare",
+      "lawQuote": "6. nerespectarea regulilor de navigație și circulație pe teritoriul rezervației;",
       "weight": 3
     },
     {
-      "text": "Legea nu spune câți metri are „zona” din jurul punctelor de acostare și nici cum se marchează pe apă. Barcagiii nu știu unde începe limita, iar controlorii pot interpreta după bunul plac.",
-      "article": "art. I pct. 1 (art. 12 pct. 6¹)",
-      "quote": "în zona punctelor permise pentru acostarea/staționarea navelor și ambarcațiunilor și în zona punctelor permise pentru acostarea/staționarea pontoanelor-dormitor",
+      "text": "Slăbește sancțiunea în practică: elimină confiscarea bărcii, dar păstrează amenzile simbolice din 2011 (250–700 lei la persoane fizice și maximum 1.000 lei la firme), prea mici ca să descurajeze viteza în localități.",
+      "article": "Art. I pct. 2, Art. I pct. 3",
+      "quote": "cele de la pct. 6¹, cu amendă de la 250 lei la 700 lei, pentru persoane fizice, și de la 500 lei la 1.000 lei, pentru persoane juridice.",
+      "lawQuote": "cele de la pct. 5-7, 18, 19 și 36, cu amendă de la 250 lei la 700 lei pentru persoane fizice și de la 320 lei la 1.000 lei pentru persoane juridice;",
       "weight": 2
     },
     {
-      "text": "Art. 12 pct. 6 pedepsește deja încălcarea regulilor de navigație și permite confiscarea bărcii. Un agent ar putea încadra viteza tot acolo și ar ocoli scutirea de confiscare.",
-      "article": "art. I pct. 1 și pct. 2 (art. 12 pct. 6 și 6¹, art. 13 alin. (2))",
-      "quote": "La articolul 12, după punctul 6 se introduce un nou punct, pct.6¹, cu următorul cuprins:",
+      "text": "Nu include interdicția valurilor distructive promisă în expunerea de motive, exclude expres brațele Dunării și nu scrie direct limita de 5 km/h în lege, lăsând regulile efective în seama hotărârii de Guvern.",
+      "article": "Art. I pct. 1",
+      "quote": "în zonele intravilane ale localităților, sau în zonele punctelor permise pentru acostarea/staționarea navelor și ambarcațiunilor ori în zonele punctelor permise pentru acostarea/staționarea pontoanelor-dormitor, din perimetrul Rezervației Biosferei «Delta Dunării», cu excepția brațelor Dunării;",
       "weight": 2
     },
     {
-      "text": "Expunerea de motive promite și interzicerea valurilor distructive, dar textul adoptat nu o conține. Singura faptă pedepsită este viteza.",
-      "article": "art. I pct. 1",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea nu spune cum se măsoară viteza pe apă și nici cu ce aparate. Fără asta, amenzile sunt greu de dovedit și ușor de contestat.",
-      "article": "art. I pct. 1 și pct. 3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Amenda minimă, plătită pe jumătate în 15 zile, ajunge la 125 lei. Pentru bărcile turistice rapide s-ar putea să nu descurajeze abaterile repetate.",
-      "article": "art. I pct. 3 (art. 13²)",
-      "quote": "Contravențiile prevăzute la art.12 pct.6¹ se sancționează cu amendă de la 250 lei la 700 lei pentru persoane fizice",
-      "weight": 1
-    },
-    {
-      "text": "Regulile Guvernului au deja zone cu 5 km/h. Termenul de 30 de zile nu are nicio sancțiune dacă nu e respectat, așa că o perioadă pot exista zone stabilite diferit prin lege și prin HG.",
-      "article": "art. II",
-      "quote": "Guvernul modifică în mod corespunzător Regulile privind accesul și circulația navelor și ambarcațiunilor pe canalele și lacurile interioare",
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare: „territoriul”, ghilimele neînchise, „contravențiile” la plural pentru o singură faptă. Sunt mărunte, dar trebuie corectate.",
-      "article": "art. I pct. 1 și pct. 3",
-      "quote": "cu o limită maximă de viteză de 5 km/h pe territoriul Rezervației",
+      "text": "Cere Guvernului să modifice «în mod corespunzător» HG nr. 538/2015 în 30 de zile, fără să spună concret ce reguli sau zone trebuie schimbate, lăsând o delegare neclară.",
+      "article": "Art. II",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Guvernul modifică în mod corespunzător Hotărârea Guvernului nr. 538/2015 pentru aprobarea Regulilor privind accesul și circulația navelor și ambarcațiunilor",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Pct. 6¹ ar trebui rescris ca „navigarea cu o viteză mai mare de 5 km/h”, cu distanța zonei de acostare stabilită în metri, cu obligația de marcare pe apă și cu precizarea că fapta nu se mai încadrează la pct. 6.",
+    "text": "Delimitarea clară a art. 12 pct. 6¹ de pct. 6 (strict pentru viteză și valuri, fără suprapunere la confiscare) și creșterea amenzilor la un nivel descurajant.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "green",
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

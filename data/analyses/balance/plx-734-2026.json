@@ -1,52 +1,59 @@
 {
   "slug": "plx-734-2026",
   "billId": "PL-x 734/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:32:32.237Z",
-  "inputHash": "673630bd900b",
-  "riskScore": 2,
-  "summary": "Un proiect cu intenție bună, dar adoptat fără garanțiile de conflict de interese și limitele de timp promise în expunerea de motive.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:13:24.552Z",
+  "inputHash": "fe0ffaef6c44",
+  "riskScore": 1.7,
+  "input": {
+    "textChars": 987,
+    "memoChars": 6375,
+    "baseline": {
+      "file": "data/baseline/plx-734-2026.json",
+      "key": "139cc80f303834e5",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu efect social util, cu un risc punctual de conflict de interese și o amânare insuficient justificată a beneficiului.",
   "good": [
     {
-      "text": "Permite consilierilor juridici să fie asistenți personali fără a-și pierde profesia, protejând dreptul la muncă și veniturile celor care îngrijesc persoane cu handicap grav.",
-      "article": "art. I (art. 11 lit. d))",
-      "quote": "„d) funcția de asistent personal al persoanei cu handicap grav și de asistent personal profesionist al persoanei cu handicap grav sau accentuat.”",
+      "text": "Permite consilierilor juridici să lucreze și ca asistenți personali sau asistenți personali profesioniști, ajutând îngrijitorii, inclusiv părinții copiilor cu handicap grav, să-și păstreze cariera și veniturile.",
+      "article": "art. I, noua lit. d)",
+      "quote": "funcția de asistent personal al persoanei cu handicap grav și de asistent personal profesionist al persoanei cu handicap grav sau accentuat.",
       "weight": 3
     }
   ],
   "bad": [
     {
-      "text": "Lipsesc condițiile promise în motivare privind absența conflictului de interese, existând riscul ca un consilier juridic să fie plătit ca asistent de chiar instituția pe care o reprezintă.",
-      "article": "art. I (art. 11 lit. d))",
-      "quote": "„d) funcția de asistent personal al persoanei cu handicap grav și de asistent personal profesionist al persoanei cu handicap grav sau accentuat.”",
+      "text": "Cumulul poate crea conflicte dacă juristul apără instituția care îi gestionează propriul contract de îngrijire. Noua literă nu tratează expres situația; regulile generale privind conflictele rămân aplicabile.",
+      "article": "art. I, noua lit. d)",
+      "quote": "funcția de asistent personal al persoanei cu handicap grav și de asistent personal profesionist al persoanei cu handicap grav sau accentuat.",
+      "lawQuote": "b) functia de arbitru, mediator sau expert, în condițiile legii și cu respectarea prevederilor legale privind conflictul de interese;",
       "weight": 2
     },
     {
-      "text": "Extinde excepția și la asistentul personal profesionist, care îngrijește la domiciliu, fără reguli privind cumulul normelor și timpul efectiv de muncă, riscând afectarea îngrijirii.",
-      "article": "art. I (art. 11 lit. d))",
-      "quote": "„d) funcția de asistent personal al persoanei cu handicap grav și de asistent personal profesionist al persoanei cu handicap grav sau accentuat.”",
-      "weight": 2
-    },
-    {
-      "text": "Amână intrarea în vigoare cu 90 de zile fără o justificare tehnică, întârziind aplicarea unei completări de un singur alineat care nu cere norme de aplicare.",
+      "text": "Întârzie cu 90 de zile accesul îngrijitorilor la noua compatibilitate, fără să prevadă măsuri de pregătire care să justifice această așteptare.",
       "article": "art. II",
-      "quote": "Art.II - Prezenta lege intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+      "quote": "Prezenta lege intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Să se introducă în art. I condiții clare privind lipsa conflictului de interese, respectarea timpului de muncă și limitarea la cazuri compatibile cu îngrijirea efectivă.",
+    "text": "Precizați respectarea regulilor privind conflictele de interese și abținerea de la gestionarea propriului contract de îngrijire, iar termenul de intrare în vigoare reduceți-l la trei zile de la publicare.",
     "removes": [
       0,
       1
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 0.5
   },
   "quotes": {
-    "checked": 4,
-    "verified": 4
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

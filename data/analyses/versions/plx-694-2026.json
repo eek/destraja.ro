@@ -1,7 +1,7 @@
 {
   "slug": "plx-694-2026",
   "billId": "PL-x 694/2026",
-  "updatedAt": "2026-11-27T10:39:17.142Z",
+  "updatedAt": "2026-12-02T12:17:43.320Z",
   "plan": [
     "initiator",
     "senat"
@@ -31,8 +31,8 @@
       "source": "cdep.ro",
       "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "Firmele din grupuri nu mai pot deduce consultanța, managementul și licențele plătite altor firme din grup, iar dobânzile la împrumuturile din grup primesc un plafon",
-      "summaryTlDr": "Scopul, combaterea transferului de profit, e legitim, dar instrumentul e prea brutal. Lit.w) interzice complet deducerea unor servicii intra-grup, chiar reale și la preț de piață, fără drept de probă contrară. Termenii-cheie nu sunt definiți, iar data de 1 ianuarie 2027 e deja nerealistă pentru un proiect aflat încă la comisii.",
+      "plainTitle": "Firmele din grupuri nu vor mai putea scădea din impozit consultanța, managementul și licențele plătite altor firme din grup, iar dobânzile la împrumuturile din grup vor fi plafonate",
+      "summaryTlDr": "Scopul, combaterea mutării profiturilor din România, este legitim. Totuși, lit. w) interzice deducerea și pentru serviciile reale, plătite la preț de piață, fără nicio posibilitate de probă contrară. Lit. o) plafonează dobânzile după o „dobândă medie” pe care legea nu o definește. Data intrării în vigoare contrazice regula de stabilitate a Codului fiscal.",
       "scores": {
         "agy": 8,
         "claude": 6,
@@ -47,50 +47,65 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat textul inițiatorului fără nicio schimbare de fond",
-      "summary": "Forma adoptată de Senat are aceleași reguli ca forma inițiatorului. Rămân plafonul de dobândă pentru creditele din grup și interdicția totală de deducere a serviciilor de management, consultanță și asistență intra-grup. S-au schimbat doar antetul și formula de adoptare.",
+      "headline": "Senatul a adoptat textul inițiatorului fără modificări de fond; s-au schimbat doar formulele de adoptare",
+      "summary": "Senatul a păstrat neschimbate regulile despre dobânzile și serviciile intra-grup. S-au schimbat doar antetul, formula de adoptare și semnătura. Riscurile pentru firme sunt aceleași ca inițial.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Servicii intra-grup nedeductibile total, chiar dacă sunt reale și la preț de piață",
+            "text": "Servicii intra-grup de management și consultanță devin nedeductibile total, fără probă contrară",
             "major": true,
-            "article": "art. I pct. 2 (art. 25 alin. (4) lit. w))"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "„Intra-grup” nedefinit, prinde și firmele românești înrudite: dublă impunere internă",
+            "text": "Regula prinde și firme românești înrudite, rezultând dublă impunere internă",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Ignoră principiul valorii de piață din prețurile de transfer, art. 11",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Noțiunea „intra-grup” nedefinită, fără trimitere la persoane afiliate din art. 7",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "„Transferul drepturilor de proprietate intelectuală” neclar: poate include licențe software, mărci, know-how",
+            "text": "Plafon de dobândă intra-grup suprapus peste lit. h) și art. 40^2",
             "major": true,
-            "article": "art. I pct. 2 (art. 25 alin. (4) lit. w))"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Plafon de dobândă suprapus peste art. 40^2, fără ordine de aplicare sau report",
+            "text": "Nu spune dacă dobânda peste plafon se reportează sau se pierde definitiv",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (3) lit. o))"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "„Dobânda medie” nedefinită: lipsesc sursa, moneda, scadența, tipul creditului și perioada",
+            "text": "Împrumuturile în lei pot fi plafonate la dobânzi mai mici din străinătate",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (3) lit. o))"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Plafonul după statul creditorului ignoră moneda: credit în lei plafonat la dobânzi euro",
-            "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (3) lit. o))"
-          },
-          {
-            "text": "„Marjă fixă de cel mult 1%” e o formulare contradictorie",
+            "text": "Neclar dacă proprietatea intelectuală include licențele și redevențele sau achizițiile capitalizate",
             "major": false,
-            "article": "art. I pct. 1 (art. 25 alin. (3) lit. o))"
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "„Dobânda medie” fără sursă, monedă, scadență sau tip de credit definit",
+            "major": false,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "„Marjă fixă de cel mult 1%” e contradictorie; nu spune cine o stabilește",
+            "major": false,
+            "article": "art. I pct. 1"
           }
         ],
         "good": [
           {
-            "text": "Regulile se aplică de la începutul anului fiscal, 1 ianuarie 2027, nu din mers",
+            "text": "Intrare în vigoare la 1 ianuarie 2027, lăsând timp de adaptare",
             "major": false,
             "article": "art. II"
           }
@@ -107,10 +122,10 @@
       "basis": {
         "a": "8f866c2b4fe5769a",
         "b": "e92943c63bb29771",
-        "findings": "ec356c9d9e8211b4",
+        "findings": "a3151dd3f8a30bd4",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T13:15:24.616Z"
+      "updatedAt": "2026-12-02T12:17:43.320Z"
     }
   ]
 }

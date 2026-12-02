@@ -1,7 +1,7 @@
 {
   "slug": "plx-545-2026",
   "billId": "PL-x 545/2026",
-  "updatedAt": "2026-11-30T17:03:46.426Z",
+  "updatedAt": "2026-12-02T12:19:38.666Z",
   "plan": [
     "initiator",
     "senat",
@@ -47,12 +47,12 @@
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl545_cd545_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.7,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Conturi de investiții cu impozit redus, blocate până la pensie sau 65 de ani",
-      "summaryTlDr": "Instrumentul este util și voluntar, însă textul are trei probleme serioase: insesizabilitatea fără limită a banilor din cont, deducerile fiscale CEI-D fără plafon și lipsa oricărei estimări a costului bugetar. Ideea este bună, dar redactarea deschide o portiță pentru sustragerea averii de la creditori.",
+      "plainTitle": "Conturi de investiții cu impozit redus, blocate până la pensie (CEI)",
+      "summaryTlDr": "Instrumentul este util, voluntar și aliniat cu recomandarea UE privind conturile de economii și investiții. Are însă trei probleme serioase: deduceri și scutiri fără plafon, fără o estimare a costului bugetar; insesizabilitate absolută a activelor, care poate deveni scut împotriva creditorilor; avantajul fiscal rezervat furnizorilor autorizați în România.",
       "scores": {
-        "agy": 6,
+        "agy": 7,
         "claude": 5,
         "codex": 6
       },
@@ -281,179 +281,168 @@
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Banii din conturi nu mai pot fi executați silit, nici pentru pensia de întreținere sau datorii la stat",
-      "summary": "Conturile se numesc acum CEI, iar impozitarea a trecut în Codul fiscal: retragerile din CEI-D au cotă fixă de 10%, deducerea e explicit fără plafon. Nou și riscant: banii din cont nu mai pot fi executați silit, deși depunerile sunt nelimitate.",
+      "headline": "Conturile devin insesizabile, iar deducerea pentru salariați nu mai are plafon",
+      "summary": "Regimul fiscal trece în Codul fiscal. Retragerile din contul cu deducere se impozitează fix cu 10%, dar deducerea pentru salariați și PFA e fără plafon, contribuțiile angajatorului ies din baza CAS, iar activele nu mai pot fi executate silit.",
       "changes": [
         {
-          "title": "Banii din cont nu mai pot fi executați silit",
-          "text": "Art. 13 alin. (3) nou: activele din cont sunt insesizabile, fără plafon și fără excepție pentru pensia de întreținere, victime sau stat; cu depuneri nelimitate, un datornic își poate pune averea la adăpost.",
+          "title": "Activele din cont nu mai pot fi executate silit",
+          "text": "Art. 13 alin. (3)-(4) este nou. Activele sunt insesizabile, nu pot fi gajate și nu pot face obiectul „unor tranzacții”. Nu există plafon și nici excepții pentru întreținere, datorii fiscale sau victime.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 13 alin. (3)",
+          "article": "art. 13",
           "before": null,
-          "after": "Activele deținute în conturile CEI sunt insesizabile și nu pot face obiectul niciunei măsuri de executare silită sau unor tranzacții, sub sancțiunea nulității actelor și măsurilor dispuse cu încălcarea prezentei legi.",
+          "after": "(3) Activele deținute în conturile CEI sunt insesizabile și nu pot face obiectul niciunei măsuri de executare silită sau unor tranzacții, sub sancțiunea nulității actelor și măsurilor dispuse cu încălcarea prezentei legi.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Deducerea contribuțiilor CEI-D devine explicit fără plafon",
-          "text": "Inițial deducerea trimitea la regulile Codului fiscal, unde pensiile facultative au plafon de 400 euro; acum e scrisă în Cod integral, fără limită, pentru salariați și PFA: clar, dar cu cost bugetar mare.",
-          "effect": "neutru",
+          "title": "Deducere fără plafon pentru contribuțiile salariaților",
+          "text": "Inițial trimiterea la art. 78 nu clarifica dacă se aplică plafonul de 400 EUR. Acum pct. (vii) permite deducerea contribuțiilor fără nicio limită, deși deducerile similare sunt plafonate.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 19 pct. 2 și 7",
-          "before": "(3) Contribuțiile prevăzute la alin.(1) lit. b) se scad din baza de calcul pentru determinarea impozitului pe veniturile din salarii și asimilate salariilor, cu aplicarea regulilor prevăzute la art.78 alin.(2) lit.a) din Legea nr.227/2015",
-          "after": "(vii) contribuțiile în conturile de economii și de investiții CEI-D suportate de angajați, potrivit legii. Sumele se deduc, din veniturile lunii în care s-a efectuat plata contribuțiilor",
+          "article": "art. 19 pct. 7",
+          "before": "(3) Contribuțiile prevăzute la alin.(1) lit. b) se scad din baza de calcul pentru determinarea impozitului pe veniturile din salarii și asimilate salariilor, cu aplicarea regulilor prevăzute la art.78 alin.(2) lit.a) din Legea nr.227/2015, cu modificările și completările ulterioare.",
+          "after": "(vii) contribuțiile în conturile de economii și de investiții CEI-D suportate de angajați, potrivit legii.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Retragerile din CEI-D: impozit fix de 10%",
-          "text": "Inițial, la retragere se aplica cota generală a impozitului din acel moment; acum Codul fiscal fixează 10% pe toată suma retrasă, impozit final, deci regula e mai previzibilă.",
+          "title": "Contribuțiile angajatorului ies din baza CAS",
+          "text": "Inițial legea nu spunea dacă pe aceste sume se datorează CAS. Acum sunt scoase din baza CAS, în plafonul comun de 33%. Bugetul de pensii încasează mai puțin, iar salariatul are un stagiu valorizat mai mic.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 19 pct. 15-16",
+          "before": "(4) Contribuțiile prevăzute la alin. (1) lit. c) nu sunt venituri impozabile, în limita plafonului lunar de cel mult 33% prevăzut la art.76 alin.(4¹) din Legea nr.227/2015, cu modificările și completările ulterioare.",
+          "after": "11. contribuțiile în conturile de economii și de investiții CEI-D suportate de angajator pentru angajații proprii, la locul unde se află funcția de bază, astfel cum este prevăzut în contractul de muncă sau în regulamentul intern;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Impozit fix de 10% la retragerea din CEI-D",
+          "text": "Inițial retragerea se impozita cu cota generală în vigoare la momentul retragerii, care putea crește. Acum cota este de 10% și impozitul este final, ceea ce face regimul mai previzibil pentru titular.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 19 pct. 13 (art. 96² Cod fiscal)",
+          "article": "art. 19 pct. 13",
           "before": "se impozitează, la momentul retragerii, prin reținere la sursă, în integralitatea lor, cu impozit pe venit în cota prevăzută la art.64 alin.(1) din aceeași lege.",
           "after": "Veniturile obținute de titularul contului sau, după caz, de moștenitorii acestuia, din retragerea sumelor din conturile de economii și de investiții CEI-D, potrivit legii, se impun cu o cotă de 10% din suma acestora, impozitul fiind final.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Contribuția angajatorului intră în plafonul comun de 33%",
-          "text": "Inițial nu era clar dacă plafonul de 33% se cumulează cu alte beneficii sau dacă se datorează contribuții; acum contribuția angajatorului intră în același plafon și e scutită de CAS în limita lui.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 19 pct. 4, 15 și 16",
-          "before": "(4) Contribuțiile prevăzute la alin. (1) lit. c) nu sunt venituri impozabile, în limita plafonului lunar de cel mult 33% prevăzut la art.76 alin.(4¹) din Legea nr.227/2015, cu modificările și completările ulterioare.",
-          "after": "Ordinea includerii veniturilor prevăzute la pct. 1-11 în plafonul lunar de cel mult 33% din salariul de bază corespunzător locului de muncă ocupat sau din solda lunară/salariul lunar acordată/acordat potrivit legii se stabilește de angajator.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Nicio amendă dacă administratorul nu anunță scutirea dividendelor",
-          "text": "Neînștiințarea depozitarului central, care evita reținerea impozitului pe dividende, era contravenție; acum obligația vizează plătitorii de venituri (art. 7 lit. d)), dar nu mai apare la sancțiuni (art. 15).",
+          "title": "PFA deduc integral contribuțiile, cu efect și la CASS",
+          "text": "Art. 68 alin. (4³) este nou în Codul fiscal. Contribuțiile PFA în sistem real devin cheltuieli deductibile fără plafon, ceea ce reduce și baza CASS.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 7 alin. (1) lit. d), art. 15",
-          "before": "c) nerespectarea de către administratorul de conturi CIIV a obligației de înștiințare a depozitarului central prevăzute la art.7 alin.(1) lit.c);",
-          "after": "d) să înștiințeze entitățile plătitoare de venituri obținute de titular ca urmare a deținerii de active investite în instrumente financiare eligibile prevăzute la art. 6 alin. (1), în vederea aplicării prevederilor art. 93 alin. (1) lit. e) din Legea nr. 227/2015",
+          "article": "art. 19 pct. 2",
+          "before": "(2) Contribuțiile prevăzute la alin.(1) lit.a) sunt cheltuieli deductibile la calculul impozitului pe venit în cazul veniturilor din activități independente realizate din România sau din străinătate, cu aplicarea regulilor prevăzute la art.68 din Legea nr.227/2015",
+          "after": "(4³) Sunt cheltuieli deductibile cheltuielile reprezentând contribuții efectuate în conturile de economii și de investiții CEI-D, potrivit legii, plătite de către contribuabil, indiferent dacă activitatea se desfășoară individual sau într-o formă de asociere.",
           "beforeAbsent": false,
           "afterAbsent": false
-        },
-        {
-          "title": "Dispare dreptul de a schimba oricând tipul de administrare",
-          "text": "Inițial titularul putea alege sau schimba oricând, de oricâte ori, administrarea discreționară sau individualizată; prevederea a fost scoasă din art. 3.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 3",
-          "before": "(2) Titularul de cont are dreptul de a alege sau schimba, oricând și de oricâte ori, tipul de administrare a contului, discreționar sau individualizat, în conformitate cu prevederile Legii 126/2018, cu modificările și completările ulterioare.",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Activele din cont sunt insesizabile, fără plafon, nici pentru pensia de întreținere sau stat",
-            "major": true,
-            "article": "art. 13 alin. (3)"
-          },
-          {
-            "text": "Interzicerea „tranzacțiilor” cu activele, citită literal, contrazice investirea și transferul",
-            "major": true,
-            "article": "art. 13 alin. (3)"
-          },
-          {
-            "text": "Niciun plafon anual sau total la contribuții; câștigurile din CEI-S rămân neimpozabile",
-            "major": true,
-            "article": "art. 4, art. 5"
-          },
-          {
-            "text": "Deducerea contribuțiilor CEI-D ale salariaților fără plafon, față de 400 euro la pensii facultative",
+            "text": "Deducerea contribuțiilor salariaților în CEI-D nu are plafon, spre deosebire de pensiile facultative",
             "major": true,
             "article": "art. 19 pct. 7"
           },
           {
-            "text": "PFA în sistem real: deducere integrală, reduce CASS, care nu se plătește la retragere",
+            "text": "PFA deduc integral contribuțiile, ceea ce reduce și baza CASS",
             "major": true,
-            "article": "art. 19 pct. 2 și 17"
+            "article": "art. 19 pct. 2"
           },
           {
-            "text": "Fără amendă dacă administratorul nu anunță plătitorii de dividende despre scutire",
+            "text": "Nu există plafon anual sau total al contribuțiilor, iar câștigurile rămân neimpozabile pe viață",
             "major": true,
-            "article": "art. 7 alin. (1) lit. d), art. 15"
+            "article": "art. 4"
           },
           {
-            "text": "Lipsește dreptul de a schimba oricând tipul de administrare a contului",
+            "text": "Insesizabilitate fără plafon și fără excepții pentru întreținere, datorii fiscale sau victime",
             "major": true,
-            "article": "art. 3"
+            "article": "art. 13 alin. (3)"
           },
           {
-            "text": "Neclar dacă scutirea retragerilor prin administratori nerezidenți acoperă și sumele deduse",
-            "major": false,
+            "text": "Interdicția de „tranzacții”, citită literal, contrazice funcția de investiție a contului",
+            "major": true,
+            "article": "art. 13 alin. (3)"
+          },
+          {
+            "text": "Contribuțiile angajatorului ies din baza CAS, deci bugetul de pensii și stagiul scad",
+            "major": true,
+            "article": "art. 19 pct. 15-16"
+          },
+          {
+            "text": "Retragerile din conturi ies din baza CASS pe veniturile din investiții",
+            "major": true,
+            "article": "art. 19 pct. 17"
+          },
+          {
+            "text": "CEI-D: deducere plus 10% final înseamnă amânare și creștere scutită, cu cost bugetar",
+            "major": true,
+            "article": "art. 19 pct. 13"
+          },
+          {
+            "text": "Retragerile prin administratori nerezidenți fără sediu permanent sunt scutite integral în România",
+            "major": true,
             "article": "art. 19 pct. 14"
           }
         ],
         "good": [
           {
-            "text": "Retragerile din CEI-D au impozit fix de 10%, final, reținut la sursă",
+            "text": "Cota fixă de 10%, cu impozit final, face retragerea din CEI-D previzibilă",
             "major": true,
             "article": "art. 19 pct. 13"
           },
           {
-            "text": "Retragerile din CEI-S, scutite de impozit și contribuții, inclusiv pentru moștenitori",
+            "text": "Transferul între administratori este gratuit și se face în cel mult 15 zile lucrătoare",
             "major": true,
-            "article": "art. 3, art. 19 pct. 1"
+            "article": "art. 9"
           },
           {
-            "text": "Contribuția angajatorului intră în plafonul comun de 33%, fără CAS în limita lui",
+            "text": "Activele au protecție FCI și evidență separată la administrator",
             "major": true,
-            "article": "art. 19 pct. 4, 15 și 16"
+            "article": "art. 10"
           },
           {
-            "text": "Transfer la alt administrator în 15 zile lucrătoare, gratuit și neimpozabil",
-            "major": true,
-            "article": "art. 9, art. 19 pct. 12"
-          },
-          {
-            "text": "Moștenitorii pot prelua activele într-un cont propriu de același tip",
+            "text": "Moștenitorii pot transfera activele sau le pot retrage, iar retragerea din CEI-S e scutită",
             "major": true,
             "article": "art. 11"
           },
           {
-            "text": "Active evidențiate separat și protejate de Fondul de compensare a investitorilor",
+            "text": "Administratorii care încalcă obligațiile pot primi amenzi de până la 100.000 lei",
             "major": true,
-            "article": "art. 7, art. 10, art. 13"
+            "article": "art. 15"
           },
           {
-            "text": "Titularul este proprietarul activelor din contul său",
+            "text": "Regimul fiscal este scris direct în Codul fiscal, deci trimiterile ambigue dispar",
             "major": false,
-            "article": "art. 13 alin. (2)"
+            "article": "art. 19"
           },
           {
-            "text": "Extras anual online, la cerere pe hârtie, fără costuri",
-            "major": false,
-            "article": "art. 7 alin. (3)"
-          },
-          {
-            "text": "Document informativ standardizat, clar, înainte de deschiderea contului",
-            "major": false,
-            "article": "art. 12"
-          },
-          {
-            "text": "Comisioanele comunicate transparent, cu preaviz de 30 de zile",
+            "text": "Comisioanele sunt comunicate transparent, cu preaviz de 30 de zile la modificare",
             "major": false,
             "article": "art. 7 alin. (2)"
           },
           {
-            "text": "Fără derivate, cu excepția fondurilor de indice sau de acoperire a riscului",
+            "text": "Document informativ standardizat, în limba română, înainte de deschiderea contului",
+            "major": false,
+            "article": "art. 12"
+          },
+          {
+            "text": "Derivatele sunt interzise, cu excepția OPCVM-urilor indexate sau de acoperire a riscului",
             "major": false,
             "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Document justificativ de la administrator pentru deducerea contribuțiilor CEI-D",
+            "text": "Administratorul eliberează un document justificativ pentru contribuțiile în CEI-D",
             "major": false,
             "article": "art. 7 alin. (1) lit. c)"
+          },
+          {
+            "text": "Extrasul de cont se poate primi pe hârtie, gratuit, la cerere",
+            "major": false,
+            "article": "art. 7 alin. (3)"
           }
         ],
         "partial": false
@@ -468,10 +457,10 @@
       "basis": {
         "a": "edb0d58628c30279",
         "b": "9d233b44d958bc46",
-        "findings": "f6fc4f4e95d31aa5",
+        "findings": "091be0a2e8667b64",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T14:49:39.373Z"
+      "updatedAt": "2026-12-02T12:19:38.666Z"
     }
   ]
 }

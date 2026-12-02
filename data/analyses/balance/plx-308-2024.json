@@ -1,107 +1,99 @@
 {
   "slug": "plx-308-2024",
   "billId": "Pl-x 308/2024",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-10T10:49:16.732Z",
-  "inputHash": "1b75097b1750",
-  "riskScore": 3.7,
-  "summary": "O inițiativă de educație civică bine intenționată, dar compromisă de riscul politizării textului Constituției și de o birocrație de livrare absurdă, copiată din procedura citațiilor judiciare.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:22:40.037Z",
+  "inputHash": "9cbf3ec790c2",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 6172,
+    "memoChars": 3507,
+    "baseline": "no-acts"
+  },
+  "summary": "O intenție civică benignă, dar prost redactată în aproape toate articolele de aplicare, de la finanțare și norme până la rolul Președintelui și protecția datelor.",
   "good": [
     {
-      "text": "Oferă gratuit fiecărui tânăr care împlinește 18 ani un exemplar tipărit al Constituției, facilitând cunoașterea drepturilor fundamentale și a regulilor statului.",
-      "article": "art. 1 alin. (2) și art. 3 alin. (1) pct. 1",
+      "text": "Oferă gratuit fiecărui cetățean român cu domiciliul în România un exemplar tipărit al Constituției la împlinirea vârstei de 18 ani, facilitând accesul tinerilor la legea fundamentală.",
+      "article": "art. 1 alin. (2), art. 3 alin. (1) pct. 1",
       "quote": "Fiecare cetățean român cu domiciliul în România la data împlinirii vârstei de 18 ani are dreptul la un pachet civic.",
       "weight": 2
     },
     {
-      "text": "Stabilește un termen clar de livrare a pachetului și dă tinerilor dreptul de a sesiza primarul dacă nu îl primesc la timp.",
-      "article": "art. 7 alin. (1) și (2)",
+      "text": "Stabilește un termen clar de livrare, dă tânărului dreptul să sesizeze primarul în caz de întârziere și obligă la reluarea imediată a procedurii dacă pachetul se pierde.",
+      "article": "art. 7, art. 8 alin. (3)",
       "quote": "Pachetul civic trebuie livrat cel mai târziu până la finalul lunii următoare celei în care destinatarul a împlinit vârsta de 18 ani.",
       "weight": 1
     },
     {
-      "text": "Prevede refolosirea pachetelor neridicate după un an pentru alți destinatari, evitând distrugerea sau aruncarea exemplarelor deja tipărite.",
-      "article": "art. 8 alin. (2)",
+      "text": "Prevede refolosirea pachetelor neridicate în termen de un an pentru alți destinatari și permite livrarea prin poștă, limitând risipa de materiale și costurile primăriilor.",
+      "article": "art. 8 alin. (2), art. 5 alin. (4)",
       "quote": "Pachetele care nu au fost ridicate în termenul de la art. 6 alin (2) lit. d) se vor refolosi pentru alți destinatari, fiind menționate astfel în evidență.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Permite Administrației Prezidențiale să sublinieze sau să îngroașe selectiv articole din Constituție, fără criterii obiective, alterând prezentarea neutră a legii fundamentale.",
-      "article": "art. 3 alin. (2)",
-      "quote": "Articolele respective vor fi scrise cu text subliniat sau îngroșat în fiecare copie din Constituție, astfel încât să iasă în evidență față de restul articolelor.",
+      "text": "Administrația Prezidențială este pusă să facă achiziții publice și să confecționeze pachete, depășindu-și rolul constituțional, iar execuția se împarte între trei instituții fără un coordonator clar.",
+      "article": "art. 10 alin. (1), art. 9 alin. (1)",
+      "quote": "Ele vor colabora în vederea organizării achizițiilor publice aferente pentru producerea conținutului și ambalajelor pachetului civic. Ele vor colabora, de asemenea, în vederea confecționării pachetelor civice propriu-zise și trimiterea lor în circumscripțiile aferente.",
       "weight": 3
     },
     {
-      "text": "Lasă conținutul scrisorii către noii alegători de 18 ani la discreția Administrației Prezidențiale, fără reguli de neutralitate, cu risc de promovare electorală pe bani publici.",
-      "article": "art. 3 alin. (1) pct. 2",
+      "text": "Administrația Prezidențială stabilește singură mesajul scrisorii și ce articole din Constituție sunt îngroșate, fără reguli de neutralitate politică, deși pachetul ajunge la noii alegători inclusiv în ani electorali.",
+      "article": "art. 3 alin. (1) pct. 2, art. 3 alin. (2)",
       "quote": "Forma și conținutul scrisorii vor fi stabilite de către Administrația Prezidentțială, și pot fi modificate, dar nu mai mult de o dată pe an.",
-      "weight": 3
+      "weight": 2
     },
     {
-      "text": "Introduce o procedură judiciară disproporționată: în lipsa cutiei poștale, agentul face un proces-verbal valabil până la înscrierea în fals și îl depune în 24 de ore la primărie.",
-      "article": "art. 6 alin. (3) și (4)",
-      "quote": "Procesul-verbal și pachetul care nu a fost livrat se vor depune la primărie în termen de cel mult 24 ore de la afișarea înștiințării, și face dovadă până la înscrierea în fals",
-      "weight": 3
-    },
-    {
-      "text": "Obligă la afișarea pe ușa locuinței a numelui, prenumelui, adresei și împlinirii vârstei de 18 ani când lipsește cutia poștală, expunând inutil date personale la vedere.",
-      "article": "art. 6 alin. (2)",
+      "text": "În lipsa cutiei poștale, numele, domiciliul și referirea la legea majoratului se afișează public pe ușa locuinței, iar accesul primarului la datele tinerilor nu are garanții de protecție a vieții private.",
+      "article": "art. 6 alin. (2), art. 5 alin. (2)",
       "quote": "În lipsa cutiei poștale, se va afișa pe ușa locuinței destinatarului o înștiințare care trebuie să cuprindă:",
       "weight": 2
     },
     {
-      "text": "Impune cheltuieli permanente din bugetul de stat pentru peste 220.000 de pachete anual (tipar, ambalaj, distribuție), fără estimarea costurilor și fără indicarea sursei de finanțare.",
-      "article": "art. 9 alin. (1) și (2)",
+      "text": "Proiectul trimite la norme metodologice și de punere în aplicare pentru livrare și cheltuieli, dar nu precizează cine le emite, prin ce act normativ și în ce termen, riscând blocarea legii.",
+      "article": "art. 4 alin. (1), art. 9 alin. (1)",
       "quote": "Cheltuielile pentru implementarea prezentei legi vor fi suportate din bugetul de stat, conform normelor de punere în aplicare a legii de către autoritățile prevăzute la art. 10 alin. (1).",
       "weight": 2
     },
     {
-      "text": "Creează o povară birocratică pentru primării, obligate să comande stocuri semestriale, să ceară date de la Evidența Persoanelor, să depoziteze pachetele un an și să țină evidențe.",
-      "article": "art. 4 alin. (1), art. 5 alin. (2) și art. 8 alin. (1)",
-      "quote": "Pachetele civice care urmează să fie livrate, dar și cele pentru care procedura livrării nu a fost finalizată se vor depozita de către primar.",
+      "text": "Trimite doar generic la bugetul de stat, fără nicio estimare de cost pentru peste 223.000 de pachete anual și fără un mecanism prin care primăriile să primească fonduri pentru depozitare și livrare.",
+      "article": "art. 9, art. 5 alin. (1)",
+      "quote": "Guvernul va aloca anual fondurile necesare pentru producerea și distribuirea pachetelor de majorat aferente din exercițiul financiar al anului următor.",
       "weight": 2
     },
     {
-      "text": "Exclude tinerii cetățeni români cu domiciliul în străinătate, deși scopul declarat al legii este promovarea identității naționale și a educației civice pentru toți tinerii români.",
-      "article": "art. 1 alin. (2)",
-      "quote": "Fiecare cetățean român cu domiciliul în România la data împlinirii vârstei de 18 ani are dreptul la un pachet civic.",
+      "text": "Pentru un pachet simbolic nelivrat, agentul încheie un proces-verbal depus în 24 de ore care face dovadă până la înscrierea în fals, o forță probantă de executare silită complet disproporționată.",
+      "article": "art. 6 alin. (3)-(4)",
+      "quote": "Procesul-verbal și pachetul care nu a fost livrat se vor depune la primărie în termen de cel mult 24 ore de la afișarea înștiințării, și face dovadă până la înscrierea în fals",
       "weight": 2
     },
     {
-      "text": "Împarte neclar achizițiile publice între două ministere și Administrația Prezidențială și trimite la norme metodologice fără să indice cine le adoptă și în ce termen.",
-      "article": "art. 4 alin. (1) și art. 10 alin. (1)",
-      "quote": "Ele vor colabora în vederea organizării achizițiilor publice aferente pentru producerea conținutului și ambalajelor pachetului civic.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă la refolosirea pachetelor sigilate neridicate după un an, deși scrisoarea și președintele în funcție se pot schimba între timp, riscând distribuirea unor mesaje depășite.",
-      "article": "art. 3 alin. (1) și art. 8 alin. (2)",
-      "quote": "Pachetele care nu au fost ridicate în termenul de la art. 6 alin (2) lit. d) se vor refolosi pentru alți destinatari, fiind menționate astfel în evidență.",
+      "text": "Data intrării în vigoare (1 ianuarie 2025) este deja depășită, făcând inaplicabile fără modificare termenele de expediere din noiembrie și mai și alocarea bugetară pentru anul următor.",
+      "article": "art. 10 alin. (2), art. 4 alin. (1)",
+      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie 2025.",
       "weight": 1
     },
     {
-      "text": "Prevede intrarea în vigoare la 1 ianuarie 2025, dată deja depășită, ceea ce face imposibilă respectarea termenelor inițiale fără modificarea textului.",
-      "article": "art. 10 alin. (2)",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie 2025.",
+      "text": "Dreptul la pachet este limitat la tinerii cu domiciliul în România, excluzându-i pe cetățenii români de 18 ani din străinătate, deși scopul declarat este promovarea identității naționale.",
+      "article": "art. 1 alin. (2), art. 2 lit. c)",
+      "quote": "pachet primit de orice cetățean român cu domiciliu în România cu ocazia împlinirii vârstei de 18 ani",
+      "weight": 1
+    },
+    {
+      "text": "Textul are greșeli de redactare („Constituție a României”, „scrîsoare”, „Prezidentțială”), impune un termen de 15 zile fără sancțiune și permite refolosirea pachetelor vechi deși scrisoarea se poate schimba anual.",
+      "article": "art. 2 lit. c), art. 3 alin. (1) pct. 2, art. 4 alin. (2), art. 8 alin. (2)",
+      "quote": "ce conține o copie a Constituție a României și o scrîsoare din partea Președintelui României;",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Eliminarea sublinierii selective a Constituției și garantarea neutralității scrisorii (art. 3), precum și înlocuirea afișării pe ușă și a procesului-verbal (art. 6) cu expedierea poștală simplă.",
-    "removes": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 12,
+    "verified": 12,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

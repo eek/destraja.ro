@@ -1,7 +1,7 @@
 {
   "slug": "plx-117-2026",
   "billId": "PL-x 117/2026",
-  "updatedAt": "2026-11-30T17:14:30.985Z",
+  "updatedAt": "2026-12-02T12:18:16.927Z",
   "plan": [
     "initiator",
     "senat"
@@ -29,14 +29,14 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/10/7/se102.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
       "plainTitle": "Fără impozit pe salariu pentru părinții cu cel puțin doi copii",
-      "summaryTlDr": "Măsura e favorabilă familiilor, dar textul e scris atât de defectuos încât, citit literal, aproape nimeni nu se califică. În plus, data de intrare în vigoare e deja trecută, iar costul de 7–8 miliarde lei pe an nu are nicio sursă de finanțare.",
+      "summaryTlDr": "Scopul e generos și ușor de susținut, dar textul se contrazice singur la definiția copilului, are o dată de intrare în vigoare deja trecută și o gaură bugetară de 7–8 miliarde lei pe an fără nicio sursă de acoperire. În forma actuală, legea riscă să fie greu de aplicat sau declarată neconstituțională.",
       "scores": {
         "agy": 6,
-        "claude": 5,
-        "codex": 5
+        "claude": 6,
+        "codex": 6
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -47,62 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul, fără nicio schimbare de conținut față de forma inițiatorului",
-      "summary": "Senatul nu a votat proiectul: l-a adoptat tacit, cu textul identic cu al inițiatorului. Rămân aceleași probleme: definiția copilului cere studii superioare, data de intrare în vigoare a trecut și lipsește sursa celor 7–8 mld. lei pe an.",
-      "changes": [
-        {
-          "title": "Senatul a adoptat proiectul tacit, fără vot",
-          "text": "Formula finală arată că Senatul nu a votat: proiectul se consideră adoptat tacit, în forma inițială, după expirarea termenului (art. 75 alin. 2 din Constituție). Scutirea și condițiile ei nu se schimbă.",
-          "effect": "neutru",
-          "major": false,
-          "article": null,
-          "before": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
-          "after": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2) teza a III-a din Constituția României, republicată.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        }
-      ],
+      "headline": "Senatul a adoptat tacit proiectul fără nicio schimbare de fond; problemele inițiale rămân",
+      "summary": "Proiectul a trecut tacit de Senat, cu textul inițiatorului neschimbat. Diferențele sunt doar de formă: antet, formula de adoptare și erori de scanare. Contradicțiile, data de intrare în vigoare deja trecută și lipsa sursei de finanțare rămân.",
+      "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Copilul în întreținere trebuie să fie student, deși se cer copii minori",
+            "text": "Cere copii minori, dar definește copilul ca student de până la 25 de ani",
             "major": true,
             "article": "art. 60¹ alin. (1) lit. a) și alin. (3)"
           },
           {
-            "text": "Cost estimat de 7–8 mld. lei pe an, fără fișă financiară și sursă",
+            "text": "Elevii majori de liceu nu se încadrează în definiția copilului aflat în întreținere",
+            "major": true,
+            "article": "art. 60¹ alin. (3)"
+          },
+          {
+            "text": "Nu e clar dacă plafonul de 150.000 lei e prag sau limită scutită",
+            "major": true,
+            "article": "art. 60¹ alin. (2)"
+          },
+          {
+            "text": "Cumularea plafonului între soți contrazice plafonul stabilit pentru fiecare contribuabil",
+            "major": true,
+            "article": "art. 60¹ alin. (2)"
+          },
+          {
+            "text": "Ambii părinți, inclusiv cei divorțați, pot invoca aceiași copii",
+            "major": true,
+            "article": "art. 60¹ alin. (1) și (5)"
+          },
+          {
+            "text": "Fără fișă financiară și sursă de acoperire pentru cost estimat de 7–8 miliarde lei",
             "major": true,
             "article": null
           },
           {
-            "text": "Scutirea crește cu salariul; părinții fără salariu (PFA, agricultori, șomeri) nu primesc nimic",
+            "text": "Părinții fără salariu (PFA, șomeri, agricultori) nu primesc nimic",
             "major": true,
-            "article": "art. 60¹ alin. (1)"
+            "article": "art. 60¹ alin. (1) lit. b)"
           },
           {
-            "text": "Neclar dacă depășirea plafonului de 150.000 lei anulează scutirea sau doar o limitează",
+            "text": "Avantajul crește cu salariul, deci favorizează părinții cu venituri mari",
             "major": true,
-            "article": "art. 60¹ alin. (1) lit. b) și alin. (2)"
+            "article": "art. 60¹ alin. (1) și (2)"
           },
           {
-            "text": "Intrare în vigoare la 1 ianuarie 2026, dată trecută: retroactivitate sau normă imposibilă",
+            "text": "Intrare în vigoare la 1 ianuarie 2026, dată trecută: aplicare retroactivă",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Termenul ordinului MF curge diferit: de la intrarea în vigoare sau de la publicare",
+            "text": "Termen pentru ordinul MF: de la intrarea în vigoare sau de la publicare",
             "major": false,
             "article": "art. 60¹ alin. (6) și art. II"
           },
           {
-            "text": "„Plafonul se cumulează” pentru soți nu are sens când scutirea e pe salariu",
+            "text": "Întreținerea efectivă se dovedește doar prin declarație pe propria răspundere",
             "major": false,
-            "article": "art. 60¹ alin. (2)"
+            "article": "art. 60¹ alin. (5) lit. c)"
           }
         ],
         "good": [
           {
-            "text": "Scutire de impozit pe salariu pentru părinții cu cel puțin doi copii",
+            "text": "Scutire de impozit pe salariu pentru părinții care cresc cel puțin doi copii",
             "major": true,
             "article": "art. 60¹ alin. (1)"
           },
@@ -112,19 +120,24 @@
             "article": "art. 60¹ alin. (7)"
           },
           {
-            "text": "Include părinții adoptatori, tutorii și persoanele cu copii în plasament familial",
+            "text": "Include părinții adoptatori, tutorii și persoanele cu copii în plasament",
             "major": true,
             "article": "art. 60¹ alin. (3)"
           },
           {
-            "text": "Acte puține și simple: certificat de naștere și declarație pe propria răspundere",
+            "text": "Lista documentelor justificative este clar enumerată",
             "major": false,
             "article": "art. 60¹ alin. (5)"
           },
           {
-            "text": "Scutirea începe luna următoare depunerii actelor și încetează când condițiile nu mai sunt îndeplinite",
+            "text": "Momentul începerii și încetării scutirii este stabilit clar",
             "major": false,
             "article": "art. 60¹ alin. (4)"
+          },
+          {
+            "text": "Procedura de aplicare și verificare va fi stabilită prin ordin MF",
+            "major": false,
+            "article": "art. 60¹ alin. (6)"
           }
         ],
         "partial": false
@@ -139,10 +152,10 @@
       "basis": {
         "a": "4f7002c7614f9d5c",
         "b": "75c4abdd1638e711",
-        "findings": "73768794fb17242a",
+        "findings": "c066668a5f7c9c68",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T14:52:46.397Z"
+      "updatedAt": "2026-12-02T12:18:16.927Z"
     }
   ]
 }

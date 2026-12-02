@@ -1,22 +1,33 @@
 {
   "slug": "plx-20-2026",
   "billId": "PL-x 20/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-24T11:14:17.159Z",
-  "inputHash": "5c04f558d996",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T15:46:25.156Z",
+  "inputHash": "b4fc1b2def55",
   "riskScore": 2,
-  "summary": "O lege utilă și cu impact bugetar redus, afectată de o delegare prea largă către Guvern și de câteva omisiuni tehnice.",
+  "input": {
+    "textChars": 1945,
+    "memoChars": 15669,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege utilă cooperării cibernetice, cu risc redus, dar cu o delegare prea largă și câteva neclarități de aplicare.",
   "good": [
     {
-      "text": "Aprobă cotizații anuale modeste (2.800 USD și 1.200 EUR + TVA) pentru ca DNSC să rămână membru deplin în două rețele internaționale cheie de răspuns la atacuri cibernetice.",
-      "article": "art. 1 alin. (1)-(2)",
-      "quote": "Se aprobă plata cotizației anuale ce revine Directoratului Național de Securitate Cibernetică pentru participarea în calitate de membru cu drepturi depline la Forumul Internațional al Echipelor de Răspuns la Incidente de Securitate Cibernetică",
-      "weight": 3
+      "text": "Finanțează participarea DNSC la două comunități de răspuns la incidente cibernetice, susținând cooperarea necesară protejării rețelelor și serviciilor informatice.",
+      "article": "art. 1 alin. (1)–(2)",
+      "quote": "pentru participarea în calitate de membru cu drepturi depline la Forumul Internațional al Echipelor de Răspuns la Incidente de Securitate Cibernetică",
+      "weight": 2
     },
     {
-      "text": "Indică clar sursa de finanțare, din bugetul de stat prin Secretariatul General al Guvernului, asigurând transparență bugetară fără costuri suplimentare pentru cetățeni sau firme.",
+      "text": "Stabilește limite anuale explicite pentru cele două cotizații: 2.800 de dolari și 1.200 de euro plus TVA. Acestea fac verificabilă suma autorizată inițial pentru fiecare participare.",
+      "article": "art. 1 alin. (1)–(2)",
+      "quote": "în limita echivalentului în ler al sume de 1.200 euro/an, la care se adaugă taxa pe valoare adăugată din statul membru în care este stabilită asociația.",
+      "weight": 2
+    },
+    {
+      "text": "Identifică sursa finanțării și leagă plata de bugetul anual aprobat al SGG, astfel încât cheltuielile trebuie acoperite prin aprobarea bugetară.",
       "article": "art. 1 alin. (4)",
       "quote": "Sumele prevăzute la alin. (1) și (2) se asigură de la bugetul de stat, prin bugetul anual aprobat Secretariatului General al Guvernului.",
       "weight": 2
@@ -24,41 +35,48 @@
   ],
   "bad": [
     {
-      "text": "Permite Guvernului să actualizeze prin hotărâre cotizațiile la orice organizație neguvernamentală din care DNSC face parte, depășind obiectul legii (FIRST și TI) și fără criterii obiective.",
+      "text": "Guvernul poate modifica fără plafon sau criterii cotizațiile tuturor organismelor neguvernamentale la care DNSC este parte, inclusiv după afilieri viitoare. Articolul nu autorizează însă, singur, noi aderări.",
       "article": "art. 2",
-      "quote": "Începând cu data intrării în vigoare a prezentei legi, cuantumul cotizațiilor anuale la organismele internaționale neguvernamentale la care Directoratul Național de Securitate Cibernetică este parte se actualizează prin hotărâre a Guvernului.",
+      "quote": "cuantumul cotizațiilor anuale la organismele internaționale neguvernamentale la care Directoratul Național de Securitate Cibernetică este parte se actualizează prin hotărâre a Guvernului.",
       "weight": 2
     },
     {
-      "text": "Nu prevede o normă tranzitorie pentru plata facturilor restante din 2024–2025 invocate în expunerea de motive, riscând blocarea tocmai a plăților urgente care justifică proiectul.",
-      "article": "întregul proiect",
+      "text": "Nu clarifică relația cu Legea nr. 146/2014, indicată în expunere ca temei al acelorași plăți. Rămâne neclar dacă noua autorizare o înlocuiește sau se aplică alături de ea; aceasta nu înseamnă automat plăți duble.",
+      "article": "art. 1–2; lipsește o normă de corelare",
       "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Nu precizează cursul de schimb de referință folosit la conversia în lei (de exemplu, cursul BNR sau cel bancar), lăsând loc de interpretări la momentul plății.",
-      "article": "art. 1 alin. (3)",
-      "quote": "se va calcula pe baza cursului de schimb leu/dolar, respectiv leu/euro",
       "weight": 1
     },
     {
-      "text": "Face trimitere la TVA-ul statului membru unde este stabilită „asociația”, fără a identifica în lege acea asociație sau statul membru, ceea ce scade claritatea obligației de plată.",
-      "article": "art. 1 alin. (2)",
-      "quote": "la care se adaugă taxa pe valoare adăugată din statul membru în care este stabilită asociația.",
+      "text": "Nu precizează tratamentul facturilor din 2024–2025 invocate ca motiv al legii, lăsând neclar dacă și în ce limite noua autorizare acoperă aceste restanțe.",
+      "article": "art. 1; lipsește o dispoziție tranzitorie",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Conversia în lei folosește cursul din ziua plății, fără să precizeze sursa sau tipul cursului. Pot rezulta calcule diferite ale limitelor autorizate.",
+      "article": "art. 1 alin. (3)",
+      "quote": "se va calcula pe baza cursului de schimb leu/dolar, respectiv leu/euro, în vigoare la data efectuăru plăți.",
+      "weight": 1
+    },
+    {
+      "text": "Fundamentarea financiară prezintă totalul de 98.500 lei drept medie pe cinci ani, deși media este circa 19.700 lei. Eroarea denaturează prezentarea costului, fără să autorizeze cheltuieli suplimentare.",
+      "article": "expunerea de motive, pct. 4.6, coloana „Media pe cinci ani”",
+      "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Limitarea art. 2 strict la FIRST și TI, condiționată de deciziile lor oficiale de modificare a cotizațiilor, și adăugarea unei norme tranzitorii pentru facturile din 2024–2025 ar elimina principalele probleme.",
+    "text": "Rescrieți art. 2 pentru a permite actualizarea exclusiv a celor două cotizații, pe baza unor modificări documentate decise de organismele respective și în limita unui plafon stabilit prin lege.",
     "removes": [
-      0,
-      1
+      0
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.5
+    "scoreAfter": 1
   },
   "quotes": {
     "checked": 5,
-    "verified": 5
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

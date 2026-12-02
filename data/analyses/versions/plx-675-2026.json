@@ -1,7 +1,7 @@
 {
   "slug": "plx-675-2026",
   "billId": "PL-x 675/2026",
-  "updatedAt": "2026-11-30T22:22:18.173Z",
+  "updatedAt": "2026-12-02T12:26:09.317Z",
   "plan": [
     "initiator",
     "senat"
@@ -31,8 +31,8 @@
       "source": "cdep.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "CASS plătit voluntar se recalculează dacă între timp devii scutit",
-      "summaryTlDr": "Este o corecție echitabilă și practic inofensivă: un singur cuvânt, „nu”, dispare din lege, iar CASS-ul voluntar devine recalculabil. Textul e însă mult mai scurt decât promite expunerea de motive. Nu spune cum se face recalcularea și nu rezolvă cazul invocat ca principal, angajarea.",
+      "plainTitle": "CASS plătită voluntar se recalculează dacă devii între timp scutit",
+      "summaryTlDr": "Este o corecție fiscală favorabilă cetățenilor, fără capcane: schimbă «nu se recalculează» în «se recalculează». Problema este că textul e prea sumar. Nu spune cum se face recalcularea și nu acoperă cazul principal invocat de inițiatori, angajarea cu contract de muncă.",
       "scores": {
         "agy": 4,
         "claude": 2,
@@ -47,59 +47,57 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul l-a adoptat tacit, fără modificări: CASS plătită prin opțiune se recalculează",
-      "summary": "Textul legii nu s-a schimbat: Senatul a adoptat tacit forma inițiatorului. CASS plătită prin opțiune se recalculează doar la trecerea într-o categorie scutită, nu și la angajare. Metoda de calcul și procedura lipsesc în continuare.",
-      "changes": [
-        {
-          "title": "Senatul l-a adoptat tacit, fără nicio modificare",
-          "text": "Senatul nu a schimbat articolul unic. Proiectul s-a considerat adoptat tacit, în forma inițială, potrivit art. 75 alin. (2) teza a III-a din Constituție.",
-          "effect": "neutru",
-          "major": false,
-          "article": null,
-          "before": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (2) din Constituția României, republicată.",
-          "after": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2) teza a III-a din Constituția României, republicată.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        }
-      ],
+      "headline": "Textul nu s-a schimbat: Senatul a adoptat tacit forma inițiatorului, fără modificări de fond",
+      "summary": "Regula propusă este aceeași: CASS plătită voluntar se recalculează dacă persoana devine scutită. S-au schimbat doar antetul, formula de adoptare și semnătura. Senatul a adoptat tacit forma inițială, fără dezbatere.",
+      "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Recalcularea nu se aplică celor care se angajează, cazul tipic de plată dublă",
-            "major": true,
-            "article": "art. 180 alin. (5)"
-          },
-          {
-            "text": "Lipsește metoda de recalculare: pe luni sau zile, de la ce dată",
-            "major": true,
-            "article": "art. 180 alin. (5)"
-          },
-          {
-            "text": "Lipsește norma tranzitorie pentru opțiunile deja exercitate în anul curent",
+            "text": "Persoanele care se angajează nu sunt acoperite, deși expunerea de motive le invocă",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Nu e stabilită procedura: declarație rectificativă sau decizie din oficiu ANAF",
+            "text": "Nu se stabilește metoda de recalculare: pe luni, pe zile, de la ce dată",
             "major": false,
-            "article": "art. 180 alin. (5)"
+            "article": "art. unic"
           },
           {
-            "text": "Soluțiile promise în expunerea de motive lipsesc aproape toate din articolul unic",
+            "text": "Nu se precizează cine face recalcularea și prin ce procedură",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu există normă tranzitorie pentru opțiunile deja exprimate în anul curent",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Soluțiile anunțate în expunerea de motive lipsesc din textul legii",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu se corelează cu termenul de 6 luni din art. 4 Cod fiscal",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Riscul de interpretări divergente până la un ordin ANAF sau practică unitară",
             "major": false,
             "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "CASS plătită prin opțiune se recalculează la trecerea într-o categorie scutită",
+            "text": "CASS voluntară se recalculează la trecerea într-o categorie scutită, nu se mai pierde",
             "major": true,
-            "article": "art. 180 alin. (5)"
+            "article": "art. unic"
           },
           {
-            "text": "Sumele plătite în plus pot fi compensate sau restituite după Codul de procedură fiscală",
+            "text": "Sumele plătite în plus pot fi compensate sau restituite prin regulile generale",
             "major": false,
-            "article": "art. 167–168 Cod procedură fiscală"
+            "article": "art. unic"
           }
         ],
         "partial": false
@@ -114,10 +112,10 @@
       "basis": {
         "a": "29fa946e0988950e",
         "b": "2b20c25d3f7b3674",
-        "findings": "692df0720ca1cb5f",
+        "findings": "8d2b7bdbd4ede30c",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T19:20:29.162Z"
+      "updatedAt": "2026-12-02T12:26:09.317Z"
     }
   ]
 }

@@ -1,88 +1,80 @@
 {
   "slug": "plx-26-2026",
   "billId": "Pl-x 26/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:41:46.049Z",
-  "inputHash": "e1622bed90bd",
-  "riskScore": 2.7,
-  "summary": "O lege bună, cu risc mic, căreia îi lipsește regula despre cine îl alege pe reprezentantul pacienților și cum.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:41:53.760Z",
+  "inputHash": "2bf8e4e0ed1f",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1754,
+    "memoChars": 26864,
+    "baseline": {
+      "file": "data/baseline/plx-26-2026.json",
+      "key": "1f949c6f2a90407e",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Scop bun pentru transparența spitalelor publice, dar redactat incomplet: lipsește procedura de alegere a reprezentantului și sunt neclare statutul, condițiile de studii și conflictul de interese.",
   "good": [
     {
-      "text": "Pacienții primesc un loc, prin asociațiile lor, în consiliile de administrație ale tuturor spitalelor publice: locale, ale Ministerului Sănătății și ale altor ministere.",
-      "article": "art. unic pct. 1-3 (art. 187 alin. (2) lit. g), alin. (3) lit. f), alin. (4) lit",
-      "quote": "un reprezentant al asociațiilor și organizațiilor de pacienți, cu statut de invitat și rol consultativ",
+      "text": "Introduce un reprezentant al asociațiilor de pacienți în consiliile de administrație ale tuturor celor trei categorii de spitale publice, unde legea actuală nu îi include deloc.",
+      "article": "art. unic pct. 1-3",
+      "quote": "un reprezentant al asociațiilor și organizațiilor de pacienți, cu statut de invitat și rol consultativ.",
       "weight": 3
     },
     {
-      "text": "Reprezentantul are dreptul să vină la toate ședințele și să își spună părerea despre orice document, inclusiv buget și achiziții. Asta aduce mai multă transparență pentru banii publici.",
-      "article": "art. unic pct. 4 (art. 187 alin. (10¹))",
-      "quote": "Reprezentantul asociațiilor și organizațiilor de pacienți are dreptul de a participa la toate ședințele consiliului de administrație",
+      "text": "Garantează dreptul de participare la toate ședințele și de a exprima opinii despre buget, achiziții sau conducere, crescând transparența fără a da drept de vot care să blocheze deciziile.",
+      "article": "art. unic pct. 4",
+      "quote": "Reprezentantul asociațiilor și organizațiilor de pacienți are dreptul de a participa la toate ședințele consiliului de administrație și de a emite un punct de vedere consultativ asupra documentelor înscrise pe ordinea de zi",
       "weight": 2
-    },
-    {
-      "text": "Reprezentantul nu votează, deci majoritățile și răspunderea conducerii rămân aceleași. Modelul există deja pentru invitatul Ordinului Asistenților Medicali, deci riscul de blocaj e mic.",
-      "article": "art. unic pct. 1-3",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea nu spune cine alege reprezentantul dintre multele asociații de pacienți, după ce criterii, pe ce durată și cine îl poate revoca. Pot apărea dispute sau locul poate rămâne gol.",
+      "text": "Nu stabilește cine alege reprezentantul dintre numeroasele ONG-uri de pacienți, după ce criterii sau pe ce mandat, deși legea cere act administrativ de la instituții; riscă blocaje și contestarea ședințelor.",
       "article": "art. unic pct. 1-3",
-      "quote": "un reprezentant al asociațiilor și organizațiilor de pacienți, cu statut de invitat și rol consultativ",
+      "quote": "un reprezentant al asociațiilor și organizațiilor de pacienți, cu statut de invitat și rol consultativ.",
+      "lawQuote": "Membrii consiliului de administrație al spitalului public se numesc prin act administrativ de către instituțiile prevăzute la alin. (2), (3) și (4).",
       "weight": 3
     },
     {
-      "text": "Reprezentantul vede bugetul și achizițiile, dar textul nu cere declarație de interese. Unele asociații primesc bani de la firme de medicamente sau aparatură, deci există risc de influență.",
-      "article": "art. unic pct. 4 (art. 187 alin. (10¹))",
-      "quote": "inclusiv asupra celor care vizează activitatea principală a consiliului de administrație",
+      "text": "Fiind pus pe lista de membri (nu separat, ca sindicatul), urcă spitalele locale la 9 locuri peste plafonul de 5-8 și lasă neclar dacă trebuie să aibă studii specifice și 5 ani vechime (alin. 4¹) ori dacă primește indemnizație (alin. 12).",
+      "article": "art. unic pct. 1-3",
+      "quote": "La articolul 187, alineatul (2), după litera f) se introduce o nouă literă, lit. g), cu următorul cuprins:",
+      "lawQuote": "Poate fi numită membru în consiliul de administrație al spitalului public, persoana care face dovada îndeplinirii cumulative a următoarelor condiții:",
       "weight": 2
     },
     {
-      "text": "Părerea pacienților e doar consultativă. Consiliul nu e obligat să o consemneze sau să răspundă la ea, așa că efectul real poate fi mic.",
-      "article": "art. unic pct. 4 (art. 187 alin. (10¹))",
-      "quote": "de a emite un punct de vedere consultativ asupra documentelor înscrise pe ordinea de zi",
+      "text": "Oferă acces la buget, achiziții publice și concursuri de manager fără a clarifica dacă se aplică regimul conflictului de interese (alin. 13) și fără reguli privind finanțările primite de ONG-uri de la companii farmaceutice sau furnizori.",
+      "article": "art. unic pct. 4",
+      "quote": "are dreptul de a participa la toate ședințele consiliului de administrație și de a emite un punct de vedere consultativ asupra documentelor înscrise pe ordinea de zi",
+      "lawQuote": "Dispozițiile art. 178 alin. (1) lit. f) referitoare la incompatibilități, ale art. 178 alin. (2) referitoare la conflictul de interese și ale art. 178 alin. (5) se aplică în mod corespunzător și membrilor consiliului de administrație.",
       "weight": 2
     },
     {
-      "text": "Reprezentantul primește acces la documente interne, inclusiv date despre achiziții, dar textul nu îi impune nicio obligație de confidențialitate.",
-      "article": "art. unic pct. 4 (art. 187 alin. (10¹))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Dreptul de a participa nu e însoțit de obligația spitalului de a-l convoca și de a-i trimite documentele la timp. Nu există nici sancțiune dacă nu e invitat.",
-      "article": "art. unic pct. 4 (art. 187 alin. (10¹))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "La spitalele locale, lista ar ajunge la 9 persoane trecute ca membri, peste plafonul de 5-8 din alin. (1). Trebuie precizat că invitații nu intră în acest număr.",
-      "article": "art. unic pct. 1 (art. 187 alin. (2) lit. g))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu e clar dacă invitatul primește indemnizație. Costurile de organizare și comunicare pentru spitale nu sunt calculate, deși se afirmă că legea nu are impact financiar.",
-      "article": "art. unic pct. 1-4",
-      "quote": null,
+      "text": "Scăpări de redactare: formula de adoptare scrie greșit „ar. 76 alin. (2)”, iar alin. (10¹) folosește expresia vagă „activitatea principală” în loc să trimită expres la atribuțiile din alin. (10).",
+      "article": "art. unic pct. 4 și formula de adoptare",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale ar. 76 alin. (2) din Constituția României, republicată.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Adăugați o procedură de desemnare (cine organizează, criterii, mandat, revocare) și obligația de a declara interesele și de a păstra confidențialitatea, aplicabile reprezentantului.",
+    "text": "Mutarea reprezentantului pacienților într-un alineat separat (ca în cazul sindicatului), stabilirea clară a procedurii de selecție și a regulilor privind conflictul de interese și precizarea că absența desemnării nu blochează ședințele.",
     "removes": [
       0,
       1,
-      3
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 5,
-    "verified": 5
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

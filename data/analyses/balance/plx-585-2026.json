@@ -1,117 +1,90 @@
 {
   "slug": "plx-585-2026",
   "billId": "Pl-x 585/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:38:38.764Z",
-  "inputHash": "77befc561634",
-  "riskScore": 3.3,
-  "summary": "O lege cu un scop bun și un mecanism simplu, slăbită de un art. II cu efect neclar asupra banilor din pensii și de o redactare neglijentă.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:05:47.161Z",
+  "inputHash": "cdd6bb003f3f",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 3304,
+    "memoChars": 7632,
+    "baseline": {
+      "file": "data/baseline/plx-585-2026.json",
+      "key": "e9b571fa75d9de01",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un demers util pentru pensionari și ONG-uri, dar viciat de o modificare greșită a regulilor bugetare și de lipsa detaliilor de aplicare.",
   "good": [
     {
-      "text": "Pensionarii care plătesc impozit pe pensie pot decide ca 3,5% din acest impozit să meargă la un ONG sau la un cult, fără să plătească nimic în plus.",
+      "text": "Pensionarii primesc dreptul de a redirecționa 3,5% din impozitul pe pensie către ONG-uri și unități de cult, la fel ca ceilalți contribuabili, fără costuri sau obligații noi pentru ei.",
       "article": "art. I (art. 101² alin. (1))",
-      "quote": "Contribuabili pot dispune asupra destinației unei sume reprezentând 3,5% din impozitul stabilit la art. 101 alin. (2)",
+      "quote": "Contribuabili pot dispune asupra destinației unei sume reprezentând 3,5% din impozitul stabilit la art. 101 alin. (2), pentru susținerea entităților nonprofit care se înființează și funcționează în condițiile legii și a unităților de cult.",
       "weight": 3
     },
     {
-      "text": "Fiscul calculează și plătește suma. Pensionarul doar depune o cerere, deci procedura e simplă pentru el.",
-      "article": "art. I (art. 101² alin. (3))",
-      "quote": "Obligația calculării și plății sumei prevăzute la alin. (1) revine organului fiscal competent pe baza cererii depuse",
-      "weight": 2
-    },
-    {
-      "text": "Cererea poate fi valabilă 2 ani pentru același beneficiar și poate fi reînnoită, deci pensionarul nu trebuie să o depună în fiecare an.",
-      "article": "art. I (art. 101² alin. (3))",
-      "quote": "poate fi solicitată prin cerere pentru aceiași beneficiari pentru o perioadă de cel mult 2 ani și va putea fi reînnoită după expirarea perioadei respective",
-      "weight": 2
-    },
-    {
-      "text": "Banii ajung doar la organizațiile din registrul oficial al fiscului, ceea ce limitează riscul ca ei să meargă la entități fictive.",
+      "text": "Banii pot ajunge doar la ONG-uri și unități de cult înscrise în Registrul ANAF la momentul plății și trebuie folosiți exclusiv pentru activități nonprofit, ceea ce limitează riscul de abuz.",
       "article": "art. I (art. 101² alin. (2))",
-      "quote": "dacă la momentul plății acestora de către organul fiscal figurează în Registrul entităților/unităților de cult pentru care se acordă deduceri fiscale",
+      "quote": "beneficiază de sumele prevăzute la alin. (1) dacă la momentul plății acestora de către organul fiscal figurează în Registrul entităților/unităților de cult pentru care se acordă deduceri fiscale prevăzute la art. 25 alin. (4^1).",
       "weight": 2
     },
     {
-      "text": "Pensionarul poate depune cererea direct la ONG sau la cult, ceea ce ajută persoanele vârstnice care nu folosesc internetul sau nu merg la fisc.",
-      "article": "art. I (art. 101² alin. (4))",
+      "text": "Procedura e simplificată pentru vârstnici: ANAF calculează și virează suma, opțiunea poate fi valabilă până la 2 ani, iar cererea se poate depune prin organizația beneficiară, care o transmite electronic.",
+      "article": "art. I (art. 101² alin. (3)–(4))",
       "quote": "Contribuabili pot opta pentru depunerea cererii la entitatea nonprofit care se înființează și funcționează în condițiile legii/unitatea de cult, beneficiară a sumei.",
-      "weight": 1
-    },
-    {
-      "text": "Legea cere ca banii primiți să fie folosiți doar pentru activitățile nonprofit ale organizației.",
-      "article": "art. I (art. 101² alin. (2))",
-      "quote": "Sumele primite din impozitul anual datorat sunt folosite în scopul desfășurării activităților nonprofit.",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Art. II scoate pensiile din regula care ține tot impozitul la bugetul de stat. Asta poate muta bani spre alte bugete, efect nici explicat, nici calculat, care nu ține de cei 3,5%.",
+      "text": "Acum, impozitul pe pensii din 1 ianuarie 2024 rămâne integral la bugetul de stat, fără împărțire la bugetele locale. Eliminând pensiile și data de start, proiectul riscă redistribuirea acestor bani și neclarități pe 2024–2026.",
       "article": "art. II",
       "quote": "Impozitul datorat de persoanele fizice pe veniturile din dobânzi, din jocuri de noroc și din dividende, încasat la bugetul de stat se reține integral la același buget și nu se redistribuie.",
+      "lawQuote": "Impozitul datorat de persoanele fizice pe veniturile din pensii, din dobânzi, din jocuri de noroc și din dividende, încasat la bugetul de stat începând cu data de 1 ianuarie 2024, se reține integral la același buget și nu se redistribuie.",
       "weight": 3
     },
     {
-      "text": "Alin. (1) spune 3,5% fix, iar alin. (3) spune „până la 3,5%”. Nu e clar dacă pensionarul poate alege un procent mai mic.",
-      "article": "art. I (art. 101² alin. (1) și (3))",
-      "quote": "Distribuirea sumei reprezentând până la 3,5% din impozitul pe venitul datorat poate fi solicitată prin cerere",
-      "weight": 2
-    },
-    {
-      "text": "Proiectul scade veniturile bugetului de stat, dar nu are nicio estimare a sumei. Fișa financiară este doar promisă.",
-      "article": "art. I",
+      "text": "Redirecționarea a 3,5% din impozitul pe pensii și modificarea art. LVIII scad veniturile bugetului de stat, dar proiectul nu estimează impactul bugetar și nu indică sursa de compensare pentru pierderea de încasări.",
+      "article": "art. I și art. II",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Nu se spune din ce an se aplică și nici în cât timp trebuie ANAF să emită procedura. Fără ordinul ANAF, dreptul poate rămâne doar pe hârtie.",
-      "article": "art. I (art. 101² alin. (5))",
+      "text": "Proiectul nu stabilește data intrării în vigoare, primul an fiscal eligibil și nici un termen-limită pentru ordinul ANAF. Fără aceste repere, aplicarea riscă blocaje față de termenul de decădere de 25 mai.",
+      "article": "art. I (art. 101² alin. (3) și (5))",
       "quote": "Procedura de aplicare a prevederilor prezentului articol se stabilește prin ordin al președintelui A.N.A.F.",
       "weight": 2
     },
     {
-      "text": "Dacă ONG-ul sau cultul trimite cererile la fisc după 25 mai, pensionarul pierde dreptul, deși el a depus cererea la timp.",
-      "article": "art. I (art. 101² alin. (4))",
-      "quote": "are obligația de a transmite, prin mijloace electronice de transmitere la distanță, la organul fiscal competent un formular prin care centralizează cererile primite de la contribuabili",
+      "text": "Alineatul (1) indică o cotă fixă de 3,5% din impozitul lunar pe pensie, dar alin. (2)–(3) vorbesc de impozitul anual și de „până la 3,5%”. Fără o regulă clară de cumulare anuală la ANAF, calculul rămâne neclar.",
+      "article": "art. I (art. 101² alin. (1)–(3))",
+      "quote": "Distribuirea sumei reprezentând până la 3,5% din impozitul pe venitul datorat poate fi solicitată prin cerere pentru aceiași beneficiari pentru o perioadă de cel mult 2 ani",
       "weight": 2
     },
     {
-      "text": "Fiscul verifică registrul abia la plată. Dacă organizația a fost scoasă din registru între timp, opțiunea pensionarului se pierde și el nu este anunțat.",
-      "article": "art. I (art. 101² alin. (2))",
-      "quote": "beneficiază de sumele prevăzute la alin. (1) dacă la momentul plății acestora de către organul fiscal figurează în Registrul",
-      "weight": 1
-    },
-    {
-      "text": "Legea cere ca banii să fie folosiți pentru activități nonprofit, dar nu prevede nici control, nici sancțiune dacă sunt folosiți altfel.",
-      "article": "art. I (art. 101² alin. (2))",
-      "quote": "Sumele primite din impozitul anual datorat sunt folosite în scopul desfășurării activităților nonprofit.",
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare: „Contribuabili” fără articol și „aceștia” fără să fie clar la cine se referă.",
-      "article": "art. I (art. 101² alin. (1), (3), (4))",
-      "quote": "revine organului fiscal competent pe baza cererii depuse de aceștia până la data de 25 mai inclusiv",
-      "weight": 1
-    },
-    {
-      "text": "Beneficiarii sunt doar ONG-urile și cultele. Lipsesc alte destinații, de exemplu bursele private, deși proiectul își propune un tratament unitar.",
-      "article": "art. I (art. 101² alin. (1))",
-      "quote": "pentru susținerea entităților nonprofit care se înființează și funcționează în condițiile legii și a unităților de cult",
+      "text": "Art. 101² e inserat după art. 101¹, deja abrogat în 2025, în loc să fie integrat în mecanismul existent. În plus, textul are greșeli de scriere („Contribuabili”) și trimiterea ambiguă „depuse de aceștia” la alin. (3).",
+      "article": "art. I (art. 101² alin. (1), (3)–(4))",
+      "quote": "După articolul 101¹, din Legea nr. 227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr. 688 din 10 septembrie 2015, cu modificările și completările ulterioare, se introduce un nou articol, art. 101²",
+      "lawQuote": "Articolul 101^1, Capitolul VI, Titlul IV a fost abrogat de Punctul 2., Articolul I din ORDONANȚA DE URGENȚĂ nr. 11 din 13 martie 2025",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. II trebuie scos sau rescris ca să excepteze doar suma redirecționată de 3,5%, iar procentul trebuie unificat („până la 3,5%”) în ambele alineate.",
+    "text": "Eliminarea art. II (care afectează neintenționat împărțirea impozitului între bugetul de stat și primării) și stabilirea în art. I a datei de intrare în vigoare, a primului an fiscal eligibil și a unui termen-limită pentru ordinul ANAF.",
     "removes": [
       0,
-      1
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 2.2
   },
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

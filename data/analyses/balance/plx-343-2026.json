@@ -1,49 +1,54 @@
 {
   "slug": "plx-343-2026",
   "billId": "Pl-x 343/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:25:46.362Z",
-  "inputHash": "db419dc69e90",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:49:30.655Z",
+  "inputHash": "4dfb32e94303",
   "riskScore": 3,
-  "summary": "Un scop legitim și susținut local, afectat de lipsa normelor tranzitorii și de modificări redactate neclar.",
+  "input": {
+    "textChars": 1416,
+    "memoChars": 34568,
+    "baseline": "missing"
+  },
+  "summary": "Un scop legitim, dar legea omite regulile de tranziție pentru acte, taxe și proiecte și modifică vag anexele.",
   "good": [
     {
-      "text": "Trece localitatea Căzănești la rangul de comună fără a o desființa sau comasa, aliniind statutul juridic la rezultatul referendumului local și la realitatea economică.",
+      "text": "Aduce statutul localității în acord cu realitatea (sub 5.000 de locuitori, fără spital și liceu) și cu referendumul validat din 2015, permițând taxe locale adaptate mediului rural și acces la fonduri pentru comune.",
       "article": "art. 1",
-      "quote": "orașul Căzănești, județul Ialomița, trece la rangul de comună, deținut anterior intrării în vigoare a Legii nr. 134/2004 privind declararea ca oraș a comunei Căzănești",
+      "quote": "La data intrării în vigoare a prezentei legi, orașul Căzănești, județul Ialomița, trece la rangul de comună, deținut anterior intrării în vigoare a Legii nr. 134/2004",
       "weight": 3
     },
     {
-      "text": "Amână intrarea în vigoare cu 30 de zile de la publicare, oferind autorităților și locuitorilor un răgaz minim înainte de schimbarea statutului.",
-      "article": "art. 5",
-      "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
-      "weight": 1
+      "text": "Dispune expres revenirea la rangul de comună și abrogă Legea 134/2004, fără să introducă taxe, sancțiuni ori obligații noi pentru localnici și firme.",
+      "article": "art. 1, art. 3",
+      "quote": null,
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Stabilește doar termenul de 30 de zile, fără reguli tranzitorii pentru taxele locale, buget, mandatele aleșilor, actele cetățenilor, sediile firmelor și proiectele în derulare.",
+      "text": "Intrarea în vigoare în 30 de zile nu are nicio regulă de tranziție: nu clarifică valabilitatea actelor, recalcularea impozitelor în cursul anului, soarta organigramei primăriei sau a proiectelor cu finanțare în derulare.",
       "article": "art. 5",
       "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Folosesc formula vagă «se modifică în mod corespunzător» fără a reda noile poziții din anexele Legilor nr. 2/1968 și nr. 351/2001, generând neclaritate în organizarea administrativă.",
-      "article": "art. 2 și art. 4",
+      "text": "Anexele Legii 2/1968 și Legii 351/2001 se modifică «în mod corespunzător», fără a arăta textul nou sau satul reședință; formula vagă încalcă rigorile de claritate legislativă și lasă forma finală la interpretare.",
+      "article": "art. 2, art. 4",
       "quote": "Anexa la Legea nr.2/1968 privind organizarea administrativă a teritoriului României, republicată în Buletinul Oficial al României, Partea I, nr.54 - 55 din 27 iulie 1981, cu modificările și completările ulterioare, se modifică în mod corespunzător.",
       "weight": 2
     },
     {
-      "text": "Abrogă expres Legea nr. 134/2004, o normă ale cărei efecte de modificare a legilor de bază s-au consumat deja în 2004, fiind redundantă ca tehnică legislativă.",
-      "article": "art. 3",
+      "text": "Expunerea invocă date din 2012 (46,2% apă, canalizare nefuncțională), contrazise de Primărie în dec. 2025 (99% apă și străzi modernizate, 90% canalizare, stație de epurare gata), și se bazează pe un referendum din 2015.",
+      "article": "Expunerea de motive",
       "quote": null,
-      "weight": 1
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Introducerea unor dispoziții tranzitorii complete la art. 5 și redactarea expresă a modificărilor din anexele vizate la art. 2 și art. 4.",
+    "text": "Adăugarea unor dispoziții tranzitorii pentru acte, impozite, organigramă și proiecte în derulare și scrierea exactă a modificărilor din anexele Legii 2/1968 și Legii 351/2001.",
     "removes": [
       0,
       1
@@ -52,7 +57,9 @@
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 4,
-    "verified": 4
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

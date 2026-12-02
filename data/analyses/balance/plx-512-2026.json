@@ -1,106 +1,77 @@
 {
   "slug": "plx-512-2026",
   "billId": "PL-x 512/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T20:08:55.450Z",
-  "inputHash": "e42cfc198a85",
-  "riskScore": 2.7,
-  "summary": "O lege bună și utilă pentru pacienți, dar scrisă incomplet: dă un drept fără să spună cine fixează prețul, cum se aplică și din ce bani se plătește.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:55:18.519Z",
+  "inputHash": "5b6f275356bb",
+  "riskScore": 3,
+  "input": {
+    "textChars": 961,
+    "memoChars": 4993,
+    "baseline": {
+      "file": "data/baseline/plx-512-2026.json",
+      "key": "c1ad6311f8e75fed",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop social și medical bun, dar lăsat inaplicabil din lipsa normelor, a finanțării și a unei proceduri accesibile de prescriere.",
   "good": [
     {
-      "text": "Statul plătește 80% din prețul scutecelor pentru adulți. Pentru bolnavii care le folosesc zilnic, asta scade mult o cheltuială lunară grea.",
+      "text": "Creează pentru prima dată dreptul pacienților asigurați la scutece pentru adulți compensate 80%, reducând povara financiară pentru vârstnici sau bolnavi și prevenind complicații medicale precum infecțiile sau escarele.",
       "article": "art. unic (art. 2²)",
-      "quote": "au dreptul la scutece pentru adulți, compensate în proporție de 80% dintr-un preț de referință",
+      "quote": "Pacienții asigurați în cadrul sistemului de asigurări sociale de sănătate au dreptul la scutece pentru adulți, compensate în proporție de 80% dintr-un preț de referință",
       "weight": 3
     },
     {
-      "text": "Dreptul se acordă și pentru boli de scurtă durată (după operație, după AVC), nu doar pentru boli permanente. Ajută și pe cei aflați în recuperare.",
+      "text": "Acoperă atât afecțiunile permanente, cât și pe cele temporare, ajutând și pacienții aflați în recuperare după operații sau accidente, nu doar pe cei cu boli cronice.",
       "article": "art. unic (art. 2²)",
-      "quote": "în baza prescripției medicului specialist, indiferent de caracterul temporar sau permanent al afecțiunii",
+      "quote": "în baza prescripției medicului specialist, indiferent de caracterul temporar sau permanent al afecțiunii.",
       "weight": 2
-    },
-    {
-      "text": "Orice asigurat poate primi dreptul. Nu se cer condiții de venit, certificat de handicap sau statut de pensionar, deci nu se fac dosare suplimentare.",
-      "article": "art. unic (art. 2²)",
-      "quote": "Pacienții asigurați în cadrul sistemului de asigurări sociale de sănătate au dreptul la scutece pentru adulți",
-      "weight": 2
-    },
-    {
-      "text": "E nevoie de rețetă de la medicul specialist. Astfel produsele ajung doar la cine are nevoie medicală reală, iar riscul de abuz scade.",
-      "article": "art. unic (art. 2²)",
-      "quote": "compensate în proporție de 80% dintr-un preț de referință, în baza prescripției medicului specialist",
-      "weight": 1
-    },
-    {
-      "text": "Compensarea se calculează dintr-un preț de referință, nu din prețul cerut de vânzător. Asta poate ține sub control cheltuiala publică.",
-      "article": "art. unic (art. 2²)",
-      "quote": "au dreptul la scutece pentru adulți, compensate în proporție de 80% dintr-un preț de referință",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea nu spune ce este „prețul de referință”, cine îl stabilește (Ministerul Sănătății sau CNAS) și prin ce act. Fără el, 80% nu se poate calcula.",
+      "text": "Nu definește „prețul de referință”, nu spune cine îl stabilește, ce plafoane lunare se aplică și nu fixează termen pentru normele de aplicare, astfel că dreptul nu poate fi folosit până la modificarea Contractului-cadru.",
       "article": "art. unic (art. 2²)",
-      "quote": "compensate în proporție de 80% dintr-un preț de referință, în baza prescripției medicului specialist",
+      "quote": "scutece pentru adulți, compensate în proporție de 80% dintr-un preț de referință, în baza prescripției medicului specialist",
       "weight": 3
     },
     {
-      "text": "Nu există termen pentru norme de aplicare și nicio trimitere la Contractul-cadru, care apare doar în expunerea de motive. Dreptul poate rămâne doar pe hârtie sau poate duce la procese cu casele de sănătate.",
-      "article": "art. unic (art. 2²)",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "În materialele disponibile nu apare cât costă măsura și din ce bani se plătește, deși cheltuiala e permanentă. Constituția (art. 138 alin. 5) și Legea 69/2010 cer o sursă de finanțare.",
-      "article": "art. unic; expunerea de motive",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Dreptul e pus în legea drepturilor pacientului, nu în Legea 95/2006, care stabilește ce plătește asigurarea de sănătate. Cele două legi pot ajunge să nu se potrivească.",
+      "text": "Introduce o cheltuială publică permanentă din bugetul de sănătate fără a estima costul și fără a indica sursa de finanțare, ceea ce riscă lipsa fondurilor și obiecții de neconstituționalitate.",
       "article": "art. unic",
-      "quote": "După articolul 2¹ din Legea drepturilor pacientului nr. 46/2003, publicată în Monitorul Oficial al României, Partea I, nr. 51 din 29 ianuarie 2003",
-      "weight": 2
-    },
-    {
-      "text": "Textul spune doar „scutece pentru adulți”, deși expunerea vorbește de produse absorbante. Pot rămâne pe dinafară chiloții absorbanți, alezele, inserțiile și copiii cu dizabilități.",
-      "article": "art. unic (art. 2²)",
-      "quote": "Pacienții asigurați în cadrul sistemului de asigurări sociale de sănătate au dreptul la scutece pentru adulți",
-      "weight": 2
-    },
-    {
-      "text": "Doar medicul specialist poate da rețeta, iar medicul de familie nu o poate reînnoi. Unde specialiștii sunt greu de găsit, mai ales la sate, accesul devine greoi.",
-      "article": "art. unic (art. 2²)",
-      "quote": "în baza prescripției medicului specialist, indiferent de caracterul temporar sau permanent al afecțiunii",
-      "weight": 2
-    },
-    {
-      "text": "Legea nu spune câte bucăți se dau, pe ce perioadă și de unde se iau (farmacii, alți furnizori). Fiecare casă de asigurări le poate aplica diferit.",
-      "article": "art. unic (art. 2²)",
       "quote": null,
-      "weight": 1
+      "weight": 3
     },
     {
-      "text": "Restul de 20% rămâne de plătit pentru toți. Nu există scutire pentru cei cu venituri mici sau pentru pensionarii pe care expunerea de motive spune că vrea să-i ajute.",
+      "text": "Obligă pacienții să obțină rețeta doar de la medicul specialist, fără posibilitatea reînnoirii la medicul de familie pentru boli permanente, blocând accesul vârstnicilor nedeplasabili sau din zone fără specialiști.",
       "article": "art. unic (art. 2²)",
-      "quote": "au dreptul la scutece pentru adulți, compensate în proporție de 80% dintr-un preț de referință",
+      "quote": "compensate în proporție de 80% dintr-un preț de referință, în baza prescripției medicului specialist, indiferent de caracterul temporar sau permanent al afecțiunii.",
+      "weight": 2
+    },
+    {
+      "text": "Limitează dreptul strict la persoanele asigurate, excluzând neasigurații vulnerabili, iar diferența dintre prețul din farmacii și cei 80% din prețul de referință rămâne în sarcina pacientului.",
+      "article": "art. unic (art. 2²)",
+      "quote": "Pacienții asigurați în cadrul sistemului de asigurări sociale de sănătate au dreptul la scutece pentru adulți, compensate în proporție de 80% dintr-un preț de referință",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Articolul ar trebui completat cu trei lucruri: cine stabilește prețul de referință și prin ce act (de exemplu CNAS, prin Contractul-cadru), un termen pentru normele de aplicare și o fișă financiară cu sursa banilor.",
+    "text": "Completarea proiectului cu fișa financiară și sursa de finanțare, un termen clar pentru normele CNAS privind prețul de referință și decontarea, plus dreptul medicului de familie de a reînnoi rețeta în afecțiuni permanente.",
     "removes": [
       0,
       1,
       2
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

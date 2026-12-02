@@ -1,94 +1,87 @@
 {
   "slug": "plx-554-2026",
   "billId": "Pl-x 554/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:36:03.509Z",
-  "inputHash": "bec02a6541d4",
-  "riskScore": 3.3,
-  "summary": "O lege scurtă și în mare parte simbolică, al cărei singur efect real (o zi liberă plătită în plus) vine fără calcul de cost și fără o sursă reală de finanțare.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:57:38.952Z",
+  "inputHash": "19696de00620",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1933,
+    "memoChars": 8037,
+    "baseline": {
+      "file": "data/baseline/plx-554-2026.json",
+      "key": "afc72b072b26efeb",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege simplă care adaugă o nouă zi liberă legală pe 10 mai, dar fără calcul real al costurilor, fără dată clară de aplicare și cu greșeli de redactare.",
   "good": [
     {
-      "text": "Toți salariații primesc o zi liberă plătită în plus pe 10 mai, timp pentru odihnă și familie. Cei care lucrează în acea zi primesc timp liber sau spor de cel puțin 100%.",
+      "text": "Salariații primesc o zi liberă legală plătită în plus, pe 10 mai, urcând de la 17 la 18 zile libere pe an, fără a pierde vreo sărbătoare existentă sau drepturile cultelor religioase.",
       "article": "art. II",
-      "quote": "(1) Zilele de sărbătoare legală în care nu se lucrează sunt:",
-      "weight": 3
-    },
-    {
-      "text": "Prevederea e clară și ușor de aplicat: o dată fixă, adăugată în lista unică din Codul muncii. Regulile existente pentru munca în zilele de sărbătoare se aplică automat.",
-      "article": "art. II",
-      "quote": "La articolul 139 din Legea nr.53/2003 – Codul muncii, republicată în Monitorul Oficial al României, Partea I",
+      "quote": "- prima și a doua zi de Paști;\n\n- 1 mai;\n\n- 10 mai;\n\n- 1 iunie;",
+      "lawQuote": "– prima și a doua zi de Paști;– 1 mai;– 1 iunie;",
       "weight": 2
     },
     {
-      "text": "Lista rescrisă păstrează toate zilele libere existente, inclusiv 6 și 7 ianuarie și zilele pentru cultele necreștine. Salariații nu pierd nicio zi liberă pe care o au deja.",
-      "article": "art. II",
-      "quote": "două zile pentru fiecare dintre cele 3 sărbători religioase anuale, declarate astfel de cultele religioase legale, altele decât cele creștine",
-      "weight": 1
-    },
-    {
-      "text": "Reafirmă 10 mai ca sărbătoare națională fără să atingă Ziua Națională de 1 Decembrie din Constituție. Efectul e doar simbolic, fiindcă ziua era deja recunoscută.",
+      "text": "Ziua de 10 mai, deja marcată prin lege ca Ziua Independenței Naționale, devine zi liberă de sărbătoare, oferind oamenilor timp pentru manifestări istorice și familie, fără birocrație nouă pentru firme.",
       "article": "art. I pct. 2",
-      "quote": "Se declară ziua de 10 mai ca Ziua Independenței Naționale a României, zi de sărbătoare națională.",
+      "quote": "Art. 1 Se declară ziua de 10 mai ca Ziua Independenței Naționale a României, zi de sărbătoare națională.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Toți angajatorii, privați și publici, pierd o zi de lucru plătită pe an. Costul pentru economie nu este estimat nicăieri.",
+      "text": "Nu arată sursa reală de bani pentru costurile bugetare (sporuri salariale și încasări fiscale mai mici), invocând doar articole despre organizarea de festivități, fără o fișă financiară care să calculeze impactul.",
       "article": "art. II",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Spitalele, poliția și alte servicii publice care nu se opresc vor plăti spor sau vor da zile libere. Banii indicați sunt cei pentru organizarea de evenimente, deci finanțarea e doar pe hârtie.",
-      "article": "art. II (sursa de finanțare din expunere)",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Lipsește un studiu de impact. Beneficiul pentru turism e doar afirmat, iar consultările „unanim favorabile” nu spun cu cine s-au purtat.",
-      "article": "expunerea de motive",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Legea nu are o dată de aplicare amânată. Noua zi liberă poate apărea în mijlocul anului bugetar, fără timp de pregătire pentru firme și instituții.",
-      "article": "întregul proiect",
-      "quote": null,
+      "text": "Aduce a 18-a zi liberă plătită pe an fără vreo evaluare a costurilor pentru firmele private (IMM-uri, HoReCa, industrie), care pierd o zi de lucru sau trebuie să plătească spor salarial de cel puțin 100%.",
+      "article": "art. II",
+      "quote": "- 1 mai;\n\n- 10 mai;\n\n- 1 iunie;\n\n- prima și a doua zi de Rusalii;",
+      "lawQuote": "– 1 mai;– 1 iunie;\n– prima și a doua zi de Rusalii;",
       "weight": 2
     },
     {
-      "text": "Rescrie toată lista de sărbători în loc să adauge doar un rând. Dacă lista se modifică între timp prin altă lege, se pot pierde sau dubla zile din greșeală.",
+      "text": "Nu fixează o dată de intrare în vigoare corelată cu anul bugetar următor și cu termenul de 15 ianuarie până la care Guvernul stabilește punțile pentru bugetari, putând crea blocaje dacă intră în vigoare în cursul anului.",
       "article": "art. II",
-      "quote": "alineatul (1) se modifică și va avea următorul cuprins:",
+      "quote": null,
+      "lawQuote": "Până la data de 15 ianuarie a fiecărui an, se stabilesc prin hotărâre a Guvernului, pentru personalul din sistemul bugetar, zilele lucrătoare pentru care se acordă zile libere",
+      "weight": 2
+    },
+    {
+      "text": "Formula «zi de sărbătoare națională» pentru 10 mai este imprecisă și poate crea confuzie cu Ziua Națională din Constituție (1 Decembrie), iar schimbarea din «sărbătorirea» în «declararea» este pur formală.",
+      "article": "art. I pct. 1 și 2",
+      "quote": "Art. 1 Se declară ziua de 10 mai ca Ziua Independenței Naționale a României, zi de sărbătoare națională.",
       "weight": 1
     },
     {
-      "text": "Noul titlu propus conține greșit chiar numărul legii, „Legea nr. 189/2021”, ca parte din titlu. Este o eroare de redactare.",
-      "article": "art. I pct. 1",
+      "text": "Conține greșeli de redactare legislativă: introduce chiar «Legea nr. 189/2021» în noul titlu al legii și folosește greșit ghilimelele între Art. I și Art. II.",
+      "article": "art. I și art. II",
       "quote": "Legea nr. 189/2021 privind declararea zilei de 10 mai ca Ziua Independenței Naționale a României",
-      "weight": 1
-    },
-    {
-      "text": "Ghilimelele sunt puse greșit: art. II apare inclus în textul care modifică Legea 189/2021, ceea ce creează confuzie despre ce lege se modifică.",
-      "article": "art. I – art. II",
-      "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Păstrarea zilei libere, dar cu aplicare de la începutul anului bugetar următor, însoțită de un calcul real al costurilor și de o sursă de finanțare pentru sporurile din sectorul public.",
+    "text": "Completarea proiectului cu o fișă financiară reală, amânarea intrării în vigoare pentru 1 ianuarie al anului următor și corectarea redactării și a formulării din art. I.",
     "removes": [
-      1,
+      0,
       2,
-      3
+      3,
+      4
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "levelAfter": "green",
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 6
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

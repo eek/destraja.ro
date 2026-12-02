@@ -1,102 +1,95 @@
 {
   "slug": "plx-103-2026",
   "billId": "PL-x 103/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:53:19.089Z",
-  "inputHash": "4d8f0e9517e5",
-  "riskScore": 3,
-  "summary": "O lege scurtă, cu un scop bun (protecția medicilor din UPU), dar lăsată neterminată: plata cade pe spitale, iar regulile reale sunt amânate pe o hotărâre de Guvern fără termen.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:16:08.088Z",
+  "inputHash": "cf74a4cebd43",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1481,
+    "memoChars": 7009,
+    "baseline": {
+      "file": "data/baseline/plx-103-2026.json",
+      "key": "d2210a79f73b573c",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O idee utilă pentru siguranța din urgențe, dar redactată neglijent, cu costuri puse în sarcina spitalelor și neclarități care îi pot bloca aplicarea.",
   "good": [
     {
-      "text": "UPU și CPU pot cere pază cu jandarmi, care pot interveni legal în agresiuni, spre deosebire de firmele private. Este un răspuns direct la violența împotriva medicilor.",
-      "article": "art. unic pct. 2 (art. 6 alin. (3¹))",
-      "quote": "unitățile de primiri urgențe (UPU) și compartimentele de primiri urgențe (CPU) pot beneficia, la cerere, de pază cu effective de jandarmi",
-      "weight": 3
-    },
-    {
-      "text": "Paza cu jandarmi este opțională: fiecare spital decide dacă are nevoie de ea, deci nu primește automat o cheltuială nouă.",
-      "article": "art. unic pct. 2 (art. 6 alin. (3¹))",
-      "quote": "pot beneficia, la cerere, de pază cu effective de jandarmi, contra cost, stabilită prin hotărâre a Guvernului",
-      "weight": 2
-    },
-    {
-      "text": "Sănătatea este recunoscută ca domeniu de importanță deosebită, așa că Guvernul poate include unități sanitare critice printre obiectivele păzite de jandarmi.",
-      "article": "art. unic pct. 1 (art. 6 alin. (1))",
+      "text": "Adaugă domeniul «sănătate» în lista obiectivelor de importanță deosebită care pot fi păzite de jandarmi, permițând Guvernului să includă spitale critice alături de domenii deja prevăzute, precum apărarea sau economia.",
+      "article": "art. unic pct. 1",
       "quote": "Paza obiectivelor de importanță deosebită pentru apărarea țării, activitatea statului, economie, sănătate, știință, cultură și artă",
+      "lawQuote": "Paza obiectivelor de importanță deosebită pentru apărarea țării, activitatea statului, economie, știință, cultură și artă",
       "weight": 2
     },
     {
-      "text": "Proiectul nu impune amenzi, taxe sau formalități noi pentru pacienți ori cetățeni.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Legea folosește mecanismul existent al Legii 333/2003, fără să creeze o instituție sau o structură nouă.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
+      "text": "Creează posibilitatea expresă ca UPU și CPU din spitalele de urgență să ceară pază cu jandarmi pentru a preveni agresiunile asupra medicilor și pacienților, fără a impune obligații spitalelor care nu solicită.",
+      "article": "art. unic pct. 2",
+      "quote": "În cadrul spitalelor de urgență, unitățile de primiri urgențe (UPU) și compartimentele de primiri urgențe (CPU) pot beneficia, la cerere, de pază",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Spitalul plătește paza, dar legea nu spune din ce bani: din bugetul MS, din CNAS sau de la autoritățile locale. Spitalele sărace, poate cele mai expuse, ar putea rămâne fără jandarmi.",
-      "article": "art. unic pct. 2 (art. 6 alin. (3¹))",
-      "quote": "pot beneficia, la cerere, de pază cu effective de jandarmi, contra cost, stabilită prin hotărâre a Guvernului",
+      "text": "Impune paza «contra cost» pentru UPU și CPU, deși art. 6 alin. (3) permite scutirea de plată a instituțiilor bugetare; fie încarcă bugetele spitalelor publice, fie creează un conflict de interpretare.",
+      "article": "art. unic pct. 2",
+      "quote": "pot beneficia, la cerere, de pază cu effective de jandarmi, contra cost, stabilită prin hotărâre a Guvernului.",
+      "lawQuote": "beneficiare de pază cu efective de jandarmi, care sunt exceptate de la plată, se stabilesc prin hotărâre a Guvernului.",
       "weight": 3
     },
     {
-      "text": "Tarifele, procedura, criteriile și ordinea în care se rezolvă cererile sunt lăsate unei HG fără termen. Până la adoptarea ei, prevederea poate rămâne fără efect.",
-      "article": "art. unic pct. 2 (art. 6 alin. (3¹))",
-      "quote": "compartimentele de primiri urgențe (CPU) pot beneficia, la cerere, de pază cu effective de jandarmi, contra cost, stabilită prin hotărâre a Guvernului",
-      "weight": 3
-    },
-    {
-      "text": "Alin. (1) spune că paza obiectivelor din sănătate «se asigură» cu jandarmi (obligatoriu), iar alin. (3¹) o face opțională pentru UPU/CPU. Nu e clar ce regim se aplică unei unități de urgență.",
-      "article": "art. unic pct. 1 și pct. 2 (art. 6 alin. (1) și (3¹))",
-      "quote": "Paza obiectivelor de importanță deosebită pentru apărarea țării, activitatea statului, economie, sănătate, știință, cultură și artă",
+      "text": "Formula «contra cost, stabilită prin hotărâre a Guvernului» nu clarifică dacă Guvernul stabilește tariful, lista spitalelor sau condițiile pazei și nu fixează un termen, astfel încât legea poate rămâne neaplicată.",
+      "article": "art. unic pct. 2",
+      "quote": "pot beneficia, la cerere, de pază cu effective de jandarmi, contra cost, stabilită prin hotărâre a Guvernului.",
       "weight": 2
     },
     {
-      "text": "Domeniul «sănătate» e mult mai larg decât UPU-urile din expunerea de motive. Ce intră efectiv în el decide Guvernul ulterior, fără limite puse de lege.",
-      "article": "art. unic pct. 1 (art. 6 alin. (1))",
+      "text": "Noul alin. (3¹) nu este corelat cu alin. (5) și (9) din lege, care reglementează modalitățile de pază, personalul, fondurile și ridicarea pazei doar pentru alin. (1) și (2), lăsând un vid procedural.",
+      "article": "art. unic pct. 2",
+      "quote": "În cadrul spitalelor de urgență, unitățile de primiri urgențe (UPU) și compartimentele de primiri urgențe (CPU) pot beneficia, la cerere, de pază cu effective de jandarmi, contra cost, stabilită prin hotărâre a Guvernului.",
+      "lawQuote": "Obiectivele și valorile prevăzute la alin. (1) și (2), modalitățile de pază dintre cele prevăzute la art. 6^1 alin. (1) pentru fiecare obiectiv sau valoare",
+      "weight": 2
+    },
+    {
+      "text": "Limitează accesul la pază doar la UPU și CPU din «spitalele de urgență», excluzând compartimentele de urgență din spitalele municipale sau orășenești și alte secții medicale expuse agresiunilor.",
+      "article": "art. unic pct. 2",
+      "quote": "În cadrul spitalelor de urgență, unitățile de primiri urgențe (UPU) și compartimentele de primiri urgențe (CPU) pot beneficia, la cerere, de pază",
+      "weight": 2
+    },
+    {
+      "text": "Nu evaluează impactul financiar asupra spitalelor publice și nici capacitatea Jandarmeriei de a asigura efective suplimentare pentru paza permanentă a structurilor de urgență, riscând blocarea aplicării în practică.",
+      "article": "art. unic pct. 1 și 2",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Doar UPU/CPU «din spitalele de urgență» sunt acoperite. Compartimentele de primiri urgențe din alte spitale, unde agresiunile pot fi la fel de frecvente, rămân pe dinafară.",
-      "article": "art. unic pct. 2 (art. 6 alin. (3¹))",
-      "quote": "În cadrul spitalelor de urgență, unitățile de primiri urgențe (UPU) și compartimentele de primiri urgențe (CPU) pot beneficia",
-      "weight": 2
-    },
-    {
-      "text": "Legea nu prevede efective sau resurse suplimentare pentru Jandarmerie. Dacă cererile depășesc capacitatea, nu se știe cine are prioritate.",
-      "article": "art. unic pct. 2 (art. 6 alin. (3¹))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Greșeală de scriere repetată: «effective» în loc de «efective», de două ori în textul legii. Trebuie corectată înainte de adoptarea finală.",
-      "article": "art. unic pct. 1 și pct. 2",
-      "quote": "precum și a transporturilor valorilor deosebite sau speciale se asigură cu effective de jandarmi",
+      "text": "Adoptat tacit fără dezbatere, proiectul conține de două ori eroarea «effective de jandarmi», stricând chiar și grafia corectă din art. 6 alin. (1) aflat în vigoare.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "precum și a transporturilor valorilor deosebite sau speciale se asigură cu effective de jandarmi.",
+      "lawQuote": "precum și a transporturilor valorilor deosebite sau speciale se asigură cu efective de jandarmi.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Alin. (3¹) ar trebui să indice sursa de finanțare (de exemplu bugetul MS), să fixeze un termen și criterii pentru HG, să includă toate UPU/CPU, să clarifice relația cu alin. (1) și să corecteze «effective».",
+    "text": "Rescrierea art. 6 alin. (3¹) pentru a clarifica scutirea de plată a spitalelor publice conform alin. (3), a include toate UPU/CPU, a preciza ce stabilește HG și termenul ei, a corela alin. (5) și (9) și a corecta «efective».",
     "removes": [
       0,
       1,
       2,
-      4,
-      6
+      3,
+      5
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

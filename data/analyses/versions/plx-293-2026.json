@@ -1,7 +1,7 @@
 {
   "slug": "plx-293-2026",
   "billId": "PL-x 293/2026",
-  "updatedAt": "2026-11-30T23:10:23.671Z",
+  "updatedAt": "2026-12-02T12:27:24.368Z",
   "plan": [
     "initiator",
     "senat"
@@ -29,12 +29,12 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/90/3/se311.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "ONG-urile care oferă servicii sociale nu mai plătesc impozit pe banii primiți de la beneficiari",
-      "summaryTlDr": "Este o lege scurtă, benignă și cu efect social pozitiv. Mută contribuțiile plătite de beneficiarii serviciilor sociale din zona plafonată de la art. 15 alin. (3) în lista veniturilor complet neimpozabile. Problemele reale țin de redactare (cine plătește contribuția, ce servicii intră, ce condiții de utilizare există), nu de fond.",
+      "plainTitle": "ONG-urile acreditate pentru servicii sociale nu mai plătesc impozit pe banii primiți de la beneficiari",
+      "summaryTlDr": "Este o scutire fiscală mică, țintită și cu scop social clar, cu impact bugetar neglijabil. Are două scăpări: nu cere ca banii să fie folosiți pentru serviciile sociale și nu cere ca serviciul să fie licențiat.",
       "scores": {
-        "agy": 3,
+        "agy": 2,
         "claude": 2,
         "codex": 2
       },
@@ -47,28 +47,28 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Scutirea fără plafon rămâne identică; acum Guvernul, nu ministerul, adaptează normele Codului fiscal",
-      "summary": "Scutirea integrală de impozit pentru contribuțiile plătite de beneficiari ONG-urilor acreditate ca furnizori sociali are aceleași cuvinte. S-a schimbat doar cine scrie normele: acum Guvernul modifică normele Codului fiscal, fără să mai precizeze că trebuie lămurite documentarea și declararea.",
+      "headline": "Scutirea rămâne neschimbată; acum Guvernul trebuie să modifice normele Codului fiscal în 30 de zile",
+      "summary": "Scutirea integrală de impozit pentru contribuțiile plătite de beneficiari către ONG-urile furnizoare de servicii sociale are același text. S-a schimbat doar cine adaptează normele de aplicare și de când curge termenul. Riscurile rămân aceleași.",
       "changes": [
         {
-          "title": "Guvernul, nu ministerul, actualizează normele de aplicare",
-          "text": "Art. II: inițial Ministerul Finanțelor scria norme separate în 30 de zile de la publicare; acum Guvernul modifică Normele Codului fiscal (HG nr. 1/2016) în 30 de zile de la intrarea în vigoare.",
-          "effect": "mai_bine",
+          "title": "Guvernul modifică normele existente, nu Ministerul Finanțelor",
+          "text": "Art. II: inițial, Ministerul Finanțelor trebuia să facă norme proprii despre documentarea și declararea veniturilor. Acum, Guvernul modifică Normele Codului fiscal aprobate prin HG nr. 1/2016.",
+          "effect": "neutru",
           "major": false,
           "article": "art. II",
-          "before": "În termen de 30 de zile de la data publicării în Monitorul oficial a prezentei legi, , Ministerul Finanțelor va elabora și publica normele metodologice de aplicare",
-          "after": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Guvernul modifică în mod corespunzător Normele metodologice de aplicare a Legii nr.227/2015 privind Codul fiscal, aprobate prin Hotărârea Guvernului nr.1/2016",
+          "before": "Ministerul Finanțelor va elabora și publica normele metodologice de aplicare, pentru a detalia documentarea și declararea corespunzătoare a veniturilor prevăzute la art. 15 alin. (2) lit. q)",
+          "after": "Guvernul modifică în mod corespunzător Normele metodologice de aplicare a Legii nr.227/2015 privind Codul fiscal, aprobate prin Hotărârea Guvernului nr.1/2016",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Normele nu mai trebuie să lămurească documentarea și declararea",
-          "text": "Art. II: inițial normele trebuiau să detalieze documentarea și declararea sumelor scutite; acum Guvernul le modifică „în mod corespunzător”, fără să spună ce trebuie lămurit.",
-          "effect": "mai_rau",
+          "title": "Termenul de 30 de zile curge de la intrarea în vigoare",
+          "text": "Art. II: termenul pentru normele de aplicare se calculează acum de la intrarea în vigoare a legii, nu de la publicarea în Monitorul Oficial.",
+          "effect": "neutru",
           "major": false,
           "article": "art. II",
-          "before": "pentru a detalia documentarea și declararea corespunzătoare a veniturilor prevăzute la art. 15 alin. (2) lit. q)",
-          "after": "Guvernul modifică în mod corespunzător Normele metodologice de aplicare a Legii nr.227/2015 privind Codul fiscal",
+          "before": "În termen de 30 de zile de la data publicării în Monitorul oficial a prezentei legi",
+          "after": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -76,49 +76,59 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nu se cere ca sumele scutite să fie folosite pentru scopul social",
+            "text": "Scutirea nu cere ca sumele să fie folosite pentru serviciile sociale",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Plățile familiei, ale susținătorilor legali și contribuțiile în natură rămân în zonă gri",
+            "text": "Contribuțiile ies din plafonul de 15.000 euro/10% și devin scutite indiferent de sumă",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Firmele care oferă aceleași servicii sociale plătesc în continuare impozit pe profit",
+            "text": "Firmele private cu același serviciu, de exemplu cămine, rămân impozitate",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Scutirea nu e legată de licențierea serviciului concret, doar de acreditarea furnizorului",
+            "text": "Plățile făcute de familie sau de susținătorii legali rămân într-o zonă gri",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Normele nu au un mandat clar privind documentarea sumelor scutite",
+            "text": "Alte organizații nonprofit acreditate, precum sindicatele sau patronatele, nu beneficiază",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Se cere acreditarea furnizorului, nu și licențierea expresă a serviciului concret",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Contribuțiile în natură nu sunt acoperite explicit",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Normele nu mai sunt cerute explicit pentru documentarea și declararea veniturilor",
             "major": false,
             "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "ONG-urile acreditate nu mai plătesc impozit pe contribuțiile beneficiarilor, indiferent de sumă",
+            "text": "Contribuțiile beneficiarilor către ONG-urile furnizoare devin integral neimpozabile",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Dispar plafonul de 15.000 euro și limita de 10% pentru contribuțiile beneficiarilor",
+            "text": "Scutirea se aplică doar asociațiilor, fundațiilor și federațiilor acreditate ca furnizori sociali",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Scutirea e limitată la furnizori acreditați, care nu pot distribui profit",
-            "major": true,
-            "article": "art. I"
-          },
-          {
-            "text": "Normele Codului fiscal vor fi actualizate de Guvern în 30 de zile",
+            "text": "Normele Codului fiscal trebuie adaptate de Guvern în 30 de zile",
             "major": false,
             "article": "art. II"
           }
@@ -135,10 +145,10 @@
       "basis": {
         "a": "4f174e95001a6ee8",
         "b": "defa3ca33132b4ea",
-        "findings": "abc8add9b4ccb8d6",
+        "findings": "73bd1a12d1726de2",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T19:57:24.703Z"
+      "updatedAt": "2026-12-02T12:27:24.368Z"
     }
   ]
 }

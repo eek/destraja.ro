@@ -1,63 +1,57 @@
 {
   "slug": "plx-240-2026",
   "billId": "PL-x 240/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-10T10:45:55.946Z",
-  "inputHash": "b782485a2358",
-  "riskScore": 1.7,
-  "summary": "O lege firească de ratificare a unui acord militar bilateral și de înlocuire a vechiului tratat din 1976, căreia îi lipsesc din documentație textul anexat al acordului și estimarea costurilor.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T15:54:52.228Z",
+  "inputHash": "c3b6a91f34c1",
+  "riskScore": 2,
+  "input": {
+    "textChars": 813,
+    "memoChars": 13640,
+    "baseline": "missing"
+  },
+  "summary": "O lege de ratificare militară cu unele garanții procedurale, dar al cărei risc nu poate fi evaluat complet deoarece proiectul nu include clauzele memorandumului.",
   "good": [
     {
-      "text": "Creează cadrul legal modern pentru cooperarea militară cu Egiptul, fără a impune obligații sau sarcini administrative cetățenilor ori firmelor.",
-      "article": "Articol unic",
-      "quote": "Articol unic.- Se ratifică Memorandumul de Înțelegere privind cooperarea militară dintre Guvernul României, reprezentat de Ministerul Apărării Naționale, și Guvernul Republicii Arabe Egipt, reprezentat de Ministerul Apărării, semnat la Cairo, la 2 noiembrie 2025.",
+      "text": "Ratificarea este supusă votului Parlamentului, ceea ce asigură control parlamentar asupra asumării acordului militar.",
+      "article": "art. unic",
+      "quote": "Se ratifică Memorandumul de Înțelegere privind cooperarea militară dintre Guvernul României",
       "weight": 2
     },
     {
-      "text": "Curăță legislația prin denunțarea vechiului acord militar din 1976, încheiat de regimul comunist, înlocuindu-l cu reguli adaptate legislației actuale.",
-      "article": "Expunerea de motive, Secțiunea 2.2",
+      "text": "Potrivit expunerii, autoritățile competente trebuie să încheie un acord separat pentru schimbul, folosirea și protecția informațiilor clasificate, stabilind astfel reguli dedicate acestora.",
+      "article": "expunerea de motive, secțiunea 2.3",
       "quote": null,
       "weight": 2
-    },
-    {
-      "text": "Protejează secretele militare: schimbul de informații clasificate nu se face direct, ci doar după semnarea unui acord separat dedicat siguranței lor.",
-      "article": "Expunerea de motive, Secțiunea 2.3",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Include domenii de cooperare cu utilitate civilă și umanitară, precum medicina, logistica, educația, protecția mediului și menținerea păcii.",
-      "article": "Expunerea de motive, Secțiunea 2.3",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Textul Memorandumului nu este atașat proiectului de lege, astfel că regulile concrete despre jurisdicție, costuri și litigii nu pot fi verificate.",
-      "article": "Expunerea de motive, Secțiunea 2.2",
+      "text": "Proiectul nu include textul memorandumului ratificat. Lipsesc regulile despre jurisdicția asupra militarilor, costuri, protecția informațiilor și mecanismul încetării acordului din 1976.",
+      "article": "art. unic; expunerea de motive, secțiunea 2.2",
+      "quote": "Se ratifică Memorandumul de Înțelegere privind cooperarea militară dintre Guvernul României",
+      "weight": 3
+    },
+    {
+      "text": "Nu sunt estimate costurile și finanțarea instruirilor, vizitelor sau comitetului militar mixt. Tabelul bugetar gol nu justifică absența unor cheltuieli suplimentare.",
+      "article": "expunerea de motive, secțiunile 2.2–2.3 și 4.2–4.7",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Expunerea declară lipsa oricăror costuri, iar secțiunea financiară nu este completată, deși vizitele, instruirea și comitetul mixt implică cheltuieli.",
-      "article": "Expunerea de motive, Secțiunea 3.1 și Secțiunea a 4-a",
+      "text": "Expunerea nu explică efectele asupra angajamentelor internaționale, deși anunță încetarea acordului din 1976 și încheierea altuia pentru informații clasificate; justificarea juridică este incompletă.",
+      "article": "expunerea de motive, secțiunile 2.2–2.3 și 5.5",
       "quote": null,
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Publicarea textului integral al Memorandumului în anexă la proiectul de lege și completarea secțiunii privind costurile estimate din bugetul MApN.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 0.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 6,
-    "verified": 1
+    "checked": 5,
+    "verified": 2,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

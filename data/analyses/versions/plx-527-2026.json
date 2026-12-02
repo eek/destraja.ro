@@ -1,7 +1,7 @@
 {
   "slug": "plx-527-2026",
   "billId": "PL-x 527/2026",
-  "updatedAt": "2026-11-30T16:58:14.083Z",
+  "updatedAt": "2026-12-02T12:20:39.041Z",
   "plan": [
     "initiator",
     "senat",
@@ -49,8 +49,8 @@
       "source": "cdep.ro",
       "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Lege „omnibus” de vară: TVA pentru armată și diplomați, concordat preventiv, bani pentru ROMATSA blocați de Micula, taxa de drum pe km pentru camioane",
-      "summaryTlDr": "Este un pachet eterogen, adoptat în câteva zile. Conține multe corecturi tehnice utile, dar și câteva prevederi care cântăresc. ANAF poate compensa sume cu datorii a căror executare a fost suspendată de instanță. Regulile noi se aplică și concordatelor aflate deja în derulare. Statul primește un mecanism de finanțare fără dobândă a companiilor de stat, cu limite stabilite prin HG. Nimic nu e scandalos, dar nici complet inofensiv.",
+      "plainTitle": "Lege-pachet: reguli fiscale pentru firmele în restructurare, bani pentru ROMATSA blocată de executări internaționale, amânare TollRo și scutire temporară la moșteniri",
+      "summaryTlDr": "Este o lege-omnibus în mare parte tehnică, cu câteva măsuri utile: TVA pentru NATO și diplomați, scutirea la moșteniri, continuitatea controlului aerian. Riscurile reale sunt trei: aplicarea noilor reguli fiscale și procedurilor de restructurare deja în curs, lipsa totală a fișei financiare pentru cheltuieli de miliarde de lei și o expunere de motive care descrie, în bună parte, alte măsuri decât cele adoptate.",
       "scores": {
         "agy": 6,
         "claude": 5,
@@ -246,12 +246,12 @@
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Firmele deja în concordat intră explicit sub noile reguli ANAF, inclusiv pierderea eșalonării",
-      "summary": "Camera a corectat o trimitere greșită: schimbările din Codul de procedură fiscală se aplică explicit și firmelor aflate deja în concordat sau restructurare, care pot pierde eșalonarea, dar primesc și regulile favorabile. Restul diferențelor sunt de formă.",
+      "headline": "Regulile ANAF pentru firmele în restructurare se aplică acum explicit și procedurilor deja în curs",
+      "summary": "Aproape toate schimbările sunt de formă. Una contează: o trimitere greșită la art. III (impozitul pe moștenire) devine trimitere la art. IV. Astfel, regulile mai dure ANAF se aplică acum clar și firmelor aflate deja în concordat sau restructurare.",
       "changes": [
         {
-          "title": "Firmele deja în concordat pot pierde eșalonarea la ANAF",
-          "text": "Art. VI alin. (1) trimitea greșit la art. III (impozitul pe moștenire); acum trimite la art. IV, deci restricțiile privind eșalonarea și acordul de restructurare se aplică și procedurilor în curs.",
+          "title": "Regulile ANAF se aplică și procedurilor de restructurare în curs",
+          "text": "Art. VI alin. (1) trimitea inițial la art. III, despre moștenire. Acum trimite la art. IV, deci noile reguli de eșalonare și stingere se aplică și firmelor aflate deja în procedură.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. VI alin. (1)",
@@ -261,13 +261,35 @@
           "afterAbsent": false
         },
         {
-          "title": "Procedurile în curs primesc și regulile favorabile",
-          "text": "Prin aceeași corectură, firmele deja în procedură beneficiază și de ratele viitoare nerestante și de anularea creanțelor reduse la închidere, dacă respectă acordul sau planul (art. IV pct. 1, 13).",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. VI alin. (1)",
-          "before": "Prevederile art.III se aplică și debitorilor care",
-          "after": "Prevederile art. IV se aplică și debitorilor care",
+          "title": "Alineatele despre rambursarea finanțării Exim, numerotate corect",
+          "text": "La art. VII pct. 3, alineatele „(25)” și „(26)” devin (2⁵) și (2⁶). Conținutul rămâne același.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. VII pct. 3",
+          "before": "(25) În cazul în care executarea silită pentru obligații ale statului încetează ca urmare a anulării executării silite/a titlului executoriu, finanțarea temporară se rambursează de întreprinderea publică.",
+          "after": "(2⁵) În cazul în care executarea silită pentru obligații ale statului încetează ca urmare a anulării executării silite/a titlului executoriu, finanțarea temporară se rambursează de întreprinderea publică.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Se menționează legea de aprobare a OG 6/2019",
+          "text": "La art. V se adaugă legea prin care a fost aprobată OG 6/2019. Este o precizare de tehnică legislativă, fără efect de fond.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. V alin. (1)",
+          "before": "La articolul 9 din Ordonanța Guvernului nr. 6/2019 privind instituirea unor facilități fiscale, cu modificările și completările ulterioare",
+          "after": "La articolul 9 din Ordonanța Guvernului nr. 6/2019 privind instituirea unor facilități fiscale, aprobată prin Legea nr. 216/2021, cu modificările și completările ulterioare",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Corectură de literă la scutirea de TVA",
+          "text": "La art. II, „1¹)” devine „l¹)”. Este o corectură de scriere, fără efect de fond.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II",
+          "before": "prevăzute la alin. (1) lit. j), l), 1¹) și m), pe bază de certificat de scutire.",
+          "after": "prevăzute la alin. (1) lit. j), l), l¹) și m), pe bază de certificat de scutire.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -275,81 +297,76 @@
       "remaining": {
         "problems": [
           {
-            "text": "Datoriile cu executare suspendată în instanță se compensează cu rambursări TVA, fără tranziție",
+            "text": "Banii cuveniți firmei se compensează chiar dacă instanța a suspendat executarea",
             "major": true,
             "article": "art. IV pct. 4"
           },
           {
-            "text": "Firmele în concordat sau restructurare nu pot obține eșalonare la ANAF, nici simplificată",
+            "text": "Firmele în concordat sau restructurare nu mai primesc eșalonare la ANAF",
             "major": true,
-            "article": "art. IV pct. 7 și 10"
+            "article": "art. IV pct. 7, 10"
           },
           {
-            "text": "Intrarea în concordat sau restructurare duce la pierderea eșalonării existente",
+            "text": "Intrarea în procedura de prevenire a insolvenței duce la pierderea eșalonării existente",
             "major": true,
-            "article": "art. IV pct. 8 și 11"
+            "article": "art. IV pct. 8, 11"
           },
           {
-            "text": "Fiscul devine privilegiat: obligațiile curente care țin eșalonarea nu intră în acord",
+            "text": "Obligațiile care mențin eșalonarea nu pot fi incluse în planul de restructurare",
             "major": true,
-            "article": "art. IV pct. 9 și 12, art. V"
+            "article": "art. IV pct. 9, 12; art. V"
           },
           {
-            "text": "Restricțiile se aplică și procedurilor în curs și cererilor de eșalonare nesoluționate",
+            "text": "Regulile noi lovesc procedurile în curs și cererile de eșalonare nesoluționate",
             "major": true,
-            "article": "art. V alin. (2), art. VI"
+            "article": "art. VI"
           },
           {
-            "text": "Soldul negativ de TVA anterior confirmării nu se reportează, ci acoperă datoriile din plan",
+            "text": "TVA de recuperat dinainte de confirmare nu se reportează, merge la datoriile din plan",
             "major": true,
             "article": "art. IV pct. 6"
           },
           {
-            "text": "Furnizorul fără certificat de scutire la inspecție colectează TVA până la regularizare",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Fereastra scutirii la moștenire s-a închis; restituirea pentru cine a plătit nu e reglementată",
+            "text": "Nicio procedură de restituire a impozitului pe moștenire deja plătit în fereastră",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Finanțări Exim din bani publici, fără dobândă și fără garanții obligatorii",
+            "text": "Furnizorul fără certificat de scutire rămâne cu TVA nelămurit până la prescripție",
             "major": false,
-            "article": "art. VII pct. 3"
+            "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Ratele viitoare din acordul sau planul de restructurare nu mai sunt restanțe",
-            "major": true,
-            "article": "art. IV pct. 1"
-          },
-          {
-            "text": "Creanțele reduse prin acord se anulează la închidere, dacă planul e respectat",
-            "major": true,
-            "article": "art. IV pct. 13 și 14"
-          },
-          {
-            "text": "Scutirea TVA pentru diplomați și forțe NATO merge și cu certificat obținut ulterior",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Fără impozit pe moștenire dacă termenul de 2 ani expiră 14 iulie–30 septembrie 2026",
+            "text": "Fără impozit pe moștenire pentru succesiunile din fereastra 14 iulie – 30 septembrie 2026",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Ordinea de stingere și compensarea TVA pentru firmele în procedură sunt clare",
-            "major": false,
-            "article": "art. IV pct. 3 și 5"
+            "text": "Scutirea de TVA pentru diplomați și NATO, posibilă cu certificat obținut ulterior",
+            "major": true,
+            "article": "art. II"
           },
           {
-            "text": "Întreprinderile publice blocate de litigii internaționale primesc lichiditate temporară, cu rambursare reglementată",
+            "text": "Ratele viitoare din planul de restructurare nu mai sunt considerate restante",
+            "major": true,
+            "article": "art. IV pct. 1"
+          },
+          {
+            "text": "Creanțele reduse se anulează la închidere, dacă planul de restructurare e respectat",
+            "major": true,
+            "article": "art. IV pct. 13, 14"
+          },
+          {
+            "text": "Finanțare temporară pentru companiile de stat cu bani blocați din litigii internaționale",
+            "major": true,
+            "article": "art. VII"
+          },
+          {
+            "text": "Ordinea de stingere și compensarea TVA pentru firmele în restructurare sunt clare",
             "major": false,
-            "article": "art. VII, art. VIII pct. 2"
+            "article": "art. IV pct. 3, 5"
           }
         ],
         "partial": false
@@ -364,10 +381,10 @@
       "basis": {
         "a": "2d52c5d1fe544c34",
         "b": "752572bceb4672cb",
-        "findings": "f4416b0af58ce369",
+        "findings": "c9d5b083f28ec2d2",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T14:52:13.632Z"
+      "updatedAt": "2026-12-02T12:20:39.041Z"
     }
   ]
 }

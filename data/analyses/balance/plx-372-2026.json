@@ -2,139 +2,112 @@
   "slug": "plx-372-2026",
   "billId": "PL-x 372/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T16:38:13.978Z",
-  "inputHash": "cb04415c04c1",
-  "riskScore": 5.3,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:20:18.226Z",
+  "inputHash": "0da239d54582",
+  "riskScore": 5,
   "input": {
-    "textChars": 28309,
+    "textChars": 26755,
     "memoChars": 26085,
-    "baseline": "no-acts"
+    "baseline": "missing"
   },
-  "summary": "Un cadru util pentru anchetele penale, dar cu mai multe probleme distincte privind termenele, sancțiunile, sarcinile administrative și protecția datelor.",
+  "summary": "O transpunere europeană necesară și în mare parte echilibrată, stricată de un regim sancționator contradictoriu, disproporționat și cu garanții procesuale slabe.",
   "good": [
     {
-      "text": "Creează destinatari identificabili și dotați cu resurse pentru ordinele de probe, inclusiv pentru furnizorii din afara UE, și păstrează răspunderea furnizorului, facilitând anchetele penale.",
-      "article": "art. 5; art. 8-9; art. 11 alin. (2); art. 12-13; art. 17 alin. (4)",
-      "quote": "au obligația de a acorda sediilor lor desemnate sau reprezentanților lor legali competențele și resursele necesare pentru a se conforma deciziilor și ordinelor",
+      "text": "Obligă platformele digitale care operează în UE să aibă un reprezentant legal responsabil, astfel încât procurorii și instanțele să poată obține mai rapid probe electronice în dosare penale.",
+      "article": "art. 1, art. 5 alin. (1) și art. 12 alin. (1)",
+      "quote": "Furnizorii de servicii care oferă servicii în Uniunea Europeană au obligația de a desemna cel puțin un destinatar responsabil pentru primirea, respectarea și executarea deciziilor și ordinelor",
       "weight": 3
     },
     {
-      "text": "Scutește furnizorii stabiliți în România care oferă servicii exclusiv aici și cere o legătură substanțială cu piața vizată, evitând obligații pentru simpla accesibilitate a unui serviciu online.",
-      "article": "art. 3 alin. (2); art. 4 pct. 2-3",
-      "quote": "Prezenta lege nu se aplică furnizorilor de servicii stabiliți pe teritoriul României care oferă servicii exclusiv pe teritoriul României.",
+      "text": "Scutește firmele stabilite în România care oferă servicii doar pe plan intern și cere o legătură substanțială cu alte state UE, protejând micile afaceri locale de obligații inutile.",
+      "article": "art. 3 alin. (2) și art. 4 pct. 2-3",
+      "quote": "Prezenta lege nu se aplică furnizorilor de servicii stabiliți pe territoriul României care oferă servicii exclusiv pe territoriul României.",
+      "weight": 3
+    },
+    {
+      "text": "Permite firmelor să desemneze un destinatar în orice stat UE eligibil și să împartă același reprezentant între mai mulți furnizori, reducând costurile și evitând monopolurile.",
+      "article": "art. 5 alin. (1) și (3)",
+      "quote": "Același sediu desemnat sau reprezentant legal poate fi folosit de mai mulți furnizori de servicii.",
       "weight": 2
     },
     {
-      "text": "Permite alegerea destinatarului în alt stat membru eligibil, folosirea aceluiași reprezentant de mai mulți furnizori și acceptarea unor limbi suplimentare, reducând costurile de organizare.",
-      "article": "art. 5 alin. (1) și (3); art. 9 alin. (1) lit. e)",
-      "quote": "Același sediu desemnat sau reprezentant legal poate fi folosit de mai mulți furnizorii de servicii.",
+      "text": "Asigură transparență și protecția datelor: ANCOM publică lista reprezentanților la nivel european, cooperează cu alte state pentru a evita suprapunerile și respectă regulile GDPR la schimbul de date.",
+      "article": "art. 6 alin. (3), art. 7 alin. (2) și art. 11 alin. (1)",
+      "quote": "ANCOM pune la dispoziția publicului informațiile notificate și actualizate conform art.9 prin intermediul paginii de internet a Rețelei Judiciare Europene în materie penală.",
       "weight": 2
     },
     {
-      "text": "Desemnează ANCOM ca autoritate centrală și impune cooperarea între state și raportarea sancțiunilor către Comisie, sprijinind aplicarea coerentă și verificarea funcționării legii.",
-      "article": "art. 6 alin. (1); art. 7; art. 17 alin. (3)",
-      "quote": "în vederea aplicării prezentei legi în mod coerent și proporțional, în special pentru evitarea conflictelor pozitive sau negative de competență.",
-      "weight": 2
-    },
-    {
-      "text": "Permite contestarea amenzilor contravenționale la judecător și păstrează regulile generale ale contravențiilor acolo unde nu introduce derogări, oferind control asupra sancțiunilor ANCOM.",
-      "article": "art. 18; art. 19 alin. (1)",
-      "quote": "În măsura în care prezenta lege nu dispune altfel, contravențiilor prevăzute la art. 15 alin. (1) le sunt aplicabile dispozițiile Ordonanței Guvernului nr. 2/2001",
-      "weight": 2
-    },
-    {
-      "text": "Supune expres schimbul de date personale pentru identificarea furnizorilor regulilor GDPR și Legii nr. 190/2018, limitând utilizarea acestor informații de către autorități.",
-      "article": "art. 6 alin. (2)-(3)",
-      "quote": "inclusiv de date cu caracter personal în condițiile Regulamentului (UE) 2016/679",
-      "weight": 2
-    },
-    {
-      "text": "Permite plata a jumătate din amenda aplicată în 15 zile și plafonează totalul plății pentru mai multe contravenții constatate împreună, dacă sunt îndeplinite condițiile reducerii.",
-      "article": "art. 19 alin. (2)-(3)",
-      "quote": "cuantumul total nu depășește maximul prevăzut pentru contravenția cea mai gravă.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă ANCOM să consulte public regulile de notificare înainte de adoptare, oferind celor afectați posibilitatea să semnaleze cerințe inutile sau greu de aplicat.",
-      "article": "art. 8 alin. (3)-(4)",
-      "quote": "Decizia prevăzută la alin. (3) se adoptă cu respectarea procedurii de consultare",
+      "text": "Oferă un termen de tranziție de 6 luni pentru conformare, folosește o platformă unică europeană de notificare cu ghid ANCOM și permite comunicarea și în alte limbi oficiale ale UE.",
+      "article": "art. 8 alin. (1) și (3), art. 9 alin. (1) lit. e) și art. 10",
+      "quote": "Informațiile privind platforma de notificare a Comisiei Europene și ghidul de completare a formularului de notificare se publică pe pagina de internet a ANCOM.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Păstrează termene deja expirate, fără răgaz după intrarea în vigoare sau termen pentru regulile ANCOM; sancționarea întârzierilor anterioare legii ar încălca neretroactivitatea.",
-      "article": "art. 8 alin. (3)-(5); art. 10; art. 15 alin. (1) lit. a)-b); art. 21",
-      "quote": "Furnizorii de servicii menționați la art. 5 alin. (1) care oferă servicii la data de 18 februarie 2026 au obligația de a desemna sedii desemnate sau de a numi reprezentanți legali până la data de 18 august 2026.",
-      "weight": 3
-    },
-    {
-      "text": "Minimele de 10.000 și 100.000 lei pot lovi excesiv firmele mici și persoanele fizice; amenzile judiciare urmează procedura art. 284 CPP, fără criterii proprii de individualizare adaptate acestor cuantumuri.",
-      "article": "art. 4 pct. 1 și 6; art. 15 alin. (2)-(3); art. 16; art. 17 alin. (2)",
+      "text": "Amenzile au un prag minim mai mare decât maximul de 2% din cifra de afaceri pentru firmele sub 5 milioane lei (judiciar) și sub 500.000 lei (contravențional), iar un reprezentant persoană fizică riscă 100.000–200.000 lei.",
+      "article": "art. 15 alin. (2)-(3) și art. 16 alin. (2) și (4)",
       "quote": "Următoarele fapte se sancționează cu amendă judiciară de la 100.000 lei la maximum 2% din cifra de afaceri anuală la nivel mondial înregistrată în exercițiul financiar precedent:",
       "weight": 3
     },
     {
-      "text": "Plafonul de 2% poate fi sub minimul fix; la contravențiile procentuale lipsesc soluții pentru firmele vechi cu cifră nulă sau necunoscută, iar baza amenzii judiciare a reprezentantului este neclară.",
-      "article": "art. 15 alin. (2)-(3); art. 16 alin. (2)-(4)",
-      "quote": "se sancționează cu amendă de la 10.000 lei la maximum 2% din cifra de afaceri anuală la nivel mondial înregistrată în exercițiul financiar precedent de furnizorul de servicii.",
+      "text": "Amenzile judiciare de până la 2% din cifra de afaceri mondială se aplică și se contestă după procedura sumară din art. 284 Cod procedură penală, fără un proces complet și cale de atac adecvată pentru sume uriașe.",
+      "article": "art. 17 alin. (2)",
+      "quote": "Dispozițiile art.284 din Legea nr.135/2010 privind Codul de procedură penală, cu modificările și completările ulterioare, se aplică în mod corespunzător.",
       "weight": 3
     },
     {
-      "text": "Sancționează reprezentantul pentru resursele pe care trebuie să le primească de la furnizor și lasă cooperarea insuficient definită, permițând interpretări imprevizibile sau imputarea unor lipsuri pe care nu le controlează.",
-      "article": "art. 12 alin. (2); art. 14; art. 15 alin. (1) lit. g) și alin. (2) lit. c)",
-      "quote": "au obligația să se asigure că furnizorii de servicii le acordă competențele și resursele necesare pentru a se conforma deciziilor și ordinelor",
+      "text": "Include și ordinele emise după dreptul intern românesc, astfel că neexecutarea unei cereri obișnuite a unui procuror poate atrage amenzi de până la 2% din cifra de afaceri mondială, disproporționat față de alte firme.",
+      "article": "art. 2 lit. d) și art. 15 alin. (2)",
+      "quote": "dreptului național și adresate unei persoane fizice sau juridice care acționează ca reprezentant legal sau ca sediu desemnat al unui furnizor de servicii pe territoriul României.",
+      "weight": 3
+    },
+    {
+      "text": "Notificarea devine valabilă doar după validarea autorității centrale, fără criterii sau termen legal; o întârziere administrativă poate atrage amenzi de la 10.000 lei la 2% din cifra de afaceri mondială.",
+      "article": "art. 8 alin. (4), art. 15 alin. (1) lit. a)-b) și art. 16 alin. (2)",
+      "quote": "Notificarea se consideră realizată în mod corect și complet doar dacă aceasta este validată de către Autoritatea Centrală competentă.",
       "weight": 2
     },
     {
-      "text": "Publică toate informațiile din notificare, inclusiv identificarea furnizorului și declarația privind resursele, fără să separe datele necesare publicului de cele care ar trebui rezervate autorităților.",
-      "article": "art. 9 alin. (1); art. 11 alin. (1)",
-      "quote": "ANCOM pune la dispoziția publicului informațiile notificate și actualizate conform art. 9 prin intermediul paginii de internet a Rețelei Judiciare Europene în materie penală.",
+      "text": "Sancționează cu cel puțin 100.000 lei și până la 2% din cifra de afaceri neîndeplinirea obligației vagi „de a coopera” cu autoritățile, fără a defini ce fapte concrete atrag amenda.",
+      "article": "art. 14 alin. (2) și art. 15 alin. (2) lit. c)",
+      "quote": "nerespectarea de către sediile desemnate sau reprezentanții legali a obligației de a coopera cu autoritățile competente la primirea deciziilor și ordinelor care intră sub incidența art. 2",
       "weight": 2
     },
     {
-      "text": "Lipsa resurselor și a măsurilor de executare poate intra în descrieri atât contravenționale, cât și judiciare; legea nu delimitează suprapunerile, creând risc de sancțiuni duble pentru aceeași conduită.",
-      "article": "art. 12-14; art. 15 alin. (1) lit. f)-g) și alin. (2) lit. a)-b); art. 17 alin. ",
-      "quote": "a obligației de a lua măsurile tehnice și organizatorice necesare pentru a se asigura că sediile desemnate sau reprezentanții lor legali primesc, respectă și execută deciziile și ordinele",
+      "text": "Sancționează în oglindă furnizorul și reprezentantul pentru aceeași omisiune, fără reguli împotriva dublei sancționări (inclusiv față de Regulamentul UE 2023/1543) și fără a clarifica a cui cifră de afaceri se ia la calcul.",
+      "article": "art. 15 alin. (1)-(2) și art. 17 alin. (4)",
+      "quote": "Sediile desemnate sau reprezentanții legali pot fi trași la răspundere pentru nerespectarea obligațiilor prevăzute în prezenta lege, fără a se aduce atingere răspunderii și acțiunilor în justiție care ar putea fi introduse împotriva furnizorului de servicii.",
       "weight": 2
     },
     {
-      "text": "Cere separat ANCOM dovada notificării și a actualizărilor făcute în alt stat UE, sub amendă de 10.000–100.000 lei, adăugând raportări furnizorilor care au deja un destinatar desemnat acolo.",
-      "article": "art. 8 alin. (6)-(7); art. 15 alin. (1) lit. d)-e); art. 16 alin. (1)",
-      "quote": "au obligația de a transmite ANCOM dovada notificării autorității centrale din statul membru respectiv potrivit alin. (1), în termen de 30 zile",
+      "text": "Introduce derogări de la regimul general al contravențiilor în favoarea ANCOM: contestațiile se depun doar la judecătoria de la sediul autorității, prescripția e de 3 ani, iar reducerea în 15 zile se aplică la amenda stabilită.",
+      "article": "art. 18, art. 19 alin. (2) și art. 20",
+      "quote": "procesul-verbal de constatare a contravenției și de aplicare a sancțiunii poate fi contestat la judecătoria în a cărei rază teritorială își are sediul autoritatea din cadrul căreia face parte agentul constatator, în termen de 15 zile de la comunicare.",
       "weight": 2
     },
     {
-      "text": "Fixează contestarea amenzii la judecătoria de la sediul autorității constatatoare, ceea ce poate crește costurile de apărare pentru persoanele și firmele aflate departe de aceasta.",
-      "article": "art. 18",
-      "quote": "poate fi contestat la judecătoria în a cărei rază teritorială își are sediul autoritatea din cadrul căreia face parte agentul constatator",
-      "weight": 2
-    },
-    {
-      "text": "Nu fundamentează costurile firmelor, impactul asupra drepturilor sau resursele necesare ANCOM, deși instituie obligații și amenzi importante; proporționalitatea și capacitatea de aplicare rămân insuficient justificate.",
-      "article": "art. 6-9 și art. 12-20; expunerea de motive, secțiunile 3-4",
-      "quote": "În calitatea sa de Autoritate Centrală, ANCOM exercită atribuțiile stabilite în sarcina sa prin dispozițiile prezentei legi",
-      "weight": 2
-    },
-    {
-      "text": "Permite aplicarea amenzilor contravenționale timp de trei ani de la faptă, inclusiv pentru simple întârzieri de notificare, prelungind incertitudinea financiară a furnizorilor.",
-      "article": "art. 20, raportat la art. 15 alin. (1) lit. b)-e)",
-      "quote": "aplicarea sancțiunilor stabilite conform art. 16 se prescrie în termen de 3 ani de la data săvârșirii faptei.",
-      "weight": 1
-    },
-    {
-      "text": "Erorile de redactare, inclusiv lipsa lui «între» din intervalul amenzii și formulări precum «unul mai multe», trebuie corectate pentru a elimina ambiguitățile evitabile.",
-      "article": "art. 5 alin. (1) lit. a)-b); art. 15 alin. (3)",
+      "text": "Întârzie calendarul european de transpunere, omite evaluarea impactului asupra firmelor și drepturilor și conține erori de redactare (lipsa cuvântului „între” la limitele amenzii, trimiteri necorelate și greșeli de ortografie).",
+      "article": "art. 10 alin. (1), art. 15 alin. (3) și art. 16 alin. (3)",
       "quote": "sancțiunea amenzii prevăzută la alin. (2) va fi cuprinsă 100.000 lei și 200.000 lei.",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Corectarea plafoanelor de amendă din art. 15–16, înlocuirea procedurii din art. 284 CPP (art. 17) cu o cale de atac completă și limitarea amenzii de 2% doar la ordinele europene, nu și la cele interne din art. 2 lit. d).",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
   "quotes": {
-    "checked": 19,
-    "verified": 19,
+    "checked": 13,
+    "verified": 13,
     "lawChecked": 0,
     "lawVerified": 0
   }

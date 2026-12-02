@@ -1,163 +1,98 @@
 {
   "slug": "plx-236-2026",
   "billId": "Pl-x 236/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:40:48.376Z",
-  "inputHash": "1c225ea8c594",
-  "riskScore": 3.3,
-  "summary": "O lege utilă de alertă timpurie și planificare, slăbită de un termen nerealist de un an și de amenzi date autorității greșite, plătite din banii comunității.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:53:09.423Z",
+  "inputHash": "6f6cbd06f66a",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 5240,
+    "memoChars": 9310,
+    "baseline": {
+      "file": "data/baseline/plx-236-2026.json",
+      "key": "bc0eeb39fbd5f9d8",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă utilă pentru a preveni crizele de deșeuri, dar slăbită de termene contradictorii și amenzi neclar formulate pentru autoritățile locale.",
   "good": [
     {
-      "text": "Operatorul depozitului trebuie să anunțe în scris, în 10 zile, primăriile, județul, ADI și mediul când groapa ajunge la 75%. Azi nu există o astfel de alertă obligatorie.",
-      "article": "art. unic pct. 1 (art. 32 alin. (1))",
-      "quote": "operatorul depozitului are obligația de a notifica în scris autoritățile administrației publice locale beneficiare ale serviciului de salubrizare, consiliul județean",
+      "text": "Față de legea actuală, care nu cere operatorului să avertizeze autoritățile, proiectul impune notificări scrise la 75% și 90% din capacitate, cu ritmul de umplere și data saturării, plus amenzi pentru neîndeplinire.",
+      "article": "art. unic pct. 1 (art. 32 alin. (1) și (4)) și pct. 2 (art. 33 alin. (1) lit. m)",
+      "quote": "La atingerea unui nivel de 75% din capacitatea autorizată a unui depozit de deșeuri municipale, operatorul depozitului are obligația de a notifica în scris autoritățile administrației publice locale beneficiare ale serviciului de salubrizare",
+      "lawQuote": "În situația în care depozitul în operare atinge pragul de 75% din capacitatea proiectată, autoritățile administrației publice locale au obligația de a lua măsuri pentru deschiderea unui depozit de deșeuri municipale.",
       "weight": 3
     },
     {
-      "text": "Notificarea trebuie să conțină date concrete: cantitățile depozitate, ritmul de umplere pe 3 ani și data estimată a umplerii. Autoritățile pot planifica pe cifre reale.",
-      "article": "art. unic pct. 1 (art. 32 alin. (1) lit. a)-d))",
-      "quote": "estimarea datei la care se atinge capacitatea autorizată, în lipsa unor măsuri suplimentare",
+      "text": "Înlocuiește obligația vagă de a deschide un nou depozit cu un plan aprobat prin hotărâre în 90 de zile, cu etape, finanțare și responsabili, corelat cu reducerea depozitării și posibil de inițiat anticipat.",
+      "article": "art. unic pct. 1 (art. 32 alin. (2), (2¹) și (6))",
+      "quote": "În termen de 90 de zile de la primirea notificării prevăzute la alin. (1), autoritățile deliberative ale administrației publice locale sau consiliul județean, după caz, vor elabora și aproba, prin hotărâre, un plan de acțiune",
+      "lawQuote": "autoritățile administrației publice locale au obligația de a lua măsuri pentru deschiderea unui depozit de deșeuri municipale.",
       "weight": 3
     },
     {
-      "text": "Vagul „vor lua măsuri” devine un plan de acțiune aprobat prin hotărâre în 90 de zile, cu conținut minim: amplasament, calendar, finanțare, responsabili și termene.",
-      "article": "art. unic pct. 1 (art. 32 alin. (2))",
-      "quote": "vor elabora și aproba, prin hotărâre, un plan de acțiune pentru asigurarea capacităților de eliminare a deșeurilor municipale",
-      "weight": 3
-    },
-    {
-      "text": "La 90% vine o a doua alertă cu date actualizate, iar autoritățile locale trebuie să raporteze în 30 de zile Ministerului Mediului și ANPM stadiul planului.",
-      "article": "art. unic pct. 1 (art. 32 alin. (4))",
-      "quote": "autoritățile administrației publice locale și/sau consiliul județean informează Ministerul Mediului și Agenția Națională pentru Protecția Mediului cu privire la stadiul implementării planului de acțiune",
+      "text": "La 90% umplere sau în caz de blocaj, autoritățile trebuie să raporteze stadiul planului Ministerului Mediului, care informează anual Curtea de Conturi despre neconformări, crescând supravegherea și transparența.",
+      "article": "art. unic pct. 1 (art. 32 alin. (4), (5) lit. a) și (7))",
+      "quote": "Ministerul Mediului informează anual asupra situațiilor de neconformare Curtea de Conturi și celelalte instituții abilitate, în vederea exercitării atribuțiilor legale.",
       "weight": 2
-    },
-    {
-      "text": "Dacă planul întârzie, autoritățile trebuie să explice ministerului motivele și să dea un nou calendar ferm. Întârzierile devin vizibile și justificate.",
-      "article": "art. unic pct. 1 (art. 32 alin. (5) lit. a))",
-      "quote": "să comunice Ministerului Mediului, în termen de 30 de zile de la împlinirea termenului de 12 luni, motivele întârzierii",
-      "weight": 2
-    },
-    {
-      "text": "Măsurile se fac pe etape, ca noua capacitate să existe înainte să se umple groapa veche, cu respectarea ierarhiei deșeurilor și a țintelor de reducere a depozitării.",
-      "article": "art. unic pct. 1 (art. 32 alin. (6))",
-      "quote": "cu respectarea ierarhiei deșeurilor și a obiectivelor de reducere a depozitării stabilite de legislația națională",
-      "weight": 2
-    },
-    {
-      "text": "Autoritățile pot începe planificarea și înainte de alerta de 75%, deci legea nu le obligă să aștepte și încurajează acțiunea din timp.",
-      "article": "art. unic pct. 1 (art. 32 alin. (2¹))",
-      "quote": "pot iniția demersurile prevăzute la alin. (2) pentru asigurarea capacităților de eliminare a deșeurilor municipale și anterior primirii notificării prevăzute la alin. (1)",
-      "weight": 1
-    },
-    {
-      "text": "Ministerul Mediului trebuie să anunțe anual Curtea de Conturi despre autoritățile care nu respectă obligațiile, ceea ce adaugă control extern.",
-      "article": "art. unic pct. 1 (art. 32 alin. (7))",
-      "quote": "Ministerul Mediului informează anual asupra situațiilor de neconformare Curtea de Conturi și celelalte instituții abilitate",
-      "weight": 1
-    },
-    {
-      "text": "Operatorul care nu trimite alertele riscă amendă de 20.000–50.000 lei. Asta face obligația de notificare greu de ignorat.",
-      "article": "art. unic pct. 2 (art. 33 alin. (1) lit. m))",
-      "quote": "nerespectarea de către operatorul depozitului de deșeuri municipale a obligației de notificare prevăzute la art. 32 alin. (1) și (4) cu amendă de la 20.000 lei la 50.000 lei",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Cere ca planul pentru noul depozit să fie implementat în cel mult 1 an, deși expunerea de motive admite că durează câțiva ani. Termenul va fi încălcat mereu și devine decorativ.",
-      "article": "art. unic pct. 1 (art. 32 alin. (3))",
-      "quote": "Planul de acțiune pentru realizarea noului depozit prevăzut la alin. (2) se implementează în termen de maximum 1 an de la primirea notificării",
-      "weight": 3
-    },
-    {
-      "text": "Termenele se bat cap în cap: plan aprobat în 90 de zile și implementat într-un an, dar alin. (5) tratează ca întârziere abia neaprobarea în 12 luni și dă încă 30+90 de zile.",
+      "text": "Alin. (3) cere implementarea planului pentru noul depozit în maximum un an, termen nerealist care contrazice etapizarea până la umplere din alin. (6) și nu se corelează cu termenele de 90 de zile și 12 luni din alin. (2) și (5).",
       "article": "art. unic pct. 1 (art. 32 alin. (2), (3), (5) și (6))",
-      "quote": "Dacă în termen de 12 luni de la notificarea prevăzută la alin. (1) nu a fost aprobat planul de acțiune sau nu au fost demarate măsurile esențiale",
+      "quote": "Planul de acțiune pentru realizarea noului depozit prevăzut la alin. (2) se implementează în termen de maximum 1 an de la primirea notificării prevăzute la alin. (1).",
       "weight": 3
     },
     {
-      "text": "Amenzile de 50.000–100.000 lei pentru consilii se plătesc din bugetul local, adică tocmai din banii necesari noului depozit. Cetățenii plătesc pentru întârzierea aleșilor.",
+      "text": "Amenzile de 50.000–100.000 lei vizează consiliile locale «și/sau» județene, care nu au personalitate juridică, fără a separa vina în sistemele intercomunitare și riscând dubla sancționare pentru același plan neaprobat.",
       "article": "art. unic pct. 2 (art. 33 alin. (1) lit. n) și o))",
-      "quote": "nerespectarea de către autoritățile deliberative ale unităților administrativ-teritoriale și/sau de către consiliul județean, după caz, a obligațiilor de informare și de adoptare a hotărârilor necesare",
+      "quote": "nerespectarea de către autoritățile deliberative ale unităților administrativ-teritoriale și/sau de către consiliul județean, după caz, a obligației de elaborare și aprobare a planului de acțiune prevăzut la art. 32 alin. (2), în termenele stabilite",
       "weight": 3
     },
     {
-      "text": "Obligă consiliile să „elaboreze” planul, deși proiectele le pregătește primarul/președintele CJ, iar consilierii votează liber. Nu e clar cine e contravenientul, consiliul neavând personalitate juridică.",
-      "article": "art. unic pct. 1 (art. 32 alin. (2)) și pct. 2 (art. 33 alin. (1) lit. n))",
-      "quote": "autoritățile deliberative ale administrației publice locale sau consiliul județean, după caz, vor elabora și aproba, prin hotărâre, un plan de acțiune",
+      "text": "Proiectul nu definește ce înseamnă «măsurile esențiale» ale planului sau «demararea» lor, deși neîndeplinirea acestora după 12 luni declanșează obligații suplimentare și amenzi de 50.000–100.000 lei, lăsând loc abuzurilor.",
+      "article": "art. unic pct. 1 (art. 32 alin. (5)) și pct. 2 (art. 33 alin. (1) lit. o))",
+      "quote": "Dacă în termen de 12 luni de la notificarea prevăzută la alin. (1) nu a fost aprobat planul de acțiune sau nu au fost demarate măsurile esențiale prevăzute în acesta",
       "weight": 2
     },
     {
-      "text": "„Măsurile esențiale” nu sunt definite, deși de ele depind remedierea și amenda. Oricine poate susține că a „demarat” ceva minor și a scăpat.",
-      "article": "art. unic pct. 1 (art. 32 alin. (5))",
-      "quote": "hotărârile necesare pentru aprobarea planului de acțiune sau pentru demararea măsurilor esențiale",
+      "text": "Operatorul riscă amendă de 20.000–50.000 lei dacă nu notifică pragul de 90%, deși legea nu îi fixează niciun termen de transmitere, iar la 75% cele 10 zile curg de la momentul subiectiv al «constatării situației».",
+      "article": "art. unic pct. 1 (art. 32 alin. (1) și (4)) și pct. 2 (art. 33 alin. (1) lit. m)",
+      "quote": "La atingerea unui nivelul de 90% din capacitatea autorizată, operatorul are obligația de a transmite o nouă notificare autorităților prevăzute la alin. (1), actualizând informațiile privind ritmul de umplere",
       "weight": 2
     },
     {
-      "text": "Amenda pentru plan se dă „în termenele stabilite”, fără să spună care: 90 de zile sau 12 luni. Aplicarea ei poate fi contestată ușor.",
-      "article": "art. unic pct. 2 (art. 33 alin. (1) lit. n))",
-      "quote": "a obligației de elaborare și aprobare a planului de acțiune prevăzut la art. 32 alin. (2), în termenele stabilite, cu amendă de la 50.000 lei la 100.000 lei",
-      "weight": 2
-    },
-    {
-      "text": "Aceeași întârziere poate aduce două amenzi (lit. n și o), iar „și/sau” nu spune care dintre mai multe consilii locale ori județul răspunde când groapa deservește mai multe localități.",
-      "article": "art. unic pct. 1 (art. 32 alin. (5)) și pct. 2 (art. 33 alin. (1) lit. n)-o))",
-      "quote": "autoritățile deliberative ale unităților administrative territoriale și/sau Consiliul Județean, după caz, au obligația",
-      "weight": 2
-    },
-    {
-      "text": "Notificarea la 90% nu are termen de transmitere, deși lipsa ei se amendează. Cele 30 de zile privesc doar raportarea autorităților, nu pe operator.",
-      "article": "art. unic pct. 1 (art. 32 alin. (4)) și pct. 2 (art. 33 alin. (1) lit. m))",
-      "quote": "La atingerea unui nivelul de 90% din capacitatea autorizată, operatorul are obligația de a transmite o nouă notificare autorităților prevăzute la alin. (1)",
-      "weight": 2
-    },
-    {
-      "text": "Impune obligații costisitoare primăriilor și județelor, sub amenzi, fără nicio sursă de finanțare sau sprijin de la stat. Planul doar enumeră „surse potențiale”.",
-      "article": "art. unic pct. 1 (art. 32 alin. (2) lit. d))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Termenul de 10 zile curge de la „constatarea situației”, fără să spună cum și când se măsoară umplerea. Operatorul poate amâna momentul constatării.",
-      "article": "art. unic pct. 1 (art. 32 alin. (1))",
-      "quote": "în termen de 10 zile de la constatarea situației",
-      "weight": 1
-    },
-    {
-      "text": "Reperul trece de la capacitatea „destinată” din forma actuală la capacitatea „autorizată”, fără corelare. Cele două valori pot diferi și pot încurca calculul pragurilor.",
+      "text": "Proiectul nu are norme tranzitorii pentru depozitele care au depășit deja 75% sau 90% la intrarea în vigoare și schimbă pragul din «capacitatea proiectată» în «capacitatea autorizată» fără a clarifica aplicarea pe celule.",
       "article": "art. unic pct. 1 (art. 32 alin. (1) și (4))",
-      "quote": null,
-      "weight": 1
+      "quote": "La atingerea unui nivel de 75% din capacitatea autorizată a unui depozit de deșeuri municipale, operatorul depozitului are obligația de a notifica în scris",
+      "lawQuote": "În situația în care depozitul în operare atinge pragul de 75% din capacitatea proiectată, autoritățile administrației publice locale au obligația de a lua măsuri",
+      "weight": 2
     },
     {
-      "text": "Expunerea de motive spune că planul devine public, dar textul nu obligă la publicarea lui sau a notificărilor. Transparența promisă nu e garantată.",
-      "article": "art. unic pct. 1 (art. 32)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Greșeli de redactare: „Ordonanța” fără „Guvernului”, „4)”, „nivelul”, „territoriale”, litere „m.” în loc de „m)”. Mărunte, dar trebuie corectate.",
-      "article": "art. unic, pct. 1 și 2",
-      "quote": null,
+      "text": "Textul are greșeli de redactare și numerotare («unui nivelul», «4)», «unităților administrative territoriale», literele «m., n., o.» în loc de «m), n), o)»), care necesită corectare înainte de adoptare.",
+      "article": "art. unic pct. 1 (art. 32 alin. (4) și (5)) și pct. 2 (art. 33 alin. (1))",
+      "quote": "autoritățile deliberative ale unităților administrative territoriale și/sau Consiliul Județean, după caz, au obligația",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Înlocuirea termenului de 1 an de la alin. (3) cu obligația respectării calendarului din plan și redirecționarea amenzilor de la lit. n)-o) către executiv (primar/președinte CJ), cu termen clar și fără cumul.",
+    "text": "Eliminarea termenului de un an din art. 32 alin. (3), corelarea termenelor și definirea «măsurilor esențiale» din alin. (5), plus rescrierea art. 33 alin. (1) lit. n) și o) pentru a sancționa clar UAT-urile fără dublă amendare.",
     "removes": [
       0,
       1,
-      2,
-      3,
-      5,
-      6
+      2
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "levelAfter": "green",
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 18,
-    "verified": 18
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

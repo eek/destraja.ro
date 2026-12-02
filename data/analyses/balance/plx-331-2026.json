@@ -1,75 +1,66 @@
 {
   "slug": "plx-331-2026",
   "billId": "PL-x 331/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:53:00.901Z",
-  "inputHash": "c34c1750c7f0",
-  "riskScore": 3,
-  "summary": "O lege de redenumire în mare parte inofensivă, dar cu o schimbare de salarizare și o schimbare de statut care nu sunt explicate.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:32:54.153Z",
+  "inputHash": "a9c67d954ada",
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 1537,
+    "memoChars": 6514,
+    "baseline": {
+      "file": "data/baseline/plx-331-2026.json",
+      "key": "91449fd4b486231f",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O modificare punctuală și în mare parte formală, cu riscuri mici generate de ambiguitatea statutului „autonom” și de lipsa unei fișe financiare pentru salarizare.",
   "good": [
     {
-      "text": "Institutul existent primește doar un nume nou. Nu se creează o instituție nouă și nu se adaugă structuri noi plătite din bani publici.",
-      "article": "art. unic pct. 1 și 2",
-      "quote": "Se înființează Institutul Levant de Studii Avansate pentru Cultura Păcii - ILSACP, denumit în continuare Institut",
-      "weight": 2
-    },
-    {
-      "text": "Trimiterea veche privind salariile este înlocuită cu una la legislația actuală de salarizare din fonduri publice, ceea ce face textul mai ușor de aplicat.",
+      "text": "Leagă salarizarea angajaților Institutului de legea generală a salarizării bugetare, la nivelul administrației centrale, și păstrează plafonul de 36 de posturi, fără a crea un regim salarial privilegiat.",
       "article": "art. unic pct. 3 (art. 6 alin. (2))",
-      "quote": "Salarizarea personalului Institutului se face potrivit legislației privind salarizarea personalului plătit din fonduri publice",
-      "weight": 1
-    },
-    {
-      "text": "Institutul rămâne instituție publică, de interes național, cu personalitate juridică. Statutul de bază se păstrează, deci activitatea continuă fără întrerupere.",
-      "article": "art. unic pct. 2 (art. 1 alin. (1))",
-      "quote": "instituție publică de specialitate, autonomă, de interes național, cu personalitate juridică",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu impune taxe, obligații, autorizații sau sancțiuni pentru cetățeni ori firme.",
-      "article": "art. unic",
-      "quote": null,
+      "quote": "Salarizarea personalului Institutului se face potrivit legislației privind salarizarea personalului plătit din fonduri publice la nivelul prevăzut de lege pentru personalul contractual din administrația publică centrală de specialitate.",
+      "lawQuote": "Numărul maxim de posturi salarizate ale Institutului este 36.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Salariile se aliniază la nivelul administrației centrale de specialitate, care poate fi mai mare. Textul nu garantează că salariile rămân la nivelul actual.",
-      "article": "art. unic pct. 3 (art. 6 alin. (2))",
-      "quote": "la nivelul prevăzut de lege pentru personalul contractual din administrația publică centrală de specialitate",
-      "weight": 3
-    },
-    {
-      "text": "Institutul devine „autonom” și „de specialitate”, dar legea nu spune ce înseamnă asta și cine îl controlează, de pildă dacă mai răspunde în fața Senatului.",
+      "text": "Califică Institutul drept instituție „autonomă” fără a preciza limitele autonomiei sau relația de control cu Senatul și fără explicații în motivare, lăsând loc interpretărilor privind subordonarea.",
       "article": "art. unic pct. 2 (art. 1 alin. (1))",
-      "quote": "instituție publică de specialitate, autonomă, de interes național, cu personalitate juridică",
+      "quote": "Se înființează Institutul Levant de Studii Avansate pentru Cultura Păcii - ILSACP, denumit în continuare Institut, instituție publică de specialitate, autonomă, de interes național, cu personalitate juridică.",
       "weight": 2
     },
     {
-      "text": "Inițiatorii afirmă că legea nu are efecte bugetare, dar nu prezintă calcule sau comparații salariale. Nici schimbarea de statut nu este justificată.",
-      "article": "expunerea de motive",
-      "quote": null,
+      "text": "Raportează salarizarea celor până la 36 de posturi la nivelul personalului contractual din administrația centrală de specialitate fără o evaluare financiară care să confirme că nu cresc cheltuielile de la buget.",
+      "article": "art. unic pct. 3 (art. 6 alin. (2))",
+      "quote": "Salarizarea personalului Institutului se face potrivit legislației privind salarizarea personalului plătit din fonduri publice la nivelul prevăzut de lege pentru personalul contractual din administrația publică centrală de specialitate.",
+      "lawQuote": "Numărul maxim de posturi salarizate ale Institutului este 36.",
       "weight": 2
     },
     {
-      "text": "Redenumirea aduce costuri mici, din bani publici, pentru ștampile, documente și site. Ele nu sunt estimate nicăieri.",
+      "text": "Schimbă denumirea Institutului fără norme tranzitorii pentru actualizarea numelui în restul legii, în alte acte normative și în contractele în derulare, ceea ce poate crea necorelări și costuri administrative.",
       "article": "art. unic pct. 1 și 2",
-      "quote": null,
+      "quote": "Lege privind înființarea și organizarea Institutului Levant de Studii Avansate pentru Cultura Păcii",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "La pct. 3 să se păstreze explicit încadrarea salarială actuală, iar la pct. 2 să se elimine „autonomă” sau să se precizeze sub ce autoritate funcționează institutul.",
+    "text": "Clarificarea în lege a raportului de control și subordonare față de Senat pentru statutul de autonomie și prezentarea unei fișe financiare care să confirme impactul bugetar al încadrării salariale.",
     "removes": [
       0,
       1
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 6,
-    "verified": 5
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

@@ -1,92 +1,81 @@
 {
   "slug": "plx-515-2025",
   "billId": "Pl-x 515/2025",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:30:25.783Z",
-  "inputHash": "ebd7f15e62a7",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:32:25.998Z",
+  "inputHash": "8664270a5e42",
   "riskScore": 3.3,
-  "summary": "Un scop util, compromis de greșeli tehnice grave, praguri prea mici, reguli neclare, lipsa finanțării și o procedură de aplicare necorelată.",
+  "input": {
+    "textChars": 5336,
+    "memoChars": 5649,
+    "baseline": "no-acts"
+  },
+  "summary": "Un scop necesar pentru protecția la cutremure, dar scris cu erori tehnice și științifice și cu regulile esențiale lăsate în afara legii.",
   "good": [
     {
-      "text": "Creează cadrul legal pentru un sistem național de avertizare seismică timpurie, cu transmiterea gratuită și prioritară a alertelor către populație.",
-      "article": "art. 1 alin. (1)-(2)",
-      "quote": "reglementează implementarea și operarea Sistemului „Alertă cutremur”, prin care este realizată avertizarea timpurie și alarmarea populației în situații de urgență generate de cutremure",
+      "text": "Obligă STS să creeze o aplicație dedicată pe baza datelor INCDFP și fixează un termen clar de 4 luni pentru protocolul de conectare la RO-ALERT cu DSU și IGSU.",
+      "article": "art. 3, art. 6 alin. (2) și art. 7 alin. (2)",
+      "quote": "Modalitatea și condițiile de conectare, precum și mecanismul de comunicare a alertei între sistemele Institutului Național de Cercetare-Dezvoltare pentru Fizica Pământului – INCDFP și sistemul „RO-ALERT” se stabilesc prin protocol",
       "weight": 2
     },
     {
-      "text": "Folosește sistemul RO-ALERT existent, adaptat teritorial, și prevede conectarea directă a institutului de seismologie cu structurile de urgență.",
-      "article": "art. 6 alin. (1)-(2)",
-      "quote": "regulile de diseminare teritorială se adaptează la caracteristicile specifice acestui sistem",
-      "weight": 2
-    },
-    {
-      "text": "Implică și posturile TV și radio în difuzarea cu prioritate a alertelor, ceea ce poate ajunge la persoanele fără telefon mobil sau conectate la televizor.",
+      "text": "Prevede transmiterea gratuită și cu prioritate a avertizărilor seismice pe mai multe canale (telefonie mobilă, RO-ALERT, radio și TV), pentru ca populația să nu suporte costuri și să poată primi rapid alerta.",
       "article": "art. 1 alin. (2) și art. 4 alin. (1)",
-      "quote": "furnizorilor de servicii media audiovizuale, astfel cum aceștia sunt definiți în Legea audiovizualului nr. 504/2002",
+      "quote": "prin transmiterea de mesaje SMS prin intermediul rețelelor celulare, inclusiv prin intermediul mesajelor RO-ALERT, respectiv prin canale audiovizuale, cu prioritate și gratuit.",
+      "weight": 2
+    },
+    {
+      "text": "Permite adaptarea regulilor de distribuire teritorială la specificul RO-ALERT, astfel încât avertizările să poată fi direcționate doar către zonele vizate, nu obligatoriu la nivel național.",
+      "article": "art. 6 alin. (1)",
+      "quote": "În situația în care transmiterea mesajului de alertă este realizată prin Sistemul de avertizare a populației în situații de urgență „RO-ALERT”, regulile de diseminare teritorială se adaptează la caracteristicile specifice acestui sistem.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Impune trimiterea de SMS-uri clasice și confundă RO-ALERT cu SMS-ul; SMS-urile ajung cu întârziere și blochează rețeaua în cele câteva zeci de secunde disponibile.",
-      "article": "art. 1 alin. (2)-(3)",
-      "quote": "prin transmiterea de mesaje SMS prin intermediul rețelelor celulare, inclusiv prin intermediul mesajelor RO-ALERT, respectiv prin canale audiovizuale, cu prioritate și gratuit",
+      "text": "Lasă esența sistemului (cine decide alerta, ce operatori o trimit și cum se anulează erorile) pe seama unor norme, decizii ANCOM/CNA și a unui protocol, fără criterii și responsabilități clare în lege.",
+      "article": "art. 4 alin. (2), art. 5, art. 6 alin. (2) și art. 7 alin. (1)",
+      "quote": "Mesajul de alertă se transmite uneia sau tuturor persoanelor prevăzute la alin. (1), în funcție de magnitudinea locală estimată a cutremurului, în condițiile stabilite în normele de aplicare a prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Vorbește despre informarea populației „anterior producerii” cutremurelor, deși seismele nu pot fi prezise, iar art. 2 arată că alerta pornește abia după detectarea producerii.",
-      "article": "art. 1 alin. (2)",
-      "quote": "aducerea la cunoștința populației a informațiilor referitoare la iminența producerii unor situații de urgență generate de cutremure, anterior producerii acestora",
+      "text": "Promite avertizare „anterior producerii” cutremurului (imposibil științific, contrazis de art. 2 lit. a)) și include greșit RO-ALERT în categoria SMS, deși SMS-ul se congestionează și nu poate livra alerte în câteva secunde.",
+      "article": "art. 1 alin. (2)–(4) și art. 2 lit. a)",
+      "quote": "iminența producerii unor situații de urgență generate de cutremure, anterior producerii acestora, cu prezentarea informațiilor preliminare referitoare la seism, prin transmiterea de mesaje SMS prin intermediul rețelelor celulare, inclusiv prin intermediul mesajelor RO-ALERT",
       "weight": 3
     },
     {
-      "text": "Nu stabilește cine decide declanșarea alertei, dacă sistemul e complet automat și cine corectează o alertă falsă, lăsând aceste reguli esențiale la discreția unor norme și protocoale.",
-      "article": "art. 3-6",
-      "quote": null,
+      "text": "Stabilește praguri foarte joase (ML > 3,5 crustal și ML > 4 intermediar) raportate doar la magnitudine, nu la intensitatea locală; ar genera zeci de alerte inutile anual, panică și ignorarea mesajelor reale.",
+      "article": "art. 1 alin. (1), art. 3 și art. 4 alin. (2)",
+      "quote": "care comunică datele pentru cutremurele de adâncime intermediară (mai adânci de 60 km) având magnitudinea locală estimată ML>4 și cutremure crustale (cu adâncimi de până în 60 km) având magnitudinea locală estimată ML>3,5",
       "weight": 3
     },
     {
-      "text": "Obligă la trimiterea de coordonate tehnice (latitudine, longitudine, adâncime), greu de înțeles în câteva secunde de panică, dar nu cere instrucțiuni simple de protecție pentru cetățeni.",
+      "text": "Mesajul minim conține doar date tehnice (oră, latitudine, longitudine, magnitudine, adâncime) utile specialiștilor; lipsesc zona afectată, intensitatea estimată și o instrucțiune simplă de protecție, vitale în câteva secunde.",
       "article": "art. 2",
-      "quote": "locul producerii seismului, prin indicarea latitudinii și longitudinii",
-      "weight": 3
-    },
-    {
-      "text": "Pragurile de raportare sunt foarte mici (3,5 și 4), iar difuzarea depinde de magnitudine, nu de intensitatea resimțită local; alertele dese și inutile pot face oamenii să ignore sistemul.",
-      "article": "art. 3 și art. 4 alin. (2)",
-      "quote": "cutremurele de adâncime intermediară (mai adânci de 60 km) având magnitudinea locală estimată ML>4 și cutremure crustale (cu adâncimi de până în 60 km) având magnitudinea locală estimată ML>3,5",
-      "weight": 3
-    },
-    {
-      "text": "Împuternicește două ministere (Dezvoltare și Interne) să dea norme prin ordin comun, deși nu au autoritate asupra STS, coordonat de CSAT, și nici asupra institutului de seismologie.",
-      "article": "art. 7 alin. (1)",
-      "quote": "Ministerul Dezvoltării, Lucrărilor Publice și Administrației și Ministerul Afacerilor Interne, prin ordin comun, adoptă normele de punere în aplicare a legii.",
+      "quote": "b) locul producerii seismului, prin indicarea latitudinii și longitudinii;",
       "weight": 2
     },
     {
-      "text": "Obligă STS să creeze o aplicație dedicată și să interconecteze sistemele cu institutul de seismologie fără a estima costurile și fără a indica de unde vin banii publici.",
-      "article": "art. 3 și art. 6 alin. (2)",
-      "quote": "Mesajul de alertă se creează prin intermediul unei aplicații informatice dedicate realizate de Serviciul de Telecomunicații Speciale, în baza informațiilor furnizate",
+      "text": "Obligă operatorii telecom și toți radiodifuzorii, inclusiv posturi locale mici, să transmită alerte „cu prioritate și gratuit”, fără compensarea costurilor tehnice, fără sursă de finanțare pentru STS și fără sancțiuni.",
+      "article": "art. 1 alin. (2), art. 3 și art. 4 alin. (1)",
+      "quote": "și furnizorilor de servicii media audiovizuale, astfel cum aceștia sunt definiți în Legea audiovizualului nr. 504/2002, publicată în Monitorul Oficial, Partea I, nr. 534 din 22.07.2002, care asigură aducerea la cunoștință publică a mesajului.",
       "weight": 2
     },
     {
-      "text": "Termenele nu sunt corelate: protocolul se semnează la 4 luni, înaintea normelor de la 6 luni care stabilesc datele transmise, iar pentru deciziile ANCOM, CNA și lansare nu există termen.",
-      "article": "art. 5 și art. 7",
-      "quote": "Protocolul prevăzut la art. 6, alin. (2) din prezenta lege se încheie în termen de 4 luni de la intrarea în vigoare a acesteia.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă toți operatorii de comunicații și furnizorii TV/radio să difuzeze alerte, fără a delimita clar cine este vizat, cum se întrerupe emisia și cine suportă costurile tehnice.",
-      "article": "art. 4 alin. (1)-(2) și art. 5",
-      "quote": "Mesajul de alertă se transmite uneia sau tuturor persoanelor prevăzute la alin. (1), în funcție de magnitudinea locală estimată a cutremurului, în condițiile stabilite în normele de aplicare",
-      "weight": 2
+      "text": "Creează un sistem paralel cu OUG nr. 46/2019 (RO-ALERT), cere protocolul tehnic în 4 luni înaintea normelor din 6 luni, omite ministerul comunicațiilor din ordinul comun și conține scăpări de redactare („territoriul”).",
+      "article": "art. 1 alin. (1), art. 3 și art. 7",
+      "quote": "În termen de 6 luni de la intrarea în vigoare a prezentei legi, Ministerul Dezvoltării, Lucrărilor Publice și Administrației și Ministerul Afacerilor Interne, prin ordin comun, adoptă normele de punere în aplicare a legii.",
+      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

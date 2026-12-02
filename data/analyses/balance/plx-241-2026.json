@@ -1,76 +1,45 @@
 {
   "slug": "plx-241-2026",
   "billId": "PL-x 241/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:25:08.966Z",
-  "inputHash": "f45946a74998",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:14:48.504Z",
+  "inputHash": "10d3cad7ca6d",
   "riskScore": 1.3,
-  "summary": "O lege simplă de ratificare a unui acord regional privind dezastrele, cu risc scăzut, dar fără textul acordului anexat în materialul analizat.",
+  "input": {
+    "textChars": 1831,
+    "memoChars": 15143,
+    "baseline": "missing"
+  },
+  "summary": "O lege de ratificare cu o garanție utilă împotriva aplicării provizorii, dar evaluarea completă a riscurilor cere clauzele Acordului, care lipsesc din proiect.",
   "good": [
     {
-      "text": "Art. II oprește aplicarea provizorie a acordului de la semnare, respectând procedurile interne și controlul parlamentar înainte ca obligațiile să devină active.",
+      "text": "România exclude aplicarea provizorie de la semnarea din 2018 și aplică Acordul numai de la intrarea sa în vigoare pentru partea română, respectând procedurile interne de asumare a obligațiilor.",
       "article": "art. II",
-      "quote": "în considerarea procedurilor legale interne, Acordul nu se aplică provizoriu de la data semnării pentru România. Prin urmare, pentru Guvernul României, Acordul se aplică de la data intrării în vigoare pentru partea română",
+      "quote": "Guvernul României declară că, în considerarea procedurilor legale interne, Acordul nu se aplică provizoriu de la data semnării pentru România.",
       "weight": 2
-    },
-    {
-      "text": "Art. I ratifică acordul de sediu al Secretariatului DPPI SEE de la Sarajevo, sprijinind cooperarea regională pentru prevenirea și gestionarea dezastrelor.",
-      "article": "art. I",
-      "quote": "Se ratifică Acordul dintre Consiliul de Miniștri al Bosniei și Herțegovina și Guvernele celorlalte părți la Inițiativa de Pregătire și Prevenire a Dezastrelor din Sud-Estul Europei",
-      "weight": 2
-    },
-    {
-      "text": "Proiectul nu modifică legi interne, nu creează instituții noi și nu introduce taxe sau sancțiuni suplimentare pentru cetățenii și firmele din România.",
-      "article": "art. I - art. II",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea ratifică întregul acord fără ca textul acestuia să fie anexat aici, astfel că imunitățile, scutirile și regulile privind litigiile nu pot fi verificate direct.",
+      "text": "Proiectul nu include clauzele Acordului ratificat. Întinderea imunităților, scutirilor și obligațiilor României nu poate fi stabilită din lege; explicațiile din motivare nu limitează juridic tratatul.",
       "article": "art. I",
-      "quote": "Se ratifică Acordul dintre Consiliul de Miniștri al Bosniei și Herțegovina și Guvernele celorlalte părți la Inițiativa de Pregătire și Prevenire a Dezastrelor din Sud-Estul Europei privind aranjamentele țării gazdă",
+      "quote": "Se ratifică Acordul dintre Consiliul de Miniștri al Bosniei și Herțegovina și Guvernele celorlalte părți",
       "weight": 2
     },
     {
-      "text": "Doar expunerea de motive susține că României i se aplică numai art. 10, 11 și 14, fără ca legea de ratificare să includă o rezervă care să limiteze juridic obligațiile.",
-      "article": "art. I și expunerea de motive secțiunea 2.3",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Scutirile vamale de la art. 14 și libera circulație a publicațiilor de la art. 11 pot reduce veniturile vamale, fără o estimare a impactului bugetar sau o verificare UE.",
-      "article": "expunerea de motive secțiunea 2.3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Data de la care acordul produce efecte nu reiese din lege, ci depinde de regulile nepublicate ale art. 28 din acord, iar ratificarea vine la peste 8 ani de la semnare.",
-      "article": "art. II",
-      "quote": "Prin urmare, pentru Guvernul României, Acordul se aplică de la data intrării în vigoare pentru partea română",
-      "weight": 1
-    },
-    {
-      "text": "Expunerea de motive disponibilă este trunchiată la secțiunea 2.4, lipsind secțiunile privind impactul financiar, drepturile omului și compatibilitatea cu legislația UE.",
-      "article": "expunerea de motive secțiunea 2.4",
+      "text": "Motivarea atribuie României scutiri vamale, dar nu explică dacă acestea adaugă facilități noi și pot reduce veniturile publice. Absența impactului bugetar este afirmată fără o justificare financiară.",
+      "article": "art. I; expunerea de motive, secțiunile 2.3 și 4",
       "quote": null,
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Anexarea textului integral al acordului la lege și clarificarea juridică în art. II a limitării obligațiilor ar elimina lipsurile de transparență.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 0.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 7,
-    "verified": 4
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

@@ -1,0 +1,99 @@
+{
+  "slug": "plx-220-2025",
+  "billId": "Pl-x 220/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:40:43.862Z",
+  "inputHash": "fbab2be4baaa",
+  "riskScore": 2,
+  "input": {
+    "textChars": 1245,
+    "memoChars": 7212,
+    "baseline": {
+      "file": "data/baseline/plx-220-2025.json",
+      "key": "4720593e1dc09c86",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util, cu riscuri reduse, dar cu beneficiari prea restrâns definiți și reguli de aplicare care trebuie clarificate.",
+  "good": [
+    {
+      "text": "Obligă școlile să elibereze elevilor de clasa a XII-a un document cu media parțială și data cererii, pentru dosarele de admitere în străinătate, înainte de încheierea anului școlar.",
+      "article": "art. I – art. 101¹",
+      "quote": "foi matricole parțiale cu media generală parțială, pe care va fi înscrisă data solicitării.",
+      "weight": 3
+    },
+    {
+      "text": "Obligă ministerul să stabilească o procedură comună pentru calcularea mediei și eliberarea documentului, oferind un cadru pentru aplicarea unitară în școli.",
+      "article": "art. II",
+      "quote": "procedura privind încheierea mediei generale parțiale și eliberarea foilor matricole parțiale.",
+      "weight": 2
+    },
+    {
+      "text": "Eliberarea numai la cerere evită întocmirea automată a documentelor pentru toți elevii și limitează sarcina administrativă a școlilor.",
+      "article": "art. I – art. 101¹",
+      "quote": "unitățile de învățământ eliberează, la cerere, elevilor claselor a XII-a foi matricole parțiale",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Dreptul acoperă numai clasa a XII-a și înscrierile în străinătate; elevii din clasa terminală a XIII-a sau cei care solicită documentul pentru studii în România nu beneficiază de această garanție.",
+      "article": "art. I – art. 101¹",
+      "quote": "În vederea pregătirii dosarelor pentru înscrierea la instituțiile de învățământ superior din străinătate, după încheierea modulului 2, unitățile de învățământ eliberează, la cerere, elevilor claselor a XII-a",
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește un termen de eliberare adaptat calendarului admiterii; elevul riscă să primească documentul după închiderea înscrierilor, chiar dacă există termene generale pentru răspunsul la cereri.",
+      "article": "art. I – art. 101¹",
+      "quote": "unitățile de învățământ eliberează, la cerere, elevilor claselor a XII-a foi matricole parțiale",
+      "weight": 2
+    },
+    {
+      "text": "Cele 30 de zile pentru ordin curg de la adoptare și se pot consuma înaintea intrării în vigoare, când obligația ministerului începe să producă efecte.",
+      "article": "art. II",
+      "quote": "în termen de 30 de zile de la data adoptării prezentei legi",
+      "weight": 2
+    },
+    {
+      "text": "Nu precizează dacă media include notele până la sfârșitul modulului 2 sau până la cerere; lasă această alegere ordinului, iar înscrierea datei cererii nu clarifică singură perioada evaluată.",
+      "article": "art. I – art. 101¹; art. II",
+      "quote": "foi matricole parțiale cu media generală parțială, pe care va fi înscrisă data solicitării.",
+      "weight": 2
+    },
+    {
+      "text": "Dreptul apare abia după modulul 2, deci nu ajută dacă înscrierile se încheie anterior; formularea devine neclară dacă anul școlar nu mai este organizat în module.",
+      "article": "art. I – art. 101¹",
+      "quote": "după încheierea modulului 2, unitățile de învățământ eliberează, la cerere, elevilor claselor a XII-a",
+      "weight": 2
+    },
+    {
+      "text": "Introduce documentul de liceu imediat după articolul despre evaluarea de clasa a VIII-a și admiterea la liceu. Amplasarea îngreunează urmărirea legii, fără să anuleze dreptul creat.",
+      "article": "art. I – amplasarea art. 101¹",
+      "quote": "După art. 101 din Legea învățământului preuniversitar nr. 198/2023,",
+      "lawQuote": "După absolvirea învățământului gimnazial, elevii susțin evaluarea națională, obligatorie.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "La art. I, includeți toate clasele terminale și destinațiile, eliminați pragul modulului 2, fixați perioada mediei și termenul eliberării și corectați amplasarea; la art. II, calculați cele 30 de zile de la intrarea în vigoare.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

@@ -1,66 +1,70 @@
 {
   "slug": "plx-130-2026",
   "billId": "Pl-x 130/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:46:01.013Z",
-  "inputHash": "21bb757daf66",
-  "riskScore": 1.7,
-  "summary": "O lege mică, inofensivă și cu scop simbolic bun, dar redactată neglijent: trimiteri greșite, formulări neclare și veteranii omiși.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:27:21.683Z",
+  "inputHash": "7cd4dd44b1be",
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 586,
+    "memoChars": 2106,
+    "baseline": {
+      "file": "data/baseline/plx-130-2026.json",
+      "key": "8365ce2123a8ed02",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă simbolică inofensivă, dar redactată neglijent, cu o greșeală gravă de trimitere și neclarități de aplicare.",
   "good": [
     {
-      "text": "Asociațiile rezerviștilor militari primesc dreptul să depună coroane în partea oficială a ceremoniilor, o recunoaștere publică a contribuției militarilor.",
-      "article": "art. unic (lit. h) nouă)",
-      "quote": "h) asociațiile și fundațiile rezerviștilor militari, recunoscute ca fiind de utilitate publică;",
-      "weight": 2
-    },
-    {
-      "text": "Doar organizațiile cu statut de utilitate publică pot depune coroane. Statutul se acordă oficial, deci criteriul e verificabil și lista de participanți rămâne scurtă.",
-      "article": "art. unic (lit. h) nouă)",
-      "quote": "h) asociațiile și fundațiile rezerviștilor militari, recunoscute ca fiind de utilitate publică;",
-      "weight": 2
-    },
-    {
-      "text": "Proiectul nu impune taxe, raportări sau autorizații cetățenilor ori firmelor și nu obligă statul să plătească coroanele.",
+      "text": "Oferă asociațiilor reprezentative ale rezerviștilor militari acces în cadrul oficial al depunerii de coroane, recunoscându-le rolul simbolic fără costuri bugetare; până acum puteau depune doar după ceremonie.",
       "article": "art. unic",
-      "quote": null,
+      "quote": "\"h) asociațiile și fundațiile rezerviștilor militari, recunoscute ca fiind de utilitate publică;\"",
+      "lawQuote": "După încheierea ceremoniei oficiale pot fi depuse coroane și din partea altor entități sau persoane.",
+      "weight": 2
+    },
+    {
+      "text": "Impune criteriul obiectiv al utilității publice pentru selecția organizațiilor, asigurând un filtru de reprezentativitate fără a favoriza nominal o singură asociație.",
+      "article": "art. unic",
+      "quote": "\"h) asociațiile și fundațiile rezerviștilor militari, recunoscute ca fiind de utilitate publică;\"",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Trimiterea pare greșită. Chiar expunerea arată că lista de coroane e separată de regula privind cooperarea cu ministerele, deci alin. (1) e probabil greșit. Și litera h) ar putea exista deja.",
-      "article": "art. unic și titlul legii",
-      "quote": "după litera g) se introduce o nouă literă, lit. h), cu următorul cuprins",
+      "text": "Titlul și articolul unic introduc lit. h) la art. 16 alin. (1), dar alin. (1) privește doar cooperarea cu MApN și MAI și nu are litere; lista cu lit. a)–g) este la alin. (3), făcând norma inaplicabilă fără corectare.",
+      "article": "titlul și art. unic",
+      "quote": "Articol unic – La articolul 16 alineatul (1) din Legea nr. 215/2016 privind ceremoniile oficiale",
+      "lawQuote": "(1) Ceremonia oficială a depunerii coroanelor de flori este organizată în cooperare cu Ministerul Apărării Naționale și/sau cu Ministerul Afacerilor Interne.",
+      "weight": 3
+    },
+    {
+      "text": "Art. 16 alin. (3) permite o singură coroană per categorie, dar lit. h) folosește pluralul generic: nu e clar dacă asociațiile depun o coroană comună sau câte una fiecare, în ce ordine și fără dublare cu lit. f^2).",
+      "article": "art. unic",
+      "quote": "\"h) asociațiile și fundațiile rezerviștilor militari, recunoscute ca fiind de utilitate publică;\"",
+      "lawQuote": "(3) În cadrul unei ceremonii oficiale va putea fi depusă câte o singură coroană din partea următoarelor entități prezente:",
       "weight": 2
     },
     {
-      "text": "Legea permite o singură coroană de la fiecare entitate, dar categoria nouă cuprinde mai multe asociații. Nu se spune dacă depun toate sau una singură, nici în ce ordine. Decide organizatorul.",
-      "article": "art. unic (lit. h) nouă)",
-      "quote": null,
+      "text": "În legea actuală, organizațiile civice și de veterani (lit. f^1 și f^2) sunt înaintea organizatorului (lit. g). Plasarea rezerviștilor la lit. h), după organizator, rupe ordinea firească de precădere; locul potrivit era lit. f^3).",
+      "article": "art. unic",
+      "quote": "cu modificările și completările ulterioare, după litera g) se introduce o nouă literă, lit. h), cu următorul cuprins:",
+      "lawQuote": "f^2) Asociația Națională a Veteranilor de Război și Asociația Militarilor Veterani și Veteranilor cu Dizabilități «Sfântul Mare Mucenic Dimitrie Izvorâtorul de Mir» - AMVVD, asociații militare reprezentative la nivel național și de utilitate publică;",
       "weight": 2
     },
     {
-      "text": "Expunerea promite loc și pentru veterani, dar textul vorbește doar de rezerviști. Asociațiile veteranilor de război sau din misiuni și ale cadrelor în retragere rămân neclar acoperite.",
-      "article": "art. unic (lit. h) nouă) vs. Expunerea de motive",
+      "text": "Expunerea de motive susține eronat că veteranii lipsesc din lege, ignorând completările din 2020 (AFDPR, lit. f^1) și 2026 (ANVR și AMVVD, lit. f^2), ceea ce explică lipsa de corelare a textului propus.",
+      "article": "expunerea de motive",
       "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Asociațiile fără statut de utilitate publică sunt excluse, oricât de reprezentative ar fi. Statutul îl acordă Guvernul, deci accesul depinde de o decizie a executivului.",
-      "article": "art. unic (lit. h) nouă)",
-      "quote": "h) asociațiile și fundațiile rezerviștilor militari, recunoscute ca fiind de utilitate publică;",
-      "weight": 1
-    },
-    {
-      "text": "Afirmația că proiectul nu costă nimic nu e susținută de vreun calcul. Pot apărea mici costuri de organizare, chiar dacă nu e prevăzută o finanțare publică.",
-      "article": "Expunerea de motive",
-      "quote": null,
+      "lawQuote": "(la 22-06-2026, Alineatul (3), Articolul 16, Capitolul III a fost completat de ARTICOLUL UNIC din LEGEA nr. 98 din 19 iunie 2026, publicată în MONITORUL OFICIAL nr. 507 din 19 iunie 2026)",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Corectarea trimiterii la alineatul și litera potrivite, stabilirea clară a numărului de coroane și a ordinii între asociații și includerea explicită a organizațiilor de veterani.",
+    "text": "Corectarea trimiterii din titlu și articolul unic către art. 16 alin. (3), plasarea categoriei la lit. f^3) înaintea organizatorului și clarificarea regulii unei singure coroane (fără dublare cu lit. f^2).",
     "removes": [
       0,
       1,
@@ -70,7 +74,9 @@
     "scoreAfter": 0.5
   },
   "quotes": {
-    "checked": 7,
-    "verified": 4
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

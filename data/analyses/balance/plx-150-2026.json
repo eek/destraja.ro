@@ -1,90 +1,75 @@
 {
   "slug": "plx-150-2026",
   "billId": "Pl-x 150/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:47:04.889Z",
-  "inputHash": "e2be2e28bdd7",
-  "riskScore": 2.3,
-  "summary": "O lege scurtă și utilă pentru profesorii pensionari, scrisă neglijent: are o contradicție internă și formulări vagi, dar nicio prevedere care să o strice în fond.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:45:23.159Z",
+  "inputHash": "f6a1bcf504a9",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1968,
+    "memoChars": 2313,
+    "baseline": {
+      "file": "data/baseline/plx-150-2026.json",
+      "key": "13c50e49e09f7890",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop bun — salarizare echitabilă pentru profesorii pensionari cu cel puțin jumătate de normă — dar scris neglijent, cu neclarități privind pensia și durata contractului.",
   "good": [
     {
-      "text": "Profesorii pensionari care predau cel puțin jumătate de normă primesc contract de muncă și salariu după funcție și fracțiunea de normă, nu tariful mic de plata cu ora.",
-      "article": "art. I pct. 1 (art. 183 alin. (5) teza a II-a)",
-      "quote": "acesta încheie un contract individual de muncă, similar unei persoane aflate în activitate, salarizarea fiind corespunzător funcției și fracțiunii de normă ocupate",
+      "text": "Acum, pensionarii pot preda doar la plata cu ora, indiferent de ore. Proiectul le oferă salariu pe fracțiune de normă de la 0,5 normă în sus, atrăgând profesori experimentați în școlile cu lipsă de personal.",
+      "article": "art. I pct. 1 și pct. 2 (art. 183 alin. 5 și art. 229 alin. 9)",
+      "quote": "activitatea cadrului didactic pensionat însumează jumătate sau mai mult de jumătate din numărul de ore care constituie norma didactică prevăzută de lege pentru funcția respectivă, acesta încheie un contract individual de muncă",
+      "lawQuote": "Cadrele didactice pensionate pot desfășura activități didactice, salarizate prin plata cu ora, după împlinirea vârstei standard de pensionare.",
       "weight": 3
     },
     {
-      "text": "Pragul de jumătate de normă este un criteriu clar și ușor de verificat: sub prag rămâne plata cu ora, de la prag în sus se plătește salariu pe fracțiune de normă.",
-      "article": "art. I pct. 2 (art. 229 alin. (9))",
-      "quote": "dacă însumează mai puțin de jumătate din numărul de ore care constituie norma didactică prevăzută de lege pentru funcția respectivă",
+      "text": "Păstrează accesul pe post doar prin concurs, menține plata cu ora sub jumătate de normă și limitează măsura la cei care au împlinit vârsta standard de pensionare, evitând angajările fără criterii.",
+      "article": "art. I pct. 1 și pct. 2 (art. 183 alin. 5 și art. 229 alin. 9)",
+      "quote": "Cadrele didactice asociate și pensionate care au ocupat un post didactic/o catedră vacant(ă)/rezervat(ă), indiferent de numărul de ore din care este constituită, prin concursul prevăzut la art. 181 alin. (5)",
       "weight": 2
-    },
-    {
-      "text": "Postul se ocupă tot prin concurs. Pensionarii nu primesc titularizare automată și nici prioritate față de alți candidați.",
-      "article": "art. I pct. 1 (art. 183 alin. (5))",
-      "quote": "au ocupat un post didactic/o catedră vacant(ă)/rezervat(ă), indiferent de numărul de ore din care este constituită, prin concursul prevăzut la art. 181 alin. (5)",
-      "weight": 2
-    },
-    {
-      "text": "Proiectul modifică în același sens ambele articole care se ocupă de pensionari (încadrarea și salarizarea), ca să nu rămână reguli contradictorii între ele.",
-      "article": "art. I pct. 1 și pct. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Proiectul nu introduce taxe, sancțiuni sau obligații noi pentru cetățeni sau firme.",
-      "article": "art. I",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Prima frază spune că pensionarii au plata cu ora „indiferent de numărul de ore”, iar a doua spune contrariul de la jumătate de normă. Lipsește formula „prin excepție”, deci textul se contrazice.",
-      "article": "art. I pct. 1 (art. 183 alin. (5))",
-      "quote": "indiferent de numărul de ore din care este constituită, prin concursul prevăzut la art. 181 alin. (5), încheie contract individual de muncă în regim de plata cu ora",
+      "text": "Nu se corelează cu art. 229 alin. (12), unde reîncadrarea pensionarilor (cel mult 5 ani peste vârsta standard) cere acordul școlii și suspendarea pensiei. Nu e clar dacă noul contract permite cumulul pensiei cu salariul.",
+      "article": "art. I pct. 1 și pct. 2 (față de art. 229 alin. 12 în vigoare)",
+      "quote": "acesta încheie un contract individual de muncă, similar unei persoane aflate în activitate, salarizarea fiind corespunzător funcției și fracțiunii de normă ocupate.",
+      "lawQuote": "cu acordul consiliului de administrație și potrivit metodologiei-cadru aprobate prin ordin al ministrului educației, sub condiția suspendării pensiei pe durata reîncadrării.",
       "weight": 3
     },
     {
-      "text": "Formula „similar unei persoane aflate în activitate” nu spune ce durată are contractul (cel mult un an școlar?) și nici dacă se plătesc gradația de vechime și concediul de odihnă.",
-      "article": "art. I pct. 1 (art. 183 alin. (5))",
-      "quote": "acesta încheie un contract individual de muncă, similar unei persoane aflate în activitate",
+      "text": "Formula vagă «similar unei persoane aflate în activitate» nu spune dacă contractul e pe perioadă determinată (maxim un an școlar, ca la art. 183 alin. 4) sau nedeterminată și nici ce drepturi exacte include, riscând litigii.",
+      "article": "art. I pct. 1 (art. 183 alin. 5)",
+      "quote": "acesta încheie un contract individual de muncă, similar unei persoane aflate în activitate, salarizarea fiind corespunzător funcției și fracțiunii de normă ocupate.",
+      "lawQuote": "încheie, cu directorul unității de învățământ, contract individual de muncă pe o perioadă determinată, până la revenirea titularului pe post/catedră, dar nu mai mult de sfârșitul anului școlar.",
+      "weight": 3
+    },
+    {
+      "text": "Prima teză păstrează plata cu ora «indiferent de numărul de ore», iar teza a doua o contrazice de la jumătate de normă în sus, fără o excepție expresă. Nu clarifică nici dacă pragul de 0,5 normă se cumulează între școli.",
+      "article": "art. I pct. 1 (art. 183 alin. 5)",
+      "quote": "indiferent de numărul de ore din care este constituită, prin concursul prevăzut la art. 181 alin. (5), încheie contract individual de muncă în regim de plata cu ora cu directorul unității de învățământ.",
       "weight": 2
     },
     {
-      "text": "Condiția „după împlinirea vârstei standard de pensionare” e pusă la finalul frazei. Poate fi citită ca valabilă doar pentru a doua situație, iar inspectoratele o pot aplica diferit.",
-      "article": "art. I pct. 2 (art. 229 alin. (9))",
-      "quote": "dacă însumează jumătate sau mai mult de jumătate din numărul de ore care constituie norma didactică prevăzută de lege pentru funcția respectivă, după împlinirea vârstei standard de pensionare",
-      "weight": 2
-    },
-    {
-      "text": "Nu se spune dacă orele de la mai multe școli se adună pentru pragul de jumătate de normă, nici ce se întâmplă cu contractul dacă orele scad sub prag în timpul anului.",
-      "article": "art. I pct. 1 și pct. 2",
-      "quote": "În situația în care activitatea cadrului didactic pensionat însumează jumătate sau mai mult de jumătate din numărul de ore",
-      "weight": 2
-    },
-    {
-      "text": "Salariul pe fracțiune de normă poate costa mai mult decât plata cu ora. Proiectul nu are o estimare a costului și nu arată de unde vin banii. Faptul că posturile sunt bugetate nu dovedește că suma ajunge.",
+      "text": "Trecerea pensionarilor cu cel puțin 0,5 normă de la tariful redus al plății cu ora (stabilit din 2025 la art. 183 alin. 5^1) la salariu întreg pe fracțiune, cu concediu și sporuri, crește cheltuielile fără un calcul bugetar.",
       "article": "art. I pct. 1 și pct. 2",
       "quote": null,
+      "lawQuote": "raportat la numărul mediu lunar de ore lucrătoare, stabilit anual prin hotărâre a Guvernului inițiată de Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale.",
       "weight": 2
     },
     {
-      "text": "Cadrele didactice asociate care nu sunt pensionate rămân la plata cu ora și când predau jumătate de normă sau mai mult. Diferența de tratament nu este explicată.",
-      "article": "art. I pct. 1 (art. 183 alin. (5))",
-      "quote": "Cadrele didactice asociate și pensionate care au ocupat un post didactic",
-      "weight": 1
-    },
-    {
-      "text": "Titlul spune „modificarea și completarea”, dar proiectul doar modifică. Trimiterile „Alin (5) al art 183” au punctuația greșită. Sunt scăpări minore de redactare.",
-      "article": "titlu; art. I pct. 1 și pct. 2",
-      "quote": null,
+      "text": "Art. 229 alin. (9) înghesuie totul într-o frază greoaie unde condiția vârstei standard pare legată doar de a doua variantă, iar titlul anunță «completarea» legii, deși proiectul doar modifică două alineate.",
+      "article": "art. I și art. I pct. 2 (art. 229 alin. 9)",
+      "quote": "corespunzător funcției și fracțiunii de normă ocupate, dacă însumează jumătate sau mai mult de jumătate din numărul de ore care constituie norma didactică prevăzută de lege pentru funcția respectivă, după împlinirea vârstei standard de pensionare.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. 183 alin. (5) ar trebui rescris cu „prin excepție”, cu precizarea că e contract pe durată determinată de cel mult un an școlar și cu drepturile salariale incluse. Condiția de vârstă de la art. 229 alin. (9) ar trebui mutată la începutul frazei.",
+    "text": "Precizarea explicită în art. 183 alin. (5) și art. 229 alin. (9) că noul contract este pe perioadă determinată (cel mult un an școlar), eliminarea contradicției «indiferent de numărul de ore» și corelarea clară cu suspendarea pensiei de la art. 229 alin. (12).",
     "removes": [
       0,
       1,
@@ -94,7 +79,9 @@
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

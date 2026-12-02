@@ -1,71 +1,81 @@
 {
   "slug": "plx-361-2026",
   "billId": "Pl-x 361/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-11T11:07:17.997Z",
-  "inputHash": "dc4518cb6312",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:50:31.267Z",
+  "inputHash": "804e7d2de0ad",
   "riskScore": 3,
-  "summary": "O intenție bună de a proteja pensia de întreținere a copiilor, dar redactată contradictoriu și fără efect asupra executării silite.",
+  "input": {
+    "textChars": 1300,
+    "memoChars": 3246,
+    "baseline": {
+      "file": "data/baseline/plx-361-2026.json",
+      "key": "bd0b3fb1a4c2d457",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop bun de protecție a copiilor, dar redactat contradictoriu și fără efect sigur asupra executării silite.",
   "good": [
     {
-      "text": "Încearcă să protejeze copiii, astfel încât părinții rău-platnici să nu mai scape de plata pensiei de întreținere restante după trecerea a 3 ani.",
-      "article": "Art. I pct. 1 și pct. 2",
+      "text": "Urmărește să împiedice pierderea pensiei de întreținere restante prin regula actuală de 3 ani din Codul civil, cât timp există obligația față de minor.",
+      "article": "art. I pct. 1–2",
       "quote": "Dreptul la acțiune privind recuperarea creanțelor reprezentând pensie de întreținere datorată minorului, pe durata existenței obligației de întreținere, este imprescriptibil.",
-      "weight": 2
+      "lawQuote": "Termenul prescripției este de 3 ani, dacă legea nu prevede un alt termen.",
+      "weight": 3
     },
     {
-      "text": "Prevede un termen rezonabil de 30 de zile pentru intrarea în vigoare a legii, oferind timp pentru adaptarea la noile reguli.",
-      "article": "Art. II",
+      "text": "Acordă un răgaz de 30 de zile de la publicare până la intrarea în vigoare, lăsând timp instanțelor și părinților să cunoască noua regulă.",
+      "article": "art. II",
       "quote": "Prezenta lege intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Se contrazice singură: un articol spune că dreptul la pensie nu expiră niciodată, iar următorul că termenul doar se amână, lăsând neclar ce se întâmplă când copilul devine major.",
-      "article": "Art. I pct. 1 și pct. 2",
-      "quote": "Dreptul la acțiune privind recuperarea creanțelor reprezentând pensie de întreținere datorată minorului, pe durata existenței obligației de întreținere, este imprescriptibil.",
-      "weight": 3
-    },
-    {
-      "text": "Nu rezolvă problema reală: modifică doar dreptul de a deschide procesul, nu și termenul de 3 ani pentru executarea silită a unei pensii deja stabilite de judecător.",
-      "article": "Art. I pct. 1 și pct. 2",
+      "text": "Art. I pct. 1 declară dreptul imprescriptibil doar pe durata obligației, iar pct. 2 spune că prescripția nu începe să curgă. Contradicția lasă neclar dacă și când curge termenul de 3 ani după încetarea obligației.",
+      "article": "art. I pct. 1–2",
       "quote": "În cazul creanțelor prevăzute la art. 2517 alin. (2), prescripția nu începe să curgă pe durata existenței obligației de întreținere datorate minorului.",
+      "lawQuote": "Prescripția începe să curgă de la data când titularul dreptului la acțiune a cunoscut sau, după împrejurări, trebuia să cunoască nașterea lui.",
       "weight": 3
     },
     {
-      "text": "Ignoră regula din Codul civil conform căreia pensia se datorează doar de la data deschiderii procesului, deci eliminarea termenului pentru trecut rămâne aproape inutilă.",
-      "article": "Art. I pct. 1",
+      "text": "Ratează blocajul real din practică: restanțele stabilite deja printr-o hotărâre se prescriu la executarea silită în 3 ani, iar proiectul nu modifică executarea și nu corelează textul cu suspendarea din Codul civil.",
+      "article": "art. I pct. 1–2",
       "quote": "Dreptul la acțiune privind recuperarea creanțelor reprezentând pensie de întreținere datorată minorului, pe durata existenței obligației de întreținere, este imprescriptibil.",
+      "weight": 3
+    },
+    {
+      "text": "Nu clarifică dacă protecția se oprește la 18 ani sau continuă până la 26 de ani, pe durata studiilor, și nu reglementează situația restanțelor aflate deja în curs de prescriere la intrarea în vigoare.",
+      "article": "art. I pct. 1–2, art. II",
+      "quote": "În cazul creanțelor prevăzute la art. 2517 alin. (2), prescripția nu începe să curgă pe durata existenței obligației de întreținere datorate minorului.",
       "weight": 2
     },
     {
-      "text": "Creează reguli paralele în locuri greșite din Codul civil, ignorând articolul 2532 care suspendă deja curgerea termenului între părinți și copiii aflați în ocrotirea lor.",
-      "article": "Art. I pct. 2",
-      "quote": "La articolul 2523, după alineatul (1) se introduce un nou alineat, alin. (2), cu următorul cuprins:",
-      "weight": 2
-    },
-    {
-      "text": "Conține o greșeală de redactare: adaugă un „alineat (2) după alineatul (1)” la două articole din Codul civil care au în prezent un singur paragraf nenumerotat.",
-      "article": "Art. I pct. 1 și pct. 2",
+      "text": "Art. 2517 și 2523 au în prezent un singur alineat nenumerotat, deci nu există un «alin. (1)» după care să se insereze «alin. (2)»; în plus, regula nu e integrată cu suspendarea și prestațiile periodice din Cod.",
+      "article": "art. I pct. 1–2",
       "quote": "La articolul 2517, după alineatul (1) se introduce un nou alineat, alin. (2), cu următorul cuprins:",
+      "lawQuote": "Termenul prescripției este de 3 ani, dacă legea nu prevede un alt termen.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Înlocuirea celor două puncte contradictorii cu o regulă de suspendare a prescripției la art. 2532 din Codul civil, care s-ar aplica automat și executării silite.",
+    "text": "Înlocuirea art. I pct. 1–2 cu o normă clară de suspendare la art. 2532 din Codul civil, corelată expres cu executarea silită, vârsta copilului și restanțele aflate în curs, ar elimina contradicțiile și blocajul practic.",
     "removes": [
       0,
       1,
-      3,
-      4
+      2,
+      3
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

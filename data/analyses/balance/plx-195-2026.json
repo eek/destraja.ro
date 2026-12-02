@@ -1,106 +1,66 @@
 {
   "slug": "plx-195-2026",
   "billId": "Pl-x 195/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T20:08:25.338Z",
-  "inputHash": "a33137518be1",
-  "riskScore": 2.7,
-  "summary": "O lege bună și scurtă care închide o portiță reală de abuz, dar are o listă de motive incompletă și termeni nedefiniți care pot bloca instanțele.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:46:50.710Z",
+  "inputHash": "ea475e94a830",
+  "riskScore": 3,
+  "input": {
+    "textChars": 958,
+    "memoChars": 8902,
+    "baseline": {
+      "file": "data/baseline/plx-195-2026.json",
+      "key": "5e14332008642040",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop bun care limitează schimbarea judecătorilor pe motive administrative, dar formulat prea sumar și cu o garanție legală ștearsă din text.",
   "good": [
     {
-      "text": "Motivele pentru care un judecător poate fi scos din complet sunt scrise direct în lege, nu mai sunt lăsate la regulamentul instanțelor. Șefii instanței nu mai pot invoca motive vagi.",
-      "article": "art. unic (art. 57 alin. (1) teza a II-a)",
-      "quote": "Schimbarea membrilor completurilor de judecată se face în mod excepțional, în cazurile de incompatibilitate sau de absență a judecătorului.",
-      "weight": 3
-    },
-    {
-      "text": "Echilibrarea volumului de muncă nu mai poate justifica înlocuirea unui judecător. Astfel nu se mai poate relua un proces penal de la zero, mai ales când faptele sunt aproape de prescripție.",
-      "article": "art. unic (art. 57 alin. (1) teza a II-a)",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Rămâne regula că completurile se stabilesc la începutul anului cu scopul de a avea aceiași judecători pe tot procesul. Asta ajută ca judecătorul care decide să fi auzit martorii.",
-      "article": "art. unic (art. 57 alin. (1) teza I)",
-      "quote": "Colegiile de conducere stabilesc compunerea completurilor de judecată la începutul anului, urmărind asigurarea continuității completului.",
-      "weight": 2
-    },
-    {
-      "text": "Cu motive clare în lege, o înlocuire nelegală a judecătorului poate fi contestată mai ușor în căile de atac. Protecția părților devine mai fermă.",
-      "article": "art. unic (art. 57 alin. (1))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Proiectul nu impune obligații noi cetățenilor sau firmelor și nu prevede cheltuieli bugetare directe.",
+      "text": "Limitează prin lege schimbarea judecătorului din complet la incompatibilitate sau absență, în locul criteriilor lăsate acum la regulament, eliminând înlocuirile administrative ce pot duce la reluarea proceselor.",
       "article": "art. unic",
-      "quote": null,
-      "weight": 1
+      "quote": "Schimbarea membrilor completurilor de judecată se face în mod excepțional, în cazurile de incompatibilitate sau de absență a judecătorului.",
+      "lawQuote": "Schimbarea membrilor completurilor de judecată se face în mod excepțional, pe baza criteriilor obiective stabilite de Regulamentul de ordine interioară a instanțelor judecătorești, care vor exclude înlocuirea arbitrară a acestora.",
+      "weight": 3
     }
   ],
   "bad": [
     {
-      "text": "Lista de motive e prea scurtă: lipsesc pensionarea, transferul, promovarea, detașarea, suspendarea sau eliberarea din funcție. Instanțele riscă blocaje sau interpretări forțate.",
-      "article": "art. unic (art. 57 alin. (1) teza a II-a)",
+      "text": "Elimină din lege regula actuală ca schimbarea să urmeze criterii obiective din regulament care exclud arbitrariul; limitează motivele, dar nu mai garantează legal desemnarea obiectivă a înlocuitorului.",
+      "article": "art. unic",
+      "quote": "Schimbarea membrilor completurilor de judecată se face în mod excepțional, în cazurile de incompatibilitate sau de absență a judecătorului.",
+      "lawQuote": "pe baza criteriilor obiective stabilite de Regulamentul de ordine interioară a instanțelor judecătorești, care vor exclude înlocuirea arbitrară a acestora.",
+      "weight": 3
+    },
+    {
+      "text": "Nu definește „absența” și nu clarifică plecările definitive sau indisponibilitățile (pensionare, transfer, suspendare, deces), riscând blocaje și cereri de nulitate a compunerii completului.",
+      "article": "art. unic",
       "quote": "Schimbarea membrilor completurilor de judecată se face în mod excepțional, în cazurile de incompatibilitate sau de absență a judecătorului.",
       "weight": 3
     },
     {
-      "text": "„Absența” nu e definită: nu se știe dacă include doar o lipsă scurtă sau și plecarea definitivă ori un concediu lung. Marja de apreciere pe care legea vrea s-o elimine poate reapărea.",
-      "article": "art. unic (art. 57 alin. (1) teza a II-a)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "„Incompatibilitatea” e neclară: de regulă privește un singur dosar și se rezolvă prin abținere sau recuzare, nu prin schimbarea completului. Nici nu se spune dacă include incompatibilitățile din statut.",
-      "article": "art. unic (art. 57 alin. (1) teza a II-a)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Nu se spune cine constată absența sau incompatibilitatea și nici nu se cere o decizie motivată și contestabilă. Colegiul de conducere decide în continuare singur.",
-      "article": "art. unic (art. 57 alin. (1))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Dispare orice flexibilitate la reorganizarea secțiilor sau la dezechilibre mari de încărcare. Asta poate întârzia alte procese, inclusiv pe cele ale cetățenilor obișnuiți.",
-      "article": "art. unic (art. 57 alin. (1))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Formularea vagă poate genera litigii noi despre ce înseamnă „absență” și poate duce la anularea unor hotărâri. Asta poate prelungi procesele.",
-      "article": "art. unic (art. 57 alin. (1))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Lipsesc reguli de tranziție: nu se spune ce se întâmplă cu completurile deja modificate și nici în ce termen trebuie adaptat regulamentul instanțelor.",
+      "text": "Nu conține norme tranzitorii pentru armonizarea regulamentului instanțelor și a trecut tacit prin Camera Deputaților fără dezbatere, păstrând o greșeală gramaticală în text („La articolului 57”).",
       "article": "art. unic",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Camera Deputaților a adoptat legea tacit, fără dezbatere. Lipsurile de redactare nu au fost corectate.",
-      "article": "formula de adoptare",
-      "quote": "Acest proiect de lege se consideră adoptat de Camera Deputaților în forma inițială, în condițiile art. 75 alin. (2) teza a III-a din Constituția României, republicată.",
+      "quote": "La articolului 57 din Legea nr. 304/2022 privind organizarea judiciară",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Lista motivelor ar trebui completată cu încetarea sau suspendarea activității, transferul și detașarea, iar „absența” și „incompatibilitatea” ar trebui definite.",
+    "text": "Păstrarea cerinței legale privind criteriile obiective care exclud alegerea arbitrară a înlocuitorului și definirea expresă a cazurilor de indisponibilitate (absență temporară, pensionare, transfer, suspendare, încetarea funcției).",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
     "checked": 4,
-    "verified": 4
+    "verified": 4,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

@@ -1,100 +1,77 @@
 {
   "slug": "plx-550-2026",
   "billId": "PL-x 550/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:07:56.130Z",
-  "inputHash": "f3b56453cd63",
-  "riskScore": 2.3,
-  "summary": "O derogare tehnică, în mare neutră pentru buget, slăbită de regulile vagi privind carburantul și de o ultimă frază neclară.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:56:51.548Z",
+  "inputHash": "500e3f1f607d",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1731,
+    "memoChars": 2818,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege administrativă utilă pentru dotarea ANADSPA, dar slăbită de lipsa plafoanelor de carburant, neclarități operaționale și necorelarea cu motivarea.",
   "good": [
     {
-      "text": "Fixează prin lege un plafon total de 115 autovehicule pentru ANADSPA. Agenția nu își poate mări parcul auto peste acest număr fără o nouă lege.",
+      "text": "Fixează un plafon numeric clar și defalcat pentru parcul auto al ANADSPA (115 vehicule, din care 28 autoutilitare), asigurând dotarea pentru teren și oprind extinderea arbitrară a flotei.",
       "article": "art. unic alin. (1)",
-      "quote": "are în dotare un număr total de 115 autovehicule, repartizat astfel:",
+      "quote": "Agenția Națională pentru Administrarea Domeniilor Statului, Pescuit și Acvacultura, denumită în continuare ANADSPA, are în dotare un număr total de 115 autovehicule, repartizat astfel:",
       "weight": 2
     },
     {
-      "text": "Pentru bărci și șalupe, carburantul se dă doar în limita banilor prevăzuți în buget, deci consumul nu poate depăși bugetul aprobat.",
+      "text": "Stabilește un plafon clar de 37 de bărci și șalupe pentru accesul pe luciul de apă și controlul fluvial și maritim, permițând agenției să își desfășoare controalele pe apă.",
       "article": "art. unic alin. (3)",
-      "quote": "cu o limită maximă litri/lună/barcă/șalupă ce se stabilește în limitele prevederilor bugetare",
+      "quote": "ANADSPA mai utilizează pentru accesul în zonele de luciu de apă și un număr de 12 bărci pescărești din fibră de sticlă (motor și peridoc), 9 șalupe fluviale de control și 6 șalupe maritime de control",
       "weight": 2
-    },
-    {
-      "text": "Ambarcațiunile sunt enumerate pe tipuri și număr, pentru controlul apelor. Astfel se știe exact ce mijloace plutitoare folosește agenția.",
-      "article": "art. unic alin. (3)",
-      "quote": "12 bărci pescărești din fibră de sticlă (motor și peridoc), 9 șalupe fluviale de control și 6 șalupe maritime de control",
-      "weight": 1
-    },
-    {
-      "text": "Toate categoriile de vehicule sunt pentru activități de teren, autospeciale sau autoutilitare. Nu apar mașini de conducere sau de protocol.",
-      "article": "art. unic alin. (1)",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Consumul lunar de carburant pentru cele 115 vehicule e lăsat în întregime unui ordin de ministru. Spre deosebire de bărci, nu se cere încadrarea în buget.",
-      "article": "art. unic alin. (2)",
+      "text": "Legea nu fixează nicio limită de carburant: pentru cele 115 mașini o lasă exclusiv ministrului agriculturii, iar pentru cele 37 de bărci doar „în limitele prevederilor bugetare”, fără a arăta cine o stabilește.",
+      "article": "art. unic alin. (2) și (3)",
       "quote": "Limita maximă litri/lună pentru autovehiculele din dotarea ANADSPA se va stabili prin ordin al ministrului agriculturii și dezvoltării rurale.",
+      "weight": 3
+    },
+    {
+      "text": "Expunerea de motive justifică doar înlocuirea a 4 mașini la ADS, dar legea stabilește întregul parc auto și naval al ANADSPA fără a arăta situația veche sau impactul financiar.",
+      "article": "art. unic alin. (1) și (3)",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "Fraza finală poate fi citită ca privind toate ambarcațiunile, nu doar ultimele 7 vehicule. Nu spune nici cum vor fi alimentate și plătite acestea.",
-      "article": "art. unic alin. (3) ultima teză",
-      "quote": "Pentru acestea nu se stabilește și nu se alocă consum lunar de carburanți.",
-      "weight": 2
-    },
-    {
-      "text": "Cele 4 autoutilitare frigorifice apar separat de totalul de 115. Nu e clar dacă intră în cele 28 de autoutilitare sau se adaugă peste plafon.",
+      "text": "Nu clarifică dacă cele 4 autoutilitare frigorifice intră în plafonul de 115 vehicule, iar interdicția de a aloca carburant pentru ele și pentru 3 ambarcațiuni riscă să le blocheze folosirea sau să creeze probleme la control.",
       "article": "art. unic alin. (3)",
-      "quote": "ANADSPA mai utilizează un număr de 3 ambarcațiuni transport- aprovizionare, precum și 4 autoutilitare frigorifice.",
+      "quote": "ANADSPA mai utilizează un număr de 3 ambarcațiuni transport- aprovizionare, precum și 4 autoutilitare frigorifice. Pentru acestea nu se stabilește și nu se alocă consum lunar de carburanți.",
       "weight": 2
     },
     {
-      "text": "Expunerea de motive justifică doar schimbarea a 4 mașini cu 4 autoutilitare. Legea fixează însă tot parcul auto și naval, fără să arate cifrele vechi.",
-      "article": "art. unic (ansamblu)",
-      "quote": null,
+      "text": "Titlul anunță modificarea OG nr. 80/2001, dar legea nu schimbă ordonanța, ci introduce o derogare separată de la art. 5 alin. (3), fragmentând regulile privind cheltuielile publice.",
+      "article": "titlu și art. unic alin. (1)",
+      "quote": "Prin derogare de la prevederile art.5 alin.(3) din Ordonanța Guvernului nr.80/2001 privind stabilirea unor normative de cheltuieli pentru autoritățile administrației publice și instituțiile publice",
       "weight": 2
     },
     {
-      "text": "La lit. a) nu se spune ce fel de vehicule sunt cele 78 (de ex. autoturisme). Asta lasă loc de interpretare în achiziții.",
-      "article": "art. unic alin. (1) lit. a)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Pentru bărci și șalupe nu se spune cine stabilește limita de carburant și nici cum. Se spune doar că limita trebuie să se încadreze în buget.",
-      "article": "art. unic alin. (3)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu există un termen până la care ministrul trebuie să emită ordinul privind carburantul.",
-      "article": "art. unic alin. (2)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare: titlul spune „modificare”, deși e o derogare; apar „specific” și „PREȘEDINTEĂE”; expunerea spune ADS, iar legea ANADSPA.",
-      "article": "titlu, art. unic alin. (1) lit. a)",
+      "text": "Textul adoptat conține greșeli de redactare necorectate („activităților specific”, „Pescuit și Acvacultura”, „transport- aprovizionare”), semn al unei redactări grăbite.",
+      "article": "art. unic alin. (1) și (3)",
       "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Adăugați la alin. (2) „în limitele prevederilor bugetare” și reformulați ultima teză a alin. (3), ca să fie clar că privește doar cele 3 ambarcațiuni și 4 frigorifice și dacă acestea intră în plafonul de 115.",
+    "text": "Introducerea în lege a unor plafoane maxime de carburant pentru vehicule și ambarcațiuni și clarificarea regimului celor 4 autoutilitare frigorifice și 3 ambarcațiuni ar elimina principalele riscuri bugetare și operaționale.",
     "removes": [
       0,
-      1,
       2
     ],
     "levelAfter": "green",
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 6,
-    "verified": 6
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

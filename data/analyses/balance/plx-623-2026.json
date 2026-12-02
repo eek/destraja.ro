@@ -1,130 +1,102 @@
 {
   "slug": "plx-623-2026",
   "billId": "Pl-x 623/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:20:15.680Z",
-  "inputHash": "93bab688de89",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:07:53.115Z",
+  "inputHash": "a07721c71a40",
   "riskScore": 3.7,
-  "summary": "O lege utilă, apropiată de modelul german, slăbită de formulări neclare, de excluderea autostrăzilor și de aceeași sancțiune dură pentru greșeli foarte diferite.",
+  "input": {
+    "textChars": 2691,
+    "memoChars": 5597,
+    "baseline": {
+      "file": "data/baseline/plx-623-2026.json",
+      "key": "e9c0dcc30c250c55",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă cu un scop util pentru intervențiile de urgență, dar stricată de formulări neclare, o derogare greșită și o sancțiune rigidă cu suspendarea permisului.",
   "good": [
     {
-      "text": "Spune clar cum se trag mașinile pe drumurile cu mai multe benzi: cea din stânga spre ax, restul spre dreapta. Ambulanța știe dinainte pe unde va avea loc.",
-      "article": "art. unic pct. 2 (art. 37 alin. (4) lit. b))",
-      "quote": "iar conducătorii de vehicule care se află pe celelalte benzi, se vor deplasa cât mai aproape de vehiculele de pe banda inferioară",
-      "weight": 3
-    },
-    {
-      "text": "Interzice explicit șoferilor să meargă prin culoar în spatele ambulanței, o practică periculoasă care blochează alte autospeciale.",
-      "article": "art. unic pct. 2 (art. 37 alin. (5))",
-      "quote": "Este interzisă circulația altor vehicule prin culoarul de salvare în afara autovehiculelor cu regim de circulație prioritară care au în funcțiune mijloacele speciale de avertizare luminoasă și sonore.",
-      "weight": 3
-    },
-    {
-      "text": "Introduce în lege noțiunea de culoar de salvare, care până acum nu exista, și o leagă de ambuteiaje și blocaje.",
-      "article": "art. unic pct. 1 (art. 6 pct. 42)",
+      "text": "Stabilește o regulă unitară pentru crearea culoarului de salvare pe drumurile cu mai multe benzi, unde legea actuală cere tuturor șoferilor să tragă spre dreapta, ceea ce blochează adesea trecerea ambulanțelor și pompierilor.",
+      "article": "art. unic pct. 1 și 2 (art. 6 pct. 42 și art. 37 alin. (4))",
       "quote": "Culoarul de salvare - spațiul liber creat, după caz, între banda de circulație și axa drumului sau între benzile de circulație",
+      "lawQuote": "Conducătorii de vehicule sunt obligați să reducă viteza, să circule cât mai aproape de marginea drumului în sensul de deplasare și să acorde prioritate la trecerea autovehiculelor cu regim de circulație prioritară",
+      "weight": 3
+    },
+    {
+      "text": "Interzice expres folosirea culoarului de salvare de către șoferii fără regim prioritar și pedepsește acest abuz cu amendă din clasa a II-a și suspendarea permisului pe 30 de zile, descurajând blocarea intervențiilor.",
+      "article": "art. unic pct. 2 și 3 (art. 37 alin. (5) și art. 100 alin. (3) lit. j))",
+      "quote": "Este interzisă circulația altor vehicule prin culoarul de salvare în afara autovehiculelor cu regim de circulație prioritară care au în funcțiune mijloacele speciale de avertizare luminoasă și sonore.",
+      "lawQuote": "Constituie contravenție și se sancționează cu amenda prevăzută în clasa a II-a de sancțiuni și cu aplicarea sancțiunii contravenționale complementare a suspendării exercitării dreptului de a conduce pentru o perioadă de 30 de zile",
       "weight": 2
-    },
-    {
-      "text": "Încălcarea regulii poate fi sancționată, deci regula nu rămâne doar o recomandare, mai ales pentru cei care merg după ambulanță.",
-      "article": "art. unic pct. 3 (art. 100 alin. (3) lit. j))",
-      "quote": "circulația printr-un astfel de culoar de către conducătorii vehiculelor care nu au acest drept",
-      "weight": 2
-    },
-    {
-      "text": "Pe drumurile cu o bandă pe sens păstrează regula deja cunoscută (tragere la dreapta), deci nu schimbă obiceiurile acolo unde funcționează.",
-      "article": "art. unic pct. 2 (art. 37 alin. (4) lit. a))",
-      "quote": "Pe drumurile publice cu o singură banda de circulație pe sens, conducătorii de vehicule vor respecta dispozițiile alin. (1) sau (2), după caz, formând culoarul de salvare în partea stângă a acestora.",
-      "weight": 1
-    },
-    {
-      "text": "Culoarul poate fi folosit doar de autospecialele cu girofar și sirenă pornite, nu de orice vehicul care pretinde prioritate.",
-      "article": "art. unic pct. 1 (art. 6 pct. 42)",
-      "quote": "autovehiculelor cu regim de circulație prioritară care au în funcțiune mijloacele speciale de avertizare luminoasă și sonore",
-      "weight": 1
-    },
-    {
-      "text": "Regula seamănă cu cea din Germania și Austria, așa că șoferii care circulă în străinătate o recunosc mai ușor.",
-      "article": "art. unic pct. 2 (art. 37 alin. (4) lit. b))",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Fapta fiind trecută la art. 100 alin. (3), atrage amendă clasa a II-a și suspendarea permisului 30 de zile, și pentru cine nu avea loc fizic să se tragă, ca pentru cine merge după ambulanță.",
+      "text": "Nu spune clar când trebuie format culoarul: definiția include orice „încetinire a traficului”, iar art. 37 alin. (4) nu leagă regula de apropierea unui vehicul cu girofar și sirenă, creând confuzie în trafic.",
+      "article": "art. unic pct. 1 și 2 (art. 6 pct. 42 și art. 37 alin. (4))",
+      "quote": "în cazul formării unui ambuteiaj, blocaj rutier sau a unei încetiniri a traficului, de către participanții la trafic, pentru facilitarea trecerii autovehiculelor cu regim de circulație prioritară",
+      "lawQuote": "la apropierea și la trecerea autovehiculelor cu regim de circulație prioritară care au în funcțiune mijloacele speciale de avertizare luminoasă de culoare roșie și sonore.",
+      "weight": 3
+    },
+    {
+      "text": "Pe drumurile cu două sau mai multe benzi, regula se aplică „prin excepție” de la art. 37 alin. (1) și (2), lăsând neclar dacă șoferii mai trebuie să oprească la girofarul roșu ori să încetinească și să acorde prioritate.",
+      "article": "art. unic pct. 2 (art. 37 alin. (4) lit. b))",
+      "quote": "Prin excepție de la alin. (1) sau (2), pe drumurile publice cu două sau mai multe benzi pe sens, conducătorii de vehicule care se află pe banda superioară se vor deplasa cât mai mult spre axa drumului",
+      "lawQuote": "Conducătorii de vehicule sunt obligați să oprească imediat, pe acostament sau, în lipsa acestuia, cât mai aproape de marginea drumului sau bordura trotuarului, în sensul de deplasare, la apropierea și la trecerea autovehiculelor cu regim de circulație prioritară",
+      "weight": 3
+    },
+    {
+      "text": "Sancționează la fel de dur (amendă clasa a II-a și permis suspendat 30 de zile) circulația abuzivă prin culoar și simpla neformare a lui, fără excepție pentru blocajul fizic care împiedică manevra, riscând amenzi arbitrare.",
       "article": "art. unic pct. 3 (art. 100 alin. (3) lit. j))",
       "quote": "Nerespectarea obligației privind formarea culoarului de salvare sau circulația printr-un astfel de culoar de către conducătorii vehiculelor care nu au acest drept.",
+      "lawQuote": "Constituie contravenție și se sancționează cu amenda prevăzută în clasa a II-a de sancțiuni și cu aplicarea sancțiunii contravenționale complementare a suspendării exercitării dreptului de a conduce pentru o perioadă de 30 de zile",
       "weight": 3
     },
     {
-      "text": "Culoarul nu se aplică unde există bandă de urgență, deci de regulă nici pe autostrăzi, chiar dacă banda e blocată de mașini avariate. Textul intră în conflict cu lit. b), care vizează toate drumurile cu mai multe benzi.",
+      "text": "Folosește expresii nedefinite în Codul rutier („banda superioară”, „banda inferioară”) și definește culoarul „între banda de circulație și axa drumului”, deși banda se mărginește cu axa, afectând previzibilitatea sancțiunii.",
+      "article": "art. unic pct. 1 și 2 (art. 6 pct. 42 și art. 37 alin. (4) lit. b))",
+      "quote": "care se află pe banda superioară se vor deplasa cât mai mult spre axa drumului, iar conducătorii de vehicule care se află pe celelalte benzi, se vor deplasa cât mai aproape de vehiculele de pe banda inferioară",
+      "weight": 3
+    },
+    {
+      "text": "Exclude autostrăzile, aplicând culoarul doar pe drumurile fără bandă de urgență dedicată; cum autostrăzile au prin lege bandă de urgență, regula nu se aplică nici atunci când aceasta este blocată de accidente sau avarii.",
       "article": "art. unic pct. 1 (art. 6 pct. 42)",
-      "quote": "pe drumurile publice pe care nu există o bandă de urgență dedicată acestora",
-      "weight": 3
-    },
-    {
-      "text": "„Banda superioară” și „banda inferioară” nu sunt definite nicăieri în legea circulației. Șoferii și polițiștii pot înțelege lucruri diferite.",
-      "article": "art. unic pct. 2 (art. 37 alin. (4) lit. b))",
-      "quote": "conducătorii de vehicule care se află pe banda superioară se vor deplasa cât mai mult spre axa drumului",
-      "weight": 3
-    },
-    {
-      "text": "Nu e clar când apare obligația: imediat ce traficul încetinește sau doar când se apropie ambulanța. „Încetinire a traficului” poate însemna orice aglomerație.",
-      "article": "art. unic pct. 1 (art. 6 pct. 42)",
-      "quote": "în cazul formării unui ambuteiaj, blocaj rutier sau a unei încetiniri a traficului, de către participanții la trafic",
+      "quote": "care au în funcțiune mijloacele speciale de avertizare luminoasă și sonore, pe drumurile publice pe care nu există o bandă de urgență dedicată acestora.",
+      "lawQuote": "subdiviziunea longitudinală suplimentară, situată la extremitatea din partea dreapta a autostrăzii, în sensul de circulație, destinată exclusiv staționării autovehiculelor în cazuri justificate, precum și circulației autovehiculelor cu regim prioritar",
       "weight": 2
     },
     {
-      "text": "Excepția generală de la alin. (1) și (2) poate fi citită ca anulând și alte obligații față de ambulanță, nu doar cea de a trage la dreapta.",
-      "article": "art. unic pct. 2 (art. 37 alin. (4) lit. b))",
-      "quote": "Prin excepție de la alin. (1) sau (2), pe drumurile publice cu două sau mai multe benzi pe sens",
+      "text": "Nu reglementează drumurile cu sens unic (care nu au axă între sensuri) și nu protejează de amendă șoferii nevoiți să calce linia continuă sau să intre pe acostament ori trotuar pentru a elibera culoarul de salvare.",
+      "article": "art. unic pct. 1 și 2 (art. 6 pct. 42 și art. 37 alin. (4))",
+      "quote": "respectiv cât mai aproape de acostament, sau, în lipsa acestuia, cât mai aproape de marginea drumului sau bordura trotuarului, în sensul de deplasare.",
       "weight": 2
     },
     {
-      "text": "„Cât mai mult” și „cât mai aproape” sunt aprecieri subiective, dar de ele depinde o sancțiune cu suspendarea permisului. Asta lasă loc de abuz la constatare.",
-      "article": "art. unic pct. 2 (art. 37 alin. (4) lit. b))",
-      "quote": "respectiv cât mai aproape de acostament, sau, în lipsa acestuia, cât mai aproape de marginea drumului",
-      "weight": 2
-    },
-    {
-      "text": "În oraș regula e aceeași și pe bulevarde cu tramvai pe mijloc, benzi de autobuz sau mașini parcate pe dreapta, unde manevra cerută poate fi imposibilă.",
-      "article": "art. unic pct. 2 (art. 37 alin. (4) lit. b))",
-      "quote": "cât mai aproape de marginea drumului sau bordura trotuarului, în sensul de deplasare",
-      "weight": 2
-    },
-    {
-      "text": "Nu există o perioadă de tranziție sau o informare a șoferilor înainte de sancțiuni care includ suspendarea permisului.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Interdicția de a circula prin culoar nu are excepții, nici pentru șoferul care intră scurt în culoar ca să facă loc sau pentru utilaje de intervenție fără girofar.",
-      "article": "art. unic pct. 2 (art. 37 alin. (5))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Există greșeli de redactare: textul spune „se modifică” deși doar completează, nu precizează că OUG e republicată și are greșeli gramaticale („o singură banda”).",
-      "article": "art. unic",
-      "quote": "se modifică și se completează după cum urmează",
+      "text": "Conține erori de tehnică legislativă și redactare: titlul anunță doar „completarea”, dar textul spune „se modifică și se completează”, lipsește ghilimeaua de închidere la pct. 2 și apar greșeli precum „o singură banda”.",
+      "article": "titlu, art. unic și art. unic pct. 2",
+      "quote": "Ordonanță de urgență nr. 195/2002 privind circulația pe drumurile publice, publicată în Monitorul Oficial la nr. 670 din 3 august 2006, cu modificările și completările ulterioare, se modifică și se completează după cum urmează:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Gradați sancțiunea fără suspendare pentru cine nu avea loc fizic, aplicați culoarul și când banda de urgență e blocată și înlocuiți „banda superioară/inferioară” cu „banda cea mai din stânga”.",
+    "text": "Rescrierea regulii culoarului (art. 6 pct. 42 și art. 37 alin. (4)) cu declanșator clar, termeni stânga/dreapta și păstrarea obligațiilor din alin. (1)–(2), plus o excepție de blocaj fizic la sancțiunea din art. 100 alin. (3) lit. j), ar elimina riscurile majore.",
     "removes": [
       0,
       1,
-      2
+      2,
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

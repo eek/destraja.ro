@@ -1,132 +1,87 @@
 {
   "slug": "plx-508-2026",
   "billId": "PL-x 508/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:05:57.441Z",
-  "inputHash": "ae21a019420f",
-  "riskScore": 2.7,
-  "summary": "O lege bună și utilă, care scapă oamenii de copiile după buletin, dar are scăpări de redactare: calendarul de aplicare, cine plătește amenda și situația străinilor.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:32:44.123Z",
+  "inputHash": "d247a39dd1fa",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 5149,
+    "memoChars": 15479,
+    "baseline": {
+      "file": "data/baseline/plx-508-2026.json",
+      "key": "8849781d99e1f8e9",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu scop bun, care elimină copiile după buletin la stat, dar are un calendar blocant și slăbește garanțiile pentru datele personale.",
   "good": [
     {
-      "text": "Instituțiile publice și furnizorii de servicii publice nu mai pot cere sau păstra copia buletinului. Oamenii scapă de drumuri și costuri inutile.",
-      "article": "art. I pct. 1 (art. 2 alin. (2) din OUG 41/2016)",
-      "quote": "Instituțiilor publice, organelor de specialitate ale administrației publice centrale și locale, precum și persoanelor juridice de drept privat",
+      "text": "Interzice instituțiilor publice și firmelor care oferă servicii publice să mai ceară sau să păstreze copii după buletin, cu excepția cazurilor cerute expres de altă lege, reducând birocrația și riscul scurgerilor de date.",
+      "article": "Art. I pct. 1 (art. 2 alin. (2) OUG 41/2016)",
+      "quote": "le este interzis să solicite depunerea ori să rețină copia după actul de identitate a persoanei, cu excepția cazurilor în care prin lege se dispune altfel.",
       "weight": 3
     },
     {
-      "text": "Instituția trebuie să verifice singură identitatea și adresa în registrul statului, nu să mute sarcina pe cetățean.",
-      "article": "art. I pct. 1 (art. 2 alin. (1) din OUG 41/2016)",
-      "quote": "În cazul în care este necesar, pentru soluționarea unei cereri în vederea furnizării unui serviciu public sau a îndeplinirii unei obligații legale",
+      "text": "Mută povara de pe cetățean pe stat: în loc să primească copii pe e-mail ca acum, instituțiile sunt obligate să verifice direct identitatea, domiciliul și reședința în registrul oficial de evidență a persoanelor.",
+      "article": "Art. I pct. 1 (art. 2 alin. (1) OUG 41/2016)",
+      "quote": "entitățile prevăzute la art. 1 verifică datele privind identitatea acesteia și, după caz, datele privind domiciliul ori reședința sa înregistrate în Registrul național de evidență a persoanelor",
+      "lawQuote": "sunt obligate să accepte copia în format electronic după cartea de identitate, transmisă prin e-mail",
       "weight": 3
     },
     {
-      "text": "Verificarea în registrul de evidență a persoanelor devine gratuită pentru instituții și e permisă doar pentru scopul cererii. Regula devine aplicabilă practic, iar accesul rămâne limitat.",
-      "article": "art. II (art. 11 alin. (7) din OUG 97/2005)",
-      "quote": "în scopul soluționării cererilor pentru furnizarea unui serviciu public sau îndeplinirii unei obligații legale fără plata taxei prevăzute la alin.(2)",
+      "text": "Scutește instituțiile publice și furnizorii de servicii publice de taxa pentru verificarea datelor în registrul de evidență a persoanelor, facilitând verificarea directă acolo unde legea actuală cere contract cu plată.",
+      "article": "Art. II (art. 11 alin. (7) OUG 97/2005)",
+      "quote": "pot verifica datele privind identitatea persoanei și, după caz, datele privind domiciliul ori reședința sa înscrise în R.N.E.P în scopul soluționării cererilor pentru furnizarea unui serviciu public sau îndeplinirii unei obligații legale fără plata taxei prevăzute la alin.(2).",
+      "lawQuote": "cu plata corespunzătoare a unei taxe, în baza unui contract încheiat între Ministerul Afacerilor Interne, prin D.G.E.P., și beneficiar.",
       "weight": 2
     },
     {
-      "text": "Mai puține copii după buletin stocate prin dosare înseamnă un risc mai mic de scurgeri și abuzuri cu datele personale.",
-      "article": "art. I pct. 1 (art. 2 alin. (1) din OUG 41/2016)",
-      "quote": "asigurând condițiile prevăzute de reglementările legale privind protecția persoanelor fizice în ceea ce privește prelucrarea datelor cu caracter personal",
+      "text": "Introduce o amendă concretă, între 3.000 și 5.000 de lei, și desemnează Poliția și Autoritatea de protecție a datelor pentru sancționare, astfel încât interdicția să nu rămână doar pe hârtie.",
+      "article": "Art. I pct. 2 (art. 13¹ alin. (1)–(2) OUG 41/2016)",
+      "quote": "Nerespectarea prevederilor art.2 alin.(2) constituie contravenție și se sancționează cu amendă de la 3000 lei la 5000 lei.",
       "weight": 2
-    },
-    {
-      "text": "Interdicția are o sancțiune reală, iar controlul îl poate face și autoritatea specializată în protecția datelor, nu doar poliția.",
-      "article": "art. I pct. 2 (art. 13¹ alin. (2) din OUG 41/2016)",
-      "quote": "precum și de către personalul împuternicit al Autorității Naționale de Supraveghere a Prelucrării Datelor cu Caracter Personal",
-      "weight": 2
-    },
-    {
-      "text": "Copiile rămân permise doar acolo unde o lege le cere expres. O simplă procedură internă nu mai justifică cererea copiei.",
-      "article": "art. I pct. 1 (art. 2 alin. (2) din OUG 41/2016)",
-      "quote": "cu excepția cazurilor în care prin lege se dispune altfel",
-      "weight": 1
-    },
-    {
-      "text": "Se aplică regulile generale ale contravențiilor: amenda poate fi contestată în instanță, iar pentru fapte minore se poate da doar avertisment.",
-      "article": "art. I pct. 2 (art. 13¹ alin. (3) din OUG 41/2016)",
-      "quote": "Contravenției prevăzute la alin.(1) îi sunt aplicabile dispozițiile Ordonanței Guvernului nr.2/2001 privind regimul juridic al contravențiilor",
-      "weight": 1
-    },
-    {
-      "text": "Cele 180 de zile până la intrarea în vigoare dau instituțiilor timp să se pregătească tehnic.",
-      "article": "art. IV",
-      "quote": "Prezenta lege intră în vigoare la 180 zile de la data publicării în Monitorul Oficial al României, Partea I.",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Normele de aplicare se modifică abia în 60 de zile după intrarea în vigoare. Interdicția și amenda pot fi active până la 60 de zile fără reguli de acces la registru.",
-      "article": "art. III și art. IV",
+      "text": "Capcană de calendar: interdicția și amenzile intră în vigoare la 180 de zile de la publicare, dar Guvernul are încă 60 de zile după aceea să dea normele de acces în registru, lăsând instituțiile blocate.",
+      "article": "Art. III, Art. IV și Art. II (art. 11 alin. (8) OUG 97/2005)",
       "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, Guvernul va modifica Hotărârea Guvernului nr.295/2021",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Nu se spune cine plătește amenda: instituția, adică tot din bani publici, sau funcționarul care doar a aplicat procedura internă.",
-      "article": "art. I pct. 2 (art. 13¹ alin. (1) din OUG 41/2016)",
-      "quote": "Nerespectarea prevederilor art.2 alin.(2) constituie contravenție și se sancționează cu amendă de la 3000 lei la 5000 lei.",
-      "weight": 2
-    },
-    {
-      "text": "Registrul acoperă doar cetățenii români. Pentru străini, inclusiv cetățenii UE, nu există altă cale de verificare, deși interdicția copiei li se aplică și lor.",
-      "article": "art. I pct. 1 (art. 2 alin. (1) și (2) din OUG 41/2016)",
-      "quote": "verifică datele privind identitatea acesteia și, după caz, datele privind domiciliul ori reședința sa înregistrate în Registrul național de evidență a persoanelor",
-      "weight": 2
-    },
-    {
-      "text": "Nu e clar dacă „lege” include și hotărâri de Guvern sau ordine de ministru. Citită larg, excepția poate lăsa neatinse multe proceduri care cer azi copia.",
-      "article": "art. I pct. 1 (art. 2 alin. (2) din OUG 41/2016)",
-      "quote": "cu excepția cazurilor în care prin lege se dispune altfel",
-      "weight": 2
-    },
-    {
-      "text": "Condițiile de acces la registru și garanțiile pentru date sunt lăsate integral pe seama unei hotărâri de Guvern, fără termen distinct și fără criterii în lege.",
-      "article": "art. II (art. 11 alin. (8) din OUG 97/2005)",
+      "text": "Ocolește garanțiile din lege pentru datele personale: accesul gratuit actual cere protocol și clauze clare de securitate, dar proiectul creează alineate separate și lasă toate condițiile la decizia Guvernului.",
+      "article": "Art. II (art. 11 alin. (7)–(8) OUG 97/2005)",
       "quote": "În cazul prevăzut la alin.(7), verificarea datelor se face în condițiile stabilite prin hotărâre a Guvernului.",
+      "lawQuote": "protocolul prevăzut la alin. (4) trebuie să conțină în mod obligatoriu destinația datelor, volumul și structura acestora, suportul pe care se livrează și măsurile de protecție și securitate a datelor",
+      "weight": 3
+    },
+    {
+      "text": "Șterge obligația actuală a instituțiilor de a accepta copia buletinului pe e-mail și de a publica o adresă dedicată, lăsând fără această facilitate cazurile unde altă lege cere copia sau persoanele neînscrise în registru.",
+      "article": "Art. I pct. 1 (art. 2 alin. (1)–(2) OUG 41/2016)",
+      "quote": "La articolul 2, alineatele (1) și (2) se modifică și vor avea următorul cuprins:",
+      "lawQuote": "au obligația să publice o adresă de e-mail pentru primirea în format electronic a copiei după cartea de identitate, pe punctul de contact unic electronic și pe pagina proprie de internet.",
       "weight": 2
     },
     {
-      "text": "Accesul gratuit la registru e dat entităților de la art. 1, iar interdicția vizează categoriile de la art. 2 alin. (2). Dacă listele nu coincid, unii primesc interdicția fără acces.",
-      "article": "art. II (art. 11 alin. (7) din OUG 97/2005) raportat la art. I pct. 1",
-      "quote": "Entitățile prevăzute la art.2 alin.(1) din Ordonanța de urgență a Guvernului nr.41/2016",
+      "text": "Dă amendarea atât Poliției, cât și Autorității de protecție a datelor fără corelare cu regulile GDPR, nu clarifică dacă plătește funcționarul sau instituția din bani publici și nu sancționează refuzul verificării în registru.",
+      "article": "Art. I pct. 2 (art. 13¹ OUG 41/2016)",
+      "quote": "Constatarea contravențiilor și aplicarea sancțiunilor se fac de către ofițerii și agenții de poliție din cadrul Poliției Române, precum și de către personalul împuternicit al Autorității Naționale de Supraveghere a Prelucrării Datelor cu Caracter Personal.",
       "weight": 2
     },
     {
-      "text": "Nu se prevăd bani sau mijloace tehnice pentru ca mii de primării și instituții mici să se conecteze la registru. Riscă să nu poată aplica regula.",
-      "article": "art. I și art. II (ansamblu)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Nu e clar dacă interdicția acoperă și poza sau scanarea trimisă online, ori și alte acte, precum pașaportul. Pot apărea interpretări diferite de la o instituție la alta.",
-      "article": "art. I pct. 1 (art. 2 alin. (2) din OUG 41/2016)",
-      "quote": "le este interzis să solicite depunerea ori să rețină copia după actul de identitate a persoanei",
-      "weight": 1
-    },
-    {
-      "text": "Poliția primește rolul de a controla instituțiile publice într-o materie de protecția datelor. Aplicarea poate deveni neunitară între cele două autorități.",
-      "article": "art. I pct. 2 (art. 13¹ alin. (2) din OUG 41/2016)",
-      "quote": "Constatarea contravențiilor și aplicarea sancțiunilor se fac de către ofițerii și agenții de poliție din cadrul Poliției Române",
-      "weight": 1
-    },
-    {
-      "text": "Greșeală de redactare: „identitatea acesteia” se leagă gramatical de „cerere”, nu de persoană.",
-      "article": "art. I pct. 1 (art. 2 alin. (1) din OUG 41/2016)",
-      "quote": "pentru soluționarea unei cereri în vederea furnizării unui serviciu public sau a îndeplinirii unei obligații legale, entitățile prevăzute la art. 1 verifică datele privind identitatea acesteia",
-      "weight": 1
-    },
-    {
-      "text": "Scutirea de taxă scade veniturile serviciilor de evidență a persoanelor, fără o estimare a impactului bugetar în text.",
-      "article": "art. II (art. 11 alin. (7) din OUG 97/2005)",
-      "quote": null,
+      "text": "Scăpări de redactare: art. 2 alin. (1) folosește „identitatea acesteia” fără să menționeze în frază persoana vizată, iar art. II face trimiteri în lanț între articole în loc să numească direct instituțiile.",
+      "article": "Art. I pct. 1 (art. 2 alin. (1) OUG 41/2016) și Art. II (art. 11 alin. (7) OUG 9",
+      "quote": "entitățile prevăzute la art. 1 verifică datele privind identitatea acesteia și, după caz, datele privind domiciliul ori reședința sa",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Normele de aplicare să fie obligatorii înainte de intrarea în vigoare (termen sub 180 de zile de la publicare), iar art. 13¹ să precizeze că amenda se aplică persoanei juridice și doar după adoptarea normelor.",
+    "text": "Termenul pentru modificarea HG 295/2021 din Art. III trebuie mutat înainte de intrarea în vigoare a legii, iar accesul gratuit din Art. II trebuie introdus în art. 11 alin. (3) din OUG 97/2005 ca să rămână obligatorii protocolul și garanțiile de securitate.",
     "removes": [
       0,
       1
@@ -135,7 +90,9 @@
     "scoreAfter": 2
   },
   "quotes": {
-    "checked": 17,
-    "verified": 17
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

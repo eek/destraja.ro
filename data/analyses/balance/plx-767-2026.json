@@ -1,0 +1,91 @@
+{
+  "slug": "plx-767-2026",
+  "billId": "Pl-x 767/2026",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:38:35.534Z",
+  "inputHash": "1af5127d8465",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 998,
+    "memoChars": 4934,
+    "baseline": {
+      "file": "data/baseline/plx-767-2026.json",
+      "key": "6282cefbe6b4ec97",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O deblocare punctuală utilă pentru posturile încă blocate, dar cu aplicabilitate foarte scurtă, suprapuneri și o numerotare care trebuie corectată.",
+  "good": [
+    {
+      "text": "Permite ocuparea unor posturi auxiliare și administrative încă blocate, inclusiv în universitățile de stat, ceea ce poate ajuta instituțiile să își asigure personalul necesar.",
+      "article": "art. unic — alin. (16) propus",
+      "quote": "se pot organiza concursuri sau examene pentru ocuparea posturilor vacante sau temporar vacante din cadrul sistemului național de învățământ pentru personalul didactic auxiliar și pentru personalul administrativ.",
+      "lawQuote": "a posturilor de asistent universitar, lector universitar/șef de lucrări universitar și nici promovărilor din instituțiile de învățământ superior, cu încadrarea în cheltuielile de personal aprobate prin buget.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează concursul sau examenul și cere justificare și aprobarea Guvernului: derogarea nu permite angajări directe și nici deblocarea automată a tuturor posturilor.",
+      "article": "art. unic — alin. (16) propus",
+      "quote": "în cazuri temeinic justificate, prin memorandum aprobat de Guvern se pot organiza concursuri sau examene",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Derogarea privește o blocare care expiră la 31 decembrie 2026. Adoptarea târzie îi poate lăsa un efect minim sau nul; nu deblochează angajări interzise prin alte acte normative în 2027.",
+      "article": "art. unic — trimiterea la art. XXII alin. (1)",
+      "quote": "Prin excepție de la prevederile alin. (1), în cazuri temeinic justificate, prin memorandum aprobat de Guvern",
+      "lawQuote": "(1) În perioada 1 ianuarie-31 decembrie 2026 se suspendă ocuparea prin concurs sau examen a posturilor vacante din autoritățile și instituțiile publice,",
+      "weight": 3
+    },
+    {
+      "text": "Școlile de stat au deja excepție fără memorandum, în limita bugetului. Suprapunerea poate duce la cererea greșită a aprobării Guvernului, deși excepția existentă rămâne aplicabilă.",
+      "article": "art. unic — alin. (16) propus, în raport cu alin. (1^1)",
+      "quote": "din cadrul sistemului național de învățământ pentru personalul didactic auxiliar și pentru personalul administrativ.",
+      "lawQuote": "Prevederile alin. (1) nu se aplică pentru ocuparea prin concurs sau examen a posturilor didactice de predare, a posturilor pentru personal didactic auxiliar și personal administrativ din învățământul preuniversitar de stat,",
+      "weight": 2
+    },
+    {
+      "text": "Lasă aprobarea la Guvern fără criterii concrete, inițiator sau termen și fără un rol expres al Ministerului Finanțelor; procedura poate întârzia ocuparea posturilor și permite practici neuniforme.",
+      "article": "art. unic — alin. (16) propus",
+      "quote": "în cazuri temeinic justificate, prin memorandum aprobat de Guvern se pot organiza concursuri sau examene",
+      "lawQuote": "Guvernul aprobă, prin memorandum, la propunerea Ministerului Educației și Cercetării, cu avizul Ministerului Finanțelor, scoaterea la concurs a posturilor vacante aferente creșelor,",
+      "weight": 2
+    },
+    {
+      "text": "Introduce încă un alin. (16), deși există deja unul pentru MApN, urmat de (17) și (18). Dublează numerotarea și face nesigure trimiterile la aceste excepții.",
+      "article": "art. unic — formula de completare",
+      "quote": "după alineatul (15) se introduce un nou alineat, alin. (16), cu următorul cuprins:",
+      "lawQuote": "(16) Prin excepție de la prevederile alin. (1), în cazuri justificate, prin memorandum aprobat în ședința Guvernului, se poate aproba pentru Ministerul Apărării Naționale",
+      "weight": 2
+    },
+    {
+      "text": "Nu leagă expres deblocarea de bugetul de personal aprobat, cum fac alte excepții. Omisiunea reduce claritatea verificării financiare, dar nu autorizează depășirea bugetului.",
+      "article": "art. unic — alin. (16) propus",
+      "quote": "prin memorandum aprobat de Guvern se pot organiza concursuri sau examene pentru ocuparea posturilor vacante sau temporar vacante",
+      "lawQuote": "numai în condițiile încadrării în cheltuielile de personal aprobate prin buget, la nivel de ordonator principal de credite, pe fiecare sursă de finanțare în parte.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți completarea ca alin. (19), numai pentru posturile încă blocate, păstrând excepțiile existente și precizând criteriile, inițiatorul, avizul financiar, încadrarea în buget și termenul aprobării, cu intrare în vigoare suficient de devreme înaintea expirării suspendării.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 6,
+    "lawVerified": 6
+  }
+}

@@ -1,135 +1,97 @@
 {
   "slug": "plx-619-2026",
   "billId": "PL-x 619/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:58:57.310Z",
-  "inputHash": "7ffd72400735",
-  "riskScore": 3,
-  "summary": "O lege utilă și echilibrată ca idee: permite schimbarea formei fără lichidare și protejează membrii prin vot de 2/3, dar lasă goluri de detaliu (retragerea, HG fără termen, scutirea fiscală vagă), fără prevederi abuzive.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:36:25.872Z",
+  "inputHash": "a36917155853",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 3626,
+    "memoChars": 6790,
+    "baseline": {
+      "file": "data/baseline/plx-619-2026.json",
+      "key": "95688d5f6227fcff",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru fermieri, dar redactată incomplet, cu goluri procedurale care pot bloca transformarea sau genera litigii.",
   "good": [
     {
-      "text": "Societatea agricolă devine cooperativă fără să fie lichidată. Se evită costurile, întârzierile și oprirea activității pe care le-ar aduce închiderea și reînființarea.",
-      "article": "art. I pct. 3 – art. 77¹ alin. (2)",
-      "quote": "Transformarea se realizează fără lichidare și produce efectul transmitterii universale a patrimoniului.",
+      "text": "Acum societățile agricole se pot transforma doar în firme după Legea 31/1990; proiectul adaugă opțiunea transformării în cooperative agricole, păstrând și vechea variantă.",
+      "article": "Art. I pct. 1 și pct. 3 (art. 4¹ alin. (1), art. 77¹ alin. (1)), Art. II pct. 2 ",
+      "quote": "Societățile agricole constituite în baza prezentei legi se pot transforma în cooperative agricole astfel cum sunt definite de Legea nr.566/2004, cu modificările și completările ulterioare.",
+      "lawQuote": "Societățile agricole se pot reorganiza prin transformare, în condițiile prezentei legi, în una dintre formele societare prevăzute și reglementate de Legea societăților nr. 31/1990, republicată, cu modificările și completările ulterioare.",
       "weight": 3
     },
     {
-      "text": "Cooperativa preia și datoriile, și contractele societății. Creditorii, arendatorii și băncile nu pierd nimic, iar transformarea nu poate fi folosită ca să scapi de datorii.",
-      "article": "art. I pct. 3 – art. 77⁵ alin. (1); art. II pct. 2 – art. 10² alin. (2)",
-      "quote": "Cooperativa agricolă rezultată dobândește toate drepturile și obligațiile societății agricole.",
+      "text": "Transformarea se face fără lichidare, iar cooperativa preia toate drepturile, datoriile, autorizațiile și subvențiile în condițiile legii, protejând continuitatea fermei, contractele de arendă și creditorii.",
+      "article": "Art. I pct. 3 (art. 77¹ alin. (2), art. 77⁵), Art. II pct. 2 (art. 10² alin. (2)",
+      "quote": "Cooperativa agricolă astfel constituită este succesoarea de drept a entității transformate, preluând în integralitate drepturile și obligațiile acesteia",
       "weight": 3
     },
     {
-      "text": "Transformarea cere votul a două treimi din toți membrii, nu doar din cei prezenți. Astfel, o minoritate venită la adunare nu poate decide singură.",
-      "article": "art. I pct. 3 – art. 77²",
+      "text": "Decizia cere acordul a cel puțin două treimi din toți membrii, nu doar din cei prezenți, iar cei care se opun au dreptul să se retragă și să primească banii pe părțile lor sociale.",
+      "article": "Art. I pct. 3 (art. 77², art. 77⁴)",
       "quote": "Transformarea se aprobă prin hotărâre, de către adunarea generală a societății agricole, cu o majoritate de cel puțin două treimi din numărul membrilor.",
-      "weight": 3
-    },
-    {
-      "text": "Membrii care nu vor să devină cooperatori pot pleca și primesc valoarea părților lor sociale. Nimeni nu e obligat să rămână în noua formă.",
-      "article": "art. I pct. 3 – art. 77⁴",
-      "quote": "Membrii care nu sunt de acord cu transformarea se pot retrage. Aceștia au dreptul la contravaloarea părților sociale, stabilită conform legii.",
       "weight": 2
     },
     {
-      "text": "Hotărârea trebuie să arate patrimoniul, structura, denumirea, data, conversia aporturilor și drepturile membrilor. Membrii știu concret pentru ce votează.",
-      "article": "art. I pct. 3 – art. 77³",
+      "text": "Hotărârea de transformare trebuie să precizeze obligatoriu patrimoniul, structura, data, conversia aporturilor și drepturile membrilor, oferind transparență înainte de vot.",
+      "article": "Art. I pct. 3 (art. 77³)",
       "quote": "Hotărârea de transformare trebuie să privească cel puțin următoarele:",
-      "weight": 2
-    },
-    {
-      "text": "Autorizațiile, avizele și subvențiile în curs pot continua după transformare, ceea ce reduce riscul ca fermierii să piardă finanțări doar din cauza schimbării formei.",
-      "article": "art. I pct. 3 – art. 77⁵ alin. (2)",
-      "quote": "Autorizațiile, avizele și subvențiile se mențin, în condițiile legii.",
-      "weight": 2
-    },
-    {
-      "text": "Legea declară că transformarea nu e un transfer impozabil, ca să nu fie descurajată schimbarea formei prin taxe pe o operațiune în care nu se vinde nimic.",
-      "article": "art. II pct. 2 – art. 10² alin. (2)",
-      "quote": "operațiunea de transformare nu constituie transfer impozabil în sensul legislației fiscale",
-      "weight": 1
-    },
-    {
-      "text": "Cele două legi sunt modificate simultan și spun același lucru: și legea societăților agricole, și legea cooperației permit transformarea. Asta evită contradicțiile.",
-      "article": "art. I pct. 1 – art. 4¹ alin. (1); art. II pct. 2 – art. 10² alin. (1)",
-      "quote": "Cooperativa agricolă se poate constitui și prin transformarea societăților agricole, în condițiile legii.",
-      "weight": 1
-    },
-    {
-      "text": "Transformarea se înregistrează la Registrul Comerțului, un registru public și unitar. Terții pot verifica ușor noua situație.",
-      "article": "art. I pct. 3 – art. 77⁶",
-      "quote": "Înregistrarea transformării se face la oficiul registrului comerțului competent.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Pentru cei care se retrag nu există termen, metodă de evaluare sau termen de plată. Nici soarta terenului adus în folosință nu e lămurită, așa că plata se poate amâna sau contesta.",
-      "article": "art. I pct. 3 – art. 77⁴",
+      "text": "Procedura și etapele sunt lăsate unor norme de Guvern fără termen de adoptare, iar înregistrarea la Registrul Comerțului omite radierea de la judecătorie, contrazicând art. 4¹ alin. (3)-(5) care rămâne în vigoare.",
+      "article": "Art. I pct. 1 și pct. 3 (art. 4¹ alin. (1), art. 77⁶)",
+      "quote": "Înregistrarea transformării se face la oficiul registrului comerțului competent. Procedura de înregistrare, documentația necesară și etapele operațiunii se stabilesc prin norme metodologice aprobate prin hotărâre a Guvernului.",
+      "lawQuote": "Cererea având ca obiect transformarea societății agricole în societate, înmatricularea în registrul comerțului și radierea din registrul societăților agricole",
+      "weight": 3
+    },
+    {
+      "text": "Dreptul de retragere nu are termen, metodă de evaluare a părților sociale sau scadență de plată, și nu clarifică regimul terenurilor aduse doar în folosință ori opoziția creditorilor, creând risc de litigii.",
+      "article": "Art. I pct. 3 (art. 77³, art. 77⁴)",
       "quote": "Membrii care nu sunt de acord cu transformarea se pot retrage. Aceștia au dreptul la contravaloarea părților sociale, stabilită conform legii.",
-      "weight": 3
-    },
-    {
-      "text": "Fără hotărârea Guvernului, transformarea nu se poate înregistra, iar legea nu dă termen pentru ea. Nu spune nici cum se face radierea din registrul de la judecătorie.",
-      "article": "art. I pct. 3 – art. 77⁶",
-      "quote": "Procedura de înregistrare, documentația necesară și etapele operațiunii se stabilesc prin norme metodologice aprobate prin hotărâre a Guvernului.",
-      "weight": 3
-    },
-    {
-      "text": "Scutirea fiscală e generală și e pusă în afara Codului fiscal. Nu spune ce taxe acoperă (profit, taxe locale, taxe de carte funciară), deci poate fi contestată de fisc.",
-      "article": "art. II pct. 2 – art. 10² alin. (2)",
-      "quote": "preluând în integralitate drepturile și obligațiile acesteia, iar operațiunea de transformare nu constituie transfer impozabil în sensul legislației fiscale.",
       "weight": 2
     },
     {
-      "text": "Nu se cer convocare, informare prealabilă sau un proiect de transformare pus la dispoziția membrilor înainte de vot. Membrii pot vota fără să cunoască detaliile.",
-      "article": "art. I pct. 3 – art. 77²",
-      "quote": "Transformarea se aprobă prin hotărâre, de către adunarea generală a societății agricole, cu o majoritate de cel puțin două treimi din numărul membrilor.",
+      "text": "Scutirea fiscală este formulată vag în afara Codului fiscal, fără să clarifice efectele pentru impozitul pe profit, impozitul pe venit, TVA sau accesul la facilitățile cooperativelor nou-înființate.",
+      "article": "Art. II pct. 2 (art. 10² alin. (2))",
+      "quote": "iar operațiunea de transformare nu constituie transfer impozabil în sensul legislației fiscale.",
       "weight": 2
     },
     {
-      "text": "Formula „în condițiile legii” nu garantează păstrarea subvențiilor. Regulile fondurilor UE pot cere aprobări pentru schimbarea beneficiarului, așa că fermierii pot avea așteptări false.",
-      "article": "art. I pct. 3 – art. 77⁵ alin. (2)",
-      "quote": "Autorizațiile, avizele și subvențiile se mențin, în condițiile legii.",
+      "text": "Proiectul nu rezolvă incompatibilitățile dintre societățile agricole și regulile Legii 566/2004, cum ar fi plafoanele de părți sociale sau condițiile pentru membrii cooperatori, lăsând conversia fără criterii legale.",
+      "article": "Art. I pct. 1 și pct. 3 (art. 4¹ alin. (1), art. 77¹, art. 77³)",
+      "quote": "sau se pot reorganiza prin transformare, cu respectarea Legii cooperației agricole nr.566/2004, cu modificările și completările ulterioare.",
       "weight": 2
     },
     {
-      "text": "Nu e clar cum se transformă părțile sociale în părți de cooperator când apar regulile legii cooperației, de exemplu limitele de participare pentru un singur membru.",
-      "article": "art. I pct. 3 – art. 77¹ alin. (1) și art. 77³ lit. e)",
-      "quote": "Societățile agricole constituite în baza prezentei legi se pot transforma în cooperative agricole astfel cum sunt definite de Legea nr.566/2004",
-      "weight": 2
-    },
-    {
-      "text": "Nu se știe când produce efecte transformarea: la data din hotărâre sau la înregistrare. Asta creează incertitudine pentru contracte, impozite și subvenții.",
-      "article": "art. I pct. 3 – art. 77³ lit. d) și art. 77⁶",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Banii plătiți celor care se retrag ies din patrimoniu fără vreo protecție pentru creditori sau pentru membrii rămași, de exemplu un drept de opoziție.",
-      "article": "art. I pct. 3 – art. 77⁴",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Greșeală de redactare: „transmitterii” în loc de „transmiterii”.",
-      "article": "art. I pct. 3 – art. 77¹ alin. (2)",
+      "text": "Textul conține o greșeală de tipar („transmitterii”), repetă inutil reguli între art. 4¹, 77¹, 77⁵ și 10² și lasă neclar dacă dreptul de preferință pe 5 ani din art. 4¹ alin. (2) se aplică și cooperativelor.",
+      "article": "Art. I pct. 1 și pct. 3 (art. 4¹ alin. (1), art. 77¹ alin. (2), art. 77⁵), Art. ",
       "quote": "Transformarea se realizează fără lichidare și produce efectul transmitterii universale a patrimoniului.",
+      "lawQuote": "Pentru o perioadă de 5 ani de la constituirea noii societăți, părțile sociale sau acțiunile circulă cu respectarea dreptului de preferință al asociaților, în condițiile Legii societăților nr. 31/1990",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Completați art. 77⁴ cu termen de retragere, metodă de evaluare, termen de plată și regimul terenului adus în folosință; puneți în art. 77⁶ un termen pentru HG (de ex. 60 de zile) și reglementați radierea din registrul judecătoriei.",
+    "text": "Corelarea art. 77⁶ cu procedura de radiere de la judecătorie din art. 4¹ și fixarea unui termen pentru norme, împreună cu reguli clare la art. 77⁴ privind termenul de retragere, evaluarea și plata părților sociale, ar elimina principalele riscuri de blocaj și litigii.",
     "removes": [
       0,
       1
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 16,
-    "verified": 16
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

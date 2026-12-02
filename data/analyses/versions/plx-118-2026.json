@@ -1,7 +1,7 @@
 {
   "slug": "plx-118-2026",
   "billId": "PL-x 118/2026",
-  "updatedAt": "2026-11-30T16:32:31.251Z",
+  "updatedAt": "2026-12-02T12:21:19.619Z",
   "plan": [
     "initiator",
     "senat",
@@ -47,13 +47,13 @@
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl118_cdplx_118-26.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.7,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Prime din profit pentru angajați, cu impozit de 10% și fără contribuții sociale",
-      "summaryTlDr": "Ideea de a lăsa angajații să primească o parte din profit e legitimă și utilă. Forma votată creează însă o portiță fiscală largă: până la încă un an de salarii nete poate fi plătit cu 10% impozit final, fără CAS, CASS și CAM, fără nicio estimare a costului bugetar și cu trimiteri interne greșite.",
+      "plainTitle": "Bonus din profit pentru angajați, impozitat cu 10% și fără contribuții sociale",
+      "summaryTlDr": "Ideea de a-i lăsa pe angajați să câștige din profitul firmei e sănătoasă. Textul are însă o problemă: abrogă în bloc contribuțiile pentru orice participare la profit, nu doar pentru cea nouă. Vine și fără fișă financiară, cu trimiteri greșite și cu un regim fiscal care permite mutarea bonusurilor salariale într-o zonă aproape neimpozitată.",
       "scores": {
         "agy": 6,
-        "claude": 6,
+        "claude": 5,
         "codex": 5
       },
       "method": "whole-text-v1",
@@ -179,35 +179,57 @@
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Participarea la profit are acum plafon pe angajat: cel mult salariile nete din ultimele 12 luni",
-      "summary": "Acum suma de profit dată unui angajat are plafon (salariile nete pe 12 luni), salariul de bază trebuie menținut un an, vechimea cerută urcă la 24 de luni, iar firmele de stat sunt excluse. În schimb, apar plăți în cursul anului din situații interimare și dispar normele ministerului.",
+      "headline": "Participarea la profit primește plafon pe angajat și interdicția de a reduce salariul de bază",
+      "summary": "Acum fiecare angajat poate primi cel mult cât salariul net pe 12 luni, salariul de bază nu poate fi redus, vechimea cerută crește la 24 de luni, iar firmele de stat sunt excluse. Apar însă plăți pe situații interimare și o trimitere greșită la plafon.",
       "changes": [
         {
-          "title": "Plafon nou pe angajat: salariile nete pe 12 luni",
-          "text": "Suma dată unui angajat nu poate depăși salariile nete încasate de la același angajator în ultimele 12 luni. Inițial nu exista plafon individual (art. 25² alin. (10)).",
+          "title": "Plafon de participare la profit pentru fiecare angajat",
+          "text": "Inițial nu exista limită pe angajat. Acum suma nu poate depăși veniturile salariale nete din ultimele 12 luni (art. 25² alin. (10)-(11)), deci nu mai poate merge toată la câțiva directori.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. I pct. 2 (art. 25² alin. (10))",
+          "article": "art. 25² alin. (10)",
           "before": null,
           "after": "(10) Cuantumul venitului din participarea la profit acordat unui angajat beneficiar nu poate depăși, pe an financiar, totalul veniturilor salariale nete încasate de acesta de la același angajator în ultimele 12 luni anterioare lunii în care se efectuează plata.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Salariul de bază trebuie păstrat tot anul",
-          "text": "Firma trebuie să păstreze salariul de bază al fiecărui beneficiar tot anul. Nu îl poate scădea din cauza sumelor din profit (art. 25² alin. (9)).",
+          "title": "Salariul de bază nu poate fi redus în schimb",
+          "text": "Acum facilitatea e condiționată de menținerea salariului de bază brut pe tot anul. Acționarii, asociații și administratorii salariați sunt excluși, iar sumele lor se reîncadrează ca salarii (art. 25² alin. (9)).",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. I pct. 2 (art. 25² alin. (9))",
+          "article": "art. 25² alin. (9)",
           "before": null,
           "after": "(9) Acordarea veniturilor din participarea la profit potrivit prezentului articol este condiționată de menținerea, pentru fiecare angajat beneficiar, a salariului de bază brut lunar prevăzut în contractul individual de muncă aflat în plată la data acordării",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Firmele de stat nu pot folosi facilitatea",
-          "text": "Companiile cu capital majoritar de stat, regiile autonome, agențiile și autoritățile statului sunt excluse de la participarea la profit fără contribuții (art. III).",
-          "effect": "mai_bine",
+          "title": "Vechime minimă crescută de la 12 la 24 luni",
+          "text": "Angajatul trebuie să aibă acum 24 de luni de vechime neîntreruptă, nu 12. Se recunoaște vechimea din transferuri de întreprindere, fuziuni sau divizări (art. 25² alin. (3) lit. c)). Mai puțini angajați noi beneficiază.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 25² alin. (3) lit. c)",
+          "before": "c) angajatul beneficiar a lucrat efectiv în cadrul contribuabilului cel puțin 12 luni consecutive la data acordării venitului",
+          "after": "c) angajatul beneficiar a avut un raport de muncă cu același angajator și o vechime neîntreruptă de minimum 24 de luni, calculată la data efectuării plății",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Plăți în cursul anului pe situații interimare",
+          "text": "Acum sumele pot fi plătite în cursul anului, pe baza situațiilor interimare, cu regularizare și recuperare ulterioară. Dispare termenul de 60 de zile pentru normele Ministerului Finanțelor (art. II alin. (2)).",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. II alin. (2)",
+          "before": "(2) În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Ministerul Finanțelor va elabora norme metodologice pentru aplicarea dispozițiilor privind participarea angajaților la profit, care vor stabili:",
+          "after": "(2) Veniturile prevăzute la alin. (1) pot fi acordate și în cursul exercițiului financiar, în baza situațiilor financiare interimare întocmite potrivit art. 28 alin. (10) din Legea contabilității nr. 82/1991, republicată, cu modificările și completările ulterioare",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Companiile și instituțiile statului excluse din facilitate",
+          "text": "Art. III nou interzice facilitatea pentru companiile cu capital majoritar de stat, regii autonome, agenții și autorități. Participarea la profit pe care o acordă acestea rămâne fără regim clar.",
+          "effect": "neutru",
           "major": true,
           "article": "art. III",
           "before": null,
@@ -216,130 +238,118 @@
           "afterAbsent": false
         },
         {
-          "title": "Plăți din profit și în cursul anului",
-          "text": "Sumele pot fi date și în cursul anului, pe baza situațiilor interimare, apoi regularizate sau recuperate, deși legea cere profit din situații anuale auditate (art. II alin. (2)).",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. II alin. (2)",
-          "before": null,
-          "after": "(2) Veniturile prevăzute la alin. (1) pot fi acordate și în cursul exercițiului financiar, în baza situațiilor financiare interimare întocmite potrivit art. 28 alin. (10) din Legea contabilității nr. 82/1991",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Vechime minimă de 24 de luni, nu 12",
-          "text": "Angajatul trebuie să aibă 24 de luni de vechime neîntreruptă la data plății, nu 12. Contează și perioadele dinainte de transfer sau fuziune (art. 25² alin. (3) lit. c)).",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. I pct. 2 (art. 25² alin. (3) lit. c))",
-          "before": "c) angajatul beneficiar a lucrat efectiv în cadrul contribuabilului cel puțin 12 luni consecutive la data acordării venitului",
-          "after": "c) angajatul beneficiar a avut un raport de muncă cu același angajator și o vechime neîntreruptă de minimum 24 de luni, calculată la data efectuării plății",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Dispare termenul pentru normele Ministerului Finanțelor",
-          "text": "Dispare obligația ca Ministerul Finanțelor să facă în 60 de zile norme despre criteriile de împărțire și control, deși textul trimite încă la norme (art. II alin. (2)).",
+          "title": "Trimitere greșită la alineatul cu plafonul",
+          "text": "Noul alin. (12) trimite la plafonul de la alin. (11), dar plafonul e la alin. (10). Alin. (11) conține doar definiția venitului net.",
           "effect": "mai_rau",
           "major": false,
-          "article": "art. II alin. (2)",
-          "before": "(2) În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Ministerul Finanțelor va elabora norme metodologice pentru aplicarea dispozițiilor privind participarea angajaților la profit, care vor stabili:",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
+          "article": "art. 25² alin. (12)",
+          "before": null,
+          "after": "(12) Sumele care exced plafonul prevăzut la alin. (11) se reîncadrează fiscal și se supun regimului fiscal aplicabil veniturilor din salarii și asimilate salariilor.",
+          "beforeAbsent": true,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Protecții slabe: creșterile salariale pot fi înlocuite treptat cu sume din profit",
+            "text": "Participarea la profit e scoasă general din salarii și din baza contribuțiilor",
             "major": true,
-            "article": "art. 25² alin. (9) și (10)"
+            "article": "art. I pct. 3, 6, 9, 10"
           },
           {
-            "text": "Cere situații financiare auditate; firmele mici fără audit obligatoriu sunt practic excluse",
-            "major": true,
-            "article": "art. 25² alin. (2)"
-          },
-          {
-            "text": "Abrogările scot participarea din salariu la toți angajatorii, regim neclar la microîntreprinderi",
-            "major": true,
-            "article": "art. I pct. 3, 6, 9 și 10"
-          },
-          {
-            "text": "Plățile din situații interimare contrazic cerința de situații anuale auditate",
-            "major": true,
-            "article": "art. II alin. (2)"
-          },
-          {
-            "text": "Conducerea împarte sumele după criterii proprii; câțiva angajați pot lua mult",
-            "major": true,
-            "article": "art. 25² alin. (5)"
-          },
-          {
-            "text": "Exercițiul de referință e contradictoriu: anul precedent sau anul pentru care se acordă",
-            "major": false,
-            "article": "art. 25² alin. (1), (3) și (4)"
-          },
-          {
-            "text": "Alin. (12) trimite greșit la plafonul din alin. (11), nu (10)",
-            "major": false,
-            "article": "art. 25² alin. (12)"
-          },
-          {
-            "text": "Trimite la norme metodologice, dar nimeni nu mai e obligat să le emită",
-            "major": false,
-            "article": "art. II alin. (2)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Plafon pe angajat: cel mult salariile nete din ultimele 12 luni",
-            "major": true,
-            "article": "art. 25² alin. (10)"
-          },
-          {
-            "text": "Salariul de bază trebuie menținut tot anul pentru fiecare beneficiar",
-            "major": true,
-            "article": "art. 25² alin. (9)"
-          },
-          {
-            "text": "Acționarii, asociații și administratorii nu pot primi, chiar dacă sunt salariați",
-            "major": true,
-            "article": "art. 25² alin. (3) lit. c) și alin. (9)"
-          },
-          {
-            "text": "Firmele și instituțiile statului nu pot folosi facilitatea",
+            "text": "Participarea acordată la firmele de stat rămâne fără regim fiscal clar",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Angajatul păstrează mai mult: doar 10% impozit, fără CAS și CASS",
+            "text": "Doar impozit 10%, fără CAS, CASS și CAM: stimulent să transformi bonusurile",
             "major": true,
-            "article": "art. I pct. 5, 7 și 8"
+            "article": "art. I pct. 5, 7, 8"
           },
           {
-            "text": "Plafon total de 15% din profitul brut al anului precedent",
+            "text": "Plafonul permite aproape dublarea venitului net fără contribuții sociale",
             "major": true,
-            "article": "art. 25² alin. (4)"
+            "article": "art. 25² alin. (10)"
           },
           {
-            "text": "Doar firmele fără obligații fiscale scadente neplătite pot acorda sumele",
+            "text": "Sumele primite nu aduc stagiu de cotizare pentru pensie",
             "major": true,
-            "article": "art. 25² alin. (3) lit. b)"
+            "article": "art. 142 lit. y¹)"
           },
           {
-            "text": "Sumele peste limite sunt tratate ca salariu, cu contribuții",
+            "text": "Microîntreprinderile, adică majoritatea IMM-urilor, sunt excluse",
+            "major": true,
+            "article": "art. 25² alin. (1)"
+          },
+          {
+            "text": "Cerința de situații auditate exclude practic firmele mici fără audit",
+            "major": true,
+            "article": "art. 25² alin. (2)"
+          },
+          {
+            "text": "Plățile pe situații interimare contrazic cerința de situații anuale auditate",
+            "major": false,
+            "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Profitul se ia din exercițiul precedent, dar condiția cere profit în anul acordării",
+            "major": false,
+            "article": "art. 25² alin. (1), (3)"
+          },
+          {
+            "text": "Alin. (12) trimite greșit la alin. (11) în loc de alin. (10)",
+            "major": false,
+            "article": "art. 25² alin. (12)"
+          },
+          {
+            "text": "Nu există termen pentru normele metodologice la care trimite legea",
+            "major": false,
+            "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Deductibilitatea prezentată ca noutate exista deja",
+            "major": false,
+            "article": "art. 25² alin. (6)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Plafon individual: suma nu poate merge doar la câțiva angajați",
+            "major": true,
+            "article": "art. 25² alin. (10)"
+          },
+          {
+            "text": "Salariul de bază nu poate fi redus în schimbul participării",
+            "major": true,
+            "article": "art. 25² alin. (9)"
+          },
+          {
+            "text": "Acționarii, asociații și administratorii nu pot beneficia",
+            "major": true,
+            "article": "art. 25² alin. (3) lit. c), alin. (9)"
+          },
+          {
+            "text": "Sumele peste limite sunt impozitate ca salarii",
             "major": true,
             "article": "art. 25² alin. (8)"
           },
           {
-            "text": "Vechimea include perioadele dinainte de transfer, fuziune sau divizare",
+            "text": "Angajații plătesc impozit de 10% în loc de contribuții salariale",
+            "major": true,
+            "article": "art. 115 alin. (1) lit. a)"
+          },
+          {
+            "text": "Vechimea se păstrează la transfer, fuziune sau divizare",
             "major": false,
             "article": "art. 25² alin. (3) lit. c)"
           },
           {
-            "text": "Evidență distinctă și documente justificative obligatorii pentru aceste sume",
+            "text": "Facilitatea cere obligațiile fiscale plătite la zi",
+            "major": false,
+            "article": "art. 25² alin. (3) lit. b)"
+          },
+          {
+            "text": "Evidența separată a sumelor și documente justificative sunt obligatorii",
             "major": false,
             "article": "art. 25² alin. (7)"
           }
@@ -356,10 +366,10 @@
       "basis": {
         "a": "4f9c45c53ab1747f",
         "b": "b8cd906d2aed9a70",
-        "findings": "3f67a0fa00b7e70d",
+        "findings": "432b7ab747fad977",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T14:21:38.794Z"
+      "updatedAt": "2026-12-02T12:21:19.619Z"
     }
   ]
 }

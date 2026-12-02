@@ -1,0 +1,71 @@
+{
+  "slug": "plx-257-2025",
+  "billId": "Pl-x 257/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:36:20.248Z",
+  "inputHash": "f89332203f91",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 659,
+    "memoChars": 5180,
+    "baseline": {
+      "file": "data/baseline/plx-257-2025.json",
+      "key": "95a32001dda1f2a1",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O restricție utilă asupra finanțării propagandei, cu economii bugetare negarantate și probleme corectabile privind adoptarea și aplicarea.",
+  "good": [
+    {
+      "text": "Elimină posibilitatea finanțării cheltuielilor de presă și propagandă din subvenția de stat, reducând folosirea banilor publici pentru promovarea partidelor.",
+      "article": "articol unic — abrogarea art. 25 alin. (1) lit. c)",
+      "quote": "În cadrul articolului 25, alin.(1) lit. c) se abrogă.",
+      "weight": 3
+    }
+  ],
+  "bad": [
+    {
+      "text": "Formula indică adoptarea unei legi ordinare, deși finanțarea partidelor cere lege organică; adoptarea efectivă doar cu majoritatea pentru legi ordinare ar încălca Constituția.",
+      "article": "formula de adoptare",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (2) din Constituția României, republicată.",
+      "weight": 3
+    },
+    {
+      "text": "Nu reduce subvenția totală și nu impune o destinație alternativă de interes public pentru sumele eliberate; acestea pot acoperi alte cheltuieli permise, fără economii bugetare garantate.",
+      "article": "articol unic",
+      "quote": "În cadrul articolului 25, alin.(1) lit. c) se abrogă.",
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește reguli pentru contractele aflate în derulare; plățile datorate după intrarea în vigoare pot genera dispute privind folosirea subvenției și necesitatea achitării din alte surse.",
+      "article": "articol unic — lipsa dispozițiilor tranzitorii",
+      "quote": "În cadrul articolului 25, alin.(1) lit. c) se abrogă.",
+      "weight": 2
+    },
+    {
+      "text": "Omite numărul și data Monitorului Oficial în care legea a fost republicată, deși normele de tehnică legislativă cer identificarea acestei publicări la prima referire.",
+      "article": "partea introductivă a articolului unic",
+      "quote": "Legea nr. 334/2006 privind finanțarea activității partidelor politice și a campaniilor electorale, republicată, se modifică după cum urmează:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectați formula la art. 76 alin. (1), respectați majoritatea pentru legi organice și completați articolul unic cu reguli pentru contractele în derulare și datele republicării; rămâne lipsa economiilor bugetare garantate.",
+    "removes": [
+      0,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

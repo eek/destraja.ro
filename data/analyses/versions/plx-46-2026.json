@@ -1,7 +1,7 @@
 {
   "slug": "plx-46-2026",
   "billId": "PL-x 46/2026",
-  "updatedAt": "2026-11-30T18:35:07.507Z",
+  "updatedAt": "2026-12-02T12:20:28.596Z",
   "plan": [
     "initiator",
     "senat"
@@ -29,14 +29,14 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/40/6/se39.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Reguli speciale de buget pentru proiectele cu bani europeni: credite pe 3 ani, fond central de cofinanțare și avansuri din Trezorerie",
-      "summaryTlDr": "Scopul e util, pentru că proiectele europene chiar se împiedică de anualitatea bugetului și de lipsa cofinanțării. Textul e însă redactat neglijent: are contradicții interne, un fond care poate acoperi fără plafon cheltuieli neeligibile și un mecanism de virare automată a rambursărilor UE care poate duce la plăți duble. Toate acestea vin într-un moment de disciplină bugetară strictă.",
+      "plainTitle": "Reguli bugetare mai flexibile pentru proiectele cu fonduri europene și un fond central de cofinanțare",
+      "summaryTlDr": "Scopul e util: bani mai rapizi pentru proiectele europene și mai puține blocaje la final de an. Textul e însă vag și uneori contradictoriu, slăbește controlul anual al Parlamentului asupra bugetului și creează un fond cu destinație largă, fără plafon, fără criterii în lege și fără o estimare a impactului bugetar.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
-        "codex": 5
+        "codex": 6
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -47,115 +47,105 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit forma inițială, fără schimbări de fond",
-      "summary": "Senatul nu a votat proiectul: s-a considerat adoptat tacit, în forma inițială. Diferențele sunt doar de redactare, deci riscurile rămân: credite reportate ani la rând, virări fără aprobare prealabilă și un fond de cofinanțare fără plafon.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițială, fără modificări de fond",
+      "summary": "Textul adoptat de Senat este practic identic cu cel inițial. Diferențele sunt doar de formă: antetul, formula de adoptare tacită, numerotarea și o greșeală de scriere. Riscurile pentru cetățeni și firme au rămas aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Creditele nefolosite se reportează până la 3 ani, fără reaprobare în Parlament",
-            "major": true,
-            "article": "art. 61¹ alin. (3), art. 61³ alin. (2)"
-          },
-          {
-            "text": "„Proceduri simplificate” de plată nedescrise, care pot scurta controlul cheltuielilor",
+            "text": "Proceduri simplificate de cheltuire invocate, dar nedefinite, pot ocoli controlul cheltuielilor",
             "major": true,
             "article": "art. 61¹ alin. (2)"
           },
           {
-            "text": "Virări de până la 25% fără aprobare, Ministerul Finanțelor doar notificat după",
+            "text": "Fișa multianuală e orientativă, dar creditele primului an valorează 3 ani fără reaprobare",
+            "major": true,
+            "article": "art. 61³ alin. (1)-(2)"
+          },
+          {
+            "text": "Virări de până la 25%, cu Ministerul Finanțelor doar notificat ulterior",
             "major": true,
             "article": "art. 61² alin. (1)-(2)"
           },
           {
-            "text": "Fondul acoperă cheltuieli neeligibile fără plafon; nu precizează că beneficiarii sunt publici",
+            "text": "Legile bugetare pot permite virări și mai largi decât 25%",
             "major": true,
-            "article": "art. 61⁴ alin. (1) lit. b)"
+            "article": "art. 61² alin. (4)"
           },
           {
-            "text": "Rambursările UE virate automat într-o zi, fără verificare: risc de plată dublă",
+            "text": "Fondul de Cofinanțare acoperă cheltuieli neeligibile definite larg, fără plafon",
             "major": true,
-            "article": "art. 61⁵ alin. (1) lit. b)"
+            "article": "art. 61⁴ alin. (1)-(2)"
           },
           {
-            "text": "Avansurile pot depăși 180 de zile; riscul nerecuperării rămâne la bugetul de stat",
+            "text": "Criteriile de alocare din Fond lăsate integral Ministerului și unei HG: risc discreționar",
             "major": true,
-            "article": "art. 61⁵ alin. (2)-(3)"
+            "article": "art. 61⁴ alin. (2), (5)"
           },
           {
-            "text": "Durata e neclară: 3 ani, „mai mult” sau toată durata proiectului",
-            "major": false,
-            "article": "art. 61¹ alin. (3)-(4), art. 61³ alin. (3)"
-          },
-          {
-            "text": "Sumele pe anii următori sunt orientative, dar primul an devine autorizare pe 3 ani",
-            "major": false,
-            "article": "art. 61³ alin. (1)-(2)"
-          },
-          {
-            "text": "Trimiterea la art. 47 alin. (2) pare greșită: art. 47 privește virările",
+            "text": "Reportarea creditelor derogă de la art. 47 alin. (2), trimitere greșit țintită",
             "major": false,
             "article": "art. 61¹ alin. (3)"
           },
           {
-            "text": "Legile bugetare pot permite virări și mai largi decât 25%",
+            "text": "Creditele de angajament se aprobă „în limita a 3 ani” și „sau mai mult”",
             "major": false,
-            "article": "art. 61² alin. (4)"
+            "article": "art. 61¹ alin. (4)"
           },
           {
-            "text": "„Articolele capitolului aferent proiectului” nu se potrivesc cu clasificația bugetară",
+            "text": "Formula „articolele aceluiași capitol aferent proiectului” nu se potrivește clasificației bugetare",
             "major": false,
             "article": "art. 61² alin. (1)"
+          },
+          {
+            "text": "Interdicția de diminuare a creditelor reportate nu poate obliga legile bugetare viitoare",
+            "major": false,
+            "article": "art. 61³ alin. (4)"
+          },
+          {
+            "text": "Corelarea angajamentelor cu țintele de deficit nu are niciun mecanism concret",
+            "major": false,
+            "article": "art. 61³ alin. (5)"
           }
         ],
         "good": [
           {
-            "text": "Virările nu pot depăși valoarea proiectului și nu mută bani între proiecte",
+            "text": "Interzise virările care depășesc valoarea proiectului sau mută bani între proiecte",
             "major": true,
             "article": "art. 61² alin. (3)"
           },
           {
-            "text": "Sumele nefolosite din fondul de cofinanțare se restituie în 30 de zile",
+            "text": "Sumele rambursate de finanțatorul extern ajung la beneficiari în cel mult o zi lucrătoare",
+            "major": true,
+            "article": "art. 61⁵ alin. (1) lit. b)"
+          },
+          {
+            "text": "Avans din Trezorerie pentru proiecte, limitat la 180 de zile și plafonabil global",
+            "major": true,
+            "article": "art. 61⁵ alin. (1) lit. a), alin. (3)"
+          },
+          {
+            "text": "Sumele nefolosite din Fondul de Cofinanțare trebuie restituite în 30 de zile",
             "major": true,
             "article": "art. 61⁴ alin. (4)"
           },
           {
-            "text": "Avansuri din Trezorerie, ca proiectele publice să nu se blocheze din lipsă de bani",
+            "text": "Fondurile externe neutilizate la final de an se reportează, nu se virează la buget",
             "major": true,
-            "article": "art. 61⁵ alin. (1) lit. a)"
+            "article": "art. 61⁵ alin. (4)"
           },
           {
-            "text": "Plafon global pentru avansuri, în limita disponibilităților Trezoreriei",
-            "major": false,
-            "article": "art. 61⁵ alin. (3)"
-          },
-          {
-            "text": "Raport anual al fondului de cofinanțare, pe ordonatori și pe proiecte",
+            "text": "Raport anual public despre Fondul de Cofinanțare, pe ordonatori și proiecte",
             "major": false,
             "article": "art. 61⁴ alin. (6)"
           },
           {
-            "text": "Virările se raportează trimestrial și anual în execuția bugetară",
-            "major": false,
-            "article": "art. 61² alin. (2)"
-          },
-          {
-            "text": "Creditele fiecărui proiect multianual și utilizarea lor apar în documentația bugetară",
-            "major": false,
-            "article": "art. 61¹ alin. (3)"
-          },
-          {
-            "text": "Parlamentul e informat la fiecare 3 ani despre stadiul proiectelor lungi",
+            "text": "Parlamentul informat la fiecare 3 ani despre proiectele mari și necesarul de fonduri",
             "major": false,
             "article": "art. 61³ alin. (3)"
           },
           {
-            "text": "Impactul multianual trebuie corelat cu țintele de deficit bugetar",
-            "major": false,
-            "article": "art. 61³ alin. (5)"
-          },
-          {
-            "text": "Indicatorii financiari aprobați nu se modifică fără acordul finanțatorului extern",
+            "text": "Indicatorii financiari ai proiectelor în derulare nu se schimbă fără acordul finanțatorului",
             "major": false,
             "article": "art. III"
           }
@@ -172,10 +162,10 @@
       "basis": {
         "a": "056dd72c1cbc7897",
         "b": "d384b09a56107690",
-        "findings": "8357915b7cd9ea00",
+        "findings": "b74a6aeb6e0e48af",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T16:03:10.864Z"
+      "updatedAt": "2026-12-02T12:20:28.596Z"
     }
   ]
 }

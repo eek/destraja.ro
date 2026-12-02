@@ -1,7 +1,7 @@
 {
   "slug": "plx-622-2026",
   "billId": "PL-x 622/2026",
-  "updatedAt": "2026-11-30T20:18:02.424Z",
+  "updatedAt": "2026-12-02T12:25:12.831Z",
   "plan": [
     "initiator",
     "senat"
@@ -29,12 +29,12 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/20/2/se721.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
-      "riskLevel": "yellow",
-      "plainTitle": "Impozit pe teren mai mic sau zero pentru micii fermieri care țin animale",
-      "summaryTlDr": "Este o facilitate fiscală mică, în favoarea gospodăriilor rurale, fără sancțiuni sau obligații noi. Redactarea are însă găuri reale: nu spune dacă pragurile se aplică pe parcelă sau pe exploatație, treptele se suprapun, iar la depășirea pragului de 1 ha reducerea cade brusc de la 100% la zero.",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Impozit pe teren redus sau zero pentru micii fermieri care cresc animale",
+      "summaryTlDr": "Măsura e benignă și are efect bugetar mic: reduce cu 50–100% un impozit de câteva sute de lei pe an pentru gospodăriile de până la 5 ha cu animale. Problemele reale sunt de redactare. Nu se știe dacă pragul de suprafață se aplică pe parcelă sau pe total, intervalele de UVM/ha se suprapun, iar efectul de prag la 1 ha este brutal.",
       "scores": {
-        "agy": 5,
+        "agy": 4,
         "claude": 3,
         "codex": 4
       },
@@ -47,75 +47,95 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; rămân neclare pragul pe parcelă și treptele suprapuse",
-      "summary": "Senatul a schimbat doar formulări tehnice: titlul, trimiterea la art. 465 și formula de adoptare. Reducerea impozitului pe terenurile din extravilan după numărul de animale a rămas la fel, cu aceleași neclarități despre parcele și treptele de UVM/ha.",
+      "headline": "Senatul a păstrat neschimbată reducerea impozitului pe teren extravilan pentru cei care țin animale",
+      "summary": "Forma adoptată de Senat păstrează aceleași reguli ca forma inițiatorului. S-au schimbat doar titlul, formula de adoptare, trimiterea la articol și așezarea în pagină. Problemele rămân: pragurile se suprapun și nu e clar dacă suprafața e pe parcelă sau pe contribuabil.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Pragul de 1/5 ha și UVM/ha pot fi citite pe parcelă, nu pe exploatație",
+            "text": "Nu e clar dacă pragul de 1 sau 5 ha e pe parcelă sau pe contribuabil",
             "major": true,
-            "article": "art. I, alin. (7²) lit. a)–b)"
+            "article": "art. I"
           },
           {
-            "text": "Praguri bruște: la 1,01 ha sau peste 5 ha reducerea poate dispărea complet",
+            "text": "Treptele se suprapun la exact 0,7 și 1 UVM/ha: procentul aplicabil e neclar",
             "major": true,
-            "article": "art. I, alin. (7²) lit. a)–b)"
+            "article": "art. I"
           },
           {
-            "text": "Criteriul doar zootehnic exclude cultivatorii activi de arabil, vie și livadă fără animale",
+            "text": "Praguri bruște: peste 1 ha sau peste 5 ha reducerea poate dispărea complet",
             "major": true,
-            "article": "art. I, alin. (7²)"
+            "article": "art. I"
           },
           {
-            "text": "Nu e limitată la persoane fizice sau mici fermieri; o pot primi și firmele",
+            "text": "Sub 1 ha se cer 0,5 UVM fix, oricât de mic e terenul",
             "major": true,
-            "article": "art. I, alin. (7²)"
+            "article": "art. I"
           },
           {
-            "text": "Nu se cere ca animalele să pască sau să fie hrănite de pe teren",
+            "text": "Nu se cere ca animalele să folosească terenul; criteriul nu dovedește utilizarea lui efectivă",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Legumicultorii, pomicultorii și viticultorii fără animale nu primesc nicio reducere",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Facilitatea nu e limitată la persoane fizice sau mici fermieri; o pot lua firmele",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Proprietarul care arendează terenul unui crescător de animale pare exclus",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Exploatația agricolă nu e definită în raport cu contribuabilul titular",
             "major": false,
-            "article": "art. I, alin. (7²)"
+            "article": "art. I"
           },
           {
-            "text": "Treptele se suprapun la exact 0,7 și 1 UVM/ha",
+            "text": "Textul lit. b) e dislocat tipografic: rândurile «UVM/ha;» sunt mutate",
             "major": false,
-            "article": "art. I, alin. (7²) lit. b)"
+            "article": "art. I"
           },
           {
-            "text": "Sub 1 ha se cer 0,5 UVM fix, indiferent cât de mic e terenul",
+            "text": "Câștigul e mic: cel mult câteva sute de lei pe an",
             "major": false,
-            "article": "art. I, alin. (7²) lit. a)"
+            "article": "art. I"
           }
         ],
         "good": [
           {
-            "text": "Reducerea e obligatorie și stabilită prin lege, nu lăsată consiliului local",
+            "text": "Reducerea e obligatorie și stabilită prin lege, nu lăsată la decizia consiliului local",
             "major": true,
-            "article": "art. I, alin. (7²)"
+            "article": "art. I"
           },
           {
-            "text": "Scutire de 100% sub 1 ha pentru titularii cu minimum 0,5 UVM",
+            "text": "Micii proprietari cu animale pot primi scutire totală de impozit pe teren",
             "major": true,
-            "article": "art. I, alin. (7²) lit. a)"
+            "article": "art. I"
           },
           {
-            "text": "Reduceri de 50%, 75% sau 100% între 1 și 5 ha, după animale",
-            "major": true,
-            "article": "art. I, alin. (7²) lit. b)"
-          },
-          {
-            "text": "Încărcătura animală se ia din registrul agricol, la 31 decembrie anul anterior",
+            "text": "Încărcătura animală se stabilește după registrul agricol la 31 decembrie",
             "major": false,
-            "article": "art. I, alin. (7²)"
+            "article": "art. I"
           },
           {
-            "text": "Guvernul are 90 de zile pentru norme, inclusiv coeficienții de conversie UVM",
+            "text": "Guvernul trebuie să adopte normele în 90 de zile, cu conținut minim stabilit",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Intră în vigoare la 1 ianuarie, la începutul anului fiscal",
+            "text": "Se vor stabili coeficienți de conversie UVM și pentru speciile neprevăzute",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Intrarea în vigoare la 1 ianuarie a anului următor dă predictibilitate fiscală",
             "major": false,
             "article": "art. III"
           }
@@ -132,10 +152,10 @@
       "basis": {
         "a": "6dc00427e6b8bcb2",
         "b": "1a4cdcf77653b130",
-        "findings": "76838dc1e69c3483",
+        "findings": "27ef595c57ef69f7",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T17:43:21.800Z"
+      "updatedAt": "2026-12-02T12:25:12.831Z"
     }
   ]
 }

@@ -1,83 +1,106 @@
 {
   "slug": "plx-516-2021",
   "billId": "PL-x 516/2021",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-13T09:07:29.969Z",
-  "inputHash": "8cc2e5eee150",
-  "riskScore": 3.5,
-  "summary": "Un proiect util care scurtează păsuirea instituțiilor datoare, dar redactat neglijent, cu termene fără dată de început și confuzii procedurale.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:56:11.860Z",
+  "inputHash": "b8cf6641c02c",
+  "riskScore": 3,
+  "input": {
+    "textChars": 3455,
+    "memoChars": 5421,
+    "baseline": {
+      "file": "data/baseline/plx-516-2021.json",
+      "key": "039a02eb656b1966",
+      "articlesShown": 5,
+      "truncated": false
+    }
+  },
+  "summary": "O lege în general utilă creditorilor, dar afectată de neclarități privind termenul inițial de 2 luni și procedura de executare.",
   "good": [
     {
-      "text": "Reduce de la 6 luni la o lună termenul de păsuire acordat instituțiilor publice fără fonduri după primirea somației, accelerând recuperarea datoriilor de către cetățeni și firme.",
+      "text": "Scade de la 6 luni la o lună termenul acordat instituțiilor publice fără fonduri după primirea somației, grăbind plata datoriilor statului către cetățeni și firme.",
       "article": "art. unic pct. 3 (art. 2 alin. (1))",
       "quote": "Dacă executarea creanței stabilite prin titluri executorii nu poate continua din cauza lipsei de fonduri, instituția debitoare este obligată ca, în termen de o lună să facă demersurile necesare pentru a-și îndeplini obligația de plată.",
+      "lawQuote": "Dacă executarea creanței stabilite prin titluri executorii nu începe sau continuă din cauza lipsei de fonduri, instituția debitoare este obligată ca, în termen de 6 luni, să facă demersurile necesare pentru a-și îndeplini obligația de plată.",
       "weight": 3
     },
     {
-      "text": "Scutește cetățenii și firmele de plata taxei de timbru atunci când cer încuviințarea executării silite împotriva instituțiilor statului care nu își plătesc datoriile.",
+      "text": "Suspendă expres prescripția dreptului de executare silită pe durata termenului acordat instituției fără fonduri, astfel încât creditorii să nu își piardă banii așteptând demersurile statului.",
+      "article": "art. unic pct. 3 (art. 2 alin. (2))",
+      "quote": "Termenul curge de la data la care instituția debitoare a primit somația de plată comunicată de organul de executare, la cererea creditorului și suspendă cursul prescripției dreptului de a obține executarea silită.",
+      "lawQuote": "Acest termen curge de la data la care debitorul a primit somația de plată comunicată de organul competent de executare, la cererea creditorului.",
+      "weight": 2
+    },
+    {
+      "text": "Obligă instituția publică, prin ordonatorul principal de credite, să comunice executorului lista bunurilor și veniturilor urmăribile, ajutând identificarea surselor de plată.",
+      "article": "art. unic pct. 4 (art. 3 alin. (2))",
+      "quote": "La solicitarea organului de executare, instituția debitoare, prin ordonatorul principal de credite bugetare, are obligația de a prezenta lista bunurilor și a veniturilor urmăribile.",
+      "weight": 2
+    },
+    {
+      "text": "Scutește creditorii de taxa judiciară de timbru pentru cererile de încuviințare a executării silite împotriva instituțiilor publice, reducând costurile de recuperare a datoriilor.",
       "article": "art. unic pct. 6 (art. 7 alin. (2))",
       "quote": "Cererile de încuviințare a executării formulate împotriva instituțiilor și autorităților publice sunt scutite de plata taxei de timbru.",
       "weight": 2
     },
     {
-      "text": "Obligă instituțiile debitoare să comunice executorului judecătoresc lista bunurilor și a veniturilor care pot fi urmărite silit, crescând transparența în procedura de executare.",
-      "article": "art. unic pct. 4 (art. 3 alin. (2))",
-      "quote": "La solicitarea organului de executare, instituția debitoare, prin ordonatorul principal de credite bugetare, are obligația de a prezenta lista bunurilor și a veniturilor urmăribile.",
-      "weight": 2
-    },
-    {
-      "text": "Actualizează terminologia juridică prin referirea la „hotărâre judecătorească definitivă”, punând textul în acord cu actualul Cod de procedură civilă.",
-      "article": "art. unic pct. 5 (art. 6 alin. (2))",
+      "text": "Actualizează parțial limbajul vechi din lege: înlocuiește „hotărâre definitivă și irevocabilă” cu „definitivă” și elimină referirea la timbrul judiciar, care nu mai există.",
+      "article": "art. unic pct. 5 și 6 (art. 6 alin. (2), art. 7 alin. (1))",
       "quote": "în cazurile în care obligația de plată este stabilită prin hotărâre judecătorească definitivă, instituția debitoare poate solicita instanței care a dat această hotărâre luarea măsurilor prevăzute la alin. (1)",
+      "lawQuote": "În cazurile în care obligația de plată este stabilită prin hotărâre judecătorească definitivă și irevocabilă, instituția debitoare poate solicita instanței care a dat această hotărâre luarea măsurilor prevăzute la alin. (1)",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Impune un termen de 2 luni înainte de executarea silită fără să precizeze de când începe să curgă, generând blocaje și litigii privind momentul în care creditorul poate apela la executor.",
-      "article": "art. unic pct. 1 (art. 1 alin. (3))",
+      "text": "Introduce un termen prealabil de 2 luni pentru demersurile de plată, dar nu spune de când curge; asta poate amâna executarea chiar când există bani și generează contestații.",
+      "article": "art. unic pct. 1 și 2 (art. 1 alin. (3), art. 1¹ alin. (1))",
       "quote": "Instituția debitoare este obligată ca, în termen de 2 luni, să facă demersurile necesare pentru a-și îndeplini obligația de plată.",
       "weight": 3
     },
     {
-      "text": "Condiționează începerea executării silite de trecerea termenului de 2 luni pentru demersuri de plată, fără să suspende prescripția dreptului creditorului în acest interval.",
-      "article": "art. unic pct. 2 (art. 1¹ alin. (1))",
-      "quote": "Neîndeplinirea obligațiilor de plată în condițiile și termenul prevăzute de art.(1), poate determina executarea silită potrivit Codului de procedură civilă, la cererea creditorului.",
-      "weight": 2
-    },
-    {
-      "text": "Prevede eronat că termenul de o lună de după somație suspendă prescripția executării silite (deja întreruptă prin cererea de executare), în loc să reglementeze suspendarea executării.",
-      "article": "art. unic pct. 3 (art. 2 alin. (2))",
-      "quote": "Termenul curge de la data la care instituția debitoare a primit somația de plată comunicată de organul de executare, la cererea creditorului și suspendă cursul prescripției dreptului de a obține executarea silită.",
-      "weight": 2
-    },
-    {
-      "text": "Pune obligația predării listei bunurilor urmăribile exclusiv în sarcina ordonatorului principal de credite (de exemplu, ministrul), fără termen de răspuns sau sancțiune pentru refuz.",
+      "text": "Obligația ordonatorului de credite de a preda executorului lista bunurilor și veniturilor urmăribile nu are un termen-limită și nici o sancțiune pentru refuz, riscând să rămână fără efect.",
       "article": "art. unic pct. 4 (art. 3 alin. (2))",
       "quote": "La solicitarea organului de executare, instituția debitoare, prin ordonatorul principal de credite bugetare, are obligația de a prezenta lista bunurilor și a veniturilor urmăribile.",
       "weight": 2
     },
     {
-      "text": "Menține privilegiul instituțiilor debitoare de a contesta și suspenda executarea silită fără taxă de timbru și fără cauțiune, în timp ce creditorul este scutit doar la încuviințare.",
-      "article": "art. unic pct. 6 (art. 7 alin. (1))",
-      "quote": "formulate de instituțiile și autoritățile publice în cadrul procedurii de executare silită a creanțelor stabilite prin titluri executorii în sarcina acestora sunt scutite de plata taxelor de timbru și a sumelor stabilite cu titlu de cauțiune.",
+      "text": "Executarea începe prin urmărirea sumelor bugetate cu destinația creanței, fără a menționa și titlurile de cheltuieli permise acum de art. 1 alin. (1), ceea ce poate bloca recuperarea banilor.",
+      "article": "art. unic pct. 2 (art. 1¹ alin. (2))",
+      "quote": "va începe prin emiterea unei somații de plată și prin urmărirea sumelor aprobate în bugetele instituțiilor debitoare, cu destinația creanței stabilite prin titlul executoriu, în condițiile art. (1).",
+      "lawQuote": "se achită din sumele aprobate cu această destinație prin bugetele acestora sau, după caz, de la titlurile de cheltuieli la care se încadrează obligația de plată respectivă.",
+      "weight": 2
+    },
+    {
+      "text": "Art. 2 elimină situația în care executarea „nu începe” din lipsă de fonduri, formulează neclar durata suspendării prescripției și nu protejează expres creditorul de prescripție în cele 2 luni inițiale.",
+      "article": "art. unic pct. 3 (art. 2 alin. (1) și (2))",
+      "quote": "Termenul curge de la data la care instituția debitoare a primit somația de plată comunicată de organul de executare, la cererea creditorului și suspendă cursul prescripției dreptului de a obține executarea silită.",
+      "lawQuote": "Dacă executarea creanței stabilite prin titluri executorii nu începe sau continuă din cauza lipsei de fonduri, instituția debitoare este obligată ca, în termen de 6 luni",
+      "weight": 2
+    },
+    {
+      "text": "Scăpări de redactare: art. 1¹ trimite greșit la „art.(1)” în loc de „art. 1 alin. (3)”, iar art. 6 alin. (4) din legea în vigoare rămâne neactualizat, cu formula veche „definitivă și irevocabilă”.",
+      "article": "art. unic pct. 2 și 5 (art. 1¹, art. 6 alin. (2))",
+      "quote": "Neîndeplinirea obligațiilor de plată în condițiile și termenul prevăzute de art.(1), poate determina executarea silită potrivit Codului de procedură civilă, la cererea creditorului.",
+      "lawQuote": "până la soluționarea prin hotărâre definitivă și irevocabilă a cererii privind acordarea termenului/termenelor de plată a sumei datorate.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Precizarea datei de început a termenului de 2 luni cu suspendarea prescripției pe durata lui, corectarea suspendării executării la art. 2 alin. (2) și impunerea unui termen direct instituției debitoare pentru comunicarea listei bunurilor la art. 3 alin. (2).",
+    "text": "Să se stabilească clar de când curge termenul de 2 luni din art. 1 alin. (3) (sau să fie eliminat) și să se corecteze trimiterile și sursele de plată urmăribile din art. 1¹.",
     "removes": [
       0,
-      1,
-      2,
-      3
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

@@ -3,15 +3,16 @@
 // tools/release.mjs). Aceeași familie ca imaginile de pe destraja.ro (src/og/og.tsx): hârtie caldă, bleumarin,
 // Source Serif 4 pentru ce spune actul, Public Sans pentru restul, banda bleumarin jos.
 //
-// Ce poate afirma imaginea urmează regulile paginii (contract §3.4): starea (abrogat, suspendat, respins) doar când
-// g.statusShown() o confirmă, numărul de modificări doar din legăturile confirmate, nimic din ele la un act contestat.
+// Ce poate afirma imaginea urmează regulile paginii (contract §3.4, v1.6): starea (abrogat, suspendat, respins, incorporat,
+// ratificat, expirat, starea ordonanței aprobate) doar când g.statusView() o confirmă, numărul de modificări doar din
+// legăturile confirmate, nimic din ele la un act contestat.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { fontMetrics, textWidth, wrap } from './og-font.mjs';
-import { dateRo, agree, countWord, STATUS } from './format.mjs';
+import { dateRo, agree, countWord, STATUS, shortCite, ratificationPhrase } from './format.mjs';
 
 export const OG_W = 1200;
 export const OG_H = 630;
@@ -111,15 +112,27 @@ export function gazetteLine(act) {
   return `${pub} în Monitorul Oficial${act.mo_part === 'V' ? ', Partea a V-a' : ''}${nr}${din}`;
 }
 
+/** Starea, scurt, pentru eticheta imaginii (aceleași reguli ca pagina: g.statusView), sau null. */
+function statusFact(g, act) {
+  const v = g.statusView(act);
+  if (v?.follows) {
+    const st = STATUS[v.inner];
+    return `Urmează ${shortCite(v.follows)}${st ? `, ${agree(v.follows, st.label, st.labelF || st.label).toLowerCase()}` : ''}`;
+  }
+  if (!v?.value || !STATUS[v.value]) return null;
+  const st = STATUS[v.value];
+  if (v.value === 'incorporat') return `${agree(act, 'Încorporat', 'Încorporată')} în ${v.into ? shortCite(v.into) : 'actele modificate'}`;
+  if (v.value === 'ratificat') return ratificationPhrase(act.title);
+  if (v.value === 'expirat') return `${agree(act, 'Expirat', 'Expirată')} la ${dateRo(act.status_from)}`;
+  return `${agree(act, st.label, st.labelF || st.label)}${act.status_from ? ` din ${dateRo(act.status_from)}` : ''}`;
+}
+
 /** Ce poate spune imaginea despre stare și modificări, după regulile paginii. */
 export function actFacts(g, act) {
   const facts = [];
   const contested = g.contested?.acts?.has(act.slug);
-  const shown = contested ? null : g.statusShown(act);
-  if (shown && STATUS[shown]) {
-    const st = STATUS[shown];
-    facts.push(`${agree(act, st.label, st.labelF || st.label)}${act.status_from ? ` din ${dateRo(act.status_from)}` : ''}`);
-  }
+  const fact = contested ? null : statusFact(g, act);
+  if (fact) facts.push(fact);
   if (!contested) {
     const st = g.confirmedStats(act.id);
     if (st.verified && st.changes > 0) facts.push(`${agree(act, 'Modificat', 'Modificată')} ${st.changes === 1 ? 'o dată' : `de ${countWord(st.changes, 'dată', 'ori')}`}`);

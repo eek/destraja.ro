@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
+import { statusProblems } from './status.mjs';
 
 const INDEX_KINDS = ['lege', 'oug', 'og', 'hg', 'decret-lege', 'cod', 'decizie-ccr', 'decizie-iccj', 'decizie-iccj-ril', 'decizie-iccj-hp', 'ordin'];
 
@@ -113,6 +114,12 @@ export function runGolden(db, golden) {
       if (bad.length) throw new Error(`acte indexabile de alt tip: ${bad.map((b) => `${b.kind} ${b.n}`).join(', ')}`);
       const noText = db.prepare('SELECT count(*) AS n FROM acts WHERE indexable = 1 AND has_text = 0').get().n;
       if (noText) throw new Error(`${noText} acte indexabile fără text`);
+      return;
+    }
+    if (ch.rule === 'status_values') {
+      // Stările din contract (§3.3–§3.4, v1.6), aceeași verificare ca la activare (lib/status.mjs).
+      const bad = statusProblems(db, 3);
+      if (bad.length) throw new Error(bad.join('; '));
       return;
     }
     if (ch.rule === 'unique_act_key') {

@@ -70,13 +70,40 @@ export class Generation {
     return this.confidence(r) === 'confirmed';
   }
 
-  /** Starea pe care pagina o poate afirma (contract §3.4): doar cu relația care o produce, totală și confirmată. */
+  /** Starea pe care pagina o poate afirma (contract §3.4), ca valoare, sau null: vezi statusView(). */
   statusShown(act) {
-    if (this.contested.acts.has(act.slug)) return null;
+    return this.statusView(act)?.value ?? null;
+  }
+
+  /**
+   * Ce poate afirma pagina despre starea actului, sau null (fără etichetă). Contract §3.3–§3.4, v1.6:
+   *  - abrogat / suspendat / respins: doar cu relația care o produce, confirmată (și totală, la abrogare);
+   *  - lege de aprobare (status_source 'ordinance', status 'urmeaza_ordonanta'): { value: 'urmeaza_ordonanta', follows:
+   *    ordonanța, inner: starea ordonanței după regulile ei, sau null }. status_by trebuie să fie o OUG/OG. Primim și
+   *    forma în care legea poartă direct starea ordonanței (status abrogat, status_source 'ordinance'): tot ordonanța decide;
+   *  - incorporat (status_source 'amended_act'), din rând, cu actul modificat (`into`) când status_by e dat și există;
+   *  - ratificat (status_source 'title'), din rând;
+   *  - expirat, din rând, doar cu status_from la 31 decembrie (bugetul unui an trecut).
+   * in_vigoare și necunoscut rămân fără etichetă, ca până acum.
+   */
+  statusView(act) {
+    if (!act || this.contested.acts.has(act.slug)) return null;
+    if (act.status_source === 'ordinance' || act.status === 'urmeaza_ordonanta') {
+      const ord = this.byId(act.status_by);
+      if (!ord || !['oug', 'og'].includes(ord.kind) || ord.status_source === 'ordinance' || ord.status === 'urmeaza_ordonanta') return null;
+      return { value: 'urmeaza_ordonanta', follows: ord, inner: this.statusView(ord)?.value ?? null };
+    }
+    if (act.status === 'incorporat') {
+      if (act.status_source !== 'amended_act') return null;
+      const into = act.status_by != null ? this.byId(act.status_by) : null;
+      return act.status_by != null && !into ? null : { value: 'incorporat', into };
+    }
+    if (act.status === 'ratificat') return act.status_source === 'title' ? { value: 'ratificat' } : null;
+    if (act.status === 'expirat') return /^\d{4}-12-31$/.test(act.status_from || '') ? { value: 'expirat' } : null;
     const effect = { abrogat: 'abroga', suspendat: 'suspenda', respins: 'respinge' }[act.status];
     if (!effect || act.status_by == null) return null;
     const rels = this.q.relByPair.all(act.status_by, act.id, effect);
-    return rels.some((r) => this.isConfirmed(r) && (effect !== 'abroga' || r.scope === 'total')) ? act.status : null;
+    return rels.some((r) => this.isConfirmed(r) && (effect !== 'abroga' || r.scope === 'total')) ? { value: act.status } : null;
   }
 
   /** Contorul modificărilor, doar din relațiile confirmate (contract §3.4, design v2 §6.4). */

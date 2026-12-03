@@ -32,6 +32,7 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
 | `lib/api.mjs`, `lib/cite.mjs`, `lib/norm.mjs` | căutarea și API-ul JSON (contract §10) |
 | `lib/og.mjs`, `lib/og-font.mjs` | imaginile de previzualizare (`/<act>/imagine.png`, `/imagine.png`): SVG cu rândurile rupte după lățimile fonturilor site-ului, desenat de `bin/resvg` (în versiune), cache pe disc în `$STATE_DIRECTORY/og-cache`; fără binar, paginile trimit spre imaginea de rezervă de pe destraja.ro |
 | `lib/golden.mjs` | cazurile golden rulate la activarea datelor (contract §7.1) |
+| `lib/status.mjs` | stările permise (contract §3.3, v1.6: `urmeaza_ordonanta`, `incorporat`, `ratificat`, `expirat`) și verificarea lor la activare și în regula golden `status_values`; ce afișează pagina pentru fiecare: `Generation.statusView()` din `lib/data.mjs` |
 | `tools/build-fixture.mjs` | o generație de test din eșantioanele NAS-ului (`test/samples`) |
 | `tools/template.mjs` | `out/acte-shell.html` (pagina Next `src/app/acte-shell`) → `template.html` + CSS și fonturi |
 | `tools/release.mjs` | pachetul versiunii, urcat și activat pe VM |

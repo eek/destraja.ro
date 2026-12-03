@@ -2,7 +2,7 @@
 // șabloane escapate. Fără React și fără JavaScript în pagină, în afară de scriptul mic al antetului din șablon.
 
 import { html, raw, esc, jsonForScript, richText, safeUrl } from './html.mjs';
-import { dateRo, countWord, moLine, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl } from './format.mjs';
+import { dateRo, countWord, moLine, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase } from './format.mjs';
 
 // Paginile stau pe destraja.ro/acte: Worker-ul site-ului le cere de la acest server (worker/acte.ts). Legăturile,
 // adresele canonice și imaginile poartă prefixul; serverul primește cererile și cu el, și fără el (lib/server.mjs).
@@ -27,6 +27,9 @@ const C = {
     red: 'bg-risk-red-soft text-risk-red-text',
     amber: 'bg-risk-amber-soft text-risk-amber-text',
     muted: 'bg-sunken text-muted',
+    // Stările v1.6: incorporat și ratificat sunt informații, nu alarme; expirat e stins, ca o stare încheiată, dar nu roșu.
+    info: 'bg-brand-soft text-link',
+    expired: 'bg-sunken text-muted ring-1 ring-inset ring-line-strong',
   },
 };
 
@@ -99,10 +102,47 @@ export function refLink(g, id, fallback) {
 }
 
 function statusChip(g, act) {
-  const shown = g.statusShown(act);
-  if (!shown) return '';
+  const v = g.statusView(act);
+  // Legea de aprobare poartă eticheta stării ordonanței, când ordonanța are una afișabilă.
+  const shown = v?.follows ? v.inner : v?.value;
+  if (!shown || !STATUS[shown]) return '';
   const st = STATUS[shown];
   return html`<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${C.chip[st.tone]}">${agree(act, st.label, st.labelF || st.label)}</span>`;
+}
+
+/**
+ * Rândul de stare din antet, sau nimic (contract §3.3–§3.4, v1.6). Abrogarea rămâne exact cum era; suspendat și respins
+ * au doar eticheta, ca până acum.
+ */
+function statusLine(g, act) {
+  const v = g.statusView(act);
+  if (!v) return '';
+  const row = (body) => html`<div><dd class="text-body">${body}</dd></div>`;
+  if (v.follows) {
+    const ord = v.follows;
+    const link = html`<a class="${C.quiet}" href="${actPath(ord)}">${shortCite(ord)}</a>`;
+    return row(v.inner ? html`Urmează ${link}: ${statusPhrase(g, ord, v.inner)}` : html`Urmează ${link}, pe care o aprobă`);
+  }
+  if (v.value === 'abrogat')
+    return html`<div><dd class="text-body">${agree(act, 'Abrogat', 'Abrogată')}${act.status_from ? ` de la ${dateRo(act.status_from)}` : ''}${act.status_by ? html` prin ${refLink(g, act.status_by)}` : ''}</dd></div>`;
+  if (v.value === 'incorporat')
+    return row(html`${agree(act, 'Încorporat', 'Încorporată')} în ${v.into ? html`<a class="${C.quiet}" href="${actPath(v.into)}">${v.into.cite}</a>` : 'actele pe care le modifică'}`);
+  if (v.value === 'ratificat') return row(ratificationPhrase(act.title));
+  if (v.value === 'expirat') return row(`${agree(act, 'Expirat', 'Expirată')} la ${dateRo(act.status_from)} (${budgetKind(act)})`);
+  return '';
+}
+
+/** Ce fel de act de buget a expirat: legea bugetului pe un an sau o rectificare a lui (lege, OUG sau OG). */
+function budgetKind(act) {
+  if (/rectific/i.test(act.title || '') || (act.kind !== 'lege' && /buget/i.test(act.title || ''))) return 'rectificare a bugetului pe un an';
+  return act.kind === 'lege' ? 'lege a bugetului pe un an' : 'act al bugetului pe un an';
+}
+
+/** Starea unui act spusă în urma altuia, cu literă mică: „abrogată de la 1 ianuarie 2025 prin Legea nr. 5/2024”. */
+function statusPhrase(g, a, value) {
+  const st = STATUS[value];
+  const word = agree(a, st.label, st.labelF || st.label).toLowerCase();
+  return html`${word}${a.status_from ? ` de la ${dateRo(a.status_from)}` : ''}${a.status_by ? html` prin ${refLink(g, a.status_by)}` : ''}`;
 }
 
 /** „Modificată de 14 ori în 3 ani, 9 dintre modificări (64%) prin ordonanțe de urgență. Ultima: …” (doar confirmate). */
@@ -390,7 +430,9 @@ function jsonLd(g, act, st) {
   };
   if (act.act_date) o.legislationDate = act.act_date;
   if (act.mo_date) o.datePublished = act.mo_date;
-  if (g.statusShown(act) === 'abrogat') o.legislationLegalForce = 'https://schema.org/NotInForce';
+  // Abrogat, expirat sau o lege de aprobare a unei ordonanțe abrogate: nu mai e în vigoare.
+  const sv = g.statusView(act);
+  if (['abrogat', 'expirat'].includes(sv?.follows ? sv.inner : sv?.value)) o.legislationLegalForce = 'https://schema.org/NotInForce';
   const passed = act.issuers?.[0];
   if (passed) o.legislationPassedBy = { '@type': 'Organization', name: passed };
   if (st?.last_change) o.dateModified = st.last_change;
@@ -440,7 +482,7 @@ function actHeader(g, act, { sub = null } = {}) {
     ${mo ? html`<div><dt class="sr-only">Publicare</dt><dd class="text-body">${mo}</dd></div>` : html`<div><dd class="text-muted">Nu știm în ce Monitor a apărut.</dd></div>`}
     ${act.in_force_from ? html`<div><dt class="sr-only">Intrare în vigoare</dt><dd class="text-body">${agree(act, 'Intrat', 'Intrată')} în vigoare pe ${dateRo(act.in_force_from)}${act.in_force_source === 'rule' ? ' (regula celor 3 zile de la publicare)' : ''}</dd></div>` : ''}
     ${g.contested.acts.has(act.slug) ? html`<div class="sm:col-span-2"><dd class="text-risk-amber-text">Un cititor a semnalat o problemă la acest act; verificăm.</dd></div>` : ''}
-    ${g.statusShown(act) === 'abrogat' ? html`<div><dd class="text-body">${agree(act, 'Abrogat', 'Abrogată')}${act.status_from ? ` de la ${dateRo(act.status_from)}` : ''}${act.status_by ? html` prin ${refLink(g, act.status_by)}` : ''}</dd></div>` : ''}
+    ${statusLine(g, act)}
     ${act.portal_id ? html`<div><dd><a class="${C.quiet}" href="${portalUrl(act.portal_id)}" rel="noopener">Pe Portalul Legislativ</a></dd></div>` : ''}
   </dl>
 </header>`;

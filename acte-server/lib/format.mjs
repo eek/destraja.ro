@@ -63,7 +63,72 @@ export const STATUS = {
   suspendat: { label: 'Suspendat', labelF: 'Suspendată', tone: 'amber' },
   respins: { label: 'Respins', labelF: 'Respinsă', tone: 'red' },
   necunoscut: { label: 'Stare necunoscută', tone: 'muted' },
+  // Contract v1.6: efectul a trecut în actul modificat (nu e abrogat, dar nici un act de sine stătător în vigoare).
+  incorporat: { label: 'Încorporat', labelF: 'Încorporată', tone: 'info' },
+  ratificat: { label: 'Ratificare', tone: 'info' },
+  // Legea de aprobare a unei ordonanțe: pagina arată starea ordonanței (render.mjs), nu o etichetă proprie.
+  urmeaza_ordonanta: { label: 'Urmează ordonanța', tone: 'info' },
+  // Legea bugetului unui an trecut: s-a încheiat cu anul, fără să fi fost abrogată.
+  expirat: { label: 'Expirat', labelF: 'Expirată', tone: 'expired' },
 };
+
+const SHORT_KIND = { oug: 'OUG', og: 'OG', hg: 'HG' };
+/** „OUG nr. 109/2024”, „OG nr. 2/2001”, „HG nr. 1234/2022”; altfel citarea întreagă (sau numele codului). */
+export function shortCite(a) {
+  if (!a) return '';
+  if (SHORT_KIND[a.kind] && a.number_raw && a.year) return `${SHORT_KIND[a.kind]} nr. ${a.number_raw}/${a.year}`;
+  if (a.kind === 'cod' && a.code_name) return a.code_name;
+  return a.cite;
+}
+
+// Ce ratifică o lege, după cuvântul de după verb: genitivul („ratificarea Acordului”) sau, după „aderarea (României) la”,
+// nominativul („la Convenția”) → [articol, substantiv, gen pentru adjectiv; '' = fără adjectiv].
+const INSTRUMENTS = [
+  [/^acordu(?:lui|l)-cadru\b/i, 'un', 'acord-cadru', 'm'],
+  [/^acordu(?:lui|l)\b/i, 'un', 'acord', 'm'],
+  [/^acordurilor\b|^acordurile\b/i, '', 'acorduri', 'p'],
+  [/^conven[țţ]i(?:ei|a)\b/i, 'o', 'convenție', 'f'],
+  [/^conven[țţ]iilor\b|^conven[țţ]iile\b/i, '', 'convenții', 'p'],
+  [/^protocolu(?:lui|l)\b/i, 'un', 'protocol', 'm'],
+  [/^protoc[oa]alelor\b|^protocoalele\b/i, '', 'protocoale', 'p'],
+  [/^tratatu(?:lui|l)\b/i, 'un', 'tratat', 'm'],
+  [/^amendamentu(?:lui|l)\b/i, 'un', 'amendament la un acord internațional', ''],
+  [/^amendamentelor\b|^amendamentele\b/i, '', 'amendamente la un acord internațional', ''],
+  [/^memorandumu(?:lui|l)\b/i, 'un', 'memorandum', 'm'],
+  [/^cartei\b|^carta\b/i, 'o', 'cartă', 'f'],
+  [/^statutu(?:lui|l)\b/i, 'un', 'statut', 'm'],
+  [/^aranjamentu(?:lui|l)\b/i, 'un', 'aranjament', 'm'],
+  [/^contractu(?:lui|l)\b/i, 'un', 'contract', 'm'],
+];
+const KIND_OF_DEAL = /^(de (?:împrumut|imprumut|finan[țţ]are|garan[țţ]ie|grant|credit))\b/i;
+const INTL = { m: 'internațional', f: 'internațională', p: 'internaționale' };
+// Verbul din titlu (contract v1.6: ratificarea, aderarea, acceptarea sau aprobarea unui instrument internațional).
+const VERBS = [
+  [/\bratific[aă]r(?:ea|ii)\s+(.+)$/i, 'Ratifică'],
+  [/\bacceptar(?:ea|ii)\s+(.+)$/i, 'Acceptă'],
+  [/\baderar(?:ea|ii)\s+(?:Rom[âa]niei\s+)?la\s+(.+)$/i, 'Aderarea României la'],
+  [/\baprobar(?:ea|ii)\s+(.+)$/i, 'Aprobă'],
+];
+
+/**
+ * Ce face o lege de ratificare, după titlu: „Ratifică un acord internațional”, „Ratifică o convenție internațională”,
+ * „Ratifică un acord de împrumut”, „Acceptă un amendament la un acord internațional”, „Aderarea României la o convenție
+ * internațională”. Un titlu nerecunoscut dă „Ratifică un acord internațional”.
+ */
+export function ratificationPhrase(title) {
+  for (const [verbRe, verb] of VERBS) {
+    const m = verbRe.exec(title || '');
+    if (!m) continue;
+    const rest = m[1].trim();
+    for (const [re, art, noun, g] of INSTRUMENTS) {
+      if (!re.test(rest)) continue;
+      const deal = KIND_OF_DEAL.exec(rest.replace(re, '').replace(/^[\s,]+/, ''));
+      const tail = deal ? deal[1].toLowerCase().replace('imprumut', 'împrumut') : INTL[g];
+      return `${verb} ${art ? `${art} ` : ''}${noun}${tail ? ` ${tail}` : ''}`;
+    }
+  }
+  return 'Ratifică un acord internațional';
+}
 
 export const FOOTER_NOTE =
   'Copie informativă, după Portalul Legislativ (Ministerul Justiției). Textul oficial este cel publicat în Monitorul Oficial. destrajă.ro nu oferă consultanță juridică.';

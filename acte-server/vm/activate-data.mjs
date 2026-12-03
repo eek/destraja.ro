@@ -15,6 +15,7 @@ import { pathToFileURL } from 'node:url';
 import { schemaProblems, SCHEMA_VERSION } from '../lib/schema.mjs';
 import { runGolden } from '../lib/golden.mjs';
 import { countGate, parseMerges, unresolvedSlugs } from '../lib/gate.mjs';
+import { statusProblems } from '../lib/status.mjs';
 
 const ROOT = process.env.ACTE_ROOT || '/srv/acte';
 const INCOMING = path.join(ROOT, 'incoming');
@@ -299,11 +300,10 @@ function activate(n) {
     }
     const badAlias = db.prepare('SELECT alias FROM act_aliases a WHERE alias IN (SELECT slug FROM acts) LIMIT 1').get();
     if (badAlias) throw new Reject('content', `alias egal cu un slug: ${badAlias.alias}`);
-    const badEnum = db
-      .prepare(`SELECT id, status, text_policy FROM acts WHERE status NOT IN ('in_vigoare','abrogat','suspendat','respins','necunoscut')
-        OR text_policy NOT IN ('show','link_only') LIMIT 1`)
-      .get();
-    if (badEnum) throw new Reject('content', `valoare necunoscută în acts ${badEnum.id}: ${badEnum.status}/${badEnum.text_policy}`);
+    // Stările (contract §3.3–§3.4, v1.6): valorile permise, rândul fiecărei stări noi din tabel, nicio stare nouă peste o
+    // abrogare totală confirmată, legile de aprobare abrogate doar cu ordonanța abrogată (lib/status.mjs).
+    const badStatus = statusProblems(db, 1);
+    if (badStatus.length) throw new Reject('content', badStatus[0]);
     const forma = db.prepare("SELECT a.id FROM acts a JOIN publications p ON p.portal_id = a.id AND p.kind = 'forma' LIMIT 1").get();
     if (forma) throw new Reject('content', `actul ${forma.id} e și formă consolidată (publications.kind = forma)`);
 

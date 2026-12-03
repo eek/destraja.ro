@@ -125,8 +125,13 @@ function statusLine(g, act) {
   }
   if (v.value === 'abrogat')
     return html`<div><dd class="text-body">${agree(act, 'Abrogat', 'Abrogată')}${act.status_from ? ` de la ${dateRo(act.status_from)}` : ''}${act.status_by ? html` prin ${refLink(g, act.status_by)}` : ''}</dd></div>`;
-  if (v.value === 'incorporat')
-    return row(html`${agree(act, 'Încorporat', 'Încorporată')} în ${v.into ? html`<a class="${C.quiet}" href="${actPath(v.into)}">${v.into.cite}</a>` : 'actele pe care le modifică'}`);
+  if (v.value === 'incorporat') {
+    // Dacă actul în care s-a încorporat a fost abrogat sau a expirat, o spunem: așa se vede de ce nici modificarea nu mai
+    // are efect (portalul trece aceste acte ca abrogate odată cu actul de bază, dar textul abrogării nu le numește).
+    const end = v.into ? g.statusView(v.into)?.value : null;
+    const tail = end && ['abrogat', 'expirat', 'suspendat'].includes(end) ? html`, ${statusPhrase(g, v.into, end)}` : '';
+    return row(html`${agree(act, 'Încorporat', 'Încorporată')} în ${v.into ? html`<a class="${C.quiet}" href="${actPath(v.into)}">${v.into.cite}</a>` : 'actele pe care le modifică'}${tail}`);
+  }
   if (v.value === 'ratificat') return row(ratificationPhrase(act.title));
   if (v.value === 'expirat') return row(`${agree(act, 'Expirat', 'Expirată')} la ${dateRo(act.status_from)} (${budgetKind(act)})`);
   return '';

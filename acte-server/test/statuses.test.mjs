@@ -133,6 +133,16 @@ test('incorporat: în actul modificat, sau în actele pe care le modifică; acor
   assert.equal(header({ ...law, status_source: 'title' }).chip, null);
   assert.equal(header({ ...law, status_by: 123456789 }).chip, null);
   assert.equal(actJson(g, { ...law, status_by: 123456789 }).act.status.value, 'necunoscut');
+  // Actul în care s-a încorporat e abrogat: rândul o spune (portalul trece modificările ca abrogate odată cu actul de bază).
+  const orig = g.statusView;
+  g.statusView = (a) => (a?.slug === 'lege-446-2006' ? { value: 'abrogat' } : orig.call(g, a));
+  try {
+    assert.match(header(g.bySlug('lege-5-2026')).line, /^Încorporată în \[Legea nr\. 446\/2006\]\(\/acte\/lege-446-2006\), abrogată/);
+    assert.equal(header(g.bySlug('lege-5-2026')).chip.text, 'Încorporată');
+  } finally {
+    g.statusView = orig;
+  }
+  assert.equal(header(g.bySlug('lege-5-2026')).line, 'Încorporată în [Legea nr. 446/2006](/acte/lege-446-2006)');
 });
 
 test('ratificat: eticheta „Ratificare” și formularea după titlu', () => {

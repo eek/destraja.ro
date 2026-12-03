@@ -307,3 +307,15 @@ test('activare: gen 34, apoi o generație cu stările noi trec; o valoare necuno
   assert.equal(fs.readlinkSync(path.join(root, 'data', 'current')), 'gen-37');
   assert.match(r37.golden, /1 cazuri/);
 });
+
+test('v1.6.1: legea de aprobare a unui decret urmează decretul (status_source decree); o OUG cu sursa decree nu trece', () => {
+  const dec = [...g.db.prepare("SELECT * FROM acts WHERE kind IN ('decret','decret-lege') LIMIT 1").all()][0];
+  const law = g.bySlug('lege-5-2026');
+  assert.ok(dec, 'fixture-ul are un decret');
+  const v = g.statusView({ ...law, status: 'urmeaza_ordonanta', status_source: 'decree', status_by: dec.id });
+  assert.equal(v?.value, 'urmeaza_ordonanta');
+  assert.equal(v.follows.id, dec.id);
+  const oug = [...g.db.prepare("SELECT * FROM acts WHERE kind = 'oug' LIMIT 1").all()][0];
+  assert.equal(g.statusView({ ...law, status: 'urmeaza_ordonanta', status_source: 'decree', status_by: oug.id }), null);
+  assert.equal(g.statusView({ ...law, status: 'urmeaza_ordonanta', status_source: 'ordinance', status_by: dec.id }), null);
+});

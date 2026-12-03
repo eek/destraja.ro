@@ -121,7 +121,7 @@ function statusLine(g, act) {
   if (v.follows) {
     const ord = v.follows;
     const link = html`<a class="${C.quiet}" href="${actPath(ord)}">${shortCite(ord)}</a>`;
-    return row(v.inner ? html`Urmează ${link}: ${statusPhrase(g, ord, v.inner)}` : html`Urmează ${link}, pe care o aprobă`);
+    return row(v.inner ? html`Urmează ${link}: ${statusPhrase(g, ord, v.inner)}` : html`Urmează ${link}, pe care ${['decret', 'decret-lege'].includes(ord.kind) ? 'îl' : 'o'} aprobă`);
   }
   if (v.value === 'abrogat')
     return html`<div><dd class="text-body">${agree(act, 'Abrogat', 'Abrogată')}${act.status_from ? ` de la ${dateRo(act.status_from)}` : ''}${act.status_by ? html` prin ${refLink(g, act.status_by)}` : ''}</dd></div>`;

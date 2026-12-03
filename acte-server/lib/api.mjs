@@ -30,7 +30,7 @@ function resultOf(g, a, match) {
 function statusJson(g, act) {
   const v = g.statusView(act);
   if (!v) return { value: 'necunoscut', source: null, by: null, from: null, confirmed: false };
-  if (v.follows) return { value: 'urmeaza_ordonanta', source: 'ordinance', by: actRef(v.follows), from: act.status_from, confirmed: true, ordinance_status: v.inner || 'necunoscut' };
+  if (v.follows) return { value: 'urmeaza_ordonanta', source: act.status_source === 'decree' ? 'decree' : 'ordinance', by: actRef(v.follows), from: act.status_from, confirmed: true, ordinance_status: v.inner || 'necunoscut' };
   return { value: v.value, source: act.status_source, by: act.status_by ? actRef(g.byId(act.status_by)) : null, from: act.status_from, confirmed: true };
 }
 

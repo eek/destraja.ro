@@ -2,6 +2,9 @@
 // valorile permise și verificarea lor pe meta.sqlite, folosită la activare (vm/activate-data.mjs, pasul 5) și de regula
 // golden `status_values` (lib/golden.mjs).
 
+const APPROVED_ORDINANCE = ['oug', 'og'];
+const APPROVED_DECREE = ['decret', 'decret-lege'];
+
 export const STATUS_VALUES = ['in_vigoare', 'abrogat', 'suspendat', 'respins', 'necunoscut', 'urmeaza_ordonanta', 'incorporat', 'ratificat', 'expirat'];
 export const TEXT_POLICIES = ['show', 'link_only'];
 
@@ -10,7 +13,8 @@ export const TEXT_POLICIES = ['show', 'link_only'];
  * by: 'ordinance' = o OUG/OG care există; 'act' = NULL sau un act care există; 'null' = NULL.
  */
 export const V16 = {
-  urmeaza_ordonanta: { kinds: ['lege'], source: 'ordinance', by: 'ordinance' },
+  // v1.6.1: legea de aprobare urmează o OUG/OG (source 'ordinance') sau un decret/decret-lege (source 'decree').
+  urmeaza_ordonanta: { kinds: ['lege'], source: ['ordinance', 'decree'], by: 'ordinance' },
   incorporat: { kinds: ['lege', 'oug', 'og'], source: 'amended_act', by: 'act' },
   ratificat: { kinds: ['lege'], source: 'title', by: 'null' },
   expirat: { kinds: ['lege', 'oug', 'og'], source: 'budget_year', by: 'null' },
@@ -43,10 +47,11 @@ export function statusProblems(db, limit = 5) {
     const rule = V16[r.status];
     const at = `acts ${r.id} (${r.slug}), ${r.status}`;
     if (!rule.kinds.includes(r.kind)) push(`${at}: tipul ${r.kind} nu poate avea starea (doar ${rule.kinds.join(', ')})`);
-    else if (r.status_source !== rule.source) push(`${at}: status_source = ${r.status_source ?? 'NULL'}, aștept ${rule.source}`);
+    else if (![rule.source].flat().includes(r.status_source)) push(`${at}: status_source = ${r.status_source ?? 'NULL'}, aștept ${[rule.source].flat().join(' sau ')}`);
     else if (rule.by === 'null' && r.status_by != null) push(`${at}: status_by = ${r.status_by}, aștept NULL`);
     else if (rule.by !== 'null' && r.status_by != null && r.by_id == null) push(`${at}: status_by = ${r.status_by} nu există`);
-    else if (rule.by === 'ordinance' && !['oug', 'og'].includes(r.by_kind)) push(`${at}: status_by trebuie să fie o OUG sau OG (am ${r.by_kind ?? 'NULL'})`);
+    else if (rule.by === 'ordinance' && !(r.status_source === 'decree' ? APPROVED_DECREE : APPROVED_ORDINANCE).includes(r.by_kind))
+      push(`${at}: status_by trebuie să fie ${r.status_source === 'decree' ? 'un decret sau decret-lege' : 'o OUG sau OG'} (am ${r.by_kind ?? 'NULL'})`);
     else if (r.status === 'expirat') {
       const m = /^(\d{4})-12-31$/.exec(r.status_from || '');
       if (!m) push(`${at}: status_from = ${r.status_from ?? 'NULL'}, aștept 31 decembrie (AAAA-12-31)`);

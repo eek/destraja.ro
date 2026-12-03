@@ -88,9 +88,11 @@ export class Generation {
    */
   statusView(act) {
     if (!act || this.contested.acts.has(act.slug)) return null;
-    if (act.status_source === 'ordinance' || act.status === 'urmeaza_ordonanta') {
+    if (act.status_source === 'ordinance' || act.status_source === 'decree' || act.status === 'urmeaza_ordonanta') {
       const ord = this.byId(act.status_by);
-      if (!ord || !['oug', 'og'].includes(ord.kind) || ord.status_source === 'ordinance' || ord.status === 'urmeaza_ordonanta') return null;
+      // v1.6.1: o lege de aprobare a unui decret (status_source 'decree') urmează decretul, la fel ca pe o ordonanță.
+      const kinds = act.status_source === 'decree' ? ['decret', 'decret-lege'] : ['oug', 'og'];
+      if (!ord || !kinds.includes(ord.kind) || ord.status_source === 'ordinance' || ord.status_source === 'decree' || ord.status === 'urmeaza_ordonanta') return null;
       return { value: 'urmeaza_ordonanta', follows: ord, inner: this.statusView(ord)?.value ?? null };
     }
     if (act.status === 'incorporat') {

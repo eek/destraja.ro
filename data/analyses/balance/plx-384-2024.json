@@ -1,0 +1,84 @@
+{
+  "slug": "plx-384-2024",
+  "billId": "PL-x 384/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-03T14:30:21.318Z",
+  "inputHash": "3f772d564f6f",
+  "riskScore": 3,
+  "input": {
+    "textChars": 3958,
+    "memoChars": 2348,
+    "baseline": "missing"
+  },
+  "summary": "Un proiect util care deblochează investițiile în drumuri locale și încearcă să prevină spargerea asfaltului nou, dar folosește garanții juridice slabe și are câteva neclarități de redactare.",
+  "good": [
+    {
+      "text": "Deblochează semnarea contractelor „Anghel Saligny” pentru drumurile din interiorul localităților când rețelele de apă și canalizare de pe același traseu sunt finanțate prin PNRR, AFM, CNI sau PODD, evitând blocajele administrative.",
+      "article": "art. unic (art. 5 alin. (1))",
+      "quote": "sunt finanțate în cadrul Programului Operațional Dezvoltare Durabilă, Programului Național de Redresare și Reziliență (PNRR), Administrația Fondului de Mediu sau prin Compania Națională de Investiții.",
+      "weight": 3
+    },
+    {
+      "text": "Împiedică spargerea asfaltului proaspăt turnat, cerând recepția lucrărilor înainte de executarea și decontarea drumului, dar permițând recepția parțială pe tronsoane pentru a nu bloca întregul șantier.",
+      "article": "art. unic (art. 5 alin. (3))",
+      "quote": "decât după emiterea procesului-verbal de recepție la terminarea lucrărilor care poate fi emis și pentru parte/părți din amplasamentul obiectivului de investiții",
+      "weight": 3
+    },
+    {
+      "text": "Cere asumarea scrisă de către operatorul regional sau beneficiar că soluția tehnică a rețelelor de apă și canalizare nu implică intervenții asupra drumului finanțat prin „Anghel Saligny”.",
+      "article": "art. unic (art. 5 alin. (2))",
+      "quote": "beneficiarul va declara pe propria răspundere, sub sancțiunea prevăzută la art.326 din Legea nr.286/2009, cu modificările și completările ulterioare, că soluția tehnică aplicată nu implică intervenții asupra drumului finanțat în cadrul Programului național de investiții „Anghel Saligny”.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "În loc să blocheze direct plata drumului fără dovada recepției rețelelor, legea se bazează doar pe o declarație despre fapte viitoare, greu de sancționat ca fals în declarații dacă promisiunea este încălcată.",
+      "article": "art. unic (art. 5 alin. (3))",
+      "quote": "beneficiarul va declara pe propria răspundere, sub sancțiunea prevăzută la art.326 din Legea nr.286/2009, cu modificările și completările ulterioare, că nu se vor executa și deconta lucrări pentru obiectivele de investiții",
+      "weight": 2
+    },
+    {
+      "text": "Nu precizează explicit că recepția prealabilă vizează rețelele de apă și canalizare și nici că recepția parțială permite lucrări la drum strict pe tronsonul deja recepționat, lăsând loc interpretărilor.",
+      "article": "art. unic (art. 5 alin. (3))",
+      "quote": "decât după emiterea procesului-verbal de recepție la terminarea lucrărilor care poate fi emis și pentru parte/părți din amplasamentul obiectivului de investiții",
+      "weight": 2
+    },
+    {
+      "text": "Deși expunerea de motive vizează și proiectele finanțate prin POIM, textul enumeră doar PODD alături de PNRR, AFM și CNI, riscând să lase pe dinafară proiectele POIM încă nefinalizate sau nefazate.",
+      "article": "art. unic (art. 5 alin. (1) și (2))",
+      "quote": "sunt finanțate în cadrul Programului Operațional Dezvoltare Durabilă, Programului Național de Redresare și Reziliență (PNRR), Administrația Fondului de Mediu sau prin Compania Națională de Investiții.",
+      "weight": 2
+    },
+    {
+      "text": "Legea face trimitere directă la un articol concret dintr-un ordin de ministru, ceea ce o face vulnerabilă la necorelări și blocaje dacă ministerul modifică sau renumerotează ulterior acel ordin.",
+      "article": "art. unic (art. 5 alin. (3))",
+      "quote": "conform prevederilor art.9 alin.(10) din Ordinul ministrului dezvoltării, lucrărilor publice și administrației nr.1333/2021 privind aprobarea Normelor metodologice pentru punerea în aplicare a prevederilor Ordonanței de urgență a Guvernului nr.95/2021",
+      "weight": 1
+    },
+    {
+      "text": "Redactare neglijentă: nu precizează expres că „beneficiarul” pentru PNRR, AFM și CNI este UAT, fraza alin. (2) este ambiguă privind ce proiect e finanțat prin aceste programe, iar la Monitorul Oficial lipsește cifra „I”.",
+      "article": "art. unic (art. 5 alin. (2))",
+      "quote": "sistemele de alimentare cu apă și/sau canalizare ce fac obiectul unor investiții situate pe același amplasament cu obiectivul de investiții finanțate prin Programul Național de Redresare și Reziliență (PNRR), Administrația Fondului de Mediu",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "La art. 5 ar trebui incluse și proiectele POIM nefinalizate, precizat explicit că recepția vizează rețelele de apă/canalizare pe tronsonul vizat și condiționată direct decontarea drumului de depunerea procesului-verbal de recepție, nu doar de o declarație.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

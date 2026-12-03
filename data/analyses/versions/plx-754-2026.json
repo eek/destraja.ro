@@ -1,0 +1,213 @@
+{
+  "slug": "plx-754-2026",
+  "billId": "PL-x 754/2026",
+  "updatedAt": "2026-12-03T13:15:51.509Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L579FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "TollRo: 30 de zile în loc de 72 de ore pentru plata taxei de camion și amânarea plății până la 31 martie 2027",
+      "summaryTlDr": "Textul inițiatorului este, în esență, favorabil transportatorilor: dă mai mult timp de plată și împinge practic sancțiunile după 1 aprilie 2027. Riscul vine din redactare: expunerea de motive promite mult mai mult decât fac articolele. Pe deasupra, forma ajunsă la Cameră (potrivit fișei) conține prevederi noi, cu tarif fix de 500 lei, pe care textul analizat nu le arată.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/50/4/se862.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "TollRo: tichete de rută vândute și de distribuitori, tarif fix redus la 500 lei, 30 de zile pentru plată și protecție la căderea sistemului",
+      "summaryTlDr": "Forma adoptată de Senat e o corecție tehnică favorabilă transportatorilor. Reduce tariful fix punitiv, lungește termenul de plată de la 72 de ore la 30 de zile și interzice înregistrarea ca neplată atunci când sistemul statului cade. Riscurile reale sunt de redactare și de buget: „bilunar” e ambiguu, art. 20¹ lasă neclar cine constată defecțiunea și lipsesc evaluarea financiară și dispozițiile tranzitorii.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Tariful fix pentru traseu neidentificat scade la 500 lei, aplicat o singură dată la 24 de ore",
+      "summary": "Acum tariful fix pentru traseu neidentificat e mai mic și se aplică mai rar. Șoferii sunt protejați la pane ale sistemului mai lungi de 12 ore. Au dispărut termenul unic retroactiv și regimul de control diferit după țara de înmatriculare.",
+      "changes": [
+        {
+          "title": "Tariful fix scade la 500 lei, o dată pe zi",
+          "text": "Art. 19 alin. (5) lit. b) și alin. (6): tariful pentru distanță nedeterminabilă e acum 500 lei și se aplică o singură dată într-un interval de 24 de ore.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 19 alin. (5) lit. b) și alin. (6)",
+          "before": null,
+          "after": "b) 500 lei, în situația în care nu se poate stabili distanța parcursă pe domeniul SETRE România.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Fără penalizare când sistemul TollRo nu funcționează",
+          "text": "Art. 20¹ nou: dacă aplicația, STRR sau camerele nu merg peste 12 ore, vehiculele nu apar ca neplătitoare, iar tariful se stabilește ulterior, fără costuri în plus.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 20¹",
+          "before": null,
+          "after": "vehiculele nu se înregistrează în STRR ca aflate în situație de neplată a TollRo pentru intervalul disfuncționalității, iar TollRo aferent se stabilește ulterior, pe baza datelor disponibile, fără cheltuieli suplimentare în sarcina utilizatorului.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispare controlul diferit după țara de înmatriculare",
+          "text": "Inițial, art. III permitea doar control automat pentru vehiculele din România și UE și doar oprirea pentru cele din afara UE. Prevederea a fost scoasă.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. III (forma inițiatorului)",
+          "before": "(1) În perioada 1 octombrie 2026 – 31 martie 2027, inclusiv, pentru vehiculele înmatriculate în România și alte state membre UE, controlul achitării corespunzătoare a TollRo se efectuează exclusiv prin mijloacele tehnice prevăzute la art. 19 alin. (1) lit. b).",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Distribuitorii agreați pot încasa TollRo prin tichet",
+          "text": "Art. 2 lit. b) și art. 12 alin. (7) lit. b): firme românești agreate de CNAIR pot vinde tichete de rută. Criteriile de agreare sunt lăsate normelor metodologice.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 2 lit. b), art. 12 alin. (7) lit. b)",
+          "before": null,
+          "after": "b) distribuitor - persoană juridică română agreată de CNAIR, în condițiile prevăzute în normele metodologice de aplicare a prezentei legi, precum și CNAIR și subunitățile acesteia, care încasează rovinieta și/sau TollRo achitat prin tichet de rută",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Termenul de 30 de zile nu mai e amânat",
+          "text": "Inițial, termenul de 30 de zile se aplica abia din 1 martie 2027. Acum nu mai există această amânare, deci se aplică odată cu legea.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 19 alin. (14)",
+          "before": "Art. IV. - (1) Prevederile art. I se aplică începând cu data de 1 martie 2027.",
+          "after": "(14) Plata sumelor datorate comunicate prin scrisoarea de informare prevăzută la alin.(7) se efectuează în maximum 30 de zile de la primirea acesteia.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Scos termenul unic de plată 31 martie 2027",
+          "text": "Inițial, art. II fixa 31 martie 2027 ca termen pentru scrisorile deja emise între octombrie 2026 și februarie 2027. Prevederea retroactivă a fost eliminată.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II (forma inițiatorului)",
+          "before": "Art. II. – Termenul de plată menționat în scrisorile de informare prevăzute la alin. (14) art. 19 din Legea nr. 226/2023, cu modificările și completările ulterioare, emise în perioada 1 octombrie 2026 – 28 februarie 2027 inclusiv, este de 31 martie 2027, inclusiv.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Plafonul de 500 lei poate face neidentificarea traseului mai ieftină decât plata",
+            "major": true,
+            "article": "art. 19 alin. (5) lit. b)"
+          },
+          {
+            "text": "Nu se spune cine constată oficial disfuncționalitatea sistemului",
+            "major": true,
+            "article": "art. 20¹"
+          },
+          {
+            "text": "Utilizatorul nu are cum dovedi pana dacă CNAIR nu o publică",
+            "major": true,
+            "article": "art. 20¹"
+          },
+          {
+            "text": "Pentru pane sub 12 ore nu există nicio protecție",
+            "major": true,
+            "article": "art. 20¹"
+          },
+          {
+            "text": "Criteriile de agreare a distribuitorilor sunt lăsate la discreția CNAIR",
+            "major": true,
+            "article": "art. 2 lit. b)"
+          },
+          {
+            "text": "Momentul și dovada primirii scrisorii de informare nu sunt definite",
+            "major": false,
+            "article": "art. 19 alin. (14)"
+          },
+          {
+            "text": "Plata contează la creditarea contului CNAIR, deci întârzierile bancare sunt riscul plătitorului",
+            "major": false,
+            "article": "art. 19 alin. (14)"
+          },
+          {
+            "text": "Vehiculele din afara UE, oprite în trafic, plătesc tot pe loc",
+            "major": false,
+            "article": "art. 19 alin. (21)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Tariful fix scade la 500 lei și se aplică o dată la 24 de ore",
+            "major": true,
+            "article": "art. 19 alin. (5) lit. b) și alin. (6)"
+          },
+          {
+            "text": "Fără neplată și costuri suplimentare la pane ale sistemului peste 12 ore",
+            "major": true,
+            "article": "art. 20¹"
+          },
+          {
+            "text": "Termenul de plată după scrisoarea de informare crește la 30 de zile",
+            "major": false,
+            "article": "art. 19 alin. (14)"
+          },
+          {
+            "text": "CNAIR trebuie să publice de îndată informarea despre disfuncționalitate",
+            "major": false,
+            "article": "art. 20¹"
+          },
+          {
+            "text": "Tichetul de rută poate fi cumpărat și prin distribuitori agreați",
+            "major": false,
+            "article": "art. 12 alin. (7) lit. b)"
+          },
+          {
+            "text": "Facturi emise bilunar sau, la distribuitori, la momentul încasării",
+            "major": false,
+            "article": "art. 17¹"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 24,
+        "removed": 9,
+        "same": 0.04
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "e8150b1507774bdb",
+        "b": "1829fbc204721973",
+        "findings": "97f3ebf73355b72c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-03T13:15:51.509Z"
+    }
+  ]
+}

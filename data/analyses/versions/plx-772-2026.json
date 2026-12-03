@@ -1,0 +1,131 @@
+{
+  "slug": "plx-772-2026",
+  "billId": "PL-x 772/2026",
+  "updatedAt": "2026-12-03T13:21:17.919Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L603FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Cine rănește sau ucide un urs (sau alt animal protejat) care îl atacă nu mai răspunde penal",
+      "summaryTlDr": "Scopul este legitim: omul atacat nu trebuie să ajungă penal pentru că s-a apărat. Textul este însă formulat foarte larg. Nu cere ca atacul să fie actual, nu spune pe cine trebuie să vizeze atacul și nu cere proporționalitate sau lipsa unei alternative. Astfel, poate deveni o portiță pentru uciderea speciilor strict protejate și expune România unui risc de infringement.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/70/2/se882.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Nu mai ești infractor dacă rănești sau omori un animal sălbatic care te atacă",
+      "summaryTlDr": "Scopul e legitim: apărarea vieții în fața unui urs nu trebuie pedepsită. Problema e textul. O singură frază, copiată din Legea 205/2004, nu are nicio condiție: nu cere ca atacul să fie actual, nu cere proporționalitate, nu spune pe cine trebuie să vizeze atacul și nu obligă la raportare. Asta deschide o portiță pentru uciderile „de răzbunare” și expune România la o procedură de infringement pe Directiva Habitate.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat neschimbat fondul: rănirea sau uciderea unui animal care atacă nu e infracțiune",
+      "summary": "Forma adoptată de Senat are același conținut ca forma inițiatorului. A dispărut doar enumerarea cu o singură literă, o corectură de tehnică legislativă. Problemele de fond rămân: lipsesc condiții, limite și obligația de raportare.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Lipsesc condițiile de atac actual, necesitate și proporționalitate a reacției",
+            "major": true,
+            "article": "art. 52¹"
+          },
+          {
+            "text": "Nu se precizează dacă atacul trebuie să vizeze o persoană, animale sau bunuri",
+            "major": true,
+            "article": "art. 52¹"
+          },
+          {
+            "text": "Formula „ca reacție la atacul acestuia” poate acoperi reacții întârziate sau retaliatorii",
+            "major": true,
+            "article": "art. 52¹"
+          },
+          {
+            "text": "Înlocuiește starea de necesitate, care are limite, cu o atipicitate fără limite",
+            "major": true,
+            "article": "art. 52¹"
+          },
+          {
+            "text": "Acțiunea civilă rămâne nesoluționată în penal, iar daunele se cer separat",
+            "major": true,
+            "article": "art. 52¹"
+          },
+          {
+            "text": "Nu există obligație de raportare a incidentului către autoritatea de mediu",
+            "major": true,
+            "article": "art. 52¹"
+          },
+          {
+            "text": "Fără raportare, statul nu poate monitoriza derogările cerute de Directiva 92/43/CEE",
+            "major": true,
+            "article": "art. 52¹"
+          },
+          {
+            "text": "Nu exclude răspunderea contravențională și nu modifică Legea vânătorii nr. 407/2006",
+            "major": true,
+            "article": "art. 52¹"
+          },
+          {
+            "text": "Textul e preluat din legea animalelor domestice, nepotrivit pentru specii strict protejate",
+            "major": false,
+            "article": "art. 52¹"
+          }
+        ],
+        "good": [
+          {
+            "text": "Persoana atacată de un animal sălbatic nu răspunde penal pentru apărare",
+            "major": true,
+            "article": "art. 52¹"
+          },
+          {
+            "text": "A dispărut enumerarea cu o singură literă, deci textul e redactat corect",
+            "major": false,
+            "article": "art. 52¹"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 7,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "030a295514e149b4",
+        "b": "df91fee72008c88a",
+        "findings": "e45dd5595f651906",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-03T13:21:17.919Z"
+    }
+  ]
+}

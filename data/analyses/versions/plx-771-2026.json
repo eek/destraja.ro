@@ -1,0 +1,156 @@
+{
+  "slug": "plx-771-2026",
+  "billId": "PL-x 771/2026",
+  "updatedAt": "2026-12-03T13:18:32.687Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L602FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Ursul ucis ilegal ar costa 500 de euro în loc de 40.000, iar victimele atacurilor ar primi minimum 50.000 de euro",
+      "summaryTlDr": "Proiectul rezolvă o problemă reală: victimele atacurilor de urs primesc acum despăgubiri mici și inegale de la o instanță la alta. Dar ieftinește de 80 de ori braconajul unei specii strict protejate de UE, introduce o exceptare penală fără nicio condiție de proporționalitate și creează cheltuieli bugetare fără să arate de unde vin banii.",
+      "scores": {
+        "agy": 7,
+        "claude": 7,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/70/1/se881.pdf",
+      "source": "cdep.ro",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Minim 50.000 € pentru victimele atacurilor de animale sălbatice, ursul ucis ilegal «costă» 500 € în loc de 40.000 €, iar uciderea animalului care te atacă nu mai e infracțiune",
+      "summaryTlDr": "Proiectul pornește de la o problemă reală, despăgubirile mici și neunitare pentru victime, dar e redactat grosier. Același minim de 50.000 € se dă pentru o rană ușoară și pentru un deces, fără plătitor clar și fără sursă de finanțare. În plus, prețul unui urs braconat scade de 80 de ori, ceea ce deschide un risc serios de infringement UE pentru o specie strict protejată.",
+      "scores": {
+        "agy": 7,
+        "claude": 7,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat fondul: ursul evaluat la 500 €, daune morale minime de 50.000 € pentru victime",
+      "summary": "Acum textul are doar retușuri de formulare: „minimum” în loc de „minim” și art. 45² scris într-o singură frază, fără litera a). Regulile despre despăgubiri, legitima apărare față de animale și valoarea ursului au rămas cele inițiale.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Valoarea ursului scade de la 40.000 la 500 €, braconajul devine ieftin",
+            "major": true,
+            "article": "anexa nr. 2 lit. A pct. 8"
+          },
+          {
+            "text": "Uciderea animalului e permisă fără atac actual, necesitate sau proporționalitate",
+            "major": true,
+            "article": "art. 45²"
+          },
+          {
+            "text": "Nu se precizează atacul asupra cui: persoană, animale domestice sau culturi",
+            "major": true,
+            "article": "art. 45²"
+          },
+          {
+            "text": "Același minim de 50.000 € pentru orice rănire, indiferent de gravitate",
+            "major": true,
+            "article": "art. 13¹ alin. (2)"
+          },
+          {
+            "text": "Nu se precizează cine plătește daunele morale la rănire sau deces",
+            "major": true,
+            "article": "art. 13¹ alin. (2)-(3)"
+          },
+          {
+            "text": "Neclar dacă cei 50.000 € revin fiecărui membru sau familiei",
+            "major": true,
+            "article": "art. 13¹ alin. (3)"
+          },
+          {
+            "text": "Veniturile nete nerealizate pentru familie nu au perioadă de referință",
+            "major": true,
+            "article": "art. 13¹ alin. (3)"
+          },
+          {
+            "text": "Dispare calculul vechi după zile de inactivitate și salariu minim",
+            "major": true,
+            "article": "art. 13¹"
+          },
+          {
+            "text": "Cheltuieli bugetare fără fișă financiară, plafon sau sursă de finanțare",
+            "major": true,
+            "article": "art. 13¹"
+          },
+          {
+            "text": "Nu există studiu de impact privind starea de conservare a ursului",
+            "major": false,
+            "article": "anexa nr. 2 lit. A pct. 8"
+          },
+          {
+            "text": "Nu există procedură, termen de plată sau curs de conversie euro-lei",
+            "major": false,
+            "article": "art. 13¹"
+          }
+        ],
+        "good": [
+          {
+            "text": "Victimele rănite primesc daune morale de cel puțin 50.000 €",
+            "major": true,
+            "article": "art. 13¹ alin. (2)"
+          },
+          {
+            "text": "Statul acoperă spitalizarea, înmormântarea și veniturile pierdute ale victimei",
+            "major": true,
+            "article": "art. 13¹ alin. (1)"
+          },
+          {
+            "text": "Familia victimei decedate primește despăgubiri și daune morale minime",
+            "major": true,
+            "article": "art. 13¹ alin. (3)"
+          },
+          {
+            "text": "Apărarea împotriva atacului unui animal nu mai constituie infracțiune",
+            "major": true,
+            "article": "art. 45²"
+          },
+          {
+            "text": "Art. 45² nu mai are enumerarea cu o singură literă",
+            "major": false,
+            "article": "art. 45²"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 8,
+        "removed": 9,
+        "same": 0.47
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "39ff960f249d0474",
+        "b": "05f55d76b11e16bc",
+        "findings": "a738ccdaf6ebb0d1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-03T13:18:32.687Z"
+    }
+  ]
+}

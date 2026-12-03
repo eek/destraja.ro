@@ -1,0 +1,188 @@
+{
+  "slug": "plx-750-2026",
+  "billId": "PL-x 750/2026",
+  "updatedAt": "2026-12-03T13:10:22.156Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L596FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Încă 200 de milioane de lei pentru ameliorarea genetică a animalelor în 2027",
+      "summaryTlDr": "Este o lege tehnică de suplimentare bugetară, fără obligații, taxe sau sancțiuni noi pentru cetățeni. Riscurile sunt procedurale: proiectul nu are o clauză de notificare către Comisia Europeană pentru majorarea ajutorului de stat, sursa de finanțare e descrisă generic, iar titlul de pe fișa Camerei nu corespunde textului.",
+      "scores": {
+        "agy": 4,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/50/0/se857.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Încă 200 de milioane de lei pentru ameliorarea genetică a animalelor în 2027",
+      "summaryTlDr": "Lege bugetar-tehnică, benignă: suplimentează cu 200 mil. lei o schemă de ajutor de stat deja existentă, ca să nu se oprească registrele genealogice și testele genetice în 2027. Singura problemă reală e o necorelare aritmetică între defalcarea pe specii din art. 20 și cea din Art. II.",
+      "scores": {
+        "agy": 4,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Senatul fixează prin lege 200 mil. lei pentru crescătorii de animale în 2027, cu plăți și în 2028",
+      "summary": "Inițial se majora doar plafonul total al schemei. Acum legea stabilește și suma pentru 2027, împărțită pe specii, cu plăți și în 2028. Banii rămân condiționați de buget, iar repartizarea pe specii nu se potrivește cu plafoanele.",
+      "changes": [
+        {
+          "title": "Suma pentru 2027 este stabilită direct în lege",
+          "text": "Art. II nou fixează pentru 2027 maximum 200.000 mii lei credite de angajament și 170.000 mii lei credite bugetare. Inițial nu exista nicio sumă anuală în lege.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. II",
+          "before": null,
+          "after": "a) 200.000,00 mii lei credite de angajament și 170.000,00 mii lei credite bugetare în 2027, din care:",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Repartizarea pe specii nu se potrivește cu plafoanele",
+          "text": "Art. II dă taurinelor etc. 67.400 mii lei, peste majorarea de 61.881,25 mii lei din art. 20. Dacă plafonul pe specie e epuizat, plățile pot depăși limita legală.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. II",
+          "before": null,
+          "after": "(i) 57.290,00 mii lei pentru speciile taurine, bubaline, porcine și ecvine;",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "O parte din bani se plătește abia în 2028",
+          "text": "Art. II prevede 30.000 mii lei credite bugetare în 2028, după încheierea perioadei schemei. Pentru angajamente din 2027, eșalonarea este normală.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. II",
+          "before": null,
+          "after": "b) 30.000,00 mii lei credite bugetare în 2028, din care:",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Banii depind de bugetul aprobat al ministerului",
+          "text": "Art. II acordă suma doar în limita prevederilor bugetare ale MADR, ca maximum, deci plata nu este garantată.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. II",
+          "before": null,
+          "after": "se asigură de la bugetul de stat în limita prevederilor bugetare aprobate Ministerului Agriculturii și Dezvoltării Rurale și este de maximum:",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Excepție de la regula obișnuită de alocare anuală",
+          "text": "Art. II derogă de la art. 21 alin. (3) din OUG 61/2023: suma anuală nu mai urmează procedura obișnuită, ci este fixată prin lege.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II",
+          "before": null,
+          "after": "Prin excepție de la prevederile art.21 alin. (3) din Ordonanța de urgență a Guvernului nr. 61/2023",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Titlul legii corespunde acum conținutului",
+          "text": "Titlul include acum aprobarea sumei pentru 2027. Astfel dispare neconcordanța dintre fișa proiectului și textul inițiatorului.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": null,
+          "before": "LEGE pentru modificarea art. 20 din Ordonanța de urgență a Guvernului nr. 61/2023 privind instituirea unei scheme de ajutor de stat în sectorul creșterii animalelor Parlamentul României adoptă prezenta lege.",
+          "after": "precum și pentru aprobarea sumei alocate schemei de ajutor de stat în sectorul creșterii animalelor pentru anul 2027",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Suma pe 2027 pentru taurine poate depăși plafonul pe specie cu 5.518,75 mii lei",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Finanțarea nu este garantată, depinde de bugetul MADR pe 2027",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Majorarea de circa 35,6% poate necesita notificare la Comisia Europeană",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Nu reiese existența fișei financiare și a punctului de vedere al Guvernului",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Plăți în 2028, după încheierea perioadei schemei 2023-2027",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "good": [
+          {
+            "text": "Plafonul total crește cu 200.000 mii lei, iar sumele pe specii se adună corect",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Suma pentru 2027 este fixată explicit prin lege, defalcată pe specii",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Credite de angajament și bugetare eșalonate realist între 2027 și 2028",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Titlul legii corespunde acum conținutului",
+            "major": false,
+            "article": null
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 7,
+        "removed": 3,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "24f9d5d55fb949a0",
+        "b": "312a8232c00bfeaf",
+        "findings": "60e4a81cc9e2e8e0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-03T13:10:22.156Z"
+    }
+  ]
+}

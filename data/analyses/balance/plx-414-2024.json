@@ -1,0 +1,72 @@
+{
+  "slug": "plx-414-2024",
+  "billId": "PL-x 414/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-03T14:29:44.735Z",
+  "inputHash": "97e594ccebf2",
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 1193,
+    "memoChars": 9018,
+    "baseline": "missing"
+  },
+  "summary": "O măsură echitabilă pentru cei cu venituri mixte, dar redactată incomplet și fără corelările necesare pentru aplicare.",
+  "good": [
+    {
+      "text": "Permite persoanelor care au atât salariu sau șomaj, cât și alte venituri să se asigure voluntar pentru concedii medicale și de maternitate, reparând inechitatea prin care erau asigurate doar la salariul mai mic.",
+      "article": "art. unic",
+      "quote": "persoanele fizice, altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1), pe bază de contract de asigurare pentru concedii și indemnizații de asigurări sociale de sănătate.",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează asigurarea ca opțiune voluntară pe bază de contract și îi exclude în continuare pe cei cu doar salarii sau șomaj, evitând dublarea asigurării pentru aceleași venituri salariale.",
+      "article": "art. unic",
+      "quote": "altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1), pe bază de contract de asigurare pentru concedii și indemnizații",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Modifică doar un alineat și nu corelează restul ordonanței: rămâne neclar cum se calculează cumulul indemnizațiilor, plafoanele, stagiul minim și plata concediilor între salariu și contractul voluntar.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Formularea «altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1)» nu definește în lege ce alte venituri dau dreptul la contract, lăsând loc interpretărilor diferite la casele de sănătate.",
+      "article": "art. unic",
+      "quote": "persoanele fizice, altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1), pe bază de contract de asigurare",
+      "weight": 2
+    },
+    {
+      "text": "Lipsește estimarea impactului asupra bugetului sănătății, deși extinderea asigurării voluntare poate atrage mai ales persoane care anticipează concedii lungi sau de maternitate, crescând cheltuielile fondului.",
+      "article": "proiect în ansamblu",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Nu prevede un termen pentru actualizarea normelor metodologice și a contractelor-tip și are o eroare minoră de redactare la citarea Monitorului Oficial («Partea 1» în loc de «Partea I»).",
+      "article": "art. unic",
+      "quote": "publicată în Monitorul Oficial al României, Partea 1, nr.1074 din 29 noiembrie 2005, cu modificările și completările ulterioare",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Definirea expresă a veniturilor eligibile și completarea legii cu reguli clare pentru cumulul indemnizațiilor, plafoane, stagiul minim și termenul de actualizare a normelor.",
+    "removes": [
+      0,
+      1,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

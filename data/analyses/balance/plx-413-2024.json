@@ -1,0 +1,71 @@
+{
+  "slug": "plx-413-2024",
+  "billId": "PL-x 413/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-03T14:29:45.054Z",
+  "inputHash": "186f17ee3da6",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1017,
+    "memoChars": 2375,
+    "baseline": "missing"
+  },
+  "summary": "Scop bun de integritate pentru Academia Română, dar formularea depășită și lipsa procedurii îl pot bloca în practică.",
+  "good": [
+    {
+      "text": "Impune criterii de integritate la Academia Română doar pe baza unor hotărâri judecătorești definitive, evitând excluderile arbitrare din simple suspiciuni sau acuzații publice.",
+      "article": "art. unic",
+      "quote": "Nu pot fi membri ai Academiei Române cetățenii pentru care există o hotărâre judecătorească rămasă definitivă, prin care se constată că au fost lucrători sau colaboratori ai Securității",
+      "weight": 3
+    },
+    {
+      "text": "Înlătură interdicția penală odată cu reabilitarea și nu îi blochează pe cei condamnați doar la amendă, evitând o sancțiune pe viață disproporționată.",
+      "article": "art. unic",
+      "quote": "condamnare la pedeapsa privativă de libertate, cu excepția situației în care a intervenit reabilitarea de drept sau reabilitarea judecătorească.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Cere cumulativ constatarea „activităților de poliție politică”, formulare abandonată de instanțe după 2008; riscă să facă legea inaplicabilă față de hotărârile mai noi privind Securitatea.",
+      "article": "art. unic",
+      "quote": "prin care se constată că au fost lucrători sau colaboratori ai Securității și au desfășurat activități de poliție politică",
+      "weight": 3
+    },
+    {
+      "text": "Nu stabilește dacă sunt excluși și membrii actuali și nu prevede nicio procedură: cine verifică, cine decide excluderea, în ce termen și ce cale de atac există.",
+      "article": "art. unic",
+      "quote": "Nu pot fi membri ai Academiei Române cetățenii pentru care există o hotărâre judecătorească rămasă definitivă",
+      "weight": 3
+    },
+    {
+      "text": "Interdicția penală vizează orice pedeapsă cu închisoarea, fără să distingă între fapte cu intenție și cele din culpă (cum ar fi un accident rutier cu suspendare).",
+      "article": "art. unic",
+      "quote": "și nici cetățenii pentru care există o hotărâre judecătorească rămasă definitivă de condamnare la pedeapsa privativă de libertate",
+      "weight": 2
+    },
+    {
+      "text": "Erori de redactare: textul anunță alineatul „(2)”, dar îl numerotează „(2')”, și folosește vag termenul „cetățenii”, fără să lămurească situația membrilor străini.",
+      "article": "art. unic",
+      "quote": "La art.6 din Legea nr.752/2001 privind organizarea și funcționarea Academiei Române se adaugă un nou alineat, (2), care va avea următorul cuprins:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Eliminarea cerinței depășite privind „poliția politică” și introducerea unei proceduri clare de verificare, excludere și aplicare în timp ar face legea funcțională.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "plx-420-2024",
+  "billId": "Pl-x 420/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-03T14:28:44.782Z",
+  "inputHash": "613ab24a1dce",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 2147,
+    "memoChars": 3125,
+    "baseline": "missing"
+  },
+  "summary": "Scop util pentru televiziunile regionale pe satelit, dar stricat de erori grave de redactare și de un prag de minimum 25% fără limită.",
+  "good": [
+    {
+      "text": "Elimină blocajul legat de licențele TV pentru retransmisia prin satelit a posturilor regionale și locale, ceea ce poate aduce știri locale și abonaților de la sate.",
+      "article": "art. I",
+      "quote": "Nu constituie o încălcare a licențelor TV deținute de radiodifuzori, retransmiterea pe teritoriul României, prin spectrul radio (DTH), a programelor regionale ale Societății Române de Televiziune și respectiv a programelor regionale/locale aferente județelor în care se asigură retransmisia.",
+      "weight": 2
+    },
+    {
+      "text": "Cere ca audiența anuală pentru lista de canale obligatorii să fie măsurată pe 12 luni neîntrerupte, făcând departajarea posturilor mai previzibilă.",
+      "article": "art. I",
+      "quote": "Criteriul de departajare pentru radiodifuzorii privați este ordinea descrescătoare a indicelui anual de audiență ce se va calcula pe baza măsurării audienței realizată în decursul unei perioade neîntrerupte de 12 luni.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Impune operatorilor o cotă de minimum 25% de posturi private obligatorii, fără plafon maxim și fără explicații, ceea ce poate forța mărirea grilei sau crea o obligație imposibilă dacă nu există destule canale eligibile.",
+      "article": "art. I",
+      "quote": "alte servicii de programe, libere la retransmisie și fără condiționări tehnice sau financiare, ale radiodifuzorilor privați, aflați sub jurisdicția României, într-o proporție de minimum 25% din numărul total de servicii de programe distribuite prin rețeaua respectivă",
+      "weight": 3
+    },
+    {
+      "text": "Modifică și dispune republicarea «Legii audiovizualului nr. 54/2002» în loc de nr. 504/2002, iar articolul 82 este numerotat greșit «Art. 84», astfel că textul vizează o lege și un articol greșit.",
+      "article": "art. I și art. II",
+      "quote": "Alineatul (1) al articolului 82 din Legea audiovizualului nr.54/2002, publicată în Monitorul Oficial al României, Partea 1, nr. 534 din 22 iulie 2002, cu modificările și completările ulterioare, se modifică și va avea următorul cuprins: “Art.84 — (1)",
+      "weight": 3
+    },
+    {
+      "text": "Spune doar că retransmisia pe satelit nu încalcă licențele TV, fără să clarifice dacă operatorii sunt obligați s-o facă, ce posturi județene intră la acoperire națională și dacă se pun în cota de 25%.",
+      "article": "art. I",
+      "quote": "Nu constituie o încălcare a licențelor TV deținute de radiodifuzori, retransmiterea pe teritoriul României, prin spectrul radio (DTH), a programelor regionale ale Societății Române de Televiziune și respectiv a programelor regionale/locale aferente județelor în care se asigură retransmisia.",
+      "weight": 2
+    },
+    {
+      "text": "Excepția vizează doar licențele TV, nu și drepturile teritoriale de autor ale emisiunilor locale, și ignoră costurile mari de capacitate dacă operatorii pe satelit ar trebui să preia posturi din toate județele.",
+      "article": "art. I",
+      "quote": "retransmiterea pe teritoriul României, prin spectrul radio (DTH), a programelor regionale ale Societății Române de Televiziune și respectiv a programelor regionale/locale aferente județelor în care se asigură retransmisia.",
+      "weight": 2
+    },
+    {
+      "text": "Cerința de 12 luni neîntrerupte de măsurare poate bloca accesul posturilor TV noi pe lista obligatorie, avantajând televiziunile vechi, și nu stabilește cine măsoară audiența sau pe ce interval.",
+      "article": "art. I",
+      "quote": "indicelui anual de audiență ce se va calcula pe baza măsurării audienței realizată în decursul unei perioade neîntrerupte de 12 luni.",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Corectarea numărului legii (504/2002) și al articolului (82), alături de înlocuirea pragului nelimitat de minimum 25% cu o limită clară, ar elimina defectele majore ale proiectului.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2.8
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

@@ -28,6 +28,21 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-05',
+    items: [
+      {
+        kind: 'nou',
+        title: 'Paginile actelor spun și ce s-a întâmplat cu legile care nu se abrogă niciodată',
+        text: 'Multe legi nu sunt abrogate niciodată, dar nici nu mai trăiesc singure, așa că până acum paginile lor nu spuneau nimic despre starea lor. De acum spun. O lege care aprobă o ordonanță a Guvernului urmează ordonanța: pagina ei arată „Urmează OUG nr. …”, cu legătura spre ordonanță și cu starea acesteia; la fel legile de dinainte de 1990 care aprobă un decret, de exemplu abrogată, de la ce dată și prin ce act. O lege care doar modifică alte legi e „Încorporată”: schimbările ei au intrat în textul legii modificate, unde le găsești, iar pagina spune în ce lege sau că sunt în actele pe care le modifică. O lege de ratificare are eticheta „Ratificare” și spune ce ratifică, de exemplu un acord internațional sau o convenție. Legea bugetului unui an trecut e „Expirată” la 31 decembrie a acelui an, pentru că bugetul ține doar un an. Abrogarea confirmată are întâietate: o lege abrogată rămâne „Abrogată”. Ca la abrogări, arătăm starea unei ordonanțe doar când abrogarea ei e confirmată din două surse.',
+        link: { href: '/acte', label: 'Caută un act' },
+        shot: {
+          id: '2026-12-03-acte-stari',
+          alt: 'Pagina Legii nr. 5/2026 pentru modificarea și completarea Legii nr. 446/2006 privind pregătirea populației pentru apărare: eticheta „Încorporată” sus, iar sub titlu, lângă data publicării, rândul „Încorporată în Legea nr. 446/2006”, cu legătura spre lege.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-11-30',
     items: [
       {

@@ -80,7 +80,7 @@ export function withNewStatuses(ctx) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { buildFixture } = await import('../tools/build-fixture.mjs');
   const i = process.argv.indexOf('--out');
-  const out = path.resolve(i > 0 ? process.argv[i + 1] : path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '.fixture-statuses'));
+  const out = path.resolve(i > 0 ? process.argv[i + 1] : path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '.fixture', 'statuses'));
   const r = buildFixture({ outDir: out, generation: 35, synthetic: false, mutate: withNewStatuses });
   console.log(r.dataDir);
 }

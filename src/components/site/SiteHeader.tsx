@@ -17,6 +17,7 @@ import {
   Menu,
   Newspaper,
   Plug,
+  ScrollText,
   Search,
   UsersRound,
   X,
@@ -40,6 +41,7 @@ const GROUPS: NavGroup[] = [
     items: [
       { href: '/senat', label: 'Senat', desc: 'Proiecte în consultare publică', icon: Landmark, match: starts('/senat', '/legi') },
       { href: '/camera', label: 'Camera', desc: 'Unde au ajuns proiectele la deputați', icon: Building2, match: starts('/camera') },
+      { href: '/ordonante', label: 'Ordonanțe de urgență', desc: 'Ce decide Guvernul, în vigoare din prima zi', icon: ScrollText, match: starts('/ordonante') },
       { href: '/agenda', label: 'Agenda', desc: 'Ședințele comisiilor și ale plenului', icon: CalendarDays, match: starts('/agenda') },
       { href: '/parlamentari', label: 'Parlamentari', desc: 'Ce a propus fiecare senator și deputat', icon: UsersRound, match: starts('/parlamentari') },
       { href: '/uitate', label: 'Proiecte uitate', desc: 'Cât așteaptă proiectele la Cameră', icon: Hourglass, match: starts('/uitate') },

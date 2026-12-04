@@ -72,6 +72,7 @@
 //   --skip-positions  fără căutarea pozițiilor organizațiilor
 //   --skip-mps    fără datele de contact ale parlamentarilor
 //   --skip-pairwise  fără comparația pe perechi, chiar dacă există .cache/pairwise-on
+//   --skip-oug-backfill  fără recuperarea ordonanțelor vechi (cele noi se analizează oricum)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -473,6 +474,14 @@ async function main() {
       }
     }
 
+    // Ordonanțele de urgență publicate de la ultima verificare (scripts/straja-oug.mjs): lista portalului pe ultimele
+    // zile, prima pagină a Monitorului Oficial și notele de fundamentare de pe gov.ro, cu textul fiecărei ordonanțe noi.
+    // Câteva cereri; analiza lor vine după analizele Senatului, în aceeași zi.
+    const ougDetect = await step('Ordonanțe: cele noi', 'node', ['scripts/straja-oug.mjs', '--detect'], { timeoutMs: 900_000 });
+    const ougNew = ougDetect.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
+    if (!ougDetect.ok) fail('ordonanțele noi n-au fost căutate (legislatie.just.ro)');
+    else if (ougNew && ougNew !== 'niciuna') summary.push(`ordonanțe noi: ${ougNew}`);
+
     // Textele documentelor noi ale proiectelor recitite (straja-sync --texte): recitirile de mai sus aduc doar fișele și
     // PDF-urile, iar MinerU (~7 s pe pagină) le citește aici, cu bugetul lui: după 45 de minute de lucru nu mai începe alt
     // proiect, iar ce rămâne vine mâine, primul. Pe 26 noiembrie MinerU a ținut 31 din cele 45 de minute ale pasului
@@ -522,6 +531,10 @@ async function main() {
     // zi, cele mai riscante întâi, publicate doar cu toate trei modelele; până atunci pagina spune că se actualizează.
     const staleAnalyses = await step('Analize învechite', 'node', ['scripts/straja-council.mjs', '--stale', '--max=3'], { timeoutMs: 7_200_000 });
     if (!staleAnalyses.ok) fail(staleAnalyses.code === 3 && !staleAnalyses.timedOut ? 'reanalizele așteaptă: un model e la limita de utilizare' : 'reanalizele analizelor învechite au eșuat');
+    // Ordonanțele publicate în ultimele două săptămâni și încă neanalizate: toate, azi, înaintea recuperării celor vechi
+    // (care vine după publicare). Ca la Cameră, un model la limită nu oprește analiza: pleacă cu celelalte două.
+    const ougCouncil = await step('Ordonanțe: analize noi', 'node', ['scripts/straja-council.mjs', '--oug', '--new'], { timeoutMs: 7_200_000 });
+    if (!ougCouncil.ok) fail('analizele ordonanțelor noi au eșuat');
 
     // La o cerere pe minut (cdep.ro, 5 noiembrie), legătura cu Camera are nevoie de 20–40 de minute: listele și fișele
     // proiectelor de la Senat ajunse acolo. Cu 15 minute era oprită înainte să termine (5 și 6 noiembrie).
@@ -676,7 +689,7 @@ async function main() {
       .filter(([f, t]) => analysesBefore[f] !== t)
       .map(([f]) => f.replace(/\.json$/, ''))
       // Proiectele de la Cameră n-au memoriu pentru formularul Senatului.
-      .filter((slug) => !slug.startsWith('plx-'));
+      .filter((slug) => !slug.startsWith('plx-') && !slug.startsWith('oug-'));
     // Și memoriile învechite (altă analiză decât cea din care sunt făcute, lib/fresh.mjs): se fac din date, fără modele.
     const docs = [...new Set([...changed, ...freshQueue('docx', 500)])];
     if (docs.length) await step('Memorii .docx', 'node', ['scripts/straja-docx.mjs', ...docs]);
@@ -768,6 +781,19 @@ async function main() {
         if (sync.ok) await sendDigest(anunt, summary, fail);
         else fail('alertele n-au plecat: lista Senatului n-a fost citită azi');
       }
+    }
+
+    // Ordonanțele vechi, de la cea mai nouă spre cea mai veche, după publicare, ca să nu întârzie site-ul: întâi starea din
+    // biblioteca actelor (doar când s-a schimbat generația ei), apoi textul și nota pentru următoarele BACKFILL_PER_DAY
+    // (scripts/lib/oug.mjs) și analiza lor. Ce se termină azi apare mâine. La limita unui model recuperarea se oprește
+    // (cod 3), ca să nu consume cota celorlalte pe analize cu un model lipsă; analizele noi de mâine dimineață au loc.
+    if (!args.has('--skip-oug-backfill')) {
+      const ougStatus = await step('Ordonanțe: starea din biblioteca actelor', 'node', ['scripts/straja-oug.mjs', '--status', '--max=600'], { timeoutMs: 1_200_000 });
+      if (!ougStatus.ok) fail('starea ordonanțelor a rămas de ieri');
+      const ougTexts = await step('Ordonanțe: textele de recuperat', 'node', ['scripts/straja-oug.mjs', '--texts'], { timeoutMs: 900_000 });
+      if (!ougTexts.ok) fail('textele ordonanțelor de recuperat n-au venit');
+      const ougBackfill = await step('Ordonanțe: recuperare', 'node', ['scripts/straja-council.mjs', '--oug', '--backfill'], { timeoutMs: 7_200_000 });
+      if (!ougBackfill.ok) fail(ougBackfill.code === 3 && !ougBackfill.timedOut ? 'recuperarea ordonanțelor așteaptă: un model e la limita de utilizare' : 'recuperarea ordonanțelor a eșuat');
     }
 
     // Căutarea pe web cu cele trei modele, lunea, după publicare: ține cât îi trebuie fără să întârzie site-ul, iar ce

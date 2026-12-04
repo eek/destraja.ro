@@ -1,0 +1,116 @@
+{
+  "slug": "plx-58-2025",
+  "billId": "PL-x 58/2025",
+  "updatedAt": "2026-12-04T09:06:34.602Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L004FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Cine verifică și amendează companiile aeriene, aeroporturile și furnizorii de kerosen în noile reguli UE privind combustibilul verde de aviație",
+      "summaryTlDr": "Este o lege tehnică, de punere în aplicare a unui regulament UE care se aplica deja direct, și stabilește în principal cine controlează și cine sancționează. Amenzile foarte mari sunt impuse de Bruxelles, nu inventate la București. Problemele reale sunt câteva zone de arbitrar: suspendarea dreptului de operare, competența paralelă «și/sau» a Ministerului Energiei și a Autorității Vamale, și metodologii de calcul lăsate în acte infralegale.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/50/8/se31.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Cine verifică și cine amendează companiile aeriene și furnizorii de kerosen care nu folosesc combustibil «verde» cerut de UE",
+      "summaryTlDr": "Este o ordonanță tehnică și necesară: numește autoritățile și stabilește amenzile pentru un regulament UE care se aplică oricum direct. Problema reală este de redactare: formula amenzilor de la art. 11 alin. (1) lit. b) și d) e scrisă invers. La asta se adaugă o sancțiune complementară severă, aplicată fără criterii, pentru întârzierea raportării.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit OUG 151/2024 fără modificări; s-au schimbat doar formulări de tehnică legislativă",
+      "summary": "Senatul a aprobat ordonanța ReFuelEU tacit, în forma inițială. Acum legea precizează doar data și Monitorul Oficial în care a fost publicată ordonanța. Regulile, amenzile și sancțiunile rămân aceleași, deci riscul pentru firme nu se schimbă.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Formula amenzii la SAF dă rezultat negativ, inconsecvent cu litera c)",
+            "major": true,
+            "article": "art. 11 alin. (1) lit. b) și d)"
+          },
+          {
+            "text": "Suspendarea operării pentru raportare întârziată, fără criterii, avertisment sau durată maximă",
+            "major": true,
+            "article": "art. 11 alin. (4)"
+          },
+          {
+            "text": "Plata a jumătate din minim e exclusă și la amenzile fixe pentru raportare",
+            "major": true,
+            "article": "art. 13 alin. (5)"
+          },
+          {
+            "text": "Amenzile, peste plafoanele OG 2/2001, pot ajunge la milioane de lei",
+            "major": true,
+            "article": "art. 11 alin. (1)"
+          },
+          {
+            "text": "Metodologia prețurilor lipsește inițial, iar amenzile nu pot fi calculate concret",
+            "major": false,
+            "article": "art. 13 alin. (2)-(4)"
+          },
+          {
+            "text": "Formula „și/sau” Minister–Vamă permite suprapuneri de competență și controale duble",
+            "major": false,
+            "article": "art. 13 alin. (1) lit. b)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Amenzile reproduc minimul cerut de Regulamentul UE, fără agravare națională",
+            "major": true,
+            "article": "art. 11 alin. (1)"
+          },
+          {
+            "text": "Competențele sunt repartizate logic: AACR pentru operatori și aeroporturi, ME pentru furnizori",
+            "major": false,
+            "article": "art. 2"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 3,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "faabbfda6c2f2572",
+        "b": "23783d0c45894779",
+        "findings": "e11391a50ae3ec22",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-04T09:06:34.602Z"
+    }
+  ]
+}

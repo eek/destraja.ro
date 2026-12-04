@@ -1,0 +1,141 @@
+{
+  "slug": "plx-106-2025",
+  "billId": "PL-x 106/2025",
+  "updatedAt": "2026-12-04T18:09:23.630Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L054FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.3,
+      "riskLevel": "yellow",
+      "plainTitle": "1,19 miliarde lei din banii pe CO2 pentru rețelele de gaze ale primăriilor, plus pensionarea forțată a contractualilor din sectorul public",
+      "summaryTlDr": "Partea despre gaze e un salvamar bugetar pentru 18 proiecte ale primăriilor, refuzate de Comisia Europeană pe motiv climatic. Problema reală e ascunsă la Art. IV: o măsură de dreptul muncii fără nicio legătură cu titlul și fără nicio justificare de urgență în preambul.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/100/00/6/se103.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "1,19 miliarde lei din banii pe certificatele de CO2 merg la rețele de gaze. În aceeași ordonanță, angajații contractuali la stat care primesc decizia de pensie își pierd automat postul",
+      "summaryTlDr": "Partea despre gaze e un salvamar bugetar previzibil pentru proiecte POIM rămase fără finanțare UE, cu termene care nu se leagă între ele. Problema serioasă e strecurată la final: art. IV stinge prin ordonanță de urgență contractele de muncă ale bugetarilor pensionabili, fără nicio motivare a urgenței și fără perioadă de tranziție.",
+      "scores": {
+        "agy": 8,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit OUG 9/2025 fără modificări; pensionarea forțată și banii ETS pentru gaze rămân",
+      "summary": "Senatul nu a schimbat nimic de fond: ordonanța a fost considerată adoptată tacit, în forma inițială. Rămân toate problemele: încetarea contractelor la pensionare fără perioadă de tranziție și 1,186 mld. lei din fondurile climatice dați pentru rețele de gaze.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Contractul de muncă bugetar încetează la pensionare, chiar dacă pensia e suspendată",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "Măsura de încetare se aplică imediat contractelor în curs, fără regim tranzitoriu",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "1,186 mld. lei din venituri ETS climatice redirecționați spre rețele de gaz fosil",
+            "major": true,
+            "article": "art. I alin. (2), art. II pct. 1"
+          },
+          {
+            "text": "Eligibilitate până la 31.12.2026, dar proiectele fără raport final până la 31.12.2025 devin nefuncționale",
+            "major": true,
+            "article": "art. I alin. (4)-(5)"
+          },
+          {
+            "text": "Destinația tranșei din 2026, de 383,6 mil. lei, e incertă",
+            "major": true,
+            "article": "art. I alin. (4)-(5)"
+          },
+          {
+            "text": "Suma crește cu circa 48% față de HG 1261/2024, iar lista proiectelor nu e verificabilă",
+            "major": true,
+            "article": "art. I alin. (2)"
+          },
+          {
+            "text": "Urgența nu e motivată pentru pensionare (art. IV) și subprefecți (art. V)",
+            "major": false,
+            "article": "art. IV, art. V"
+          },
+          {
+            "text": "Măsura privind pensionarea nu apare în titlul ordonanței",
+            "major": false,
+            "article": "art. IV"
+          },
+          {
+            "text": "Termenul de 31.12.2025 pentru rapoartele finale a expirat deja",
+            "major": false,
+            "article": "art. I alin. (5)"
+          },
+          {
+            "text": "Adoptare tacită în Senat, fără dezbatere și fără amendamente",
+            "major": false,
+            "article": "articol unic"
+          }
+        ],
+        "good": [
+          {
+            "text": "Finanțarea proiectelor de extindere și modernizare a rețelelor de gaze continuă",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Sumele și tranșele anuale (2025 și 2026) sunt stabilite explicit",
+            "major": false,
+            "article": "art. I alin. (2)"
+          },
+          {
+            "text": "Legea de aprobare precizează data ordonanței și Monitorul Oficial în care a apărut",
+            "major": false,
+            "article": "articol unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "c977b394691a44a1",
+        "b": "5c5bddc1c2d180f2",
+        "findings": "d226cda8a3b744aa",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-04T18:09:23.630Z"
+    }
+  ]
+}

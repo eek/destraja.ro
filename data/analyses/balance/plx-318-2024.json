@@ -1,0 +1,89 @@
+{
+  "slug": "plx-318-2024",
+  "billId": "PL-x 318/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T09:46:21.059Z",
+  "inputHash": "b0dc065cc633",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 10148,
+    "memoChars": 35929,
+    "baseline": {
+      "file": "data/baseline/plx-318-2024.json",
+      "key": "30a28c1d14b340f1",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop bun de finanțare a sportului, folosit ca vehicul pentru un cec în alb la Loterie și scăderea transparenței bugetare la companii de stat.",
+  "good": [
+    {
+      "text": "Creează o sursă voluntară și plafonată de finanțare pentru participarea României la Jocurile Olimpice Paris 2024: o singură serie de 1.000.000 de lozuri „Team România”, din care 30% din încasări merg la COSR, fără taxe noi.",
+      "article": "art. 1 și art. II",
+      "quote": "Se aprobă lansarea de către Compania Națională Loteria Română S.A. a unei singure serii de loz",
+      "weight": 2
+    },
+    {
+      "text": "Obligă COSR să folosească banii încasați din lozuri exclusiv pentru participarea echipelor naționale la Jocurile Olimpice de vară Paris 2024, blocând redirecționarea lor spre alte cheltuieli curente.",
+      "article": "art. II",
+      "quote": "un procent de 30% din sumele încasate din vânzarea lozurilor se constituie ca venit al Comitetului Olimpic și Sportiv Român ce se utilizează exclusiv în scopul prevăzut la art. 1 alin. (1).",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Introduce o clauză permanentă și vagă prin care Guvernul poate impune prin simplu memorandum, act intern nepublicat, orice măsuri cu impact asupra bugetului Loteriei Române, invocând interesul național sau de securitate.",
+      "article": "art. IV alin. (2)",
+      "quote": "Orice alte măsuri luate în considerarea unui interes public național sau interes esențial de securitate, cu impact asupra bugetului de venituri și cheltuieli al Companiei Naționale Loteria Română S.A., se aprobă în prealabil de Guvern, prin memorandum",
+      "weight": 3
+    },
+    {
+      "text": "Scoate de sub aprobarea publică prin hotărâre de Guvern bugetele companiilor cu statul acționar majoritar direct care sunt filiale ale altor companii de stat, trecându-le la ordin comun al miniștrilor și reducând transparența.",
+      "article": "art. V",
+      "quote": "prin ordin comun al ordonatorului principal de credite, al ministrului finanțelor și al ministrului muncii și solidarității sociale",
+      "lawQuote": "prin hotărâre a Guvernului sau prin hotărâre a consiliului local, județean, respectiv a Consiliului General al Municipiului București, după caz, inițiată de ordonatorii principali de credite",
+      "weight": 2
+    },
+    {
+      "text": "Permite reprezentanților ministerului în AGA să dea dispoziții obligatorii membrilor executivi și neexecutivi ai consiliului de administrație al Loteriei, slăbind autonomia managerială cerută de regulile guvernanței corporative.",
+      "article": "art. IV alin. (1)",
+      "quote": "Măsurile dispuse de reprezentanții legali în adunarea generală a acționarilor sunt obligatorii pentru membrii executivi/neexecutivi ai consiliului de administrație.",
+      "weight": 2
+    },
+    {
+      "text": "Fixează virarea banilor către COSR la cel mult 30 de zile după încheierea Jocurilor Olimpice, fără calendar de avansuri, ceea ce contrazice urgența invocată în preambul privind riscul iminent de neparticipare.",
+      "article": "art. III",
+      "quote": "30 de zile după Ceremonia de Închidere a ediției a XXXIII a Jocurilor Olimpice de vară Paris 2024.",
+      "weight": 2
+    },
+    {
+      "text": "Nu precizează dacă procentul fix de 30% se aplică la încasările brute sau după scăderea premiilor, nici regimul fiscal ori soarta banilor necheltuiți și a lozurilor vândute după termenul de virare.",
+      "article": "art. II și art. III",
+      "quote": "un procent de 30% din sumele încasate din vânzarea lozurilor se constituie ca venit al Comitetului Olimpic și Sportiv Român",
+      "weight": 2
+    },
+    {
+      "text": "Amestecă două subiecte fără legătură în aceeași ordonanță de urgență și omite evaluarea impactului bugetar asupra impozitului pe profit și dividendelor Loteriei, precum și justificarea clauzei cu memorandumul.",
+      "article": "preambul, art. IV alin. (2) și art. V",
+      "quote": null,
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Eliminarea clauzei permanente privind aprobarea prin memorandum a măsurilor cu impact asupra bugetului Loteriei (art. IV alin. (2)) și a modificării aduse OG nr. 26/2013 privind bugetele filialelor de stat (art. V).",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

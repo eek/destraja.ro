@@ -4,61 +4,69 @@
   "schema": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-03T14:29:44.735Z",
-  "inputHash": "97e594ccebf2",
+  "updatedAt": "2026-12-04T09:49:15.214Z",
+  "inputHash": "1afc070a7c9d",
   "riskScore": 2.3,
   "input": {
     "textChars": 1193,
     "memoChars": 9018,
-    "baseline": "missing"
+    "baseline": {
+      "file": "data/baseline/plx-414-2024.json",
+      "key": "466f9f03265a0034",
+      "articlesShown": 1,
+      "truncated": false
+    }
   },
-  "summary": "O măsură echitabilă pentru cei cu venituri mixte, dar redactată incomplet și fără corelările necesare pentru aplicare.",
+  "summary": "Un scop bun care repară o inechitate, dar lăsat incomplet prin lipsa regulilor de aplicare și o formulare neclară.",
   "good": [
     {
-      "text": "Permite persoanelor care au atât salariu sau șomaj, cât și alte venituri să se asigure voluntar pentru concedii medicale și de maternitate, reparând inechitatea prin care erau asigurate doar la salariul mai mic.",
+      "text": "Elimină interdicția de acum și le permite celor care au atât salariu sau șomaj, cât și alte venituri (de exemplu PFA) să se asigure voluntar pentru concedii medicale și de maternitate mai apropiate de venitul real.",
       "article": "art. unic",
-      "quote": "persoanele fizice, altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1), pe bază de contract de asigurare pentru concedii și indemnizații de asigurări sociale de sănătate.",
+      "quote": "în condițiile prezentei ordonanțe de urgență, persoanele fizice, altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1), pe bază de contract de asigurare pentru concedii și indemnizații de asigurări sociale de sănătate.",
+      "lawQuote": "persoanele fizice, altele decât cele prevăzute la alin. (1), pe bază de contract de asigurare pentru concedii și indemnizații de asigurări sociale de sănătate.",
       "weight": 3
     },
     {
-      "text": "Păstrează asigurarea ca opțiune voluntară pe bază de contract și îi exclude în continuare pe cei cu doar salarii sau șomaj, evitând dublarea asigurării pentru aceleași venituri salariale.",
+      "text": "Păstrează regula de acum pentru persoanele care au doar salariu sau șomaj: acestea nu pot încheia un contract voluntar suplimentar, menținând o delimitare față de asigurarea obligatorie.",
       "article": "art. unic",
-      "quote": "altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1), pe bază de contract de asigurare pentru concedii și indemnizații",
+      "quote": "persoanele fizice, altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1), pe bază de contract de asigurare",
+      "lawQuote": "persoanele fizice, altele decât cele prevăzute la alin. (1), pe bază de contract de asigurare",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Modifică doar un alineat și nu corelează restul ordonanței: rămâne neclar cum se calculează cumulul indemnizațiilor, plafoanele, stagiul minim și plata concediilor între salariu și contractul voluntar.",
+      "text": "Nu corelează restul OUG 158/2005 și nu dă termen pentru norme: rămâne neclar cum se cumulează bazele de calcul, plafoanele, stagiul, certificatele medicale și plățile între angajator și casa de sănătate.",
+      "article": "art. unic",
+      "quote": null,
+      "lawQuote": "Modelul și conținutul contractului prevăzut la alin. (2) sunt reglementate în normele de aplicare a prezentei ordonanțe de urgență.",
+      "weight": 3
+    },
+    {
+      "text": "Formularea „care se află exclusiv în situațiile prevăzute la alin.(1)” nu definește în lege ce altă situație sau ce venituri suplimentare dau dreptul la contract, lăsând loc de interpretări la casele de sănătate.",
+      "article": "art. unic",
+      "quote": "persoanele fizice, altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1), pe bază de contract de asigurare pentru concedii și indemnizații de asigurări sociale de sănătate.",
+      "weight": 3
+    },
+    {
+      "text": "Lipsește orice calcul de impact asupra fondului de sănătate (FNUASS), deși extinderea asigurării voluntare de 1% aduce riscul ca oamenii să se asigure mai ales înainte de concedii medicale lungi sau maternitate.",
       "article": "art. unic",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Formularea «altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1)» nu definește în lege ce alte venituri dau dreptul la contract, lăsând loc interpretărilor diferite la casele de sănătate.",
+      "text": "Scăpări de redactare: textul scrie „Partea 1” în loc de „Partea I” a Monitorului Oficial și omite legea de aprobare a OUG 158/2005 (Legea nr. 399/2006).",
       "article": "art. unic",
-      "quote": "persoanele fizice, altele decât cele care se află exclusiv în situațiile prevăzute la alin.(1), pe bază de contract de asigurare",
-      "weight": 2
-    },
-    {
-      "text": "Lipsește estimarea impactului asupra bugetului sănătății, deși extinderea asigurării voluntare poate atrage mai ales persoane care anticipează concedii lungi sau de maternitate, crescând cheltuielile fondului.",
-      "article": "proiect în ansamblu",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Nu prevede un termen pentru actualizarea normelor metodologice și a contractelor-tip și are o eroare minoră de redactare la citarea Monitorului Oficial («Partea 1» în loc de «Partea I»).",
-      "article": "art. unic",
-      "quote": "publicată în Monitorul Oficial al României, Partea 1, nr.1074 din 29 noiembrie 2005, cu modificările și completările ulterioare",
+      "quote": "Ordonanța de urgență a Guvernului nr.158/2005 privind concediile și indemnizațiile de asigurări sociale de sănătate, publicată în Monitorul Oficial al României, Partea 1, nr.1074 din 29 noiembrie 2005, cu modificările și completările ulterioare",
+      "lawQuote": "Ordonanța de urgență a Guvernului nr. 158/2005 privind concediile și indemnizațiile de asigurări sociale de sănătate, aprobată cu modificări și completări prin Legea nr. 399/2006, cu modificările și completările ulterioare",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Definirea expresă a veniturilor eligibile și completarea legii cu reguli clare pentru cumulul indemnizațiilor, plafoane, stagiul minim și termenul de actualizare a normelor.",
+    "text": "Clarificarea în art. unic a veniturilor suplimentare eligibile și adăugarea regulilor din OUG 158/2005 privind cumulul bazelor, plafoanelor, certificatelor medicale și termenul pentru norme ar face legea aplicabilă fără blocaje.",
     "removes": [
       0,
-      1,
-      3
+      1
     ],
     "levelAfter": "green",
     "scoreAfter": 1
@@ -66,7 +74,7 @@
   "quotes": {
     "checked": 4,
     "verified": 4,
-    "lawChecked": 0,
-    "lawVerified": 0
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

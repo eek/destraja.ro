@@ -1,0 +1,176 @@
+{
+  "slug": "plx-100-2025",
+  "billId": "PL-x 100/2025",
+  "updatedAt": "2026-12-04T18:06:58.035Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L018FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Taxa de 0,5% pe cifra de afaceri pentru petrol și gaze se extinde la firmele străine fără sediu în România, care trebuie să depună o garanție de 1 milion de euro",
+      "summaryTlDr": "Unele părți sunt utile: codurile CAEN trec din ordinul de ministru în lege, iar micii comercianți de lemne, peleți și lubrifianți ies de sub ICAS. Extinderea taxei asupra traderilor străini fără sediu permanent, cu o garanție fixă de 1 milion de euro și cu declarația că taxa nu intră sub convențiile de evitare a dublei impuneri, ridică însă probleme serioase de proporționalitate, drept UE și litigii internaționale.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/100/00/0/se89.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Impozitul de 0,5% pe cifra de afaceri a firmelor din petrol și gaze: extins la traderii străini, cu garanție de 1 milion de euro, plus TVA redusă pentru bateriile panourilor fotovoltaice",
+      "summaryTlDr": "Legea închide o portiță reală: traderii străini care vând produse petroliere prin terminalele românești fără sediu permanent nu plăteau ICAS. Senatul a adăugat însă o garanție fixă și disproporționată, o reducere a bazei de impozitare fără estimare bugetară și un „cavaler” legislativ despre TVA la fotovoltaice, străin de obiectul ordonanței.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Senatul restrânge ICAS la veniturile din petrol și gaze și scoate accizele din baza de calcul",
+      "summary": "Acum impozitul de 0,5% se calculează doar pe veniturile din activitățile de petrol și gaze, iar accizele se scad din bază, deci firmele plătesc mai puțin. Bateriile de stocare intră în kitul fotovoltaic. Riscurile pentru nerezidenți și garanția de 1 milion de euro rămân.",
+      "changes": [
+        {
+          "title": "Impozitul se aplică doar veniturilor din petrol și gaze",
+          "text": "Prin pct.2¹ nou, art.46² alin.(2) CF limitează VT la veniturile din activitățile cu codurile CAEN din alin.(1²). Inițial, această restrângere nu exista în legea de aprobare.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art.46² alin.(2) CF",
+          "before": null,
+          "after": "VT - venituri totale din livrări/prestări de servicii corespunzătoare codurilor CAEN prevăzute la alin.(1²), determinate cumulat de la începutul anului fiscal/anului fiscal modificat până la sfârșitul trimestrului/anului de calcul, după caz.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Accizele se scad din baza impozitului",
+          "text": "Formula devine ICAS = 0,5% x(VT - Va - I - A), deci accizele incluse în venituri nu mai sunt impozitate. Baza scade, iar impactul asupra bugetului nu a fost estimat.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art.46² alin.(2) CF",
+          "before": null,
+          "after": "Va - venituri reprezentând accizele incluse în VT, care au fost reflectate concomitent în conturile de cheltuieli;",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Bateriile de stocare intră în kitul fotovoltaic",
+          "text": "Noul pct.6 modifică art.291 alin.(3⁶) pct.2 lit.a) CF: definiția kitului de panouri fotovoltaice include acum și bateriile de stocare.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art.291 alin.(3⁶) pct.2 lit.a) CF",
+          "before": null,
+          "after": "a) kit panouri fotovoltaice - panou fotovoltaic, invertor, modul comandă, optimizatoare, sisteme de fixare, cablaj și conectică, tablou electric, disjunctoare, cutie contor, contor electric, bateriile de stocare;",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Deducerile pentru investiții legate de activitățile vizate",
+          "text": "În art.46² alin.(2) CF, imobilizările (I) și amortizarea (A) care se scad din bază trebuie să privească activitățile cu codurile CAEN din alin.(1²).",
+          "effect": "neutru",
+          "major": false,
+          "article": "art.46² alin.(2) CF",
+          "before": null,
+          "after": "utilizate în activitățile corespunzătoare codurilor CAEN prevăzute la alin.(1²). Nu se cuprinde în acest indicator amortizarea contabilă a activelor incluse în valoarea indicatorului I.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Nerezidenții fără sediu permanent plătesc ICAS și pentru livrările scoase din țară",
+            "major": true,
+            "article": "art.46² alin.(1¹) CF"
+          },
+          {
+            "text": "Garanție fixă de 1 milion euro, indiferent de mărimea firmei",
+            "major": true,
+            "article": "art.46² alin.(16)-(19) CF"
+          },
+          {
+            "text": "Firmele din afara UE sunt obligate la reprezentant fiscal care răspunde solidar",
+            "major": true,
+            "article": "art.46² alin.(16)-(19) CF"
+          },
+          {
+            "text": "Excluderea unilaterală de la convențiile de evitare a dublei impuneri riscă litigii",
+            "major": true,
+            "article": "art.46² alin.(12) CF"
+          },
+          {
+            "text": "Garanția se execută după doar 30 de zile de neplată",
+            "major": false,
+            "article": "art.46² alin.(16)-(19) CF"
+          },
+          {
+            "text": "Impactul bugetar al restrângerii bazei nu a fost estimat",
+            "major": false,
+            "article": "art.46² alin.(2) CF"
+          }
+        ],
+        "good": [
+          {
+            "text": "Codurile CAEN petrol și gaze trec în lege, iar OMF 6830/2024 se abrogă",
+            "major": true,
+            "article": "art.46² alin.(1²) CF"
+          },
+          {
+            "text": "Baza ICAS se limitează la veniturile din activitățile de petrol și gaze",
+            "major": true,
+            "article": "art.46² alin.(2) CF"
+          },
+          {
+            "text": "Accizele sunt scoase din baza de calcul a impozitului",
+            "major": true,
+            "article": "art.46² alin.(2) CF"
+          },
+          {
+            "text": "Bateriile de stocare sunt incluse în kitul fotovoltaic",
+            "major": true,
+            "article": "art.291 alin.(3⁶) pct.2 lit.a) CF"
+          },
+          {
+            "text": "Pentru exporturi, valoarea se stabilește după declarația vamală sau documentele livrărilor intracomunitare",
+            "major": false,
+            "article": "art.46² alin.(1¹) CF"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 47,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "aa81e6bea15ab6b0",
+        "b": "903e268c38c434d1",
+        "findings": "8067ff8fd59a4b16",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-04T18:06:58.035Z"
+    }
+  ]
+}

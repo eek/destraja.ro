@@ -1,0 +1,82 @@
+{
+  "slug": "plx-301-2024",
+  "billId": "Pl-x 301/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T20:09:35.490Z",
+  "inputHash": "bb4542b851ab",
+  "riskScore": 2,
+  "input": {
+    "textChars": 1034,
+    "memoChars": 5589,
+    "baseline": {
+      "file": "data/baseline/plx-301-2024.json",
+      "key": "d9c01ae538bf6e9b",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru avocații tineri și clienți, cu câteva neclarități de redactare ușor de corectat.",
+  "good": [
+    {
+      "text": "Elimină pragul de 5 ani după definitivat pentru a pleda la ÎCCJ, astfel că părțile pot păstra același avocat până la final, fără costuri de substituire, și crește concurența între avocați.",
+      "article": "art. unic (art. 22 alin. (3))",
+      "quote": "Avocatul definitiv are dreptul să pună concluzii la toate instanțele.",
+      "lawQuote": "cu excepția Înaltei Curți de Casație și Justiție și Curții Constituționale, unde va putea pune concluzii dacă are o vechime neîntreruptă în profesie de cel puțin 5 ani de la definitivare.",
+      "weight": 3
+    },
+    {
+      "text": "Extinde dreptul avocaților stagiari de la judecătorie și la tribunal în primă instanță, permițându-le să capete practică în litigii de muncă, insolvență sau contencios și oferind clienților mai multe opțiuni.",
+      "article": "art. unic (art. 22 alin. (1))",
+      "quote": "Avocatul stagiar poate pune concluzii numai în primă instanță, la judecătorie și tribunal",
+      "lawQuote": "Avocatul stagiar poate pune concluzii numai la judecătorie și poate asista ori reprezenta partea la organele și instituțiile prevăzute la art. 3.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Formula «numai în primă instanță» pusă înaintea ambelor instanțe poate restrânge dreptul actual al stagiarului la judecătorie, unde azi poate pleda fără această limită, blocându-l în căi extraordinare de atac.",
+      "article": "art. unic (art. 22 alin. (1))",
+      "quote": "Avocatul stagiar poate pune concluzii numai în primă instanță, la judecătorie și tribunal",
+      "lawQuote": "Avocatul stagiar poate pune concluzii numai la judecătorie și poate asista ori reprezenta partea la organele și instituțiile prevăzute la art. 3.",
+      "weight": 2
+    },
+    {
+      "text": "Eliminarea completă și imediată a pragului de 5 ani după definitivat permite avocaților abia definitivați să pledeze la ÎCCJ în recursuri foarte tehnice, fără criterii minime de experiență, cu risc pentru calitatea apărării.",
+      "article": "art. unic (art. 22 alin. (3))",
+      "quote": "Avocatul definitiv are dreptul să pună concluzii la toate instanțele.",
+      "lawQuote": "cu excepția Înaltei Curți de Casație și Justiție și Curții Constituționale, unde va putea pune concluzii dacă are o vechime neîntreruptă în profesie de cel puțin 5 ani de la definitivare.",
+      "weight": 2
+    },
+    {
+      "text": "Extinderea dreptului stagiarilor la tribunal în primă instanță nu exclude cauzele penale grave ori litigiile economice complexe de competența tribunalului, unde lipsa de experiență poate afecta apărarea părților.",
+      "article": "art. unic (art. 22 alin. (1))",
+      "quote": "Avocatul stagiar poate pune concluzii numai în primă instanță, la judecătorie și tribunal, și poate asista ori reprezenta partea la organele și instituțiile prevăzute la art. 3.",
+      "lawQuote": "Avocatul stagiar poate pune concluzii numai la judecătorie și poate asista ori reprezenta partea la organele și instituțiile prevăzute la art. 3.",
+      "weight": 1
+    },
+    {
+      "text": "Scăpări de redactare: noul alin. (3) spune doar «la toate instanțele», fără să menționeze Curtea Constituțională (care nu e instanță judecătorească), iar alin. (1) folosește «primă instanță» în loc de «instanță de fond».",
+      "article": "art. unic (art. 22 alin. (1) și (3))",
+      "quote": "Avocatul definitiv are dreptul să pună concluzii la toate instanțele.",
+      "lawQuote": "cu excepția Înaltei Curți de Casație și Justiție și Curții Constituționale, unde va putea pune concluzii dacă are o vechime neîntreruptă în profesie de cel puțin 5 ani de la definitivare.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Reformulează alin. (1) astfel încât limitarea «în primă instanță» să se aplice doar tribunalului, nu și judecătoriei, și menționează expres Curtea Constituțională în alin. (3).",
+    "removes": [
+      0,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 6,
+    "lawVerified": 6
+  }
+}

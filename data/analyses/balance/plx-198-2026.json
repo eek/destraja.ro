@@ -4,93 +4,99 @@
   "schema": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-02T13:50:39.985Z",
-  "inputHash": "c3d24bfb1ee8",
+  "updatedAt": "2026-12-04T09:46:40.585Z",
+  "inputHash": "b0caf1094023",
   "riskScore": 3.7,
   "input": {
     "textChars": 7308,
     "memoChars": 35598,
     "baseline": {
       "file": "data/baseline/plx-198-2026.json",
-      "key": "b44fa75af4816440",
+      "key": "d3a7d0df31448d7d",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "Intenții bune pentru contribuabili, dar redactate paralel cu Codul existent și cu lacune care nu opresc blocarea multiplă a conturilor.",
+  "summary": "Intenții utile pentru contribuabili, dar redactare defectuoasă care nu oprește blocarea multiplă a conturilor și creează reguli paralele.",
   "good": [
     {
-      "text": "Dacă plătești la timp o taxă în contul altei instituții publice, plata rămâne valabilă fără penalități sau executare, iar instituțiile o mută singure în cel mult 15 zile lucrătoare.",
-      "article": "art. I pct. 3 (art. 164¹ alin. (1)-(3) și (5)-(6))",
+      "text": "Plățile făcute la termen într-un cont al altei instituții publice devin valabile, fără penalități sau executare silită, și se regularizează din oficiu în cel mult 15 zile lucrătoare.",
+      "article": "Art. I pct. 3 (art. 164¹ alin. (1)–(3), (5)–(6))",
       "quote": "Regularizarea sumelor astfel achitate se efectuează din oficiu între instituțiile publice implicate, în termen de cel mult 15 zile lucrătoare de la constatarea plății eronate sau de la primirea sesizării contribuabilului.",
       "weight": 3
     },
     {
-      "text": "Băncile pot încasa comisionul de poprire o singură dată pentru aceeași datorie fiscală și doar până la un plafon stabilit de BNR, oprind taxarea multiplă pe mai multe conturi.",
-      "article": "art. I pct. 4 (art. 235¹ alin. (4)-(5))",
+      "text": "Comisionul bancar pentru poprire este plafonat prin regulament BNR și poate fi încasat o singură dată pentru aceeași datorie fiscală, nu separat pentru fiecare cont blocat.",
+      "article": "Art. I pct. 4 (art. 235¹ alin. (4)–(5))",
       "quote": "Comisionul se percepe o singură dată pentru aceeași creanță fiscală individualizată și este suportat de debitor.",
       "weight": 3
     },
     {
-      "text": "Introduce obligația de ridicare automată a popririlor prin sistem informatic, cu termene de 24 de ore după confirmarea încasării și după primirea notificării de către bănci.",
-      "article": "art. I pct. 4 (art. 235¹ alin. (2)-(3))",
+      "text": "Introduce un mecanism digital prin care popririle se ridică automat, cu termene de 24 de ore după confirmarea plății integrale, reducând blocarea prelungită a conturilor după achitarea datoriei.",
+      "article": "Art. I pct. 4 (art. 235¹ alin. (2)–(3))",
       "quote": "Instituțiile de credit au obligația de a ridica automat poprirea, în termen de cel mult 24 de ore de la primirea notificării electronice transmise prin sistemul informatic interconectat.",
       "weight": 2
     },
     {
-      "text": "Fiscul trebuie să păstreze 5 ani ordinele și notificările de poprire, accesibile contribuabilului, și să publice după 12 luni un raport de impact privind aplicarea legii.",
-      "article": "art. I pct. 4 (art. 235¹ alin. (6)) și art. III alin. (2)",
+      "text": "Obligă fiscul să păstreze electronic ordinul de poprire și notificările de ridicare timp de 5 ani și să le facă accesibile contribuabilului, oferind dovezi clare în caz de erori sau contestații.",
+      "article": "Art. I pct. 4 (art. 235¹ alin. (6))",
       "quote": "Organul fiscal păstrează în format electronic ordinul de poprire și notificările aferente ridicării popririi, pentru o perioadă de 5 ani, acestea fiind accesibile contribuabilului potrivit prevederilor privind dreptul de informare.",
+      "weight": 2
+    },
+    {
+      "text": "Ministerul Finanțelor și ANAF trebuie să evalueze și să publice în 12 luni un raport despre efectele legii asupra contribuabililor și funcționarea regularizării plăților greșite.",
+      "article": "Art. III alin. (2)",
+      "quote": "Ministerul Finanțelor, împreună cu Agenția Națională de Administrare Fiscală, vor evalua impactul aplicării prevederilor prezentei legi în termen de 12 luni de la intrarea sa în vigoare și vor publica un raport privind eficiența procedurală",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Trimite același ordin simultan la toate băncile fără o limită cumulată a sumelor blocate, astfel că fiecare bancă poate bloca în continuare întreaga datorie pe fiecare cont.",
-      "article": "art. I pct. 1 (art. 1 pct. 41-42) și pct. 4 (art. 235¹ alin. (1))",
+      "text": "Nu oprește blocarea aceleiași datorii în toate băncile: ordinul unic se trimite simultan tuturor băncilor fără reguli care să limiteze suma blocată cumulat, deci banii pot fi blocați multiplu ca până acum.",
+      "article": "Art. I pct. 1 (art. 1 pct. 41–42) și pct. 4 (art. 235¹ alin. (1))",
       "quote": "În cazul executării silite prin poprire, organul fiscal transmite un singur ordin de poprire electronică către instituțiile de credit, cu specificarea sumelor urmărite și a datelor de identificare ale debitorului.",
       "weight": 3
     },
     {
-      "text": "Deblocarea în 24 de ore curge abia după o confirmare fără termen a Fiscului, băncile au încă 24 de ore, iar excepția executării suspendate blochează ridicarea chiar după plata datoriei.",
-      "article": "art. I pct. 4 (art. 235¹ alin. (2)-(3))",
-      "quote": "După recuperarea integrală a sumei datorate, popririle aferente aceleiași creanțe se ridică automat, prin sistem informatic, în termen de 24 de ore de la confirmarea încasării integrale de către organul fiscal, dacă executarea silită nu este suspendată.",
+      "text": "Creează reguli paralele cu procedura actuală a popririi (art. 236 din Cod), introduce termeni noi necorelați lângă suspendarea executării și nu spune care dintre băncile poprite încasează unicul comision.",
+      "article": "Art. I pct. 4 (art. 235¹ alin. (1) și (5))",
+      "quote": "După articolul 235 se introduce un nou articol, articolul 235¹, cu următorul cuprins:",
       "weight": 3
     },
     {
-      "text": "Introduce reguli și termeni paraleli („ordin de poprire electronică”) lângă procedura de poprire deja existentă în Cod, fără a le corela, creând riscul unor practici contradictorii.",
-      "article": "art. I pct. 1 (art. 1 pct. 41-43) și pct. 4 (art. 235¹)",
-      "quote": "ordin de poprire electronică – act de executare silită emis de organul fiscal în format electronic, care conține datele de identificare ale debitorului, creanței fiscale și sumei datorate, fiind transmis simultan tuturor instituțiilor de credit",
+      "text": "Deblocarea în 24 de ore nu e garantată: fiscul nu are termen pentru confirmarea încasării, cele două intervale de 24 de ore se pot cumula, iar executările suspendate sunt excluse chiar după plata integrală.",
+      "article": "Art. I pct. 4 (art. 235¹ alin. (2)–(3))",
+      "quote": "După recuperarea integrală a sumei datorate, popririle aferente aceleiași creanțe se ridică automat, prin sistem informatic, în termen de 24 de ore de la confirmarea încasării integrale de către organul fiscal, dacă executarea silită nu este suspendată.",
       "weight": 2
     },
     {
-      "text": "Lasă plafonul comisionului bancar la latitudinea BNR fără criterii în lege, îl pune prin lege în sarcina debitorului și nu stabilește care dintre băncile poprite simultan îl încasează.",
-      "article": "art. I pct. 4 (art. 235¹ alin. (4)-(5))",
+      "text": "Legea nu stabilește niciun criteriu pentru plafonul comisionului bancar, lăsându-l complet la decizia BNR, și consacră expres în lege că debitorul trebuie să îl suporte.",
+      "article": "Art. I pct. 4 (art. 235¹ alin. (4)–(5))",
       "quote": "Comisionul perceput de instituțiile de credit pentru operațiunile de poprire unică electronică este plafonat la nivelul maximal stabilit prin regulament al Băncii Naționale a României, cu consultarea Ministerului Finanțelor și a Agenției Naționale de Administrare Fiscală.",
       "weight": 2
     },
     {
-      "text": "Legea intră în vigoare în 60 de zile, dar păstrează vechiul Cod până la finalizarea sistemului IT (circa 210 zile), putând amâna și regularizarea plăților greșite, și contrazice aplicarea etapizată.",
-      "article": "art. II alin. (3)-(4) și art. III alin. (3)",
+      "text": "Deși legea intră în vigoare în 60 de zile, regula tranzitorie menține vechiul Cod până la finalizarea sistemului IT (circa 210 zile), riscând să amâne și protecția plăților greșite, nu doar popririle.",
+      "article": "Art. II alin. (4) și Art. III alin. (3)",
       "quote": "Până la finalizarea implementării prevăzute la alin. (2), se aplică dispozițiile Codului de procedură fiscală în vigoare anterior intrării în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Regularizarea plăților greșite nu are termen pentru ordinul Ministerului Finanțelor, nu lămurește decontarea între bugetul de stat și bugetele locale și folosește formula vagă „rezultă, în mod rezonabil”.",
-      "article": "art. I pct. 3 (art. 164¹ alin. (4) și (6))",
+      "text": "Regularizarea plăților greșite nu clarifică decontarea între bugetul de stat și bugetele locale, nu se corelează cu procedura actuală de corectare a erorilor, iar criteriul „în mod rezonabil” lasă loc interpretărilor.",
+      "article": "Art. I pct. 3 (art. 164¹ alin. (2), (4) și (6))",
       "quote": "Lipsa unuia dintre aceste elemente nu exonerează instituțiile publice de obligația de a efectua regularizarea, dacă din contextul plății rezultă, în mod rezonabil, persoana și obligația fiscală vizată.",
       "weight": 2
     },
     {
-      "text": "Face trimitere la Legea 455/2001 privind semnătura electronică, abrogată în 2024, modifică un inexistent „alin. (1)” al art. 1 din Cod și definește „poprire unică” deși folosește „poprire unică electronică”.",
-      "article": "art. I pct. 1-2 și art. III alin. (1)",
-      "quote": "format electronic – forma digitală a documentelor emise, transmise și arhivate prin mijloace informatice, cu respectarea prevederilor Legii nr. 455/2001 privind semnătura electronică, republicată, și ale legislației privind protecția datelor cu caracter personal.",
+      "text": "Conține erori de redactare: trimite la Legea nr. 455/2001 privind semnătura electronică, abrogată încă din 2024, și modifică un „alin. (1)” inexistent al art. 1, care în Codul actual nu are alineate.",
+      "article": "Art. I pct. 1 (art. 1 pct. 44) și pct. 2",
+      "quote": "cu respectarea prevederilor Legii nr. 455/2001 privind semnătura electronică, republicată, și ale legislației privind protecția datelor cu caracter personal.",
       "lawQuote": "În înțelesul prezentului cod, termenii și expresiile de mai jos au următoarele semnificații:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Rescrierea art. 235¹ direct în regulile existente de poprire (cu plafon cumulat de blocare între bănci, termen ferm de deblocare de la plată și reguli clare pentru comision) și limitarea amânării din art. II alin. (4) strict la poprirea electronică.",
+    "text": "Rescrierea art. 235¹ (integrat în art. 236, cu plafon cumulat al sumelor blocate, termen unic de deblocare și reguli clare pentru comision) și limitarea art. II alin. (4) strict la popriri.",
     "removes": [
       0,
       1,
@@ -102,8 +108,8 @@
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11,
+    "checked": 12,
+    "verified": 12,
     "lawChecked": 1,
     "lawVerified": 1
   }

@@ -1,0 +1,81 @@
+{
+  "slug": "plx-332-2024",
+  "billId": "Pl-x 332/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T09:46:12.176Z",
+  "inputHash": "1734dfecdf37",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 2392,
+    "memoChars": 4064,
+    "baseline": {
+      "file": "data/baseline/plx-332-2024.json",
+      "key": "1b3ff90df129a784",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop legitim pentru siguranța la incendiu, dar blocat de un articol abrogat, criterii tehnice vagi și o obligație neconstituțională",
+  "good": [
+    {
+      "text": "Adaugă expres protecția împotriva incendiilor în lista domeniilor reglementărilor tehnice obligatorii din art. 10 alin. (2), consolidând temeiul pentru actualizarea normelor antiincendiu; restul articolului există deja în lege.",
+      "article": "art. I pct. 2",
+      "quote": "Reglementările tehnice cuprind prevederi privind proiectarea și execuția construcțiilor, eficiența energetică în clădiri, protecția împotriva incendiilor, inspecția tehnică în exploatare",
+      "lawQuote": "Reglementările tehnice cuprind prevederi privind proiectarea și execuția construcțiilor, eficiența energetică în clădiri, inspecția tehnică în exploatare a echipamentelor și utilajelor tehnologice",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Introduce un alineat nou într-un articol abrogat integral la 25 august 2026 prin Codul amenajării teritoriului, urbanismului și construcțiilor; un text abrogat nu poate fi completat, deci regula principală a legii e inaplicabilă.",
+      "article": "art. I pct. 1",
+      "quote": "La art. 5, după alin. (2), se introduce un nou alineat, alin. (3), care va avea următorul cuprins:",
+      "lawQuote": "Articolul 5, Capitolul I a fost abrogat de Litera c), Alineatul (3), Articolul 576, PARTEA VIII, CARTEA II din CODUL AMENAJĂRII TERITORIULUI, URBANISMULUI ȘI CONSTRUCȚIILOR din 5 august 2026",
+      "weight": 3
+    },
+    {
+      "text": "Cere „proprietăți ignifuge” și „grad ridicat de rezistență la foc” fără clase europene ori praguri măsurabile; amestecă reacția cu rezistența la foc și lasă loc interpretărilor arbitrare la alegerea materialelor de izolație.",
+      "article": "art. I pct. 1",
+      "quote": "trebuie să aibă proprietăți ignifuge și un grad ridicat de rezistență la foc.",
+      "weight": 3
+    },
+    {
+      "text": "Obligă Ministerul Dezvoltării să actualizeze în 60 de zile o Hotărâre de Guvern (HG nr. 668/2017), încălcând ierarhia actelor normative: doar Guvernul poate modifica o hotărâre, ministerul putând doar să inițieze proiectul.",
+      "article": "art. II",
+      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, Ministerul Dezvoltării, Lucrărilor Publice și Administrației actualizează prevederile Hotărârii de Guvern",
+      "weight": 3
+    },
+    {
+      "text": "Impune aceeași cerință tuturor construcțiilor, fără diferențiere după înălțime, destinație sau sistemul de izolație; poate interzice soluții sigure și crește nejustificat costurile lucrărilor, inclusiv ale renovărilor.",
+      "article": "art. I pct. 1",
+      "quote": "Materialele și elementele de construcție utilizate pentru asigurarea protecției împotriva zgomotului și a izolației termice a construcțiilor",
+      "weight": 2
+    },
+    {
+      "text": "Scăpări de redactare: titlul anunță doar „completarea” legii deși art. I pct. 2 o și modifică, se păstrează vechea denumire a ministerului din legea actuală, iar în art. II apar greșeli de tehnoredactare.",
+      "article": "titlu, art. I și art. II",
+      "quote": "Aceste reglementări se aprobă prin ordin al ministrului dezvoltării regionale și administrației publice",
+      "lawQuote": "Aceste reglementări se aprobă prin ordin al ministrului dezvoltării regionale și administrației publice",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Mutarea cerinței din art. I pct. 1 în noul Cod al construcțiilor, cu Euroclase clare diferențiate pe tipuri de clădiri, și obligarea Guvernului, nu a ministerului, în art. II să actualizeze HG nr. 668/2017.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

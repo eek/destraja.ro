@@ -1,0 +1,116 @@
+{
+  "slug": "plx-108-2025",
+  "billId": "PL-x 108/2025",
+  "updatedAt": "2026-12-04T18:11:18.451Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L058FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Ajutor de 800 de lei pentru pensionarii cu pensii mici și amânarea pensionării unor angajați din sectorul public până la finalul lui 2025",
+      "summaryTlDr": "Măsura e socială, benefică și temporară: 800 de lei, în două tranșe, pentru circa 2,6 milioane de pensionari, sumă care nu poate fi poprită și nu afectează alte ajutoare. Problemele reale sunt de redactare: Art. VI–VII trimit la un text pe care nu îl explică și se contrazic parțial, iar Expunerea de motive lasă necompletat impactul bugetar.",
+      "scores": {
+        "agy": 5,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/100/00/8/se105.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "800 de lei în 2025 pentru pensionarii cu pensii de până la 2.574 lei și amânarea unor reguli de personal la stat",
+      "summaryTlDr": "Este un ajutor social punctual, util și bine țintit, cu reguli clare de calcul și protejat de poprire. Problemele sunt minore: o diferență de termeni la cei pensionați după 1 aprilie, un articol despre concursuri formulat ambiguu și o fișă financiară lăsată goală, deși costul ajunge la ordinul a 2 miliarde de lei.",
+      "scores": {
+        "agy": 5,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat OUG 12/2025 fără modificări: rămâne sprijinul de 800 lei pentru pensii de cel mult 2.574 lei",
+      "summary": "Forma adoptată de Senat aprobă ordonanța exact cum a fost dată de Guvern. S-au schimbat doar formulări de tehnică legislativă: data și Monitorul Oficial ale ordonanței și mențiunea adoptării de Senat. Drepturile pensionarilor rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Neclar dacă primesc banii cei cu drept deschis înainte de 1 aprilie, dar decizie ulterioară",
+            "major": true,
+            "article": "art. I alin. (4) din OUG nr. 12/2025"
+          },
+          {
+            "text": "Fără reducere treptată: cine depășește pragul cu un leu pierde tot sprijinul",
+            "major": true,
+            "article": "art. I alin. (1) din OUG nr. 12/2025"
+          },
+          {
+            "text": "Suspendă art. 38 alin. (10) din Legea 153/2017 fără să spună ce prevede",
+            "major": false,
+            "article": "art. VI din OUG nr. 12/2025"
+          }
+        ],
+        "good": [
+          {
+            "text": "Plata de 800 lei se face din oficiu, fără cerere din partea pensionarului",
+            "major": true,
+            "article": "art. I din OUG nr. 12/2025"
+          },
+          {
+            "text": "Sprijinul nu contează la alte beneficii sociale și nu poate fi poprit",
+            "major": true,
+            "article": "art. IV și V din OUG nr. 12/2025"
+          },
+          {
+            "text": "Restanțele încasate în martie sau noiembrie nu intră în calculul pragului",
+            "major": true,
+            "article": "art. I alin. (5) din OUG nr. 12/2025"
+          },
+          {
+            "text": "La pensia de urmaș, fiecare urmaș primește separat 800 lei",
+            "major": true,
+            "article": "art. II din OUG nr. 12/2025"
+          },
+          {
+            "text": "Pragul de 2.574 lei cumulează toate pensiile: criteriu obiectiv și verificabil",
+            "major": false,
+            "article": "art. I alin. (6) și (7) din OUG nr. 12/2025"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "d305f5f42591caf9",
+        "b": "604200ce55e0a11c",
+        "findings": "ba4a1d31d8f6aada",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-04T18:11:18.451Z"
+    }
+  ]
+}

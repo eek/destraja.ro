@@ -1,0 +1,116 @@
+{
+  "slug": "plx-150-2025",
+  "billId": "PL-x 150/2025",
+  "updatedAt": "2026-12-04T18:12:54.406Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L110FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Școlile și universitățile de stat pot angaja profesori în 2025, deși angajările erau înghețate",
+      "summaryTlDr": "Este o lege tehnică și utilă. Ea deblochează pentru 2025 concursurile de angajare a cadrelor didactice, care fuseseră înghețate de măsurile de austeritate, și nu aduce taxe, sancțiuni sau poveri noi. Problemele sunt de redactare: derogarea nu e numită expres și nu se spune cine aprobă „justificarea necesității”.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/100/50/0/se156.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Școlile și universitățile de stat pot angaja profesori prin concurs în 2025, deși angajările erau înghețate",
+      "summaryTlDr": "Este o lege tehnică și utilă: ridică, doar pentru 2025 și doar pentru posturile didactice, blocarea angajărilor din sectorul public. Riscul este mic. Problemele țin de redactare: textul nu numește norma de la care face excepție și nu spune cine aprobă „justificarea necesității”.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Doar modificări de formă: Senatul a adoptat aprobarea OUG 30/2025 fără schimbări de fond",
+      "summary": "Senatul a adoptat proiectul fără modificări de fond. S-au completat doar data și Monitorul Oficial în care a fost publicată ordonanța, plus formula de adoptare. Regulile pentru concursurile didactice din 2025 rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Personalul didactic auxiliar și nedidactic rămâne sub înghețarea angajărilor din OUG 156/2024",
+            "major": true,
+            "article": "art. unic din OUG nr. 30/2025"
+          },
+          {
+            "text": "„Justificarea necesității” nu are autoritate, procedură sau criterii, deci practicile pot diferi",
+            "major": false,
+            "article": "art. unic din OUG nr. 30/2025"
+          },
+          {
+            "text": "Derogarea de la art. VII alin. (1) din OUG 156/2024 nu e expresă",
+            "major": false,
+            "article": "art. unic din OUG nr. 30/2025"
+          }
+        ],
+        "good": [
+          {
+            "text": "Permite concursuri pentru posturi didactice de predare în învățământul de stat în 2025",
+            "major": true,
+            "article": "art. unic din OUG nr. 30/2025"
+          },
+          {
+            "text": "Excepția include posturile didactice din educația extrașcolară și din CJRAE/CMBRAE",
+            "major": true,
+            "article": "art. unic din OUG nr. 30/2025"
+          },
+          {
+            "text": "Normă permisivă și temporară, fără obligații noi pentru cetățeni sau firme",
+            "major": true,
+            "article": "art. unic din OUG nr. 30/2025"
+          },
+          {
+            "text": "Angajările se fac în limita cheltuielilor de personal aprobate prin Legea 9/2025",
+            "major": true,
+            "article": "art. unic din OUG nr. 30/2025"
+          },
+          {
+            "text": "Legea de aprobare indică precis data ordonanței și Monitorul Oficial",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "747b244180ae7dec",
+        "b": "b7fc586125ec6d15",
+        "findings": "deb923a602a03edc",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-04T18:12:54.406Z"
+    }
+  ]
+}

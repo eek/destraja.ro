@@ -32,6 +32,16 @@ export const CHANGELOG: ChangeDay[] = [
     items: [
       {
         kind: 'nou',
+        title: 'Ordonanțele de urgență, citite din ziua în care apar',
+        text: 'Guvernul poate face legi singur, prin ordonanțe de urgență. Ele intră în vigoare în ziua în care apar în Monitorul Oficial, iar Parlamentul le aprobă sau le respinge abia după aceea. Pagina nouă Ordonanțe de urgență, din meniul Parlament, le arată pe toate, de la cea mai nouă, pe ani. În fiecare dimineață le căutăm pe cele noi pe Portalul Legislativ și pe prima pagină a Monitorului Oficial. Gemini, Claude și ChatGPT le citesc în aceeași zi, cu nota de fundamentare de pe gov.ro, și le dau același scor de risc ca proiectelor de lege. Modelele răspund și la o întrebare nouă: schimbă ordonanța și legi care n-au legătură cu subiectul ei? De exemplu, OUG nr. 47/2026 e despre gazul pentru termoficare. Tot ea aduce de la 1 ianuarie 2027 la 1 decembrie 2026 legea bonusurilor de performanță pentru angajații ANAF și ai vămii. Și lasă instituțiile care conduc regiile și firmele de stat să aprobe măriri de salarii și angajări fără memorandum al Guvernului. Unde cel puțin două modele găsesc o astfel de schimbare, rândul din listă o spune, iar pagina ordonanței arată articolul și citatul din text. Fiecare rând mai are starea din biblioteca actelor (în vigoare, abrogată, încorporată) și unde a ajuns legea de aprobare. Ordonanțele mai vechi le analizăm treptat, câte cinci pe zi, de la cea mai nouă.',
+        link: { href: '/ordonante', label: 'Vezi ordonanțele' },
+        shot: {
+          id: '2026-12-05-ordonante',
+          alt: 'Lista ordonanțelor de urgență din 2026, de la cea mai nouă. Fiecare rând are numărul, data, starea, riscul, titlul pe înțeles, ce face ordonanța și legea de aprobare. La OUG nr. 47/2026, despre gazul pentru termoficare, un marcaj portocaliu spune că schimbă și ce nu ține de titlu: Legea nr. 164/2026, a bonusurilor pentru angajații ANAF, și OUG nr. 89/2025.',
+        },
+      },
+      {
+        kind: 'nou',
         title: 'Paginile actelor spun și ce s-a întâmplat cu legile care nu se abrogă niciodată',
         text: 'Multe legi nu sunt abrogate niciodată, dar nici nu mai trăiesc singure, așa că până acum paginile lor nu spuneau nimic despre starea lor. De acum spun. O lege care aprobă o ordonanță a Guvernului urmează ordonanța: pagina ei arată „Urmează OUG nr. …”, cu legătura spre ordonanță și cu starea acesteia; la fel legile de dinainte de 1990 care aprobă un decret, de exemplu abrogată, de la ce dată și prin ce act. O lege care doar modifică alte legi e „Încorporată”: schimbările ei au intrat în textul legii modificate, unde le găsești, iar pagina spune în ce lege sau că sunt în actele pe care le modifică. O lege de ratificare are eticheta „Ratificare” și spune ce ratifică, de exemplu un acord internațional sau o convenție. Legea bugetului unui an trecut e „Expirată” la 31 decembrie a acelui an, pentru că bugetul ține doar un an. Abrogarea confirmată are întâietate: o lege abrogată rămâne „Abrogată”. Ca la abrogări, arătăm starea unei ordonanțe doar când abrogarea ei e confirmată din două surse.',
         link: { href: '/acte', label: 'Caută un act' },

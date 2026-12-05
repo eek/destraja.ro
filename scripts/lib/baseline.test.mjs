@@ -2,7 +2,7 @@
 // Fără rețea: node --test scripts/lib/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { amendedArticles, baselinePrompt, BASELINE_METHOD, cutArticle, shortTitle, touchedParagraphs } from './baseline.mjs';
+import { amendedArticles, baselinePrompt, BASELINE_METHOD, cutArticle, lastChange, shortTitle, touchedParagraphs } from './baseline.mjs';
 import { parseConsolidatedArticles } from './legislatie.mjs';
 
 // Actul, articolele modificate, cele noi și motivele instrucțiunilor fără articol, pe scurt.
@@ -336,4 +336,42 @@ test('titlul de pe portal fără emitent, cu sau fără două puncte (B596/2026)
     'LEGE nr. 165 din 10 iulie 2018 privind acordarea biletelor de valoare',
   );
   assert.equal(shortTitle('LEGE nr. 51 din 7 iunie 1995 pentru organizarea profesiei de avocat EMITENT: PARLAMENTUL PUBLICAT ÎN: MONITORUL OFICIAL'), 'LEGE nr. 51 din 7 iunie 1995 pentru organizarea profesiei de avocat');
+});
+
+test('baza unei ordonanțe: articolele schimbate din ziua Monitorului încoace sunt doar numite', () => {
+  const article = (num, notes) => ({ num, status: 'found', label: `Articolul ${num}`, text: `Articolul ${num}\n(1) Textul articolului ${num}.`, notes });
+  const baseline = {
+    method: BASELINE_METHOD,
+    form: 'ordonanta',
+    textHash: 'x',
+    before: '2026-11-27',
+    fetchedAt: '2026-12-05T08:00:00Z',
+    acts: [
+      {
+        reference: 'Ordonanța de urgență a Guvernului nr. 126/2011',
+        status: 'found',
+        url: 'https://legislatie.just.ro/Public/DetaliiDocument/134214',
+        fetchedAt: '2026-12-05T08:00:00Z',
+        articles: [
+          article('2', ['(la 27-11-2026, Articolul 2 a fost completat de Articolul I din ORDONANȚA DE URGENȚĂ nr. 48 din 26 noiembrie 2026)']),
+          article('3', ['(la 01-02-2014, Articolul 3 a fost modificat de LEGEA nr. 187 din 24 octombrie 2012)', 'Notă: Decizie de respingere.']),
+          { num: '3^1', status: 'new' },
+        ],
+      },
+    ],
+  };
+  const { text, meta } = baselinePrompt(baseline, '/tmp/b.json');
+  assert.match(text, /^TEXTUL ARTICOLELOR MODIFICATE, AȘA CUM ERAU ÎNAINTE DE ORDONANȚĂ/);
+  assert.match(text, /--- Articolul 2: forma de pe portal e modificată din 27\.11\.2026/);
+  assert.doesNotMatch(text, /Textul articolului 2/);
+  assert.match(text, /--- Articolul 3, înainte de ordonanță:\n\(1\) Textul articolului 3\./);
+  assert.match(text, /--- Art\. 3\^1: articol nou, introdus de ordonanță/);
+  assert.equal(meta.before, '2026-11-27');
+  assert.equal(meta.articlesChanged, 1);
+  assert.equal(meta.articlesShown, 1);
+  // Fără `before` (un proiect de lege), același articol e arătat ca text în vigoare.
+  const bill = baselinePrompt({ ...baseline, before: undefined }, '/tmp/b.json');
+  assert.match(bill.text, /--- Articolul 2, în vigoare:/);
+  assert.equal(lastChange(['Notă: fără dată', '(la 01-02-2014, …)', '(la 30-05-2022, …)']), '2022-05-30');
+  assert.equal(lastChange([]), null);
 });

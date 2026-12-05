@@ -3,6 +3,7 @@ import { getAllBills, getAllBillsLite } from '@/lib/bills';
 import { getCdepAnalysis, getCdepBill, getCdepIndex, getCdepSigned, getCdepSlugs } from '@/lib/cdep';
 import { getChamberPairs } from '@/lib/cross-chamber';
 import { computeMpStats } from '@/lib/stats';
+import { getOugAnalysis, getOugPageSlugs, getOugYears } from '@/lib/ordonante';
 import { SITE_URL } from '@/lib/site';
 
 // /sitemap.xml, scris la build. Intră doar paginile indexabile, fiecare cu adresa ei canonică (fără / la final). Paginile
@@ -14,6 +15,7 @@ const STATIC = [
   '/',
   '/senat',
   '/camera',
+  '/ordonante',
   '/agenda',
   '/uitate',
   '/parlamentari',
@@ -58,6 +60,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const lastModified = latest(analysis?.updatedAt, dmy(rows.get(slug)?.stadiuData), ...(bill?.fisa.timeline ?? []).map((t) => dmy(t.data)));
     entries.push({ url: url(`/camera/${slug}`), lastModified });
   }
+
+  // Ordonanțele de urgență: anii trecuți (anul cel mai nou e /ordonante) și paginile celor analizate.
+  for (const y of (await getOugYears()).slice(1)) entries.push({ url: url(`/ordonante/an/${y.year}`) });
+  for (const slug of await getOugPageSlugs()) entries.push({ url: url(`/ordonante/${slug}`), lastModified: latest((await getOugAnalysis(slug))?.updatedAt) });
 
   for (const mp of computeMpStats([...(await getAllBillsLite()), ...(await getCdepSigned())])) entries.push({ url: url(`/parlamentari/${mp.slug}`) });
 

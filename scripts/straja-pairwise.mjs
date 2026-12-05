@@ -53,7 +53,11 @@ const isAnchor = new Set(anchors.map((a) => a.slug));
 const max = Number(arg('max') ?? 40);
 
 // Ce e de plasat: analizele complete fără poziție sau cu fișa schimbată; proiectele fără analiză ies din listă.
-const slugs = fs.readdirSync(path.join(ROOT, 'data', 'analyses')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+// Ordonanțele de urgență (straja-council --oug) nu intră: banda e a proiectelor de lege, cu reperele ei.
+const slugs = fs
+  .readdirSync(path.join(ROOT, 'data', 'analyses'))
+  .filter((f) => f.endsWith('.json') && !f.startsWith('oug-'))
+  .map((f) => f.slice(0, -5));
 const todo = [];
 let dropped = 0;
 for (const slug of arg('slug') ? [arg('slug')] : slugs) {

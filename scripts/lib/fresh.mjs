@@ -54,6 +54,8 @@ const readJson = (file) => {
   }
 };
 const senate = (slug) => /^b\d/.test(slug);
+/** O ordonanță de urgență (straja-council --oug): textul ei e data/texts/<slug>/ordonanta.txt. */
+const ordinance = (slug) => /^oug-\d+-\d{4}$/.test(slug);
 
 /** Codul de la finalul textului din prompt (councilInput în straja-council): amprenta textului citit de modele. */
 export const markerOf = (fg) => (fg ? `SF-${sha(fg, 8).toUpperCase()}` : null);
@@ -66,13 +68,14 @@ const CHAMBER_TEXT = { camera: 'forma_camera', senat: 'forma_senat', initiator: 
  * „initiator” e forma inițială, înlocuită de cea actualizată (B563/2026).
  */
 export function textNameOf(slug, form, { versionFile = false } = {}) {
+  if (form === 'ordonanta') return 'ordonanta';
   if (form === 'actualizata' || form === 'proiect') return 'forma_initiatorului';
   if (versionFile && form === 'initiator' && senate(slug)) return 'forma_initiatorului_initiala';
   return CHAMBER_TEXT[form] ?? null;
 }
 /** Forma sub care e salvată baza (data/baseline) pentru un fișier de text. */
 export const baselineFormOf = (textName) =>
-  ({ forma_initiatorului_initiala: 'initiala', forma_initiatorului: 'initiator', forma_senat: 'senat', forma_camera: 'camera' })[textName] ?? null;
+  ({ forma_initiatorului_initiala: 'initiala', forma_initiatorului: 'initiator', forma_senat: 'senat', forma_camera: 'camera', ordonanta: 'ordonanta' })[textName] ?? null;
 
 /** Ce a ținut minte o analiză despre textul în vigoare: cheia secțiunii, „no-acts”, „missing” sau „none” (fără bază). */
 export function recordedBaseline(meta) {
@@ -267,7 +270,8 @@ export function balanceInputs(inp, slug) {
   if (!a?.consensus) return null;
   const t = inp.texts(slug);
   const formKey = senate(slug) ? 'initiator' : [a.version, ...Object.keys(CHAMBER_TEXT)].find((k) => CHAMBER_TEXT[k] && t[CHAMBER_TEXT[k]]?.trim().length > 200);
-  const name = formKey && CHAMBER_TEXT[formKey];
+  // La ordonanțe: textul ordonanței, ca straja-balance.
+  const name = ordinance(slug) ? 'ordonanta' : formKey && CHAMBER_TEXT[formKey];
   const text = inp.formText(slug, name);
   if (!text || text.trim().length < 200) return null;
   const key = inp.baselineKey(slug, name, { versionFallback: false });
@@ -332,7 +336,7 @@ function slugsFor(inp, type) {
     case 'forms':
       return inp.slugsIn('data', 'analyses', 'versions');
     case 'balance':
-      // Ca straja-balance: proiectele de la Senat și de la Cameră; ale Guvernului n-au listă.
+      // Ca straja-balance: proiectele de la Senat și de la Cameră și ordonanțele; ale Guvernului n-au listă.
       return [...new Set([...inp.slugsIn('data', 'analyses'), ...inp.slugsIn('data', 'analyses', 'balance')])].filter((s) => !s.startsWith('guv-'));
     case 'amendments':
       return inp.slugsIn('data', 'cdep', 'amendamente');

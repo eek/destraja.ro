@@ -91,7 +91,7 @@ function Column({ items, kind, slug }: { items: BalanceItem[]; kind: 'good' | 'b
 
 // Ce e bine și ce strică tot: toate prevederile, primele trei la vedere, plus schimbarea care ar face proiectul acceptabil.
 // stale: făcută din altă analiză, alt text sau fără legea în vigoare (src/lib/fresh.ts); rămâne vizibilă, cu notă.
-export default function BillBalance({ data, level, stale = false }: { data: Balance; level: RiskLevel; stale?: boolean }) {
+export default function BillBalance({ data, level, stale = false, docOf = 'proiectului' }: { data: Balance; level: RiskLevel; stale?: boolean; docOf?: string }) {
   const after = data.fix?.levelAfter;
   const sum = summarize(data);
   return (
@@ -129,7 +129,7 @@ export default function BillBalance({ data, level, stale = false }: { data: Bala
         </div>
       )}
       <p className="mt-4 text-xs leading-5 text-muted">
-        Lista e făcută de {modelFullName(data.model, data.modelId)} din textul proiectului. Citatele sunt verificate automat, cuvânt cu cuvânt, în text.
+        Lista e făcută de {modelFullName(data.model, data.modelId)} din textul {docOf}. Citatele sunt verificate automat, cuvânt cu cuvânt, în text.
       </p>
     </section>
   );

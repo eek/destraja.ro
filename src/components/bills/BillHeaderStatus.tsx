@@ -11,7 +11,7 @@ export function BillHeaderStatus({ children }: { children: ReactNode }) {
   return <div className="mt-3 flex flex-col gap-1 text-sm leading-6 [&>*]:mt-0">{children}</div>;
 }
 
-type Analysis = { updatedAt: string; coverage?: { method?: string }; baseline?: { included?: boolean } };
+type Analysis = { updatedAt: string; coverage?: { method?: string }; baseline?: { included?: boolean; articlesShown?: number } };
 
 /** Ce se reface acum, în ordinea paginii, cu ancora secțiunii. */
 function staleParts(fresh: Staleness, has: { versions: boolean; balance: boolean }) {
@@ -26,7 +26,21 @@ function staleParts(fresh: Staleness, has: { versions: boolean; balance: boolean
  * Cât de proaspătă e analiza: la zi („Analizat pe …, cu tot textul și legea în vigoare”), cu părți din analiza anterioară
  * („Se actualizează: …”, cu legături la secțiuni) sau cu analiza principală însăși de refăcut.
  */
-export function FreshnessStatus({ analysis, fresh, has }: { analysis: Analysis; fresh: Staleness; has: { versions: boolean; balance: boolean } }) {
+export function FreshnessStatus({
+  analysis,
+  fresh,
+  has,
+  law: lawWords = 'legea în vigoare',
+}: {
+  analysis: Analysis;
+  fresh: Staleness;
+  has: { versions: boolean; balance: boolean };
+  /**
+   * Ce text de lege a citit analiza, în fraza „cu tot textul și …”. La ordonanțe: legile de dinainte de ea, spuse doar
+   * dacă baza a avut măcar un articol (după ce portalul consolidează ordonanța, forma de dinainte nu mai e acolo).
+   */
+  law?: string;
+}) {
   const day = formatDateRo(analysis.updatedAt);
   if (isStale(fresh.analysis)) {
     return (
@@ -68,7 +82,7 @@ export function FreshnessStatus({ analysis, fresh, has }: { analysis: Analysis; 
       <CircleCheck className="mt-1 h-4 w-4 shrink-0 text-risk-green-text" aria-hidden />
       <span>
         Analizat pe {day}
-        {whole ? (law ? ', cu tot textul și legea în vigoare' : ', cu tot textul') : ''}
+        {whole ? (law ? `, cu tot textul și ${lawWords}` : ', cu tot textul') : ''}
       </span>
     </p>
   );

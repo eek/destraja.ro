@@ -783,11 +783,14 @@ async function main() {
       }
     }
 
-    // Ordonanțele vechi, de la cea mai nouă spre cea mai veche, după publicare, ca să nu întârzie site-ul: întâi starea din
-    // biblioteca actelor (doar când s-a schimbat generația ei), apoi textul și nota pentru următoarele BACKFILL_PER_DAY
+    // Ordonanțele vechi, de la cea mai nouă spre cea mai veche, după publicare, ca să nu întârzie site-ul: întâi lista
+    // anilor încă necitiți (un an pe zi, câte o cerere pe lună la portal, până ajunge la 1990), starea din biblioteca
+    // actelor (doar când s-a schimbat generația ei), apoi textul și nota pentru următoarele BACKFILL_PER_DAY
     // (scripts/lib/oug.mjs) și analiza lor. Ce se termină azi apare mâine. La limita unui model recuperarea se oprește
     // (cod 3), ca să nu consume cota celorlalte pe analize cu un model lipsă; analizele noi de mâine dimineață au loc.
     if (!args.has('--skip-oug-backfill')) {
+      const ougCatalog = await step('Ordonanțe: anii vechi', 'node', ['scripts/straja-oug.mjs', '--catalog'], { timeoutMs: 900_000 });
+      if (!ougCatalog.ok) fail('lista ordonanțelor din anii vechi n-a venit');
       const ougStatus = await step('Ordonanțe: starea din biblioteca actelor', 'node', ['scripts/straja-oug.mjs', '--status', '--max=600'], { timeoutMs: 1_200_000 });
       if (!ougStatus.ok) fail('starea ordonanțelor a rămas de ieri');
       const ougTexts = await step('Ordonanțe: textele de recuperat', 'node', ['scripts/straja-oug.mjs', '--texts'], { timeoutMs: 900_000 });

@@ -309,6 +309,30 @@ const str = (v, max) => {
   const s = typeof v === 'string' ? v.trim() : '';
   return s && s.toLowerCase() !== 'null' ? s.slice(0, max) : null;
 };
+/**
+ * Un text al modelului, scurtat fără să se rupă în mijlocul unei fraze: până la ultimul punct, dacă e destul de departe,
+ * altfel până la ultimul cuvânt întreg, cu „…”. Citatele nu trec pe aici: ele se verifică exact cum le-a dat modelul.
+ */
+export function prose(v, max) {
+  const s = str(v, Infinity);
+  if (!s || s.length <= max) return s;
+  // Sfârșit de frază: punct (sau ! ?) urmat de o literă mare ori de ghilimele, sau punct și virgulă; nu „nr.”, „art.”,
+  // „alin.” și celelalte prescurtări din trimiteri („OUG nr. 12/2026”).
+  const head = s.slice(0, max + 2);
+  const ends = [...head.matchAll(/[.!?](?=\s+[A-ZĂÂÎȘȚ„"«])|;(?=\s)/g)]
+    .map((m) => m.index)
+    .filter((i) => i < max && !/\b(?:nr|art|alin|lit|pct|Of|ș\.a|etc|ex|cca)$/i.test(head.slice(0, i)));
+  const stop = ends.at(-1) ?? -1;
+  if (stop >= max * 0.6) return `${head.slice(0, stop)}${head[stop] === ';' ? '.' : head[stop]}`;
+  return words(s, max);
+}
+
+/** Tăiat la ultimul cuvânt întreg, cu „…” (numele unui act, o trimitere: fără căutarea unui sfârșit de frază). */
+export function words(v, max) {
+  const s = str(v, Infinity);
+  if (!s || s.length <= max) return s;
+  return `${s.slice(0, max).replace(/[\s,;:(]+\S*$/, '')}…`;
+}
 const keyOfAct = (act) => actSlugOf(act) ?? str(act, 200)?.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
 
 /**
@@ -320,8 +344,8 @@ export function cleanUnrelated(raw, verify = () => null) {
   const seen = new Set();
   const out = [];
   for (const x of items) {
-    const act = str(x?.act, 240);
-    const what = str(x?.what, 300);
+    const act = words(x?.act, 400);
+    const what = prose(x?.what, 500);
     if (!act || !what) continue;
     const key = keyOfAct(act);
     if (!key || seen.has(key)) continue;
@@ -330,14 +354,14 @@ export function cleanUnrelated(raw, verify = () => null) {
       key,
       act,
       actSlug: actSlugOf(act),
-      article: str(x?.article, 120),
+      article: words(x?.article, 160),
       what,
-      why: str(x?.why, 300),
+      why: prose(x?.why, 400),
       inTitle: x?.inTitle === true ? true : x?.inTitle === false ? false : null,
       quote: verify(str(x?.quote, 600)),
     });
   }
-  return { mainSubject: str(raw?.mainSubject, 200), items: out.slice(0, 12) };
+  return { mainSubject: prose(raw?.mainSubject, 200), items: out.slice(0, 12) };
 }
 
 /**
@@ -420,7 +444,7 @@ export function ougPromptParts(bill, { hasMemo }) {
     formRule:
       '4. Câmpul "senatForm" conține aici propunerea pe care un cetățean o trimite parlamentarilor din comisia care dezbate legea de aprobare a ordonanței (Parlamentul o poate modifica la aprobare): articleRef = articolul vizat, proposalContent = textul propus pentru articol (sau eliminarea lui), argumentation = motivarea, otherComments = alte observații. Respectă STRICT limitele de caractere:',
     extraRules: `5. ORDONANȚA E ÎN VIGOARE: scrie la prezent („scutește”, „indexează”), nu la viitor sau condițional. Scorul are aceeași scară ca la proiectele de lege.
-6. SCHIMBĂRI FĂRĂ LEGĂTURĂ CU SUBIECTUL: Guvernul pune uneori într-o ordonanță despre un subiect și modificări la alte legi care n-au legătură cu el (de exemplu o ordonanță despre sănătate care schimbă și impozitele locale din Codul fiscal). Întâi stabilește subiectul principal al ordonanței, din titlu, din preambul (motivarea urgenței) și din nota de fundamentare ("mainSubject"; la un titlu general, ca „pentru modificarea unor acte normative”, subiectul e ce justifică preambulul). Apoi treci prin TOATE actele pe care ordonanța le modifică, le completează sau le abrogă, până la ultimul articol, și pune în "unrelatedChanges.items" fiecare act a cărui modificare nu ține de acest subiect principal. Contează și când titlul numește actul („precum și pentru modificarea Legii nr. 227/2015”): numirea în titlu nu face o schimbare să țină de subiect. Nu pune pe listă corelările tehnice care decurg direct din subiect (trimiteri actualizate, o instituție redenumită peste tot) sau actele din același domeniu. Pentru fiecare: "act" = actul modificat, cu tipul, numărul și anul (de exemplu „Legea nr. 227/2015 privind Codul fiscal”); "article" = articolul din ordonanță care îl modifică; "what" = ce schimbă concret, cu cifrele din text; "inTitle" = true dacă titlul ordonanței numește actul, altfel false; "why" = de ce nu ține de subiectul principal; "quote" = un fragment copiat EXACT din textul ordonanței, între 8 și 40 de cuvinte. Dacă nu există asemenea schimbări, "items" e [].
+6. SCHIMBĂRI FĂRĂ LEGĂTURĂ CU SUBIECTUL: Guvernul pune uneori într-o ordonanță despre un subiect și modificări la alte legi care n-au legătură cu el (de exemplu o ordonanță despre sănătate care schimbă și impozitele locale din Codul fiscal). Întâi stabilește subiectul principal al ordonanței, din titlu, din preambul (motivarea urgenței) și din nota de fundamentare ("mainSubject"; la un titlu general, ca „pentru modificarea unor acte normative”, subiectul e ce justifică preambulul). Apoi treci prin TOATE actele pe care ordonanța le modifică, le completează sau le abrogă, până la ultimul articol, și pune în "unrelatedChanges.items" fiecare act a cărui modificare nu ține de acest subiect principal. Contează și când titlul numește actul („precum și pentru modificarea Legii nr. 227/2015”): numirea în titlu nu face o schimbare să țină de subiect. Nu pune pe listă corelările tehnice care decurg direct din subiect (trimiteri actualizate, o instituție redenumită peste tot) sau actele din același domeniu. Pentru fiecare: "act" = actul modificat, cu tipul, numărul și anul (de exemplu „Legea nr. 227/2015 privind Codul fiscal”); "article" = articolul din ordonanță care îl modifică; "what" = ce schimbă concret, cu cifrele din text, în cel mult 300 de caractere; "inTitle" = true dacă titlul ordonanței numește actul, altfel false; "why" = de ce nu ține de subiectul principal, în cel mult 200 de caractere; "quote" = un fragment copiat EXACT din textul ordonanței, între 8 și 40 de cuvinte. Dacă nu există asemenea schimbări, "items" e [].
 7. "ceFace": ce face ordonanța, într-o singură frază pe înțelesul oricui, la prezent, de cel mult 200 de caractere. Numește întâi efectul cu cea mai mare greutate pentru oameni, chiar dacă nu e cel din titlu.`,
     extraFields: `  "ceFace": "O frază, max 200 de caractere: ce face ordonanța, la prezent",
   "unrelatedChanges": {
@@ -443,6 +467,6 @@ export function ougConsensus(council, verify) {
     if (r?.status === 'ok') r.unrelatedChanges = cleanUnrelated(r.unrelatedChanges, verify);
   }
   const ok = ['claude', 'agy', 'codex'].map((m) => council[m]).filter((r) => r?.status === 'ok');
-  const ceFace = ok.map((r) => str(r.ceFace, 260)).find(Boolean) ?? null;
+  const ceFace = ok.map((r) => prose(r.ceFace, 260)).find(Boolean) ?? null;
   return { ceFace, unrelated: mergeUnrelated(council) };
 }

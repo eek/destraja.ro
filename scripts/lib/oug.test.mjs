@@ -18,6 +18,8 @@ import {
   parseOugSlug,
   parsePortalList,
   portalListUrl,
+  prose,
+  words,
   roDate,
 } from './oug.mjs';
 
@@ -260,6 +262,20 @@ test('consensul unei ordonanțe: fraza lui Claude, actele numite de două modele
   assert.equal(r.unrelated.items[0].quote, 'cu rata inflației de 7,3%');
   // Răspunsul fiecărui model rămâne curățat în analiză: citatul inventat dispare.
   assert.equal(council.agy.unrelatedChanges.items[0].quote, null);
+});
+
+test('textele modelelor se scurtează la sfârșitul unei fraze sau al unui cuvânt, nu în mijloc', () => {
+  const two = 'Mută intrarea în vigoare a legii pe 1 decembrie 2026. Bonusurile se aplică și pentru decembrie, iar plata se face în 2028.';
+  assert.equal(prose(two, 80), 'Mută intrarea în vigoare a legii pe 1 decembrie 2026.');
+  assert.equal(prose('Le aprobă ordonatorul principal de credite, prin ordin al ministrului', 50), 'Le aprobă ordonatorul principal de credite, prin…');
+  assert.equal(prose('scurt', 50), 'scurt');
+  assert.equal(prose('null', 50), null);
+  // „nr.”, „art.”, „alin.” nu sunt sfârșit de frază.
+  const cite = 'Repartizarea gazelor pentru termoficare (OUG nr. 12/2026), cu modificarea art. 3 alin. (2) din lege și alte reguli';
+  assert.equal(prose(cite, 100), 'Repartizarea gazelor pentru termoficare (OUG nr. 12/2026), cu modificarea art. 3 alin. (2) din lege…');
+  assert.equal(prose('Se aplică din 2027; amenzile cresc la 100.000 lei pentru cine nu raportează la timp datele cerute.', 28), 'Se aplică din 2027.');
+  // Numele unui act: doar la cuvânt întreg.
+  assert.equal(words('Legea nr. 164/2026 privind instituirea unui mecanism de recompensare a performanței', 50), 'Legea nr. 164/2026 privind instituirea unui…');
 });
 
 test('nota de fundamentare din .docx: cuvintele tăiate de Word se lipesc la loc', () => {

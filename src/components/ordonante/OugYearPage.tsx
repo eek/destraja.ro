@@ -21,13 +21,12 @@ export default async function OugYearPage({ year }: { year: number | null }) {
           {isLatest ? 'Ordonanțele de urgență' : `Ordonanțele de urgență din ${current}`}
         </h1>
         <p className="mt-5 max-w-3xl text-[17px] leading-8 text-body">
-          Guvernul poate face legi singur, prin ordonanțe de urgență. Intră în vigoare în ziua în care apar în Monitorul Oficial, iar Parlamentul le aprobă
-          sau le respinge abia după aceea, uneori după ani. Le citim cu aceleași trei modele AI ca proiectele de lege: pe cele noi în ziua în care apar, pe
-          cele vechi treptat, de la cea mai nouă spre cea mai veche.
+          Guvernul poate face legi singur, prin ordonanțe de urgență. Ele intră în vigoare în ziua în care apar în Monitorul Oficial; Parlamentul le aprobă
+          sau le respinge abia după aceea, uneori după ani. Gemini, Claude și ChatGPT le citesc pe cele noi în ziua în care apar, iar pe cele vechi treptat.
         </p>
         <p className="mt-3 max-w-3xl text-[15px] leading-7 text-body">
-          Unele ordonanțe schimbă, pe lângă subiectul din titlu, și legi care n-au legătură cu el: o ordonanță despre sănătate poate modifica impozitele
-          locale. Modelele caută aceste schimbări în fiecare ordonanță, iar unde cel puțin două le găsesc, le arătăm direct în listă.
+          Unele schimbă și legi fără legătură cu titlul lor: o ordonanță despre sănătate poate modifica impozitele locale. Unde cel puțin două modele găsesc o
+          astfel de schimbare, o arătăm direct în listă.
         </p>
         <YearNav years={years} current={current} latest={latest} />
       </Container>

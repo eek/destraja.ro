@@ -57,6 +57,8 @@ export type OugAnalysis = BillAnalysis & {
   kind: 'oug';
   oug: { n: number; year: number; date: string; title: string; mo: OugItem['mo']; inForce: string | null; portalId: number | null };
   consensus: BillAnalysis['consensus'] & { unrelated?: Unrelated | null };
+  /** Baza (scripts/lib/baseline.mjs): câte articole modificate a văzut analiza în forma de dinainte de ordonanță. */
+  baseline?: { included?: boolean; articlesShown?: number; articlesChanged?: number; before?: string };
 };
 
 export interface OugApproval {

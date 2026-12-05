@@ -15,7 +15,7 @@ import ScoreTrajectory, { ScoreHistory } from '@/components/bills/ScoreTrajector
 import StaleNote from '@/components/bills/StaleNote';
 import BillBalance from '@/components/bills/BillBalance';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
-import { OugStateChip, UnrelatedFlag, titleCase } from '@/components/ordonante/OugList';
+import { OugStateChip, UnrelatedFlag } from '@/components/ordonante/OugList';
 import UnrelatedChanges from '@/components/ordonante/UnrelatedChanges';
 
 interface PageProps {
@@ -86,7 +86,12 @@ export default async function OugPage({ params }: PageProps) {
               </span>
             </div>
             <BillHeaderStatus>
-              <FreshnessStatus analysis={analysis} fresh={fresh} has={{ versions: false, balance: Boolean(balance) }} />
+              <FreshnessStatus
+                analysis={{ ...analysis, baseline: analysis.baseline && { ...analysis.baseline, included: Boolean(analysis.baseline.articlesShown) } }}
+                fresh={fresh}
+                has={{ versions: false, balance: Boolean(balance) }}
+                law="textul de dinainte al articolelor modificate"
+              />
             </BillHeaderStatus>
             <ScoreTrajectory analysis={analysis} />
             <h1 className="font-display mt-5 text-[clamp(1.7rem,3.6vw,2.6rem)] font-normal leading-[1.15]">{c.plainTitle}</h1>
@@ -142,7 +147,7 @@ export default async function OugPage({ params }: PageProps) {
           <ScoreHistory analysis={analysis} />
           {isStale(fresh.analysis) && <StaleNote text="Textul ordonanței sau al legilor pe care le modifică s-a schimbat de la această analiză; se actualizează." />}
         </ModelsVerdict>
-        {balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
+        {balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} docOf="ordonanței" />}
 
         <section aria-labelledby="realitate" className="mt-6 grid gap-4 md:grid-cols-2">
           <h2 id="realitate" className="sr-only">

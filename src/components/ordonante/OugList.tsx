@@ -19,10 +19,18 @@ const TONE = {
 /** „pentru modificarea…” → „Pentru modificarea…”: titlul oficial, ca titlu de rând. */
 export const titleCase = (t: string) => (t ? t[0].toLocaleUpperCase('ro-RO') + t.slice(1) : t);
 
-/** Actul modificat, scurt: „Legea nr. 227/2015 privind Codul fiscal” rămâne, o citare lungă se taie după „privind …”. */
-const actShort = (act: string) => {
-  const s = shortCite(act);
-  return s.length <= 70 ? s : `${s.slice(0, 68).replace(/[\s,;:]+\S*$/, '')}…`;
+const clip = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/[\s,;:]+\S*$/, '')}…`);
+
+/**
+ * Actul modificat, scurt. „Legea nr. 141/2025 privind unele măsuri fiscal-bugetare” rămâne (tăiată dacă e lungă); un act
+ * care doar modifică altul rămâne doar cu numărul: „OUG nr. 89/2025 pentru modificarea… Legii nr. 227/2015 privind Codul
+ * fiscal” ar părea că atinge Codul fiscal, deși ordonanța schimbă alt articol din ea.
+ */
+export const actShort = (act: string) => {
+  const s = shortCite(act).replace(/\s+/g, ' ').trim();
+  const m = s.match(/^(.*?\bnr\. ?[\d.]+\/\d{4})[,]?\s+(.*)$/);
+  if (!m) return clip(s, 64);
+  return /^privind\b/.test(m[2]) ? clip(`${m[1]} ${m[2]}`, 88) : m[1];
 };
 
 /** Starea din biblioteca actelor (în vigoare, abrogată, încorporată…), ca etichetă mică. */
@@ -93,7 +101,7 @@ function Row({ r }: { r: OugRow }) {
           <span className="inline-flex min-h-6 items-center rounded-full bg-sunken px-2.5 font-semibold text-muted">Neanalizată încă</span>
         )}
       </div>
-      <h3 className="mt-2 font-display text-[1.08rem] font-normal leading-snug text-ink sm:text-[1.15rem]">
+      <h3 className={`mt-2 font-display text-[1.08rem] font-normal leading-snug text-ink sm:text-[1.15rem] ${r.risk ? '' : 'line-clamp-3'}`}>
         <Link href={href} {...trackAttrs('bill_open', { bill_id: ougLabel(r), source: 'ordonante_list' })} className="decoration-line-strong decoration-1 underline-offset-4 hover:underline">
           {title}
         </Link>

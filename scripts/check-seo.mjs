@@ -21,7 +21,7 @@ const BASE = arg('base', SITE).replace(/\/$/, '');
 const RATE = Number(arg('rate', 3)); // cereri pe secundă, la --live
 const LIMIT = Number(arg('limit', 0)) || Infinity;
 // Secțiunile ale căror adrese apar și în datele React din HTML: acolo căutăm șiruri care arată ca adrese și nu există.
-const SECTIONS = ['legi', 'camera', 'parlamentari', 'agenda', 'presa', 'uitate', 'noutati', 'monitorul-oficial', 'metodologie', 'senat', 'docs', 'date'];
+const SECTIONS = ['legi', 'camera', 'ordonante', 'parlamentari', 'agenda', 'presa', 'uitate', 'noutati', 'monitorul-oficial', 'metodologie', 'senat', 'docs', 'date'];
 // Adresele servite de Worker, nu din out/ (run_worker_first în wrangler.jsonc): linkurile spre ele nu se pot verifica aici,
 // iar în sitemap n-au ce căuta (/acte e noindex până la lansare, /documente sunt copiile PDF-urilor, /citari date JSON).
 const WORKER_PATHS = /^\/(api|admin|acte|documente)(\/|$)/;

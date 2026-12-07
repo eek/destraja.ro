@@ -39,7 +39,7 @@ export const commaBelow = (s) => String(s ?? '').replace(/ş/g, 'ș').replace(/�
 
 const ENTITIES = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
-  icirc: 'î', Icirc: 'Î', acirc: 'â', Acirc: 'Â', abreve: 'ă', Abreve: 'Ă', scedil: 'ș', Scedil: 'Ș', tcedil: 'ț', Tcedil: 'Ț',
+  icirc: 'î', Icirc: 'Î', acirc: 'â', Acirc: 'Â', abreve: 'ă', Abreve: 'Ă', atilde: 'ã', Atilde: 'Ã', scedil: 'ș', Scedil: 'Ș', tcedil: 'ț', Tcedil: 'Ț',
   bdquo: '„', rdquo: '”', ldquo: '“', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', ndash: '–', mdash: '—', hellip: '…', deg: '°', middot: '·', shy: '',
 };
 export function decodeEntities(s) {
@@ -267,14 +267,27 @@ export function parseGovNfPage(html) {
 // ─── Legile de aprobare ─────────────────────────────────────────────────────────────────────────────────────────
 
 /**
+ * Un titlu fără diacritice, cu litere mici și fără entități HTML, ca să-l potrivim oricum ar fi scris: Senatul scrie
+ * „Ordonanţei de urgenţã” (ţ cu sedilă, ã în loc de ă) și uneori „urgenţ&atilde;”, Camera „Ordonanţei de urgenţă”.
+ */
+export const foldRo = (s) =>
+  decodeEntities(String(s ?? '').replace(/&amp;/gi, '&'))
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+
+/**
  * Titlul unui proiect de lege care aprobă sau respinge ordonanțe de urgență → lista lor ([] dacă nu e lege de aprobare).
- * „…pentru aprobarea Ordonanței de urgență a Guvernului nr.93/2025 privind…”; „…privind respingerea Ordonanței de urgență…”.
+ * „…pentru aprobarea Ordonanței de urgență a Guvernului nr.93/2025 privind…”; „…privind respingerea Ordonanței de urgență…”;
+ * în listele vechi ale Senatului și „Ordonanţei de urgenţă 6/1998” (fără „a Guvernului nr.”) sau „nr. 89//2010”.
  */
 export function approvedOugs(title) {
-  const t = commaBelow(String(title ?? ''));
+  const t = foldRo(title);
   const out = [];
-  for (const m of t.matchAll(/\b(aprobarea|respingerea)\s+Ordonan[țt]ei\s+de\s+urgen[țt][aă]\s+a\s+Guvernului\s+nr\.\s*(\d+)\s*\/\s*(\d{4})/gi)) {
-    out.push({ slug: ougSlug(Number(m[2]), Number(m[3])), kind: /^aprob/i.test(m[1]) ? 'aprobare' : 'respingere' });
+  for (const m of t.matchAll(/\b(aprobarea|respingerea)\s+ordonantei\s+de\s+urgenta\s+(?:a\s+guvernului\s+)?(?:nr\.?\s*)?(\d+)\s*\/+\s*(\d{4})/g)) {
+    const slug = ougSlug(Number(m[2]), Number(m[3]));
+    if (!out.some((x) => x.slug === slug)) out.push({ slug, kind: m[1] === 'aprobarea' ? 'aprobare' : 'respingere' });
   }
   return out;
 }

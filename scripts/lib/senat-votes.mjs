@@ -33,16 +33,49 @@ export function senatRereadDays(b, now = Date.now()) {
 }
 
 let last = 0;
-/** O pagină de pe senat.ro, la cel puțin PAUSE_MS după cea de dinainte; `quiet` ca la fetchCdep (orele fără rețea). */
-export async function fetchSenat(url, { quiet } = {}) {
+let requests = 0;
+/** Câte cereri am făcut la senat.ro în rularea asta. */
+export const senatRequests = () => requests;
+
+async function pacedFetch(url, init = {}, quiet) {
   for (;;) {
     const wait = Math.max(last + PAUSE_MS - Date.now(), quiet?.() ?? 0);
     if (wait <= 0) break;
     await sleep(Math.min(wait, 30_000));
   }
   last = Date.now();
-  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html' }, signal: AbortSignal.timeout(60_000) });
+  requests++;
+  const res = await fetch(url, { ...init, headers: { 'User-Agent': UA, Accept: 'text/html', ...init.headers }, signal: AbortSignal.timeout(120_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} la ${url}`);
+  return res;
+}
+
+/** O pagină de pe senat.ro, la cel puțin PAUSE_MS după cea de dinainte; `quiet` ca la fetchCdep (orele fără rețea). */
+export async function fetchSenat(url, { quiet } = {}) {
+  return (await pacedFetch(url, {}, quiet)).text();
+}
+
+/**
+ * Căutarea proiectelor din legis/lista.aspx (formular ASP.NET): întâi pagina goală, pentru VIEWSTATE și cookie-ul de
+ * sesiune, apoi formularul trimis cu `fields` (numele scurte: ddAni, ddAprobare…), fără paginare. Două cereri.
+ */
+export async function searchSenatLegis(fields, { quiet } = {}) {
+  const url = `${SENAT}/legis/lista.aspx`;
+  const first = await pacedFetch(url, {}, quiet);
+  const cookie = (first.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).join('; ');
+  const form = await first.text();
+  const hidden = (name) => form.match(new RegExp(`name="${name}"[^>]*value="([^"]*)"`))?.[1] ?? '';
+  const P = 'ctl00$B_Center$Lista$';
+  const body = new URLSearchParams({
+    __EVENTTARGET: `${P}btnCauta2`,
+    __EVENTARGUMENT: '',
+    __VIEWSTATE: hidden('__VIEWSTATE'),
+    __VIEWSTATEGENERATOR: hidden('__VIEWSTATEGENERATOR'),
+    __VIEWSTATEENCRYPTED: hidden('__VIEWSTATEENCRYPTED'),
+    [`${P}chkFaraPaginare`]: 'on',
+    ...Object.fromEntries(['txtNri', 'ddAni', 'ddStadiu', 'ddTipInitiativa', 'ddIni', 'txtIns', 'ddPri', 'txtTitlu', 'txtOrgn', 'ddAni2', 'ddAprobare'].map((k) => [`${P}${k}`, String(fields[k] ?? '')])),
+  });
+  const res = await pacedFetch(url, { method: 'POST', body, headers: { 'Content-Type': 'application/x-www-form-urlencoded', Referer: url, ...(cookie && { Cookie: cookie }) } }, quiet);
   return res.text();
 }
 

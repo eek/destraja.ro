@@ -481,6 +481,11 @@ async function main() {
     const ougNew = ougDetect.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
     if (!ougDetect.ok) fail('ordonanțele noi n-au fost căutate (legislatie.just.ro)');
     else if (ougNew && ougNew !== 'niciuna') summary.push(`ordonanțe noi: ${ougNew}`);
+    // Legea de aprobare a fiecărei ordonanțe cât e la Senat (straja-oug --senat): căutarea Senatului după proiectele de
+    // aprobare înregistrate anul acesta (două cereri) și fișele celor care s-au mișcat, cel mult 10. Înainte de build, ca
+    // pagina să spună azi unde e legea; ordinile de zi le aduce VM-ul.
+    const ougSenat = await step('Ordonanțe: legea de aprobare la Senat', 'node', ['scripts/straja-oug.mjs', '--senat'], { timeoutMs: 600_000 });
+    if (!ougSenat.ok) fail('legea de aprobare a ordonanțelor n-a fost căutată la Senat');
 
     // Textele documentelor noi ale proiectelor recitite (straja-sync --texte): recitirile de mai sus aduc doar fișele și
     // PDF-urile, iar MinerU (~7 s pe pagină) le citește aici, cu bugetul lui: după 45 de minute de lucru nu mai începe alt

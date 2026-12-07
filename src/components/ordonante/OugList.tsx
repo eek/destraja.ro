@@ -8,6 +8,7 @@ import { trackAttrs } from '@/lib/analytics';
 import { RiskChipFace, riskChipCls } from '@/components/bills/card-parts';
 import RiskInfo from '@/components/bills/RiskInfo';
 import { linkCls } from '@/components/ui';
+import { ApprovalInline } from './OugApproval';
 
 const TONE = {
   green: 'bg-risk-green-soft text-risk-green-text',
@@ -50,28 +51,6 @@ export function UnrelatedFlag({ acts, className = '' }: { acts: string[]; classN
         Schimbă și ce nu ține de titlu: <span className="font-normal text-ink">{acts.map(actShort).join('; ')}</span>
       </span>
     </p>
-  );
-}
-
-function Approval({ row }: { row: OugRow }) {
-  const a = row.approval;
-  if (!a) return <>Legea de aprobare: nu a ajuns încă la Cameră</>;
-  const label = `${a.kind === 'respingere' ? 'Legea de respingere' : 'Legea de aprobare'}: `;
-  return (
-    <>
-      {label}
-      {a.href ? (
-        <Link href={a.href} className="font-semibold text-body underline decoration-line-strong underline-offset-2 hover:text-ink">
-          {a.numar}
-        </Link>
-      ) : (
-        <a href={a.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-body underline decoration-line-strong underline-offset-2 hover:text-ink">
-          {a.numar}
-          <span className="sr-only"> (fișa de pe cdep.ro, se deschide într-o filă nouă)</span>
-        </a>
-      )}
-      , {a.stadiu}
-    </>
   );
 }
 
@@ -119,7 +98,7 @@ function Row({ r }: { r: OugRow }) {
             {r.mo.bis ? ' bis' : ''} din {formatDateRo(r.mo.date)} ·{' '}
           </>
         )}
-        <Approval row={r} />
+        <ApprovalInline a={r.approval} />
       </p>
     </li>
   );
@@ -172,7 +151,7 @@ export function OugSources({ dataDate, className = '' }: { dataDate: string | nu
       <a href="/acte" className={linkCls}>
         biblioteca actelor
       </a>
-      {dataDate ? `, cu datele din ${formatDateRo(dataDate)}` : ''}. Legea de aprobare o găsim după titlu, în listele Camerei Deputaților.
+      {dataDate ? `, cu datele din ${formatDateRo(dataDate)}` : ''}. Legea de aprobare o găsim după titlu, în listele Senatului și ale Camerei Deputaților, iar ședințele în care e programată, în ordinile de zi ale Senatului.
     </p>
   );
 }

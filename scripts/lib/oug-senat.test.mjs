@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { approvedOugs } from './oug.mjs';
-import { parseSenatSearch, parseSenatSheet, senatStage, senatStageLabel, sheetDue } from './oug-senat.mjs';
+import { approvalRoute, chamberPhrase, parseSenatSearch, parseSenatSheet, senatNowPhrase, senatStage, senatStageLabel, sheetDue } from './oug-senat.mjs';
 
 test('titlul legii de aprobare: OUG nr. și anul, oricum scriu Senatul și Camera diacriticele', () => {
   const one = (t) => approvedOugs(t);
@@ -161,4 +161,52 @@ test('fișa se citește la un proiect nou sau mișcat și săptămânal cât e l
   const sent = { numar: 'L633/2026', stadiu: 'Trimis la Cameră pentru dezbatere', sheet: { numar: 'L633/2026', listStadiu: 'Trimis la Cameră pentru dezbatere', readAt: '2026-11-01T08:00:00Z' } };
   assert.equal(sheetDue(sent, today), false);
   assert.equal(sheetDue({ numar: 'L328/2026', stadiu: 'A devenit Legea nr.133/13.07.2026 publicată în M.O. nr.574/13.07.2026' }, today), false);
+});
+
+test('unde e acum legea de aprobare: după votul primei camere, la cealaltă; legea sau o cameră singură, ca înainte', () => {
+  // OUG nr. 40/2026: Camera a adoptat-o (PL-x 690/2026), Senatul a înregistrat-o (B663/2026).
+  const cdep40 = { numar: 'PL-x 690/2026', stadiu: 'adoptat', stadiuData: '23.11.2026' };
+  const senat40 = { numar: 'B663/2026', stadiu: 'înregistrat la Senat pt. dezbatere' };
+  assert.deepEqual(approvalRoute(cdep40, senat40), { where: 'traseu', now: 'senat', before: { camera: 'camera', text: 'Adoptată de Cameră pe 23 noiembrie 2026' } });
+  assert.equal(senatNowPhrase(senat40), 'înregistrată, încă netrimisă la comisii');
+  // Lista Camerei spune „la Senat”; sau stadiul Camerei e vechi, dar fișa Senatului spune că prima cameră a fost Camera.
+  assert.equal(approvalRoute({ ...cdep40, stadiu: 'la Senat' }, { numar: 'L35/2025', stadiu: 'în lucru, la comisiile permanente ale Senatului' }).now, 'senat');
+  const stale = { numar: 'PL-x 395/2024', stadiu: 'la comisii', stadiuData: '10.09.2024' };
+  const senatComisii = { numar: 'L517/2024', stadiu: 'în lucru, la comisiile permanente ale Senatului' };
+  assert.deepEqual(approvalRoute(stale, senatComisii), { where: 'camera' });
+  assert.deepEqual(approvalRoute(stale, { ...senatComisii, sheet: { primaCamera: 'Camera Deputaților' } }), {
+    where: 'traseu',
+    now: 'senat',
+    before: { camera: 'camera', text: 'Adoptată de Cameră' },
+  });
+  // În cealaltă direcție: Senatul a votat-o și a trimis-o, Camera o are cu raport.
+  const sent = { numar: 'L321/2026', stadiu: 'Trimis la Cameră pentru dezbatere', sheet: { vote: { kind: 'adoptat', tacit: false, date: '2026-06-17' } } };
+  assert.deepEqual(approvalRoute({ numar: 'PL-x 429/2026', stadiu: 'raport' }, sent), { where: 'traseu', now: 'camera', before: { camera: 'senat', text: 'Adoptată de Senat pe 17 iunie 2026' } });
+  assert.equal(approvalRoute({ numar: 'PL-x 429/2026', stadiu: 'raport' }, { ...sent, sheet: undefined }).before.text, 'Adoptată de Senat');
+  assert.equal(
+    approvalRoute({ numar: 'PL-x 1/2026', stadiu: 'la comisii' }, { ...sent, sheet: { vote: { kind: 'adoptat', tacit: true, date: '2026-02-01' } } }).before.text,
+    'Adoptată tacit de Senat pe 1 februarie 2026',
+  );
+  // Lege, promulgare: rândul Camerei, ca până acum. O cameră singură: aceea.
+  assert.deepEqual(approvalRoute({ numar: 'PL-x 466/2026', stadiu: 'Lege 163/2026' }, { numar: 'L308/2026', stadiu: 'A devenit Legea nr.163/05.08.2026' }), { where: 'camera' });
+  assert.deepEqual(approvalRoute({ numar: 'PL-x 428/2026', stadiu: 'sesizare de' }, { numar: 'L290/2026', stadiu: 'Trimis la promulgare' }), { where: 'camera' });
+  assert.deepEqual(approvalRoute(null, senat40), { where: 'senat' });
+  // Fără rândul Camerei (ani vechi), dar cu numărul PL-x din fișa Senatului: tot pe traseu.
+  assert.deepEqual(approvalRoute(null, { ...senatComisii, sheet: { primaCamera: 'Camera Deputaților', cdepNr: 'PL-x 395/2024' } }), {
+    where: 'traseu',
+    now: 'senat',
+    before: { camera: 'camera', text: 'Adoptată de Cameră', numar: 'PL-x 395/2024' },
+  });
+  assert.deepEqual(approvalRoute(cdep40, null), { where: 'camera' });
+  assert.equal(approvalRoute(null, null), null);
+});
+
+test('stadiul de la Cameră, după „acum la Cameră (PL-x …), ”', () => {
+  assert.equal(chamberPhrase('la comisii'), 'la comisii');
+  assert.equal(chamberPhrase('raport'), 'cu raportul comisiilor');
+  assert.equal(chamberPhrase('pe ordinea de zi'), 'pe ordinea de zi');
+  assert.equal(chamberPhrase('retrimis'), 'retrimisă la comisii');
+  assert.equal(chamberPhrase('sesizare de'), 'cu sesizare de neconstituționalitate');
+  assert.equal(chamberPhrase('-'), null);
+  assert.equal(chamberPhrase('aviz/'), 'aviz/');
 });

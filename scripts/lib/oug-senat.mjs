@@ -172,6 +172,99 @@ export function senatStageLabel(item, today) {
 }
 
 /**
+ * Stadiul de la Senat după „acum la Senat (L…), ”, când proiectul a trecut întâi prin Cameră: „la comisii”, „înregistrată,
+ * încă netrimisă la comisii”… `null` la stadiile de după Senat (lege, promulgare), unde fraza nu se folosește.
+ */
+export function senatNowPhrase(item) {
+  const vote = item.sheet?.vote ?? null;
+  const on = vote?.date ? ` pe ${dayRo(vote.date)}` : '';
+  switch (senatStage(item.stadiu, item.sheet)) {
+    case 'inregistrat':
+      return 'înregistrată, încă netrimisă la comisii';
+    case 'comisii':
+      return 'la comisii';
+    case 'raport':
+      return 'cu raportul comisiilor';
+    case 'ordine_de_zi':
+      return 'pe ordinea de zi a plenului';
+    case 'adoptat':
+      return `adoptată${vote?.tacit ? ' tacit' : ''}${on}`;
+    case 'respins':
+      return `respinsă${on}`;
+    case 'reexaminare':
+      return 'în reexaminare';
+    default:
+      return null;
+  }
+}
+
+// Stadiul din lista Camerei (data/cdep/index.json), după „acum la Cameră (PL-x …), ”. „sesizare de” e tăiat așa în listă.
+/** @type {[RegExp, string][]} */
+const CHAMBER_PHRASES = [
+  [/^la comisii/, 'la comisii'],
+  [/^raport/, 'cu raportul comisiilor'],
+  [/^pe ordinea de zi/, 'pe ordinea de zi'],
+  [/^retrimis/, 'retrimisă la comisii'],
+  [/^adoptat/, 'adoptată'],
+  [/^respins/, 'respinsă'],
+  [/^la promulgare/, 'trimisă la promulgare'],
+  [/reexaminare/, 'în reexaminare'],
+  [/^sesizare/, 'cu sesizare de neconstituționalitate'],
+  [/^procedura legislativa incetata/, 'cu procedura legislativă încetată'],
+];
+/**
+ * „la comisii” → „la comisii”, „raport” → „cu raportul comisiilor”, „-” → null.
+ * @returns {string | null}
+ */
+export function chamberPhrase(stadiu) {
+  const s = foldRo(stadiu).trim();
+  if (!s || s === '-') return null;
+  return CHAMBER_PHRASES.find(([re]) => re.test(s))?.[1] ?? String(stadiu).trim();
+}
+
+const dmy = (s) => {
+  const m = String(s ?? '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  return m ? roDay(m[1], m[2], m[3]) : null;
+};
+
+/**
+ * Unde e acum legea de aprobare, când o știm de la Cameră (`camera`: rândul din data/cdep/index.json, cu numar, stadiu,
+ * stadiuData) și/sau de la Senat (`senat`: rândul din data/ordonante/senat.json).
+ *   - Doar una dintre ele: aceea; la Senat, după Cameră, cu numărul PL-x din fișa Senatului dacă nu e în listele noastre.
+ *   - Camera a votat-o (adoptat, respinsă, „la Senat”, sau fișa Senatului spune că prima cameră a fost Camera) și Senatul
+ *     o are încă în lucru: acum la Senat, cu votul Camerei ca pas de dinainte (OUG nr. 40/2026, PL-x 690/2026 → B663/2026).
+ *   - Senatul a votat-o și a trimis-o la Cameră, iar Camera n-a terminat: acum la Cameră, cu votul Senatului înainte.
+ *   - Altfel (lege, promulgare, sau nu putem spune): rândul Camerei, ca până acum.
+ * @returns {null | { where: 'camera' } | { where: 'senat' } | { where: 'traseu', now: 'camera'|'senat', before: { camera: 'camera'|'senat', text: string, numar?: string } }}
+ */
+export function approvalRoute(camera, senat) {
+  if (!camera && !senat) return null;
+  if (!senat) return { where: 'camera' };
+  const stage = senatStage(senat.stadiu, senat.sheet);
+  const chamberFirst = /camera/.test(foldRo(senat.sheet?.primaCamera ?? ''));
+  const atSenate = ['inregistrat', 'comisii', 'raport', 'ordine_de_zi', 'reexaminare'].includes(stage) || (['adoptat', 'respins'].includes(stage) && chamberFirst);
+  if (!camera) {
+    // Proiectul Camerei nu e în listele noastre (ani vechi), dar fișa Senatului îi dă numărul: votul Camerei, fără dată.
+    const cdepNr = senat.sheet?.cdepNr ?? null;
+    return atSenate && chamberFirst && cdepNr ? { where: 'traseu', now: 'senat', before: { camera: 'camera', text: 'Adoptată de Cameră', numar: cdepNr } } : { where: 'senat' };
+  }
+  const cdep = foldRo(camera.stadiu).trim();
+  const chamberFinal = /^lege\b|^la promulgare|incetat/.test(cdep);
+  const chamberVoted = /^adoptat|^respins|^la senat/.test(cdep);
+  if (atSenate && !chamberFinal && (chamberVoted || chamberFirst)) {
+    const date = chamberVoted ? dmy(camera.stadiuData) : null;
+    const text = `${/^respins/.test(cdep) ? 'Respinsă' : 'Adoptată'} de Cameră${date ? ` pe ${dayRo(date)}` : ''}`;
+    return { where: 'traseu', now: 'senat', before: { camera: 'camera', text } };
+  }
+  if (stage === 'camera' && !chamberFinal) {
+    const v = senat.sheet?.vote ?? null;
+    const text = `${v?.kind === 'respins' ? 'Respinsă' : 'Adoptată'}${v?.tacit ? ' tacit' : ''} de Senat${v?.date ? ` pe ${dayRo(v.date)}` : ''}`;
+    return { where: 'traseu', now: 'camera', before: { camera: 'senat', text } };
+  }
+  return { where: 'camera' };
+}
+
+/**
  * Fișa proiectului merită citită azi? Cât e la Senat: prima dată, după un alt stadiu sau alt număr în listă și apoi o
  * dată pe săptămână. Trimis la Cameră: o singură dată, pentru data votului și numărul de la Cameră. Lege, promulgare,
  * retras: niciodată, lista spune tot (pe 7 decembrie 2026, 370 din cele 386 de ordonanțe fără proiect în lista Camerei).

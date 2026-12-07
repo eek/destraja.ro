@@ -6,7 +6,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { approvedOugs, newestFirst } from '../../scripts/lib/oug.mjs';
-import { senatStageLabel } from '../../scripts/lib/oug-senat.mjs';
+import { approvalRoute, chamberPhrase, senatNowPhrase, senatStageLabel } from '../../scripts/lib/oug-senat.mjs';
 import type { BillAnalysis, RiskLevel } from './types';
 import { getCdepIndex, getCdepSlugs } from './cdep';
 import { isStale, staleness } from './fresh';
@@ -103,7 +103,28 @@ export interface OugApprovalSenat {
   agenda: SenateAgendaHit[];
 }
 
-export type OugApproval = OugApprovalCamera | OugApprovalSenat;
+/**
+ * Legea de aprobare a trecut de prima cameră și e acum la cealaltă: votul primei camere ca pas de dinainte și stadiul de
+ * acum (OUG nr. 40/2026: adoptată de Cameră, PL-x 690/2026; acum la Senat, B663/2026).
+ */
+export interface OugApprovalRoute {
+  where: 'traseu';
+  kind: 'aprobare' | 'respingere';
+  /** „Adoptată de Cameră pe 23 noiembrie 2026”, cu proiectul de acolo. */
+  before: { text: string; numar: string; href: string | null; url: string | null };
+  now: {
+    camera: 'camera' | 'senat';
+    numar: string;
+    href: string | null;
+    url: string;
+    /** „înregistrată, încă netrimisă la comisii”, „la comisii”; null când lista nu spune mai mult. */
+    phrase: string | null;
+    note: string | null;
+    agenda: SenateAgendaHit[];
+  };
+}
+
+export type OugApproval = OugApprovalCamera | OugApprovalSenat | OugApprovalRoute;
 
 export interface OugRow extends OugItem {
   state: OugState | null;
@@ -182,33 +203,34 @@ const senatSheet = (numar: string) => {
 
 let approvalsCache: Promise<Map<string, OugApproval>> | null = null;
 /**
- * Legea de aprobare (sau de respingere) a fiecărei ordonanțe: proiectul de la Cameră, dacă are număr PL-x în listele
- * Camerei; altfel cel de la Senat, cu stadiul lui și ședințele în care e programat. Fără niciuna, ordonanța lipsește din
- * hartă: pagina spune că n-am găsit-o încă.
+ * Legea de aprobare (sau de respingere) a fiecărei ordonanțe, acolo unde e acum (scripts/lib/oug-senat.mjs,
+ * approvalRoute): la Cameră, dacă are număr PL-x și Camera n-a terminat cu ea; la Senat, cu stadiul lui și ședințele în
+ * care e programată; sau pe traseu, cu votul primei camere înainte. Fără niciuna, ordonanța lipsește din hartă: pagina
+ * spune că n-am găsit-o încă.
  */
 export function getOugApprovals(): Promise<Map<string, OugApproval>> {
   approvalsCache ??= (async () => {
     const today = agendaToday();
     const [index, pages, senat, agenda] = await Promise.all([getCdepIndex(), getCdepSlugs(), readJson<SenatFile>(path.join(DIR, 'senat.json')), senateAgenda(today)]);
     const withPage = new Set(pages);
-    const out = new Map<string, OugApproval>();
+    const chamber = new Map<string, OugApprovalCamera & { stadiuData?: string }>();
     for (const row of index?.proiecte ?? []) {
       for (const a of approvedOugs(row.titlu) as { slug: string; kind: 'aprobare' | 'respingere' }[]) {
-        if (out.has(a.slug)) continue;
-        out.set(a.slug, {
+        if (chamber.has(a.slug)) continue;
+        chamber.set(a.slug, {
           where: 'camera',
           numar: row.numar,
           kind: a.kind,
           stadiu: row.stadiu,
+          stadiuData: (row as { stadiuData?: string }).stadiuData,
           href: row.senat ? `/legi/${row.senat}` : withPage.has(row.slug) ? `/camera/${row.slug}` : null,
           url: row.url,
         });
       }
     }
-    for (const [slug, it] of Object.entries(senat?.items ?? {})) {
-      if (out.has(slug)) continue;
+    const senatOf = (slug: string, it: SenatFile['items'][string]): OugApprovalSenat => {
       const v = senatStageLabel(it, today) as { stage: string; label: string; note: string | null; law?: { n: number; year: number } };
-      out.set(slug, {
+      return {
         where: 'senat',
         numar: it.numar,
         kind: it.kind ?? 'aprobare',
@@ -218,7 +240,33 @@ export function getOugApprovals(): Promise<Map<string, OugApproval>> {
         note: v.note,
         law: v.law ?? null,
         agenda: agenda.get(billKey(it.numar) ?? '') ?? [],
-      });
+      };
+    };
+    const out = new Map<string, OugApproval>();
+    for (const slug of new Set([...chamber.keys(), ...Object.keys(senat?.items ?? {})])) {
+      const c = chamber.get(slug) ?? null;
+      const it = senat?.items[slug] ?? null;
+      const route = approvalRoute(c, it) as null | { where: 'camera' | 'senat' } | { where: 'traseu'; now: 'camera' | 'senat'; before: { camera: 'camera' | 'senat'; text: string; numar?: string } };
+      if (!route) continue;
+      if (route.where === 'camera' && c) {
+        const { stadiuData, ...camera } = c;
+        out.set(slug, camera);
+      } else if (route.where === 'senat' && it) out.set(slug, senatOf(slug, it));
+      else if (route.where === 'traseu' && it) {
+        const s = senatOf(slug, it);
+        // Fără rând în listele Camerei: numărul din fișa Senatului, fără legătură (n-avem adresa fișei de la Cameră).
+        const cam = c ? { numar: c.numar, href: c.href, url: c.url as string | null } : { numar: route.before.numar ?? '', href: null, url: null };
+        const sen = { numar: s.numar, href: null, url: s.url };
+        out.set(slug, {
+          where: 'traseu',
+          kind: c?.kind ?? it.kind ?? 'aprobare',
+          before: { text: route.before.text, ...(route.before.camera === 'camera' ? cam : sen) },
+          now:
+            route.now === 'senat'
+              ? { camera: 'senat', ...sen, phrase: senatNowPhrase(it), note: s.note, agenda: s.agenda }
+              : { camera: 'camera', ...cam, url: cam.url ?? '', phrase: c ? chamberPhrase(c.stadiu) : null, note: null, agenda: [] },
+        });
+      }
     }
     return out;
   })();

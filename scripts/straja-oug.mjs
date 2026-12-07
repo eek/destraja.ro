@@ -8,7 +8,7 @@
 //   node scripts/straja-oug.mjs --texts [slug…] [--max=5]   # textul și nota pentru ordonanțele date sau următoarele de analizat
 //   node scripts/straja-oug.mjs --status [--max=600]  # starea din biblioteca actelor (în vigoare, abrogată, încorporată…)
 //   node scripts/straja-oug.mjs --report              # cât au întârziat sursele la ordonanțele noi
-//   node scripts/straja-oug.mjs --senat [--seed]      # legea de aprobare la Senat: numărul și stadiul (data/ordonante/senat.json)
+//   node scripts/straja-oug.mjs --senat [--seed] [--max-sheets=10]   # legea de aprobare la Senat (data/ordonante/senat.json)
 //
 // Sursele și regulile lor (verificate pe 5 decembrie 2026), toate cu același User-Agent ca restul scripturilor:
 // - legislatie.just.ro: fără robots.txt, termenii permit reutilizarea. Lista pe intervalul publicării (o cerere, 50 de
@@ -28,7 +28,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { UA, politeFetch, requestStats } from './lib/legislatie.mjs';
 import { fetchSenat, searchSenatLegis, senatNumber, senatRequests, senatSheetUrl } from './lib/senat-votes.mjs';
-import { parseSenatSearch, parseSenatSheet, sheetDue } from './lib/oug-senat.mjs';
+import { parseSenatSearch, parseSenatSheet, senatStage, sheetDue } from './lib/oug-senat.mjs';
 import { readCdepIndex } from './lib/cdep-index.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import {
@@ -536,7 +536,8 @@ function report() {
 
 const SENAT_FILE = path.join(DIR, 'senat.json');
 // Câte fișe de la Senat citim la o rulare: cele noi, cele cu alt stadiu în listă și, cât proiectul e la Senat, câte una pe
-// săptămână. Pe 7 decembrie 2026 erau 8 ordonanțe fără proiect la Cameră (OUG nr. 41–48/2026).
+// săptămână; cele trimise la Cameră, o dată (data votului). Pe 7 decembrie 2026: 8 ordonanțe fără proiect la Cameră (OUG
+// nr. 41–48/2026) și vreo 200 din 2022–2026 trimise de Senat la Cameră, citite treptat, cele mai noi întâi.
 const SENAT_SHEETS_PER_RUN = 10;
 
 function writeSenat(data) {
@@ -583,14 +584,19 @@ async function senat() {
   }
   // Ordonanțele cu proiect de aprobare la Cameră au deja stadiul de acolo (data/cdep/index.json).
   const atChamber = new Set(readCdepIndex(DATA).proiecte.flatMap((p) => approvedOugs(p.titlu).map((a) => a.slug)));
+  // Fișele de citit: întâi proiectele încă la Senat (stadiul de azi, termenul, prima cameră: dacă a trecut întâi prin Cameră),
+  // apoi, o singură dată, cele trimise la Cameră (data votului Senatului, pasul de dinainte de pe pagină). Cele mai noi
+  // ordonanțe întâi; ce nu încape azi vine mâine.
   const due = Object.entries(data.items)
-    .filter(([slug, it]) => known.has(slug) && !atChamber.has(slug) && sheetDue(it, today))
-    .sort(([a], [b]) => {
-      const [x, y] = [parseOugSlug(a), parseOugSlug(b)];
-      return y.year - x.year || y.n - x.n;
+    .filter(([slug, it]) => known.has(slug) && sheetDue(it, today))
+    .sort(([a, x], [b, y]) => {
+      const sent = (it) => Number(senatStage(it.stadiu, it.sheet) === 'camera');
+      const [p, q] = [parseOugSlug(a), parseOugSlug(b)];
+      return sent(x) - sent(y) || q.year - p.year || q.n - p.n;
     });
+  const maxSheets = Number(arg('max-sheets', SENAT_SHEETS_PER_RUN));
   let read = 0;
-  for (const [slug, it] of due.slice(0, SENAT_SHEETS_PER_RUN)) {
+  for (const [slug, it] of due.slice(0, maxSheets)) {
     const n = senatNumber(it.numar);
     try {
       const sheet = parseSenatSheet(await fetchSenat(senatSheetUrl(n.nr, n.an)));

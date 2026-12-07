@@ -17,6 +17,7 @@ import BillBalance from '@/components/bills/BillBalance';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { OugStateChip, UnrelatedFlag } from '@/components/ordonante/OugList';
 import UnrelatedChanges from '@/components/ordonante/UnrelatedChanges';
+import { ApprovalBlock, ApprovalSentence, approvalHeading } from '@/components/ordonante/OugApproval';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -118,23 +119,10 @@ export default async function OugPage({ params }: PageProps) {
                 <dt className="text-muted">În vigoare de la</dt>
                 <dd className="font-semibold text-ink">{item.inForce ? formatDateRo(item.inForce) : '–'}</dd>
               </div>
-              <div>
-                <dt className="text-muted">{approval?.kind === 'respingere' ? 'Legea de respingere' : 'Legea de aprobare'}</dt>
+              <div className={approval?.where === 'senat' ? 'col-span-2 sm:col-span-1' : undefined}>
+                <dt className="text-muted">{approvalHeading(approval)}</dt>
                 <dd className="font-semibold text-ink">
-                  {approval ? (
-                    approval.href ? (
-                      <Link href={approval.href} className="underline decoration-line-strong underline-offset-4 hover:text-link">
-                        {approval.numar}
-                      </Link>
-                    ) : (
-                      <a href={approval.url} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-link">
-                        {approval.numar}
-                      </a>
-                    )
-                  ) : (
-                    'Încă nu e la Cameră'
-                  )}
-                  {approval && <span className="block text-xs font-normal text-muted">{approval.stadiu}</span>}
+                  <ApprovalBlock a={approval} />
                 </dd>
               </div>
             </dl>
@@ -188,24 +176,12 @@ export default async function OugPage({ params }: PageProps) {
                 </span>
               </li>
             )}
-            {approval && (
-              <li className="flex items-start gap-2">
-                <FileText className="mt-1.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
-                <span>
-                  {approval.kind === 'respingere' ? 'Legea de respingere' : 'Legea de aprobare'},{' '}
-                  {approval.href ? (
-                    <Link href={approval.href} className={linkCls}>
-                      {approval.numar}
-                    </Link>
-                  ) : (
-                    <a href={approval.url} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                      {approval.numar} pe cdep.ro
-                    </a>
-                  )}
-                  : {approval.stadiu}. Parlamentul poate aproba ordonanța așa cum e, o poate modifica sau o poate respinge.
-                </span>
-              </li>
-            )}
+            <li className="flex items-start gap-2">
+              <FileText className="mt-1.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
+              <span>
+                <ApprovalSentence a={approval} />
+              </span>
+            </li>
           </ul>
           <p className="mt-6 text-xs leading-5 text-muted">
             Analiza a citit textul publicat în Monitorul Oficial, de pe Portalul Legislativ{item.nf ? ', nota de fundamentare de pe gov.ro' : ''} și, unde s-a putut,

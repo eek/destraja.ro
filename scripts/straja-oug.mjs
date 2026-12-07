@@ -8,6 +8,7 @@
 //   node scripts/straja-oug.mjs --texts [slug…] [--max=5]   # textul și nota pentru ordonanțele date sau următoarele de analizat
 //   node scripts/straja-oug.mjs --status [--max=600]  # starea din biblioteca actelor (în vigoare, abrogată, încorporată…)
 //   node scripts/straja-oug.mjs --report              # cât au întârziat sursele la ordonanțele noi
+//   node scripts/straja-oug.mjs --senat [--seed] [--max-sheets=10]   # legea de aprobare la Senat (data/ordonante/senat.json)
 //
 // Sursele și regulile lor (verificate pe 5 decembrie 2026), toate cu același User-Agent ca restul scripturilor:
 // - legislatie.just.ro: fără robots.txt, termenii permit reutilizarea. Lista pe intervalul publicării (o cerere, 50 de
@@ -17,15 +18,22 @@
 // - gov.ro: fără robots.txt; prima pagină a listei notelor de fundamentare și pagina notei fiecărei ordonanțe noi.
 // - destraja.ro/acte/api: biblioteca noastră de acte, pentru stare (60 de cereri pe minut; mergem la una pe secundă și
 //   jumătate și doar când s-a schimbat generația datelor).
+// - senat.ro: fără robots.txt; căutarea proiectelor de aprobare a ordonanțelor de urgență (legis/lista.aspx, două cereri
+//   pe zi) și fișa celor care s-au mișcat (cel mult SENAT_SHEETS_PER_RUN), la o secundă și jumătate una de alta
+//   (lib/senat-votes.mjs, User-Agent-ul scripturilor). Vezi lib/oug-senat.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { UA, politeFetch, requestStats } from './lib/legislatie.mjs';
+import { fetchSenat, searchSenatLegis, senatNumber, senatRequests, senatSheetUrl } from './lib/senat-votes.mjs';
+import { parseSenatSearch, parseSenatSheet, senatStage, sheetDue } from './lib/oug-senat.mjs';
+import { readCdepIndex } from './lib/cdep-index.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import {
   BACKFILL_PER_DAY,
+  approvedOugs,
   GOV_NF_LIST,
   docxXmlText,
   newestFirst,
@@ -524,10 +532,94 @@ function report() {
   if (!shown) console.log(`Nicio ordonanță publicată de la prima verificare (${seen.since ?? 'încă niciuna'}).`);
 }
 
-const modes = { '--detect': detect, '--catalog': catalog, '--texts': texts, '--status': status, '--report': report };
+// ─── --senat ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const SENAT_FILE = path.join(DIR, 'senat.json');
+// Câte fișe de la Senat citim la o rulare: cele noi, cele cu alt stadiu în listă și, cât proiectul e la Senat, câte una pe
+// săptămână; cele trimise la Cameră, o dată (data votului). Pe 7 decembrie 2026: 8 ordonanțe fără proiect la Cameră (OUG
+// nr. 41–48/2026) și vreo 200 din 2022–2026 trimise de Senat la Cameră, citite treptat, cele mai noi întâi.
+const SENAT_SHEETS_PER_RUN = 10;
+
+function writeSenat(data) {
+  const keys = Object.keys(data.items).sort((a, b) => {
+    const [x, y] = [parseOugSlug(a), parseOugSlug(b)];
+    return y.year - x.year || y.n - x.n;
+  });
+  const body = keys.map((k) => `    ${JSON.stringify(k)}: ${JSON.stringify(data.items[k])}`).join(',\n');
+  writeFileAtomic(SENAT_FILE, `{\n  "updatedAt": ${JSON.stringify(data.updatedAt)},\n  "seeded": ${JSON.stringify(data.seeded)},\n  "items": {\n${body}\n  }\n}\n`);
+}
+
+/**
+ * Legea de aprobare a fiecărei ordonanțe la Senat. Lista vine din căutarea Senatului: o dată toți anii (--seed, sau
+ * când fișierul nu există), apoi zilnic doar anul înregistrării (și anul trecut, în ianuarie și februarie, pentru
+ * ordonanțele din decembrie). Fișa o citim doar la ordonanțele din lista noastră care n-au încă proiect la Cameră.
+ */
+async function senat() {
+  const data = readJson(SENAT_FILE, { updatedAt: null, seeded: null, items: {} });
+  const index = readIndex();
+  const known = new Set(index.items.map((x) => x.slug));
+  const now = new Date();
+  const today = now.toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });
+  const year = Number(today.slice(0, 4));
+  const years = !data.seeded || process.argv.includes('--seed') ? [''] : [year, ...(Number(today.slice(5, 7)) <= 2 ? [year - 1] : [])];
+  let fresh = 0;
+  let moved = 0;
+  for (const y of years) {
+    const rows = parseSenatSearch(await searchSenatLegis({ ddAni: y, ddAprobare: '3' }));
+    // O listă goală pentru tot anul înseamnă o pagină schimbată sau o eroare servită cu 200, nu „niciun proiect”.
+    if (!rows.length && (y === '' || Number(today.slice(5, 7)) > 1)) throw new Error(`căutarea Senatului n-a întors niciun proiect (anul ${y || 'oricare'})`);
+    for (const r of rows) {
+      const old = data.items[r.slug];
+      if (!old) fresh++;
+      else if (old.stadiu !== r.stadiu || old.numar !== r.numar) moved++;
+      data.items[r.slug] = {
+        numar: r.numar,
+        stadiu: r.stadiu,
+        ...(r.kind !== 'aprobare' && { kind: r.kind }),
+        // Fișa citită rămâne până la următoarea citire; un alt număr sau alt stadiu o face scadentă (sheetDue).
+        ...(old?.sheet && { sheet: old.sheet }),
+      };
+    }
+    if (y === '') data.seeded = now.toISOString();
+  }
+  // Ordonanțele cu proiect de aprobare la Cameră au deja stadiul de acolo (data/cdep/index.json).
+  const atChamber = new Set(readCdepIndex(DATA).proiecte.flatMap((p) => approvedOugs(p.titlu).map((a) => a.slug)));
+  // Fișele de citit: întâi proiectele încă la Senat (stadiul de azi, termenul, prima cameră: dacă a trecut întâi prin Cameră),
+  // apoi, o singură dată, cele trimise la Cameră (data votului Senatului, pasul de dinainte de pe pagină). Cele mai noi
+  // ordonanțe întâi; ce nu încape azi vine mâine.
+  const due = Object.entries(data.items)
+    .filter(([slug, it]) => known.has(slug) && sheetDue(it, today))
+    .sort(([a, x], [b, y]) => {
+      const sent = (it) => Number(senatStage(it.stadiu, it.sheet) === 'camera');
+      const [p, q] = [parseOugSlug(a), parseOugSlug(b)];
+      return sent(x) - sent(y) || q.year - p.year || q.n - p.n;
+    });
+  const maxSheets = Number(arg('max-sheets', SENAT_SHEETS_PER_RUN));
+  let read = 0;
+  for (const [slug, it] of due.slice(0, maxSheets)) {
+    const n = senatNumber(it.numar);
+    try {
+      const sheet = parseSenatSheet(await fetchSenat(senatSheetUrl(n.nr, n.an)));
+      if (!sheet) throw new Error('pagina nu e o fișă');
+      const { timeline, ...rest } = sheet;
+      it.sheet = { ...rest, listStadiu: it.stadiu, readAt: new Date().toISOString() };
+      read++;
+    } catch (err) {
+      console.log(`⚠️  ${slug} (${it.numar}): ${err.message}`);
+    }
+  }
+  data.updatedAt = now.toISOString();
+  writeSenat(data);
+  const open = Object.entries(data.items).filter(([slug]) => known.has(slug) && !atChamber.has(slug)).length;
+  console.log(
+    `🏛️  Senat: ${Object.keys(data.items).length} proiecte de aprobare (${fresh} noi, ${moved} cu alt stadiu) · ${open} ordonanțe din listă fără proiect la Cameră · ${read} fișe citite${due.length > read ? `, ${due.length - read} rămase pe mâine` : ''} · ${senatRequests()} cereri`,
+  );
+}
+
+const modes = { '--detect': detect, '--catalog': catalog, '--texts': texts, '--status': status, '--report': report, '--senat': senat };
 const mode = Object.keys(modes).find((m) => process.argv.includes(m));
 if (!mode) {
-  console.log('Folosire: node scripts/straja-oug.mjs --detect | --catalog | --texts [slug…] | --status | --report');
+  console.log('Folosire: node scripts/straja-oug.mjs --detect | --catalog | --texts [slug…] | --status | --report | --senat [--seed]');
   process.exit(2);
 }
 fs.mkdirSync(DIR, { recursive: true });

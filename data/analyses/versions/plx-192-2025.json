@@ -1,0 +1,126 @@
+{
+  "slug": "plx-192-2025",
+  "billId": "PL-x 192/2025",
+  "updatedAt": "2026-12-07T08:45:41.795Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L101FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.3,
+      "riskLevel": "green",
+      "plainTitle": "Primăriile vor putea da legal bani pentru bebeluși",
+      "summaryTlDr": "Este o lege scurtă, benignă și utilă: dă temei legal clar unei practici pe care multe consilii locale o aplică deja fără bază legală. Singura slăbiciune serioasă este că nu fixează niciun standard minim pentru criteriile pe care le stabilește fiecare consiliu.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/100/90/2/se218.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.3,
+      "riskLevel": "green",
+      "plainTitle": "Primăriile vor putea da, legal, bani pentru nou-născuți",
+      "summaryTlDr": "Este o lege scurtă și utilă. Dă temei legal unei practici pe care multe consilii locale o aplicau deja fără bază juridică. Textul este însă foarte lapidar: nu spune cine sunt beneficiarii, din ce bani se plătește ajutorul și ce limite au criteriile locale.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Fără schimbări de fond: consiliile locale pot acorda în continuare ajutor pentru nou-născuți",
+      "summary": "Forma adoptată de Senat păstrează neschimbat textul art. 130¹. Diferențele țin doar de redactare: antetul, formula de adoptare și data Monitorului Oficial citat. Riscurile și beneficiile pentru cetățeni rămân aceleași ca inițial.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Beneficiarul nu e definit: domiciliu sau reședință în UAT, părinte sau copil",
+            "major": true,
+            "article": "art. 130¹"
+          },
+          {
+            "text": "Nu se interzic criteriile discriminatorii și nu se cer criterii obiective, transparente",
+            "major": true,
+            "article": "art. 130¹"
+          },
+          {
+            "text": "Nu se precizează dacă ajutorul intră în calculul venitului pentru alte beneficii",
+            "major": true,
+            "article": "art. 130¹"
+          },
+          {
+            "text": "Lipsesc cuantum, plafon sau orice reper pentru valoarea ajutorului",
+            "major": true,
+            "article": "art. 130¹"
+          },
+          {
+            "text": "Sursa de finanțare nu e menționată explicit, de exemplu venituri proprii",
+            "major": false,
+            "article": "art. 130¹"
+          },
+          {
+            "text": "Trimiterea la reglementările privind fondurile publice doar repetă legislația generală",
+            "major": false,
+            "article": "art. 130¹"
+          }
+        ],
+        "good": [
+          {
+            "text": "Creează baza legală pentru ca bugetele locale să finanțeze ajutorul la naștere",
+            "major": true,
+            "article": "art. 130¹"
+          },
+          {
+            "text": "Reduce riscul anulării hotărârilor locale de prefect sau Curtea de Conturi",
+            "major": true,
+            "article": "art. 130¹"
+          },
+          {
+            "text": "Normă permisivă: nicio obligație nouă pentru cetățeni, firme sau bugetul de stat",
+            "major": false,
+            "article": "art. 130¹"
+          },
+          {
+            "text": "Ajutor general, distinct de prestațiile excepționale din art. 130, fără condiție de criză",
+            "major": false,
+            "article": "art. 130¹"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 5,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "538803d1cad0305e",
+        "b": "06cc330db040f6a6",
+        "findings": "82912dbe4a25d59e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-07T08:45:41.795Z"
+    }
+  ]
+}

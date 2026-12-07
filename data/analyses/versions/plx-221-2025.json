@@ -1,0 +1,131 @@
+{
+  "slug": "plx-221-2025",
+  "billId": "PL-x 221/2025",
+  "updatedAt": "2026-12-07T08:50:16.495Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L133FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Regula fermoarului devine obligatorie: șoferii de pe banda liberă trebuie să-i lase să intre, pe rând, pe cei de pe banda care se termină",
+      "summaryTlDr": "Lege scurtă și utilă, cu sancțiune blândă (clasa I), care transformă o bună practică de condus într-o regulă de circulație. Problemele sunt de redactare: textul nu spune unde și cum anume se face încadrarea, iar trimiterile la articole sunt imprecise.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/200/20/1/se276.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Regula fermoarului devine obligatorie: lași alternativ să intre mașinile de pe banda care se închide",
+      "summaryTlDr": "Lege scurtă, benignă și utilă, care preia o regulă practicată în multe state europene, cu sancțiunea cea mai blândă (clasa I). Problemele sunt de redactare: textul obligă doar o parte dintre șoferi și nu spune unde se face încadrarea, nu că ar fi o capcană.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Fără schimbări de fond: Senatul a adoptat tacit proiectul în forma inițială",
+      "summary": "Textul de fond este identic cu cel inițial. Senatul l-a adoptat tacit, în forma inițiatorului. S-au schimbat doar antetul, formula de adoptare și semnăturile, deci regula fermoarului și amenda de clasa I rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Termenul „alternativ” nu este definit și nu spune câte vehicule de pe fiecare bandă",
+            "major": true,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "Nicio regulă pentru șoferii de pe banda care se închide: când și cum intră",
+            "major": true,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "„Din orice alte motive” e prea larg, indiferent de viteză și trafic",
+            "major": true,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "Conflict nerezolvat cu obligația de asigurare la schimbarea benzii (art. 54)",
+            "major": true,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "Excepția ar putea fi invocată abuziv pentru alte încălcări în zone de îngustare",
+            "major": true,
+            "article": "art. 101 pct. 16"
+          },
+          {
+            "text": "Nu fixează locul încadrării, de exemplu imediat înainte de îngustare",
+            "major": false,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "Introduce „alin. (2) după alin. (1)”, deși art. 42 are un singur alineat nenumerotat",
+            "major": false,
+            "article": "art. 42"
+          },
+          {
+            "text": "Trimiterile omit „alin. (1)” la art. 99 și art. 101",
+            "major": false,
+            "article": "art. 99, art. 101"
+          }
+        ],
+        "good": [
+          {
+            "text": "Obligație clară de a lăsa alternativ vehiculele de pe banda blocată să intre",
+            "major": true,
+            "article": "art. 42 alin. (2)"
+          },
+          {
+            "text": "Sancțiune moderată: clasa I, 2–3 puncte-amendă, fără puncte de penalizare",
+            "major": true,
+            "article": "art. 99 pct. 19"
+          },
+          {
+            "text": "Fapta nu mai poate fi sancționată în clasa a III-a, cu 6–8 puncte-amendă",
+            "major": true,
+            "article": "art. 101 pct. 16"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.75
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "55a6a67e300db4ec",
+        "b": "4f9c771c68e0e78e",
+        "findings": "1166a34d84bbd77d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-07T08:50:16.494Z"
+    }
+  ]
+}

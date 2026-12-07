@@ -1,0 +1,143 @@
+{
+  "slug": "plx-194-2025",
+  "billId": "PL-x 194/2025",
+  "updatedAt": "2026-12-07T08:48:01.322Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L127FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.3,
+      "riskLevel": "green",
+      "plainTitle": "Poți asista prin video la termenele care se amână, fără să mai mergi la tribunal",
+      "summaryTlDr": "Este o lege procedurală mică și utilă. Scutește părțile de drumuri inutile la termenele care se amână oricum, fără să oblige pe nimeni să renunțe la prezența fizică. Riscul real vine din redactarea vagă (cine identifică cauzele, până când se alege varianta video, ce se întâmplă dacă pică legătura), nu din vreo capcană.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/100/90/4/se221.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.3,
+      "riskLevel": "green",
+      "plainTitle": "Poți afla pe video noul termen, fără să mai bați drumul la tribunal pentru o simplă amânare",
+      "summaryTlDr": "Este o lege procedurală scurtă, benefică pentru justițiabili, care reduce drumurile și costurile inutile la termenele de amânare. Riscurile țin de redactare și de punerea în practică: canalul de anunțare e doar telefonul, nu există termen pentru exprimarea opțiunii și nimic nu e prevăzut pentru instanțele fără echipamente funcționale.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Videoconferința la amânări rămâne posibilă chiar dacă cealaltă parte vine în sală",
+      "summary": "Acum legea spune clar că partea care alege videoconferința o poate folosi chiar dacă cealaltă parte vine la instanță. Se elimină o neclaritate care putea duce la refuzuri. În rest, regulile sunt aceleași, cu aceleași lipsuri la anunțarea părților.",
+      "changes": [
+        {
+          "title": "Videoconferință garantată și când cealaltă parte vine fizic",
+          "text": "La art. 220 alin. (2) CPC s-a precizat că discutarea prin videoconferință se face chiar dacă cealaltă parte participă la sediul instanței. Formatul mixt nu mai poate fi pus la îndoială.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. unic (art. 220 alin. (2) CPC)",
+          "before": "Dacă cel puțin una dintre părți optează în acest sens, cauza se discută la începutul ședinței prin videoconferință.",
+          "after": "Dacă cel puțin una dintre părți optează în acest sens, cauza se discută la începutul ședinței prin videoconferință, chiar dacă cealaltă parte participă la judecată la sediul instanței.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Părțile sunt anunțate doar telefonic, fără e-mail, SMS sau dovadă scrisă",
+            "major": true,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          },
+          {
+            "text": "Nicio consecință dacă grefierul nu sună părțile",
+            "major": true,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          },
+          {
+            "text": "Anunțarea are loc doar dacă partea a dat date de contact, deci tratament inegal",
+            "major": false,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          },
+          {
+            "text": "Nu se stabilesc termenul și forma în care partea alege videoconferința",
+            "major": false,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          },
+          {
+            "text": "Ordinea „la începutul ședinței” contrazice Expunerea de motive, deci practici diferite",
+            "major": false,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          },
+          {
+            "text": "Grefierii primesc o sarcină suplimentară: apeluri pentru fiecare dosar amânat",
+            "major": false,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Opțiunea unei singure părți obligă instanța să discute cauza prin videoconferință",
+            "major": true,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          },
+          {
+            "text": "Cealaltă parte își păstrează dreptul de a fi prezentă în sală",
+            "major": true,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          },
+          {
+            "text": "Mai puține deplasări și onorarii mai mici pentru cetățeni și IMM-uri",
+            "major": true,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          },
+          {
+            "text": "Se aplică doar la amânările fără dezbateri, nu la judecata pe fond",
+            "major": false,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          },
+          {
+            "text": "Părțile sunt anunțate cu cel puțin două zile înainte de termen",
+            "major": false,
+            "article": "art. unic (art. 220 alin. (2) CPC)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 5,
+        "removed": 5,
+        "same": 0.17
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "d0a6d2a04d639b9a",
+        "b": "fb19beab5dac84d2",
+        "findings": "ba0940fad0660ee4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-07T08:48:01.322Z"
+    }
+  ]
+}

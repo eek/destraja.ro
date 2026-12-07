@@ -1,15 +1,58 @@
 {
   "slug": "b665-2026",
   "billId": "B665/2026",
-  "checkedAt": "2026-11-30T11:51:12.811Z",
-  "indexCheckedAt": "2026-12-04T20:10:12.807Z",
+  "checkedAt": "2026-12-07T12:34:05.115Z",
+  "indexCheckedAt": "2026-12-07T09:41:45.417Z",
   "models": {
     "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "ok"
+    "codex": "ok"
   },
   "articles": [
+    {
+      "url": "https://www.dcbusiness.ro/impozitul-pe-dividende-ar-putea-scadea-treptat-la-10_703056.html",
+      "title": "Impozitul pe dividende ar putea scădea treptat la 10%",
+      "outlet": "DC Business",
+      "domain": "dcbusiness.ro",
+      "publishedAt": "2026-12-05",
+      "foundBy": [
+        "index"
+      ],
+      "quote": "Proiectul prevede o cotă de 14% pentru dividendele distribuite în 2028, de 12% în 2029 și de 10% începând din 2030.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-07",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-07",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.972,
+            "source": "trade_press",
+            "sourceP": 0.711,
+            "about": 0.995,
+            "release": 0.028
+          },
+          "d1": {
+            "stance": "neutral",
+            "stanceP": 0.883,
+            "source": "trade_press",
+            "sourceP": 0.834,
+            "about": 0.835,
+            "release": 0.076
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.98,
+            "source": "trade_press",
+            "sourceP": 0.87,
+            "about": 0.99,
+            "release": 0.01
+          }
+        }
+      }
+    },
     {
       "url": "https://alba24.ro/impozitul-pe-dividende-ar-putea-scadea-de-la-16-la-10-in-trei-etape-pana-in-2030-ce-prevede-proiectul-depus-la-senat-1171047.html",
       "title": "Impozitul pe dividende ar putea scădea de la 16% la 10%, în trei etape, până în 2030. Ce prevede proiectul depus la Senat",
@@ -149,7 +192,8 @@
       "domain": "stirileprotv.ro",
       "publishedAt": "2026-12-03",
       "foundBy": [
-        "index"
+        "index",
+        "agy"
       ],
       "quote": "Parlamentarii USR Cynthia Păun, Remus Negoi, Narcis Mircescu, Adrian Echert, Violeta Alexandru, Sorin Şipoş şi Irineu Darău au depus o iniţiativă legislativă prin care propun reducerea treptată a impozitului pe dividende, de la 16% la 10%, până în 2030.",
       "match": "quote",
@@ -680,7 +724,7 @@
       "foundBy": [
         "agy"
       ],
-      "quote": "Inițiatorii, parlamentari USR, propun reducerea cotei impozitului pe dividende de la 16% la 10%, în trei tranșe egale, de câte două puncte procentuale.",
+      "quote": "O propunere de lege înregistrată la Senat prevede reducerea treptată a impozitului pe dividende, începând din 2028.",
       "match": "quote",
       "firstSeenAt": "2026-11-30",
       "decision": {
@@ -714,6 +758,33 @@
           }
         }
       }
+    },
+    {
+      "url": "https://www.zf.ro/burse-fonduri-mutuale/20-de-parlamentari-usr-propun-ca-impozitul-pe-dividende-sa-scada-de-la-16-la-10-pana-in-2030-in-trei-pasi-investitorii-de-la-bursa-ar-incasa-mai-multi-bani-din-aceleasi-dividende-23290131",
+      "title": "20 de parlamentari USR propun ca impozitul pe dividende să scadă de la 16% la 10% până în 2030, în trei paşi. Investitorii de la bursă ar încasa mai mulţi bani din aceleaşi dividende",
+      "outlet": "Ziarul Financiar",
+      "domain": "zf.ro",
+      "publishedAt": "2026-11-26",
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "Douăzeci de parlamentari USR au depus la Senat un proiect prin care impozitul pe dividende ar scădea de la 16% la 14% în 2028, la 12% în 2029 şi la 10% din 2030.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-07"
+    },
+    {
+      "url": "https://agerpres.ro/politic/2026/12/03/usr-propune-reducerea-impozitului-pe-dividende-de-la-16-la-10-pana-in-2030--1618777",
+      "title": "USR propune reducerea impozitului pe dividende de la 16% la 10% până în 2030",
+      "outlet": "Agerpres",
+      "domain": "agerpres.ro",
+      "publishedAt": null,
+      "foundBy": [
+        "agy",
+        "claude"
+      ],
+      "quote": "Parlamentarii USR au depus o inițiativă legislativă prin care propun reducerea treptată a impozitului pe dividende",
+      "match": "quote",
+      "firstSeenAt": "2026-12-07"
     }
   ],
   "pending": [
@@ -722,11 +793,11 @@
       "title": "Impozitul pe dividende ar putea scadea de la 16% la 10% pana in 2030. Ce prevede propunerea depusa la Senat",
       "outlet": "fiscalitatea.ro",
       "domain": "fiscalitatea.ro",
-      "publishedAt": "2026-11-30",
+      "publishedAt": "2026-12-07",
       "foundBy": [
         "claude"
       ],
-      "quote": "Un grup de parlamentari USR a depus la Senat o propunere legislativa care reduce impozitul pe dividende in trei etape",
+      "quote": "Cota ar scadea cu doua puncte procentuale pe an, de la 16% la 10%.",
       "match": "quote",
       "firstSeenAt": "2026-11-30",
       "decision": {
@@ -760,6 +831,19 @@
           }
         }
       }
+    },
+    {
+      "url": "https://financialintelligence.ro/parlamentari-usr-propun-reducerea-treptata-a-impozitului-pe-dividende-de-la-16-la-10-pana-in-2030",
+      "title": "Parlamentari USR propun reducerea treptată a impozitului pe dividende, de la 16% la 10%, până în 2030 - Financial Intelligence",
+      "outlet": "Financial Intelligence",
+      "domain": "financialintelligence.ro",
+      "publishedAt": "2026-12-01",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "o propunere legislativă pentru reducerea treptată a impozitului pe dividende, de la 16% la 10%, până în 2030",
+      "match": "quote",
+      "firstSeenAt": "2026-12-07"
     },
     {
       "url": "https://www.ordinea.ro/remus-negoi-usr-propune-reducerea-impozitului-pe-dividende-de-la-16-la-10-in-trei-etape",
@@ -991,7 +1075,7 @@
       "foundBy": [
         "claude"
       ],
-      "quote": "Un grup de parlamentari USR a înregistrat miercuri, 25 noiembrie, la Senat o propunere legislativă care prevede scăderea",
+      "quote": "scăderea treptată a impozitului pe dividende, de la cota actuală de 16% la 10% până în 2030",
       "match": "quote",
       "firstSeenAt": "2026-11-30",
       "decision": {
@@ -1025,6 +1109,32 @@
           }
         }
       }
+    },
+    {
+      "url": "https://www.romania-actualitati.ro/stiri/politica/proiect-usr-impozitul-pe-dividende-redus-la-10-id238496.html",
+      "title": "Proiect USR: impozitul pe dividende, redus la 10%",
+      "outlet": "romania-actualitati.ro",
+      "domain": "romania-actualitati.ro",
+      "publishedAt": null,
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Parlamentarii USR au depus o propunere legislativă care prevede reducerea treptată a impozitului pe dividende",
+      "match": "quote",
+      "firstSeenAt": "2026-12-07"
+    },
+    {
+      "url": "https://ziarulamprenta.ro/politic/usr-propune-reducerea-impozitului-pe-dividende-de-la-16-la-10-pana-in-2030-senatorul-constantean-remus-negoi-printre-semnatarii-initiativei-legislative/608362",
+      "title": "USR propune reducerea impozitului pe dividende de la 16% la 10% până în 2030. Senatorul constănțean, Remus Negoi, printre semnatarii inițiativei legislative",
+      "outlet": "Ziarul Amprenta",
+      "domain": "ziarulamprenta.ro",
+      "publishedAt": null,
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Iniţiativa legislativă vine în contextul în care antreprenorii români au fost afectaţi de modificări fiscale succesive.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-07"
     }
   ]
 }

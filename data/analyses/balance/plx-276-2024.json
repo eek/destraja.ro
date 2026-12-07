@@ -1,0 +1,85 @@
+{
+  "slug": "plx-276-2024",
+  "billId": "PL-x 276/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-07T09:30:42.236Z",
+  "inputHash": "602962a6bd48",
+  "riskScore": 2,
+  "input": {
+    "textChars": 1752,
+    "memoChars": 6603,
+    "baseline": {
+      "file": "data/baseline/plx-276-2024.json",
+      "key": "d3cf078208a58bc3",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop bun, dar redactat neclar și fără sancțiuni, ceea ce îi slăbește aplicarea practică.",
+  "good": [
+    {
+      "text": "Acordă persoanelor cu handicap și însoțitorilor lor prioritate la ghișee, case de marcat și servicii, atât la stat, cât și la privat, reducând timpul de așteptare la cozi.",
+      "article": "art. unic (art. 71¹ alin. (1) și (2))",
+      "quote": "Persoanele cu handicap și însoțitorii acestora au prioritate la casieriile/ghișeele/casele de marcat din cadrul entităților publice și private, precum și la serviciile oferite de acestea",
+      "weight": 3
+    },
+    {
+      "text": "Obligă instituțiile și firmele să pună afișe vizibile lângă ghișee, case sau locul serviciului, astfel încât beneficiarii și ceilalți clienți să știe clar regula priorității.",
+      "article": "art. unic (art. 71¹ alin. (3))",
+      "quote": "Entitățile publice și private au obligația de a amplasa la vedere, lângă casele de marcat/casierii/ghișee sau acolo unde se prestează serviciul oferit de acestea, afișe care să prevadă acordarea de prioritate",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Nu clarifică dacă însoțitorul are prioritate și singur, cum se dovedește handicapul (inclusiv cel invizibil) sau cum se aplică prioritatea la servicii cu programare ori triaj, ceea ce va crea conflicte.",
+      "article": "art. unic (art. 71¹ alin. (1) și (2))",
+      "quote": "Persoanele cu handicap și însoțitorii acestora au prioritate la casieriile/ghișeele/casele de marcat din cadrul entităților publice și private, precum și la serviciile oferite de acestea",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul impune prioritatea și afișajul, dar nu prevede amenzi și nu desemnează o instituție care să controleze respectarea lor, astfel că legea riscă să rămână fără efect practic.",
+      "article": "art. unic (art. 71¹ alin. (1)-(3))",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Excepția pentru existența ghișeelor speciale nu cere ca acestea să fie deschise și funcționale; o casă dedicată închisă poate bloca formal atât prioritatea la celelalte case, cât și afișarea.",
+      "article": "art. unic (art. 71¹ alin. (1)-(3))",
+      "quote": "cu excepția cazurilor în care acestea dețin casierii/ghișee/case de marcat speciale pentru categoriile de persoane enunțate.",
+      "weight": 2
+    },
+    {
+      "text": "Obligația de a pune afișe la toate entitățile publice și private intră în vigoare la 3 zile de la publicare, fără un termen rezonabil de pregătire și conformare.",
+      "article": "art. unic (art. 71¹ alin. (3))",
+      "quote": "Entitățile publice și private au obligația de a amplasa la vedere, lângă casele de marcat/casierii/ghișee sau acolo unde se prestează serviciul oferit de acestea, afișe",
+      "weight": 1
+    },
+    {
+      "text": "Alineatul (2) repetă aproape identic regula din alineatul (1) pentru instituțiile publice, deși acestea sunt deja incluse în categoria «entităților publice», ceea ce încarcă textul și poate crea confuzii.",
+      "article": "art. unic (art. 71¹ alin. (1) și (2))",
+      "quote": "Se acordă prioritate la casieriile/ghișeele/casele de marcat ale instituțiilor publice, precum și la serviciile oferite de acestea, persoanelor cu handicap și însoțitorilor acestora",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Articolul 71¹ ar trebui rescris cu un singur alineat pentru prioritate, reguli clare privind dovada handicapului, însoțitorii, programările și ghișeele speciale funcționale, plus sancțiuni și un termen de conformare pentru afișe.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 0.5
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

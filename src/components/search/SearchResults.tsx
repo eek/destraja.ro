@@ -19,6 +19,7 @@ import {
   searchHref,
   searchSite,
   type BillHit,
+  type LinkMatch,
   type Person,
   type PressHit,
   type PressIndex,
@@ -28,7 +29,7 @@ import SearchBox from './SearchBox';
 const EXAMPLES = ['chirii pentru tineri', 'B598/2026', 'Codul fiscal', 'pensii speciale'];
 const SOURCE = { senat: 'Senat', camera: 'Camera Deputaților' } as const;
 
-type Bills = { state: 'idle' } | { state: 'loading' } | { state: 'done'; hits: BillHit[]; press: PressHit[] } | { state: 'error'; kind: 'rate' | 'down' };
+type Bills = { state: 'idle' } | { state: 'loading' } | { state: 'done'; hits: BillHit[]; press: PressHit[]; link: LinkMatch | null } | { state: 'error'; kind: 'rate' | 'down' };
 const PRESS_SHOWN = 6;
 
 // Pasajele vin din textele recunoscute automat, cu marcaje Markdown („# PARLAMENTUL ROMÂNIEI”) și linii de tabel
@@ -127,7 +128,9 @@ function BillRow({ b, q, onOpen }: { b: BillHit; q: string; onOpen: () => void }
         <span className="font-semibold text-ink tabular-nums">{b.id}</span>
         <span className="text-muted">{SOURCE[b.source]}</span>
         {b.exact ? (
-          <span className="rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-ink">Numărul se potrivește</span>
+          <span className="rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-ink">
+            {b.via ? `Adresa de pe ${b.via} se potrivește` : 'Numărul se potrivește'}
+          </span>
         ) : (
           b.why && (
             <span className="rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-ink">
@@ -177,7 +180,7 @@ export default function SearchResults() {
     const ctrl = new AbortController();
     setBills({ state: 'loading' });
     searchSite(q, ctrl.signal)
-      .then(({ bills: hits, press }) => setBills({ state: 'done', hits, press }))
+      .then(({ bills: hits, press, link }) => setBills({ state: 'done', hits, press, link }))
       .catch((err) => {
         if (ctrl.signal.aborted) return;
         setBills({ state: 'error', kind: err instanceof SearchError ? err.kind : 'down' });
@@ -276,7 +279,13 @@ export default function SearchResults() {
                 .
               </p>
             )}
-            {bills.state === 'done' && bills.hits.length === 0 && (
+            {bills.state === 'done' && bills.hits.length === 0 && bills.link && (
+              <p className="py-6 text-[15px] leading-7 text-body">
+                Adresa{bills.link.host && ` de pe ${bills.link.host}`} nu duce la niciun proiect pe care îl urmărim. Merg fișele proiectelor de pe
+                senat.ro și cdep.ro și paginile de pe destrajă.ro. Poți căuta și după numărul proiectului, de exemplu B533/2026.
+              </p>
+            )}
+            {bills.state === 'done' && bills.hits.length === 0 && !bills.link && (
               <p className="py-6 text-[15px] leading-7 text-body">
                 N-am găsit niciun proiect pentru <span className="font-semibold text-ink">„{q}”</span>. Încearcă alte cuvinte, de exemplu ce s-ar schimba
                 pentru tine, sau numărul proiectului.

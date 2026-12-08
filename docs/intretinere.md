@@ -1,0 +1,102 @@
+# Întreținere destrajă.ro
+
+Note tehnice pentru rularea zilnică, structura repo-ului, date, alerte, rapoarte și dezvoltare locală. Pentru prezentarea proiectului, vezi [README.md](../README.md).
+
+## Structura
+
+| Folder | Ce e |
+|---|---|
+| `src/app/` | paginile site-ului (Next.js, export static): `/senat`, `/camera`, `/ordonante`, `/cauta`, `/parlamentari`, `/agenda`, `/presa`, `/noutati`, `/metodologie`, `/abonare`, `/contributori`, `/mcp`, `/monitorul-oficial`, `/uitate`, `/date`, `/documente`, `/legi` |
+| `src/components/` | componentele UI; satul 3D (three.js) e în `home/sat/` |
+| `src/lib/` | citirea datelor, calculele pentru grafice, exportul, prospețimea analizelor, Google Analytics |
+| `worker/` | Worker-ul Cloudflare: proxy cu cache pentru `/acte*`, copii PDF din R2 la `/documente/*`, `/api/mcp`, rapoarte (`/api/report`, `/api/report/act`), abonări și alerte (`/api/subscribe`, `/api/digest`, `/api/mail/events`), jurnal de căutări (`/api/cauta`), supraveghere (`/api/run`), `/admin*` (după Cloudflare Access) |
+| `acte-server/` | serverul pentru `/acte` de pe VM-ul `destraja-search` și uneltele lui de release |
+| `migrations/` | schema bazei D1 |
+| `scripts/` | lanțul zilnic: Senat, Cameră, ordonanțe, OCR, modele, presă, poziții, parlamentari, voturi, avize, citări, Monitorul Oficial, documente, alerte |
+| `.agents/` | agenții Gemini (`lastraja-offline` fără unelte, `lastraja-web` doar cu căutare web) |
+| `email/` | șablonul și anunțurile pentru e-mailuri |
+| `data/` | datele publicate și istoricul lor în git |
+| `public/docs/` | memoriile `.docx` |
+
+## Lanțul zilnic
+
+`npm run straja:daily` (`scripts/straja-daily.mjs`) rulează luni–vineri la 09:30 prin launchd (`scripts/launchd/`, `scripts/install-daily.sh`; `--remove` îl oprește). Între 08:10 și 09:10 Mac-ul e de obicei pe drum, fără rețea; un VM de pe NAS (`destraja`) citește lista Senatului la 07:30 și 12:30, ordinile de zi ale Senatului la 2 ore și ale Camerei la 3 ore, plus fișele Camerei (configurat prin `.cache/agenda-vm`).
+
+De ce are nevoie rularea:
+- CLI-urile `agy` (Gemini 4 Neon, `gemini-4-neon-high`), `claude` și `codex` (GPT 6.1 Sol, `gpt-6.1-sol`), autentificate (implicit în `~/.local/bin`, sau căile din `AGY_BIN`, `CLAUDE_BIN`, `CODEX_BIN`). Cu `.cache/ai-vm`, apelurile pot rula prin SSH pe VM (`scripts/vm/ai-run.mjs`, cu fallback local; `AI_LOCAL=1` forțează rularea pe Mac).
+- OCR-ul: `brew install uv tesseract ocrmypdf`, apoi `sh scripts/install-ocr.sh`. Pune MinerU 4 într-un venv Python 3.12 în `~/.local/share/lastraja-ocr` (cu modelele, ~3 GB pe disc; o rulare ține 4–9 GB de RAM) și copiază acolo limbile Tesseract `ron`, `eng` și `osd`, ca un `brew upgrade` să nu strice româna. Fără MinerU textele se citesc doar cu Tesseract, iar fără `ocrmypdf` rămâne stratul de text al PDF-ului.
+- Modelele locale pentru poziția articolelor de presă (`GLiDE` și `d1-3B`, plus `trafilatura`): vezi [scripts/local-models/README.md](../scripts/local-models/README.md).
+- Tokenurile din `.env` (`CLOUDFLARE_API_TOKEN`, `DIGEST_TOKEN` etc.).
+
+Pașii principali ai rulării zilnice:
+1. **Senat și ordonanțe:** `straja-sync.mjs` (ia lista de pe VM dacă e de azi, altfel citește direct `senat.ro`), apoi `straja-oug.mjs --detect` și `--senat` (ordonanțele noi de pe Portalul Legislativ, prima pagină a Monitorului Oficial și notele de fundamentare de pe `gov.ro`, plus legea lor de aprobare la Senat). Textele PDF-urilor noi pentru proiectele recitite se citesc separat (`straja-sync.mjs --texte --minute=45`), urmate de `straja-tabel-semnaturi.mjs`.
+2. **Textul în vigoare și prospețimea:** `straja-baseline.mjs` citește forma consolidată a articolelor modificate de pe `legislatie.just.ro` (până la 60 de acte/zi, 25 min), apoi `check-fresh.mjs` calculează cozile de rezultate învechite.
+3. **Analizele Senatului și ale ordonanțelor noi:** `straja-council.mjs` analizează proiectele noi de la Senat, până la 3 analize învechite (`--stale --max=3`) și ordonanțele noi (`--oug --new`).
+4. **Camera Deputaților:** `straja-camera.mjs`, ordinile de zi (`straja-cdep-agenda.mjs`), rezultatele ședințelor (`straja-cdep-plen.mjs`), anii 2020–2025 (`straja-cdep-vechi.mjs`), fișele noi/schimbate (`straja-cdep.mjs`), analizele și comparațiile formelor (`straja-council.mjs --camera`, `--versions`, `--versions --refresh`), amendamentele (`straja-amendments.mjs`) și voturile nominale din plen (`straja-votes.mjs`).
+5. **Avize, „Ce e bine și ce strică”, comparații:** `straja-ces.mjs`, `straja-avize.mjs` (instituții și `--comisii`), `straja-balance.mjs` și, dacă există `.cache/pairwise-on`, comparația pe perechi cu `d3-ultra` (`straja-pairwise.mjs`).
+6. **Presă, poziții, istoric, parlamentari:** `straja-news.mjs --index` (articolele din indexul de știri), `straja-positions.mjs --due`, `straja-stance.mjs` (`GLiDE`, `d1-3B` și `GPT-6 Luna`), `straja-istoric.mjs` și `straja-mps.mjs`. Lunea, după publicare, rulează și căutarea pe web cu cele trei modele (`straja-news.mjs --max-age=20`).
+7. **Citări, jurnal, rapoarte, memorii:** `straja-citari.mjs` (textele articolelor din popover), `straja-jurnal.mjs`, `straja-reports.mjs --defer-notify`, `straja-docx.mjs`.
+8. **Date de pe VM, Monitorul Oficial și arhiva de documente:** aduce agendele și fișele de pe VM, rulează `straja-mo.mjs` (din `~/work/monitorul-oficial/samples`, fără rețea), verifică sursele PDF-urilor și le arhivează în R2 și pe NAS (`straja-documente.mjs`).
+9. **Verificări, publicare și alerte:** verifică datele, aplică migrațiile D1, face `next build`, rulează `check-seo.mjs`, publică pe Cloudflare (`wrangler deploy`), actualizează serverul `/acte` dacă există `.cache/acte-release`, trimite rezultatele rapoartelor (`straja-reports.mjs --notify`) și ediția zilnică de alerte (`straja-digest.mjs --send`).
+10. **Recuperare OUG-uri vechi și git:** după publicare, `straja-oug.mjs` și `straja-council.mjs --oug --backfill` recuperează ordonanțele mai vechi (câte 5 pe zi). La final face commit doar cu datele zilei (`data/`, `public/docs`, `public/email`), doar de pe `main`, nesemnat (`-c commit.gpgsign=false`, ca să nu se blocheze în 1Password; commit-urile de cod rămân semnate), apoi `git pull --rebase=merges` și `git push`.
+
+Ce face rularea când ceva nu merge:
+- fără rețea la pornire așteaptă cel mult 15 minute (numărate pe timpul treaz al Mac-ului, `scripts/lib/awake-clock.mjs`), iar pasul Senatului se reia o dată dacă a căzut din lipsă de rețea;
+- `caffeinate` ține Mac-ul treaz cât rulează; dacă totuși adoarme (capacul închis), limitele de timp se numără pe timpul treaz;
+- un pas care își depășește limita de timp e oprit cu tot ce a pornit (modele, OCR, ssh);
+- dacă push-ul pe GitHub cere 1Password deblocat, apare o notificare și mai încearcă de trei ori, din zece în zece minute; datele rămase necomise sunt marcate în `.cache/commit-pending` și intră în git la rularea următoare;
+- `.cache/publish-paused` oprește migrațiile, publicarea, e-mailurile și commit-ul (pașii de colectare rulează normal);
+- o ediție de e-mail oprită pe drum (`data/digests/pending.json`) se reia înaintea celei de azi.
+
+Supravegherea: rularea anunță site-ul când pornește și când termină (`POST /api/run`, `worker/watch.ts`). Dacă într-o zi lucrătoare n-a pornit până la 11:30, n-a terminat până la 18:00 sau a terminat cu pași eșuați, site-ul scrie la `contact@destraja.ro`, o singură dată pe tip de problemă (după trei zile la rând fără rulare se oprește până la următoarea). `node scripts/straja-daily.mjs --test-alert` cere un mesaj de probă. Cu `--no-deploy` rularea nu anunță nimic.
+
+Jurnalul e în `ops/logs/AAAA-LL-ZZ.log`, iar la final apare o notificare macOS.
+
+Comenzi individuale și flag-uri utile:
+- pași separați: `npm run straja:sync`, `straja:council <slug>`, `straja:baseline`, `straja:citari`, `straja:news`, `straja:stance`, `straja:positions`, `straja:mps`, `straja:votes`, `straja:reports`, `straja:docx`, `straja:digest`, `ai:watch`, `seo:check`;
+- flag-uri la `straja:daily`: `--no-deploy`, `--test-alert`, `--skip-news`, `--skip-positions`, `--skip-mps`, `--skip-pairwise`, `--skip-oug-backfill`;
+- refacerea textelor PDF: `node scripts/straja-texts.mjs --force [slug]` (din `.cache/ocr` durează secunde; `--fresh` reface tot OCR-ul în 1,5–2 ore).
+
+## Date
+
+- `data/senat-bills.json` și `data/senat-sursa.json`: proiectele de pe `senat.ro` și sursa ultimei citiri (VM sau Mac).
+- `data/cdep/`: lista Camerei din anul curent (`index.json`), proiectele din 2020–2025 (`ani/`), fișele, comisiile, amendamentele, stenogramele și starea comparațiilor de forme.
+- `data/ordonante/`: catalogul și indexul ordonanțelor de urgență (`index.json`, `catalog.json`), legile de aprobare de la Senat (`senat.json`), starea din biblioteca actelor (`stari.json`) și jurnalul de detectare (`detectare.json`).
+- `data/analyses/*.json`: analizele celor trei modele (Senat, Cameră, OUG, proiecte de la Guvern), cu consensul și istoricul scorului.
+- `data/texts/<slug>/`: textul fiecărui PDF în Markdown (`.md`, pentru site) și text simplu (`.txt`, pentru modele și verificarea citatelor). `_meta.json` spune metoda: `mineru`, `mineru+ocr`, `ocr` sau `text`.
+- `data/baseline/<slug>.json`: textul în vigoare al articolelor modificate de proiect, din forma consolidată de pe `legislatie.just.ro` (`scripts/straja-baseline.mjs`, `scripts/lib/baseline.mjs`), cu linkul oficial și momentul preluării. Ce nu se găsește apare ca `not-found`, articolele noi ca `new`, instrucțiunile fără articol în `unresolved`, iar un act abrogat integral are `repealed: true`. `data/baseline/_acts.json` ține actele citite și amprenta textului; actele întregi stau o zi în `.cache/legislatie`. Intră implicit în promptul consiliului din 19 noiembrie 2026 (`COUNCIL_BASELINE=0` îl oprește).
+- `data/citari/`: textele articolelor afișate în popover la referințele de pe paginile proiectelor (`straja-citari.mjs`).
+- `data/ces/`, `data/avize/`, `data/news/`, `data/mp-contacts.json`: avizele CES, avizele instituțiilor și ale comisiilor Camerei, presa verificată și datele de contact ale parlamentarilor.
+- `data/votes/<slug>.json`: voturile nominale din plen (Cameră și Senat), cu totaluri, grupuri, votul fiecărui parlamentar și pagina oficială, plus formula majorității din raportul comisiei. `node scripts/straja-votes.mjs --offline` le reface din cache fără cereri.
+- `data/positions/<slug>.json`: pozițiile organizațiilor. `positions` sunt cele verificate (publicate pe site); `pending` sunt cele care au picat o verificare, cu motivul. O poziție manuală se adaugă cu `npm run straja:positions -- <slug> --add --issuer=… --stance=… --quote=… --page=… --doc=…`; `--recheck` le reverifică fără modele.
+- `data/pairwise.json` și `data/pairwise/`: comparațiile pe perechi făcute cu `d3-ultra`.
+- `data/mo/`: cifrele și legile din Monitorul Oficial (1990–2026 și înainte de 1990), exportate din `~/work/monitorul-oficial`.
+- `data/documente/`: manifestul copiilor oficiale arhivate în R2 și pe NAS.
+- `data/citizen-one-liners.json`: titluri scurte scrise pentru proiectele de la lansare; proiectele noi folosesc rezumatul modelelor.
+- `src/lib/site.ts`: proiectul pus în față, împărțirea putere/opoziție (de actualizat când se schimbă guvernul), datele operatorului și cheile publice.
+
+## Rapoarte de erori
+
+`worker/index.ts` primește rapoartele de pe paginile proiectelor la `POST /api/report`, le verifică cu Turnstile (`TURNSTILE_SECRET`) și le salvează în D1, fără IP. Rapoartele despre paginile `/acte` vin pe `/api/report/act`.
+
+`npm run straja:reports` (rulat și din 10 în 10 minute prin `scripts/straja-reports-job.mjs`, și în lanțul zilnic) le verifică cu cele trei modele, fără unelte, față de textul oficial. Analiza se corectează automat doar dacă toate trei confirmă greșeala cu citate găsite literal în analiză și în textul oficial, iar corectura propusă de Claude e aprobată de celelalte două. Textul raportului nu ajunge la modelul care scrie corectura. Restul ajunge în `ops/digest/AAAA-LL-ZZ.md` și în panoul `/admin` (protejat prin Cloudflare Access; detalii în [ADMIN-SETUP.md](../ADMIN-SETUP.md)).
+
+## Alerte pe e-mail
+
+Vizitatorii aleg un nivel (`all`, `yellow`, `red`) și confirmă adresa din e-mail. `worker/subscribe.ts` ține abonații în D1. E-mailurile pleacă prin Resend (`worker/mail.ts`, de la `alerte@destraja.ro`, cu `RESEND_API_KEY`); adresele care resping mesajele sau le marchează ca spam ies din listă prin webhook (`POST /api/mail/events`, cu `RESEND_WEBHOOK_SECRET`). Linkurile de preferințe și dezabonare sunt semnate cu `SUBSCRIBE_KEY`; dezabonarea dintr-un click (`List-Unsubscribe`) șterge adresa.
+
+`npm run straja:digest` scrie previzualizarea în `ops/digest/`. Cu `--send` o trimite prin Worker (`POST /api/digest`, cu `DIGEST_TOKEN`) și actualizează `data/digests/state.json`. Adresele nu ajung pe calculatorul care rulează scriptul.
+
+- `.cache/email-paused-until` cu o dată `AAAA-LL-ZZ` oprește trimiterea până în ziua aceea inclusiv.
+- După mai mult de 7 zile fără nicio ediție, `--send` cere `--anunt=<nume>` (anunț în `email/anunturi/<nume>.md`), `--tot` sau `--de-azi`. În rularea zilnică anunțul se alege scriind numele lui în `.cache/digest-anunt`.
+- O ediție oprită pe drum rămâne în `data/digests/pending.json` și se reia la rularea următoare, doar către abonații care n-au primit-o.
+
+## Statistici
+
+Google Analytics pornește doar după acordul vizitatorului. Evenimentele noi se măsoară cu `{...trackAttrs('nume_eveniment', { bill_id })}` (lista e în `src/lib/analytics.ts`); nu trimitem niciodată texte scrise de vizitator. Căutările de pe `/cauta` merg anonim în `/api/cauta`, fără date de identificare.
+
+## Local, cu Worker
+
+`npm run preview` pornește build-ul static împreună cu Worker-ul și o bază D1 locală (`npx wrangler d1 migrations apply lastraja --local`), folosind secretele din `.dev.vars` (ignorat de git) și cheile de test Turnstile.
+
+Cu `RESEND_API_KEY=local` în `.dev.vars`, e-mailurile nu pleacă: Worker-ul le scrie în consola lui `wrangler dev`. Cu cheia reală pleacă efectiv, deci folosește doar adresele de probă ale Resend (`delivered@resend.dev`).

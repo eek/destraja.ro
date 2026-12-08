@@ -21,6 +21,7 @@ const STATIC = [
   '/parlamentari',
   '/monitorul-oficial',
   '/monitorul-oficial/inainte-de-1990',
+  '/trimiteri',
   '/presa',
   '/noutati',
   '/abonare',

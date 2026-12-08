@@ -7,18 +7,14 @@ export type BillCheckKey =
   | 'bill_targets_missing_unit'
   | 'bill_introduces_broken_ref'
   | 'bill_amends_repealed_act';
-export type CycleCheckKey =
-  | 'self_reference'
-  | 'lexical_definition_cycle'
-  | 'lexical_self_definition'
-  | 'definition_cycle'
-  | 'mutual_delegation_cycle'
-  | 'cross_act_delegation_cycle';
+export type CycleCheckKey = 'self_reference' | 'definition_cycle' | 'mutual_delegation_cycle' | 'cross_act_delegation_cycle';
 
-export interface CompactBrokenRow {
+export interface VerifiedBrokenRow {
   id: string;
   ch: BrokenCheckKey;
   cl: 'b' | 'r';
+  vs: 'audit_esantion' | 'verificat_vitrina';
+  vn: string;
   ss: string;
   sc: string;
   sk: string;
@@ -39,9 +35,12 @@ export interface CompactBrokenRow {
   rd?: string;
 }
 
-export interface CompactBillRow {
+export interface VerifiedBillRow {
   id: string;
   ch: BillCheckKey;
+  vs: 'audit_pdf' | 'verificat_pdf';
+  pdf: string;
+  vn: string;
   bi: string;
   bs: string;
   bp: string;
@@ -60,11 +59,12 @@ export interface CompactBillRow {
   bo: string;
 }
 
-export interface CompactCycleRow {
+export interface VerifiedCycleRow {
   id: string;
   ch: CycleCheckKey;
   ln: number;
-  vr: number;
+  mo: string;
+  vn: string;
   ns: { s: string; c: string; u: string; a: string; t: string; tx: string }[];
   es: { f: string; t: string; r: string; s: string }[];
 }
@@ -97,6 +97,7 @@ export interface FeaturedCycle {
   kind_label: string;
   headline: string;
   highlight: string;
+  mo_verification: string;
   note: string;
   nodes: {
     slug: string;
@@ -113,6 +114,7 @@ export interface FeaturedBill {
   check: BillCheckKey;
   tag: string;
   note: string;
+  pdf_ref: string;
   bill_id: string;
   bill_slug: string;
   bill_path: string;
@@ -139,11 +141,13 @@ export interface TrimiteriData {
     scan_runtime_ms: number;
     bill_lint_runtime_ms: number;
     cycles_runtime_ms: number;
+    publish_policy: string;
   };
   kpis: {
-    confirmed: {
+    active_group: {
       acts_total: number;
       acts_with_text: number;
+      status_source: { portal_form: number; amendments: number; other: number };
       units_scanned: number;
       refs_resolved: number;
       broken_high_precision: number;
@@ -157,6 +161,8 @@ export interface TrimiteriData {
       audit_precision_weighted: number;
       audit_sample_n: number;
       audit_sample_tp: number;
+      verified_public_broken: number;
+      verified_public_redirected: number;
     };
     unknown_not_repealed: {
       acts_total: number;
@@ -170,7 +176,7 @@ export interface TrimiteriData {
     };
     cod_inventory: {
       total: number;
-      confirmed_in_force: number;
+      active_index: number;
       unknown_status: number;
       unknown_not_repealed: number;
       repealed: number;
@@ -184,45 +190,36 @@ export interface TrimiteriData {
       findings_total: number;
       distinct_bills: number;
       by_check: Record<string, number>;
+      audit_sample_n: number;
+      audit_sample_tp: number;
+      audit_precision_unweighted: number;
+      audit_precision_weighted: number;
+      audit_estimated_tp: number;
+      audit_ocr_fps: number;
+      verified_public_count: number;
     };
     cycles: {
       acts_scanned: number;
       sub_unit_nodes: number;
-      definition_nodes: number;
       edges: number;
-      findings_total: number;
+      structural_findings_total: number;
       by_check: Record<string, number>;
-      verified_spotlight_count: number;
+      verified_self_refs_count: number;
     };
   };
   breakdown: { key: string; label: string; count: number; precision: number | null; sample: string }[];
-  top_sources: { slug: string; cite: string; kind: string; broken: number; redirected: number; after_break: number }[];
-  top_dead_targets: {
-    slug: string;
-    cite: string;
-    broken: number;
-    redirected: number;
-    repealed_on: string | null;
-    repealed_by: string | null;
-    repealed_by_slug: string | null;
-  }[];
   audit_rows: { group: string; check_class: string; n: number; tp: number; fp: number; pool_size: number; precision: number }[];
+  bill_audit_rows: { check: BillCheckKey; pool_size: number; n: number; tp: number; fp: number; precision: number }[];
   featured: {
     broken: FeaturedBroken[];
     cycles: FeaturedCycle[];
     bills: FeaturedBill[];
   };
-  rows: {
-    broken: CompactBrokenRow[];
-    bills: CompactBillRow[];
-    cycles: CompactCycleRow[];
+  verified_rows: {
+    broken: VerifiedBrokenRow[];
+    bills: VerifiedBillRow[];
+    cycles: VerifiedCycleRow[];
   };
-}
-
-export interface TrimiteriDatePayload {
-  broken: CompactBrokenRow[];
-  bills: CompactBillRow[];
-  cycles: CompactCycleRow[];
 }
 
 export const BROKEN_CHECK_LABEL: Record<BrokenCheckKey, string> = {
@@ -241,9 +238,7 @@ export const BILL_CHECK_LABEL: Record<BillCheckKey, string> = {
 };
 
 export const CYCLE_CHECK_LABEL: Record<CycleCheckKey, string> = {
-  self_reference: 'Auto-referință structurală',
-  lexical_definition_cycle: 'Definiții mutuale circulare',
-  lexical_self_definition: 'Auto-definiție lexicală',
+  self_reference: 'Auto-referință directă',
   definition_cycle: 'Ciclu structural de definiții',
   mutual_delegation_cycle: 'Delegare reciprocă',
   cross_act_delegation_cycle: 'Delegare între acte',

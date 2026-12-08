@@ -53,7 +53,7 @@ const GROUPS: NavGroup[] = [
     label: 'Monitorul Oficial',
     items: [
       { href: '/monitorul-oficial', label: 'Monitorul Oficial, în cifre', desc: 'Actele publicate zi de zi, din 1990', icon: ChartColumn, match: starts('/monitorul-oficial') },
-      { href: '/trimiteri', label: 'Trimiteri rupte', desc: 'Trimiteri spre legi abrogate, bucle și proiecte cu erori', icon: Link2Off, match: starts('/trimiteri') },
+      { href: '/trimiteri', label: 'Trimiteri rupte', desc: 'Trimiteri spre legi abrogate, auto-referințe și proiecte cu erori', icon: Link2Off, match: starts('/trimiteri') },
       // „Actele” (destraja.ro/acte) vine aici când se lansează:
       // { href: '/acte', label: 'Actele', desc: '…', icon: ScrollText, match: starts('/acte') },
     ],

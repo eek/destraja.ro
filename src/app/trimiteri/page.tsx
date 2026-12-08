@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Container, linkCls, panel } from '@/components/ui';
-import { Bar, BarRow, More, PAINT, SectionTitle, Stat, dateRo, dateShort, many, nr } from '@/components/uitate/parts';
+import { Bar, BarRow, More, PAINT, SectionTitle, Stat, dateRo, dateShort, nr } from '@/components/uitate/parts';
 import TrimiteriExplorer from '@/components/trimiteri/TrimiteriExplorer';
 import {
   BILL_CHECK_LABEL,
@@ -13,7 +13,7 @@ import {
 } from '@/lib/trimiteri';
 
 const DESCRIPTION =
-  'Audit determinist (0 tokene LLM, identificatori Akoma Ntoso) asupra legislației românești consolidate și proiectelor aflate în Parlament: trimiteri la legi și articole abrogate, definiții circulare și coliziuni de numerotare.';
+  'Audit determinist (0 tokene LLM, identificatori Akoma Ntoso) asupra legislației românești consolidate și proiectelor din Parlament: totaluri cu precizie măsurată și constatări verificate manual pe text și PDF.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/trimiteri' },
@@ -34,7 +34,9 @@ const AUDIT_BUCKET_LABEL: Record<string, string> = {
   'internal_missing_unit:broken': 'Unitate internă inexistentă (zgomot separat)',
 };
 
-/** Evidențiază sintagma circulară exactă în interiorul textului legal (fără HTML crud). */
+const pctRo = (v: number) => `${(v * 100).toFixed(1).replace('.', ',')}%`;
+
+/** Evidențiază sintagma exactă în interiorul textului legal (fără HTML crud). */
 function HighlightQuote({ text, needle }: { text: string; needle: string }) {
   if (!needle) return <>{text}</>;
   const idx = text.toLowerCase().indexOf(needle.toLowerCase());
@@ -51,7 +53,7 @@ function HighlightQuote({ text, needle }: { text: string; needle: string }) {
   );
 }
 
-function CycleCard({ c }: { c: FeaturedCycle }) {
+function SelfRefCard({ c }: { c: FeaturedCycle }) {
   return (
     <article className={`${panel} flex flex-col justify-between p-5`}>
       <div>
@@ -84,7 +86,10 @@ function CycleCard({ c }: { c: FeaturedCycle }) {
         </div>
       </div>
 
-      <p className="mt-3 border-t border-line pt-3 text-[13px] leading-5 text-muted">{c.note}</p>
+      <div className="mt-3 space-y-1 border-t border-line pt-3 text-[13px] leading-5">
+        <p className="text-body">{c.note}</p>
+        <p className="text-xs text-muted">{c.mo_verification}</p>
+      </div>
     </article>
   );
 }
@@ -99,16 +104,17 @@ export default async function TrimiteriPage() {
     );
   }
 
-  const { kpis, breakdown, top_sources, top_dead_targets, audit_rows, featured, rows, meta } = data;
+  const { kpis, breakdown, audit_rows, bill_audit_rows, featured, verified_rows, meta } = data;
+  const ag = kpis.active_group;
   const breakMax = Math.max(...breakdown.map((b) => b.count), 1);
-  const srcMax = Math.max(...top_sources.map((s) => s.broken), 1);
-  const tgtMax = Math.max(...top_dead_targets.map((t) => t.broken + t.redirected), 1);
   const totalSec = Math.round((meta.scan_runtime_ms + meta.bill_lint_runtime_ms + meta.cycles_runtime_ms) / 1000);
   const totalMin = (totalSec / 60).toFixed(1).replace('.', ',');
+  const totalVerifiedPublic =
+    verified_rows.broken.length + verified_rows.bills.length + verified_rows.cycles.length;
 
   return (
     <>
-      {/* ─── Deschiderea: titlul, concluzia principală, bara pe tipuri și 4 cifre cheie ─── */}
+      {/* ─── Deschiderea: concluzia cu precizia măsurată, distribuția și 4 cifre cheie ─── */}
       <section aria-labelledby="trimiteri-title" className="border-b border-line">
         <Container className="pt-8 pb-8 sm:pt-12 sm:pb-12">
           <div className="grid gap-7 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
@@ -124,41 +130,44 @@ export default async function TrimiteriPage() {
               </h1>
               <p className="mt-4 font-display text-[clamp(1.25rem,2.4vw,1.8rem)] font-normal leading-[1.24] tracking-[-0.015em]">
                 <span className="text-muted">
-                  În cele {nr(kpis.confirmed.acts_total)} de acte confirmate în vigoare am găsit{' '}
+                  În {nr(ag.acts_total)} de acte neabrogate cu forme consolidate sau modificări recente, scanarea
+                  semnalează{' '}
                 </span>
                 <span className="text-ink">
-                  {nr(kpis.confirmed.broken_high_precision)} de trimiteri rupte, definiții circulare și{' '}
-                  {kpis.bills.findings_total} de erori în {kpis.bills.distinct_bills} de proiecte aflate încă în Parlament.
+                  {nr(ag.broken_high_precision)} de trimiteri rupte (precizie {pctRo(ag.audit_precision_weighted)}) și{' '}
+                  {nr(kpis.bills.findings_total)} de semnalări în {nr(kpis.bills.distinct_bills)} de proiecte din
+                  Parlament (precizie {pctRo(kpis.bills.audit_precision_weighted)} pe PDF-uri).
                 </span>
               </p>
-              <p className="mt-3 max-w-[62ch] text-[14.5px] leading-6 text-body">
-                Fără modele AI și fără costuri de tokene: parsare deterministă, identificatori standardizați{' '}
-                <strong className="font-semibold text-ink">Akoma Ntoso</strong> și verificare pe graful relațiilor din
-                Portalul Legislativ (versiunea din {dateRo(meta.data_date)}, rulare completă în ~{totalMin} minute).{' '}
+              <p className="mt-3 max-w-[64ch] text-[14.5px] leading-6 text-body">
+                Publicăm individual <strong className="font-semibold text-ink">doar cele {nr(totalVerifiedPublic)} de
+                constatări verificate manual</strong> pe textul actelor, pe PDF-urile oficiale ale Parlamentului sau în
+                Monitorul Oficial; restul semnalărilor automate rămân interne până la verificarea fiecărui caz (date{' '}
+                {dateRo(meta.data_date)}, rulare deterministă în ~{totalMin} min., 0 tokene).{' '}
                 <a href="#metodologie" className={linkCls}>
-                  Metodologie și audit manual
+                  Metodologie și ambele audituri
                 </a>
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                <a href="#circulare" className="rounded-lg border border-line bg-surface px-3 py-1.5 text-ink hover:border-line-strong">
-                  Definiții circulare
+                <a href="#autoreferinte" className="rounded-lg border border-line bg-surface px-3 py-1.5 text-ink hover:border-line-strong">
+                  Auto-referințe (MO)
                 </a>
                 <a href="#proiecte" className="rounded-lg border border-line bg-surface px-3 py-1.5 text-ink hover:border-line-strong">
-                  Linter proiecte ({kpis.bills.findings_total})
+                  Proiecte în Parlament ({nr(kpis.bills.verified_public_count)} PDF)
                 </a>
                 <a href="#rupte" className="rounded-lg border border-line bg-surface px-3 py-1.5 text-ink hover:border-line-strong">
-                  Exemple din coduri
+                  Exemple din coduri și legi
                 </a>
-                <a href="#explorator" className="rounded-lg bg-brand px-3 py-1.5 text-on-brand hover:bg-brand-hover">
-                  Explorează toate datele
+                <a href="#verificate" className="rounded-lg bg-brand px-3 py-1.5 text-on-brand hover:bg-brand-hover">
+                  Lista verificată ({nr(totalVerifiedPublic)})
                 </a>
               </div>
             </div>
 
             <section aria-labelledby="distributie-tipuri" className={`${panel} self-start p-4 sm:p-5`}>
               <h2 id="distributie-tipuri" className="text-[15px] font-semibold text-ink">
-                Trimiteri în acte confirmate în vigoare ({nr(kpis.confirmed.acts_total)})
+                Totaluri automate și precizie auditată ({nr(ag.acts_total)} de acte)
               </h2>
               <ul className="mt-3 space-y-2.5">
                 {breakdown.map((b) => (
@@ -169,7 +178,7 @@ export default async function TrimiteriPage() {
                     note={b.precision != null ? `${Math.round(b.precision * 100)}% audit (${b.sample})` : undefined}
                   >
                     <Bar
-                      label={`${b.label}: ${nr(b.count)} constatări`}
+                      label={`${b.label}: ${nr(b.count)} semnalări`}
                       parts={[
                         {
                           value: b.count,
@@ -182,60 +191,70 @@ export default async function TrimiteriPage() {
                   </BarRow>
                 ))}
               </ul>
-              <More summary="De ce separăm clauzele de redirecționare?" className="mt-2.5">
+              <More summary="De ce nu spunem «confirmate în vigoare»?" className="mt-2.5">
+                Cele {nr(ag.acts_total)} de acte din grupul principal au marcajul intern{' '}
+                <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">status = in_vigoare</code> (
+                {nr(ag.status_source.portal_form)} din forme ale portalului și {nr(ag.status_source.amendments)} deduse
+                din modificări recente), fără nicio abrogare totală cunoscută. Pe paginile{' '}
+                <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">/acte</code>, site-ul afișează starea doar
+                pentru actele abrogate, suspendate, respinse, încorporate, ratificate sau expirate (pentru restul API-ul
+                returnează <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">necunoscut</code>).
+              </More>
+              <More summary="De ce separăm clauzele de redirecționare?" className="mt-1">
                 Multe legi noi conțin o dispoziție de tipul „trimiterile la Legea nr. X se consideră făcute la prezenta
-                lege”. Cele {nr(kpis.confirmed.stale_redirected)} de trimiteri acoperite de o astfel de clauză sunt
-                păstrate strict separat de cele {nr(kpis.confirmed.broken_high_precision)} rupte efectiv.
+                lege”. Cele {nr(ag.stale_redirected)} de trimiteri acoperite de o astfel de clauză sunt păstrate strict
+                separat de cele {nr(ag.broken_high_precision)} rupte efectiv.
               </More>
             </section>
           </div>
 
           <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-5 lg:grid-cols-4">
-            <Stat value={`${nr(kpis.confirmed.broken_high_precision)}`}>
-              trimiteri rupte în {nr(kpis.confirmed.broken_distinct_acts)} de acte confirmate în vigoare · precizie{' '}
-              {(kpis.confirmed.audit_precision_weighted * 100).toFixed(1).replace('.', ',')}% la audit manual.
+            <Stat value={`${nr(ag.broken_high_precision)}`}>
+              semnalări de trimiteri rupte ({nr(ag.broken_distinct_acts)} acte) · precizie{' '}
+              {pctRo(ag.audit_precision_weighted)} ponderat ({ag.audit_sample_tp}/{ag.audit_sample_n} audit).
             </Stat>
-            <Stat value={`${nr(kpis.confirmed.inserted_after_break)}`}>
-              introduse <em>după</em> ce ținta era deja moartă ({kpis.confirmed.enacted_after_break} adoptate direct așa,{' '}
-              {kpis.confirmed.amended_after_break} prin modificări ulterioare).
+            <Stat value={`${nr(ag.inserted_after_break)}`}>
+              semnalate ca introduse <em>după</em> abrogarea țintei ({ag.enacted_after_break} adoptate direct așa,{' '}
+              {ag.amended_after_break} prin modificări ulterioare).
             </Stat>
             <Stat value={`${nr(kpis.bills.findings_total)}`}>
-              erori găsite înainte de vot în {nr(kpis.bills.distinct_bills)} de proiecte aflate în Parlament (din{' '}
-              {nr(kpis.bills.pending_linted)} active).
+              semnalări în {nr(kpis.bills.distinct_bills)} proiecte active · precizie{' '}
+              {pctRo(kpis.bills.audit_precision_weighted)} ({kpis.bills.audit_sample_tp}/{kpis.bills.audit_sample_n}{' '}
+              verificate pe PDF; 0 erori OCR).
             </Stat>
-            <Stat value={`${nr(kpis.cycles.verified_spotlight_count)} / ${nr(kpis.cycles.findings_total)}`}>
-              bucle și definiții circulare verificate în prim-plan (din {nr(kpis.cycles.sub_unit_nodes)} de sub-unități
-              analizate).
+            <Stat value={`${nr(totalVerifiedPublic)}`}>
+              constatări verificate manual și publicate individual mai jos ({verified_rows.broken.length} legislație,{' '}
+              {verified_rows.bills.length} PDF proiecte, {verified_rows.cycles.length} auto-referințe MO).
             </Stat>
           </div>
         </Container>
       </section>
 
-      {/* ─── Secțiunea 1: Definiții circulare & auto-referințe (stil „Loan Period 3”) ─── */}
-      <section aria-labelledby="circulare" className={sunkenBand}>
+      {/* ─── Secțiunea 1: Auto-referințe confirmate în Monitorul Oficial ─── */}
+      <section aria-labelledby="autoreferinte" className={sunkenBand}>
         <Container className={section}>
           <SectionTitle
-            id="circulare"
-            lead="Când un articol se definește prin el însuși sau doi termeni se trimit unul la celălalt în cerc. Verificate manual pe textul consolidat în vigoare, cu adrese Akoma Ntoso exacte."
+            id="autoreferinte"
+            lead="Două articole care își citează explicit propriul număr. Ambele au fost verificate inclusiv în forma originală publicată în Monitorul Oficial (nu provin din consolidarea portalului). Definițiile lexicale din tratate UE sau formulări uzuale nu sunt incluse ca defecte."
           >
-            Definiții circulare și auto-referințe
+            Articole care se citează pe ele însele
           </SectionTitle>
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {featured.cycles.map((c) => (
-              <CycleCard key={c.id} c={c} />
+              <SelfRefCard key={c.id} c={c} />
             ))}
           </div>
         </Container>
       </section>
 
-      {/* ─── Secțiunea 2: Linterul de proiecte aflate ÎNCĂ în Parlament ─── */}
+      {/* ─── Secțiunea 2: Linterul de proiecte aflate ÎNCĂ în Parlament (verificate pe PDF) ─── */}
       <section aria-labelledby="proiecte" className="border-b border-line">
         <Container className={section}>
           <SectionTitle
             id="proiecte"
-            lead={`Am verificat toate cele ${nr(kpis.bills.pending_linted)} de proiecte aflate încă în dezbatere la Senat (${nr(kpis.bills.senat)}) și Camera Deputaților (${nr(kpis.bills.camera)}), excluzând cele ${nr(kpis.bills.closed_skipped)} deja promulgate sau respinse. Rezultatul: ${nr(kpis.bills.findings_total)} de erori în ${nr(kpis.bills.distinct_bills)} de proiecte — încă reparabile înainte de vot.`}
+            lead={`Am rulat verificatorul pe toate cele ${nr(kpis.bills.pending_linted)} de proiecte aflate în dezbatere la Senat (${nr(kpis.bills.senat)}) și Camera Deputaților (${nr(kpis.bills.camera)}), excluzând cele ${nr(kpis.bills.closed_skipped)} promulgate sau respinse. Din ${nr(kpis.bills.findings_total)} de semnalări am auditat un eșantion aleatoriu stratificat de ${kpis.bills.audit_sample_n} pe PDF-urile oficiale: ${kpis.bills.audit_sample_tp}/${kpis.bills.audit_sample_n} confirmate (${pctRo(kpis.bills.audit_precision_weighted)} ponderat, ~${Math.round(kpis.bills.audit_estimated_tp)} estimate reale, 0 erori de OCR). Mai jos sunt 8 cazuri confirmate pe PDF.`}
           >
-            Linter înainte de vot: erori în proiectele din Parlament
+            Linter înainte de vot: erori verificate pe PDF-urile din Parlament
           </SectionTitle>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -283,7 +302,7 @@ export default async function TrimiteriPage() {
                       ? `Abrogat de ${b.broken_by}${b.broken_on ? ` (${dateShort(b.broken_on)})` : ''}`
                       : BILL_CHECK_LABEL[b.check]}
                   </span>
-                  {b.target_akn && <span className="truncate font-mono text-[11px]">{b.target_akn}</span>}
+                  <span className="truncate font-mono text-[11px]">{b.pdf_ref}</span>
                 </div>
               </article>
             ))}
@@ -291,14 +310,14 @@ export default async function TrimiteriPage() {
         </Container>
       </section>
 
-      {/* ─── Secțiunea 3: Exemple-vitrină de trimiteri rupte din coduri și legi în vigoare ─── */}
+      {/* ─── Secțiunea 3: Exemple-vitrină de trimiteri rupte verificate manual pe text ─── */}
       <section aria-labelledby="rupte" className={sunkenBand}>
         <Container className={section}>
           <SectionTitle
             id="rupte"
-            lead="Câteva dintre cele mai clare trimiteri rupte găsite în coduri și legi recente — inclusiv norme adoptate în 2023–2026 cu trimiteri către articole sau legi abrogate cu ani înainte."
+            lead="Șase trimiteri rupte verificate direct pe textele consolidate și pe actele modificatoare: referințe către legi sau articole abrogate cu ani înainte, indici pierduți la publicare și articole din vechiul Cod de procedură civilă din 1865."
           >
-            Trimiteri spre legi moarte, introduse după abrogare
+            Exemple verificate din coduri și legi
           </SectionTitle>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -358,124 +377,45 @@ export default async function TrimiteriPage() {
         </Container>
       </section>
 
-      {/* ─── Secțiunea 4: Exploratorul interactiv complet ─── */}
-      <section aria-labelledby="explorator" className="border-b border-line">
+      {/* ─── Secțiunea 4: Lista verificată manual (0 rânduri neverificate) ─── */}
+      <section aria-labelledby="verificate" className="border-b border-line">
         <Container className={section}>
           <SectionTitle
-            id="explorator"
-            lead="Caută după orice lege, cod, articol, proiect parlamentar sau termen definit. Fiecare constatare include citatul exact, actul care a provocat ruperea și identificatorul Akoma Ntoso."
+            id="verificate"
+            lead={`Aici apar exclusiv cele ${nr(totalVerifiedPublic)} de constatări verificate individual: ${verified_rows.broken.length} din legislație (${ag.verified_public_broken} rupte + ${ag.verified_public_redirected} redirecționate), ${verified_rows.bills.length} din proiectele parlamentare verificate pe PDF și ${verified_rows.cycles.length} auto-referințe confirmate în Monitorul Oficial. La o precizie automată de ~90%, publicarea listei brute ar atribui erori inexistente către ~110 acte — de aceea restul semnalărilor rămân interne până la verificarea manuală.`}
           >
-            Explorează toate constatările
+            Constatări verificate manual
           </SectionTitle>
           <div className="mt-5">
             <TrimiteriExplorer
-              initialBroken={rows.broken.slice(0, 15)}
-              initialBills={rows.bills}
-              initialCycles={rows.cycles}
-              counts={{
-                broken: kpis.confirmed.broken_high_precision,
-                redirected: kpis.confirmed.stale_redirected,
-                bills: kpis.bills.findings_total,
-                cycles: kpis.cycles.findings_total,
-              }}
+              verifiedBroken={verified_rows.broken}
+              verifiedBills={verified_rows.bills}
+              verifiedCycles={verified_rows.cycles}
             />
           </div>
         </Container>
       </section>
 
-      {/* ─── Secțiunea 5: Clasamente (top acte sursă & top acte moarte citate) ─── */}
-      <section aria-labelledby="clasamente" className={sunkenBand}>
-        <Container className={section}>
-          <SectionTitle
-            id="clasamente"
-            lead="Actele confirmate în vigoare care acumulează cele mai multe trimiteri rupte și actele abrogate care continuă să fie citate cel mai des fără clauză de redirecționare."
-          >
-            Unde se adună cele mai multe trimiteri rupte
-          </SectionTitle>
-
-          <div className="mt-6 grid gap-5 lg:grid-cols-2">
-            <section aria-labelledby="top-surse" className={`${panel} p-5`}>
-              <h3 id="top-surse" className="text-[15px] font-semibold text-ink">
-                Top acte în vigoare cu trimiteri rupte
-              </h3>
-              <ul className="mt-3 space-y-2.5">
-                {top_sources.map((s) => (
-                  <BarRow
-                    key={s.slug}
-                    label={
-                      <a href={`/acte/${s.slug}`} className="hover:underline">
-                        {s.cite}
-                      </a>
-                    }
-                    value={nr(s.broken)}
-                    note={s.after_break > 0 ? `${s.after_break} după rupere` : s.redirected > 0 ? `+${s.redirected} redir.` : undefined}
-                  >
-                    <Bar
-                      label={`${s.cite}: ${s.broken} trimiteri rupte`}
-                      parts={[{ value: s.broken, paint: PAINT.nemiscat }]}
-                      scale={srcMax}
-                      h={8}
-                    />
-                  </BarRow>
-                ))}
-              </ul>
-            </section>
-
-            <section aria-labelledby="top-tinte" className={`${panel} p-5`}>
-              <h3 id="top-tinte" className="text-[15px] font-semibold text-ink">
-                Top acte abrogate încă citate (rupt vs. redirecționat)
-              </h3>
-              <ul className="mt-3 space-y-2.5">
-                {top_dead_targets.map((t) => (
-                  <BarRow
-                    key={t.slug}
-                    label={
-                      <a href={`/acte/${t.slug}`} className="hover:underline">
-                        {t.cite}
-                      </a>
-                    }
-                    value={nr(t.broken)}
-                    note={t.redirected > 0 ? `+${t.redirected} redir.` : t.repealed_on ? `abrog. ${t.repealed_on.slice(0, 4)}` : undefined}
-                  >
-                    <Bar
-                      label={`${t.cite}: ${t.broken} rupte, ${t.redirected} redirecționate`}
-                      parts={[
-                        { value: t.broken, paint: PAINT.nemiscat },
-                        { value: t.redirected, paint: PAINT.incheiat },
-                      ]}
-                      scale={tgtMax}
-                      h={8}
-                    />
-                  </BarRow>
-                ))}
-              </ul>
-            </section>
-          </div>
-        </Container>
-      </section>
-
-      {/* ─── Secțiunea 6: Metodologie, audit manual pe 92 cazuri și grupul separat cu status necunoscut ─── */}
-      <section aria-labelledby="metodologie">
+      {/* ─── Secțiunea 5: Metodologie, ambele audituri manuale și regula de stare din /acte ─── */}
+      <section aria-labelledby="metodologie" className={sunkenBand}>
         <Container className={section}>
           <SectionTitle
             id="metodologie"
-            lead="Transparență integrală asupra limitelor și preciziei: toate cifrele din titlu provin exclusiv din grupul confirmat în vigoare, auditat manual pe un eșantion aleatoriu stratificat de 92 de constatări."
+            lead="Transparență integrală asupra preciziei, surselor și limitelor: am măsurat precizia pe două eșantioane aleatorii stratificate — 92 de semnalări din legislația publicată și 35 de semnalări din proiectele parlamentare verificate direct pe PDF-urile oficiale."
           >
-            Metodologie, precizie și limite
+            Metodologie, precizie măsurată și limite
           </SectionTitle>
 
-          <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
-            {/* Tabel audit accesibil (`role="region"` + `tabIndex={0}` + `<caption>` + sticky `<thead>`) */}
+          <div className="mt-6 grid gap-5 lg:grid-cols-2">
+            {/* Tabel 1: Audit legislație (92 constatări) */}
             <div className={`${panel} overflow-hidden`}>
-              <div
-                tabIndex={0}
-                role="region"
-                aria-labelledby="audit-caption"
-                className="max-h-[540px] overflow-auto"
-              >
+              <div tabIndex={0} role="region" aria-labelledby="audit-caption" className="max-h-[540px] overflow-auto">
                 <table className="w-full border-separate border-spacing-0 text-left text-xs sm:text-[13px]">
-                  <caption id="audit-caption" className="border-b border-line bg-surface px-4 py-3 text-left text-sm font-semibold text-ink">
-                    Audit manual stratificat (92 constatări verificate pe textul brut, seed 20261210)
+                  <caption
+                    id="audit-caption"
+                    className="border-b border-line bg-surface px-4 py-3 text-left text-sm font-semibold text-ink"
+                  >
+                    1. Audit manual pe legislație (92 constatări, seed 20261210)
                   </caption>
                   <thead className="sticky top-0 z-10 bg-sunken text-[11.5px] font-semibold text-muted">
                     <tr>
@@ -495,16 +435,16 @@ export default async function TrimiteriPage() {
                   </thead>
                   <tbody className="divide-y divide-line">
                     {audit_rows.map((r) => {
-                      const isConfirmed = r.group === 'confirmed_in_force';
+                      const isMain = r.group === 'confirmed_in_force';
                       return (
                         <tr key={`${r.group}-${r.check_class}`} className="hover:bg-sunken/30">
                           <th scope="row" className="px-4 py-2.5 font-medium text-ink">
                             <span
                               className={`mr-2 inline-block rounded px-1.5 py-0.5 text-[10.5px] font-semibold ${
-                                isConfirmed ? 'bg-brand-soft text-ink' : 'bg-sunken text-muted'
+                                isMain ? 'bg-brand-soft text-ink' : 'bg-sunken text-muted'
                               }`}
                             >
-                              {isConfirmed ? 'În vigoare' : 'Status necunoscut'}
+                              {isMain ? 'Grup principal' : 'Fără istoric'}
                             </span>
                             {AUDIT_BUCKET_LABEL[r.check_class] ?? r.check_class}
                           </th>
@@ -513,7 +453,7 @@ export default async function TrimiteriPage() {
                             {r.tp}/{r.n}
                           </td>
                           <td className="px-4 py-2.5 text-right font-semibold tabular-nums text-ink">
-                            {(r.precision * 100).toFixed(1).replace('.', ',')}%
+                            {pctRo(r.precision)}
                           </td>
                         </tr>
                       );
@@ -523,49 +463,101 @@ export default async function TrimiteriPage() {
               </div>
             </div>
 
+            {/* Tabel 2: Audit proiecte parlamentare pe PDF-uri (35 constatări / 50% din total) */}
             <div className="space-y-4">
-              <div className={`${panel} p-5`}>
-                <h3 className="text-[15px] font-semibold text-ink">Grupul separat: status necunoscut</h3>
-                <p className="mt-2 text-[13.5px] leading-6 text-body">
-                  Pe lângă cele {nr(kpis.confirmed.acts_total)} de acte confirmate în vigoare, am scanat separat toate
-                  celelalte <strong className="font-semibold text-ink">{nr(kpis.unknown_not_repealed.acts_total)}</strong>{' '}
-                  de acte (legi, OUG, OG, HG și coduri) cu status{' '}
-                  <code className="rounded bg-sunken px-1 py-0.5 text-xs">necunoscut</code> fără o abrogare totală
-                  cunoscută — inclusiv {nr(kpis.cod_inventory.unknown_not_repealed)} de coduri din cele{' '}
-                  {nr(kpis.cod_inventory.total)} existente în baza de date ({kpis.cod_inventory.confirmed_in_force}{' '}
-                  confirmate în vigoare, {kpis.cod_inventory.repealed} abrogate).
-                </p>
-                <p className="mt-2 text-[13.5px] leading-6 text-body">
-                  Acest grup produce {nr(kpis.unknown_not_repealed.findings_total)} de semnalări brute (
-                  {nr(kpis.unknown_not_repealed.broken_raw)} rupte + {nr(kpis.unknown_not_repealed.stale_redirected)}{' '}
-                  redirecționate), dar auditul manual arată o precizie de numai{' '}
-                  <strong className="font-semibold text-ink">
-                    50,0% ({kpis.unknown_not_repealed.audit_sample_tp}/{kpis.unknown_not_repealed.audit_sample_n})
-                  </strong>{' '}
-                  — motiv pentru care nu este inclus în cifrele de titlu.
+              <div className={`${panel} overflow-hidden`}>
+                <div tabIndex={0} role="region" aria-labelledby="bill-audit-caption" className="overflow-auto">
+                  <table className="w-full border-separate border-spacing-0 text-left text-xs sm:text-[13px]">
+                    <caption
+                      id="bill-audit-caption"
+                      className="border-b border-line bg-surface px-4 py-3 text-left text-sm font-semibold text-ink"
+                    >
+                      2. Audit pe PDF-urile proiectelor parlamentare ({kpis.bills.audit_sample_n}/
+                      {kpis.bills.findings_total}, seed 20261208)
+                    </caption>
+                    <thead className="bg-sunken text-[11.5px] font-semibold text-muted">
+                      <tr>
+                        <th scope="col" className="border-b border-line px-4 py-2.5">
+                          Categorie verificată pe PDF
+                        </th>
+                        <th scope="col" className="border-b border-line px-3 py-2.5 text-right tabular-nums">
+                          Total
+                        </th>
+                        <th scope="col" className="border-b border-line px-3 py-2.5 text-right tabular-nums">
+                          PDF TP/N
+                        </th>
+                        <th scope="col" className="border-b border-line px-4 py-2.5 text-right tabular-nums">
+                          Precizie
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {bill_audit_rows.map((r) => (
+                        <tr key={r.check} className="hover:bg-sunken/30">
+                          <th scope="row" className="px-4 py-2.5 font-medium text-ink">
+                            {BILL_CHECK_LABEL[r.check] ?? r.check}
+                          </th>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-body">{nr(r.pool_size)}</td>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-muted">
+                            {r.tp}/{r.n}
+                          </td>
+                          <td className="px-4 py-2.5 text-right font-semibold tabular-nums text-ink">
+                            {pctRo(r.precision)}
+                          </td>
+                        </tr>
+                      ))}
+                      <tr className="bg-sunken/40 font-semibold text-ink">
+                        <th scope="row" className="px-4 py-2.5">
+                          Total ponderat ({kpis.bills.audit_sample_tp}/{kpis.bills.audit_sample_n} neponderat · 0 erori OCR)
+                        </th>
+                        <td className="px-3 py-2.5 text-right tabular-nums">{nr(kpis.bills.findings_total)}</td>
+                        <td className="px-3 py-2.5 text-right tabular-nums">~{Math.round(kpis.bills.audit_estimated_tp)}</td>
+                        <td className="px-4 py-2.5 text-right tabular-nums">
+                          {pctRo(kpis.bills.audit_precision_weighted)}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="border-t border-line bg-surface px-4 py-2.5 text-xs leading-5 text-muted">
+                  Cele 7 fals-pozitive din eșantionul de 35 provin din: 4 goluri sau trunchieri în consolidarea
+                  portalului (inclusiv o republicare lipsă din 2008), 2 trimiteri retrospective legitime (contracte
+                  anterioare și zonele Decretului-lege nr. 115/1938) și 1 renumerotare explicită la punctul următor din
+                  același proiect. Nicio eroare nu a provenit din OCR.
                 </p>
               </div>
 
               <div className={`${panel} p-5`}>
-                <h3 className="text-[15px] font-semibold text-ink">De ce Akoma Ntoso fără LLM?</h3>
+                <h3 className="text-[15px] font-semibold text-ink">Regula de stare a actelor și grupul separat</h3>
                 <p className="mt-2 text-[13.5px] leading-6 text-body">
-                  Fiecare act și sub-unitate primește un identificator determinist în standardul OASIS Akoma Ntoso 3.0
-                  (ex. <code className="rounded bg-sunken px-1 py-0.5 text-xs">/akn/ro/act/lege/2015/227#art_68__para_4-3</code>
-                  ). Parsarea deterministă + graful de relații costă <strong className="font-semibold text-ink">0 tokene</strong>,
-                  este 100% reproductibilă și poate rula ca verificator automat la fiecare proiect nou depus în Parlament.
+                  Grupul principal reunește <strong className="font-semibold text-ink">{nr(ag.acts_total)}</strong> de
+                  acte neabrogate cu marcajul intern <code className="rounded bg-sunken px-1 py-0.5 text-xs">in_vigoare</code>{' '}
+                  ({nr(ag.status_source.portal_form)} din forme ale portalului și {nr(ag.status_source.amendments)}{' '}
+                  deduse din modificări recente). Pe <code className="rounded bg-sunken px-1 py-0.5 text-xs">/acte</code>,
+                  destraja.ro nu afișează eticheta „în vigoare” (starea apare doar pentru acte abrogate, suspendate,
+                  respinse, încorporate, ratificate sau expirate, iar API-ul returnează{' '}
+                  <code className="rounded bg-sunken px-1 py-0.5 text-xs">necunoscut</code> pentru restul).
                 </p>
-                <More summary="Ce am exclus deliberat pentru precizie mare" className="mt-3">
+                <p className="mt-2 text-[13.5px] leading-6 text-body">
+                  Separat am scanat toate celelalte{' '}
+                  <strong className="font-semibold text-ink">{nr(kpis.unknown_not_repealed.acts_total)}</strong> de
+                  acte fără istoric de consolidare și fără abrogare totală cunoscută — inclusiv{' '}
+                  {nr(kpis.cod_inventory.unknown_not_repealed)} de coduri din cele {nr(kpis.cod_inventory.total)} din
+                  baza de date ({kpis.cod_inventory.active_index} în grupul principal, {kpis.cod_inventory.repealed}{' '}
+                  abrogate). Acest grup produce {nr(kpis.unknown_not_repealed.findings_total)} de semnalări brute, dar
+                  cu o precizie de numai{' '}
+                  <strong className="font-semibold text-ink">
+                    50,0% ({kpis.unknown_not_repealed.audit_sample_tp}/{kpis.unknown_not_repealed.audit_sample_n})
+                  </strong>{' '}
+                  — motiv pentru care nu intră în cifrele de titlu.
+                </p>
+                <More summary="Ce am exclus deliberat" className="mt-3">
                   Am exclus clauzele de abrogare, modificările în ghilimele, preambulurile, actele europene, deciziile
                   CCR și actele marcate suspect-abrogate (ex. Legea nr. 94/1992). Cele{' '}
-                  {nr(kpis.confirmed.noisy_internal_missing)} de potriviri de tip{' '}
+                  {nr(ag.noisy_internal_missing)} de potriviri de tip{' '}
                   <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">internal_missing_unit</code> (precizie
-                  33,3%) și testul de numerotare duplicată (0% duplicate reale) sunt excluse din cifrele de titlu.
-                </More>
-                <More summary="Cum verificăm proiectele parlamentare" className="mt-1">
-                  Linterul citește textul fiecărui proiect activ din Senat și Camera Deputaților, exclude strict
-                  proiectele deja promulgate (<code className="rounded bg-sunken px-1 py-0.5 text-[11px]">Lege N/YYYY</code>),
-                  respinse sau încetate, aplică un overlay secvențial al punctelor din același proiect și verifică
-                  fiecare modificare, abrogare și inserare împotriva formei consolidate la zi.
+                  33,3%), definițiile lexicale uzuale și testul de numerotare duplicată sunt excluse din cifrele de
+                  titlu.
                 </More>
               </div>
             </div>

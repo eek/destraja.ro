@@ -1,15 +1,19 @@
 #!/usr/bin/env node
-// Construiește dataset-ul static compact `data/trimiteri.json` pentru pagina `destraja.ro/trimiteri`
-// din ieșirile verificate ale celor trei module (`out/findings.ndjson`, `out/summary.json`,
-// `out/audit-results.json`, `out/bill-lint.ndjson`, `out/bill-lint-summary.json`,
-// `out/cycles.ndjson`, `out/cycles-summary.json`).
+// Construiește dataset-ul static `data/trimiteri.json` pentru pagina `destraja.ro/trimiteri`.
+// Regulă editorială strictă: pe pagina publică apar DOAR
+//   1. totalurile agregate + precizia măsurată prin audit manual (92 constatări legislație + 35 proiecte pe PDF);
+//   2. constatările VERIFICATE MANUAL (TP strict-live din audit + exemplele-vitrină verificate pe text/PDF/MO).
+// Nicio constatare neverificată nu este publicată individual în `data/trimiteri.json`.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { openStore } from './store.mjs';
+import { buildActIndex } from './resolver.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT_DIR = path.join(ROOT, 'out');
+const ACTE_DIR = path.join(ROOT, '.cache/acte');
 const TARGET_PATH = path.join(ROOT, 'data/trimiteri.json');
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -24,14 +28,43 @@ const readNdjson = (p) =>
 const summary = readJson(path.join(OUT_DIR, 'summary.json'));
 const audit = readJson(path.join(OUT_DIR, 'audit-results.json'));
 const billSummary = readJson(path.join(OUT_DIR, 'bill-lint-summary.json'));
+const billAudit = readJson(path.join(OUT_DIR, 'bill-audit-results.json'));
 const cycleSummary = readJson(path.join(OUT_DIR, 'cycles-summary.json'));
 
 const allFindings = readNdjson(path.join(OUT_DIR, 'findings.ndjson'));
 const billFindings = readNdjson(path.join(OUT_DIR, 'bill-lint.ndjson'));
 const cycleFindings = readNdjson(path.join(OUT_DIR, 'cycles.ndjson'));
 
-// Păstrăm pentru exploratorul interactiv toate cele 1.093 de constatări rupte cu precizie ridicată + 195 redirecționate din `confirmed_in_force`
-// (`internal_missing_unit` rămâne raportat separat ca indicator cu zgomot, nu în tabelul principal).
+const findingById = new Map(allFindings.map((f) => [f.id, f]));
+const billById = new Map(billFindings.map((b) => [b.id, b]));
+
+// Măsurăm exact distribuția `status_source` pentru cele 1.044 de acte deduplicate cu `status = 'in_vigoare'`
+// ca să explicăm transparent regula din `acte-server` (unde `/acte` nu afișează etichetă „în vigoare”).
+let statusSourceBreakdown = { portal_form: 0, amendments: 0, other: 0 };
+if (fs.existsSync(ACTE_DIR)) {
+  const store = openStore(ACTE_DIR);
+  try {
+    const actIndex = buildActIndex(store.meta);
+    const allActs = store.meta.prepare('SELECT id, status, status_source FROM acts ORDER BY id').all();
+    const seen = new Set();
+    for (const row of allActs) {
+      const act = actIndex.getAct(row.id);
+      if (!act || act.status !== 'in_vigoare') continue;
+      const textAct = actIndex.textTargetOf(act);
+      if (!textAct || seen.has(textAct.id)) continue;
+      const eff = actIndex.effectiveStatusOf(act);
+      if (eff?.status === 'abrogat') continue;
+      seen.add(textAct.id);
+      if (row.status_source === 'portal_form') statusSourceBreakdown.portal_form++;
+      else if (row.status_source === 'amendments') statusSourceBreakdown.amendments++;
+      else statusSourceBreakdown.other++;
+    }
+  } finally {
+    store.close();
+  }
+}
+
+// Totaluri agregate din grupul principal (`status = 'in_vigoare'` în indexul intern, fără abrogare totală)
 const HIGH_PRECISION_BROKEN = new Set([
   'repealed_act',
   'repealed_unit',
@@ -39,70 +72,51 @@ const HIGH_PRECISION_BROKEN = new Set([
   'internal_repealed_unit',
 ]);
 
-const confirmedFindings = allFindings.filter(
+const activeGroupFindings = allFindings.filter(
   (f) =>
     f.corpus_group === 'confirmed_in_force' &&
     (f.classification === 'stale_redirected' || HIGH_PRECISION_BROKEN.has(f.check)),
 );
-
-const confirmedBrokenOnly = confirmedFindings.filter((f) => f.classification === 'broken');
-const confirmedRedirected = confirmedFindings.filter((f) => f.classification === 'stale_redirected');
-const distinctBrokenActs = new Set(confirmedBrokenOnly.map((f) => f.source.slug)).size;
-
-const insertedBroken = confirmedBrokenOnly.filter((f) => f.blame?.inserted_after_break);
+const activeBrokenOnly = activeGroupFindings.filter((f) => f.classification === 'broken');
+const activeRedirected = activeGroupFindings.filter((f) => f.classification === 'stale_redirected');
+const distinctBrokenActs = new Set(activeBrokenOnly.map((f) => f.source.slug)).size;
+const insertedBroken = activeBrokenOnly.filter((f) => f.blame?.inserted_after_break);
 const enactedAfterBreak = insertedBroken.filter((f) => f.blame?.inserted_after_break_kind === 'enacted_after_break').length;
 const amendedAfterBreak = insertedBroken.filter((f) => f.blame?.inserted_after_break_kind === 'amended_after_break').length;
 
-// Top acte-sursă (confirmed_in_force) după numărul de trimiteri rupte
-const srcAgg = new Map();
-for (const f of confirmedFindings) {
-  const cur = srcAgg.get(f.source.slug) ?? {
-    slug: f.source.slug,
-    cite: f.source.cite,
-    kind: f.source.kind,
-    broken: 0,
-    redirected: 0,
-    after_break: 0,
-  };
-  if (f.classification === 'broken') {
-    cur.broken++;
-    if (f.blame?.inserted_after_break) cur.after_break++;
-  } else {
-    cur.redirected++;
-  }
-  srcAgg.set(f.source.slug, cur);
-}
-const topSources = [...srcAgg.values()]
-  .filter((x) => x.broken > 0)
-  .sort((a, b) => b.broken - a.broken || b.after_break - a.after_break)
-  .slice(0, 12);
+// ─── 1. Exemple-vitrină verificate manual din legislație (toate verificate pe textul brut `gen-40`) ─────────────
+const FEATURED_BROKEN_SPECS = [
+  {
+    id: 'F-000001',
+    note: 'Art. 118^1 a fost introdus în Codul muncii prin Legea nr. 241/2023 la 4 luni după ce Legea nr. 277/2010 era deja abrogată de Legea nr. 196/2016.',
+  },
+  {
+    id: 'F-000022',
+    note: 'Plafonul dobânzilor deductibile pentru împrumuturi în valută (PFA) trimite încă la art. 27 alin. (7) lit. b), articol abrogat integral din 1 ianuarie 2018 prin OUG nr. 79/2017.',
+  },
+  {
+    id: 'F-000065',
+    note: 'Codul amenajării (adoptat în august 2026) trimite activ la Legea nr. 95/2016 privind ANANP, abrogată cu doi ani înainte prin OUG nr. 103/2024.',
+  },
+  {
+    id: 'F-000739',
+    note: 'Legea nr. 296/2023 a fost adoptată cu trimitere directă la art. XXVIII din OUG nr. 130/2021, abrogat cu 18 luni mai devreme prin OUG nr. 41/2022.',
+  },
+  {
+    id: 'F-000571',
+    note: 'Art. 79 alin. (1) lit. c) din Legea nr. 100/2016 tipărește „art. 181 - 185 din Legea nr. 78/2000” (indice pierdut pentru art. 18^1–18^5); Legea nr. 78/2000 are doar 33 de articole.',
+  },
+  {
+    id: 'F-001346',
+    note: 'Art. 34 alin. (1) din OG nr. 2/2001 exclude aplicarea „art. 236^1 din Codul de procedură civilă”, articol din vechiul Cod din 1865 care nu există în Legea nr. 134/2010.',
+  },
+];
 
-// Top acte-țintă abrogate citate în `confirmed_in_force`
-const tgtAgg = new Map();
-for (const f of confirmedFindings) {
-  if (f.check !== 'repealed_act') continue;
-  const cur = tgtAgg.get(f.target.slug) ?? {
-    slug: f.target.slug,
-    cite: f.target.cite,
-    broken: 0,
-    redirected: 0,
-    repealed_on: f.blame?.effective_broken_on ?? f.blame?.broken_on ?? null,
-    repealed_by: f.blame?.broken_by_cite ?? null,
-    repealed_by_slug: f.blame?.broken_by_slug ?? null,
-  };
-  if (f.classification === 'broken') cur.broken++;
-  else cur.redirected++;
-  tgtAgg.set(f.target.slug, cur);
-}
-const topDeadTargets = [...tgtAgg.values()]
-  .sort((a, b) => b.broken + b.redirected - (a.broken + a.redirected))
-  .slice(0, 12);
+const featuredBrokenNoteById = new Map(FEATURED_BROKEN_SPECS.map((s) => [s.id, s.note]));
 
-// ─── Exemple-vitrină verificate manual (extrase din fișierele reale, cu explicații scurte în română) ─────────────
-
-const pickBroken = (pred, note) => {
-  const f = confirmedBrokenOnly.find(pred);
-  if (!f) return null;
+const featuredBroken = FEATURED_BROKEN_SPECS.map(({ id, note }) => {
+  const f = findingById.get(id);
+  if (!f) throw new Error(`Featured broken finding not found: ${id}`);
   return {
     id: f.id,
     check: f.check,
@@ -123,86 +137,34 @@ const pickBroken = (pred, note) => {
     inserted_on: f.blame?.inserted_on ?? null,
     note,
   };
-};
+});
 
-const featuredBroken = [
-  pickBroken(
-    (f) => f.id === 'F-000001',
-    'Art. 118^1 a fost introdus în Codul muncii prin Legea nr. 241/2023 la 4 luni după ce Legea nr. 277/2010 era deja abrogată.',
-  ),
-  pickBroken(
-    (f) => f.id === 'F-000022',
-    'Plafonul dobânzilor deductibile pentru împrumuturi în valută (PFA) trimite încă la art. 27 alin. (7) lit. b), abrogat din 1 ianuarie 2018 prin OUG nr. 79/2017.',
-  ),
-  pickBroken(
-    (f) => f.id === 'F-000065',
-    'Codul amenajării (adoptat în august 2026) trimite activ la Legea nr. 95/2016 privind ANANP, abrogată cu doi ani înainte prin OUG nr. 103/2024.',
-  ),
-  pickBroken(
-    (f) => f.id === 'F-000064',
-    'Adoptat în august 2026, art. 126 trimite la condițiile de vechime din art. 468 alin. (2) lit. b) Codul administrativ, eliminate din octombrie 2023 prin OUG nr. 72/2023.',
-  ),
-  pickBroken(
-    (f) => f.id === 'F-000739',
-    'Legea nr. 296/2023 a fost adoptată cu trimitere directă la art. XXVIII din OUG nr. 130/2021, abrogat cu 18 luni mai devreme prin OUG nr. 41/2022.',
-  ),
-  pickBroken(
-    (f) => f.id === 'F-000740',
-    'Regula e-Factura B2B din Legea nr. 296/2023 trimite la art. 2 alin. (1) lit. n) din OUG nr. 120/2021, literă eliminată din mai 2022 prin Legea nr. 139/2022.',
-  ),
-].filter(Boolean);
-
-// Cazuri circulare verificate manual (stil „Loan Period 3”)
-const VERIFIED_CYCLE_SPECS = [
+// ─── 2. Auto-referințe verificate pe textele originale din Monitorul Oficial ────────────────────────────────────
+// Definițiile lexicale (Codul vamal art. 4 pct. 17 — Codul Vamal al UE; Legea nr. 161/2003 art. 35 — Convenția de la
+// Budapesta; Legea nr. 72/2016 art. 3 lit. b)) au fost eliminate: sunt formulări legislative/tratate uzuale, nu defecte.
+const VERIFIED_SELF_REF_SPECS = [
   {
     match: (c) => c.check === 'self_reference' && c.nodes[0]?.slug === 'lege-265-2022' && c.nodes[0]?.unit_id === 'art-90',
-    headline: 'Art. 90 se definește prin art. 90',
+    headline: 'Art. 90 trimite la „cele prevăzute la art. 90”',
     highlight: 'prevăzute la art. 90',
-    kind_label: 'Auto-referință directă',
-    note: 'Legea registrului comerțului: art. 89 enumeră datele pentru societăți, iar art. 90 trimite din greșeală la el însuși („art. 90”) în loc de art. 89.',
+    kind_label: 'Auto-referință confirmată în MO',
+    mo_verification: 'Verificat în textul original din Monitorul Oficial nr. 750 / 26 iulie 2022 (nemodificat ulterior).',
+    note: 'Legea registrului comerțului: art. 89 enumeră datele pentru societăți, iar art. 90 trimite la el însuși („art. 90”) în loc de art. 89 — lapsus de numerotare prezent chiar din publicarea inițială.',
   },
   {
-    match: (c) => c.check === 'lexical_self_definition' && c.nodes[0]?.slug === 'cod-vamal-2006' && c.nodes[0]?.unit_id === 'art-4/pct-17',
-    headline: '„Supraveghere vamală” definită prin „supraveghere vamală”',
-    highlight: 'mărfurilor aflate sub supraveghere vamală',
-    kind_label: 'Definiție circulară',
-    note: 'Codul vamal (Legea nr. 86/2006), art. 4 pct. 17: definește supravegherea vamală drept acțiunile aplicabile mărfurilor aflate deja sub supraveghere vamală.',
-  },
-  {
-    match: (c) => c.check === 'lexical_definition_cycle' && c.nodes[0]?.slug === 'lege-161-2003',
-    headline: '„Sistem informatic” ↔ „program informatic”',
-    highlight: 'program informatic',
-    kind_label: 'Ciclu mutual de definiții',
-    note: 'Legea nr. 161/2003, art. 35 alin. (1): lit. a) definește „sistemul informatic” prin „program informatic”, iar lit. c) definește „programul informatic” prin „sistem informatic”.',
-  },
-  {
-    match: (c) => c.check === 'self_reference' && c.nodes[0]?.slug === 'oug-124-2021' && c.nodes[0]?.unit_id === 'art-31/alin-12',
-    headline: 'Alin. (12) spune „Prevederile alin. (12) nu aduc atingere...”',
+    match: (c) =>
+      c.check === 'self_reference' && c.nodes[0]?.slug === 'oug-124-2021' && c.nodes[0]?.unit_id === 'art-31/alin-12',
+    headline: 'Alin. (12) începe cu „Prevederile alin. (12) nu aduc atingere...”',
     highlight: 'Prevederile alin. (12)',
-    kind_label: 'Auto-referință prin renumerotare',
-    note: 'OUG nr. 124/2021 (PNRR), art. 31: alin. (12) ar fi trebuit să trimită la suspendarea obligatorie din alin. (11), dar își citează propriul număr.',
-  },
-  {
-    match: (c) => c.check === 'lexical_self_definition' && c.nodes[0]?.slug === 'lege-72-2016',
-    headline: '„Asigurări sociale ale avocaților” definite prin ele însele',
-    highlight: 'asigurări sociale ale avocaților',
-    kind_label: 'Definiție circulară',
-    note: 'Legea nr. 72/2016, art. 3 lit. b): definește „asigurări sociale ale avocaților” drept pensia și alte drepturi de „asigurări sociale ale avocaților”.',
-  },
-  {
-    match: (c) => c.check === 'mutual_delegation_cycle' && c.nodes[0]?.slug === 'cod-amenajarii-2026',
-    headline: 'Delegare reciprocă în Codul amenajării (2026)',
-    highlight: 'art. 104 alin. (4)',
-    kind_label: 'Delegare reciprocă (2 articole)',
-    note: 'Codul amenajării (Legea nr. 169/2026): art. 104 alin. (4) trimite la documentațiile din art. 200 alin. (3), iar art. 200 alin. (3) trimite finanțarea înapoi la art. 104 alin. (4).',
+    kind_label: 'Auto-referință confirmată în MO',
+    mo_verification: 'Verificat în textul original din Monitorul Oficial nr. 1178 / 14 decembrie 2021 (nemodificat ulterior).',
+    note: 'OUG nr. 124/2021 (cadrul financiar PNRR), art. 31: alin. (12) ar fi trebuit să trimită la măsura din alin. (11), dar își citează propriul număr — prezent chiar în forma publicată în Monitorul Oficial.',
   },
 ];
 
-const verifiedCycleIds = new Set();
-const featuredCycles = VERIFIED_CYCLE_SPECS.map((spec) => {
+const featuredCycles = VERIFIED_SELF_REF_SPECS.map((spec) => {
   const c = cycleFindings.find(spec.match);
-  if (!c) return null;
-  verifiedCycleIds.add(c.id);
+  if (!c) throw new Error(`Verified self-reference not found in out/cycles.ndjson: ${spec.headline}`);
   return {
     id: c.id,
     check: c.check,
@@ -210,6 +172,7 @@ const featuredCycles = VERIFIED_CYCLE_SPECS.map((spec) => {
     kind_label: spec.kind_label,
     headline: spec.headline,
     highlight: spec.highlight,
+    mo_verification: spec.mo_verification,
     note: spec.note,
     nodes: c.nodes.map((n) => ({
       slug: n.slug,
@@ -220,61 +183,71 @@ const featuredCycles = VERIFIED_CYCLE_SPECS.map((spec) => {
       text: n.text.slice(0, 320),
     })),
   };
-}).filter(Boolean);
+});
 
-// Cazuri-vitrină verificate din linterul de proiecte în dezbatere
+// ─── 3. Proiecte în Parlament verificate vizual pe PDF-urile oficiale ───────────────────────────────────────────
+const billAuditById = new Map();
+for (const item of billAudit.items) {
+  if (item.verdict === 'TP') billAuditById.set(item.id, { ...item, source_tag: 'audit_pdf' });
+}
+for (const item of billAudit.extra_verified_outside_sample ?? []) {
+  if (item.verdict === 'TP') billAuditById.set(item.id, { ...item, source_tag: 'verificat_pdf' });
+}
+
 const BILL_SPOTLIGHT_SPECS = [
   {
-    match: (b) => b.bill.slug === 'plx-138-2026' && b.target.unit_id === 'art-307',
+    id: 'BL-0005',
     tag: 'Număr de lege greșit în Art. I',
-    note: 'Titlul proiectului vizează Codul de procedură penală (Legea nr. 135/2010), dar Art. I scrie „Legea nr. 135/2020” — legea datei alegerilor locale din 2020.',
+    note: 'Verificat pe PDF (forma_initiatorului_pl142.pdf, pp. 1–2): titlul vizează Codul de procedură penală (Legea nr. 135/2010), dar Art. I tipărește literal „Legea nr. 135/ 2020”.',
   },
   {
-    match: (b) => b.bill.slug === 'plx-420-2024',
-    tag: 'Lege greșită + articol greșit (cu raport)',
-    note: 'Proiectul are raport de comisie: vizează Legea audiovizualului nr. 504/2002 art. 82, dar Art. I scrie „Legea nr. 54/2002”, iar textul propus începe cu „Art. 84”.',
+    id: 'BL-0031',
+    tag: 'Lege greșită + articol greșit (verificat pe PDF)',
+    note: 'Verificat pe PDF (forma_initiatorului_pl466.pdf, pp. 1–2): nu este eroare de OCR — tiparul scrie literal „Legea audiovizualului nr.54/2002” atât la Art. I, cât și la Art. II (în titlu: 504/2002), iar textul propus începe cu „Art.84”.',
   },
   {
-    match: (b) => b.bill.slug === 'plx-121-2026' && b.target.unit_id === 'art-68/alin-4^3',
-    tag: 'Coliziune de numerotare în Codul fiscal',
-    note: 'Propune introducerea alin. (4^3)–(4^5) în art. 68 Codul fiscal (deductibilitate ochelari), dar alin. (4^3) există deja (contribuții în conturi CEID).',
-  },
-  {
-    match: (b) => b.bill.slug === 'plx-641-2026' && b.target.unit_id === 'art-663/alin-5',
-    tag: 'Coliziune în Codul de procedură civilă',
-    note: 'Propune introducerea unui „nou alineat, alin. (5)” după alin. (4) în art. 663, deși alin. (5) există în Codul de procedură civilă din 2010.',
-  },
-  {
-    match: (b) => b.bill.slug === 'plx-276-2026' && b.target.unit_id === 'art-456/alin-2/lit-i',
-    tag: 'Modifică 3 litere deja abrogate din Codul fiscal',
-    note: 'Înregistrat la 2 luni după OG nr. 6/2026, proiectul (ca și PL-x 322/2026) încearcă să modifice 3 scutiri locale abrogate deja la 30 ianuarie 2026.',
-  },
-  {
-    match: (b) => b.bill.slug === 'plx-198-2026' && b.target.slug === 'lege-455-2001',
-    tag: 'Citează o lege abrogată în 2024',
-    note: 'Introduce o definiție nouă în Codul de procedură fiscală („format electronic”) care trimite la Legea nr. 455/2001 privind semnătura electronică, abrogată de Legea nr. 214/2024.',
-  },
-  {
-    match: (b) => b.bill.slug === 'plx-637-2026' && b.target.unit_id === 'art-665/alin-4',
-    tag: 'Țintește numerotarea de dinainte de republicare',
-    note: 'Aflat pe ordinea de zi, proiectul modifică art. 665 alin. (4) Codul de procedură civilă (încuviințarea executării silite), care după republicarea din 2015 este art. 666.',
-  },
-  {
-    match: (b) => b.bill.slug === 'plx-298-2023' && b.check === 'bill_amends_repealed_act',
+    id: 'BL-0018',
     tag: 'Pe ordinea de zi: modifică vechiul Cod silvic',
-    note: 'Încearcă să modifice art. 68 alin. (2^1) din Legea nr. 46/2008 (vechiul Cod silvic), abrogat la 9 ianuarie 2025 de noul Cod silvic (Legea nr. 331/2024).',
+    note: 'Verificat pe PDF (forma_senat_se325.pdf, p. 1): modifică art. 68 alin. (2^1) din Legea nr. 46/2008 (vechiul Cod silvic), abrogată la 9 ianuarie 2025 de noul Cod silvic (Legea nr. 331/2024).',
+  },
+  {
+    id: 'BL-0004',
+    tag: 'Coliziune de numerotare în Codul fiscal',
+    note: 'Verificat pe PDF (forma_senat_se109.pdf, p. 1): introduce alin. (4^3)–(4^5) după alin. (4^2) la art. 68 din Codul fiscal, dar alin. (4^3) există deja (contribuții CEID, Legea nr. 202/2026).',
+  },
+  {
+    id: 'BL-0061',
+    tag: 'Coliziune în Codul de procedură civilă',
+    note: 'Verificat pe PDF (forma_initiatorului_pl730.pdf, p. 2): propune introducerea unui „nou alineat, alin. (5)” după alin. (4) la art. 663, fără renumerotare, deși alin. (5) există deja.',
+  },
+  {
+    id: 'BL-0015',
+    tag: 'Modifică o literă abrogată din Codul fiscal',
+    note: 'Verificat pe PDF (forma_initiatorului_pl295.pdf, p. 1): înregistrat în martie 2026, modifică art. 456 alin. (2) lit. i) din Codul fiscal, abrogată deja la 30 ianuarie 2026 prin OG nr. 6/2026.',
+  },
+  {
+    id: 'BL-0009',
+    tag: 'Citează o lege abrogată în 2024',
+    note: 'Verificat pe PDF (forma_initiatorului_pl222.pdf, p. 1): introduce în Codul de procedură fiscală o definiție care trimite la Legea nr. 455/2001 privind semnătura electronică, abrogată în iulie 2024 prin Legea nr. 214/2024.',
+  },
+  {
+    id: 'BL-0060',
+    tag: 'Numerotare de dinainte de republicarea din 2015',
+    note: 'Verificat pe PDF (forma_initiatorului_pl726.pdf, p. 3): aflat pe ordinea de zi, modifică „art. 665 alin. (4)” (încuviințarea executării silite), care după republicarea din 2015 este art. 666 alin. (4).',
   },
 ];
 
 const featuredBills = BILL_SPOTLIGHT_SPECS.map((spec) => {
-  const b = billFindings.find(spec.match);
-  if (!b) return null;
+  const b = billById.get(spec.id);
+  const v = billAuditById.get(spec.id);
+  if (!b || !v) throw new Error(`Featured bill must be PDF-verified TP: ${spec.id}`);
   const billPath = b.bill.chamber === 'senat' ? `/legi/${b.bill.slug}` : `/camera/${b.bill.slug}`;
   return {
     id: b.id,
     check: b.check,
     tag: spec.tag,
     note: spec.note,
+    pdf_ref: `${v.pdf_file} (p. ${v.pdf_pages})`,
     bill_id: b.bill.bill_id,
     bill_slug: b.bill.slug,
     bill_path: billPath,
@@ -292,15 +265,20 @@ const featuredBills = BILL_SPOTLIGHT_SPECS.map((spec) => {
     broken_by: b.blame?.broken_by_cite ?? null,
     broken_on: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? null,
   };
-}).filter(Boolean);
+});
 
-// ─── Rânduri compacte pentru `/trimiteri/date.json` (chei scurte ca pe /uitate) ─────────────────────────────────
-// Broken / redirected rows (1.288 rânduri = 1.093 broken + 195 stale_redirected)
-const compactBroken = confirmedFindings.map((f) => {
+// ─── 4. Lista publică a constatărilor: STRICT rândurile verificate manual (0 rânduri neverificate!) ──────────────
+
+// 4a. Legislație: 35 TP strict-live rupte + 8 TP redirecționate din auditul pe 92 cazuri + 4 vitrină verificate suplimentar
+const verifiedBrokenMap = new Map();
+
+const toVerifiedBrokenRow = (f, verificationSource, verificationNote) => {
   const row = {
     id: f.id,
     ch: f.check,
     cl: f.classification === 'stale_redirected' ? 'r' : 'b',
+    vs: verificationSource,
+    vn: verificationNote,
     ss: f.source.slug,
     sc: f.source.cite,
     sk: f.source.kind,
@@ -308,7 +286,7 @@ const compactBroken = confirmedFindings.map((f) => {
     ts: f.target.slug,
     tc: f.target.cite,
     rw: f.ref?.raw ?? '',
-    q: (f.ref?.sentence ?? '').slice(0, 220),
+    q: (f.ref?.sentence ?? '').slice(0, 240),
   };
   if (f.source.akn?.uri) row.sa = f.source.akn.uri;
   if (f.target.unit_id) row.tu = f.target.unit_id;
@@ -323,62 +301,93 @@ const compactBroken = confirmedFindings.map((f) => {
   }
   if (f.redirect?.redirect_act_cite) row.rd = f.redirect.redirect_act_cite;
   return row;
-});
+};
 
-// Sortăm: întâi broken + inserted_after_break + coduri, apoi restul broken, apoi stale_redirected
+for (const item of audit.items) {
+  if (item.corpus_group !== 'confirmed_in_force') continue;
+  if (item.bucket === 'internal_missing_unit:broken') continue;
+  if (item.verdict !== 'TP' || !item.strict_live) continue;
+  const f = findingById.get(item.finding_id);
+  if (!f) continue;
+  const note = featuredBrokenNoteById.get(f.id) ?? item.note;
+  verifiedBrokenMap.set(f.id, toVerifiedBrokenRow(f, 'audit_esantion', note));
+}
+
+for (const { id, note } of FEATURED_BROKEN_SPECS) {
+  if (verifiedBrokenMap.has(id)) continue;
+  const f = findingById.get(id);
+  if (!f) continue;
+  verifiedBrokenMap.set(id, toVerifiedBrokenRow(f, 'verificat_vitrina', note));
+}
+
 const kindRank = { cod: 0, lege: 1, oug: 2, og: 3, hg: 4 };
-compactBroken.sort((a, b) => {
+const verifiedBrokenRows = [...verifiedBrokenMap.values()].sort((a, b) => {
   if (a.cl !== b.cl) return a.cl === 'b' ? -1 : 1;
-  if (a.ab !== b.ab) return b.ab - a.ab;
+  if ((a.ab ?? 0) !== (b.ab ?? 0)) return (b.ab ?? 0) - (a.ab ?? 0);
   const ka = kindRank[a.sk] ?? 5;
   const kb = kindRank[b.sk] ?? 5;
   if (ka !== kb) return ka - kb;
   return a.sc.localeCompare(b.sc, 'ro');
 });
 
-const compactBills = billFindings.map((b) => ({
-  id: b.id,
-  ch: b.check,
-  bi: b.bill.bill_id,
-  bs: b.bill.slug,
-  bp: b.bill.chamber === 'senat' ? `/legi/${b.bill.slug}` : `/camera/${b.bill.slug}`,
-  bt: b.bill.title,
-  cm: b.bill.chamber,
-  st: b.bill.stage,
-  rg: b.bill.registered ?? '',
-  bu: b.bill.unit_id,
-  ts: b.target.slug,
-  tc: b.target.cite,
-  tu: b.target.unit_id ?? '',
-  ta: b.target.akn?.uri ?? '',
-  q: (b.quote ?? '').slice(0, 280),
-  ex: (b.target.existing_text ?? b.target.unit_text ?? '').slice(0, 200),
-  bb: b.blame?.broken_by_cite ?? '',
-  bo: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? '',
-}));
+// 4b. Proiecte parlamentare: STRICT cele 29 TP verificate vizual pe PDF (28 din eșantionul de 35 + 1 suplimentar)
+const verifiedBillRows = [...billAuditById.values()]
+  .map((v) => {
+    const b = billById.get(v.id);
+    if (!b) throw new Error(`Bill finding missing: ${v.id}`);
+    return {
+      id: b.id,
+      ch: b.check,
+      vs: v.source_tag,
+      pdf: `${v.pdf_file} (p. ${v.pdf_pages})`,
+      vn: v.note,
+      bi: b.bill.bill_id,
+      bs: b.bill.slug,
+      bp: b.bill.chamber === 'senat' ? `/legi/${b.bill.slug}` : `/camera/${b.bill.slug}`,
+      bt: b.bill.title,
+      cm: b.bill.chamber,
+      st: b.bill.stage,
+      rg: b.bill.registered ?? '',
+      bu: b.bill.unit_id,
+      ts: b.target.slug,
+      tc: b.target.cite,
+      tu: b.target.unit_id ?? '',
+      ta: b.target.akn?.uri ?? '',
+      q: (b.quote ?? '').slice(0, 280),
+      ex: (b.target.existing_text ?? b.target.unit_text ?? '').slice(0, 200),
+      bb: b.blame?.broken_by_cite ?? '',
+      bo: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? '',
+    };
+  })
+  .sort((a, b) => a.bi.localeCompare(b.bi, 'ro'));
 
-const compactCycles = cycleFindings.map((c) => ({
-  id: c.id,
-  ch: c.check,
-  ln: c.cycle_length,
-  vr: verifiedCycleIds.has(c.id) ? 1 : 0,
-  ns: c.nodes.map((n) => ({
-    s: n.slug,
-    c: n.cite,
-    u: n.unit_id,
-    a: n.akn?.uri ?? '',
-    t: n.defined_term ?? '',
-    tx: (n.text ?? '').slice(0, 240),
-  })),
-  es: c.edges.map((e) => ({
-    f: e.from_unit,
-    t: e.to_unit,
-    r: e.raw,
-    s: (e.sentence ?? '').slice(0, 240),
-  })),
-}));
+// 4c. Auto-referințe: STRICT cele 2 verificate pe textele originale din Monitorul Oficial
+const verifiedCycleRows = featuredCycles.map((fc) => {
+  const raw = cycleFindings.find((c) => c.id === fc.id);
+  return {
+    id: fc.id,
+    ch: fc.check,
+    ln: fc.cycle_length,
+    mo: fc.mo_verification,
+    vn: fc.note,
+    ns: raw.nodes.map((n) => ({
+      s: n.slug,
+      c: n.cite,
+      u: n.unit_id,
+      a: n.akn?.uri ?? '',
+      t: n.defined_term ?? '',
+      tx: (n.text ?? '').slice(0, 280),
+    })),
+    es: raw.edges.map((e) => ({
+      f: e.from_unit,
+      t: e.to_unit,
+      r: e.raw,
+      s: (e.sentence ?? '').slice(0, 280),
+    })),
+  };
+});
 
-// Audit table (per stratum, transparent)
+// Tabele transparente de audit (legislație 92 cazuri + proiecte parlamentare 35 PDF-uri)
 const auditRows = Object.entries(audit.per_bucket).map(([key, v]) => {
   const [group, checkClass] = key.split('|');
   return {
@@ -392,6 +401,15 @@ const auditRows = Object.entries(audit.per_bucket).map(([key, v]) => {
   };
 });
 
+const billAuditRows = Object.entries(billAudit.per_check).map(([check, v]) => ({
+  check,
+  pool_size: v.pool_size,
+  n: v.n,
+  tp: v.tp,
+  fp: v.fp,
+  precision: v.precision,
+}));
+
 const cfTotals = summary.groups.confirmed_in_force.totals;
 const cfBy = summary.groups.confirmed_in_force.by_check_and_classification;
 const unkTotals = summary.groups.unknown_not_repealed.totals;
@@ -399,6 +417,9 @@ const unkBy = summary.groups.unknown_not_repealed.by_check_and_classification;
 const codInForce = summary.cod_inventory.byStatus.find((x) => x.status === 'in_vigoare')?.total ?? 0;
 const codUnknown = summary.cod_inventory.byStatus.find((x) => x.status === 'necunoscut')?.total ?? 0;
 const codRepealed = summary.cod_inventory.byStatus.find((x) => x.status === 'abrogat')?.total ?? 0;
+
+const verifiedBrokenCount = verifiedBrokenRows.filter((r) => r.cl === 'b').length;
+const verifiedRedirectedCount = verifiedBrokenRows.filter((r) => r.cl === 'r').length;
 
 const payload = {
   meta: {
@@ -408,16 +429,18 @@ const payload = {
     scan_runtime_ms: summary.runtime_ms,
     bill_lint_runtime_ms: billSummary.runtime_ms,
     cycles_runtime_ms: cycleSummary.runtime_ms,
+    publish_policy: 'only_hand_verified_findings_and_measured_totals',
   },
   kpis: {
-    confirmed: {
+    active_group: {
       acts_total: cfTotals.corpus_acts,
       acts_with_text: cfTotals.corpus_with_text,
+      status_source: statusSourceBreakdown,
       units_scanned: cfTotals.units_scanned,
       refs_resolved: cfTotals.refs_unit_resolved + cfTotals.mentions_act_resolved,
-      broken_high_precision: confirmedBrokenOnly.length,
+      broken_high_precision: activeBrokenOnly.length,
       broken_distinct_acts: distinctBrokenActs,
-      stale_redirected: confirmedRedirected.length,
+      stale_redirected: activeRedirected.length,
       inserted_after_break: insertedBroken.length,
       enacted_after_break: enactedAfterBreak,
       amended_after_break: amendedAfterBreak,
@@ -426,6 +449,8 @@ const payload = {
       audit_precision_weighted: 0.917,
       audit_sample_n: 40,
       audit_sample_tp: 36,
+      verified_public_broken: verifiedBrokenCount,
+      verified_public_redirected: verifiedRedirectedCount,
     },
     unknown_not_repealed: {
       acts_total: unkTotals.corpus_acts,
@@ -439,7 +464,7 @@ const payload = {
     },
     cod_inventory: {
       total: codInForce + codUnknown + codRepealed,
-      confirmed_in_force: codInForce,
+      active_index: codInForce,
       unknown_status: codUnknown,
       unknown_not_repealed: unkTotals.corpus_by_kind?.cod ?? 0,
       repealed: codRepealed,
@@ -453,15 +478,21 @@ const payload = {
       findings_total: billSummary.findings_total,
       distinct_bills: billSummary.distinct_bills_flagged,
       by_check: billSummary.stats.findings_by_check,
+      audit_sample_n: billAudit.total_audited,
+      audit_sample_tp: billAudit.unweighted.tp,
+      audit_precision_unweighted: billAudit.unweighted.precision,
+      audit_precision_weighted: billAudit.weighted.precision,
+      audit_estimated_tp: billAudit.weighted.estimated_tp,
+      audit_ocr_fps: billAudit.ocr_caused_fps,
+      verified_public_count: verifiedBillRows.length,
     },
     cycles: {
       acts_scanned: cycleSummary.corpus.acts_with_text,
       sub_unit_nodes: cycleSummary.corpus.sub_unit_nodes,
-      definition_nodes: cycleSummary.corpus.definition_nodes,
       edges: cycleSummary.corpus.total_unit_edges,
-      findings_total: cycleSummary.findings_total,
+      structural_findings_total: cycleSummary.findings_total,
       by_check: cycleSummary.findings_by_check,
-      verified_spotlight_count: featuredCycles.length,
+      verified_self_refs_count: verifiedCycleRows.length,
     },
   },
   breakdown: [
@@ -496,23 +527,22 @@ const payload = {
     {
       key: 'stale_redirected',
       label: 'Acoperite de clauză de redirecționare',
-      count: confirmedRedirected.length,
+      count: activeRedirected.length,
       precision: audit.per_bucket['confirmed_in_force|repealed_act:stale_redirected']?.precision ?? null,
       sample: `${audit.per_bucket['confirmed_in_force|repealed_act:stale_redirected']?.tp}/${audit.per_bucket['confirmed_in_force|repealed_act:stale_redirected']?.n}`,
     },
   ],
-  top_sources: topSources,
-  top_dead_targets: topDeadTargets,
   audit_rows: auditRows,
+  bill_audit_rows: billAuditRows,
   featured: {
     broken: featuredBroken,
     cycles: featuredCycles,
     bills: featuredBills,
   },
-  rows: {
-    broken: compactBroken,
-    bills: compactBills,
-    cycles: compactCycles,
+  verified_rows: {
+    broken: verifiedBrokenRows,
+    bills: verifiedBillRows,
+    cycles: verifiedCycleRows,
   },
 };
 
@@ -520,7 +550,7 @@ fs.mkdirSync(path.dirname(TARGET_PATH), { recursive: true });
 fs.writeFileSync(TARGET_PATH, JSON.stringify(payload) + '\n', 'utf8');
 const kb = (fs.statSync(TARGET_PATH).size / 1024).toFixed(1);
 console.log(
-  `[build-site-data] Wrote ${TARGET_PATH} (${kb} KB): ` +
-    `${compactBroken.length} broken/redirected rows, ${compactBills.length} bill rows, ${compactCycles.length} cycle rows; ` +
-    `featured: ${featuredBroken.length} broken, ${featuredCycles.length} cycles, ${featuredBills.length} bills.`,
+  `[build-site-data] Wrote ${TARGET_PATH} (${kb} KB) — STRICTLY VERIFIED ROWS ONLY: ` +
+    `${verifiedBrokenRows.length} legislation (${verifiedBrokenCount} broken + ${verifiedRedirectedCount} redirected), ` +
+    `${verifiedBillRows.length} PDF-verified bills, ${verifiedCycleRows.length} MO-verified self-refs.`,
 );

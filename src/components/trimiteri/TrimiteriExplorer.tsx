@@ -14,17 +14,19 @@ import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import {
   BILL_CHECK_LABEL,
   BROKEN_CHECK_LABEL,
+  CONFLICT_KIND_LABEL,
   CYCLE_CHECK_LABEL,
   formatUnitId,
   type BillCheckKey,
   type BrokenCheckKey,
   type VerifiedBillRow,
   type VerifiedBrokenRow,
+  type VerifiedConflictRow,
   type VerifiedCycleRow,
 } from '@/lib/trimiteri-shared';
 import { inputCls, linkCls, panel } from '@/components/ui';
 
-type TabKey = 'broken' | 'bills' | 'cycles';
+type TabKey = 'broken' | 'bills' | 'conflicts' | 'cycles';
 
 const PAGE_SIZE = 20;
 const MONTHS_SHORT = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'];
@@ -51,10 +53,16 @@ const tabCls =
 interface Props {
   verifiedBroken: VerifiedBrokenRow[];
   verifiedBills: VerifiedBillRow[];
+  verifiedConflicts?: VerifiedConflictRow[];
   verifiedCycles: VerifiedCycleRow[];
 }
 
-export default function TrimiteriExplorer({ verifiedBroken, verifiedBills, verifiedCycles }: Props) {
+export default function TrimiteriExplorer({
+  verifiedBroken,
+  verifiedBills,
+  verifiedConflicts = [],
+  verifiedCycles,
+}: Props) {
   const [tab, setTab] = useState<TabKey>('broken');
 
   // Filtre per filă
@@ -67,7 +75,12 @@ export default function TrimiteriExplorer({ verifiedBroken, verifiedBills, verif
   const [billChamber, setBillChamber] = useState<'all' | 'camera' | 'senat'>('all');
 
   const [page, setPage] = useState(1);
-  const tabRefs = useRef<Record<TabKey, HTMLButtonElement | null>>({ broken: null, bills: null, cycles: null });
+  const tabRefs = useRef<Record<TabKey, HTMLButtonElement | null>>({
+    broken: null,
+    bills: null,
+    conflicts: null,
+    cycles: null,
+  });
 
   const brokenOnlyCount = useMemo(() => verifiedBroken.filter((r) => r.cl === 'b').length, [verifiedBroken]);
   const redirectedOnlyCount = useMemo(() => verifiedBroken.filter((r) => r.cl === 'r').length, [verifiedBroken]);
@@ -78,7 +91,7 @@ export default function TrimiteriExplorer({ verifiedBroken, verifiedBills, verif
   };
 
   const onTabKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>, current: TabKey) => {
-    const order: TabKey[] = ['broken', 'bills', 'cycles'];
+    const order: TabKey[] = ['broken', 'bills', 'conflicts', 'cycles'];
     const idx = order.indexOf(current);
     let nextIdx = -1;
     if (e.key === 'ArrowRight') nextIdx = (idx + 1) % order.length;
@@ -120,6 +133,17 @@ export default function TrimiteriExplorer({ verifiedBroken, verifiedBills, verif
     });
   }, [verifiedBills, billCheck, billChamber, qNorm]);
 
+  const filteredConflicts = useMemo(() => {
+    return verifiedConflicts.filter((c) => {
+      if (!qNorm) return true;
+      const hay = norm(
+        `${c.id} ${c.target_cite} ${c.target_unit} ${c.note} ` +
+          c.bills.map((b) => `${b.bill_id} ${b.stage} ${b.summary} ${b.pdf_ref}`).join(' '),
+      );
+      return hay.includes(qNorm);
+    });
+  }, [verifiedConflicts, qNorm]);
+
   const filteredCycles = useMemo(() => {
     return verifiedCycles.filter((r) => {
       if (qNorm) {
@@ -131,7 +155,13 @@ export default function TrimiteriExplorer({ verifiedBroken, verifiedBills, verif
   }, [verifiedCycles, qNorm]);
 
   const activeListLen =
-    tab === 'broken' ? filteredBroken.length : tab === 'bills' ? filteredBills.length : filteredCycles.length;
+    tab === 'broken'
+      ? filteredBroken.length
+      : tab === 'bills'
+        ? filteredBills.length
+        : tab === 'conflicts'
+          ? filteredConflicts.length
+          : filteredCycles.length;
   const totalPages = Math.max(1, Math.ceil(activeListLen / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const sliceStart = (safePage - 1) * PAGE_SIZE;
@@ -195,6 +225,25 @@ export default function TrimiteriExplorer({ verifiedBroken, verifiedBills, verif
             <span>Proiecte verificate pe PDF</span>
             <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-body">
               {nr(verifiedBills.length)}
+            </span>
+          </button>
+
+          <button
+            ref={(el) => {
+              tabRefs.current.conflicts = el;
+            }}
+            type="button"
+            role="tab"
+            id="tab-conflicts"
+            aria-selected={tab === 'conflicts'}
+            tabIndex={tab === 'conflicts' ? 0 : -1}
+            onClick={() => switchTab('conflicts')}
+            onKeyDown={(e) => onTabKeyDown(e, 'conflicts')}
+            className={tabCls}
+          >
+            <span>Conflicte între proiecte</span>
+            <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-body">
+              {nr(verifiedConflicts.length)}
             </span>
           </button>
 
@@ -541,7 +590,61 @@ export default function TrimiteriExplorer({ verifiedBroken, verifiedBills, verif
         </div>
       )}
 
-      {/* ─── Panou 3: Auto-referințe verificate în Monitorul Oficial ─── */}
+      {/* ─── Panou 3: Conflicte multi-proiect verificate pe PDF-uri ─── */}
+      {tab === 'conflicts' && (
+        <div role="tabpanel" aria-labelledby="tab-conflicts">
+          {filteredConflicts.length === 0 ? (
+            <div className="px-6 py-12 text-center text-sm text-muted">
+              Niciun conflict verificat nu corespunde căutării curente.
+            </div>
+          ) : (
+            <ul className="divide-y divide-line">
+              {filteredConflicts.slice(sliceStart, sliceStart + PAGE_SIZE).map((c) => (
+                <li key={c.id} className="p-4 transition-colors hover:bg-sunken/30 sm:px-5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="inline-flex items-center rounded-full bg-risk-amber-soft px-2 py-0.5 font-semibold text-risk-amber-text">
+                      {CONFLICT_KIND_LABEL[c.conflict_kind]}
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 font-semibold text-ink">
+                      Verificat pe PDF ({c.bills.length} proiecte)
+                    </span>
+                    <span className="font-mono text-[11px] text-muted">{c.id}</span>
+                  </div>
+
+                  <div className="mt-2 text-[14.5px] leading-6">
+                    <a href={`/acte/${c.target_slug}`} className={linkCls}>
+                      {c.target_cite}
+                    </a>{' '}
+                    <span className="text-xs font-medium text-muted">· {formatUnitId(c.target_unit)}</span>
+                    {c.target_akn && <span className="ml-2 font-mono text-[11px] text-muted">{c.target_akn}</span>}
+                  </div>
+
+                  <p className="mt-1.5 text-[13.5px] leading-5 text-body">{c.note}</p>
+
+                  <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+                    {c.bills.map((b) => (
+                      <div key={b.slug} className="rounded-xl border border-line bg-sunken/40 p-3 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <Link href={b.bill_path} className="font-semibold text-link underline underline-offset-4">
+                            {b.bill_id}
+                          </Link>
+                          <span className="rounded bg-surface px-1.5 py-0.5 font-medium text-muted">
+                            {b.op} · {b.stage}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 leading-5 text-body">{b.summary}</p>
+                        <p className="mt-1 font-mono text-[11px] text-muted">{b.pdf_ref}</p>
+                      </div>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {/* ─── Panou 4: Auto-referințe verificate în Monitorul Oficial ─── */}
       {tab === 'cycles' && (
         <div role="tabpanel" aria-labelledby="tab-cycles">
           {filteredCycles.length === 0 ? (

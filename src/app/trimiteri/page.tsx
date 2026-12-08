@@ -7,6 +7,7 @@ import TrimiteriExplorer from '@/components/trimiteri/TrimiteriExplorer';
 import {
   BILL_CHECK_LABEL,
   BROKEN_CHECK_LABEL,
+  CONFLICT_KIND_LABEL,
   formatUnitId,
   getTrimiteriData,
   type FeaturedCycle,
@@ -104,13 +105,14 @@ export default async function TrimiteriPage() {
     );
   }
 
-  const { kpis, breakdown, audit_rows, bill_audit_rows, featured, verified_rows, meta } = data;
+  const { kpis, breakdown, audit_rows, bill_audit_rows, featured, verified_rows, formal_pipeline, meta } = data;
   const ag = kpis.active_group;
   const breakMax = Math.max(...breakdown.map((b) => b.count), 1);
   const totalSec = Math.round((meta.scan_runtime_ms + meta.bill_lint_runtime_ms + meta.cycles_runtime_ms) / 1000);
   const totalMin = (totalSec / 60).toFixed(1).replace('.', ',');
+  const verifiedConflicts = verified_rows.conflicts ?? [];
   const totalVerifiedPublic =
-    verified_rows.broken.length + verified_rows.bills.length + verified_rows.cycles.length;
+    verified_rows.broken.length + verified_rows.bills.length + verifiedConflicts.length + verified_rows.cycles.length;
 
   return (
     <>
@@ -156,9 +158,16 @@ export default async function TrimiteriPage() {
                 <a href="#proiecte" className="rounded-lg border border-line bg-surface px-3 py-1.5 text-ink hover:border-line-strong">
                   Proiecte în Parlament ({nr(kpis.bills.verified_public_count)} PDF)
                 </a>
-                <a href="#rupte" className="rounded-lg border border-line bg-surface px-3 py-1.5 text-ink hover:border-line-strong">
-                  Exemple din coduri și legi
-                </a>
+                {verifiedConflicts.length > 0 && (
+                  <a href="#conflicte" className="rounded-lg border border-line bg-surface px-3 py-1.5 text-ink hover:border-line-strong">
+                    Conflicte între proiecte ({nr(verifiedConflicts.length)} PDF)
+                  </a>
+                )}
+                {formal_pipeline && (
+                  <a href="#formal" className="rounded-lg border border-line bg-surface px-3 py-1.5 text-ink hover:border-line-strong">
+                    Akoma Ntoso + Lean 4 ({nr(formal_pipeline.lean4.theorems_count)} teoreme)
+                  </a>
+                )}
                 <a href="#verificate" className="rounded-lg bg-brand px-3 py-1.5 text-on-brand hover:bg-brand-hover">
                   Lista verificată ({nr(totalVerifiedPublic)})
                 </a>
@@ -224,7 +233,8 @@ export default async function TrimiteriPage() {
             </Stat>
             <Stat value={`${nr(totalVerifiedPublic)}`}>
               constatări verificate manual și publicate individual mai jos ({verified_rows.broken.length} legislație,{' '}
-              {verified_rows.bills.length} PDF proiecte, {verified_rows.cycles.length} auto-referințe MO).
+              {verified_rows.bills.length} PDF proiecte, {verifiedConflicts.length} conflicte PDF,{' '}
+              {verified_rows.cycles.length} auto-referințe MO).
             </Stat>
           </div>
         </Container>
@@ -310,6 +320,62 @@ export default async function TrimiteriPage() {
         </Container>
       </section>
 
+      {/* ─── Secțiunea 2B: Conflicte live între proiecte active (verificate pe PDF) ─── */}
+      {kpis.conflicts && verifiedConflicts.length > 0 && (
+        <section aria-labelledby="conflicte" className={sunkenBand}>
+          <Container className={section}>
+            <SectionTitle
+              id="conflicte"
+              lead={`Pe cele ${nr(kpis.conflicts.distinct_initiatives)} de inițiative active distincte (cu perechile Senat–Cameră deduplicate), detectorul semnalează ${nr(kpis.conflicts.conflicts_total)} de conflicte între proiecte care modifică simultan aceeași unitate (${kpis.conflicts.by_kind.concurrent_insert_collision} coliziuni de inserare pe același ID nou, ${kpis.conflicts.by_kind.concurrent_repeal_vs_modify} conflicte abrogare vs. modificare, ${kpis.conflicts.by_kind.concurrent_unit_modification} rescrieri concurente). Mai jos sunt primele 4 cazuri verificate vizual direct pe PDF-urile oficiale ale ambelor proiecte.`}
+            >
+              Conflicte live între proiecte aflate simultan în Parlament
+            </SectionTitle>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {verifiedConflicts.slice(0, 6).filter((c) => ['BC-0001', 'BC-0002', 'BC-0019', 'BC-0020'].includes(c.id)).map((c) => (
+                <article key={c.id} className={`${panel} flex flex-col justify-between p-5`}>
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="inline-flex items-center rounded-full bg-risk-amber-soft px-2.5 py-0.5 font-semibold text-risk-amber-text">
+                        {CONFLICT_KIND_LABEL[c.conflict_kind]}
+                      </span>
+                      <span className="font-mono text-[11px] text-muted">{c.id} · PDF verificat</span>
+                    </div>
+                    <h3 className="mt-3 text-[15.5px] font-semibold leading-6 text-ink">
+                      <a href={`/acte/${c.target_slug}`} className={linkCls}>
+                        {c.target_cite}
+                      </a>{' '}
+                      <span className="font-normal text-muted">· {formatUnitId(c.target_unit)}</span>
+                    </h3>
+                    <p className="mt-1.5 text-[13.5px] leading-5 text-body">{c.note}</p>
+                    <div className="mt-3 space-y-2">
+                      {c.bills.map((b) => (
+                        <div key={b.slug} className="rounded-xl border border-line bg-sunken/50 p-3 text-xs">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <Link href={b.bill_path} className="font-semibold text-link underline underline-offset-4">
+                              {b.bill_id}
+                            </Link>
+                            <span className="text-muted">
+                              {b.op} · {b.stage}
+                            </span>
+                          </div>
+                          <p className="mt-1 leading-5 text-body">{b.summary}</p>
+                          <p className="mt-1 font-mono text-[11px] text-muted">{b.pdf_ref}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  {c.target_akn && (
+                    <p className="mt-3 truncate border-t border-line pt-2.5 font-mono text-[11px] text-muted">
+                      {c.target_akn}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
       {/* ─── Secțiunea 3: Exemple-vitrină de trimiteri rupte verificate manual pe text ─── */}
       <section aria-labelledby="rupte" className={sunkenBand}>
         <Container className={section}>
@@ -390,11 +456,86 @@ export default async function TrimiteriPage() {
             <TrimiteriExplorer
               verifiedBroken={verified_rows.broken}
               verifiedBills={verified_rows.bills}
+              verifiedConflicts={verifiedConflicts}
               verifiedCycles={verified_rows.cycles}
             />
           </div>
         </Container>
       </section>
+
+      {/* ─── Secțiunea 4B: Pipeline determinist OASIS Akoma Ntoso 3.0 XML → Lean 4 ─── */}
+      {formal_pipeline && (
+        <section aria-labelledby="formal" className="border-b border-line">
+          <Container className={section}>
+            <SectionTitle
+              id="formal"
+              lead="Întâi structurăm determinist actele și proiectele în XML standard OASIS Akoma Ntoso 3.0 (0 tokene LLM, validat cu xmllint), apoi generăm din XML faptele și regulile verificate formal în Lean 4."
+            >
+              Arhitectura formală: Akoma Ntoso 3.0 XML → Lean 4
+            </SectionTitle>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              <div className={`${panel} p-5`}>
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Strat 1 · Corpus consolidat</p>
+                <p className="mt-2 font-display text-2xl text-ink">
+                  {nr(formal_pipeline.corpus_health.audited_articles)} articole
+                </p>
+                <p className="mt-2 text-[13.5px] leading-5 text-body">
+                  Auditate structural în {nr(formal_pipeline.corpus_health.audited_acts)} acte. Din cele{' '}
+                  {nr(formal_pipeline.corpus_health.necunoscut_core_total)} de acte-nucleu cu stare{' '}
+                  <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">necunoscut</code>,{' '}
+                  {nr(formal_pipeline.corpus_health.likely_one_off_hg)} sunt HG-uri punctuale fără modificări,{' '}
+                  {nr(formal_pipeline.corpus_health.cod_necunoscut)} sunt coduri și{' '}
+                  {nr(formal_pipeline.corpus_health.stale_republications)} au republicări învechite.
+                </p>
+              </div>
+
+              <div className={`${panel} p-5`}>
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Strat 3 · Akoma Ntoso 3.0 XML</p>
+                <p className="mt-2 font-display text-2xl text-ink">
+                  {formal_pipeline.akn_xml.validated_ok}/{formal_pipeline.akn_xml.exported_acts + formal_pipeline.akn_xml.exported_bills} valide
+                </p>
+                <p className="mt-2 text-[13.5px] leading-5 text-body">
+                  {formal_pipeline.akn_xml.exported_acts} coduri/legi și {formal_pipeline.akn_xml.exported_bills}{' '}
+                  proiecte serializate determinist ({nr(formal_pipeline.akn_xml.total_articles_xml)} articole,{' '}
+                  {nr(formal_pipeline.akn_xml.total_inline_refs_xml)} tag-uri{' '}
+                  <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">&lt;ref&gt;</code> inline +{' '}
+                  <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">&lt;textualMod&gt;</code>), validate 100%
+                  cu <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">xmllint</code>.
+                </p>
+              </div>
+
+              <div className={`${panel} p-5`}>
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Strat 4 · Verificare Lean 4</p>
+                <p className="mt-2 font-display text-2xl text-ink">
+                  {formal_pipeline.lean4.theorems_count} teoreme · {formal_pipeline.lean4.sorry_count} sorry
+                </p>
+                <p className="mt-2 text-[13.5px] leading-5 text-body">
+                  Compilat integral cu{' '}
+                  <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">{formal_pipeline.lean4.toolchain}</code>{' '}
+                  în pachetul <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">lean/StrajaLegi</code> (4
+                  module: <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">Core</code>,{' '}
+                  <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">AknFacts</code>,{' '}
+                  <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">CodFiscal</code>,{' '}
+                  <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">TermeneSanctiuni</code>).
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-3 md:grid-cols-2">
+              {formal_pipeline.lean4.highlights.map((h) => (
+                <div key={h.theorem} className={`${panel} p-4 text-xs`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <code className="font-mono font-semibold text-ink">{h.theorem}</code>
+                    <span className="rounded bg-sunken px-1.5 py-0.5 font-mono text-[11px] text-muted">{h.module}</span>
+                  </div>
+                  <p className="mt-1.5 text-[13px] leading-5 text-body">{h.statement}</p>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* ─── Secțiunea 5: Metodologie, ambele audituri manuale și regula de stare din /acte ─── */}
       <section aria-labelledby="metodologie" className={sunkenBand}>

@@ -284,8 +284,9 @@ const SAME_ACT_TAIL_RE =
 const GENERIC_TAIL_RE =
   /(?:Leg(?:ea|ii|e)(?![\p{L}])|Cod(?:ul|ului)(?![\p{L}])|Constitu[țţ]i|Cart(?:a|ei)(?![\p{L}])|Conven[țţ]i|Tratat|Directiv|Decizi|Pact(?:ul|ului)(?![\p{L}])|Ordonan[țţ]|Hot[ăa]r[âa]r|Ordin(?:ul|ului)(?![\p{L}])|Norm(?:ele|elor|a|ei)(?![\p{L}])|Regulament|Reglement[ăa]r|Statut(?:ul|ului)(?![\p{L}])|Contract(?:ul|ului)(?![\p{L}])|Protocol(?:ul|ului)(?![\p{L}])|Acord(?:ul|ului)(?![\p{L}])|Metodologi|Procedur|O\.?U\.?G(?![\p{L}])|H\.?G(?![\p{L}])|O\.?G(?![\p{L}])|Decret|actul(?:ui)?\s+normativ)/iuy;
 
-// Sufixe opționale de sub-unitate pe care `citari.ts` nu le consumă (`-14`, `lit. a)` după `pct. 77`, `lit. ș)/ț)`, `teza a II-a`, `subpct. 1`, `(i)`).
-const SUB_SKIP = String.raw`(?:\s*[-–]\s*(?:\d{1,4}(?:\^\d+)?|\(\d{1,3}(?:\^\d+)?\)|[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\))|\s*,?\s*lit\.?\s*[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\)(?:\s*[-–,]\s*[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\))*|\s*,?\s*(?:subpct\.?|pct\.?)\s*\(?[a-z0-9ivx^]+\)?|\s*,?\s*tez[aă]\s+(?:I|II|a\s+II-a|a\s+III-a|întâi|a\s+doua|final[ăa])|\s*,?\s*partea\s+introductiv[ăa]){0,3}`;
+// Sufixe opționale de sub-unitate pe care `citari.ts` nu le consumă (`^b`, `-14`, `lit. a)` / `lit. kk)` după `pct. 77`, `prima teză`, `teza a II-a`, `subpct. 1`, `ale art. II`).
+const LIT_TOK = String.raw`[a-z\u0103\u00e2\u00ee\u0219\u021b]{1,2}(?:\^\d+)?\)`;
+const SUB_SKIP = String.raw`(?:\^[a-z0-9]+|\s*[-–]\s*(?:\d{1,4}(?:\^\d+)?|\(\d{1,3}(?:\^\d+)?\)|${LIT_TOK})|\s*,?\s*(?:lit\.?\s*)?${LIT_TOK}(?:\s*(?:[-–,]|[șş]i|sau)\s*${LIT_TOK})*|\s*(?:,|[-–]|[șş]i|sau)\s*${LIT_TOK}|\s*,?\s*(?:subpct\.?|pct\.?)\s*\(?[a-z0-9ivx^]+\)?|\s*,?\s*(?:(?:prima|a\s+doua|a\s+treia|ultima)\s+tez[ăa]|tez[aă]\s+(?:I|II|III|a\s+II-a|a\s+III-a|întâi|a\s+doua|final[ăa]))|\s*,?\s*partea\s+introductiv[ăa]|\s*,?\s*(?:al|ale|a)\s+art\.?\s*(?:[IVXL]+|\d{1,4})(?:\^\d+)?){0,4}`;
 const TAIL_GAP = new RegExp(
   String.raw`${SUB_SKIP}\s*,?\s*(?:(?:din|al|ale|a|la|de\s+la|prev[ăa]zut(?:[ăa]|e|ele|ul)?\s+(?:de|în|la)|ale\s+prevederilor|ai)\s+)?`,
   'iuy',
@@ -471,7 +472,7 @@ const REDIRECT_CLAUSE_RE =
 const AMEND_CLAUSE_RE =
   /(?:se\s+modific[ăa](?:\s+[șş]i\s+se\s+completeaz[ăa])?\s+(?:dup[ăa]\s+cum\s+urmeaz[ăa]|[șş]i\s+va\s+avea|astfel)|se\s+completeaz[ăa]\s+(?:dup[ăa]\s+cum\s+urmeaz[ăa]|astfel)|se\s+introduc(?:e)?\s+(?:un\s+nou|o\s+nou[ăa]|dup[ăa])|se\s+renumeroteaz[ăa]|va\s+avea\s+urm[ăa]torul\s+cuprins|vor\s+avea\s+urm[ăa]torul\s+cuprins)/iu;
 const HISTORICAL_ACK_RE =
-  /(?:abrogat[ăaei]?\s+prin|a\s+fost\s+abrogat|au\s+fost\s+abrogat|anterior\s+abrog[ăa]rii|p[âa]n[ăa]\s+la\s+data\s+abrog[ăa]rii|de\s+la\s+data\s+abrog[ăa]rii|fost(?:ul|a|ei|ului)\s+(?:Lege|Cod|Ordonan|Hot)|sub\s+imperiul|anterior\s+intr[ăa]rii\s+[îi]n\s+vigoare|[îi]nainte\s+de\s+intrarea\s+[îi]n\s+vigoare|p[âa]n[ăa]\s+la\s+intrarea\s+[îi]n\s+vigoare|a\s+fost\s+[îi]nfiin[țţ]at[ăa]?\s+(?:prin|[îi]n\s+baza)|[îi]nfiin[țţ]at[ăae]?\s+prin|constituit[ăae]?\s+(?:prin|[îi]n\s+baza)|drepturile\s+(?:stabilite|dob[âa]ndite|acordate|restante|c[âa][șş]tigate)\s+(?:[îi]n\s+(?:baza|temeiul)|potrivit|conform)|pensiile\s+(?:stabilite|acordate|calculate|recalculate)\s+(?:[îi]n\s+(?:baza|temeiul)|potrivit|conform)|contractele\s+[îi]ncheiate\s+(?:[îi]n\s+(?:baza|temeiul)|sub\s+imperiul|anterior)|procedurile\s+(?:[îi]ncepute|aflate\s+[îi]n\s+curs|de\s+atribuire\s+ini[țţ]iate)\s+(?:[îi]n\s+(?:baza|temeiul)|potrivit|sub\s+imperiul)|cererile\s+(?:depuse|formulate)\s+(?:[îi]n\s+(?:baza|temeiul)|anterior)|actele\s+(?:emise|adoptate|întocmite)\s+(?:[îi]n\s+(?:baza|temeiul)|anterior)|autoriza[țţ]iile\s+(?:emise|eliberate)\s+(?:[îi]n\s+(?:baza|temeiul)|anterior)|diplomele\s+(?:emise|eliberate|ob[țţ]inute)\s+(?:[îi]n\s+(?:baza|temeiul)|anterior))/iu;
+  /(?:abrogat[ăaei]?\s+prin|a\s+fost\s+abrogat|au\s+fost\s+abrogat|referitoare\s+la\s+abrogarea|anterior\s+abrog[ăa]rii|p[âa]n[ăa]\s+la\s+data\s+abrog[ăa]rii|de\s+la\s+data\s+abrog[ăa]rii|[îi]n\s+vigoare\s+p[âa]n[ăa]\s+la\s+data|Codul\s+(?:penal|civil)\s+din\s+(?:18\d{2}|19\d{2})|fost(?:ul|a|ei|ului)\s+(?:Lege|Cod|Ordonan|Hot)|sub\s+imperiul|anterior\s+intr[ăa]rii\s+[îi]n\s+vigoare|[îi]nainte\s+de\s+intrarea\s+[îi]n\s+vigoare|p[âa]n[ăa]\s+la\s+intrarea\s+[îi]n\s+vigoare|a\s+fost\s+[îi]nfiin[țţ]at[ăa]?\s+(?:prin|[îi]n\s+baza)|[îi]nfiin[țţ]at[ăae]?\s+prin|constituit[ăae]?\s+(?:prin|[îi]n\s+baza)|dispuse\s+[îi]n\s+baza\s+prevederilor\s+din|drepturile\s+(?:stabilite|dob[âa]ndite|acordate|restante|c[âa][șş]tigate)\s+(?:[îi]n\s+(?:baza|temeiul)|potrivit|conform)|pensiile\s+(?:stabilite|acordate|calculate|recalculate)\s+(?:[îi]n\s+(?:baza|temeiul)|potrivit|conform)|contractele\s+[îi]ncheiate\s+(?:[îi]n\s+(?:baza|temeiul)|sub\s+imperiul|anterior)|procedurile\s+(?:[îi]ncepute|aflate\s+[îi]n\s+curs|de\s+atribuire\s+ini[țţ]iate)\s+(?:[îi]n\s+(?:baza|temeiul)|potrivit|sub\s+imperiul)|cererile\s+(?:depuse|formulate)\s+(?:[îi]n\s+(?:baza|temeiul)|anterior)|actele\s+(?:emise|adoptate|întocmite)\s+(?:[îi]n\s+(?:baza|temeiul)|anterior)|autoriza[țţ]iile\s+(?:emise|eliberate)\s+(?:[îi]n\s+(?:baza|temeiul)|anterior)|diplomele\s+(?:emise|eliberate|ob[țţ]inute)\s+(?:[îi]n\s+(?:baza|temeiul)|anterior))/iu;
 
 /**
  * Clasifică contextul juridic al unei trimiteri. Întoarce `'active'` sau motivul excluderii non-normative:
@@ -736,12 +737,13 @@ export function extractReferences(text, actIndex, sourceAct, { numbering = 'arab
       stats.otherUnitRefs += ids.length;
       continue;
     }
-    // Dacă propoziția în care stă referința are orice mențiune de act extern înaintea ei (sau e clauză de modificare a altui act),
-    // nu ghicim dacă „art. X” e intern sau al actului extern!
-    const externalInSentBefore = mentions.some(
-      (m) => m.start >= sent.start && m.end <= r.start && !m.isHistoryTail && (!m.act || !actIndex.isSameAct(sourceAct, m.act)),
+    // Dacă propoziția în care stă referința are ORICE mențiune de act extern (înainte SAU după referință) sau e clauză
+    // de modificare/abrogare a altui act, nu ghicim că „art. X” e intern! (Prevenim atașarea greșită la actul curent când
+    // o paranteză sau enumerare lungă separă `art. X` de `din <Act extern>` la finalul propoziției.)
+    const externalInSent = mentions.some(
+      (m) => m.start >= sent.start && m.end <= sent.end && !m.isHistoryTail && (!m.act || !actIndex.isSameAct(sourceAct, m.act)),
     );
-    if (externalInSentBefore || AMEND_CLAUSE_RE.test(sent.text)) {
+    if (externalInSent || AMEND_CLAUSE_RE.test(sent.text)) {
       stats.ambiguousUnitRefs += ids.length;
       continue;
     }
@@ -750,6 +752,8 @@ export function extractReferences(text, actIndex, sourceAct, { numbering = 'arab
       stats.otherUnitRefs += ids.length;
       continue;
     }
+    // Dacă linia face parte dintr-o listă de abrogare multi-linie („La data intrării în vigoare se abrogă:\n e) art. 152^1...”)
+    const bareCtx = classifyContext(sent.text, text, sourceAct, null, actIndex);
 
     stats.resolvedUnitRefs += ids.length;
     out.push({
@@ -763,7 +767,7 @@ export function extractReferences(text, actIndex, sourceAct, { numbering = 'arab
       start: r.start,
       end: r.end,
       sentence: sent.text,
-      context: REPEAL_CLAUSE_RE.test(sent.text) ? 'repeal_clause' : 'active',
+      context: bareCtx,
       byCodeName: false,
     });
   }

@@ -32,7 +32,7 @@ const CLOSING_SIGNATURE =
 // Note vechi ale portalului (fără „(la DD-MM-YYYY, ...)”): linie de separare „--------” și „Art. X / Lit. b) ... a fost modificată de ... MONITORUL OFICIAL”
 const OLD_NOTE_DASH = /^-{4,}\s*$/;
 const OLD_AMEND_NOTE =
-  /^(?:Art\.?|Articolul|Alin\.?|Alineatul|Lit\.?|Litera|Pct\.?|Punctul|Anexa|Capitolul|Titlul|Sec[țţ]iunea)\b[^\n]{0,140}\b(?:a|au)\s+fost\s+(?:modificat|completat|introdus|abrogat|înlocuit|eliminat|rectificat|suspendat|prorogat)[ăaei]?\s+(?:[îi]n\s+aceast[ăa]\s+form[ăa]\s+)?de\b.*MONITORUL\s+OFICIAL/iu;
+  /^(?:(?:Art\.?|Articolul|Alin\.?|Alineatul|Lit\.?|Litera|Pct\.?|Punctul|Anexa|Cap\.?|Capitolul|Titlul|Sec[țţ]iunea)\b[^\n]{0,160}\b(?:(?:a|au)\s+fost\s+(?:modificat|completat|introdus|abrogat|înlocuit|eliminat|rectificat|suspendat|prorogat)[ăaei]?\s+(?:[îi]n\s+aceast[ăa]\s+form[ăa]\s+)?(?:de|prin)\b|a\s+revenit\s+la\s+forma\s+ini[țţ]ial[ăa]\s+prin\b|devine\s+(?:Sec[țţ]iunea|Capitolul|Titlul|Articolul|Alineatul|Punctul|Litera)\b)|(?:ORDONAN[ȚŢ]A|LEGEA|HOT[ĂA]R[ÂA]REA|DECRETUL)\b[^\n]{0,180}MONITORUL\s+OFICIAL[^\n]{0,80}\ba\s+fost\s+(?:abrogat|modificat|respins|eliminat)[ăaei]?\s+(?:de|prin)\b).*MONITORUL\s+OFICIAL/iu;
 
 // Antet de articol pe un rând propriu: „Articolul 54”, „Articolul 1.270”, „Articolul 12^1”, „Articolul I”, „Articolul unic”,
 // inclusiv „Art. 3. - Text...” și (în texte publicate pe un singur rând) „Articolul 3 Definiții În sensul...”.
@@ -192,21 +192,21 @@ export function isRepealedText(text, hasTitleLine = false) {
  */
 function splitInlineEnumerations(line) {
   if (line.length < 30) return [line];
-  const hasEllipsisEnum = /(?:[;.:]\s*(?:\.{2,}|…)|\:\s+1(?:\^\d+)?\.\s+)/.test(line);
+  const hasEllipsisEnum = /(?:[;.:]\s*(?:\.{2,}|…)|\:\s+(?:1(?:\^\d+)?\.|a(?:\^\d+)?\))\s+)/.test(line);
   const hasSemiPoints = /;\s*\d{1,3}(?:\^\d+)?\.\s+/.test(line);
   const hasInlineAlin = /\s+\(\d{1,3}(?:\^\d+)?\)\s+[\p{Lu}]/u.test(line);
   if (!hasEllipsisEnum && !hasSemiPoints && !hasInlineAlin) return [line];
   let out = line;
   if (hasEllipsisEnum || hasSemiPoints) {
     out = out
-      .replace(/(:\s*)(1(?:\^\d+)?\.\s+)/g, '$1\n$2')
+      .replace(/(:\s*)(1(?:\^\d+)?\.\s+|[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\)\s+)/gu, '$1\n$2')
       .replace(/([;.:]\s*(?:\.{3,}|…+))\s+(?=(?:\d{1,3}(?:\^\d+)?\.\s+|[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\)\s+|\(\d{1,3}(?:\^\d+)?\)\s+))/gu, '$1\n');
   }
   if (hasSemiPoints) {
     out = out.replace(/(;\s*)(?=\d{1,3}(?:\^\d+)?\.\s+\S)/g, '$1\n');
   }
-  if (hasInlineAlin && !/^[^()]*\(\d/.test(out.slice(0, 60))) {
-    out = out.replace(/([.:;]\s+)(?=\(\d{1,3}(?:\^\d+)?\)\s+[\p{Lu}])/gu, '$1\n');
+  if (hasInlineAlin) {
+    out = out.replace(/(?<!\balin)(?<!\bpct)([.:;]\s+)(?=\(\d{1,3}(?:\^\d+)?\)\s+[\p{Lu}])/giu, '$1\n');
   }
   const parts = out
     .split('\n')
@@ -319,7 +319,7 @@ export function lookupSubPath(parsedArt, path) {
       }
       return { status: 'missing' };
     }
-    if (found.length > 1) {
+    if (found.length > 1 && i === path.length - 1) {
       if (found.every((n) => isRepealedText(flattenNode(n).join('\n'), false))) {
         return { status: 'repealed', text: flattenNode(found[0]).join('\n') };
       }
@@ -361,9 +361,12 @@ export function parseDocument(doc, docUnits) {
       const firstLine = (rawBlocks[0]?.text || '').split('\n')[0]?.trim() || '';
       const isSplitNota =
         itemId.startsWith('art-') &&
-        /^(?:(?:[șş]i\s+\d+|[-–]\s*\d+|,\s*(?:II|III|IV|V|[0-9]+|Capitolul|Titlul|Sec[țţ]iunea)[^\n]{0,60}|(?:alin\.|lit\.|pct\.)[^\n]{0,60})\s+)?din\s+(?:LEGEA|ORDONAN[ȚŢ]A|HOT[ĂA]R[ÂA]REA|DECRETUL|ORDINUL|O\.?U\.?G\.?|O\.?G\.?|H\.?G\.?)\b/iu.test(
+        (/^(?:(?:[șş]i\s+(?:\d+|[IVXL]+)|[-–]\s*(?:\d+|[IVXL]+)|,\s*(?:II|III|IV|V|VI|VII|VIII|IX|X|[0-9]+|Capitolul|Titlul|Sec[țţ]iunea)[^\n]{0,60}|(?:alin\.|lit\.|pct\.)[^\n]{0,60})\s+)?din\s+(?:LEGEA|ORDONAN[ȚŢ]A|HOT[ĂA]R[ÂA]REA|DECRETUL|ORDINUL|O\.?U\.?G\.?|O\.?G\.?|H\.?G\.?)\b/iu.test(
           firstLine,
-        );
+        ) ||
+          /^(?:Alin\.?|Alineatul|Lit\.?|Litera|Pct\.?|Punctul)\s+[^\n]{0,40}\bal\s+(?:art\.?|articolului)\s+[IVXL\d]+[^\n]{0,80}\bdin\s+(?:LEGEA|ORDONAN[ȚŢ]A|HOT[ĂA]R[ÂA]REA)\b[^\n]{0,160}prev(?:ede|[ăa]d)\s*:/iu.test(
+            firstLine,
+          ));
       if (isSplitNota) {
         events.push({ type: 'line', text: 'Notă ...', itemId, isTopItem: false });
         events.push({ type: 'line', text: `${label} ${firstLine}`, itemId, isTopItem: false });
@@ -628,8 +631,10 @@ export function parseDocument(doc, docUnits) {
     const line = normalizeLine(rawLine);
     if (!line) continue;
 
-    // Un nou top-level `unit_label` dintr-un alt itemId închide o notă inline (dar NU în preambul înainte de art. 1
-    // și NU un Articolul N arab citat în interiorul unui Art. III roman de modificare!).
+    // Un nou top-level `unit_label` dintr-un alt itemId închide o notă inline — CU EXCEPȚIA:
+    //  1) articolelor din preambul reproduse înainte de art. 1;
+    //  2) unui `Articolul unic` sau articol reprodus imediat după o linie terminată în `:` (ex. `Reproducem prevederile art. unic...:`)
+    //     când corpul actului are deja articole numerotate (ex. Legea 153/2017 art. 38 → art-unic).
     if (ev.isTopItem && ev.itemId !== notaItemId) {
       const ahTop = parseArtHeading(line);
       if (inNota) {
@@ -638,7 +643,15 @@ export function parseDocument(doc, docUnits) {
           ahTop &&
           ((prefersArabic && (ahTop.roman || (ahTop.arabic != null && ahTop.arabic > 1))) ||
             (!prefersArabic && ahTop.arabic != null && ahTop.arabic > 1));
-        if (!preambleNonStart) {
+        const bodyReproducedArt =
+          mode === 'body' &&
+          ahTop &&
+          ((ahTop.id === 'art-unic' && (lastMainArabic >= 1 || lastMainRoman >= 1)) ||
+            (notaQuoting &&
+              /:\s*$/.test(prevNonEmptyLine) &&
+              !isStrictlyAheadArabic(ahTop) &&
+              !isStrictlyAheadRoman(ahTop)));
+        if (!preambleNonStart && !bodyReproducedArt) {
           inNota = false;
           notaQuoting = false;
           notaQuotedArt = false;
@@ -997,7 +1010,13 @@ export function checkUnitPath(parsedDoc, fullId) {
     }
     if (rest[0].startsWith('art-')) {
       const subArt = ax.unitsById.get(rest[0]);
-      if (!subArt) return { status: ax.repealed ? 'repealed' : 'missing' };
+      if (!subArt) {
+        if (ax.repealed) return { status: 'repealed' };
+        if (ax.units.length === 0 && parsedDoc.completeness?.annexes && parsedDoc.completeness.annexes !== 'ok') {
+          return { status: 'incomplete_annexes' };
+        }
+        return { status: 'missing' };
+      }
       const r = lookupSubPath(subArt.parsed, rest.slice(1));
       return { ...r, unit: subArt, notes: subArt.notes };
     }

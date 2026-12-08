@@ -185,7 +185,9 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
       skipped_incomplete_annexes: 0,
       skipped_target_no_text: 0,
       skipped_range_interior: 0,
+      dropped_noisy_duplicate_numbering: 0,
     };
+    const droppedDuplicateSamples = [];
 
     const findings = [];
     const dedupMap = new Map(); // key -> finding
@@ -281,30 +283,23 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
 
       const pd = srcEntry.parsed;
 
-      // Check 5: Duplicate numbering în corpul principal al actului
+      // Check 5: Duplicate numbering în corpul principal al actului.
+      // Auditul manual pe gen-40 a arătat precizie 0% (toate candidatele sunt artefacte de consolidare ale portalului,
+      // note reproduse sau acte-umbrelă cu capitole independente gen OUG 119/2006). Le consemnăm transparent în
+      // `summary.json`, dar le excludem din `findings.ndjson` (categorie zgomotoasă eliminată conform BRIEF.md).
       for (const dup of pd.duplicates) {
-        // Ignorăm articolele romane reproduse la finalul unui act cu numerotare arabă (note de modificare)
         if (/^art-[ivxl]+/.test(dup.unit_id) && pd.numbering === 'arabic') continue;
-        // Ignorăm dacă toate aparițiile în afară de una sunt goale
         const nonEmpty = dup.occurrences.filter((o) => o.snippet.trim().length > 0);
         if (nonEmpty.length < 2) continue;
-
-        addFinding(`dup:${srcAct.id}:${dup.unit_id}`, {
-          check: 'duplicate_numbering',
-          classification: 'broken',
-          section: 'body',
-          source: sourceBlock(srcAct, srcEntry, dup.unit_id, dup.occurrences[0].label),
-          target: null,
-          ref: {
-            via: 'duplicate_unit_id',
-            raw: dup.unit_id,
-            sentence: dup.occurrences.map((o, idx) => `[#${idx + 1} in ${o.sourceItemId}] ${o.snippet.slice(0, 160)}`).join(' || '),
-            occurrences: dup.count,
-          },
-          duplicate_occurrences: dup.occurrences,
-          redirect: null,
-          blame: null,
-        });
+        totals.dropped_noisy_duplicate_numbering++;
+        if (droppedDuplicateSamples.length < 15) {
+          droppedDuplicateSamples.push({
+            slug: srcAct.slug,
+            unit_id: dup.unit_id,
+            count: dup.count,
+            occurrences: dup.occurrences.map((o) => ({ sourceItemId: o.sourceItemId, snippet: o.snippet.slice(0, 120) })),
+          });
+        }
       }
 
       // Pregătim lista de unități de scanat (preambul opțional + corp principal + anexe)
@@ -393,16 +388,16 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
                 totals.skipped_non_normative.self_repealer++;
                 continue;
               }
-              const redirect = redirectFinder.findRedirect(targetAct);
+              const unitId = ref.unitIds?.[0] ?? null;
+              const redirect = redirectFinder.findRedirect(targetAct, unitId);
               const ins = blameTracer.checkInsertedAfterBreak({
                 sourceAct: srcAct,
                 sourceUnitId: item.id,
                 sourceUnitNotes: item.notes,
                 targetAct,
-                unitPath: ref.unitIds?.[0] ?? null,
+                unitPath: unitId,
                 brokenOn: blame.effective_broken_on ?? blame.broken_on,
               });
-              const unitId = ref.unitIds?.[0] ?? null;
               addFinding(`rep_act:${srcAct.id}:${item.id}:${targetAct.id}:${unitId ?? ''}`, {
                 check: 'repealed_act',
                 classification: redirect ? 'stale_redirected' : 'broken',
@@ -465,8 +460,8 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
 
               const checkType = res.status === 'repealed' ? 'repealed_unit' : 'missing_unit';
               const blame = blameTracer.traceUnitBreak(targetTextAct, uid, res);
-              // Dacă actul sursă însuși a abrogat unitatea respectivă, nu e o trimitere stricată (e clauza de abrogare)
-              if (checkType === 'repealed_unit' && blame.broken_by_id && actIndex.isSameAct(srcAct, actIndex.getAct(blame.broken_by_id))) {
+              // Dacă actul sursă însuși a abrogat/eliminat unitatea respectivă, nu e o trimitere stricată (e clauza de abrogare/tranzitorie)
+              if (blame.broken_by_id && actIndex.isSameAct(srcAct, actIndex.getAct(blame.broken_by_id))) {
                 totals.skipped_non_normative.self_repealer++;
                 continue;
               }
@@ -648,6 +643,13 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
       target_lag_notes: {
         may_lag_findings: targetMayLagCount,
         target_integrated_not_confirmed: targetIntegratedNotConfirmed,
+      },
+      dropped_noisy_checks: {
+        duplicate_numbering: {
+          candidates: totals.dropped_noisy_duplicate_numbering,
+          reason: '0% precision on manual audit in gen-40 (portal consolidation artifacts, reproduced notes, umbrella acts)',
+          examples: droppedDuplicateSamples,
+        },
       },
       top_dead_targets: topDeadTargets,
     };

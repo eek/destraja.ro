@@ -156,6 +156,41 @@ test('extractReferences handles external, internal, same-act backref, no-guessin
     // Regression: „art. 50 TUE” is `other`, NOT internal `art-50`
     const e14 = extractReferences('Beneficiarilor art. 50 TUE care au obținut rezidență.', idx, src);
     assert.equal(e14.refs.length, 0);
+
+    // v4 regressions: letter superscript (`^b`), double-letter `lit. kk)`, `prima teză`, `ale art. II`, external-later-in-sentence
+    const e15 = extractReferences('Potrivit art. 30^b din Directiva 2010/13/UE se stabilesc norme.', idx, src);
+    assert.equal(e15.refs.length, 0);
+
+    const e16 = extractReferences(
+      'În sensul art. 5 lit. k), l), w) și kk) din Ordonanța de urgență a Guvernului nr. 57/2019.',
+      idx,
+      src,
+    );
+    assert.equal(e16.refs.length, 1);
+    assert.equal(e16.refs[0].targetAct.slug, 'oug-57-2019');
+
+    const e17 = extractReferences(
+      'Conform art. 10^7 alin. (4) prima teză din Ordonanța de urgență a Guvernului nr. 120/2021.',
+      idx,
+      src,
+    );
+    assert.equal(e17.refs.length, 1);
+    assert.equal(e17.refs[0].targetAct.slug, 'oug-120-2021');
+
+    const e18 = extractReferences(
+      'Bare ref art. 310, dacă valorile falsificate sunt străine, și art. 366 din Codul penal.',
+      idx,
+      src,
+    );
+    assert.ok(e18.refs.every((r) => r.kind === 'external'));
+    assert.equal(e18.stats.ambiguousUnitRefs, 1);
+
+    const e19 = extractReferences(
+      'Prevederile referitoare la abrogarea lit. d) a alin. (2) al art. 13 se aplică la data aprobării.',
+      idx,
+      src,
+    );
+    assert.equal(e19.refs[0].context, 'historical_ack');
   } finally {
     store.close();
   }

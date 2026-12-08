@@ -1,0 +1,92 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { openStore } from './store.mjs';
+import { parseDocument, checkUnitPath, parseAmendmentNote, isRepealedText, parseArticleBody, lookupSubPath } from './doc.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ACTE_DIR = path.join(ROOT, '.cache/acte');
+
+test('parseAmendmentNote extracts date, operation, and sub-unit path', () => {
+  const n = parseAmendmentNote(
+    '(la 03-09-2021, Alineatul (2) , Articolul 19 din Capitolul IV a fost abrogat de Punctul 4, Articolul I din ORDONANȚA nr. 18 din 30 august 2021)',
+  );
+  assert.equal(n.date, '2021-09-03');
+  assert.equal(n.op, 'abroga');
+  assert.equal(n.subPath, 'alin-2');
+
+  const n2 = parseAmendmentNote(
+    '(la 01-04-2023, Litera c) din Alineatul (1) , Articolul 94 a fost abrogată de Punctul 26, Articolul 43 din LEGEA nr. 226 din 16 septembrie 2021)',
+  );
+  assert.equal(n2.date, '2023-04-01');
+  assert.equal(n2.op, 'abroga');
+  assert.equal(n2.subPath, 'alin-1/lit-c');
+});
+
+test('isRepealedText recognizes true repeal stubs without false positives on active text', () => {
+  assert.equal(isRepealedText('Abrogat.'), true);
+  assert.equal(isRepealedText('(2) Abrogat.'), true);
+  assert.equal(isRepealedText('c) abrogată;'), true);
+  assert.equal(isRepealedText('Titlu marginal\nAbrogat.', true), true);
+  assert.equal(isRepealedText('(1) Abrogat.\n(2) Abrogat.', false), true);
+  assert.equal(isRepealedText('(1) Prevederile abrogate anterior nu se aplică.'), false);
+  assert.equal(isRepealedText('(1) Activ.\n(2) Abrogat.'), false);
+});
+
+test('parseArticleBody handles inline collapsed points and sub-unit lookup', () => {
+  const art = parseArticleBody([
+    'Definiții',
+    'Termenii au semnificațiile: 1. activitate dependentă - definiție;... 2. sediu - definiție;... 3. abrogat;... 4. rezident - definiție.',
+  ]);
+  assert.equal(lookupSubPath(art, ['pct-1']).status, 'ok');
+  assert.equal(lookupSubPath(art, ['pct-2']).status, 'ok');
+  assert.equal(lookupSubPath(art, ['pct-3']).status, 'repealed');
+  assert.equal(lookupSubPath(art, ['pct-4']).status, 'ok');
+  assert.equal(lookupSubPath(art, ['pct-99']).status, 'missing');
+});
+
+test('parseDocument cleanly reconstructs major Romanian codes and tricky real docs', () => {
+  const store = openStore(ACTE_DIR);
+  try {
+    const load = (slug) => {
+      const a = store.meta.prepare('SELECT id FROM acts WHERE slug = ?').get(slug);
+      const d = store.latestDoc(a.id);
+      return parseDocument(d.doc, store.units(d.doc));
+    };
+
+    // Codul fiscal: art-7 & art-8 recovered from art-6; art-47..503 recovered after Title II annexes; art-7 points parsed
+    const cf = load('cod-fiscal-2015');
+    assert.ok(cf.mainUnits.length > 600);
+    assert.equal(cf.duplicates.length, 0);
+    assert.equal(checkUnitPath(cf, 'art-7/pct-15').status, 'ok');
+    assert.equal(checkUnitPath(cf, 'art-8/alin-6').status, 'ok');
+    assert.equal(checkUnitPath(cf, 'art-18^2').status, 'repealed');
+    assert.equal(checkUnitPath(cf, 'art-47/alin-1/lit-c').status, 'ok');
+    assert.equal(checkUnitPath(cf, 'art-503').status, 'ok');
+
+    // Codul administrativ (OUG 57/2019): art-370..638 recovered from formula; annexes parsed
+    const ca = load('oug-57-2019');
+    assert.ok(ca.mainUnits.length > 650);
+    assert.equal(ca.duplicates.length, 0);
+    assert.equal(checkUnitPath(ca, 'art-370').status, 'ok');
+    assert.equal(checkUnitPath(ca, 'art-465/alin-1/lit-g').status, 'ok');
+    assert.equal(checkUnitPath(ca, 'art-638').status, 'ok');
+    assert.equal(checkUnitPath(ca, 'anexa-5').status, 'ok');
+
+    // Codul civil: art-1000..2664 recovered from art-999 despite thousands dots; art-106 Note stripped
+    const cc = load('cod-civil-2009');
+    assert.ok(cc.mainUnits.length > 2600);
+    assert.equal(cc.duplicates.length, 0);
+    assert.equal(checkUnitPath(cc, 'art-1270').status, 'ok');
+    assert.equal(checkUnitPath(cc, 'art-2664').status, 'ok');
+
+    // HG 1275/2000: published doc with everything in preambul -> art-1, art-2 + annex with 90 articles
+    const hg = load('hg-1275-2000');
+    assert.equal(hg.mainUnits.length, 2);
+    assert.equal(checkUnitPath(hg, 'art-1').status, 'ok');
+    assert.equal(checkUnitPath(hg, 'anexa/art-1').status, 'ok');
+  } finally {
+    store.close();
+  }
+});

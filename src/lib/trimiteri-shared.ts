@@ -8,6 +8,59 @@ export type BillCheckKey =
   | 'bill_introduces_broken_ref'
   | 'bill_amends_repealed_act';
 export type CycleCheckKey = 'self_reference' | 'definition_cycle' | 'mutual_delegation_cycle' | 'cross_act_delegation_cycle';
+export type ConflictKindKey = 'concurrent_insert_collision' | 'concurrent_repeal_vs_modify' | 'concurrent_unit_modification';
+
+export interface VerifiedConflictBill {
+  slug: string;
+  bill_id: string;
+  bill_path: string;
+  stage: string;
+  op: string;
+  unit_id: string;
+  pdf_ref: string;
+  summary: string;
+}
+
+export interface VerifiedConflictRow {
+  id: string;
+  conflict_kind: ConflictKindKey;
+  divergent_texts: boolean;
+  target_slug: string;
+  target_cite: string;
+  target_unit: string;
+  target_akn: string | null;
+  note: string;
+  bills: VerifiedConflictBill[];
+}
+
+export interface FormalPipelineSummary {
+  corpus_health: {
+    necunoscut_core_total: number;
+    likely_one_off_hg: number;
+    cod_necunoscut: number;
+    unconsolidated_with_amendments: number;
+    stale_republications: number;
+    audited_acts: number;
+    audited_articles: number;
+  };
+  akn_xml: {
+    schema: string;
+    exported_acts: number;
+    exported_bills: number;
+    validated_ok: number;
+    total_articles_xml: number;
+    total_inline_refs_xml: number;
+    sample_files: { slug: string; kind: 'act' | 'bill'; work_uri: string; articles: number; refs: number; bytes: number }[];
+  };
+  lean4: {
+    toolchain: string;
+    modules: string[];
+    theorems_count: number;
+    sorry_count: number;
+    compiled_ok: boolean;
+    highlights: { module: string; theorem: string; statement: string }[];
+  };
+}
 
 export interface VerifiedBrokenRow {
   id: string;
@@ -197,6 +250,17 @@ export interface TrimiteriData {
       audit_estimated_tp: number;
       audit_ocr_fps: number;
       verified_public_count: number;
+      v2_findings_total?: number;
+      v2_benchmark_tp?: number;
+      v2_benchmark_fp?: number;
+    };
+    conflicts?: {
+      distinct_initiatives: number;
+      conflicts_total: number;
+      by_kind: Record<ConflictKindKey, number>;
+      distinct_bills_involved: number;
+      distinct_target_acts: number;
+      verified_public_count: number;
     };
     cycles: {
       acts_scanned: number;
@@ -219,7 +283,9 @@ export interface TrimiteriData {
     broken: VerifiedBrokenRow[];
     bills: VerifiedBillRow[];
     cycles: VerifiedCycleRow[];
+    conflicts?: VerifiedConflictRow[];
   };
+  formal_pipeline?: FormalPipelineSummary;
 }
 
 export const BROKEN_CHECK_LABEL: Record<BrokenCheckKey, string> = {
@@ -242,6 +308,12 @@ export const CYCLE_CHECK_LABEL: Record<CycleCheckKey, string> = {
   definition_cycle: 'Ciclu structural de definiții',
   mutual_delegation_cycle: 'Delegare reciprocă',
   cross_act_delegation_cycle: 'Delegare între acte',
+};
+
+export const CONFLICT_KIND_LABEL: Record<ConflictKindKey, string> = {
+  concurrent_insert_collision: 'Coliziune de inserare între proiecte',
+  concurrent_repeal_vs_modify: 'Abrogare vs. modificare concurentă',
+  concurrent_unit_modification: 'Modificare simultană a aceleiași unități',
 };
 
 /** Formatează un unit_id intern (`art-68/alin-4^3/lit-a`) pentru citire umană (`art. 68 alin. (4^3) lit. a)`). */

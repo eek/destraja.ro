@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import type { TrimiteriData } from './trimiteri-shared';
+import type { TrimiteriData, VerifiedBillRow, VerifiedConflictRow } from './trimiteri-shared';
 
 export * from './trimiteri-shared';
 
@@ -15,4 +15,22 @@ export async function getTrimiteriData(): Promise<TrimiteriData | null> {
   } catch {
     return null;
   }
+}
+
+export interface BillTrimiteriNotices {
+  findings: VerifiedBillRow[];
+  conflicts: VerifiedConflictRow[];
+}
+
+/**
+ * Întoarce exclusiv erorile și conflictele VERIFICATE PE PDF pentru un slug de proiect (`/camera/[slug]` sau `/legi/[slug]`).
+ * Nu expune niciodată semnalări neverificate individual.
+ */
+export async function getVerifiedBillNotices(slug: string): Promise<BillTrimiteriNotices | null> {
+  const data = await getTrimiteriData();
+  if (!data) return null;
+  const findings = (data.verified_rows?.bills ?? []).filter((r) => r.bs === slug);
+  const conflicts = (data.verified_rows?.conflicts ?? []).filter((c) => c.bills.some((b) => b.slug === slug));
+  if (!findings.length && !conflicts.length) return null;
+  return { findings, conflicts };
 }

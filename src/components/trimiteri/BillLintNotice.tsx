@@ -1,0 +1,116 @@
+import Link from 'next/link';
+import { AlertTriangle, ArrowUpRight, GitCompare } from 'lucide-react';
+import {
+  BILL_CHECK_LABEL,
+  CONFLICT_KIND_LABEL,
+  formatUnitId,
+  type BillTrimiteriNotices,
+} from '@/lib/trimiteri';
+import { panel } from '@/components/ui';
+
+/**
+ * Afișează pe pagina unui proiect (`/camera/[slug]` sau `/legi/[slug]`) exclusiv erorile de redactare
+ * și conflictele concurente VERIFICATE pe PDF-ul oficial al Parlamentului.
+ */
+export default function BillLintNotice({
+  notices,
+  currentSlug,
+}: {
+  notices: BillTrimiteriNotices;
+  currentSlug: string;
+}) {
+  const total = notices.findings.length + notices.conflicts.length;
+  if (!total) return null;
+
+  return (
+    <section
+      aria-labelledby="verificare-trimiteri"
+      className={`${panel} mt-6 border-risk-amber/40 bg-risk-amber-soft/45 p-5 sm:p-6`}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-2.5">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-risk-amber" aria-hidden />
+          <div>
+            <h2 id="verificare-trimiteri" className="text-base font-semibold text-ink">
+              {total === 1
+                ? 'Problemă de redactare sau conflict verificat pe PDF'
+                : `${total} probleme de redactare sau conflicte verificate pe PDF`}
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-body">
+              Verificat manual pe textul oficial depus la Parlament, față de forma consolidată a legii modificate.
+            </p>
+          </div>
+        </div>
+        <Link
+          href="/trimiteri"
+          className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:bg-sunken"
+        >
+          Auditul complet al trimiterilor
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+        </Link>
+      </div>
+
+      {notices.findings.length > 0 && (
+        <ul className="mt-4 space-y-3">
+          {notices.findings.map((f) => (
+            <li key={f.id} className="rounded-xl border border-line bg-surface p-4 text-sm">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded-md bg-risk-red-soft px-2 py-0.5 font-semibold text-risk-red">
+                  {BILL_CHECK_LABEL[f.ch]}
+                </span>
+                <span className="font-mono text-muted">{f.id}</span>
+                {f.pdf && <span className="text-muted">· {f.pdf}</span>}
+              </div>
+              <p className="mt-2 font-medium text-ink">
+                {f.tc}
+                {f.tu ? ` — ${formatUnitId(f.tu)}` : ''}
+              </p>
+              <p className="mt-1 leading-6 text-body">{f.vn}</p>
+              {f.ts && (
+                <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
+                  <Link href={`/acte/${f.ts}`} className="font-semibold text-link underline underline-offset-4">
+                    Vezi {f.tc}
+                  </Link>
+                  {f.ta && <span className="font-mono text-muted">{f.ta}</span>}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {notices.conflicts.length > 0 && (
+        <ul className="mt-4 space-y-3">
+          {notices.conflicts.map((c) => {
+            const peers = c.bills.filter((b) => b.slug !== currentSlug);
+            return (
+              <li key={c.id} className="rounded-xl border border-line bg-surface p-4 text-sm">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-risk-amber-soft px-2 py-0.5 font-semibold text-risk-amber">
+                    <GitCompare className="h-3.5 w-3.5" aria-hidden />
+                    {CONFLICT_KIND_LABEL[c.conflict_kind]}
+                  </span>
+                  <span className="font-mono text-muted">{c.id}</span>
+                </div>
+                <p className="mt-2 font-medium text-ink">
+                  {c.target_cite} — {formatUnitId(c.target_unit)}
+                </p>
+                <p className="mt-1 leading-6 text-body">{c.note}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                  <Link href={`/acte/${c.target_slug}`} className="font-semibold text-link underline underline-offset-4">
+                    Vezi legea țintă
+                  </Link>
+                  {peers.map((p) => (
+                    <Link key={p.slug} href={p.bill_path} className="font-semibold text-link underline underline-offset-4">
+                      Proiect concurent: {p.bill_id}
+                    </Link>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}

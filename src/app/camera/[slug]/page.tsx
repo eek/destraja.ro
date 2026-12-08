@@ -65,6 +65,8 @@ import Cited from '@/components/cite/Cited';
 import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
+import { getVerifiedBillNotices } from '@/lib/trimiteri';
+import BillLintNotice from '@/components/trimiteri/BillLintNotice';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -93,7 +95,7 @@ const LAW_TYPE: Record<string, string> = { ordinar: 'Ordinară', organic: 'Organ
 
 export default async function CameraBillPage({ params }: PageProps) {
   const { slug } = await params;
-  const [bill, analysis, committees, versions, versionsStatus, balance, amendments, agenda, reports, votes, related, avize, committeeAvize] = await Promise.all([
+  const [bill, analysis, committees, versions, versionsStatus, balance, amendments, agenda, reports, votes, related, avize, committeeAvize, trimiteriNotices] = await Promise.all([
     getCdepBill(slug),
     getCdepAnalysis(slug),
     getCommittees(),
@@ -107,6 +109,7 @@ export default async function CameraBillPage({ params }: PageProps) {
     getRelatedActs({ camera: slug }),
     getBillAvize(slug),
     getCommitteeAvize(slug),
+    getVerifiedBillNotices(slug),
   ]);
   const mpPages = amendments || votes ? await getMpPageSlugs() : new Set<string>();
   const otherChamber = await nonCanonicalPair(`/camera/${slug}`);
@@ -315,6 +318,7 @@ export default async function CameraBillPage({ params }: PageProps) {
         </header>
 
         <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} />
+        {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentSlug={slug} />}
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
 
         {f.consultare && (

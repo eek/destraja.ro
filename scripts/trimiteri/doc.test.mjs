@@ -95,6 +95,10 @@ test('parseDocument cleanly reconstructs major Romanian codes and tricky real do
     assert.equal(checkUnitPath(load('og-27-2011'), 'art-3/pct-23').status, 'ok');
     assert.equal(checkUnitPath(load('hg-29-2018'), 'art-4/alin-1/lit-b/pct-23').status, 'ok');
     assert.equal(checkUnitPath(load('hg-1079-2013'), 'art-14^9').status, 'ok');
+    assert.equal(checkUnitPath(cf, 'art-25/alin-4/lit-i').status, 'ok');
+    assert.equal(checkUnitPath(load('og-2-2018'), 'art-3/pct-12').status, 'ok');
+    assert.equal(checkUnitPath(load('oug-98-2006'), 'art-2/alin-1/pct-5').status, 'ok');
+    assert.equal(checkUnitPath(load('lege-500-2002'), 'art-47^1/alin-2').status, 'repealed');
   } finally {
     store.close();
   }

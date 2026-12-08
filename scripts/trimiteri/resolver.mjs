@@ -267,10 +267,10 @@ const ACT_RE = new RegExp(
 
 // Alte acte normative / ne-țintă (UE, Constituție, ordine, regulamente, hotărâri ne-guvernamentale, decizii, coduri UE)
 const OTHER_ACT_RE =
-  /(?<![\p{L}])(?:Constitu[țţ]i(?:e|a|ei)(?![\p{L}])|CCR(?![\p{L}])|Cur[țţ]i[il]?\s+Constitu|Curtea\s+Constitu|Directiv(?:elor|ele|ei|a)\s+(?:\(UE\)|\(CE\)|\(CEE\)|UE|CE|CEE|nr\.|\d)|Regulament(?:ul|ului)\s+(?:\(UE\)|\(CE\)|\(CEE\)|\(Euratom\)|UE|CE|delegat|de\s+punere|nr\.\s*\d)|Reglement[ăa]ril(?:e|or)\s+contabile|Decizi(?:a|ei)\s+(?:\(UE\)|\(CE\)|UE|CE|CCR|ÎCCJ|nr\.\s*\d|Comisiei|Consiliului|Parlamentului)|TFUE(?![\p{L}])|Tratat(?:ul|ului)|Conven[țţ]i(?:a|ei)\s+(?:european|pentru|privind|ONU|de\s+la)|Cart(?:a|ei)\s+(?:drepturilor|european|social)|Ordin(?:ul|ului)\s+(?:ministr|comun|pre[șş]edintelui|guvernatorului|A\.?N\.?A\.?F|B\.?N\.?R|nr\.)|Hot[ăa]r[âa]r(?:ea|ii)\s+(?:Parlamentului|Senatului|Camerei|Consiliului|C\.?S\.?M|nr\.)|Cod(?:ul|ului)\s+vamal\s+(?:al\s+Uniunii|comunitar|european)|Cod(?:ul|ului)\s+(?:de\s+etic[ăa]|deontologic|de\s+conduit[ăa]|de\s+bun[ăa]|tehnic|re[țţ]elei|CAEN|COR|CPV|NC|numeric|rutier))/giu;
+  /(?<![\p{L}])(?:Constitu[țţ]i(?:e|a|ei)(?![\p{L}])|CCR(?![\p{L}])|Cur[țţ]i[il]?\s+Constitu|Curtea\s+Constitu|Directiv(?:elor|ele|ei|a)\s+(?:\(UE\)|\(CE\)|\(CEE\)|UE|CE|CEE|nr\.|\d)|Regulament(?:ul|ului)\s+(?:\(UE\)|\(CE\)|\(CEE\)|\(Euratom\)|UE|CE|delegat|de\s+punere|nr\.\s*\d)|Reglement[ăa]ril(?:e|or)\s+contabile|Decizi(?:a|ei)\s+(?:\(UE\)|\(CE\)|UE|CE|CCR|ÎCCJ|nr\.\s*\d|Comisiei|Consiliului|Parlamentului)|TFUE(?![\p{L}])|TUE(?![\p{L}])|CEDO(?![\p{L}])|Tratat(?:ul|ului)|Conven[țţ]i(?:a|ei)\s+(?:european|pentru|privind|ONU|de\s+la)|Cart(?:a|ei)\s+(?:drepturilor|european|social)|Ordin(?:ul|ului)\s+(?:ministr|comun|pre[șş]edintelui|guvernatorului|A\.?N\.?A\.?F|B\.?N\.?R|nr\.)|Hot[ăa]r[âa]r(?:ea|ii)\s+(?:Parlamentului|Senatului|Camerei|Consiliului|C\.?S\.?M|nr\.)|Cod(?:ul|ului)\s+vamal\s+(?:al\s+Uniunii|comunitar|european)|Cod(?:ul|ului)\s+(?:de\s+etic[ăa]|deontologic|de\s+conduit[ăa]|de\s+bun[ăa]|tehnic|re[țţ]elei|CAEN|COR|CPV|NC|numeric|rutier))/giu;
 
-// Referire la o anexă proprie („art. 37 alin. (8) din anexa nr. 10”)
-const ANNEX_TAIL_RE = /anex(?:a|ei|ele|elor)\s+(?:nr\.?\s*)?(\d{1,3}(?:\^\d+)?|[IVXL]+)?(?![\p{L}\d])/iuy;
+// Referire la o anexă proprie („art. 37 alin. (8) din anexa nr. 10”, „art. 2 alin. (3) din anexă”)
+const ANNEX_TAIL_RE = /anex(?:a|[ăa]|ei|ele|elor)(?:\s+(?:nr\.?\s*)?(\d{1,3}(?:\^\d+)?|[IVXL]+))?(?![\p{L}\d])/iuy;
 
 // Referire la același act („din prezenta lege”, „al prezentului cod”)
 const SELF_TAIL_RE =
@@ -536,13 +536,14 @@ export function extractReferences(text, actIndex, sourceAct, { numbering = 'arab
     const gap = sticky(TAIL_GAP, text, rawRefs[i].end);
     const at = gap.index + gap[0].length;
     const hasLinkWord = /(?:din|al|ale|a|la|de\s+la|prev[ăa]zut(?:[ăa]|e|ele|ul)?\s+(?:de|în|la)|ale\s+prevederilor|ai)\s+$/iu.test(gap[0]);
+    const hasStrictAnnexLink = /(?:^|\s)(?:din|al|ale|a|de\s+la)\s+$/iu.test(gap[0]) && !/prev[ăa]zut/iu.test(gap[0]);
 
     let tail = null;
     const mIdx = mentions.findIndex((x) => x.start === at);
     let mAx;
     if (mIdx >= 0) {
       tail = { type: 'mention', idx: mIdx, mention: mentions[mIdx] };
-    } else if (hasLinkWord && (mAx = sticky(ANNEX_TAIL_RE, text, at))) {
+    } else if (hasStrictAnnexLink && (mAx = sticky(ANNEX_TAIL_RE, text, at))) {
       const axNum = mAx[1] ? mAx[1].toLowerCase() : null;
       const axEnd = mAx.index + mAx[0].length;
       tail = { type: 'self_annex', annexId: axNum ? `anexa-${axNum}` : 'anexa', end: axEnd };

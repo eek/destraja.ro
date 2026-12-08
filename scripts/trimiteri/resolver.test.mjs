@@ -148,6 +148,14 @@ test('extractReferences handles external, internal, same-act backref, no-guessin
     // Regression: `art. 25 alin. (1) și (3) lit. l)` does NOT apply `lit-l` to `alin-1`
     const e12 = extractReferences('Se aplică prevederile art. 25 alin. (1) și (3) lit. l).', idx, src);
     assert.deepEqual(e12.refs[0].unitIds, ['art-25/alin-1', 'art-25/alin-3/lit-l']);
+
+    // Regression: „art. 1, prevăzută în anexa nr. 3” must NOT combine art. 1 with anexa nr. 3
+    const e13 = extractReferences('Lista imobilelor aprobate conform art. 1, prevăzută în anexa nr. 3.', idx, src);
+    assert.deepEqual(e13.refs.map((r) => r.unitIds), [['art-1'], ['anexa-3']]);
+
+    // Regression: „art. 50 TUE” is `other`, NOT internal `art-50`
+    const e14 = extractReferences('Beneficiarilor art. 50 TUE care au obținut rezidență.', idx, src);
+    assert.equal(e14.refs.length, 0);
   } finally {
     store.close();
   }

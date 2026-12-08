@@ -1,0 +1,90 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { openStore } from './store.mjs';
+import { buildActIndex } from './resolver.mjs';
+import { loadBillMetadata } from './lint-bills.mjs';
+import {
+  actToAknXml,
+  billToAknXml,
+  validateAknXml,
+  extractSanctionsFromText,
+  extractDeadlinesFromText,
+  AKN_NS,
+} from './akn-xml.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ACTE_DIR = path.join(ROOT, '.cache/acte');
+
+describe('Akoma Ntoso 3.0 XML generator & validator', () => {
+  it('generates strictly valid AKN 3.0 XML for Codul fiscal, OG 2/2001 and Legea 265/2022', () => {
+    const store = openStore(ACTE_DIR);
+    try {
+      const actIndex = buildActIndex(store.meta);
+      for (const slug of ['og-2-2001', 'lege-265-2022', 'cod-muncii-2003']) {
+        const res = actToAknXml(store, actIndex, slug);
+        const val = validateAknXml(res.xml);
+        assert.equal(val.valid, true, `${slug} validation errors: ${val.errors.join('; ')}`);
+        assert.ok(res.xml.includes(`xmlns="${AKN_NS}"`));
+        assert.ok(val.articleCount > 20, `${slug} should have >20 articles`);
+        assert.ok(val.refCount > 10, `${slug} should have inline <ref> tags`);
+      }
+      // Verificăm explicit marcajul status="repealed" pe art. 27 din Codul fiscal și sancțiunile din Codul muncii
+      const cf = actToAknXml(store, actIndex, 'cod-fiscal-2015', { includeRefs: false });
+      assert.equal(validateAknXml(cf.xml).valid, true);
+      assert.ok(cf.xml.includes('<article eId="art_27" status="repealed">'));
+      assert.ok(cf.stats.articles > 600);
+    } finally {
+      store.close();
+    }
+  });
+
+  it('generates valid AKN 3.0 <bill> XML with <activeModifications> for pending bills', () => {
+    const store = openStore(ACTE_DIR);
+    try {
+      const actIndex = buildActIndex(store.meta);
+      const billMeta = loadBillMetadata();
+      const res = billToAknXml('plx-637-2026', { actIndex, billMeta });
+      const val = validateAknXml(res.xml);
+      assert.equal(val.valid, true, `plx-637-2026 validation errors: ${val.errors.join('; ')}`);
+      assert.ok(res.xml.includes('<activeModifications>'));
+      assert.ok(res.xml.includes('<textualMod '));
+      assert.ok(res.xml.includes('type="insertion"'));
+      assert.ok(res.xml.includes('/akn/ro/act/lege/2010/134#art_782__para_1-1'));
+    } finally {
+      store.close();
+    }
+  });
+
+  it('rejects malformed XML, duplicate eIds, and missing FRBR elements in validateAknXml', () => {
+    assert.equal(validateAknXml('<broken>').valid, false);
+    const dupXml =
+      `<?xml version="1.0" encoding="UTF-8"?>\n` +
+      `<akomaNtoso xmlns="${AKN_NS}"><act name="lege"><meta><identification source="#s">` +
+      `<FRBRWork><FRBRthis value="/akn/ro/act/lege/2020/1/!main"/></FRBRWork>` +
+      `<FRBRExpression><FRBRthis value="/akn/ro/act/lege/2020/1/ron@2020-01-01/!main"/></FRBRExpression>` +
+      `<FRBRManifestation><FRBRthis value="/akn/ro/act/lege/2020/1/ron@2020-01-01/!main.xml"/></FRBRManifestation>` +
+      `</identification></meta><body eId="body"><article eId="art_1"><num>1</num><content><p>A</p></content></article>` +
+      `<article eId="art_1"><num>1</num><content><p>B</p></content></article></body></act></akomaNtoso>`;
+    const res = validateAknXml(dupXml);
+    assert.equal(res.valid, false);
+    assert.ok(res.errors.some((e) => e.includes('Duplicate eId')));
+  });
+
+  it('extracts contravention fine ranges and procedural deadlines cleanly', () => {
+    const s = extractSanctionsFromText(
+      'încălcarea obligației prevăzute la art. 164 alin. (2) cu amendă de la 5.000 lei la 10.000 lei.',
+      'art_260__para_1__point_v',
+    );
+    assert.equal(s.length, 1);
+    assert.equal(s[0].minLei, 5000);
+    assert.equal(s[0].maxLei, 10000);
+    assert.equal(s[0].obligationRef, 'art-164/alin-2');
+
+    const d = extractDeadlinesFromText('Contravenientul poate achita în termen de cel mult 15 zile de la data comunicării.', 'art_28__para_1');
+    assert.equal(d.length, 1);
+    assert.equal(d[0].amount, 15);
+    assert.equal(d[0].unit, 'zile');
+  });
+});

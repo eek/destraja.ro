@@ -17,7 +17,7 @@ import { register } from 'node:module';
 import { openStore } from './store.mjs';
 import { aknRef } from './akn.mjs';
 import { parseDocument, checkUnitPath } from './doc.mjs';
-import { buildActIndex, extractReferences } from './resolver.mjs';
+import { buildActIndex, extractReferences, findActMentions } from './resolver.mjs';
 import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
 
 register('../lib/ts-resolve.mjs', import.meta.url);
@@ -245,6 +245,84 @@ export function extractInsertedUnitIds(header, anchorIds = []) {
   return [];
 }
 
+/**
+ * Detectează trimiterile istorice / retrospective legitime din corpul unui proiect nou
+ * (ex. „zonele de aplicare a Decretului-lege nr. 115/1938” sau enumerări de contracte „încheiate potrivit: a) Legea 263/2010; ... c) Legea 360/2023”).
+ */
+export function isHistoricalOrRetrospectiveRef(sentence, blockText = '') {
+  const s = String(sentence ?? '');
+  if (
+    /(?:zonele|regiunile|teritoriile)\s+de\s+aplicare\s+a\s+Decretului(?:-lege)?/iu.test(s) ||
+    /(?:regiunile|zonele)\s+(?:de\s+carte\s+funciar[ăa]\s+supuse|unde\s+au\s+fost\s+aplicate\s+prevederile)/iu.test(s) ||
+    /(?:contracte(?:le|lor)?|drepturi(?:le|lor)?|raporturi(?:le|lor)?|pensii(?:le|lor)?|acte(?:le|lor)?|cerer(?:ile|ilor))\s+[^\n.]{0,120}\b(?:[îi]ncheiat[eă]|dob[âa]ndit[eă]|stabilit[eă]|emise|n[ăa]scut[eă]|deschis[eă]|depus[eă])\s+(?:p[âa]n[ăa]\s+la|anterior|sub\s+imperiul|[îi]n\s+perioada|[îi]ncep[âa]nd\s+cu|potrivit|[îi]n\s+baza|[îi]n\s+temeiul)/iu.test(
+      s,
+    )
+  ) {
+    return true;
+  }
+  const trimmed = s.trim();
+  if (/^(?:[a-z]\)|\d+[.)])\s+/iu.test(trimmed) && blockText) {
+    const pos = blockText.indexOf(trimmed.slice(0, Math.min(48, trimmed.length)));
+    if (pos > 0) {
+      const before = blockText.slice(Math.max(0, pos - 420), pos);
+      const mStem = /([^\n]+:\s*)(?:[a-z]\)|[0-9]+[.)]|[\s\S])*$/iu.exec(before);
+      const stem = mStem ? mStem[1] : before.slice(-240);
+      if (
+        /(?:contracte(?:le|lor)?|drepturi(?:le|lor)?|perioade(?:le|lor)?|stagii(?:le|lor)?|acte(?:le|lor)?|raporturi(?:le|lor)?|pensii(?:le|lor)?)\b[^\n]{0,140}(?:[îi]ncheiat[eă]|dob[âa]ndit[eă]|realizat[eă]|stabilit[eă]|emise|[îi]nregistrat[eă]|deschis[eă])\s+(?:potrivit|[îi]n\s+baza|[îi]n\s+temeiul|sub\s+imperiul|anterior|p[âa]n[ăa]\s+la|[îi]n\s+perioada)/iu.test(
+          stem,
+        )
+      ) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/** Expresie pentru identificarea clauzelor de renumerotare explicită („devine”, „se renumerotează ca/drept/în”). */
+export const RENUMBER_CLAUSE_RE =
+  /(?<![\p{L}\p{N}_])(?:devine|devin|se\s+renumeroteaz[ăa]\s+(?:ca|drept|[îi]n))(?![\p{L}\p{N}_])/iu;
+
+/** Extrage perechi (actSlug -> maxRepubYear) din antetul unui proiect (ex. „Legea nr. 35/1994 ..., republicată în MO nr. 507 din 7 iulie 2008”). */
+export function extractBillRepublicationYears(billText, actIndex) {
+  const out = new Map();
+  if (!billText) return out;
+  const REPUB_TAIL_RE = /^[\s\S]{0,280}?(?<![\p{L}\p{N}_])republicat[ăa](?![\p{L}\p{N}_])[\s\S]{0,180}?\b(19\d{2}|20\d{2})\b/iu;
+  for (const m of findActMentions(billText, actIndex)) {
+    if (!m.act) continue;
+    const textAct = actIndex.textTargetOf(m.act) ?? m.act;
+    const rawTail = billText.slice(m.end, m.end + 480);
+    const cut = rawTail.search(/\n\s*\n|:\s*\n/);
+    const tail = cut >= 0 ? rawTail.slice(0, cut) : rawTail;
+    const rm = REPUB_TAIL_RE.exec(tail);
+    if (!rm) continue;
+    const repubYear = Number(rm[1]);
+    if (repubYear <= (textAct.year || 0) || repubYear > 2027) continue;
+    const prev = out.get(textAct.slug) ?? 0;
+    if (repubYear > prev) out.set(textAct.slug, repubYear);
+  }
+  return out;
+}
+
+/** Citește textul principal al unui proiect din `data/texts/<slug>/` pentru formularul preferat. */
+export function readBillFormText(slug, preferredForm = null, dataDir = DEFAULT_DATA_DIR) {
+  const dir = path.join(dataDir, 'texts', slug);
+  if (!fs.existsSync(dir)) return '';
+  const formMap = {
+    camera: 'forma_camera.txt',
+    senat: 'forma_senat.txt',
+    initiator: 'forma_initiatorului.txt',
+  };
+  const order = preferredForm && formMap[preferredForm]
+    ? [formMap[preferredForm], 'forma_camera.txt', 'forma_senat.txt', 'forma_initiatorului.txt']
+    : ['forma_camera.txt', 'forma_senat.txt', 'forma_initiatorului.txt'];
+  for (const fn of order) {
+    const p = path.join(dir, fn);
+    if (fs.existsSync(p)) return fs.readFileSync(p, 'utf8');
+  }
+  return '';
+}
+
 /** Rulează linterul de proiecte de lege pe `data/citari/` și `data/texts/` împotriva `gen-40`. */
 export function runBillLint({
   acteDir = DEFAULT_ACTE_DIR,
@@ -306,6 +384,8 @@ export function runBillLint({
       points_scanned: 0,
       points_by_op: { modifica: 0, introduce: 0, abroga: 0, completeaza: 0, proroga: 0, other: 0 },
       skipped_unconsolidated_target: 0,
+      skipped_stale_republication_target: 0,
+      skipped_historical_ref: 0,
       skipped_suspect_abrogat: 0,
       findings_by_check: {},
     };
@@ -360,6 +440,26 @@ export function runBillLint({
         if (a.portalId && actIndex.getAct(a.portalId)) return actIndex.getAct(a.portalId);
         return null;
       });
+
+      // Extragem anii de republicare din antetul proiectului (ex. „Legea nr. 35/1994, republicată în MO nr. 507 din 7 iulie 2008”)
+      // pentru a nu emite fals pozitive când snapshot-ul gen-40 e anterior republicării.
+      const billFormText = readBillFormText(slug, pickedForm, dataDir);
+      const billRepubYears = billFormText ? extractBillRepublicationYears(billFormText.slice(0, 8000), actIndex) : new Map();
+
+      function isStaleRepublicationTarget(entry) {
+        if (!entry) return false;
+        const verYear = entry.validFrom ? Number(String(entry.validFrom).slice(0, 4)) : 0;
+        const act = entry.textAct;
+        const citedRepubYear = billRepubYears.get(act.slug) ?? 0;
+        if (citedRepubYear && (verYear < citedRepubYear || (entry.integrated === 'absent' && verYear <= citedRepubYear))) {
+          return true;
+        }
+        const moYear = act.mo_date ? Number(String(act.mo_date).slice(0, 4)) : 0;
+        if (verYear && moYear > verYear && moYear > (act.year || 0)) {
+          return true;
+        }
+        return false;
+      }
 
       const billBlock = {
         slug,
@@ -431,7 +531,7 @@ export function runBillLint({
         const tTxt = tAct ? (loadTarget(tAct.id)?.textAct ?? tAct) : null;
         if (!tTxt) continue;
         const { headerTargetText: hTT } = parseAmendingHeader(u.text ?? '');
-        const mRen = /\bdevine\b/iu.exec(hTT);
+        const mRen = RENUMBER_CLAUSE_RE.exec(hTT);
         if (mRen) {
           for (const r of findRefs(hTT.slice(0, mRen.index))) {
             for (const uid of refIds(r)) renumberedByBill.add(`${tTxt.id}:${uid}`);
@@ -461,39 +561,43 @@ export function runBillLint({
 
         // Check B3: Coliziune la inserare (`se introduce art. 12^1 / alin. (3^1) / lit. d^1)`)
         if (op === 'introduce' && targetEntry && targetEff?.status !== 'abrogat') {
-          const insertedIds = extractInsertedUnitIds(headerTargetText, uniqueTargetIds);
-          for (const insId of insertedIds) {
-            const ovKey = `${targetTextAct.id}:${insId}`;
-            const chk = checkUnitPath(targetEntry.parsed, insId);
-            // Pentru alineate, cerem ca `alin-N` să existe EXPLICIT ca nod copil (evităm potrivirile pe alineate nenumerotate pre-2000!)
-            const segs = insId.split('/');
-            let explicitExists = chk.status === 'ok';
-            if (explicitExists && segs.length >= 2 && segs[1].startsWith('alin-')) {
-              const topU = targetEntry.parsed.mainById.get(segs[0]);
-              explicitExists = Boolean(topU?.parsed?.root?.children?.some((c) => c.id === segs[1]));
+          if (isStaleRepublicationTarget(targetEntry)) {
+            stats.skipped_stale_republication_target++;
+          } else {
+            const insertedIds = extractInsertedUnitIds(headerTargetText, uniqueTargetIds);
+            for (const insId of insertedIds) {
+              const ovKey = `${targetTextAct.id}:${insId}`;
+              const chk = checkUnitPath(targetEntry.parsed, insId);
+              // Pentru alineate, cerem ca `alin-N` să existe EXPLICIT ca nod copil (evităm potrivirile pe alineate nenumerotate pre-2000!)
+              const segs = insId.split('/');
+              let explicitExists = chk.status === 'ok';
+              if (explicitExists && segs.length >= 2 && segs[1].startsWith('alin-')) {
+                const topU = targetEntry.parsed.mainById.get(segs[0]);
+                explicitExists = Boolean(topU?.parsed?.root?.children?.some((c) => c.id === segs[1]));
+              }
+              if (explicitExists && !removedByBill.has(ovKey) && !renumberedByBill.has(ovKey)) {
+                const adopting = actIndex.adoptingActOf(targetTextAct);
+                pushFinding(`B3:${slug}:${ptId}:${targetTextAct.id}:${insId}`, {
+                  check: 'bill_insert_collision',
+                  severity: 'error',
+                  bill: { ...billBlock, unit_id: ptId, unit_label: ptObj.label ?? ptId, op },
+                  target: {
+                    act_id: targetTextAct.id,
+                    slug: targetTextAct.slug,
+                    url: `${BASE_URL}/acte/${targetTextAct.slug}`,
+                    cite: adopting ? `${targetTextAct.code_name ?? targetTextAct.cite} (${adopting.cite})` : targetTextAct.cite,
+                    status: targetEff?.status ?? targetTextAct.status,
+                    unit_id: insId,
+                    akn: aknRef(targetTextAct, insId, adopting),
+                    integrated: targetEntry.integrated,
+                    valid_from: targetEntry.validFrom,
+                    existing_text: chk.text?.slice(0, 320) ?? null,
+                  },
+                  quote: header.slice(0, 420),
+                });
+              }
+              addedByBill.add(ovKey);
             }
-            if (explicitExists && !removedByBill.has(ovKey) && !renumberedByBill.has(ovKey)) {
-              const adopting = actIndex.adoptingActOf(targetTextAct);
-              pushFinding(`B3:${slug}:${ptId}:${targetTextAct.id}:${insId}`, {
-                check: 'bill_insert_collision',
-                severity: 'error',
-                bill: { ...billBlock, unit_id: ptId, unit_label: ptObj.label ?? ptId, op },
-                target: {
-                  act_id: targetTextAct.id,
-                  slug: targetTextAct.slug,
-                  url: `${BASE_URL}/acte/${targetTextAct.slug}`,
-                  cite: adopting ? `${targetTextAct.code_name ?? targetTextAct.cite} (${adopting.cite})` : targetTextAct.cite,
-                  status: targetEff?.status ?? targetTextAct.status,
-                  unit_id: insId,
-                  akn: aknRef(targetTextAct, insId, adopting),
-                  integrated: targetEntry.integrated,
-                  valid_from: targetEntry.validFrom,
-                  existing_text: chk.text?.slice(0, 320) ?? null,
-                },
-                quote: header.slice(0, 420),
-              });
-            }
-            addedByBill.add(ovKey);
           }
         }
 
@@ -504,14 +608,19 @@ export function runBillLint({
           targetEff?.status !== 'abrogat' &&
           !cit.approval
         ) {
-          // Extragem unitățile vizate strict din `headerTargetText` (fără „Art. II -”, fără „În tot cuprinsul...”, fără anexe și fără ținta nouă de după „devine”)
+          if (isStaleRepublicationTarget(targetEntry)) {
+            stats.skipped_stale_republication_target++;
+            continue;
+          }
+          // Extragem unitățile vizate strict din `headerTargetText` (fără „Art. II -”, fără „În tot cuprinsul...”, fără anexe și fără ținta nouă de după „devine” / „se renumerotează ca”)
           const isWholeActPhraseReplace = /\b[îi]n\s+tot\s+cuprinsul\b/iu.test(headerTargetText);
           const isAnnexScoped = /^(?:La|[ÎI]n)\s+anex[aă](?![\p{L}\p{N}])/iu.test(headerTargetText);
           const isActLevelHeader =
             isWholeActPhraseReplace ||
             isAnnexScoped ||
             /^(?:Legea|Ordonan[țţ]a|Hot[ăa]r[âa]rea|Codul)\b[^:]{0,220}se\s+(?:modific|completeaz)/iu.test(headerTargetText);
-          const targetClause = headerTargetText.replace(/\bdevine\s+[\s\S]*$/iu, '');
+          const mRenCut = RENUMBER_CLAUSE_RE.exec(headerTargetText);
+          const targetClause = mRenCut ? headerTargetText.slice(0, mRenCut.index) : headerTargetText;
           const headerRefs = isActLevelHeader ? [] : findRefs(targetClause).flatMap((r) => refIds(r));
           // Ignorăm articolele romane dacă actul țintă are numerotare arabă (ex. `art. I` din proiect)
           const idsToCheck = [...new Set(headerRefs)].filter((uid) => {
@@ -574,6 +683,10 @@ export function runBillLint({
             const beforeInSent = ref.sentence.slice(0, Math.max(0, ref.sentence.indexOf(ref.raw)));
             if (/(?:pentru|privind)\s+(?:modificarea|completarea|abrogarea|aplicarea|aprobarea|respingerea)\s+(?:[șs]i\s+(?:completarea|modificarea)\s+)?(?:(?:art|alin|pct|lit|anex)[\w\s.,()^/-]{0,40}\s+(?:din|la)\s+)?$/iu.test(beforeInSent)) continue;
             if (/abrogar(?:e|ea|ii)\s+(?:a\s+)?(?:art|leg|ordon|hot)/iu.test(ref.sentence)) continue;
+            if (isHistoricalOrRetrospectiveRef(ref.sentence, cleanedNew)) {
+              stats.skipped_historical_ref++;
+              continue;
+            }
             const rTgt = ref.targetAct;
             const rEff = actIndex.effectiveStatusOf(rTgt);
 

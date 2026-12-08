@@ -8,55 +8,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 import { parseDocument } from './doc.mjs';
-import { buildActIndex, findActMentions } from './resolver.mjs';
-import { loadBillMetadata } from './lint-bills.mjs';
+import { buildActIndex } from './resolver.mjs';
+import { loadBillMetadata, extractBillRepublicationYears, readBillFormText } from './lint-bills.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ACTE_DIR = path.join(ROOT, '.cache/acte');
 const DATA_DIR = path.join(ROOT, 'data');
 const OUT_DIR = path.join(ROOT, 'out');
-
-/** Extrage perechi (actSlug -> maxRepubYear) din antetul unui proiect (ex. „Legea nr. 35/1994 ..., republicată în MO nr. 507 din 7 iulie 2008”). */
-export function extractBillRepublicationYears(billText, actIndex) {
-  const out = new Map();
-  if (!billText) return out;
-  // Permite puncte în abrevieri precum `nr.` și `MO nr. 507`, oprindu-se doar la sfârșit de paragraf sau punct urmat de literă mare/newline.
-  const REPUB_TAIL_RE = /^[\s\S]{0,280}?(?<![\p{L}\p{N}_])republicat[ăa](?![\p{L}\p{N}_])[\s\S]{0,180}?\b(19\d{2}|20\d{2})\b/iu;
-  for (const m of findActMentions(billText, actIndex)) {
-    if (!m.act) continue;
-    const textAct = actIndex.textTargetOf(m.act) ?? m.act;
-    const rawTail = billText.slice(m.end, m.end + 480);
-    // Oprim la primul sfârșit de linie dublă sau nou punct/articol de lege
-    const cut = rawTail.search(/\n\s*\n|:\s*\n/);
-    const tail = cut >= 0 ? rawTail.slice(0, cut) : rawTail;
-    const rm = REPUB_TAIL_RE.exec(tail);
-    if (!rm) continue;
-    const repubYear = Number(rm[1]);
-    if (repubYear <= (textAct.year || 0) || repubYear > 2027) continue;
-    const prev = out.get(textAct.slug) ?? 0;
-    if (repubYear > prev) out.set(textAct.slug, repubYear);
-  }
-  return out;
-}
-
-/** Citește textul principal al unui proiect din `data/texts/<slug>/` pentru formularul preferat. */
-export function readBillFormText(slug, preferredForm = null, dataDir = DATA_DIR) {
-  const dir = path.join(dataDir, 'texts', slug);
-  if (!fs.existsSync(dir)) return '';
-  const formMap = {
-    camera: 'forma_camera.txt',
-    senat: 'forma_senat.txt',
-    initiator: 'forma_initiatorului.txt',
-  };
-  const order = preferredForm && formMap[preferredForm]
-    ? [formMap[preferredForm], 'forma_camera.txt', 'forma_senat.txt', 'forma_initiatorului.txt']
-    : ['forma_camera.txt', 'forma_senat.txt', 'forma_initiatorului.txt'];
-  for (const fn of order) {
-    const p = path.join(dir, fn);
-    if (fs.existsSync(p)) return fs.readFileSync(p, 'utf8');
-  }
-  return '';
-}
 
 /** Extrage anii de republicare menționați în antetele proiectelor active (`data/texts/` + `data/citari/`) pentru fiecare act țintă. */
 export function collectBillRepublicationHints(actIndex, dataDir = DATA_DIR) {

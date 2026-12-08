@@ -4,6 +4,8 @@ import {
   parseAmendingHeader,
   extractInsertedUnitIds,
   loadBillMetadata,
+  isHistoricalOrRetrospectiveRef,
+  RENUMBER_CLAUSE_RE,
 } from './lint-bills.mjs';
 
 describe('parseAmendingHeader', () => {
@@ -90,5 +92,36 @@ describe('loadBillMetadata', () => {
     assert.ok(pending, 'plx-121-2026 should exist in cdep index');
     assert.equal(pending.pending, true);
     assert.equal(pending.url, 'https://destraja.ro/camera/plx-121-2026');
+  });
+});
+
+describe('isHistoricalOrRetrospectiveRef & RENUMBER_CLAUSE_RE', () => {
+  it('detects territorial-historical and retrospective contract citations without suppressing active derogations', () => {
+    assert.equal(
+      isHistoricalOrRetrospectiveRef('Pentru imobilele situate în zonele de aplicare a Decretului-lege nr. 115/1938 tariful se majorează.'),
+      true,
+    );
+    const block =
+      '(3) Contractele de asigurare socială prevăzute la alin. (1) sunt cele încheiate potrivit:\n' +
+      'a) art. 6 alin. (2) din Legea nr. 263/2010 privind sistemul unitar de pensii publice;\n' +
+      'b) art. 6 alin. (2) din Legea nr. 360/2023.';
+    assert.equal(
+      isHistoricalOrRetrospectiveRef('a) art. 6 alin. (2) din Legea nr. 263/2010 privind sistemul unitar de pensii publice;', block),
+      true,
+    );
+    assert.equal(
+      isHistoricalOrRetrospectiveRef('Prin derogare de la art. 6 din Legea nr. 263/2010, remunerația se asimilează salariului.'),
+      false,
+    );
+    assert.equal(
+      isHistoricalOrRetrospectiveRef('Ministerul aplică programe în conformitate cu Legea nr. 46/2008 – Codul silvic.'),
+      false,
+    );
+  });
+
+  it('recognizes both devine and se renumerotează ca/drept/în', () => {
+    assert.ok(RENUMBER_CLAUSE_RE.test('Alineatul (3) al articolului 16 se modifică și se renumerotează ca alineatul (6)'));
+    assert.ok(RENUMBER_CLAUSE_RE.test('Articolul 85^2 devine articolul 85^3.'));
+    assert.equal(RENUMBER_CLAUSE_RE.test('Articolul 16 se modifică și va avea următorul cuprins:'), false);
   });
 });

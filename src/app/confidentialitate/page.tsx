@@ -231,7 +231,7 @@ export default function PrivacyPage() {
           <Link href="/mcp" className={linkCls}>
             MCP
           </Link>{' '}
-          de la destraja.ro/api/mcp lasă asistenții AI (Claude, ChatGPT și alții) să citească aceleași date ca site-ul și actele de pe acte.destraja.ro. Cererile vin de la
+          de la destraja.ro/api/mcp lasă asistenții AI (Claude, ChatGPT și alții) să citească aceleași date ca site-ul, inclusiv actele de pe destraja.ro/acte. Cererile vin de la
           serverele firmei care face asistentul sau, la programele instalate pe calculatorul tău (de exemplu Claude Code sau Codex), chiar
           de la calculatorul tău.
         </p>
@@ -240,7 +240,7 @@ export default function PrivacyPage() {
           tone="text-link"
           items={[
             'Nu păstrăm întrebările primite prin MCP și nu le punem în jurnalul căutărilor de pe site.',
-            'Textul unei căutări ajunge la serverele noastre de căutare și de acte (cauta.destraja.ro, acte.destraja.ro), prin Cloudflare, doar ca să găsească proiectele și actele potrivite; acolo nu e salvat. Răspunsurile despre acte stau cel mult o oră în memoria Cloudflare, ca aceeași întrebare să nu ajungă din nou la server, fără nimic despre cine a întrebat.',
+            'Textul unei căutări ajunge la serverele noastre de căutare și de acte (cauta.destraja.ro și serverul paginilor destraja.ro/acte), prin Cloudflare, doar ca să găsească proiectele și actele potrivite; acolo nu e salvat. Răspunsurile despre acte stau cel mult o oră în memoria Cloudflare, ca aceeași întrebare să nu ajungă din nou la server, fără nimic despre cine a întrebat.',
             'Adresa IP de la care vine cererea (a firmei care face asistentul sau a ta) trece doar prin limita de cereri pe minut a Cloudflare; noi nu o păstrăm.',
             'Ce scrii în conversația cu asistentul rămâne la firma care îl face, după regulile ei. Te rugăm să nu-i dai date personale de care nu are nevoie.',
           ]}

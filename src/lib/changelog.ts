@@ -28,6 +28,21 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-08',
+    items: [
+      {
+        kind: 'nou',
+        title: 'Conectează-ți AI-ul: legile în vigoare, nu doar proiectele',
+        text: 'Asistentul AI pe care îl folosești deja, Claude, ChatGPT sau altul, poate căuta acum prin destrajă.ro și în legile în vigoare, nu doar în proiectele din Parlament. Îl întrebi ce spune Codul muncii despre contractul pe perioadă determinată, ce a schimbat o ordonanță de urgență sau ce proiecte modifică o lege, iar el găsește actul după citare („Legea 95/2006”, „codul fiscal”), citește articolul din forma de azi și îți dă legătura la sursă. Sunt circa 258.000 de acte din Monitorul Oficial, cu textele și formele consolidate de pe Portalul Legislativ. Asistentul primește și ce nu știm sigur: forma consolidată e informativă, textul oficial e cel din Monitorul Oficial, iar o modificare sau o abrogare confirmată dintr-o singură sursă ajunge la el marcată „neconfirmat”. Dosarul unui proiect spune acum și ce legi în vigoare modifică. Pagina „Conectează-ți AI-ul” are adresa de copiat și pașii pentru Claude, ChatGPT, Claude Code, Cursor, VS Code și alții. E gratuit și fără cont.',
+        link: { href: '/mcp', label: 'Conectează-ți AI-ul' },
+        shot: {
+          id: '2026-12-08-conecteaza-ai',
+          alt: 'Pagina „Conectează-ți AI-ul la legislația României”: adresa destraja.ro/api/mcp cu butonul de copiere, „Gratuit, fără cont și fără cheie”, și alături trei întrebări de exemplu, despre Codul muncii, proiectele care îl schimbă și ce a schimbat OUG 44/2026.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-05',
     items: [
       {
@@ -208,16 +223,6 @@ export const CHANGELOG: ChangeDay[] = [
         shot: {
           id: '2026-11-25-antet',
           alt: 'Antetul nou pe prima pagină, cu meniul Parlament deschis: Senat, Camera, Agenda, Parlamentari și Proiecte uitate, fiecare cu un rând despre ce găsești acolo; alături, Monitorul Oficial, Date și Despre, iar în dreapta câmpul de căutare cu tasta „/” și butonul Alerte.',
-        },
-      },
-      {
-        kind: 'nou',
-        title: 'Conectează-ți AI-ul: legile în vigoare, nu doar proiectele',
-        text: 'Asistentul AI pe care îl folosești deja, Claude, ChatGPT sau altul, poate căuta acum prin destrajă.ro și în legile în vigoare, nu doar în proiectele din Parlament. Îl întrebi ce spune Codul muncii despre contractul pe perioadă determinată, ce a schimbat o ordonanță de urgență sau ce proiecte modifică o lege, iar el găsește actul după citare („Legea 95/2006”, „codul fiscal”), citește articolul din forma de azi și îți dă legătura la sursă. Sunt circa 258.000 de acte din Monitorul Oficial, cu textele și formele consolidate de pe Portalul Legislativ. Asistentul primește și ce nu știm sigur: forma consolidată e informativă, textul oficial e cel din Monitorul Oficial, iar o modificare sau o abrogare confirmată dintr-o singură sursă ajunge la el marcată „neconfirmat”. Dosarul unui proiect spune acum și ce legi în vigoare modifică. Pagina „Conectează-ți AI-ul” are adresa de copiat și pașii pentru Claude, ChatGPT, Claude Code, Cursor, VS Code și alții. E gratuit și fără cont.',
-        link: { href: '/mcp', label: 'Conectează-ți AI-ul' },
-        shot: {
-          id: '2026-11-25-conecteaza-ai',
-          alt: 'Pagina „Conectează-ți AI-ul la legislația României”: adresa destraja.ro/api/mcp cu butonul de copiere, „Gratuit, fără cont și fără cheie”, și alături trei întrebări de exemplu, despre Codul muncii, proiectele care îl schimbă și ce a schimbat OUG 44/2026.',
         },
       },
       {

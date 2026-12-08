@@ -352,8 +352,8 @@ export default function McpPage() {
             <li>
               Toate cele nouă unelte sunt doar citire. Răspunsurile au atât text, cât și structuredContent, cu data datelor, licența și sursele.
               Uneltele pentru acte citesc API-ul JSON de la{' '}
-              <a href="https://acte.destraja.ro/api/sanatate" className={`${linkCls} break-all`}>
-                acte.destraja.ro
+              <a href="https://destraja.ro/acte/api/sanatate" className={`${linkCls} break-all`}>
+                destraja.ro/acte/api
               </a>
               .
             </li>

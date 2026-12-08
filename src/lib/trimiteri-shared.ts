@@ -33,6 +33,18 @@ export interface VerifiedConflictRow {
   bills: VerifiedConflictBill[];
 }
 
+export interface InspectorCase {
+  id: string;
+  label: string;
+  category: string;
+  summary: string;
+  akn_file: string;
+  akn_xml_snippet: string;
+  lean_module: string;
+  lean_theorem: string;
+  lean_code_snippet: string;
+}
+
 export interface FormalPipelineSummary {
   corpus_health: {
     necunoscut_core_total: number;
@@ -50,6 +62,13 @@ export interface FormalPipelineSummary {
     validated_ok: number;
     total_articles_xml: number;
     total_inline_refs_xml: number;
+    whole_corpus_acts?: number;
+    whole_corpus_valid?: number;
+    whole_corpus_articles?: number;
+    whole_corpus_sanctions?: number;
+    whole_corpus_criminal_penalties?: number;
+    whole_corpus_deadlines?: number;
+    whole_corpus_mandates?: number;
     sample_files: { slug: string; kind: 'act' | 'bill'; work_uri: string; articles: number; refs: number; bytes: number }[];
   };
   lean4: {
@@ -60,6 +79,7 @@ export interface FormalPipelineSummary {
     compiled_ok: boolean;
     highlights: { module: string; theorem: string; statement: string }[];
   };
+  inspector_cases?: InspectorCase[];
 }
 
 export interface VerifiedBrokenRow {

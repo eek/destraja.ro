@@ -1,0 +1,679 @@
+#!/usr/bin/env node
+// Linter determinist pentru proiectele de lege aflate în dezbatere în Parlament (`data/citari/` + `data/texts/`).
+// Verifică proiectele ÎNAINTE de vot împotriva legislației consolidate la zi din `.cache/acte/gen-40/`:
+//   B1. `bill_amends_repealed_act`    — proiectul modifică/abrogă un act deja abrogat (cu gardă contra abrogărilor amânate/suspecte)
+//   B2. `bill_targets_repealed_unit`  — un punct de modificare/abrogare vizează o unitate deja abrogată
+//       `bill_targets_missing_unit`   — un punct de modificare/abrogare vizează o unitate care nu există
+//   B3. `bill_insert_collision`       — un punct „se introduce art. X^1 / alin. (N^1) / lit. y)” propune un ID deja ocupat
+//   B4. `bill_introduces_broken_ref`  — textul nou propus de proiect citează un act abrogat (fără clauză de redirecționare)
+//                                       sau o unitate deja abrogată dintr-un alt act
+//
+// Filtrează strict proiectele aflate ÎNCĂ în procedură (exclude proiectele deja promulgate ca `Lege N/YYYY`, respinse sau încetate).
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { register } from 'node:module';
+import { openStore } from './store.mjs';
+import { aknRef } from './akn.mjs';
+import { parseDocument, checkUnitPath } from './doc.mjs';
+import { buildActIndex, extractReferences } from './resolver.mjs';
+import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
+
+register('../lib/ts-resolve.mjs', import.meta.url);
+const { findRefs, refIds } = await import('../../src/lib/citari.ts');
+const { supNorm, idPart } = await import('../../src/lib/citari-text.ts');
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const DEFAULT_ACTE_DIR = path.join(ROOT, '.cache/acte');
+const DEFAULT_DATA_DIR = path.join(ROOT, 'data');
+const DEFAULT_OUT_DIR = path.join(ROOT, 'out');
+const BASE_URL = 'https://destraja.ro';
+
+const CLOSED_STAGE_RE =
+  /^(?:Lege\s+\d+|respins|procedura\s+legislativ[ăa]\s+[îi]ncetat|clasat|retras|promulgat)/iu;
+
+/** Încarcă metadatele tuturor proiectelor (Senat, Camera Deputaților, Guvern) pentru titlu, stadiu și URL destrajă.ro. */
+export function loadBillMetadata(dataDir = DEFAULT_DATA_DIR) {
+  const meta = new Map();
+
+  // 1. Senat (`data/senat-bills.json`)
+  const senatPath = path.join(dataDir, 'senat-bills.json');
+  if (fs.existsSync(senatPath)) {
+    const raw = JSON.parse(fs.readFileSync(senatPath, 'utf8'));
+    const list = Array.isArray(raw) ? raw : raw.bills ?? [];
+    for (const b of list) {
+      meta.set(b.slug, {
+        slug: b.slug,
+        billId: b.id,
+        title: b.officialTitle ?? b.title ?? b.id,
+        chamber: 'senat',
+        stage: 'în consultare la Senat',
+        registered: null,
+        pending: true,
+        url: `${BASE_URL}/legi/${b.slug}`,
+        sourceUrl: b.sheetUrl ?? null,
+      });
+    }
+  }
+
+  // 2. Camera Deputaților (`data/cdep/index.json` + `data/cdep/ani/*.json`)
+  const addCdep = (p) => {
+    if (!p?.slug) return;
+    const stage = p.stadiu ?? '';
+    const pending = !CLOSED_STAGE_RE.test(stage.trim());
+    meta.set(p.slug, {
+      slug: p.slug,
+      billId: p.numar ?? p.slug,
+      title: p.titlu ?? p.numar ?? p.slug,
+      chamber: 'camera',
+      stage: stage || 'necunoscut',
+      stageDate: p.stadiuData ?? null,
+      registered: p.inregistrat ?? null,
+      pending,
+      url: `${BASE_URL}/camera/${p.slug}`,
+      sourceUrl: p.url ?? null,
+    });
+  };
+  const cdepIdx = path.join(dataDir, 'cdep', 'index.json');
+  if (fs.existsSync(cdepIdx)) {
+    for (const p of JSON.parse(fs.readFileSync(cdepIdx, 'utf8')).proiecte ?? []) addCdep(p);
+  }
+  const cdepAniDir = path.join(dataDir, 'cdep', 'ani');
+  if (fs.existsSync(cdepAniDir)) {
+    for (const fn of fs.readdirSync(cdepAniDir).filter((x) => x.endsWith('.json')).sort()) {
+      for (const p of JSON.parse(fs.readFileSync(path.join(cdepAniDir, fn), 'utf8')).proiecte ?? []) addCdep(p);
+    }
+  }
+
+  // 3. Proiecte Guvern (`data/guvern/index.json`)
+  const guvIdx = path.join(dataDir, 'guvern', 'index.json');
+  if (fs.existsSync(guvIdx)) {
+    const raw = JSON.parse(fs.readFileSync(guvIdx, 'utf8'));
+    const list = Array.isArray(raw) ? raw : raw.items ?? raw.proiecte ?? [];
+    for (const g of list) {
+      if (!g?.slug) continue;
+      const stage = g.stadiu ?? g.status ?? 'proiect Guvern';
+      meta.set(g.slug, {
+        slug: g.slug,
+        billId: g.id ?? g.slug,
+        title: g.title ?? g.titlu ?? g.slug,
+        chamber: 'guvern',
+        stage,
+        registered: g.date ?? g.data ?? null,
+        pending: !CLOSED_STAGE_RE.test(String(stage)),
+        url: `${BASE_URL}/ordonante`,
+        sourceUrl: g.url ?? null,
+      });
+    }
+  }
+
+  // 4. Legături Camera pentru proiectele de Senat (`data/camera/<slug>.json`) — un proiect B poate fi deja adoptat/respins la Cameră!
+  const camLinkDir = path.join(dataDir, 'camera');
+  if (fs.existsSync(camLinkDir)) {
+    for (const fn of fs.readdirSync(camLinkDir).filter((x) => x.endsWith('.json'))) {
+      const c = JSON.parse(fs.readFileSync(path.join(camLinkDir, fn), 'utf8'));
+      const existing = meta.get(c.slug);
+      if (existing && c.stadiu) {
+        existing.stage = `${c.numar ?? ''} · ${c.stadiu}`.trim();
+        existing.pending = !CLOSED_STAGE_RE.test(c.stadiu.trim());
+      }
+    }
+  }
+
+  return meta;
+}
+
+/** Clasifică operația unui punct de modificare din propoziția sa introductivă (înainte de textul citat). */
+export function parseAmendingHeader(unitText) {
+  const flat = supNorm(String(unitText ?? '')).trim();
+  // Propoziția introductivă se termină la „cuprins:”, „conținut:”, la primul „ / \n\n, sau (pentru abrogări fără text citat) e întreg textul scurt.
+  const mIntroEnd = /(?:urm[ăa]torul\s+(?:cuprins|con[țţ]inut)|dup[ăa]\s+cum\s+urmeaz[ăa])\s*:/iu.exec(flat);
+  let header;
+  let body;
+  if (mIntroEnd) {
+    const cut = mIntroEnd.index + mIntroEnd[0].length;
+    header = flat.slice(0, cut).replace(/\s+/g, ' ').trim();
+    body = flat.slice(cut).trim();
+  } else {
+    const splitQuote = flat.search(/\n\s*[„"«]|\n\n/);
+    if (splitQuote > 0) {
+      header = flat.slice(0, splitQuote).replace(/\s+/g, ' ').trim();
+      body = flat.slice(splitQuote).trim();
+    } else if (flat.length <= 450) {
+      header = flat.replace(/\s+/g, ' ').trim();
+      body = '';
+    } else {
+      header = flat.slice(0, 350).replace(/\s+/g, ' ').trim();
+      body = flat.slice(350).trim();
+    }
+  }
+
+  // Eliminăm antetul propriu al punctului proiectului („Art. II. -”, „Art.I.-”, „Articol unic -”, „Art. I Legea...”, „10. ”) ca `findRefs(header)` să nu-l citească drept unitate-țintă!
+  const headerTargetText = header
+    .replace(/^(?:Art(?:icol(?:ul)?)?\.?\s*(?:unic|[IVXL]+(?:\^\d+)?|\d{1,3}(?:\^\d+)?)\s*(?:\.?\s*[-–—.:]\s*|\s+(?=(?:Legea|Ordonan|Hot[ăa]r|Codul|La\s+|Dup[ăa]\s+|Alineat|Articol))))+/iu, '')
+    .replace(/^\d{1,3}(?:\^\d+)?\.+\s*/, '')
+    .trim();
+
+  // Atenție: `\b` în JS e strict ASCII, deci `abrogă\b` nu potrivește! Folosim `(?![\p{L}\p{N}_])` cu flag `u`.
+  let op = 'other';
+  if (/(?<![\p{L}\p{N}_])se\s+abrog[ăa](?![\p{L}\p{N}_])/iu.test(headerTargetText)) op = 'abroga';
+  else if (
+    /(?<![\p{L}\p{N}_])se\s+introduc(?:e)?(?![\p{L}\p{N}_])/iu.test(headerTargetText) ||
+    /(?<![\p{L}\p{N}_])se\s+completeaz[ăa](?![\p{L}\p{N}_])[\s\S]{0,120}\bcu\s+(?:un\s+nou|o\s+nou[ăa]|(?:dou[ăa]|trei|patru|cinci|\d+)\s+noi)\s+(?:articol|alineat|liter|punct|capitol|sec[țţ]iun|titlu|anex)/iu.test(headerTargetText)
+  ) op = 'introduce';
+  else if (/(?<![\p{L}\p{N}_])se\s+modific[ăa](?![\p{L}\p{N}_])/iu.test(headerTargetText)) op = 'modifica';
+  else if (/(?<![\p{L}\p{N}_])se\s+completeaz[ăa](?![\p{L}\p{N}_])/iu.test(headerTargetText)) op = 'completeaza';
+  else if (/(?<![\p{L}\p{N}_])se\s+prorog[ăa](?![\p{L}\p{N}_])/iu.test(headerTargetText)) op = 'proroga';
+  else if (/(?<![\p{L}\p{N}_])sintagma(?![\p{L}\p{N}_]).*(?<![\p{L}\p{N}_])se\s+[îi]nlocui/iu.test(headerTargetText)) op = 'modifica';
+
+  return { header, headerTargetText, body, op };
+}
+
+/**
+ * Extrage ID-urile exacte ale unităților NOU-INTRODUSE dintr-un antet de tip:
+ *  - „După articolul 12 se introduce un nou articol, art. 12^1, cu următorul cuprins:” -> ['art-12^1']
+ *  - „La articolul 10, după alineatul (3) se introduc două noi alineate, alin. (3^1) și (3^2)” -> ['art-10/alin-3^1', 'art-10/alin-3^2']
+ *  - „La articolul 15 alineatul (2), după litera c) se introduce o nouă literă, lit. c^1)” -> ['art-15/alin-2/lit-c^1']
+ *  - „La articolul 2, după punctul 5 se introduce un nou punct, pct. 5^1” -> ['art-2/pct-5^1']
+ */
+export function extractInsertedUnitIds(header, anchorIds = []) {
+  const h = supNorm(header);
+  const mIntro =
+    /(?:(?<![\p{L}\p{N}_])se\s+introduc(?:e)?(?![\p{L}\p{N}_])|(?<![\p{L}\p{N}_])se\s+completeaz[ăa](?![\p{L}\p{N}_])[\s\S]{0,100}?\bcu\s+(?=(?:un\s+nou|o\s+nou[ăa]|(?:dou[ăa]|trei|patru|cinci|\d+)\s+noi)\s+(?:articol|alineat|liter|punct|capitol|sec[țţ]iun)))([\s\S]+?)(?:,?\s*(?:cu\s+urm[ăa]torul\s+(?:cuprins|con[țţ]inut)|av[âa]nd\s+urm[ăa]torul\s+(?:cuprins|con[țţ]inut)|care\s+va\s+avea\s+urm[ăa]torul)\s*:?|$)/iu.exec(h);
+  if (!mIntro) return [];
+  const clause = mIntro[1].trim();
+  const beforeIntro = h.slice(0, mIntro.index);
+
+  // Prefix părinte (ex. `art-10` sau `art-15/alin-2`) din partea dinainte de „după ...”
+  const anchorTop = anchorIds[0]?.split('/')[0] ?? null;
+  const mArtCtx = /\b(?:La\s+)?art(?:icolul|\.)\s*(\d{1,4}(?:\^\d+)?|[IVXL]+(?:\^\d+)?)(?![\p{L}\p{N}])/iu.exec(beforeIntro);
+  const ctxArt = mArtCtx ? `art-${idPart(mArtCtx[1])}` : anchorTop;
+  const mAlinCtx = /\balin(?:eatul|\.)?\s*\((\d{1,3}(?:\^\d+)?)\)(\^\d+)?/iu.exec(beforeIntro.split(/dup[ăa]\s+/iu)[0] ?? '');
+  const ctxAlin = mAlinCtx ? `alin-${idPart(mAlinCtx[1] + (mAlinCtx[2] ?? ''))}` : null;
+  const mPctCtx = /\bp(?:unctul|ct\.?)\s*(\d{1,3}(?:\^\d+)?)(?![\p{L}\p{N}])/iu.exec(beforeIntro.split(/dup[ăa]\s+/iu)[0] ?? '');
+  const ctxPct = mPctCtx ? `pct-${idPart(mPctCtx[1])}` : null;
+
+  const out = [];
+
+  // 1. Articole noi: „un nou articol, art. 12^1” / „articolul 3^1” / „două noi articole, art. 12^1 și 12^2” (respingem erori OCR gen `30t` fără backtracking!)
+  if (/articol(?:e|ul)?(?![\p{L}\p{N}])/iu.test(clause)) {
+    const mArtList = /(?<![\p{L}\p{N}])art(?:icol(?:ul|ele)?|\.)\s+((?:\d{1,4}(?:\^\d+)?(?![\p{L}\p{N}])(?:\s*(?:,|și|şi|-|–)\s*(?:art\.?\s*)?\d{1,4}(?:\^\d+)?(?![\p{L}\p{N}]))*))/iu.exec(clause);
+    if (mArtList) {
+      for (const m of mArtList[1].matchAll(/(?<![\p{L}\p{N}])\d{1,4}(?:\^\d+)?(?![\p{L}\p{N}])/giu)) {
+        out.push(`art-${idPart(m[0])}`);
+      }
+      if (out.length) return [...new Set(out)];
+    }
+  }
+
+  // 2. Alineate noi: „un nou alineat, alin. (3^1)” / „alin. (2)^1” / „alin. (3^1) și (3^2)”
+  if (/alineat(?:e)?(?![\p{L}\p{N}])/iu.test(clause) && ctxArt) {
+    const mAlList = /(?<![\p{L}\p{N}])alin\.?\s*((?:\(\d{1,3}(?:\^\d+)?\)(?:\^\d+)?(?:\s*(?:,|și|şi|-|–)\s*(?:alin\.?\s*)?\(\d{1,3}(?:\^\d+)?\)(?:\^\d+)?)*))/iu.exec(clause);
+    if (mAlList) {
+      for (const m of mAlList[1].matchAll(/\((\d{1,3}(?:\^\d+)?)\)(\^\d+)?/g)) {
+        out.push(`${ctxArt}/alin-${idPart(m[1] + (m[2] ?? ''))}`);
+      }
+      if (out.length) return [...new Set(out)];
+    }
+  }
+
+  // 3. Litere noi: „o nouă literă, lit. c^1)” / „lit. h) și i)”
+  if (/liter[ăae](?![\p{L}\p{N}])/iu.test(clause) && ctxArt) {
+    const mLitList = /(?<![\p{L}\p{N}])lit\.?\s*([a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\)(?:\s*(?:,|și|şi|-|–)\s*(?:lit\.?\s*)?[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\))*)/iu.exec(clause);
+    if (mLitList) {
+      const parent = [ctxArt, ctxAlin, ctxPct].filter(Boolean).join('/');
+      for (const m of mLitList[1].matchAll(/([a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?)\)/giu)) {
+        out.push(`${parent}/lit-${m[1].toLowerCase()}`);
+      }
+      if (out.length) return [...new Set(out)];
+    }
+  }
+
+  // 4. Puncte noi: „un nou punct, pct. 5^1”
+  if (/punct(?:e)?(?![\p{L}\p{N}])/iu.test(clause) && ctxArt) {
+    const mPctList = /(?<![\p{L}\p{N}])pct\.?\s*(\d{1,3}(?:\^\d+)?(?:\s*(?:,|și|şi|-|–)\s*(?:pct\.?\s*)?\d{1,3}(?:\^\d+)?)*)/iu.exec(clause);
+    if (mPctList) {
+      const parent = ctxAlin ? `${ctxArt}/${ctxAlin}` : ctxArt;
+      for (const m of mPctList[1].matchAll(/\d{1,3}(?:\^\d+)?/g)) {
+        out.push(`${parent}/pct-${idPart(m[0])}`);
+      }
+      if (out.length) return [...new Set(out)];
+    }
+  }
+
+  return [];
+}
+
+/** Rulează linterul de proiecte de lege pe `data/citari/` și `data/texts/` împotriva `gen-40`. */
+export function runBillLint({
+  acteDir = DEFAULT_ACTE_DIR,
+  dataDir = DEFAULT_DATA_DIR,
+  outDir = DEFAULT_OUT_DIR,
+  includeClosed = false,
+  includeGuvern = false,
+  log = console.log,
+} = {}) {
+  const t0 = Date.now();
+  const store = openStore(acteDir);
+  try {
+    const metaRows = Object.fromEntries(store.meta.prepare('SELECT key, value FROM meta').all().map((r) => [r.key, r.value]));
+    const dataDate = metaRows.data_date ?? '2026-11-27';
+    const actIndex = buildActIndex(store.meta);
+    const billMeta = loadBillMetadata(dataDir);
+
+    const targetCache = new Map();
+    function loadTarget(actId) {
+      const act = actIndex.getAct(actId);
+      const textAct = actIndex.textTargetOf(act);
+      if (!textAct) return null;
+      if (targetCache.has(textAct.id)) return targetCache.get(textAct.id);
+      const latest = store.latestDoc(textAct.id);
+      if (!latest) {
+        targetCache.set(textAct.id, null);
+        return null;
+      }
+      const parsed = parseDocument(latest.doc, store.units(latest.doc));
+      const chMain = actIndex.confirmedChangesIn.get(textAct.id);
+      const adopting = actIndex.adoptingActOf(textAct);
+      const chAdopt = adopting ? actIndex.confirmedChangesIn.get(adopting.id) : null;
+      const totalChanges = (chMain?.count ?? 0) + (chAdopt?.count ?? 0);
+      const unconsolidatedWithAmendments = latest.source === 'published' && totalChanges > 0;
+      const entry = {
+        textAct,
+        latest,
+        parsed,
+        unconsolidatedWithAmendments,
+        docSource: latest.source,
+        integrated: latest.version?.integrated ?? null,
+        validFrom: latest.version?.valid_from ?? latest.doc.as_of ?? null,
+      };
+      targetCache.set(textAct.id, entry);
+      return entry;
+    }
+
+    const redirectFinder = createRedirectFinder(store, actIndex, (id) => loadTarget(id)?.parsed ?? null);
+    const blameTracer = createBlameTracer(store, actIndex);
+
+    const citariDir = path.join(dataDir, 'citari');
+    const files = fs.readdirSync(citariDir).filter((f) => f.endsWith('.json')).sort();
+
+    const stats = {
+      total_citari_files: files.length,
+      pending_bills_linted: 0,
+      closed_bills_skipped: 0,
+      by_chamber: { senat: 0, camera: 0, guvern: 0, other: 0 },
+      points_scanned: 0,
+      points_by_op: { modifica: 0, introduce: 0, abroga: 0, completeaza: 0, proroga: 0, other: 0 },
+      skipped_unconsolidated_target: 0,
+      skipped_suspect_abrogat: 0,
+      findings_by_check: {},
+    };
+
+    const findings = [];
+    const dedup = new Set();
+
+    function pushFinding(key, obj) {
+      if (dedup.has(key)) return;
+      dedup.add(key);
+      obj.id = `BL-${String(findings.length + 1).padStart(4, '0')}`;
+      findings.push(obj);
+      stats.findings_by_check[obj.check] = (stats.findings_by_check[obj.check] ?? 0) + 1;
+    }
+
+    // Ordonăm unitățile unui proiect în ordinea lor naturală (Art. I pct. 1, 2, ... 10) pentru overlay secvențial
+    const sortUnitKey = (k) => {
+      const m = /^art-([a-z0-9^]+)(?:\/pct-(\d+))?/i.exec(k);
+      if (!m) return [9999, 9999, k];
+      return [m[1] === 'unic' ? 0 : m[1].length, Number(m[2] ?? 0), k];
+    };
+
+    for (const fn of files) {
+      const slug = fn.replace(/\.json$/, '');
+      const bm = billMeta.get(slug) ?? {
+        slug,
+        billId: slug,
+        title: slug,
+        chamber: slug.startsWith('b') ? 'senat' : slug.startsWith('plx') ? 'camera' : slug.startsWith('guv') ? 'guvern' : 'other',
+        stage: 'necunoscut',
+        pending: true,
+        url: slug.startsWith('plx') ? `${BASE_URL}/camera/${slug}` : `${BASE_URL}/legi/${slug}`,
+      };
+      if ((!bm.pending && !includeClosed) || (bm.chamber === 'guvern' && !includeGuvern)) {
+        stats.closed_bills_skipped++;
+        continue;
+      }
+
+      const cit = JSON.parse(fs.readFileSync(path.join(citariDir, fn), 'utf8'));
+      const own = cit.own ?? {};
+      const formOrder = ['camera', 'senat', 'initiator'];
+      const pickedForm = formOrder.find((k) => own[k] && Object.keys(own[k]).length) ?? Object.keys(own)[0];
+      if (!pickedForm) continue;
+
+      stats.pending_bills_linted++;
+      stats.by_chamber[bm.chamber] = (stats.by_chamber[bm.chamber] ?? 0) + 1;
+
+      // Mapăm `cit.acts[idx]` la actele din `gen-40`
+      const resolvedActs = (cit.acts ?? []).map((a) => {
+        const bySlug = a.acte ? actIndex.bySlug.get(a.acte) : null;
+        if (bySlug) return bySlug;
+        if (a.portalId && actIndex.getAct(a.portalId)) return actIndex.getAct(a.portalId);
+        return null;
+      });
+
+      const billBlock = {
+        slug,
+        bill_id: cit.billId ?? bm.billId,
+        title: bm.title,
+        chamber: bm.chamber,
+        stage: bm.stage,
+        registered: bm.registered ?? null,
+        form: pickedForm,
+        url: bm.url,
+        source_url: bm.sourceUrl ?? null,
+      };
+
+      // Check B1: Act țintă modificat/abrogat este deja `abrogat` (excludem legile de aprobare/respingere a OUG!)
+      if (!cit.approval) {
+        for (let ai = 0; ai < resolvedActs.length; ai++) {
+          const tgt = resolvedActs[ai];
+          if (!tgt) continue;
+          const eff = actIndex.effectiveStatusOf(tgt);
+          if (eff?.status !== 'abrogat') continue;
+          const blame = blameTracer.traceActBreak(tgt, dataDate);
+          if (blame.repeal_suspect) {
+            stats.skipped_suspect_abrogat++;
+            continue;
+          }
+          // Verificăm că cel puțin un punct al proiectului chiar vizează acest act (nu doar îl pomenește în expunere/context)
+          const unitEntries = Object.entries(own[pickedForm]);
+          const amendingPt = unitEntries.find(([, u]) => u.act === ai && /\bse\s+(?:modific|completeaz|abrog|introduc|prorog)/iu.test((u.text ?? '').split('\n')[0]));
+          if (!amendingPt) continue;
+          const [ptId, ptObj] = amendingPt;
+          const redirect = redirectFinder.findRedirect(tgt);
+          const adopting = actIndex.adoptingActOf(tgt);
+          pushFinding(`B1:${slug}:${tgt.id}`, {
+            check: 'bill_amends_repealed_act',
+            severity: redirect ? 'warning' : 'error',
+            bill: { ...billBlock, unit_id: ptId, unit_label: ptObj.label ?? ptId },
+            target: {
+              act_id: tgt.id,
+              slug: tgt.slug,
+              url: `${BASE_URL}/acte/${tgt.slug}`,
+              cite: adopting ? `${tgt.code_name ?? tgt.cite} (${adopting.cite})` : tgt.cite,
+              status: eff.status,
+              unit_id: null,
+              akn: aknRef(tgt, null, adopting),
+            },
+            quote: (ptObj.text ?? '').split('\n')[0].slice(0, 420),
+            redirect,
+            blame: { ...blame, ...(blame.broken_by_slug ? { broken_by_url: `${BASE_URL}/acte/${blame.broken_by_slug}` } : {}) },
+          });
+        }
+      }
+
+      // Overlay secvențial per proiect: ce unități au fost adăugate/eliminate/renumerotate de punctele aceluiași proiect
+      const addedByBill = new Set(); // `${actId}:${unitId}`
+      const removedByBill = new Set();
+      const renumberedByBill = new Set(); // ex. „Art. 85^2 devine art. 85^3” eliberează `art-85^2` pentru inserare!
+
+      const unitEntries = Object.entries(own[pickedForm]).sort(([a], [b]) => {
+        const ka = sortUnitKey(a);
+        const kb = sortUnitKey(b);
+        return ka[0] - kb[0] || ka[1] - kb[1] || String(ka[2]).localeCompare(String(kb[2]));
+      });
+
+      // Pre-scanare: detectăm unitățile renumerotate („X devine Y”) și cheile părinte cu subpuncte (`art-i` când există `art-i/pct-1`)
+      const hasSubPoints = new Set();
+      for (const [k, u] of unitEntries) {
+        if (k.includes('/')) hasSubPoints.add(k.split('/')[0]);
+        const tAct = u.act != null ? resolvedActs[u.act] : null;
+        const tTxt = tAct ? (loadTarget(tAct.id)?.textAct ?? tAct) : null;
+        if (!tTxt) continue;
+        const { headerTargetText: hTT } = parseAmendingHeader(u.text ?? '');
+        const mRen = /\bdevine\b/iu.exec(hTT);
+        if (mRen) {
+          for (const r of findRefs(hTT.slice(0, mRen.index))) {
+            for (const uid of refIds(r)) renumberedByBill.add(`${tTxt.id}:${uid}`);
+          }
+        }
+      }
+
+      for (const [ptId, ptObj] of unitEntries) {
+        stats.points_scanned++;
+        const rawText = String(ptObj.text ?? '');
+        const { header, headerTargetText, body, op } = parseAmendingHeader(rawText);
+        stats.points_by_op[op] = (stats.points_by_op[op] ?? 0) + 1;
+
+        const targetAct = ptObj.act != null ? resolvedActs[ptObj.act] : null;
+        const targetEntry = targetAct ? loadTarget(targetAct.id) : null;
+        const targetTextAct = targetEntry?.textAct ?? targetAct;
+        const targetEff = targetAct ? actIndex.effectiveStatusOf(targetAct) : null;
+
+        // Colectăm unitățile țintă menționate în antetul punctului (doar cele din `ptObj.refs` pentru `ptObj.act`)
+        const targetRefIds = [];
+        for (const r of ptObj.refs ?? []) {
+          if (r.act === ptObj.act && Array.isArray(r.ids)) {
+            targetRefIds.push(...r.ids);
+          }
+        }
+        const uniqueTargetIds = [...new Set(targetRefIds)];
+
+        // Check B3: Coliziune la inserare (`se introduce art. 12^1 / alin. (3^1) / lit. d^1)`)
+        if (op === 'introduce' && targetEntry && targetEff?.status !== 'abrogat') {
+          const insertedIds = extractInsertedUnitIds(headerTargetText, uniqueTargetIds);
+          for (const insId of insertedIds) {
+            const ovKey = `${targetTextAct.id}:${insId}`;
+            const chk = checkUnitPath(targetEntry.parsed, insId);
+            // Pentru alineate, cerem ca `alin-N` să existe EXPLICIT ca nod copil (evităm potrivirile pe alineate nenumerotate pre-2000!)
+            const segs = insId.split('/');
+            let explicitExists = chk.status === 'ok';
+            if (explicitExists && segs.length >= 2 && segs[1].startsWith('alin-')) {
+              const topU = targetEntry.parsed.mainById.get(segs[0]);
+              explicitExists = Boolean(topU?.parsed?.root?.children?.some((c) => c.id === segs[1]));
+            }
+            if (explicitExists && !removedByBill.has(ovKey) && !renumberedByBill.has(ovKey)) {
+              const adopting = actIndex.adoptingActOf(targetTextAct);
+              pushFinding(`B3:${slug}:${ptId}:${targetTextAct.id}:${insId}`, {
+                check: 'bill_insert_collision',
+                severity: 'error',
+                bill: { ...billBlock, unit_id: ptId, unit_label: ptObj.label ?? ptId, op },
+                target: {
+                  act_id: targetTextAct.id,
+                  slug: targetTextAct.slug,
+                  url: `${BASE_URL}/acte/${targetTextAct.slug}`,
+                  cite: adopting ? `${targetTextAct.code_name ?? targetTextAct.cite} (${adopting.cite})` : targetTextAct.cite,
+                  status: targetEff?.status ?? targetTextAct.status,
+                  unit_id: insId,
+                  akn: aknRef(targetTextAct, insId, adopting),
+                  integrated: targetEntry.integrated,
+                  valid_from: targetEntry.validFrom,
+                  existing_text: chk.text?.slice(0, 320) ?? null,
+                },
+                quote: header.slice(0, 420),
+              });
+            }
+            addedByBill.add(ovKey);
+          }
+        }
+
+        // Check B2: Punctul modifică / abrogă / completează / prorogă o unitate deja abrogată sau inexistentă
+        if (
+          (op === 'modifica' || op === 'abroga' || op === 'completeaza' || op === 'proroga') &&
+          targetEntry &&
+          targetEff?.status !== 'abrogat' &&
+          !cit.approval
+        ) {
+          // Extragem unitățile vizate strict din `headerTargetText` (fără „Art. II -”, fără „În tot cuprinsul...”, fără anexe și fără ținta nouă de după „devine”)
+          const isWholeActPhraseReplace = /\b[îi]n\s+tot\s+cuprinsul\b/iu.test(headerTargetText);
+          const isAnnexScoped = /^(?:La|[ÎI]n)\s+anex[aă](?![\p{L}\p{N}])/iu.test(headerTargetText);
+          const isActLevelHeader =
+            isWholeActPhraseReplace ||
+            isAnnexScoped ||
+            /^(?:Legea|Ordonan[țţ]a|Hot[ăa]r[âa]rea|Codul)\b[^:]{0,220}se\s+(?:modific|completeaz)/iu.test(headerTargetText);
+          const targetClause = headerTargetText.replace(/\bdevine\s+[\s\S]*$/iu, '');
+          const headerRefs = isActLevelHeader ? [] : findRefs(targetClause).flatMap((r) => refIds(r));
+          // Ignorăm articolele romane dacă actul țintă are numerotare arabă (ex. `art. I` din proiect)
+          const idsToCheck = [...new Set(headerRefs)].filter((uid) => {
+            if (uid === 'art-unic' && targetEntry.parsed.mainUnits.length > 2) return false;
+            if (/^art-[ivxl]+(?:\^\d+)?(?:\/|$)/.test(uid) && targetEntry.parsed.numbering === 'arabic') return false;
+            return true;
+          });
+          for (const uid of idsToCheck) {
+            const ovKey = `${targetTextAct.id}:${uid}`;
+            if (addedByBill.has(ovKey)) continue;
+            const chk = checkUnitPath(targetEntry.parsed, uid);
+            if (chk.status === 'ok' || chk.status === 'ambiguous' || chk.status === 'incomplete_annexes') {
+              if (op === 'abroga') removedByBill.add(ovKey);
+              continue;
+            }
+            if (chk.status === 'missing' && targetEntry.unconsolidatedWithAmendments) {
+              stats.skipped_unconsolidated_target++;
+              continue;
+            }
+            const checkName = chk.status === 'repealed' ? 'bill_targets_repealed_unit' : 'bill_targets_missing_unit';
+            const blame = blameTracer.traceUnitBreak(targetTextAct, uid, chk);
+            const adopting = actIndex.adoptingActOf(targetTextAct);
+            pushFinding(`B2:${slug}:${ptId}:${targetTextAct.id}:${uid}`, {
+              check: checkName,
+              severity: chk.status === 'repealed' ? 'error' : 'warning',
+              bill: { ...billBlock, unit_id: ptId, unit_label: ptObj.label ?? ptId, op },
+              target: {
+                act_id: targetTextAct.id,
+                slug: targetTextAct.slug,
+                url: `${BASE_URL}/acte/${targetTextAct.slug}`,
+                cite: adopting ? `${targetTextAct.code_name ?? targetTextAct.cite} (${adopting.cite})` : targetTextAct.cite,
+                status: targetEff?.status ?? targetTextAct.status,
+                unit_id: uid,
+                akn: aknRef(targetTextAct, uid, adopting),
+                doc_source: targetEntry.docSource,
+                integrated: targetEntry.integrated,
+                valid_from: targetEntry.validFrom,
+                unit_text: chk.text?.slice(0, 320) ?? null,
+              },
+              quote: header.slice(0, 420),
+              blame: { ...blame, ...(blame.broken_by_slug ? { broken_by_url: `${BASE_URL}/acte/${blame.broken_by_slug}` } : {}) },
+            });
+          }
+        }
+
+        // Check B4: Textul NOU propus de proiect (corpul citat al modificării sau corpul unui proiect autonom) citează un act/unitate moartă!
+        // Sărim nodul părinte (`art-i`) dacă are subpuncte (`art-i/pct-1` etc.) ca să nu dublăm același citat.
+        const newText =
+          hasSubPoints.has(ptId) ? '' :
+          targetAct && (op === 'modifica' || op === 'introduce' || op === 'completeaza') ? body :
+          !targetAct ? rawText : '';
+        if (newText.length >= 20 && !cit.approval) {
+          // Curățăm ghilimelele exterioare ca `extractReferences` să nu considere corpul citat drept `isInsideAmendmentQuote`
+          const cleanedNew = newText.replace(/[„”«»"]/g, ' ');
+          const fakeSource = targetAct ?? { id: -1, slug, kind: 'lege' };
+          const { refs } = extractReferences(cleanedNew, actIndex, fakeSource, { allowBareInternal: false });
+          for (const ref of refs) {
+            if (ref.kind !== 'external' || ref.context !== 'active') continue;
+            // Sărim mențiunile incluse în titlul oficial al altui act („OUG nr. 163/2020 pentru completarea art. 159 din Legea nr. 263/2010” / „pentru abrogarea...”)
+            const beforeInSent = ref.sentence.slice(0, Math.max(0, ref.sentence.indexOf(ref.raw)));
+            if (/(?:pentru|privind)\s+(?:modificarea|completarea|abrogarea|aplicarea|aprobarea|respingerea)\s+(?:[șs]i\s+(?:completarea|modificarea)\s+)?(?:(?:art|alin|pct|lit|anex)[\w\s.,()^/-]{0,40}\s+(?:din|la)\s+)?$/iu.test(beforeInSent)) continue;
+            if (/abrogar(?:e|ea|ii)\s+(?:a\s+)?(?:art|leg|ordon|hot)/iu.test(ref.sentence)) continue;
+            const rTgt = ref.targetAct;
+            const rEff = actIndex.effectiveStatusOf(rTgt);
+
+            if (rEff?.status === 'abrogat') {
+              const blame = blameTracer.traceActBreak(rTgt, dataDate);
+              if (blame.repeal_suspect) continue;
+              const uid = ref.unitIds?.[0] ?? null;
+              const redirect = redirectFinder.findRedirect(rTgt, uid);
+              // Raportăm în B4 doar trimiterile rupte FĂRĂ redirecționare (precizie maximă pentru un linter de proiecte!)
+              if (redirect) continue;
+              const adopting = actIndex.adoptingActOf(rTgt);
+              pushFinding(`B4_act:${slug}:${rTgt.id}:${uid ?? ''}`, {
+                check: 'bill_introduces_broken_ref',
+                subcheck: 'repealed_act',
+                severity: 'error',
+                bill: { ...billBlock, unit_id: ptId, unit_label: ptObj.label ?? ptId, op },
+                target: {
+                  act_id: rTgt.id,
+                  slug: rTgt.slug,
+                  url: `${BASE_URL}/acte/${rTgt.slug}`,
+                  cite: adopting ? `${rTgt.code_name ?? rTgt.cite} (${adopting.cite})` : rTgt.cite,
+                  status: rEff.status,
+                  unit_id: uid,
+                  akn: aknRef(rTgt, uid, adopting),
+                },
+                ref_raw: ref.raw,
+                quote: ref.sentence.slice(0, 480),
+                blame: { ...blame, ...(blame.broken_by_slug ? { broken_by_url: `${BASE_URL}/acte/${blame.broken_by_slug}` } : {}) },
+              });
+              continue;
+            }
+
+            if (!ref.unitIds?.length) continue;
+            const rEntry = loadTarget(rTgt.id);
+            if (!rEntry) continue;
+            for (const uid of ref.unitIds) {
+              const rChk = checkUnitPath(rEntry.parsed, uid);
+              if (rChk.status !== 'repealed') continue;
+              const blame = blameTracer.traceUnitBreak(rEntry.textAct, uid, rChk);
+              const adopting = actIndex.adoptingActOf(rEntry.textAct);
+              pushFinding(`B4_unit:${slug}:${rEntry.textAct.id}:${uid}`, {
+                check: 'bill_introduces_broken_ref',
+                subcheck: 'repealed_unit',
+                severity: 'error',
+                bill: { ...billBlock, unit_id: ptId, unit_label: ptObj.label ?? ptId, op },
+                target: {
+                  act_id: rEntry.textAct.id,
+                  slug: rEntry.textAct.slug,
+                  url: `${BASE_URL}/acte/${rEntry.textAct.slug}`,
+                  cite: adopting ? `${rEntry.textAct.code_name ?? rEntry.textAct.cite} (${adopting.cite})` : rEntry.textAct.cite,
+                  status: rEff?.status ?? rEntry.textAct.status,
+                  unit_id: uid,
+                  akn: aknRef(rEntry.textAct, uid, adopting),
+                  unit_text: rChk.text?.slice(0, 260) ?? null,
+                },
+                ref_raw: ref.raw,
+                quote: ref.sentence.slice(0, 480),
+                blame: { ...blame, ...(blame.broken_by_slug ? { broken_by_url: `${BASE_URL}/acte/${blame.broken_by_slug}` } : {}) },
+              });
+            }
+          }
+        }
+      }
+    }
+
+    fs.mkdirSync(outDir, { recursive: true });
+    const ndjsonPath = path.join(outDir, 'bill-lint.ndjson');
+    fs.writeFileSync(ndjsonPath, findings.map((f) => JSON.stringify(f)).join('\n') + (findings.length ? '\n' : ''), 'utf8');
+
+    const distinctBillsFlagged = new Set(findings.map((f) => f.bill.slug)).size;
+    const runtimeMs = Date.now() - t0;
+    const summary = {
+      generated_at: new Date().toISOString(),
+      data_generation: metaRows.generation,
+      data_date: dataDate,
+      runtime_ms: runtimeMs,
+      stats,
+      findings_total: findings.length,
+      distinct_bills_flagged: distinctBillsFlagged,
+    };
+    fs.writeFileSync(path.join(outDir, 'bill-lint-summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+    log(`[bill-lint] Linted ${stats.pending_bills_linted} pending bills (skipped ${stats.closed_bills_skipped} enacted/closed) in ${(runtimeMs / 1000).toFixed(2)}s -> ${findings.length} findings across ${distinctBillsFlagged} bills.`);
+    return { summary, findings };
+  } finally {
+    store.close();
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { summary, findings } = runBillLint();
+  console.log('\n=== BILL LINT SUMMARY ===');
+  console.log(JSON.stringify(summary, null, 2));
+  console.log('\n=== TOP SAMPLES BY CHECK ===');
+  for (const chk of Object.keys(summary.stats.findings_by_check)) {
+    console.log(`\n--- ${chk} (${summary.stats.findings_by_check[chk]}) ---`);
+    for (const f of findings.filter((x) => x.check === chk).slice(0, 6)) {
+      console.log(`  [${f.id}] ${f.bill.bill_id} (${f.bill.slug}, ${f.bill.stage}) ${f.bill.unit_id} -> ${f.target.cite} (${f.target.slug}) ${f.target.unit_id ?? '(act)'}`);
+      console.log(`     QUOTE: ${f.quote.slice(0, 220)}`);
+      if (f.target.existing_text) console.log(`     EXISTING: ${f.target.existing_text.replace(/\n/g,' / ').slice(0, 160)}`);
+      if (f.blame?.broken_by_cite) console.log(`     BLAME: ${f.blame.broken_by_cite} (${f.blame.broken_on})`);
+    }
+  }
+}

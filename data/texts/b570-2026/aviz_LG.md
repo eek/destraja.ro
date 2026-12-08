@@ -1,6 +1,4 @@
-## AVIZ
-
-# referitor la propunerea legislativă privind stabilirea unor măsuri de restituire a sumelor aferente impozitului progresiv
+referitor la propunerea legislativă privind stabilirea unor măsuri de restituire a sumelor aferente impozitului progresiv
 
 Analizând propunerea legislativă privind stabilirea unor măsuri de restituire a sumelor aferente impozitului progresiv (b570/19.10.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5175/26.10.2026 și înregistrată la Consiliul Legislativ cu nr. D887/27.10.2026,
 
@@ -30,11 +28,11 @@ La alin. (7), pentru asigurarea unei exprimări specifice limbajului normativ, s
 
 La alin. (8), pentru respectarea uzanțelor de redactare, expresia „la alin. (1) - (2)” se va redacta astfel: ,, la alin. (1) și (2)”.
 
-Având în vedere că în cadrul normei preconizată pentru alineatul menționat supra sunt vizate numai hotărârile judecătorești devenite executorii în perioada 1 ianuarie 2024 - 1 iulie 2026, este de analizat în ce măsură nu ar trebui reglementată și situația hotărârilor judecătorești devenite executorii după această dată și înainte de intrarea în vigoare a noii legi.
+Având în vedere că în cadrul normei preconizată pentru alineatul menționat supra sunt vizate numai hotărârile judecătorești devenite executorii în perioada 1 ianuarie 2024- 1 iulie 2026, este de analizat în ce măsură nu ar trebui reglementată și situația hotărârilor judecătorești devenite executorii după această dată și înainte de intrarea în vigoare a noii legi.
 
 PRESEDINTE
 
-Florin/ORDACHE
+Florin/ORDACHI
 
 București
 

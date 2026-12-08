@@ -1,0 +1,106 @@
+{
+  "slug": "plx-270-2025",
+  "billId": "PL-x 270/2025",
+  "updatedAt": "2026-12-08T10:07:23.744Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L202FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "250 de milioane de lei din banii pe plăcuțele auto merg la construcția noului spital MAI „Gerota”",
+      "summaryTlDr": "Este o lege tehnică de finanțare, cu scop legitim, care salvează un proiect PNRR de peste 2 miliarde de lei. Problema reală e alta: un excedent de 250 de milioane de lei din plăcuțe arată că șoferii plătesc pe ele mai mult decât costă.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/200/70/0/se351.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Bani din plăcile de înmatriculare pentru noul Spital Gerota al MAI",
+      "summaryTlDr": "Este o lege tehnică de finanțare. Mută 250 de milioane de lei din excedentul încasat pe plăcile de înmatriculare ca să nu se blocheze un spital finanțat prin PNRR. Riscul e mic, dar sunt două semne de întrebare: banii acoperă doar jumătate din gol, iar un excedent atât de mare arată că șoferii au plătit plăcile peste cost.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Doar modificări de formă: Senatul a adoptat OUG 39/2025 fără schimbări de fond",
+      "summary": "Senatul a aprobat ordonanța fără să-i schimbe conținutul. Diferențele țin doar de formula de adoptare și de datele de publicare ale ordonanței. Finanțarea spitalului rămâne exact ca inițial.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Lipsesc circa 260 mil. lei din contribuția necesară, fără sursă indicată",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Nu se precizează ce se întâmplă cu sumele nefolosite după 2026",
+            "major": false,
+            "article": "art. 3 din OUG"
+          }
+        ],
+        "good": [
+          {
+            "text": "Finanțare de maximum 250 mil. lei din excedentul plăcuțelor auto, doar în 2025",
+            "major": true,
+            "article": "art. 1 din OUG"
+          },
+          {
+            "text": "Sumele reportate rămân la spital, strict pentru aceeași destinație",
+            "major": true,
+            "article": "art. 3 din OUG"
+          },
+          {
+            "text": "Derogare de la Legea 500/2002 punctuală și clar delimitată",
+            "major": false,
+            "article": "art. 2 din OUG"
+          },
+          {
+            "text": "Banii se virează spitalului în 5 zile lucrătoare",
+            "major": false,
+            "article": "art. 2 din OUG"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 6,
+        "removed": 4,
+        "same": 0.25
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "37651b9bab2910a4",
+        "b": "38e9cb55c08ba5ec",
+        "findings": "476eb4a7c0c26356",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-08T10:07:23.744Z"
+    }
+  ]
+}

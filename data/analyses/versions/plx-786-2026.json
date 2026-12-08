@@ -1,0 +1,278 @@
+{
+  "slug": "plx-786-2026",
+  "billId": "PL-x 786/2026",
+  "updatedAt": "2026-12-08T10:03:37.180Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L597FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Codul urbanismului relaxat: amenzi mult mai mici, regenerare urbană fără PUZ, piscinele și parcările ies din POT, dispar regulile pentru așezările informale",
+      "summaryTlDr": "O parte din proiect simplifică util birocrația: avizele la modificarea de temă, semnarea prin împuternicit și calculul POT. Pachetul aduce însă trei probleme serioase: slăbește mult regimul sancționator, mai ales pentru funcționari și primari, scoate regenerarea urbană de sub PUZ și abrogă fără înlocuire singurul cadru legal pentru așezările informale.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/80/6/se905.pdf",
+      "source": "cdep.ro",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Codul urbanismului, relaxat: amenzi mai mici, amnistie pentru construcții ilegale și PUZ-uri peste case neautorizate",
+      "summaryTlDr": "Câteva simplificări sunt utile: POT calculat doar pe amprenta clădirii, avize la modificarea de temă doar unde e cazul, semnare prin împuternicit, regenerare urbană fără PUZ inutil. Ele vin însă la pachet cu dezincriminarea legalizării construcțiilor ilegale prin documentații de urbanism, o amnistie contravențională largă, amenzi tăiate drastic și autorizații emise înainte de avize, inclusiv cele de mediu. Efectul net este o slăbire reală a disciplinei în construcții.",
+      "scores": {
+        "agy": 9,
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Senatul dezincriminează legalizarea prin PUZ a construcțiilor ilegale și iartă amenzile",
+      "summary": "Acum nu mai este infracțiune aprobarea documentațiilor care legalizează construcții ilegale. Primăriile pot reglementa zone cu clădiri neautorizate, iar regularizarea vine cu iertarea amenzilor. Senatul a adăugat totuși un termen de prescripție de 3 ani pentru amenzi.",
+      "changes": [
+        {
+          "title": "Legalizarea construcțiilor ilegale prin PUZ nu mai e infracțiune",
+          "text": "Inițial se elimina doar o excepție din art. 145 lit. b). Acum articolul e rescris și rămâne infracțiune numai semnarea documentațiilor fără drept de semnătură. Aprobarea cu intenție a PUZ-urilor de legalizare dispare.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 145",
+          "before": "La articolul 145 litera b), sintagma referitoare la excepția prevăzută la art. 150 alin. (14) se elimină.",
+          "after": "Constituie infracțiuni și se pedepsesc cu închisoare de la 3 luni la un an sau cu amendă întocmirea și semnarea de documentații de amenajare a teritoriului și urbanism de către alte persoane decât cele cu drept de semnătură acordat de Registrul Urbaniștilor din România.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Primăriile pot reglementa zone cu construcții neautorizate",
+          "text": "Excepție nouă de la interdicția din art. 146 alin. (2): intravilanul poate fi extins sau reglementările UTR modificate indiferent de construcțiile ilegale din zonă. Acestea pot fi apoi regularizate prin art. 301.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 146 alin. (2¹)-(2²)",
+          "before": null,
+          "after": "pot iniția documentații de amenajarea teritoriului și de urbanism de extinderea intravilanului sau pentru modificarea reglementărilor urbanistice aferente unității territoriale de referință, indiferent de construcțiile existente fără autorizație de construire din zona reglementată",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Fără amenzi pentru construcțiile ilegale care se regularizează",
+          "text": "Amenzile de la art. 570 alin. (4) nu se aplică în cele 18 luni de regularizare. Pentru casele și anexele mici finalizate înainte de 25.08.2026 nu se aplică deloc, ceea ce înseamnă practic o amnistie.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 301 alin. (16)-(17)",
+          "before": null,
+          "after": "(17) Pentru construcțiile prevăzute la alin.(2), finalizate înainte de 25 august 2026, nu se aplică măsurile contravenționale stabilite la art. 570 alin.(4).",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Regularizare pentru orice construcție ilegală, timp de 18 luni",
+          "text": "Timp de 18 luni de la 25.08.2026 se pot regulariza și alte construcții decât casele mici. Alin. (18) permite regularizarea chiar dacă nu sunt respectate retragerile față de vecini. Taxele cresc însă de 10 ori.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 301 alin. (7), (8), (18)",
+          "before": null,
+          "after": "pentru o perioadă de maximum 18 luni de la data de 25 august 2026, procedura de obținere a autorizației de regularizare se poate demara, prin solicitarea unui certificat de urbanism conform art. 257 alin.(1) și pentru alte categorii de construcții decât cele menționate la alin. (2)",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Autorizație de construire înainte de obținerea avizelor",
+          "text": "La obiectivele de utilitate publică și infrastructură, autorizația se poate emite pe baza studiului de fezabilitate. Avizele pot fi obținute până la terminarea lucrărilor.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 283 alin. (8)",
+          "before": null,
+          "after": "autorizațiile de construire se pot emite în baza studiului de fezabilitate sau a documentației de avizare a lucrărilor de intervenție și a proiectului P.A.C./P.A.D., urmând ca avizele și acordurile prevăzute de lege să fie obținute până la încheierea executării lucrărilor realizate în baza proiectului tehnic.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amenzile pentru construcții ilegale se prescriu în 3 ani",
+          "text": "Termen special de prescripție, prin derogare de la OG 2/2001: amenzile de la art. 570 alin. (4) pot fi aplicate timp de 3 ani de la săvârșirea faptei.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 570 alin. (6)",
+          "before": null,
+          "after": "dreptul de a aplica sancțiunile amenzii contravenționale prevăzute la alin. (4) se prescrie în termen de 3 ani de la data săvârșirii faptei.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Aprobarea intenționată a PUZ-urilor de legalizare a construcțiilor ilegale este dezincriminată",
+            "major": true,
+            "article": "art. 145"
+          },
+          {
+            "text": "Excepție generală care face ocolibilă interdicția PUZ-urilor de legalizare",
+            "major": true,
+            "article": "art. 146 alin. (2¹)-(2²)"
+          },
+          {
+            "text": "Amnistie de amenzi pentru construcțiile ilegale regularizate sau finalizate înainte de 25.08.2026",
+            "major": true,
+            "article": "art. 301 alin. (16)-(17)"
+          },
+          {
+            "text": "Regularizare timp de 18 luni pentru orice categorie de construcție ilegală",
+            "major": true,
+            "article": "art. 301 alin. (7)"
+          },
+          {
+            "text": "Regularizare posibilă chiar dacă nu sunt respectate retragerile și aliniamentul față de vecini",
+            "major": true,
+            "article": "art. 301 alin. (18)"
+          },
+          {
+            "text": "Amenzile pentru funcționari scad la 1.000–3.000 lei",
+            "major": true,
+            "article": "art. 570 alin. (3)"
+          },
+          {
+            "text": "Primarul care emite actul nelegal scapă de răspunderea contravențională",
+            "major": true,
+            "article": "art. 570 alin. (1) lit. d)"
+          },
+          {
+            "text": "Abrogarea art. 144 și 357 elimină fapte nepreluate, de exemplu branșamente și date GIS",
+            "major": true,
+            "article": "art. 144, art. 357"
+          },
+          {
+            "text": "Aceeași amendă de 25.000 lei pentru un bloc ilegal și pentru o notificare omisă",
+            "major": true,
+            "article": "art. 570 alin. (4) lit. a)"
+          },
+          {
+            "text": "Regenerarea urbană se poate autoriza direct pe baza programului local, fără PUZ",
+            "major": true,
+            "article": "art. 227"
+          },
+          {
+            "text": "Autorizare pe baza studiului de fezabilitate, cu avizele obținute ulterior",
+            "major": true,
+            "article": "art. 283 alin. (8)"
+          },
+          {
+            "text": "Mijloacele de publicitate se pot amplasa fără autorizație, doar pe baza unui regulament local",
+            "major": true,
+            "article": "art. 300 lit. j)"
+          },
+          {
+            "text": "Garajele pot fi construite la aliniament, cu retragere mai mică decât cea prevăzută de regulament",
+            "major": true,
+            "article": "art. 259 alin. (5¹), art. 301 alin. (2¹)"
+          },
+          {
+            "text": "Certificatul de urbanism cadastral e obligatoriu doar «când e necesar», un criteriu vag",
+            "major": false,
+            "article": "art. 256 alin. (1)"
+          },
+          {
+            "text": "Text repetat în art. 259 alin. (5) și erori de redactare în art. 570",
+            "major": false,
+            "article": "art. 259 alin. (5), art. 570"
+          }
+        ],
+        "good": [
+          {
+            "text": "Termen de prescripție de 3 ani pentru amenzile din construcții",
+            "major": true,
+            "article": "art. 570 alin. (6)"
+          },
+          {
+            "text": "Taxe și cote de 10 ori mai mari pentru regularizarea construcțiilor ilegale mari",
+            "major": true,
+            "article": "art. 301 alin. (8)"
+          },
+          {
+            "text": "Impozit pe clădiri majorat cu 100% pentru construcțiile neautorizate",
+            "major": true,
+            "article": "art. 301 alin. (11)"
+          },
+          {
+            "text": "Rămâne infracțiune semnarea documentațiilor de urbanism fără drept de semnătură",
+            "major": true,
+            "article": "art. 145"
+          },
+          {
+            "text": "Amenda nu înlătură obligația de oprire, remediere sau desființare a lucrărilor",
+            "major": false,
+            "article": "art. 570 alin. (5)"
+          },
+          {
+            "text": "Expertize tehnice obligatorii pentru cerințele fundamentale la regularizare",
+            "major": false,
+            "article": "art. 301 alin. (9), (9¹)"
+          },
+          {
+            "text": "După expirarea termenului, primăria poate desființa construcția sau o poate cere în instanță",
+            "major": false,
+            "article": "art. 301 alin. (12)-(13)"
+          },
+          {
+            "text": "La modificarea temei se cer doar avizele afectate de modificare",
+            "major": false,
+            "article": "art. 293 alin. (4¹)-(4³)"
+          },
+          {
+            "text": "Autorizare imediată pentru intervențiile de urgență, cu acord emis în 5 zile",
+            "major": false,
+            "article": "art. 283 alin. (1), (6)"
+          },
+          {
+            "text": "Răspunderea semnatarilor certificatelor de urbanism este clar stabilită",
+            "major": false,
+            "article": "art. 256 alin. (5), art. 257 alin. (6), art. 258 alin. (5¹)"
+          },
+          {
+            "text": "Răspunderea este stabilită individual, după atribuțiile și contribuția fiecăruia",
+            "major": false,
+            "article": "art. 570 alin. (8)-(9)"
+          },
+          {
+            "text": "Definiția POT este clarificată în privința amenajărilor exterioare",
+            "major": false,
+            "article": "Anexa nr. 1"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 143,
+        "removed": 34,
+        "same": 0.28
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "ebd91cd82b9bb21a",
+        "b": "0b0b56f741b3d325",
+        "findings": "54728487352af961",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-08T10:03:37.180Z"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "plx-788-2026",
+  "billId": "PL-x 788/2026",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-08T10:51:06.869Z",
+  "inputHash": "3ec74f28674d",
+  "riskScore": 1.7,
+  "input": {
+    "textChars": 2092,
+    "memoChars": 10580,
+    "baseline": "missing"
+  },
+  "summary": "O lege de rutină, cu impact bugetar mic, dar afectată de erori de redactare și necorelări tehnice ușor de reparat.",
+  "good": [
+    {
+      "text": "Aprobă plata cotizației pe 2026 (6.354 euro) și a restanței pe 2025 (381 euro) la Curtea Permanentă de Arbitraj de la Haga, o sumă mică ce menține respectarea obligațiilor internaționale ale României.",
+      "article": "art. 1 alin. (1) și art. 2",
+      "quote": "Se aprobă cuantumul și plata cotizației anuale pentru anul 2026 datorate de Ministerul Justiției la Curtea Permanentă de Arbitraj de la Haga, reprezentând echivalentul în lei al sumei de 6.354 de euro.",
+      "weight": 2
+    },
+    {
+      "text": "Simplifică actualizările viitoare ale cotizației, permițând aprobarea prin hotărâre de Guvern pe baza raportului financiar al Curții, fără o nouă lege prin Parlament în fiecare an.",
+      "article": "art. 1 alin. (2)",
+      "quote": "se actualizează anual în funcție de cuantumul stabilit prin raportul financiar al Curții Permanente de Arbitraj de la Haga, adoptat de Consiliul Administrativ al organizației, caz în care cuantumul și plata cotizației se aprobă prin hotărâre a Guvernului.",
+      "weight": 2
+    },
+    {
+      "text": "Stabilește o regulă clară și verificabilă de calcul al sumei în lei, la cursul oficial al BNR din ziua efectuării plății, eliminând diferențele arbitrare de curs.",
+      "article": "art. 3",
+      "quote": "Echivalentul în lei al sumelor prevăzute la art. 1 și art. 2 se calculează pe baza cursului oficial de schimb euro/leu al Băncii Naționale a României, valabil la data efectuării plății.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Leagă finanțarea strict de bugetul pe anul 2026, deși art. 1 prevede actualizări anuale; dacă legea întârzie în 2027 sau pentru anii următori, lipsește temeiul de plată din bugetul anului respectiv.",
+      "article": "art. 4",
+      "quote": "se asigură de la bugetul de stat, din bugetul apranul 2026 Ministerului Justiției.",
+      "weight": 2
+    },
+    {
+      "text": "Fixează suma de 6.354 euro prin lege în anexa OG nr. 41/1994, dar mută viitoarele modificări la hotărâre de Guvern; fără o regulă de corelare, o HG nu poate schimba o anexă cu putere de lege.",
+      "article": "art. 1 alin. (2) și art. 5",
+      "quote": "caz în care cuantumul și plata cotizației se aprobă prin hotărâre a Guvernului.",
+      "weight": 2
+    },
+    {
+      "text": "Expunerea de motive lasă necompletate tabelul de impact financiar și fișa financiară, deși cotizația crește de la 5.770 la 6.354 euro și se adaugă restanța de 381 euro.",
+      "article": "expunerea de motive, secț. 4",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Art. 4 conține cuvinte lipsă și trunchiate («precum restante», «din bugetul apranul 2026»), greșeli de redactare care afectează claritatea normei și trebuie corectate înainte de adoptare.",
+      "article": "art. 4",
+      "quote": "Contravaloarea în lei a cotizației prevăzute la art. 1, precum restante prevăzute la art. 2 se asigură de la bugetul de stat, din bugetul apranul 2026 Ministerului Justiției.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectarea erorilor din art. 4 și raportarea finanțării la bugetul anului în care se face plata, plus corelarea anexei OG nr. 41/1994 cu actualizările anuale prin hotărâre de Guvern.",
+    "removes": [
+      0,
+      1,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 0.5
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

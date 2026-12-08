@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { register } from 'node:module';
 import { openStore } from './store.mjs';
 import { aknWorkUri, aknEid, aknRef } from './akn.mjs';
-import { parseDocument, isRepealedText } from './doc.mjs';
+import { parseDocument, isRepealedText, checkUnitPath } from './doc.mjs';
 import { buildActIndex, extractReferences } from './resolver.mjs';
 import {
   loadBillMetadata,
@@ -72,6 +72,9 @@ function createEidRegistry() {
   };
 }
 
+const EXTERNAL_LAW_AFTER_REF_RE =
+  /^\s*(?:din|al|ale|a|ai)\s+(?:Lege|Ordonan|Hot[ăa]r|Codul|Regulament|Directiv|Decizi|Ordinul|O\.?U\.?G\.?|O\.?G\.?|H\.?G\.?)/iu;
+
 /** Extrage intervale de amendă contravențională („amendă de la X lei la Y lei”) dintr-un text românesc. */
 export function extractSanctionsFromText(text, unitEid) {
   const out = [];
@@ -82,15 +85,148 @@ export function extractSanctionsFromText(text, unitEid) {
     const minLei = Number(m[1].replace(/\./g, ''));
     const maxLei = Number(m[2].replace(/\./g, ''));
     if (!Number.isFinite(minLei) || !Number.isFinite(maxLei)) continue;
-    // Căutăm o referință internă imediat precedentă („prevăzută la art. X ...”)
-    const before = s.slice(Math.max(0, m.index - 180), m.index);
-    const refs = findRefs(before).flatMap((r) => refIds(r));
+    // Căutăm o referință internă imediat precedentă („prevăzută la art. X ...”) care NU trimite la un act extern
+    const winStart = Math.max(0, m.index - 220);
+    const before = s.slice(winStart, m.index);
+    const found = findRefs(before);
+    let obligationRef = null;
+    for (let i = found.length - 1; i >= 0; i--) {
+      const r = found[i];
+      const afterRef = before.slice(r.end, r.end + 60);
+      if (EXTERNAL_LAW_AFTER_REF_RE.test(afterRef)) continue;
+      const ids = refIds(r).filter((id) => id.startsWith('art-'));
+      if (ids.length) {
+        obligationRef = ids.at(-1);
+        break;
+      }
+    }
     out.push({
       unitEid,
       minLei,
       maxLei,
       currency: 'RON',
-      obligationRef: refs.at(-1) ?? null,
+      obligationRef,
+      snippet: s.slice(Math.max(0, m.index - 140), Math.min(s.length, m.index + m[0].length + 60)).replace(/\s+/g, ' ').trim(),
+    });
+  }
+  return out;
+}
+
+const RO_NUM_WORDS = {
+  un: 1,
+  unu: 1,
+  una: 1,
+  o: 1,
+  doi: 2,
+  doua: 2,
+  'două': 2,
+  trei: 3,
+  patru: 4,
+  cinci: 5,
+  sase: 6,
+  'șase': 6,
+  sapte: 7,
+  'șapte': 7,
+  opt: 8,
+  noua: 9,
+  'nouă': 9,
+  zece: 10,
+};
+
+function parseRoSmallInt(raw) {
+  const s = String(raw ?? '').toLowerCase().trim();
+  if (/^\d+$/.test(s)) return Number(s);
+  return RO_NUM_WORDS[s] ?? NaN;
+}
+
+function durationToMonths(val, unitRaw) {
+  const u = String(unitRaw ?? '').toLowerCase();
+  if (u.startsWith('an')) return val * 12;
+  if (u.startsWith('lun')) return val;
+  return NaN;
+}
+
+/** Extrage pedepse penale privative de libertate („închisoare de la X [luni|ani] la Y [luni|ani]”) în luni canonice. */
+export function extractCriminalPenaltiesFromText(text, unitEid) {
+  const out = [];
+  const s = String(text ?? '');
+  const NUM = '(?:\\d{1,2}|unu|un|una|o|doi|dou[ăa]|trei|patru|cinci|[șs]ase|[șs]apte|opt|nou[ăa]|zece)';
+  const UNIT = '(?:ani|an|luni|lun[ăa])';
+  const RE = new RegExp(
+    `[îi]nchisoare(?:a)?\\s+de\\s+la\\s+(${NUM})(?:\\s+(${UNIT}))?(?:\\s+[șs]i\\s+(${NUM})\\s+(luni|lun[ăa]))?\\s+(?:la|p[âa]n[ăa]\\s+la)\\s+(${NUM})\\s+(${UNIT})(?:\\s+[șs]i\\s+(${NUM})\\s+(luni|lun[ăa]))?`,
+    'giu',
+  );
+  for (const m of s.matchAll(RE)) {
+    const v1 = parseRoSmallInt(m[1]);
+    const v2 = parseRoSmallInt(m[5]);
+    if (!Number.isFinite(v1) || !Number.isFinite(v2)) continue;
+    const u2 = m[6];
+    const u1 = m[2] || u2;
+    let minMonths = durationToMonths(v1, u1);
+    let maxMonths = durationToMonths(v2, u2);
+    if (m[3]) minMonths += parseRoSmallInt(m[3]) || 0;
+    if (m[7]) maxMonths += parseRoSmallInt(m[7]) || 0;
+    if (!Number.isFinite(minMonths) || !Number.isFinite(maxMonths)) continue;
+    const after = s.slice(m.index + m[0].length, m.index + m[0].length + 40);
+    const hasFineAlternative = /sau\s+cu\s+amend[ăa]/iu.test(after);
+    out.push({
+      unitEid,
+      minMonths,
+      maxMonths,
+      hasFineAlternative,
+      raw: m[0].replace(/\s+/g, ' ').trim(),
+    });
+  }
+  return out;
+}
+
+/** Extrage mandate de legislație secundară cu termen („în termen de N zile, Guvernul/ministrul aprobă normele metodologice/HG/ordin”). */
+export function extractMandatesFromText(text, unitEid) {
+  const out = [];
+  const s = String(text ?? '');
+  const SENT_RE = /[^.!?\n]+[.!?\n]?/g;
+  const DEADLINE_RE =
+    /[îi]n\s+termen\s+de\s+(?:cel\s+mult\s+|maximum\s+)?(\d{1,3})\s+(?:de\s+)?(zile\s+lucr[ăa]toare|zile\s+calendaristice|zile|luni|ani)(?![\p{L}\p{N}])/iu;
+  const INSTRUMENT_RE =
+    /(norme(?:le)?\s+metodologice|hot[ăa]r[âa]re(?:a)?\s+a\s+guvernului|ordin(?:ul)?\s+(?:comun\s+)?al\s+ministr|regulament(?:ul)?\s+de\s+aplicare)/iu;
+  const VERB_RE =
+    /(?:aprob[ăa]|va\s+aproba|emite|va\s+emite|adopt[ăa]|va\s+adopta|elaboreaz[ăa]|va\s+elabora|actualizeaz[ăa]|va\s+actualiza|modific[ăa]|va\s+modifica)/iu;
+
+  for (const sm of s.matchAll(SENT_RE)) {
+    const sent = sm[0].trim();
+    if (sent.length < 35 || sent.length > 900) continue;
+    const dm = DEADLINE_RE.exec(sent);
+    if (!dm) continue;
+    const im = INSTRUMENT_RE.exec(sent);
+    if (!im) continue;
+    if (!VERB_RE.test(sent)) continue;
+
+    const amount = Number(dm[1]);
+    if (!Number.isFinite(amount) || amount <= 0) continue;
+    const rawUnit = dm[2].toLowerCase().replace(/\s+/g, '_');
+    const days = rawUnit.startsWith('an') ? amount * 365 : rawUnit.startsWith('lun') ? amount * 30 : amount;
+    const instLow = im[1].toLowerCase();
+    const instrument = instLow.includes('norme')
+      ? 'norme_metodologice'
+      : instLow.includes('hot')
+        ? 'hg'
+        : instLow.includes('ordin')
+          ? 'ordin_ministru'
+          : 'regulament';
+    const authority = /guvern/iu.test(sent)
+      ? 'guvern'
+      : /ministr/iu.test(sent)
+        ? 'ministru'
+        : 'autoritate';
+
+    out.push({
+      unitEid,
+      days,
+      amount,
+      unit: rawUnit,
+      authority,
+      instrument,
+      snippet: sent.replace(/\s+/g, ' ').slice(0, 260),
     });
   }
   return out;
@@ -198,8 +334,14 @@ function renderSubNode(node, parentPath, indent, ctx) {
   const statusAttr = repealed ? ' status="repealed"' : '';
 
   if (!repealed) {
-    ctx.sanctions.push(...extractSanctionsFromText(node.lines.join(' '), eid));
-    ctx.deadlines.push(...extractDeadlinesFromText(node.lines.join(' '), eid));
+    const joined = node.lines.join(' ');
+    for (const s of extractSanctionsFromText(joined, eid)) {
+      s.inAmendingUnit = Boolean(ctx.inAmendingUnit);
+      ctx.sanctions.push(s);
+    }
+    ctx.criminalPenalties.push(...extractCriminalPenaltiesFromText(joined, eid));
+    ctx.deadlines.push(...extractDeadlinesFromText(joined, eid));
+    ctx.mandates.push(...extractMandatesFromText(joined, eid));
   }
 
   const { numLabel, rest } = splitNumAndRest(node.kind, node.num, node.lines[0] ?? '');
@@ -250,12 +392,19 @@ function renderArticle(unit, pathPrefix, indent, ctx) {
   }
 
   const rootLines = p.root.lines.filter((x) => x && x.trim());
+  const inAmendingUnit = Boolean(p.isAmendingUnit || unit.roman);
   if (!p.repealed && rootLines.length > 0) {
-    ctx.sanctions.push(...extractSanctionsFromText(rootLines.join(' '), eid));
-    ctx.deadlines.push(...extractDeadlinesFromText(rootLines.join(' '), eid));
+    const joined = rootLines.join(' ');
+    for (const s of extractSanctionsFromText(joined, eid)) {
+      s.inAmendingUnit = inAmendingUnit;
+      ctx.sanctions.push(s);
+    }
+    ctx.criminalPenalties.push(...extractCriminalPenaltiesFromText(joined, eid));
+    ctx.deadlines.push(...extractDeadlinesFromText(joined, eid));
+    ctx.mandates.push(...extractMandatesFromText(joined, eid));
   }
 
-  const subCtx = { ...ctx, flattenNode: p.flattenNode };
+  const subCtx = { ...ctx, flattenNode: p.flattenNode, inAmendingUnit };
 
   if (p.root.children.length > 0) {
     if (rootLines.length > 0) {
@@ -312,18 +461,33 @@ export function actToAknXml(store, actIndex, actOrSlug, { includeRefs = true, da
   const allocEid = createEidRegistry();
   const refCounter = { n: 0 };
   const sanctions = [];
+  const criminalPenalties = [];
   const deadlines = [];
+  const mandates = [];
   const ctx = {
     allocEid,
     refCounter,
     sanctions,
+    criminalPenalties,
     deadlines,
+    mandates,
     actIndex: includeRefs ? actIndex : null,
     sourceAct: textAct,
   };
 
-  // Renderizăm corpul și anexele întâi ca să colectăm sancțiunile/termenele pentru `<proprietary>`
+  // Renderizăm corpul și anexele întâi ca să colectăm sancțiunile/pedepsele/termenele/mandatele pentru `<proprietary>`
   const bodyArticlesXml = parsed.mainUnits.map((u) => renderArticle(u, '', '      ', ctx));
+
+  // Verificăm determinist existența/starea obligației citate de fiecare sancțiune contravențională (în același act).
+  // Excludem articolele modificatoare (`isAmendingUnit` / `Art. I..LX`) care modifică alte legi, pentru a evita FP-uri pe norme de modificare.
+  for (const sc of sanctions) {
+    if (sc.obligationRef && !sc.inAmendingUnit) {
+      const chk = checkUnitPath(parsed, sc.obligationRef);
+      sc.obligationStatus = chk.status === 'ok' ? 'active' : chk.status; // 'active' | 'repealed' | 'missing' | 'ambiguous'
+    } else {
+      sc.obligationStatus = null;
+    }
+  }
 
   const attachmentsXml = [];
   for (let i = 0; i < parsed.annexes.length; i++) {
@@ -425,10 +589,17 @@ export function actToAknXml(store, actIndex, actOrSlug, { includeRefs = true, da
     `        <sl:corpusMeta slug="${xmlEscape(rawAct.slug)}" status="${xmlEscape(rawAct.status || 'necunoscut')}" docSource="${xmlEscape(latest.source)}" integrated="${xmlEscape(latest.version?.integrated || 'none')}" validFrom="${xmlEscape(exprDate)}" articles="${parsed.mainUnits.length}" annexes="${parsed.annexes.length}" inlineRefs="${refCounter.n}"/>`,
     ...sanctions.slice(0, 200).map(
       (s) =>
-        `        <sl:sanction unitEid="${xmlEscape(s.unitEid)}" minLei="${s.minLei}" maxLei="${s.maxLei}" currency="${s.currency}"${s.obligationRef ? ` obligationRef="${xmlEscape(aknEid(s.obligationRef) ?? s.obligationRef)}"` : ''}/>`,
+        `        <sl:sanction unitEid="${xmlEscape(s.unitEid)}" minLei="${s.minLei}" maxLei="${s.maxLei}" currency="${s.currency}"${s.obligationRef ? ` obligationRef="${xmlEscape(aknEid(s.obligationRef) ?? s.obligationRef)}" obligationStatus="${xmlEscape(s.obligationStatus || 'unknown')}"` : ''}/>`,
+    ),
+    ...criminalPenalties.slice(0, 200).map(
+      (c) =>
+        `        <sl:criminalPenalty unitEid="${xmlEscape(c.unitEid)}" minMonths="${c.minMonths}" maxMonths="${c.maxMonths}" fineAlternative="${c.hasFineAlternative ? 'true' : 'false'}"/>`,
     ),
     ...deadlines.slice(0, 200).map(
       (d) => `        <sl:deadline unitEid="${xmlEscape(d.unitEid)}" amount="${d.amount}" unit="${xmlEscape(d.unit)}"/>`,
+    ),
+    ...mandates.slice(0, 100).map(
+      (m) => `        <sl:mandate unitEid="${xmlEscape(m.unitEid)}" days="${m.days}" authority="${xmlEscape(m.authority)}" instrument="${xmlEscape(m.instrument)}"/>`,
     ),
     `      </proprietary>`,
     `    </meta>`,
@@ -451,13 +622,21 @@ export function actToAknXml(store, actIndex, actOrSlug, { includeRefs = true, da
     xml,
     workUri,
     expressionUri,
+    extracted: {
+      sanctions,
+      criminalPenalties,
+      deadlines,
+      mandates,
+    },
     stats: {
       slug: rawAct.slug,
       articles: parsed.mainUnits.length,
       annexes: parsed.annexes.length,
       inline_refs: refCounter.n,
       sanctions_extracted: sanctions.length,
+      criminal_penalties_extracted: criminalPenalties.length,
       deadlines_extracted: deadlines.length,
+      mandates_extracted: mandates.length,
       bytes: Buffer.byteLength(xml, 'utf8'),
     },
   };
@@ -763,8 +942,12 @@ export function runAknExport({
     'oug-124-2021',
     'oug-57-2019',
     'lege-143-2000',
+    'lege-198-2023',
     'lege-544-2001',
     'lege-349-2002',
+    'lege-18-1991',
+    'lege-243-2024',
+    'oug-195-2002',
   ],
   billSlugs = [
     'plx-138-2026',
@@ -871,7 +1054,184 @@ export function runAknExport({
   }
 }
 
+/**
+ * Exportă și validează OASIS Akoma Ntoso 3.0 XML pentru TOATE actele active deduplicate (`status = 'in_vigoare'`,
+ * neabrogate) din corpus (~1.044 acte), extrăgând toate amenzile, pedepsele penale, termenele și mandatele de norme
+ * metodologice în `out/akn/whole-corpus-semantics.json` (baza directă pentru Lean 4 whole-corpus).
+ */
+export function runWholeCorpusAknExport({
+  acteDir = DEFAULT_ACTE_DIR,
+  outDir = DEFAULT_OUT_DIR,
+  writeXmlFiles = true,
+  includeRefs = false,
+  dataDate = '2026-12-09',
+} = {}) {
+  const t0 = Date.now();
+  const store = openStore(acteDir);
+  try {
+    const actIndex = buildActIndex(store.meta);
+    const corpusDir = path.join(outDir, 'corpus');
+    if (writeXmlFiles) fs.mkdirSync(corpusDir, { recursive: true });
+
+    const allRows = store.meta.prepare('SELECT id FROM acts ORDER BY id').all();
+    const seen = new Set();
+    const targetActs = [];
+    for (const row of allRows) {
+      const act = actIndex.getAct(row.id);
+      if (!act || act.status !== 'in_vigoare') continue;
+      const textAct = actIndex.textTargetOf(act);
+      if (!textAct || seen.has(textAct.id)) continue;
+      const eff = actIndex.effectiveStatusOf(act);
+      if (eff?.status === 'abrogat') continue;
+      seen.add(textAct.id);
+      targetActs.push(act);
+    }
+
+    const summary = {
+      generated_at: new Date().toISOString(),
+      schema: AKN_NS,
+      acts_scanned: 0,
+      acts_xml_valid: 0,
+      acts_xml_failed: 0,
+      acts_without_text: 0,
+      total_articles: 0,
+      total_annexes: 0,
+      total_bytes: 0,
+      total_sanctions: 0,
+      total_criminal_penalties: 0,
+      total_deadlines: 0,
+      total_mandates: 0,
+      sanctions_with_obligation_ref: 0,
+      sanctions_obligation_active: 0,
+      sanctions_obligation_repealed: 0,
+      sanctions_obligation_missing: 0,
+      sanction_anomalies: [],
+      criminal_penalty_anomalies: [],
+      mandates_by_instrument: {},
+      mandates_by_authority: {},
+      top_acts_by_sanctions: [],
+      top_acts_by_criminal_penalties: [],
+      // Compact tabular arrays for Lean 4 codegen (toate actele cu sancțiuni/pedepse)
+      sanctions_ledger: [],
+      criminal_penalties_ledger: [],
+      mandates_sample: [],
+    };
+
+    const actSanctionCounts = [];
+    const actCriminalCounts = [];
+
+    for (const act of targetActs) {
+      let res;
+      try {
+        res = actToAknXml(store, actIndex, act, { includeRefs, dataDate });
+      } catch {
+        summary.acts_without_text++;
+        continue;
+      }
+      const val = validateAknXml(res.xml);
+      summary.acts_scanned++;
+      if (val.valid) summary.acts_xml_valid++;
+      else summary.acts_xml_failed++;
+      summary.total_articles += res.stats.articles;
+      summary.total_annexes += res.stats.annexes;
+      summary.total_bytes += res.stats.bytes;
+
+      if (writeXmlFiles) {
+        fs.writeFileSync(path.join(corpusDir, `${act.slug}.akn.xml`), res.xml, 'utf8');
+      }
+
+      const { sanctions, criminalPenalties, deadlines, mandates } = res.extracted;
+      summary.total_sanctions += sanctions.length;
+      summary.total_criminal_penalties += criminalPenalties.length;
+      summary.total_deadlines += deadlines.length;
+      summary.total_mandates += mandates.length;
+
+      if (sanctions.length) actSanctionCounts.push({ slug: act.slug, cite: act.cite, count: sanctions.length });
+      if (criminalPenalties.length) actCriminalCounts.push({ slug: act.slug, cite: act.cite, count: criminalPenalties.length });
+
+      for (const s of sanctions) {
+        if (s.obligationRef) {
+          summary.sanctions_with_obligation_ref++;
+          if (s.obligationStatus === 'active') summary.sanctions_obligation_active++;
+          else if (s.obligationStatus === 'repealed') summary.sanctions_obligation_repealed++;
+          else if (s.obligationStatus === 'missing') summary.sanctions_obligation_missing++;
+        }
+        const inverted = s.minLei === 0 || s.minLei > s.maxLei;
+        const deadObl = s.obligationStatus === 'repealed' || s.obligationStatus === 'missing';
+        if (inverted || deadObl) {
+          summary.sanction_anomalies.push({
+            slug: act.slug,
+            cite: act.cite,
+            unitEid: s.unitEid,
+            minLei: s.minLei,
+            maxLei: s.maxLei,
+            obligationRef: s.obligationRef,
+            obligationStatus: s.obligationStatus,
+            anomalyKind: inverted ? 'invalid_fine_bounds' : `obligation_${s.obligationStatus}`,
+            snippet: s.snippet,
+          });
+        }
+        summary.sanctions_ledger.push({
+          slug: act.slug,
+          unitEid: s.unitEid,
+          minLei: s.minLei,
+          maxLei: s.maxLei,
+          obligationRef: s.obligationRef,
+          obligationStatus: s.obligationStatus,
+        });
+      }
+
+      for (const c of criminalPenalties) {
+        if (c.minMonths === 0 || c.minMonths > c.maxMonths) {
+          summary.criminal_penalty_anomalies.push({
+            slug: act.slug,
+            cite: act.cite,
+            unitEid: c.unitEid,
+            minMonths: c.minMonths,
+            maxMonths: c.maxMonths,
+            raw: c.raw,
+          });
+        }
+        summary.criminal_penalties_ledger.push({
+          slug: act.slug,
+          unitEid: c.unitEid,
+          minMonths: c.minMonths,
+          maxMonths: c.maxMonths,
+          fineAlt: c.hasFineAlternative,
+        });
+      }
+
+      for (const m of mandates) {
+        summary.mandates_by_instrument[m.instrument] = (summary.mandates_by_instrument[m.instrument] ?? 0) + 1;
+        summary.mandates_by_authority[m.authority] = (summary.mandates_by_authority[m.authority] ?? 0) + 1;
+        if (summary.mandates_sample.length < 150) {
+          summary.mandates_sample.push({
+            slug: act.slug,
+            cite: act.cite,
+            unitEid: m.unitEid,
+            days: m.days,
+            authority: m.authority,
+            instrument: m.instrument,
+            snippet: m.snippet,
+          });
+        }
+      }
+    }
+
+    summary.top_acts_by_sanctions = actSanctionCounts.sort((a, b) => b.count - a.count).slice(0, 20);
+    summary.top_acts_by_criminal_penalties = actCriminalCounts.sort((a, b) => b.count - a.count).slice(0, 20);
+    summary.runtime_ms = Date.now() - t0;
+
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'whole-corpus-semantics.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+    return summary;
+  } finally {
+    store.close();
+  }
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const allActive = process.argv.includes('--all-active');
   const m = runAknExport();
   console.log(
     `[akn-xml] Exportat și validat ${m.totals.exported_acts} acte + ${m.totals.exported_bills} proiecte în ${(m.runtime_ms / 1000).toFixed(2)}s ` +
@@ -882,5 +1242,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   for (const b of m.bills) {
     console.log(`  BILL ${b.slug.padEnd(28)} valid=${b.valid} arts=${String(b.articles).padStart(4)} mods=${String(b.active_modifications).padStart(3)} refs=${String(b.inline_refs).padStart(4)} (${(b.bytes / 1024).toFixed(0)} KB)`);
+  }
+  if (allActive) {
+    const wc = runWholeCorpusAknExport();
+    console.log(
+      `[akn-xml --all-active] Exportat și validat ${wc.acts_scanned} acte active (${wc.acts_xml_valid} XML OK, ${wc.acts_xml_failed} erori, ${(wc.total_bytes / 1024 / 1024).toFixed(1)} MB) în ${(wc.runtime_ms / 1000).toFixed(2)}s -> ` +
+        `${wc.total_articles} articole, ${wc.total_sanctions} amenzi, ${wc.total_criminal_penalties} pedepse penale, ${wc.total_deadlines} termene, ${wc.total_mandates} mandate norme, ${wc.sanction_anomalies.length} anomalii sancțiuni, ${wc.criminal_penalty_anomalies.length} anomalii penale.`,
+    );
   }
 }

@@ -10,7 +10,9 @@ import {
   billToAknXml,
   validateAknXml,
   extractSanctionsFromText,
+  extractCriminalPenaltiesFromText,
   extractDeadlinesFromText,
+  extractMandatesFromText,
   AKN_NS,
 } from './akn-xml.mjs';
 
@@ -86,5 +88,34 @@ describe('Akoma Ntoso 3.0 XML generator & validator', () => {
     assert.equal(d.length, 1);
     assert.equal(d[0].amount, 15);
     assert.equal(d[0].unit, 'zile');
+  });
+
+  it('extracts criminal penalties in canonical months and delegated-legislation mandates', () => {
+    const c1 = extractCriminalPenaltiesFromText(
+      'Fapta se pedepsește cu închisoare de la 6 luni la 3 ani sau cu amendă.',
+      'art_4__para_1',
+    );
+    assert.equal(c1.length, 1);
+    assert.equal(c1[0].minMonths, 6);
+    assert.equal(c1[0].maxMonths, 36);
+    assert.equal(c1[0].hasFineAlternative, true);
+
+    const c2 = extractCriminalPenaltiesFromText(
+      'Se pedepsește cu închisoarea de la unu la 5 ani și interzicerea unor drepturi.',
+      'art_8',
+    );
+    assert.equal(c2.length, 1);
+    assert.equal(c2[0].minMonths, 12);
+    assert.equal(c2[0].maxMonths, 60);
+    assert.equal(c2[0].hasFineAlternative, false);
+
+    const m = extractMandatesFromText(
+      'În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Guvernul aprobă normele metodologice prin hotărâre.',
+      'art_ii',
+    );
+    assert.equal(m.length, 1);
+    assert.equal(m[0].days, 60);
+    assert.equal(m[0].authority, 'guvern');
+    assert.equal(m[0].instrument, 'norme_metodologice');
   });
 });

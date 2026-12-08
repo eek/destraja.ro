@@ -1,0 +1,129 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { openStore } from './store.mjs';
+import { buildActIndex, findActMentions, extractReferences } from './resolver.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ACTE_DIR = path.join(ROOT, '.cache/acte');
+
+test('buildActIndex resolves numbers (including thousands dots), detects ambiguity, and links code wrappers', () => {
+  const store = openStore(ACTE_DIR);
+  try {
+    const idx = buildActIndex(store.meta);
+
+    // Legea 227/2015 -> wrapper for cod-fiscal-2015
+    const r227 = idx.lookupNumber('lege', '227', 2015);
+    assert.equal(r227.status, 'resolved');
+    assert.equal(r227.act.slug, 'lege-227-2015');
+    assert.equal(idx.textTargetOf(r227.act).slug, 'cod-fiscal-2015');
+
+    // Legea 134/2010 -> wrapper for cod-de-procedura-civila-2010 (even though code_of is NULL in meta.sqlite)
+    const r134 = idx.lookupNumber('lege', '134', 2010);
+    assert.equal(r134.status, 'resolved');
+    assert.equal(idx.textTargetOf(r134.act).slug, 'cod-de-procedura-civila-2010');
+
+    // Thousands dot in act number: HG 1.265/2010
+    const r1265 = idx.lookupNumber('hg', '1.265', 2010);
+    assert.equal(r1265.status, 'resolved');
+    assert.equal(r1265.act.slug, 'hg-1265-2010');
+
+    // Known ambiguity in meta.sqlite: HG 291/1992 (two acts)
+    const rAmb = idx.lookupNumber('hg', '291', 1992);
+    assert.equal(rAmb.status, 'ambiguous');
+  } finally {
+    store.close();
+  }
+});
+
+test('findActMentions absorbs code titles after explicit acts and skips approval tails & EU acts', () => {
+  const store = openStore(ACTE_DIR);
+  try {
+    const idx = buildActIndex(store.meta);
+
+    // „Legea nr. 571/2003 privind Codul fiscal” must NOT also emit cod-fiscal-2015!
+    const m1 = findActMentions('În condițiile art. 10 din Legea nr. 571/2003 privind Codul fiscal.', idx);
+    assert.equal(m1.length, 1);
+    assert.equal(m1[0].act.slug, 'lege-571-2003');
+
+    // Approval tail: OUG nr. 34/2006, aprobată cu modificări și completări prin Legea nr. 337/2006
+    const m2 = findActMentions(
+      'Potrivit Ordonanței de urgență a Guvernului nr. 34/2006, aprobată cu modificări și completări prin Legea nr. 337/2006.',
+      idx,
+    );
+    assert.equal(m2[0].act.slug, 'oug-34-2006');
+    assert.equal(m2[0].isHistoryTail, false);
+    assert.equal(m2[1].act.slug, 'lege-337-2006');
+    assert.equal(m2[1].isHistoryTail, true);
+
+    // EU Regulation & Codul vamal al Uniunii are marked `other`
+    const m3 = findActMentions('Conform art. 6 din Regulamentul (UE) 2016/679 și art. 5 din Codul vamal al Uniunii.', idx);
+    assert.ok(m3.every((m) => m.status === 'other'));
+
+    // Thousands dot HG citation
+    const m4 = findActMentions('Conform Hotărârii Guvernului nr. 1.391/2006.', idx);
+    assert.equal(m4.length, 1);
+    assert.equal(m4[0].act.slug, 'hg-1391-2006');
+  } finally {
+    store.close();
+  }
+});
+
+test('extractReferences handles external, internal, same-act backref, no-guessing, and non-normative contexts', () => {
+  const store = openStore(ACTE_DIR);
+  try {
+    const idx = buildActIndex(store.meta);
+    const src = idx.bySlug.get('lege-95-2006');
+
+    // External unit ref + list
+    const e1 = extractReferences('Potrivit art. 47 și art. 54 alin. (3) lit. b) din Legea nr. 227/2015 privind Codul fiscal.', idx, src);
+    assert.equal(e1.refs.length, 2);
+    assert.equal(e1.refs[0].targetAct.slug, 'lege-227-2015');
+    assert.deepEqual(e1.refs[0].unitIds, ['art-47']);
+    assert.deepEqual(e1.refs[1].unitIds, ['art-54/alin-3/lit-b']);
+    assert.equal(e1.refs[0].context, 'active');
+
+    // Explicit self reference („din prezenta lege”)
+    const e2 = extractReferences('În condițiile art. 28 din prezenta lege, se aplică sancțiuni.', idx, src);
+    assert.equal(e2.refs.length, 1);
+    assert.equal(e2.refs[0].kind, 'internal');
+    assert.equal(e2.refs[0].via, 'explicit_self');
+    assert.deepEqual(e2.refs[0].unitIds, ['art-28']);
+
+    // Bare internal reference (no external act in sentence)
+    const e3 = extractReferences('Sancțiunea prevăzută la art. 19 alin. (2) se aplică imediat.', idx, src);
+    assert.equal(e3.refs.length, 1);
+    assert.equal(e3.refs[0].kind, 'internal');
+    assert.equal(e3.refs[0].via, 'bare_internal');
+
+    // Ambiguous bare ref after an external act in the same sentence -> must NOT guess!
+    const e4 = extractReferences('În aplicarea Legii nr. 227/2015, prevederile art. 28 se aplică corespunzător.', idx, src);
+    assert.equal(e4.refs.filter((r) => r.unitIds).length, 0);
+    assert.equal(e4.stats.ambiguousUnitRefs, 1);
+
+    // Same-act back-reference (`din același act normativ`)
+    const e5 = extractReferences('Potrivit art. 10 din Legea nr. 227/2015 și art. 12 din același act normativ.', idx, src);
+    assert.equal(e5.refs.length, 2);
+    assert.equal(e5.refs[1].targetAct.slug, 'lege-227-2015');
+    assert.equal(e5.refs[1].via, 'same_act_backref');
+
+    // Repeal clause is classified non-normative (`repeal_clause`), not `active`
+    const e6 = extractReferences('La data intrării în vigoare a prezentei legi se abrogă Legea nr. 571/2003.', idx, src);
+    assert.equal(e6.refs[0].context, 'repeal_clause');
+
+    // Redirect clause itself is classified `redirect_clause`
+    const e7 = extractReferences(
+      'Trimiterile din alte acte normative la Legea nr. 571/2003 se consideră a fi făcute la prezentul cod.',
+      idx,
+      src,
+    );
+    assert.equal(e7.refs[0].context, 'redirect_clause');
+
+    // Historical grandfathering clause is classified `historical_ack`
+    const e8 = extractReferences('Drepturile stabilite în baza Legii nr. 19/2000 rămân valabile.', idx, src);
+    assert.equal(e8.refs[0].context, 'historical_ack');
+  } finally {
+    store.close();
+  }
+});

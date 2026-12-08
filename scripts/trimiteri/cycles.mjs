@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Detector determinist de referințe circulare și definiții circulare în legislația românească (`confirmed_in_force`).
-// Inspirată de analiza Lexifina pe legislația federală SUA („Loan Period 3”), fără LLM (0 tokene):
+// Detector determinist de auto-referințe explicite și cicluri structurale în graful de trimiteri.
+// Scanează actele cu `status = 'in_vigoare'` în indexul intern (`1.044` acte deduplicate: forme consolidate/modificări),
+// fără LLM (0 tokene). Definițiile lexicale (ex. Codul vamal art. 4 pct. 17 din Codul Vamal al UE,
+// Legea nr. 161/2003 art. 35 din Convenția de la Budapesta) NU sunt semnalate ca erori — sunt formulări uzuale.
 //   C1. `self_reference`          — o unitate (art., alin., pct. sau lit.) se citează EXPLICIT după propriul
 //                                   număr/literă (ex. Legea nr. 265/2022 art. 90 -> „prevăzute la art. 90”;
 //                                   OUG nr. 124/2021 art. 31 alin. (12) -> „Prevederile alin. (12)”).
-//   C2. `lexical_definition_cycle` / `lexical_self_definition` / `definition_cycle`
-//                                 — definiții circulare lexicale (Termen A definit prin Termen A, ex. Codul vamal
-//                                   „supraveghere vamală”, sau A <-> B, ex. Legea nr. 161/2003 „sistem informatic”
-//                                   <-> „program informatic”) și cicluri structurale în graful definițiilor.
+//   C2. `definition_cycle`        — cicluri structurale (prin trimiteri explicite la articole/alineate) în
+//                                   graful definițiilor.
 //   C3. `mutual_delegation_cycle` — ciclu scurt (lungime 2–3) între articole/acte distincte în care fiecare
-//                                   normă deleagă expres la cealaltă.
+//                                   normă trimite expres la cealaltă (legături structurale reciproce, nu erori în sine).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -51,10 +51,6 @@ const AMENDING_CLAUSE_RE =
 const EDITORIAL_LINE_RE =
   /(?:^\*{1,5}\)?\s*(?:Prezenta\s+lege\s+transpune|Art\.|Republicat|A\s+se\s+vedea)|\b(?:[îi]ncetat\s+efectele\s+juridice|a\s+revenit\s+la\s+forma|a\s+fost\s+(?:modificat|abrogat|introdus|eliminat)[ăaei]?\s+(?:de|prin)\b|DECIZIA\s+CUR[ȚŢ]II\s+CONSTITU[ȚŢ]IONALE|MONITORUL\s+OFICIAL)|^\s*Lit(?:er[aă]|\.)\s+[a-z]\)\s+(?:a|din)\s+alin)/iu;
 const UNPARSED_ART_SUFFIX_RE = /^Articolul\s+\d+(?:\^\d+)?[a-z]\b/iu;
-
-// Excluderi pentru definițiile lexicale auto-referențiale (delegări externe, formule matematice, titluri UE)
-const LEX_EXTERNAL_DEF_RE =
-  /\b(?:astfel\s+cum\s+(?:este|sunt)\s+definit|definit[ăaei]?\s+(?:conform|potrivit|la|în)|[îi]n\s+sensul\s+defini[țţ]iei\s+prev[ăa]zute|conform\s+formulei\s*:|denumit[ăae]?\s+[îi]n\s+continuare|se\s+consider[ăa]\s+c[ăa]\s+exist[ăa]|Comunicarea\s+Comisiei|Regulament(?:ul|ului)\s*\(|Directiv[aei]\s+\d)/iu;
 
 /** Extrage termenul definit dintr-o unitate de definiție („12. domiciliu fiscal - locul...” -> „domiciliu fiscal”). */
 export function extractDefinedTerm(cleanText) {
@@ -207,18 +203,33 @@ export function extractNodeEdges(node, act, actIndex) {
 
   const isCoordinatedAfterOtherArt = (start) =>
     otherArtRefEnds.some((end) => {
-      if (end > start || start - end > 45) return false;
+      if (end > start || start - end > 65) return false;
       const between = text.slice(end, start);
-      return /^[\s,.)]*(?:(?:lit\.?\s*[a-z]\)\s*,?\s*)?(?:precum\s+[șş]i|[șş]i|sau|ori))\s*$/iu.test(between);
+      return /^[\s,.)]*(?:(?:lit\.?\s*[a-z](?:\^\d+)?\)\s*,?\s*)?(?:precum\s+[șş]i|[șş]i|sau|ori|cu\s+excep[țţ]ia(?:\s+prevederilor)?|respectiv|inclusiv))\s*$/iu.test(
+        between,
+      );
     });
 
   const subSpans = [];
+  const otherAlinRefEnds = []; // capete de `alin. (M)` diferite de `curAlin`, ca `, cu excepția lit. b)` să nu sară pe alineatul curent
   const pushBare = (start, end, targetUnitId, raw, kind) => {
     const after = text.slice(end, Math.min(text.length, end + 50));
     const before = text.slice(Math.max(0, start - 55), start);
     if (FOLLOWED_BY_OTHER_SCOPE_RE.test(after)) return;
     if (PRECEDED_BY_OTHER_UNIT_RE.test(before)) return;
     if (isCoordinatedAfterOtherArt(start)) return;
+    if (
+      (kind === 'lit' || kind === 'pct') &&
+      otherAlinRefEnds.some((eEnd) => {
+        if (eEnd > start || start - eEnd > 55) return false;
+        const between = text.slice(eEnd, start);
+        return /^[\s,.)]*(?:(?:lit\.?\s*[a-z](?:\^\d+)?\)\s*,?\s*)?(?:cu\s+excep[țţ]ia(?:\s+prevederilor)?|[șş]i|sau|ori|respectiv|inclusiv))?\s*$/iu.test(
+          between,
+        );
+      })
+    ) {
+      return;
+    }
     // Sărim trimiterile care vin din nota de transpunere UE („* Prezenta lege transpune art. ...”)
     if (text.slice(0, start).includes('transpune')) return;
     const isRange = /^\s*[-–—]\s*(?:\(?\d|[a-z]\))/iu.test(after) || /[-–—]\s*$/u.test(before);
@@ -241,6 +252,9 @@ export function extractNodeEdges(node, act, actIndex) {
       raw,
       sentence: sent,
     });
+    if (kind === 'alin' && curAlin && targetUnitId.split('/')[1] !== curAlin) {
+      otherAlinRefEnds.push(end);
+    }
     subSpans.push([start, end]);
   };
 
@@ -286,63 +300,7 @@ export function extractNodeEdges(node, act, actIndex) {
   return edges;
 }
 
-// ─── 3. Detector lexical de definiții circulare (stil „Loan Period 3”) ───────────────────────────────────────────
-
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-/**
- * Caută definiții circulare lexicale în interiorul unui articol de definiții:
- *  - Auto-definiții: termenul multi-cuvânt `T` apare verbatim în prima clauză a propriului său `definiens`
- *    (ex. Codul vamal: `supraveghere vamală` -> „mărfurilor aflate sub supraveghere vamală”),
- *    excluzând definițiile de delegare către alt act/regulament UE, titlurile („privind <T>”) și formulele.
- *  - Definiții mutuale (2-cicluri): `T1` folosește verbatim `T2` și `T2` folosește verbatim `T1`
- *    (ex. Legea nr. 161/2003: `sistem informatic` <-> `program informatic`).
- */
-export function findLexicalDefinitionCycles(defNodes) {
-  const defs = defNodes
-    .filter((n) => n.isDef && n.definedTerm && n.definiens)
-    .map((n) => ({
-      node: n,
-      termRaw: n.definedTerm,
-      term: n.definedTerm.toLowerCase().trim(),
-      definiens: n.definiens.trim(),
-      firstClause: n.definiens.split(/[.;]\s+/)[0].toLowerCase().trim(),
-    }))
-    .filter((d) => d.term.length >= 10 && d.term.split(/\s+/).length >= 2);
-
-  const selfHits = [];
-  const pairHits = [];
-
-  for (const d of defs) {
-    if (LEX_EXTERNAL_DEF_RE.test(d.definiens)) continue;
-    if (d.firstClause.startsWith(d.term)) continue;
-    if (/privind\s+/.test(d.firstClause) && d.firstClause.indexOf(d.term) > d.firstClause.indexOf('privind ')) continue;
-    const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(d.term)}(?![\\p{L}\\p{N}])`, 'iu');
-    if (re.test(d.firstClause)) {
-      // Excludem reluările redundante de tip „contract bilateral - oricare contract bilateral privind...” la începutul frazei (primele 18 caractere)
-      const m = re.exec(d.firstClause);
-      if (m && m.index < 18 && /^(?:orice|oricare|un|o|acea|acel|toate|ansamblul|fie)\s+/iu.test(d.firstClause)) continue;
-      selfHits.push(d);
-    }
-  }
-
-  for (let i = 0; i < defs.length; i++) {
-    for (let j = i + 1; j < defs.length; j++) {
-      const a = defs[i];
-      const b = defs[j];
-      if (a.term.includes(b.term) || b.term.includes(a.term)) continue;
-      const reB = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(b.term)}(?![\\p{L}\\p{N}])`, 'iu');
-      const reA = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(a.term)}(?![\\p{L}\\p{N}])`, 'iu');
-      if (reB.test(a.firstClause) && reA.test(b.firstClause)) {
-        pairHits.push([a, b]);
-      }
-    }
-  }
-
-  return { selfHits, pairHits };
-}
-
-// ─── 4. Tarjan SCC + extragere cicluri elementare scurte (lungime 2..maxLen) ─────────────────────────────────────
+// ─── 3. Tarjan SCC + extragere cicluri elementare scurte (lungime 2..maxLen) ─────────────────────────────────────
 
 export function tarjanSCC(adj) {
   let index = 0;
@@ -447,7 +405,7 @@ export function findShortCycles(adj, maxLen = 3, maxPerScc = 50) {
   return cycles;
 }
 
-// ─── 5. Scanarea principală pe `confirmed_in_force` ──────────────────────────────────────────────────────────────
+// ─── 4. Scanarea principală pe actele cu `status = 'in_vigoare'` în indexul intern ───────────────────────────────
 
 export function runCycleScan({
   acteDir = DEFAULT_ACTE_DIR,
@@ -479,8 +437,6 @@ export function runCycleScan({
     const keyCounts = new Map();
     const allEdges = [];
     const actLookup = new Map();
-    const lexSelfCandidates = [];
-    const lexPairCandidates = [];
 
     let actsWithText = 0;
     let totalNodes = 0;
@@ -495,7 +451,6 @@ export function runCycleScan({
 
       for (const mu of parsed.mainUnits) {
         const nodes = flattenArticleNodes(mu);
-        const defNodesInArt = [];
         for (const n of nodes) {
           const key = `${act.id}:${n.unitPath}`;
           keyCounts.set(key, (keyCounts.get(key) ?? 0) + 1);
@@ -514,10 +469,7 @@ export function runCycleScan({
           };
           if (!nodeMeta.has(key)) nodeMeta.set(key, metaObj);
           totalNodes++;
-          if (n.isDef) {
-            defNodesCount++;
-            defNodesInArt.push({ ...n, key, metaObj });
-          }
+          if (n.isDef) defNodesCount++;
 
           const edges = extractNodeEdges(n, act, actIndex);
           for (const e of edges) {
@@ -534,11 +486,6 @@ export function runCycleScan({
               isDelegation,
             });
           }
-        }
-        if (defNodesInArt.length >= 2) {
-          const { selfHits, pairHits } = findLexicalDefinitionCycles(defNodesInArt);
-          for (const h of selfHits) lexSelfCandidates.push(h);
-          for (const pair of pairHits) lexPairCandidates.push(pair);
         }
       }
     }
@@ -600,53 +547,7 @@ export function runCycleScan({
       });
     }
 
-    // ─── C2a: Definiții circulare lexicale (mutual A <-> B și auto-definiții A -> A) ───
-    for (const [a, b] of lexPairCandidates) {
-      pushFinding(`C2L_pair:${a.node.key}:${a.term}|${b.node.key}:${b.term}`, {
-        check: 'lexical_definition_cycle',
-        cycle_length: 2,
-        cross_act: false,
-        is_definition: true,
-        nodes: [fmtNode(a.node.key, a.node.metaObj), fmtNode(b.node.key, b.node.metaObj)],
-        edges: [
-          {
-            from_unit: a.node.unitPath,
-            to_unit: b.node.unitPath,
-            via: 'defined_term',
-            raw: b.termRaw,
-            sentence: a.node.rawText.slice(0, 460),
-          },
-          {
-            from_unit: b.node.unitPath,
-            to_unit: a.node.unitPath,
-            via: 'defined_term',
-            raw: a.termRaw,
-            sentence: b.node.rawText.slice(0, 460),
-          },
-        ],
-      });
-    }
-
-    for (const h of lexSelfCandidates) {
-      pushFinding(`C2L_self:${h.node.key}:${h.term}`, {
-        check: 'lexical_self_definition',
-        cycle_length: 1,
-        cross_act: false,
-        is_definition: true,
-        nodes: [fmtNode(h.node.key, h.node.metaObj)],
-        edges: [
-          {
-            from_unit: h.node.unitPath,
-            to_unit: h.node.unitPath,
-            via: 'defined_term',
-            raw: h.termRaw,
-            sentence: h.node.rawText.slice(0, 460),
-          },
-        ],
-      });
-    }
-
-    // ─── C2b: Cicluri structurale în graful definițiilor (lungime 2–4) ───
+    // ─── C2: Cicluri structurale în graful definițiilor (lungime 2–4) ───
     const defAdj = new Map();
     for (const [k, nm] of nodeMeta) {
       if (nm.isDef) defAdj.set(k, []);
@@ -709,11 +610,9 @@ export function runCycleScan({
 
     const prio = {
       self_reference: 1,
-      lexical_definition_cycle: 2,
-      lexical_self_definition: 3,
-      definition_cycle: 4,
-      cross_act_delegation_cycle: 5,
-      mutual_delegation_cycle: 6,
+      definition_cycle: 2,
+      cross_act_delegation_cycle: 3,
+      mutual_delegation_cycle: 4,
     };
     findings.sort((a, b) => (prio[a.check] ?? 9) - (prio[b.check] ?? 9) || a.cycle_length - b.cycle_length);
     findings.forEach((f, idx) => {
@@ -748,7 +647,7 @@ export function runCycleScan({
       findings_by_check: byCheck,
     };
     fs.writeFileSync(path.join(outDir, 'cycles-summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
-    log(`[cycles] Scanned ${actsWithText} confirmed_in_force acts (${totalNodes} sub-unit nodes, ${allEdges.length} edges) in ${(runtimeMs / 1000).toFixed(2)}s -> ${findings.length} cycle findings.`);
+    log(`[cycles] Scanned ${actsWithText} active-index acts (${totalNodes} sub-unit nodes, ${allEdges.length} edges) in ${(runtimeMs / 1000).toFixed(2)}s -> ${findings.length} structural cycle/self-ref findings.`);
     return { summary, findings };
   } finally {
     store.close();
